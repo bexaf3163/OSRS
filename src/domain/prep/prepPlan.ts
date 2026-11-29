@@ -576,7 +576,9 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
     }
   }
   const used = state.bagSlots.known ? state.bagSlots.value : null;
-  const slots: PrepSlots = { used, adding, over: used === null ? 0 : Math.max(0, used + adding - BAG_SLOTS) };
+  // Notes go into the bank to come back unnoted, so their stack's slot frees.
+  const notesOut = [...now, ...soon].filter((l) => (l.unnote ?? 0) > 0).length;
+  const slots: PrepSlots = { used, adding, over: used === null ? 0 : Math.max(0, used - notesOut + adding - BAG_SLOTS) };
 
   // Readiness: the window's items, coins and what items cannot fix. The unknown does not count.
   const counted = lines.filter((l) => (l.timing === 'NOW' || l.timing === 'SOON') && l.where !== 'UNKNOWN');

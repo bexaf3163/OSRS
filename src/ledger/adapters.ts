@@ -12,7 +12,7 @@ import type { Player } from './model';
 export function usePlayerSummary(): Player {
   const { progress, steps, maxQp } = useStore();
   const qp = useQuestPoints();
-  const { stats } = useBridge();
+  const { stats, totalLevel } = useBridge();
   const profiles = useProfiles();
   const profile = profiles.list.find((p) => p.id === profiles.active);
   // The same test as Gear: without levels from the game or entered by hand, the default 1s are not the player's.
@@ -22,7 +22,8 @@ export function usePlayerSummary(): Player {
   return {
     name: profile?.player || profile?.name || 'Adventurer',
     combat: known ? combatLevel(levels) : null,
-    total: known ? Object.values(levels).reduce((a, b) => a + b, 0) : null,
+    // The game's own total counts Sailing, which the 23 planned skills leave out.
+    total: totalLevel ?? (known ? Object.values(levels).reduce((a, b) => a + b, 0) : null),
     qp,
     maxQp,
     progress: steps.length ? Math.round((closed / steps.length) * 100) : 0,

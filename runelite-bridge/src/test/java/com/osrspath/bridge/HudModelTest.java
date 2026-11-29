@@ -278,6 +278,19 @@ public class HudModelTest
 	}
 
 	@Test
+	public void twoNotedItemsAreABankStopNotAShoppingCard()
+	{
+		PrepPlan p = plan(line("Gold bar", 13, "BANK", "CRITICAL", "NOW", null, "Unnote Gold bar (13) at a bank"),
+			line("Diamond", 13, "BANK", "CRITICAL", "NOW", null, "Unnote Diamond (13) at a bank"));
+		p.line("Gold bar").setUnnote(13);
+		p.line("Diamond").setUnnote(13);
+		StepGuide.View v = view(S403, p, item("Gold bar", StepGuide.Have.NONE, 0, 13, 0, 0, null, false),
+			item("Diamond", StepGuide.Have.NONE, 0, 13, 0, 0, null, false));
+		HudBlocks.Block b = HudBlocks.block(input(v, quiet(), null));
+		assertEquals("Unnote Gold bar", b.headline);
+	}
+
+	@Test
 	public void acceptedSubstitutesCount_noBankingBecauseOneNamedFishIsAbsent()
 	{
 		// The app lists Trout and Tuna beside Salmon: 21 Trout in the bag are the step's food (the shared count with alternatives).

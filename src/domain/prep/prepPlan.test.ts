@@ -134,6 +134,12 @@ describe('the preparation plan: consumables, money, sources', () => {
     expect(p.slots.adding).toBe(20);
   });
 
+  it('note stacks deposited for unnoting free their bag slots', () => {
+    const kit = [mk('N2', [item('Gold bar', 13), item('Diamond', 13)])];
+    const p = plan(state(owned({ 'Gold bar': { carried: 0, noted: 360, bank: 0 }, Diamond: { carried: 0, noted: 360, bank: 0 } }, true), { slots: 3 }), { list: kit, id: 'N2' });
+    expect(p.slots).toMatchObject({ used: 3, adding: 26, over: 0 });
+  });
+
   it('one-dose bottles in the bank occupy their real slots rather than doses divided by four', () => {
     const one = [mk('P1', [item('Strength potion(4)', 2)])];
     const p = plan(state(owned({

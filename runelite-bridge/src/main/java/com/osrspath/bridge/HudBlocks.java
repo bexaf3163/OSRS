@@ -74,7 +74,7 @@ final class HudBlocks
 				b.headline = "Equip " + noun;
 				b.status = "In your bag · not worn";
 			}
-			if (plan != null && plan.getUnnote() != null && plan.getUnnote() > 0)
+			if (noted(plan))
 			{
 				b.headline = "Unnote " + noun;
 				b.status = figure(i) + " · banknotes in your bag";
@@ -103,7 +103,7 @@ final class HudBlocks
 			{
 				b.now.add(Line.small(Icon.DOT, "Other items the step accepts count too.", Tone.MUTED));
 			}
-			if (i.getHave() == StepGuide.Have.NONE)
+			if (i.getHave() == StepGuide.Have.NONE && !noted(plan))
 			{
 				shopping(b, i, v, prep, in);
 			}
@@ -116,6 +116,12 @@ final class HudBlocks
 	 * Every other item the step still needs to buy (missing, not in the bank) joins the first one on one card, so the player
 	 * shops once instead of item by item: the headline counts them, the status names them, a line each says where.
 	 */
+	/** The bag holds the item as banknotes (the app's plan counts them): a bank stop, not a purchase. */
+	static boolean noted(PrepPlan.Line plan)
+	{
+		return plan != null && plan.getUnnote() != null && plan.getUnnote() > 0;
+	}
+
 	private static void shopping(Block b, StepGuide.ItemLine first, StepGuide.View v, PrepPlan prep, Input in)
 	{
 		List<StepGuide.ItemLine> buys = new ArrayList<>();
@@ -123,7 +129,7 @@ final class HudBlocks
 		for (StepGuide.ItemLine i : scope(v))
 		{
 			PrepPlan.Line plan = prep == null ? null : prep.line(i.getName());
-			if (i != first && i.getHave() == StepGuide.Have.NONE && (plan == null || "CRITICAL".equals(plan.getPriority())))
+			if (i != first && i.getHave() == StepGuide.Have.NONE && !noted(plan) && (plan == null || "CRITICAL".equals(plan.getPriority())))
 			{
 				buys.add(i);
 			}
