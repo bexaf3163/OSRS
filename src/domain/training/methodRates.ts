@@ -95,13 +95,21 @@ const part = <T extends object>(o: T, text: (o: T) => string): string => {
 };
 const stateIds = new Map<string, string>();
 const stateKeys = new WeakMap<PlayerState, string>();
+// Projected states share unchanged item rows, so each row's text is built once.
+const itemTexts = new WeakMap<object, string>();
+type ItemRow = NonNullable<PlayerState['owned']>['items'] extends Map<string, infer O> ? O : never;
+function itemText(k: string, o: ItemRow): string {
+  let t = itemTexts.get(o);
+  if (t === undefined) itemTexts.set(o, t = `${k}:${o.carried}/${o.noted}/${o.bank ?? '?'}/${o.legacyToolCount ? 'legacy' : 'exact'}`);
+  return t;
+}
 
 /** What the rates depend on, without the position (a step on the map must not recompute every method): levels, mode, items, worn quantities, coins and unlock proofs. */
 export function rateKeyOf(s: PlayerState): string {
   const kept = stateKeys.get(s);
   if (kept !== undefined) return kept;
   const lv = part(s.levels, l => Object.entries(l).map(([k, v]) => `${k}${v.known ? v.value : '?'}`).sort().join(','));
-  const items = s.owned ? part(s.owned.items, m => [...m.entries()].map(([k, o]) => `${k}:${o.carried}/${o.noted}/${o.bank ?? '?'}/${o.legacyToolCount ? 'legacy' : 'exact'}`).sort().join(';')) : '-';
+  const items = s.owned ? part(s.owned.items, m => [...m.entries()].map(([k, o]) => itemText(k, o)).sort().join(';')) : '-';
   const eq = part(s.equipment, e => Object.entries(e).map(([k, v]) => `${k}=${v}`).sort().join(','));
   const cash = coinsOf(s);
   const quests = s.quests?.known ? part(s.quests.value, q => JSON.stringify([...q].sort())) : '?';

@@ -146,8 +146,9 @@ function recipeBag(r: Recipe, state: PlayerState, market: Market, method?: Train
   if (method && capacity > 1) {
     const confirmed = (n: number) => batchFunding(needsAt(n), state, market.prices) === 0;
     if (!confirmed(capacity)) {
-      let lo = 0;
-      let hi = capacity - 1;
+      // A kit short at one action is short at every size, so the search starts there.
+      let lo = confirmed(1) ? 1 : 0;
+      let hi = lo ? capacity - 1 : 0;
       while (lo < hi) {
         const mid = Math.ceil((lo + hi) / 2);
         if (confirmed(mid)) lo = mid; else hi = mid - 1;
@@ -166,8 +167,8 @@ function lightSeconds(state: PlayerState): number {
   return (logs?.ticks ?? 4) * TICK / Math.max(chance, 0.05);
 }
 
-function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; lit?: boolean }, level: number, state: PlayerState, market: Market, coinRate: number | null, method: TrainingMethod): Option | null {
-  const { actions, inputs, needs, capped } = recipeBag(r, state, market, method, at.lit);
+function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; lit?: boolean }, level: number, state: PlayerState, market: Market, coinRate: number | null, products: number, bagOf: (r: Recipe, lit?: boolean) => ReturnType<typeof recipeBag>): Option | null {
+  const { actions, inputs, needs, capped } = bagOf(r, at.lit);
   if (actions <= 0) return null;
   const chance = r.success ? skillChance(r.success.low, r.success.high, level) : r.chance ?? 1;
   // A retried action (a log that did not light) is tried again: the failures cost time, and every action ends in a success.
@@ -217,7 +218,7 @@ function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; 
   // Time per XP less what the coins are worth in time (lootValue): a loss counts in full, a gain at most half; unknown coins are left out.
   const saved = atMarket.costPerHour === null ? 0 : coinTimeShare(atMarket.lootPerHour - atMarket.costPerHour, coinRate);
   // What the method made and still holds sells for its next batch (heldProducts), so 260 diamond necklaces fund diamonds.
-  const fundingRank = batchFunding(needs, state, market.prices, heldProducts(method.id, state, market.prices, market.restriction).reduce((sum, p) => sum + p.value, 0));
+  const fundingRank = batchFunding(needs, state, market.prices, products);
   return { rate, score: (1 - saved) / ((xph[0] + xph[1]) / 2), fundingRank };
 }
 
@@ -232,6 +233,17 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
   if (level === undefined) return null;
   const coinRate = coinsPerMinute(market.prices, state.mode);
   const home = m.place ? matchStrict(m.place) : null;
+  // The method's held products are the same for every recipe and station, so they are valued once.
+  const products = heldProducts(m.id, state, market.prices, market.restriction).reduce((sum, p) => sum + p.value, 0);
+  // A recipe's bag is the same at every station; only lighting an own fire changes it.
+  const bags = new Map<Recipe, Map<boolean, ReturnType<typeof recipeBag>>>();
+  const bagOf = (r: Recipe, lit = false) => {
+    let byLit = bags.get(r);
+    if (!byLit) bags.set(r, byLit = new Map());
+    let bag = byLit.get(lit);
+    if (!bag) byLit.set(lit, bag = recipeBag(r, state, market, m, lit));
+    return bag;
+  };
   let best: Option | null = null;
   for (const id of ids) {
     const r = reg.recipes.find((x) => x.id === id);
@@ -239,7 +251,7 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
     if (r.requires?.some((q) => (levelOf(state, q.skill) ?? 0) < q.level)) continue;
     const mixed = mixableRecipe(r, m, ids, reg);
     for (const at of placesFor(r, state, reg)) {
-      const o = option(mixed ?? r, at, level, state, market, coinRate, m);
+      const o = option(mixed ?? r, at, level, state, market, coinRate, products, bagOf);
       if (!o) continue;
       if (mixed) {
         // The XP mechanics match, but a mixture must not inherit one product's sale value or input price.
@@ -251,7 +263,7 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
         const names = chosen && 'name' in chosen ? [chosen.name, ...(chosen.anyOf ?? [])] : [];
         const holdsAny = names.some((n) => (heldOf(state, n).total ?? 0) > 0);
         const own = chosen && 'name' in chosen && !holdsAny ? ids.map((x) => reg.recipes.find((y) => y.id === x)).find((y) => y?.inputs.some((i) => i.name === chosen.name)) : undefined;
-        const priced = own ? option(own, at, level, state, market, coinRate, m) : null;
+        const priced = own ? option(own, at, level, state, market, coinRate, products, bagOf) : null;
         o.rate.costPerHour = priced?.rate.costPerHour ?? null;
         delete o.rate.lootPerHour;
         delete o.rate.loot;
