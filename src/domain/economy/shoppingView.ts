@@ -17,6 +17,7 @@ import { parseAmount } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { tripWindow } from '../prep/oneTrip';
 import { gearData } from '../combat/gearAdvisor';
+import { stepTitle } from '../../data';
 
 export type ScopeKind = 'trip' | 'step';
 /** What to do with a row: buy at the exchange, buy in a shop, take from the bank, put on, get on the way, check first, nothing. */
@@ -155,7 +156,7 @@ export interface RowContext {
 
 const why = (sources: readonly ShoppingSource[]) => sources.map((s) => {
   const n = parseAmount(s.amount);
-  return `${s.stepId}${n !== null && n > 1 && !s.carryOver ? ` ×${n}` : ''}${s.carryOver ? ' (the same one)' : ''}`;
+  return `${s.title ?? s.stepId}${n !== null && n > 1 && !s.carryOver ? ` ×${n}` : ''}${s.carryOver ? ' (the same one)' : ''}`;
 }).join(', ');
 
 const firstSentence = (t: string) => (t.split(/(?<=[.!?])\s/)[0] ?? t).replace(/\.$/, '');
@@ -174,7 +175,8 @@ function row(line: ShoppingLine, optional: boolean, ctx: RowContext, reserved: R
   const withYou = own.withYou ?? 0;
   const enough = (own.total ?? own.lowerBound ?? 0) >= required || withYou >= required;
   if (line.inStepOnly && !enough) {
-    const first = line.sources.find((s) => !s.carryOver)?.stepId ?? line.sources[0]?.stepId;
+    const source = line.sources.find((s) => !s.carryOver) ?? line.sources[0];
+    const first = source?.title ?? source?.stepId;
     return { ...base, qty: Math.max(0, required - (own.total ?? withYou)), channel: 'along', action: `You get it during ${first}`, unitPrice: null, cost: null };
   }
   if (enough) {
@@ -260,7 +262,8 @@ function doseRow(line: ShoppingLine, optional: boolean, ctx: RowContext): ShopRo
   const withCarry = carry && carry.potions > 0 ? { carry } : {};
   const enough = (own.total !== null && own.total >= required) || withYou >= required;
   if (line.inStepOnly && !enough) {
-    const first = line.sources.find((s) => !s.carryOver)?.stepId ?? line.sources[0]?.stepId;
+    const source = line.sources.find((s) => !s.carryOver) ?? line.sources[0];
+    const first = source?.title ?? source?.stepId;
     return { ...base, qty: Math.max(0, required - (own.total ?? withYou)), channel: 'along', action: `You get it during ${first}`, unitPrice: null, cost: null };
   }
   if (enough) {
@@ -371,7 +374,7 @@ export function budgetSum(b: Budget, coinLines: readonly { stepId: string; amoun
   if (b.funds === null || b.shortfall === null) return null;
   const parts = [`${formatGp(b.required)} gp to buy`];
   if (b.coinsForSteps > 0) {
-    const where = coinLines.length ? ` (${coinLines.map((c) => `${c.stepId}: ${lowerFirst(firstSentence(c.why).replace(/^For /, '')) || 'paid in the step'}`).join('; ')})` : '';
+    const where = coinLines.length ? ` (${coinLines.map((c) => `${stepTitle(c.stepId)}: ${lowerFirst(firstSentence(c.why).replace(/^For /, '')) || 'paid in the step'}`).join('; ')})` : '';
     parts.push(`${formatGp(b.coinsForSteps)} gp the steps pay out${where}`);
   }
   const need = b.required + b.coinsForSteps;

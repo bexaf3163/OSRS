@@ -157,7 +157,9 @@ export function TrainingCard({ skill, target, followed = null, view = 'full', ad
               {view === 'full' ? <p className="small muted">{shown!.reason}</p> : <>
                 <p className="small muted">{shown!.method.xph ? `${shown!.method.xph.map(n => Math.round(n).toLocaleString('en-US')).join('–')} XP/h · ${shown!.method.rateSource === 'model' ? 'Estimated for your setup' : 'Guide estimate'}` : 'XP rate not estimated'}</p>
                 <p className="small training-economics">
-                  {shown!.method.lootPerHour != null ? `Loot ≈ ${Math.round(shown!.method.lootPerHour).toLocaleString('en-US')} gp/h` : 'Earnings not estimated'}
+                  {/* The net the choice used: loot and supplies alone carry the 10% planning margin on both sides and can read as a loss. */}
+                  {shown!.method.marketNetPerHour != null && shown!.method.lootPerHour != null ? `Net ≈ ${shown!.method.marketNetPerHour < 0 ? '−' : '+'}${Math.abs(Math.round(shown!.method.marketNetPerHour)).toLocaleString('en-US')} gp/h at market prices`
+                    : shown!.method.lootPerHour != null ? `Loot ≈ ${Math.round(shown!.method.lootPerHour).toLocaleString('en-US')} gp/h` : 'Earnings not estimated'}
                   {shown!.method.costPerHour != null ? ` · Supplies ≈ ${Math.round(shown!.method.costPerHour).toLocaleString('en-US')} gp/h` : shown!.method.cost === 'cost' ? ' · Supply cost unknown' : ''}
                 </p>
                 {drop && <p className="small training-drop">{drop.text}</p>}

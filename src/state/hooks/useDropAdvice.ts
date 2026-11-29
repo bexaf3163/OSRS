@@ -4,6 +4,7 @@ import type { MethodEvaluation } from '../../domain/economy/funding/evaluate';
 import { nameKey } from '../../domain/items/itemKey';
 import { dropUse, type DropUse } from '../../domain/market/dropUse';
 import { dropValue } from '../../domain/market/lootValue';
+import { marketView } from '../../domain/market/quotes';
 import { isRestrictedItem } from '../../domain/market/tradeRestriction';
 import { levelOf } from '../../domain/player/playerState';
 import { usePlannerSkillGoals } from '../decision';
@@ -19,7 +20,9 @@ export function useDropAdvice(): (item: string, processing?: readonly MethodEval
   const goals = usePlannerSkillGoals();
   const tracked = useTracked();
   const trade = useTradeRestriction();
-  const prices = usePriceView(true);
+  // Market reference, not the planning margin: "sell them, about X gp each" must not undersell the item by 10%.
+  const planning = usePriceView(true);
+  const prices = useMemo(() => marketView(planning), [planning]);
   const followed = useTrackedTraining()?.advice;
   const method = (followed?.followed ?? followed?.best)?.method;
   const usedUp = useMemo(() => new Set([...(method?.needs ?? []).filter((n) => n.type === 'item').map((n) => nameKey(n.name)),

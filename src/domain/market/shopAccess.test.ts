@@ -118,7 +118,7 @@ describe('the next trip: what the step needs now, apart from advance purchases',
     expect(list.coinLines).toEqual([{ stepId: 'S5-06', amount: 2000, why: 'Klarense takes exactly 2,000 coins.' }]);
     const total = budgetOf(rows, list.coins, { bag: 1827, bank: 0 });
     const text = budgetSum(total, list.coinLines)!;
-    expect(text).toContain('2,000 gp the steps pay out (S5-06: klarense takes exactly 2,000 coins)');
+    expect(text).toContain('2,000 gp the steps pay out (Buy and repair the ship Lady Lumbridge: klarense takes exactly 2,000 coins)');
     expect(total.shortfall).toBe(total.required + 2000 - 1827);
     expect(text).toContain(`you have 1,827 gp, so ${total.shortfall!.toLocaleString('en-US')} gp short`);
   });

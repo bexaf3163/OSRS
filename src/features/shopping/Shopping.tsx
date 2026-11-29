@@ -23,6 +23,7 @@ import { InventoryCleanup } from './InventoryCleanup';
 import { stockShoppingContext, stockUpShopping } from '../../domain/economy/trainingStock';
 import { hrefTo } from '../../domain/pages/pages';
 import { STORAGE_KEYS } from '../../domain/persistence/storageKeys';
+import { stepTitle } from '../../data';
 
 const SCOPE_KEY = STORAGE_KEYS.shoppingScope;
 
@@ -144,7 +145,7 @@ export function ShoppingPage() {
   const optional = rows.filter((r) => r.optional && !r.bankStock && r.channel !== 'have');
   const bankStock = rows.filter(r => r.bankStock);
   const have = rows.filter((r) => !r.optional && r.channel === 'have');
-  const aheadIds = [...new Set(ahead.flatMap((r) => r.sources.filter((s) => !s.carryOver && !nowIds.has(s.stepId)).map((s) => s.stepId)))];
+  const aheadIds = [...new Set(ahead.flatMap((r) => r.sources.filter((s) => !s.carryOver && !nowIds.has(s.stepId)).map((s) => s.title ?? s.stepId)))];
 
   // The exchange hint in RuneLite: the exchange rows (and the ones not confirmed). The plugin subtracts what it sees itself; a manual mark is
   // subtracted here.
@@ -339,7 +340,7 @@ export function ShoppingPage() {
                 <p className="small">
                   Next steps ({aheadIds.join(', ')}), optional now:{' '}
                   {aheadBudget.required > 0 ? <>buy ≈ {formatGp(aheadBudget.required)} gp</> : <>no confirmed purchases</>}
-                  {aheadBudget.coinsForSteps > 0 && <> · {formatGp(aheadBudget.coinsForSteps)} gp kept for {aheadCoins.map((c) => c.stepId).join(', ')}</>}
+                  {aheadBudget.coinsForSteps > 0 && <> · {formatGp(aheadBudget.coinsForSteps)} gp kept for {aheadCoins.map((c) => stepTitle(c.stepId)).join(', ')}</>}
                 </p>
               )}
             </>

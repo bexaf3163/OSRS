@@ -28,7 +28,7 @@ export function PlannerOrder({ rows, confidence, selectedId, onSelect, updatesWh
           </li>
         ))}
       </ol>
-      <p className="muted small planner-replan">The plan updates when {updatesWhen.length ? `${updatesWhen.join('; ')}, or when` : ''} your levels, items, coins, quests or goal change.</p>
+      <p className="muted small planner-replan">{updatesWhen.length ? `Done when: ${updatesWhen.join('; ')}. ` : ''}The plan also updates when your levels, items, coins, quests or goal change.</p>
     </section>
   );
 }

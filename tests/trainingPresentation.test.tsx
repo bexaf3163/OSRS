@@ -101,4 +101,13 @@ describe('compact skill recommendations without hiding required preparation', ()
     for (const text of ['Earnings not estimated', 'Supply cost unknown', 'High-risk method', 'Verify the safe position']) expect(html).toContain(text);
     expect(html).not.toContain('0 gp/h');
   });
+
+  it('shows the market net the choice used, not margin loot below margin supplies', () => {
+    const data = advice();
+    data.best!.method = { ...data.best!.method, lootPerHour: 1_769_790, costPerHour: 2_050_226, marketNetPerHour: 104_600 };
+    fixture.advice = data;
+    const html = renderToStaticMarkup(<TrainingCard skill="attack" target={20} view="summary" />);
+    expect(html).toContain('Net ≈ +104,600 gp/h at market prices');
+    expect(html).not.toContain('Loot ≈');
+  });
 });

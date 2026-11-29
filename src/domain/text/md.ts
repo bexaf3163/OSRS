@@ -14,7 +14,7 @@ export function fold(text: string): string {
 
 const UK_FLOOR: Record<string, string> = { '0': 'Ground floor', '1': '1st floor', '2': '2nd floor', '3': '3rd floor' };
 
-const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#91': '[', '#93': ']', '#39': "'" };
+const ENTITIES: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#91': '[', '#93': ']', '#39': "'", ndash: '-', mdash: '-' };
 
 /**
  * Wiki markup to plain text: [[A|B]] → B, {{FloorNumber|uk=1}} → "1st floor".

@@ -61,8 +61,7 @@ export function ReadinessVerdictCard({ step, noPill = false }: { step: Step; noP
             <ul className="small verdict-cautions">{v.cautions.map((c) => <li key={c}>⚠ {c}</li>)}</ul>
           )}
           <p className="small muted">
-            Advice only: nothing is equipped, withdrawn or bought for you. Food numbers are estimates from your levels and gear; no kit guarantees
-            survival. {v.percentNote}
+            Advice only: nothing is equipped, withdrawn or bought for you. {(combat || v.reasons.some((r) => r.group === 'safety')) && 'Food numbers are estimates from your levels and gear; no kit guarantees survival. '}{v.percentNote}
           </p>
         </details>
       )}

@@ -94,6 +94,9 @@ const wanted = new Set<string>(KEY_ITEMS);
 const methods = JSON.parse(readFileSync(`${root}src/data/authored/trainingMethods.json`, 'utf8')) as { methods: { needs?: { type: string; name: string; anyOf?: string[] }[] }[] };
 for (const m of methods.methods) for (const n of m.needs ?? []) if (n.type === 'item') for (const name of [n.name, ...(n.anyOf ?? [])]) wanted.add(name);
 for (const it of stepItems) wanted.add(it.nameEn);
+// Recipe tools, materials and products too: a gem only a recipe names (Diamond for necklaces) still needs its ID and icon.
+const processing = JSON.parse(readFileSync(`${root}src/data/generated/processing.json`, 'utf8')) as { recipes: { tools?: string[]; inputs: { name: string }[]; output?: { name: string } | null }[] };
+for (const r of processing.recipes) for (const name of [...(r.tools ?? []), ...r.inputs.map((i) => i.name), ...(r.output ? [r.output.name] : [])]) wanted.add(name);
 // A potion is counted in doses across all four sizes (heldUnits.ts), so each size must be known.
 for (const name of [...wanted]) { const dose = /^(.+)\([1-4]\)$/.exec(name); if (dose) for (const size of [1, 2, 3, 4]) wanted.add(`${dose[1]}(${size})`); }
 

@@ -20,6 +20,8 @@ export function carryOverFrom(item: StepItemRequirement): string | null {
 
 export interface ShoppingSource {
   stepId: string;
+  /** The step's name for the player; virtual training steps ("S0-13") have no entry in the step data. */
+  title?: string;
   /** Window position when historical IDs repeat across distinct virtual phases. Not a replacement saved ID. */
   stepIndex?: number;
   amount: string | number;
@@ -133,7 +135,7 @@ function collect(
         }
       }
       byName.set(name, acc);
-      acc.line.sources.push({ stepId: step.id, ...(positional ? { stepIndex: index } : {}), amount: item.amount, carryOver, ...(item.phase ? { phase: item.phase } : {}), ...(dose ? { per: dose.per } : {}) });
+      acc.line.sources.push({ stepId: step.id, title: step.title, ...(positional ? { stepIndex: index } : {}), amount: item.amount, carryOver, ...(item.phase ? { phase: item.phase } : {}), ...(dose ? { per: dose.per } : {}) });
       if (carryOver) continue;
       if (n === null) acc.line.exact = false;
       // In a purchase step (gear) "during the step" means "buy at the exchange".
