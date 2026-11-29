@@ -157,7 +157,7 @@ Maps read the Wiki's atlas metadata with a verified **2019-10-31_1 archive fallb
 
 ## Handover — state on 2026-11-14
 
-- **State:** v2.189.3 published, all gates passed. P4 smoke PASS 2026-11-29 on plugin 2.189.2 (login, link, bank, pages, empty GE offers, arrow); notes shown as "Buy", note-stack bag space and total level fixed in 2.189.3. Outages void the saved RuneLite session (Settings page renews it).
+- **State:** v2.189.3 published, all gates passed. P4 smoke PASS 2026-11-29 (login, link, bank, pages, GE offers, arrow); its three bugs fixed in 2.189.3.
 - **Owner decisions (2.93–2.94.5):** version/update on the rail; one preparation behaviour (two steps ahead, quiet, times shown); Money asks once about trade limits; the welcome card links Reference; update Cancel stays. Per-skill goal (2.171.0): xp, balanced or coins (≥ a third of top pace), only in method choice (`trainingGoal.ts`).
 - **Now (owner, 2026-11-23):** plus-or-zero in both modes (`losesTo`), earn-then-spend (`cashFlow`, `membersCheckpoints`), game checks later. Slayer: Wiki rates capped by own damage (`slayerRates.ts`). Sweeps fail slow, untimed, unusable, unplaced, unsourced, losing legs (`trainingPaths.test.ts`, `funding/catalogue.test.ts`). Plans keep today's Hitpoints. Shortfalls earn by training (`trainingEarnRate`). `EARN_CAP` ≤1M/piece; exact XP (`useExactXp`). New data carries its Wiki link (`wiki-watch`, owner 2026-11-28).
 - **Next:** 1) P4. 2) Members (owner): Members unlocks everything; money guides hand-reviewed (106) or held back; once subscribed, quests and training are one path; a reached followed goal hands back (`nextAfterReached`). Next: Members methods for every skill (open: Sailing needs a boat model; Mudfoot's Big Adventure awaits a recorded run (varp 6240)), quests in batches of 3-5, fight profiles. After the last quest (owner, 2026-11-18): backfill later features into earlier quests, add guide help, then audit the whole run from a fresh F2P account. 3) Quest times measured from the player's own runs.
@@ -181,7 +181,7 @@ Foundations: runtime cutover live (23-quest DAG, scoped decisions); one intent e
 
 ### P4 — Claude's real-client acceptance
 
-Restart the Portable's client so the plugin version is known; verify login/link. Computer use screenshots; the owner clicks in game. Smoke first (version, link, HUD, provenance, action, arrow), then the matrix; without the desktop, live evidence stays pending. HDOS: verify only its adapter's data. Keep implemented, automated, native-shell, live and unverified evidence apart; fix confirmed shared bugs at their layer.
+Computer use screenshots; the owner clicks in game. Smoke first (version, link, HUD, provenance, action, arrow), then the matrix; without the desktop, live evidence stays pending. HDOS: verify only its adapter's data. Keep implemented, automated, native-shell, live and unverified evidence apart; fix confirmed shared bugs at their layer.
 
 ### Consolidated live regression matrix — Claude owns every row
 
