@@ -73,7 +73,15 @@ function point(entry: DictEntry, match: ResolvedPoint['match']): ResolvedPoint {
 }
 
 /** An exact match: the name, a synonym, then without case and service words. */
+// Pure over the fixed dictionary, and the source router asks the same shop and town names on every planning pass (up to three index scans each).
+const strictCache = new Map<string, ResolvedPoint | null>();
 export function matchStrict(text: string): ResolvedPoint | null {
+  let hit = strictCache.get(text);
+  if (hit === undefined) strictCache.set(text, hit = findStrict(text));
+  return hit;
+}
+
+function findStrict(text: string): ResolvedPoint | null {
   const raw = text.trim();
   if (!raw) return null;
   const exact = INDEX.find((k) => k.key === raw);
