@@ -18,11 +18,13 @@ describe('scopedRateKeyOf', () => {
     expect(key({}, { 'Leather': 5, 'Logs': 1 }, ['Cook\'s Assistant'])).toBe(key({ woodcutting: 30 }, { 'Leather': 5, 'Logs': 9 }));
   });
 
-  it('keeps what Crafting reads: its materials, its own and combat levels, and quests an engine checks', () => {
+  it('keeps what Crafting reads: its materials, its own level, combat level tiers and quests an engine checks', () => {
     const base = key({}, { 'Leather': 5 });
     expect(key({}, { 'Leather': 6 })).not.toBe(base);
     expect(key({ crafting: 21 }, { 'Leather': 5 })).not.toBe(base);
-    expect(key({ attack: 41 }, { 'Leather': 5 })).not.toBe(base);
+    // Crafting does not fight: a combat level counts by its tier (gear, spot danger), so 41 keeps the key and 50 changes it.
+    expect(key({ attack: 41 }, { 'Leather': 5 })).toBe(base);
+    expect(key({ attack: 50 }, { 'Leather': 5 })).not.toBe(base);
     expect(key({}, { 'Leather': 5 }, ['Dragon Slayer I'])).not.toBe(base);
   });
 });

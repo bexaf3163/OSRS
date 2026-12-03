@@ -45,7 +45,7 @@ describe('the time of a completion in the progress', () => {
 
   it('reading a save keeps the times of known steps that are done, and drops the rest', () => {
     const known = { stepIds: new Set(['S1-01', 'S1-02', 'S1-03']), levelIds: new Set<string>() };
-    const raw = { ...prog({ 'S1-01': 0, 'S1-02': 60 }), doneAt: { 'S1-01': iso(0), 'S1-02': 'garbage', 'S1-03': iso(5), 'S9-99': iso(9) } };
+    const raw = { ...prog({ 'S1-01': 0, 'S1-02': 60 }), doneAt: { 'S1-01': iso(0), 'S1-02': 'garbage', 'S1-03': iso(5), 'S99-99': iso(9) } };
     const n = normalizeProgress(raw, known)!;
     expect(n.progress.doneAt).toEqual({ 'S1-01': iso(0) });
     expect(normalizeProgress({ ...prog({ 'S1-01': 0 }), doneAt: 'x' }, known)!.progress.doneAt).toBeUndefined();

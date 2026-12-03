@@ -202,7 +202,7 @@ describe('Save compatibility', () => {
   });
 
   it('"Skip" is saved, unknown steps are dropped', () => {
-    const n = normalizeProgress({ ...emptyProgress(), upgradeDismissedForSteps: ['S1-07', 'S9-99', 5] }, known)!;
+    const n = normalizeProgress({ ...emptyProgress(), upgradeDismissedForSteps: ['S1-07', 'S99-99', 5] }, known)!;
     expect(n.progress.upgradeDismissedForSteps).toEqual(['S1-07']);
     let p = withUpgradeDismissed(emptyProgress(), 'S1-07');
     expect(p.upgradeDismissedForSteps).toEqual(['S1-07']);

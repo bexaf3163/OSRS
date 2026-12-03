@@ -123,7 +123,12 @@ export function rateKeyOf(s: PlayerState): string {
 }
 
 /** What one skill's training reads of the state: these owned items (by name key), these levels and these quests (by name key). */
-export interface ItemScope { id: string; has: (key: string) => boolean; levels: ReadonlySet<string>; quests: ReadonlySet<string> }
+export interface ItemScope { id: string; has: (key: string) => boolean; levels: ReadonlySet<string>; quests: ReadonlySet<string>;
+  /** Levels the scope reads only against thresholds (gear tiers, spot danger, protection prayers): keyed by tier, so a level-up
+   * inside a tier keeps the forecast (a Magic level-up no longer recomputes every Crafting forecast). */
+  tiers?: ReadonlySet<string> }
+const TIERS = [1, 5, 10, 20, 30, 37, 40, 43, 50, 60, 70, 75, 80, 85, 90, 99];
+const tierOf = (level: number) => TIERS.filter((t) => t <= level).at(-1) ?? level;
 const scopedKeys = new WeakMap<PlayerState, Map<string, string>>();
 /** rateKeyOf with only the scope's owned items, levels and quests: states that differ elsewhere (a log chopped or a Woodcutting
  * level while training Crafting, a quest no training reads) share training forecasts. Worn gear is kept by the same scope; coins stay whole. */
@@ -132,7 +137,8 @@ export function scopedRateKeyOf(s: PlayerState, scope: ItemScope): string {
   if (!byScope) scopedKeys.set(s, byScope = new Map());
   let id = byScope.get(scope.id);
   if (id === undefined) {
-    const rest = rateKeyOf({ ...s, levels: picked(s.levels, scope, l => Object.fromEntries(Object.entries(l).filter(([k]) => scope.levels.has(k)))),
+    const rest = rateKeyOf({ ...s, levels: picked(s.levels, scope, l => Object.fromEntries(Object.entries(l).filter(([k]) => scope.levels.has(k))
+      .map(([k, v]) => [k, scope.tiers?.has(k) && v.known ? { ...v, value: tierOf(v.value) } : v]))),
       quests: picked(s.quests, scope, q => (q.known ? { ...q, value: q.value.filter(x => scope.quests.has(nameKey(x))) } : q)),
       owned: s.owned && { ...s.owned, items: NO_ITEMS },
       // Worn gear by the same scope: a skill that fights keeps all of it (FIGHT_ITEMS), others only their tools (route gate part 2, 2.191.0).

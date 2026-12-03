@@ -8,6 +8,10 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', "Rat's tail", 'Burnt meat', 'R
   'Druid pouch', 'Silver sickle (b)', 'Dramen staff', 'Rotten tomato', 'Asgarnian ale', 'Raw karambwanji', 'Phoenix feather', 'Dusty key', 'Pet kitten', 'Bucket of slime', 'Nettle tea', 'Ogre bow', 'Ogre bellows', 'Silverlight', 'Ring of Charos', 'Catspeak amulet', 'Ice gloves', 'Boots of lightness', 'Ice arrows', 'Pigeon cage', 'Trowel', 'Specimen brush', 'Ammo mould', 'Animate rock scroll', 'Rotten apple', 'Black dye', 'Chaos core', 'Brown apron', 'Insect repellent', "Beekeeper's hat", 'Magic insect net',
   // The mourner set is kept from Mourning's End Part I.
   'Gas mask', 'Mourner top', 'Mourner trousers', 'Mourner gloves', 'Mourner boots', 'Mourner cloak',
+  // Freeing Pirate Pete leaves the underwater gear for The Great Brain Robbery.
+  'Fishbowl helmet', 'Diving apparatus',
+  // Wanted! leaves the Commorb; the dead sea slug lies in the Witchaven dungeon.
+  'Commorb', 'Dead sea slug',
   // Otto hands out the barbarian rod for Barbarian Fishing.
   'Barbarian rod']);
 

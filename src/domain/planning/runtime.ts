@@ -172,9 +172,9 @@ export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | nu
           const band = questWork(step, goal);
           if (!encounter || !band) return band;
           // The length band is a prepared player's quest, fight included: its allowance is the fight as prepared (the chosen setup), not the
-          // current kit's longer one; the training and kit are preparation. Never add the fight twice, never price a negative remainder.
-          if (encounter.work.typical >= band.typical) return null;
-          const rest = { fast: Math.max(0, band.fast - encounter.work.typical), typical: band.typical - encounter.work.typical,
+          // current kit's longer one; the training and kit are preparation. Never add the fight twice, never price a negative remainder:
+          // a fight longer than the whole band (no food affordable yet, so it waits to regenerate) is itself the floor.
+          const rest = { fast: Math.max(0, band.fast - encounter.work.typical), typical: Math.max(0, band.typical - encounter.work.typical),
             slow: Math.max(0, band.slow - encounter.work.typical), source: `${band.source}; unmeasured non-combat remainder after the prepared fight` };
           return sumMinutes([rest, encounter.work]);
         },

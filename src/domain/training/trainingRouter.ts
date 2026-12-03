@@ -319,7 +319,9 @@ export function trainingItemScope(skill: string): ItemScope {
     }
   }
   const has = fights ? (k: string) => names.has(k) || FIGHT_ITEMS.has(k) || KIT_ITEM.test(k) : (k: string) => names.has(k);
-  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, quests: questsRead() });
+  // A skill that does not fight reads the combat stats only against thresholds (danger at a spot, which gear is worn).
+  const tiers = fights ? undefined : new Set(['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer'].filter((s) => s !== skill));
+  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, quests: questsRead(), ...(tiers ? { tiers } : {}) });
   return scope;
 }
 

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-95 stages: 67 retained, 27 revised, 0 with a branch, 1 deferred.
+98 stages: 70 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -103,6 +103,9 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-94 Swan Song | quest-fight | yes | Sea troll (79), Sea Troll Queen (170) | melee | Sea troll, Sea Troll Queen | Lobster 10 | Retain |
 | S9-95 Cabin Fever | quest-fight | yes | Pirate (Cabin Fever) (57) | melee | Pirate (Cabin Fever) | Lobster 5 | Retain |
 | S9-98 Mourning's End Part II | avoid | yes | Shadow (Temple of Light) (73) | run | Shadow (Temple of Light) | Lobster 10 | Retain |
+| S9-99 Shadows of Custodia | quest-fight | yes | Strange creature (Shadows of Custodia) (93) | melee | Strange creature (Shadows of Custodia) | Lobster 10 | Retain |
+| S9-100 The Great Brain Robbery | quest-fight | yes | Sorebones (57), Barrelchest (190) | safespot | Barrelchest, Sorebones | - | Retain |
+| S9-101 The Slug Menace | quest-fight | yes | Slug Prince (62) | melee | Slug Prince | Lobster 5 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2319,4 +2322,70 @@ Changed:
 Evidence:
 
 - OSRS Wiki Shadow (Temple of Light) (level 73, max hit 13, crush, aggressive, 15 Hitpoints) and Mourning's End Part II, read 2026-12-03.
+
+## S9-99 Shadows of Custodia
+
+**Retain.** Shadows of Custodia: kill three level 93 strange creatures that attack together in the Stalker Den to rescue Antos.
+
+Quest stage lines: 0.16.
+
+Assumptions:
+
+- Each creature has 100 Hitpoints and hits up to 6 with crush and bleed; Protect from Melee blocks almost all of it, and ten lobsters cover the fight without it.
+
+Alternatives:
+
+- The Wiki recommends combat 60 and Protect from Melee; standing still slows the bleed.
+
+Changed:
+
+- 2.194.0: new quest; the strange creature is in combatFoes.json, ten lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Strange creature (Shadows of Custodia) (level 93, max hit 6, crush and bleed, aggressive, 100 Hitpoints) and Shadows of Custodia, read 2026-12-03.
+
+## S9-100 The Great Brain Robbery
+
+**Retain.** The Great Brain Robbery: kill four level 57 Sorebones on Harmony and the level 190 Barrelchest in the church, each from a safespot with Wind Blast.
+
+Quest stage lines: 3.5, 3.7, 4.0.
+
+Assumptions:
+
+- The Barrelchest cannot hit a player in its safespot by the church door and has no magic defence; the Sorebones are safespotted too, so the step carries a staff of air and 100 death runes.
+
+Alternatives:
+
+- Melee with Protect from Melee works, but the Barrelchest disables prayers in melee range and drains Prayer and stats.
+
+Changed:
+
+- 2.194.0: new quest; Barrelchest and Sorebones are in combatFoes.json and fightMechanics.json with a Wind Blast safespot.
+
+Evidence:
+
+- OSRS Wiki Barrelchest (level 190, 134 Hitpoints, max hit 35, magic defence 0, safespot strategy), Sorebones (level 57, max hit 6, 52 Hitpoints) and The Great Brain Robbery, read 2026-12-03.
+
+## S9-101 The Slug Menace
+
+**Retain.** The Slug Menace: kill the level 62 Slug Prince behind the imposing door; only melee can hurt it.
+
+Quest stage lines: 3.3.
+
+Assumptions:
+
+- The Slug Prince has 70 Hitpoints and hits up to 6 with crush; five lobsters cover the fight.
+
+Alternatives:
+
+- The Wiki recommends combat 35.
+
+Changed:
+
+- 2.194.0: new quest; the Slug Prince is in combatFoes.json, five lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Slug Prince (level 62, max hit 6, crush, 70 Hitpoints, aggressive) and The Slug Menace, read 2026-12-03.
 

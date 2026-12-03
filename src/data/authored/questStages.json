@@ -133816,6 +133816,2309 @@
      ]
     }
    ]
+  },
+  "S9-99": {
+   "var": [
+    "varbit",
+    16632
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Read the Noticeboard in the Auburn Pub Dialogue: \"Yes.\"",
+      "Talk to Marcus in the bar",
+      "Talk to the Bartender Dialogue: \"About the missing people...\"",
+      "Talk to Ictus north of the Quetzal and west of the nearby hill",
+      "Talk to Captain Ariadna in south-west Auburnvale, between the two guard towers",
+      "Talk to Francis or Aemilia in the house west of the bar",
+      "Inspect the western wall outside of their house then follow path of red marks to the river west of town.",
+      "Inspect the plank to use fishing rod (Fishing Rod Spawn just south west of floating plank) to fish up cloth",
+      "Return to Francis or Aemilia with the cloth",
+      "Follow the path indicated by the puddles west of town, then north around the mountain, until reaching a cave. Enter the cave",
+      "Talk to injured boy",
+      "Talk to Francis or Aemilia",
+      "Speak to Captain Ariadna at the West Entrance to town with 4 willow longbows (Renu to Tal Teklan Archery shop for quick bows)",
+      "Reinforce the west Wall of the house with the boys with 4x Maple Logs and a hammer. (Hammer be found in the house to the north. Maple Trees can be chopped nearby.)",
+      "Return to Francis or Aemilia, go upstairs and speak to Etz & Shas (the former injured boy(s))",
+      "Go back to the cave west of town",
+      "Talk to Antos (east side of the cave) and be prepared to kill 3 Strange Creatures - protect from melee works but you can still take bleed damage.",
+      "Talk to Antos again to return to Auburnvale.",
+      "Talk to Captain Ariadna",
+      "Quest Complete"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Read the noticeboard in the Auburnvale bar to start the quest.",
+       "s": "Read the noticeboard in the Auburnvale bar to start the quest.",
+       "k": "startQuest",
+       "at": [
+        1396,
+        3356,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56416
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
+       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "k": "unreachableState"
+      },
+      {
+       "t": "Talk to the Shopkeep in the Auburnvale General store.",
+       "s": "Talk to the Shopkeep in the Auburnvale General store.",
+       "k": "talkToShopkeep",
+       "at": [
+        1380,
+        3348,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14656
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ictus, north of the Auburnvale Quetzal.",
+       "s": "Talk to Ictus, north of the Auburnvale Quetzal.",
+       "k": "talkToIctus",
+       "at": [
+        1409,
+        3375,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14212
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Bartender in the Auburnvale bar.",
+       "s": "Talk to the Bartender in the Auburnvale bar.",
+       "k": "talkToBarkeep",
+       "at": [
+        1391,
+        3354,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14660
+        ]
+       }
+      },
+      {
+       "t": "Talk to Marcus in the Auburnvale bar.",
+       "s": "Talk to Marcus in the Auburnvale bar.",
+       "k": "talkToCitizen",
+       "at": [
+        1394,
+        3354,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14208
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 1391,
+      "y": 3354,
+      "plane": 0,
+      "label": "The Auburnvale bar"
+     }
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to Aemilia and Francis, north of the Auburnvale General store, about their missing sons.",
+       "s": "Talk to Aemilia and Francis, north of the Auburnvale General store.",
+       "k": "talkToTheParents",
+       "at": [
+        1381,
+        3360,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14213
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Inspect the wall outside Aemilia and Francis' house.",
+       "s": "Inspect the wall outside Aemilia and Francis' house.",
+       "k": "inspectWall",
+       "at": [
+        1378,
+        3358,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56433
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Inspect the puddle outside Aemilia and Francis' house.",
+       "s": "Inspect the puddle outside Aemilia and Francis' house.",
+       "k": "inspectPuddle",
+       "at": [
+        1376,
+        3357,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56420
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Follow the puddle trail and inspect the plank in the river, west of Auburnvale.",
+       "s": "Follow the puddle trail to the plank in the river west of Auburnvale.",
+       "k": "inspectPlank",
+       "at": [
+        1347,
+        3354,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56418
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Return to Aemilia and Francis with the cloth.",
+       "s": "Return to Aemilia and Francis with the cloth.",
+       "k": "returnToTheParentsWithCloth"
+      }
+     ],
+     "go": {
+      "x": 1381,
+      "y": 3360,
+      "plane": 0,
+      "label": "Aemilia and Francis' house, north of the Auburnvale General store"
+     }
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to the Injured boy inside the cave.",
+       "s": "Talk to the Injured boy inside the cave.",
+       "k": "talkToInjuredBoyInCave",
+       "at": [
+        1298,
+        9757,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14215
+        ]
+       }
+      },
+      {
+       "t": "Follow the trail west of the city, then through the mountains, and enter the cave.",
+       "s": "Follow the trail west through the mountains and enter the cave.",
+       "k": "enterCave",
+       "at": [
+        1295,
+        3373,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56439
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Talk to the Injured boy inside the cave.",
+       "s": "Talk to the Injured boy inside the cave.",
+       "k": "talkToInjuredBoyInCave",
+       "at": [
+        1298,
+        9757,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14215
+        ]
+       }
+      },
+      {
+       "t": "Follow the trail west of the city, then through the mountains, and enter the cave.",
+       "s": "Follow the trail west through the mountains and enter the cave.",
+       "k": "enterCave",
+       "at": [
+        1295,
+        3373,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56439
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Return to Aemilia and Francis with the boy.",
+       "s": "Return to Aemilia and Francis with the boy.",
+       "k": "returnToTheParentsWithBoy"
+      }
+     ],
+     "go": {
+      "x": 1381,
+      "y": 3360,
+      "plane": 0,
+      "label": "Aemilia and Francis' house, north of the Auburnvale General store"
+     }
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to Captain Ariadna, south-west of the Auburnvale General store, and inform her about the missing people.",
+       "s": "Tell Captain Ariadna, south-west of the General store, what you found.",
+       "k": "informCaptainAboutMissingPeople",
+       "at": [
+        1369,
+        3344,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14218
+        ]
+       }
+      },
+      {
+       "t": "Reinforce the wall outside Aemilia and Francis' house.",
+       "s": "Reinforce the wall outside Aemilia and Francis' house.",
+       "k": "reinforceWall",
+       "at": [
+        1378,
+        3358,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56435
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to Etz, upstairs of Aemilia and Francis' house, about what he remembers.",
+       "s": "Ask Etz, upstairs in Aemilia and Francis' house, what he remembers.",
+       "k": "talkToEtzAboutWhatTheyRemember",
+       "at": [
+        1381,
+        3360,
+        1
+       ],
+       "hl": {
+        "npc": [
+         14219
+        ]
+       }
+      },
+      {
+       "t": "Climb upstairs of Aemilia and Francis' house and talk to Etz.",
+       "s": "Climb upstairs of Aemilia and Francis' house and talk to Etz.",
+       "k": "climbUpLadder",
+       "at": [
+        1380,
+        3357,
+        0
+       ],
+       "hl": {
+        "obj": [
+         56427
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Talk to Antos in the eastern part of the cave, ready to fight three Strange creatures. Protect from Melee works to avoid all damage.",
+       "s": "Talk to Antos in the east of the cave, ready to fight three creatures.",
+       "k": "talkToAntos",
+       "at": [
+        1337,
+        9753,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14209
+        ]
+       }
+      },
+      {
+       "t": "Kill the strange creatures. Protect from Melee works to avoid most damage.",
+       "s": "Kill the strange creatures; Protect from Melee avoids most damage.",
+       "k": "killCreatures",
+       "at": [
+        1337,
+        9753,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14706
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave west of Auburnvale again.",
+       "s": "Enter the cave west of Auburnvale again.",
+       "k": "enterCave2"
+      },
+      {
+       "t": "Climb downstairs, then head back to the cave.",
+       "s": "Climb downstairs, then head back to the cave.",
+       "k": "climbDownstairs",
+       "at": [
+        1380,
+        3357,
+        1
+       ],
+       "hl": {
+        "obj": [
+         56428
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Antos in the eastern part of the cave, ready to fight three Strange creatures. Protect from Melee works to avoid all damage.",
+       "s": "Talk to Antos in the east of the cave, ready to fight three creatures.",
+       "k": "talkToAntos",
+       "at": [
+        1337,
+        9753,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14209
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave west of Auburnvale again.",
+       "s": "Enter the cave west of Auburnvale again.",
+       "k": "enterCave2"
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to Captain Ariadna in Auburnvale to finish the quest!",
+       "s": "Talk to Captain Ariadna in Auburnvale to finish the quest!",
+       "k": "finishQuest",
+       "at": [
+        1368,
+        3343,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14218
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-100": {
+   "var": [
+    "varp",
+    980
+   ],
+   "route": [
+    {
+     "title": "Scouting",
+     "steps": [
+      "Talk to Brother Tranquility on Mos Le'Harmless near the dock. Dialogue: (Finish the dialogue, or you will be teleported back to Mos Le' Harmless)",
+      "Leave the windmill and head north, pull on the statue and climb down.",
+      "Equip your item(s) to breath underwater then descend.",
+      "Repair the stairs at the end of the tunnel and climb up.",
+      "Climb up the ladder then peer through the peephole.",
+      "Return to Brother Tranquility, talk to him to be transported back to Mos Le' Harmless Dialogue: , then talk to him again there."
+     ]
+    },
+    {
+     "title": "The prayer book",
+     "steps": [
+      "Go to the Edgeville Monastery and search the bookcase in the south-west corner of the . (This is a good time to bless your symbol if it isn't already, see Brother Jered)",
+      "Read the book.",
+      "Equip a Holy Symbol and return to Mos Le' Harmless.",
+      "Talk to Brother Tranquility to return to Harmony Island.",
+      "Right click the book \"recite prayer\" inside of the windmill.",
+      "Talk to Brother Tranquility. Dialogue:"
+     ]
+    },
+    {
+     "title": "The doctor",
+     "steps": [
+      "Talk to Dr Fenkenstrain (jail on the top floor of his castle north-east of Canifis).",
+      "Equip your Ring of Charos, keep it equipped through this section.",
+      "Talk to Rufus in Canifis (food store). Dialogue: (until you receive a wolf whistle and a crate part)",
+      "Make 10 wooden cats on a clockmaker's bench in your house (10 planks and 10 furs).",
+      "Build a crate next to Dr Fenkenstrain, add a false bottom (4 planks and nails), and fill it with the wooden cats.",
+      "Blow the wolf whistle.",
+      "Rufus will appear and will give you a Shipping order.",
+      "Put the Shipping order on the crate."
+     ]
+    },
+    {
+     "title": "Making the transplants",
+     "steps": [
+      "Return to Harmony Island and enter the windmill basement.",
+      "Talk to Dr Fenkenstrain.",
+      "Equip your item(s) to breathe underwater before leaving the windmill and go north to the shipwreck.",
+      "Search the locker for a fuse. Climb the ladder and get a tinderbox and a keg.",
+      "Go south a bit to the monastery and use the keg and fuse on the door. Light the fuse.",
+      "Enter and kill 4 Sorebones for a Cranial clamp, Brain tongs, 3 Bell jars, and 30 Skull staples.",
+      "Climb-down the ladder in the mill and talk to Dr Fenkenstrain.",
+      "Climb up and talk to Brother Tranquility, prepare for the fight."
+     ]
+    },
+    {
+     "title": "The big battle",
+     "steps": [
+      "Return to the Harmony island monastery and Confront Mi-Gor to start the fight against Barrelchest.",
+      "Talk to Brother Tranquility.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Cross the gangplank to Bill Teach's ship.",
+       "s": "Cross the gangplank to Bill Teach's ship.",
+       "k": "moveToCapt",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brother Tranquility on Harmony.",
+       "s": "Talk to Brother Tranquility on Harmony.",
+       "k": "talkToTranquilityOnIsland",
+       "at": [
+        3787,
+        2825,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brother Tranquility on Mos Le'Harmless.",
+       "s": "Talk to Brother Tranquility on Mos Le'Harmless.",
+       "k": "talkToTranquility",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "k": "moveToMos",
+       "at": [
+        3714,
+        3497,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4016
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Cross the gangplank to Bill Teach's ship.",
+       "s": "Cross the gangplank to Bill Teach's ship.",
+       "k": "moveToCapt",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brother Tranquility on Harmony.",
+       "s": "Talk to Brother Tranquility on Harmony.",
+       "k": "talkToTranquilityOnIsland",
+       "at": [
+        3787,
+        2825,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brother Tranquility on Mos Le'Harmless.",
+       "s": "Talk to Brother Tranquility on Mos Le'Harmless.",
+       "k": "talkToTranquility",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "k": "moveToMos",
+       "at": [
+        3714,
+        3497,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4016
+        ]
+       }
+      },
+      {
+       "t": "Pull the saradomin statue on Harmony, then enter it. Plant the watermelon seeds in the patch first if you brought them for the Hard Morytania Diary.",
+       "s": "Pull the Saradomin statue on Harmony, then enter it.",
+       "k": "pullStatue",
+       "at": [
+        3795,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22355
+        ]
+       }
+      },
+      {
+       "t": "Enter the water.",
+       "s": "Enter the water.",
+       "k": "enterWater",
+       "at": [
+        3788,
+        9254,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22365
+        ]
+       }
+      },
+      {
+       "t": "Repair the stairs to the east.",
+       "s": "Repair the stairs to the east.",
+       "k": "repairWaterStairs",
+       "at": [
+        3829,
+        9254,
+        1
+       ],
+       "hl": {
+        "obj": [
+         22370
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the east.",
+       "s": "Climb up the stairs to the east.",
+       "k": "climbFromWater",
+       "at": [
+        3829,
+        9254,
+        1
+       ],
+       "hl": {
+        "obj": [
+         22370
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "climbFromWaterCaveToPeep",
+       "at": [
+        3831,
+        9254,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22372
+        ]
+       }
+      },
+      {
+       "t": "Peer through the nearby peephole.",
+       "s": "Peer through the nearby peephole.",
+       "k": "peerThroughHole",
+       "at": [
+        3817,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22097
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Return to Brother Tranquility on Harmony.",
+       "s": "Return to Brother Tranquility on Harmony.",
+       "k": "talkToTranquilityMosAfterPeeping",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Return to Brother Tranquility.",
+       "s": "Return to Brother Tranquility.",
+       "k": "talkToTranquilityAfterPeeping",
+       "at": [
+        3787,
+        2825,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Return to Brother Tranquility on Harmony.",
+       "s": "Return to Brother Tranquility on Harmony.",
+       "k": "leaveWaterBack",
+       "at": [
+        3784,
+        9254,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22371
+        ]
+       }
+      },
+      {
+       "t": "Return to Brother Tranquility on Harmony.",
+       "s": "Return to Brother Tranquility on Harmony.",
+       "k": "leaveWaterEntranceReturn",
+       "at": [
+        3785,
+        9254,
+        1
+       ],
+       "hl": {
+        "obj": [
+         22367
+        ]
+       }
+      },
+      {
+       "t": "Return to Brother Tranquility on Harmony.",
+       "s": "Return to Brother Tranquility on Harmony.",
+       "k": "enterWaterReturn",
+       "at": [
+        3827,
+        9254,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22366
+        ]
+       }
+      },
+      {
+       "t": "Return to Brother Tranquility on Harmony.",
+       "s": "Return to Brother Tranquility on Harmony.",
+       "k": "goFromHoleToWater",
+       "at": [
+        3819,
+        2843,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22164
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Search the south west bookcase in the Edgeville Monastery.",
+       "s": "Search the south west bookcase in the Edgeville Monastery.",
+       "k": "searchBookcase",
+       "at": [
+        3049,
+        3484,
+        0
+       ],
+       "hl": {
+        "obj": [
+         380
+        ]
+       }
+      },
+      {
+       "t": "Read the prayer book.",
+       "s": "Read the prayer book.",
+       "k": "readBook"
+      },
+      {
+       "t": "Cross the gangplank to Bill Teach's ship.",
+       "s": "Cross the gangplank to Bill Teach's ship.",
+       "k": "moveToCapt2"
+      },
+      {
+       "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "k": "moveToMos2"
+      },
+      {
+       "t": "Speak to Brother Tranquility to transport to Harmony.",
+       "s": "Speak to Brother Tranquility to transport to Harmony.",
+       "k": "speakToTranquilityToTeleportBack",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Right-click recite the prayer book on Harmony.",
+       "s": "Right-click recite the prayer book on Harmony.",
+       "k": "recitePrayer",
+       "at": [
+        3787,
+        2825,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Search the south west bookcase in the Edgeville Monastery.",
+       "s": "Search the south west bookcase in the Edgeville Monastery.",
+       "k": "searchBookcase",
+       "at": [
+        3049,
+        3484,
+        0
+       ],
+       "hl": {
+        "obj": [
+         380
+        ]
+       }
+      },
+      {
+       "t": "Read the prayer book.",
+       "s": "Read the prayer book.",
+       "k": "readBook"
+      },
+      {
+       "t": "Cross the gangplank to Bill Teach's ship.",
+       "s": "Cross the gangplank to Bill Teach's ship.",
+       "k": "moveToCapt2"
+      },
+      {
+       "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "k": "moveToMos2"
+      },
+      {
+       "t": "Speak to Brother Tranquility to transport to Harmony.",
+       "s": "Speak to Brother Tranquility to transport to Harmony.",
+       "k": "speakToTranquilityToTeleportBack",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Right-click recite the prayer book on Harmony.",
+       "s": "Right-click recite the prayer book on Harmony.",
+       "k": "recitePrayer",
+       "at": [
+        3787,
+        2825,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Return to Brother Tranquility on Harmony.",
+       "s": "Return to Brother Tranquility on Harmony.",
+       "k": "returnToHarmonyAfterPrayer",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brother Tranquility again.",
+       "s": "Talk to Brother Tranquility again.",
+       "k": "talkToTranquilityAfterPrayer",
+       "at": [
+        3787,
+        2825,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Go up to the second floor of Fenkenstrain's Castle and talk to Dr. Fenkenstrain.",
+       "s": "Talk to Dr. Fenkenstrain on the second floor of his castle.",
+       "k": "goToF1Fenk",
+       "at": [
+        3538,
+        3552,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5206
+        ]
+       }
+      },
+      {
+       "t": "Go up to the second floor of Fenkenstrain's Castle and talk to Dr. Fenkenstrain.",
+       "s": "Talk to Dr. Fenkenstrain on the second floor of his castle.",
+       "k": "talkToFenk",
+       "at": [
+        3548,
+        3554,
+        2
+       ],
+       "hl": {
+        "npc": [
+         1269
+        ]
+       }
+      },
+      {
+       "t": "Go up to the second floor of Fenkenstrain's Castle and talk to Dr. Fenkenstrain.",
+       "s": "Talk to Dr. Fenkenstrain on the second floor of his castle.",
+       "k": "goToF2Fenk",
+       "at": [
+        3548,
+        3554,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16683
+        ]
+       }
+      },
+      {
+       "t": "Talk to Rufus in Canifis' food store.",
+       "s": "Talk to Rufus in Canifis' food store.",
+       "k": "talkToRufus",
+       "at": [
+        3507,
+        3494,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6478
+        ]
+       }
+      },
+      {
+       "t": "Either buy 10 wooden cats from the G.E., or make them on a clockmaker's bench in your POH.",
+       "s": "Buy 10 wooden cats on the GE or make them on a clockmaker's bench.",
+       "k": "makeOrGetWoodenCats"
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain.",
+       "s": "Return to Dr. Fenkenstrain.",
+       "k": "goToF1FenkForCrate",
+       "at": [
+        3538,
+        3552,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5206
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain.",
+       "s": "Return to Dr. Fenkenstrain.",
+       "k": "goToF2FenkForCrate",
+       "at": [
+        3548,
+        3554,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16683
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain and build the crate next to him.",
+       "s": "Return to Dr. Fenkenstrain and build the crate next to him.",
+       "k": "buildCrate",
+       "at": [
+        3550,
+        3554,
+        2
+       ],
+       "hl": {
+        "obj": [
+         22489
+        ]
+       }
+      },
+      {
+       "t": "Add a bottom to the crate.",
+       "s": "Add a bottom to the crate.",
+       "k": "addBottomToCrate",
+       "at": [
+        3550,
+        3554,
+        2
+       ],
+       "hl": {
+        "obj": [
+         22489
+        ]
+       }
+      },
+      {
+       "t": "Put the 10 wooden cats into the crate next to Fenkenstrain.",
+       "s": "Put the 10 wooden cats into the crate next to Fenkenstrain.",
+       "k": "fillCrate",
+       "at": [
+        3550,
+        3554,
+        2
+       ],
+       "hl": {
+        "obj": [
+         22489
+        ]
+       }
+      },
+      {
+       "t": "Blow the wolf whistle.",
+       "s": "Blow the wolf whistle.",
+       "k": "blowWhistle"
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain and place the shipping order on the crate.",
+       "s": "Return to Dr. Fenkenstrain and place the shipping order on the crate.",
+       "k": "goF1WithOrder",
+       "at": [
+        3538,
+        3552,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5206
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain and place the shipping order on the crate.",
+       "s": "Return to Dr. Fenkenstrain and place the shipping order on the crate.",
+       "k": "goF2WithOrder",
+       "at": [
+        3548,
+        3554,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16683
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain and place the shipping order on the crate..",
+       "s": "Return to Dr. Fenkenstrain and place the shipping order on the crate..",
+       "k": "putOrderOnCrate",
+       "at": [
+        3550,
+        3554,
+        2
+       ],
+       "hl": {
+        "obj": [
+         22489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Cross the gangplank to Bill Teach's ship.",
+       "s": "Cross the gangplank to Bill Teach's ship.",
+       "k": "moveToCapt3"
+      },
+      {
+       "t": "Talk to Fenkenstrain in the windmill's basement.",
+       "s": "Talk to Fenkenstrain in the windmill's basement.",
+       "k": "savingTheMonksTalkToFenk",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "k": "moveToMos3"
+      },
+      {
+       "t": "Talk to Brother Tranquility to travel to Harmony.",
+       "s": "Talk to Brother Tranquility to travel to Harmony.",
+       "k": "tranqTpToHarmony3"
+      },
+      {
+       "t": "Talk to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "s": "Talk to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "k": "goDownToFenk",
+       "at": [
+        3789,
+        2826,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22173
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "s": "Talk to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "k": "talkToFenkOnHarmony",
+       "at": [
+        3785,
+        9225,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1269
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 3710,
+      "y": 3496,
+      "plane": 0,
+      "label": "Bill Teach's ship"
+     }
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Return to Harmony.",
+       "s": "Return to Harmony.",
+       "k": "goToHarmonyForBrainItems",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Search the locker on the ship on the north of Harmony.",
+       "s": "Search the locker on the ship on the north of Harmony.",
+       "k": "getFuse",
+       "at": [
+        3791,
+        2873,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22298
+        ]
+       }
+      },
+      {
+       "t": "Leave the basement.",
+       "s": "Leave the basement",
+       "k": "leaveWindmillBasement",
+       "at": [
+        3789,
+        9226,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22172
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ship's ladder.",
+       "s": "Climb down the ship's ladder.",
+       "k": "climbDownFromShip",
+       "at": [
+        3802,
+        2873,
+        1
+       ],
+       "hl": {
+        "obj": [
+         22275
+        ]
+       }
+      },
+      {
+       "t": "Climb the ship's ladder.",
+       "s": "Climb the ship's ladder.",
+       "k": "climbShipLadder",
+       "at": [
+        3802,
+        2873,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22274
+        ]
+       }
+      },
+      {
+       "t": "Take a tinderbox.",
+       "s": "Take a tinderbox.",
+       "k": "getTinderbox"
+      },
+      {
+       "t": "Take a keg.",
+       "s": "Take a keg.",
+       "k": "getKeg"
+      },
+      {
+       "t": "Use the keg on the church's door.",
+       "s": "Use the keg on the church's door.",
+       "k": "useKegOnDoor",
+       "at": [
+        3805,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22119
+        ]
+       }
+      },
+      {
+       "t": "Use the fuse on the keg.",
+       "s": "Use the fuse on the keg.",
+       "k": "useFuseOnDoor",
+       "at": [
+        3805,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22119
+        ]
+       }
+      },
+      {
+       "t": "Light the fuse.",
+       "s": "Light the fuse.",
+       "k": "lightFuse",
+       "at": [
+        3803,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22492
+        ]
+       }
+      },
+      {
+       "t": "Kill sorebones in the church for items.",
+       "s": "Kill sorebones in the church for items.",
+       "k": "killSorebones",
+       "at": [
+        3815,
+        2843,
+        0
+       ],
+       "hl": {
+        "npc": [
+         561
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "s": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "k": "goBackDownToFenk",
+       "at": [
+        3789,
+        2826,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22173
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "s": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "k": "talkToFenkWithItems",
+       "at": [
+        3785,
+        9225,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1269
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Return to Harmony.",
+       "s": "Return to Harmony.",
+       "k": "goToHarmonyForBrainItems",
+       "at": [
+        3681,
+        2963,
+        0
+       ],
+       "hl": {
+        "npc": [
+         550
+        ]
+       }
+      },
+      {
+       "t": "Search the locker on the ship on the north of Harmony.",
+       "s": "Search the locker on the ship on the north of Harmony.",
+       "k": "getFuse",
+       "at": [
+        3791,
+        2873,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22298
+        ]
+       }
+      },
+      {
+       "t": "Leave the basement.",
+       "s": "Leave the basement",
+       "k": "leaveWindmillBasement",
+       "at": [
+        3789,
+        9226,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22172
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ship's ladder.",
+       "s": "Climb down the ship's ladder.",
+       "k": "climbDownFromShip",
+       "at": [
+        3802,
+        2873,
+        1
+       ],
+       "hl": {
+        "obj": [
+         22275
+        ]
+       }
+      },
+      {
+       "t": "Climb the ship's ladder.",
+       "s": "Climb the ship's ladder.",
+       "k": "climbShipLadder",
+       "at": [
+        3802,
+        2873,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22274
+        ]
+       }
+      },
+      {
+       "t": "Take a tinderbox.",
+       "s": "Take a tinderbox.",
+       "k": "getTinderbox"
+      },
+      {
+       "t": "Take a keg.",
+       "s": "Take a keg.",
+       "k": "getKeg"
+      },
+      {
+       "t": "Use the keg on the church's door.",
+       "s": "Use the keg on the church's door.",
+       "k": "useKegOnDoor",
+       "at": [
+        3805,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22119
+        ]
+       }
+      },
+      {
+       "t": "Use the fuse on the keg.",
+       "s": "Use the fuse on the keg.",
+       "k": "useFuseOnDoor",
+       "at": [
+        3805,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22119
+        ]
+       }
+      },
+      {
+       "t": "Light the fuse.",
+       "s": "Light the fuse.",
+       "k": "lightFuse",
+       "at": [
+        3803,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22492
+        ]
+       }
+      },
+      {
+       "t": "Kill sorebones in the church for items.",
+       "s": "Kill sorebones in the church for items.",
+       "k": "killSorebones",
+       "at": [
+        3815,
+        2843,
+        0
+       ],
+       "hl": {
+        "npc": [
+         561
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "s": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "k": "goBackDownToFenk",
+       "at": [
+        3789,
+        2826,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22173
+        ]
+       }
+      },
+      {
+       "t": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "s": "Return to Dr. Fenkenstrain in the Harmony Windmill basement.",
+       "k": "talkToFenkWithItems",
+       "at": [
+        3785,
+        9225,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1269
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to Brother Tranquility on Harmony.",
+       "s": "Talk to Brother Tranquility on Harmony.",
+       "k": "talkToTranquilityAfterHelping",
+       "at": [
+        3787,
+        2825,
+        0
+       ],
+       "hl": {
+        "npc": [
+         551
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brother Tranquility on Harmony.",
+       "s": "Talk to Brother Tranquility on Harmony.",
+       "k": "goUpFromFenkAfterItems",
+       "at": [
+        3789,
+        9226,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22172
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Enter the church, ready to fight Barrelchest. If after initially entering you leave then re-enter, the Barrelchest will get stuck and you can safespot it from the door.",
+       "s": "Enter the church ready to fight the Barrelchest.",
+       "k": "enterChurchForFight",
+       "at": [
+        3805,
+        2844,
+        0
+       ],
+       "hl": {
+        "obj": [
+         22119
+        ]
+       }
+      },
+      {
+       "t": "Confront Migor.",
+       "s": "Confront Migor.",
+       "k": "confrontMigor",
+       "at": [
+        3815,
+        2844,
+        0
+       ],
+       "hl": {
+        "npc": [
+         547
+        ]
+       }
+      },
+      {
+       "t": "Defeat the barrelchest. You can safespot it from the door if you leave and re-enter the instance.",
+       "s": "Defeat the Barrelchest; you can safespot it from the door.",
+       "k": "defeatBarrelchest",
+       "at": [
+        3815,
+        2844,
+        0
+       ],
+       "hl": {
+        "npc": [
+         600
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Talk to Brother Tranquility on Harmony to complete the quest.",
+       "s": "Talk to Brother Tranquility on Harmony to complete the quest.",
+       "k": "talkToTranquilityToFinish",
+       "at": [
+        3787,
+        2825,
+        0
+       ],
+       "hl": {
+        "npc": [
+         551
+        ]
+       }
+      },
+      {
+       "t": "Pickup the anchor.",
+       "s": "Pickup the anchor.",
+       "k": "pickupAnchor"
+      }
+     ]
+    }
+   ]
+  },
+  "S9-101": {
+   "var": [
+    "varbit",
+    2610
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to Sir Tiffy Cashien in Falador Park to get a Commorb v2. Dialogue: \"Do you have any jobs for me yet?\"",
+      "Talk to Col. O'Niall on the north-east dock in Witchaven. Dialogue: \"What's the mission?\", \"Who are the important people in Witchaven?\"",
+      "Talk to the following people in Witchaven in any order:",
+      "Talk to Col. O'Niall again."
+     ]
+    },
+    {
+     "title": "The shrine",
+     "steps": [
+      "Climb down the Old Ruin Entrance (Dungeon sign) west of Witchaven.",
+      "Push the false wall on the east wall by the entrance (red on minimap).",
+      "Follow the path to the imposing door, using the shortcut if able, try to open it.",
+      "Scan with the Commorb v2 to acquire the door transcription (make sure you have one free inventory space).",
+      "Pick up a dead sea slug just west of the imposing door. (If you do not pick up the dead sea slug, you will not be able to talk to Jorral).",
+      "Talk to Jorral in the outpost (necklace of passage) north-west of Ardougne. Dialogue: \"Translations\" if Making History has not been started."
+     ]
+    },
+    {
+     "title": "The pages",
+     "steps": [
+      "Talk to Col. O'Niall.",
+      "Talk to Brother Maledict.",
+      "Go to the mayor's house and search the study desk until you get a page.",
+      "Talk to Ezekial Lovecraft in the fishing store (make sure you have one free inventory space).",
+      "Talk to Col. O'Niall (make sure you have 3 free inventory spaces)",
+      "Use swamp paste on one of the fragments. Savant will stop you.",
+      "Talk to Jeb (near Holgart) and travel to the Fishing Platform.",
+      "Talk to Bailey on the south-west part Fishing Platform, give him the dead slug.",
+      "Use the sea slug glue on a fragment, then solve the puzzle."
+     ]
+    },
+    {
+     "title": "The imposing door",
+     "steps": [
+      "Right click the pages and select shape-options on the pages to shape essence into air, water, fire, earth, and mind.",
+      "Use the chiselled stones on their respective Runic altar. It is recommended to bring extra rune essence in case they are destroyed.",
+      "Use the handmade runes on the imposing door in the cave underneath Witchaven. Make sure to bring the Commorb with you.",
+      "Kill the level 62 Slug Prince, only melee can damage it and it drains your Prayer points.",
+      "Talk to Sir Tiffy Cashien. Dialogue: \"Slug Menance.\"",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Sir Tiffy Cashien in Falador Park.",
+       "s": "Talk to Sir Tiffy Cashien in Falador Park.",
+       "k": "talkToTiffy",
+       "at": [
+        2996,
+        3373,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4687
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to Col. O'Niall on the pier in Witchaven, east of Ardougne.",
+       "s": "Talk to Col. O'Niall on the pier in Witchaven, east of Ardougne.",
+       "k": "talkToNiall",
+       "at": [
+        2739,
+        3311,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4781
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Brother Maledict in the church.",
+       "s": "Talk to Brother Maledict in the church.",
+       "k": "talkToMaledict",
+       "at": [
+        2724,
+        3283,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4787
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mayor Hobb in north west Witchaven.",
+       "s": "Talk to Mayor Hobb in north west Witchaven.",
+       "k": "talkToHobb",
+       "at": [
+        2709,
+        3291,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4783
+        ]
+       }
+      },
+      {
+       "t": "Talk to Holgart north of Witchaven.",
+       "s": "Talk to Holgart north of Witchaven.",
+       "k": "talkToHolgart",
+       "at": [
+        2721,
+        3304,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7789
+        ]
+       }
+      },
+      {
+       "t": "Return to Col. O'Niall on the pier in Witchaven.",
+       "s": "Return to Col. O'Niall on the pier in Witchaven.",
+       "k": "talkToNiall2",
+       "at": [
+        2739,
+        3311,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4781
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Enter the old ruin entrance west of Witchaven.",
+       "s": "Enter the old ruin entrance west of Witchaven.",
+       "k": "enterDungeon",
+       "at": [
+        2696,
+        3283,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18270
+        ]
+       }
+      },
+      {
+       "t": "Push the wall just east of where you come down.",
+       "s": "Push the wall just east of where you come down.",
+       "k": "pushFalseWall",
+       "at": [
+        2701,
+        9688,
+        0
+       ],
+       "hl": {
+        "obj": [
+         19124
+        ]
+       }
+      },
+      {
+       "t": "Enter the secret room.",
+       "s": "Enter the secret room.",
+       "k": "enterWall",
+       "at": [
+        2701,
+        9688,
+        0
+       ],
+       "hl": {
+        "obj": [
+         19124
+        ]
+       }
+      },
+      {
+       "t": "Follow the path until you reach an imposing door, and try opening it. After, try scanning with the commorb v2.",
+       "s": "Follow the path to an imposing door, try to open it, then scan it.",
+       "k": "tryToOpenImposingDoor",
+       "at": [
+        2351,
+        5093,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18413
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Pick up the dead sea slug next to the imposing door.",
+       "s": "Pick up the dead sea slug next to the imposing door.",
+       "k": "pickUpDeadSlug",
+       "has": "Dead sea slug"
+      },
+      {
+       "t": "Talk to Jorral north of West Ardougne.",
+       "s": "Talk to Jorral north of West Ardougne.",
+       "k": "talkToJorral",
+       "at": [
+        2436,
+        3347,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3490
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 2351,
+      "y": 5093,
+      "plane": 0,
+      "label": "The imposing door in the Witchaven dungeon"
+     }
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Return to Col. O'Niall on the pier in Witchaven.",
+       "s": "Return to Col. O'Niall on the pier in Witchaven.",
+       "k": "talkToNiall3",
+       "at": [
+        2739,
+        3311,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4781
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Return to Col. O'Niall on the pier in Witchaven.",
+       "s": "Return to Col. O'Niall on the pier in Witchaven.",
+       "k": "talkToNiall3",
+       "at": [
+        2739,
+        3311,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4781
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Talk to Brother Maledict in the church.",
+       "s": "Talk to Brother Maledict in the church.",
+       "k": "talkToMaledict2",
+       "at": [
+        2724,
+        3283,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4787
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to Brother Maledict in the church.",
+       "s": "Talk to Brother Maledict in the church.",
+       "k": "talkToMaledict3",
+       "at": [
+        2724,
+        3283,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4788
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Search the study desk in the Mayor's house for a page.",
+       "s": "Search the study desk in the Mayor's house for a page.",
+       "k": "searchMayorsDesk",
+       "at": [
+        2709,
+        3294,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18224
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ezekial Lovecraft in the fishing shop in east Witchaven for a page.",
+       "s": "Ask Ezekial Lovecraft in the east Witchaven fishing shop for a page.",
+       "k": "talkToLovecraft",
+       "at": [
+        2734,
+        3291,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4789
+        ]
+       }
+      },
+      {
+       "t": "Talk to Col. O'Niall on the pier in Witchaven for a page.",
+       "s": "Talk to Col. O'Niall on the pier in Witchaven for a page.",
+       "k": "talkToNiall4",
+       "at": [
+        2739,
+        3311,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4782
+        ]
+       }
+      },
+      {
+       "t": "Use some swamp paste on one of the page fragments.",
+       "s": "Use some swamp paste on one of the page fragments.",
+       "k": "useSwampPasteOnFragments"
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Jeb north of Witchaven to travel to the Fishing Platform.",
+       "s": "Talk to Jeb north of Witchaven to travel to the Fishing Platform.",
+       "k": "talkToJeb",
+       "at": [
+        2721,
+        3304,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4803
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bailey on the Fishing Platform.",
+       "s": "Talk to Bailey on the Fishing Platform.",
+       "k": "talkToBailey",
+       "at": [
+        2764,
+        3275,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5066
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 11,
+     "do": [
+      {
+       "t": "Use the slug glue on one of the fragments.",
+       "s": "Use the slug glue on one of the fragments.",
+       "k": "useGlueOnFragment"
+      },
+      {
+       "t": "Combine the fragments.",
+       "s": "Combine the fragments.",
+       "k": "solvePuzzle"
+      },
+      {
+       "t": "Right-click each page to turn rune or pure essence into empty runes, then use each empty rune on its own Runecrafting altar. Bring about 10 extra essence, because essence can shatter.",
+       "s": "Turn essence into empty runes; use each on its Runecrafting altar.",
+       "k": "useEmptyRunes"
+      },
+      {
+       "t": "Prepare to fight the Slug Prince (level 62). Only melee can hurt it. Then, enter the old ruin entrance west of Witchaven.",
+       "s": "Enter the old ruin west of Witchaven, ready to melee the Slug Prince.",
+       "k": "enterDungeonAgain",
+       "at": [
+        2696,
+        3283,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18270
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Slug Prince (level 62). Only melee can hurt it. Then, enter the old ruin entrance west of Witchaven.",
+       "s": "Enter the old ruin west of Witchaven, ready to melee the Slug Prince.",
+       "k": "enterDungeonAgainUsedRunes",
+       "at": [
+        2696,
+        3283,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18270
+        ]
+       }
+      },
+      {
+       "t": "Enter the wall just east of where you come down.",
+       "s": "Enter the wall just east of where you come down.",
+       "k": "enterWallAgain",
+       "at": [
+        2701,
+        9688,
+        0
+       ],
+       "hl": {
+        "obj": [
+         19124
+        ]
+       }
+      },
+      {
+       "t": "Use the runes on the imposing doors at the end of the path.",
+       "s": "Use the runes on the imposing doors at the end of the path.",
+       "k": "useEmptyRunesOnDoor",
+       "at": [
+        2351,
+        5093,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18413
+        ]
+       }
+      },
+      {
+       "t": "Kill the Slug Prince. Only melee can hurt it.",
+       "s": "Kill the Slug Prince. Only melee can hurt it.",
+       "k": "killSlugPrince",
+       "at": [
+        2351,
+        5093,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4797
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 2696,
+      "y": 3283,
+      "plane": 0,
+      "label": "The old ruin west of Witchaven"
+     }
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Report back to Sir Tiffy Cashien in Falador Park.",
+       "s": "Report back to Sir Tiffy Cashien in Falador Park.",
+       "k": "reportBackToTiffy",
+       "at": [
+        2996,
+        3373,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4687
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

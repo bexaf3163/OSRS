@@ -130,7 +130,7 @@ function play(mode: GameMode) {
     previous = d;
     const a = d.activeAction;
     if (!d.estimatedRemaining) unknownTime++;
-    log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp${d.estimatedRemaining ? '' : ' | time unknown'}`);
+    log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms${d.estimatedRemaining ? '' : ' | time unknown'}`);
     // CI shows only the console, so an untimed turn names itself and its unknown parts there.
     if (!d.estimatedRemaining) console.log(`Untimed turn ${log.at(-1)} | ${JSON.stringify(d.candidates?.[0]?.unknown ?? [])} ${JSON.stringify(d.candidates?.[0]?.laterUnknown?.slice(0, 3) ?? [])}`);
     if (a.kind === 'VERIFY' || a.kind === 'MANUAL_WAIT') { blocked = `turn ${turn}: ${a.kind} ${a.title}\n${log.slice(-8).join('\n')}`; break; }

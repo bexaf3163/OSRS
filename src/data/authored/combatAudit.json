@@ -3388,6 +3388,110 @@
       "evidence": [
         "OSRS Wiki Shadow (Temple of Light) (level 73, max hit 13, crush, aggressive, 15 Hitpoints) and Mourning's End Part II, read 2026-12-03."
       ]
+    },
+    {
+      "stepId": "S9-99",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Shadows of Custodia: kill three level 93 strange creatures that attack together in the Stalker Den to rescue Antos.",
+      "enemies": [
+        {
+          "name": "Strange creature (Shadows of Custodia)",
+          "level": 93,
+          "maxHit": 6,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.16"
+      ],
+      "assumptions": [
+        "Each creature has 100 Hitpoints and hits up to 6 with crush and bleed; Protect from Melee blocks almost all of it, and ten lobsters cover the fight without it."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The Wiki recommends combat 60 and Protect from Melee; standing still slows the bleed."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.194.0: new quest; the strange creature is in combatFoes.json, ten lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Strange creature (Shadows of Custodia) (level 93, max hit 6, crush and bleed, aggressive, 100 Hitpoints) and Shadows of Custodia, read 2026-12-03."
+      ]
+    },
+    {
+      "stepId": "S9-100",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "safespot",
+      "objective": "The Great Brain Robbery: kill four level 57 Sorebones on Harmony and the level 190 Barrelchest in the church, each from a safespot with Wind Blast.",
+      "enemies": [
+        {
+          "name": "Sorebones",
+          "level": 57,
+          "maxHit": 6,
+          "table": true
+        },
+        {
+          "name": "Barrelchest",
+          "level": 190,
+          "maxHit": 35,
+          "table": true
+        }
+      ],
+      "lines": [
+        "3.5",
+        "3.7",
+        "4.0"
+      ],
+      "assumptions": [
+        "The Barrelchest cannot hit a player in its safespot by the church door and has no magic defence; the Sorebones are safespotted too, so the step carries a staff of air and 100 death runes."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Melee with Protect from Melee works, but the Barrelchest disables prayers in melee range and drains Prayer and stats."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.194.0: new quest; Barrelchest and Sorebones are in combatFoes.json and fightMechanics.json with a Wind Blast safespot."
+      ],
+      "evidence": [
+        "OSRS Wiki Barrelchest (level 190, 134 Hitpoints, max hit 35, magic defence 0, safespot strategy), Sorebones (level 57, max hit 6, 52 Hitpoints) and The Great Brain Robbery, read 2026-12-03."
+      ]
+    },
+    {
+      "stepId": "S9-101",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "The Slug Menace: kill the level 62 Slug Prince behind the imposing door; only melee can hurt it.",
+      "enemies": [
+        {
+          "name": "Slug Prince",
+          "level": 62,
+          "maxHit": 6,
+          "table": true
+        }
+      ],
+      "lines": [
+        "3.3"
+      ],
+      "assumptions": [
+        "The Slug Prince has 70 Hitpoints and hits up to 6 with crush; five lobsters cover the fight."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The Wiki recommends combat 35."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.194.0: new quest; the Slug Prince is in combatFoes.json, five lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Slug Prince (level 62, max hit 6, crush, 70 Hitpoints, aggressive) and The Slug Menace, read 2026-12-03."
+      ]
     }
   ]
 }

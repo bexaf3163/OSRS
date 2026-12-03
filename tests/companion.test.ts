@@ -279,7 +279,7 @@ describe('what goes to the plugin', () => {
   });
 
   it('a step with only items also goes to the game — for the departure check', () => {
-    const p = toInGameTarget(step('S9-99', [item('Rope', 1)]));
+    const p = toInGameTarget(step('S99-99', [item('Rope', 1)]));
     expect(p?.checklist).toEqual([{ name: 'Rope', id: undefined, count: 1, heals: undefined }]);
   });
 });

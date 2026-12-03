@@ -53,6 +53,22 @@
       "Another Slice of H.A.M.'s ambush: the H.A.M. Archer and H.A.M. Mage on the tower can only be fought with Ranged or Magic, and a crossbow and 50 bronze bolts spawn upstairs for players without a ranged or magic weapon (OSRS Wiki quick guide). The estimate shoots those."
     ]
   },
+  "Barrelchest": {
+    "url": "https://oldschool.runescape.wiki/w/Barrelchest",
+    "safespot": { "spell": "Wind Blast" },
+    "facts": [
+      "The level 190 Barrelchest in The Great Brain Robbery disables prayers in melee range and cannot hit a player in its safespot: walk back out of the church door and re-enter (OSRS Wiki Barrelchest).",
+      "It has 134 Hitpoints and no magic defence, so the estimate casts Wind Blast from the safespot."
+    ]
+  },
+  "Sorebones": {
+    "url": "https://oldschool.runescape.wiki/w/Sorebones",
+    "safespot": { "spell": "Wind Blast" },
+    "facts": [
+      "The four level 57 Sorebones on Harmony can be safespotted (OSRS Wiki The Great Brain Robbery); each has 52 Hitpoints and a max hit of 6 (OSRS Wiki Sorebones).",
+      "The estimate casts Wind Blast from a spot they cannot reach, as for the Barrelchest."
+    ]
+  },
   "Evil spirit": {
     "url": "https://oldschool.runescape.wiki/w/Evil_spirit",
     "safespot": { "spell": "Wind Blast" },

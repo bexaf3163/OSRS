@@ -128,7 +128,7 @@ describe('the state snapshot for the game (protocol 6)', () => {
     expect(e).toMatchObject({ v: SNAPSHOT_VERSION, seq: 7, shopping: null, bankTags: null, gearHint: null });
     expect(e.step?.stepId).toBe('S1-03');
     expect(e.plan?.stepId).toBe('S1-03');
-    expect(buildEnvelope({ ...parts, plan: { ...plan, stepId: 'S9-99' } }, 8).plan).toBeNull();
+    expect(buildEnvelope({ ...parts, plan: { ...plan, stepId: 'S99-99' } }, 8).plan).toBeNull();
     expect(buildEnvelope({ ...parts, step: null }, 9).step).toBeNull();
   });
 

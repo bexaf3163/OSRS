@@ -65,7 +65,7 @@ describe('data consistency check', () => {
     const base = real();
     const bad: QaInput['questStages'] = {
       quests: {
-        'S9-99': { var: ['varp', 1], stages: [{ at: 0, do: [{ t: 'Talk.' }] }] },
+        'S99-99': { var: ['varp', 1], stages: [{ at: 0, do: [{ t: 'Talk.' }] }] },
         'S2-06': {
           var: ['bogus', 0],
           stages: [

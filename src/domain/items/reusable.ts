@@ -10,6 +10,8 @@ import { gearJson, styleGearJson as styleJson } from '../../data';
 export const REUSABLE = new Set([
   'bronze axe', 'bronze pickaxe', 'mithril axe', 'small fishing net', 'fly fishing rod', 'harpoon', 'lobster pot',
   'tinderbox', 'spade', 'hammer', 'knife', 'shears', 'chisel', 'secateurs', 'ghostspeak amulet', 'dramen staff',
+  // Keepsakes and talismans a later stage or quest shows or uses again: the Ring of Charos, the Commorb, the underwater gear.
+  'ring of charos', 'commorb', 'fishbowl helmet', 'diving apparatus', 'elemental talisman', 'mind talisman', 'death talisman',
   'anti-dragon shield', 'rune shortsword', 'rune scimitar', 'adamant scimitar', 'holy symbol',
   // Bows of quest fights (fightMechanics.json ammo) that the gear data does not list.
   'ogre bow', 'yew shortbow',

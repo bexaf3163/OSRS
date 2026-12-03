@@ -3760,6 +3760,100 @@
       }
     },
     {
+      "name": "Strange creature (Shadows of Custodia)",
+      "combat": 93,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 95,
+      "strengthLevel": 55,
+      "defenceLevel": 45,
+      "magicLevel": 25,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 30,
+        "slash": -10,
+        "crush": 50,
+        "magic": 35,
+        "ranged": 5
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 30
+      }
+    },
+    {
+      "name": "Barrelchest",
+      "combat": 190,
+      "members": true,
+      "hitpoints": 134,
+      "attackLevel": 170,
+      "strengthLevel": 145,
+      "defenceLevel": 140,
+      "magicLevel": 90,
+      "attackBonus": 80,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 35,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 10
+    },
+    {
+      "name": "Sorebones",
+      "version": "Jacket",
+      "combat": 57,
+      "members": true,
+      "hitpoints": 52,
+      "attackLevel": 49,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Slug Prince",
+      "combat": 62,
+      "members": true,
+      "hitpoints": 70,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 30,
+        "slash": 30,
+        "crush": 30,
+        "magic": 99,
+        "ranged": 99
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

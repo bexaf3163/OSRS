@@ -6764,6 +6764,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Coins"
   },
   {
+    "id": 6635,
+    "nameEn": "Commorb",
+    "examine": "A Temple Knight Communication Orb. Top Secret!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Commorb.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Commorb"
+  },
+  {
     "id": 2140,
     "nameEn": "Cooked chicken",
     "examine": "Mmm this looks tasty.",
@@ -7336,6 +7345,25 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dagannoth_bones"
+  },
+  {
+    "id": 9683,
+    "nameEn": "Dead sea slug",
+    "examine": "Dead sea slug, very sticky.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dead_sea_slug.png",
+    "value": 0,
+    "freeSpawns": [
+      "Witchhaven dungeon - during The Slug Menace (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Giant lobster",
+        "combatLevel": 45,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dead_sea_slug"
   },
   {
     "id": 560,
@@ -8039,6 +8067,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Diamond_ring"
   },
   {
+    "id": 7535,
+    "nameEn": "Diving apparatus",
+    "examine": "I'll need a helmet to make this work.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Diving_apparatus.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Diving_apparatus"
+  },
+  {
     "id": 1573,
     "nameEn": "Doogle leaves",
     "examine": "A tasty herb, good for seasoning.",
@@ -8629,6 +8666,34 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Egg"
+  },
+  {
+    "id": 5516,
+    "nameEn": "Elemental talisman",
+    "examine": "A mysterious power emanates from the talisman...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Elemental_talisman.png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "dropSources": [
+      {
+        "monster": "Abyssal leech",
+        "combatLevel": 41,
+        "rate": "1/256"
+      },
+      {
+        "monster": "Abyssal guardian",
+        "combatLevel": 59,
+        "rate": "1/256"
+      },
+      {
+        "monster": "Abyssal walker",
+        "combatLevel": 81,
+        "rate": "1/256"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Elemental_talisman"
   },
   {
     "id": 1605,
@@ -9992,6 +10057,15 @@
     "highAlch": 60,
     "lowAlch": 40,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fire_tiara"
+  },
+  {
+    "id": 7534,
+    "nameEn": "Fishbowl helmet",
+    "examine": "You'll look daft, but at least you won't drown!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Fishbowl_helmet.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishbowl_helmet"
   },
   {
     "id": 313,
@@ -15944,6 +16018,59 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mind_rune"
+  },
+  {
+    "id": 1448,
+    "nameEn": "Mind talisman",
+    "examine": "A mysterious power emanates from the talisman...",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mind_talisman.png",
+    "value": 4,
+    "highAlch": 2,
+    "lowAlch": 1,
+    "dropSources": [
+      {
+        "monster": "Imp",
+        "combatLevel": 2,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Wizard",
+        "combatLevel": 9,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Dagannoth (Waterbirth Island)#Level 88",
+        "combatLevel": null,
+        "rate": "1/179.2"
+      },
+      {
+        "monster": "Dagannoth (Waterbirth Island)#Level 90",
+        "combatLevel": null,
+        "rate": "1/224"
+      },
+      {
+        "monster": "Colonel Radick",
+        "combatLevel": 38,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Tower guard",
+        "combatLevel": 28,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Soldier (Yanille)",
+        "combatLevel": 28,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Abyssal leech",
+        "combatLevel": 41,
+        "rate": "5/256"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mind_talisman"
   },
   {
     "id": 4695,
@@ -30181,6 +30308,79 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Willow_logs"
   },
   {
+    "id": 847,
+    "nameEn": "Willow longbow",
+    "examine": "A nice sturdy bow made out of willow.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Willow_longbow.png",
+    "value": 320,
+    "highAlch": 192,
+    "lowAlch": 128,
+    "buyLocations": [
+      {
+        "shopName": "Lowe's Archery Emporium",
+        "location": "Varrock",
+        "owner": "Lowe",
+        "price": 320,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Brian's Archery Supplies.",
+        "location": "Rimmington",
+        "owner": "Brian",
+        "price": 320,
+        "stock": 3,
+        "members": false
+      },
+      {
+        "shopName": "Dargaud's Bow and Arrows.",
+        "location": "Ranging Guild",
+        "owner": "Bow and Arrow salesman",
+        "price": 320,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Daryl's Ranging Surplus",
+        "location": "Shayzien",
+        "owner": "Daryl",
+        "price": 320,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Arcuani's Archery Supplies",
+        "location": "Tal Teklan",
+        "owner": "Arcuani",
+        "price": 320,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Lletya Archery Shop",
+        "location": "Lletya",
+        "owner": "Dalldav",
+        "price": 416,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Archer (Burthorpe)",
+        "combatLevel": 42,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Zamorak ranger",
+        "combatLevel": 82,
+        "rate": "1/50"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Willow_longbow"
+  },
+  {
     "id": 58,
     "nameEn": "Willow longbow (u)",
     "examine": "An unstrung willow longbow; I need a bowstring for this.",
@@ -30445,6 +30645,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Wolf_bones"
+  },
+  {
+    "id": 10891,
+    "nameEn": "Wooden cat",
+    "examine": "A wooden cat toy.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Wooden_cat.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Wooden_cat"
   },
   {
     "id": 1737,

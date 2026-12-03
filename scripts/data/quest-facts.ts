@@ -48,9 +48,9 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // The quest icon ({{SCP|Quest}}) and the start marker ({{Questreqstart|..}}) around the link add nothing.
     const bare = line.replace(/\{\{(?:SCP\|Quest|Questreqstart\|[^{}]*)\}\}/gi, '').replace(/ +/g, ' ');
     if (/^\*\s*(?:Partial c|C)omplet(?:ion of|ed) \[\[[^\]]+\]\](?: quest)?\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
-    if (/^\*\s*Completion of the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
+    if (/^\*\s*(?:Completion of|Must have completed) the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
     const head = lines.slice(0, i).reverse().find(l => /^\*(?!\*)/.test(l)) ?? '';
-    if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(line) || !/Completion of the following quests?/i.test(head)) return [];
+    if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(line) || !/(?:Completion of|completed) the following quests?/i.test(head)) return [];
     consumed.add(i);
     return /^\*\*(?!\*)/.test(line) ? firstLink(line) : [];
   });
@@ -65,9 +65,10 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
   // Review each clause: recognising one skill must not hide another, unsupported prerequisite.
   const unparsed = lines.filter((_, i) => !consumed.has(i)).map(line => line.replace(/^\*+\s*/, '').trim()).filter(Boolean).filter(line => {
     if (/^none\.?$/i.test(line)) return false;
-    // A bare {{Questreqstart}} (no parameter) marks a line too (The Writing's on the Wall).
+    // A bare {{Questreqstart}} (no parameter) marks a line too (The Writing's on the Wall); a footnote is about another quest
+    // (The Great Brain Robbery: Cabin Fever's own Crafting level), which that quest's card states itself.
     const structure = line.replace(/\{\{(?:SCP|Questreq|Boostable|Questreqstart)(?:\|[^{}]*)?}}/gi, '')
-      .replace(/\[\[(?:Quest points)(?:\|[^\]]*)?]]/gi, '').trim();
+      .replace(/<ref>[\s\S]*?<\/ref>/gi, '').replace(/\[\[(?:Quest points)(?:\|[^\]]*)?]]/gi, '').trim();
     if (!structure) return false;
     // Exact reviewed clauses deliberately fail closed if the source introduces another mechanic.
     return !REVIEWED_CLAUSES.has(structure.toLowerCase());
@@ -451,7 +452,7 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
   // Nung makes the diving helmet from the fishbowl and wire; one cod and one bread become the fishcake.
   'Recipe for Disaster/Freeing Pirate Pete': { revision: 15420223, flow: {
     consumes: [{ name: 'Empty fishbowl', count: 1 }, { name: 'Bronze wire', count: 3 }, { name: 'Raw cod', count: 1 }, { name: 'Bread', count: 1 }],
-    receives: [], unknownItems: ['Fishbowl helmet', 'Diving apparatus', 'Mudskipper hide', 'Kelp', 'Ground kelp', 'Crab meat', 'Ground crab meat', 'Ground cod', 'Breadcrumbs', 'Raw fishcake', 'Cooked fishcake', 'Rock'],
+    receives: [], ensures: ['Fishbowl helmet', 'Diving apparatus'], unknownItems: ['Mudskipper hide', 'Kelp', 'Ground kelp', 'Crab meat', 'Ground crab meat', 'Ground cod', 'Breadcrumbs', 'Raw fishcake', 'Cooked fishcake', 'Rock'],
     uncertainReceipts: ['Raw cod', 'Bread', 'Trout'], partialDelivery: false, fromStartOnly: false,
   } },
   // The chompy is cooked on Karamja and handed to Rantz's kids; one log burns; the Jubbly goes to Skrach; bow, bellows and tools stay.
@@ -577,7 +578,7 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
   // Sir Tiffy takes 10,000 coins for the Commorb; the Mage of Zamorak takes the essence; the lantern stays.
   'Wanted!': { revision: 15391809, flow: {
     consumes: [{ name: 'Coins', count: 10000 }, { name: 'Rune essence', count: 20 }],
-    receives: [], unknownItems: ['Commorb', "Solus's hat"], uncertainReceipts: ['Lobster'], partialDelivery: false, fromStartOnly: false,
+    receives: [], ensures: ['Commorb'], unknownItems: ["Solus's hat"], uncertainReceipts: ['Lobster'], partialDelivery: false, fromStartOnly: false,
   } },
   // The test rooms allow no items: everything used is found inside and stays there.
   'Recruitment Drive': { revision: 15395322, flow: {
@@ -702,6 +703,23 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     unknownItems: ['New key', 'Blackened crystal', 'Newly made crystal', 'Mirror', 'Yellow crystal', 'Cyan crystal', 'Blue crystal', 'Fractured crystal', 'Item list'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
+  // The maple logs reinforce the wall and Captain Ariadna keeps the longbows; the hammer and fishing rod stay.
+  'Shadows of Custodia': { revision: 15391626, flow: {
+    consumes: [{ name: 'Maple logs', count: 4 }, { name: 'Willow longbow', count: 4 }], receives: [],
+    unknownItems: ['Wet fabric scrap'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Planks and nails build the barricade and the crate, which holds the wooden cats; the holy symbol, underwater gear and
+  // Ring of Charos stay. The Barrelchest drops its anchor and Brother Tranquility's prayer book is kept.
+  'The Great Brain Robbery': { revision: 15405353, flow: {
+    consumes: [{ name: 'Wooden cat', count: 10 }, { name: 'Plank', count: 8 }, { name: 'Steel nails', count: 38 }],
+    receives: [{ name: 'Barrelchest anchor', count: 1, when: 'complete' }, { name: 'Prayer book', count: 1, when: 'complete' }],
+    unknownItems: ['Wolf whistle', 'Crate part'], uncertainReceipts: ['Steel nails'], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Five essences become the empty runes that the altars charge; spare essence, the swamp paste, chisel, talismans and Commorb stay.
+  'The Slug Menace': { revision: 15420282, flow: {
+    consumes: [{ name: 'Rune essence', count: 5 }], receives: [],
+    unknownItems: ['Dead sea slug'], uncertainReceipts: ['Rune essence'], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
@@ -791,15 +809,20 @@ const REVIEWED_CLAUSES = new Set([
   'Ability to defeat a [[Koschei|fairly strong warrior]] without [[armour]], [[weapons]], or [[spells]]',
   'The ability to kill multiple level 111 monsters.',
   'A partner',
-  '- bypassable <ref>This requirement can be bypassed - [[Temple_of_Ikov#Fire_Warrior_of_Lesarkus|see below]]</ref>',
+  '- bypassable',
   'The ability to defeat a level 84 enemy with Ranged',
   'You must be able to defeat a level 111 enemy.',
   'The ability to defeat a level 170 [[Demons|demon]] (can be [[safespot]]ted)',
   'The ability to defeat a level 64 (using any combat style) and two level 30 enemies using either [[Ranged]] or [[Magic]].',
   'Access to each of the elemental [[runic altars]] ([[Air Altar|Air]], [[Fire Altar|Fire]], [[Water Altar|Water]], [[Earth Altar|Earth]])',
   // Rum Deal: the route trains Fishing 50 rather than the Karamthulhu bypass; the Evil spirit is in the step foes and combat ledger.
-  '<ref>Fishing requirement can be bypassed if obtaining 5 [[Karamthulhu]]s from [[Zombie swab]]s or [[Zombie pirate (Braindeath Island)|Zombie pirates]]</ref>',
   'The ability to kill a [[combat level]] 150 [[Evil spirit|monster]] (can be [[safespotted]])',
   // Swan Song: the Sea Troll Queen is in the step foes and combat ledger.
   'The ability to defeat a [[combat level]] 170 monster, which is able to use [[Magic]], [[Melee]] and can drain [[Prayer]].',
+  // The Great Brain Robbery: wooden cats are bought on the Grand Exchange; the Barrelchest is in the step foes and combat ledger.
+  "Access to a [[player-owned house]] [[workshop]] and [[Clockmaking space|crafting table]] '''or''' the [[Grand Exchange]]",
+  'Be able to kill a level 190 monster that can disable [[Prayer]]s (can be safespotted without taking damage).',
+  // The Slug Menace: the Slug Prince is in the step foes and combat ledger; Wanted! keeps the Commorb, a required item.
+  'The ability to defeat a level 62 enemy with [[Melee]].',
+  'You must have the [[Commorb]] in your inventory to start the quest.',
 ].map(clause => clause.toLowerCase()));

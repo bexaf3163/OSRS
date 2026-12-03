@@ -91,7 +91,7 @@ describe('the tick is saved with the profile', () => {
     const p = withTaskDone(emptyProgress(), key, true);
     expect(p.tasksDone).toEqual({ [key]: true });
     expect(normalizeProgress(JSON.parse(JSON.stringify(p)), known)!.progress.tasksDone).toEqual({ [key]: true });
-    const dirty = { ...JSON.parse(JSON.stringify(p)), tasksDone: { [key]: true, 'S9-99:x': true, 'nope': true, [taskKey('S2-08', 'Bad Id')]: true, [taskKey('S8-05', 'wear-ava')]: 1 } };
+    const dirty = { ...JSON.parse(JSON.stringify(p)), tasksDone: { [key]: true, 'S99-99:x': true, 'nope': true, [taskKey('S2-08', 'Bad Id')]: true, [taskKey('S8-05', 'wear-ava')]: 1 } };
     expect(normalizeProgress(dirty, known)!.progress.tasksDone).toEqual({ [key]: true });
     expect(normalizeProgress({ version: 3, steps: {}, levels: {}, notes: {}, updatedAt: new Date().toISOString() }, known)!.progress.tasksDone).toBeUndefined();
     expect(withTaskDone(p, key, false).tasksDone).toBeUndefined();

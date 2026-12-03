@@ -59,16 +59,16 @@ describe('progress: export and import', () => {
   it('valid retired history is kept while invalid records are dropped', () => {
     const r = importProgress(JSON.stringify({
       version: 3,
-      steps: { 'S1-03': 'done', 'S9-99': 'done', 'S1-04': 'maybe' },
+      steps: { 'S1-03': 'done', 'S99-99': 'done', 'S1-04': 'maybe' },
       levels: { fishing: 120, cooking: '15', sailing: 50, mining: 'a lot' },
-      notes: { 'S1-03': 'ok', 'S9-99': 'no', 'S1-04': 5 },
+      notes: { 'S1-03': 'ok', 'S99-99': 'no', 'S1-04': 5 },
     }), known);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.progress.steps).toEqual({ 'S1-03': 'done' });
     expect(r.progress.levels).toEqual({ fishing: 99, cooking: 15 });
     expect(r.progress.notes).toEqual({ 'S1-03': 'ok' });
-    expect(r.progress.legacy).toEqual({ steps: { 'S9-99': 'done' }, notes: { 'S9-99': 'no' } });
+    expect(r.progress.legacy).toEqual({ steps: { 'S99-99': 'done' }, notes: { 'S99-99': 'no' } });
     expect(r.stats.dropped).toBe(4);
   });
 });
