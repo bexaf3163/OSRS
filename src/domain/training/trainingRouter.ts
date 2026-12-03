@@ -213,7 +213,7 @@ export function viewMethod(m: TrainingMethod, state: PlayerState, prices?: Price
   const key = `${rateKeyOf(state)}|${state.connected ? 1 : 0}|${priceKeyOf(prices)}|${restriction ?? '-'}`;
   let out = cache.get(key);
   if (!out) {
-    if (cache.size > 50) cache.clear();
+    if (cache.size > 2000) cache.clear();
     cache.set(key, out = viewFresh(m, state, prices, restriction));
   }
   return out;
@@ -289,10 +289,9 @@ const questsRead = (): Set<string> => {
 };
 const KIT_ITEM = / rune$|staff|arrows?$|bolts?$|darts?$|knife$|knives$|javelin|thrownaxe|bow$|bow \(u\)$| ore$|^coal$/;
 const itemScopes = new Map<string, ItemScope>();
-const COMBAT_STATS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer'] as const;
-// The stats a style's own fights read exactly: its accuracy, damage and survival.
-const FIGHT_STATS = { attack: ['strength', 'defence', 'hitpoints'], strength: ['attack', 'defence', 'hitpoints'],
-  ranged: ['defence', 'hitpoints'], magic: ['defence', 'hitpoints'] } as const;
+const COMBAT_STATS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer'];
+// A style's own fights read these stats exactly, other combat stats by tier (spot danger, worn gear); a skill that does not fight tiers them all, and Defence, Hitpoints, Prayer, Slayer and fighting methods (any style) none.
+const FIGHT_STATS: Record<string, string[]> = { attack: ['strength', 'defence', 'hitpoints'], strength: ['attack', 'defence', 'hitpoints'], ranged: ['defence', 'hitpoints'], magic: ['defence', 'hitpoints'] };
 export function trainingItemScope(skill: string): ItemScope {
   let scope = itemScopes.get(skill);
   if (scope) return scope;
@@ -323,12 +322,8 @@ export function trainingItemScope(skill: string): ItemScope {
     }
   }
   const has = fights ? (k: string) => names.has(k) || FIGHT_ITEMS.has(k) || KIT_ITEM.test(k) : (k: string) => names.has(k);
-  // A skill reads the combat stats its own fights do not use only against thresholds (danger at a spot, which gear is worn): a
-  // skill that does not fight reads them all so, melee its non-melee stats, Ranged and Magic the other styles. Defence, Hitpoints,
-  // Prayer and Slayer train with any style and read them all exactly.
-  const own = (FIGHT_STATS as Record<string, readonly string[]>)[skill] ?? (fights ? COMBAT_STATS : []);
-  const tiers = new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s)));
-  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, quests: questsRead(), ...(tiers ? { tiers } : {}) });
+  const own = FIGHT_STATS[skill] ?? (fights ? COMBAT_STATS : []);
+  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, quests: questsRead(), tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
   return scope;
 }
 
@@ -697,7 +692,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
       ...(r.upgrades?.length ? { upgrades: r.upgrades } : {}),
       ...(r.spot ? { spot: r.spot, where: r.spot.how === 'bank' && r.spot.bank ? `${r.spot.label} (bank at ${r.spot.bank})` : r.spot.label } : {}),
     } : withHourlyCoins(m, prices, state.mode, restriction);
-    if (cache.size > 50) cache.clear();
+    if (cache.size > 2000) cache.clear();
     cache.set(key, out);
     return out;
   });
