@@ -3331,6 +3331,31 @@
       "place": "Grand Exchange"
     },
     {
+      "id": "he-clean",
+      "skill": "herblore",
+      "from": 3,
+      "to": null,
+      "name": "Cleaning grimy herbs",
+      "members": true,
+      "needs": [
+        {
+          "type": "quest",
+          "quest": "Druidic Ritual"
+        }
+      ],
+      "xph": [
+        7500,
+        45000
+      ],
+      "effort": "low",
+      "cost": "profit",
+      "risk": "none",
+      "where": "By a bank",
+      "note": "Buy grimy herbs, clean the whole bag at once and sell the clean herbs. Auto-clean does about 3,000 herbs an hour; clicking each herb can double that (OSRS Wiki, checked 2026-12-03).",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Herblore_training",
+      "place": "Grand Exchange"
+    },
+    {
       "id": "fa-allot",
       "skill": "farming",
       "from": 1,

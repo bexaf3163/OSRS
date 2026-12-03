@@ -41,6 +41,8 @@ interface RecipeDef { id: string; page: string; skill: string; facility: Kind | 
   forging?: { item: string; evidence: string };
   /** Batch size is an app preparation choice. Work/wait ticks must match the Wiki recipe's timing note and total. */
   batch?: { size: number; workTicks: number; waitTicks: number; workEvidence: string; waitEvidence: string }; successLabel?: string;
+  /** An instant action (its recipe has 0 ticks, like cleaning a herb) takes the guide sentence's count per hour as its pace. */
+  pace?: { page: string; evidence: string; perHour: number };
   /** No-XP steps made first, last step first (Plain pizza: "Uncooked pizza", then "Incomplete pizza"): each page's {{Recipe}} materials
    * replace its product among the inputs and its Make-X ticks add to the action. */
   prep?: string[];
@@ -280,7 +282,10 @@ for (const d of defs.recipes) {
     prepTicks += recipeTicks(pr);
   }
   if (Number.isNaN(prepTicks)) continue;
-  const ticks = (d.batch?.workTicks ?? recipeTicks(r)) + prepTicks;
+  // An hour is 6,000 ticks.
+  const paced = d.pace && plain(await page(d.pace.page)).includes(d.pace.evidence) && d.pace.evidence.includes(d.pace.perHour.toLocaleString('en-US')) ? 6000 / d.pace.perHour : null;
+  if (d.pace && !paced) { fail(d.id, 'pace evidence not found'); continue; }
+  const ticks = (paced ?? d.batch?.workTicks ?? recipeTicks(r)) + prepTicks;
   if (d.batch && (!(d.batch.size > 0) || !Number.isInteger(d.batch.size) || !(d.batch.workTicks > 0) || !(d.batch.waitTicks >= 0)
     || num(r.ticks) !== d.batch.workTicks + d.batch.waitTicks || !(r.ticksnote ?? '').includes(d.batch.workEvidence)
     || !(r.ticksnote ?? '').includes(d.batch.waitEvidence))) { fail(d.id, 'batch work/wait evidence does not match the recipe'); continue; }

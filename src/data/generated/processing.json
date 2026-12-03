@@ -3660,6 +3660,336 @@
       "source": "https://oldschool.runescape.wiki/w/Saradomin_brew"
     },
     {
+      "id": "he-clean-guam",
+      "skill": "herblore",
+      "level": 3,
+      "xp": 2.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy guam leaf",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Guam leaf",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Guam_leaf"
+    },
+    {
+      "id": "he-clean-marrentill",
+      "skill": "herblore",
+      "level": 5,
+      "xp": 3.8,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy marrentill",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Marrentill",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Marrentill"
+    },
+    {
+      "id": "he-clean-tarromin",
+      "skill": "herblore",
+      "level": 11,
+      "xp": 5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy tarromin",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Tarromin",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Tarromin"
+    },
+    {
+      "id": "he-clean-harralander",
+      "skill": "herblore",
+      "level": 20,
+      "xp": 6.3,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy harralander",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Harralander",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Harralander"
+    },
+    {
+      "id": "he-clean-ranarr",
+      "skill": "herblore",
+      "level": 25,
+      "xp": 7.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy ranarr weed",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Ranarr weed",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Ranarr_weed"
+    },
+    {
+      "id": "he-clean-toadflax",
+      "skill": "herblore",
+      "level": 30,
+      "xp": 8,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy toadflax",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Toadflax",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Toadflax"
+    },
+    {
+      "id": "he-clean-irit",
+      "skill": "herblore",
+      "level": 40,
+      "xp": 8.8,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy irit leaf",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Irit leaf",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Irit_leaf"
+    },
+    {
+      "id": "he-clean-avantoe",
+      "skill": "herblore",
+      "level": 48,
+      "xp": 10,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy avantoe",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Avantoe",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Avantoe"
+    },
+    {
+      "id": "he-clean-kwuarm",
+      "skill": "herblore",
+      "level": 54,
+      "xp": 11.3,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy kwuarm",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Kwuarm",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Kwuarm"
+    },
+    {
+      "id": "he-clean-huasca",
+      "skill": "herblore",
+      "level": 58,
+      "xp": 11.8,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy huasca",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Huasca",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Huasca"
+    },
+    {
+      "id": "he-clean-snapdragon",
+      "skill": "herblore",
+      "level": 59,
+      "xp": 11.8,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy snapdragon",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Snapdragon",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Snapdragon"
+    },
+    {
+      "id": "he-clean-cadantine",
+      "skill": "herblore",
+      "level": 65,
+      "xp": 12.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy cadantine",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Cadantine",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Cadantine"
+    },
+    {
+      "id": "he-clean-lantadyme",
+      "skill": "herblore",
+      "level": 67,
+      "xp": 13.1,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy lantadyme",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Lantadyme",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Lantadyme"
+    },
+    {
+      "id": "he-clean-dwarf-weed",
+      "skill": "herblore",
+      "level": 70,
+      "xp": 13.8,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy dwarf weed",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Dwarf weed",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Dwarf_weed"
+    },
+    {
+      "id": "he-clean-torstol",
+      "skill": "herblore",
+      "level": 75,
+      "xp": 15,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Grimy torstol",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Torstol",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Torstol"
+    },
+    {
       "id": "shrimps",
       "skill": "cooking",
       "level": 1,
@@ -4686,6 +5016,23 @@
       "he-super-defence",
       "he-zamorak-brew",
       "he-saradomin-brew"
+    ],
+    "he-clean": [
+      "he-clean-guam",
+      "he-clean-marrentill",
+      "he-clean-tarromin",
+      "he-clean-harralander",
+      "he-clean-ranarr",
+      "he-clean-toadflax",
+      "he-clean-irit",
+      "he-clean-avantoe",
+      "he-clean-kwuarm",
+      "he-clean-huasca",
+      "he-clean-snapdragon",
+      "he-clean-cadantine",
+      "he-clean-lantadyme",
+      "he-clean-dwarf-weed",
+      "he-clean-torstol"
     ],
     "sm-smelting": [
       "bronze-bar",

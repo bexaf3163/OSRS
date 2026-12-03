@@ -40,6 +40,13 @@ describe('the processing engine against the wiki', () => {
     expect(at(25)).toBeGreaterThan(at(16));
     expect(processRate(method('ck-trout'), 'cooking', stateOf({ cooking: 25 }))!.spot).toMatchObject({ label: 'Al Kharid range', how: 'bank', objectNames: ['Range'] });
   });
+  it('cleaning grimy herbs keeps the Herblore guide pace of 3,000 an hour, bank trips included', () => {
+    const r = processRate(method('he-clean'), 'herblore', stateOf({ herblore: 11 }, 'members'))!;
+    expect(r.basis).toBe('Tarromin');
+    expect(r.xph[0]).toBeLessThanOrEqual(15_000);
+    expect(r.xph[1] * 1.1).toBeGreaterThanOrEqual(15_000);
+  });
+
   it('the best recipe open at the level: gold amulets from 8, gems by their level', () => {
     expect(processRate(method('cr-gold'), 'crafting', stateOf({ crafting: 8 }))!.basis).toBe('Gold amulet (u)');
     expect(processRate(method('cr-gems'), 'crafting', stateOf({ crafting: 34 }))!.basis).toBe('Ruby');

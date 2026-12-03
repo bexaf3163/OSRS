@@ -1022,6 +1022,186 @@
       "members": true
     },
     {
+      "id": "he-clean-guam",
+      "page": "Guam leaf",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-marrentill",
+      "page": "Marrentill",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-tarromin",
+      "page": "Tarromin",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-harralander",
+      "page": "Harralander",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-ranarr",
+      "page": "Ranarr weed",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-toadflax",
+      "page": "Toadflax",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-irit",
+      "page": "Irit leaf",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-avantoe",
+      "page": "Avantoe",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-kwuarm",
+      "page": "Kwuarm",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-huasca",
+      "page": "Huasca",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-snapdragon",
+      "page": "Snapdragon",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-cadantine",
+      "page": "Cadantine",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-lantadyme",
+      "page": "Lantadyme",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-dwarf-weed",
+      "page": "Dwarf weed",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
+      "id": "he-clean-torstol",
+      "page": "Torstol",
+      "skill": "herblore",
+      "facility": null,
+      "members": true,
+      "pace": {
+        "page": "Pay-to-play Herblore training",
+        "evidence": "By using the auto-clean method, you can expect to clean up to 3,000 herbs per hour.",
+        "perHour": 3000
+      }
+    },
+    {
       "id": "shrimps",
       "page": "Shrimps",
       "skill": "cooking",
@@ -1407,6 +1587,23 @@
       "he-super-defence",
       "he-zamorak-brew",
       "he-saradomin-brew"
+    ],
+    "he-clean": [
+      "he-clean-guam",
+      "he-clean-marrentill",
+      "he-clean-tarromin",
+      "he-clean-harralander",
+      "he-clean-ranarr",
+      "he-clean-toadflax",
+      "he-clean-irit",
+      "he-clean-avantoe",
+      "he-clean-kwuarm",
+      "he-clean-huasca",
+      "he-clean-snapdragon",
+      "he-clean-cadantine",
+      "he-clean-lantadyme",
+      "he-clean-dwarf-weed",
+      "he-clean-torstol"
     ],
     "sm-smelting": [
       "bronze-bar",
