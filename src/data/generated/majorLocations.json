@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki, the {{Map}} template in the article",
-  "updated": "2026-11-25",
+  "updated": "2026-12-03",
   "locations": {
     "Lumbridge": {
       "x": 3188,
@@ -219,6 +219,17 @@
       "label": "West Ardougne",
       "kind": "city",
       "page": "West Ardougne"
+    },
+    "Mourner Headquarters": {
+      "x": 2547,
+      "y": 3324,
+      "plane": 0,
+      "label": "Mourner Headquarters",
+      "kind": "landmark",
+      "aliases": [
+        "West Ardougne - Mourner Headquarters and nearby"
+      ],
+      "page": "Mourner Headquarters"
     },
     "Yanille": {
       "x": 2577,

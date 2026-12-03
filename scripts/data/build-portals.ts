@@ -25,6 +25,9 @@ const AUTHORED: (number | string)[][] = [
   // shortcut: areas reached through other areas, so the row is the first entrance on the surface, not one step; replace when the arrow follows chains.
   [3209, 3216, 0, 2512, 5564, 0, 14880, 'Climb-down Trapdoor', ''], // Dorgesh-Kaan railway dig (cellar, mines, city, train; Another Slice of H.A.M.)
   [3169, 3172, 0, 2404, 5540, 0, 5947, 'Climb-down Dark hole', ''], // H.A.M. storerooms (swamp caves, then the H.A.M. ladder)
+  [2738, 3470, 0, 1820, 4276, 0, 26017, 'Walk-down Stairs', ''], // King's Ransom: the Seers' Village courthouse's court room
+  [2780, 3508, 0, 1907, 4281, 0, 26073, 'Search Statue', ''], // King's Ransom: the statue east of Camelot, to the cells below
+  [3016, 3519, 0, 1867, 4235, 0, 25843, 'Climb-down Ladder', ''], // King's Ransom: the Black Knights' Fortress basement
 ];
 const rows = [...dedupePortals(portals).map(toRow), ...AUTHORED];
 const floorRows = dedupePortals(floors).map(toRow);

@@ -1,0 +1,462 @@
+{
+ "quest": "Devious Minds",
+ "status": "draft",
+ "sources": {
+  "questHelper": "b9b93706618a7b7fe7e5ea30e9a9ef35ba09673e",
+  "wiki": {
+   "title": "Devious Minds",
+   "revision": 15292315
+  },
+  "quickGuide": {
+   "title": "Devious Minds/Quick guide",
+   "revision": 15261955
+  }
+ },
+ "step": {
+  "title": "Devious Minds",
+  "type": "quest",
+  "qp": 1,
+  "membersOnly": true,
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Devious_Minds",
+  "quickGuideUrl": "https://oldschool.runescape.wiki/w/Devious_Minds/Quick_guide",
+  "mapLocation": {
+   "x": 3406,
+   "y": 3492,
+   "plane": 0,
+   "label": "Talk to the monk outside the Paterdomus Temple, at the northern end of the River Salve."
+  },
+  "npc": {
+   "nameEn": "Monk (Devious Minds)"
+  },
+  "itemsRequired": [
+   {
+    "nameEn": "mithril 2h sword",
+    "amount": 1,
+    "wikiItemId": 1315,
+    "howToGet": "Buy on the Grand Exchange, or from Gaius' Two Handed Shop in Taverley for 2600 gp.",
+    "note": "A mithril 2h sword"
+   },
+   {
+    "nameEn": "bow string",
+    "amount": 1,
+    "wikiItemId": 1777,
+    "howToGet": "Buy on the Grand Exchange, or from ~ Uglug's stuffsies ~ in Jiggig for 10 gp.",
+    "note": "A bow string"
+   },
+   {
+    "nameEn": "large pouch",
+    "amount": 1,
+    "wikiItemId": 6819,
+    "howToGet": null,
+    "note": "A non-degraded large or colossal pouch"
+   }
+  ],
+  "foes": [
+   "Abyssal creature"
+  ]
+ },
+ "stages": {
+  "var": [
+   "varbit",
+   1465
+  ],
+  "route": [
+   {
+    "title": "Starting out",
+    "steps": [
+     "Talk to the monk outside of the Paterdomus Temple, which is east of Varrock. Dialogue: \"Yes.\" (You can use fairy ring code and then run west and climb the shortcut to arrive there quickly)."
+    ]
+   },
+   {
+    "title": "A strange weapon",
+    "steps": [
+     "Go to Doric's house north of Falador.",
+     "Use the mithril 2h sword on Doric's Whetstone to make a slender blade.",
+     "Attach the bow string to it to make the bow-sword."
+    ]
+   },
+   {
+    "title": "A gift for Entrana",
+    "steps": [
+     "Talk to the monk again with the bow-sword.",
+     "Use the orb on the Large pouch.",
+     "Bank your weapons and armour and take out supplies to protect against the monsters in the Abyss.",
+     "Go to the Law Altar through the Abyss.",
+     "Exit the portal and head to the church on Entrana."
+    ]
+   },
+   {
+    "title": "Surprise!",
+    "steps": [
+     "Use the pouch on the church altar and wait for the cut-scene to finish.",
+     "Talk to the High Priest.",
+     "Head back to the monk in Paterdomus.",
+     "Search the Dead Monk.",
+     "Go back to Entrana and speak with the High Priest. (Rat Pits Minigame Teleport will take players to Port Sarim. Requires Ratcatchers quest. Players can also use the Minigame Pest Control teleport which is very close to Port Sarim)",
+     "Head to Falador Park and talk to Sir Tiffy Cashien. Dialogue: \"Devious Minds.\"",
+     "Congratulations, quest complete!"
+    ]
+   }
+  ],
+  "stages": [
+   {
+    "at": 0,
+    "do": [
+     {
+      "t": "Start by talking to the Monk outside the Paterdomus temple, east of Varrock.",
+      "s": "Start by talking to the Monk outside the Paterdomus temple, east of Varrock.",
+      "k": "talkToMonk",
+      "at": [
+       3406,
+       3494,
+       0
+      ],
+      "hl": {
+       "npc": [
+        4563
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 10,
+    "do": [
+     {
+      "t": "Use the Mithril 2H sword on Doric's Whetstone. (Doric is located north of Falador).",
+      "s": "Use the Mithril 2H sword on Doric's Whetstone. (Doric is located north of Falador).",
+      "k": "makeBlade",
+      "at": [
+       2953,
+       3452,
+       0
+      ],
+      "hl": {
+       "obj": [
+        10641
+       ]
+      }
+     },
+     {
+      "t": "Use the bow-string on the Slender blade to make the Bow-sword.",
+      "s": "Use the bow-string on the Slender blade to make the Bow-sword.",
+      "k": "makeBowSword"
+     },
+     {
+      "t": "Return to the monk near the Paterdomus temple with the bow-sword.",
+      "s": "Return to the monk near the Paterdomus temple with the bow-sword.",
+      "k": "talkToMonk2",
+      "at": [
+       3406,
+       3494,
+       0
+      ],
+      "hl": {
+       "npc": [
+        4563
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 20,
+    "do": [
+     {
+      "t": "Return to the monk near the Paterdomus temple with the bow-sword.",
+      "s": "Return to the monk near the Paterdomus temple with the bow-sword.",
+      "k": "talkToMonk2",
+      "at": [
+       3406,
+       3494,
+       0
+      ],
+      "hl": {
+       "npc": [
+        4563
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 30,
+    "do": [
+     {
+      "t": "Use the Orb on the Large/Colossal Pouch. You will also be going to Entrana via the Abyss, so you must bank all combat gear.",
+      "s": "Use the Orb on the Large/Colossal Pouch. You will also be going to Entrana via the Abyss, so you must bank all combat gear.",
+      "k": "makeIllumPouch"
+     },
+     {
+      "t": "Teleport with the Mage of Zamorak IN THE WILDERNESS (other players can attack you here) to the Abyss. You will be attacked by monsters upon entering, and your prayer drained to 0!",
+      "s": "Teleport with the Mage of Zamorak IN THE WILDERNESS (other players can attack you here) to the Abyss. You will be attacked by monsters upon entering, and your prayer drained to 0!",
+      "k": "teleToAbyss",
+      "at": [
+       3106,
+       3556,
+       0
+      ],
+      "hl": {
+       "npc": [
+        2581
+       ]
+      }
+     },
+     {
+      "t": "Enter the central area through a gap/passage/eyes. Enter the Law Rift.",
+      "s": "Enter the central area through a gap/passage/eyes. Enter the Law Rift.",
+      "k": "enterLawRift",
+      "at": [
+       3049,
+       4839,
+       0
+      ],
+      "hl": {
+       "obj": [
+        25034
+       ]
+      }
+     },
+     {
+      "t": "Enter the portal to leave the Law Altar.",
+      "s": "Enter the portal to leave the Law Altar.",
+      "k": "leaveLawAltar",
+      "at": [
+       2464,
+       4817,
+       0
+      ],
+      "hl": {
+       "obj": [
+        34755
+       ]
+      }
+     },
+     {
+      "t": "Use the illuminated pouch on the Altar in the Entrana Church.",
+      "s": "Use the illuminated pouch on the Altar in the Entrana Church.",
+      "k": "usePouchOnAltar",
+      "at": [
+       2853,
+       3349,
+       0
+      ],
+      "hl": {
+       "obj": [
+        10638
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 40,
+    "do": [
+     {
+      "t": "Use the Orb on the Large/Colossal Pouch. You will also be going to Entrana via the Abyss, so you must bank all combat gear.",
+      "s": "Use the Orb on the Large/Colossal Pouch. You will also be going to Entrana via the Abyss, so you must bank all combat gear.",
+      "k": "makeIllumPouch"
+     },
+     {
+      "t": "Teleport with the Mage of Zamorak IN THE WILDERNESS (other players can attack you here) to the Abyss. You will be attacked by monsters upon entering, and your prayer drained to 0!",
+      "s": "Teleport with the Mage of Zamorak IN THE WILDERNESS (other players can attack you here) to the Abyss. You will be attacked by monsters upon entering, and your prayer drained to 0!",
+      "k": "teleToAbyss",
+      "at": [
+       3106,
+       3556,
+       0
+      ],
+      "hl": {
+       "npc": [
+        2581
+       ]
+      }
+     },
+     {
+      "t": "Enter the central area through a gap/passage/eyes. Enter the Law Rift.",
+      "s": "Enter the central area through a gap/passage/eyes. Enter the Law Rift.",
+      "k": "enterLawRift",
+      "at": [
+       3049,
+       4839,
+       0
+      ],
+      "hl": {
+       "obj": [
+        25034
+       ]
+      }
+     },
+     {
+      "t": "Enter the portal to leave the Law Altar.",
+      "s": "Enter the portal to leave the Law Altar.",
+      "k": "leaveLawAltar",
+      "at": [
+       2464,
+       4817,
+       0
+      ],
+      "hl": {
+       "obj": [
+        34755
+       ]
+      }
+     },
+     {
+      "t": "Use the illuminated pouch on the Altar in the Entrana Church.",
+      "s": "Use the illuminated pouch on the Altar in the Entrana Church.",
+      "k": "usePouchOnAltar",
+      "at": [
+       2853,
+       3349,
+       0
+      ],
+      "hl": {
+       "obj": [
+        10638
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 50,
+    "do": [
+     {
+      "t": "Go back to the monk near Paterdomus temple and search the dead monk's body.",
+      "s": "Go back to the monk near Paterdomus temple and search the dead monk's body.",
+      "k": "gotoDeadMonk",
+      "at": [
+       3406,
+       3494,
+       0
+      ],
+      "hl": {
+       "npc": [
+        4564
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 60,
+    "do": [
+     {
+      "t": "Talk to the Monk of Entrana to go to Entrana.",
+      "s": "Talk to the Monk of Entrana to go to Entrana.",
+      "k": "talkToEntranaMonk",
+      "at": [
+       3045,
+       3236,
+       0
+      ],
+      "hl": {
+       "npc": [
+        1165
+       ]
+      }
+     },
+     {
+      "t": "Use the gangplank to disembark the boat.",
+      "s": "Use the gangplank to disembark the boat.",
+      "k": "useGangPlank",
+      "at": [
+       2834,
+       3333,
+       1
+      ],
+      "hl": {
+       "obj": [
+        2415
+       ]
+      }
+     },
+     {
+      "t": "Talk to the High Priest in the Entrana Church (Rat Pits Port Sarim Minigame teleport is the closest teleport).",
+      "s": "Talk to the High Priest in the Entrana Church (Rat Pits Port Sarim Minigame teleport is the closest teleport).",
+      "k": "talkToHighPriest",
+      "at": [
+       2851,
+       3349,
+       0
+      ],
+      "hl": {
+       "npc": [
+        4062
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 70,
+    "do": [
+     {
+      "t": "Talk to Sir Tiffy Cashien in Falador park to complete the quest.",
+      "s": "Talk to Sir Tiffy Cashien in Falador park to complete the quest.",
+      "k": "talkToSirTiffy",
+      "at": [
+       2997,
+       3373,
+       0
+      ],
+      "hl": {
+       "npc": [
+        4687
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "facts": {
+  "id": "Devious Minds",
+  "stepIds": [
+   "DRAFT"
+  ],
+  "members": false,
+  "requirements": {
+   "skills": {
+    "smithing": 65,
+    "runecraft": 50,
+    "fletching": 50
+   },
+   "questPoints": 0,
+   "quests": [
+    "Wanted!",
+    "Troll Stronghold",
+    "Doric's Quest"
+   ],
+   "manual": [],
+   "capabilities": [],
+   "unparsed": null,
+   "text": "*{{SCP|Smithing|65|link=yes}} {{Boostable|yes}} {{Questreqstart|no}}\n*{{SCP|Runecraft|50|link=yes}} {{Boostable|no}} {{Questreqstart|}}\n*{{SCP|Fletching|50|link=yes}} {{Boostable|yes}} {{Questreqstart|}}\n*Completion of the following quests:\n**[[Wanted!]]\n***[[Recruitment Drive]]\n****[[Black Knights' Fortress]]\n****[[Druidic Ritual]]\n***[[The Lost Tribe]]\n****[[Goblin Diplomacy]]\n****[[Rune Mysteries]]\n***[[Priest in Peril]]\n***[[Enter the Abyss]]\n**[[Troll Stronghold]]\n***[[Death Plateau]]\n**[[Doric's Quest]]"
+  },
+  "rewards": {
+   "questPoints": 1,
+   "xp": {
+    "fletching": 5000,
+    "runecraft": 5000,
+    "smithing": 6500
+   },
+   "coins": 0
+  },
+  "resourceFlow": null,
+  "length": "Short",
+  "source": {
+   "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15292315",
+   "title": "Devious Minds",
+   "revision": 15292315,
+   "retrievedAt": "2026-12-03T00:25:34.278Z"
+  }
+ },
+ "unknown": [
+  "item \"large pouch\": where to get it is not written",
+  "fight \"Abyssal creature\": no combat data",
+  "step \"makeBowSword\": Quest Helper gives no tile",
+  "step \"makeIllumPouch\": Quest Helper gives no tile",
+  "what the quest uses up and hands out is not reviewed"
+ ]
+}

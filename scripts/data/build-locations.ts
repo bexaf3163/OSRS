@@ -43,6 +43,7 @@ const PLACES: [string, Kind, string[], string?][] = [
   ['Burthorpe', 'city', []],
   ['East Ardougne', 'city', ['Ardougne']],
   ['West Ardougne', 'city', []],
+  ['Mourner Headquarters', 'landmark', ['West Ardougne - Mourner Headquarters and nearby']],
   ['Yanille', 'city', []],
   ['Canifis', 'city', []],
   ['Rellekka', 'city', []],

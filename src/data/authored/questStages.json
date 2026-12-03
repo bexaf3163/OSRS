@@ -46369,6 +46369,21 @@
        }
       },
       {
+       "t": "Kill Berry for a cell key.",
+       "s": "Kill Berry for a cell key.",
+       "k": "getBerryKey",
+       "at": [
+        2833,
+        10083,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4134
+        ]
+       }
+      },
+      {
        "t": "Pickup the key.",
        "s": "Pickup the key.",
        "k": "pickupKey2"
@@ -46385,6 +46400,21 @@
        "hl": {
         "obj": [
          3765
+        ]
+       }
+      },
+      {
+       "t": "Kill Twig for a cell key.",
+       "s": "Kill Twig for a cell key.",
+       "k": "getTwigKey",
+       "at": [
+        2833,
+        10079,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4133
         ]
        }
       },
@@ -46660,6 +46690,21 @@
        }
       },
       {
+       "t": "Kill Berry for a cell key.",
+       "s": "Kill Berry for a cell key.",
+       "k": "getBerryKey",
+       "at": [
+        2833,
+        10083,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4134
+        ]
+       }
+      },
+      {
        "t": "Pickup the key.",
        "s": "Pickup the key.",
        "k": "pickupKey2"
@@ -46676,6 +46721,21 @@
        "hl": {
         "obj": [
          3765
+        ]
+       }
+      },
+      {
+       "t": "Kill Twig for a cell key.",
+       "s": "Kill Twig for a cell key.",
+       "k": "getTwigKey",
+       "at": [
+        2833,
+        10079,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4133
         ]
        }
       },
@@ -46951,6 +47011,21 @@
        }
       },
       {
+       "t": "Kill Berry for a cell key.",
+       "s": "Kill Berry for a cell key.",
+       "k": "getBerryKey",
+       "at": [
+        2833,
+        10083,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4134
+        ]
+       }
+      },
+      {
        "t": "Pickup the key.",
        "s": "Pickup the key.",
        "k": "pickupKey2"
@@ -46967,6 +47042,21 @@
        "hl": {
         "obj": [
          3765
+        ]
+       }
+      },
+      {
+       "t": "Kill Twig for a cell key.",
+       "s": "Kill Twig for a cell key.",
+       "k": "getTwigKey",
+       "at": [
+        2833,
+        10079,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4133
         ]
        }
       },
@@ -47242,6 +47332,21 @@
        }
       },
       {
+       "t": "Kill Berry for a cell key.",
+       "s": "Kill Berry for a cell key.",
+       "k": "getBerryKey",
+       "at": [
+        2833,
+        10083,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4134
+        ]
+       }
+      },
+      {
        "t": "Pickup the key.",
        "s": "Pickup the key.",
        "k": "pickupKey2"
@@ -47258,6 +47363,21 @@
        "hl": {
         "obj": [
          3765
+        ]
+       }
+      },
+      {
+       "t": "Kill Twig for a cell key.",
+       "s": "Kill Twig for a cell key.",
+       "k": "getTwigKey",
+       "at": [
+        2833,
+        10079,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4133
         ]
        }
       },
@@ -102771,6 +102891,21 @@
          17025
         ]
        }
+      },
+      {
+       "t": "Talk to the Ethereal Being.",
+       "s": "Talk to the Ethereal Being.",
+       "k": "talkToEthereal",
+       "at": [
+        1762,
+        5088,
+        2
+       ],
+       "hl": {
+        "npc": [
+         777
+        ]
+       }
       }
      ]
     },
@@ -102903,6 +103038,21 @@
        }
       },
       {
+       "t": "Talk to the Ethereal Being. Be prepared to fight.",
+       "s": "Talk to the Ethereal Being; be prepared to fight.",
+       "k": "talkWithEtherealToFight",
+       "at": [
+        1762,
+        5088,
+        2
+       ],
+       "hl": {
+        "npc": [
+         777
+        ]
+       }
+      },
+      {
        "t": "Talk to the Ethereal Expert. Be prepared to race!",
        "s": "Talk to the Ethereal Expert. Be prepared to race!",
        "k": "startRace",
@@ -102976,6 +103126,21 @@
        "t": "Complete the numbers challenge.",
        "s": "Complete the numbers challenge.",
        "k": "doNumberChallenge"
+      },
+      {
+       "t": "Talk to the Ethereal Being.",
+       "s": "Talk to the Ethereal Being.",
+       "k": "talkToEthereal",
+       "at": [
+        1762,
+        5088,
+        2
+       ],
+       "hl": {
+        "npc": [
+         777
+        ]
+       }
       }
      ]
     },
@@ -103014,6 +103179,21 @@
        "hl": {
         "obj": [
          17025
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Ethereal Being. Be prepared to fight.",
+       "s": "Talk to the Ethereal Being; be prepared to fight.",
+       "k": "talkWithEtherealToFight",
+       "at": [
+        1762,
+        5088,
+        2
+       ],
+       "hl": {
+        "npc": [
+         777
         ]
        }
       },
@@ -103201,6 +103381,21 @@
         ]
        },
        "k": "useOilOnRod"
+      },
+      {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
       },
       {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
@@ -103501,6 +103696,21 @@
        "k": "useOilOnRod"
       },
       {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
        "s": "Kill the Jailer in the Black Knights' base for a jail key.",
        "k": "killJailerForKey",
@@ -103797,6 +104007,21 @@
         ]
        },
        "k": "useOilOnRod"
+      },
+      {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
       },
       {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
@@ -104097,6 +104322,21 @@
        "k": "useOilOnRod"
       },
       {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
        "s": "Kill the Jailer in the Black Knights' base for a jail key.",
        "k": "killJailerForKey",
@@ -104393,6 +104633,21 @@
         ]
        },
        "k": "useOilOnRod"
+      },
+      {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
       },
       {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
@@ -104693,6 +104948,21 @@
        "k": "useOilOnRod"
       },
       {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
        "s": "Kill the Jailer in the Black Knights' base for a jail key.",
        "k": "killJailerForKey",
@@ -104989,6 +105259,21 @@
         ]
        },
        "k": "useOilOnRod"
+      },
+      {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
       },
       {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
@@ -105289,6 +105574,21 @@
        "k": "useOilOnRod"
       },
       {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
        "s": "Kill the Jailer in the Black Knights' base for a jail key.",
        "k": "killJailerForKey",
@@ -105585,6 +105885,21 @@
         ]
        },
        "k": "useOilOnRod"
+      },
+      {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
       },
       {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
@@ -105885,6 +106200,21 @@
        "k": "useOilOnRod"
       },
       {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
        "s": "Kill the Jailer in the Black Knights' base for a jail key.",
        "k": "killJailerForKey",
@@ -106181,6 +106511,21 @@
         ]
        },
        "k": "useOilOnRod"
+      },
+      {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
       },
       {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
@@ -106481,6 +106826,21 @@
        "k": "useOilOnRod"
       },
       {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
        "s": "Kill the Jailer in the Black Knights' base for a jail key.",
        "k": "killJailerForKey",
@@ -106777,6 +107137,21 @@
         ]
        },
        "k": "useOilOnRod"
+      },
+      {
+       "t": "Go to Taverley Dungeon. A dusty key you already own saves getting one in the dungeon.",
+       "s": "Go to Taverley Dungeon; an owned dusty key saves getting one there.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
       },
       {
        "t": "Go through Taverley Dungeon to the Black Knights' base and kill the Jailer in its east side for a jail key.",
@@ -115237,6 +115612,3008 @@
        "hl": {
         "obj": [
          23284
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-87": {
+   "var": [
+    "varbit",
+    3888
+   ],
+   "route": [
+    {
+     "title": "Sinclair's Mansion",
+     "steps": [
+      "Speak with Gossip outside of Sinclair Mansion. Dialogue:",
+      "Speak with the guard in the courtyard to the north.",
+      "Break into the Smashed Window on the East side of the mansion.",
+      "Grab the Scrap paper in the dining room next to the fire place ().",
+      "Go up the stairs to the and then to the library in the centre.",
+      "Take the Address Form off the table and read it.",
+      "Search the bookcase on the Western wall for a Black knight helm.",
+      "Return to the guard via the smashed window.",
+      "Speak to him, using all three options so that he takes each of your three items",
+      "Speak with the Gossip using all three options."
+     ]
+    },
+    {
+     "title": "Anna's Trial",
+     "steps": [
+      "Travel south to the Seer's Village courthouse. (South-East of the bank).",
+      "Speak to Anna. Dialogue:",
+      "Walk down the stairs to begin the trial.",
+      "Call the Dog Handler as a witness. Ask him about the poison.",
+      "Call the Butler as a witness by speaking to the judge. Ask him about the dagger.",
+      "Call the Maid as a witness. Ask her about the night of the murder.",
+      "Ask the Maid (or anyone else) about the thread.",
+      "Exit the courtroom by clicking on the gate.",
+      "Speak again with Anna in her cell."
+     ]
+    },
+    {
+     "title": "Camelot Castle's Prison",
+     "steps": [
+      "Head east around Camelot Castle, past the gate and to the north-east. Search the statue to start a cutscene.",
+      "Speak with Merlin inside the cell. Dialogue: \"What do we do now?\"",
+      "Reach for the vent at the north of the cell.",
+      "Use Telekinetic Grab on the guard fixing his hair outside the cell",
+      "Use the Hair clip or lockpick on the door to start a puzzle.",
+      "Climb up the staircases until you reach the top floor.",
+      "Search the table.",
+      "Choose the round purple box second from the right."
+     ]
+    },
+    {
+     "title": "Black Knights' Fortress",
+     "steps": [
+      "Talk to Wizard Cromperty in Ardougne to receive an Animate rock scroll.",
+      "Travel to the Black Knights' Fortress west of Edgeville/north of Ice Mountain. (Amulet of glory or combat bracelet (Monastery) provide convenient teleports)",
+      "Equip the black armour and enter the Black Knights' Fortress through the Sturdy door on the south wall.",
+      "Push the wall to the north.",
+      "Climb down the ladder.",
+      "Free King Arthur from his statue (requires the granite).",
+      "Talk to King Arthur to give him the bronze med helm and iron chainbody.",
+      "Return to Camelot and speak to King Arthur in the castle by the round table.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Gossip, just south of the Sinclair Mansion.",
+       "s": "Talk to Gossip, just south of the Sinclair Mansion.",
+       "k": "talkToGossip",
+       "at": [
+        2741,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4219
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to the Guard in the Sinclair Manor.",
+       "s": "Talk to the Guard in the Sinclair Manor.",
+       "k": "talkToGuard",
+       "at": [
+        2741,
+        3561,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4218
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Right-click break the east window of the mansion, and enter it.",
+       "s": "Right-click break the east window of the mansion, and enter it.",
+       "k": "breakWindow",
+       "at": [
+        2748,
+        3577,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26123
+        ]
+       }
+      },
+      {
+       "t": "Pick up the scrap paper.",
+       "s": "Pick up the scrap paper.",
+       "k": "grabPaper",
+       "at": [
+        2746,
+        3580,
+        0
+       ]
+      },
+      {
+       "t": "Go upstairs.",
+       "s": "Go upstairs.",
+       "k": "goUpstairsManor",
+       "at": [
+        2737,
+        3582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25682
+        ]
+       }
+      },
+      {
+       "t": "Pick up the scrap paper downstairs.",
+       "s": "Pick up the scrap paper downstairs.",
+       "k": "goDownstairsForPaper",
+       "at": [
+        2736,
+        3581,
+        1
+       ],
+       "hl": {
+        "obj": [
+         25683
+        ]
+       }
+      },
+      {
+       "t": "Pick up the address form.",
+       "s": "Pick up the address form.",
+       "k": "takeForm",
+       "at": [
+        2739,
+        3581,
+        1
+       ]
+      },
+      {
+       "t": "Search the west bookcase for a black knight helm.",
+       "s": "Search the west bookcase for a black knight helm.",
+       "k": "searchBookcase",
+       "at": [
+        2738,
+        3580,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26053
+        ]
+       }
+      },
+      {
+       "t": "Return to the guard with the 3 items.",
+       "s": "Return to the guard with the 3 items.",
+       "k": "returnToGuard",
+       "at": [
+        2741,
+        3561,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4218
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase.",
+       "s": "Go down the staircase.",
+       "k": "goDownstairsManor",
+       "at": [
+        2736,
+        3581,
+        1
+       ],
+       "hl": {
+        "obj": [
+         25683
+        ]
+       }
+      },
+      {
+       "t": "Step out of the window.",
+       "s": "Step out of the window.",
+       "k": "leaveWindow",
+       "at": [
+        2748,
+        3577,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26123
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Ask Gossip all 3 chat options.",
+       "s": "Ask Gossip all 3 chat options.",
+       "k": "talkToGossipAgain",
+       "at": [
+        2741,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4219
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Ask Gossip all 3 chat options.",
+       "s": "Ask Gossip all 3 chat options.",
+       "k": "talkToGossipAgain",
+       "at": [
+        2741,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4219
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Talk to Anna in the Seers' Village Court House.",
+       "s": "Talk to Anna in the Seers' Village Court House.",
+       "k": "talkToAnna",
+       "at": [
+        2737,
+        3466,
+        0
+       ],
+       "hl": {
+        "npc": [
+         967
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Anna in the Seers' Village Court House.",
+       "s": "Talk to Anna in the Seers' Village Court House.",
+       "k": "talkToAnna",
+       "at": [
+        2737,
+        3466,
+        0
+       ],
+       "hl": {
+        "npc": [
+         967
+        ]
+       }
+      },
+      {
+       "t": "Go down the stairs to the court room.",
+       "s": "Go down the stairs to the court room.",
+       "k": "goIntoTrial",
+       "at": [
+        2738,
+        3470,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26017
+        ]
+       }
+      },
+      {
+       "t": "Talk to the judge to call the Dog Handler and ask them about the poison.",
+       "s": "Ask the judge to call the Dog Handler; ask him about the poison.",
+       "k": "callHandlerAboutPoison",
+       "at": [
+        1820,
+        4276,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25956
+        ]
+       }
+      },
+      {
+       "t": "Ask Pierre about the poison.",
+       "s": "Ask Pierre about the poison.",
+       "k": "talkToHandlerAboutPoison",
+       "hl": {
+        "npc": [
+         4213
+        ]
+       }
+      },
+      {
+       "t": "Talk to the judge to call the Butler and ask them about the dagger.",
+       "s": "Talk to the judge to call the Butler and ask them about the dagger.",
+       "k": "callButlerAboutDagger",
+       "at": [
+        1820,
+        4276,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25956
+        ]
+       }
+      },
+      {
+       "t": "Ask Hobbes about the dagger.",
+       "s": "Ask Hobbes about the dagger.",
+       "k": "talkToButlerAboutDagger",
+       "hl": {
+        "npc": [
+         4214
+        ]
+       }
+      },
+      {
+       "t": "Talk to the judge to call the Maid and ask them about the night of the murder.",
+       "s": "Ask the judge to call the Maid; ask about the night of the murder.",
+       "k": "callMaidAboutNight",
+       "at": [
+        1820,
+        4276,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25956
+        ]
+       }
+      },
+      {
+       "t": "Ask Mary about the night of the murder.",
+       "s": "Ask Mary about the night of the murder.",
+       "k": "talkToMaidAboutNight",
+       "hl": {
+        "npc": [
+         4216
+        ]
+       }
+      },
+      {
+       "t": "Ask anyone about the thread.",
+       "s": "Ask anyone about the thread.",
+       "k": "callAboutThread",
+       "hl": {
+        "npc": [
+         4216
+        ]
+       }
+      },
+      {
+       "t": "Wait for the jury to reach their verdict.",
+       "s": "Wait for the jury to reach their verdict.",
+       "k": "waitForVerdict"
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Talk to Anna in the Seers' Village Court House.",
+       "s": "Talk to Anna in the Seers' Village Court House.",
+       "k": "talkToAnnaAfterTrial",
+       "at": [
+        2737,
+        3466,
+        0
+       ],
+       "hl": {
+        "npc": [
+         967
+        ]
+       }
+      },
+      {
+       "t": "Leave the court room.",
+       "s": "Leave the court room.",
+       "k": "leaveCourt",
+       "at": [
+        1820,
+        4268,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26042
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Search the statue east of Camelot.",
+       "s": "Search the statue east of Camelot.",
+       "k": "enterStatue",
+       "at": [
+        2780,
+        3508,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26073
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Search the statue east of Camelot.",
+       "s": "Search the statue east of Camelot.",
+       "k": "enterStatue",
+       "at": [
+        2780,
+        3508,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26073
+        ]
+       }
+      },
+      {
+       "t": "Talk to Merlin.",
+       "s": "Talk to Merlin.",
+       "k": "talkToMerlin",
+       "at": [
+        1907,
+        4281,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3529
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Search the statue east of Camelot.",
+       "s": "Search the statue east of Camelot.",
+       "k": "enterStatue",
+       "at": [
+        2780,
+        3508,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26073
+        ]
+       }
+      },
+      {
+       "t": "Reach for the vent on the north wall.",
+       "s": "Reach for the vent on the north wall.",
+       "k": "reachForVent",
+       "at": [
+        1904,
+        4283,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25880
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Search the statue east of Camelot.",
+       "s": "Search the statue east of Camelot.",
+       "k": "enterStatue",
+       "at": [
+        2780,
+        3508,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26073
+        ]
+       }
+      },
+      {
+       "t": "Get a lockpick or runes for telegrab. Talking to the knights in the room can give you a lockpick.",
+       "s": "Get a lockpick from the knights here, or runes for Telekinetic Grab.",
+       "k": "getLockpickOrRunes"
+      },
+      {
+       "t": "Use telekinetic grab on the guard grooming their hair.",
+       "s": "Use telekinetic grab on the guard grooming their hair.",
+       "k": "useGrabOnGuard",
+       "at": [
+        1906,
+        4270,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4332
+        ]
+       }
+      },
+      {
+       "t": "Attempt to open the cell door.",
+       "s": "Attempt to open the cell door.",
+       "k": "useHairClipOnOnDoor",
+       "at": [
+        1904,
+        4273,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25876
+        ]
+       }
+      },
+      {
+       "t": "Pick the door's lock.",
+       "s": "Pick the door's lock.",
+       "k": "solvePuzzle"
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Search the statue east of Camelot.",
+       "s": "Search the statue east of Camelot.",
+       "k": "enterStatue",
+       "at": [
+        2780,
+        3508,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26073
+        ]
+       }
+      },
+      {
+       "t": "Get a lockpick or runes for telegrab. Talking to the knights in the room can give you a lockpick.",
+       "s": "Get a lockpick from the knights here, or runes for Telekinetic Grab.",
+       "k": "getLockpickOrRunes"
+      },
+      {
+       "t": "Use telekinetic grab on the guard grooming their hair.",
+       "s": "Use telekinetic grab on the guard grooming their hair.",
+       "k": "useGrabOnGuard",
+       "at": [
+        1906,
+        4270,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4332
+        ]
+       }
+      },
+      {
+       "t": "Attempt to open the cell door.",
+       "s": "Attempt to open the cell door.",
+       "k": "useHairClipOnOnDoor",
+       "at": [
+        1904,
+        4273,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25876
+        ]
+       }
+      },
+      {
+       "t": "Pick the door's lock.",
+       "s": "Pick the door's lock.",
+       "k": "solvePuzzle"
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Search the statue east of Camelot.",
+       "s": "Search the statue east of Camelot.",
+       "k": "enterStatueForGrail",
+       "at": [
+        2780,
+        3508,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26073
+        ]
+       }
+      },
+      {
+       "t": "Go through the cell door.",
+       "s": "Go through the cell door.",
+       "k": "openMetalDoor",
+       "at": [
+        1904,
+        4273,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25876
+        ]
+       }
+      },
+      {
+       "t": "Climb to the top of the keep.",
+       "s": "Climb to the top of the keep.",
+       "k": "climbF0ToF1",
+       "at": [
+        1696,
+        4260,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25786
+        ]
+       }
+      },
+      {
+       "t": "Climb to the top of the keep.",
+       "s": "Climb to the top of the keep.",
+       "k": "climbF1ToF2",
+       "at": [
+        1696,
+        4254,
+        1
+       ],
+       "hl": {
+        "obj": [
+         25786
+        ]
+       }
+      },
+      {
+       "t": "Search the table and take the purple round box.",
+       "s": "Search the table and take the purple round box.",
+       "k": "searchTable",
+       "at": [
+        1696,
+        4259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         2650
+        ]
+       }
+      },
+      {
+       "t": "Take the purple round box.",
+       "s": "Take the purple round box.",
+       "k": "selectPurpleBox"
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Wizard Cromperty in East Ardougne.",
+       "s": "Talk to Wizard Cromperty in East Ardougne.",
+       "k": "talkToCromperty",
+       "at": [
+        2684,
+        3323,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8480
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Enter the Black Knight Fortress wearing the bronze med helm and iron chainbody.",
+       "s": "Enter the fortress wearing the bronze med helm and iron chainbody.",
+       "k": "enterFortress",
+       "at": [
+        3016,
+        3514,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2337
+        ]
+       }
+      },
+      {
+       "t": "Enter the secret room wearing the black knight armour.",
+       "s": "Enter the secret room wearing the black knight armour.",
+       "k": "enterWallInFortress",
+       "at": [
+        3016,
+        3517,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2341
+        ]
+       }
+      },
+      {
+       "t": "Enter the Black Knight Fortress basement.",
+       "s": "Enter the Black Knight Fortress basement.",
+       "k": "goDownToArthur",
+       "at": [
+        3016,
+        3519,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25843
+        ]
+       }
+      },
+      {
+       "t": "Free King Arthur by using the animate rock scroll.",
+       "s": "Free King Arthur by using the animate rock scroll.",
+       "k": "freeArthur",
+       "at": [
+        1867,
+        4233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25943
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Enter the Black Knight Fortress.",
+       "s": "Enter the Black Knight Fortress.",
+       "k": "enterFortressAfterFreeing",
+       "at": [
+        3016,
+        3514,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2337
+        ]
+       }
+      },
+      {
+       "t": "Enter the secret room.",
+       "s": "Enter the secret room.",
+       "k": "enterWallInFortressAfterFreeing",
+       "at": [
+        3016,
+        3517,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2341
+        ]
+       }
+      },
+      {
+       "t": "Enter the Black Knight Fortress basement.",
+       "s": "Enter the Black Knight Fortress basement.",
+       "k": "enterBasementAfterFreeing",
+       "at": [
+        3016,
+        3519,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25843
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Arthur in the basement.",
+       "s": "Talk to King Arthur in the basement.",
+       "k": "talkToArthur",
+       "at": [
+        1867,
+        4235,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3531
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Talk to King Arthur in Camelot to finish the quest.",
+       "s": "Talk to King Arthur in Camelot to finish the quest.",
+       "k": "talkToArthurInCamelot",
+       "at": [
+        2763,
+        3512,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3531
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-88": {
+   "var": [
+    "varp",
+    517
+   ],
+   "route": [
+    {
+     "title": "Starting the quest",
+     "steps": [
+      "Talk to Eluned. Dialogue: \"Yes, I should go see him now.\"",
+      "Talk to Arianwyn in Lletya.",
+      "Teleport to the Outpost using your necklace of passage.",
+      "Go to the Arandar Pass gate, west of the Outpost, and kill a mourner (this will drain your stats including hp to 20).",
+      "Take everything it drops (7 items), and hold onto them.",
+      "(Optional) Use a ring of dueling teleport to Ferox Enclave and drink from the Pool of Refreshment to negate mourner potion resetting stats and hp"
+     ]
+    },
+    {
+     "title": "Top",
+     "steps": [
+      "Make your way to Tegid by the Taverley lake, and talk to him.",
+      "Search his laundry basket to get Tegid's soap. Dialogue: \"Steal the soap.\"",
+      "Use the soap on the bloody mourner top with a bucket of water in your inventory to clean it."
+     ]
+    },
+    {
+     "title": "Trousers",
+     "steps": [
+      "Teleport to Lletya using the teleport crystal.",
+      "Talk to Arianwyn.",
+      "Talk to Oronwen who is directly north-west of the teleport crystal's destination. Dialogue: \"Do you mend clothes?\"",
+      "Give her the silk, bear fur, and trousers."
+     ]
+    },
+    {
+     "title": "The mourners",
+     "steps": [
+      "Go to West Ardougne.",
+      "Equip the full mourner outfit.",
+      "Enter the mourner HQ in the north-east corner of West Ardougne.",
+      "Go down the trapdoor and talk to Essyllt in the basement. (2 free inventory spaces needed)",
+      "Talk to the gnome on a rack. Select the chat option about being tickled and toad crunchies. Dialogue: \"You said about toad crunchies and being tickled.\"",
+      "Use the feather on him.",
+      "Release the gnome and talk to him with soft leather, a magic log, and either toad crunchies or premade t'd crunch."
+     ]
+    },
+    {
+     "title": "The sheep",
+     "steps": [
+      "Go to the Feldip Hills swamp (east of fairy ring ) or the less dangerous swamp south-west of Castle Wars (north-east of fairy ring )",
+      "Use the desired dye on an empty ogre bellow, then the dyed ogre bellows on a swamp toad to get a coloured toad (at least 1 of each colour).",
+      "Re-dye one sheep in each group their respective colour."
+     ]
+    },
+    {
+     "title": "Poisoning the food supply",
+     "steps": [
+      "Talk to the head mourner, Essyllt.",
+      "Take the rotten apple, located north-west of the Mourner Headquarters by squeezing through the gap in the western fence.",
+      "Talk to Elena west of Ardougne log balance shortcut, you'll be given a sieve.",
+      "Go to the apple orchard to the north-west, west of the Combat Training Camp. North-east of The Outpost using a necklace of passage.",
+      "Pick up an empty barrel inside the orchard and use it on one of the Rotten Apple Piles.",
+      "Use your barrel of rotten apples on the apple press (slightly west of the rotten apple piles) to mash them.",
+      "Use your barrel of naphtha on your mushed apple barrel (in your inventory); then, use your sieve on it.",
+      "Use the toxic naphtha on a range, not a fire. Make sure you have two open inventory spaces to receive both toxic powders.",
+      "Add the toxic powder to grain sacks to poison any 2 of the food stores in West Ardougne. The closest 2 are:",
+      "Talk to Essyllt.",
+      "Talk to Arianwyn in Lletya.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Islwyn in Isafdar. If he's not at the marked location, try hopping worlds to find him here.",
+       "s": "Talk to Islwyn in Isafdar; hop worlds if he is not there.",
+       "k": "talkToIslwyn",
+       "at": [
+        2207,
+        3159,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8675
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to Islwyn in Isafdar. If he's not at the marked location, try hopping worlds to find him here.",
+       "s": "Talk to Islwyn in Isafdar; hop worlds if he is not there.",
+       "k": "talkToIslwyn",
+       "at": [
+        2207,
+        3159,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8675
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Kill a mourner travelling through the Arandar pass. This is more easily accessed from the north entrance. You'll need 7 free inventory spaces.",
+       "s": "Kill a mourner in the Arandar pass; keep 7 bag spaces free.",
+       "k": "killMourner",
+       "at": [
+        2385,
+        3326,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9013
+        ]
+       }
+      },
+      {
+       "t": "Pick up everything the mourner dropped.",
+       "s": "Pick up everything the mourner dropped.",
+       "k": "pickUpLoot"
+      },
+      {
+       "t": "Search Tegid's laundry basket in south Taverley for some soap.",
+       "s": "Search Tegid's laundry basket in south Taverley for some soap.",
+       "k": "searchLaundry",
+       "at": [
+        2912,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4039
+        ]
+       }
+      },
+      {
+       "t": "Use the soap on the bloody mourner top",
+       "s": "Use the soap on the bloody mourner top",
+       "k": "useSoapOnTop"
+      },
+      {
+       "t": "Teleport to Lletya using a crystal teleport seed and talk to Oronwen to have them repair your trousers. Buy dyes here if you still need them.",
+       "s": "Teleport to Lletya and ask Oronwen to repair the trousers.",
+       "k": "talkToOronwen",
+       "at": [
+        2327,
+        3176,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1478
+        ]
+       }
+      },
+      {
+       "t": "Equip the full mourners outfit and enter the Mourners' Headquarters in West Ardougne.",
+       "s": "Wear the full mourner outfit; enter the Mourners' Headquarters.",
+       "k": "enterMournerBase",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the north west corner of the HQ.",
+       "s": "Go down the trapdoor in the north west corner of the HQ.",
+       "k": "enterBasement",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Talk to Essyllt in the south room.",
+       "s": "Talk to Essyllt in the south room.",
+       "k": "talkToEssyllt",
+       "at": [
+        2043,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9016
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Equip the full mourners outfit and enter the Mourners' Headquarters in West Ardougne.",
+       "s": "Wear the full mourner outfit; enter the Mourners' Headquarters.",
+       "k": "enterMournerBaseNoPass",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the north west corner of the HQ.",
+       "s": "Go down the trapdoor in the north west corner of the HQ.",
+       "k": "enterBasement",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Talk to Essyllt in the south room.",
+       "s": "Talk to Essyllt in the south room.",
+       "k": "talkToEssyllt",
+       "at": [
+        2043,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9016
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Equip the full mourners outfit and enter the Mourners' Headquarters in West Ardougne.",
+       "s": "Wear the full mourner outfit; enter the Mourners' Headquarters.",
+       "k": "enterMournerBaseForGnome",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the north west corner of the HQ.",
+       "s": "Go down the trapdoor in the north west corner of the HQ.",
+       "k": "enterBasementForGnome",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Talk to the gnome on a rack.",
+       "s": "Talk to the gnome on a rack.",
+       "k": "talkToGnome",
+       "at": [
+        2035,
+        4630,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8794
+        ]
+       }
+      },
+      {
+       "t": "Use a feather on the gnome with toad crunchies in your inventory.",
+       "s": "Use a feather on the gnome with toad crunchies in your inventory.",
+       "k": "useFeatherOnGnome",
+       "at": [
+        2035,
+        4630,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8794
+        ]
+       }
+      },
+      {
+       "t": "Equip the full mourners outfit and enter the Mourners' Headquarters in West Ardougne.",
+       "s": "Wear the full mourner outfit; enter the Mourners' Headquarters.",
+       "k": "enterMournerBaseAfterTorture",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the north west corner of the HQ.",
+       "s": "Go down the trapdoor in the north west corner of the HQ.",
+       "k": "enterBasementAfterTorture",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Talk to the gnome again with the required items.",
+       "s": "Talk to the gnome again with the required items.",
+       "k": "talkToGnomeWithItems",
+       "at": [
+        2035,
+        4630,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8794
+        ]
+       }
+      },
+      {
+       "t": "Right-click release the gnome with the items.",
+       "s": "Right-click release the gnome with the items.",
+       "k": "releaseGnome",
+       "at": [
+        2035,
+        4630,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8794
+        ]
+       }
+      },
+      {
+       "t": "Give the gnome a magic log, some soft leather, and some toad crunchies.",
+       "s": "Give the gnome a magic log, soft leather, and toad crunchies.",
+       "k": "giveGnomeItems",
+       "at": [
+        2035,
+        4630,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5309
+        ]
+       }
+      },
+      {
+       "t": "Ask the gnome about ammo.",
+       "s": "Ask the gnome about ammo.",
+       "k": "askAboutToads",
+       "at": [
+        2035,
+        4630,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5309
+        ]
+       }
+      },
+      {
+       "t": "You need to make some dyed toads. Go to Feldip Hills (AKS), use a dye on your empty bellows, then use the bellows to inflate a toad. Get at least one toad of each colour.",
+       "s": "At Feldip Hills, dye the bellows and inflate a toad of each colour.",
+       "k": "getToads",
+       "at": [
+        2599,
+        2966,
+        0
+       ]
+      },
+      {
+       "t": "Add a green toad to the fixed device.",
+       "s": "Add a green toad to the fixed device.",
+       "k": "loadGreenToad"
+      },
+      {
+       "t": "Wield the fixed device and select Aim and Fire from your combat options to fire at a green sheep north of Ardougne.",
+       "s": "Wield the fixed device; Aim and Fire at a green sheep.",
+       "k": "shootGreenToad",
+       "at": [
+        2621,
+        3368,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3987
+        ]
+       }
+      },
+      {
+       "t": "Add a red toad to the fixed device.",
+       "s": "Add a red toad to the fixed device.",
+       "k": "loadRedToad"
+      },
+      {
+       "t": "Wield the fixed device and select Aim and Fire from your combat options to fire at a shoot the red toad at a red sheep north of Ardougne.",
+       "s": "Wield the fixed device; Aim and Fire the red toad at a red sheep.",
+       "k": "shootRedToad",
+       "at": [
+        2611,
+        3344,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3986
+        ]
+       }
+      },
+      {
+       "t": "Add a yellow toad to the fixed device.",
+       "s": "Add a yellow toad to the fixed device.",
+       "k": "loadYellowToad"
+      },
+      {
+       "t": "Wield the fixed device and select Aim and Fire from your combat options to fire at a yellow sheep north of Ardougne.",
+       "s": "Wield the fixed device; Aim and Fire at a yellow sheep.",
+       "k": "shootYellowToad",
+       "at": [
+        2610,
+        3391,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3989
+        ]
+       }
+      },
+      {
+       "t": "Add a blue toad to the fixed device.",
+       "s": "Add a blue toad to the fixed device.",
+       "k": "loadBlueToad"
+      },
+      {
+       "t": "Wield the fixed device and select Aim and Fire from your combat options to fire at a blue sheep north of Ardougne.",
+       "s": "Wield the fixed device; Aim and Fire at a blue sheep.",
+       "k": "shootBlueToad",
+       "at": [
+        2562,
+        3390,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3988
+        ]
+       }
+      },
+      {
+       "t": "Equip the full mourners outfit and enter the Mourners' Headquarters in West Ardougne.",
+       "s": "Wear the full mourner outfit; enter the Mourners' Headquarters.",
+       "k": "enterBaseAfterSheep",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the north west corner of the HQ.",
+       "s": "Go down the trapdoor in the north west corner of the HQ.",
+       "k": "enterBasementAfterSheep",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Talk to Essyllt in the south room.",
+       "s": "Talk to Essyllt in the south room.",
+       "k": "talkToEssylltAfterSheep",
+       "at": [
+        2043,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9016
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Pick up a rotten apple from north-west of the Mourner HQ.",
+       "s": "Pick up a rotten apple from north-west of the Mourner HQ.",
+       "k": "pickUpRottenApple",
+       "has": "Rotten apple",
+       "at": [
+        2535,
+        3333,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Elena in north-west of East Ardougne.",
+       "s": "Talk to Elena in north-west of East Ardougne.",
+       "k": "talkToElena",
+       "at": [
+        2592,
+        3335,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1102
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in north-west of East Ardougne.",
+       "s": "Talk to Elena in north-west of East Ardougne.",
+       "k": "talkToElenaNoApple",
+       "at": [
+        2592,
+        3335,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1102
+        ]
+       }
+      },
+      {
+       "t": "Pick up a barrel from the Orchard north of Ardougne.",
+       "s": "Pick up a barrel from the Orchard north of Ardougne.",
+       "k": "pickUpBarrel",
+       "at": [
+        2487,
+        3371,
+        0
+       ]
+      },
+      {
+       "t": "Use the barrel on a rotten apple pile.",
+       "s": "Use the barrel on a rotten apple pile.",
+       "k": "useBarrelOnPile",
+       "at": [
+        2487,
+        3374,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8809
+        ]
+       }
+      },
+      {
+       "t": "Use the rotten apples on the apple press.",
+       "s": "Use the rotten apples on the apple press.",
+       "k": "useApplesOnPress",
+       "at": [
+        2484,
+        3374,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8807
+        ]
+       }
+      },
+      {
+       "t": "Make some Naphtha. Grab another barrel, fill it on the swamp south of the elven lands, then refine it on the fractionalising still at the Chemist in Rimmington with 10-20 coal.",
+       "s": "Fill a barrel at the swamp, then refine it at the Rimmington chemist.",
+       "k": "getNaphtha",
+       "at": [
+        2927,
+        3212,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4026
+        ]
+       }
+      },
+      {
+       "t": "Use a barrel of naptha on the apple barrel.",
+       "s": "Use a barrel of naptha on the apple barrel.",
+       "k": "useNaphthaOnBarrel"
+      },
+      {
+       "t": "Use the sieve on the naphtha apple mix",
+       "s": "Use the sieve on the naphtha apple mix",
+       "k": "useSieveOnBarrel"
+      },
+      {
+       "t": "Cook the toxic naphtha on a range. DO NOT USE IT ON A FIRE, and MAKE SURE TO HAVE TWO FREE INVENTORY SPACES.",
+       "s": "Cook the toxic naphtha on a range, never a fire; keep 2 spaces free.",
+       "k": "cookNaphtha",
+       "at": [
+        2970,
+        3210,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2859
+        ]
+       }
+      },
+      {
+       "t": "Use the toxic powder on the food store in the room north west of West Ardougne's town centre.",
+       "s": "Use the toxic powder on the food store north-west of the town centre.",
+       "k": "usePowderOnFood1",
+       "at": [
+        2517,
+        3315,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37330
+        ]
+       }
+      },
+      {
+       "t": "Use the toxic powder on the food store in the church south of West Ardougne's town centre.",
+       "s": "Use the toxic powder on the food store in the church south of town.",
+       "k": "usePowderOnFood2",
+       "at": [
+        2525,
+        3288,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37331
+        ]
+       }
+      },
+      {
+       "t": "Return to Essyllt in the Mourner HQ basement.",
+       "s": "Return to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerBaseAfterPoison",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Return to Essyllt in the Mourner HQ basement.",
+       "s": "Return to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerBasementAfterPoison",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Return to Essyllt in the Mourner HQ basement.",
+       "s": "Return to Essyllt in the Mourner HQ basement.",
+       "k": "talkToEssylltAfterPoison",
+       "at": [
+        2043,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9016
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Return to Essyllt in the Mourner HQ basement.",
+       "s": "Return to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerBaseAfterPoison",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Return to Essyllt in the Mourner HQ basement.",
+       "s": "Return to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerBasementAfterPoison",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Return to Essyllt in the Mourner HQ basement.",
+       "s": "Return to Essyllt in the Mourner HQ basement.",
+       "k": "talkToEssylltAfterPoison",
+       "at": [
+        2043,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9016
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Return to Arianwyn in Lletya.",
+       "s": "Return to Arianwyn in Lletya.",
+       "k": "returnToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-89": {
+   "var": [
+    "varbit",
+    2140
+   ],
+   "route": [
+    {
+     "title": "Stolen goods",
+     "steps": [
+      "Speak to Advisor Ghrim. Dialogue: \"Has anything been happening in the kingdom recently?\", \"Very well, I'll sort it out.\" (fairy ring code )",
+      "Talk to Princess Astrid or Prince Brand (depending on who you married), watch the cutscene.",
+      "Talk to King Vargas. Dialogue: \"Right away, your Majesty.\"",
+      "Talk to Gardener Gunnhild by the flax patch next to the castle entrance.",
+      "Talk to Queen Sigrid. Dialogue: \"Of course, it's my duty.\"",
+      "Talk to Matilda in/around the southern building inside the castle's walls.",
+      "Talk to Queen Sigrid. Dialogue: \"I suppose so...\"",
+      "Now is a good time to gear up at the bank at the north part of Etceteria as you won't be coming back here until after the boss fight. Don't forget to take an antipoison to help with the fight. Also take 5 coal or have at least 5 empty spaces. Note: Do not waste time trying to mine coal near Miner Magnus, as you don't actually get any resources. An area to mine coal is provided later on in the quest."
+     ]
+    },
+    {
+     "title": "The dungeon",
+     "steps": [
+      "Talk to King Vargas.",
+      "Talk to Advisor Ghrim. Dialogue: \"King Vargas asked me to talk to you.\"",
+      "Talk to the Sailor at the Miscellania docks. Dialogue: \"I'm looking for a sailor...\"",
+      "Talk to King Vargas with one open inventory slot to receive a scroll proving you are Regent of Miscellania.",
+      "Enter the dungeon, down the ladder in the courtyard (along the castle's south wall).",
+      "Talk to Donal in the pub. Dialogue: \"Of course. Dealing with monsters is what I do best!\"",
+      "Go north, take a pick (on the rock next to the dwarves) if you need coal.",
+      "Use the mining prop on the crevice and proceed through the crevice.",
+      "Take an engine and put the 5 coal in it.",
+      "Take the following from the crates:",
+      "Use a beam on a pulley beam to get a long pulley beam; use another regular beam on it to make a longer pulley beam.",
+      "To the broken scaffold add:",
+      "Take:",
+      "Add a beam to the platform.",
+      "Put the engine on the engine platform.",
+      "If you haven't yet, add your five coal to the engine.",
+      "Use the lift and take the plank.",
+      "Enter the tunnel, run east, and use your rope on the rock.",
+      "Take the diary from the fire remains.",
+      "Use your plank to cross the rocks, be sure to collect all diary pages by searching the four additional fires through the cave.",
+      "Continue running and avoid the steam vents as they will damage you.",
+      "Read the diary and continue through the crevice, watch the cutscene.",
+      "Talk to Armod."
+     ]
+    },
+    {
+     "title": "The final battle",
+     "steps": [
+      "Follow the passage north and enter the crevice at the end of the passage",
+      "Kill the Giant Sea Snake. Use protect from ranged prayer and attack at a distance (magic preferred).",
+      "Take the heavy box.",
+      "Leave the crevice of the boss room and climb up the rope for a shortcut back to Etceteria castle.",
+      "Talk to Queen Sigrid to receive a letter and 20000 gold. (You need two free inventory slots.)",
+      "Talk to King Vargas."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Travel to Miscellania. You can take a boat from Rellekka. You can also use Fairy Rings to teleport there with the code CIP If you've unlocked them.",
+       "s": "Travel to Miscellania by boat from Rellekka, or fairy ring CIP.",
+       "k": "travelToMisc",
+       "at": [
+        2629,
+        3693,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3936
+        ]
+       }
+      },
+      {
+       "t": "Talk to Advisor Ghrim in Miscellania castle.",
+       "s": "Talk to Advisor Ghrim in Miscellania castle.",
+       "k": "goUpToGhrim",
+       "at": [
+        2506,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Talk to Advisor Ghrim in Miscellania castle.",
+       "s": "Talk to Advisor Ghrim in Miscellania castle.",
+       "k": "talkToGhrim",
+       "at": [
+        2499,
+        3857,
+        1
+       ],
+       "hl": {
+        "npc": [
+         5448
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Travel to Miscellania. You can take a boat from Rellekka. You can also use Fairy Rings to teleport there with the code CIP If you've unlocked them.",
+       "s": "Travel to Miscellania by boat from Rellekka, or fairy ring CIP.",
+       "k": "travelToMisc",
+       "at": [
+        2629,
+        3693,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3936
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Travel to Miscellania. You can take a boat from Rellekka. You can also use Fairy Rings to teleport there with the code CIP If you've unlocked them.",
+       "s": "Travel to Miscellania by boat from Rellekka, or fairy ring CIP.",
+       "k": "travelToMisc",
+       "at": [
+        2629,
+        3693,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3936
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vargas in Miscellania castle.",
+       "s": "Talk to Vargas in Miscellania castle.",
+       "k": "goUpToVargas",
+       "at": [
+        2506,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Vargas.",
+       "s": "Talk to King Vargas.",
+       "k": "talkToVargas",
+       "at": [
+        2501,
+        3860,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3668
+        ]
+       }
+      },
+      {
+       "t": "Talk to Gardener Gunnhild outside the castle.",
+       "s": "Talk to Gardener Gunnhild outside the castle.",
+       "k": "talkToGunnhild",
+       "at": [
+        2527,
+        3855,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3656
+        ]
+       }
+      },
+      {
+       "t": "Talk to Gardener Gunnhild outside the castle.",
+       "s": "Talk to Gardener Gunnhild outside the castle.",
+       "k": "goDownFromVargas",
+       "at": [
+        2506,
+        3849,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16676
+        ]
+       }
+      },
+      {
+       "t": "Talk to Queen Sigrid in Etceteria Castle.",
+       "s": "Talk to Queen Sigrid in Etceteria Castle.",
+       "k": "goUpToSigrid",
+       "at": [
+        2614,
+        3868,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16671
+        ]
+       }
+      },
+      {
+       "t": "Talk to Queen Sigrid in Etceteria Castle.",
+       "s": "Talk to Queen Sigrid in Etceteria Castle.",
+       "k": "talkToSigrid",
+       "at": [
+        2612,
+        3875,
+        1
+       ],
+       "hl": {
+        "npc": [
+         765
+        ]
+       }
+      },
+      {
+       "t": "Talk to Matilda in the south of Etceteria Castle.",
+       "s": "Talk to Matilda in the south of Etceteria Castle.",
+       "k": "talkToMatilda",
+       "at": [
+        2606,
+        3869,
+        0
+       ],
+       "hl": {
+        "npc": [
+         771
+        ]
+       }
+      },
+      {
+       "t": "Talk to Matilda in the south of Etceteria Castle.",
+       "s": "Talk to Matilda in the south of Etceteria Castle.",
+       "k": "goDownFromSigridToMatilda",
+       "at": [
+        2614,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16673
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs from Queen Sigrid.",
+       "s": "Go downstairs from Queen Sigrid.",
+       "k": "goDownFromSigridToVargas",
+       "at": [
+        2614,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16673
+        ]
+       }
+      },
+      {
+       "t": "Return to King Vargas in Miscellania castle.",
+       "s": "Return to King Vargas in Miscellania castle.",
+       "k": "goBackUpToVargasFromSigrid",
+       "at": [
+        2506,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Return to King Vargas in Miscellania castle.",
+       "s": "Return to King Vargas in Miscellania castle.",
+       "k": "talkToVargasAfterSigrid",
+       "at": [
+        2501,
+        3860,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3668
+        ]
+       }
+      },
+      {
+       "t": "Talk to Advisor Ghrim in Miscellania castle.",
+       "s": "Talk to Advisor Ghrim in Miscellania castle.",
+       "k": "goUpToGhrim2",
+       "at": [
+        2506,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Talk to Advisor Ghrim in Miscellania castle.",
+       "s": "Talk to Advisor Ghrim in Miscellania castle.",
+       "k": "talkToGhrim2",
+       "at": [
+        2499,
+        3857,
+        1
+       ],
+       "hl": {
+        "npc": [
+         5448
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Sailor on the Miscellania docks.",
+       "s": "Talk to the Sailor on the Miscellania docks.",
+       "k": "talkToSailor",
+       "at": [
+        2578,
+        3845,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3680
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Sailor on the Miscellania docks.",
+       "s": "Talk to the Sailor on the Miscellania docks.",
+       "k": "goDownToSailor",
+       "at": [
+        2506,
+        3849,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16676
+        ]
+       }
+      },
+      {
+       "t": "Return to King Vargas in Miscellania castle.",
+       "s": "Return to King Vargas in Miscellania castle.",
+       "k": "goUpToVargasAfterSailor",
+       "at": [
+        2506,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Return to King Vargas in Miscellania castle to get a scroll.",
+       "s": "Return to King Vargas in Miscellania castle to get a scroll.",
+       "k": "talkToVargasAfterSailor",
+       "at": [
+        2501,
+        3860,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3668
+        ]
+       }
+      },
+      {
+       "t": "Now is where you should get your combat gear, antipoisons, and 5 coal.",
+       "s": "Bank for combat gear, antipoison and 5 coal.",
+       "k": "getCoalOrPickaxe",
+       "at": [
+        2612,
+        3900,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6084
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder south of Miscellania castle.",
+       "s": "Go down the ladder south of Miscellania castle.",
+       "k": "goDownLadderToDungeon",
+       "at": [
+        2509,
+        3846,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15116
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder south of Miscellania castle.",
+       "s": "Go down the ladder south of Miscellania castle.",
+       "k": "goDownStairsToDungeon",
+       "at": [
+        2506,
+        3849,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16676
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder south of Miscellania castle.",
+       "s": "Go down the ladder south of Miscellania castle.",
+       "k": "goDownToDungeonNoScroll",
+       "at": [
+        2509,
+        3846,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15116
+        ]
+       }
+      },
+      {
+       "t": "Talk to Donal in the pub in the dungeon.",
+       "s": "Talk to Donal in the pub in the dungeon.",
+       "k": "talkToDonal",
+       "at": [
+        2528,
+        10257,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1096
+        ]
+       }
+      },
+      {
+       "t": "Use the mining prop on the crevice in the north west corner of the dungeon.",
+       "s": "Use the mining prop on the crevice in the north-west of the dungeon.",
+       "k": "usePropOnCrevice",
+       "at": [
+        2505,
+        10281,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15186
+        ]
+       }
+      },
+      {
+       "t": "Enter the crevice in the north west corner of the dungeon.",
+       "s": "Enter the crevice in the north west corner of the dungeon.",
+       "k": "enterCrevice",
+       "at": [
+        2505,
+        10281,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15186
+        ]
+       }
+      },
+      {
+       "t": "Take a Pulley Beam.",
+       "s": "Take a Pulley Beam.",
+       "k": "takePulley",
+       "at": [
+        2504,
+        10285,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15244
+        ]
+       }
+      },
+      {
+       "t": "Use the Pulley Beam on the Broken Scaffold",
+       "s": "Use the Pulley Beam on the Broken Scaffold",
+       "k": "usePulleyOnScaffold",
+       "at": [
+        2508,
+        10286,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15240
+        ]
+       }
+      },
+      {
+       "t": "Take a Pulley Beam.",
+       "s": "Take a Pulley Beam.",
+       "k": "takePulley2",
+       "at": [
+        2504,
+        10285,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15244
+        ]
+       }
+      },
+      {
+       "t": "Take a Beam.",
+       "s": "Take a Beam.",
+       "k": "takeBeam",
+       "at": [
+        2504,
+        10284,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15243
+        ]
+       }
+      },
+      {
+       "t": "Use a beam on a pulley beam.",
+       "s": "Use a beam on a pulley beam.",
+       "k": "useBeamOnPulley"
+      },
+      {
+       "t": "Take another Beam.",
+       "s": "Take another Beam.",
+       "k": "takeBeam2",
+       "at": [
+        2504,
+        10284,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15243
+        ]
+       }
+      },
+      {
+       "t": "Use a beam on the long pulley beam.",
+       "s": "Use a beam on the long pulley beam.",
+       "k": "useBeamOnLongPulley"
+      },
+      {
+       "t": "Use the Longer pulley beam on the Scaffold",
+       "s": "Use the Longer pulley beam on the Scaffold",
+       "k": "useLongerPulleyOnScaffold",
+       "at": [
+        2508,
+        10286,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15240
+        ]
+       }
+      },
+      {
+       "t": "Take a Pulley Beam.",
+       "s": "Take a Pulley Beam.",
+       "k": "takePulley3",
+       "at": [
+        2504,
+        10285,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15244
+        ]
+       }
+      },
+      {
+       "t": "Use the pulley beam on the Scaffold",
+       "s": "Use the pulley beam on the Scaffold",
+       "k": "usePulleyOnScaffold2",
+       "at": [
+        2508,
+        10286,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15240
+        ]
+       }
+      },
+      {
+       "t": "Take a rope from the crate.",
+       "s": "Take a rope from the crate.",
+       "k": "takeRope",
+       "has": "Rope",
+       "at": [
+        2506,
+        10289,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15245
+        ]
+       }
+      },
+      {
+       "t": "Use the rope on the broken scaffold",
+       "s": "Use the rope on the broken scaffold",
+       "k": "useRopeOnScaffold",
+       "at": [
+        2508,
+        10286,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15240
+        ]
+       }
+      },
+      {
+       "t": "Take another Beam.",
+       "s": "Take another Beam.",
+       "k": "takeBeam3",
+       "at": [
+        2504,
+        10284,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15243
+        ]
+       }
+      },
+      {
+       "t": "Use a beam on the platform.",
+       "s": "Use a beam on the platform.",
+       "k": "useBeamOnPlatform",
+       "at": [
+        2508,
+        10288,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15239
+        ]
+       }
+      },
+      {
+       "t": "Pick up an Engine",
+       "s": "Pick up an Engine",
+       "k": "pickUpEngine"
+      },
+      {
+       "t": "Read the nearby lift manual, then put 5 coal into the engine.",
+       "s": "Read the nearby lift manual, then put 5 coal into the engine.",
+       "k": "putCoalIntoEngine"
+      },
+      {
+       "t": "Read the nearby lift manual, then put 4 coal into the engine.",
+       "s": "Read the nearby lift manual, then put 4 coal into the engine.",
+       "k": "putCoalIntoEngine2"
+      },
+      {
+       "t": "Put 3 more coal into the engine.",
+       "s": "Put 3 more coal into the engine.",
+       "k": "putCoalIntoEngine3"
+      },
+      {
+       "t": "Put 2 more coal into the engine.",
+       "s": "Put 2 more coal into the engine.",
+       "k": "putCoalIntoEngine4"
+      },
+      {
+       "t": "Put 1 more coal into the engine.",
+       "s": "Put 1 more coal into the engine.",
+       "k": "putCoalIntoEngine5"
+      },
+      {
+       "t": "Use the Engine on the engine platform",
+       "s": "Use the Engine on the engine platform",
+       "k": "useEngineOnPlatform",
+       "at": [
+        2508,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15238
+        ]
+       }
+      },
+      {
+       "t": "Read the nearby lift manual, then put 5 coal into the engine.",
+       "s": "Read the nearby lift manual, then put 5 coal into the engine.",
+       "k": "putCoalIntoEnginePlaced",
+       "at": [
+        2508,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15238
+        ]
+       }
+      },
+      {
+       "t": "Put 4 more coal into the engine.",
+       "s": "Put 4 more coal into the engine.",
+       "k": "putCoalIntoEnginePlaced2",
+       "at": [
+        2508,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15238
+        ]
+       }
+      },
+      {
+       "t": "Put 3 more coal into the engine.",
+       "s": "Put 3 more coal into the engine.",
+       "k": "putCoalIntoEnginePlaced3",
+       "at": [
+        2508,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15238
+        ]
+       }
+      },
+      {
+       "t": "Put 2 more coal into the engine.",
+       "s": "Put 2 more coal into the engine.",
+       "k": "putCoalIntoEnginePlaced4",
+       "at": [
+        2508,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15238
+        ]
+       }
+      },
+      {
+       "t": "Put 1 more coal into the engine.",
+       "s": "Put 1 more coal into the engine.",
+       "k": "putCoalIntoEnginePlaced5",
+       "at": [
+        2508,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15238
+        ]
+       }
+      },
+      {
+       "t": "Take a rope from the crate in the lift room.",
+       "s": "Take a rope from the crate in the lift room.",
+       "k": "takeRope2",
+       "has": "Rope",
+       "at": [
+        2506,
+        10289,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15245
+        ]
+       }
+      },
+      {
+       "t": "Take the lift up.",
+       "s": "Take the lift up.",
+       "k": "useLift",
+       "at": [
+        2508,
+        10288,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15239
+        ]
+       }
+      },
+      {
+       "t": "Pick up the plank.",
+       "s": "Pick up the plank.",
+       "k": "takePlank",
+       "has": "Plank"
+      },
+      {
+       "t": "Go back through the tunnel to get a plank.",
+       "s": "Go back through the tunnel to get a plank.",
+       "k": "goBackToPlank",
+       "at": [
+        2514,
+        10290,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15189
+        ]
+       }
+      },
+      {
+       "t": "Enter the tunnel.",
+       "s": "Enter the tunnel.",
+       "k": "enterTunnelFromPlankRoom",
+       "at": [
+        2511,
+        10287,
+        1
+       ],
+       "hl": {
+        "obj": [
+         15188
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the rock over the water blocking the path.",
+       "s": "Use a rope on the rock over the water blocking the path.",
+       "k": "attachRope",
+       "at": [
+        2540,
+        10299,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15252
+        ]
+       }
+      },
+      {
+       "t": "Swing over the water on the ropeswing.",
+       "s": "Swing over the water on the ropeswing.",
+       "k": "swingOverRope",
+       "at": [
+        2540,
+        10299,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15252
+        ]
+       }
+      },
+      {
+       "t": "Search the fire remains.",
+       "s": "Search the fire remains.",
+       "k": "searchFire1",
+       "at": [
+        2555,
+        10295,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15206
+        ]
+       }
+      },
+      {
+       "t": "Use a plank on the rocks to cross them.",
+       "s": "Use a plank on the rocks to cross them.",
+       "k": "plankRock1",
+       "at": [
+        2548,
+        10288,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15213
+        ]
+       }
+      },
+      {
+       "t": "Use a plank on the rocks to cross them.",
+       "s": "Use a plank on the rocks to cross them.",
+       "k": "plankRock2",
+       "at": [
+        2545,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15213
+        ]
+       }
+      },
+      {
+       "t": "Use a plank on the rocks to cross them.",
+       "s": "Use a plank on the rocks to cross them.",
+       "k": "plankRock3",
+       "at": [
+        2542,
+        10287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15213
+        ]
+       }
+      },
+      {
+       "t": "Use a plank on the rocks to cross them.",
+       "s": "Use a plank on the rocks to cross them.",
+       "k": "plankRock4",
+       "at": [
+        2539,
+        10286,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15213
+        ]
+       }
+      },
+      {
+       "t": "Search the 2nd fire remains further along the path.",
+       "s": "Search the 2nd fire remains further along the path.",
+       "k": "searchFire2",
+       "at": [
+        2534,
+        10281,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15207
+        ]
+       }
+      },
+      {
+       "t": "Search the 3rd fire remains further along the path.",
+       "s": "Search the 3rd fire remains further along the path.",
+       "k": "searchFire3",
+       "at": [
+        2555,
+        10279,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15208
+        ]
+       }
+      },
+      {
+       "t": "Search the 4th fire remains further along the path.",
+       "s": "Search the 4th fire remains further along the path.",
+       "k": "searchFire4",
+       "at": [
+        2548,
+        10261,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15209
+        ]
+       }
+      },
+      {
+       "t": "Search the 5th fire remains further along the path.",
+       "s": "Search the 5th fire remains further along the path.",
+       "k": "searchFire5",
+       "at": [
+        2573,
+        10246,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15210
+        ]
+       }
+      },
+      {
+       "t": "Read the Diary",
+       "s": "Read the Diary",
+       "k": "readDiary"
+      },
+      {
+       "t": "Enter the crevice at the end of the path.",
+       "s": "Enter the crevice at the end of the path.",
+       "k": "enterSnakesRoom",
+       "at": [
+        2585,
+        10260,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15194
+        ]
+       }
+      },
+      {
+       "t": "Talk to Armod.",
+       "s": "Talk to Armod.",
+       "k": "talkToArmod",
+       "at": [
+        2572,
+        10277,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1088
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Giant Sea Snake. It will only use ranged attacks if you stand at a distance. It can poison you.",
+       "s": "Fight the Giant Sea Snake: ranged attacks at a distance, and poison.",
+       "k": "enterBossRoom",
+       "at": [
+        2617,
+        10272,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15196
+        ]
+       }
+      },
+      {
+       "t": "Kill the Giant Sea Snake.",
+       "s": "Kill the Giant Sea Snake.",
+       "k": "killBoss",
+       "at": [
+        2615,
+        10280,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1101
+        ]
+       }
+      },
+      {
+       "t": "Pick up the heavy box",
+       "s": "Pick up the heavy box",
+       "k": "pickUpBox"
+      },
+      {
+       "t": "Leave the room.",
+       "s": "Leave the room.",
+       "k": "leaveBossRoom",
+       "at": [
+        2617,
+        10273,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15197
+        ]
+       }
+      },
+      {
+       "t": "Go up the rope that's appeared.",
+       "s": "Go up the rope that's appeared.",
+       "k": "goUpRope",
+       "at": [
+        2618,
+        10265,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15193
+        ]
+       }
+      },
+      {
+       "t": "Talk to Queen Sigrid in Etceteria Castle.",
+       "s": "Talk to Queen Sigrid in Etceteria Castle.",
+       "k": "goUpToSigridToFinish",
+       "at": [
+        2614,
+        3868,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16671
+        ]
+       }
+      },
+      {
+       "t": "Talk to Queen Sigrid in Etceteria Castle.",
+       "s": "Talk to Queen Sigrid in Etceteria Castle.",
+       "k": "talkToSigridToFinish",
+       "at": [
+        2612,
+        3875,
+        1
+       ],
+       "hl": {
+        "npc": [
+         765
+        ]
+       }
+      },
+      {
+       "t": "Return to King Vargas to finish the quest.",
+       "s": "Return to King Vargas to finish the quest.",
+       "k": "goUpToVargasToFinish",
+       "at": [
+        2506,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Return to King Vargas to finish the quest.",
+       "s": "Return to King Vargas to finish the quest.",
+       "k": "talkToVargasToFinish",
+       "at": [
+        2501,
+        3860,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3668
+        ]
+       }
+      },
+      {
+       "t": "Return to King Vargas to finish the quest.",
+       "s": "Return to King Vargas to finish the quest.",
+       "k": "goDownFromSigridToFinish",
+       "at": [
+        2614,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16673
         ]
        }
       }

@@ -1,0 +1,386 @@
+{
+ "title": "Devious Minds",
+ "cls": "DeviousMinds",
+ "var": [
+  "varbit",
+  1465
+ ],
+ "members": true,
+ "revision": "b9b93706618a7b7fe7e5ea30e9a9ef35ba09673e",
+ "machine": {
+  "stages": {
+   "0": {
+    "s": "talkToMonk"
+   },
+   "10": "n1",
+   "20": {
+    "s": "talkToMonk2"
+   },
+   "30": "n2",
+   "40": "n2",
+   "50": {
+    "s": "gotoDeadMonk"
+   },
+   "60": "n3",
+   "70": {
+    "s": "talkToSirTiffy"
+   }
+  },
+  "nodes": {
+   "n1": {
+    "n": "makeEntireBowSword",
+    "c": [
+     [
+      {
+       "o": "item",
+       "nm": "Bow Sword",
+       "ids": [
+        6818
+       ],
+       "bank": 1
+      },
+      {
+       "s": "talkToMonk2"
+      }
+     ],
+     [
+      {
+       "o": "item",
+       "nm": "Slender Blade",
+       "ids": [
+        6817
+       ],
+       "bank": 1
+      },
+      {
+       "s": "makeBowSword"
+      }
+     ]
+    ],
+    "d": {
+     "s": "makeBlade"
+    }
+   },
+   "n2": {
+    "n": "entranaAltarPouch",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Illuminated Pouch",
+         "ids": [
+          6819,
+          26906
+         ],
+         "bank": 1
+        },
+        "r1"
+       ]
+      },
+      {
+       "s": "usePouchOnAltar"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Illuminated Pouch",
+         "ids": [
+          6819,
+          26906
+         ],
+         "bank": 1
+        },
+        {
+         "o": "zone",
+         "z": [
+          [
+           2429,
+           4801,
+           2480,
+           4850,
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "s": "leaveLawAltar"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Illuminated Pouch",
+         "ids": [
+          6819,
+          26906
+         ],
+         "bank": 1
+        },
+        {
+         "o": "zone",
+         "z": [
+          [
+           3005,
+           4800,
+           3070,
+           4860,
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "s": "enterLawRift"
+      }
+     ],
+     [
+      {
+       "o": "item",
+       "nm": "Illuminated Pouch",
+       "ids": [
+        6819,
+        26906
+       ],
+       "bank": 1
+      },
+      {
+       "s": "teleToAbyss"
+      }
+     ]
+    ],
+    "d": {
+     "s": "makeIllumPouch"
+    }
+   },
+   "n3": {
+    "n": "backToEntrana",
+    "c": [
+     [
+      "r1",
+      {
+       "s": "talkToHighPriest"
+      }
+     ],
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         2824,
+         3328,
+         2841,
+         3333,
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "s": "useGangPlank"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToEntranaMonk"
+    }
+   }
+  },
+  "reqs": {
+   "r1": {
+    "o": "zone",
+    "z": [
+     [
+      2799,
+      3330,
+      2880,
+      3393,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "alias": {
+   "useGangPlank": [
+    "talkToHighPriest"
+   ],
+   "talkToEntranaMonk": [
+    "talkToHighPriest"
+   ]
+  }
+ },
+ "unknown": {},
+ "steps": {
+  "talkToMonk": {
+   "typ": "NpcStep",
+   "wp": [
+    3406,
+    3494,
+    0
+   ],
+   "ids": [
+    4563
+   ],
+   "text": "Start by talking to the Monk outside the Paterdomus temple, east of Varrock."
+  },
+  "makeBlade": {
+   "typ": "ObjectStep",
+   "wp": [
+    2953,
+    3452,
+    0
+   ],
+   "ids": [
+    10641
+   ],
+   "text": "Use the Mithril 2H sword on Doric's Whetstone. (Doric is located north of Falador)."
+  },
+  "talkToMonk2": {
+   "typ": "NpcStep",
+   "wp": [
+    3406,
+    3494,
+    0
+   ],
+   "ids": [
+    4563
+   ],
+   "text": "Return to the monk near the Paterdomus temple with the bow-sword."
+  },
+  "makeBowSword": {
+   "typ": "DetailedQuestStep",
+   "wp": null,
+   "ids": [],
+   "text": "Use the bow-string on the Slender blade to make the Bow-sword."
+  },
+  "makeIllumPouch": {
+   "typ": "DetailedQuestStep",
+   "wp": null,
+   "ids": [],
+   "text": "Use the Orb on the Large/Colossal Pouch. You will also be going to Entrana via the Abyss, so you must bank all combat gear."
+  },
+  "usePouchOnAltar": {
+   "typ": "ObjectStep",
+   "wp": [
+    2853,
+    3349,
+    0
+   ],
+   "ids": [
+    10638
+   ],
+   "text": "Use the illuminated pouch on the Altar in the Entrana Church."
+  },
+  "leaveLawAltar": {
+   "typ": "ObjectStep",
+   "wp": [
+    2464,
+    4817,
+    0
+   ],
+   "ids": [
+    34755
+   ],
+   "text": "Enter the portal to leave the Law Altar."
+  },
+  "enterLawRift": {
+   "typ": "ObjectStep",
+   "wp": [
+    3049,
+    4839,
+    0
+   ],
+   "ids": [
+    25034
+   ],
+   "text": "Enter the central area through a gap/passage/eyes. Enter the Law Rift."
+  },
+  "teleToAbyss": {
+   "typ": "NpcStep",
+   "wp": [
+    3106,
+    3556,
+    0
+   ],
+   "ids": [
+    2581
+   ],
+   "text": "Teleport with the Mage of Zamorak IN THE WILDERNESS (other players can attack you here) to the Abyss. You will be attacked by monsters upon entering, and your prayer drained to 0!"
+  },
+  "gotoDeadMonk": {
+   "typ": "NpcStep",
+   "wp": [
+    3406,
+    3494,
+    0
+   ],
+   "ids": [
+    4564
+   ],
+   "text": "Go back to the monk near Paterdomus temple and search the dead monk's body."
+  },
+  "talkToEntranaMonk": {
+   "typ": "NpcStep",
+   "wp": [
+    3045,
+    3236,
+    0
+   ],
+   "ids": [
+    1165
+   ],
+   "text": "Talk to the Monk of Entrana to go to Entrana."
+  },
+  "talkToHighPriest": {
+   "typ": "NpcStep",
+   "wp": [
+    2851,
+    3349,
+    0
+   ],
+   "ids": [
+    4062
+   ],
+   "text": "Talk to the High Priest in the Entrana Church (Rat Pits Port Sarim Minigame teleport is the closest teleport)."
+  },
+  "useGangPlank": {
+   "typ": "ObjectStep",
+   "wp": [
+    2834,
+    3333,
+    1
+   ],
+   "ids": [
+    2415
+   ],
+   "text": "Use the gangplank to disembark the boat."
+  },
+  "talkToSirTiffy": {
+   "typ": "NpcStep",
+   "wp": [
+    2997,
+    3373,
+    0
+   ],
+   "ids": [
+    4687
+   ],
+   "text": "Talk to Sir Tiffy Cashien in Falador park to complete the quest."
+  }
+ }
+}

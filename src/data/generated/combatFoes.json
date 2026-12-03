@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: Infobox Monster of each article, every version (scripts/data/build-combat-foes.ts)",
-  "generatedAt": "2026-11-24",
+  "generatedAt": "2026-12-03",
   "foes": [
     {
       "name": "Count Draynor",
@@ -2860,7 +2860,11 @@
       "attackStyle": "crush",
       "maxHit": 2,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 20
+      }
     },
     {
       "name": "Trapped Soul",
@@ -3250,6 +3254,79 @@
       "maxHit": 4,
       "speedTicks": 10,
       "aggressive": true
+    },
+    {
+      "name": "Mourner",
+      "version": "level 11",
+      "combat": 11,
+      "members": true,
+      "hitpoints": 19,
+      "attackLevel": 8,
+      "strengthLevel": 8,
+      "defenceLevel": 8,
+      "magicLevel": 1,
+      "attackBonus": 6,
+      "defence": {
+        "stab": 6,
+        "slash": 6,
+        "crush": 9,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Mourner",
+      "version": "level 108",
+      "combat": 108,
+      "members": true,
+      "hitpoints": 105,
+      "attackLevel": 95,
+      "strengthLevel": 95,
+      "defenceLevel": 80,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 70,
+        "crush": 70,
+        "magic": 60,
+        "ranged": 50
+      },
+      "attackStyle": "stab",
+      "maxHit": 10,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5
+    },
+    {
+      "name": "Giant Sea Snake",
+      "combat": 149,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 170,
+      "strengthLevel": 90,
+      "defenceLevel": 160,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 20
+      }
     },
     {
       "name": "Cow",

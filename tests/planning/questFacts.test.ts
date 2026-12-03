@@ -7,7 +7,7 @@ import { questGraph } from '../../src/domain/planning/questGraph';
 describe('revision-backed quest facts', () => {
   it('preserves executable authored IDs and only actual quest prerequisites in an acyclic graph', () => {
     const items = questFactsJson.items;
-    expect(items.length).toBe(132);
+    expect(items.length).toBe(135);
     expect(items.filter(q => !q.members).length).toBe(23);
     // Members cards write prerequisites as "Completion of [[A]]" or a list under "Completion of the following quests".
     expect(items.find(q => q.id === 'Nature Spirit')!.requirements.quests).toEqual(['Priest in Peril', 'The Restless Ghost']);
@@ -34,7 +34,7 @@ describe('revision-backed quest facts', () => {
     expect(() => questFacts({ title: 'broken', revision: 1, wikitext: '' }, [], 'today')).toThrow(/missing/);
   });
   it('keeps reviewed physical flows bound to their exact source revision and requires a new review after source changes', () => {
-    const article = { title: "Doric's Quest", revision: 15367060, wikitext: '{{Quest details|requirements=None}}\n{{Quest rewards|qp=1|rewards=}}' };
+    const article = { title: "Doric's Quest", revision: 15421947, wikitext: '{{Quest details|requirements=None}}\n{{Quest rewards|qp=1|rewards=}}' };
     expect(questFacts(article, ['old-id'], 'today').resourceFlow?.consumes).toEqual([
       { name: 'Clay', count: 6 }, { name: 'Copper ore', count: 4 }, { name: 'Iron ore', count: 2 },
     ]);

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-87 stages: 59 retained, 27 revised, 0 with a branch, 1 deferred.
+89 stages: 61 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -95,6 +95,8 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-84 Family Crest | quest-fight | yes | Chronozon (170) | safespot | Chronozon | Lobster 5 | Retain |
 | S9-85 One Small Favour | quest-fight | yes | Dwarf gang member (49), Slagilith (92) | melee | Slagilith, Dwarf gang member | Lobster 10 | Retain |
 | S9-86 Another Slice of H.A.M. | quest-fight | yes | H.A.M. Archer (30), H.A.M. Mage (30), Sigmund (64) | other | H.A.M. Archer, H.A.M. Mage, Sigmund | Lobster 10 | Retain |
+| S9-88 Mourning's End Part I | quest-fight | yes | Mourner (11) | melee | Mourner | Trout 3 | Retain |
+| S9-89 Royal Trouble | quest-fight | yes | Giant Sea Snake (149) | melee | Giant Sea Snake | Lobster 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2120,4 +2122,52 @@ Changed:
 Evidence:
 
 - OSRS Wiki Sigmund (second infobox: level 64, 70 hitpoints, max hit 6), H.A.M. Archer and H.A.M. Mage (level 30) and the Another Slice of H.A.M. quick guide, read 2026-11-20.
+
+## S9-88 Mourning's End Part I
+
+**Retain.** Mourning's End Part I: kill a mourner (level 11, 19 hitpoints, max hit 2) in the Arandar pass for the mourner gear.
+
+Quest stage lines: 0.3.
+
+Assumptions:
+
+- The mourner in the pass is the level 11 version (combatFoes.json, wiki infobox), the first of the two the estimate reads.
+
+Alternatives:
+
+- Ranged or Magic from range; the mourner is not aggressive (OSRS Wiki).
+
+Changed:
+
+- 2.190.0: new quest; the level 11 mourner is in combatFoes.json and three trout are a required item.
+
+Evidence:
+
+- OSRS Wiki Mourner (level 11, max hit 2) and the Mourning's End Part I quick guide, read 2026-12-03.
+
+## S9-89 Royal Trouble
+
+**Retain.** Royal Trouble: kill the Giant Sea Snake (level 149, 100 hitpoints, max hit 14 plus poison) under Etceteria.
+
+Quest stage lines: 0.7, 1.20, 2.1.
+
+Assumptions:
+
+- Fought up close: at a distance it only uses ranged attacks (Quest Helper). The estimate reads its wiki stats and the lobsters on the step.
+
+Problems:
+
+- Its poison (9 a hit, OSRS Wiki) is not part of the estimate, so the step carries an antipoison.
+
+Alternatives:
+
+- Ranged with black d'hide and a magic shortbow (i) at about level 70 Ranged, as the Wiki suggests.
+
+Changed:
+
+- 2.190.0: new quest; the snake is in combatFoes.json, ten lobsters and an antipoison are required items.
+
+Evidence:
+
+- OSRS Wiki Giant Sea Snake (level 149, max hit 14) and Royal Trouble (poison hits 9, antipoison strongly recommended), read 2026-12-03.
 

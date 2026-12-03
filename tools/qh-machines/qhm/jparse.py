@@ -291,6 +291,30 @@ class Parser:
         if tok == ('op', '{'):
             self.skip_balanced('{', '}')
             return ('skip', '{...}')
+        if tok == ('id', 'if') and self.peek(1) == ('op', '(') and self.peek(2) == ('id', 'client'):
+            # if (client.getRealSkillLevel(...) >= n) { x = A; } else { x = B; }: the live client picks one definition,
+            # which a generator cannot know; the else one asks the least of the player (Royal Trouble: coal, no
+            # pickaxe). Any other branching on the client stays skipped.
+            self.next()
+            self.skip_balanced('(', ')')
+            def branch():
+                if not self.at('{'):
+                    return None
+                self.next()
+                out = self.block()
+                self.eat('}')
+                return out
+            then = branch()
+            other = branch() if then is not None and self.at('else') and self.next() else None
+            names = lambda ss: sorted(str(s[1]) for s in ss) if all(s[0] == 'assign' for s in ss) else None
+            if then is not None and other is not None and names(then) is not None and names(then) == names(other):
+                return ('multi', other)
+            if then is None:
+                self.skip_statement()
+            if self.at('else'):
+                self.next()
+                self.skip_statement()
+            return ('skip', 'if')
         if tok[0] == 'id' and tok[1] in ('if', 'for', 'while', 'switch', 'try', 'do', 'synchronized'):
             self.skip_statement()
             return ('skip', tok[1])

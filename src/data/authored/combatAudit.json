@@ -3090,6 +3090,74 @@
       "evidence": [
         "OSRS Wiki Sigmund (second infobox: level 64, 70 hitpoints, max hit 6), H.A.M. Archer and H.A.M. Mage (level 30) and the Another Slice of H.A.M. quick guide, read 2026-11-20."
       ]
+    },
+    {
+      "stepId": "S9-88",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Mourning's End Part I: kill a mourner (level 11, 19 hitpoints, max hit 2) in the Arandar pass for the mourner gear.",
+      "enemies": [
+        {
+          "name": "Mourner",
+          "level": 11,
+          "maxHit": 2,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.3"
+      ],
+      "assumptions": [
+        "The mourner in the pass is the level 11 version (combatFoes.json, wiki infobox), the first of the two the estimate reads."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Ranged or Magic from range; the mourner is not aggressive (OSRS Wiki)."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.190.0: new quest; the level 11 mourner is in combatFoes.json and three trout are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Mourner (level 11, max hit 2) and the Mourning's End Part I quick guide, read 2026-12-03."
+      ]
+    },
+    {
+      "stepId": "S9-89",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Royal Trouble: kill the Giant Sea Snake (level 149, 100 hitpoints, max hit 14 plus poison) under Etceteria.",
+      "enemies": [
+        {
+          "name": "Giant Sea Snake",
+          "level": 149,
+          "maxHit": 14,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.7",
+        "1.20",
+        "2.1"
+      ],
+      "assumptions": [
+        "Fought up close: at a distance it only uses ranged attacks (Quest Helper). The estimate reads its wiki stats and the lobsters on the step."
+      ],
+      "problems": [
+        "Its poison (9 a hit, OSRS Wiki) is not part of the estimate, so the step carries an antipoison."
+      ],
+      "alternatives": [
+        "Ranged with black d'hide and a magic shortbow (i) at about level 70 Ranged, as the Wiki suggests."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.190.0: new quest; the snake is in combatFoes.json, ten lobsters and an antipoison are required items."
+      ],
+      "evidence": [
+        "OSRS Wiki Giant Sea Snake (level 149, max hit 14) and Royal Trouble (poison hits 9, antipoison strongly recommended), read 2026-12-03."
+      ]
     }
   ]
 }

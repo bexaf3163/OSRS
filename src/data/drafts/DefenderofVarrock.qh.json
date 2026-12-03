@@ -1,0 +1,1594 @@
+{
+ "title": "Defender of Varrock",
+ "cls": "DefenderOfVarrock",
+ "var": [
+  "varbit",
+  9655
+ ],
+ "members": true,
+ "revision": "b9b93706618a7b7fe7e5ea30e9a9ef35ba09673e",
+ "machine": {
+  "stages": {
+   "0": {
+    "s": "talkToElias"
+   },
+   "2": {
+    "s": "talkToElias"
+   },
+   "4": "n1",
+   "6": "n1",
+   "8": "n1",
+   "10": "n1",
+   "12": "n1",
+   "14": "n3",
+   "16": "n4",
+   "18": "n5",
+   "20": "n5",
+   "22": "n6",
+   "24": "n7",
+   "26": "n8",
+   "28": {
+    "s": "talkToEliasInPalace"
+   },
+   "30": "n9",
+   "32": "n10",
+   "34": "n11",
+   "36": "n12",
+   "38": "n12",
+   "40": "n13",
+   "42": "n14",
+   "44": {
+    "s": "readCensus"
+   },
+   "46": "n15",
+   "48": "n16",
+   "50": "n16",
+   "52": "n17",
+   "54": "n17"
+  },
+  "nodes": {
+   "n1": {
+    "n": "findBase",
+    "c": [
+     [
+      "r1",
+      "n2"
+     ]
+    ],
+    "d": {
+     "s": "talkToElias"
+    }
+   },
+   "n2": {
+    "n": "searchWithElias",
+    "c": [
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 9659,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "inspectPlant"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 9660,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "inspectRock"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 9661,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "inspectPlant2"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 9662,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "inspectBush1"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 9663,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "inspectBush2"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 9664,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "inspectBush3"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 9665,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "inspectTrapdoor"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectTrapdoor"
+    }
+   },
+   "n3": {
+    "n": "exploreBase",
+    "c": [
+     [
+      "r2",
+      {
+       "s": "listenToElias"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectTrapdoor"
+    }
+   },
+   "n4": {
+    "n": "goLookOverBalcony",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        "r1"
+       ]
+      },
+      {
+       "s": "lookOverBalcony"
+      }
+     ],
+     [
+      "r2",
+      {
+       "s": "listenToElias"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectTrapdoor"
+    }
+   },
+   "n5": {
+    "n": "goSeeArrav",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        {
+         "o": "item",
+         "nm": "Bottle of mist",
+         "ids": [
+          28805
+         ],
+         "q": 3
+        }
+       ]
+      },
+      {
+       "s": "openDoorToArrav"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        "r3",
+        "r4"
+       ]
+      },
+      {
+       "s": "collectRedMist"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        {
+         "o": "item",
+         "nm": "Bottle",
+         "ids": [
+          28804,
+          28805
+         ],
+         "q": 3
+        }
+       ]
+      },
+      {
+       "s": "killZombies"
+      }
+     ],
+     [
+      "r2",
+      {
+       "s": "pickupBottles"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectTrapdoor"
+    }
+   },
+   "n6": {
+    "n": "talkToArrav",
+    "c": [
+     [
+      "r2",
+      {
+       "s": "openDoorToArrav"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectTrapdoor"
+    }
+   },
+   "n7": {
+    "n": "goToNextSection",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        {
+         "o": "item",
+         "nm": "Bottle of mist",
+         "ids": [
+          28805
+         ],
+         "q": 3
+        }
+       ]
+      },
+      {
+       "s": "goThroughSecondGate"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        "r3",
+        "r4"
+       ]
+      },
+      {
+       "s": "collectRedMistAgain"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        {
+         "o": "item",
+         "nm": "Bottle",
+         "ids": [
+          28804,
+          28805
+         ],
+         "q": 3
+        }
+       ]
+      },
+      {
+       "s": "killZombiesAgain"
+      }
+     ],
+     [
+      "r2",
+      {
+       "s": "pickupBottlesAgain"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectTrapdoor"
+    }
+   },
+   "n8": {
+    "n": "goLookOverSecondBalcony",
+    "c": [
+     [
+      "r2",
+      {
+       "s": "lookOverSecondBalcony"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectTrapdoor"
+    }
+   },
+   "n9": {
+    "n": "goTalkToRovin",
+    "c": [
+     [
+      "r5",
+      {
+       "s": "talkToRovin"
+      }
+     ],
+     [
+      "r6",
+      {
+       "s": "goUpToRovin2"
+      }
+     ]
+    ],
+    "d": {
+     "s": "goUpToRovin"
+    }
+   },
+   "n10": {
+    "n": "goTalkToRamarno",
+    "c": [
+     [
+      "r7",
+      {
+       "s": "talkToRamarno"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterCamdozaal"
+    }
+   },
+   "n11": {
+    "n": "goUseForge",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r7",
+        {
+         "o": "item",
+         "nm": "Imbued barronite",
+         "ids": [
+          28806
+         ]
+        }
+       ]
+      },
+      {
+       "s": "useBarroniteOnForge"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Chaos core",
+         "ids": [
+          25700
+         ]
+        },
+        "r8"
+       ]
+      },
+      {
+       "s": "useCoreOnDeposit"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r7",
+        "r8"
+       ]
+      },
+      {
+       "s": "killChaosGolems"
+      }
+     ],
+     [
+      "r7",
+      {
+       "s": "mineBarronite"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterCamdozaal"
+    }
+   },
+   "n12": {
+    "n": "goReturnToRovin",
+    "c": [
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         2899,
+         4934,
+         3934,
+         4975,
+         2,
+         2
+        ]
+       ]
+      },
+      {
+       "s": "talkToRovinAfterForge"
+      }
+     ],
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         2899,
+         4934,
+         3934,
+         4975,
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "s": "goToF2ForRovin"
+      }
+     ],
+     [
+      "r9",
+      {
+       "s": "goToF1ForRovin"
+      }
+     ]
+    ],
+    "d": {
+     "s": "goToF1ForRovinNonInstance"
+    }
+   },
+   "n13": {
+    "n": "goTalkToReldo",
+    "c": [
+     [
+      "r5",
+      {
+       "s": "goToF1ForReldo"
+      }
+     ],
+     [
+      "r6",
+      {
+       "s": "goToF0ForReldo"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToReldo"
+    }
+   },
+   "n14": {
+    "n": "goReadList",
+    "c": [
+     [
+      {
+       "o": "item",
+       "nm": "List of elders",
+       "ids": [
+        28808
+       ]
+      },
+      {
+       "s": "readList"
+      }
+     ]
+    ],
+    "d": {
+     "s": "searchScrolls"
+    }
+   },
+   "n15": {
+    "n": "talkToCandidates",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "nor",
+         "a": [
+          "r10"
+         ]
+        },
+        "r9"
+       ]
+      },
+      {
+       "s": "talkToRoald"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r10"
+       ]
+      },
+      {
+       "s": "talkToRoaldOutsideInstance"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "nor",
+         "a": [
+          "r11"
+         ]
+        },
+        "r9"
+       ]
+      },
+      {
+       "s": "talkToAeonisig"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r11"
+       ]
+      },
+      {
+       "s": "talkToAeonisigOutsideInstance"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "nor",
+         "a": [
+          "r12"
+         ]
+        },
+        "r9"
+       ]
+      },
+      {
+       "s": "talkToPrysin"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r12"
+       ]
+      },
+      {
+       "s": "talkToPrysinOutsideInstance"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "nor",
+         "a": [
+          "r13"
+         ]
+        },
+        "r9"
+       ]
+      },
+      {
+       "s": "talkToRomeoFromInstance"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r13"
+       ]
+      },
+      {
+       "s": "talkToRomeo"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "nor",
+         "a": [
+          "r14"
+         ]
+        },
+        "r9"
+       ]
+      },
+      {
+       "s": "talkToHorvikFromInstance"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r14"
+       ]
+      },
+      {
+       "s": "talkToHorvik"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "nor",
+         "a": [
+          {
+           "o": "vb",
+           "id": 9676,
+           "v": 1
+          }
+         ]
+        },
+        "r9"
+       ]
+      },
+      {
+       "s": "talkToHalenFromInstance"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToHalen"
+    }
+   },
+   "n16": {
+    "n": "goTalkToDim",
+    "c": [
+     [
+      "r9",
+      {
+       "s": "talkToDimintheisFromInstance"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToDimintheis"
+    }
+   },
+   "n17": {
+    "n": "goFinishQuest",
+    "c": [
+     [
+      "r5",
+      {
+       "s": "finishQuest"
+      }
+     ],
+     [
+      "r6",
+      {
+       "s": "goToF2ToFinish"
+      }
+     ]
+    ],
+    "d": {
+     "s": "goToF1ToFinish"
+    }
+   }
+  },
+  "reqs": {
+   "r1": {
+    "o": "vp",
+    "id": 447,
+    "vs": [
+     12610,
+     12611,
+     12754
+    ],
+    "sh": 16
+   },
+   "r2": {
+    "o": "zone",
+    "z": [
+     [
+      3520,
+      4544,
+      3584,
+      4608,
+      0,
+      2
+     ]
+    ]
+   },
+   "r3": {
+    "o": "item",
+    "nm": "Bottle",
+    "ids": [
+     28804,
+     28805
+    ]
+   },
+   "r4": {
+    "o": "obj",
+    "ids": [
+     50690
+    ]
+   },
+   "r5": {
+    "o": "zone",
+    "z": [
+     [
+      3200,
+      3494,
+      3206,
+      3500,
+      2,
+      2
+     ]
+    ]
+   },
+   "r6": {
+    "o": "zone",
+    "z": [
+     [
+      3200,
+      3490,
+      3206,
+      3500,
+      1,
+      1
+     ]
+    ]
+   },
+   "r7": {
+    "o": "zone",
+    "z": [
+     [
+      2897,
+      5757,
+      3047,
+      5869,
+      0,
+      0
+     ]
+    ]
+   },
+   "r8": {
+    "o": "item",
+    "nm": "Barronite deposit",
+    "ids": [
+     25684
+    ]
+   },
+   "r9": {
+    "o": "zone",
+    "z": [
+     [
+      3904,
+      4928,
+      3968,
+      4992,
+      0,
+      2
+     ]
+    ]
+   },
+   "r10": {
+    "o": "vb",
+    "id": 9669,
+    "v": 1
+   },
+   "r11": {
+    "o": "vb",
+    "id": 9670,
+    "v": 1
+   },
+   "r12": {
+    "o": "vb",
+    "id": 9671,
+    "v": 1
+   },
+   "r13": {
+    "o": "vb",
+    "id": 9673,
+    "v": 1
+   },
+   "r14": {
+    "o": "vb",
+    "id": 9672,
+    "v": 1
+   }
+  },
+  "alias": {
+   "collectRedMist": [
+    "killZombies"
+   ],
+   "pickupBottlesAgain": [
+    "goThroughSecondGate"
+   ],
+   "killZombiesAgain": [
+    "goThroughSecondGate"
+   ],
+   "collectRedMistAgain": [
+    "goThroughSecondGate"
+   ],
+   "goUpToRovin": [
+    "talkToRovin"
+   ],
+   "goUpToRovin2": [
+    "talkToRovin"
+   ],
+   "goToF1ForRovinNonInstance": [
+    "talkToRovinAfterForge"
+   ],
+   "goToF1ForRovin": [
+    "talkToRovinAfterForge"
+   ],
+   "goToF2ForRovin": [
+    "talkToRovinAfterForge"
+   ],
+   "goToF1ForReldo": [
+    "talkToReldo"
+   ],
+   "goToF0ForReldo": [
+    "talkToReldo"
+   ],
+   "talkToHalenFromInstance": [
+    "talkToHalen"
+   ],
+   "talkToRoaldOutsideInstance": [
+    "talkToRoald"
+   ],
+   "talkToAeonisigOutsideInstance": [
+    "talkToAeonisig"
+   ],
+   "talkToPrysinOutsideInstance": [
+    "talkToPrysin"
+   ],
+   "talkToRomeoFromInstance": [
+    "talkToRomeo"
+   ],
+   "talkToHorvikFromInstance": [
+    "talkToHorvik"
+   ],
+   "talkToDimintheisFromInstance": [
+    "talkToDimintheis"
+   ],
+   "goToF1ToFinish": [
+    "finishQuest"
+   ],
+   "goToF2ToFinish": [
+    "finishQuest"
+   ]
+  }
+ },
+ "unknown": {},
+ "steps": {
+  "talkToElias": {
+   "typ": "NpcStep",
+   "wp": [
+    3283,
+    3501,
+    0
+   ],
+   "ids": [
+    12610
+   ],
+   "text": "Talk to Elias White in the Jolly Boar Inn north-east of Varrock."
+  },
+  "inspectTrapdoor": {
+   "typ": "ObjectStep",
+   "wp": [
+    3343,
+    3515,
+    0
+   ],
+   "ids": [
+    50689
+   ],
+   "text": "Enter the trapdoor to the north, near to the wilderness ditch."
+  },
+  "inspectPlant": {
+   "typ": "ObjectStep",
+   "wp": [
+    3280,
+    3516,
+    0
+   ],
+   "ids": [
+    50662
+   ],
+   "text": "Inspect the plant north of the pub."
+  },
+  "inspectRock": {
+   "typ": "ObjectStep",
+   "wp": [
+    3260,
+    3514,
+    0
+   ],
+   "ids": [
+    50664
+   ],
+   "text": "Inspect the small rocks to the west."
+  },
+  "inspectPlant2": {
+   "typ": "ObjectStep",
+   "wp": [
+    3269,
+    3480,
+    0
+   ],
+   "ids": [
+    50669
+   ],
+   "text": "Follow the path to the south and inspect the plant south west of the Jolly Boar Inn."
+  },
+  "inspectBush1": {
+   "typ": "ObjectStep",
+   "wp": [
+    3293,
+    3463,
+    0
+   ],
+   "ids": [
+    50670
+   ],
+   "text": "Continue south-east of the Saradomin statue, and inspect the bush there."
+  },
+  "inspectBush2": {
+   "typ": "ObjectStep",
+   "wp": [
+    3325,
+    3470,
+    0
+   ],
+   "ids": [
+    50667
+   ],
+   "text": "Search the bush next to the gate to the east, by the gate to Silvarea."
+  },
+  "inspectBush3": {
+   "typ": "ObjectStep",
+   "wp": [
+    3349,
+    3495,
+    0
+   ],
+   "ids": [
+    50668
+   ],
+   "text": "Inspect the small bush further to the east."
+  },
+  "listenToElias": {
+   "typ": "NpcStep",
+   "wp": [
+    3560,
+    4551,
+    0
+   ],
+   "ids": [
+    12610
+   ],
+   "text": "Talk to Elias in the dungeon."
+  },
+  "lookOverBalcony": {
+   "typ": "ObjectStep",
+   "wp": [
+    3564,
+    4569,
+    0
+   ],
+   "ids": [
+    50154
+   ],
+   "text": "Look over the balcony to the north."
+  },
+  "openDoorToArrav": {
+   "typ": "ObjectStep",
+   "wp": [
+    3536,
+    4571,
+    0
+   ],
+   "ids": [
+    50149
+   ],
+   "text": "Go through the gate, and finish the cutscene with Arrav. If you skip it, try re-entering the gate."
+  },
+  "collectRedMist": {
+   "typ": "ObjectStep",
+   "wp": null,
+   "ids": [
+    50690
+   ],
+   "text": "Collect the red mist in a bottle."
+  },
+  "killZombies": {
+   "typ": "NpcStep",
+   "wp": null,
+   "ids": [
+    12720
+   ],
+   "text": "Kill armoured zombies and fill the 3 bottles with the clouds they leave behind."
+  },
+  "pickupBottles": {
+   "typ": "ItemStep",
+   "wp": [
+    3537,
+    4572,
+    0
+   ],
+   "ids": [],
+   "text": "Pick up 3 bottles nearby."
+  },
+  "goThroughSecondGate": {
+   "typ": "ObjectStep",
+   "wp": [
+    3540,
+    4597,
+    0
+   ],
+   "ids": [
+    50150
+   ],
+   "text": "Kill zombies to fill 3 bottles with mist again, and continue deeper into the dungeon."
+  },
+  "pickupBottlesAgain": {
+   "typ": "ItemStep",
+   "wp": [
+    3537,
+    4572,
+    0
+   ],
+   "ids": [],
+   "text": "Pick up 3 bottles nearby."
+  },
+  "killZombiesAgain": {
+   "typ": "NpcStep",
+   "wp": null,
+   "ids": [
+    12720
+   ],
+   "text": "Kill armoured zombies and fill 3 the bottles with the clouds they leave behind."
+  },
+  "collectRedMistAgain": {
+   "typ": "ObjectStep",
+   "wp": null,
+   "ids": [
+    50690
+   ],
+   "text": "Collect the red mist in a bottle."
+  },
+  "lookOverSecondBalcony": {
+   "typ": "ObjectStep",
+   "wp": [
+    3562,
+    4591,
+    0
+   ],
+   "ids": [
+    50159
+   ],
+   "text": "Look over the balcony facing over the zombie army."
+  },
+  "talkToEliasInPalace": {
+   "typ": "NpcStep",
+   "wp": [
+    3208,
+    3475,
+    0
+   ],
+   "ids": [
+    12610
+   ],
+   "text": "Report back to Elias White in the Varrock Palace."
+  },
+  "goUpToRovin": {
+   "typ": "ObjectStep",
+   "wp": [
+    3203,
+    3498,
+    0
+   ],
+   "ids": [
+    11790
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle."
+  },
+  "talkToRovin": {
+   "typ": "NpcStep",
+   "wp": [
+    3205,
+    3498,
+    2
+   ],
+   "ids": [
+    5085
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle."
+  },
+  "goUpToRovin2": {
+   "typ": "ObjectStep",
+   "wp": [
+    3203,
+    3498,
+    1
+   ],
+   "ids": [
+    11792
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle."
+  },
+  "enterCamdozaal": {
+   "typ": "ObjectStep",
+   "wp": [
+    3000,
+    3494,
+    0
+   ],
+   "ids": [
+    41357
+   ],
+   "text": "Enter Camdozaal, west of Ice Mountain."
+  },
+  "talkToRamarno": {
+   "typ": "NpcStep",
+   "wp": [
+    2959,
+    5809,
+    0
+   ],
+   "ids": [
+    10685
+   ],
+   "text": "Talk to Ramarno to the north by the sacred forge."
+  },
+  "useBarroniteOnForge": {
+   "typ": "ObjectStep",
+   "wp": [
+    2957,
+    5811,
+    0
+   ],
+   "ids": [
+    41411
+   ],
+   "text": "Use the imbued barronite on the sacred forge."
+  },
+  "useCoreOnDeposit": {
+   "typ": "DetailedQuestStep",
+   "wp": null,
+   "ids": [],
+   "text": "Use a chaos core on a barronite deposit."
+  },
+  "killChaosGolems": {
+   "typ": "NpcStep",
+   "wp": [
+    3022,
+    5782,
+    0
+   ],
+   "ids": [
+    10689
+   ],
+   "text": "Kill chaos golems in the eastern cavern for a chaos core."
+  },
+  "mineBarronite": {
+   "typ": "ObjectStep",
+   "wp": [
+    2941,
+    5810,
+    0
+   ],
+   "ids": [
+    41547
+   ],
+   "text": "Mine a barronite deposit."
+  },
+  "goToF1ForRovinNonInstance": {
+   "typ": "ObjectStep",
+   "wp": [
+    3203,
+    3498,
+    0
+   ],
+   "ids": [
+    11790
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle."
+  },
+  "talkToRovinAfterForge": {
+   "typ": "NpcStep",
+   "wp": [
+    3906,
+    4969,
+    2
+   ],
+   "ids": [
+    12627
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle."
+  },
+  "goToF1ForRovin": {
+   "typ": "ObjectStep",
+   "wp": [
+    3906,
+    4969,
+    0
+   ],
+   "ids": [
+    11790
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle."
+  },
+  "goToF2ForRovin": {
+   "typ": "ObjectStep",
+   "wp": [
+    3906,
+    4969,
+    1
+   ],
+   "ids": [
+    11792
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle."
+  },
+  "talkToReldo": {
+   "typ": "NpcStep",
+   "wp": [
+    3914,
+    4966,
+    0
+   ],
+   "ids": [
+    12626
+   ],
+   "text": "Talk to Reldo in the Varrock Castle library."
+  },
+  "goToF1ForReldo": {
+   "typ": "ObjectStep",
+   "wp": [
+    3906,
+    4969,
+    2
+   ],
+   "ids": [
+    11793
+   ],
+   "text": "Go to the bottom floor and talk to Reldo in the castle library."
+  },
+  "goToF0ForReldo": {
+   "typ": "ObjectStep",
+   "wp": [
+    3906,
+    4969,
+    1
+   ],
+   "ids": [
+    11792
+   ],
+   "text": "Go to the bottom floor and talk to Reldo in the castle library."
+  },
+  "searchScrolls": {
+   "typ": "ObjectStep",
+   "wp": [
+    3920,
+    4968,
+    0
+   ],
+   "ids": [
+    50118
+   ],
+   "text": "Search the scrolls in the north-east of the library."
+  },
+  "readList": {
+   "typ": "ItemStep",
+   "wp": null,
+   "ids": [],
+   "text": "Read the list of elders."
+  },
+  "readCensus": {
+   "typ": "ObjectStep",
+   "wp": [
+    3918,
+    4969,
+    0
+   ],
+   "ids": [
+    50116
+   ],
+   "text": "Read the Varrock Census."
+  },
+  "talkToHalen": {
+   "typ": "NpcStep",
+   "wp": [
+    3257,
+    3448,
+    0
+   ],
+   "ids": [
+    5214
+   ],
+   "text": "Talk to Curator Haig in the Varrock Museum."
+  },
+  "talkToHalenFromInstance": {
+   "typ": "NpcStep",
+   "wp": [
+    3964,
+    4920,
+    0
+   ],
+   "ids": [
+    5214
+   ],
+   "text": "Talk to Curator Haig in the Varrock Museum."
+  },
+  "talkToRoald": {
+   "typ": "NpcStep",
+   "wp": [
+    3926,
+    4945,
+    0
+   ],
+   "ids": [
+    12621
+   ],
+   "text": "Talk to King Roald."
+  },
+  "talkToRoaldOutsideInstance": {
+   "typ": "NpcStep",
+   "wp": [
+    3221,
+    3473,
+    0
+   ],
+   "ids": [
+    1399
+   ],
+   "text": "Talk to King Roald."
+  },
+  "talkToAeonisig": {
+   "typ": "NpcStep",
+   "wp": [
+    3926,
+    4945,
+    0
+   ],
+   "ids": [
+    12620
+   ],
+   "text": "Talk to Aeonisig Raispher next to King Roald."
+  },
+  "talkToAeonisigOutsideInstance": {
+   "typ": "NpcStep",
+   "wp": [
+    3221,
+    3473,
+    0
+   ],
+   "ids": [
+    3774
+   ],
+   "text": "Talk to Aeonisig Raispher next to King Roald."
+  },
+  "talkToPrysin": {
+   "typ": "NpcStep",
+   "wp": [
+    3908,
+    4944,
+    0
+   ],
+   "ids": [
+    12622
+   ],
+   "text": "Talk to Sir Prysin in the south west corner of Varrock Castle."
+  },
+  "talkToPrysinOutsideInstance": {
+   "typ": "NpcStep",
+   "wp": [
+    3203,
+    3472,
+    0
+   ],
+   "ids": [
+    5083
+   ],
+   "text": "Talk to Sir Prysin in the south west corner of Varrock Castle."
+  },
+  "talkToRomeoFromInstance": {
+   "typ": "NpcStep",
+   "wp": [
+    3915,
+    4900,
+    0
+   ],
+   "ids": [
+    5037
+   ],
+   "text": "Talk to Romeo in Varrock Square"
+  },
+  "talkToRomeo": {
+   "typ": "NpcStep",
+   "wp": [
+    3211,
+    3422,
+    0
+   ],
+   "ids": [
+    5037
+   ],
+   "text": "Talk to Romeo in Varrock Square."
+  },
+  "talkToHorvikFromInstance": {
+   "typ": "NpcStep",
+   "wp": [
+    3933,
+    4908,
+    0
+   ],
+   "ids": [
+    2882
+   ],
+   "text": "Talk to Horvik north-east of Varrock Square."
+  },
+  "talkToHorvik": {
+   "typ": "NpcStep",
+   "wp": [
+    3229,
+    3436,
+    0
+   ],
+   "ids": [
+    2882
+   ],
+   "text": "Talk to Horvik north-east of Varrock Square."
+  },
+  "talkToDimintheis": {
+   "typ": "NpcStep",
+   "wp": [
+    3280,
+    3404,
+    0
+   ],
+   "ids": [
+    4984
+   ],
+   "text": "Talk to Dimintheis in the south-east of Varrock."
+  },
+  "talkToDimintheisFromInstance": {
+   "typ": "NpcStep",
+   "wp": [
+    3952,
+    4897,
+    0
+   ],
+   "ids": [
+    4984
+   ],
+   "text": "Talk to Dimintheis in the south-east of Varrock."
+  },
+  "goToF1ToFinish": {
+   "typ": "ObjectStep",
+   "wp": [
+    3203,
+    3498,
+    0
+   ],
+   "ids": [
+    11790
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle to finish the quest."
+  },
+  "finishQuest": {
+   "typ": "NpcStep",
+   "wp": [
+    3205,
+    3498,
+    2
+   ],
+   "ids": [
+    5085
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle to finish the quest."
+  },
+  "goToF2ToFinish": {
+   "typ": "ObjectStep",
+   "wp": [
+    3203,
+    3498,
+    1
+   ],
+   "ids": [
+    11792
+   ],
+   "text": "Talk to Captain Rovin upstairs in the north west of Varrock Castle to finish the quest."
+  }
+ }
+}
