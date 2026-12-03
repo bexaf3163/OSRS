@@ -126,7 +126,7 @@ export function rateKeyOf(s: PlayerState): string {
 export interface ItemScope { id: string; has: (key: string) => boolean; levels: ReadonlySet<string>; quests: ReadonlySet<string> }
 const scopedKeys = new WeakMap<PlayerState, Map<string, string>>();
 /** rateKeyOf with only the scope's owned items, levels and quests: states that differ elsewhere (a log chopped or a Woodcutting
- * level while training Crafting, a quest no training reads) share training forecasts. Coins and worn gear stay whole. */
+ * level while training Crafting, a quest no training reads) share training forecasts. Worn gear is kept by the same scope; coins stay whole. */
 export function scopedRateKeyOf(s: PlayerState, scope: ItemScope): string {
   let byScope = scopedKeys.get(s);
   if (!byScope) scopedKeys.set(s, byScope = new Map());
@@ -134,8 +134,11 @@ export function scopedRateKeyOf(s: PlayerState, scope: ItemScope): string {
   if (id === undefined) {
     const rest = rateKeyOf({ ...s, levels: picked(s.levels, scope, l => Object.fromEntries(Object.entries(l).filter(([k]) => scope.levels.has(k)))),
       quests: picked(s.quests, scope, q => (q.known ? { ...q, value: q.value.filter(x => scope.quests.has(nameKey(x))) } : q)),
-      owned: s.owned && { ...s.owned, items: NO_ITEMS } });
-    const full = `${scope.id}|${rest}|${s.owned ? scopedItemsOf(s.owned.items, scope) : '-'}`;
+      owned: s.owned && { ...s.owned, items: NO_ITEMS },
+      // Worn gear by the same scope: a skill that fights keeps all of it (FIGHT_ITEMS), others only their tools (route gate part 2, 2.191.0).
+      equipment: picked(s.equipment, scope, e => Object.fromEntries(Object.entries(e).filter(([, v]) => scope.has(nameKey(v))))),
+      equipmentItems: s.equipmentItems && picked(s.equipmentItems, scope, w => w.filter(i => scope.has(nameKey(i.name)))) });
+    const full =`${scope.id}|${rest}|${s.owned ? scopedItemsOf(s.owned.items, scope) : '-'}`;
     id = scopedIds.get(full);
     if (id === undefined) {
       // Ids keep counting after a clear, so a key never takes an id another key's cached result still holds.
