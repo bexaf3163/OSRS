@@ -77,6 +77,24 @@
       "It has a 30% weakness to wind spells and no magic defence, so the estimate casts Wind Blast from a spot it cannot reach."
     ]
   },
+  "Champion of Scabaras": {
+    "url": "https://oldschool.runescape.wiki/w/Champion_of_Scabaras",
+    "prayer": { "name": "Protect from Magic", "level": 37, "distance": "a few tiles away, where he only casts" },
+    "facts": [
+      "The Champion attacks with shadow magic and with melee up close; the Wiki advises Protect from Magic throughout and ranged attacks from a distance, as his ranged defence is 5 (OSRS Wiki Champion of Scabaras).",
+      "His Shadow Burst is escaped by running away, the Shadow Rift is destroyed before it explodes and the scarab swarm is killed, so the estimate counts none of them.",
+      "Protect from Magic needs Prayer 37 (OSRS Wiki)."
+    ]
+  },
+  "Menaphite Akh": {
+    "url": "https://oldschool.runescape.wiki/w/Menaphite_Akh",
+    "prayer": { "name": "Protect from Melee", "level": 43, "distance": "next to her, as the Wiki advises melee" },
+    "facts": [
+      "The Akh slashes with a dragon scimitar and has very high magic and ranged defence, so the Wiki advises melee with Protect from Melee (OSRS Wiki Menaphite Akh).",
+      "Her lightning is dodged by walking behind her, and the estimate does not count her shadow's ranged and magic hits.",
+      "Protect from Melee needs Prayer 43 (OSRS Wiki)."
+    ]
+  },
   "Mosschin": {
     "url": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins",
     "prayer": { "name": "Protect from Magic", "level": 37, "distance": "a few tiles away, where he only casts" },

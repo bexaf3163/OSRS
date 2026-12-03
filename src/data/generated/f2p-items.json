@@ -15544,6 +15544,51 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lumbridge_teleport_(tablet)"
   },
   {
+    "id": 975,
+    "nameEn": "Machete",
+    "examine": "A jungle-specific slashing device.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Machete.png",
+    "value": 40,
+    "highAlch": 24,
+    "lowAlch": 16,
+    "buyLocations": [
+      {
+        "shopName": "Little Shop of Horace",
+        "location": "Hosidius",
+        "owner": "Horace",
+        "price": 50,
+        "stock": 1,
+        "members": true
+      },
+      {
+        "shopName": "Obli's General Store.",
+        "location": "Shilo Village",
+        "owner": "Obli",
+        "price": 52,
+        "stock": 50,
+        "members": true
+      },
+      {
+        "shopName": "Jiminua's Jungle Store.",
+        "location": "Karamja",
+        "owner": "Jiminua",
+        "price": 52,
+        "stock": 50,
+        "members": true
+      },
+      {
+        "shopName": "Rasolo the Wandering Merchant",
+        "location": "South of Baxtorian Falls",
+        "owner": "Rasolo",
+        "price": 80,
+        "stock": 1,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Machete"
+  },
+  {
     "id": 11259,
     "nameEn": "Magic insect net",
     "examine": "For catching insects.",
@@ -21752,6 +21797,24 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Red_dye"
   },
   {
+    "id": 4610,
+    "nameEn": "Red hot sauce",
+    "examine": "The bottle feels warm.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Red_hot_sauce.png",
+    "value": 1,
+    "buyLocations": [
+      {
+        "shopName": "Ali the Kebab seller",
+        "location": "",
+        "price": 0,
+        "stock": "∞",
+        "members": false
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Red_hot_sauce"
+  },
+  {
     "id": 223,
     "nameEn": "Red spiders' eggs",
     "examine": "Ewww!",
@@ -27724,6 +27787,59 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Super_strength"
   },
   {
+    "id": 6034,
+    "nameEn": "Supercompost",
+    "examine": "Super-good for the smallest or largest of plants.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Supercompost.png",
+    "value": 85,
+    "highAlch": 51,
+    "lowAlch": 34,
+    "dropSources": [
+      {
+        "monster": "Zygomite#Level 74",
+        "combatLevel": null,
+        "rate": "6/143"
+      },
+      {
+        "monster": "Zygomite#Level 86",
+        "combatLevel": null,
+        "rate": "6/146"
+      },
+      {
+        "monster": "Ancient Zygomite",
+        "combatLevel": 109,
+        "rate": "64/590"
+      },
+      {
+        "monster": "Callisto",
+        "combatLevel": 470,
+        "rate": "4/126"
+      },
+      {
+        "monster": "Vet'ion",
+        "combatLevel": 454,
+        "rate": "4/126"
+      },
+      {
+        "monster": "Venenatis",
+        "combatLevel": 464,
+        "rate": "4/126"
+      },
+      {
+        "monster": "Artio",
+        "combatLevel": 320,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Calvar'ion",
+        "combatLevel": 264,
+        "rate": "4/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Supercompost"
+  },
+  {
     "id": 1941,
     "nameEn": "Swamp paste",
     "examine": "A tar-like substance mixed with flour and warmed.",
@@ -28794,6 +28910,15 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tuna"
+  },
+  {
+    "id": 4601,
+    "nameEn": "Ugthanki dung",
+    "examine": "Dung of the Camelus Horribleus variety.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ugthanki_dung.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ugthanki_dung"
   },
   {
     "id": 21483,

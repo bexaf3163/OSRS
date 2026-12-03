@@ -1257,6 +1257,10 @@
    "buy": 4000,
    "sell": 3772
   },
+  "Machete": {
+   "buy": 1000,
+   "sell": 695
+  },
   "Cheese": {
    "buy": 54,
    "sell": 53

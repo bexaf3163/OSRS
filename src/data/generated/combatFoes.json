@@ -3854,6 +3854,213 @@
       "aggressive": true
     },
     {
+      "name": "Head Menaphite Guard",
+      "combat": 174,
+      "members": true,
+      "hitpoints": 180,
+      "attackLevel": 180,
+      "strengthLevel": 150,
+      "defenceLevel": 150,
+      "magicLevel": 150,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 30,
+        "crush": 30,
+        "magic": 0,
+        "ranged": 50
+      },
+      "attackStyle": "stab",
+      "maxHit": 16,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Scarab Mage",
+      "version": "Level 66 (Contact!)",
+      "combat": 66,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 90,
+      "strengthLevel": 90,
+      "defenceLevel": 90,
+      "magicLevel": 70,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 40,
+        "slash": 90,
+        "crush": 90,
+        "magic": 34,
+        "ranged": 0
+      },
+      "attackStyle": "magic",
+      "maxHit": 17,
+      "speedTicks": 15,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Scarab Mage",
+      "version": "Level 93",
+      "combat": 93,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 90,
+      "strengthLevel": 90,
+      "defenceLevel": 90,
+      "magicLevel": 70,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 40,
+        "slash": 90,
+        "crush": 90,
+        "magic": 34,
+        "ranged": 0
+      },
+      "attackStyle": "magic",
+      "maxHit": 17,
+      "speedTicks": 15,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Scarab Mage",
+      "version": "Level 119 (Beneath Cursed Sands)",
+      "combat": 119,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 60,
+      "magicLevel": 100,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 20,
+        "crush": 20,
+        "magic": 30,
+        "ranged": 0
+      },
+      "attackStyle": "magic",
+      "maxHit": 16,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Champion of Scabaras",
+      "combat": 379,
+      "members": true,
+      "hitpoints": 600,
+      "attackLevel": 160,
+      "strengthLevel": 160,
+      "defenceLevel": 160,
+      "magicLevel": 160,
+      "attackBonus": 28,
+      "defence": {
+        "stab": 120,
+        "slash": 160,
+        "crush": 160,
+        "magic": 340,
+        "ranged": 5
+      },
+      "attackStyle": "magic",
+      "maxHit": 24,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 35
+      }
+    },
+    {
+      "name": "Menaphite Akh",
+      "combat": 351,
+      "members": true,
+      "hitpoints": 480,
+      "attackLevel": 150,
+      "strengthLevel": 150,
+      "defenceLevel": 140,
+      "magicLevel": 150,
+      "attackBonus": 46,
+      "defence": {
+        "stab": 5,
+        "slash": 30,
+        "crush": 30,
+        "magic": 280,
+        "ranged": 180
+      },
+      "attackStyle": "slash",
+      "maxHit": 22,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Baby Roc",
+      "combat": 75,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 70,
+      "strengthLevel": 70,
+      "defenceLevel": 70,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 150,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 30
+      }
+    },
+    {
+      "name": "Giant Roc",
+      "combat": 172,
+      "members": true,
+      "hitpoints": 250,
+      "attackLevel": 130,
+      "strengthLevel": 130,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 150,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 14,
+      "speedTicks": 6,
+      "aggressive": true,
+      "xpBonus": -90,
+      "weakness": {
+        "element": "air",
+        "percent": 35
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

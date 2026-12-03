@@ -16663,5 +16663,323 @@
         "questName": "The Slug Menace"
       }
     }
+  },
+  {
+    "id": "S9-102",
+    "stage": 9,
+    "type": "quest",
+    "title": "Bone Voyage",
+    "qp": 1,
+    "requires": [
+      "S7-18",
+      "S7-05",
+      "S2-06",
+      "S9-27",
+      "S7-16",
+      "S8-01"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bone_Voyage",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Bone_Voyage/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3260,3450,0",
+    "mapLocation": {
+      "x": 3260,
+      "y": 3450,
+      "plane": 0,
+      "label": "The Varrock Museum"
+    },
+    "npc": {
+      "nameEn": "Curator Haig Halen",
+      "location": "The Varrock Museum",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Curator_Haig_Halen"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Vodka",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange, or from The Asp & Snake Bar in Pollnivneach for 5 gp.",
+        "wikiItemId": 2015,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Vodka.png"
+      },
+      {
+        "nameEn": "Marrentill potion (unf)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 93,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Marrentill_potion_(unf).png"
+      }
+    ],
+    "reward": "1 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Curator Haig Halen"
+      ],
+      "dialogChoices": [
+        "Have you any interesting news?",
+        "Sign me up!",
+        "I'm here on behalf of the museum archaeological team.",
+        "Yep, that would be me.",
+        "I'm aware, no need to tell me about them.",
+        "Ever made any cursed voyages?",
+        "Talk about lucky charms.",
+        "I'm making a cursed voyage.",
+        "I'm ready, let's go."
+      ],
+      "highlightItems": [
+        "Vodka",
+        "Marrentill potion (unf)"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Bone Voyage"
+      }
+    }
+  },
+  {
+    "id": "S9-103",
+    "stage": 9,
+    "type": "quest",
+    "title": "Beneath Cursed Sands",
+    "qp": 2,
+    "requires": [
+      "S9-77"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Beneath_Cursed_Sands",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Beneath_Cursed_Sands/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3309,2779,0",
+    "mapLocation": {
+      "x": 3309,
+      "y": 2779,
+      "plane": 0,
+      "label": "Her stall in Sophanem"
+    },
+    "npc": {
+      "nameEn": "Jamila",
+      "location": "Her stall in Sophanem",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Jamila"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coal",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 45 gp.",
+        "wikiItemId": 453,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coal.png"
+      },
+      {
+        "nameEn": "Iron bar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 28 gp.",
+        "wikiItemId": 2351,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_bar.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 1 gp.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lumbridge General Store in Lumbridge for 3 gp.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: the Champion of Scabaras and the Menaphite Akh are fought up close. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Head Menaphite Guard",
+      "Scarab Mage",
+      "Champion of Scabaras",
+      "Menaphite Akh"
+    ],
+    "reward": "2 QP, 50,000 Agility XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Jamila"
+      ],
+      "dialogChoices": [
+        "What's this special item?",
+        "Yes.",
+        "Let's go."
+      ],
+      "highlightItems": [
+        "Coal",
+        "Iron bar",
+        "Tinderbox",
+        "Spade"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Beneath Cursed Sands"
+      }
+    }
+  },
+  {
+    "id": "S9-104",
+    "stage": 9,
+    "type": "quest",
+    "title": "My Arm's Big Adventure",
+    "qp": 1,
+    "requires": [
+      "S9-30",
+      "S9-42",
+      "S7-14"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/My_Arm's_Big_Adventure",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/My_Arm's_Big_Adventure/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2845,10056,0",
+    "mapLocation": {
+      "x": 2845,
+      "y": 10056,
+      "plane": 0,
+      "label": "The Troll Stronghold kitchen"
+    },
+    "npc": {
+      "nameEn": "Burntmeat",
+      "location": "The Troll Stronghold kitchen",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Burntmeat"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Bucket",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 2 gp.",
+        "wikiItemId": 1925,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bucket.png"
+      },
+      {
+        "nameEn": "Ugthanki dung",
+        "amount": 3,
+        "howToGet": "Use red hot sauce on the camel trough behind Ali the Camel Man's tent in Pollnivneach, then use a bucket on the dung.",
+        "wikiItemId": 4601,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ugthanki_dung.png",
+        "inStep": true
+      },
+      {
+        "nameEn": "Red hot sauce",
+        "amount": 1,
+        "howToGet": "Get it from Ali the Kebab seller in Pollnivneach, one bottle at a time.",
+        "wikiItemId": 4610,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Red_hot_sauce.png",
+        "inStep": true
+      },
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lumbridge General Store in Lumbridge for 3 gp.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Supercompost",
+        "amount": 7,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 6034,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Supercompost.png"
+      },
+      {
+        "nameEn": "Rake",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lyra for 6 gp.",
+        "wikiItemId": 5341,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rake.png"
+      },
+      {
+        "nameEn": "Seed dibber",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lyra for 6 gp.",
+        "wikiItemId": 5343,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Seed_dibber.png"
+      },
+      {
+        "nameEn": "Plant cure",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lyra for 40 gp.",
+        "wikiItemId": 6036,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Plant_cure.png"
+      },
+      {
+        "nameEn": "Climbing boots",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Tenzing for 12 gp.",
+        "wikiItemId": 3105,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Climbing_boots.png"
+      },
+      {
+        "nameEn": "Machete",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Jiminua's Jungle Store on Karamja.",
+        "wikiItemId": 975,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Machete.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: the Giant Roc is fought in melee. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Baby Roc",
+      "Giant Roc"
+    ],
+    "reward": "1 QP, 10,000 Herblore XP, 5,000 Farming XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Burntmeat"
+      ],
+      "dialogChoices": [
+        "What do you want now?",
+        "Alright, I'll lend him a hand.",
+        "This is My Arm. We'd like to go to Karamja.",
+        "A troll called My Arm wants a favour..."
+      ],
+      "highlightItems": [
+        "Bucket",
+        "Ugthanki dung",
+        "Red hot sauce",
+        "Spade",
+        "Supercompost",
+        "Rake",
+        "Seed dibber",
+        "Plant cure",
+        "Climbing boots",
+        "Machete"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "My Arm's Big Adventure"
+      }
+    }
   }
 ]

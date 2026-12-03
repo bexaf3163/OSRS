@@ -12,6 +12,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', "Rat's tail", 'Burnt meat', 'R
   'Fishbowl helmet', 'Diving apparatus',
   // Wanted! leaves the Commorb; the dead sea slug lies in the Witchaven dungeon.
   'Commorb', 'Dead sea slug',
+  // My Arm's Big Adventure: Pollnivneach's kebab seller gives the hot sauce, and the camel trough yields the dung.
+  'Red hot sauce', 'Ugthanki dung',
   // Otto hands out the barbarian rod for Barbarian Fishing.
   'Barbarian rod']);
 

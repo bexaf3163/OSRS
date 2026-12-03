@@ -38,6 +38,9 @@ const num = (v: string | undefined): number | null => {
   const m = /^[+-]?\d+(?:\.\d+)?/.exec((v ?? '').replace(/,/g, '').trim());
   return m ? Number(m[0]) : null;
 };
+/** An unknown "?" max hit (Menaphite Akh) is the OSRS Wiki melee formula for an NPC: 0.5 + (Strength + 9) x (strength bonus + 64) / 640. */
+const npcMaxHit = (v: string | undefined, str: number | null, bonus: number | null) =>
+  v?.trim().startsWith('?') && str !== null && bonus !== null ? Math.floor(0.5 + (str + 9) * (bonus + 64) / 640) : null;
 const plain = (v: string | undefined) => (v ?? '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]*>/g, '').trim();
 
 export interface CombatFoe {
@@ -89,7 +92,7 @@ for (const page of PAGES) {
       combat: num(at('combat', i)), hitpoints: endless ? 0 : num(at('hitpoints', i)), attackLevel: num(at(shoots ? 'range' : 'att', i)), strengthLevel: num(at('str', i)),
       defenceLevel: num(at('def', i)), magicLevel: num(at('mage', i)), attackBonus: num(at(shoots ? 'rngbns' : 'attbns', i)),
       stab: num(at('dstab', i)), slash: num(at('dslash', i)), crush: num(at('dcrush', i)), magic: num(at('dmagic', i)),
-      maxHit: num(at('max hit', i)), speedTicks: num(at('attack speed', i)),
+      maxHit: num(at('max hit', i)) ?? npcMaxHit(at('max hit', i), num(at('str', i)), num(at('strbns', i))), speedTicks: num(at('attack speed', i)),
     };
     const missing = Object.entries(row).filter(([, v]) => v === null).map(([k]) => k);
     if (missing.length) { problems.push(`${page}${version ? ` (${version})` : ''}: no ${missing.join(', ')}`); continue; }

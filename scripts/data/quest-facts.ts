@@ -720,6 +720,23 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [{ name: 'Rune essence', count: 5 }], receives: [],
     unknownItems: ['Dead sea slug'], uncertainReceipts: ['Rune essence'], partialDelivery: false, fromStartOnly: false,
   } },
+  // The Apothecary brews the vodka and unfinished marrentill potion into the sea legs potion; the bone charm is a quest item.
+  'Bone Voyage': { revision: 15411977, flow: {
+    consumes: [{ name: 'Vodka', count: 2 }, { name: 'Marrentill potion (unf)', count: 1 }], receives: [],
+    unknownItems: ['Bone charm', 'Potion of sealegs'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The coal lights the furnace and the iron bar becomes the scarab emblem; tinderbox and spade stay.
+  'Beneath Cursed Sands': { revision: 15375048, flow: {
+    consumes: [{ name: 'Coal', count: 1 }, { name: 'Iron bar', count: 1 }],
+    receives: [{ name: 'Keris partisan', count: 1, when: 'complete' }],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Dung and supercompost go on My Arm's patch, the plant cure on his plant; the dung and its hot sauce are gathered on the way.
+  // My Arm hands back the rake, spade and seed dibber; the cooking pot's bucket may not come back.
+  "My Arm's Big Adventure": { revision: 15326710, flow: {
+    consumes: [{ name: 'Supercompost', count: 7 }, { name: 'Plant cure', count: 1 }, { name: 'Bucket', count: 1 }], receives: [],
+    unknownItems: ['Ugthanki dung', 'Red hot sauce'], uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
@@ -825,4 +842,9 @@ const REVIEWED_CLAUSES = new Set([
   // The Slug Menace: the Slug Prince is in the step foes and combat ledger; Wanted! keeps the Commorb, a required item.
   'The ability to defeat a level 62 enemy with [[Melee]].',
   'You must have the [[Commorb]] in your inventory to start the quest.',
+  // Bone Voyage: the step requires five Kudos quests (25), and its first line sends the player to the quiz (28) and finds (50).
+  '100 [[Kudos]]',
+  // My Arm's Big Adventure: the first line sends the player to the cleanup minigame with a machete; the diary is not on the route.
+  'At least 60% favour in the [[Tai Bwo Wannai Cleanup]] [[minigame]] before starting this quest - this will be subtracted from the total favour',
+  'Acquiring 100% Tai Bwo Favour rating is a requirement for the [[Medium Karamja Diary]]. If completion of the medium diary is desired, it is recommended to get 100% prior to starting this quest',
 ].map(clause => clause.toLowerCase()));

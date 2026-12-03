@@ -136119,6 +136119,4403 @@
      ]
     }
    ]
+  },
+  "S9-102": {
+   "var": [
+    "varbit",
+    5795
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Get 100 Kudos at the Varrock Museum: tell Historian Minas on the first floor about finished quests (5 each), answer Orlando Smith's natural history quiz in the basement (28) and clean finds in the south yard (50).",
+      "Speak to Curator Haig Halen in the Varrock Museum. Dialogue: \"Have you any interesting news?\", \"Sign me up!\""
+     ]
+    },
+    {
+     "title": "The finishing touches",
+     "steps": [
+      "Go to the canal barge north of The Digsite and speak to the barge foreman.",
+      "Speak to the sawmill operator in the Lumber Yard. Dialogue: \"I'm here on behalf of the museum archaeological team.\"",
+      "Bring the sawmill proposal to the sawmill operator in the Woodcutting Guild. Dialogue: \"I'm here on behalf of the museum archaeological team.\"",
+      "Bring the sawmill agreement back to the Lumber Yard's sawmill operator. Dialogue: \"I'm here on behalf of the museum archaeological team.\""
+     ]
+    },
+    {
+     "title": "The cursed voyage",
+     "steps": [
+      "Speak to the barge foreman.",
+      "Right click the Embark option on the barge guard.",
+      "Speak to the Lead Navigator. Dialogue: \"Yep, that would be me.\", \"I'm aware, no need to tell me about them.\"",
+      "Talk to Jack Seagull in the Rusty Anchor Inn in Port Sarim. Dialogue: \"Ever made any cursed voyages?\" or Dialogue: \"Ever made any cursed voyages?\"",
+      "Return to the northern part of the digsite and board the boat through the barge guard.",
+      "Talk to the Lead Navigator.",
+      "Speak to the Odd Old Man at the limestone mine to the north. You can get there by deboarding the boat and walking west, north, then east. Dialogue: \"Talk about lucky charms.\", \"I'm making a cursed voyage.\" He will give you the Bone charm.",
+      "Speak to the Apothecary in Varrock. Bring your two bottles of vodka and your Marrentill potion (unf)",
+      "Speak to him again, selecting the same chat options as before.",
+      "Return to the Lead Navigator to give him the Potion of Sealegs.",
+      "Speak to the Junior Navigator to give him the bone charm. Dialogue: \"I'm ready, let's go.\""
+     ]
+    },
+    {
+     "title": "The \"cursed\" voyage",
+     "steps": [
+      "You will have to steer left or right using the controls on the interface. The progress bar will indicate how far you have to go to reach the island.",
+      "Once the progress bar is filled, you will arrive at Fossil Island.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Get 100 Kudos first: tell Historian Minas (first floor) about your finished quests, answer Orlando Smith's quiz (basement) and clean finds in the south yard. Then talk to Curator Haig.",
+       "s": "Get 100 Kudos, then talk to Curator Haig in the Varrock Museum.",
+       "k": "talkToHaig",
+       "at": [
+        3257,
+        3448,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5214
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to the Barge Foreman north of the Dig Site.",
+       "s": "Talk to the Barge Foreman north of the Dig Site.",
+       "k": "talkToForeman",
+       "at": [
+        3364,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1938
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to the Sawmill Operator north east of Varrock.",
+       "s": "Talk to the Sawmill Operator north east of Varrock.",
+       "k": "talkToSawmillOperator",
+       "at": [
+        3302,
+        3492,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3101
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 11,
+     "do": [
+      {
+       "t": "Attempt to enter the Woodcutting Guild on Zeah to talk to the guild's sawmill operator.",
+       "s": "Try to enter the Woodcutting Guild to reach its sawmill operator.",
+       "k": "talkToOperatorInGuildFromGate",
+       "at": [
+        1657,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28852
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Sawmill Operator in the Woodcutting Guild on Zeah.",
+       "s": "Talk to the Sawmill Operator in the Woodcutting Guild on Zeah.",
+       "k": "talkToOperatorInGuild",
+       "at": [
+        1620,
+        3499,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9140
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Return to the Sawmill Operator north east of Varrock.",
+       "s": "Return to the Sawmill Operator north east of Varrock.",
+       "k": "returnWithAgreement",
+       "at": [
+        3302,
+        3492,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3101
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Return to the Barge Foreman north of the Dig Site.",
+       "s": "Return to the Barge Foreman north of the Dig Site.",
+       "k": "talkToForemanAgain",
+       "at": [
+        3364,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1938
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 21,
+     "do": [
+      {
+       "t": "Board the barge.",
+       "s": "Board the barge.",
+       "k": "boardBarge",
+       "at": [
+        3362,
+        3446,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8013
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Lead Navigator.",
+       "s": "Talk to the Lead Navigator.",
+       "k": "talkToNavigator",
+       "at": [
+        3363,
+        3453,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7761
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to Jack Seagull in the Port Sarim Pub.",
+       "s": "Talk to Jack Seagull in the Port Sarim Pub.",
+       "k": "talkToJack",
+       "at": [
+        3050,
+        3257,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1335
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 23,
+     "do": [
+      {
+       "t": "Return to the barge.",
+       "s": "Return to the barge.",
+       "k": "boardBargeAfterJack",
+       "at": [
+        3362,
+        3446,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8013
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Lead Navigator again.",
+       "s": "Talk to the Lead Navigator again.",
+       "k": "talkToNavigatorAgain",
+       "at": [
+        3363,
+        3453,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7761
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man north of the Dig Site.",
+       "s": "Talk to the Odd Old Man north of the Dig Site.",
+       "k": "talkToOddOldMan",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Apothecary in south west Varrock.",
+       "s": "Talk to the Apothecary in south west Varrock.",
+       "k": "talkToApoth",
+       "at": [
+        3195,
+        3405,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5036
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Apothecary again.",
+       "s": "Talk to the Apothecary again.",
+       "k": "talkToApothAgain",
+       "at": [
+        3195,
+        3405,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5036
+        ]
+       }
+      },
+      {
+       "t": "Board the barge.",
+       "s": "Board the barge.",
+       "k": "boardBargeWithPotionAndCharm",
+       "at": [
+        3362,
+        3446,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8013
+        ]
+       }
+      },
+      {
+       "t": "Board the barge.",
+       "s": "Board the barge.",
+       "k": "boardBargeWithPotion",
+       "at": [
+        3362,
+        3446,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8013
+        ]
+       }
+      },
+      {
+       "t": "Board the barge.",
+       "s": "Board the barge.",
+       "k": "boardBargeWithCharm",
+       "at": [
+        3362,
+        3446,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8013
+        ]
+       }
+      },
+      {
+       "t": "Give the Junior Navigator the bone charm.",
+       "s": "Give the Junior Navigator the bone charm.",
+       "k": "giveJuniorBone",
+       "at": [
+        3363,
+        3453,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7763
+        ]
+       }
+      },
+      {
+       "t": "Give the Lead Navigator the potion.",
+       "s": "Give the Lead Navigator the potion.",
+       "k": "giveLeadPotion",
+       "at": [
+        3363,
+        3453,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7761
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Board the barge.",
+       "s": "Board the barge.",
+       "k": "boardBargeToSail",
+       "at": [
+        3362,
+        3446,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8013
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Lead Navigator to set sail. Navigate the ship by keeping the arrow in the middle. Raise the sails to go faster.",
+       "s": "Ask the Lead Navigator to set sail, then keep the arrow centred.",
+       "k": "navigateShip",
+       "at": [
+        3363,
+        3453,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7761
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Board the barge.",
+       "s": "Board the barge.",
+       "k": "boardBargeToSail",
+       "at": [
+        3362,
+        3446,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8013
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Lead Navigator to set sail. Navigate the ship by keeping the arrow in the middle. Raise the sails to go faster.",
+       "s": "Ask the Lead Navigator to set sail, then keep the arrow centred.",
+       "k": "navigateShip",
+       "at": [
+        3363,
+        3453,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7761
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-103": {
+   "var": [
+    "varbit",
+    13841
+   ],
+   "route": [
+    {
+     "title": "Entranced Menaphites",
+     "steps": [
+      "Talk to Jamila in Sophanem (File:Crafting shop icon.png icon on the minimap) to start the quest. Dialogue: \"What's this special item?\", \"Yes.\"",
+      "Read the message she gives you.",
+      "Make your way to the campsite, east of Sophanem, directly north of the small mining site by the cliffs.",
+      "Talk to Maisa Dialogue: \"Let's go.\"",
+      "Inspect the blocked entry at the Jaltevas Pyramid.",
+      "Talk to either a citizen or Menaphite Guard.",
+      "Fight the Head Menaphite Guard. Do not use Protect from Melee, or he will damage you for 1/3rd of your total hitpoints. Boosting prayers like piety can still be used.",
+      "Talk to Maisa"
+     ]
+    },
+    {
+     "title": "The Ruins of Ullek",
+     "steps": [
+      "Go back to Maisa's camp and talk to her.",
+      "If you need a tinderbox, you can search the camping equipment by the tent to get one. A spade can be found at the north side of the campsite.",
+      "From the campsite, head south, east around the cliffs, and then north to a set of stairs to the Ruins of Ullek.",
+      "Use the coal and tinderbox on the furnace (marked on the minimap) to ignite it.",
+      "Search the well to receive a stone tablet. Read it.",
+      "Head back down the stairs and head south to the southernmost ritual pillar. Dig in front of it (north).",
+      "Open the chest with the passcode \"1118513\".",
+      "Return to the furnace with the scarab mould and iron bar, and craft a scarab emblem.",
+      "Go further north to the pillar, and insert the emblem.",
+      "Rotate the scarab on the emblem so that it faces downward (pincers facing upward).",
+      "Climb down the stairs and defeat the two Scarab Mages. (Logging out will place you outside the cave.)",
+      "Climb down the stairs again.",
+      "Avoid the projectiles and run west to the junction, south, and east to the lever.",
+      "Pull the lever at the end and run as fast as you can back to the junction, then follow the path north and east.",
+      "At the other end, pull the other lever. If successful, the traps will be disabled.",
+      "Go through the door west of the junction."
+     ]
+    },
+    {
+     "title": "Riddle of the Tomb",
+     "steps": [
+      "Inspect the south-western plaque to get four emblems.",
+      "Inspect the north-western plaque and read it.",
+      "The solution to the puzzle is different for everyone. Refer to the table below to solve this puzzle.",
+      "Pull the lever to the south-west and continue to the next area.",
+      "Speak to the Spirit.",
+      "Take the rusty key from the urn in the back of the room."
+     ]
+    },
+    {
+     "title": "The Champion of Scabaras",
+     "steps": [
+      "Prepare for the next boss fight, who is best fought with ranged. Resupply now if necessary. (Make sure to bring the rusty key, the fight begins immediately after unlocking the door.)",
+      "Return to the room where you faced the Scarab Mages, and open the door (it only needs to be unlocked once).",
+      "Defeat the Champion of Scabaras. It will attack with magic, or melee when next to the player. It is recommended to use Protect from Magic and stay out of melee range of the boss. After several normal attacks, it will use one of three special attacks.",
+      "Talk to the High Priest of Scabaras."
+     ]
+    },
+    {
+     "title": "Cure Me Pox",
+     "steps": [
+      "Go to Nardah and talk to Maisa or Zahur in the building directly south of the fountain.",
+      "If you don't already have raw beef or cooked meat, purchase one from the Nardah General Store.",
+      "Head west until you reach the River Elid and see an island with lilies growing on it.",
+      "Attempt to jump to the stepping stones, and throw the meat to the crocodile.",
+      "Pick the Lily of the Elid.",
+      "Go back to Zahur.",
+      "Warm up her chemistry equipment by adjusting the individual heats until the overall temperature is at the marked level.",
+      "Talk to Zahur to receive the cure crate then bring it to High Priest in Sophanem.",
+      "Before leaving for the necropolis, gear up for a fight against a level-351 boss using melee equipment."
+     ]
+    },
+    {
+     "title": "Fight with the Menaphite Akh",
+     "steps": [
+      "Go to the necropolis and talk to Maisa, located directly south of the south-eastern gate of Sophanem by the bend in the path.",
+      "At the end of the cutscene, defeat the Menaphite Akh. The Menaphite Akh attacks using melee, and will occasionally use special attacks.",
+      "Go back to Sophanem and talk to Maisa or the High Priest.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Jamila in Sophanem to start the quest.",
+       "s": "Talk to Jamila in Sophanem to start the quest.",
+       "k": "talkToJamilaToStart",
+       "at": [
+        3311,
+        2779,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3892
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Jamila to obtain a special item",
+       "s": "Talk to Jamila to obtain a special item",
+       "k": "receiveSpecialItemFromJamila",
+       "at": [
+        3311,
+        2779,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3892
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Read the message.",
+       "s": "Read the message.",
+       "k": "readMessage"
+      }
+     ],
+     "go": {
+      "x": 3311,
+      "y": 2779,
+      "plane": 0,
+      "label": "Jamila in Sophanem"
+     }
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Talk to Maisa at the campsite east of Sophanem, and investigate the excavation.",
+       "s": "Talk to Maisa at the campsite east of Sophanem and investigate.",
+       "k": "talkToMaisaStartInvestigation",
+       "at": [
+        3378,
+        2792,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to Maisa at the campsite east of Sophanem, and investigate the excavation.",
+       "s": "Talk to Maisa at the campsite east of Sophanem and investigate.",
+       "k": "talkToMaisaStartInvestigation",
+       "at": [
+        3378,
+        2792,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Maisa at the campsite east of Sophanem, and investigate the excavation.",
+       "s": "Talk to Maisa at the campsite east of Sophanem and investigate.",
+       "k": "talkToMaisaStartInvestigation",
+       "at": [
+        3378,
+        2792,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Talk to Maisa at the campsite east of Sophanem, and investigate the excavation.",
+       "s": "Talk to Maisa at the campsite east of Sophanem and investigate.",
+       "k": "talkToMaisaStartInvestigation",
+       "at": [
+        3378,
+        2792,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Inspect the blocked entry at the Jaltevas Pyramid.",
+       "s": "Inspect the blocked entry at the Jaltevas Pyramid.",
+       "k": "inspectBlockedPyramidEntry",
+       "at": [
+        3358,
+        2712,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44596
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Head Menaphite Guard, and talk to either a citizen or Menaphite Guard to start the fight.",
+       "s": "Talk to a citizen or Menaphite Guard to start the guard fight.",
+       "k": "talkToCitizenOrGuard",
+       "at": [
+        3347,
+        2718,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Prepare to fight the Head Menaphite Guard, and talk to either a citizen or Menaphite Guard to start the fight.",
+       "s": "Talk to a citizen or Menaphite Guard to start the guard fight.",
+       "k": "talkToCitizenOrGuard",
+       "at": [
+        3347,
+        2718,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Fight the Head Menaphite Guard. He uses melee and hits up to 16. Do not use overhead protection prayers, or he hits for a third of your hitpoints.",
+       "s": "Fight the Head Menaphite Guard without overhead prayers.",
+       "k": "fightHeadMenaphiteGuard",
+       "hl": {
+        "npc": [
+         11529
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Maisa to continue the quest.",
+       "s": "Talk to Maisa to continue the quest.",
+       "k": "talkToMaisaPostFightCutsceneInterruption",
+       "at": [
+        3327,
+        2740,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Go back to Maisa's camp and talk to her.",
+       "s": "Go back to Maisa's camp and talk to her.",
+       "k": "talkToMaisaExploreCliffs",
+       "at": [
+        3378,
+        2792,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Go back to Maisa's camp and talk to her.",
+       "s": "Go back to Maisa's camp and talk to her.",
+       "k": "talkToMaisaExploreCliffs",
+       "at": [
+        3378,
+        2792,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "From the campsite, head south and then to the east, around the cliffs, where you will find a set of stairs to the Ruins of Ullek.",
+       "s": "Go south, then east around the cliffs to the Ruins of Ullek stairs.",
+       "k": "goFromCampsiteToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Inspect the furnace.",
+       "s": "Inspect the furnace.",
+       "k": "inspectFurnace",
+       "at": [
+        3404,
+        2824,
+        0
+       ]
+      },
+      {
+       "t": "Pick up a spade south of the campsite.",
+       "s": "Pick up a spade south of the campsite.",
+       "k": "obtainSpade",
+       "at": [
+        3355,
+        2758,
+        0
+       ],
+       "has": "Spade"
+      },
+      {
+       "t": "Search the camping equipment by the tent for a tinderbox.",
+       "s": "Search the camping equipment by the tent for a tinderbox.",
+       "k": "obtainTinderbox",
+       "at": [
+        3379,
+        2791,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43889
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Use coal on the furnace to refuel it.",
+       "s": "Use coal on the furnace to refuel it.",
+       "k": "useCoalOnFurnace",
+       "at": [
+        3404,
+        2824,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Use your tinderbox on the furnace to light it.",
+       "s": "Use your tinderbox on the furnace to light it.",
+       "k": "useTinderboxOnFurnace",
+       "at": [
+        3404,
+        2824,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Inspect the pillar to the north to insert the emblem.",
+       "s": "Inspect the pillar to the north to insert the emblem.",
+       "k": "useEmblemOnPillar",
+       "at": [
+        3418,
+        2848,
+        0
+       ]
+      },
+      {
+       "t": "Craft a scarab emblem using the furnace.",
+       "s": "Craft a scarab emblem using the furnace.",
+       "k": "craftEmblem",
+       "at": [
+        3404,
+        2824,
+        0
+       ]
+      },
+      {
+       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
+       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "k": "openChest"
+      },
+      {
+       "t": "Dig in front of the southernmost ritual pillar",
+       "s": "Dig in front of the southernmost ritual pillar",
+       "k": "digForChest",
+       "at": [
+        3411,
+        2786,
+        0
+       ]
+      },
+      {
+       "t": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "s": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "k": "leaveRuinsOfUllek",
+       "at": [
+        3417,
+        2805,
+        0
+       ]
+      },
+      {
+       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
+       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "k": "readStoneTablet"
+      },
+      {
+       "t": "Search the well to receive a stone tablet.",
+       "s": "Search the well to receive a stone tablet.",
+       "k": "searchWell",
+       "at": [
+        3400,
+        2828,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Inspect the pillar to the north to insert the emblem.",
+       "s": "Inspect the pillar to the north to insert the emblem.",
+       "k": "useEmblemOnPillar",
+       "at": [
+        3418,
+        2848,
+        0
+       ]
+      },
+      {
+       "t": "Craft a scarab emblem using the furnace.",
+       "s": "Craft a scarab emblem using the furnace.",
+       "k": "craftEmblem",
+       "at": [
+        3404,
+        2824,
+        0
+       ]
+      },
+      {
+       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
+       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "k": "openChest"
+      },
+      {
+       "t": "Dig in front of the southernmost ritual pillar",
+       "s": "Dig in front of the southernmost ritual pillar",
+       "k": "digForChest",
+       "at": [
+        3411,
+        2786,
+        0
+       ]
+      },
+      {
+       "t": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "s": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "k": "leaveRuinsOfUllek",
+       "at": [
+        3417,
+        2805,
+        0
+       ]
+      },
+      {
+       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
+       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "k": "readStoneTablet"
+      },
+      {
+       "t": "Search the well to receive a stone tablet.",
+       "s": "Search the well to receive a stone tablet.",
+       "k": "searchWell",
+       "at": [
+        3400,
+        2828,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
+       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "k": "rotateScarabLeft"
+      },
+      {
+       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
+       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "k": "rotateScarabRight"
+      },
+      {
+       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
+       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "k": "confirmScarabRotation"
+      },
+      {
+       "t": "Inspect the pillar to the north to insert the emblem.",
+       "s": "Inspect the pillar to the north to insert the emblem.",
+       "k": "useEmblemOnPillar",
+       "at": [
+        3418,
+        2848,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Use Protect from Magic and defeat the two Scarab Mages.",
+       "s": "Use Protect from Magic and defeat the two Scarab Mages.",
+       "k": "fightScarabMages",
+       "hl": {
+        "npc": [
+         11508
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeonToFightScarabMages",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Use Protect from Magic and defeat the two Scarab Mages.",
+       "s": "Use Protect from Magic and defeat the two Scarab Mages.",
+       "k": "fightScarabMages",
+       "hl": {
+        "npc": [
+         11508
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeonToFightScarabMages",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs.",
+       "s": "Climb down the stairs.",
+       "k": "climbDownStairsAgain",
+       "hl": {
+        "obj": [
+         43959
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "As fast as possible, run back to the juncture, then run north and pull the second lever.",
+       "s": "Run back to the juncture, then north, and pull the second lever.",
+       "k": "pullSecondLever",
+       "at": [
+        3439,
+        9271,
+        0
+       ]
+      },
+      {
+       "t": "Avoid the projectiles, run west to the junction, run south, follow the corridor, and pull the lever at the end.",
+       "s": "Dodge projectiles west, south and along the corridor to the lever.",
+       "k": "pullLever",
+       "at": [
+        3439,
+        9225,
+        0
+       ]
+      },
+      {
+       "t": "Climb down the stairs.",
+       "s": "Climb down the stairs.",
+       "k": "climbDownStairsAgain",
+       "hl": {
+        "obj": [
+         43959
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Solve the tomb riddle.",
+       "s": "Solve the tomb riddle.",
+       "k": "solveTombRiddle"
+      },
+      {
+       "t": "With the traps disabled, go through the door west of the juncture.",
+       "s": "With the traps disabled, go through the door west of the juncture.",
+       "k": "enterRiddleDoor",
+       "at": [
+        3405,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43961
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs.",
+       "s": "Climb down the stairs.",
+       "k": "climbDownStairsAgain",
+       "hl": {
+        "obj": [
+         43959
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Speak to the Spirit.",
+       "s": "Speak to the Spirit.",
+       "k": "talkToSpirit",
+       "at": [
+        3377,
+        9248,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11478
+        ]
+       }
+      },
+      {
+       "t": "Enter the tomb.",
+       "s": "Enter the tomb.",
+       "k": "enterTombDoor",
+       "at": [
+        3389,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43962
+        ]
+       }
+      },
+      {
+       "t": "With the traps disabled, go through the door west of the juncture.",
+       "s": "With the traps disabled, go through the door west of the juncture.",
+       "k": "enterRiddleDoor",
+       "at": [
+        3405,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43961
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs.",
+       "s": "Climb down the stairs.",
+       "k": "climbDownStairsAgain",
+       "hl": {
+        "obj": [
+         43959
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Speak to the Spirit.",
+       "s": "Speak to the Spirit.",
+       "k": "talkToSpirit",
+       "at": [
+        3377,
+        9248,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11478
+        ]
+       }
+      },
+      {
+       "t": "Enter the tomb.",
+       "s": "Enter the tomb.",
+       "k": "enterTombDoor",
+       "at": [
+        3389,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43962
+        ]
+       }
+      },
+      {
+       "t": "With the traps disabled, go through the door west of the juncture.",
+       "s": "With the traps disabled, go through the door west of the juncture.",
+       "k": "enterRiddleDoor",
+       "at": [
+        3405,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43961
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs.",
+       "s": "Climb down the stairs.",
+       "k": "climbDownStairsAgain",
+       "hl": {
+        "obj": [
+         43959
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 52,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Speak to the Spirit.",
+       "s": "Speak to the Spirit.",
+       "k": "talkToSpirit",
+       "at": [
+        3377,
+        9248,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11478
+        ]
+       }
+      },
+      {
+       "t": "Enter the tomb.",
+       "s": "Enter the tomb.",
+       "k": "enterTombDoor",
+       "at": [
+        3389,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43962
+        ]
+       }
+      },
+      {
+       "t": "With the traps disabled, go through the door west of the juncture.",
+       "s": "With the traps disabled, go through the door west of the juncture.",
+       "k": "enterRiddleDoor",
+       "at": [
+        3405,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43961
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs.",
+       "s": "Climb down the stairs.",
+       "k": "climbDownStairsAgain",
+       "hl": {
+        "obj": [
+         43959
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 54,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Take the rusty key from the urn in the back of the room.",
+       "s": "Take the rusty key from the urn in the back of the room.",
+       "k": "takeRustyKey",
+       "at": [
+        3368,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44591
+        ]
+       }
+      },
+      {
+       "t": "Enter the tomb.",
+       "s": "Enter the tomb.",
+       "k": "enterTombDoor",
+       "at": [
+        3389,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43962
+        ]
+       }
+      },
+      {
+       "t": "With the traps disabled, go through the door west of the juncture.",
+       "s": "With the traps disabled, go through the door west of the juncture.",
+       "k": "enterRiddleDoor",
+       "at": [
+        3405,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43961
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs.",
+       "s": "Climb down the stairs.",
+       "k": "climbDownStairsAgain",
+       "hl": {
+        "obj": [
+         43959
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 56,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Leave the tomb.",
+       "s": "Leave the tomb.",
+       "k": "leaveTombDoor",
+       "at": [
+        3389,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43962
+        ]
+       }
+      },
+      {
+       "t": "Leave the riddle area.",
+       "s": "Leave the riddle area.",
+       "k": "leaveRiddleDoor",
+       "at": [
+        3405,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43961
+        ]
+       }
+      },
+      {
+       "t": "Go back upstairs.",
+       "s": "Go back upstairs.",
+       "k": "climbUpstairs",
+       "hl": {
+        "obj": [
+         43956
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Champion of Scabaras, and open the door to start the fight.",
+       "s": "Open the door to fight the Champion of Scabaras.",
+       "k": "openBossDoor",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Champion of Scabaras, and unlock the door to start the fight.",
+       "s": "Unlock the door to fight the Champion of Scabaras.",
+       "k": "unlockBossDoor",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 58,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Fight the Champion of Scabaras.",
+       "s": "Fight the Champion of Scabaras.",
+       "k": "fightChampionOfScabaras",
+       "hl": {
+        "npc": [
+         11483
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Champion of Scabaras, and open the door to start the fight.",
+       "s": "Open the door to fight the Champion of Scabaras.",
+       "k": "openBossDoor",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Fight the Champion of Scabaras.",
+       "s": "Fight the Champion of Scabaras.",
+       "k": "fightChampionOfScabaras",
+       "hl": {
+        "npc": [
+         11483
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Champion of Scabaras, and open the door to start the fight.",
+       "s": "Open the door to fight the Champion of Scabaras.",
+       "k": "openBossDoor",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 62,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras.",
+       "k": "talkToScabarasHighPriest",
+       "hl": {
+        "npc": [
+         11480
+        ]
+       }
+      },
+      {
+       "t": "Go back to the Champion of Scabaras boss area, and talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras in the Champion's boss area.",
+       "k": "goToScabarasHighPriestDoorTwo",
+       "hl": {
+        "obj": [
+         43963
+        ]
+       }
+      },
+      {
+       "t": "Go back to the Champion of Scabaras boss area, and talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras in the Champion's boss area.",
+       "k": "goToScabarasHighPriestDoorOne",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 64,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras.",
+       "k": "talkToScabarasHighPriest",
+       "hl": {
+        "npc": [
+         11480
+        ]
+       }
+      },
+      {
+       "t": "Go back to the Champion of Scabaras boss area, and talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras in the Champion's boss area.",
+       "k": "goToScabarasHighPriestDoorTwo",
+       "hl": {
+        "obj": [
+         43963
+        ]
+       }
+      },
+      {
+       "t": "Go back to the Champion of Scabaras boss area, and talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras in the Champion's boss area.",
+       "k": "goToScabarasHighPriestDoorOne",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 66,
+     "do": [
+      {
+       "t": "Return to the Ruins of Ullek.",
+       "s": "Return to the Ruins of Ullek.",
+       "k": "goToRuinsOfUllek",
+       "at": [
+        3419,
+        2803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44113
+        ]
+       }
+      },
+      {
+       "t": "Talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras.",
+       "k": "talkToScabarasHighPriest",
+       "hl": {
+        "npc": [
+         11480
+        ]
+       }
+      },
+      {
+       "t": "Go back to the Champion of Scabaras boss area, and talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras in the Champion's boss area.",
+       "k": "goToScabarasHighPriestDoorTwo",
+       "hl": {
+        "obj": [
+         43963
+        ]
+       }
+      },
+      {
+       "t": "Go back to the Champion of Scabaras boss area, and talk to the High Priest of Scabaras.",
+       "s": "Talk to the High Priest of Scabaras in the Champion's boss area.",
+       "k": "goToScabarasHighPriestDoorOne",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Enter the dungeon.",
+       "s": "Enter the dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        3409,
+        2848,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6643
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 68,
+     "do": [
+      {
+       "t": "Talk to Maisa or Zahur in Nardah.",
+       "s": "Talk to Maisa or Zahur in Nardah.",
+       "k": "talkToMaisaInNardah",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      },
+      {
+       "t": "Leave the dungeon.",
+       "s": "Leave the dungeon.",
+       "k": "leaveHighPriestDoorOne",
+       "hl": {
+        "obj": [
+         43963
+        ]
+       }
+      },
+      {
+       "t": "Leave the dungeon.",
+       "s": "Leave the dungeon.",
+       "k": "leaveHighPriestDoorTwo",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Leave the dungeon.",
+       "s": "Leave the dungeon.",
+       "k": "leaveDungeon",
+       "hl": {
+        "obj": [
+         43955
+        ]
+       }
+      },
+      {
+       "t": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "s": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "k": "leaveRuinsOfUllek",
+       "at": [
+        3417,
+        2805,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Maisa or Zahur in Nardah.",
+       "s": "Talk to Maisa or Zahur in Nardah.",
+       "k": "talkToMaisaInNardah",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      },
+      {
+       "t": "Leave the dungeon.",
+       "s": "Leave the dungeon.",
+       "k": "leaveHighPriestDoorOne",
+       "hl": {
+        "obj": [
+         43963
+        ]
+       }
+      },
+      {
+       "t": "Leave the dungeon.",
+       "s": "Leave the dungeon.",
+       "k": "leaveHighPriestDoorTwo",
+       "hl": {
+        "obj": [
+         43960
+        ]
+       }
+      },
+      {
+       "t": "Leave the dungeon.",
+       "s": "Leave the dungeon.",
+       "k": "leaveDungeon",
+       "hl": {
+        "obj": [
+         43955
+        ]
+       }
+      },
+      {
+       "t": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "s": "Leave the Ruins of Ullek using the steps in the south-east.",
+       "k": "leaveRuinsOfUllek",
+       "at": [
+        3417,
+        2805,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 72,
+     "do": [
+      {
+       "t": "Talk to Maisa or Zahur in Nardah.",
+       "s": "Talk to Maisa or Zahur in Nardah.",
+       "k": "talkToMaisaInNardah",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      },
+      {
+       "t": "Head west and attempt to jump to the stepping stones over the River Elid.",
+       "s": "Try to jump the stepping stones west over the River Elid.",
+       "k": "attemptSteppingStones",
+       "at": [
+        3353,
+        2923,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43988
+        ]
+       }
+      },
+      {
+       "t": "Purchase some meat from the General Store.",
+       "s": "Purchase some meat from the General Store.",
+       "k": "purchaseBeef",
+       "at": [
+        3415,
+        2908,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4755
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 74,
+     "do": [
+      {
+       "t": "Talk to Maisa or Zahur in Nardah.",
+       "s": "Talk to Maisa or Zahur in Nardah.",
+       "k": "talkToMaisaInNardah",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      },
+      {
+       "t": "Head west and attempt to jump to the stepping stones over the River Elid.",
+       "s": "Try to jump the stepping stones west over the River Elid.",
+       "k": "attemptSteppingStones",
+       "at": [
+        3353,
+        2923,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43988
+        ]
+       }
+      },
+      {
+       "t": "Purchase some meat from the General Store.",
+       "s": "Purchase some meat from the General Store.",
+       "k": "purchaseBeef",
+       "at": [
+        3415,
+        2908,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4755
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 76,
+     "do": [
+      {
+       "t": "Attempt to cross the stepping stones again, and pick the Lily of the Elid.",
+       "s": "Cross the stepping stones again and pick the Lily of the Elid.",
+       "k": "pickLilyOfElid",
+       "at": [
+        3353,
+        2927,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44593
+        ]
+       }
+      },
+      {
+       "t": "Go back to Zahur in Nardah.",
+       "s": "Go back to Zahur in Nardah.",
+       "k": "takeLilyToZahur",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4753
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 78,
+     "do": [
+      {
+       "t": "Attempt to cross the stepping stones again, and pick the Lily of the Elid.",
+       "s": "Cross the stepping stones again and pick the Lily of the Elid.",
+       "k": "pickLilyOfElid",
+       "at": [
+        3353,
+        2927,
+        0
+       ],
+       "hl": {
+        "obj": [
+         44593
+        ]
+       }
+      },
+      {
+       "t": "Go back to Zahur in Nardah.",
+       "s": "Go back to Zahur in Nardah.",
+       "k": "takeLilyToZahur",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4753
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Talk to Zahur in Nardah.",
+       "s": "Talk to Zahur in Nardah.",
+       "k": "talkToZahur",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4753
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 82,
+     "do": [
+      {
+       "t": "Warm up Zahur's Chemistry Equipment.",
+       "s": "Warm up Zahur's Chemistry Equipment.",
+       "k": "chemistryPuzzleWrapped"
+      }
+     ],
+     "go": {
+      "x": 3425,
+      "y": 2909,
+      "plane": 0,
+      "label": "Zahur in Nardah"
+     }
+    },
+    {
+     "at": 84,
+     "do": [
+      {
+       "t": "Talk to Zahur in Nardah.",
+       "s": "Talk to Zahur in Nardah.",
+       "k": "talkToZahur",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4753
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 86,
+     "do": [
+      {
+       "t": "Talk to Zahur in Nardah.",
+       "s": "Talk to Zahur in Nardah.",
+       "k": "talkToZahur",
+       "at": [
+        3425,
+        2909,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4753
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 88,
+     "do": [
+      {
+       "t": "Bring the cure crate to the High Priest in Sophanem.",
+       "s": "Bring the cure crate to the High Priest in Sophanem.",
+       "k": "bringCureToPriest",
+       "at": [
+        3281,
+        2772,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4206
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Talk to the High Priest in Sophanem.",
+       "s": "Talk to the High Priest in Sophanem.",
+       "k": "talkToSophanemHighPriest",
+       "at": [
+        3281,
+        2772,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4206
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 92,
+     "do": [
+      {
+       "t": "Prepare to fight the Menaphite Akh (lvl 351), and talk to Maisa in Necropolis when ready.",
+       "s": "Talk to Maisa in Necropolis when ready to fight the Menaphite Akh.",
+       "k": "prepareFightMenaphiteAkh",
+       "at": [
+        3327,
+        2740,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 94,
+     "do": [
+      {
+       "t": "Prepare to fight the Menaphite Akh (lvl 351), and talk to Maisa in Necropolis when ready.",
+       "s": "Talk to Maisa in Necropolis when ready to fight the Menaphite Akh.",
+       "k": "prepareFightMenaphiteAkh",
+       "at": [
+        3327,
+        2740,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 96,
+     "do": [
+      {
+       "t": "Prepare to fight the Menaphite Akh (lvl 351), and talk to Maisa in Necropolis when ready.",
+       "s": "Talk to Maisa in Necropolis when ready to fight the Menaphite Akh.",
+       "k": "prepareFightMenaphiteAkh",
+       "at": [
+        3327,
+        2740,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 98,
+     "do": [
+      {
+       "t": "Defeat the Menaphite Akh. She uses melee and sometimes casts lightning in front of her, so walk behind her to avoid it. Kill her shadow versions quickly, as they deal a lot of damage.",
+       "s": "Defeat the Menaphite Akh. Step behind her when she casts lightning.",
+       "k": "defeatMenaphiteAkh",
+       "hl": {
+        "npc": [
+         11492
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to Osman",
+       "s": "Talk to Osman",
+       "k": "talkToOsman",
+       "at": [
+        3369,
+        2799,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11486
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 102,
+     "do": [
+      {
+       "t": "Talk to Maisa or the High Priest in Sophanem to finish the quest.",
+       "s": "Talk to Maisa or the High Priest in Sophanem to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        3281,
+        2772,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 104,
+     "do": [
+      {
+       "t": "Talk to Maisa or the High Priest in Sophanem to finish the quest.",
+       "s": "Talk to Maisa or the High Priest in Sophanem to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        3281,
+        2772,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 106,
+     "do": [
+      {
+       "t": "Talk to Maisa or the High Priest in Sophanem to finish the quest.",
+       "s": "Talk to Maisa or the High Priest in Sophanem to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        3281,
+        2772,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11474
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-104": {
+   "var": [
+    "varbit",
+    2790
+   ],
+   "route": [
+    {
+     "title": "The adventurer",
+     "steps": [
+      "Get at least 60% Tai Bwo Wannai favour: cut jungle around Tai Bwo Wannai with a machete. The quest uses up that 60%.",
+      "Go to the Troll Stronghold, head south then downstairs into the kitchen (fairycode and enter from the back through the secret door where you freed the prisoners, or utilise a slayer ring and enter the mountain through the secret entrance, or Trollheim teleport and go west).",
+      "Speak to Burntmeat. Dialogue: \"What do you want now?\", \"Alright, I'll lend him a hand.\"",
+      "Talk to My Arm, east of Burntmeat."
+     ]
+    },
+    {
+     "title": "Getting the goutweed",
+     "steps": [
+      "Reach the Death Plateau. (Games necklace or minigame teleport to Burthorpe). There will be thrower trolls on the way there and on the plateau itself; protect from ranged.",
+      "Use a bucket on the cooking pot in the middle of the plateau with 1 free inventory space to get the goutweedy lump.",
+      "Go back to the Troll Stronghold and talk to My Arm.",
+      "After he brings you to a new area, talk to him again.",
+      "After reading the book he gave you, talk to him again.",
+      "Use three buckets of Ugthanki dung and seven buckets of supercompost on the soil patch.",
+      "Talk to My Arm.",
+      "Talk to Captain Barnaby. Dialogue: \"This is My Arm. We'd like to go to Karamja.\""
+     ]
+    },
+    {
+     "title": "Getting the tubers",
+     "steps": [
+      "Meet up with My Arm at Tai Bwo Wannai, east of the general store. Talk to him.",
+      "Talk to Murcaily near the hardwood grove. Make sure you have at least 1 free inventory space. Dialogue: \"A troll called My Arm wants a favour...\"",
+      "After the cutscene speak to My Arm, you will take the boat back to Ardougne where you can access the bank."
+     ]
+    },
+    {
+     "title": "Teaching a troll to farm",
+     "steps": [
+      "Prepare yourself for a level 75 fight and a level 172 fight.",
+      "Go back to the roof of the Troll Stronghold by using ladder in the west room on the upper level where the Troll Generals are.",
+      "Talk to My Arm.",
+      "Give My Arm the tools he needs for farming in this order:",
+      "Talk to My Arm.",
+      "Defeat the two monsters."
+     ]
+    },
+    {
+     "title": "The end",
+     "steps": [
+      "Talk to My Arm.",
+      "Give him a spade (if you don't have one, you can go back down and up the ladder to get the leprechaun to reappear).",
+      "Go back to Burntmeat in the kitchen.",
+      "Talk to My Arm on the roof.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Raise Tai Bwo Wannai favour to 60% first: cut jungle around the village with a machete. The quest uses that favour up. Then enter the Troll Stronghold.",
+       "s": "Get 60% Tai Bwo Wannai favour, then enter the Troll Stronghold.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToChef",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToChef",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold.",
+       "s": "Talk to Burntmeat in the Troll Stronghold.",
+       "k": "talkToBurntmeat",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold.",
+       "s": "Enter the Troll Stronghold.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToChef",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToChef",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold.",
+       "s": "Talk to Burntmeat in the Troll Stronghold.",
+       "k": "talkToBurntmeat",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold.",
+       "s": "Enter the Troll Stronghold.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToChef",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToChef",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold.",
+       "s": "Talk to Burntmeat in the Troll Stronghold.",
+       "k": "talkToBurntmeat",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold.",
+       "s": "Enter the Troll Stronghold.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToChef",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToChef",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold.",
+       "s": "Talk to Burntmeat in the Troll Stronghold.",
+       "k": "talkToBurntmeat",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold.",
+       "s": "Enter the Troll Stronghold.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToChef",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToChef",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm near Burntmeat.",
+       "s": "Talk to My Arm near Burntmeat.",
+       "k": "talkToMyArm",
+       "at": [
+        2855,
+        10053,
+        1
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold.",
+       "s": "Enter the Troll Stronghold.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToChef",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToChef",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm near Burntmeat.",
+       "s": "Talk to My Arm near Burntmeat.",
+       "k": "talkToMyArm",
+       "at": [
+        2855,
+        10053,
+        1
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Use a bucket on the cooking pot on the Death Plateau. You can find a bucket next to the pot.",
+       "s": "Use a bucket on the cooking pot on the Death Plateau.",
+       "k": "useBucketOnPot",
+       "at": [
+        2864,
+        3591,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3662
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm with the goutweedy lump.",
+       "s": "Return to My Arm with the goutweedy lump.",
+       "k": "enterStrongholdWithLump",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm with the goutweedy lump.",
+       "s": "Return to My Arm with the goutweedy lump.",
+       "k": "goUpToArmWithLump",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm with the goutweedy lump.",
+       "s": "Return to My Arm with the goutweedy lump.",
+       "k": "goDownToArmWithLump",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm with the goutweedy lump.",
+       "s": "Return to My Arm with the goutweedy lump.",
+       "k": "talkToArmWithLump",
+       "at": [
+        2855,
+        10053,
+        1
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "enterStrongholdAfterLump",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "goUpAfterLump",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm with the goutweedy lump.",
+       "s": "Return to My Arm with the goutweedy lump.",
+       "k": "goDownToArmWithLump",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm with the goutweedy lump.",
+       "s": "Return to My Arm with the goutweedy lump.",
+       "k": "talkToArmWithLump",
+       "at": [
+        2855,
+        10053,
+        1
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "enterStrongholdAfterLump",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "goUpAfterLump",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromF1ToMyArm",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToMyArm",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmUpstairs",
+       "at": [
+        2835,
+        3694,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Read the farming manual.",
+       "s": "Read the farming manual.",
+       "k": "readBook"
+      }
+     ],
+     "go": {
+      "x": 2835,
+      "y": 3694,
+      "plane": 0,
+      "label": "My Arm on the Troll Stronghold roof"
+     }
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "enterStrongholdAfterLump",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "goUpAfterLump",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromF1ToMyArm",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToMyArm",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmAfterReading",
+       "at": [
+        2835,
+        3694,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Add 3 ugthanki dung on My Arm's soil patch.",
+       "s": "Add 3 ugthanki dung on My Arm's soil patch.",
+       "k": "useUgthankiDung",
+       "pre": [
+        {
+         "item": "Ugthanki dung",
+         "at": [
+          3349,
+          2966,
+          0
+         ],
+         "t": "Use red hot sauce from the kebab shop on the trough behind Ali the Camel Man's tent, then use a bucket on the dung. Repeat for 3."
+        }
+       ]
+      },
+      {
+       "t": "Add 7 supercompost on My Arm's soil patch.",
+       "s": "Add 7 supercompost on My Arm's soil patch.",
+       "k": "useCompost"
+      }
+     ],
+     "go": {
+      "x": 2831,
+      "y": 3696,
+      "plane": 0,
+      "label": "My Arm's soil patch"
+     }
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "enterStrongholdAfterLump",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "goUpAfterLump",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromF1ToMyArm",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToMyArm",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmAfterFertilising",
+       "at": [
+        2835,
+        3694,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "enterStrongholdAfterLump",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "goUpAfterLump",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromF1ToMyArm",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToMyArm",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmAfterFertilising",
+       "at": [
+        2835,
+        3694,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "enterStrongholdAfterLump",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm.",
+       "s": "Return to My Arm.",
+       "k": "goUpAfterLump",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromF1ToMyArm",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToMyArm",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmAfterFertilising",
+       "at": [
+        2835,
+        3694,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Talk to Captain Barnaby on Ardougne dock.",
+       "s": "Talk to Captain Barnaby on Ardougne dock.",
+       "k": "talkToBarnaby",
+       "at": [
+        2683,
+        3275,
+        0
+       ],
+       "hl": {
+        "npc": [
+         754
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Talk to My Arm on Brimhaven dock.",
+       "s": "Talk to My Arm on Brimhaven dock.",
+       "k": "talkAfterBoat",
+       "at": [
+        2772,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 170,
+     "do": [
+      {
+       "t": "Talk to My Arm east of the Tai Bwo Wannai general store.",
+       "s": "Talk to My Arm east of the Tai Bwo Wannai general store.",
+       "k": "talkToMyArmAtTai",
+       "at": [
+        2781,
+        3123,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Talk to Murcaily in east Tai Bwo Wannai.",
+       "s": "Talk to Murcaily in east Tai Bwo Wannai.",
+       "k": "talkToMurcaily",
+       "at": [
+        2815,
+        3083,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 190,
+     "do": [
+      {
+       "t": "Talk to Murcaily in east Tai Bwo Wannai.",
+       "s": "Talk to Murcaily in east Tai Bwo Wannai.",
+       "k": "talkToMurcaily",
+       "at": [
+        2815,
+        3083,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 200,
+     "do": [
+      {
+       "t": "Talk to Murcaily in east Tai Bwo Wannai.",
+       "s": "Talk to Murcaily in east Tai Bwo Wannai.",
+       "k": "talkToMurcaily",
+       "at": [
+        2815,
+        3083,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 210,
+     "do": [
+      {
+       "t": "Talk to My Arm again east of the Tai Bwo Wannai general store.",
+       "s": "Talk to My Arm again east of the Tai Bwo Wannai general store.",
+       "k": "talkToMyArmAfterMurcaily",
+       "at": [
+        2781,
+        3123,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 220,
+     "do": [
+      {
+       "t": "Return to My Arm on the roof. Be prepared to fight a baby and giant Roc.",
+       "s": "Return to My Arm on the roof to fight a baby and giant Roc.",
+       "k": "enterStrongholdForFight",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm, ready to fight.",
+       "s": "Return to My Arm, ready to fight.",
+       "k": "goUpFromPrisonForFight",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromF1ForFight",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToRoofForFight",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmForFight",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 230,
+     "do": [
+      {
+       "t": "Return to My Arm on the roof. Be prepared to fight a baby and giant Roc.",
+       "s": "Return to My Arm on the roof to fight a baby and giant Roc.",
+       "k": "enterStrongholdForFight",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Return to My Arm, ready to fight.",
+       "s": "Return to My Arm, ready to fight.",
+       "k": "goUpFromPrisonForFight",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromF1ForFight",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToRoofForFight",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmForFight",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 240,
+     "items": [
+      {
+       "name": "Hardy gout tubers",
+       "id": 9902,
+       "where": "Murcaily in east Tai Bwo Wannai gives them during the quest.",
+       "inStep": true
+      }
+     ],
+     "do": [
+      {
+       "t": "Give My Arm a rake.",
+       "s": "Give My Arm a rake.",
+       "k": "giveRake",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      },
+      {
+       "t": "Pick up the rake head and repair the rake.",
+       "s": "Pick up the rake head and repair the rake.",
+       "k": "pickUpRakeHead",
+       "has": "Rake"
+      },
+      {
+       "t": "Repair the rake.",
+       "s": "Repair the rake.",
+       "k": "repairRake",
+       "has": "Rake"
+      },
+      {
+       "t": "Give My Arm some supercompost.",
+       "s": "Give My Arm some supercompost.",
+       "k": "giveSupercompost",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       },
+       "need": "Supercompost"
+      },
+      {
+       "t": "Give My Arm some hardy gout tubers.",
+       "s": "Give My Arm some hardy gout tubers.",
+       "k": "giveHardyGout",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       },
+       "need": "Hardy gout tubers"
+      },
+      {
+       "t": "Give My Arm a seed dibber.",
+       "s": "Give My Arm a seed dibber.",
+       "k": "giveDibber",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       },
+       "need": "Seed dibber"
+      }
+     ]
+    },
+    {
+     "at": 250,
+     "do": [
+      {
+       "t": "Talk to My Arm. Be prepared to fight a baby and giant Roc.",
+       "s": "Talk to My Arm. Be prepared to fight a baby and giant Roc.",
+       "k": "talkToMyArmAfterGrow",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      },
+      {
+       "t": "Kill the Baby Roc.",
+       "s": "Kill the Baby Roc.",
+       "k": "killBabyRoc",
+       "hl": {
+        "npc": [
+         762
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 260,
+     "do": [
+      {
+       "t": "Talk to My Arm. Be prepared to fight the Giant Roc.",
+       "s": "Talk to My Arm. Be prepared to fight the Giant Roc.",
+       "k": "talkToMyArmAfterBaby",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      },
+      {
+       "t": "Kill the Giant Roc. Use protect from missiles, and keep your distance. You can dodge the boulders it throws.",
+       "s": "Kill the Giant Roc with protect from missiles, dodging boulders.",
+       "k": "killGiantRoc",
+       "hl": {
+        "npc": [
+         763
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 270,
+     "do": [
+      {
+       "t": "Give My Arm a spade.",
+       "s": "Give My Arm a spade.",
+       "k": "giveSpade",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 280,
+     "do": [
+      {
+       "t": "Talk to My Arm.",
+       "s": "Talk to My Arm.",
+       "k": "talkToMyArmAfterHarvest",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 290,
+     "do": [
+      {
+       "t": "Go talk to Burntmeat.",
+       "s": "Go talk to Burntmeat.",
+       "k": "goDownFromMyArmToBurntmeat",
+       "at": [
+        2831,
+        3677,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18833
+        ]
+       }
+      },
+      {
+       "t": "Go talk to Burntmeat.",
+       "s": "Go talk to Burntmeat.",
+       "k": "goDownToBurntmeat",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold.",
+       "s": "Talk to Burntmeat in the Troll Stronghold.",
+       "k": "talkToBurntmeatAgain",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 300,
+     "do": [
+      {
+       "t": "Go talk to Burntmeat.",
+       "s": "Go talk to Burntmeat.",
+       "k": "goDownFromMyArmToBurntmeat",
+       "at": [
+        2831,
+        3677,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18833
+        ]
+       }
+      },
+      {
+       "t": "Go talk to Burntmeat.",
+       "s": "Go talk to Burntmeat.",
+       "k": "goDownToBurntmeat",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold.",
+       "s": "Talk to Burntmeat in the Troll Stronghold.",
+       "k": "talkToBurntmeatAgain",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 310,
+     "do": [
+      {
+       "t": "Talk to My Arm to finish the quest.",
+       "s": "Talk to My Arm to finish the quest.",
+       "k": "enterStrongholdFinish",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Climb back up to My Arm.",
+       "s": "Climb back up to My Arm.",
+       "k": "goUpToMyArmFinish",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "s": "Go up to the roof of the Stronghold and talk to My Arm.",
+       "k": "goUpFromBurntmeatFinish",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm to finish the quest.",
+       "s": "Talk to My Arm to finish the quest.",
+       "k": "talkToMyArmFinish",
+       "at": [
+        2829,
+        3695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

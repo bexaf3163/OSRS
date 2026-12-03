@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-98 stages: 70 retained, 27 revised, 0 with a branch, 1 deferred.
+100 stages: 72 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -106,6 +106,8 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-99 Shadows of Custodia | quest-fight | yes | Strange creature (Shadows of Custodia) (93) | melee | Strange creature (Shadows of Custodia) | Lobster 10 | Retain |
 | S9-100 The Great Brain Robbery | quest-fight | yes | Sorebones (57), Barrelchest (190) | safespot | Barrelchest, Sorebones | - | Retain |
 | S9-101 The Slug Menace | quest-fight | yes | Slug Prince (62) | melee | Slug Prince | Lobster 5 | Retain |
+| S9-103 Beneath Cursed Sands | quest-fight | yes | Head Menaphite Guard (174), Scarab Mage (119), Champion of Scabaras (379), Menaphite Akh (351) | melee | Head Menaphite Guard, Scarab Mage, Champion of Scabaras, Menaphite Akh | Lobster 20 | Retain |
+| S9-104 My Arm's Big Adventure | quest-fight | yes | Baby Roc (75), Giant Roc (172) | melee | Baby Roc, Giant Roc | Lobster 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2388,4 +2390,48 @@ Changed:
 Evidence:
 
 - OSRS Wiki Slug Prince (level 62, max hit 6, crush, 70 Hitpoints, aggressive) and The Slug Menace, read 2026-12-03.
+
+## S9-103 Beneath Cursed Sands
+
+**Retain.** Beneath Cursed Sands: kill the level 174 Head Menaphite Guard, the level 119 Scarab Mage, the level 379 Champion of Scabaras and the level 351 Menaphite Akh.
+
+Quest stage lines: 0.6, 1.10, 1.12, 3.0, 3.2, 4.8, 5.1.
+
+Assumptions:
+
+- The Wiki gives no melee max hit for the Menaphite Akh, so it is 22 from her Strength 150 and bonus +24 by the Wiki NPC formula. As the Wiki advises, Protect from Magic blocks the Champion of Scabaras from a distance and Protect from Melee blocks the Akh (fightMechanics.json); her lightning is dodged and her shadow is not counted.
+
+Alternatives:
+
+- The Champion of Scabaras has ranged defence 5, so ranged is faster against him.
+
+Changed:
+
+- 2.195.0: new quest; the four foes are in combatFoes.json, and the Akh's melee max hit is derived.
+
+Evidence:
+
+- OSRS Wiki Head Menaphite Guard (level 174, 180 Hitpoints, max hit 16), Scarab Mage (level 119, 120 Hitpoints, max hit 16), Champion of Scabaras (level 379, 600 Hitpoints, max hit 24), Menaphite Akh (level 351, 480 Hitpoints, Strength 150, +24) and Beneath Cursed Sands, read 2026-12-03.
+
+## S9-104 My Arm's Big Adventure
+
+**Retain.** My Arm's Big Adventure: kill the level 75 Baby Roc and then the level 172 Giant Roc on the Troll Stronghold roof.
+
+Quest stage lines: 3.0, 3.5.
+
+Assumptions:
+
+- The Giant Roc has no melee defence and hits up to 14 with melee and 20 with its boulders; Protect from Missiles and dodging the boulders cut the ranged hits.
+
+Alternatives:
+
+- Magic works too: both Rocs are weak to air spells.
+
+Changed:
+
+- 2.195.0: new quest; both Rocs are in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki Baby Roc (level 75, 50 Hitpoints, max hit 8), Giant Roc (level 172, 250 Hitpoints, max hit 14 melee and 20 ranged) and My Arm's Big Adventure, read 2026-12-03.
 
