@@ -3572,6 +3572,168 @@
       }
     },
     {
+      "name": "Sea troll",
+      "version": "Level 65",
+      "combat": 65,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": -90,
+      "weakness": {
+        "element": "earth",
+        "percent": 15
+      }
+    },
+    {
+      "name": "Sea troll",
+      "version": "Level 79",
+      "combat": 79,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 60,
+      "strengthLevel": 60,
+      "defenceLevel": 60,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 7,
+      "speedTicks": 3,
+      "aggressive": true,
+      "xpBonus": -90,
+      "weakness": {
+        "element": "earth",
+        "percent": 15
+      }
+    },
+    {
+      "name": "Sea troll",
+      "version": "Level 87",
+      "combat": 87,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 75,
+      "strengthLevel": 75,
+      "defenceLevel": 75,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": -90,
+      "weakness": {
+        "element": "earth",
+        "percent": 15
+      }
+    },
+    {
+      "name": "Sea troll",
+      "version": "Level 101",
+      "combat": 101,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 90,
+      "strengthLevel": 90,
+      "defenceLevel": 90,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 10,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": -90,
+      "weakness": {
+        "element": "earth",
+        "percent": 15
+      }
+    },
+    {
+      "name": "Sea Troll Queen",
+      "combat": 170,
+      "members": true,
+      "hitpoints": 200,
+      "attackLevel": 100,
+      "strengthLevel": 70,
+      "defenceLevel": 100,
+      "magicLevel": 150,
+      "attackBonus": 100,
+      "defence": {
+        "stab": 20,
+        "slash": 40,
+        "crush": 40,
+        "magic": 40,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 16,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": -97.5,
+      "weakness": {
+        "element": "earth",
+        "percent": 15
+      }
+    },
+    {
+      "name": "Pirate (Cabin Fever)",
+      "version": "Cabin Fever",
+      "combat": 57,
+      "members": true,
+      "hitpoints": 52,
+      "attackLevel": 49,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

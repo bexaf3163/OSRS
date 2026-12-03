@@ -15788,5 +15788,283 @@
         "questName": "Rum Deal"
       }
     }
+  },
+  {
+    "id": "S9-93",
+    "stage": 9,
+    "type": "quest",
+    "title": "Ethically Acquired Antiquities",
+    "qp": 1,
+    "requires": [
+      "S9-18"
+    ],
+    "optional": true,
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ethically_Acquired_Antiquities",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Ethically_Acquired_Antiquities/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1720,3165,0",
+    "mapLocation": {
+      "x": 1720,
+      "y": 3165,
+      "plane": 0,
+      "label": "The ground floor of the Grand Museum in Civitas illa Fortis"
+    },
+    "npc": {
+      "nameEn": "Empty display (Xerna's Diadem)",
+      "location": "The ground floor of the Grand Museum in Civitas illa Fortis",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Empty_display_(Xerna's_Diadem)"
+    },
+    "itemsRequired": [],
+    "reward": "1 QP, 6,000 Thieving XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Empty display (Xerna's Diadem)"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "Could you tell me more about that empty display?",
+        "Have you seen anybody suspicious around?",
+        "Have you seen a man with a case?",
+        "As long as it is just the one favour...",
+        "I was hoping for some help.",
+        "Go on then.",
+        "So, about that man with the case",
+        "Have you seen a grey-haired man with a case?",
+        "I'm looking for Xerna's Diadem.",
+        "I found Xerna's Diadem...",
+        "About that empty display..."
+      ],
+      "highlightItems": [],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Ethically Acquired Antiquities"
+      }
+    }
+  },
+  {
+    "id": "S9-94",
+    "stage": 9,
+    "type": "quest",
+    "title": "Swan Song",
+    "qp": 2,
+    "requires": [
+      "S9-85",
+      "S9-67"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Swan_Song",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Swan_Song/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2353,3680,0",
+    "mapLocation": {
+      "x": 2353,
+      "y": 3680,
+      "plane": 0,
+      "label": "The Piscatoris Fishing Colony, accessed via a boat trip from the river to the west of the Tree Gnome Stronghold"
+    },
+    "npc": {
+      "nameEn": "Herman Caranos",
+      "location": "The Piscatoris Fishing Colony, accessed via a boat trip from the river to the west of the Tree Gnome Stronghold",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Herman_Caranos"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Mist rune",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 4695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mist_rune.png"
+      },
+      {
+        "nameEn": "Lava rune",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 4699,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lava_rune.png"
+      },
+      {
+        "nameEn": "Blood rune",
+        "amount": 5,
+        "howToGet": "Buy on the Grand Exchange, or from Magic Guild Store (Runes and Staves) in Wizards' Guild for 400 gp.",
+        "wikiItemId": 565,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blood_rune.png"
+      },
+      {
+        "nameEn": "Bones",
+        "amount": 7,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 526,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bones.png"
+      },
+      {
+        "nameEn": "Airtight pot",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 4436,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Airtight_pot.png"
+      },
+      {
+        "nameEn": "Iron bar",
+        "amount": 5,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 28 gp.",
+        "wikiItemId": 2351,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_bar.png"
+      },
+      {
+        "nameEn": "Logs",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1511,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Logs.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 1 gp.",
+        "wikiItemId": 590,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Hammer",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 1 gp.",
+        "wikiItemId": 2347,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Hammer.png"
+      },
+      {
+        "nameEn": "Small fishing net",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Gerrant's Fishy Business in Port Sarim for 5 gp.",
+        "wikiItemId": 303,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Small_fishing_net.png"
+      },
+      {
+        "nameEn": "Brown apron",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Malignius Mortifer for 0 gp.",
+        "wikiItemId": 1757,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Brown_apron.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "heals": 12,
+        "amount": 10,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "howToGet": "Buy on the Grand Exchange: the sea trolls and the Sea Troll Queen (level 170, Magic and Melee) hit hard. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Sea troll",
+      "Sea Troll Queen"
+    ],
+    "reward": "2 QP, 15,000 Magic XP, 10,000 Prayer XP, 50,000 Fishing XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Herman Caranos"
+      ],
+      "dialogChoices": [
+        "What's the rush?",
+        "Do you need any help?",
+        "I'm a brave adventurer! Can I try?",
+        "I'll see what the necromancer needs me to do.",
+        "I need help with saving a fishing colony.",
+        "I've spoken to the master crafter...",
+        "I'm ready. Let's fight!"
+      ],
+      "highlightItems": [
+        "mist rune",
+        "lava rune",
+        "blood rune",
+        "bones",
+        "airtight pot",
+        "iron bar",
+        "logs",
+        "tinderbox",
+        "hammer",
+        "small fishing net",
+        "brown apron"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Swan Song"
+      }
+    }
+  },
+  {
+    "id": "S9-95",
+    "stage": 9,
+    "type": "quest",
+    "title": "Cabin Fever",
+    "qp": 2,
+    "requires": [
+      "S2-09",
+      "S9-92"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cabin_Fever",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Cabin_Fever/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3675,3496,0",
+    "mapLocation": {
+      "x": 3675,
+      "y": 3496,
+      "plane": 0,
+      "label": "The Green Ghost inn in Port Phasmatys"
+    },
+    "npc": {
+      "nameEn": "Bill Teach",
+      "location": "The Green Ghost inn in Port Phasmatys",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Bill_Teach"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Lobster",
+        "amount": 5,
+        "howToGet": "Buy on the Grand Exchange: the level 57 pirates on the ships hit up to 6. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Pirate (Cabin Fever)"
+    ],
+    "reward": "2 QP, 7,000 Crafting XP, 7,000 Smithing XP, 7,000 Agility XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Bill Teach"
+      ],
+      "dialogChoices": [
+        "Yes, I've always wanted to be a pirate!",
+        "Yes, I am a man of my word.",
+        "Let's go Cap'n!"
+      ],
+      "highlightItems": [
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Cabin Fever"
+      }
+    }
   }
 ]

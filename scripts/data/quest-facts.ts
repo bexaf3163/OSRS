@@ -663,6 +663,26 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     unknownItems: ['Blindweed seed', 'Blindweed', 'Bucket of water (Rum Deal)', 'Fishbowl and net', 'Sluglings', 'Holy wrench', 'Fever spider body'],
     uncertainReceipts: ['Rake', 'Seed dibber', 'Bucket'], partialDelivery: false, fromStartOnly: false,
   } },
+  // Nothing of the player's is used up; the tools, sails, notes and storeroom key are quest items.
+  'Ethically Acquired Antiquities': { revision: 15391666, flow: {
+    consumes: [], receives: [],
+    unknownItems: ['Tools (Ethically Acquired Antiquities)', 'Sails (Ethically Acquired Antiquities)', "Betty's notes", 'Storeroom key (Ethically Acquired Antiquities)'],
+    uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The Wise Old Man takes the runes, the iron bars become wall sheets, the logs heat the press, Malignius takes the bones and the pot.
+  // Franklin hands out the hammer, tinderbox and net; the monkfish, sheets and bone seeds are quest items.
+  'Swan Song': { revision: 15377580, flow: {
+    consumes: [{ name: 'Mist rune', count: 10 }, { name: 'Lava rune', count: 10 }, { name: 'Blood rune', count: 5 }, { name: 'Iron bar', count: 5 },
+      { name: 'Logs', count: 1 }, { name: 'Bones', count: 7 }, { name: 'Airtight pot', count: 1 }], receives: [],
+    unknownItems: ['Iron sheet', 'Small fishing net', 'Fresh monkfish', 'Monkfish', 'Bone seeds', 'Brown apron'],
+    uncertainReceipts: ['Hammer', 'Tinderbox'], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Nothing is brought: the ship's lockers give the rope, hammer, tinderbox, repair and cannon parts; plunder and parts are quest items.
+  'Cabin Fever': { revision: 15365342, flow: {
+    consumes: [], receives: [],
+    unknownItems: ['Rope', 'Fuse (Cabin Fever)', 'Ramrod', 'Plunder', 'Cannon barrel (Cabin Fever)', 'Cannon ball', 'Canister', 'Tacks', 'Swamp paste', 'Repair plank', 'Gunpowder'],
+    uncertainReceipts: ['Hammer', 'Tinderbox', "Book o' piracy"], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
@@ -761,4 +781,6 @@ const REVIEWED_CLAUSES = new Set([
   // Rum Deal: the route trains Fishing 50 rather than the Karamthulhu bypass; the Evil spirit is in the step foes and combat ledger.
   '<ref>Fishing requirement can be bypassed if obtaining 5 [[Karamthulhu]]s from [[Zombie swab]]s or [[Zombie pirate (Braindeath Island)|Zombie pirates]]</ref>',
   'The ability to kill a [[combat level]] 150 [[Evil spirit|monster]] (can be [[safespotted]])',
+  // Swan Song: the Sea Troll Queen is in the step foes and combat ledger.
+  'The ability to defeat a [[combat level]] 170 monster, which is able to use [[Magic]], [[Melee]] and can drain [[Prayer]].',
 ].map(clause => clause.toLowerCase()));

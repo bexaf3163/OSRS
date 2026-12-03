@@ -3302,6 +3302,62 @@
       "evidence": [
         "OSRS Wiki Evil spirit (level 150, max hit 28, wind weakness 30%), Fever spider and Rum Deal, read 2026-12-03."
       ]
+    },
+    {
+      "stepId": "S9-94",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Swan Song: kill eleven sea trolls at the Piscatoris Fishing Colony (levels 65, 87, 101 and eight of 79), then the Sea Troll Queen (level 170).",
+      "enemies": [
+        { "name": "Sea troll", "level": 79, "maxHit": 7, "table": true },
+        { "name": "Sea Troll Queen", "level": 170, "maxHit": 16, "table": true }
+      ],
+      "lines": ["2.1", "5.0", "5.1"],
+      "assumptions": [
+        "Each foe is estimated from its wiki infobox (combatFoes.json); the Queen's melee is modelled, her magic is listed as an uncovered attack, so the food is a lower bound."
+      ],
+      "problems": [
+        "The Sea Troll Queen drains Prayer; the estimate does not count it, and the Wiki recommends prayer potions."
+      ],
+      "alternatives": [
+        "Ranged or Magic safespots exist for the Queen, but the Wiki calls them not advisable."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.192.0: new quest; the trolls and the Queen are in combatFoes.json, ten lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Sea troll and Sea Troll Queen infoboxes and Swan Song, read 2026-12-03."
+      ]
+    },
+    {
+      "stepId": "S9-95",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Cabin Fever: level 57 pirates attack you on Bill Teach's ship and the enemy ship while you plunder, repair and fire the cannon.",
+      "enemies": [
+        {
+          "name": "Pirate (Cabin Fever)",
+          "level": 57,
+          "maxHit": 6,
+          "table": true
+        }
+      ],
+      "lines": [],
+      "assumptions": [
+        "The pirates are estimated from the Cabin Fever version of the Pirate infobox (combatFoes.json); climbing the net on the main mast escapes them for a moment (OSRS Wiki)."
+      ],
+      "problems": [],
+      "alternatives": [],
+      "decision": "retain",
+      "changed": [
+        "2.192.0: new quest; the Cabin Fever pirate is in combatFoes.json, five lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Pirate (Cabin Fever version: level 57, max hit 6, 52 Hitpoints) and Cabin Fever, read 2026-12-03."
+      ]
     }
   ]
 }

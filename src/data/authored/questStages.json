@@ -124871,6 +124871,4109 @@
      ]
     }
    ]
+  },
+  "S9-93": {
+   "var": [
+    "varbit",
+    11193
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Inspect the empty display case in the north-east corner of the Grand Museum in Civitas illa Fortis to start the questDialogue: \"Yes.\"",
+      "Talk to Curator Herminius in the middle of the museum. Talk about the empty display caseDialogue: \"Could you tell me more about that empty display?\"",
+      "Investigate the tools behind the display case.",
+      "Inspect the display case again.",
+      "Talk to the citizens, academics, and tourists around the room about their suspicions until one mentions a mysterious individual.",
+      "Talk to Regulus Cento by the quetzals south-west of the museumDialogue: \"Have you seen anybody suspicious around?\"",
+      "Go east and talk to a Trader Crewmember (charter ship crewmember) about the suspicious man (1 inventory space required) Dialogue: \"Have you seen a man with a case?\", \"As long as it is just the one favour...\"",
+      "Go to the crafting shop south-east and get the sail repaired by ArtimaDialogue: \"I was hoping for some help.\", \"Go on then.\"",
+      "Go back to the Trader Crewmember and talk about the suspicious man againDialogue: \"So, about that man with the case\"",
+      "Head to Port Sarim, then talk to Trader Stan or any of the Trader Crewmembers who are located at the most south dockDialogue: \"Have you seen a grey-haired man with a case?\"",
+      "Talk to Betty in the runeshop in north-west Port SarimDialogue: \"Have you seen a grey-haired man with a case?\"",
+      "Read the note you receive",
+      "Talk to Curator Haig Halen in Varrock Museum about Xerna's DiademDialogue: \"I'm looking for Xerna's Diadem.\" - Option 2 if Bone Voyage is complete",
+      "Pickpocket him for the storeroom key.",
+      "Open the storeroom in the north-east part of the museum and search the crates.",
+      "Go back and talk to Haig Halen selecting option 1 to begin the sceneDialogue: \"I found Xerna's Diadem...\" - Option 2 if Bone Voyage is complete",
+      "Select options that will shame Haig Halen. A full list of which options to select can be found in the in-depth guide.",
+      "Return to the Grand Museum in Civitas illa Fortis and talk to Curator Herminius to complete the questDialogue: \"About that empty display...\""
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Inspect the empty display case at the Grand Museum in Civitas illa Fortis to start the quest.",
+       "s": "Inspect the empty display case in the Grand Museum.",
+       "k": "inspectEmptyDisplayCase",
+       "at": [
+        1721,
+        3165,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54693
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Speak to Curator Herminius in the centre of the Grand Museum.",
+       "s": "Speak to Curator Herminius in the centre of the Grand Museum.",
+       "k": "talkToCuratorHerminius",
+       "at": [
+        1712,
+        3163,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13297
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Investigate the tools behind the empty display case.",
+       "s": "Investigate the tools behind the empty display case.",
+       "k": "investigateToolsBehindDisplayCase",
+       "at": [
+        1722,
+        3167,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54700
+        ]
+       }
+      },
+      {
+       "t": "Inspect the empty display case again.",
+       "s": "Inspect the empty display case again.",
+       "k": "investigateCaseAgain",
+       "at": [
+        1721,
+        3165,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54693
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Talk to any citizen in the room.",
+       "s": "Talk to any citizen in the room.",
+       "k": "talkToCitizen",
+       "at": [
+        1712,
+        3165,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13182
+        ]
+       }
+      },
+      {
+       "t": "Talk to any tourist in the room.",
+       "s": "Talk to any tourist in the room.",
+       "k": "talkToTourist",
+       "at": [
+        1712,
+        3165,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13206
+        ]
+       }
+      },
+      {
+       "t": "Talk to any academic in the room.",
+       "s": "Talk to any academic in the room.",
+       "k": "talkToAcademic",
+       "at": [
+        1712,
+        3165,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13298
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Speak to Regulus Cento south of the Grand Museum.",
+       "s": "Speak to Regulus Cento south of the Grand Museum.",
+       "k": "talkToRegulus",
+       "at": [
+        1701,
+        3143,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12885
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Head east to the docks and speak to any Trader Crewmember.",
+       "s": "Head east to the docks and speak to any Trader Crewmember.",
+       "k": "talkToCrewmember",
+       "at": [
+        1742,
+        3135,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9312
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Head south of the Fortis Cothon to Artima's crafting store and speak to her.",
+       "s": "Go south of the Fortis Cothon to Artima's crafting store.",
+       "k": "talkToArtima",
+       "at": [
+        1766,
+        3101,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13342
+        ]
+       }
+      },
+      {
+       "t": "Return up north and speak to any Trader Crewmember.",
+       "s": "Return up north and speak to any Trader Crewmember.",
+       "k": "returnToCrewmember",
+       "at": [
+        1742,
+        3135,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9312
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Return up north and speak to any Trader Crewmember.",
+       "s": "Return up north and speak to any Trader Crewmember.",
+       "k": "returnToCrewmember",
+       "at": [
+        1742,
+        3135,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9312
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Head to Port Sarim and speak to Trader Stan or any Trader Crewmember on the southern deck. To get to Port Sarim quickly, you can charter a ship.",
+       "s": "Go to Port Sarim and talk to Trader Stan or a Trader Crewmember.",
+       "k": "talkToTraderStan",
+       "at": [
+        3036,
+        3194,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9299
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Head to the Rune Shop in north western Port Sarim and speak to Betty.",
+       "s": "Head to the Rune Shop in north western Port Sarim and speak to Betty.",
+       "k": "talkToBetty",
+       "at": [
+        3011,
+        3260,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1788
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Read Betty's notes.",
+       "s": "Read Betty's notes.",
+       "k": "readBettysNotes"
+      }
+     ],
+     "go": {
+      "x": 3011,
+      "y": 3260,
+      "plane": 0,
+      "label": "Betty's Magic Emporium in Port Sarim",
+      "npc": "Betty"
+     }
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Head to Varrock Museum and speak to Curator Haig Halen.",
+       "s": "Head to Varrock Museum and speak to Curator Haig Halen.",
+       "k": "talkToCuratorHaigHalen",
+       "at": [
+        3257,
+        3449,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5214
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Right-click pickpocket Curator Haig Halen.",
+       "s": "Right-click pickpocket Curator Haig Halen.",
+       "k": "pickpocketCuratorHaig",
+       "at": [
+        3257,
+        3449,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5214
+        ]
+       }
+      },
+      {
+       "t": "Open the door to the room in the north east and search the crate.",
+       "s": "Open the door to the room in the north east and search the crate.",
+       "k": "searchStoreroomCrate",
+       "at": [
+        3266,
+        3458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54697
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Open the door to the room in the north east and search the crate.",
+       "s": "Open the door to the room in the north east and search the crate.",
+       "k": "searchStoreroomCrate",
+       "at": [
+        3266,
+        3458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54697
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Go speak to Curator Haig Halen again.",
+       "s": "Go speak to Curator Haig Halen again.",
+       "k": "talkToCuratorBeforeShaming",
+       "at": [
+        3257,
+        3449,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5214
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Choose the dialogue options that shame Curator Haig Halen (the Wiki in-depth guide lists them).",
+       "s": "Pick the options that shame Curator Haig Halen.",
+       "k": "shameCuratorHaigHalen"
+      }
+     ],
+     "go": {
+      "x": 3257,
+      "y": 3449,
+      "plane": 0,
+      "label": "Curator Haig Halen in Varrock Museum",
+      "npc": "Curator Haig Halen"
+     }
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Speak to Curator before a cutscene.",
+       "s": "Speak to Curator before a cutscene.",
+       "k": "talkToCuratorBeforeCutscene",
+       "at": [
+        3257,
+        3449,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5214
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Watch cutscene.",
+       "s": "Watch cutscene.",
+       "k": "watchCutscene",
+       "at": [
+        3257,
+        3449,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5214
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Speak to the Curator in the centre of the Grand Museum to complete the quest.",
+       "s": "Talk to Curator Herminius in the Grand Museum to finish the quest.",
+       "k": "returnToCuratorHerminius",
+       "at": [
+        1712,
+        3163,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13297
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-94": {
+   "var": [
+    "varbit",
+    2098
+   ],
+   "route": [
+    {
+     "title": "Trollish",
+     "steps": [
+      "Talk to Herman Caranos at the Piscatoris Fishing Colony (north of Fairy ring ); cutscene is optional. Dialogue: \"What's the rush?\", \"Do you need any help?\", \"I'm a brave adventurer! Can I try?\""
+     ]
+    },
+    {
+     "title": "The Wise Old Man",
+     "steps": [
+      "Talk to the Wise Old Man in Draynor Village."
+     ]
+    },
+    {
+     "title": "Battle at the Colony",
+     "steps": [
+      "Return to the Colony and talk to the Wise Old Man.",
+      "Kill the level 79 Sea Trolls and enter the Colony (collect 7 of their bones if needed).",
+      "Talk to Herman (east building). Note: You will need to click inside of the building as clicking directly on Herman (or the Wise Old Man later) will make your character run outside the building to the north."
+     ]
+    },
+    {
+     "title": "Repairing the Colony",
+     "steps": [
+      "Talk to Franklin Caranos near the entrance.",
+      "Use a log on the firebox (not the furnace) and light it in the building with the Furnace symbol. (Franklin will give you a tinderbox if you speak to him again.)",
+      "Use each of the five iron bars on the Metal Press.",
+      "Use iron sheets to repair the western colony perimeter's broken walls. (Franklin will give you a hammer.)",
+      "Talk to Arnold Lydspor in the bank. (He will give you a Small fishing net if you do not already have one.)",
+      "Fish 5 fresh monkfish at the fishing spot to the north-west, you may need a few more if you burn some while cooking.",
+      "Cook the monkfish in the kitchen, south of the fishing spot. Note: you cannot bank with Arnold to make use of cooking gauntlets.",
+      "Talk to Arnold.",
+      "Talk to Franklin.",
+      "Talk to the Wise Old Man and Herman in the far eastern building."
+     ]
+    },
+    {
+     "title": "Raising an Army",
+     "steps": [
+      "Talk to Wizard Frumscone in the basement of the Wizards' Guild in Yanille. Dialogue: \"I'll see what the necromancer needs me to do.\"",
+      "Talk to Malignius Mortifer south of Falador. Dialogue: \"I need help with saving a fishing colony.\" He will give you a brown apron in order to be allowed entry to the Crafting Guild.",
+      "Talk to the Master Crafter with dreadlocks in the Crafting Guild on the east side.",
+      "Use Pot and Pot Lid together to make Airtight Pot.",
+      "Talk to Malignius Mortifer to teleport back to the Fishing Colony. Dialogue: \"I've spoken to the master crafter...\""
+     ]
+    },
+    {
+     "title": "The Final Battle",
+     "steps": [
+      "Talk to Herman to begin the fight. Dialogue: \"I'm ready. Let's fight!\"",
+      "Kill the Sea Troll Queen. (Use Protect from Magic in Melee range, and use Ranged or Melee to kill her)",
+      "Talk to Herman.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Herman Carnos outside the Fishing Colony.",
+       "s": "Talk to Herman Carnos outside the Fishing Colony.",
+       "k": "talkToHerman",
+       "at": [
+        2345,
+        3651,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Herman Carnos outside the Fishing Colony.",
+       "s": "Talk to Herman Carnos outside the Fishing Colony.",
+       "k": "talkToHerman",
+       "at": [
+        2345,
+        3651,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man in Draynor Village.",
+       "s": "Talk to the Wise Old Man in Draynor Village.",
+       "k": "talkToWom",
+       "at": [
+        3089,
+        3253,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2108
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man in Draynor Village.",
+       "s": "Talk to the Wise Old Man in Draynor Village.",
+       "k": "talkToWom",
+       "at": [
+        3089,
+        3253,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2108
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man in Draynor Village.",
+       "s": "Talk to the Wise Old Man in Draynor Village.",
+       "k": "talkToWom",
+       "at": [
+        3089,
+        3253,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2108
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man outside the Fishing Colony. Be prepared to fight sea trolls.",
+       "s": "Talk to the Wise Old Man outside the Fishing Colony.",
+       "k": "talkToWomAtColony",
+       "at": [
+        2345,
+        3651,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2112
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man outside the Fishing Colony. Be prepared to fight sea trolls.",
+       "s": "Talk to the Wise Old Man outside the Fishing Colony.",
+       "k": "talkToWomAtColony",
+       "at": [
+        2345,
+        3651,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2112
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Enter the Fishing Colony, prepared to fight trolls.",
+       "s": "Enter the Fishing Colony, prepared to fight trolls.",
+       "k": "enterColony",
+       "at": [
+        2344,
+        3651,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12656
+        ]
+       }
+      },
+      {
+       "t": "Kill the sea trolls.",
+       "s": "Kill the sea trolls.",
+       "k": "kill79Trolls",
+       "at": [
+        2343,
+        3657,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4308
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Talk to Herman in the east of the Fishing Colony.",
+       "s": "Talk to Herman in the east of the Fishing Colony.",
+       "k": "talkToHermanInBuilding",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Talk to Herman in the east of the Fishing Colony.",
+       "s": "Talk to Herman in the east of the Fishing Colony.",
+       "k": "talkToHermanInBuilding",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to Herman in the east of the Fishing Colony.",
+       "s": "Talk to Herman in the east of the Fishing Colony.",
+       "k": "talkToHermanInBuilding",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Franklin in the middle of the Fishing Colony.",
+       "s": "Talk to Franklin in the middle of the Fishing Colony.",
+       "k": "talkToFranklin",
+       "at": [
+        2341,
+        3667,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4292
+        ]
+       }
+      },
+      {
+       "t": "Add some logs to the firebox in the building with a furnace.",
+       "s": "Add some logs to the firebox in the building with a furnace.",
+       "k": "useLog",
+       "at": [
+        2344,
+        3676,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13702
+        ]
+       }
+      },
+      {
+       "t": "Light the logs in the firebox in the building with a furnace.",
+       "s": "Light the logs in the firebox in the building with a furnace.",
+       "k": "useTinderbox",
+       "at": [
+        2344,
+        3676,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13702
+        ]
+       }
+      },
+      {
+       "t": "Use the iron sheets on the broken western walls of the colony; Franklin gives you a hammer.",
+       "s": "Repair the broken western walls with the iron sheets.",
+       "k": "repairWall"
+      },
+      {
+       "t": "Talk to Franklin again.",
+       "s": "Talk to Franklin again.",
+       "k": "talkToFranklinAgain",
+       "at": [
+        2341,
+        3667,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4292
+        ]
+       }
+      },
+      {
+       "t": "Talk to Arnold at the bank in the Fishing Colony.",
+       "s": "Talk to Arnold at the bank in the Fishing Colony.",
+       "k": "talkToArnold",
+       "at": [
+        2329,
+        3688,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4293
+        ]
+       }
+      },
+      {
+       "t": "Fish 5 fresh monkfish at the fishing spot north-west of the colony, then cook them in the kitchen south of it.",
+       "s": "Fish 5 fresh monkfish and cook them in the colony kitchen.",
+       "k": "fishAndCookMonkfish"
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Talk to Herman in the east of the colony again.",
+       "s": "Talk to Herman in the east of the colony again.",
+       "k": "talkToHermanAfterTasks",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "s": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "k": "enterWizardsBasement",
+       "at": [
+        2594,
+        3085,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17384
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "s": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "k": "talkToFruscone",
+       "at": [
+        2587,
+        9488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3246
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "s": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "k": "enterWizardsBasement",
+       "at": [
+        2594,
+        3085,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17384
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "s": "Talk to Wizard Frumscone in the Wizards' Guild basement.",
+       "k": "talkToFruscone",
+       "at": [
+        2587,
+        9488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3246
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to Malignius Mortifer near Port Sarim.",
+       "s": "Talk to Malignius Mortifer near Port Sarim.",
+       "k": "talkToMalignius",
+       "at": [
+        2993,
+        3269,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1783
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to Malignius Mortifer near Port Sarim.",
+       "s": "Talk to Malignius Mortifer near Port Sarim.",
+       "k": "talkToMalignius",
+       "at": [
+        2993,
+        3269,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1783
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Talk to a Master Crafter with dreadlocks in the Crafting Guild.",
+       "s": "Talk to a Master Crafter with dreadlocks in the Crafting Guild.",
+       "k": "talkToCrafter",
+       "at": [
+        2937,
+        3290,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5812
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Add a pot lid to a pot.",
+       "s": "Add a pot lid to a pot.",
+       "k": "makeAirtightPot",
+       "has": "Airtight pot"
+      },
+      {
+       "t": "Bring the airtight pot and 7 bones to Malignius Mortifer near Port Sarim. Make sure you're equipped for the fight before speaking to Malignus.",
+       "s": "Take the airtight pot and 7 bones to Malignius Mortifer.",
+       "k": "talkToMaligniusWithPot",
+       "at": [
+        2993,
+        3269,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1783
+        ]
+       },
+       "need": "Bones"
+      }
+     ],
+     "go": {
+      "x": 2993,
+      "y": 3269,
+      "plane": 0,
+      "label": "Malignius Mortifer near Port Sarim",
+      "npc": "Malignius Mortifer"
+     }
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Be prepared to fight, and talk to Herman in the colony.",
+       "s": "Be prepared to fight, and talk to Herman in the colony.",
+       "k": "talkToHermanWithPot",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Be prepared to fight, and talk to Herman in the colony.",
+       "s": "Be prepared to fight, and talk to Herman in the colony.",
+       "k": "talkToHermanForFinalFight",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Be prepared to fight, and talk to Herman in the colony.",
+       "s": "Be prepared to fight, and talk to Herman in the colony.",
+       "k": "talkToHermanForFinalFight",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 170,
+     "do": [
+      {
+       "t": "Kill the Sea Troll Queen.",
+       "s": "Kill the Sea Troll Queen.",
+       "k": "killQueen",
+       "at": [
+        2347,
+        3704,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4315
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Talk to Herman to finish the quest.",
+       "s": "Talk to Herman to finish the quest.",
+       "k": "talkToHermanToFinish",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 190,
+     "do": [
+      {
+       "t": "Talk to Herman to finish the quest.",
+       "s": "Talk to Herman to finish the quest.",
+       "k": "talkToHermanToFinish",
+       "at": [
+        2354,
+        3683,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4291
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-95": {
+   "var": [
+    "varp",
+    655
+   ],
+   "route": [
+    {
+     "title": "Setting sail",
+     "steps": [
+      "Travel to Port Phasmatys (take a charter ship if you don't have Ectophial).",
+      "Talk to Bill Teach in the inn. Dialogue: \"Yes, I've always wanted to be a pirate!\", \"Yes, I am a man of my word.\"",
+      "Run to the dock, board the eastern-most ship.",
+      "Talk to Bill Teach. Dialogue: \"Let's go Cap'n!\""
+     ]
+    },
+    {
+     "title": "Sabotage",
+     "steps": [
+      "Open the repair locker, take 4 ropes.",
+      "Open the gun locker, take 1 fuse.",
+      "Take the tinderbox spawn at the south end of the ship",
+      "Climb the ship's ladder, then use the climbing net connected to the mast.",
+      "Use rope on the hoisted sail.",
+      "Use the fuse on their powder barrel.",
+      "Use the tinderbox to light the fuse (this can fail).",
+      "Climb their climbing net and use a rope on the hoisted sail.",
+      "Talk to Bill Teach."
+     ]
+    },
+    {
+     "title": "Fixing the leaks",
+     "steps": [
+      "Descend the ship's ladder.",
+      "Take from the repair locker:",
+      "Repair the leaky holes and use swamp paste to waterproof them.",
+      "Talk to Bill Teach."
+     ]
+    },
+    {
+     "title": "Pirate plunder",
+     "steps": [
+      "Swing back over to the enemy ship.",
+      "Climb down their ladder.",
+      "Gather 10 plunder by:",
+      "Swing across with the plunder.",
+      "Deposit the plunder in the chest on the lower deck.",
+      "Talk to Bill Teach."
+     ]
+    },
+    {
+     "title": "Cannon",
+     "steps": [
+      "Search the gun locker and take a cannon barrel.",
+      "Repair the broken cannon on the top deck.",
+      "Talk to Bill Teach.",
+      "Search the gun locker, take a ramrod, a few fuses, and some cannon canisters.",
+      "Take some powder from the barrel next to the cannon.",
+      "Repeat until 3 pirates die (OR until you run out of cannon canisters in your inventory, and when you try to take more it will say \"you do not need a canister round right now\" move on to the next step: Talk to Bill Teach).",
+      "Talk to Bill Teach.",
+      "Search the gun locker, take several cannon balls, fuses, and cannon barrels. Take gunpowder from the barrel next to the cannon.",
+      "Fire the cannon with cannonballs until you put three holes in the enemy's ship. This is done with the same sequence above except instead of a canister, a cannonball is used instead - you will likely have to fire it more than three times and possibly repair it multiple times.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Bill Teach in Port Phasmatys.",
+       "s": "Talk to Bill Teach in Port Phasmatys.",
+       "k": "talkToBill",
+       "at": [
+        3678,
+        3494,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for 4 ropes.",
+       "s": "Search the repair locker for 4 ropes.",
+       "k": "take4Ropes",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Enter the ship's hull.",
+       "s": "Enter the ship's hull.",
+       "k": "enterHull",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for 1 fuse.",
+       "s": "Search the gun locker for 1 fuse.",
+       "k": "take1Fuse",
+       "at": [
+        1816,
+        4833,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11248
+        ]
+       }
+      },
+      {
+       "t": "Pick up the tinderbox nearby.",
+       "s": "Pick up the tinderbox nearby.",
+       "k": "takeTinderbox",
+       "at": [
+        1814,
+        4825,
+        0
+       ]
+      },
+      {
+       "t": "Go up to the deck.",
+       "s": "Go up to the deck.",
+       "k": "leaveHullForSabo",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "climbUpNetForSabo",
+       "at": [
+        1816,
+        4831,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "useRopeOnSailForSabo",
+       "at": [
+        1817,
+        4830,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Use the fuse on the pirate's powder barrel.",
+       "s": "Use the fuse on the pirate's powder barrel.",
+       "k": "useFuseOnEnemyBarrel",
+       "at": [
+        1822,
+        4831,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11237
+        ]
+       }
+      },
+      {
+       "t": "Use the tinderbox on the fuse.",
+       "s": "Use the tinderbox on the fuse.",
+       "k": "lightEnemyFuse",
+       "at": [
+        1824,
+        4831,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11242
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveHull",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach.",
+       "s": "Talk to Bill Teach.",
+       "k": "talkToBillAfterSabo",
+       "at": [
+        1815,
+        4834,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4014
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "climbEnemyNetAfterSabo",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "useRopeOnEnemySailAfterSabo",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Enter the ship's hull.",
+       "s": "Enter the ship's hull.",
+       "k": "goDownToFixLeak",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for repair items.",
+       "s": "Search the repair locker for repair items.",
+       "k": "takeHoleItems1",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for repair items.",
+       "s": "Search the repair locker for repair items.",
+       "k": "takePasteHole1",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for repair items.",
+       "s": "Search the repair locker for repair items.",
+       "k": "takeHoleItems2",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for repair items.",
+       "s": "Search the repair locker for repair items.",
+       "k": "takePasteHole2",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for repair items.",
+       "s": "Search the repair locker for repair items.",
+       "k": "takeHoleItems3",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for repair items.",
+       "s": "Search the repair locker for repair items.",
+       "k": "takePasteHole3",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Repair the holes.",
+       "s": "Repair the holes.",
+       "k": "repairHole1",
+       "at": [
+        1817,
+        4834,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11221
+        ]
+       }
+      },
+      {
+       "t": "Waterproof the hole.",
+       "s": "Waterproof the hole.",
+       "k": "pasteHole1",
+       "at": [
+        1817,
+        4834,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11221
+        ]
+       }
+      },
+      {
+       "t": "Repair the holes.",
+       "s": "Repair the holes.",
+       "k": "repairHole2",
+       "at": [
+        1817,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11222
+        ]
+       }
+      },
+      {
+       "t": "Waterproof the hole.",
+       "s": "Waterproof the hole.",
+       "k": "pasteHole2",
+       "at": [
+        1817,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11222
+        ]
+       }
+      },
+      {
+       "t": "Repair the holes.",
+       "s": "Repair the holes.",
+       "k": "repairHole3",
+       "at": [
+        1817,
+        4830,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11223
+        ]
+       }
+      },
+      {
+       "t": "Waterproof the hole.",
+       "s": "Waterproof the hole.",
+       "k": "pasteHole3",
+       "at": [
+        1817,
+        4830,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11223
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Go up to the deck.",
+       "s": "Go up to the deck.",
+       "k": "goUpAfterRepair",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach.",
+       "s": "Talk to Bill Teach.",
+       "k": "talkToBillAfterRepair",
+       "at": [
+        1815,
+        4834,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4014
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Search the repair locker for 2 ropes.",
+       "s": "Search the repair locker for 2 ropes.",
+       "k": "take2Ropes",
+       "at": [
+        1814,
+        4832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11246
+        ]
+       }
+      },
+      {
+       "t": "Enter the ship's hull.",
+       "s": "Enter the ship's hull.",
+       "k": "enterHull",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveHull",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToSailToLoot",
+       "at": [
+        1816,
+        4831,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "useRopeOnSailToLoot",
+       "at": [
+        1817,
+        4830,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Enter the ship's hull to loot it.",
+       "s": "Enter the ship's hull to loot it.",
+       "k": "enterEnemyHullForLoot",
+       "at": [
+        1824,
+        4829,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Plunder the chest, loot the crate and ransack the barrel for 10 plunder. Switch world after looting to make plunder respawn instantly.",
+       "s": "Loot the chest, crate and barrel for 10 plunder; hop worlds to reset.",
+       "k": "lootEnemyShip",
+       "hl": {
+        "obj": [
+         11230
+        ]
+       }
+      },
+      {
+       "t": "Hop worlds so that the chest resets.",
+       "s": "Hop worlds so that the chest resets.",
+       "k": "hopWorld"
+      },
+      {
+       "t": "Return the plunder to the chest in Bill's hull.",
+       "s": "Return the plunder to the chest in Bill's hull.",
+       "k": "leaveEnemyHullWithLoot",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Return the plunder to the chest in Bill's hull.",
+       "s": "Return the plunder to the chest in Bill's hull.",
+       "k": "climbNetWithLoot",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Return the plunder to the chest in Bill's hull.",
+       "s": "Return the plunder to the chest in Bill's hull.",
+       "k": "useRopeOnSailWithLoot",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Return the plunder to the chest in Bill's hull.",
+       "s": "Return the plunder to the chest in Bill's hull.",
+       "k": "enterHullWithLoot",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Add the plunder to the plunder storage.",
+       "s": "Add the plunder to the plunder storage.",
+       "k": "useLootOnChest",
+       "at": [
+        1815,
+        4824,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11236
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Go up to the deck.",
+       "s": "Go up to the deck.",
+       "k": "goUpAfterLoot",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach.",
+       "s": "Talk to Bill Teach.",
+       "k": "talkToBillAfterLoot",
+       "at": [
+        1815,
+        4834,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4014
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a cannon barrel.",
+       "s": "Search the gun locker for a cannon barrel.",
+       "k": "takeBarrel",
+       "at": [
+        1816,
+        4833,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11248
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a cannon barrel.",
+       "s": "Search the gun locker for a cannon barrel.",
+       "k": "goDownForBarrel",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Go up to the deck and repair the cannon.",
+       "s": "Go up to the deck and repair the cannon.",
+       "k": "goUpWithBarrel",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Repair the cannon.",
+       "s": "Repair the cannon.",
+       "k": "useBarrel",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveHull",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach.",
+       "s": "Talk to Bill Teach.",
+       "k": "talkToBillAfterBarrel",
+       "at": [
+        1815,
+        4834,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4014
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a ram rod, 3 fuses, and canisters.",
+       "s": "Search the gun locker for a ram rod, 3 fuses, and canisters.",
+       "k": "getRamrod",
+       "at": [
+        1816,
+        4833,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11248
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a ram rod, and a few fuses and canisters.",
+       "s": "Search the gun locker for a ram rod, and a few fuses and canisters.",
+       "k": "goDownForRamrod",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Go up to the deck to fire the cannon.",
+       "s": "Go up to the deck to fire the cannon.",
+       "k": "goUpToCannon",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Get some gunpowder.",
+       "s": "Get some gunpowder.",
+       "k": "getPowder",
+       "at": [
+        1817,
+        4832,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11245
+        ]
+       }
+      },
+      {
+       "t": "Use the gunpowder on the cannon.",
+       "s": "Use the gunpowder on the cannon.",
+       "k": "usePowder",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the ramrod on the cannon.",
+       "s": "Use the ramrod on the cannon.",
+       "k": "useRamrod",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the canister on the cannon.",
+       "s": "Use the canister on the cannon.",
+       "k": "useCanister",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the fuse on the cannon.",
+       "s": "Use the fuse on the cannon.",
+       "k": "useFuse",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Fire the cannon!",
+       "s": "Fire the cannon!",
+       "k": "fireCannon",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the ramrod on the cannon to clean it.",
+       "s": "Use the ramrod on the cannon to clean it.",
+       "k": "useRamrodToClean",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Right-click empty out the cannon.",
+       "s": "Right-click empty out the cannon.",
+       "k": "resetCannon",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a cannon barrel.",
+       "s": "Search the gun locker for a cannon barrel.",
+       "k": "takeBarrel",
+       "at": [
+        1816,
+        4833,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11248
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a cannon barrel.",
+       "s": "Search the gun locker for a cannon barrel.",
+       "k": "goDownForBarrel",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go up to the deck and repair the cannon.",
+       "s": "Go up to the deck and repair the cannon.",
+       "k": "goUpWithBarrel",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Repair the cannon.",
+       "s": "Repair the cannon.",
+       "k": "useBarrel",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveHull",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach.",
+       "s": "Talk to Bill Teach.",
+       "k": "talkToBillAfterCanisterCannon",
+       "at": [
+        1815,
+        4834,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4014
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "goOnBillBoat",
+       "at": [
+        3710,
+        3496,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "s": "Talk to Bill Teach on his boat in Port Phasmatys.",
+       "k": "talkToBillOnBoat",
+       "at": [
+        3714,
+        3496,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4011
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a ram rod, 3 fuses, and cannon balls.",
+       "s": "Search the gun locker for a ram rod, 3 fuses, and cannon balls.",
+       "k": "getBalls",
+       "at": [
+        1816,
+        4833,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11248
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a ram rod, and a few fuses and cannon balls.",
+       "s": "Search the gun locker for a ram rod, and a few fuses and cannon balls.",
+       "k": "goDownForBalls",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveTop",
+       "at": [
+        1813,
+        4828,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveSail",
+       "at": [
+        1816,
+        4831,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Leave the hull.",
+       "s": "Leave the hull.",
+       "k": "leaveEnemyHull",
+       "at": [
+        1824,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Pick up the nearby rope.",
+       "s": "Pick up the nearby rope.",
+       "k": "pickUpRope",
+       "at": [
+        1822,
+        4827,
+        1
+       ]
+      },
+      {
+       "t": "Go back down to the deck.",
+       "s": "Go back down to the deck.",
+       "k": "leaveEnemyTop",
+       "at": [
+        1822,
+        4837,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11290
+        ]
+       }
+      },
+      {
+       "t": "Climb back down the net.",
+       "s": "Climb back down the net.",
+       "k": "leaveEnemySail",
+       "at": [
+        1823,
+        4834,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11244
+        ]
+       }
+      },
+      {
+       "t": "Climb the climbing net.",
+       "s": "Climb the climbing net.",
+       "k": "goUpToEnemySail",
+       "at": [
+        1823,
+        4834,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11310
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hoisted sail.",
+       "s": "Use a rope on the hoisted sail.",
+       "k": "swingToBoat",
+       "at": [
+        1822,
+        4835,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11297
+        ]
+       }
+      },
+      {
+       "t": "Go up to the deck to fire the cannon.",
+       "s": "Go up to the deck to fire the cannon.",
+       "k": "goUpToCannonWithBalls",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Get some gunpowder.",
+       "s": "Get some gunpowder.",
+       "k": "getPowderForBalls",
+       "at": [
+        1817,
+        4832,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11245
+        ]
+       }
+      },
+      {
+       "t": "Use the gunpowder on the cannon.",
+       "s": "Use the gunpowder on the cannon.",
+       "k": "usePowderForBalls",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the ramrod on the cannon.",
+       "s": "Use the ramrod on the cannon.",
+       "k": "useRamrodForBalls",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the cannon ball on the cannon.",
+       "s": "Use the cannon ball on the cannon.",
+       "k": "useBall",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the fuse on the cannon.",
+       "s": "Use the fuse on the cannon.",
+       "k": "useFuseForBalls",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Fire the cannon!",
+       "s": "Fire the cannon!",
+       "k": "fireCannonForBalls",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Use the ramrod on the cannon to clean it.",
+       "s": "Use the ramrod on the cannon to clean it.",
+       "k": "useRamrodToCleanForBalls",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Right-click empty out the cannon.",
+       "s": "Right-click empty out the cannon.",
+       "k": "resetCannon",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a cannon barrel.",
+       "s": "Search the gun locker for a cannon barrel.",
+       "k": "takeBarrel",
+       "at": [
+        1816,
+        4833,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11248
+        ]
+       }
+      },
+      {
+       "t": "Search the gun locker for a cannon barrel.",
+       "s": "Search the gun locker for a cannon barrel.",
+       "k": "goDownForBarrel",
+       "at": [
+        1815,
+        4836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11309
+        ]
+       }
+      },
+      {
+       "t": "Go up to the deck and repair the cannon.",
+       "s": "Go up to the deck and repair the cannon.",
+       "k": "goUpWithBarrel",
+       "at": [
+        1815,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11308
+        ]
+       }
+      },
+      {
+       "t": "Repair the cannon.",
+       "s": "Repair the cannon.",
+       "k": "useBarrel",
+       "at": [
+        1817,
+        4833,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11213
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-92 stages: 64 retained, 27 revised, 0 with a branch, 1 deferred.
+94 stages: 66 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -100,6 +100,8 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-90 Land of the Goblins | quest-fight | yes | Snothead (32), Snailfeet (56), Mosschin (88), Redeyes (121), Strongbones (184) | melee | Snothead, Snailfeet, Mosschin, Redeyes, Strongbones | Lobster 10 | Retain |
 | S9-91 Defender of Varrock | quest-fight | yes | Armoured zombie (Zemouregal's Base) (82), Chaos Golem (70) | melee | Armoured zombie (Zemouregal's Base), Chaos Golem | Lobster 10 | Retain |
 | S9-92 Rum Deal | quest-fight | yes | Evil spirit (150), Fever spider (49) | safespot | Evil spirit, Fever spider | Lobster 5 | Retain |
+| S9-94 Swan Song | quest-fight | yes | Sea troll (79), Sea Troll Queen (170) | melee | Sea troll, Sea Troll Queen | Lobster 10 | Retain |
+| S9-95 Cabin Fever | quest-fight | yes | Pirate (Cabin Fever) (57) | melee | Pirate (Cabin Fever) | Lobster 5 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2254,4 +2256,46 @@ Changed:
 Evidence:
 
 - OSRS Wiki Evil spirit (level 150, max hit 28, wind weakness 30%), Fever spider and Rum Deal, read 2026-12-03.
+
+## S9-94 Swan Song
+
+**Retain.** Swan Song: kill eleven sea trolls at the Piscatoris Fishing Colony (levels 65, 87, 101 and eight of 79), then the Sea Troll Queen (level 170).
+
+Quest stage lines: 2.1, 5.0, 5.1.
+
+Assumptions:
+
+- Each foe is estimated from its wiki infobox (combatFoes.json); the Queen's melee is modelled, her magic is listed as an uncovered attack, so the food is a lower bound.
+
+Problems:
+
+- The Sea Troll Queen drains Prayer; the estimate does not count it, and the Wiki recommends prayer potions.
+
+Alternatives:
+
+- Ranged or Magic safespots exist for the Queen, but the Wiki calls them not advisable.
+
+Changed:
+
+- 2.192.0: new quest; the trolls and the Queen are in combatFoes.json, ten lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Sea troll and Sea Troll Queen infoboxes and Swan Song, read 2026-12-03.
+
+## S9-95 Cabin Fever
+
+**Retain.** Cabin Fever: level 57 pirates attack you on Bill Teach's ship and the enemy ship while you plunder, repair and fire the cannon.
+
+Assumptions:
+
+- The pirates are estimated from the Cabin Fever version of the Pirate infobox (combatFoes.json); climbing the net on the main mast escapes them for a moment (OSRS Wiki).
+
+Changed:
+
+- 2.192.0: new quest; the Cabin Fever pirate is in combatFoes.json, five lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Pirate (Cabin Fever version: level 57, max hit 6, 52 Hitpoints) and Cabin Fever, read 2026-12-03.
 

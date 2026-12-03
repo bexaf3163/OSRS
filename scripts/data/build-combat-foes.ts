@@ -78,6 +78,9 @@ for (const page of PAGES) {
   for (let i = 0; i < Math.max(1, versions.length); i++) {
     const version = versions[i];
     if (version && /unused|beta/i.test(version)) continue;
+    // A route name that carries its version ("Pirate (Cabin Fever)", a redirect to Pirate) is that version only.
+    const named = /\(([^)]+)\)$/.exec(page)?.[1];
+    if (named && versions.includes(named) && version !== named) continue;
     // A ranged attacker rolls with its Ranged level and ranged bonus, not its melee ones.
     const shoots = plain(at('attack style', i)).toLowerCase().startsWith('ranged');
     // "∞" hitpoints (the Gemstone Crab): it never dies, so its fights are rated by damage dealt, not kills.

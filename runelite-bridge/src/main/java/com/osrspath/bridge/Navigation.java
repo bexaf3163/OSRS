@@ -47,8 +47,8 @@ final class Navigation
 		return false;
 	}
 
-	/** x0, x1, y0, y1 of each instance's template region, as INSTANCES in src/domain/travel/instances.ts (Defender of Varrock's Varrock under attack is the second). */
-	private static final int[][] INSTANCES = {{1600, 1700, 4800, 4880}, {3904, 3967, 4864, 4991}};
+	/** x0, x1, y0, y1 of each instance's template region, as INSTANCES in src/domain/travel/instances.ts (Defender of Varrock's Varrock under attack is the second, Cabin Fever's ships the third). */
+	private static final int[][] INSTANCES = {{1600, 1700, 4800, 4880}, {3904, 3967, 4864, 4991}, {1792, 1855, 4800, 4863}};
 
 	private Navigation()
 	{

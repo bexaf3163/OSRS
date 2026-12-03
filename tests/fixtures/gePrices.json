@@ -3473,6 +3473,8 @@
   "Dragon sq shield": { "buy": 309316, "sell": 299007 },
   "Granite (500g)": { "buy": 686, "sell": 90 },
   "Purple dye": { "buy": 469, "sell": 250 },
-  "Raw slimy eel": { "buy": 37, "sell": 12 }
+  "Raw slimy eel": { "buy": 37, "sell": 12 },
+  "Mist rune": { "buy": 76, "sell": 74 },
+  "Airtight pot": { "buy": 1900, "sell": 1201 }
  }
 }
