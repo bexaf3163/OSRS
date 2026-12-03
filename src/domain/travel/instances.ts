@@ -3,9 +3,10 @@
 
 import type { Point } from './travel';
 
-/** Template regions of the instances on the F2P route: the Misthalin Mystery manor. */
+/** Template regions of the instances on the route: the Misthalin Mystery manor and Defender of Varrock's Varrock under attack. */
 const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 1600, x1: 1700, y0: 4800, y1: 4880 },
+  { x0: 3904, x1: 3967, y0: 4864, y1: 4991 },
 ];
 
 export function isInstancedPoint(p: Pick<Point, 'x' | 'y'> | null | undefined): boolean {

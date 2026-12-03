@@ -2695,6 +2695,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Black_dragon_leather"
   },
   {
+    "id": 4622,
+    "nameEn": "Black dye",
+    "examine": "Black dye made out of mushrooms.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Black_dye.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Black_dye"
+  },
+  {
     "id": 1165,
     "nameEn": "Black full helm",
     "examine": "A full face helmet.",
@@ -5677,6 +5686,23 @@
     "iconUrl": "https://oldschool.runescape.wiki/images/Catspeak_amulet.png",
     "value": 1,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Catspeak_amulet"
+  },
+  {
+    "id": 25700,
+    "nameEn": "Chaos core",
+    "examine": "The corrupted core of a Chaos Golem.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Chaos_core.png",
+    "value": 24,
+    "highAlch": 14,
+    "dropSources": [
+      {
+        "monster": "Chaos Golem",
+        "combatLevel": 70,
+        "rate": "2/15"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Chaos_core"
   },
   {
     "id": 562,
@@ -18895,6 +18921,47 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pure_essence"
   },
   {
+    "id": 1773,
+    "nameEn": "Purple dye",
+    "examine": "A little bottle of purple dye.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Purple_dye.png",
+    "value": 5,
+    "highAlch": 3,
+    "lowAlch": 2,
+    "buyLocations": [
+      {
+        "shopName": "Lletya Seamstress",
+        "location": "Lletya",
+        "owner": "Oronwen",
+        "price": 6,
+        "stock": 10,
+        "members": true
+      },
+      {
+        "shopName": "Guinevere's Dyes",
+        "location": "Prifddinas",
+        "owner": "Guinevere",
+        "price": 6,
+        "stock": 10,
+        "members": true
+      },
+      {
+        "shopName": "Dyes to Die For",
+        "location": "Tal Teklan",
+        "owner": "Xochitl",
+        "price": 6,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "East Ardougne - north of the Clock Tower (members only)",
+      "Hosidius - church north of allotment patch (1st floor) (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Purple_dye"
+  },
+  {
     "id": 5341,
     "nameEn": "Rake",
     "examine": "Use this to clear weeds.",
@@ -20710,6 +20777,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Raw_shrimps"
+  },
+  {
+    "id": 3379,
+    "nameEn": "Raw slimy eel",
+    "examine": "A slime covered eel - yuck!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Raw_slimy_eel.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Raw_slimy_eel"
   },
   {
     "id": 371,

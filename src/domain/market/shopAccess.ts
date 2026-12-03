@@ -55,6 +55,7 @@ const RULES: Record<string, Rule> = {
   anwen: { members: true },
   'bartender (the warrens)': { members: true },
   lunderwin: { members: true },
+  'multicannon parts for sale': { quest: 'Dwarf Cannon', members: true },
   'karamja general store': KARAMJA_BOAT,
   'karamja wines, spirits, and beers': KARAMJA_BOAT,
 };

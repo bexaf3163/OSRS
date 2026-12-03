@@ -32,13 +32,23 @@ final class Navigation
 	private static final String[] ARROWS = {"→", "↗", "↑", "↖", "←", "↙", "↓", "↘"};
 
 	/**
-	 * The template region of the Misthalin Mystery manor (like src/domain/travel/instances.ts): the game shows an instance at coordinates that are not a place
+	 * The template regions of the route's instances (like src/domain/travel/instances.ts): the game shows an instance at coordinates that are not a place
 	 * on the world map, so a point there is not sent to Shortest Path and not marked on the world map. The arrow and highlights still work inside.
 	 */
 	static boolean isInstanced(int x, int y)
 	{
-		return x >= 1600 && x <= 1700 && y >= 4800 && y <= 4880;
+		for (int[] r : INSTANCES)
+		{
+			if (x >= r[0] && x <= r[1] && y >= r[2] && y <= r[3])
+			{
+				return true;
+			}
+		}
+		return false;
 	}
+
+	/** x0, x1, y0, y1 of each instance's template region, as INSTANCES in src/domain/travel/instances.ts (Defender of Varrock's Varrock under attack is the second). */
+	private static final int[][] INSTANCES = {{1600, 1700, 4800, 4880}, {3904, 3967, 4864, 4991}};
 
 	private Navigation()
 	{

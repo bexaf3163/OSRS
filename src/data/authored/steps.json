@@ -15409,5 +15409,384 @@
         "questName": "Royal Trouble"
       }
     }
+  },
+  {
+    "id": "S9-90",
+    "stage": 9,
+    "type": "quest",
+    "title": "Land of the Goblins",
+    "qp": 2,
+    "requires": [
+      "S9-86",
+      "S7-13"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3319,9616,0",
+    "mapLocation": {
+      "x": 3319,
+      "y": 9616,
+      "plane": 0,
+      "label": "The Dorgesh-Kaan mine"
+    },
+    "npc": {
+      "nameEn": "Grubfoot",
+      "location": "The Dorgesh-Kaan mine",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Grubfoot"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Bullseye lantern",
+        "amount": 1,
+        "howToGet": "A light for the dark goblin caves: a lit bullseye lantern, candle or torch.",
+        "wikiItemId": 4548,
+        "anyOf": [
+          "Lit candle",
+          "Lit torch"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bullseye_lantern.png"
+      },
+      {
+        "nameEn": "Toadflax potion (unf)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 3002,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Toadflax_potion_(unf).png"
+      },
+      {
+        "nameEn": "Goblin mail",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 288,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Goblin_mail.png"
+      },
+      {
+        "nameEn": "Yellow dye",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lletya Seamstress in Lletya for 6 gp.",
+        "wikiItemId": 1765,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Yellow_dye.png"
+      },
+      {
+        "nameEn": "Blue dye",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lletya Seamstress in Lletya for 6 gp.",
+        "wikiItemId": 1767,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blue_dye.png"
+      },
+      {
+        "nameEn": "Orange dye",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lletya Seamstress in Lletya for 6 gp.",
+        "wikiItemId": 1769,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Orange_dye.png"
+      },
+      {
+        "nameEn": "Purple dye",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lletya Seamstress in Lletya for 6 gp.",
+        "wikiItemId": 1773,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Purple_dye.png"
+      },
+      {
+        "nameEn": "Black dye",
+        "amount": 1,
+        "howToGet": "Made during the quest from black mushroom ink and a vial.",
+        "wikiItemId": 4622,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Black_dye.png"
+      },
+      {
+        "nameEn": "Vial",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 2 gp.",
+        "wikiItemId": 229,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Vial.png"
+      },
+      {
+        "nameEn": "Fishing rod",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Gerrant's Fishy Business in Port Sarim for 5 gp.",
+        "wikiItemId": 307,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Fishing_rod.png"
+      },
+      {
+        "nameEn": "Raw slimy eel",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 3379,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Raw_slimy_eel.png"
+      },
+      {
+        "nameEn": "Coins",
+        "amount": 5,
+        "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "heals": 12,
+        "amount": 10,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "howToGet": "Buy on the Grand Exchange: the goblin priests hit up to 18 (Strongbones, level 184). Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Snothead",
+      "Snailfeet",
+      "Mosschin",
+      "Redeyes",
+      "Strongbones"
+    ],
+    "reward": "2 QP, 8,000 Agility XP, 8,000 Fishing XP, 8,000 Thieving XP, 8,000 Herblore XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Grubfoot"
+      ],
+      "dialogChoices": [
+        "Yes",
+        "So why have you come to talk to Zanik?",
+        "What was this new dream?",
+        "Any",
+        "I'm ready.",
+        "Can you turn me into a goblin?",
+        "I need to slip past some goblin guards.",
+        "Can you turn me into a goblin or not?",
+        "Me want get into temple.",
+        "Yes, me [goblin name].",
+        "I understand Big High War God.",
+        "True.",
+        "Big High War God commands it.",
+        "False.",
+        "Goblins not mighty warriors before he chose us.",
+        "That one of the commandments.",
+        "Lead goblins to victory over whole world.",
+        "Me want to know about Yu'biusk.",
+        "Where is Yu'biusk?",
+        "Can I talk to old high priests?",
+        "Can you make dyes for me please?",
+        "Can you make black or white dye?",
+        "I need to catch a Hemenster Whitefish.",
+        "Could you remove the dye from this goblin mail?"
+      ],
+      "highlightItems": [
+        "Bullseye lantern",
+        "Toadflax potion (unf)",
+        "Goblin mail",
+        "Yellow dye",
+        "Blue dye",
+        "Orange dye",
+        "Purple dye",
+        "Black dye",
+        "Vial",
+        "Fishing rod",
+        "Raw slimy eel",
+        "Coins"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Land of the Goblins"
+      }
+    }
+  },
+  {
+    "id": "S9-91",
+    "stage": 9,
+    "type": "quest",
+    "title": "Defender of Varrock",
+    "qp": 2,
+    "requires": [
+      "S9-82",
+      "S3-04",
+      "S9-84",
+      "S9-67",
+      "S9-53",
+      "S2-05",
+      "S3-03"
+    ],
+    "optional": true,
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Defender_of_Varrock",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Defender_of_Varrock/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3283,3501,0",
+    "mapLocation": {
+      "x": 3283,
+      "y": 3501,
+      "plane": 0,
+      "label": "The Jolly Boar Inn"
+    },
+    "npc": {
+      "nameEn": "Elias White",
+      "location": "The Jolly Boar Inn",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Elias_White"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Chaos core",
+        "amount": 1,
+        "howToGet": "Dropped by the Chaos Golems in the east of the Ruins of Camdozaal (2 in 15).",
+        "wikiItemId": 25700,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Chaos_core.png"
+      },
+      {
+        "nameEn": "Bronze pickaxe",
+        "amount": 1,
+        "howToGet": "Any pickaxe from the bank: you mine a barronite deposit in the Ruins of Camdozaal.",
+        "wikiItemId": 1265,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_pickaxe.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "heals": 12,
+        "amount": 10,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "howToGet": "Buy on the Grand Exchange: armoured zombies (level 82) attack in groups and Chaos Golems hit up to 10. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Armoured zombie (Zemouregal's Base)",
+      "Chaos Golem"
+    ],
+    "reward": "2 QP, 15,000 Smithing XP, 15,000 Hunter XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Elias White"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "Let's do it.",
+        "I need your help with a shield.",
+        "I need your help with the zombie invasion."
+      ],
+      "highlightItems": [
+        "Chaos core",
+        "Bronze pickaxe"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Defender of Varrock"
+      }
+    }
+  },
+  {
+    "id": "S9-92",
+    "stage": 9,
+    "type": "quest",
+    "title": "Rum Deal",
+    "qp": 2,
+    "requires": [
+      "S9-83",
+      "S8-01"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rum_Deal",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Rum_Deal/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3678,3537,0",
+    "mapLocation": {
+      "x": 3678,
+      "y": 3537,
+      "plane": 0,
+      "label": "The dock north of Port Phasmatys"
+    },
+    "npc": {
+      "nameEn": "Pirate Pete",
+      "location": "The dock north of Port Phasmatys",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Pirate_Pete"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Rake",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lyra for 6 gp.",
+        "wikiItemId": 5341,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rake.png"
+      },
+      {
+        "nameEn": "Seed dibber",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lyra for 6 gp.",
+        "wikiItemId": 5343,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Seed_dibber.png"
+      },
+      {
+        "nameEn": "Bucket",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 2 gp.",
+        "wikiItemId": 1925,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bucket.png"
+      },
+      {
+        "nameEn": "Staff of air",
+        "amount": 1,
+        "howToGet": "Grand Exchange; check the current acquisition estimate. Wield it and autocast Wind Blast: the staff gives the Air runes.",
+        "wikiItemId": 1381,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Staff_of_air.png"
+      },
+      {
+        "nameEn": "Death rune",
+        "amount": 30,
+        "howToGet": "Wind Blast (Magic 41): 1 Death and 3 Air runes a cast with the Staff of air. 30 casts with a margin for misses. Grand Exchange; check the current acquisition estimate.",
+        "wikiItemId": 560,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Death_rune.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "heals": 12,
+        "amount": 5,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "howToGet": "Buy on the Grand Exchange: the fever spider hits up to 4, or 12 without slayer gloves. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Evil spirit",
+      "Fever spider"
+    ],
+    "reward": "2 QP, 7,000 Fishing XP, 7,000 Prayer XP, 7,000 Farming XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Pirate Pete"
+      ],
+      "dialogChoices": [
+        "Yes!",
+        "Of course, I fear no demon!",
+        "Nonsense! Keep the money!"
+      ],
+      "highlightItems": [
+        "Rake",
+        "Seed dibber",
+        "Bucket"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Rum Deal"
+      }
+    }
   }
 ]

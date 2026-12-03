@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-89 stages: 61 retained, 27 revised, 0 with a branch, 1 deferred.
+92 stages: 64 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -97,6 +97,9 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-86 Another Slice of H.A.M. | quest-fight | yes | H.A.M. Archer (30), H.A.M. Mage (30), Sigmund (64) | other | H.A.M. Archer, H.A.M. Mage, Sigmund | Lobster 10 | Retain |
 | S9-88 Mourning's End Part I | quest-fight | yes | Mourner (11) | melee | Mourner | Trout 3 | Retain |
 | S9-89 Royal Trouble | quest-fight | yes | Giant Sea Snake (149) | melee | Giant Sea Snake | Lobster 10 | Retain |
+| S9-90 Land of the Goblins | quest-fight | yes | Snothead (32), Snailfeet (56), Mosschin (88), Redeyes (121), Strongbones (184) | melee | Snothead, Snailfeet, Mosschin, Redeyes, Strongbones | Lobster 10 | Retain |
+| S9-91 Defender of Varrock | quest-fight | yes | Armoured zombie (Zemouregal's Base) (82), Chaos Golem (70) | melee | Armoured zombie (Zemouregal's Base), Chaos Golem | Lobster 10 | Retain |
+| S9-92 Rum Deal | quest-fight | yes | Evil spirit (150), Fever spider (49) | safespot | Evil spirit, Fever spider | Lobster 5 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2170,4 +2173,85 @@ Changed:
 Evidence:
 
 - OSRS Wiki Giant Sea Snake (level 149, max hit 14) and Royal Trouble (poison hits 9, antipoison strongly recommended), read 2026-12-03.
+
+## S9-90 Land of the Goblins
+
+**Retain.** Land of the Goblins: defeat the five goblin priests one after another: Snothead (32), Snailfeet (56), Mosschin (88), Redeyes (121) and Strongbones (184, max hit 18).
+
+Quest stage lines: 4.0.
+
+Assumptions:
+
+- Each priest is estimated from its wiki infobox (combatFoes.json); Mosschin and Redeyes only cast from a distance, where Protect from Magic blocks them (fightMechanics.json).
+- Strongbones attacks with Magic, Melee and Ranged; under Protect from Magic in strong armour, as the Wiki advises, his other attacks roll against the weakest melee defence (fightMechanics.json prayer.leaves).
+- Snailfeet, Mosschin and Redeyes have the plain Wiki attack style Melee, so they roll against the weakest of the stab, slash and crush defences.
+
+Problems:
+
+- Redeyes and Strongbones lower your Attack, Strength and Defence, and Strongbones spawns level 29 Skoblins; neither is part of the estimate.
+
+Alternatives:
+
+- Ranged or Magic from range with Protect from Magic against the casters (OSRS Wiki Land of the Goblins).
+
+Changed:
+
+- 2.191.0: new quest; the five priests are in combatFoes.json and ten lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Snothead, Snailfeet, Mosschin, Redeyes and Strongbones infoboxes and the Land of the Goblins quick guide, read 2026-12-03.
+
+## S9-91 Defender of Varrock
+
+**Retain.** Defender of Varrock: kill at least six armoured zombies (level 82, max hit 8) in Zemouregal's base and Chaos Golems (level 70) in Camdozaal for a chaos core.
+
+Quest stage lines: 0.11, 0.14.
+
+Assumptions:
+
+- The estimate reads the melee version of the armoured zombie and the Golem version of the Chaos Golem (combatFoes.json, wiki infoboxes).
+
+Problems:
+
+- The base is multicombat and the zombies are aggressive; a chaos core drops 2 times in 15, so several golems are usually fought. Neither count is in the estimate.
+
+Alternatives:
+
+- Protect from Melee and a Salve amulet, as the Wiki recommends at Combat 65.
+
+Changed:
+
+- 2.191.0: new quest; the zombies and golems are in combatFoes.json and ten lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Armoured zombie (Zemouregal's Base), Chaos Golem and Defender of Varrock, read 2026-12-03.
+
+## S9-92 Rum Deal
+
+**Retain.** Rum Deal: kill the Evil spirit (level 150, max hit 28) from a safespot in the brewery and a fever spider (level 49) in the basement.
+
+Quest stage lines: 1.3, 4.3, 5.2.
+
+Assumptions:
+
+- The Evil spirit attacks only with melee and is safespotted behind crates; the estimate casts Wind Blast against its 30% wind weakness (fightMechanics.json).
+- The step carries a Staff of air and 30 Death runes, which pay for the Wind Blast casts.
+
+Problems:
+
+- The fever spider gives disease without slayer gloves (max hit 12 then); the estimate uses the gloved max hit of 4.
+
+Alternatives:
+
+- Protect from Melee against the spirit, which the Prayer 47 requirement covers.
+
+Changed:
+
+- 2.191.0: new quest; the spirit and the spider are in combatFoes.json, five lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Evil spirit (level 150, max hit 28, wind weakness 30%), Fever spider and Rum Deal, read 2026-12-03.
 

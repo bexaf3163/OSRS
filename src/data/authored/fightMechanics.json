@@ -53,6 +53,14 @@
       "Another Slice of H.A.M.'s ambush: the H.A.M. Archer and H.A.M. Mage on the tower can only be fought with Ranged or Magic, and a crossbow and 50 bronze bolts spawn upstairs for players without a ranged or magic weapon (OSRS Wiki quick guide). The estimate shoots those."
     ]
   },
+  "Evil spirit": {
+    "url": "https://oldschool.runescape.wiki/w/Evil_spirit",
+    "safespot": { "spell": "Wind Blast" },
+    "facts": [
+      "The level 150 Evil spirit in Rum Deal attacks only with melee and can be safespotted behind the brewery's crates and barrels (OSRS Wiki Evil spirit).",
+      "It has a 30% weakness to wind spells and no magic defence, so the estimate casts Wind Blast from a spot it cannot reach."
+    ]
+  },
   "Mosschin": {
     "url": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins",
     "prayer": { "name": "Protect from Magic", "level": 37, "distance": "a few tiles away, where he only casts" },
@@ -67,6 +75,13 @@
     "facts": [
       "Mosschin and Redeyes attack with magic from a distance, even though the animation is a bow; a few tiles away they only cast, so Protect from Magic blocks them (OSRS Wiki Land of the Goblins).",
       "Protect from Magic needs Prayer 37 (OSRS Wiki)."
+    ]
+  },
+  "Strongbones": {
+    "url": "https://oldschool.runescape.wiki/w/Strongbones",
+    "prayer": { "name": "Protect from Magic", "level": 37, "distance": "next to him, in strong armour", "leaves": "melee" },
+    "facts": [
+      "Strongbones attacks with Magic, Melee and Ranged (max hit 18); the Wiki advises strong armour and Protect from Magic, so the estimate rolls his other attacks against the weakest melee defence (OSRS Wiki Strongbones and Land of the Goblins)."
     ]
   },
   "Slagilith": {

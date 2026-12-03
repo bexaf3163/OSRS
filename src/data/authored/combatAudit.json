@@ -3158,6 +3158,150 @@
       "evidence": [
         "OSRS Wiki Giant Sea Snake (level 149, max hit 14) and Royal Trouble (poison hits 9, antipoison strongly recommended), read 2026-12-03."
       ]
+    },
+    {
+      "stepId": "S9-90",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Land of the Goblins: defeat the five goblin priests one after another: Snothead (32), Snailfeet (56), Mosschin (88), Redeyes (121) and Strongbones (184, max hit 18).",
+      "enemies": [
+        {
+          "name": "Snothead",
+          "level": 32,
+          "maxHit": 4,
+          "table": true
+        },
+        {
+          "name": "Snailfeet",
+          "level": 56,
+          "maxHit": 6,
+          "table": true
+        },
+        {
+          "name": "Mosschin",
+          "level": 88,
+          "maxHit": 10,
+          "table": true
+        },
+        {
+          "name": "Redeyes",
+          "level": 121,
+          "maxHit": 14,
+          "table": true
+        },
+        {
+          "name": "Strongbones",
+          "level": 184,
+          "maxHit": 18,
+          "table": true
+        }
+      ],
+      "lines": [
+        "4.0"
+      ],
+      "assumptions": [
+        "Each priest is estimated from its wiki infobox (combatFoes.json); Mosschin and Redeyes only cast from a distance, where Protect from Magic blocks them (fightMechanics.json).",
+        "Strongbones attacks with Magic, Melee and Ranged; under Protect from Magic in strong armour, as the Wiki advises, his other attacks roll against the weakest melee defence (fightMechanics.json prayer.leaves).",
+        "Snailfeet, Mosschin and Redeyes have the plain Wiki attack style Melee, so they roll against the weakest of the stab, slash and crush defences."
+      ],
+      "problems": [
+        "Redeyes and Strongbones lower your Attack, Strength and Defence, and Strongbones spawns level 29 Skoblins; neither is part of the estimate."
+      ],
+      "alternatives": [
+        "Ranged or Magic from range with Protect from Magic against the casters (OSRS Wiki Land of the Goblins)."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.191.0: new quest; the five priests are in combatFoes.json and ten lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Snothead, Snailfeet, Mosschin, Redeyes and Strongbones infoboxes and the Land of the Goblins quick guide, read 2026-12-03."
+      ]
+    },
+    {
+      "stepId": "S9-91",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Defender of Varrock: kill at least six armoured zombies (level 82, max hit 8) in Zemouregal's base and Chaos Golems (level 70) in Camdozaal for a chaos core.",
+      "enemies": [
+        {
+          "name": "Armoured zombie (Zemouregal's Base)",
+          "level": 82,
+          "maxHit": 8,
+          "table": true
+        },
+        {
+          "name": "Chaos Golem",
+          "level": 70,
+          "maxHit": 10,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.11",
+        "0.14"
+      ],
+      "assumptions": [
+        "The estimate reads the melee version of the armoured zombie and the Golem version of the Chaos Golem (combatFoes.json, wiki infoboxes)."
+      ],
+      "problems": [
+        "The base is multicombat and the zombies are aggressive; a chaos core drops 2 times in 15, so several golems are usually fought. Neither count is in the estimate."
+      ],
+      "alternatives": [
+        "Protect from Melee and a Salve amulet, as the Wiki recommends at Combat 65."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.191.0: new quest; the zombies and golems are in combatFoes.json and ten lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Armoured zombie (Zemouregal's Base), Chaos Golem and Defender of Varrock, read 2026-12-03."
+      ]
+    },
+    {
+      "stepId": "S9-92",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "safespot",
+      "objective": "Rum Deal: kill the Evil spirit (level 150, max hit 28) from a safespot in the brewery and a fever spider (level 49) in the basement.",
+      "enemies": [
+        {
+          "name": "Evil spirit",
+          "level": 150,
+          "maxHit": 28,
+          "table": true
+        },
+        {
+          "name": "Fever spider",
+          "level": 49,
+          "maxHit": 4,
+          "table": true
+        }
+      ],
+      "lines": [
+        "1.3",
+        "4.3",
+        "5.2"
+      ],
+      "assumptions": [
+        "The Evil spirit attacks only with melee and is safespotted behind crates; the estimate casts Wind Blast against its 30% wind weakness (fightMechanics.json).",
+        "The step carries a Staff of air and 30 Death runes, which pay for the Wind Blast casts."
+      ],
+      "problems": [
+        "The fever spider gives disease without slayer gloves (max hit 12 then); the estimate uses the gloved max hit of 4."
+      ],
+      "alternatives": [
+        "Protect from Melee against the spirit, which the Prayer 47 requirement covers."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.191.0: new quest; the spirit and the spider are in combatFoes.json, five lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Evil spirit (level 150, max hit 28, wind weakness 30%), Fever spider and Rum Deal, read 2026-12-03."
+      ]
     }
   ]
 }

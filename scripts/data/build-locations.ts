@@ -150,6 +150,7 @@ const PLACES: [string, Kind, string[], string?][] = [
   ['Blue Moon Inn', 'shop', []],
   ['Rising Sun Inn', 'shop', []],
   ['Jolly Boar Inn', 'shop', []],
+  ['Multicannon parts for sale', 'shop', ['Ice Mountain workshop']],
   // Route NPCs and sellers
   ['Fishing tutor', 'npc', ['Fishing Tutor']],
   ['Father Aereck', 'npc', []],

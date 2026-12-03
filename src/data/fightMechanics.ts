@@ -20,7 +20,13 @@ export interface FightMechanics {
   /** The route fights it from a spot it cannot reach, with this spell: no damage taken, the casts its runes pay for. */
   safespot?: { spell: string };
   /** At this distance every attack of the foe is one that this prayer blocks (the Jungle Demon's magic): no damage while it is on. */
-  prayer?: { name: string; level: number; distance: string };
+  prayer?: {
+    name: string;
+    level: number;
+    distance: string;
+    /** The foe's other attacks, which still hit: their defence bonus (Strongbones' melee and Ranged under Protect from Magic). */
+    leaves?: 'stab' | 'slash' | 'crush' | 'melee' | 'ranged';
+  };
   /** Every version of the monster is fought in a row, without a break (one shapeshifting opponent). */
   forms?: boolean;
   /** The place allows no weapon, armour or runes (Glarial's Tomb): fought bare-handed, whatever is worn. */

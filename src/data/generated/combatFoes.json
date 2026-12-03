@@ -3329,6 +3329,249 @@
       }
     },
     {
+      "name": "Snothead",
+      "combat": 32,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 15,
+      "strengthLevel": 15,
+      "defenceLevel": 15,
+      "magicLevel": 15,
+      "attackBonus": 30,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "slash",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Snailfeet",
+      "combat": 56,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 30,
+      "strengthLevel": 30,
+      "defenceLevel": 30,
+      "magicLevel": 30,
+      "attackBonus": 32,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "melee",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Mosschin",
+      "combat": 88,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 50,
+      "attackBonus": 34,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "melee",
+      "maxHit": 10,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Redeyes",
+      "combat": 121,
+      "members": true,
+      "hitpoints": 160,
+      "attackLevel": 70,
+      "strengthLevel": 70,
+      "defenceLevel": 70,
+      "magicLevel": 70,
+      "attackBonus": 36,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "melee",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Strongbones",
+      "combat": 184,
+      "members": true,
+      "hitpoints": 200,
+      "attackLevel": 90,
+      "strengthLevel": 90,
+      "defenceLevel": 90,
+      "magicLevel": 90,
+      "attackBonus": 38,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "magic",
+      "maxHit": 18,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Armoured zombie (Zemouregal's Base)",
+      "version": "Melee",
+      "combat": 82,
+      "members": true,
+      "hitpoints": 75,
+      "attackLevel": 73,
+      "strengthLevel": 72,
+      "defenceLevel": 68,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 10
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Armoured zombie (Zemouregal's Base)",
+      "version": "Ranged",
+      "combat": 82,
+      "members": true,
+      "hitpoints": 75,
+      "attackLevel": 72,
+      "strengthLevel": 72,
+      "defenceLevel": 68,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 10
+      },
+      "attackStyle": "ranged",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Chaos Golem",
+      "version": "Golem",
+      "combat": 70,
+      "members": true,
+      "hitpoints": 94,
+      "attackLevel": 45,
+      "strengthLevel": 55,
+      "defenceLevel": 59,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 5,
+        "crush": 0,
+        "magic": 2,
+        "ranged": 10
+      },
+      "attackStyle": "crush",
+      "maxHit": 10,
+      "speedTicks": 5,
+      "aggressive": false,
+      "weakness": {
+        "element": "earth",
+        "percent": 35
+      }
+    },
+    {
+      "name": "Evil spirit",
+      "combat": 150,
+      "members": true,
+      "hitpoints": 90,
+      "attackLevel": 170,
+      "strengthLevel": 146,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 28,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 30
+      }
+    },
+    {
+      "name": "Fever spider",
+      "combat": 49,
+      "members": true,
+      "hitpoints": 40,
+      "attackLevel": 60,
+      "strengthLevel": 30,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 15,
+        "crush": 10,
+        "magic": 15,
+        "ranged": 15
+      },
+      "attackStyle": "stab",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 25
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

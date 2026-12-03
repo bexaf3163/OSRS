@@ -5,7 +5,7 @@
 // estimate: the range holds about 9 outcomes in 10, and no kit guarantees survival.
 
 import { stepFood as foodOfStep } from '../player/foodStock';
-import { equippedBySlot, gearData, gearPieceByName, meleeAs, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
+import { equippedBySlot, gearData, gearPieceByName, meleeAs, relevantDefence, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step } from '../../types';
 import { attackCounts, attacksToKill, COMBAT_FOES, foeLabel, hitChance, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
@@ -88,8 +88,9 @@ function foeChance(foe: CombatFoe, inp: FightInput, style: TrainStyle, weapon: G
     const bonus = gear.reduce((s, p) => s + (p?.defence.magic ?? 0), 0);
     return hitChance((foe.magicLevel + 9) * 64, eff * (bonus + 64));
   }
-  const type = (['stab', 'slash', 'crush', 'ranged'] as const).find((t) => t === foe.attackStyle) ?? 'crush';
-  const bonus = gear.reduce((s, p) => s + (p?.defence[type] ?? 0), 0);
+  // The Wiki's plain "Melee" names no style, so the weakest melee defence counts.
+  const type = (['stab', 'slash', 'crush', 'ranged'] as const).find((t) => t === foe.attackStyle) ?? (foe.attackStyle === 'melee' ? null : 'crush');
+  const bonus = gear.reduce((s, p) => s + relevantDefence(p, type), 0);
   return hitChance((foe.attackLevel + 9) * (foe.attackBonus + 64), effDef * (bonus + 64));
 }
 
@@ -190,9 +191,10 @@ export function estimateFight(inp: FightInput): FightEstimate | null {
 }
 
 function rollFight(input: FightInput): FightEstimate | null {
-  const { foe } = input;
+  const mech = FIGHT_MECHANICS[input.foe.name] ?? null;
+  // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
+  const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves } : input.foe;
   if (foe.hitpoints <= 0) return null;
-  const mech = FIGHT_MECHANICS[foe.name] ?? null;
   const bare: FightInput = mech?.bare ? { ...input, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : input;
   const cap = mech?.levelCap;
   const inp: FightInput = cap === undefined ? bare : {
@@ -239,16 +241,17 @@ function rollFight(input: FightInput): FightEstimate | null {
     ...(mech?.weapon && !gearPieceByName(mech.weapon.item) ? [`no combat data for ${mech.weapon.item}`] : []),
     ...(inp.unknownPieces ? ['worn equipment without verified combat bonuses'] : []),
     ...(foe.attackStyle === 'magic' && inp.levels.magic === undefined ? ['unread Magic level for incoming magic defence'] : []),
-    ...(foe.maxHit > 0 && !['stab', 'slash', 'crush', 'magic', 'ranged'].includes(foe.attackStyle) ? [`unsupported incoming ${foe.attackStyle} attack model`] : [])];
+    ...(foe.maxHit > 0 && !['stab', 'slash', 'crush', 'melee', 'magic', 'ranged'].includes(foe.attackStyle) ? [`unsupported incoming ${foe.attackStyle} attack model`] : [])];
   const cannot = parts.includes('cannot') ? `your hits do not outpace ${foeLabel(foe)}'s regeneration with these levels and this weapon` : undefined;
   // A prayer that blocks every attack the foe can make at the player's distance: no damage while it is on.
   const prayer = mech?.prayer;
+  const blocked = prayer && !prayer.leaves;
   const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
   if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, which the kit's prayer potions cover`);
   const shot = won.filter((part) => part.style === 'rapid');
   return {
-    foe, style: best?.style ?? 'accurate', seconds: cannot ? NEVER : seconds, damage: cannot ? NEVER : prayer ? NONE : damage, food: cannot ? NEVER : prayer ? NONE : food, foodName: inp.food.name,
-    hitChance: best?.chance ?? 0, maxHit: best?.max ?? 0, foeHitChance: best?.foeC ?? 0, worstHit: prayer ? 0 : worstHit,
+    foe, style: best?.style ?? 'accurate', seconds: cannot ? NEVER : seconds, damage: cannot ? NEVER : blocked ? NONE : damage, food: cannot ? NEVER : blocked ? NONE : food, foodName: inp.food.name,
+    hitChance: best?.chance ?? 0, maxHit: best?.max ?? 0, foeHitChance: best?.foeC ?? 0, worstHit: blocked ? 0 : worstHit,
     assumed: [...new Set(assumed)], extra, unmodelled, ...(cannot ?? unprayed ? { cannot: cannot ?? unprayed } : {}),
     ...(shot.length && !cannot ? { shots: spread(sum('atkMean', shot), sum('atkVar', shot), margin) } : {}),
   };

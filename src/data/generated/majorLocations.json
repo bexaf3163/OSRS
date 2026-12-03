@@ -1141,6 +1141,17 @@
       "kind": "shop",
       "page": "Jolly Boar Inn"
     },
+    "Multicannon parts for sale": {
+      "x": 3011,
+      "y": 3452,
+      "plane": 0,
+      "label": "Multicannon parts for sale",
+      "kind": "shop",
+      "aliases": [
+        "Ice Mountain workshop"
+      ],
+      "page": "Multicannon parts for sale"
+    },
     "Fishing tutor": {
       "x": 3244,
       "y": 3157,

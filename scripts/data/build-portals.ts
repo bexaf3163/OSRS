@@ -28,6 +28,8 @@ const AUTHORED: (number | string)[][] = [
   [2738, 3470, 0, 1820, 4276, 0, 26017, 'Walk-down Stairs', ''], // King's Ransom: the Seers' Village courthouse's court room
   [2780, 3508, 0, 1907, 4281, 0, 26073, 'Search Statue', ''], // King's Ransom: the statue east of Camelot, to the cells below
   [3016, 3519, 0, 1867, 4235, 0, 25843, 'Climb-down Ladder', ''], // King's Ransom: the Black Knights' Fortress basement
+  [2623, 3391, 0, 3744, 4320, 0, 2, 'Enter Cave Entrance', ''], // Land of the Goblins: the temple enclave, through the goblin cave and the temple stairs
+  [3744, 4320, 0, 2623, 3391, 0, 43261, 'Climb-up Staircase', ''], // and the way back: the temple stairs, then out of the goblin cave
 ];
 const rows = [...dedupePortals(portals).map(toRow), ...AUTHORED];
 const floorRows = dedupePortals(floors).map(toRow);

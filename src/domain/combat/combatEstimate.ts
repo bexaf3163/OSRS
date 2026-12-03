@@ -15,7 +15,7 @@
 // data, no levels — no estimate.
 
 import { combatFoesJson } from '../../data';
-import { equippedBySlot, gearData, meleeAs, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
+import { equippedBySlot, gearData, meleeAs, relevantDefence, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearData, GearPiece, PacingSkill, Step } from '../../types';
 import { effectiveHeal, stepFood } from '../player/foodStock';
@@ -341,8 +341,9 @@ export function estimateCombat(inp: EstimateInput): CombatEstimate | null {
   if (!inp.xp) assumed.push('XP counted from the start of your current levels');
 
   // The opponent against the worn armour: its attack type is the defence bonus that counts.
-  const type = (['stab', 'slash', 'crush', 'magic', 'ranged'] as const).find((t) => t === foe.attackStyle) ?? 'crush';
-  const defenceBonus = [inp.weapon, inp.neck, ...inp.armour].reduce((sum, p) => sum + (p?.defence[type] ?? 0), 0);
+  // The Wiki's plain "Melee" names no style, so the weakest melee defence counts.
+  const type = (['stab', 'slash', 'crush', 'magic', 'ranged'] as const).find((t) => t === foe.attackStyle) ?? (foe.attackStyle === 'melee' ? null : 'crush');
+  const defenceBonus = [inp.weapon, inp.neck, ...inp.armour].reduce((sum, p) => sum + relevantDefence(p ?? null, type), 0);
   if (inp.unknownPieces) assumed.push(`${inp.unknownPieces} worn item${inp.unknownPieces > 1 ? 's' : ''} without data counted as no armour`);
 
   const perKill = xpPerKill(foe);
