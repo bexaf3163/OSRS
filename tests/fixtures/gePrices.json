@@ -401,6 +401,10 @@
    "buy": 198,
    "sell": 195
   },
+  "Death talisman": {
+   "buy": 2500,
+   "sell": 1070
+  },
   "Earth rune": {
    "buy": 5,
    "sell": 4

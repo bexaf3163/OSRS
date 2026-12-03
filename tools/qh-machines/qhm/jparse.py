@@ -291,10 +291,11 @@ class Parser:
         if tok == ('op', '{'):
             self.skip_balanced('{', '}')
             return ('skip', '{...}')
-        if tok == ('id', 'if') and self.peek(1) == ('op', '(') and self.peek(2) == ('id', 'client'):
+        if tok == ('id', 'if') and self.peek(1) == ('op', '(') and self.peek(2) in (('id', 'client'), ('id', 'questHelperPlugin')):
             # if (client.getRealSkillLevel(...) >= n) { x = A; } else { x = B; }: the live client picks one definition,
             # which a generator cannot know; the else one asks the least of the player (Royal Trouble: coal, no
-            # pickaxe). Any other branching on the client stays skipped.
+            # pickaxe). An account-type check branches the same way, its else being a normal account (Mourning's End
+            # Part II: buy the death talisman). Any other branching on the client stays skipped.
             self.next()
             self.skip_balanced('(', ')')
             def branch():
@@ -306,7 +307,8 @@ class Parser:
                 return out
             then = branch()
             other = branch() if then is not None and self.at('else') and self.next() else None
-            names = lambda ss: sorted(str(s[1]) for s in ss) if all(s[0] == 'assign' for s in ss) else None
+            flat = lambda ss: [x for s in ss for x in (flat(s[1]) if s[0] == 'multi' else [s])]
+            names = lambda ss: sorted(str(s[1]) for s in flat(ss)) if all(s[0] == 'assign' for s in flat(ss)) else None
             if then is not None and other is not None and names(then) is not None and names(then) == names(other):
                 return ('multi', other)
             if then is None:

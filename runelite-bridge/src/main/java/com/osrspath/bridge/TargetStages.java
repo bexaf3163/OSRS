@@ -25,8 +25,8 @@ final class TargetStages
 	public static class Stage
 	{
 		static final int MAX_STAGES = 80;
-		// Eagles' Peak keeps 47 Quest Helper steps under one quest value.
-		static final int MAX_STAGE_STEPS = 120;
+		// Mourning's End Part II keeps 148 Quest Helper steps (the Temple of Light puzzle) under one quest value.
+		static final int MAX_STAGE_STEPS = 160;
 		static final int MAX_BANKS = 40;
 
 		/**

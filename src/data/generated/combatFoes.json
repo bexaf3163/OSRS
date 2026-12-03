@@ -3734,6 +3734,32 @@
       "aggressive": true
     },
     {
+      "name": "Shadow (Temple of Light)",
+      "combat": 73,
+      "members": true,
+      "hitpoints": 15,
+      "attackLevel": 90,
+      "strengthLevel": 120,
+      "defenceLevel": 5,
+      "magicLevel": 90,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 30,
+        "slash": 30,
+        "crush": 30,
+        "magic": 30,
+        "ranged": 30
+      },
+      "attackStyle": "crush",
+      "maxHit": 13,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 40
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

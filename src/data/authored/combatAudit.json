@@ -3358,6 +3358,36 @@
       "evidence": [
         "OSRS Wiki Pirate (Cabin Fever version: level 57, max hit 6, 52 Hitpoints) and Cabin Fever, read 2026-12-03."
       ]
+    },
+    {
+      "stepId": "S9-98",
+      "kind": "avoid",
+      "mandatory": true,
+      "method": "run",
+      "objective": "Mourning's End Part II: aggressive level 73 shadows attack you through the Temple of Light puzzle; the quest needs no kill.",
+      "enemies": [
+        {
+          "name": "Shadow (Temple of Light)",
+          "level": 73,
+          "maxHit": 13,
+          "table": true
+        }
+      ],
+      "lines": [],
+      "assumptions": [
+        "The shadows have 15 Hitpoints and die quickly; Protect from Melee (43 Prayer) or food covers their crush hits while you move pillars and mirrors."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The Wiki recommends combat 65+; Protect from Melee alone stops the hits when Prayer is high enough."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.193.0: new quest; the Temple of Light shadow is in combatFoes.json, ten lobsters are a required item."
+      ],
+      "evidence": [
+        "OSRS Wiki Shadow (Temple of Light) (level 73, max hit 13, crush, aggressive, 15 Hitpoints) and Mourning's End Part II, read 2026-12-03."
+      ]
     }
   ]
 }

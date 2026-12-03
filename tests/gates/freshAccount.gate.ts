@@ -202,10 +202,17 @@ function play(mode: GameMode) {
   if (writeParts && !blocked && !unfinished.length) {
     const t0 = snaps[0].t, span = snaps.at(-1)!.t - t0;
     // Each cut is the turn a quest was just completed: the part before stops there (its quest count), so the parts join exactly.
+    // The nearest completion in time, before or after, and never the previous cut again: a long stretch without one
+    // (Dragon Slayer I preparation) put two cuts on one turn, leaving one part empty and the next twice as long.
+    const completes = (j: number) => j > 0 && snaps[j].done !== snaps[j - 1].done;
+    let last = 0;
     const cps = Array.from({ length: writeParts - 1 }, (_, i) => {
-      let j = snaps.findIndex(s => s.t - t0 >= span * (i + 1) / writeParts);
-      while (j < snaps.length - 1 && snaps[j].done === snaps[j - 1].done) j++;
-      return JSON.parse(snaps[j].cp);
+      const at = t0 + span * (i + 1) / writeParts;
+      let after = snaps.findIndex(s => s.t >= at), before = after;
+      while (after < snaps.length - 1 && !completes(after)) after++;
+      while (before > last + 1 && !completes(before)) before--;
+      last = completes(before) && before > last && at - snaps[before].t < snaps[after].t - at ? before : after;
+      return JSON.parse(snaps[last].cp);
     });
     writeFileSync(CHECKPOINTS, `${JSON.stringify(cps)}\n`);
   }

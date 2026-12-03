@@ -2304,6 +2304,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bear_fur"
   },
   {
+    "id": 25129,
+    "nameEn": "Beekeeper's hat",
+    "examine": "Makes sure no bees get in your eyes!!",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Beekeeper's_hat.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Beekeeper's_hat"
+  },
+  {
     "id": 1917,
     "nameEn": "Beer",
     "examine": "A glass of frothy ale.",
@@ -7467,6 +7476,29 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Death_rune"
   },
   {
+    "id": 1456,
+    "nameEn": "Death talisman",
+    "examine": "A mysterious power emanates from the talisman...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Death_talisman.png",
+    "value": 4,
+    "highAlch": 2,
+    "lowAlch": 1,
+    "dropSources": [
+      {
+        "monster": "Dark beast",
+        "combatLevel": 182,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Night beast",
+        "combatLevel": 374,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Death_talisman"
+  },
+  {
     "id": 137,
     "nameEn": "Defence potion(1)",
     "examine": "1 dose of Defence potion.",
@@ -10475,6 +10507,28 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Garlic"
   },
   {
+    "id": 1506,
+    "nameEn": "Gas mask",
+    "examine": "Stops me from breathing nasty stuff!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Gas_mask.png",
+    "value": 2,
+    "highAlch": 1,
+    "dropSources": [
+      {
+        "monster": "Mourner#Level 11",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Mourner#Level 108",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Gas_mask"
+  },
+  {
     "id": 552,
     "nameEn": "Ghostspeak amulet",
     "examine": "It lets me talk to ghosts.",
@@ -12665,6 +12719,20 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Insect_net"
+  },
+  {
+    "id": 28,
+    "nameEn": "Insect repellent",
+    "examine": "Drives away all known 6 legged creatures.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Insect_repellent.png",
+    "value": 3,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "freeSpawns": [
+      "Catherby - house north of the bank (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Insect_repellent"
   },
   {
     "id": 259,
@@ -15402,6 +15470,16 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lumbridge_teleport_(tablet)"
   },
   {
+    "id": 11259,
+    "nameEn": "Magic insect net",
+    "examine": "For catching insects.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Magic_insect_net.png",
+    "value": 1000,
+    "highAlch": 600,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_insect_net"
+  },
+  {
     "id": 1513,
     "nameEn": "Magic logs",
     "examine": "Logs cut from a magic tree.",
@@ -16871,6 +16949,106 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mort_myre_fungus"
+  },
+  {
+    "id": 6069,
+    "nameEn": "Mourner boots",
+    "examine": "Comfortable leather boots.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_boots.png",
+    "value": 30,
+    "highAlch": 18,
+    "dropSources": [
+      {
+        "monster": "Mourner#Level 11",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Mourner#Level 108",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mourner_boots"
+  },
+  {
+    "id": 6070,
+    "nameEn": "Mourner cloak",
+    "examine": "A dull brown cape.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_cloak.png",
+    "value": 50,
+    "highAlch": 30,
+    "dropSources": [
+      {
+        "monster": "Mourner#Level 11",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Mourner#Level 108",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mourner_cloak"
+  },
+  {
+    "id": 6068,
+    "nameEn": "Mourner gloves",
+    "examine": "These will keep my hands warm!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_gloves.png",
+    "value": 20,
+    "highAlch": 12,
+    "dropSources": [
+      {
+        "monster": "Mourner#Level 11",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Mourner#Level 108",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mourner_gloves"
+  },
+  {
+    "id": 6065,
+    "nameEn": "Mourner top",
+    "examine": "A thick heavy leather top.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_top.png",
+    "value": 150,
+    "highAlch": 90,
+    "dropSources": [
+      {
+        "monster": "Mourner#Level 108",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mourner_top"
+  },
+  {
+    "id": 6067,
+    "nameEn": "Mourner trousers",
+    "examine": "A pair of mourner trousers.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_trousers.png",
+    "value": 100,
+    "highAlch": 60,
+    "dropSources": [
+      {
+        "monster": "Mourner#Level 108",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mourner_trousers"
   },
   {
     "id": 4698,

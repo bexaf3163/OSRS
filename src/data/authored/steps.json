@@ -16066,5 +16066,253 @@
         "questName": "Cabin Fever"
       }
     }
+  },
+  {
+    "id": "S9-96",
+    "stage": 9,
+    "type": "quest",
+    "title": "The Birds and the Wasps",
+    "qp": 1,
+    "requires": [],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Birds_and_the_Wasps",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Birds_and_the_Wasps/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3313,3376,0",
+    "mapLocation": {
+      "x": 3313,
+      "y": 3376,
+      "plane": 0,
+      "label": "The ridge just east of the South-east Varrock mine"
+    },
+    "npc": {
+      "nameEn": "Farmer Bea",
+      "location": "The ridge just east of the South-east Varrock mine",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Farmer_Bea"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Insect repellent",
+        "amount": 1,
+        "howToGet": "Farmer Bea's equipment box hands it out during the quest.",
+        "wikiItemId": 28,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Insect_repellent.png"
+      },
+      {
+        "nameEn": "Beekeeper's hat",
+        "amount": 1,
+        "howToGet": "Farmer Bea's equipment box hands it out during the quest.",
+        "wikiItemId": 25129,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Beekeeper's_hat.png"
+      },
+      {
+        "nameEn": "Magic insect net",
+        "amount": 1,
+        "howToGet": "Farmer Bea's equipment box hands it out during the quest.",
+        "wikiItemId": 11259,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Magic_insect_net.png"
+      },
+      {
+        "nameEn": "Bird snare",
+        "amount": 1,
+        "howToGet": "Farmer Bea's equipment box hands it out during the quest.",
+        "wikiItemId": 10006,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bird_snare.png"
+      }
+    ],
+    "reward": "1 QP, 1,000 Hunter XP, 250 Fletching XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Farmer Bea"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Insect repellent",
+        "Beekeeper's hat",
+        "Magic insect net",
+        "Bird snare"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The Birds and the Wasps"
+      }
+    }
+  },
+  {
+    "id": "S9-97",
+    "stage": 9,
+    "type": "quest",
+    "title": "The Writing's on the Wall",
+    "qp": 1,
+    "requires": [],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Writing's_on_the_Wall",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Writing's_on_the_Wall/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1519,3438,0",
+    "mapLocation": {
+      "x": 1519,
+      "y": 3438,
+      "plane": 0,
+      "label": "Land's End"
+    },
+    "npc": {
+      "nameEn": "Betty (The Writing's on the Wall)",
+      "location": "Land's End",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Betty_(The_Writing's_on_the_Wall)"
+    },
+    "itemsRequired": [],
+    "reward": "1 QP, 2,500 Agility XP, 2,500 Thieving XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Betty (The Writing's on the Wall)"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The Writing's on the Wall"
+      }
+    }
+  },
+  {
+    "id": "S9-98",
+    "stage": 9,
+    "type": "quest",
+    "title": "Mourning's End Part II",
+    "qp": 2,
+    "requires": [
+      "S9-88"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mourning's_End_Part_II",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Mourning's_End_Part_II/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2838,3285,0",
+    "mapLocation": {
+      "x": 2838,
+      "y": 3285,
+      "plane": 0,
+      "label": "Lletya"
+    },
+    "npc": {
+      "nameEn": "Arianwyn",
+      "location": "Lletya",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Arianwyn"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Gas mask",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar outpost; wash and mend it as in Part I.",
+        "wikiItemId": 1506,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Gas_mask.png"
+      },
+      {
+        "nameEn": "Mourner top",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar outpost; wash and mend it as in Part I.",
+        "wikiItemId": 6065,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_top.png"
+      },
+      {
+        "nameEn": "Mourner trousers",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar outpost; wash and mend it as in Part I.",
+        "wikiItemId": 6067,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_trousers.png"
+      },
+      {
+        "nameEn": "Mourner gloves",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar outpost; wash and mend it as in Part I.",
+        "wikiItemId": 6068,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_gloves.png"
+      },
+      {
+        "nameEn": "Mourner boots",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar outpost; wash and mend it as in Part I.",
+        "wikiItemId": 6069,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_boots.png"
+      },
+      {
+        "nameEn": "Mourner cloak",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar outpost; wash and mend it as in Part I.",
+        "wikiItemId": 6070,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_cloak.png"
+      },
+      {
+        "nameEn": "Chisel",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Dommik's Crafting Store in Al Kharid for 1 gp.",
+        "wikiItemId": 1755,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Chisel.png"
+      },
+      {
+        "nameEn": "Death talisman",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1456,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Death_talisman.png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Ned's Handmade Rope (100% Wool) in Draynor Village for 16 gp.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: the level 73 shadows in the Temple of Light keep attacking while you solve the puzzle. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Shadow (Temple of Light)"
+    ],
+    "reward": "2 QP, 60,000 Agility XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Arianwyn"
+      ],
+      "dialogChoices": [
+        "Pull the lever.",
+        "Pull it.",
+        "Take all the items."
+      ],
+      "highlightItems": [
+        "Gas mask",
+        "Mourner top",
+        "Mourner trousers",
+        "Mourner gloves",
+        "Mourner boots",
+        "Mourner cloak",
+        "chisel",
+        "death talisman",
+        "Rope"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Mourning's End Part II"
+      }
+    }
   }
 ]

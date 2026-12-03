@@ -1,0 +1,1757 @@
+{
+ "title": "The Great Brain Robbery",
+ "cls": "TheGreatBrainRobbery",
+ "var": [
+  "varp",
+  980
+ ],
+ "members": true,
+ "revision": "077d2357b4bdecf3ac7960d8ae8f02e277e4954f",
+ "machine": {
+  "stages": {
+   "0": "n1",
+   "10": "n2",
+   "20": "n3",
+   "30": "n4",
+   "40": "n4",
+   "50": "n6",
+   "60": "n7",
+   "70": "n9",
+   "80": "n11",
+   "90": "n11",
+   "100": "n12",
+   "110": "n13",
+   "120": "n14"
+  },
+  "nodes": {
+   "n1": {
+    "n": "goStart",
+    "c": [
+     [
+      "r1",
+      {
+       "s": "moveToMos"
+      }
+     ],
+     [
+      "r2",
+      {
+       "s": "talkToTranquility"
+      }
+     ],
+     [
+      "r3",
+      {
+       "s": "talkToTranquilityOnIsland"
+      }
+     ]
+    ],
+    "d": {
+     "s": "moveToCapt"
+    }
+   },
+   "n2": {
+    "n": "goPeep",
+    "c": [
+     [
+      "r4",
+      {
+       "s": "peerThroughHole"
+      }
+     ],
+     [
+      "r5",
+      {
+       "s": "climbFromWaterCaveToPeep"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r6",
+        {
+         "o": "vb",
+         "id": 3385,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "climbFromWater"
+      }
+     ],
+     [
+      "r6",
+      {
+       "s": "repairWaterStairs"
+      }
+     ],
+     [
+      "r7",
+      {
+       "s": "enterWater"
+      }
+     ],
+     [
+      "r3",
+      {
+       "s": "pullStatue"
+      }
+     ]
+    ],
+    "d": "n1"
+   },
+   "n3": {
+    "n": "returnAfterPeep",
+    "c": [
+     [
+      "r4",
+      {
+       "s": "goFromHoleToWater"
+      }
+     ],
+     [
+      "r5",
+      {
+       "s": "enterWaterReturn"
+      }
+     ],
+     [
+      "r6",
+      {
+       "s": "leaveWaterEntranceReturn"
+      }
+     ],
+     [
+      "r7",
+      {
+       "s": "leaveWaterBack"
+      }
+     ],
+     [
+      "r3",
+      {
+       "s": "talkToTranquilityAfterPeeping"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToTranquilityMosAfterPeeping"
+    }
+   },
+   "n4": {
+    "n": "goGetBook",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Prayer book",
+         "ids": [
+          10886,
+          10890
+         ],
+         "bank": 1
+        },
+        "r8",
+        "r3"
+       ]
+      },
+      {
+       "s": "recitePrayer"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Prayer book",
+         "ids": [
+          10886,
+          10890
+         ],
+         "bank": 1
+        },
+        "r8"
+       ]
+      },
+      "n5"
+     ],
+     [
+      {
+       "o": "item",
+       "nm": "Prayer book",
+       "ids": [
+        10886,
+        10890
+       ],
+       "bank": 1
+      },
+      {
+       "s": "readBook"
+      }
+     ]
+    ],
+    "d": {
+     "s": "searchBookcase"
+    }
+   },
+   "n5": {
+    "n": "returnToTranquility",
+    "c": [
+     [
+      "r2",
+      {
+       "s": "speakToTranquilityToTeleportBack"
+      }
+     ],
+     [
+      "r1",
+      {
+       "s": "moveToMos2"
+      }
+     ]
+    ],
+    "d": {
+     "s": "moveToCapt2"
+    }
+   },
+   "n6": {
+    "n": "goAfterPrayer",
+    "c": [
+     [
+      "r3",
+      {
+       "s": "talkToTranquilityAfterPrayer"
+      }
+     ]
+    ],
+    "d": {
+     "s": "returnToHarmonyAfterPrayer"
+    }
+   },
+   "n7": {
+    "n": "goTalkFenk",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10"
+       ]
+      },
+      {
+       "s": "putOrderOnCrate"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r11"
+       ]
+      },
+      {
+       "s": "goF2WithOrder"
+      }
+     ],
+     [
+      "r9",
+      {
+       "s": "goF1WithOrder"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 3388,
+       "op": ">=",
+       "v": 3
+      },
+      "n8"
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 3388,
+       "op": ">=",
+       "v": 2
+      },
+      {
+       "s": "talkToRufus"
+      }
+     ],
+     [
+      "r11",
+      {
+       "s": "goToF2Fenk"
+      }
+     ],
+     [
+      "r10",
+      {
+       "s": "talkToFenk"
+      }
+     ]
+    ],
+    "d": {
+     "s": "goToF1Fenk"
+    }
+   },
+   "n8": {
+    "n": "goSortCrate",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r10",
+        "r12"
+       ]
+      },
+      {
+       "s": "blowWhistle"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r13",
+        "r10",
+        {
+         "o": "vb",
+         "id": 3390,
+         "op": ">=",
+         "v": 3
+        }
+       ]
+      },
+      {
+       "s": "fillCrate"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r13",
+        "r10",
+        {
+         "o": "vb",
+         "id": 3390,
+         "op": ">=",
+         "v": 2
+        }
+       ]
+      },
+      {
+       "s": "addBottomToCrate"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r13",
+        "r10"
+       ]
+      },
+      {
+       "s": "buildCrate"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r13",
+        "r11"
+       ]
+      },
+      {
+       "s": "goToF2FenkForCrate"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r13"
+       ]
+      },
+      {
+       "s": "goToF1FenkForCrate"
+      }
+     ]
+    ],
+    "d": {
+     "s": "makeOrGetWoodenCats"
+    }
+   },
+   "n9": {
+    "n": "goTalkFenkHarmony",
+    "c": [
+     [
+      "r14",
+      {
+       "s": "talkToFenkOnHarmony"
+      }
+     ],
+     [
+      "r3",
+      {
+       "s": "goDownToFenk"
+      }
+     ]
+    ],
+    "d": "n10"
+   },
+   "n10": {
+    "n": "goToHarmonyAfterFenk",
+    "c": [
+     [
+      "r2",
+      {
+       "s": "tranqTpToHarmony3"
+      }
+     ],
+     [
+      "r1",
+      {
+       "s": "moveToMos3"
+      }
+     ],
+     [
+      "r3",
+      {
+       "s": "savingTheMonksTalkToFenk"
+      }
+     ]
+    ],
+    "d": {
+     "s": "moveToCapt3"
+    }
+   },
+   "n11": {
+    "n": "goBlowTheDoor",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r14",
+        "r15",
+        "r16",
+        "r17",
+        "r18"
+       ]
+      },
+      {
+       "s": "talkToFenkWithItems"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r15",
+        "r16",
+        "r17",
+        "r18"
+       ]
+      },
+      {
+       "s": "goBackDownToFenk"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r19",
+        "r20",
+        "r22",
+        "r23"
+       ]
+      },
+      {
+       "s": "climbDownFromShip"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        {
+         "o": "vb",
+         "id": 3393,
+         "op": ">=",
+         "v": 5
+        }
+       ]
+      },
+      {
+       "s": "killSorebones"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        "r21",
+        "r22"
+       ]
+      },
+      {
+       "s": "lightFuse"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        "r20",
+        "r22",
+        "r24"
+       ]
+      },
+      {
+       "s": "useFuseOnDoor"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        "r20",
+        "r22",
+        "r23"
+       ]
+      },
+      {
+       "s": "useKegOnDoor"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r19",
+        "r20",
+        "r22"
+       ]
+      },
+      {
+       "s": "getKeg"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r19",
+        "r20"
+       ]
+      },
+      {
+       "s": "getTinderbox"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        "r20"
+       ]
+      },
+      {
+       "s": "climbShipLadder"
+      }
+     ],
+     [
+      "r19",
+      {
+       "s": "climbDownFromShip"
+      }
+     ],
+     [
+      "r14",
+      {
+       "s": "leaveWindmillBasement"
+      }
+     ],
+     [
+      "r3",
+      {
+       "s": "getFuse"
+      }
+     ]
+    ],
+    "d": {
+     "s": "goToHarmonyForBrainItems"
+    }
+   },
+   "n12": {
+    "n": "goTalkToTranqAfterHelping",
+    "c": [
+     [
+      "r14",
+      {
+       "s": "goUpFromFenkAfterItems"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToTranquilityAfterHelping"
+    }
+   },
+   "n13": {
+    "n": "goConfront",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        {
+         "o": "true"
+        },
+        {
+         "o": "vb",
+         "id": 3410,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "defeatBarrelchest"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        {
+         "o": "true"
+        }
+       ]
+      },
+      {
+       "s": "confrontMigor"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterChurchForFight"
+    }
+   },
+   "n14": {
+    "n": "goFinish",
+    "c": [
+     [
+      {
+       "o": "ground",
+       "ids": [
+        10888
+       ]
+      },
+      {
+       "s": "pickupAnchor"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToTranquilityToFinish"
+    }
+   }
+  },
+  "reqs": {
+   "r1": {
+    "o": "zone",
+    "z": [
+     [
+      3709,
+      3489,
+      3721,
+      3508,
+      1,
+      1
+     ]
+    ]
+   },
+   "r2": {
+    "o": "zone",
+    "z": [
+     [
+      3642,
+      2924,
+      3855,
+      3077,
+      0,
+      1
+     ]
+    ]
+   },
+   "r3": {
+    "o": "zone",
+    "z": [
+     [
+      3771,
+      2813,
+      3840,
+      2881,
+      0,
+      3
+     ]
+    ]
+   },
+   "r4": {
+    "o": "zone",
+    "z": [
+     [
+      3817,
+      2842,
+      3821,
+      2846,
+      0,
+      0
+     ]
+    ]
+   },
+   "r5": {
+    "o": "zone",
+    "z": [
+     [
+      3822,
+      9251,
+      3833,
+      9258,
+      0,
+      0
+     ]
+    ]
+   },
+   "r6": {
+    "o": "zone",
+    "z": [
+     [
+      3777,
+      9242,
+      3835,
+      9267,
+      1,
+      1
+     ]
+    ]
+   },
+   "r7": {
+    "o": "zone",
+    "z": [
+     [
+      3782,
+      9250,
+      3795,
+      9259,
+      0,
+      0
+     ]
+    ]
+   },
+   "r8": {
+    "o": "vb",
+    "id": 3386,
+    "v": 1
+   },
+   "r9": {
+    "o": "vb",
+    "id": 3390,
+    "op": ">=",
+    "v": 5
+   },
+   "r10": {
+    "o": "zone",
+    "z": [
+     [
+      3544,
+      3551,
+      3553,
+      3558,
+      2,
+      2
+     ]
+    ]
+   },
+   "r11": {
+    "o": "zone",
+    "z": [
+     [
+      3526,
+      3531,
+      3566,
+      3574,
+      1,
+      1
+     ]
+    ]
+   },
+   "r12": {
+    "o": "vb",
+    "id": 3390,
+    "op": ">=",
+    "v": 4
+   },
+   "r13": {
+    "o": "or",
+    "a": [
+     "r12",
+     {
+      "o": "item",
+      "nm": "Wooden cat",
+      "ids": [
+       10891
+      ],
+      "q": 10,
+      "bank": 1
+     }
+    ]
+   },
+   "r14": {
+    "o": "zone",
+    "z": [
+     [
+      3778,
+      9219,
+      3792,
+      9232,
+      0,
+      0
+     ]
+    ]
+   },
+   "r15": {
+    "o": "or",
+    "a": [
+     {
+      "o": "vb",
+      "id": 3396,
+      "v": 1
+     },
+     {
+      "o": "item",
+      "nm": "Cranial clamp",
+      "ids": [
+       10893
+      ]
+     }
+    ]
+   },
+   "r16": {
+    "o": "or",
+    "a": [
+     {
+      "o": "vb",
+      "id": 3397,
+      "v": 1
+     },
+     {
+      "o": "item",
+      "nm": "Brain tongs",
+      "ids": [
+       10894
+      ]
+     }
+    ]
+   },
+   "r17": {
+    "o": "or",
+    "a": [
+     {
+      "o": "vb",
+      "id": 3399,
+      "v": 3
+     },
+     {
+      "o": "item",
+      "nm": "Bell jar",
+      "ids": [
+       10895
+      ]
+     }
+    ]
+   },
+   "r18": {
+    "o": "or",
+    "a": [
+     {
+      "o": "vb",
+      "id": 3400,
+      "v": 30
+     },
+     {
+      "o": "item",
+      "nm": "Skull staple",
+      "ids": [
+       10904
+      ]
+     }
+    ]
+   },
+   "r19": {
+    "o": "zone",
+    "z": [
+     [
+      3790,
+      2870,
+      3810,
+      2876,
+      1,
+      2
+     ]
+    ]
+   },
+   "r20": {
+    "o": "or",
+    "a": [
+     {
+      "o": "item",
+      "nm": "Fuse",
+      "ids": [
+       10884
+      ]
+     },
+     "r21"
+    ]
+   },
+   "r21": {
+    "o": "vb",
+    "id": 3393,
+    "op": ">=",
+    "v": 3
+   },
+   "r22": {
+    "o": "or",
+    "a": [
+     {
+      "o": "item",
+      "nm": "Tinderbox",
+      "ids": [
+       590,
+       7156
+      ]
+     },
+     {
+      "o": "vb",
+      "id": 3393,
+      "op": ">=",
+      "v": 4
+     }
+    ]
+   },
+   "r23": {
+    "o": "or",
+    "a": [
+     {
+      "o": "item",
+      "nm": "Keg",
+      "ids": [
+       10898,
+       10885
+      ]
+     },
+     "r24"
+    ]
+   },
+   "r24": {
+    "o": "vb",
+    "id": 3393,
+    "op": ">=",
+    "v": 2
+   }
+  },
+  "alias": {
+   "moveToCapt": [
+    "talkToTranquility"
+   ],
+   "moveToMos": [
+    "talkToTranquility"
+   ],
+   "talkToTranquilityOnIsland": [
+    "talkToTranquility"
+   ],
+   "goFromHoleToWater": [
+    "talkToTranquilityAfterPeeping"
+   ],
+   "enterWaterReturn": [
+    "talkToTranquilityAfterPeeping"
+   ],
+   "leaveWaterEntranceReturn": [
+    "talkToTranquilityAfterPeeping"
+   ],
+   "leaveWaterBack": [
+    "talkToTranquilityAfterPeeping"
+   ],
+   "talkToTranquilityMosAfterPeeping": [
+    "talkToTranquilityAfterPeeping"
+   ],
+   "returnToHarmonyAfterPrayer": [
+    "talkToTranquilityAfterPrayer"
+   ],
+   "goF1WithOrder": [
+    "putOrderOnCrate"
+   ],
+   "goF2WithOrder": [
+    "putOrderOnCrate"
+   ],
+   "goToF1FenkForCrate": [
+    "buildCrate"
+   ],
+   "goToF2FenkForCrate": [
+    "buildCrate"
+   ],
+   "goToF1Fenk": [
+    "talkToFenk"
+   ],
+   "goToF2Fenk": [
+    "talkToFenk"
+   ],
+   "goToHarmonyAfterFenk": [
+    "talkToFenkOnHarmony"
+   ],
+   "goDownToFenk": [
+    "talkToFenkOnHarmony"
+   ],
+   "goBackDownToFenk": [
+    "talkToFenkWithItems"
+   ],
+   "goToHarmonyForBrainItems": [
+    "getFuse"
+   ],
+   "leaveWindmillBasement": [
+    "getFuse"
+   ],
+   "goUpFromFenkAfterItems": [
+    "talkToTranquilityAfterHelping"
+   ],
+   "pickupAnchor": [
+    "talkToTranquilityToFinish"
+   ]
+  }
+ },
+ "unknown": {},
+ "steps": {
+  "moveToCapt": {
+   "typ": "ObjectStep",
+   "wp": [
+    3710,
+    3496,
+    0
+   ],
+   "ids": [
+    11209
+   ],
+   "text": "Cross the gangplank to Bill Teach's ship."
+  },
+  "moveToMos": {
+   "typ": "NpcStep",
+   "wp": [
+    3714,
+    3497,
+    1
+   ],
+   "ids": [
+    4016
+   ],
+   "text": "Talk to Bill Teach to travel to Mos Le'Harmless."
+  },
+  "talkToTranquility": {
+   "typ": "NpcStep",
+   "wp": [
+    3681,
+    2963,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Talk to Brother Tranquility on Mos Le'Harmless."
+  },
+  "talkToTranquilityOnIsland": {
+   "typ": "NpcStep",
+   "wp": [
+    3787,
+    2825,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Talk to Brother Tranquility on Harmony."
+  },
+  "peerThroughHole": {
+   "typ": "ObjectStep",
+   "wp": [
+    3817,
+    2844,
+    0
+   ],
+   "ids": [
+    22097
+   ],
+   "text": "Peer through the nearby peephole."
+  },
+  "climbFromWaterCaveToPeep": {
+   "typ": "ObjectStep",
+   "wp": [
+    3831,
+    9254,
+    0
+   ],
+   "ids": [
+    22372
+   ],
+   "text": "Climb up the ladder."
+  },
+  "climbFromWater": {
+   "typ": "ObjectStep",
+   "wp": [
+    3829,
+    9254,
+    1
+   ],
+   "ids": [
+    22370
+   ],
+   "text": "Climb up the stairs to the east."
+  },
+  "repairWaterStairs": {
+   "typ": "ObjectStep",
+   "wp": [
+    3829,
+    9254,
+    1
+   ],
+   "ids": [
+    22370
+   ],
+   "text": "Repair the stairs to the east."
+  },
+  "enterWater": {
+   "typ": "ObjectStep",
+   "wp": [
+    3788,
+    9254,
+    0
+   ],
+   "ids": [
+    22365
+   ],
+   "text": "Enter the water."
+  },
+  "pullStatue": {
+   "typ": "ObjectStep",
+   "wp": [
+    3795,
+    2844,
+    0
+   ],
+   "ids": [
+    22355
+   ],
+   "text": "Pull the saradomin statue on Harmony, then enter it.\nPlant the watermelon seeds in the patch first if you brought them for the Hard Morytania Diary."
+  },
+  "talkToTranquilityMosAfterPeeping": {
+   "typ": "NpcStep",
+   "wp": [
+    3681,
+    2963,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Return to Brother Tranquility on Harmony."
+  },
+  "goFromHoleToWater": {
+   "typ": "ObjectStep",
+   "wp": [
+    3819,
+    2843,
+    0
+   ],
+   "ids": [
+    22164
+   ],
+   "text": "Return to Brother Tranquility on Harmony."
+  },
+  "enterWaterReturn": {
+   "typ": "ObjectStep",
+   "wp": [
+    3827,
+    9254,
+    0
+   ],
+   "ids": [
+    22366
+   ],
+   "text": "Return to Brother Tranquility on Harmony."
+  },
+  "leaveWaterEntranceReturn": {
+   "typ": "ObjectStep",
+   "wp": [
+    3785,
+    9254,
+    1
+   ],
+   "ids": [
+    22367
+   ],
+   "text": "Return to Brother Tranquility on Harmony."
+  },
+  "leaveWaterBack": {
+   "typ": "ObjectStep",
+   "wp": [
+    3784,
+    9254,
+    0
+   ],
+   "ids": [
+    22371
+   ],
+   "text": "Return to Brother Tranquility on Harmony."
+  },
+  "talkToTranquilityAfterPeeping": {
+   "typ": "NpcStep",
+   "wp": [
+    3787,
+    2825,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Return to Brother Tranquility."
+  },
+  "searchBookcase": {
+   "typ": "ObjectStep",
+   "wp": [
+    3049,
+    3484,
+    0
+   ],
+   "ids": [
+    380
+   ],
+   "text": "Search the south west bookcase in the Edgeville Monastery."
+  },
+  "recitePrayer": {
+   "typ": "DetailedQuestStep",
+   "wp": [
+    3787,
+    2825,
+    0
+   ],
+   "ids": [],
+   "text": "Right-click recite the prayer book on Harmony."
+  },
+  "moveToCapt2": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "speakToTranquilityToTeleportBack": {
+   "typ": "NpcStep",
+   "wp": [
+    3681,
+    2963,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Speak to Brother Tranquility to transport to Harmony."
+  },
+  "moveToMos2": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "readBook": {
+   "typ": "DetailedQuestStep",
+   "wp": null,
+   "ids": [],
+   "text": "Read the prayer book."
+  },
+  "returnToHarmonyAfterPrayer": {
+   "typ": "NpcStep",
+   "wp": [
+    3681,
+    2963,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Return to Brother Tranquility on Harmony."
+  },
+  "talkToTranquilityAfterPrayer": {
+   "typ": "NpcStep",
+   "wp": [
+    3787,
+    2825,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Talk to Brother Tranquility again."
+  },
+  "goToF1Fenk": {
+   "typ": "ObjectStep",
+   "wp": [
+    3538,
+    3552,
+    0
+   ],
+   "ids": [
+    5206
+   ],
+   "text": "Go up to the second floor of Fenkenstrain's Castle and talk to Dr. Fenkenstrain."
+  },
+  "putOrderOnCrate": {
+   "typ": "ObjectStep",
+   "wp": [
+    3550,
+    3554,
+    2
+   ],
+   "ids": [
+    22489
+   ],
+   "text": "Return to Dr. Fenkenstrain and place the shipping order on the crate.."
+  },
+  "goF1WithOrder": {
+   "typ": "ObjectStep",
+   "wp": [
+    3538,
+    3552,
+    0
+   ],
+   "ids": [
+    5206
+   ],
+   "text": "Return to Dr. Fenkenstrain and place the shipping order on the crate."
+  },
+  "goF2WithOrder": {
+   "typ": "ObjectStep",
+   "wp": [
+    3548,
+    3554,
+    1
+   ],
+   "ids": [
+    16683
+   ],
+   "text": "Return to Dr. Fenkenstrain and place the shipping order on the crate."
+  },
+  "makeOrGetWoodenCats": {
+   "typ": "DetailedQuestStep",
+   "wp": null,
+   "ids": [],
+   "text": "Either buy 10 wooden cats from the G.E., or make them on a clockmaker's bench in your POH."
+  },
+  "blowWhistle": {
+   "typ": "DetailedQuestStep",
+   "wp": null,
+   "ids": [],
+   "text": "Blow the wolf whistle."
+  },
+  "fillCrate": {
+   "typ": "ObjectStep",
+   "wp": [
+    3550,
+    3554,
+    2
+   ],
+   "ids": [
+    22489
+   ],
+   "text": "Fill the crate next to Fenkenstrain with wooden cats."
+  },
+  "addBottomToCrate": {
+   "typ": "ObjectStep",
+   "wp": [
+    3550,
+    3554,
+    2
+   ],
+   "ids": [
+    22489
+   ],
+   "text": "Add a bottom to the crate."
+  },
+  "buildCrate": {
+   "typ": "ObjectStep",
+   "wp": [
+    3550,
+    3554,
+    2
+   ],
+   "ids": [
+    22489
+   ],
+   "text": "Return to Dr. Fenkenstrain and build the crate next to him."
+  },
+  "goToF1FenkForCrate": {
+   "typ": "ObjectStep",
+   "wp": [
+    3538,
+    3552,
+    0
+   ],
+   "ids": [
+    5206
+   ],
+   "text": "Return to Dr. Fenkenstrain."
+  },
+  "goToF2FenkForCrate": {
+   "typ": "ObjectStep",
+   "wp": [
+    3548,
+    3554,
+    1
+   ],
+   "ids": [
+    16683
+   ],
+   "text": "Return to Dr. Fenkenstrain."
+  },
+  "talkToRufus": {
+   "typ": "NpcStep",
+   "wp": [
+    3507,
+    3494,
+    0
+   ],
+   "ids": [
+    6478
+   ],
+   "text": "Talk to Rufus in Canifis' food store."
+  },
+  "goToF2Fenk": {
+   "typ": "ObjectStep",
+   "wp": [
+    3548,
+    3554,
+    1
+   ],
+   "ids": [
+    16683
+   ],
+   "text": "Go up to the second floor of Fenkenstrain's Castle and talk to Dr. Fenkenstrain."
+  },
+  "talkToFenk": {
+   "typ": "NpcStep",
+   "wp": [
+    3548,
+    3554,
+    2
+   ],
+   "ids": [
+    1269
+   ],
+   "text": "Go up to the second floor of Fenkenstrain's Castle and talk to Dr. Fenkenstrain."
+  },
+  "moveToCapt3": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "tranqTpToHarmony3": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "moveToMos3": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "savingTheMonksTalkToFenk": {
+   "typ": "NpcStep",
+   "wp": [
+    3681,
+    2963,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Talk to Fenkenstrain in the windmill's basement."
+  },
+  "talkToFenkOnHarmony": {
+   "typ": "NpcStep",
+   "wp": [
+    3785,
+    9225,
+    0
+   ],
+   "ids": [
+    1269
+   ],
+   "text": "Talk to Dr. Fenkenstrain in the Harmony Windmill basement."
+  },
+  "goDownToFenk": {
+   "typ": "ObjectStep",
+   "wp": [
+    3789,
+    2826,
+    0
+   ],
+   "ids": [
+    22173
+   ],
+   "text": "Talk to Dr. Fenkenstrain in the Harmony Windmill basement."
+  },
+  "goToHarmonyForBrainItems": {
+   "typ": "NpcStep",
+   "wp": [
+    3681,
+    2963,
+    0
+   ],
+   "ids": [
+    550
+   ],
+   "text": "Return to Harmony."
+  },
+  "talkToFenkWithItems": {
+   "typ": "NpcStep",
+   "wp": [
+    3785,
+    9225,
+    0
+   ],
+   "ids": [
+    1269
+   ],
+   "text": "Return to Dr. Fenkenstrain in the Harmony Windmill basement."
+  },
+  "goBackDownToFenk": {
+   "typ": "ObjectStep",
+   "wp": [
+    3789,
+    2826,
+    0
+   ],
+   "ids": [
+    22173
+   ],
+   "text": "Return to Dr. Fenkenstrain in the Harmony Windmill basement."
+  },
+  "climbDownFromShip": {
+   "typ": "ObjectStep",
+   "wp": [
+    3802,
+    2873,
+    1
+   ],
+   "ids": [
+    22275
+   ],
+   "text": "Climb down the ship's ladder."
+  },
+  "killSorebones": {
+   "typ": "NpcStep",
+   "wp": [
+    3815,
+    2843,
+    0
+   ],
+   "ids": [
+    561
+   ],
+   "text": "Kill sorebones in the church for items."
+  },
+  "lightFuse": {
+   "typ": "ObjectStep",
+   "wp": [
+    3803,
+    2844,
+    0
+   ],
+   "ids": [
+    22492
+   ],
+   "text": "Light the fuse."
+  },
+  "useFuseOnDoor": {
+   "typ": "ObjectStep",
+   "wp": [
+    3805,
+    2844,
+    0
+   ],
+   "ids": [
+    22119
+   ],
+   "text": "Use the fuse on the keg."
+  },
+  "useKegOnDoor": {
+   "typ": "ObjectStep",
+   "wp": [
+    3805,
+    2844,
+    0
+   ],
+   "ids": [
+    22119
+   ],
+   "text": "Use the keg on the church's door."
+  },
+  "getKeg": {
+   "typ": "ItemStep",
+   "wp": null,
+   "ids": [],
+   "text": "Take a keg."
+  },
+  "getTinderbox": {
+   "typ": "ItemStep",
+   "wp": null,
+   "ids": [],
+   "text": "Take a tinderbox."
+  },
+  "climbShipLadder": {
+   "typ": "ObjectStep",
+   "wp": [
+    3802,
+    2873,
+    0
+   ],
+   "ids": [
+    22274
+   ],
+   "text": "Climb the ship's ladder."
+  },
+  "leaveWindmillBasement": {
+   "typ": "ObjectStep",
+   "wp": [
+    3789,
+    9226,
+    0
+   ],
+   "ids": [
+    22172
+   ],
+   "text": "Leave the basement."
+  },
+  "getFuse": {
+   "typ": "ObjectStep",
+   "wp": [
+    3791,
+    2873,
+    0
+   ],
+   "ids": [
+    22298
+   ],
+   "text": "Search the locker on the ship on the north of Harmony."
+  },
+  "talkToTranquilityAfterHelping": {
+   "typ": "NpcStep",
+   "wp": [
+    3787,
+    2825,
+    0
+   ],
+   "ids": [
+    551
+   ],
+   "text": "Talk to Brother Tranquility on Harmony."
+  },
+  "goUpFromFenkAfterItems": {
+   "typ": "ObjectStep",
+   "wp": [
+    3789,
+    9226,
+    0
+   ],
+   "ids": [
+    22172
+   ],
+   "text": "Talk to Brother Tranquility on Harmony."
+  },
+  "enterChurchForFight": {
+   "typ": "ObjectStep",
+   "wp": [
+    3805,
+    2844,
+    0
+   ],
+   "ids": [
+    22119
+   ],
+   "text": "Enter the church, ready to fight Barrelchest. If after initially entering you leave then re-enter, the Barrelchest will get stuck and you can safespot it from the door."
+  },
+  "defeatBarrelchest": {
+   "typ": "NpcStep",
+   "wp": [
+    3815,
+    2844,
+    0
+   ],
+   "ids": [
+    600
+   ],
+   "text": "Defeat the barrelchest. You can safespot it from the door if you leave and re-enter the instance."
+  },
+  "confrontMigor": {
+   "typ": "NpcStep",
+   "wp": [
+    3815,
+    2844,
+    0
+   ],
+   "ids": [
+    547
+   ],
+   "text": "Confront Migor."
+  },
+  "talkToTranquilityToFinish": {
+   "typ": "NpcStep",
+   "wp": [
+    3787,
+    2825,
+    0
+   ],
+   "ids": [
+    551
+   ],
+   "text": "Talk to Brother Tranquility on Harmony to complete the quest."
+  },
+  "pickupAnchor": {
+   "typ": "ItemStep",
+   "wp": null,
+   "ids": [],
+   "text": "Pickup the anchor."
+  }
+ }
+}

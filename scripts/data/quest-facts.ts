@@ -65,7 +65,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
   // Review each clause: recognising one skill must not hide another, unsupported prerequisite.
   const unparsed = lines.filter((_, i) => !consumed.has(i)).map(line => line.replace(/^\*+\s*/, '').trim()).filter(Boolean).filter(line => {
     if (/^none\.?$/i.test(line)) return false;
-    const structure = line.replace(/\{\{(?:SCP|Questreq|Boostable|Questreqstart)\|[^{}]*}}/gi, '')
+    // A bare {{Questreqstart}} (no parameter) marks a line too (The Writing's on the Wall).
+    const structure = line.replace(/\{\{(?:SCP|Questreq|Boostable|Questreqstart)(?:\|[^{}]*)?}}/gi, '')
       .replace(/\[\[(?:Quest points)(?:\|[^\]]*)?]]/gi, '').trim();
     if (!structure) return false;
     // Exact reviewed clauses deliberately fail closed if the source introduces another mechanic.
@@ -599,7 +600,7 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
   // the still burns the coal; the mourner gear stays for Part II and the bellows refill.
   "Mourning's End Part I": { revision: 15366066, flow: {
     consumes: [{ name: 'Bear fur', count: 1 }, { name: 'Silk', count: 2 }, { name: 'Red dye', count: 1 }, { name: 'Yellow dye', count: 1 }, { name: 'Green dye', count: 1 }, { name: 'Blue dye', count: 1 }, { name: 'Bucket of water', count: 1 }, { name: 'Feather', count: 1 }, { name: 'Toad crunchies', count: 1 }, { name: 'Magic logs', count: 1 }, { name: 'Leather', count: 1 }, { name: 'Coal', count: 9 }, { name: 'Rotten apple', count: 1 }],
-    receives: [], unknownItems: ['Mourner letter', 'Gas mask', 'Mourner top', 'Mourner trousers', 'Mourner gloves', 'Mourner boots', 'Mourner cloak', 'Bloody mourner top', 'Ripped mourner trousers', 'Soap', 'Fixed device', 'Red toad', 'Yellow toad', 'Green toad', 'Blue toad', 'Barrel', 'Apple barrel', 'Barrel of coal tar', 'Barrel of naphtha', 'Naphtha apple mix', 'Toxic naphtha', 'Toxic powder', 'Sieve', 'Teleport crystal'],
+    receives: [], ensures: ['Gas mask', 'Mourner top', 'Mourner trousers', 'Mourner gloves', 'Mourner boots', 'Mourner cloak'], unknownItems: ['Mourner letter', 'Bloody mourner top', 'Ripped mourner trousers', 'Soap', 'Fixed device', 'Red toad', 'Yellow toad', 'Green toad', 'Blue toad', 'Barrel', 'Apple barrel', 'Barrel of coal tar', 'Barrel of naphtha', 'Naphtha apple mix', 'Toxic naphtha', 'Toxic powder', 'Sieve', 'Teleport crystal'],
     uncertainReceipts: ['Ogre bellows'], partialDelivery: false, fromStartOnly: false,
   } },
   // The coal, quicklime (from the limestone) and sulphur fill the barrel bomb, lit with the cloth strip woven from the wool;
@@ -682,6 +683,24 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [], receives: [],
     unknownItems: ['Rope', 'Fuse (Cabin Fever)', 'Ramrod', 'Plunder', 'Cannon barrel (Cabin Fever)', 'Cannon ball', 'Canister', 'Tacks', 'Swamp paste', 'Repair plank', 'Gunpowder'],
     uncertainReceipts: ['Hammer', 'Tinderbox', "Book o' piracy"], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Farmer Bea's equipment box gives the repellent, hat, net and snares; stings, feathers and darts are quest items.
+  'The Birds and the Wasps': { revision: 15407112, flow: {
+    consumes: [], receives: [],
+    unknownItems: ['Wasp sting', 'Brown feather', 'Wasp dart', 'Killer wasp dart'],
+    uncertainReceipts: ['Insect repellent', "Beekeeper's hat", 'Magic insect net', 'Bird snare'], partialDelivery: false, fromStartOnly: false,
+  } },
+  // A mystery: nothing is brought or used up; the letters, knife, certificate and cutting are clues.
+  "The Writing's on the Wall": { revision: 15422494, flow: {
+    consumes: [], receives: [],
+    unknownItems: ['Letter (Bernard Holland)', 'Letter (Jack Holland)', "Bloody knife (The Writing's on the Wall)", "Certificate (The Writing's on the Wall)", 'Newspaper cutting'],
+    uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The rope stays tied on the rocks; the death talisman charges the crystal and is kept, the chisel and mourner set stay.
+  "Mourning's End Part II": { revision: 15351344, flow: {
+    consumes: [{ name: 'Rope', count: 1 }], receives: [{ name: 'Crystal trinket', count: 1, when: 'complete' }],
+    unknownItems: ['New key', 'Blackened crystal', 'Newly made crystal', 'Mirror', 'Yellow crystal', 'Cyan crystal', 'Blue crystal', 'Fractured crystal', 'Item list'],
+    uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
 };
 

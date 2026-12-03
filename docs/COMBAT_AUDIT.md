@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-94 stages: 66 retained, 27 revised, 0 with a branch, 1 deferred.
+95 stages: 67 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -102,6 +102,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-92 Rum Deal | quest-fight | yes | Evil spirit (150), Fever spider (49) | safespot | Evil spirit, Fever spider | Lobster 5 | Retain |
 | S9-94 Swan Song | quest-fight | yes | Sea troll (79), Sea Troll Queen (170) | melee | Sea troll, Sea Troll Queen | Lobster 10 | Retain |
 | S9-95 Cabin Fever | quest-fight | yes | Pirate (Cabin Fever) (57) | melee | Pirate (Cabin Fever) | Lobster 5 | Retain |
+| S9-98 Mourning's End Part II | avoid | yes | Shadow (Temple of Light) (73) | run | Shadow (Temple of Light) | Lobster 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2298,4 +2299,24 @@ Changed:
 Evidence:
 
 - OSRS Wiki Pirate (Cabin Fever version: level 57, max hit 6, 52 Hitpoints) and Cabin Fever, read 2026-12-03.
+
+## S9-98 Mourning's End Part II
+
+**Retain.** Mourning's End Part II: aggressive level 73 shadows attack you through the Temple of Light puzzle; the quest needs no kill.
+
+Assumptions:
+
+- The shadows have 15 Hitpoints and die quickly; Protect from Melee (43 Prayer) or food covers their crush hits while you move pillars and mirrors.
+
+Alternatives:
+
+- The Wiki recommends combat 65+; Protect from Melee alone stops the hits when Prayer is high enough.
+
+Changed:
+
+- 2.193.0: new quest; the Temple of Light shadow is in combatFoes.json, ten lobsters are a required item.
+
+Evidence:
+
+- OSRS Wiki Shadow (Temple of Light) (level 73, max hit 13, crush, aggressive, 15 Hitpoints) and Mourning's End Part II, read 2026-12-03.
 

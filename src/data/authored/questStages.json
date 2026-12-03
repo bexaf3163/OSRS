@@ -128974,6 +128974,4848 @@
      ]
     }
    ]
+  },
+  "S9-96": {
+   "var": [
+    "varbit",
+    10992
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Talk to Farmer Bea inside the Digsite, on the ridge just east of the south-east Varrock mine.",
+      "Go to the Grand Exchange east entrance and talk to the Bee dealer. ()",
+      "You will receive a box of bees to take back to Bea. Periodically, you will need to 'Shake' the box to calm down the bees once you see a red message in chat, or they will periodically damage the player.",
+      "Return to Bea.",
+      "Grab and equip everything, (bee hunter's hat, insect net, and insect repellent), from the crate next to Bea.",
+      "Go downhill to the south, where the beehives are. Around the hives will be swarm of wasps. Start hunting the wasps until you gather 50 wasp stings. Wield the insect net and spray the swarm when they get agitated. The player will mention returning to Bea once you have collected enough.",
+      "Return to Bea. After the cutscene go back to the wasps, and this time place bird snares to gather 50 brown feathers from the honey buzzards(you will also require to catch at least 5 honey buzzards). The player will mention returning to Bea once you have collected enough.",
+      "Return to Bea once again. After the cutscene fletch the wasp stings with the brown feathers to make 50 wasp darts, and then talk to her again.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Speak to Farmer Bea south-east of Varrock to start the quest.",
+       "s": "Speak to Farmer Bea south-east of Varrock to start the quest.",
+       "k": "speakToFarmerBea",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Speak to Farmer Bea south-east of Varrock to start the quest.",
+       "s": "Speak to Farmer Bea south-east of Varrock to start the quest.",
+       "k": "speakToFarmerBea",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Speak to the Bee Dealer in the Grand Exchange.",
+       "s": "Speak to the Bee Dealer in the Grand Exchange.",
+       "k": "speakToBeeDealer",
+       "at": [
+        3188,
+        3494,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3220
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Return the bees to Farmer Bea, clicking on the bee box when the bees get agitated.",
+       "s": "Return the bees to Farmer Bea, calming them with the bee box.",
+       "k": "returnBees",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      },
+      {
+       "t": "Click the bee box to calm the bees.",
+       "s": "Click the bee box to calm the bees.",
+       "k": "calmBees"
+      },
+      {
+       "t": "Speak to the Bee Dealer in the Grand Exchange.",
+       "s": "Speak to the Bee Dealer in the Grand Exchange.",
+       "k": "speakToBeeDealer",
+       "at": [
+        3188,
+        3494,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3220
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Farmer Bea after returning the bees.",
+       "s": "Talk to Farmer Bea after returning the bees.",
+       "k": "talkToBeaAfterReturningTheBees",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Speak to Farmer Bea after watching the cutscene.",
+       "s": "Speak to Farmer Bea after watching the cutscene.",
+       "k": "speakToBeaAfterCutscene",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      },
+      {
+       "t": "Take the equipment from the equipment box.",
+       "s": "Take the equipment from the equipment box.",
+       "k": "takeEquipmentFromBox",
+       "at": [
+        3315,
+        3376,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26249
+        ]
+       }
+      },
+      {
+       "t": "Equip the Bee hunter's hat and Insect net.",
+       "s": "Equip the Bee hunter's hat and Insect net.",
+       "k": "equipGear"
+      },
+      {
+       "t": "Obtain 50 Wasp Stings by catching wasps with your insect net, clicking on the wasps when they get enraged to calm them.",
+       "s": "Catch wasps with the insect net until you have 50 wasp stings.",
+       "k": "catchWasps",
+       "at": [
+        3316,
+        3363,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3226
+        ]
+       }
+      },
+      {
+       "t": "Return to Farmer Bea with the wasp stings.",
+       "s": "Return to Farmer Bea with the wasp stings.",
+       "k": "returnStingsToBea",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Speak to Farmer Bea after watching the cutscene.",
+       "s": "Speak to Farmer Bea after watching the cutscene.",
+       "k": "speakToBeaAfterCutsceneAgain",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Speak to Farmer Bea after watching the cutscene.",
+       "s": "Speak to Farmer Bea after watching the cutscene.",
+       "k": "speakToBeaAfterCutsceneAgain",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      },
+      {
+       "t": "Catch Honey Buzzards south-east of the beehives near Farmer Bea using the bird snares until you have 50 brown feathers.",
+       "s": "Snare honey buzzards south-east of the hives for 50 brown feathers.",
+       "k": "catchBirds",
+       "at": [
+        3324,
+        3361,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16879
+        ]
+       }
+      },
+      {
+       "t": "Return to Farmer Bea with the brown feathers.",
+       "s": "Return to Farmer Bea with the brown feathers.",
+       "k": "returnFeathersToBea",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Speak to Farmer Bea after watching the cutscene.",
+       "s": "Speak to Farmer Bea after watching the cutscene.",
+       "k": "speakToBeaAfterFinalCutscene",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Use the wasp stings on the brown feathers to make 50 wasp darts.",
+       "s": "Use the wasp stings on the brown feathers to make 50 wasp darts.",
+       "k": "makeDarts"
+      },
+      {
+       "t": "Bring the 50 wasp darts to Farmer Bea to finish the quest.",
+       "s": "Bring the 50 wasp darts to Farmer Bea to finish the quest.",
+       "k": "returnDartsToBea",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 3313,
+      "y": 3376,
+      "plane": 0,
+      "label": "Farmer Bea south-east of Varrock",
+      "npc": "Farmer Bea"
+     }
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Use the wasp stings on the brown feathers to make 50 wasp darts.",
+       "s": "Use the wasp stings on the brown feathers to make 50 wasp darts.",
+       "k": "makeDarts"
+      },
+      {
+       "t": "Bring the 50 wasp darts to Farmer Bea to finish the quest.",
+       "s": "Bring the 50 wasp darts to Farmer Bea to finish the quest.",
+       "k": "returnDartsToBea",
+       "at": [
+        3313,
+        3376,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3217
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 3313,
+      "y": 3376,
+      "plane": 0,
+      "label": "Farmer Bea south-east of Varrock",
+      "npc": "Farmer Bea"
+     }
+    }
+   ]
+  },
+  "S9-97": {
+   "var": [
+    "varbit",
+    16800
+   ],
+   "route": [],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Betty in Land's End to start the quest.",
+       "s": "Talk to Betty in Land's End to start the quest.",
+       "k": "startQuest",
+       "at": [
+        1518,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Sergeant Hudson and about the investigation.",
+       "s": "Talk to Sergeant Hudson and about the investigation.",
+       "k": "talkToSergeantHudson",
+       "at": [
+        1521,
+        3441,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Return to Sergeant Hudson and fill him in on what you've found.",
+       "s": "Return to Sergeant Hudson and fill him in on what you've found.",
+       "k": "returnToSergeantHudson",
+       "at": [
+        1521,
+        3441,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      },
+      {
+       "t": "Talk to Betty in Land's End again.",
+       "s": "Talk to Betty in Land's End again.",
+       "k": "getHistoryFromBetty",
+       "at": [
+        1518,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      },
+      {
+       "t": "Talk to Betty in Land's End.",
+       "s": "Talk to Betty in Land's End.",
+       "k": "getAlibiFromBetty",
+       "at": [
+        1518,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      },
+      {
+       "t": "Talk to Hugor in Land's End.",
+       "s": "Talk to Hugor in Land's End.",
+       "k": "questionHugor",
+       "at": [
+        1510,
+        3420,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7478
+        ]
+       }
+      },
+      {
+       "t": "Search Lan the Butcher's bed.",
+       "s": "Search Lan the Butcher's bed.",
+       "k": "searchButcherBed",
+       "at": [
+        1496,
+        3419,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50799
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lan the Butcher in the south-western house of Land's end.",
+       "s": "Talk to Lan the Butcher in the south-western house of Land's end.",
+       "k": "questionButcher",
+       "at": [
+        1498,
+        3422,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16805
+        ]
+       }
+      },
+      {
+       "t": "Inspect the blood on the wall near the entrance.",
+       "s": "Inspect the blood on the wall near the entrance.",
+       "k": "inspectBloodOnWall",
+       "at": [
+        1517,
+        3439,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50795
+        ]
+       }
+      },
+      {
+       "t": "Inspect the dead body inside Betty's house.",
+       "s": "Inspect the dead body inside Betty's house.",
+       "k": "inspectBodyTorso",
+       "at": [
+        1514,
+        3438,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50792
+        ]
+       }
+      },
+      {
+       "t": "Read the letter you picked up from the body.",
+       "s": "Read the letter you picked up from the body.",
+       "k": "readLetter"
+      },
+      {
+       "t": "Inspect the dead body inside Betty's house.",
+       "s": "Inspect the dead body inside Betty's house.",
+       "k": "inspectBodyHands",
+       "at": [
+        1514,
+        3438,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50792
+        ]
+       }
+      },
+      {
+       "t": "Inspect the dead body inside Betty's house.",
+       "s": "Inspect the dead body inside Betty's house.",
+       "k": "inspectBodyWall",
+       "at": [
+        1514,
+        3438,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50792
+        ]
+       }
+      },
+      {
+       "t": "Search the shelves inside Betty's house.",
+       "s": "Search the shelves inside Betty's house.",
+       "k": "searchShelves",
+       "hl": {
+        "obj": [
+         50798
+        ]
+       }
+      },
+      {
+       "t": "Read the newspaper cutting.",
+       "s": "Read the newspaper cutting.",
+       "k": "readNews"
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Return to Sergeant Hudson and fill him in on what you've found.",
+       "s": "Return to Sergeant Hudson and fill him in on what you've found.",
+       "k": "returnToSergeantHudson",
+       "at": [
+        1521,
+        3441,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      },
+      {
+       "t": "Talk to Betty in Land's End again.",
+       "s": "Talk to Betty in Land's End again.",
+       "k": "getHistoryFromBetty",
+       "at": [
+        1518,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      },
+      {
+       "t": "Talk to Betty in Land's End.",
+       "s": "Talk to Betty in Land's End.",
+       "k": "getAlibiFromBetty",
+       "at": [
+        1518,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      },
+      {
+       "t": "Talk to Hugor in Land's End.",
+       "s": "Talk to Hugor in Land's End.",
+       "k": "questionHugor",
+       "at": [
+        1510,
+        3420,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7478
+        ]
+       }
+      },
+      {
+       "t": "Search Lan the Butcher's bed.",
+       "s": "Search Lan the Butcher's bed.",
+       "k": "searchButcherBed",
+       "at": [
+        1496,
+        3419,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50799
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lan the Butcher in the south-western house of Land's end.",
+       "s": "Talk to Lan the Butcher in the south-western house of Land's end.",
+       "k": "questionButcher",
+       "at": [
+        1498,
+        3422,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16805
+        ]
+       }
+      },
+      {
+       "t": "Inspect the blood on the wall near the entrance.",
+       "s": "Inspect the blood on the wall near the entrance.",
+       "k": "inspectBloodOnWall",
+       "at": [
+        1517,
+        3439,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50795
+        ]
+       }
+      },
+      {
+       "t": "Inspect the dead body inside Betty's house.",
+       "s": "Inspect the dead body inside Betty's house.",
+       "k": "inspectBodyTorso",
+       "at": [
+        1514,
+        3438,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50792
+        ]
+       }
+      },
+      {
+       "t": "Read the letter you picked up from the body.",
+       "s": "Read the letter you picked up from the body.",
+       "k": "readLetter"
+      },
+      {
+       "t": "Inspect the dead body inside Betty's house.",
+       "s": "Inspect the dead body inside Betty's house.",
+       "k": "inspectBodyHands",
+       "at": [
+        1514,
+        3438,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50792
+        ]
+       }
+      },
+      {
+       "t": "Inspect the dead body inside Betty's house.",
+       "s": "Inspect the dead body inside Betty's house.",
+       "k": "inspectBodyWall",
+       "at": [
+        1514,
+        3438,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50792
+        ]
+       }
+      },
+      {
+       "t": "Search the shelves inside Betty's house.",
+       "s": "Search the shelves inside Betty's house.",
+       "k": "searchShelves",
+       "hl": {
+        "obj": [
+         50798
+        ]
+       }
+      },
+      {
+       "t": "Read the newspaper cutting.",
+       "s": "Read the newspaper cutting.",
+       "k": "readNews"
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Return to Sergeant Hudson and fill him in on what you've found.",
+       "s": "Return to Sergeant Hudson and fill him in on what you've found.",
+       "k": "returnToSergeantHudsonForCutscene",
+       "at": [
+        1521,
+        3441,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Betty outside of her house in Land's end.",
+       "s": "Talk to Betty outside of her house in Land's end.",
+       "k": "talkToBettyAfterSergeantHudsonLeft",
+       "at": [
+        1518,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Talk to Betty outside of her uncle's house, north-west of the Tithe Farm.",
+       "s": "Talk to Betty outside her uncle's house, north-west of the Tithe Farm.",
+       "k": "talkToBettyAtUnclesHouse",
+       "at": [
+        1784,
+        3519,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Enter Betty's uncle's house through the open window on the western wall.",
+       "s": "Enter Betty's uncle's house through the open west window.",
+       "k": "enterUnclesHouseThroughWindow",
+       "at": [
+        1783,
+        3525,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50803
+        ]
+       }
+      },
+      {
+       "t": "Open the front door for Betty.",
+       "s": "Open the front door for Betty.",
+       "k": "openDoorForBetty",
+       "at": [
+        1785,
+        3520,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50800
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Climb down the ladder to Betty's uncle's basement.",
+       "s": "Climb down the ladder to Betty's uncle's basement.",
+       "k": "climbDownLadder",
+       "at": [
+        1789,
+        3521,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41427
+        ]
+       }
+      },
+      {
+       "t": "Talk to Betty in her uncle's basement.",
+       "s": "Talk to Betty in her uncle's basement.",
+       "k": "talkToBettyInUnclesBasement",
+       "at": [
+        1749,
+        9934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Climb down to Betty's uncle's basement.",
+       "s": "Climb down to Betty's uncle's basement.",
+       "k": "climbDownLadder2",
+       "at": [
+        1789,
+        3521,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41427
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to Betty's uncle's basement.",
+       "s": "Climb down the ladder to Betty's uncle's basement.",
+       "k": "climbDownLadder",
+       "at": [
+        1789,
+        3521,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41427
+        ]
+       }
+      },
+      {
+       "t": "Return to Betty in her uncle's basement to ask her about the Keystone Lodge.",
+       "s": "Ask Betty in her uncle's basement about the Keystone Lodge.",
+       "k": "talkToBettyAboutKeystoneLodge",
+       "at": [
+        1749,
+        9934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      },
+      {
+       "t": "Speak to the monk south of Betty's uncle's house.",
+       "s": "Speak to the monk south of Betty's uncle's house.",
+       "k": "speakToMonk",
+       "at": [
+        1783,
+        3516,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16873
+        ]
+       }
+      },
+      {
+       "t": "Climb up from Betty's uncle's basement.",
+       "s": "Climb up from Betty's uncle's basement.",
+       "k": "goUpstairs",
+       "at": [
+        1750,
+        9933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41428
+        ]
+       }
+      },
+      {
+       "t": "Speak to the farmer west of Betty's uncle's house.",
+       "s": "Speak to the farmer west of Betty's uncle's house.",
+       "k": "speakToFarmer",
+       "at": [
+        1772,
+        3529,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16874
+        ]
+       }
+      },
+      {
+       "t": "Inspect the letter that you just found in the human head.",
+       "s": "Inspect the letter that you just found in the human head.",
+       "k": "inspectLetterFromHead"
+      },
+      {
+       "t": "Inspect the human head.",
+       "s": "Inspect the human head.",
+       "k": "inspectHead"
+      },
+      {
+       "t": "Search the compost bin outside Betty's uncle's house.",
+       "s": "Search the compost bin outside Betty's uncle's house.",
+       "k": "searchCompost",
+       "at": [
+        1786,
+        3531,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50808
+        ]
+       }
+      },
+      {
+       "t": "Read the certificate.",
+       "s": "Read the certificate.",
+       "k": "readCertificate"
+      },
+      {
+       "t": "Search the bookcase upstairs for a mysterious certificate.",
+       "s": "Search the bookcase upstairs for a mysterious certificate.",
+       "k": "getCertificate",
+       "at": [
+        1784,
+        3523,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50810
+        ]
+       }
+      },
+      {
+       "t": "Ask Betty about her uncle's potential enemies.",
+       "s": "Ask Betty about her uncle's potential enemies.",
+       "k": "askAboutUncle",
+       "at": [
+        1749,
+        9934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      },
+      {
+       "t": "Ask Betty about her uncle's drinking habits.",
+       "s": "Ask Betty about her uncle's drinking habits.",
+       "k": "askAboutUnclesDrinkingHabits",
+       "at": [
+        1749,
+        9934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      },
+      {
+       "t": "Investigate the shelves at the back of the basement.",
+       "s": "Investigate the shelves at the back of the basement.",
+       "k": "investigateShelves",
+       "at": [
+        1747,
+        9938,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50809
+        ]
+       }
+      },
+      {
+       "t": "Investigate the dead body on the table.",
+       "s": "Investigate the dead body on the table.",
+       "k": "investigateArms",
+       "at": [
+        1747,
+        9935,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50805
+        ]
+       }
+      },
+      {
+       "t": "Investigate the dead body on the table.",
+       "s": "Investigate the dead body on the table.",
+       "k": "investigateHead",
+       "at": [
+        1747,
+        9935,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50805
+        ]
+       }
+      },
+      {
+       "t": "Talk to Betty in her uncle's basement with all the information you've found.",
+       "s": "Tell Betty in her uncle's basement everything you've found.",
+       "k": "talkToBettyInUnclesBasementAboutEverythingYouHaveFound",
+       "at": [
+        1749,
+        9934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Climb down to Betty's uncle's basement.",
+       "s": "Climb down to Betty's uncle's basement.",
+       "k": "climbDownLadder2",
+       "at": [
+        1789,
+        3521,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41427
+        ]
+       }
+      },
+      {
+       "t": "Return to Betty in her uncle's basement when you're ready to head to Port Piscarilius.",
+       "s": "Return to Betty in the basement when ready to go to Port Piscarilius.",
+       "k": "headToPiscariliusWithBetty",
+       "at": [
+        1749,
+        9934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to Sergeant Hudson in Port Piscarilius.",
+       "s": "Talk to Sergeant Hudson in Port Piscarilius.",
+       "k": "introduceYourselfToPiscCaptain",
+       "at": [
+        1751,
+        3783,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Talk to Betty in the Port Piscarilius prison cell.",
+       "s": "Talk to Betty in the Port Piscarilius prison cell.",
+       "k": "talkToBettyInPrisonCell",
+       "at": [
+        1786,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16850
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Remove the plank from the northern wall of the cell and escape.",
+       "s": "Remove the plank from the northern wall of the cell and escape.",
+       "k": "removePlankFromWall",
+       "at": [
+        1787,
+        3782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50813
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Escape the prison cell through the northern wall.",
+       "s": "Escape the prison cell through the northern wall.",
+       "k": "escapePrisonCell",
+       "at": [
+        1787,
+        3782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50814
+        ]
+       }
+      },
+      {
+       "t": "Sneak past the two stationary guards and climb the ladder to the second floor of the north-western house in Port Piscarilius.",
+       "s": "Sneak past the guards and climb up the north-west house.",
+       "k": "sneakPastGuardsToNorthWesternHouse",
+       "at": [
+        1754,
+        3782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50811
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the middle of the room.",
+       "s": "Inspect the body in the middle of the room.",
+       "k": "inspectBodyUpstairsInPiscHouse",
+       "at": [
+        1754,
+        3779,
+        1
+       ],
+       "hl": {
+        "obj": [
+         50817
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
+       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "k": "unreachableStep"
+      },
+      {
+       "t": "Sneak past the two stationary guards and climb the ladder to the second floor of the north-western house in Port Piscarilius.",
+       "s": "Sneak past the guards and climb up the north-west house.",
+       "k": "sneakPastGuardsToNorthWesternHouse",
+       "at": [
+        1754,
+        3782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50811
+        ]
+       }
+      },
+      {
+       "t": "Climb to the second floor.",
+       "s": "Climb to the second floor.",
+       "k": "piscClimbToSecondFloor",
+       "hl": {
+        "obj": [
+         27634
+        ]
+       }
+      },
+      {
+       "t": "Inspect the wardrobe.",
+       "s": "Inspect the wardrobe.",
+       "k": "inspectPiscWardrobe",
+       "at": [
+        1757,
+        3778,
+        2
+       ],
+       "hl": {
+        "obj": [
+         63314
+        ]
+       }
+      },
+      {
+       "t": "Inspect the bed.",
+       "s": "Inspect the bed.",
+       "k": "inspectPiscBed",
+       "at": [
+        1754,
+        3775,
+        2
+       ],
+       "hl": {
+        "obj": [
+         63315
+        ]
+       }
+      },
+      {
+       "t": "Inspect the bloody drawers in the corner of the room.",
+       "s": "Inspect the bloody drawers in the corner of the room.",
+       "k": "inspectPiscDrawersForDagger",
+       "at": [
+        1756,
+        3782,
+        1
+       ],
+       "hl": {
+        "obj": [
+         63308
+        ]
+       }
+      },
+      {
+       "t": "Inspect the bloody drawers in the corner of the room.",
+       "s": "Inspect the bloody drawers in the corner of the room.",
+       "k": "inspectPiscDrawers",
+       "at": [
+        1756,
+        3782,
+        1
+       ],
+       "hl": {
+        "obj": [
+         63308
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the middle of the room.",
+       "s": "Inspect the body in the middle of the room.",
+       "k": "inspectPiscLegs",
+       "at": [
+        1754,
+        3779,
+        1
+       ],
+       "hl": {
+        "obj": [
+         50817
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the middle of the room.",
+       "s": "Inspect the body in the middle of the room.",
+       "k": "inspectPiscTorso",
+       "at": [
+        1754,
+        3779,
+        1
+       ],
+       "hl": {
+        "obj": [
+         50817
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the middle of the room.",
+       "s": "Inspect the body in the middle of the room.",
+       "k": "inspectPiscHead",
+       "at": [
+        1754,
+        3779,
+        1
+       ],
+       "hl": {
+        "obj": [
+         50817
+        ]
+       }
+      },
+      {
+       "t": "Escape the prison cell through the northern wall.",
+       "s": "Escape the prison cell through the northern wall.",
+       "k": "escapePrisonCell",
+       "at": [
+        1787,
+        3782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50814
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 1754,
+      "y": 3782,
+      "plane": 0,
+      "label": "The north-west house in Port Piscarilius"
+     }
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Get caught by one of the guards.",
+       "s": "Get caught by one of the guards.",
+       "k": "piscGetCaught",
+       "at": [
+        1751,
+        3781,
+        0
+       ]
+      },
+      {
+       "t": "Leave the house.",
+       "s": "Leave the house.",
+       "k": "piscClimbDownFromFirstFloor",
+       "at": [
+        1754,
+        3782,
+        1
+       ],
+       "hl": {
+        "obj": [
+         27636
+        ]
+       }
+      },
+      {
+       "t": "Leave the house.",
+       "s": "Leave the house.",
+       "k": "piscClimbDownFromSecondFloor",
+       "at": [
+        1757,
+        3780,
+        2
+       ],
+       "hl": {
+        "obj": [
+         27635
+        ]
+       }
+      },
+      {
+       "t": "Inspect the blood on the eastern wall.",
+       "s": "Inspect the blood on the eastern wall.",
+       "k": "inspectPiscBlood",
+       "hl": {
+        "obj": [
+         63310
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Enter the War Tent in the Shayzien Encampment.",
+       "s": "Enter the War Tent in the Shayzien Encampment.",
+       "k": "shayzienEnterWarTent",
+       "at": [
+        1485,
+        3635,
+        0
+       ]
+      },
+      {
+       "t": "Escape the prison cell through the northern wall.",
+       "s": "Escape the prison cell through the northern wall.",
+       "k": "escapePrisonCell2",
+       "at": [
+        1787,
+        3782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50814
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
+       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "k": "unreachableStep"
+      },
+      {
+       "t": "Talk to Sergeant Hudson outside the building with the body in the Shayzien Encampment.",
+       "s": "Talk to Sergeant Hudson outside the body's building in Shayzien.",
+       "k": "talkToSergeantHudsonInShayzien",
+       "at": [
+        1449,
+        3638,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kyle outside the building with the body in the Shayzien Encampment.",
+       "s": "Talk to Kyle outside the building with the body in Shayzien.",
+       "k": "interrogateKyle",
+       "at": [
+        1453,
+        3630,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16875
+        ]
+       }
+      },
+      {
+       "t": "Inspect the shelves in the Shayzien Encampment.",
+       "s": "Inspect the shelves in the Shayzien Encampment.",
+       "k": "inspectShayzienShelves",
+       "at": [
+        1450,
+        3644,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63322
+        ]
+       }
+      },
+      {
+       "t": "Inspect the bloody wall in the Shayzien Encampment.",
+       "s": "Inspect the bloody wall in the Shayzien Encampment.",
+       "k": "inspectShayzienWall",
+       "at": [
+        1452,
+        3644,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63321
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the Shayzien Encampment.",
+       "s": "Inspect the body in the Shayzien Encampment.",
+       "k": "inspectShayzienArms",
+       "at": [
+        1452,
+        3642,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63318
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the Shayzien Encampment.",
+       "s": "Inspect the body in the Shayzien Encampment.",
+       "k": "inspectShayzienHead",
+       "at": [
+        1452,
+        3642,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63318
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sergeant Hudson outside the building with the body in the Shayzien Encampment.",
+       "s": "Talk to Sergeant Hudson outside the body's building in Shayzien.",
+       "k": "talkToSergeantHudsonInShayzien2",
+       "at": [
+        1449,
+        3638,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 1449,
+      "y": 3638,
+      "plane": 0,
+      "label": "Sergeant Hudson in the Shayzien Encampment",
+      "npc": "Sergeant Hudson"
+     }
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
+       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "k": "unreachableStep"
+      },
+      {
+       "t": "Talk to Sergeant Hudson outside the building with the body in the Shayzien Encampment.",
+       "s": "Talk to Sergeant Hudson outside the body's building in Shayzien.",
+       "k": "talkToSergeantHudsonInShayzien",
+       "at": [
+        1449,
+        3638,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kyle outside the building with the body in the Shayzien Encampment.",
+       "s": "Talk to Kyle outside the building with the body in Shayzien.",
+       "k": "interrogateKyle",
+       "at": [
+        1453,
+        3630,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16875
+        ]
+       }
+      },
+      {
+       "t": "Inspect the shelves in the Shayzien Encampment.",
+       "s": "Inspect the shelves in the Shayzien Encampment.",
+       "k": "inspectShayzienShelves",
+       "at": [
+        1450,
+        3644,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63322
+        ]
+       }
+      },
+      {
+       "t": "Inspect the bloody wall in the Shayzien Encampment.",
+       "s": "Inspect the bloody wall in the Shayzien Encampment.",
+       "k": "inspectShayzienWall",
+       "at": [
+        1452,
+        3644,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63321
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the Shayzien Encampment.",
+       "s": "Inspect the body in the Shayzien Encampment.",
+       "k": "inspectShayzienArms",
+       "at": [
+        1452,
+        3642,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63318
+        ]
+       }
+      },
+      {
+       "t": "Inspect the body in the Shayzien Encampment.",
+       "s": "Inspect the body in the Shayzien Encampment.",
+       "k": "inspectShayzienHead",
+       "at": [
+        1452,
+        3642,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63318
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sergeant Hudson outside the building with the body in the Shayzien Encampment.",
+       "s": "Talk to Sergeant Hudson outside the body's building in Shayzien.",
+       "k": "talkToSergeantHudsonInShayzien2",
+       "at": [
+        1449,
+        3638,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      }
+     ],
+     "go": {
+      "x": 1449,
+      "y": 3638,
+      "plane": 0,
+      "label": "Sergeant Hudson in the Shayzien Encampment",
+      "npc": "Sergeant Hudson"
+     }
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Inspect the plant on the island west of Watson's house.",
+       "s": "Inspect the plant on the island west of Watson's house.",
+       "k": "enterSecretTrapdoor",
+       "at": [
+        1615,
+        3582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63325
+        ]
+       }
+      },
+      {
+       "t": "Inspect the blood on the wall inside the secret hideout.",
+       "s": "Inspect the blood on the wall inside the secret hideout.",
+       "k": "inspectSecretHideoutBlood",
+       "at": [
+        1625,
+        9942,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63328
+        ]
+       }
+      },
+      {
+       "t": "Talk to the hooded figure.",
+       "s": "Talk to the hooded figure.",
+       "k": "talkToBettyTheMurderer",
+       "hl": {
+        "npc": [
+         16854
+        ]
+       }
+      },
+      {
+       "t": "Close out of the spooky text!",
+       "s": "Close out of the spooky text!",
+       "k": "closeSecretHideoutBlood"
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Inspect the plant on the island west of Watson's house.",
+       "s": "Inspect the plant on the island west of Watson's house.",
+       "k": "enterSecretTrapdoor",
+       "at": [
+        1615,
+        3582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63325
+        ]
+       }
+      },
+      {
+       "t": "Inspect the blood on the wall inside the secret hideout.",
+       "s": "Inspect the blood on the wall inside the secret hideout.",
+       "k": "inspectSecretHideoutBlood",
+       "at": [
+        1625,
+        9942,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63328
+        ]
+       }
+      },
+      {
+       "t": "Talk to the hooded figure.",
+       "s": "Talk to the hooded figure.",
+       "k": "talkToBettyTheMurderer",
+       "hl": {
+        "npc": [
+         16854
+        ]
+       }
+      },
+      {
+       "t": "Close out of the spooky text!",
+       "s": "Close out of the spooky text!",
+       "k": "closeSecretHideoutBlood"
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Talk to Sergeant Hudson on the island west of Watson's house to finish the quest.",
+       "s": "Talk to Sergeant Hudson west of Watson's house to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        1617,
+        3581,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Talk to Sergeant Hudson on the island west of Watson's house to finish the quest.",
+       "s": "Talk to Sergeant Hudson west of Watson's house to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        1617,
+        3581,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16861
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-98": {
+   "var": [
+    "varbit",
+    1103
+   ],
+   "route": [
+    {
+     "title": "Entering the temple",
+     "steps": [
+      "Talk to Arianwyn in Lletya.",
+      "Optional for ironmen without a death talisman: take the book Prifddinas' history from the bookshelves, one of Thorgel's 50 items, to save a trip later.",
+      "Wearing your mourner gear, talk to Essyllt under the hideout in West Ardougne (north-east corner of town). He gives you the new key.",
+      "Run west through the cave, keep going until you find the dead bodies. There will be a cutscene.",
+      "Search a guard corpse for Edern's journal.",
+      "Follow the red line in the map to get to the black crystal.",
+      "Use your chisel to chip off a piece.",
+      "Return and talk to Arianwyn in Lletya to enchant your crystal."
+     ]
+    },
+    {
+     "title": "=Chest #1=",
+     "steps": [
+      "Go back to the Temple of Light.",
+      "Take the eastern set stairs, that are directly in front of the entrance, to the middle floor.",
+      "Head to the area indicated by the rope on the guide map and use your rope on the rocks.",
+      "Drop your new key.",
+      "Head to the area marked with mirror #1 just east of the stairs.",
+      "Pull the crystal dispenser on the wall to reset the puzzle and then collect all of the items which includes mirrors and a .Dialogue: \"Pull the lever.\", \"Pull it.\", \"Take all the items.\"",
+      "Place Mirror #1 to shine the light north.",
+      "Mirror #2 points west.",
+      "Mirror #3 points south.",
+      "Place the . The light will turn yellow.",
+      "Mirror #4 points east.",
+      "Cross the gap to the other side. Use any agility boosts you have. You will have to cross this gap a second time later.",
+      "Open the chest to obtain 2 mirrors and a ."
+     ]
+    },
+    {
+     "title": "=Chest #2=",
+     "steps": [
+      "Reset the puzzle at the crystal dispenser and collect all items.",
+      "Mirror #1 points north.",
+      "Mirror #2 points west.",
+      "Place the . The light will turn cyan.",
+      "Mirror #3 points north.",
+      "Mirror #4 points east.",
+      "Place the . The light will turn green.",
+      "Open the chest to obtain 2 mirrors.",
+      "Do NOT reset the puzzle."
+     ]
+    },
+    {
+     "title": "=Chest #3=",
+     "steps": [
+      "Pick up the and replace it with Mirror #5 pointing up to the top floor. Long side of the mirror should be pointing east.",
+      "Climb the north ladder to the top floor.",
+      "Mirror #6 points west. The light to the west turns blue.",
+      "Go back to the middle floor and take the south stairs up to the top floor.",
+      "Mirror #7 points down toward the middle floor. Long side of the mirror should be pointing east.",
+      "Climb to the bottom floor.",
+      "Head to Mirror #8, going through the eastern yellow barrier. Turn Mirror #8 to point south.",
+      "Go through the southern barrier and follow the path. Open the chest to obtain 2 mirrors and a .",
+      "Go back through the southern barrier and rotate the mirror to point east.",
+      "Exit through the eastern barrier.",
+      "Do NOT reset the puzzle."
+     ]
+    },
+    {
+     "title": "=Chest #4=",
+     "steps": [
+      "Take the east stairs to the middle floor.",
+      "Take out the and place the instead. The light will now be yellow.",
+      "Climb up the south ladder to the top floor.",
+      "Rotate Mirror #7 to shine the light south. This light should be red. Run south to mirror 8.",
+      "Mirror #8 point down toward the middle floor. Long side of the mirror should be pointing north.",
+      "Climb down the south ladder to the middle floor.",
+      "Use the rope shortcut to reach the bottom floor.",
+      "Head to Mirror #9 and open the chest to obtain a ."
+     ]
+    },
+    {
+     "title": "==Part 1==",
+     "steps": [
+      "Reset the puzzle",
+      "Mirror #1 points north.",
+      "Mirror #2 points west.",
+      "Mirror #3 points south.",
+      "Place the . The light will turn yellow.",
+      "Mirror #4 points east.",
+      "Cross the gap to the other side.",
+      "Place the .",
+      "Remove Mirror #4.",
+      "Rotate Mirror #3 points up.",
+      "Use the south stairs to head to the top floor.}}{{clear"
+     ]
+    },
+    {
+     "title": "==Part 2==",
+     "steps": [
+      "Place Mirror #4 in the new position pointing south.",
+      "Place the .",
+      "Mirror #5 makes the western light point down. Long side of the mirror should be pointing east.",
+      "Mirror #6 makes the southern light point east.",
+      "Mirror #7 points down. Long side of the mirror should be pointing west.",
+      "Go to the bottom floor.",
+      "Mirror #8 points south.",
+      "Mirror #9 points east.",
+      "Mirror #10 points north.",
+      "Open the chest to obtain 3 mirrors and a second ."
+     ]
+    },
+    {
+     "title": "=Death Altar Puzzle=",
+     "steps": [
+      "Reset the puzzle.",
+      "Mirror #1 points north.",
+      "Mirror #2 points down. Long side of the mirror should be pointing south.",
+      "Use the east stairs to go down to the bottom floor.",
+      "Mirror #3 points west.",
+      "Place the .",
+      "Mirror #4 points the northern light up.",
+      "Place the .",
+      "Mirror #5 points the western light up.",
+      "Mirror #6 points the eastern light up.",
+      "Climb the east stairs to the middle floor.",
+      "Place the . The light will turn yellow.",
+      "Climb up the north ladder to the top floor.",
+      "Mirror #7 points west. You should see the light turn red at the pillar to the west.",
+      "Climb down the north ladder to the middle floor.",
+      "Climb up the south ladder to the top floor.",
+      "Mirror #8 points west.",
+      "Mirror #9 points west.",
+      "Mirror #10 points north.",
+      "Cross to the north part of the top floor via the middle stairs.",
+      "Mirror #11 points west.",
+      "Place the . The light will turn blue.",
+      "Mirror #12 points south.",
+      "Mirror #13 points east.",
+      "Go down the middle stairs twice to the inner part of the ground floor.",
+      "Rotate Mirror #14 so it points west.",
+      "Go through to the Death Altar.",
+      "When you're ready to leave, make sure to turn Mirror #14 back towards the entrance door, otherwise to get back in here you will need to go through the Underground Pass."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "If you do not have a death talisman/tiara or catalytic talisman/tiara, refer to the full guide to get the 50 required items.",
+      "Make sure to bring your newly made crystal you obtained at the start of the quest.",
+      "Enter the Death Altar.",
+      "Use the uncharged newly made crystal on the altar.",
+      "Use the charged newly made crystal on the black crystal on the top floor.",
+      "Travel to Lletya.",
+      "Talk to Arianwyn.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Essyllt in the Mourner HQ basement.",
+       "s": "Talk to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerHQ",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner HQ basement.",
+       "s": "Enter the Mourner HQ basement.",
+       "k": "enterMournerBasement",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Talk to Essyllt.",
+       "s": "Talk to Essyllt.",
+       "k": "talkToEssyllt",
+       "at": [
+        2043,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9016
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Essyllt in the Mourner HQ basement.",
+       "s": "Talk to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerHQ",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner HQ basement.",
+       "s": "Enter the Mourner HQ basement.",
+       "k": "enterMournerBasement",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner Caves.",
+       "s": "Enter the Mourner Caves.",
+       "k": "enterCave",
+       "at": [
+        2034,
+        4636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8789
+        ]
+       }
+      },
+      {
+       "t": "Follow the caves to the west to the Temple of Light. Go up the stairs in it.",
+       "s": "Follow the caves west to the Temple of Light and go up its stairs.",
+       "k": "goUpStairsTemple",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Go up the south staircase.",
+       "s": "Go up the south staircase.",
+       "k": "goUpSouthLadder",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase north of you.",
+       "s": "Go down the staircase north of you.",
+       "k": "goToMiddleFromSouth",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the north.",
+       "s": "Go up the stairs to the north.",
+       "k": "goUpFromMiddleToNorth",
+       "at": [
+        1891,
+        4642,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the dark crystal to the east.",
+       "s": "Use a chisel on the dark crystal to the east.",
+       "k": "useChisel",
+       "at": [
+        1909,
+        4639,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9750
+        ]
+       }
+      },
+      {
+       "t": "Bring the crystal to Arianwyn in Lletya.",
+       "s": "Bring the crystal to Arianwyn in Lletya.",
+       "k": "bringCrystalToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to Essyllt in the Mourner HQ basement.",
+       "s": "Talk to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerHQ",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner HQ basement.",
+       "s": "Enter the Mourner HQ basement.",
+       "k": "enterMournerBasement",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner Caves.",
+       "s": "Enter the Mourner Caves.",
+       "k": "enterCave",
+       "at": [
+        2034,
+        4636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8789
+        ]
+       }
+      },
+      {
+       "t": "Follow the caves to the west to the Temple of Light. Go up the stairs in it.",
+       "s": "Follow the caves west to the Temple of Light and go up its stairs.",
+       "k": "goUpStairsTemple",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Go up the south staircase.",
+       "s": "Go up the south staircase.",
+       "k": "goUpSouthLadder",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase north of you.",
+       "s": "Go down the staircase north of you.",
+       "k": "goToMiddleFromSouth",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the north.",
+       "s": "Go up the stairs to the north.",
+       "k": "goUpFromMiddleToNorth",
+       "at": [
+        1891,
+        4642,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the dark crystal to the east.",
+       "s": "Use a chisel on the dark crystal to the east.",
+       "k": "useChisel",
+       "at": [
+        1909,
+        4639,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9750
+        ]
+       }
+      },
+      {
+       "t": "Bring the crystal to Arianwyn in Lletya.",
+       "s": "Bring the crystal to Arianwyn in Lletya.",
+       "k": "bringCrystalToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Essyllt in the Mourner HQ basement.",
+       "s": "Talk to Essyllt in the Mourner HQ basement.",
+       "k": "enterMournerHQ",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner HQ basement.",
+       "s": "Enter the Mourner HQ basement.",
+       "k": "enterMournerBasement",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner Caves.",
+       "s": "Enter the Mourner Caves.",
+       "k": "enterCave",
+       "at": [
+        2034,
+        4636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8789
+        ]
+       }
+      },
+      {
+       "t": "Follow the caves to the west to the Temple of Light. Go up the stairs in it.",
+       "s": "Follow the caves west to the Temple of Light and go up its stairs.",
+       "k": "goUpStairsTemple",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Go up the south staircase.",
+       "s": "Go up the south staircase.",
+       "k": "goUpSouthLadder",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase north of you.",
+       "s": "Go down the staircase north of you.",
+       "k": "goToMiddleFromSouth",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the north.",
+       "s": "Go up the stairs to the north.",
+       "k": "goUpFromMiddleToNorth",
+       "at": [
+        1891,
+        4642,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the dark crystal to the east.",
+       "s": "Use a chisel on the dark crystal to the east.",
+       "k": "useChisel",
+       "at": [
+        1909,
+        4639,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9750
+        ]
+       }
+      },
+      {
+       "t": "Bring the crystal to Arianwyn in Lletya.",
+       "s": "Bring the crystal to Arianwyn in Lletya.",
+       "k": "bringCrystalToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Eluned in Lletya next to Arianwyn.",
+       "s": "Talk to Eluned in Lletya next to Arianwyn.",
+       "k": "talkToElunedAfterGivingCrystal",
+       "at": [
+        2354,
+        3169,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5304
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwynAfterGivingCrystal",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      },
+      {
+       "t": "Return to the Temple of Light.",
+       "s": "Return to the Temple of Light.",
+       "k": "goBackIntoMournerHQ",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner HQ basement.",
+       "s": "Enter the Mourner HQ basement.",
+       "k": "goBackIntoMournerBasement",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner Caves.",
+       "s": "Enter the Mourner Caves.",
+       "k": "goBackIntoMournerCave",
+       "at": [
+        2034,
+        4636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8789
+        ]
+       }
+      },
+      {
+       "t": "Enter the Temple of Light again, ready for shadows that attack you the whole time.",
+       "s": "Enter the Temple of Light again, ready for shadows attacking you.",
+       "k": "enterTempleOfLight",
+       "at": [
+        1907,
+        4640,
+        0
+       ]
+      },
+      {
+       "t": "Go up the stairs to the first floor.",
+       "s": "Go up the stairs to the first floor.",
+       "k": "goUpStairsTempleC1",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Go down to the first floor.",
+       "s": "Go down to the first floor.",
+       "k": "genericGoDownToFloor1",
+       "at": [
+        1894,
+        4620,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10018
+        ]
+       }
+      },
+      {
+       "t": "Pull the Crystal Dispenser in the east room.",
+       "s": "Pull the Crystal Dispenser in the east room.",
+       "k": "pullDispenser1",
+       "at": [
+        1913,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9749
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to the dispenser and have the light point north.",
+       "s": "Put a mirror in the pillar by the dispenser, pointing the light north.",
+       "k": "puzzle1Pillar1",
+       "at": [
+        1909,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9956
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it west.",
+       "s": "Put a mirror in the pillar to the north and point it west.",
+       "k": "puzzle1Pillar2",
+       "at": [
+        1909,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9955
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the west and point it south.",
+       "s": "Put a mirror in the pillar to the west and point it south.",
+       "k": "puzzle1Pillar3",
+       "at": [
+        1898,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9954
+        ]
+       }
+      },
+      {
+       "t": "Put a yellow crystal in the pillar to the south.",
+       "s": "Put a yellow crystal in the pillar to the south.",
+       "k": "puzzle1Pillar4",
+       "at": [
+        1898,
+        4628,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9958
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the south and point it east.",
+       "s": "Put a mirror in the pillar to the south and point it east.",
+       "k": "puzzle1Pillar5",
+       "at": [
+        1898,
+        4613,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9959
+        ]
+       }
+      },
+      {
+       "t": "Attempt to climb the wall support to the south west. You may fail this multiple times. Agility boosts help your chances.",
+       "s": "Climb the wall support to the south-west; you may fail several times.",
+       "k": "climbWallSupport",
+       "at": [
+        1902,
+        4612,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10033
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the blue light room.",
+       "s": "Search the chest in the blue light room.",
+       "k": "searchBlueChest",
+       "at": [
+        1917,
+        4613,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9754
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the first floor.",
+       "s": "Go up the stairs to the first floor.",
+       "k": "genericGoUpToFloor1",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Pull the Crystal Dispenser in the east room to reset the puzzle.",
+       "s": "Pull the Crystal Dispenser in the east room to reset the puzzle.",
+       "k": "pullDispenser2",
+       "at": [
+        1913,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9749
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to the dispenser and have the light point north.",
+       "s": "Put a mirror in the pillar by the dispenser, pointing the light north.",
+       "k": "puzzle2Pillar1",
+       "at": [
+        1909,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9956
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it west.",
+       "s": "Put a mirror in the pillar to the north and point it west.",
+       "k": "puzzle2Pillar2",
+       "at": [
+        1909,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9955
+        ]
+       }
+      },
+      {
+       "t": "Put a cyan crystal in the pillar to the west.",
+       "s": "Put a cyan crystal in the pillar to the west.",
+       "k": "puzzle2Pillar3",
+       "at": [
+        1898,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9954
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the west and point it north.",
+       "s": "Put a mirror in the pillar to the west and point it north.",
+       "k": "puzzle2Pillar4",
+       "at": [
+        1887,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9953
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it east.",
+       "s": "Put a mirror in the pillar to the north and point it east.",
+       "k": "puzzle2Pillar5",
+       "at": [
+        1887,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9951
+        ]
+       }
+      },
+      {
+       "t": "Put a yellow crystal in the pillar to the east.",
+       "s": "Put a yellow crystal in the pillar to the east.",
+       "k": "puzzle2Pillar6",
+       "at": [
+        1898,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9952
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the magenta room in the north east corner.",
+       "s": "Search the chest in the magenta room in the north east corner.",
+       "k": "searchMagentaChest",
+       "at": [
+        1917,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9756
+        ]
+       }
+      },
+      {
+       "t": "Pull the Crystal Dispenser in the east room to reset the puzzle.",
+       "s": "Pull the Crystal Dispenser in the east room to reset the puzzle.",
+       "k": "pullDispenser3",
+       "at": [
+        1913,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9749
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to the dispenser and have the light point north.",
+       "s": "Put a mirror in the pillar by the dispenser, pointing the light north.",
+       "k": "puzzle3Pillar1",
+       "at": [
+        1909,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9956
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it west.",
+       "s": "Put a mirror in the pillar to the north and point it west.",
+       "k": "puzzle3Pillar2",
+       "at": [
+        1909,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9955
+        ]
+       }
+      },
+      {
+       "t": "Put a cyan crystal in the pillar to the west.",
+       "s": "Put a cyan crystal in the pillar to the west.",
+       "k": "puzzle3Pillar3",
+       "at": [
+        1898,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9954
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the west and point it north.",
+       "s": "Put a mirror in the pillar to the west and point it north.",
+       "k": "puzzle3Pillar4",
+       "at": [
+        1887,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9953
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it east.",
+       "s": "Put a mirror in the pillar to the north and point it east.",
+       "k": "puzzle3Pillar5",
+       "at": [
+        1887,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9951
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the east and point it up.",
+       "s": "Put a mirror in the pillar to the east and point it up.",
+       "k": "puzzle3Pillar6",
+       "at": [
+        1898,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9952
+        ]
+       }
+      },
+      {
+       "t": "Take the yellow crystal out of the pillar, and replace it with a mirror pointing up.",
+       "s": "Swap the yellow crystal in the pillar for a mirror pointing up.",
+       "k": "puzzle3Pillar6RemoveYellow",
+       "at": [
+        1898,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9952
+        ]
+       }
+      },
+      {
+       "t": "Go up the north ladder to the second floor.",
+       "s": "Go up the north ladder to the second floor.",
+       "k": "goUpLadderNorthForPuzzle3",
+       "at": [
+        1898,
+        4668,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9978
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to you and point it west.",
+       "s": "Put a mirror in the pillar next to you and point it west.",
+       "k": "puzzle3Pillar7",
+       "at": [
+        1898,
+        4665,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9963
+        ]
+       }
+      },
+      {
+       "t": "Go up the south staircase to the second floor.",
+       "s": "Go up the south staircase to the second floor.",
+       "k": "goUpToFloor2Puzzle3",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the far north-west corner's pillar pointing down.",
+       "s": "Place a mirror in the far north-west corner's pillar pointing down.",
+       "k": "puzzle3Pillar8",
+       "at": [
+        1860,
+        4665,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9961
+        ]
+       }
+      },
+      {
+       "t": "Go down to the ground floor.",
+       "s": "Go down to the ground floor.",
+       "k": "goDownFromF2Puzzle3",
+       "at": [
+        1894,
+        4620,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10018
+        ]
+       }
+      },
+      {
+       "t": "Go down the north ladder to the first floor.",
+       "s": "Go down the north ladder to the first floor.",
+       "k": "goDownFromF2NorthRoomPuzzle3",
+       "at": [
+        1898,
+        4668,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9979
+        ]
+       }
+      },
+      {
+       "t": "Go down to the ground floor.",
+       "s": "Go down to the ground floor.",
+       "k": "goDownFromF1Puzzle3",
+       "at": [
+        1903,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Enter the room in the far north west corner.",
+       "s": "Enter the room in the far north west corner.",
+       "k": "enterNorthWestRoomPuzzle3",
+       "at": [
+        1863,
+        4665,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9777
+        ]
+       }
+      },
+      {
+       "t": "Turn the mirror in the pillar in the room to point the light south.",
+       "s": "Turn the mirror in the pillar in the room to point the light south.",
+       "k": "puzzle3Pillar9",
+       "at": [
+        1860,
+        4665,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9941
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the room south of you.",
+       "s": "Search the chest in the room south of you.",
+       "k": "searchYellowChest",
+       "at": [
+        1880,
+        4659,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9760
+        ]
+       }
+      },
+      {
+       "t": "Pull the Crystal Dispenser in the east room to reset the puzzle.",
+       "s": "Pull the Crystal Dispenser in the east room to reset the puzzle.",
+       "k": "pullDispenser4",
+       "at": [
+        1913,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9749
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to the dispenser and have the light point north.",
+       "s": "Put a mirror in the pillar by the dispenser, pointing the light north.",
+       "k": "puzzle4Pillar1",
+       "at": [
+        1909,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9956
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it west.",
+       "s": "Put a mirror in the pillar to the north and point it west.",
+       "k": "puzzle4Pillar2",
+       "at": [
+        1909,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9955
+        ]
+       }
+      },
+      {
+       "t": "Put a yellow crystal in the pillar to north west of the dispenser.",
+       "s": "Put a yellow crystal in the pillar to north west of the dispenser.",
+       "k": "puzzle4Pillar3",
+       "at": [
+        1898,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9954
+        ]
+       }
+      },
+      {
+       "t": "Take the cyan crystal out of the pillar north of the stairs, and replace it with a yellow crystal.",
+       "s": "Swap the cyan crystal north of the stairs for a yellow crystal.",
+       "k": "puzzle4Pillar3RemoveCyan",
+       "at": [
+        1898,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9954
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the west and point it north.",
+       "s": "Put a mirror in the pillar to the west and point it north.",
+       "k": "puzzle4Pillar4",
+       "at": [
+        1887,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9953
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it east.",
+       "s": "Put a mirror in the pillar to the north and point it east.",
+       "k": "puzzle4Pillar5",
+       "at": [
+        1887,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9951
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the east and point it up.",
+       "s": "Put a mirror in the pillar to the east and point it up.",
+       "k": "puzzle4Pillar6",
+       "at": [
+        1898,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9952
+        ]
+       }
+      },
+      {
+       "t": "Go up the north ladder to the second floor.",
+       "s": "Go up the north ladder to the second floor.",
+       "k": "goUpLadderNorthForPuzzle4",
+       "at": [
+        1898,
+        4668,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9978
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to you and point it west.",
+       "s": "Put a mirror in the pillar next to you and point it west.",
+       "k": "puzzle4Pillar7",
+       "at": [
+        1898,
+        4665,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9963
+        ]
+       }
+      },
+      {
+       "t": "Go down the north ladder to the first floor.",
+       "s": "Go down the north ladder to the first floor.",
+       "k": "goDownFromF2NorthRoomPuzzle4",
+       "at": [
+        1898,
+        4668,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9979
+        ]
+       }
+      },
+      {
+       "t": "Go up the south staircase to the second floor.",
+       "s": "Go up the south staircase to the second floor.",
+       "k": "goUpToFloor2Puzzle4",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the far north-west corner's pillar pointing south.",
+       "s": "Place a mirror in the far north-west corner's pillar pointing south.",
+       "k": "puzzle4Pillar8",
+       "at": [
+        1860,
+        4665,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9961
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the first floor.",
+       "s": "Go up the stairs to the first floor.",
+       "k": "goUpToFirstFloorPuzzle4",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Turn the mirror in the pillar in the room to point the light east to leave.",
+       "s": "Turn the mirror in this room to point the light east, then leave.",
+       "k": "yellowRoomRotateToLeave",
+       "at": [
+        1860,
+        4665,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9941
+        ]
+       }
+      },
+      {
+       "t": "Go to the far south-west corner and place a mirror pointing down.",
+       "s": "Go to the far south-west corner and place a mirror pointing down.",
+       "k": "puzzle4Pillar9",
+       "at": [
+        1860,
+        4613,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9970
+        ]
+       }
+      },
+      {
+       "t": "Remove the item from the pillar in the west of the second floor.",
+       "s": "Remove the item from the pillar in the west of the second floor.",
+       "k": "removeMirrorPuzzle4",
+       "at": [
+        1860,
+        4639,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9966
+        ]
+       }
+      },
+      {
+       "t": "Go down to the first floor.",
+       "s": "Go down to the first floor.",
+       "k": "goDownFromF2Puzzle4",
+       "at": [
+        1894,
+        4620,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10018
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the rocks in the small room in the south of the first floor.",
+       "s": "Use a rope on the rocks in the small south room of the first floor.",
+       "k": "useRope",
+       "at": [
+        1876,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10036
+        ]
+       }
+      },
+      {
+       "t": "Go down the rope you tied in the south room of the first floor.",
+       "s": "Go down the rope you tied in the south room of the first floor.",
+       "k": "goDownRope",
+       "at": [
+        1876,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10036
+        ]
+       }
+      },
+      {
+       "t": "Go down to the ground floor.",
+       "s": "Go down to the ground floor.",
+       "k": "goToGroundFloorPuzzle4",
+       "at": [
+        1903,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Enter the south west cyan room and search the chest.",
+       "s": "Enter the south west cyan room and search the chest.",
+       "k": "enterCyanDoor",
+       "at": [
+        1863,
+        4613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9779
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the south west room.",
+       "s": "Search the chest in the south west room.",
+       "k": "searchCyanChest",
+       "at": [
+        1858,
+        4613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9758
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the south and point it east.",
+       "s": "Put a mirror in the pillar to the south and point it east.",
+       "k": "puzzle5Pillar5",
+       "at": [
+        1898,
+        4613,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9959
+        ]
+       }
+      },
+      {
+       "t": "Return to the first floor and reset the puzzle.",
+       "s": "Return to the first floor and reset the puzzle.",
+       "k": "climbUpRope",
+       "at": [
+        1877,
+        4620,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10040
+        ]
+       }
+      },
+      {
+       "t": "Pull the Crystal Dispenser in the east room to reset the puzzle, and take all the items.",
+       "s": "Pull the east room's Crystal Dispenser to reset it; take all items.",
+       "k": "pullDispenser5",
+       "at": [
+        1913,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9749
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to the dispenser and have the light point north.",
+       "s": "Put a mirror in the pillar by the dispenser, pointing the light north.",
+       "k": "puzzle5Pillar1",
+       "at": [
+        1909,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9956
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it west.",
+       "s": "Put a mirror in the pillar to the north and point it west.",
+       "k": "puzzle5Pillar2",
+       "at": [
+        1909,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9955
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the west and point it south.",
+       "s": "Put a mirror in the pillar to the west and point it south.",
+       "k": "puzzle5Pillar3",
+       "at": [
+        1898,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9954
+        ]
+       }
+      },
+      {
+       "t": "Put a yellow crystal in the pillar to the south.",
+       "s": "Put a yellow crystal in the pillar to the south.",
+       "k": "puzzle5Pillar4",
+       "at": [
+        1898,
+        4628,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9958
+        ]
+       }
+      },
+      {
+       "t": "Make sure you have the blue crystal, and attempt to climb the wall support to the south west. You may fail this multiple times.",
+       "s": "With the blue crystal, climb the south-west wall support.",
+       "k": "climbWallSupportPuzzle5",
+       "at": [
+        1902,
+        4612,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10033
+        ]
+       }
+      },
+      {
+       "t": "Put a blue crystal in the pillar in the blue room.",
+       "s": "Put a blue crystal in the pillar in the blue room.",
+       "k": "puzzle5Pillar6",
+       "at": [
+        1915,
+        4613,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9960
+        ]
+       }
+      },
+      {
+       "t": "REMOVE the mirror from the pillar in the south of the first floor.",
+       "s": "REMOVE the mirror from the pillar in the south of the first floor.",
+       "k": "puzzle5Pillar5RemoveMirror",
+       "at": [
+        1898,
+        4613,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9959
+        ]
+       }
+      },
+      {
+       "t": "Have the mirror in the pillar north west of the dispenser point up.",
+       "s": "Have the mirror in the pillar north west of the dispenser point up.",
+       "k": "puzzle5Pillar3RotateUp",
+       "at": [
+        1898,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9954
+        ]
+       }
+      },
+      {
+       "t": "Go up the south staircase to the second floor.",
+       "s": "Go up the south staircase to the second floor.",
+       "k": "goUpToFloor2Puzzle5",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase north of you.",
+       "s": "Go down the staircase north of you.",
+       "k": "goDownToMiddleFromSouthPuzzle5",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the north.",
+       "s": "Go up the stairs to the north.",
+       "k": "goUpFromMiddleToNorthPuzzle5",
+       "at": [
+        1891,
+        4642,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the pillar north east of you and face it south.",
+       "s": "Place a mirror in the pillar north east of you and face it south.",
+       "k": "puzzle5Pillar7",
+       "at": [
+        1898,
+        4650,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9965
+        ]
+       }
+      },
+      {
+       "t": "Go back to the south side of floor 2.",
+       "s": "Go back to the south side of floor 2.",
+       "k": "goDownToMiddleFromNorthPuzzle5",
+       "at": [
+        1891,
+        4642,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go back to the south side of floor 2.",
+       "s": "Go back to the south side of floor 2.",
+       "k": "goUpFromMiddleToSouthPuzzle5",
+       "at": [
+        1891,
+        4636,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Place the fractured crystal in the pillar a bit east.",
+       "s": "Place the fractured crystal in the pillar a bit east.",
+       "k": "puzzle5Pillar8",
+       "at": [
+        1898,
+        4628,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9968
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the pillar to the west and point it down.",
+       "s": "Place a mirror in the pillar to the west and point it down.",
+       "k": "puzzle5Pillar9",
+       "at": [
+        1887,
+        4628,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9967
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the pillar to the south east and point it east.",
+       "s": "Place a mirror in the pillar to the south east and point it east.",
+       "k": "puzzle5Pillar10",
+       "at": [
+        1898,
+        4613,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9971
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the pillar to the east and point it down.",
+       "s": "Place a mirror in the pillar to the east and point it down.",
+       "k": "puzzle5Pillar11",
+       "at": [
+        1915,
+        4613,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9972
+        ]
+       }
+      },
+      {
+       "t": "You haven't placed a blue crystal in the blue room. Place one there to continue.",
+       "s": "Place a blue crystal in the blue room to continue.",
+       "k": "resetPuzzle"
+      },
+      {
+       "t": "Go down to the first floor.",
+       "s": "Go down to the first floor.",
+       "k": "goDownFromF2Puzzle5",
+       "at": [
+        1894,
+        4620,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10018
+        ]
+       }
+      },
+      {
+       "t": "Go down to the ground floor.",
+       "s": "Go down to the ground floor.",
+       "k": "goDownFromF1Puzzle5",
+       "at": [
+        1903,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to the pillar where green light is coming down, and point it south.",
+       "s": "Add a mirror where the green light comes down and point it south.",
+       "k": "puzzle5Pillar12",
+       "at": [
+        1887,
+        4628,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9945
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to the pillar to the south, and point it east.",
+       "s": "Add a mirror to the pillar to the south, and point it east.",
+       "k": "puzzle5Pillar13",
+       "at": [
+        1887,
+        4613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9949
+        ]
+       }
+      },
+      {
+       "t": "Enter the south east room, and add a mirror pointing to the north.",
+       "s": "Enter the south east room, and add a mirror pointing to the north.",
+       "k": "puzzle5Pillar14",
+       "at": [
+        1915,
+        4613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9950
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the room north of you.",
+       "s": "Search the chest in the room north of you.",
+       "k": "searchMagentaYellowChest",
+       "at": [
+        1910,
+        4622,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9762
+        ]
+       }
+      },
+      {
+       "t": "Pull the Crystal Dispenser in the east room to reset the puzzle, and take all the items.",
+       "s": "Pull the east room's Crystal Dispenser to reset it; take all items.",
+       "k": "pullDispenser6",
+       "at": [
+        1913,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9749
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to the dispenser and have the light point north.",
+       "s": "Put a mirror in the pillar by the dispenser, pointing the light north.",
+       "k": "puzzle6Pillar1",
+       "at": [
+        1909,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9956
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the north and point it down.",
+       "s": "Put a mirror in the pillar to the north and point it down.",
+       "k": "puzzle6Pillar2",
+       "at": [
+        1909,
+        4650,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9955
+        ]
+       }
+      },
+      {
+       "t": "Go down to the ground floor.",
+       "s": "Go down to the ground floor.",
+       "k": "goDownFromF1Puzzle6",
+       "at": [
+        1903,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar north of the stairs and have the light point west.",
+       "s": "Put a mirror in the pillar north of the stairs; point the light west.",
+       "k": "puzzle6Pillar3",
+       "at": [
+        1909,
+        4650,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9944
+        ]
+       }
+      },
+      {
+       "t": "Put the fractured crystal (dark/light side split down middle) in the pillar to the west.",
+       "s": "Put the half-dark, half-light fractured crystal in the west pillar.",
+       "k": "puzzle6Pillar4",
+       "at": [
+        1898,
+        4650,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9943
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar north and have the light point up.",
+       "s": "Put a mirror in the pillar north and have the light point up.",
+       "k": "puzzle6Pillar5",
+       "at": [
+        1898,
+        4665,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9942
+        ]
+       }
+      },
+      {
+       "t": "Put the other fractured crystal in the pillar south of the other fractured crystal.",
+       "s": "Put the other fractured crystal in the pillar south of the first one.",
+       "k": "puzzle6Pillar6",
+       "at": [
+        1898,
+        4628,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9946
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to the pillar to the west, and point it up.",
+       "s": "Add a mirror to the pillar to the west, and point it up.",
+       "k": "puzzle6Pillar7",
+       "at": [
+        1887,
+        4628,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9945
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar to the east and have the light point up.",
+       "s": "Put a mirror in the pillar to the east and have the light point up.",
+       "k": "puzzle6Pillar8",
+       "at": [
+        1909,
+        4628,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9947
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the first floor.",
+       "s": "Go up the stairs to the first floor.",
+       "k": "goUpToF1Puzzle6",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Go to the far north where the ladder going up is, and place the yellow crystal there.",
+       "s": "Place the yellow crystal in the far north, by the ladder going up.",
+       "k": "puzzle6Pillar9",
+       "at": [
+        1898,
+        4665,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9952
+        ]
+       }
+      },
+      {
+       "t": "Go up the north ladder to the second floor.",
+       "s": "Go up the north ladder to the second floor.",
+       "k": "goUpNorthLadderToF2Puzzle6",
+       "at": [
+        1898,
+        4668,
+        1
+       ],
+       "hl": {
+        "obj": [
+         9978
+        ]
+       }
+      },
+      {
+       "t": "Put a mirror in the pillar next to you and point it west.",
+       "s": "Put a mirror in the pillar next to you and point it west.",
+       "k": "puzzle6Pillar10",
+       "at": [
+        1898,
+        4665,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9963
+        ]
+       }
+      },
+      {
+       "t": "Go up the south staircase to the second floor.",
+       "s": "Go up the south staircase to the second floor.",
+       "k": "goUpToFloor2Puzzle6",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the pillar to the north of the stairs and point it west.",
+       "s": "Put a mirror in the pillar north of the stairs and point it west.",
+       "k": "puzzle6Pillar11",
+       "at": [
+        1887,
+        4628,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9967
+        ]
+       }
+      },
+      {
+       "t": "Go down the north ladder to the first floor.",
+       "s": "Go down the north ladder to the first floor.",
+       "k": "goDownNorthLadderToF1Puzzle6",
+       "at": [
+        1898,
+        4668,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9979
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the pillar to the far east, and point it west.",
+       "s": "Place a mirror in the pillar to the far east, and point it west.",
+       "k": "puzzle6Pillar12",
+       "at": [
+        1909,
+        4628,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9969
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror to the west and point it north.",
+       "s": "Place a mirror to the west and point it north.",
+       "k": "puzzle6Pillar13",
+       "at": [
+        1898,
+        4628,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9968
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase north of you.",
+       "s": "Go down the staircase north of you.",
+       "k": "goDownToMiddleFromSouthPuzzle6",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the north.",
+       "s": "Go up the stairs to the north.",
+       "k": "goUpFromMiddleToNorthPuzzle6",
+       "at": [
+        1891,
+        4642,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the pillar north east of the stairs pointing west.",
+       "s": "Place a mirror in the pillar north east of the stairs pointing west.",
+       "k": "puzzle6Pillar14",
+       "at": [
+        1898,
+        4650,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9965
+        ]
+       }
+      },
+      {
+       "t": "Place the blue crystal in the pillar to the west.",
+       "s": "Place the blue crystal in the pillar to the west.",
+       "k": "puzzle6Pillar15",
+       "at": [
+        1887,
+        4650,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9964
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the far north-west corner's pillar pointing south.",
+       "s": "Place a mirror in the far north-west corner's pillar pointing south.",
+       "k": "puzzle6Pillar16",
+       "at": [
+        1860,
+        4665,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9961
+        ]
+       }
+      },
+      {
+       "t": "Place a mirror in the south pillar pointing east.",
+       "s": "Place a mirror in the south pillar pointing east.",
+       "k": "puzzle6Pillar17",
+       "at": [
+        1860,
+        4639,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9966
+        ]
+       }
+      },
+      {
+       "t": "Go down to the central area.",
+       "s": "Go down to the central area.",
+       "k": "goDownToMiddleFromNorthPuzzle6",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go down to the central area.",
+       "s": "Go down to the central area.",
+       "k": "goDownToCentre",
+       "at": [
+        1888,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Enter the central area, and turn the pillar's mirror west.",
+       "s": "Enter the central area, and turn the pillar's mirror west.",
+       "k": "turnKeyMirror",
+       "at": [
+        1881,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9939
+        ]
+       }
+      },
+      {
+       "t": "Enter the barrier to the death altar to the west.",
+       "s": "Enter the barrier to the death altar to the west.",
+       "k": "enterDeathAltarBarrier",
+       "at": [
+        1865,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9788
+        ]
+       }
+      },
+      {
+       "t": "You need a death talisman: buy one, or help Thorgel at the Death Altar collect 50 items for one.",
+       "s": "Get a death talisman: buy one, or collect Thorgel's 50 items.",
+       "k": "getDeathTalisman"
+      },
+      {
+       "t": "You didn't unlock the light door from the Mourner entrance, so you'll need to return to the Death Altar via the Underground Pass. Enter from the Elven Lands entrance. Bring a Death Talisman, or items for Thorgel for his Death Talisman.",
+       "s": "Reach the Death Altar through the Underground Pass from the elf side.",
+       "k": "enterUndergroundPass",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWell",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "enterSouthPass",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance behind the dwarf camp under Iban's area to the south.",
+       "s": "Enter the cave behind the dwarf camp, south of Iban's area.",
+       "k": "enterAltarFromBehind",
+       "at": [
+        2311,
+        9792,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9974
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leavePassCentre",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Return to the Temple of Light with a Death Talisman, or items for Thorgel for his.",
+       "s": "Return to the Temple of Light with a death talisman.",
+       "k": "enterMournerHQCharging",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       },
+       "need": "Death talisman"
+      },
+      {
+       "t": "Enter the Mourner HQ basement.",
+       "s": "Enter the Mourner HQ basement.",
+       "k": "enterMournerBasementCharging",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner Caves.",
+       "s": "Enter the Mourner Caves.",
+       "k": "enterMournerCaveCharging",
+       "at": [
+        2034,
+        4636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8789
+        ]
+       }
+      },
+      {
+       "t": "Enter the Temple of Light, and go up the south staircase to the second floor.",
+       "s": "Enter the Temple of Light; take the south stairs to the second floor.",
+       "k": "goUpToF1ForCharging",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Go up the south stairs to the second floor.",
+       "s": "Go up the south stairs to the second floor.",
+       "k": "goUpToF2ForCharging",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase north of you.",
+       "s": "Go down the staircase north of you.",
+       "k": "goDownToMiddleFromSouthCharging",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go down to the central area.",
+       "s": "Go down to the central area.",
+       "k": "goDownToCentreCharging",
+       "at": [
+        1888,
+        4639,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Enter the central area, and turn the pillar's mirror west.",
+       "s": "Enter the central area, and turn the pillar's mirror west.",
+       "k": "turnKeyMirrorCharging",
+       "at": [
+        1881,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9939
+        ]
+       }
+      },
+      {
+       "t": "Get a death talisman and return: buy one, or help Thorgel at the altar for one.",
+       "s": "Get a death talisman: buy one, or help Thorgel at the altar.",
+       "k": "getDeathTalismanInCentreDoorCorrect",
+       "has": "Death talisman",
+       "at": [
+        1881,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9939
+        ]
+       }
+      },
+      {
+       "t": "Turn the middle pillar to point back east, or you will have to return through the Underground Pass. Then get a death talisman: buy one, or help Thorgel at the altar for one.",
+       "s": "Turn the middle pillar back east, then get a death talisman.",
+       "k": "getDeathTalismanInCentre",
+       "has": "Death talisman",
+       "at": [
+        1881,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9939
+        ]
+       }
+      },
+      {
+       "t": "Enter the death altar ruins.",
+       "s": "Enter the death altar ruins.",
+       "k": "enterDeathAltar",
+       "at": [
+        1860,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34823
+        ]
+       }
+      },
+      {
+       "t": "Use the newly made crystal on the death altar.",
+       "s": "Use the newly made crystal on the death altar.",
+       "k": "useCrystalOnAltar",
+       "at": [
+        2205,
+        4836,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34770
+        ]
+       }
+      },
+      {
+       "t": "Leave the Death Altar and go use the charged crystal on the dark crystal.",
+       "s": "Leave the Death Altar and use the charged crystal on the dark crystal.",
+       "k": "leaveDeathAltar",
+       "at": [
+        2208,
+        4829,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34758
+        ]
+       }
+      },
+      {
+       "t": "Return to the Temple of Light with a Death Talisman, or items for Thorgel for his.",
+       "s": "Return to the Temple of Light with a death talisman.",
+       "k": "enterMournerHQCrystal",
+       "at": [
+        2551,
+        3320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2036
+        ]
+       },
+       "need": "Death talisman"
+      },
+      {
+       "t": "Enter the Mourner HQ basement.",
+       "s": "Enter the Mourner HQ basement.",
+       "k": "enterMournerBasementCrystal",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8783
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner Caves.",
+       "s": "Enter the Mourner Caves.",
+       "k": "enterMournerCaveCrystal",
+       "at": [
+        2034,
+        4636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8789
+        ]
+       }
+      },
+      {
+       "t": "Enter the Temple of Light, and go up the south staircase to the second floor.",
+       "s": "Enter the Temple of Light; take the south stairs to the second floor.",
+       "k": "enterFloor1Crystal",
+       "at": [
+        1903,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Go up the south stairs to the second floor.",
+       "s": "Go up the south stairs to the second floor.",
+       "k": "enterFloor2Crystal",
+       "at": [
+        1894,
+        4620,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10017
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase north of you.",
+       "s": "Go down the staircase north of you.",
+       "k": "goDownToMiddleFromSouthCrystal",
+       "at": [
+        1891,
+        4636,
+        2
+       ],
+       "hl": {
+        "obj": [
+         10016
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the north.",
+       "s": "Go up the stairs to the north.",
+       "k": "goUpToNorthToCharge",
+       "at": [
+        1891,
+        4642,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Enter the central area, and turn the pillar's mirror east.",
+       "s": "Enter the central area, and turn the pillar's mirror east.",
+       "k": "turnPillarFromTemple",
+       "at": [
+        1881,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9939
+        ]
+       }
+      },
+      {
+       "t": "Go up to the dark crystal.",
+       "s": "Go up to the dark crystal.",
+       "k": "goUpFromCentre",
+       "at": [
+        1888,
+        4639,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10015
+        ]
+       }
+      },
+      {
+       "t": "Use the charged crystal on the dark crystal north of you.",
+       "s": "Use the charged crystal on the dark crystal north of you.",
+       "k": "useCrystalOnCrystal",
+       "at": [
+        1909,
+        4639,
+        2
+       ],
+       "hl": {
+        "obj": [
+         9750
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Return to Arianwyn in Lletya.",
+       "s": "Return to Arianwyn in Lletya.",
+       "k": "returnToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }
