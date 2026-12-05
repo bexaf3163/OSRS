@@ -381,7 +381,7 @@ class Interp:
             return self.make_dialog(args)
         if typ == 'WidgetTextRequirement':
             return self.make_widget(args)
-        if typ == 'NpcCondition':
+        if typ in ('NpcCondition', 'NpcRequirement'):
             return self.make_npc(args)
         if typ == 'ObjectCondition':
             return self.make_obj(args)
@@ -400,7 +400,7 @@ class Interp:
             return self.make_quest(args)
         if typ in ('QuestPointRequirement',):
             return req('qp', n=args[0] if args and isinstance(args[0], int) else None)
-        if typ in ('RuneliteRequirement', 'ManualRequirement', 'NpcHintArrowRequirement', 'NpcInteractingRequirement', 'NpcRequirement',
+        if typ in ('RuneliteRequirement', 'ManualRequirement', 'NpcHintArrowRequirement', 'NpcInteractingRequirement',
                    'PrayerRequirement', 'PrayerPointRequirement', 'InInstanceRequirement', 'FreeInventorySlotRequirement',
                    'CombatLevelRequirement', 'NoItemRequirement', 'MultiChatMessageRequirement', 'WidgetModelRequirement',
                    'ItemRequirementsOr', 'FollowerRequirement', 'NpcCondition2'):

@@ -148577,6 +148577,2711 @@
      ]
     }
    ]
+  },
+  "S9-112": {
+   "var": [
+    "varp",
+    714
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to the Odd Old Man in Silvarea, north-east of Varrock, north of the Digsite, during the conversation he will mention boiling the bones in vinegar.. Dialogue: \"Anything I can do to help?\", \"Yes\""
+     ]
+    },
+    {
+     "title": "Gathering the bones",
+     "steps": [
+      "Gather the following bones by killing the appropriate monsters and picking up the drop. Either pick your preferred locations from the table, or follow one of the suggested paths in the section below."
+     ]
+    },
+    {
+     "title": "=Suggested paths=",
+     "steps": [
+      "Head to the sheep pen north of Ardougne. Skills necklace to the Fishing Guild and run east or Combat bracelet to the Ranging Guild and run south, or Ardougne Teleport and run north.",
+      "Head to Musa Point/the Karamja Volcano. Amulet of glory to Musa Point or Minigame Teleport to TzHaar Fight Pit.",
+      "Head to Draynor Village using the Amulet of glory.",
+      "Head south past Varrock until you reach the south-east Varrock mine and kill a giant rat near or inside the mine, picking up the giant rat bone.",
+      "Head slightly south of the mine to the forest and kill a unicorn and black bear, picking up the unicorn bone and the bear ribs respectively.",
+      "Head into the sheep pen to the south-west of the mine and west of the forest and kill a ram to get a ram skull.",
+      "Walk south towards Lumbridge (or teleport to the city and walk east) and kill a goblin on the eastern side of the River Lum to get a goblin skull.",
+      "Head down to the Lumbridge Swamp and kill one of the big frogs for the big frog leg. The small frogs and giant frogs do NOT drop the big frog leg.",
+      "Retrieve 60 coins from the Draynor Village bank to pay for transportation in the next step. Consider retrieving an additional 8 coins and creating the required pots of vinegar before continuing (see the following section).",
+      "Head to Port Sarim. Talk to one of the Seamen just east of the Fishing shop and pay to travel to Musa Point.",
+      "Walk west towards the Karamja Volcano and kill a monkey on the way, picking up the monkey paw.",
+      "Head into the Crandor and Karamja Dungeon, which is located at the top of the Karamja Volcano (marked by a dungeon icon), and kill a giant bat, picking up the giant bat wing."
+     ]
+    },
+    {
+     "title": "Polishing the bones",
+     "steps": [
+      "Talk to Fortunato located in Draynor marketplace and buy 8 jug of vinegar.",
+      "Use all of the jugs of vinegar with all the pots to make 8 pots of vinegar. If intending to do Rag and Bone Man II, buy 27 more (35 total) jugs of vinegar to save time.",
+      "Use all of the bones with your pots of vinegar to get 8 bones in vinegar.",
+      "Use one of the potted bones on a Fire. They will be cleaned one by one automatically.",
+      "Talk to the Odd Old Man.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man east of Varrock.",
+       "s": "Talk to the Odd Old Man east of Varrock.",
+       "k": "talkToOddOldMan",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man east of Varrock.",
+       "s": "Talk to the Odd Old Man east of Varrock.",
+       "k": "talkToOddOldMan",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Kill a giant rat south-east of Varrock, near the mine, and pick up its bone.",
+       "s": "Kill a giant rat south-east of Varrock for its bone.",
+       "k": "killGiantRat",
+       "at": [
+        3289,
+        3373,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2856,
+         2857,
+         2858,
+         2859,
+         2860,
+         2861,
+         2862,
+         2863
+        ]
+       }
+      },
+      {
+       "t": "Kill a unicorn in the forest south of the mine and pick up its bone.",
+       "s": "Kill a unicorn south-east of Varrock for its bone.",
+       "k": "killUnicorn",
+       "at": [
+        3285,
+        3351,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2837
+        ]
+       }
+      },
+      {
+       "t": "Kill a grizzly bear south-east of Varrock and pick up its ribs.",
+       "s": "Kill a grizzly bear south-east of Varrock for its ribs.",
+       "k": "killBear",
+       "at": [
+        3295,
+        3354,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2839
+        ]
+       }
+      },
+      {
+       "t": "Kill a ram in the sheep pen south of Varrock and pick up its skull.",
+       "s": "Kill a ram south of Varrock for its skull.",
+       "k": "killRam",
+       "at": [
+        3253,
+        3350,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1261,
+         1262,
+         1263,
+         1264,
+         1265
+        ]
+       }
+      },
+      {
+       "t": "Kill a goblin east of Lumbridge, across the River Lum, and pick up its skull.",
+       "s": "Kill a goblin east of Lumbridge for its skull.",
+       "k": "killGoblin",
+       "at": [
+        3252,
+        3251,
+        0
+       ],
+       "hl": {
+        "npc": [
+         655,
+         3029,
+         3030,
+         3031,
+         3032,
+         3033,
+         3034,
+         3035
+        ]
+       }
+      },
+      {
+       "t": "Kill a big frog in the Lumbridge Swamp and pick up its leg; small and giant frogs do not drop it.",
+       "s": "Kill a big frog in the Lumbridge Swamp for its leg.",
+       "k": "killFrog",
+       "at": [
+        3216,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8701
+        ]
+       }
+      },
+      {
+       "t": "Kill a monkey on Karamja and pick up its paw. The boat from Port Sarim to Musa Point costs 30 coins.",
+       "s": "Kill a monkey on Karamja for its paw.",
+       "k": "killMonkey",
+       "at": [
+        2886,
+        3167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2848
+        ]
+       }
+      },
+      {
+       "t": "Climb to the top of the Karamja volcano and enter the dungeon.",
+       "s": "Enter the Karamja Volcano dungeon at the top of the volcano.",
+       "k": "enterKaramjaDungeon",
+       "at": [
+        2857,
+        3169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11441
+        ]
+       }
+      },
+      {
+       "t": "Kill a giant bat in the Karamja Volcano dungeon and pick up its wing.",
+       "s": "Kill a giant bat in the Karamja Volcano dungeon for its wing.",
+       "k": "killBat",
+       "at": [
+        2858,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2827
+        ]
+       }
+      },
+      {
+       "t": "Pickup the bone.",
+       "s": "Pickup the bone.",
+       "k": "pickupBone"
+      },
+      {
+       "t": "Talk to Fortunato in Draynor Village, and then buy 8 jugs of vinegar from him.",
+       "s": "Buy 8 jugs of vinegar from Fortunato in Draynor Village market.",
+       "k": "talkToFortunato",
+       "at": [
+        3085,
+        3251,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1260
+        ]
+       }
+      },
+      {
+       "t": "Use the vinegar on pots for 8 pots of vinegar.",
+       "s": "Use the vinegar on pots for 8 pots of vinegar.",
+       "k": "makePotOfVinegar"
+      },
+      {
+       "t": "Use the bones on the pots of vinegar.",
+       "s": "Use the bones on the pots of vinegar.",
+       "k": "useBonesOnVinegar"
+      },
+      {
+       "t": "Place logs under the pot-boiler near the Odd Old Man. If every bone is already polished, go straight to the Odd Old Man.",
+       "s": "Place logs under the pot-boiler near the Odd Old Man.",
+       "k": "placeLogs",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Add a bone to the pot boiler.",
+       "s": "Add a bone to the pot boiler.",
+       "k": "useBoneOnBoiler",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Light the logs under the pot-boiler.",
+       "s": "Light the logs under the pot-boiler.",
+       "k": "lightLogs",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Wait for the bones to be cleaned. You can hop worlds to make this happen instantly.",
+       "s": "Wait for the bone to be cleaned; hopping worlds makes it instant.",
+       "k": "waitForCooking"
+      },
+      {
+       "t": "Remove the pot from the pot-boiler.",
+       "s": "Take the pot from the pot-boiler.",
+       "k": "removePot",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Give the Odd Old Man the bones.",
+       "s": "Give the Odd Old Man the bones.",
+       "k": "giveBones",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man to finish.",
+       "s": "Talk to the Odd Old Man to finish.",
+       "k": "talkToFinish",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-113": {
+   "var": [
+    "varbit",
+    299
+   ],
+   "route": [
+    {
+     "title": "The rock",
+     "steps": [
+      "Find the Dwarven Ferryman. Either enter the tunnel and subsequent cave just south of the Polar Hunter area (fairy ring ) OR go to northern part of Keldagrim and use the Travel option on the Dwarven Boatman.",
+      "Talk to the Dwarven Ferryman (not the Dwarven Boatman) and use the Ring of Charos(a) Dialogue: \"(Charm) I don't have any money on me.\" or use the Travel option to go across the river.",
+      "Run north and east across the bridge and west past the second wooden bridge to talk to Dondakan. Dialogue: \"Why are you firing a cannon at a wall?\", \"So why were you trying to get through the rock again?\", \"Sounds interesting!\"",
+      "Go to western Keldagrim and talk to the Dwarven Engineer in the Trading Consortium's palace smithing shop."
+     ]
+    },
+    {
+     "title": "Finding the pages",
+     "steps": [
+      "Go to the Ice Mountain entrance of the Dwarven Mine and talk to Rolad in the east house (chat will disengage once then re-engage).",
+      "Go down the trapdoor to the Dwarven Mine. Complete the following in any order until you receive the respective pages:",
+      "Talk to Rolad. Dialogue: \"Of course. (lie)\" (chat will again disengage then re-engage)",
+      "Read Dwarven lore in its entirety and keep it for later."
+     ]
+    },
+    {
+     "title": "The golden cannonball",
+     "steps": [
+      "Go back to the Keldagrim mines and talk to Dondakan.",
+      "Use a gold bar on him.",
+      "Go to any furnace and use a gold bar on the furnace to make a golden cannon ball. Edgeville is recommended for easy fairy ring or Keldagrim minecart access.",
+      "Use the golden cannon ball on Dondakan to receive a Schematic. Dialogue: \"Yes, I'm sure this will crack open the rock.\", \"So you want to... fire me into the rock?\", \"I can't argue with that, shoot me in!\""
+     ]
+    },
+    {
+     "title": "The gold helmet and schematics",
+     "steps": [
+      "Read the Dwarven lore book to receive the base schematics. Dialogue: \"Yes\"",
+      "Go back to the Dwarf Engineer at the Western Trade Consortium to get the Schematics.",
+      "Use your gold bar on the nearby anvil to make a gold helmet."
+     ]
+    },
+    {
+     "title": "Completing the schematics",
+     "steps": [
+      "Go to the pub in the White Wolf Mountain passage and speak to Khorvak. Dialogue: \"No, I've had enough of buying drinks for people!\"",
+      "Assemble the schematics per below to get the completed Schematic:"
+     ]
+    },
+    {
+     "title": "Final battle",
+     "steps": [
+      "Equip your Gold helmet and pickaxe and prepare to kill a level 75-125 Arzinian Avatar.",
+      "Talk to Dondakan with the schematics. Dialogue: \"You may fire when ready!\"",
+      "Mine 6 OR 15 Gold ore (keep them in your inventory. If you aren't going to get 15, just get 6 as there is no benefit before 15). Getting 15 reduces the boss's level from 125 to 75, so this is recommended for lower-level players.",
+      "Go to the centre of the area.",
+      "Go through the first set of flames.",
+      "Talk to the second set of flames.",
+      "Kill the Arzinian Avatar. It will be either Arzinian Avatar of Magic (if your highest combat stat is a melee stat), Arzinian Avatar of Ranging (if your highest combat stat is Magic), or Arzinian Avatar of Strength (if your highest combat stat is Ranged). Choose combat equipment and prayers accordingly. See Arzinian Avatar for more details."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "Talk to Dondakan.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Travel to the Keldagrim south mines and talk to Dondakan there.",
+       "s": "Travel to the Keldagrim south mines and talk to Dondakan there.",
+       "k": "enterDwarfCave",
+       "at": [
+        2732,
+        3713,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5008
+        ]
+       }
+      },
+      {
+       "t": "Travel to the Keldagrim south mines and talk to Dondakan there.",
+       "s": "Travel to the Keldagrim south mines and talk to Dondakan there.",
+       "k": "enterDwarfCave2",
+       "at": [
+        2781,
+        10161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5973
+        ]
+       }
+      },
+      {
+       "t": "Pay the Dwarven Ferryman 5 coins to travel across the water.",
+       "s": "Pay the Dwarven Ferryman 5 coins to travel across the water.",
+       "k": "talkToFerryman",
+       "at": [
+        2829,
+        10129,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4896
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dondakan in the north of the mine.",
+       "s": "Talk to Dondakan in the north of the mine.",
+       "k": "talkToDondakan",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Travel to Keldagrim through the cave by Rellekka, or by minecart from the Grand Exchange, then talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Travel to Keldagrim and talk to the Dwarven Engineer.",
+       "k": "travelToKeldagrim",
+       "at": [
+        2731,
+        3713,
+        0
+       ]
+      },
+      {
+       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "k": "travelBackWithFerryman",
+       "at": [
+        2854,
+        10142,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4897
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "k": "talkToBoatman",
+       "at": [
+        2842,
+        10129,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7726
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "k": "talkToEngineer",
+       "at": [
+        2870,
+        10199,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4893
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Rolad at the Ice Mountain entrance to the Dwarven Mine. If you don't have an ammo mould, buy one from Nulodion whilst you're here.",
+       "s": "Talk to Rolad at the Ice Mountain entrance to the Dwarven Mine.",
+       "k": "talkToRolad",
+       "at": [
+        3022,
+        3453,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4894
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Enter the Dwarven Mine.",
+       "s": "Enter the Dwarven Mine.",
+       "k": "enterDwarvenMine",
+       "at": [
+        3019,
+        3450,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11867
+        ]
+       }
+      },
+      {
+       "t": "Search the mine carts for a page.",
+       "s": "Search the mine carts for a page.",
+       "k": "searchCart",
+       "hl": {
+        "obj": [
+         6045
+        ]
+       }
+      },
+      {
+       "t": "Kill scorpions (level 14) in the south-east of the Dwarven Mine until one drops the first book page.",
+       "s": "Kill scorpions in the Dwarven Mine for a book page.",
+       "k": "killScorpion",
+       "at": [
+        3043,
+        9796,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3024
+        ]
+       }
+      },
+      {
+       "t": "Mine low level rocks for a page.",
+       "s": "Mine low level rocks for a page.",
+       "k": "mineRock",
+       "hl": {
+        "obj": [
+         11361
+        ]
+       }
+      },
+      {
+       "t": "Talk to Rolad again.",
+       "s": "Talk to Rolad again.",
+       "k": "returnToRolad",
+       "at": [
+        3022,
+        3453,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4894
+        ]
+       }
+      },
+      {
+       "t": "Go back up to Rolad.",
+       "s": "Go back up to Rolad.",
+       "k": "goBackUpToRolad",
+       "at": [
+        3019,
+        9850,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17387
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Read the entire dwarven lore book.",
+       "s": "Read the entire dwarven lore book.",
+       "k": "readEntireBook"
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Return to Dondakan with the book and a gold bar.",
+       "s": "Return to Dondakan with the book and a gold bar.",
+       "k": "enterDwarfCaveWithBook",
+       "at": [
+        2732,
+        3713,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5008
+        ]
+       },
+       "need": "Gold bar"
+      },
+      {
+       "t": "Return to Dondakan with the book and a gold bar.",
+       "s": "Return to Dondakan with the book and a gold bar.",
+       "k": "enterDwarfCave2WithBook",
+       "at": [
+        2781,
+        10161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5973
+        ]
+       },
+       "need": "Gold bar"
+      },
+      {
+       "t": "Return to Dondakan with the book and a gold bar.",
+       "s": "Return to Dondakan with the book and a gold bar.",
+       "k": "talkToFerrymanWithBook",
+       "at": [
+        2829,
+        10129,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4896
+        ]
+       },
+       "need": "Gold bar"
+      },
+      {
+       "t": "Return to Dondakan with the book and a gold bar.",
+       "s": "Return to Dondakan with the book and a gold bar.",
+       "k": "talkToDondakanWithBook",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       },
+       "need": "Gold bar"
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Return to Dondakan with the book and a gold bar.",
+       "s": "Return to Dondakan with the book and a gold bar.",
+       "k": "enterDwarfCaveWithBook",
+       "at": [
+        2732,
+        3713,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5008
+        ]
+       },
+       "need": "Gold bar"
+      },
+      {
+       "t": "Return to Dondakan with the book and a gold bar.",
+       "s": "Return to Dondakan with the book and a gold bar.",
+       "k": "enterDwarfCave2WithBook",
+       "at": [
+        2781,
+        10161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5973
+        ]
+       },
+       "need": "Gold bar"
+      },
+      {
+       "t": "Return to Dondakan with the book and a gold bar.",
+       "s": "Return to Dondakan with the book and a gold bar.",
+       "k": "talkToFerrymanWithBook",
+       "at": [
+        2829,
+        10129,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4896
+        ]
+       },
+       "need": "Gold bar"
+      },
+      {
+       "t": "Use a gold bar on Dondakan.",
+       "s": "Use a gold bar on Dondakan.",
+       "k": "useGoldBarOnDondakan",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      },
+      {
+       "t": "Use a gold bar on a furnace to make a gold cannonball.",
+       "s": "Use a gold bar on a furnace to make a gold cannonball.",
+       "k": "makeGoldCannonball"
+      },
+      {
+       "t": "Return to Dondakan with the book and the gold cannonball.",
+       "s": "Return to Dondakan with the book and the gold cannonball.",
+       "k": "enterDwarfCaveWithCannonball",
+       "at": [
+        2732,
+        3713,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5008
+        ]
+       }
+      },
+      {
+       "t": "Return to Dondakan with the book and the gold cannonball.",
+       "s": "Return to Dondakan with the book and the gold cannonball.",
+       "k": "enterDwarfCave2WithCannonball",
+       "at": [
+        2781,
+        10161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5973
+        ]
+       }
+      },
+      {
+       "t": "Return to Dondakan with the book and the gold cannonball.",
+       "s": "Return to Dondakan with the book and the gold cannonball.",
+       "k": "talkToFerrymanWithCannonball",
+       "at": [
+        2829,
+        10129,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4896
+        ]
+       }
+      },
+      {
+       "t": "Use a gold cannon ball on Dondakan.",
+       "s": "Use a gold cannon ball on Dondakan.",
+       "k": "useGoldCannonballOnDondakan",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dondakan.",
+       "s": "Talk to Dondakan.",
+       "k": "talkToDondakanAfterShot",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Dondakan.",
+       "s": "Talk to Dondakan.",
+       "k": "talkToDondakanAfterShot",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Read the last page of the dwarven lore book again for a base schematic.",
+       "s": "Read the lore book's last page again for the base schematic.",
+       "k": "readBookAgain"
+      },
+      {
+       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "k": "travelToKeldagrimAgain"
+      },
+      {
+       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "k": "travelBackWithFerrymanAgain",
+       "at": [
+        2854,
+        10142,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4897
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "k": "talkToBoatmanAgain",
+       "at": [
+        2842,
+        10129,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7726
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "k": "talkToEngineerAgain",
+       "at": [
+        2870,
+        10199,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4893
+        ]
+       }
+      },
+      {
+       "t": "Use 3 gold bars on an anvil to make a gold helmet.",
+       "s": "Use 3 gold bars on an anvil to make a gold helmet.",
+       "k": "useGoldBarOnAnvil",
+       "at": [
+        2869,
+        10202,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6150
+        ]
+       }
+      },
+      {
+       "t": "Talk to Khorvak under White Wolf Mountain.",
+       "s": "Talk to Khorvak under White Wolf Mountain.",
+       "k": "enterKhorvakRoom",
+       "at": [
+        2821,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55
+        ]
+       }
+      },
+      {
+       "t": "Talk to Khorvak under White Wolf Mountain.",
+       "s": "Talk to Khorvak under White Wolf Mountain.",
+       "k": "talkToKhorvak",
+       "at": [
+        2867,
+        9876,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4895
+        ]
+       }
+      },
+      {
+       "t": "Assemble the schematics.",
+       "s": "Assemble the schematics.",
+       "k": "assembleSchematic"
+      },
+      {
+       "t": "Prepare for a fight, then return to Dondakan.",
+       "s": "Prepare for a fight, then return to Dondakan.",
+       "k": "enterDwarfCaveWithHelmet",
+       "at": [
+        2732,
+        3713,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5008
+        ]
+       }
+      },
+      {
+       "t": "Prepare for a fight, then return to Dondakan.",
+       "s": "Prepare for a fight, then return to Dondakan.",
+       "k": "enterDwarfCave2WithHelmet",
+       "at": [
+        2781,
+        10161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5973
+        ]
+       }
+      },
+      {
+       "t": "Prepare for a fight, then return to Dondakan.",
+       "s": "Prepare for a fight, then return to Dondakan.",
+       "k": "talkToFerrymanWithHelmet",
+       "at": [
+        2829,
+        10129,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4896
+        ]
+       }
+      },
+      {
+       "t": "Prepare for a fight, then return to Dondakan.",
+       "s": "Prepare for a fight, then return to Dondakan.",
+       "k": "talkToDondakanWithHelmet",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Prepare for a fight, then return to Dondakan.",
+       "s": "Prepare for a fight, then return to Dondakan.",
+       "k": "talkToDondakanForEnd",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 gold ores: 6 stop the Avatar healing and 15 lower it from level 125 to 75. Keep the ore in your inventory and keep the gold helmet on.",
+       "s": "Mine 15 gold ores and keep them in your inventory for the fight.",
+       "k": "mine6GoldOre"
+      },
+      {
+       "t": "TALK to the central wall of flame.",
+       "s": "TALK to the central wall of flame.",
+       "k": "talkToSecondFlame",
+       "at": [
+        2373,
+        4956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5979
+        ]
+       }
+      },
+      {
+       "t": "Kill the Arzinian Avatar. It fights with Magic if your highest combat stat is Attack or Strength, Ranged if Magic, melee if Ranged. Keep the gold ore in your inventory.",
+       "s": "Kill the Arzinian Avatar and keep the gold ore in your inventory.",
+       "k": "killAvatar",
+       "at": [
+        2375,
+        4953,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1233
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to Dondakan to finish the quest.",
+       "s": "Talk to Dondakan to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        2822,
+        10167,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4890
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-114": {
+   "var": [
+    "varbit",
+    9649
+   ],
+   "route": [
+    {
+     "title": "With friends like these...",
+     "steps": [
+      "Speak to Ennius or Furia Tullus outside the Sunrise Palace. Dialogue: \"Yes.\"",
+      "Head south to the temple inside city walls and speak to Metzli, Teokan of Ranul. Dialogue: \"I'm meant to be meeting Prince Itzla here.\"",
+      "Head down the stairs into the temple crypt.",
+      "Head north through the gate and talk to Prince Itzla Arkan and Servius, Teokan of Ralos.",
+      "Return to Ennius and Furia inside the Sunrise Palace, in the green area by the entrance, to receive a Varlamore crest."
+     ]
+    },
+    {
+     "title": "Oh Brother!",
+     "steps": [
+      "Six Knight of Varlamore must now be found around the city.",
+      "Head back to the Sunrise Palace and speak to Ennius and Furia. They will want you to search the Kualti Headquarters to the west for evidence.",
+      "Head to the headquarters (large building west of Sunrise Palace) and go to the top floor. Search the southern chest in the south-eastern room to find an incriminating letter.",
+      "Read the letter.",
+      "Return to Ennius and Furia, and watch the cutscene.",
+      "Speak to Ennius again."
+     ]
+    },
+    {
+     "title": "The Twilight Emissaries",
+     "steps": [
+      "Speak to Regulus Cento south-east of the palace. Dialogue: \"I was told to ask you about getting to the Teomat.\"",
+      "Feed Renu.",
+      "Travel with Renu to Ralos' Rise (The Teomat).",
+      "Speak with Prince Itzla inside the Teomat temple.",
+      "Speak to Metzli in the northern building.",
+      "Defeat all 8 cultists.",
+      "Finish the cutscene and ensuing dialogue.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Regulus Cento outside Varrock's East Gate to travel to Varlamore.",
+       "s": "Talk to Regulus Cento outside Varrock's East Gate to go to Varlamore.",
+       "k": "talkToRegulusStart",
+       "at": [
+        3281,
+        3413,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12883
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ennius Tullus just west of where you arrived, next to the fountain.",
+       "s": "Talk to Ennius Tullus next to the fountain west of where you arrived.",
+       "k": "talkToEnnius",
+       "at": [
+        1687,
+        3141,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12892
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Regulus Cento outside Varrock's East Gate to travel to Varlamore.",
+       "s": "Talk to Regulus Cento outside Varrock's East Gate to go to Varlamore.",
+       "k": "talkToRegulusStart",
+       "at": [
+        3281,
+        3413,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12883
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ennius Tullus just west of where you arrived, next to the fountain.",
+       "s": "Talk to Ennius Tullus next to the fountain west of where you arrived.",
+       "k": "talkToEnnius",
+       "at": [
+        1687,
+        3141,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12892
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to Metzli in the temple in the south of the city.",
+       "s": "Talk to Metzli in the temple in the south of the city.",
+       "k": "talkToMetzli",
+       "at": [
+        1697,
+        3087,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12894
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Talk to Metzli in the temple in the south of the city.",
+       "s": "Talk to Metzli in the temple in the south of the city.",
+       "k": "talkToMetzli",
+       "at": [
+        1697,
+        3087,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12894
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Enter the temple's crypt.",
+       "s": "Enter the temple's crypt.",
+       "k": "enterCrypt",
+       "at": [
+        1692,
+        3088,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50859
+        ]
+       }
+      },
+      {
+       "t": "Talk to Prince Itzla Arkan in the north room.",
+       "s": "Talk to Prince Itzla Arkan in the north room.",
+       "k": "talkToPrince",
+       "at": [
+        1685,
+        9514,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12896
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Enter the temple's crypt.",
+       "s": "Enter the temple's crypt.",
+       "k": "enterCrypt",
+       "at": [
+        1692,
+        3088,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50859
+        ]
+       }
+      },
+      {
+       "t": "Talk to Prince Itzla Arkan in the north room.",
+       "s": "Talk to Prince Itzla Arkan in the north room.",
+       "k": "talkToPrince",
+       "at": [
+        1685,
+        9514,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12896
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Return to Ennius Tullus, who is now in the palace.",
+       "s": "Return to Ennius Tullus, who is now in the palace.",
+       "k": "talkToEnnius2",
+       "at": [
+        1684,
+        3156,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12892
+        ]
+       }
+      },
+      {
+       "t": "Leave the crypt.",
+       "s": "Leave the crypt.",
+       "k": "leaveCrypt",
+       "at": [
+        1692,
+        9492,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50860
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Enter the Colosseum in the east of the city.",
+       "s": "Enter the Colosseum in the east of the city.",
+       "k": "enterColosseum",
+       "at": [
+        1796,
+        3106,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50749
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the north training room, ready to fight.",
+       "s": "Talk to the Knight of Varlamore in the north training room.",
+       "k": "talkToColosseumKnight",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Defeat the knight (level 81). He prays against your attack style every four attacks, so switch between your melee weapon and the shortbow.",
+       "s": "Defeat the knight, switching between melee and the shortbow.",
+       "k": "defeatColosseumKnight",
+       "at": [
+        1824,
+        3105,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12916
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the northern training room once more.",
+       "s": "Talk to the Knight of Varlamore in the north training room again.",
+       "k": "talkToColosseumKnight2",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knights of Varlamore in the pub OUTSIDE the walls of the city to the south.",
+       "s": "Talk to the Knights of Varlamore in the pub south of the city walls.",
+       "k": "talkToPubKnights",
+       "at": [
+        1721,
+        3075,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12912
+        ]
+       }
+      },
+      {
+       "t": "Lead the knight to the fountain to the east. Whenever they stop following you, talk to them again.",
+       "s": "Lead the knight to the fountain to the east.",
+       "k": "takePubKnightsToFountain",
+       "at": [
+        1757,
+        3069,
+        0
+       ]
+      },
+      {
+       "t": "Talk to the sobered knight at the fountain.",
+       "s": "Talk to the sobered knight at the fountain.",
+       "k": "talkToPubKnightAtFountain",
+       "at": [
+        1756,
+        3069,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12910
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore on the south western part of the Fortis Cothon (docks) in the east of the city.",
+       "s": "Talk to the Knight of Varlamore at the Fortis Cothon docks.",
+       "k": "talkToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the north-east of the Cothon, next to two barrels of fish.",
+       "s": "Search the crate in the north-east of the Cothon by the fish barrels.",
+       "k": "searchCrate",
+       "at": [
+        1778,
+        3149,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50870
+        ]
+       }
+      },
+      {
+       "t": "Return to the Knight of Varlamore on the south part of the Fortis Cothon.",
+       "s": "Return to the Knight of Varlamore in the Fortis Cothon.",
+       "k": "returnToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "s": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "k": "talkToBazaarKnight",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      },
+      {
+       "t": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "s": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "k": "pickpocketCitizen",
+       "at": [
+        1686,
+        3109,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12929
+        ]
+       }
+      },
+      {
+       "t": "Return the amulet to the knight in the bazaar.",
+       "s": "Return the amulet to the knight in the bazaar.",
+       "k": "returnAmulet",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Enter the Colosseum in the east of the city.",
+       "s": "Enter the Colosseum in the east of the city.",
+       "k": "enterColosseum",
+       "at": [
+        1796,
+        3106,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50749
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the north training room, ready to fight.",
+       "s": "Talk to the Knight of Varlamore in the north training room.",
+       "k": "talkToColosseumKnight",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Defeat the knight (level 81). He prays against your attack style every four attacks, so switch between your melee weapon and the shortbow.",
+       "s": "Defeat the knight, switching between melee and the shortbow.",
+       "k": "defeatColosseumKnight",
+       "at": [
+        1824,
+        3105,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12916
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the northern training room once more.",
+       "s": "Talk to the Knight of Varlamore in the north training room again.",
+       "k": "talkToColosseumKnight2",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knights of Varlamore in the pub OUTSIDE the walls of the city to the south.",
+       "s": "Talk to the Knights of Varlamore in the pub south of the city walls.",
+       "k": "talkToPubKnights",
+       "at": [
+        1721,
+        3075,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12912
+        ]
+       }
+      },
+      {
+       "t": "Lead the knight to the fountain to the east. Whenever they stop following you, talk to them again.",
+       "s": "Lead the knight to the fountain to the east.",
+       "k": "takePubKnightsToFountain",
+       "at": [
+        1757,
+        3069,
+        0
+       ]
+      },
+      {
+       "t": "Talk to the sobered knight at the fountain.",
+       "s": "Talk to the sobered knight at the fountain.",
+       "k": "talkToPubKnightAtFountain",
+       "at": [
+        1756,
+        3069,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12910
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore on the south western part of the Fortis Cothon (docks) in the east of the city.",
+       "s": "Talk to the Knight of Varlamore at the Fortis Cothon docks.",
+       "k": "talkToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the north-east of the Cothon, next to two barrels of fish.",
+       "s": "Search the crate in the north-east of the Cothon by the fish barrels.",
+       "k": "searchCrate",
+       "at": [
+        1778,
+        3149,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50870
+        ]
+       }
+      },
+      {
+       "t": "Return to the Knight of Varlamore on the south part of the Fortis Cothon.",
+       "s": "Return to the Knight of Varlamore in the Fortis Cothon.",
+       "k": "returnToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "s": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "k": "talkToBazaarKnight",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      },
+      {
+       "t": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "s": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "k": "pickpocketCitizen",
+       "at": [
+        1686,
+        3109,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12929
+        ]
+       }
+      },
+      {
+       "t": "Return the amulet to the knight in the bazaar.",
+       "s": "Return the amulet to the knight in the bazaar.",
+       "k": "returnAmulet",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Enter the Colosseum in the east of the city.",
+       "s": "Enter the Colosseum in the east of the city.",
+       "k": "enterColosseum",
+       "at": [
+        1796,
+        3106,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50749
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the north training room, ready to fight.",
+       "s": "Talk to the Knight of Varlamore in the north training room.",
+       "k": "talkToColosseumKnight",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Defeat the knight (level 81). He prays against your attack style every four attacks, so switch between your melee weapon and the shortbow.",
+       "s": "Defeat the knight, switching between melee and the shortbow.",
+       "k": "defeatColosseumKnight",
+       "at": [
+        1824,
+        3105,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12916
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the northern training room once more.",
+       "s": "Talk to the Knight of Varlamore in the north training room again.",
+       "k": "talkToColosseumKnight2",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knights of Varlamore in the pub OUTSIDE the walls of the city to the south.",
+       "s": "Talk to the Knights of Varlamore in the pub south of the city walls.",
+       "k": "talkToPubKnights",
+       "at": [
+        1721,
+        3075,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12912
+        ]
+       }
+      },
+      {
+       "t": "Lead the knight to the fountain to the east. Whenever they stop following you, talk to them again.",
+       "s": "Lead the knight to the fountain to the east.",
+       "k": "takePubKnightsToFountain",
+       "at": [
+        1757,
+        3069,
+        0
+       ]
+      },
+      {
+       "t": "Talk to the sobered knight at the fountain.",
+       "s": "Talk to the sobered knight at the fountain.",
+       "k": "talkToPubKnightAtFountain",
+       "at": [
+        1756,
+        3069,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12910
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore on the south western part of the Fortis Cothon (docks) in the east of the city.",
+       "s": "Talk to the Knight of Varlamore at the Fortis Cothon docks.",
+       "k": "talkToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the north-east of the Cothon, next to two barrels of fish.",
+       "s": "Search the crate in the north-east of the Cothon by the fish barrels.",
+       "k": "searchCrate",
+       "at": [
+        1778,
+        3149,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50870
+        ]
+       }
+      },
+      {
+       "t": "Return to the Knight of Varlamore on the south part of the Fortis Cothon.",
+       "s": "Return to the Knight of Varlamore in the Fortis Cothon.",
+       "k": "returnToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "s": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "k": "talkToBazaarKnight",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      },
+      {
+       "t": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "s": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "k": "pickpocketCitizen",
+       "at": [
+        1686,
+        3109,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12929
+        ]
+       }
+      },
+      {
+       "t": "Return the amulet to the knight in the bazaar.",
+       "s": "Return the amulet to the knight in the bazaar.",
+       "k": "returnAmulet",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Enter the Colosseum in the east of the city.",
+       "s": "Enter the Colosseum in the east of the city.",
+       "k": "enterColosseum",
+       "at": [
+        1796,
+        3106,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50749
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the north training room, ready to fight.",
+       "s": "Talk to the Knight of Varlamore in the north training room.",
+       "k": "talkToColosseumKnight",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Defeat the knight (level 81). He prays against your attack style every four attacks, so switch between your melee weapon and the shortbow.",
+       "s": "Defeat the knight, switching between melee and the shortbow.",
+       "k": "defeatColosseumKnight",
+       "at": [
+        1824,
+        3105,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12916
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the northern training room once more.",
+       "s": "Talk to the Knight of Varlamore in the north training room again.",
+       "k": "talkToColosseumKnight2",
+       "at": [
+        1805,
+        9522,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12914
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knights of Varlamore in the pub OUTSIDE the walls of the city to the south.",
+       "s": "Talk to the Knights of Varlamore in the pub south of the city walls.",
+       "k": "talkToPubKnights",
+       "at": [
+        1721,
+        3075,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12912
+        ]
+       }
+      },
+      {
+       "t": "Lead the knight to the fountain to the east. Whenever they stop following you, talk to them again.",
+       "s": "Lead the knight to the fountain to the east.",
+       "k": "takePubKnightsToFountain",
+       "at": [
+        1757,
+        3069,
+        0
+       ]
+      },
+      {
+       "t": "Talk to the sobered knight at the fountain.",
+       "s": "Talk to the sobered knight at the fountain.",
+       "k": "talkToPubKnightAtFountain",
+       "at": [
+        1756,
+        3069,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12910
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore on the south western part of the Fortis Cothon (docks) in the east of the city.",
+       "s": "Talk to the Knight of Varlamore at the Fortis Cothon docks.",
+       "k": "talkToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the north-east of the Cothon, next to two barrels of fish.",
+       "s": "Search the crate in the north-east of the Cothon by the fish barrels.",
+       "k": "searchCrate",
+       "at": [
+        1778,
+        3149,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50870
+        ]
+       }
+      },
+      {
+       "t": "Return to the Knight of Varlamore on the south part of the Fortis Cothon.",
+       "s": "Return to the Knight of Varlamore in the Fortis Cothon.",
+       "k": "returnToCothonKnight",
+       "at": [
+        1746,
+        3120,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12906
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "s": "Talk to the Knight of Varlamore in the bazaar south of the palace.",
+       "k": "talkToBazaarKnight",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      },
+      {
+       "t": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "s": "Pickpocket the citizen in turquoise robes in the bazaar.",
+       "k": "pickpocketCitizen",
+       "at": [
+        1686,
+        3109,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12929
+        ]
+       }
+      },
+      {
+       "t": "Return the amulet to the knight in the bazaar.",
+       "s": "Return the amulet to the knight in the bazaar.",
+       "k": "returnAmulet",
+       "at": [
+        1682,
+        3104,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12902
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Return to Ennius Tullus in the palace.",
+       "s": "Return to Ennius Tullus in the palace.",
+       "k": "talkToEnniusAfterKnights",
+       "at": [
+        1684,
+        3156,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12892
+        ]
+       }
+      },
+      {
+       "t": "Return to Ennius Tullus in the palace.",
+       "s": "Return to Ennius Tullus in the palace.",
+       "k": "climbStairs",
+       "at": [
+        1796,
+        9506,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50750
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Go to the top floor of the Kualti Headquarters, just west of the palace.",
+       "s": "Go to the top floor of the Kualti Headquarters west of the palace.",
+       "k": "goUpHQ",
+       "at": [
+        1638,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         52628
+        ]
+       }
+      },
+      {
+       "t": "Go to the top floor of the Kualti Headquarters, just west of the palace.",
+       "s": "Go to the top floor of the Kualti Headquarters west of the palace.",
+       "k": "goUpHQ2",
+       "at": [
+        1650,
+        3155,
+        1
+       ],
+       "hl": {
+        "obj": [
+         52628
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the south-east room on the south wall.",
+       "s": "Search the chest in the south-east room on the south wall.",
+       "k": "searchHQChest",
+       "at": [
+        1648,
+        3142,
+        2
+       ],
+       "hl": {
+        "obj": [
+         50866
+        ]
+       }
+      },
+      {
+       "t": "Read the incriminating letter.",
+       "s": "Read the incriminating letter.",
+       "k": "readLetter"
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Go to the top floor of the Kualti Headquarters, just west of the palace.",
+       "s": "Go to the top floor of the Kualti Headquarters west of the palace.",
+       "k": "goUpHQ",
+       "at": [
+        1638,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         52628
+        ]
+       }
+      },
+      {
+       "t": "Go to the top floor of the Kualti Headquarters, just west of the palace.",
+       "s": "Go to the top floor of the Kualti Headquarters west of the palace.",
+       "k": "goUpHQ2",
+       "at": [
+        1650,
+        3155,
+        1
+       ],
+       "hl": {
+        "obj": [
+         52628
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the south-east room on the south wall.",
+       "s": "Search the chest in the south-east room on the south wall.",
+       "k": "searchHQChest",
+       "at": [
+        1648,
+        3142,
+        2
+       ],
+       "hl": {
+        "obj": [
+         50866
+        ]
+       }
+      },
+      {
+       "t": "Read the incriminating letter.",
+       "s": "Read the incriminating letter.",
+       "k": "readLetter"
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "returnToEnniusAfterLetter",
+       "at": [
+        1684,
+        3156,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12892
+        ]
+       }
+      },
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "goDownHQ1To0",
+       "at": [
+        1638,
+        3155,
+        1
+       ],
+       "hl": {
+        "obj": [
+         52629
+        ]
+       }
+      },
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "goDownHQ2To1",
+       "at": [
+        1651,
+        3155,
+        2
+       ],
+       "hl": {
+        "obj": [
+         52629
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "returnToEnniusAfterLetter",
+       "at": [
+        1684,
+        3156,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12892
+        ]
+       }
+      },
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "goDownHQ1To0",
+       "at": [
+        1638,
+        3155,
+        1
+       ],
+       "hl": {
+        "obj": [
+         52629
+        ]
+       }
+      },
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "goDownHQ2To1",
+       "at": [
+        1651,
+        3155,
+        2
+       ],
+       "hl": {
+        "obj": [
+         52629
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "returnToEnniusAfterLetter",
+       "at": [
+        1684,
+        3156,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12892
+        ]
+       }
+      },
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "goDownHQ1To0",
+       "at": [
+        1638,
+        3155,
+        1
+       ],
+       "hl": {
+        "obj": [
+         52629
+        ]
+       }
+      },
+      {
+       "t": "Return to Ennius and Furia in the palace.",
+       "s": "Return to Ennius and Furia in the palace.",
+       "k": "goDownHQ2To1",
+       "at": [
+        1651,
+        3155,
+        2
+       ],
+       "hl": {
+        "obj": [
+         52629
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "TALK to Regulus Cento south-east of the palace.",
+       "s": "TALK to Regulus Cento south-east of the palace.",
+       "k": "talkToRegulusForTransport",
+       "at": [
+        1699,
+        3141,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12885
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Feed Renu the feed.",
+       "s": "Feed Renu the feed.",
+       "k": "feedRenu",
+       "at": [
+        1703,
+        3142,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13348
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Travel with Renu to Teomat.",
+       "s": "Travel with Renu to Teomat.",
+       "k": "travelToTeomat",
+       "at": [
+        1697,
+        3142,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13350
+        ]
+       }
+      },
+      {
+       "t": "Talk to Prince Itzla Arkan in the temple, near the altar.",
+       "s": "Talk to Prince Itzla Arkan in the temple, near the altar.",
+       "k": "talkToPrinceInTemple",
+       "at": [
+        1454,
+        3173,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12896
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Travel with Renu to Teomat.",
+       "s": "Travel with Renu to Teomat.",
+       "k": "travelToTeomat",
+       "at": [
+        1697,
+        3142,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13350
+        ]
+       }
+      },
+      {
+       "t": "Talk to Prince Itzla Arkan in the temple, near the altar.",
+       "s": "Talk to Prince Itzla Arkan in the temple, near the altar.",
+       "k": "talkToPrinceInTemple",
+       "at": [
+        1454,
+        3173,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12896
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Talk to Metzli in the northern building of the Teomat.",
+       "s": "Talk to Metzli in the northern building of the Teomat.",
+       "k": "talkToMetzliNearTemple",
+       "at": [
+        1448,
+        3196,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12894
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Talk to Metzli in the northern building of the Teomat.",
+       "s": "Talk to Metzli in the northern building of the Teomat.",
+       "k": "talkToMetzliNearTemple",
+       "at": [
+        1448,
+        3196,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12894
+        ]
+       }
+      },
+      {
+       "t": "Defeat the eight cultists (level 34) who storm the Teomat.",
+       "s": "Defeat the eight cultists in the Teomat.",
+       "k": "defeat8Cultists",
+       "hl": {
+        "npc": [
+         12918
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Talk to Prince Itzla Arkan in Teomat, near the altar, to finish the quest.",
+       "s": "Talk to Prince Itzla Arkan in Teomat to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        1454,
+        3173,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12896
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Talk to Prince Itzla Arkan in Teomat, near the altar, to finish the quest.",
+       "s": "Talk to Prince Itzla Arkan in Teomat to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        1454,
+        3173,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12896
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

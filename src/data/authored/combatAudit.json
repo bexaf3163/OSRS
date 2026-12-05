@@ -3841,6 +3841,104 @@
       "evidence": [
         "OSRS Wiki Ice troll male (level 82, max hit 17), Ice Troll King (level 122, 150 Hitpoints, max hit 21) and The Fremennik Isles, read 2026-12-05."
       ]
+    },
+    {
+      "stepId": "S9-112",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Rag and Bone Man I: kill a giant rat, a unicorn, a grizzly bear, a ram, a goblin, a big frog, a monkey and a giant bat for their bones.",
+      "enemies": [
+        { "name": "Giant rat", "level": 3, "maxHit": 1, "table": true },
+        { "name": "Unicorn", "level": 15, "maxHit": 2, "table": true },
+        { "name": "Grizzly bear", "level": 21, "maxHit": 3, "table": true },
+        { "name": "Ram", "level": 2, "maxHit": 1, "table": true },
+        { "name": "Goblin", "level": 2, "maxHit": 1, "table": true },
+        { "name": "Big frog", "level": 10, "maxHit": 2, "table": true },
+        { "name": "Monkey (monster)", "level": 3, "maxHit": 1, "table": true },
+        { "name": "Giant bat", "level": 27, "maxHit": 3, "table": true }
+      ],
+      "lines": [
+        "2.1",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.10",
+        "2.11"
+      ],
+      "assumptions": [
+        "Each animal is fought once for its bone; the giant bat (level 27, max hit 3) is the hardest."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Ranged or magic kill every animal as well; none is immune to a style."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.198.0: new quest; all eight foes are in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Giant rat (level 3), Unicorn (15), Grizzly bear (21), Ram (2), Goblin (2), Big frog (10), Monkey (monster) (3), Giant bat (27) and Rag and Bone Man I, read 2026-12-05."
+      ]
+    },
+    {
+      "stepId": "S9-113",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Between a Rock...: kill level 14 scorpions for a book page, then the Arzinian Avatar, which 15 gold ore in the inventory holds at level 75.",
+      "enemies": [
+        { "name": "Scorpion", "level": 14, "maxHit": 2, "table": true },
+        { "name": "Arzinian Avatar of Ranging", "level": 75, "maxHit": 9, "table": true }
+      ],
+      "lines": [
+        "5.0",
+        "5.6"
+      ],
+      "assumptions": [
+        "The step mines 15 gold ore, so the Avatar is level 75 (fightMechanics.json version). Its form follows the highest combat stat; the estimate takes the Ranging form, the hardest hitter."
+      ],
+      "problems": [],
+      "alternatives": [
+        "With 6 to 14 gold ore the Avatar stays level 125 (100 Hitpoints, max hit 17)."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.198.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Scorpion (level 14, max hit 2), Arzinian Avatar of Ranging (level 75, 70 Hitpoints, max hit 9) and Between a Rock..., read 2026-12-05."
+      ]
+    },
+    {
+      "stepId": "S9-114",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Twilight's Promise: spar with Mezan, the level 81 Knight of Varlamore who prays against the style in use every four attacks, then defeat 8 level 34 cultists.",
+      "enemies": [
+        { "name": "Knight of Varlamore (Twilight's Promise)", "level": 81, "maxHit": 8, "table": true },
+        { "name": "Cultist", "level": 34, "maxHit": 4, "table": true }
+      ],
+      "lines": [
+        "2.5"
+      ],
+      "assumptions": [
+        "The route's main style hurts the knight for half of the attacks (fightMechanics.json hurtShare 0.5); the shortbow breaks his prayer and its hits are not counted. The cultists are fought one after another (kills 8)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "A poisoned weapon also beats the knight's prayer, more slowly (OSRS Wiki)."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.198.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Knight of Varlamore (Twilight's Promise) (level 81, 100 Hitpoints, max hit 8), Cultist (level 34, max hit 4) and Twilight's Promise, read 2026-12-05."
+      ]
     }
   ]
 }

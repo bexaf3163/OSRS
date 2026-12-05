@@ -383,6 +383,26 @@
       "url": "https://oldschool.runescape.wiki/w/Ice_Troll_King",
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere", "leaves": "melee" },
       "facts": ["The King lands the first strike with magic; the Wiki advises Protect from Magic before crossing the bridge and melee or Magic, never Ranged (OSRS Wiki The Fremennik Isles). Melee up to 21 still hits."]
+    },
+    "Scorpion": {
+      "url": "https://oldschool.runescape.wiki/w/Scorpion",
+      "version": "Level 14",
+      "facts": ["Between a Rock... kills level 14 scorpions in the Dwarven Mine for the first book page (OSRS Wiki)."]
+    },
+    "Arzinian Avatar of Ranging": {
+      "url": "https://oldschool.runescape.wiki/w/Arzinian_Avatar_of_Ranging",
+      "version": "Level 75",
+      "facts": ["15 gold ore in the inventory lowers the Avatar from level 125 to 75 (OSRS Wiki Between a Rock...). Its form follows the highest combat stat; the estimate takes the Ranging form, the hardest hitter at level 75 (max hit 9, Magic form 8, Strength form 7)."]
+    },
+    "Knight of Varlamore (Twilight's Promise)": {
+      "url": "https://oldschool.runescape.wiki/w/Knight_of_Varlamore_(Twilight%27s_Promise)",
+      "hurtShare": 0.5,
+      "facts": ["Mezan prays against the attack style in use every four attacks, so the fight needs two styles (OSRS Wiki Twilight's Promise). The estimate counts only the route's main style, half of the attacks; the shortbow's hits are not counted."]
+    },
+    "Cultist": {
+      "url": "https://oldschool.runescape.wiki/w/Cultist",
+      "kills": 8,
+      "facts": ["Twilight's Promise ends with 8 cultists (level 34, max hit 4) storming the Teomat (OSRS Wiki)."]
     }
   }
 }

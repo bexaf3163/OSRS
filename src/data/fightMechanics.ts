@@ -41,6 +41,8 @@ export interface FightMechanics {
   withstand?: number;
   /** The quest kills this many of it one after another (A Soul's Bane's fear reapers, The Fremennik Isles' ice trolls). */
   kills?: number;
+  /** The quest fights this Wiki version of it (Between a Rock's avatar at "Level 75"), not the first one. */
+  version?: string;
   /** The fight is shot with this bow and ammunition at the Ranged level, whatever weapon is worn: only that arrow hurts the foe (Temple of Ikov's ice arrows), or melee cannot reach it and the quest supplies the bow (Another Slice of H.A.M.). */
   ammo?: { item: string; bow: string };
   facts: string[];

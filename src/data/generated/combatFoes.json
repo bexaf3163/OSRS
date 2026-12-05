@@ -4580,6 +4580,651 @@
       }
     },
     {
+      "name": "Giant rat",
+      "version": "Level 3",
+      "combat": 3,
+      "members": false,
+      "hitpoints": 5,
+      "attackLevel": 2,
+      "strengthLevel": 3,
+      "defenceLevel": 2,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Giant rat",
+      "version": "Level 6",
+      "combat": 6,
+      "members": false,
+      "hitpoints": 10,
+      "attackLevel": 6,
+      "strengthLevel": 5,
+      "defenceLevel": 2,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Giant rat",
+      "version": "Level 26",
+      "combat": 26,
+      "members": false,
+      "hitpoints": 25,
+      "attackLevel": 22,
+      "strengthLevel": 23,
+      "defenceLevel": 22,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Unicorn",
+      "combat": 15,
+      "members": false,
+      "hitpoints": 19,
+      "attackLevel": 11,
+      "strengthLevel": 13,
+      "defenceLevel": 13,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Grizzly bear",
+      "version": "Level 21",
+      "combat": 21,
+      "members": false,
+      "hitpoints": 27,
+      "attackLevel": 17,
+      "strengthLevel": 18,
+      "defenceLevel": 15,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Grizzly bear",
+      "version": "Level 42",
+      "combat": 42,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 40,
+      "strengthLevel": 36,
+      "defenceLevel": 35,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Ram",
+      "version": "1",
+      "combat": 2,
+      "members": false,
+      "hitpoints": 8,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -15,
+      "defence": {
+        "stab": -21,
+        "slash": -21,
+        "crush": -21,
+        "magic": -21,
+        "ranged": -21
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Goblin",
+      "version": "Level 2",
+      "combat": 2,
+      "members": false,
+      "hitpoints": 5,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -21,
+      "defence": {
+        "stab": -15,
+        "slash": -15,
+        "crush": -15,
+        "magic": -15,
+        "ranged": -15
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Goblin",
+      "version": "Level 2 (armed)",
+      "combat": 2,
+      "members": true,
+      "hitpoints": 5,
+      "attackLevel": 3,
+      "strengthLevel": 1,
+      "defenceLevel": 4,
+      "magicLevel": 1,
+      "attackBonus": -21,
+      "defence": {
+        "stab": -15,
+        "slash": -15,
+        "crush": -15,
+        "magic": -15,
+        "ranged": -15
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Goblin",
+      "version": "Level 5",
+      "combat": 5,
+      "members": false,
+      "hitpoints": 12,
+      "attackLevel": 3,
+      "strengthLevel": 1,
+      "defenceLevel": 4,
+      "magicLevel": 1,
+      "attackBonus": 12,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 1,
+      "speedTicks": 6,
+      "aggressive": false
+    },
+    {
+      "name": "Goblin",
+      "version": "Level 13",
+      "combat": 13,
+      "members": true,
+      "hitpoints": 16,
+      "attackLevel": 12,
+      "strengthLevel": 13,
+      "defenceLevel": 7,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 4,
+        "slash": 6,
+        "crush": 8,
+        "magic": 4,
+        "ranged": 4
+      },
+      "attackStyle": "crush",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Big frog",
+      "version": "Level 10",
+      "combat": 10,
+      "members": false,
+      "hitpoints": 18,
+      "attackLevel": 8,
+      "strengthLevel": 6,
+      "defenceLevel": 4,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "earth",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Big frog",
+      "version": "Level 24",
+      "combat": 24,
+      "members": true,
+      "hitpoints": 25,
+      "attackLevel": 25,
+      "strengthLevel": 20,
+      "defenceLevel": 15,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "earth",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Monkey (monster)",
+      "version": "Common",
+      "combat": 3,
+      "members": false,
+      "hitpoints": 6,
+      "attackLevel": 2,
+      "strengthLevel": 3,
+      "defenceLevel": 2,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Monkey (monster)",
+      "version": "Mos Le'Harmless",
+      "combat": 3,
+      "members": true,
+      "hitpoints": 6,
+      "attackLevel": 2,
+      "strengthLevel": 3,
+      "defenceLevel": 2,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Giant bat",
+      "version": "Normal",
+      "combat": 27,
+      "members": true,
+      "hitpoints": 32,
+      "attackLevel": 22,
+      "strengthLevel": 22,
+      "defenceLevel": 22,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 12,
+        "magic": 10,
+        "ranged": 8
+      },
+      "attackStyle": "stab",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 10
+      }
+    },
+    {
+      "name": "Giant bat",
+      "version": "Arceuus",
+      "combat": 27,
+      "members": true,
+      "hitpoints": 32,
+      "attackLevel": 22,
+      "strengthLevel": 22,
+      "defenceLevel": 22,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 12,
+        "magic": 10,
+        "ranged": 8
+      },
+      "attackStyle": "stab",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 10
+      }
+    },
+    {
+      "name": "Scorpion",
+      "version": "Level 1",
+      "combat": 1,
+      "members": true,
+      "hitpoints": 2,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -35,
+      "defence": {
+        "stab": -53,
+        "slash": -53,
+        "crush": -53,
+        "magic": -53,
+        "ranged": -53
+      },
+      "attackStyle": "stab",
+      "maxHit": 0,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Scorpion",
+      "version": "Level 14",
+      "combat": 14,
+      "members": false,
+      "hitpoints": 17,
+      "attackLevel": 11,
+      "strengthLevel": 12,
+      "defenceLevel": 11,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 15,
+        "crush": 15,
+        "magic": 0,
+        "ranged": 5
+      },
+      "attackStyle": "stab",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Scorpion",
+      "version": "Level 37",
+      "combat": 37,
+      "members": false,
+      "hitpoints": 37,
+      "attackLevel": 31,
+      "strengthLevel": 32,
+      "defenceLevel": 31,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 35,
+        "slash": 15,
+        "crush": 15,
+        "magic": 30,
+        "ranged": 35
+      },
+      "attackStyle": "stab",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Scorpion",
+      "version": "Level 38",
+      "combat": 38,
+      "members": true,
+      "hitpoints": 15,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 10,
+      "magicLevel": 10,
+      "attackBonus": 100,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 15,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Scorpion",
+      "version": "Level 59",
+      "combat": 59,
+      "members": false,
+      "hitpoints": 55,
+      "attackLevel": 50,
+      "strengthLevel": 52,
+      "defenceLevel": 50,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 15,
+        "crush": 15,
+        "magic": 0,
+        "ranged": 55
+      },
+      "attackStyle": "stab",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Arzinian Avatar of Ranging",
+      "version": "Level 125",
+      "combat": 125,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 110,
+      "strengthLevel": 100,
+      "defenceLevel": 120,
+      "magicLevel": 0,
+      "attackBonus": 10,
+      "defence": {
+        "stab": 15,
+        "slash": 15,
+        "crush": 15,
+        "magic": 80,
+        "ranged": 20
+      },
+      "attackStyle": "ranged",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5
+    },
+    {
+      "name": "Arzinian Avatar of Ranging",
+      "version": "Level 75",
+      "combat": 75,
+      "members": true,
+      "hitpoints": 70,
+      "attackLevel": 75,
+      "strengthLevel": 40,
+      "defenceLevel": 75,
+      "magicLevel": 0,
+      "attackBonus": 5,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 10,
+        "magic": 40,
+        "ranged": 15
+      },
+      "attackStyle": "ranged",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Knight of Varlamore (Twilight's Promise)",
+      "combat": 81,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 70,
+      "strengthLevel": 70,
+      "defenceLevel": 40,
+      "magicLevel": 20,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 28,
+        "slash": 26,
+        "crush": 10,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "slash",
+      "maxHit": 8,
+      "speedTicks": 5,
+      "aggressive": true
+    },
+    {
+      "name": "Cultist",
+      "version": "1",
+      "combat": 34,
+      "members": true,
+      "hitpoints": 25,
+      "attackLevel": 30,
+      "strengthLevel": 35,
+      "defenceLevel": 30,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 30,
+        "magic": 10,
+        "ranged": 20
+      },
+      "attackStyle": "stab",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

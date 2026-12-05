@@ -780,6 +780,21 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [{ name: 'Raw tuna', count: 1 }, { name: 'Coal', count: 7 }, { name: 'Rope', count: 8 }, { name: 'Split log', count: 8 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
+  // 8 coins buy the vinegar and 60 pay the Karamja boats; the pots and logs go into the bones, the tinderbox stays.
+  'Rag and Bone Man I': { revision: 15411580, flow: {
+    consumes: [{ name: 'Coins', count: 68 }, { name: 'Pot', count: 8 }, { name: 'Logs', count: 8 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // One gold bar for the cannonball, three for the helmet; about 830 coins pay the minecart and the ferry. The mined gold ore vanishes.
+  'Between a Rock...': { revision: 15409695, flow: {
+    consumes: [{ name: 'Gold bar', count: 4 }, { name: 'Coins', count: 830 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The arrows of the second combat style are spent on the knight; the shortbow stays.
+  "Twilight's Promise": { revision: 15391672, flow: {
+    consumes: [{ name: 'Bronze arrow', count: 50 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
@@ -902,4 +917,6 @@ const REVIEWED_CLAUSES = new Set([
   // A Soul's Bane and The Fremennik Isles: every room's foes are in combatFoes.json, their counts in fightMechanics.json kills.
   'The ability to defeat level 45+ enemies.',
   'The ability to kill a level 122 [[Ice Troll King|Troll King]] (Damage can be reduced) and, separately, 10 rock throwing [[ice troll]]s in a [[multicombat area]].',
+  // Between a Rock...: the step mines 15 gold ore, so the avatar is level 75 (fightMechanics.json version).
+  "The ability to defeat a level 75-125 enemy ''(depends on how much gold you mine)''",
 ].map(clause => clause.toLowerCase()));

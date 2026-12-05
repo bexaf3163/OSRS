@@ -239,5 +239,7 @@ describe('the opponents of a step (combat audit, 2.66.0)', () => {
     expect(stepFightFoes(stepById.get('S5-03')!).map((f) => [f.name, f.members])).toEqual([['Melzar the Mad', false], ['Lesser demon', false]]);
     expect(stepFightNames(stepById.get('S3-04')!)).toEqual(['Ancient Guardian']);
     expect(stepFightNames(retiredStep('S4-03')!)).toEqual([]);
+    // fightMechanics.json version: Between a Rock's scorpions and its avatar after 15 gold ore.
+    expect(stepFightFoes(stepById.get('S9-113')!).map((f) => [f.name, f.combat])).toEqual([['Scorpion', 14], ['Arzinian Avatar of Ranging', 75]]);
   });
 });

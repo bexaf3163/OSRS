@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-106 stages: 78 retained, 27 revised, 0 with a branch, 1 deferred.
+109 stages: 81 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -114,6 +114,9 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-109 Spirits of the Elid | quest-fight | yes | White golem (75), Grey golem (75), Black golem (75) | melee | Black golem, Grey golem, White golem | Lobster 5 | Retain |
 | S9-110 A Soul's Bane | quest-fight | yes | Angry unicorn (47), Fear reaper (42), Confusion beast (43), Hopeless creature (40), Tolna (46) | melee | Angry unicorn, Fear reaper, Confusion beast, Hopeless creature, Tolna | Lobster 10 | Retain |
 | S9-111 The Fremennik Isles | quest-fight | yes | Ice troll male (82), Ice Troll King (122) | melee | Ice troll male, Ice Troll King | Lobster 20 | Retain |
+| S9-112 Rag and Bone Man I | quest-fight | yes | Giant rat (3), Unicorn (15), Grizzly bear (21), Ram (2), Goblin (2), Big frog (10), Monkey (monster) (3), Giant bat (27) | melee | Giant rat, Unicorn, Grizzly bear, Ram, Goblin, Big frog, Monkey (monster), Giant bat | Lobster 5 | Retain |
+| S9-113 Between a Rock... | quest-fight | yes | Scorpion (14), Arzinian Avatar of Ranging (75) | melee | Scorpion, Arzinian Avatar of Ranging | Lobster 5 | Retain |
+| S9-114 Twilight's Promise | quest-fight | yes | Knight of Varlamore (Twilight's Promise) (81), Cultist (34) | melee | Knight of Varlamore (Twilight's Promise), Cultist | Lobster 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2572,4 +2575,70 @@ Changed:
 Evidence:
 
 - OSRS Wiki Ice troll male (level 82, max hit 17), Ice Troll King (level 122, 150 Hitpoints, max hit 21) and The Fremennik Isles, read 2026-12-05.
+
+## S9-112 Rag and Bone Man I
+
+**Retain.** Rag and Bone Man I: kill a giant rat, a unicorn, a grizzly bear, a ram, a goblin, a big frog, a monkey and a giant bat for their bones.
+
+Quest stage lines: 2.1, 2.3, 2.4, 2.5, 2.6, 2.7, 2.10, 2.11.
+
+Assumptions:
+
+- Each animal is fought once for its bone; the giant bat (level 27, max hit 3) is the hardest.
+
+Alternatives:
+
+- Ranged or magic kill every animal as well; none is immune to a style.
+
+Changed:
+
+- 2.198.0: new quest; all eight foes are in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki Giant rat (level 3), Unicorn (15), Grizzly bear (21), Ram (2), Goblin (2), Big frog (10), Monkey (monster) (3), Giant bat (27) and Rag and Bone Man I, read 2026-12-05.
+
+## S9-113 Between a Rock...
+
+**Retain.** Between a Rock...: kill level 14 scorpions for a book page, then the Arzinian Avatar, which 15 gold ore in the inventory holds at level 75.
+
+Quest stage lines: 5.0, 5.6.
+
+Assumptions:
+
+- The step mines 15 gold ore, so the Avatar is level 75 (fightMechanics.json version). Its form follows the highest combat stat; the estimate takes the Ranging form, the hardest hitter.
+
+Alternatives:
+
+- With 6 to 14 gold ore the Avatar stays level 125 (100 Hitpoints, max hit 17).
+
+Changed:
+
+- 2.198.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Scorpion (level 14, max hit 2), Arzinian Avatar of Ranging (level 75, 70 Hitpoints, max hit 9) and Between a Rock..., read 2026-12-05.
+
+## S9-114 Twilight's Promise
+
+**Retain.** Twilight's Promise: spar with Mezan, the level 81 Knight of Varlamore who prays against the style in use every four attacks, then defeat 8 level 34 cultists.
+
+Quest stage lines: 2.5.
+
+Assumptions:
+
+- The route's main style hurts the knight for half of the attacks (fightMechanics.json hurtShare 0.5); the shortbow breaks his prayer and its hits are not counted. The cultists are fought one after another (kills 8).
+
+Alternatives:
+
+- A poisoned weapon also beats the knight's prayer, more slowly (OSRS Wiki).
+
+Changed:
+
+- 2.198.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Knight of Varlamore (Twilight's Promise) (level 81, 100 Hitpoints, max hit 8), Cultist (level 34, max hit 4) and Twilight's Promise, read 2026-12-05.
 

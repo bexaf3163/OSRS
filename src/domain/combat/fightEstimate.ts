@@ -306,7 +306,8 @@ export function modelsRegeneration(step: Pick<Step, 'foes' | 'threats' | 'pacing
 /** The quest fights of a step the table knows: the free version where there is one, else the members one (a members quest: Temple Guardian, Ghast). */
 export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): CombatFoe[] {
   return stepFightNames(step).flatMap((n) => {
-    const all = COMBAT_FOES.filter((f) => f.name === n);
+    const version = FIGHT_MECHANICS[n]?.version;
+    const all = COMBAT_FOES.filter((f) => f.name === n && (!version || f.version === version));
     const free = all.filter((f) => !f.members);
     // A monster fought in consecutive forms (Witch's experiment) is every version, in order.
     return (free.length ? free : all).slice(0, FIGHT_MECHANICS[n]?.forms ? undefined : 1);
