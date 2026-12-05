@@ -374,10 +374,11 @@
       "company": [{ "foe": "Tolna" }, { "foe": "Tolna" }],
       "facts": ["Tolna's three level 46 heads attack together in a multicombat room (OSRS Wiki A Soul's Bane); the estimate fights the three at once."]
     },
-    "Ice troll male": {
-      "url": "https://oldschool.runescape.wiki/w/Ice_troll_male",
+    "Ice troll female": {
+      "url": "https://oldschool.runescape.wiki/w/Ice_troll_female",
       "kills": 10,
-      "facts": ["The Fremennik Isles needs 10 ice trolls killed in a multicombat cave before the King's bridge opens (OSRS Wiki). The estimate fights 10 males, the hardest hitters (max hit 17); the honour guards who help are not counted."]
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "ranged" },
+      "facts": ["The Fremennik Isles needs 10 ice trolls killed in a multicombat cave before the King's bridge opens; the quick guide has Protect from Melee on there, which stops the males' and runts' crush (max hit 17). The estimate fights 10 females, whose Ranged (max hit 6) still hits; the honour guards who help are not counted (OSRS Wiki)."]
     },
     "Ice Troll King": {
       "url": "https://oldschool.runescape.wiki/w/Ice_Troll_King",

@@ -26,6 +26,7 @@ ENUM = os.path.join(REPO, 'src', 'main', 'java', 'com', 'questhelper', 'questinf
 # Wiki titles whose Quest Helper entry is named differently (subquests after the freed character).
 SUBQUESTS = {
     'Fairytale I - Growing Pains': 'FAIRYTALE_I__GROWING_PAINS',
+    'Desert Treasure I': 'DESERT_TREASURE',
     'Recipe for Disaster/Freeing the Goblin generals': 'RECIPE_FOR_DISASTER_WARTFACE_AND_BENTNOZE',
     'Recipe for Disaster/Freeing the Mountain Dwarf': 'RECIPE_FOR_DISASTER_DWARF',
     'Recipe for Disaster/Freeing Pirate Pete': 'RECIPE_FOR_DISASTER_PIRATE_PETE',

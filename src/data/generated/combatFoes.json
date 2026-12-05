@@ -4497,16 +4497,16 @@
       "aggressive": true
     },
     {
-      "name": "Ice troll male",
+      "name": "Ice troll female",
       "version": "Variant 1",
       "combat": 82,
       "members": true,
       "hitpoints": 80,
-      "attackLevel": 80,
+      "attackLevel": 1,
       "strengthLevel": 80,
       "defenceLevel": 40,
       "magicLevel": 1,
-      "attackBonus": 60,
+      "attackBonus": 0,
       "defence": {
         "stab": 30,
         "slash": 60,
@@ -4514,8 +4514,8 @@
         "magic": 0,
         "ranged": 0
       },
-      "attackStyle": "crush",
-      "maxHit": 17,
+      "attackStyle": "ranged",
+      "maxHit": 6,
       "speedTicks": 4,
       "aggressive": true,
       "xpBonus": 5,
@@ -4525,16 +4525,16 @@
       }
     },
     {
-      "name": "Ice troll male",
+      "name": "Ice troll female",
       "version": "Variant 2",
       "combat": 82,
       "members": true,
       "hitpoints": 80,
-      "attackLevel": 80,
+      "attackLevel": 1,
       "strengthLevel": 80,
       "defenceLevel": 40,
       "magicLevel": 1,
-      "attackBonus": 60,
+      "attackBonus": 0,
       "defence": {
         "stab": 30,
         "slash": 60,
@@ -4542,8 +4542,8 @@
         "magic": 0,
         "ranged": 0
       },
-      "attackStyle": "crush",
-      "maxHit": 17,
+      "attackStyle": "ranged",
+      "maxHit": 6,
       "speedTicks": 4,
       "aggressive": true,
       "xpBonus": 5,

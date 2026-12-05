@@ -3810,9 +3810,9 @@
       "objective": "The Fremennik Isles: kill 10 ice trolls in a multicombat cave, then the level 122 Ice Troll King under Protect from Magic.",
       "enemies": [
         {
-          "name": "Ice troll male",
+          "name": "Ice troll female",
           "level": 82,
-          "maxHit": 17,
+          "maxHit": 6,
           "table": true
         },
         {
@@ -3828,7 +3828,7 @@
         "5.5"
       ],
       "assumptions": [
-        "The estimate fights 10 male trolls, the hardest hitters, without the honour guards' help (fightMechanics.json kills); Protect from Magic blocks the King's magic and his melee still hits (prayer leaves melee)."
+        "The estimate fights 10 female trolls under Protect from Melee, which stops the males' and runts' crush; their Ranged still hits, and the honour guards' help is not counted (fightMechanics.json kills); Protect from Magic blocks the King's magic and his melee still hits (prayer leaves melee)."
       ],
       "problems": [],
       "alternatives": [
@@ -3836,10 +3836,11 @@
       ],
       "decision": "retain",
       "changed": [
-        "2.197.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
+        "2.197.0: new quest; both foes are in combatFoes.json and fightMechanics.json.",
+        "2.201.1: the 10 kills are fought under Protect from Melee (Wiki quick guide), so the route no longer trains Attack, Strength and Defence to 97-98 for them."
       ],
       "evidence": [
-        "OSRS Wiki Ice troll male (level 82, max hit 17), Ice Troll King (level 122, 150 Hitpoints, max hit 21) and The Fremennik Isles, read 2026-12-05."
+        "OSRS Wiki Ice troll male (level 82, max hit 17), Ice troll female (level 82, Ranged max hit 6), the quick guide (Protect from Melee in the cave), Ice Troll King (level 122, 150 Hitpoints, max hit 21) and The Fremennik Isles, read 2026-12-05."
       ]
     },
     {

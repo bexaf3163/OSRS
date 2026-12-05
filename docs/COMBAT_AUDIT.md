@@ -113,7 +113,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-108 Darkness of Hallowvale | quest-fight | yes | Vanstrom Klause (169) | run | Vanstrom Klause | - | Retain |
 | S9-109 Spirits of the Elid | quest-fight | yes | White golem (75), Grey golem (75), Black golem (75) | melee | Black golem, Grey golem, White golem | Lobster 5 | Retain |
 | S9-110 A Soul's Bane | quest-fight | yes | Angry unicorn (47), Fear reaper (42), Confusion beast (43), Hopeless creature (40), Tolna (46) | melee | Angry unicorn, Fear reaper, Confusion beast, Hopeless creature, Tolna | Lobster 10 | Retain |
-| S9-111 The Fremennik Isles | quest-fight | yes | Ice troll male (82), Ice Troll King (122) | melee | Ice troll male, Ice Troll King | Lobster 20 | Retain |
+| S9-111 The Fremennik Isles | quest-fight | yes | Ice troll female (82), Ice Troll King (122) | melee | Ice troll female, Ice Troll King | Lobster 20 | Retain |
 | S9-112 Rag and Bone Man I | quest-fight | yes | Giant rat (3), Unicorn (15), Grizzly bear (21), Ram (2), Goblin (2), Big frog (10), Monkey (monster) (3), Giant bat (27) | melee | Giant rat, Unicorn, Grizzly bear, Ram, Goblin, Big frog, Monkey (monster), Giant bat | Lobster 5 | Retain |
 | S9-113 Between a Rock... | quest-fight | yes | Scorpion (14), Arzinian Avatar of Ranging (75) | melee | Scorpion, Arzinian Avatar of Ranging | Lobster 5 | Retain |
 | S9-114 Twilight's Promise | quest-fight | yes | Knight of Varlamore (Twilight's Promise) (81), Cultist (34) | melee | Knight of Varlamore (Twilight's Promise), Cultist | Lobster 10 | Retain |
@@ -2568,7 +2568,7 @@ Quest stage lines: 5.0, 5.3, 5.5.
 
 Assumptions:
 
-- The estimate fights 10 male trolls, the hardest hitters, without the honour guards' help (fightMechanics.json kills); Protect from Magic blocks the King's magic and his melee still hits (prayer leaves melee).
+- The estimate fights 10 female trolls under Protect from Melee, which stops the males' and runts' crush; their Ranged still hits, and the honour guards' help is not counted (fightMechanics.json kills); Protect from Magic blocks the King's magic and his melee still hits (prayer leaves melee).
 
 Alternatives:
 
@@ -2577,10 +2577,11 @@ Alternatives:
 Changed:
 
 - 2.197.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+- 2.201.1: the 10 kills are fought under Protect from Melee (Wiki quick guide), so the route no longer trains Attack, Strength and Defence to 97-98 for them.
 
 Evidence:
 
-- OSRS Wiki Ice troll male (level 82, max hit 17), Ice Troll King (level 122, 150 Hitpoints, max hit 21) and The Fremennik Isles, read 2026-12-05.
+- OSRS Wiki Ice troll male (level 82, max hit 17), Ice troll female (level 82, Ranged max hit 6), the quick guide (Protect from Melee in the cave), Ice Troll King (level 122, 150 Hitpoints, max hit 21) and The Fremennik Isles, read 2026-12-05.
 
 ## S9-112 Rag and Bone Man I
 
