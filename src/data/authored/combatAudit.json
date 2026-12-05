@@ -4248,6 +4248,24 @@
       "evidence": [
         "OSRS Wiki Agrith-Na-Na, Flambeed, Karamel, Dessourt, Gelatinnoth Mother and Culinaromancer, and Quest Helper's Defeating the Culinaromancer, read 2026-12-06."
       ]
+    },
+    {
+      "stepId": "S9-125",
+      "kind": "not-combat",
+      "mandatory": true,
+      "method": "none",
+      "objective": "Ratcatchers: your cat fights the King rat (10 Hitpoints, max hit 1) and retreats at 1 Hitpoint; the player only feeds it fish through the hole in the wall.",
+      "enemies": [],
+      "lines": [
+        "2.8"
+      ],
+      "assumptions": [],
+      "problems": [],
+      "alternatives": [],
+      "decision": "retain",
+      "evidence": [
+        "OSRS Wiki Ratcatchers and its quick guide, read 2026-12-07: the King rat has 10 Hitpoints and hits 1 at most, and the cat retreats at 1 Hitpoint."
+      ]
     }
   ]
 }

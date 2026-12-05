@@ -165853,6 +165853,986 @@
      ]
     }
    ]
+  },
+  "S9-125": {
+   "var": [
+    "varbit",
+    1404
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to Gertrude. Dialogue:",
+      "Talk to Phingspet or Grimesquit in the Varrock Sewers.",
+      "Catch 8 rats by having your cat chase nearby rats.",
+      "Talk to the sisters again."
+     ]
+    },
+    {
+     "title": "Jimmy Dazzler – The Mansion",
+     "steps": [
+      "Talk to Jimmy Dazzler in the house west of the Ardougne pub.",
+      "Read the directions to arrive at the mansion. Dialogue:",
+      "The garden",
+      "Upstairs",
+      "Downstairs",
+      "Climb back down the trellis to return to Ardougne OR use any teleport. (Your character will say \"Good job puss, I think that just about wraps things up here.\" once you have caught all the rats.)",
+      "Talk to Jimmy Dazzler."
+     ]
+    },
+    {
+     "title": "Hooknosed Jack – The Warehouse",
+     "steps": [
+      "Talk to Hooknosed Jack in South-east Varrock near the Varrock rat pits manhole. He will make you the rat poison.",
+      "Run south to the abandoned building and climb up the ladder.",
+      "Use your rat poison on your cheeses and use them on the 4 rat holes.",
+      "Talk to Hooknosed Jack. Dialogue:",
+      "Talk to the Apothecary south-west of Varrock Square. Dialogue: [Dialogue: if Dragon Slayer II or A Tail of Two Cats is completed, or if One Small Favour is started but not yet completed.]",
+      "Return and talk to Hooknosed Jack.",
+      "Head back to the top of the abandoned building.",
+      "Pick-up, and then use your cat on the corner hole in the wall. Dialogue:",
+      "Use fish on the hole in the wall (not on your cat) to heal your cat as it fights.",
+      "Talk to Hooknosed Jack."
+     ]
+    },
+    {
+     "title": "Smokin' Joe",
+     "steps": [
+      "Head to Keldagrim (trapdoor in north-western part of Grand Exchange, or minigame teleport to Blast Furnace.)",
+      "Talk to Smokin' Joe east of the Keldagrim mining shop in east Keldagrim. Dialogue: \"I could help you.\"",
+      "Use weeds on a pot and light it with your tinderbox.",
+      "Drop your cat or kitten.",
+      "Use the smouldering pot on the rat hole just east of Smokin' Joe. (Use the Call follower button or relog if your cat disappears)",
+      "Try it again and accept your cat's help (don't forget to wear the catspeak amulet).",
+      "Talk to Smokin' Joe."
+     ]
+    },
+    {
+     "title": "The Face and Felkrash",
+     "steps": [
+      "Head to Port Sarim",
+      "Climb down the nearby manhole to enter the rat pits",
+      "Talk to Felkrash in the east room.",
+      "Exit the rat pits and talk to The Face. Dialogue:"
+     ]
+    },
+    {
+     "title": "Charming the rats",
+     "steps": [
+      "Head to Ali (or Badir) the Snake Charmer in Pollnivneach (just south of the pub).",
+      "Put a coin in his pot and talk to him. must ask about charming Dialogue: \"I want to talk to you about animal charming.\", \"What if I offered you some money?\", \"Forget about it, I don't care.\", \"Walk away slowly\", \"Stop\"",
+      "Return to the Port Sarim manhole. Don't go down.",
+      "Remove items from your hand slots",
+      "Click the Snake charm to open the interface.",
+      "Press play at the top to begin a cutscene."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "Return and talk to Felkrash in the rat pits.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Gertrude west of Varrock.",
+       "s": "Talk to Gertrude west of Varrock.",
+       "k": "talkToGertrude",
+       "at": [
+        3151,
+        3413,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7723
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Go down into Varrock Sewer via the Manhole south east of Varrock Castle.",
+       "s": "Go down the manhole into the Varrock Sewers",
+       "k": "enterSewer",
+       "at": [
+        3237,
+        3458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         882
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phingspet in Varrock Sewer.",
+       "s": "Talk to Phingspet in Varrock Sewer.",
+       "k": "talkToPhingspet",
+       "at": [
+        3243,
+        9867,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4587
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Go down into Varrock Sewer via the Manhole south east of Varrock Castle.",
+       "s": "Go down the manhole into the Varrock Sewers",
+       "k": "enterSewer",
+       "at": [
+        3237,
+        3458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         882
+        ]
+       }
+      },
+      {
+       "t": "Have your cat catch 8 rats.",
+       "s": "Have your cat catch 8 rats.",
+       "k": "catch8Rats",
+       "at": [
+        3243,
+        9867,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1020
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Go down into Varrock Sewer via the Manhole south east of Varrock Castle.",
+       "s": "Go down the manhole into the Varrock Sewers",
+       "k": "enterSewer",
+       "at": [
+        3237,
+        3458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         882
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phingspet in Varrock Sewer again.",
+       "s": "Talk to Phingspet in Varrock Sewer again.",
+       "k": "talkToPhingspetAgain",
+       "at": [
+        3243,
+        9867,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4587
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Jimmy Dazzler north of Ardougne Castle.",
+       "s": "Talk to Jimmy Dazzler north of Ardougne Castle.",
+       "k": "talkToJimmy",
+       "at": [
+        2563,
+        3320,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4589
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Read the directions.",
+       "s": "Read the directions.",
+       "k": "readDirections"
+      },
+      {
+       "t": "Climb the trellis around the back of the mansion, avoiding the guards. You may need to deviate from the marked path depending on what the guards are doing.",
+       "s": "Climb the trellis behind the mansion, avoiding the guards.",
+       "k": "climbTrellis",
+       "at": [
+        2844,
+        5105,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10323
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Read the directions.",
+       "s": "Read the directions.",
+       "k": "readDirections"
+      },
+      {
+       "t": "Climb the trellis.",
+       "s": "Climb the trellis.",
+       "k": "climbTrellisNoPath",
+       "at": [
+        2844,
+        5105,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10323
+        ]
+       }
+      },
+      {
+       "t": "Catch the rat in the north west room with your cat.",
+       "s": "Catch the rat in the north west room with your cat.",
+       "k": "catchRat1",
+       "at": [
+        2835,
+        5098,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4593
+        ]
+       }
+      },
+      {
+       "t": "Hide in the north east room until it's safe to go to the south east room, then catch the rats there.",
+       "s": "Hide north-east, then catch the rats in the south-east room.",
+       "k": "catchRat2And3",
+       "at": [
+        2859,
+        5091,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4593
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "climbDownLadderInMansion",
+       "at": [
+        2862,
+        5092,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16679
+        ]
+       }
+      },
+      {
+       "t": "Catch the 3 rats down here.",
+       "s": "Catch the 3 rats down here.",
+       "k": "catchRemainingRats",
+       "at": [
+        2860,
+        5093,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4593
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Talk to Jimmy Dazzler again.",
+       "s": "Talk to Jimmy Dazzler again.",
+       "k": "talkToJimmyAgain",
+       "at": [
+        2563,
+        3320,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4589
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to Hooknosed Jack in south-east Varrock. Give him your vial, kwuarm and red spiders' eggs for the rat poison.",
+       "s": "Talk to Hooknosed Jack in south-east Varrock.",
+       "k": "talkToJack",
+       "at": [
+        3268,
+        3401,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Talk to Hooknosed Jack in south-east Varrock. Give him your vial, kwuarm and red spiders' eggs for the rat poison.",
+       "s": "Talk to Hooknosed Jack in south-east Varrock.",
+       "k": "talkToJack",
+       "at": [
+        3268,
+        3401,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Climb up the ladder south of Jack.",
+       "s": "Climb up the ladder south of Jack.",
+       "k": "climbJackLadder",
+       "at": [
+        3268,
+        3379,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11794
+        ]
+       }
+      },
+      {
+       "t": "Add rat poison to your cheese.",
+       "s": "Add rat poison to your cheese.",
+       "k": "useRatPoisonOnCheese"
+      },
+      {
+       "t": "Use a poisoned cheese on the rat holes.",
+       "s": "Use a poisoned cheese on the rat holes.",
+       "k": "useCheeseOnHole1",
+       "at": [
+        3265,
+        3378,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10346
+        ]
+       }
+      },
+      {
+       "t": "Use a poisoned cheese on the rat holes.",
+       "s": "Use a poisoned cheese on the rat holes.",
+       "k": "useCheeseOnHole2",
+       "at": [
+        3273,
+        3377,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10347
+        ]
+       }
+      },
+      {
+       "t": "Use a poisoned cheese on the rat holes.",
+       "s": "Use a poisoned cheese on the rat holes.",
+       "k": "useCheeseOnHole3",
+       "at": [
+        3273,
+        3381,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10348
+        ]
+       }
+      },
+      {
+       "t": "Use a poisoned cheese on the rat holes.",
+       "s": "Use a poisoned cheese on the rat holes.",
+       "k": "useCheeseOnHole4",
+       "at": [
+        3271,
+        3384,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10349
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Return to Jack.",
+       "s": "Return to Jack.",
+       "k": "talkToJackAfterCheese",
+       "at": [
+        3268,
+        3401,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4588
+        ]
+       }
+      },
+      {
+       "t": "Return to Jack.",
+       "s": "Return to Jack.",
+       "k": "goDownToJack",
+       "at": [
+        3268,
+        3379,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11795
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 57,
+     "do": [
+      {
+       "t": "Return to Jack.",
+       "s": "Return to Jack.",
+       "k": "talkToJackAfterCheese",
+       "at": [
+        3268,
+        3401,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4588
+        ]
+       }
+      },
+      {
+       "t": "Return to Jack.",
+       "s": "Return to Jack.",
+       "k": "goDownToJack",
+       "at": [
+        3268,
+        3379,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11795
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Talk to the Apothecary in west Varrock.",
+       "s": "Talk to the Apothecary in west Varrock.",
+       "k": "talkToApoth",
+       "at": [
+        3196,
+        3404,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5036
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to the Apothecary in west Varrock.",
+       "s": "Talk to the Apothecary in west Varrock.",
+       "k": "talkToApoth",
+       "at": [
+        3196,
+        3404,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5036
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Jack again.",
+       "s": "Talk to Jack again.",
+       "k": "talkToJackAfterApoth",
+       "at": [
+        3268,
+        3401,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Talk to Jack again.",
+       "s": "Talk to Jack again.",
+       "k": "talkToJackAfterCure",
+       "at": [
+        3268,
+        3401,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Climb up the ladder south of Jack.",
+       "s": "Climb up the ladder south of Jack.",
+       "k": "climbJackLadderAgain",
+       "at": [
+        3268,
+        3379,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11794
+        ]
+       }
+      },
+      {
+       "t": "Use your cat on the hole in the wall. You'll need to feed it by using fish ON THE WALL whenever its health gets low.",
+       "s": "Use your cat on the hole in the wall to fight the King rat.",
+       "k": "useCatOnHole",
+       "at": [
+        3270,
+        3379,
+        1
+       ],
+       "hl": {
+        "obj": [
+         10320
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Return to Jack.",
+       "s": "Return to Jack.",
+       "k": "talkToJackAfterFight",
+       "at": [
+        3268,
+        3401,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4588
+        ]
+       }
+      },
+      {
+       "t": "Return to Jack.",
+       "s": "Return to Jack.",
+       "k": "goDownToJackAfterFight",
+       "at": [
+        3268,
+        3379,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11795
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to Smokin' Joe in the north east of Keldagrim.",
+       "s": "Talk to Smokin' Joe in the north east of Keldagrim.",
+       "k": "talkToSmokinJoe",
+       "at": [
+        2929,
+        10213,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4592
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Use the weeds on an empty pot, then light the pot of weeds with the tinderbox.",
+       "s": "Make a pot of weeds and light it.",
+       "k": "lightWeeds"
+      },
+      {
+       "t": "Use the smouldering pot on the hole east of Joe with your cat following you and your catspeak amulet equipped.",
+       "s": "Use the smouldering pot on the hole east of Smokin' Joe.",
+       "k": "usePotOnHole",
+       "at": [
+        2933,
+        10212,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10350
+        ]
+       }
+      },
+      {
+       "t": "Use the smouldering pot on the rat hole again.",
+       "s": "Use the smouldering pot on the rat hole again.",
+       "k": "usePotOnHoleAgain",
+       "at": [
+        2933,
+        10212,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10350
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to Smokin' Joe again.",
+       "s": "Talk to Smokin' Joe again.",
+       "k": "talkToJoeAgain",
+       "at": [
+        2929,
+        10213,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4592
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Go down the manhole near The Face.",
+       "s": "Go down the manhole near The Face.",
+       "k": "enterSarimRatPits",
+       "at": [
+        3018,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10321
+        ]
+       }
+      },
+      {
+       "t": "Talk to Felkrash in the Port Sarim Rat Pits.",
+       "s": "Talk to Felkrash in the Port Sarim Rat Pits.",
+       "k": "talkToFelkrash",
+       "at": [
+        2978,
+        9640,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4591
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to The Face in Port Sarim again.",
+       "s": "Talk to The Face in Port Sarim again.",
+       "k": "talkToTheFaceAgain",
+       "at": [
+        3019,
+        3232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4590
+        ]
+       }
+      },
+      {
+       "t": "Leave the rat pits.",
+       "s": "Leave the rat pits.",
+       "k": "leaveSarimRatPits",
+       "at": [
+        2962,
+        9651,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10309
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Use a coin on the pot next to the Snake Charmer in Pollnivneach.",
+       "s": "Use a coin on the pot next to the Snake Charmer in Pollnivneach.",
+       "k": "useCoinOnPot",
+       "at": [
+        3355,
+        2953,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6230
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Return to just outside the Port Sarim Rat Pits.",
+       "s": "Return to just outside the Port Sarim Rat Pits.",
+       "k": "returnToSarim",
+       "at": [
+        3019,
+        3232,
+        0
+       ]
+      },
+      {
+       "t": "Click your snake charm and play it.",
+       "s": "Click your snake charm and play it.",
+       "k": "clickSnakeCharm"
+      },
+      {
+       "t": "Play the snake charm outside the Port Sarim Rat Pits.",
+       "s": "Play the snake charm outside the rat pits.",
+       "k": "playSnakeCharm"
+      }
+     ]
+    },
+    {
+     "at": 125,
+     "do": [
+      {
+       "t": "Return to Felkrash to finish.",
+       "s": "Return to Felkrash to finish.",
+       "k": "enterPitsForEnd",
+       "at": [
+        3018,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10321
+        ]
+       }
+      },
+      {
+       "t": "Return to Felkrash to finish.",
+       "s": "Return to Felkrash to finish.",
+       "k": "talkToFelkrashForEnd",
+       "at": [
+        2978,
+        9640,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4591
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

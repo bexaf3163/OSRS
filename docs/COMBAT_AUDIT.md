@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-119 stages: 91 retained, 27 revised, 0 with a branch, 1 deferred.
+120 stages: 92 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -127,6 +127,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-122 The Curse of Arrav | quest-fight | yes | Golem guard (141), Arrav (339) | melee | Golem guard, Arrav | Lobster 20 | Retain |
 | S9-123 Recipe for Disaster/Freeing King Awowogei | quest-fight | yes | Big Snake (84), Monkey Guard (167), Monkey Archer (86), Monkey Zombie (98) | melee | Big Snake, Monkey Guard, Monkey Archer, Monkey Zombie | Lobster 15 | Retain |
 | S9-124 Recipe for Disaster/Defeating the Culinaromancer | quest-fight | yes | Agrith-Na-Na (146), Flambeed (149), Karamel (136), Dessourt (121), Gelatinnoth Mother (130), Culinaromancer (75) | melee | Agrith-Na-Na, Flambeed, Karamel, Dessourt, Gelatinnoth Mother, Culinaromancer | Shark 20 | Retain |
+| S9-125 Ratcatchers | not-combat | yes | - | none | - | - | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2856,4 +2857,14 @@ Changed:
 Evidence:
 
 - OSRS Wiki Agrith-Na-Na, Flambeed, Karamel, Dessourt, Gelatinnoth Mother and Culinaromancer, and Quest Helper's Defeating the Culinaromancer, read 2026-12-06.
+
+## S9-125 Ratcatchers
+
+**Retain.** Ratcatchers: your cat fights the King rat (10 Hitpoints, max hit 1) and retreats at 1 Hitpoint; the player only feeds it fish through the hole in the wall.
+
+Quest stage lines: 2.8.
+
+Evidence:
+
+- OSRS Wiki Ratcatchers and its quick guide, read 2026-12-07: the King rat has 10 Hitpoints and hits 1 at most, and the cat retreats at 1 Hitpoint.
 

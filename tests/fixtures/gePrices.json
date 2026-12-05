@@ -3526,6 +3526,7 @@
   "Ring of life": { "buy": 1785, "sell": 1714 },
   "Crossbow": { "buy": 206, "sell": 50 },
   "Mith grapple": { "buy": 1449, "sell": 1143 },
-  "Insulated boots": { "buy": 741, "sell": 500 }
+  "Insulated boots": { "buy": 741, "sell": 500 },
+  "Weeds": { "buy": 214, "sell": 213 }
  }
 }

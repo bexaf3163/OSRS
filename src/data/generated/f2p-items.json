@@ -30923,6 +30923,39 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Waterskin"
   },
   {
+    "id": 6055,
+    "nameEn": "Weeds",
+    "examine": "A handful of weeds.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Weeds.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "dropSources": [
+      {
+        "monster": "Unferth's patch",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Flax (Miscellania)",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Weedy patch",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Herbs (Miscellania)",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Weeds"
+  },
+  {
     "id": 1005,
     "nameEn": "White apron",
     "examine": "A mostly clean apron.",

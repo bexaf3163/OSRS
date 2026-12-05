@@ -17,6 +17,8 @@ export const REUSABLE = new Set([
   // Family Crest's ice gloves are worn against Fareed (Desert Treasure I) and again against Flambeed (the Culinaromancer); the greegrees serve
   // Freeing King Awowogei and later Ape Atoll trips.
   'ice gloves', "m'speak amulet", 'karamjan monkey greegree', 'gorilla greegree', 'ninja monkey greegree', 'zombie monkey greegree',
+  // The catspeak amulet from Icthlarin's Little Helper is worn in Ratcatchers and again in A Tail of Two Cats.
+  'catspeak amulet',
   'anti-dragon shield', 'rune shortsword', 'rune scimitar', 'adamant scimitar', 'holy symbol',
   // Bows of quest fights (fightMechanics.json ammo) that the gear data does not list.
   'ogre bow', 'yew shortbow',
