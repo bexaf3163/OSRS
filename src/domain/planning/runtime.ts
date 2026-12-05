@@ -21,7 +21,7 @@ import { withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
 import type { WorldPoint } from '../player/playerState';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
-import { encounterSetups } from './encounter/setups';
+import { encounterSetups, laterFightKey } from './encounter/setups';
 
 export interface RuntimePlanInput {
   snapshot: PlanningSnapshot;
@@ -69,6 +69,9 @@ export function questWork(step: Step, goal: QuestFact): Minutes | null {
   return { fast: band[0] * share, typical: band[1] * share, slow: band[2] * share, source: `OSRS Wiki quest length "${goal.length}" (estimated band)` };
 }
 
+/** Training to win each fight, by its fight state (laterFightKey), across decisions. */
+const toWinMemo = new WeakMap<PriceView, Map<string, Minutes | null>>();
+
 export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | null {
   const { snapshot, prices, steps, ironman } = input;
   // A closed optional quest is set aside unless the player asks for it by name.
@@ -102,10 +105,19 @@ export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | nu
     const stats = snapshot.combat?.stats;
     const required = (step.requirements ?? []).flatMap(r => (r.type === 'skill' && stats && (stats[r.skill] ?? 0) < r.min ? [[r.skill, r.min] as const] : []));
     const after = required.length && stats ? { ...snapshot, combat: { ...snapshot.combat!, stats: { ...stats, ...Object.fromEntries(required) } } } : snapshot;
+    // Only a time, never an action: reused across decisions while the fight state stays (laterFightKey).
+    const memo = toWinMemo.get(prices) ?? new Map<string, Minutes | null>();
+    toWinMemo.set(prices, memo);
+    const key = laterFightKey(step, after, ironman);
+    if (memo.has(key)) return memo.get(key)!;
     const times = encounterSetups(step, after, prices, ironman)
       .map(setup => sumMinutes(setup.targets.map(target => train(target.skill, target.level))))
       .filter((time): time is Minutes => time !== null);
-    return times.length ? times.reduce((best, time) => (time.typical < best.typical ? time : best)) : null;
+    const best = times.length ? times.reduce((a, time) => (time.typical < a.typical ? time : a)) : null;
+    // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
+    if (memo.size >= 2000) memo.clear();
+    memo.set(key, best);
+    return best;
   };
   const tactical = createTacticalResolver({
     snapshot, progress: input.progress, prices, window,

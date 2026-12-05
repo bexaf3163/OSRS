@@ -89,6 +89,8 @@ export interface ItemBonuses {
   slot: string;
   /** Ticks between attacks (for a weapon). */
   speed?: number;
+  /** The weapon's combat style set, lower case: "slash sword", "spiked"... */
+  style?: string;
 }
 
 /** Bonuses in a batch by article titles: article → bonuses (the first version if there are several). */
@@ -98,7 +100,7 @@ export async function fetchBonuses(fetchFn: FetchFn, pages: string[]): Promise<M
   for (let i = 0; i < pages.length; i += 20) {
     const where = pages.slice(i, i + 20).map((p) => `{'page_name',${quote(p)}}`).join(',');
     const rows = await bucket(fetchFn,
-      `bucket('infobox_bonuses').select('page_name','stab_attack_bonus','slash_attack_bonus','crush_attack_bonus','magic_attack_bonus','range_attack_bonus','stab_defence_bonus','slash_defence_bonus','crush_defence_bonus','magic_defence_bonus','range_defence_bonus','strength_bonus','prayer_bonus','equipment_slot','weapon_attack_speed').where(bucket.Or(${where})).limit(100).run()`);
+      `bucket('infobox_bonuses').select('page_name','stab_attack_bonus','slash_attack_bonus','crush_attack_bonus','magic_attack_bonus','range_attack_bonus','stab_defence_bonus','slash_defence_bonus','crush_defence_bonus','magic_defence_bonus','range_defence_bonus','strength_bonus','prayer_bonus','equipment_slot','weapon_attack_speed','combat_style').where(bucket.Or(${where})).limit(100).run()`);
     for (const r of rows) {
       const page = first(r.page_name);
       if (out.has(page)) continue;
@@ -109,6 +111,7 @@ export async function fetchBonuses(fetchFn: FetchFn, pages: string[]): Promise<M
         prayer: n(r, 'prayer_bonus'),
         slot: first(r.equipment_slot).toLowerCase(),
         ...(num(r.weapon_attack_speed) !== undefined ? { speed: num(r.weapon_attack_speed) } : {}),
+        ...(first(r.combat_style) ? { style: first(r.combat_style)!.toLowerCase() } : {}),
       });
     }
   }

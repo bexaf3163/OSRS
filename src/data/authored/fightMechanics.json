@@ -345,8 +345,8 @@
     },
     "Black golem": {
       "url": "https://oldschool.runescape.wiki/w/Black_golem",
-      "weapon": { "item": "Iron mace", "damageMultiplier": 1 },
-      "facts": ["The Black golem is weak only to crush attacks (OSRS Wiki Spirits of the Elid); the estimate fights it with the step's iron mace."]
+      "weapon": { "item": "Iron warhammer", "damageMultiplier": 1 },
+      "facts": ["The Black golem is weak only to crush attacks (OSRS Wiki Spirits of the Elid); the estimate fights it with the step's iron warhammer."]
     },
     "Angry unicorn": {
       "url": "https://oldschool.runescape.wiki/w/A_Soul%27s_Bane",

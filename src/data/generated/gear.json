@@ -6060,6 +6060,7 @@
       "name": "Silverlight",
       "slot": "weapon",
       "kind": "quest",
+      "category": "slash sword",
       "req": {
         "quests": [
           "Shadow of the Storm"
@@ -6124,6 +6125,7 @@
       "name": "Magic secateurs",
       "slot": "weapon",
       "kind": "quest",
+      "category": "stab sword",
       "reqFrom": "Magic secateurs",
       "members": true,
       "tradeable": false,
@@ -6157,6 +6159,7 @@
       "name": "Silver sickle (b)",
       "slot": "weapon",
       "kind": "quest",
+      "category": "slash sword",
       "reqFrom": "Silver sickle (b)",
       "members": true,
       "tradeable": false,
@@ -6184,6 +6187,7 @@
       "name": "Anger sword",
       "slot": "weapon",
       "kind": "quest",
+      "category": "stab sword",
       "reqFrom": "Anger sword",
       "members": true,
       "tradeable": false,
@@ -6210,6 +6214,7 @@
       "name": "Noose wand",
       "slot": "weapon",
       "kind": "tool",
+      "category": "spear",
       "reqFrom": "Noose wand",
       "members": true,
       "tradeable": true,
@@ -6236,6 +6241,7 @@
       "name": "Insect net",
       "slot": "weapon",
       "kind": "tool",
+      "category": "spear",
       "reqFrom": "Insect net",
       "members": true,
       "tradeable": true,

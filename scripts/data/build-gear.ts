@@ -186,6 +186,8 @@ for (const w of wanted) {
     name: box.name,
     slot,
     kind: w.kind,
+    // Quest kit and tools name no weapon kind, so the Wiki's combat style set tells which attack types they swing.
+    ...((w.kind === 'quest' || w.kind === 'tool') && b.style ? { category: b.style } : {}),
     ...(w.metal ? { metal: w.metal } : {}),
     ...(b.slot === '2h' ? { twoHanded: true } : {}),
     ...(req && Object.keys(req).length ? { req } : {}),

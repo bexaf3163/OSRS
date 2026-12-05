@@ -85,6 +85,9 @@ const CATEGORY: Record<string, string> = {
   dagger: 'stab sword', sword: 'stab sword', scimitar: 'slash sword', longsword: 'slash sword',
   mace: 'spiked', warhammer: 'blunt', battleaxe: 'axe', axe: 'axe', '2h sword': '2h sword', pickaxe: 'pickaxe',
 };
+/** The weapon's style set: by its kind, else the Wiki's own set for quest kit (Silverlight swings like a slash sword), else fists. */
+const stylesOf = (weapon: GearPiece | null) =>
+  STYLES[weapon ? CATEGORY[weapon.kind] ?? (weapon.category && weapon.category in STYLES ? weapon.category : 'unarmed') : 'unarmed'];
 
 export interface MeleeResult {
   maxHit: number;
@@ -121,7 +124,7 @@ export function meleeHit(
  * Aggressive styles of the weapon category are tried, each has its own hit type — and the opponent's own defence against it.
  */
 export function meleeWith(lv: Levels, weapon: GearPiece | null, neck: GearPiece | null, prayers: Prayers = {}, foe: Foe = DEFAULT_FOE): MeleeResult {
-  const styles = STYLES[weapon ? CATEGORY[weapon.kind] ?? 'unarmed' : 'unarmed'];
+  const styles = stylesOf(weapon);
   const strength = (weapon?.strength ?? 0) + (neck?.strength ?? 0);
   const speed = weapon?.speed ?? UNARMED_SPEED;
   let best: MeleeResult | null = null;
@@ -138,7 +141,7 @@ export function meleeWith(lv: Levels, weapon: GearPiece | null, neck: GearPiece 
  * estimate needs the style the player is told to use, not the strongest one. Defensive fights with the Accurate hit type.
  */
 export function meleeAs(lv: Levels, weapon: GearPiece | null, neck: GearPiece | null, style: TrainStyle, foe: Pick<Foe, 'defenceLevel' | 'defence'>, prayers: Prayers = {}): MeleeResult {
-  const styles = STYLES[weapon ? CATEGORY[weapon.kind] ?? 'unarmed' : 'unarmed'];
+  const styles = stylesOf(weapon);
   const strength = (weapon?.strength ?? 0) + (neck?.strength ?? 0);
   const speed = weapon?.speed ?? UNARMED_SPEED;
   let best: MeleeResult | null = null;

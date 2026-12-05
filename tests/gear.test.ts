@@ -61,6 +61,8 @@ describe('damage formulas (OSRS Wiki, Damage per second/Melee)', () => {
     const lv = { attack: 20, strength: 20, defence: 1 };
     expect(meleeWith(lv, byName('Mithril scimitar'), null).type).toBe('slash');
     expect(meleeWith(lv, byName('Mithril mace'), null).type).toBe('crush');
+    // Quest kit names no kind, so the Wiki's combat style set decides: Silverlight swings like a slash sword, not fists.
+    expect(meleeWith(lv, byName('Silverlight'), null).type).toBe('slash');
     // Against the target's defence: the Flesh Crawler (defence level 10, bonus 15) is harder to hit than a cow.
     const crawler = stepFoes({ foes: ['Flesh Crawler'] })[0];
     const hit = meleeWith(lv, byName('Mithril scimitar'), null, {}, crawler).hitChance;

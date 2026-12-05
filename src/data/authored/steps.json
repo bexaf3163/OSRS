@@ -17568,11 +17568,11 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Iron_scimitar.png"
       },
       {
-        "nameEn": "Iron mace",
+        "nameEn": "Iron warhammer",
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange: the crush weapon for the Black golem.",
-        "wikiItemId": 1420,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_mace.png"
+        "wikiItemId": 1335,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_warhammer.png"
       },
       {
         "nameEn": "Candle",
@@ -17671,7 +17671,7 @@
         "Thread",
         "Iron dagger",
         "Iron scimitar",
-        "Iron mace",
+        "Iron warhammer",
         "Candle",
         "Tinderbox",
         "Knife",

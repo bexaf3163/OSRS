@@ -5,7 +5,8 @@ import { gearMarketPrices } from '../../combat/gearAdvice';
 import { estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
-import { gearById, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
+import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
+import { nameKey } from '../../items/itemKey';
 import { safetyRulesOf } from '../../prep/safety';
 import { arrowsFor, rangedNeeds } from '../../combat/rangedLoadout';
 import { FIGHT_MECHANICS } from '../../../data/fightMechanics';
@@ -69,6 +70,17 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   // Eating delay is the existing combatEstimate model's 3 ticks per piece. Do not count food as free fight time.
   return { label, stats, gear, kit, targets, fight: encounterWork(fights),
     step: { ...step, itemsRequired: requirements, itemsRecommended: (step.itemsRecommended ?? []).filter(item => !item.heals) } };
+}
+
+const COMBAT_XP = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer'];
+/** A later quest's fight is only timed, never acted on, so its training to win can be reused while the fight-relevant state
+ *  stays (levels, worn and owned gear, finished quests, combat XP); coins and other bag items only move gear affordability. */
+export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: boolean | null): string {
+  const owned = snapshot.player.owned, gear = snapshot.combat?.gear;
+  return JSON.stringify([step.id, (step.itemsRequired ?? []).map((i) => [i.nameEn, i.amount]), ironman, snapshot.scope.mode, snapshot.combat?.stats,
+    gear?.equipment, (gear?.inventory ?? []).filter((i) => gearByName.has(nameKey(i.name))), owned && [...owned.items].filter(([key]) => gearByName.has(key)),
+    Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id),
+    COMBAT_XP.map((s) => (snapshot.xp[s]?.known ? snapshot.xp[s].value : null))]);
 }
 
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. No fabricated kit, prices or monster stats. */

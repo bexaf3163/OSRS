@@ -145487,7 +145487,7 @@
        }
       },
       {
-       "t": "Open the door to the north-east and fight the Black golem (level 75) with a crush weapon such as the mace; other styles barely hurt it.",
+       "t": "Open the door to the north-east and fight the Black golem (level 75) with a crush weapon such as the warhammer; other styles barely hurt it.",
        "s": "Open the north-east door; fight the Black golem with the crush style.",
        "k": "openCrushDoor",
        "at": [

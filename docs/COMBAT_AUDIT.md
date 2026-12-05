@@ -2515,7 +2515,7 @@ Quest stage lines: 1.5, 1.7, 1.9.
 
 Assumptions:
 
-- Each golem has 300 defence except against its weak style, so the estimate fights it with the step's iron dagger, scimitar or mace (fightMechanics.json weapon).
+- Each golem has 300 defence except against its weak style, so the estimate fights it with the step's iron dagger, scimitar or warhammer (fightMechanics.json weapon).
 
 Alternatives:
 
