@@ -170,6 +170,7 @@
 ["everything present","S9-114","READY",["item:Shortbow:OK","item:Bronze arrow ×50:OK","item:Lobster ×10 (or Swordfish, Monkfish…):OK"]],
 ["everything present","S9-115","READY",["quest:Children of the Sun:OK","skill:Prayer 43:OK","item:Lobster ×10 (or Swordfish, Monkfish…):OK"]],
 ["everything present","S9-116","READY",["item:Bronze pickaxe:OK","item:Lobster ×20 (or Swordfish, Monkfish…):OK","coins:30 gp:OK"]],
+["everything present","S9-117","READY",["item:Pot ×27:OK","item:Logs ×27:OK","item:Tinderbox:OK","item:Rope:OK","item:Bullseye lantern:OK","item:Mirror shield:OK","item:Ice cooler:OK","item:Fishing explosive:OK","item:Bronze axe:OK","item:Lobster ×20 (or Swordfish, Monkfish…):OK","coins:1,027 gp:OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -341,6 +342,7 @@
 ["in the bank","S9-114","MINOR_PREP",["item:Shortbow:BANK","item:Bronze arrow ×50:BANK","item:Lobster ×10 (or Swordfish, Monkfish…):BANK"]],
 ["in the bank","S9-115","MINOR_PREP",["item:Lobster ×10 (or Swordfish, Monkfish…):BANK","skill:Prayer 43:UNKNOWN","quest:Children of the Sun:OK"]],
 ["in the bank","S9-116","MINOR_PREP",["item:Bronze pickaxe:BANK","item:Lobster ×20 (or Swordfish, Monkfish…):BANK","coins:30 gp:BANK"]],
+["in the bank","S9-117","MINOR_PREP",["item:Pot ×27:BANK","item:Logs ×27:BANK","item:Tinderbox:BANK","item:Rope:BANK","item:Bullseye lantern:BANK","item:Mirror shield:BANK","item:Ice cooler:BANK","item:Fishing explosive:BANK","item:Bronze axe:BANK","item:Lobster ×20 (or Swordfish, Monkfish…):BANK","coins:1,027 gp:BANK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -512,6 +514,7 @@
 ["part","S9-114","MISSING_ITEM",["item:Shortbow:MISSING","item:Bronze arrow ×50:PARTIAL","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["part","S9-115","UNKNOWN",["skill:Prayer 43:UNKNOWN","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN","quest:Children of the Sun:OK"]],
 ["part","S9-116","MISSING_ITEM",["item:Bronze pickaxe:MISSING","coins:30 gp:MISSING","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN"]],
+["part","S9-117","MISSING_ITEM",["item:Tinderbox:MISSING","item:Rope:MISSING","item:Bullseye lantern:MISSING","item:Mirror shield:MISSING","item:Ice cooler:MISSING","item:Fishing explosive:MISSING","item:Bronze axe:MISSING","coins:1,027 gp:MISSING","item:Pot ×27:PARTIAL","item:Logs ×27:PARTIAL","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -683,6 +686,7 @@
 ["nothing","S9-114","MISSING_ITEM",["item:Shortbow:MISSING","item:Bronze arrow ×50:MISSING","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["nothing","S9-115","UNKNOWN",["skill:Prayer 43:UNKNOWN","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN","quest:Children of the Sun:OK"]],
 ["nothing","S9-116","MISSING_ITEM",["item:Bronze pickaxe:MISSING","coins:30 gp:MISSING","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN"]],
+["nothing","S9-117","MISSING_ITEM",["item:Pot ×27:MISSING","item:Logs ×27:MISSING","item:Tinderbox:MISSING","item:Rope:MISSING","item:Bullseye lantern:MISSING","item:Mirror shield:MISSING","item:Ice cooler:MISSING","item:Fishing explosive:MISSING","item:Bronze axe:MISSING","coins:1,027 gp:MISSING","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -854,6 +858,7 @@
 ["bank not open","S9-114","UNKNOWN",["item:Shortbow:UNKNOWN","item:Bronze arrow ×50:UNKNOWN","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["bank not open","S9-115","UNKNOWN",["skill:Prayer 43:UNKNOWN","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN","quest:Children of the Sun:OK"]],
 ["bank not open","S9-116","UNKNOWN",["item:Bronze pickaxe:UNKNOWN","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN","coins:30 gp:UNKNOWN"]],
+["bank not open","S9-117","UNKNOWN",["item:Pot ×27:UNKNOWN","item:Logs ×27:UNKNOWN","item:Tinderbox:UNKNOWN","item:Rope:UNKNOWN","item:Bullseye lantern:UNKNOWN","item:Mirror shield:UNKNOWN","item:Ice cooler:UNKNOWN","item:Fishing explosive:UNKNOWN","item:Bronze axe:UNKNOWN","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN","coins:1,027 gp:UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1024,5 +1029,6 @@
 ["no connection","S9-113","UNKNOWN",["item:Bronze pickaxe:UNKNOWN","item:Gold bar ×4:UNKNOWN","item:Hammer:UNKNOWN","item:Ammo mould:UNKNOWN","item:Lobster ×5 (or Swordfish, Monkfish…):UNKNOWN","coins:830 gp:UNKNOWN"]],
 ["no connection","S9-114","UNKNOWN",["item:Shortbow:UNKNOWN","item:Bronze arrow ×50:UNKNOWN","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["no connection","S9-115","UNKNOWN",["skill:Prayer 43:UNKNOWN","item:Lobster ×10 (or Swordfish, Monkfish…):UNKNOWN","quest:Children of the Sun:OK"]],
-["no connection","S9-116","UNKNOWN",["item:Bronze pickaxe:UNKNOWN","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN","coins:30 gp:UNKNOWN"]]
+["no connection","S9-116","UNKNOWN",["item:Bronze pickaxe:UNKNOWN","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN","coins:30 gp:UNKNOWN"]],
+["no connection","S9-117","UNKNOWN",["item:Pot ×27:UNKNOWN","item:Logs ×27:UNKNOWN","item:Tinderbox:UNKNOWN","item:Rope:UNKNOWN","item:Bullseye lantern:UNKNOWN","item:Mirror shield:UNKNOWN","item:Ice cooler:UNKNOWN","item:Fishing explosive:UNKNOWN","item:Bronze axe:UNKNOWN","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN","coins:1,027 gp:UNKNOWN"]]
 ]

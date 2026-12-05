@@ -18360,5 +18360,180 @@
         "questName": "The Heart of Darkness"
       }
     }
+  },
+  {
+    "id": "S9-117",
+    "stage": 9,
+    "type": "quest",
+    "title": "Rag and Bone Man II",
+    "qp": 1,
+    "requires": [
+      "S9-112",
+      "S9-72",
+      "S8-07"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rag_and_Bone_Man_II",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Rag_and_Bone_Man_II/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3362,3507,0",
+    "mapLocation": {
+      "x": 3362,
+      "y": 3507,
+      "plane": 0,
+      "label": "Silvarea north-east of Varrock, by the Limestone Mine"
+    },
+    "npc": {
+      "nameEn": "Odd Old Man",
+      "location": "Silvarea north-east of Varrock, by the Limestone Mine",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Odd_Old_Man"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 1027,
+        "howToGet": "27 coins buy the vinegar from Fortunato and 875 open Brimhaven Dungeon; the rest pays boats.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Pot",
+        "amount": 27,
+        "howToGet": "Buy on the Grand Exchange, or from a general store for 1 gp each.",
+        "wikiItemId": 1931,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pot.png"
+      },
+      {
+        "nameEn": "Logs",
+        "amount": 27,
+        "howToGet": "Buy on the Grand Exchange, or cut any trees; each bone boils over one set of logs.",
+        "wikiItemId": 1511,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Logs.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a general store for 1 gp.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Ned's Handmade Rope in Draynor Village.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Bullseye lantern",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: a covered light for the Lumbridge Swamp Caves, where a naked flame can explode.",
+        "wikiItemId": 4548,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bullseye_lantern.png"
+      },
+      {
+        "nameEn": "Mirror shield",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a Slayer master for 5,000 coins: worn against the basilisk's gaze.",
+        "wikiItemId": 4156,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mirror_shield.png"
+      },
+      {
+        "nameEn": "Ice cooler",
+        "amount": 1,
+        "howToGet": "Buy from a Slayer master's Slayer Equipment shop: finishes the giant lizard.",
+        "wikiItemId": 6696,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ice_cooler.png"
+      },
+      {
+        "nameEn": "Fishing explosive",
+        "amount": 1,
+        "howToGet": "Buy from a Slayer master's Slayer Equipment shop: brings the Mogre out of the water.",
+        "wikiItemId": 6664,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Fishing_explosive.png"
+      },
+      {
+        "nameEn": "Bronze axe",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: cuts the vines in Brimhaven Dungeon.",
+        "wikiItemId": 1351,
+        "anyOf": [
+          "Iron axe",
+          "Steel axe",
+          "Mithril axe",
+          "Adamant axe",
+          "Rune axe"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_axe.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: werewolves, fire giants, dagannoths and trolls hit back. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Bat",
+      "Undead cow",
+      "Experiment",
+      "Werewolf",
+      "Ghoul",
+      "Zombie",
+      "Rat",
+      "Cave goblin (monster)",
+      "Jackal",
+      "Snake (desert)",
+      "Lizard",
+      "Vulture",
+      "Seagull",
+      "Ice giant",
+      "Mogre",
+      "Jogre",
+      "Moss giant",
+      "Fire giant",
+      "Jailer",
+      "Baby blue dragon",
+      "Mountain troll",
+      "Bunny",
+      "Basilisk",
+      "Dagannoth (Waterbirth Island)",
+      "Terrorbird",
+      "Wolf",
+      "Ogre",
+      "Zogre"
+    ],
+    "reward": "1 QP, 5,000 Prayer XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Odd Old Man"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Coins",
+        "Pot",
+        "Logs",
+        "Tinderbox",
+        "Rope",
+        "Bullseye lantern",
+        "Mirror shield",
+        "Ice cooler",
+        "Fishing explosive",
+        "Bronze axe",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Rag and Bone Man II"
+      }
+    }
   }
 ]

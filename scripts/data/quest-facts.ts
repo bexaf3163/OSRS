@@ -805,6 +805,11 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
+  // Vinegar, Brimhaven's fee and boats take the coins; pots, logs, the rope on the swamp hole, the ice cooler and the explosive are used up.
+  'Rag and Bone Man II': { revision: 15413780, flow: {
+    consumes: [{ name: 'Coins', count: 1027 }, { name: 'Pot', count: 27 }, { name: 'Logs', count: 27 }, { name: 'Rope', count: 1 }, { name: 'Ice cooler', count: 1 }, { name: 'Fishing explosive', count: 1 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
   // 30 coins are spent on the way; the pickaxe stays and the landing site materials are optional.
   'The Heart of Darkness': { revision: 15391669, flow: {
     consumes: [{ name: 'Coins', count: 30 }], receives: [],
@@ -932,6 +937,9 @@ const REVIEWED_CLAUSES = new Set([
   // A Soul's Bane and The Fremennik Isles: every room's foes are in combatFoes.json, their counts in fightMechanics.json kills.
   'The ability to defeat level 45+ enemies.',
   'The ability to kill a level 122 [[Ice Troll King|Troll King]] (Damage can be reduced) and, separately, 10 rock throwing [[ice troll]]s in a [[multicombat area]].',
+  // Rag and Bone Man II: the step brings the mirror shield, and all 28 foes are in combatFoes.json and the combat ledger.
+  'to wield a [[mirror shield]] to kill a [[basilisk]] (though not necessary; see below)',
+  'The ability to kill several high-level monsters',
   // Between a Rock...: the step mines 15 gold ore, so the avatar is level 75 (fightMechanics.json version).
   "The ability to defeat a level 75-125 enemy ''(depends on how much gold you mine)''",
 ].map(clause => clause.toLowerCase()));

@@ -3519,6 +3519,7 @@
   "Purple dye": { "buy": 469, "sell": 250 },
   "Raw slimy eel": { "buy": 37, "sell": 12 },
   "Mist rune": { "buy": 76, "sell": 74 },
-  "Airtight pot": { "buy": 1900, "sell": 1201 }
+  "Airtight pot": { "buy": 1900, "sell": 1201 },
+  "Mirror shield": { "buy": 5363, "sell": 5098 }
  }
 }

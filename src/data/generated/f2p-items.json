@@ -10283,6 +10283,26 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_bait"
   },
   {
+    "id": 6664,
+    "nameEn": "Fishing explosive",
+    "examine": "The jar keeps shaking...I'm scared.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Fishing_explosive.png",
+    "value": 60,
+    "highAlch": 36,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Mount Karuulm",
+        "owner": "Konar quo Maten",
+        "price": 60,
+        "stock": 5000,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fishing_explosive"
+  },
+  {
     "id": 307,
     "nameEn": "Fishing rod",
     "examine": "Useful for catching sardine or herring.",
@@ -12791,6 +12811,25 @@
     "value": 2,
     "highAlch": 1,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ice_arrows"
+  },
+  {
+    "id": 6696,
+    "nameEn": "Ice cooler",
+    "examine": "Contains ice-cold water.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ice_cooler.png",
+    "value": 1,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Mount Karuulm",
+        "owner": "Konar quo Maten",
+        "price": 1,
+        "stock": 5000,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ice_cooler"
   },
   {
     "id": 1580,
@@ -16193,6 +16232,27 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mind_talisman"
+  },
+  {
+    "id": 4156,
+    "nameEn": "Mirror shield",
+    "examine": "I can just about see things in this shield's reflection.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mirror_shield.png",
+    "value": 5000,
+    "highAlch": 3000,
+    "lowAlch": 2000,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Mount Karuulm",
+        "owner": "Konar quo Maten",
+        "price": 5000,
+        "stock": 100,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mirror_shield"
   },
   {
     "id": 4695,

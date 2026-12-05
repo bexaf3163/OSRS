@@ -4001,6 +4001,61 @@
       "evidence": [
         "OSRS Wiki Emissary Brawler (levels 74 and 86), Emissary Conjurer (71), Prince Itzla Arkan (167, 250 Hitpoints, max hit 12), Amoxliatl (quest version 226, 400 Hitpoints, max hit 16) and The Heart of Darkness, read 2026-12-05."
       ]
+    },
+    {
+      "stepId": "S9-117",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Rag and Bone Man II: kill one of each of 27 monsters across Gielinor for its bone, plus the Taverley Dungeon jailer for the key to the baby blue dragons.",
+      "enemies": [
+        { "name": "Bat", "level": 6, "maxHit": 1, "table": true },
+        { "name": "Undead cow", "level": 2, "maxHit": 1, "table": true },
+        { "name": "Experiment", "level": 51, "maxHit": 6, "table": true },
+        { "name": "Werewolf", "level": 88, "maxHit": 8, "table": true },
+        { "name": "Ghoul", "level": 42, "maxHit": 5, "table": true },
+        { "name": "Zombie", "level": 13, "maxHit": 2, "table": true },
+        { "name": "Rat", "level": 1, "maxHit": 0, "table": true },
+        { "name": "Cave goblin (monster)", "level": 3, "maxHit": 1, "table": true },
+        { "name": "Jackal", "level": 21, "maxHit": 3, "table": true },
+        { "name": "Snake (desert)", "level": 5, "maxHit": 1, "table": true },
+        { "name": "Lizard", "level": 42, "maxHit": 5, "table": true },
+        { "name": "Vulture", "level": 31, "maxHit": 5, "table": true },
+        { "name": "Seagull", "level": 2, "maxHit": 0, "table": true },
+        { "name": "Ice giant", "level": 53, "maxHit": 7, "table": true },
+        { "name": "Mogre", "level": 60, "maxHit": 8, "table": true },
+        { "name": "Jogre", "level": 53, "maxHit": 7, "table": true },
+        { "name": "Moss giant", "level": 42, "maxHit": 6, "table": true },
+        { "name": "Fire giant", "level": 86, "maxHit": 11, "table": true },
+        { "name": "Jailer", "level": 47, "maxHit": 5, "table": true },
+        { "name": "Baby blue dragon", "level": 48, "maxHit": 5, "table": true },
+        { "name": "Mountain troll", "level": 69, "maxHit": 11, "table": true },
+        { "name": "Bunny", "level": 2, "maxHit": 0, "table": true },
+        { "name": "Basilisk", "level": 61, "maxHit": 5, "table": true },
+        { "name": "Dagannoth (Waterbirth Island)", "level": 88, "maxHit": 20, "table": true },
+        { "name": "Terrorbird", "level": 28, "maxHit": 3, "table": true },
+        { "name": "Wolf", "level": 64, "maxHit": 6, "table": true },
+        { "name": "Ogre", "level": 53, "maxHit": 7, "table": true },
+        { "name": "Zogre", "level": 44, "maxHit": 5, "table": true }
+      ],
+      "lines": [
+        "1.1",
+        "1.2"
+      ],
+      "assumptions": [
+        "Each monster is fought once; the hardest are the level 88 werewolf and dagannoth, the level 86 fire giant and the level 69 mountain troll. The wolf is the level 64 Feldip Hills version (fightMechanics.json version)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Brutal arrows or Crumble Undead kill the zogre faster; the mirror shield is needed only against the basilisk."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.200.0: new quest; all 28 foes are in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki pages of each foe and Rag and Bone Man II, read 2026-12-06."
+      ]
     }
   ]
 }

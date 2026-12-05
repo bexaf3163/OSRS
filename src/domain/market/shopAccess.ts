@@ -56,6 +56,8 @@ const RULES: Record<string, Rule> = {
   'bartender (the warrens)': { members: true },
   lunderwin: { members: true },
   'multicannon parts for sale': { quest: 'Dwarf Cannon', members: true },
+  // Every Slayer master runs it without a requirement; the Wiki lists Konar's at Mount Karuulm (ice coolers, fishing explosives).
+  'slayer equipment (shop)': { members: true },
   'karamja general store': KARAMJA_BOAT,
   'karamja wines, spirits, and beers': KARAMJA_BOAT,
 };
@@ -68,7 +70,7 @@ const OPEN = new Set([
   "brian's battleaxe bazaar", 'food store', 'rusty anchor inn', "cassie's shield shop", "flynn's mace market", "herquin's gems",
   "wayne's chains! - chainmail specialist", 'falador general store', 'rising sun inn', "bob's brilliant axes", 'lumbridge general store', 'helmet shop',
   'edgeville general store', 'rimmington general store', "rommik's crafty supplies", "diango's toy store", "ned's handmade rope (100% wool)",
-  "drogo's mining emporium", "nurmof's pickaxe shop", 'dwarven shopping store',
+  "drogo's mining emporium", "nurmof's pickaxe shop", 'dwarven shopping store', 'slayer equipment (shop)',
   // Members shops without an entry requirement (RULES blocks them on a free account).
   "pelters' veg stall",
 ]);

@@ -5416,6 +5416,828 @@
       }
     },
     {
+      "name": "Bat",
+      "combat": 6,
+      "members": true,
+      "hitpoints": 8,
+      "attackLevel": 5,
+      "strengthLevel": 5,
+      "defenceLevel": 5,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 2,
+        "slash": 2,
+        "crush": 5,
+        "magic": 2,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 35
+      }
+    },
+    {
+      "name": "Undead cow",
+      "combat": 2,
+      "members": true,
+      "hitpoints": 8,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -15,
+      "defence": {
+        "stab": -21,
+        "slash": -21,
+        "crush": -21,
+        "magic": -21,
+        "ranged": -21
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Werewolf",
+      "version": "Boris",
+      "combat": 88,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 70,
+      "strengthLevel": 70,
+      "defenceLevel": 70,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 60,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Werewolf",
+      "version": "God Wars Dungeon (1)",
+      "combat": 93,
+      "members": true,
+      "hitpoints": 92,
+      "attackLevel": 77,
+      "strengthLevel": 76,
+      "defenceLevel": 85,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": -21,
+        "slash": -21,
+        "crush": -21,
+        "magic": -21,
+        "ranged": -21
+      },
+      "attackStyle": "crush",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Ghoul",
+      "combat": 42,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 30,
+      "strengthLevel": 40,
+      "defenceLevel": 30,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Zombie",
+      "version": "Level 13, 1",
+      "combat": 13,
+      "members": false,
+      "hitpoints": 22,
+      "attackLevel": 8,
+      "strengthLevel": 9,
+      "defenceLevel": 10,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Rat",
+      "version": "Regular",
+      "combat": 1,
+      "members": false,
+      "hitpoints": 2,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -47,
+      "defence": {
+        "stab": -42,
+        "slash": -42,
+        "crush": -42,
+        "magic": -42,
+        "ranged": -42
+      },
+      "attackStyle": "crush",
+      "maxHit": 0,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Cave goblin (monster)",
+      "version": "Blue",
+      "combat": 3,
+      "members": true,
+      "hitpoints": 10,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Jackal",
+      "combat": 21,
+      "members": true,
+      "hitpoints": 27,
+      "attackLevel": 17,
+      "strengthLevel": 18,
+      "defenceLevel": 15,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 10
+      }
+    },
+    {
+      "name": "Snake (desert)",
+      "combat": 5,
+      "members": true,
+      "hitpoints": 6,
+      "attackLevel": 4,
+      "strengthLevel": 5,
+      "defenceLevel": 3,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Lizard",
+      "combat": 42,
+      "members": true,
+      "hitpoints": 40,
+      "attackLevel": 38,
+      "strengthLevel": 36,
+      "defenceLevel": 35,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 15,
+        "crush": 15,
+        "magic": 0,
+        "ranged": 5
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Vulture",
+      "version": "Landed",
+      "combat": 31,
+      "members": true,
+      "hitpoints": 10,
+      "attackLevel": 40,
+      "strengthLevel": 40,
+      "defenceLevel": 10,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Seagull",
+      "version": "Level 2",
+      "combat": 2,
+      "members": false,
+      "hitpoints": 6,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -47,
+      "defence": {
+        "stab": -42,
+        "slash": -42,
+        "crush": -42,
+        "magic": -42,
+        "ranged": -42
+      },
+      "attackStyle": "crush",
+      "maxHit": 0,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Seagull",
+      "version": "Level 3",
+      "combat": 3,
+      "members": false,
+      "hitpoints": 10,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -47,
+      "defence": {
+        "stab": -42,
+        "slash": -42,
+        "crush": -42,
+        "magic": -42,
+        "ranged": -42
+      },
+      "attackStyle": "crush",
+      "maxHit": 0,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Ice giant",
+      "version": "1",
+      "combat": 53,
+      "members": false,
+      "hitpoints": 70,
+      "attackLevel": 40,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 29,
+      "defence": {
+        "stab": 0,
+        "slash": 3,
+        "crush": 2,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 7,
+      "speedTicks": 5,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Ice giant",
+      "version": "Varlamore 1",
+      "combat": 53,
+      "members": true,
+      "hitpoints": 70,
+      "attackLevel": 40,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 29,
+      "defence": {
+        "stab": 0,
+        "slash": 3,
+        "crush": 2,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 7,
+      "speedTicks": 5,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Mogre",
+      "combat": 60,
+      "members": true,
+      "hitpoints": 48,
+      "attackLevel": 58,
+      "strengthLevel": 55,
+      "defenceLevel": 48,
+      "magicLevel": 1,
+      "attackBonus": 22,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 6,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Moss giant",
+      "version": "Level 42",
+      "combat": 42,
+      "members": false,
+      "hitpoints": 60,
+      "attackLevel": 30,
+      "strengthLevel": 30,
+      "defenceLevel": 30,
+      "magicLevel": 1,
+      "attackBonus": 33,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 6,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Moss giant",
+      "version": "Level 48",
+      "combat": 48,
+      "members": true,
+      "hitpoints": 85,
+      "attackLevel": 30,
+      "strengthLevel": 30,
+      "defenceLevel": 30,
+      "magicLevel": 1,
+      "attackBonus": 33,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 6,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Moss giant",
+      "version": "Level 42 (Varlamore)",
+      "combat": 42,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 30,
+      "strengthLevel": 30,
+      "defenceLevel": 30,
+      "magicLevel": 1,
+      "attackBonus": 33,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 6,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Fire giant",
+      "version": "Level 86",
+      "combat": 86,
+      "members": true,
+      "hitpoints": 111,
+      "attackLevel": 65,
+      "strengthLevel": 65,
+      "defenceLevel": 65,
+      "magicLevel": 1,
+      "attackBonus": 29,
+      "defence": {
+        "stab": 0,
+        "slash": 3,
+        "crush": 2,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 11,
+      "speedTicks": 5,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Fire giant",
+      "version": "Level 104",
+      "combat": 104,
+      "members": true,
+      "hitpoints": 130,
+      "attackLevel": 65,
+      "strengthLevel": 65,
+      "defenceLevel": 120,
+      "magicLevel": 1,
+      "attackBonus": 50,
+      "defence": {
+        "stab": 20,
+        "slash": 10,
+        "crush": 10,
+        "magic": 50,
+        "ranged": -10
+      },
+      "attackStyle": "slash",
+      "maxHit": 10,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "water",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Fire giant",
+      "version": "Level 109",
+      "combat": 109,
+      "members": true,
+      "hitpoints": 150,
+      "attackLevel": 90,
+      "strengthLevel": 80,
+      "defenceLevel": 65,
+      "magicLevel": 1,
+      "attackBonus": 29,
+      "defence": {
+        "stab": 0,
+        "slash": 3,
+        "crush": 2,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 13,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "water",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Baby blue dragon",
+      "version": "1",
+      "combat": 48,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 40,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 50,
+        "crush": 50,
+        "magic": 40,
+        "ranged": 30
+      },
+      "attackStyle": "slash",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Mountain troll",
+      "version": "Level 69",
+      "combat": 69,
+      "members": true,
+      "hitpoints": 90,
+      "attackLevel": 40,
+      "strengthLevel": 75,
+      "defenceLevel": 40,
+      "magicLevel": 0,
+      "attackBonus": 20,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 10,
+        "magic": 200,
+        "ranged": 40
+      },
+      "attackStyle": "crush",
+      "maxHit": 11,
+      "speedTicks": 6,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Mountain troll",
+      "version": "Level 71",
+      "combat": 71,
+      "members": true,
+      "hitpoints": 90,
+      "attackLevel": 40,
+      "strengthLevel": 90,
+      "defenceLevel": 25,
+      "magicLevel": 0,
+      "attackBonus": 20,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 10,
+        "magic": 200,
+        "ranged": 40
+      },
+      "attackStyle": "crush",
+      "maxHit": 13,
+      "speedTicks": 6,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Bunny",
+      "version": "1",
+      "combat": 2,
+      "members": true,
+      "hitpoints": 5,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": -47,
+      "defence": {
+        "stab": -42,
+        "slash": -42,
+        "crush": -42,
+        "magic": -42,
+        "ranged": -42
+      },
+      "attackStyle": "crush",
+      "maxHit": 0,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Basilisk",
+      "combat": 61,
+      "members": true,
+      "hitpoints": 75,
+      "attackLevel": 30,
+      "strengthLevel": 45,
+      "defenceLevel": 75,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 0,
+        "magic": 20,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "earth",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Dagannoth (Waterbirth Island)",
+      "version": "Level 88",
+      "combat": 88,
+      "members": true,
+      "hitpoints": 85,
+      "attackLevel": 100,
+      "strengthLevel": 10,
+      "defenceLevel": 75,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 90,
+        "magic": 200,
+        "ranged": 150
+      },
+      "attackStyle": "ranged",
+      "maxHit": 20,
+      "speedTicks": 3,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 35
+      }
+    },
+    {
+      "name": "Dagannoth (Waterbirth Island)",
+      "version": "Level 90",
+      "combat": 90,
+      "members": true,
+      "hitpoints": 95,
+      "attackLevel": 76,
+      "strengthLevel": 78,
+      "defenceLevel": 65,
+      "magicLevel": 1,
+      "attackBonus": 50,
+      "defence": {
+        "stab": 50,
+        "slash": 50,
+        "crush": 50,
+        "magic": 50,
+        "ranged": 50
+      },
+      "attackStyle": "stab",
+      "maxHit": 15,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "earth",
+        "percent": 35
+      }
+    },
+    {
+      "name": "Terrorbird",
+      "version": "1",
+      "combat": 28,
+      "members": true,
+      "hitpoints": 34,
+      "attackLevel": 23,
+      "strengthLevel": 23,
+      "defenceLevel": 19,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Zogre",
+      "combat": 44,
+      "members": true,
+      "hitpoints": 71,
+      "attackLevel": 20,
+      "strengthLevel": 36,
+      "defenceLevel": 35,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,
@@ -5506,60 +6328,6 @@
       "maxHit": 0,
       "speedTicks": 4,
       "aggressive": false
-    },
-    {
-      "name": "Seagull",
-      "version": "Level 2",
-      "combat": 2,
-      "members": false,
-      "hitpoints": 6,
-      "attackLevel": 1,
-      "strengthLevel": 1,
-      "defenceLevel": 1,
-      "magicLevel": 1,
-      "attackBonus": -47,
-      "defence": {
-        "stab": -42,
-        "slash": -42,
-        "crush": -42,
-        "magic": -42,
-        "ranged": -42
-      },
-      "attackStyle": "crush",
-      "maxHit": 0,
-      "speedTicks": 4,
-      "aggressive": false,
-      "weakness": {
-        "element": "air",
-        "percent": 20
-      }
-    },
-    {
-      "name": "Seagull",
-      "version": "Level 3",
-      "combat": 3,
-      "members": false,
-      "hitpoints": 10,
-      "attackLevel": 1,
-      "strengthLevel": 1,
-      "defenceLevel": 1,
-      "magicLevel": 1,
-      "attackBonus": -47,
-      "defence": {
-        "stab": -42,
-        "slash": -42,
-        "crush": -42,
-        "magic": -42,
-        "ranged": -42
-      },
-      "attackStyle": "crush",
-      "maxHit": 0,
-      "speedTicks": 4,
-      "aggressive": false,
-      "weakness": {
-        "element": "air",
-        "percent": 20
-      }
     },
     {
       "name": "Monk",
@@ -5904,87 +6672,6 @@
       "weakness": {
         "element": "earth",
         "percent": 20
-      }
-    },
-    {
-      "name": "Moss giant",
-      "version": "Level 42",
-      "combat": 42,
-      "members": false,
-      "hitpoints": 60,
-      "attackLevel": 30,
-      "strengthLevel": 30,
-      "defenceLevel": 30,
-      "magicLevel": 1,
-      "attackBonus": 33,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "crush",
-      "maxHit": 6,
-      "speedTicks": 6,
-      "aggressive": true,
-      "weakness": {
-        "element": "fire",
-        "percent": 50
-      }
-    },
-    {
-      "name": "Moss giant",
-      "version": "Level 48",
-      "combat": 48,
-      "members": true,
-      "hitpoints": 85,
-      "attackLevel": 30,
-      "strengthLevel": 30,
-      "defenceLevel": 30,
-      "magicLevel": 1,
-      "attackBonus": 33,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "crush",
-      "maxHit": 6,
-      "speedTicks": 6,
-      "aggressive": true,
-      "weakness": {
-        "element": "fire",
-        "percent": 50
-      }
-    },
-    {
-      "name": "Moss giant",
-      "version": "Level 42 (Varlamore)",
-      "combat": 42,
-      "members": true,
-      "hitpoints": 60,
-      "attackLevel": 30,
-      "strengthLevel": 30,
-      "defenceLevel": 30,
-      "magicLevel": 1,
-      "attackBonus": 33,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "crush",
-      "maxHit": 6,
-      "speedTicks": 6,
-      "aggressive": true,
-      "weakness": {
-        "element": "fire",
-        "percent": 50
       }
     },
     {

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-111 stages: 83 retained, 27 revised, 0 with a branch, 1 deferred.
+112 stages: 84 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -119,6 +119,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-114 Twilight's Promise | quest-fight | yes | Knight of Varlamore (Twilight's Promise) (81), Cultist (34) | melee | Knight of Varlamore (Twilight's Promise), Cultist | Lobster 10 | Retain |
 | S9-115 Meat and Greet | quest-fight | yes | Dire Wolf Alpha (113), Minotaur (Meat and Greet) (193) | melee | Dire Wolf Alpha, Minotaur (Meat and Greet) | Lobster 10 | Retain |
 | S9-116 The Heart of Darkness | quest-fight | yes | Emissary Brawler (86), Emissary Conjurer (71), Prince Itzla Arkan (167), Amoxliatl (226) | melee | Emissary Brawler, Emissary Conjurer, Prince Itzla Arkan, Amoxliatl | Lobster 20 | Retain |
+| S9-117 Rag and Bone Man II | quest-fight | yes | Bat (6), Undead cow (2), Experiment (51), Werewolf (88), Ghoul (42), Zombie (13), Rat (1), Cave goblin (monster) (3), Jackal (21), Snake (desert) (5), Lizard (42), Vulture (31), Seagull (2), Ice giant (53), Mogre (60), Jogre (53), Moss giant (42), Fire giant (86), Jailer (47), Baby blue dragon (48), Mountain troll (69), Bunny (2), Basilisk (61), Dagannoth (Waterbirth Island) (88), Terrorbird (28), Wolf (64), Ogre (53), Zogre (44) | melee | Bat, Undead cow, Experiment, Werewolf, Ghoul, Zombie, Rat, Cave goblin (monster), Jackal, Snake (desert), Lizard, Vulture, Seagull, Ice giant, Mogre, Jogre, Moss giant, Fire giant, Jailer, Baby blue dragon, Mountain troll, Bunny, Basilisk, Dagannoth (Waterbirth Island), Terrorbird, Wolf, Ogre, Zogre | Lobster 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2687,4 +2688,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki Emissary Brawler (levels 74 and 86), Emissary Conjurer (71), Prince Itzla Arkan (167, 250 Hitpoints, max hit 12), Amoxliatl (quest version 226, 400 Hitpoints, max hit 16) and The Heart of Darkness, read 2026-12-05.
+
+## S9-117 Rag and Bone Man II
+
+**Retain.** Rag and Bone Man II: kill one of each of 27 monsters across Gielinor for its bone, plus the Taverley Dungeon jailer for the key to the baby blue dragons.
+
+Quest stage lines: 1.1, 1.2.
+
+Assumptions:
+
+- Each monster is fought once; the hardest are the level 88 werewolf and dagannoth, the level 86 fire giant and the level 69 mountain troll. The wolf is the level 64 Feldip Hills version (fightMechanics.json version).
+
+Alternatives:
+
+- Brutal arrows or Crumble Undead kill the zogre faster; the mirror shield is needed only against the basilisk.
+
+Changed:
+
+- 2.200.0: new quest; all 28 foes are in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki pages of each foe and Rag and Bone Man II, read 2026-12-06.
 

@@ -18,6 +18,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', "Rat's tail", 'Burnt meat', 'R
   'Vanilla pod', 'Dramen branch',
   // Otto hands out the barbarian rod for Barbarian Fishing.
   'Barbarian rod']);
+// Sold only by the Slayer Equipment shop, never on the exchange: the gate prices them from the shop row in the item data.
+const SHOP_ONLY = new Set(['Ice cooler', 'Fishing explosive']);
 
 describe('route gate prices', () => {
   it('every item a route step or a training method asks for has a fixed gate price, so the route gate does not stop 25 minutes in', () => {
@@ -25,7 +27,7 @@ describe('route gate prices', () => {
     const kit = (JSON.parse(readFileSync('src/data/authored/trainingMethods.json', 'utf8')) as { methods: { needs?: { type: string; name?: string }[] }[] }).methods
       .flatMap((m) => (m.needs ?? []).filter((n) => n.type === 'item').map((n) => n.name ?? ''));
     const missing = [...new Set([...allSteps.flatMap((s) => (s.itemsRequired ?? []).map((i) => i.nameEn)), ...kit])]
-      .filter((name) => name !== 'Coins' && !prices[name] && !QUEST_GIVEN.has(name));
+      .filter((name) => name !== 'Coins' && !prices[name] && !QUEST_GIVEN.has(name) && !SHOP_ONLY.has(name));
     expect(missing).toEqual([]);
   });
 });

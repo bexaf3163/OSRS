@@ -148904,7 +148904,7 @@
       },
       {
        "t": "Remove the pot from the pot-boiler.",
-       "s": "Take the pot from the pot-boiler.",
+       "s": "Remove the pot from the pot-boiler.",
        "k": "removePot",
        "at": [
         3360,
@@ -153893,6 +153893,923 @@
        "hl": {
         "npc": [
          13694
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-117": {
+   "var": [
+    "varp",
+    714
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to the Odd Old Man north of the Digsite, north of the Limestone mine"
+     ]
+    },
+    {
+     "title": "Gathering the bones",
+     "steps": [
+      "Gather the following bones by killing the appropriate monsters (listed locations are the most convenient ones):",
+      "Note: 40 Slayer and a mirror shield are required to kill basilisks.",
+      "Note: It is possible to kill Basilisks without a Mirror shield by using poison and multiple rings of recoil for melee, or by using a safespot across some rocks for ranged or magic."
+     ]
+    },
+    {
+     "title": "Polishing the bones",
+     "steps": [
+      "Talk to Fortunato located in Draynor marketplace and buy 27 jug of vinegar.",
+      "Use all of the jugs of vinegar with all the pots to make 27 pots of vinegar.",
+      "Use all of the bones with your pots of vinegar to get 27 bones in vinegar.",
+      "Return back to the Odd Old Man and use the bones on the fire next to him to clean them.",
+      "Talk to the Odd Old Man.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Finish Rag and Bone Man I.",
+       "s": "Finish Rag and Bone Man I.",
+       "k": "finishP1",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Finish Rag and Bone Man I.",
+       "s": "Finish Rag and Bone Man I.",
+       "k": "finishP1",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Finish Rag and Bone Man I.",
+       "s": "Finish Rag and Bone Man I.",
+       "k": "finishP1",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Finish Rag and Bone Man I.",
+       "s": "Finish Rag and Bone Man I.",
+       "k": "finishP1",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Kill a bat south of the Odd Old Man and pick up its wing.",
+       "s": "Kill a bat south of the Odd Old Man for its wing.",
+       "k": "killBat",
+       "at": [
+        3367,
+        3486,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2827
+        ]
+       }
+      },
+      {
+       "t": "Pick up the bone.",
+       "s": "Pick up the bone.",
+       "k": "pickupBone"
+      },
+      {
+       "t": "Kill an undead cow west of the Ectofuntus and pick up its ribs.",
+       "s": "Kill an undead cow west of the Ectofuntus for its ribs.",
+       "k": "killUndeadCow",
+       "at": [
+        3617,
+        3526,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2992
+        ]
+       }
+      },
+      {
+       "t": "Enter the Experiment Cave near Castle Fenkenstrain.",
+       "s": "Enter the Experiment Cave near Castle Fenkenstrain.",
+       "k": "enterExperimentCave",
+       "at": [
+        3578,
+        3528,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5167
+        ]
+       }
+      },
+      {
+       "t": "Kill an experiment in the cave and pick up its bone.",
+       "s": "Kill an experiment for its bone.",
+       "k": "killExperiment",
+       "at": [
+        3557,
+        9946,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1274
+        ]
+       }
+      },
+      {
+       "t": "Kill a Canifis citizen in werewolf form and pick up its bone. Do not use wolfbane.",
+       "s": "Kill a werewolf in Canifis for its bone.",
+       "k": "killWerewolf",
+       "at": [
+        3491,
+        3487,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2611
+        ]
+       }
+      },
+      {
+       "t": "Kill a ghoul west of Canifis and pick up its bone.",
+       "s": "Kill a ghoul west of Canifis for its bone.",
+       "k": "killGhoul",
+       "at": [
+        3434,
+        3461,
+        0
+       ],
+       "hl": {
+        "npc": [
+         289
+        ]
+       }
+      },
+      {
+       "t": "Go down the manhole south-east of Varrock Castle into the Varrock Sewers.",
+       "s": "Go down into the Varrock Sewers.",
+       "k": "enterSewer",
+       "at": [
+        3237,
+        3458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         882
+        ]
+       }
+      },
+      {
+       "t": "Kill a zombie in the sewers and pick up its bone.",
+       "s": "Kill a zombie in the sewers for its bone.",
+       "k": "killZombie",
+       "at": [
+        3244,
+        9892,
+        0
+       ],
+       "hl": {
+        "npc": [
+         41
+        ]
+       }
+      },
+      {
+       "t": "Kill a rat in the sewers and pick up its bone.",
+       "s": "Kill a rat in the sewers for its bone.",
+       "k": "killRat",
+       "at": [
+        3244,
+        9892,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1020
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the hole to the Lumbridge Swamp Caves.",
+       "s": "Use a rope on the hole to the swamp caves.",
+       "k": "addRope",
+       "at": [
+        3169,
+        3172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5947
+        ]
+       }
+      },
+      {
+       "t": "Climb down the hole to the Lumbridge Swamp Caves with your light source.",
+       "s": "Enter the Lumbridge Swamp Caves.",
+       "k": "enterSwamp",
+       "at": [
+        3169,
+        3172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5947
+        ]
+       }
+      },
+      {
+       "t": "Leave Juna's room for the Lumbridge Swamp Caves.",
+       "s": "Leave Juna's room for the swamp caves.",
+       "k": "leaveJunaRoom",
+       "at": [
+        3219,
+        9534,
+        2
+       ],
+       "hl": {
+        "obj": [
+         6658
+        ]
+       }
+      },
+      {
+       "t": "Kill a cave goblin in the east of the swamp caves and pick up its skull. Keep to the marked tiles to avoid the wall beasts.",
+       "s": "Kill a cave goblin in the swamp caves for its skull.",
+       "k": "killCaveGoblin",
+       "at": [
+        3248,
+        9574,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2268
+        ]
+       }
+      },
+      {
+       "t": "Kill a jackal north of Nardah and pick up its bone.",
+       "s": "Kill a jackal north of Nardah for its bone.",
+       "k": "killJackal",
+       "at": [
+        3400,
+        2997,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4185
+        ]
+       }
+      },
+      {
+       "t": "Kill a desert snake north of Nardah and pick up its spine.",
+       "s": "Kill a desert snake north of Nardah for its spine.",
+       "k": "killSnake",
+       "at": [
+        3400,
+        3035,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3544
+        ]
+       }
+      },
+      {
+       "t": "Kill a giant lizard north of Nardah, finishing it with an ice cooler, and pick up its bone.",
+       "s": "Kill a giant lizard north of Nardah for its bone.",
+       "k": "killLizard",
+       "at": [
+        3439,
+        3036,
+        0
+       ],
+       "hl": {
+        "npc": [
+         458
+        ]
+       }
+      },
+      {
+       "t": "Kill a landed vulture south-west of Nardah and pick up its wing.",
+       "s": "Kill a vulture south-west of Nardah for its wing.",
+       "k": "killVulture",
+       "at": [
+        3348,
+        2875,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1267
+        ]
+       }
+      },
+      {
+       "t": "Kill a seagull on the Port Sarim docks and pick up its wing.",
+       "s": "Kill a seagull on the Port Sarim docks for its wing.",
+       "k": "killSeagull",
+       "at": [
+        3033,
+        3235,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1338
+        ]
+       }
+      },
+      {
+       "t": "Enter the Asgarnian Ice Dungeon south of Port Sarim.",
+       "s": "Enter the Asgarnian Ice Dungeon.",
+       "k": "enterAsgarniaDungeon",
+       "at": [
+        3008,
+        3150,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1738
+        ]
+       }
+      },
+      {
+       "t": "Kill an ice giant at the end of the dungeon and pick up its ribs.",
+       "s": "Kill an ice giant in the dungeon for its ribs.",
+       "k": "killIceGiant",
+       "at": [
+        3059,
+        9576,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2086
+        ]
+       }
+      },
+      {
+       "t": "Throw a fishing explosive into the water at Mudskipper Point to bring out a Mogre.",
+       "s": "Throw a fishing explosive at Mudskipper Point.",
+       "k": "throwExplosive",
+       "at": [
+        2982,
+        3113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10087
+        ]
+       },
+       "need": "Fishing explosive"
+      },
+      {
+       "t": "Kill the Mogre and pick up its bone.",
+       "s": "Kill the Mogre for its bone.",
+       "k": "killMogre",
+       "at": [
+        2988,
+        3111,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2592
+        ]
+       }
+      },
+      {
+       "t": "Kill a jogre on Karamja and pick up its bone.",
+       "s": "Kill a jogre on Karamja for its bone.",
+       "k": "killJogre",
+       "at": [
+        2921,
+        3051,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2094
+        ]
+       }
+      },
+      {
+       "t": "Enter Brimhaven Dungeon (875 coins and an axe for the vines).",
+       "s": "Enter Brimhaven Dungeon.",
+       "k": "enterBrimhavenDungeon",
+       "at": [
+        2745,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20876
+        ]
+       }
+      },
+      {
+       "t": "Kill a moss giant near the dungeon entrance and pick up its bone.",
+       "s": "Kill a moss giant in the dungeon for its bone.",
+       "k": "killMossGiant",
+       "at": [
+        2654,
+        9565,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2090
+        ]
+       }
+      },
+      {
+       "t": "Kill a fire giant deep in the dungeon and pick up its bone.",
+       "s": "Kill a fire giant deep in the dungeon for its bone.",
+       "k": "killFireGiant",
+       "at": [
+        2662,
+        9494,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2075
+        ]
+       }
+      },
+      {
+       "t": "Go to Taverley Dungeon; without Agility 70 you get the dusty key inside.",
+       "s": "Enter Taverley Dungeon.",
+       "k": "enterTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
+       "t": "Go to the Black Knights' Base in Taverley Dungeon and kill the Jailer in the east for a jail key.",
+       "s": "Kill the Jailer in the Black Knights' Base for a jail key.",
+       "k": "killJailerForKey",
+       "at": [
+        2930,
+        9692,
+        0
+       ],
+       "hl": {
+        "npc": [
+         300
+        ]
+       }
+      },
+      {
+       "t": "Pick up the jail key.",
+       "s": "Pick up the jail key.",
+       "k": "pickUpJailKey"
+      },
+      {
+       "t": "Open the south door with the jail key and talk to Velrak for a dusty key.",
+       "s": "Free Velrak with the jail key for a dusty key.",
+       "k": "getDustyFromAdventurer",
+       "at": [
+        2930,
+        9685,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4925
+        ]
+       }
+      },
+      {
+       "t": "With Agility 70, squeeze through the obstacle pipe.",
+       "s": "Squeeze through the obstacle pipe.",
+       "k": "goThroughPipe",
+       "at": [
+        2888,
+        9799,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16509
+        ]
+       }
+      },
+      {
+       "t": "Open the gate to the deeper Taverley Dungeon with the dusty key.",
+       "s": "Open the gate to the deeper dungeon with the dusty key.",
+       "k": "enterDeeperTaverley",
+       "at": [
+        2924,
+        9803,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2623
+        ]
+       }
+      },
+      {
+       "t": "Kill a baby blue dragon and pick up its bone. South-east, near the lava, no adult dragons come.",
+       "s": "Kill a baby blue dragon for its bone.",
+       "k": "killBabyBlueDragon",
+       "at": [
+        2906,
+        9802,
+        0
+       ],
+       "hl": {
+        "npc": [
+         241
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave north-east of Rellekka.",
+       "s": "Enter the cave north-east of Rellekka.",
+       "k": "enterKeldagrimCave",
+       "at": [
+        2732,
+        3713,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5008
+        ]
+       }
+      },
+      {
+       "t": "Kill a troll in the cave and pick up its bone.",
+       "s": "Kill a troll in the cave for its bone.",
+       "k": "killTroll",
+       "at": [
+        2830,
+        10107,
+        0
+       ],
+       "hl": {
+        "npc": [
+         936
+        ]
+       }
+      },
+      {
+       "t": "Kill a rabbit south-east of Rellekka and pick up its bone.",
+       "s": "Kill a rabbit south-east of Rellekka for its bone.",
+       "k": "killRabbit",
+       "at": [
+        2738,
+        3637,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3902
+        ]
+       }
+      },
+      {
+       "t": "Enter the Fremennik Slayer Dungeon with your mirror shield.",
+       "s": "Enter the Fremennik Slayer Dungeon.",
+       "k": "enterFremmyDungeon",
+       "at": [
+        2798,
+        3615,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2123
+        ]
+       }
+      },
+      {
+       "t": "Kill a basilisk in the middle of the dungeon, wearing the mirror shield, and pick up its bone.",
+       "s": "Kill a basilisk with the mirror shield on for its bone.",
+       "k": "killBasilisk",
+       "at": [
+        2743,
+        10010,
+        0
+       ],
+       "hl": {
+        "npc": [
+         417
+        ]
+       }
+      },
+      {
+       "t": "Travel to Waterbirth Island with Jarvald in Rellekka.",
+       "s": "Sail to Waterbirth Island with Jarvald.",
+       "k": "travelToWaterbirth",
+       "at": [
+        2620,
+        3685,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5937
+        ]
+       }
+      },
+      {
+       "t": "Enter the Waterbirth Island dungeon.",
+       "s": "Enter the Waterbirth Island dungeon.",
+       "k": "enterWaterbirthDungeon",
+       "at": [
+        2521,
+        3740,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8929
+        ]
+       }
+      },
+      {
+       "t": "Kill a dagannoth in the dungeon and pick up its ribs.",
+       "s": "Kill a dagannoth in the dungeon for its ribs.",
+       "k": "killDagannoth",
+       "at": [
+        2452,
+        10146,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3185
+        ]
+       }
+      },
+      {
+       "t": "Kill a terrorbird in the Tree Gnome Stronghold and pick up its wing.",
+       "s": "Kill a terrorbird in the Gnome Stronghold for its wing.",
+       "k": "killTerrorbird",
+       "at": [
+        2379,
+        3433,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2064
+        ]
+       }
+      },
+      {
+       "t": "Kill a wolf in the Feldip Hills and pick up its bone.",
+       "s": "Kill a wolf in the Feldip Hills for its bone.",
+       "k": "killWolf",
+       "at": [
+        2591,
+        2966,
+        0
+       ],
+       "hl": {
+        "npc": [
+         106
+        ]
+       }
+      },
+      {
+       "t": "Kill an ogre in the Feldip Hills and pick up its ribs.",
+       "s": "Kill an ogre in the Feldip Hills for its ribs.",
+       "k": "killOgre",
+       "at": [
+        2570,
+        2975,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2095
+        ]
+       }
+      },
+      {
+       "t": "Kill a zogre in Jiggig and pick up its bone. Brutal arrows or Crumble Undead hurt it most.",
+       "s": "Kill a zogre in Jiggig for its bone.",
+       "k": "killZogre",
+       "at": [
+        2460,
+        3048,
+        0
+       ],
+       "hl": {
+        "npc": [
+         866
+        ]
+       }
+      },
+      {
+       "t": "Buy 27 jugs of vinegar from Fortunato in Draynor Village, then use them on pots.",
+       "s": "Buy 27 jugs of vinegar from Fortunato in Draynor Village.",
+       "k": "makePotOfVinegar",
+       "need": "Pot",
+       "at": [
+        3085,
+        3251,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1260
+        ]
+       }
+      },
+      {
+       "t": "Use the bones on the pots of vinegar.",
+       "s": "Use the bones on the pots of vinegar.",
+       "k": "useBonesOnVinegar"
+      },
+      {
+       "t": "Place logs under the pot-boiler near the Odd Old Man. If every bone is already polished, go straight to the Odd Old Man.",
+       "s": "Place logs under the pot-boiler near the Odd Old Man.",
+       "k": "placeLogs",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Add a bone to the pot boiler.",
+       "s": "Add a bone to the pot boiler.",
+       "k": "useBoneOnBoiler",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Light the logs under the pot-boiler.",
+       "s": "Light the logs under the pot-boiler.",
+       "k": "lightLogs",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Wait for the bones to be cleaned. You can hop worlds to make this happen instantly.",
+       "s": "Wait for the bone to be cleaned; hopping worlds makes it instant.",
+       "k": "waitForCooking"
+      },
+      {
+       "t": "Remove the pot from the pot-boiler.",
+       "s": "Remove the pot from the pot-boiler.",
+       "k": "removePot",
+       "at": [
+        3360,
+        3505,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14004
+        ]
+       }
+      },
+      {
+       "t": "Give the Odd Old Man the bones.",
+       "s": "Give the Odd Old Man the bones.",
+       "k": "giveBones",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
+        ]
+       }
+      },
+      {
+       "t": "Repeat the steps until all the bones are cleaned.",
+       "s": "Repeat the steps until all the bones are cleaned.",
+       "k": "repeatSteps"
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man to finish.",
+       "s": "Talk to the Odd Old Man to finish.",
+       "k": "talkToFinish",
+       "at": [
+        3362,
+        3502,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1259
         ]
        }
       }

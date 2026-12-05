@@ -435,6 +435,11 @@
       "version": "Quest",
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere" },
       "facts": ["The quest version has 400 Hitpoints instead of 520. Protect from Magic blocks her standard attack; the ice spikes and icy pools still deal typeless damage, which the estimate does not count (OSRS Wiki The Heart of Darkness)."]
+    },
+    "Wolf": {
+      "url": "https://oldschool.runescape.wiki/w/Wolf",
+      "version": "Level 64",
+      "facts": ["The route fights wolves in the Feldip Hills (Big Chompy Bird Hunting, Rag and Bone Man II), where they are level 64 (OSRS Wiki Wolf)."]
     }
   }
 }
