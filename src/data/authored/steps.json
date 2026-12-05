@@ -17040,6 +17040,174 @@
     "optional": true
   },
   {
+    "id": "S9-106",
+    "stage": 9,
+    "type": "quest",
+    "title": "Recipe for Disaster/Freeing Sir Amik Varze",
+    "qp": 1,
+    "requires": [
+      "S9-84",
+      "S9-05",
+      "S9-44",
+      "S9-66",
+      "S7-01"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze/Quick_guide",
+    "npc": {
+      "nameEn": "Sir Amik Varze",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Sir_Amik_Varze",
+      "floor": "Ground floor"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Bucket of milk",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Culinaromancer's Chest in Lumbridge Castle basement for 6 gp.",
+        "wikiItemId": 1927,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bucket_of_milk.png"
+      },
+      {
+        "nameEn": "Pot of cream",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Culinaromancer's Chest in Lumbridge Castle basement for 2 gp.",
+        "wikiItemId": 2130,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_cream.png"
+      },
+      {
+        "nameEn": "Pot of cornflour",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 7468,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_cornflour.png"
+      },
+      {
+        "nameEn": "Vanilla pod",
+        "amount": 1,
+        "howToGet": "Pick it from the vanilla plants near the south-west coast of the Kharazi Jungle.",
+        "wikiItemId": 7465,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Vanilla_pod.png"
+      },
+      {
+        "nameEn": "Bronze axe",
+        "amount": 1,
+        "howToGet": "Any axe: buy one on the Grand Exchange.",
+        "wikiItemId": 1351,
+        "anyOf": [
+          "Iron axe",
+          "Steel axe",
+          "Black axe",
+          "Mithril axe",
+          "Adamant axe",
+          "Rune axe",
+          "Dragon axe"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_axe.png"
+      },
+      {
+        "nameEn": "Machete",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Little Shop of Horace in Hosidius for 50 gp.",
+        "wikiItemId": 975,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Machete.png"
+      },
+      {
+        "nameEn": "Dramen staff",
+        "amount": 1,
+        "howToGet": "From Lost City.",
+        "wikiItemId": 772,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dramen_staff.png"
+      },
+      {
+        "nameEn": "Dramen branch",
+        "amount": 1,
+        "howToGet": "Cut it from the Dramen tree in the Entrana Dungeon with the zombies' bronze axe: Entrana bans weapons.",
+        "wikiItemId": 771,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dramen_branch.png"
+      },
+      {
+        "nameEn": "Pestle and mortar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 4 gp.",
+        "wikiItemId": 233,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
+      },
+      {
+        "nameEn": "Raw chicken",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Food Store in Port Sarim for 1 gp.",
+        "wikiItemId": 2138,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Raw_chicken.png"
+      },
+      {
+        "nameEn": "Anti-dragon shield",
+        "amount": 1,
+        "howToGet": "Free from Duke Horacio in Lumbridge Castle, or buy on the Grand Exchange.",
+        "wikiItemId": 1540,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Anti-dragon_shield.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: the level 227 black dragon is fought up close. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Evil Chicken (Recipe for Disaster)",
+      "Black dragon"
+    ],
+    "reward": "1 QP, 4,000 Cooking XP, 4,000 Hitpoints XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Sir Amik Varze"
+      ],
+      "dialogChoices": [
+        "More...",
+        "Protecting Sir Amik Varze",
+        "I'd just like to ask you something.",
+        "Strange beasts",
+        "The Evil Chicken",
+        "Please flambe this creme brulee for me."
+      ],
+      "highlightItems": [
+        "Bucket of milk",
+        "Pot of cream",
+        "Pot of cornflour",
+        "Vanilla pod",
+        "Bronze axe",
+        "Machete",
+        "Dramen staff",
+        "Dramen branch",
+        "Pestle and mortar",
+        "Raw chicken",
+        "Anti-dragon shield"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Recipe for Disaster - Sir Amik Varze"
+      }
+    },
+    "optional": true,
+    "mapLocation": {
+      "x": 3213,
+      "y": 3221,
+      "plane": 0,
+      "label": "Lumbridge Castle dining room"
+    }
+  },
+  {
     "id": "S9-107",
     "stage": 9,
     "type": "quest",
@@ -17310,173 +17478,6 @@
         "type": "QUEST_COMPLETED",
         "questName": "Darkness of Hallowvale"
       }
-    }
-  },
-  {
-    "id": "S9-106",
-    "stage": 9,
-    "type": "quest",
-    "title": "Recipe for Disaster/Freeing Sir Amik Varze",
-    "qp": 1,
-    "requires": [
-      "S9-84",
-      "S9-05",
-      "S9-44",
-      "S9-66",
-      "S7-01"
-    ],
-    "membersOnly": true,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze",
-    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_Sir_Amik_Varze/Quick_guide",
-    "npc": {
-      "nameEn": "Sir Amik Varze",
-      "wikiUrl": "https://oldschool.runescape.wiki/w/Sir_Amik_Varze"
-    },
-    "itemsRequired": [
-      {
-        "nameEn": "Bucket of milk",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Culinaromancer's Chest in Lumbridge Castle basement for 6 gp.",
-        "wikiItemId": 1927,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Bucket_of_milk.png"
-      },
-      {
-        "nameEn": "Pot of cream",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Culinaromancer's Chest in Lumbridge Castle basement for 2 gp.",
-        "wikiItemId": 2130,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_cream.png"
-      },
-      {
-        "nameEn": "Pot of cornflour",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange.",
-        "wikiItemId": 7468,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_cornflour.png"
-      },
-      {
-        "nameEn": "Vanilla pod",
-        "amount": 1,
-        "howToGet": "Pick it from the vanilla plants near the south-west coast of the Kharazi Jungle.",
-        "wikiItemId": 7465,
-        "inStep": true,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Vanilla_pod.png"
-      },
-      {
-        "nameEn": "Bronze axe",
-        "amount": 1,
-        "howToGet": "Any axe: buy one on the Grand Exchange.",
-        "wikiItemId": 1351,
-        "anyOf": [
-          "Iron axe",
-          "Steel axe",
-          "Black axe",
-          "Mithril axe",
-          "Adamant axe",
-          "Rune axe",
-          "Dragon axe"
-        ],
-        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_axe.png"
-      },
-      {
-        "nameEn": "Machete",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Little Shop of Horace in Hosidius for 50 gp.",
-        "wikiItemId": 975,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Machete.png"
-      },
-      {
-        "nameEn": "Dramen staff",
-        "amount": 1,
-        "howToGet": "From Lost City.",
-        "wikiItemId": 772,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Dramen_staff.png"
-      },
-      {
-        "nameEn": "Dramen branch",
-        "amount": 1,
-        "howToGet": "Cut it from the Dramen tree in the Entrana Dungeon with the zombies' bronze axe: Entrana bans weapons.",
-        "wikiItemId": 771,
-        "inStep": true,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Dramen_branch.png"
-      },
-      {
-        "nameEn": "Pestle and mortar",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 4 gp.",
-        "wikiItemId": 233,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
-      },
-      {
-        "nameEn": "Raw chicken",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Food Store in Port Sarim for 1 gp.",
-        "wikiItemId": 2138,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Raw_chicken.png"
-      },
-      {
-        "nameEn": "Anti-dragon shield",
-        "amount": 1,
-        "howToGet": "Free from Duke Horacio in Lumbridge Castle, or buy on the Grand Exchange.",
-        "wikiItemId": 1540,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Anti-dragon_shield.png"
-      },
-      {
-        "nameEn": "Lobster",
-        "amount": 10,
-        "howToGet": "Buy on the Grand Exchange: the level 227 black dragon is fought up close. Preparation sizes the amount for your levels and armour.",
-        "wikiItemId": 379,
-        "heals": 12,
-        "anyOf": [
-          "Swordfish",
-          "Monkfish",
-          "Shark"
-        ],
-        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
-      }
-    ],
-    "foes": [
-      "Evil Chicken (Recipe for Disaster)",
-      "Black dragon"
-    ],
-    "reward": "1 QP, 4,000 Cooking XP, 4,000 Hitpoints XP",
-    "doneWhen": "The quest is green.",
-    "inGame": {
-      "npcNames": [
-        "Sir Amik Varze"
-      ],
-      "dialogChoices": [
-        "More...",
-        "Protecting Sir Amik Varze",
-        "I'd just like to ask you something.",
-        "Strange beasts",
-        "The Evil Chicken",
-        "Please flambe this creme brulee for me."
-      ],
-      "highlightItems": [
-        "Bucket of milk",
-        "Pot of cream",
-        "Pot of cornflour",
-        "Vanilla pod",
-        "Bronze axe",
-        "Machete",
-        "Dramen staff",
-        "Dramen branch",
-        "Pestle and mortar",
-        "Raw chicken",
-        "Anti-dragon shield"
-      ],
-      "completionTrigger": {
-        "type": "QUEST_COMPLETED",
-        "questName": "Recipe for Disaster - Sir Amik Varze"
-      }
-    },
-    "optional": true,
-    "mapLocation": {
-      "x": 3213,
-      "y": 3221,
-      "plane": 0,
-      "label": "Lumbridge Castle dining room"
     }
   }
 ]

@@ -93,8 +93,9 @@ function play(mode: GameMode) {
   // A quest amulet the gear data lacks (the Ghostspeak amulet) is still worn on the neck, never in the weapon slot.
   const slotOf = (name: string) => { const p = gearPieceByName(name); return p ? (p.slot === 'neck' ? 'amulet' : p.slot) : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
   let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0;
-  const quests: Checkpoint['quests'] = from ? structuredClone(from.quests) :
-    Object.fromEntries(questCatalogue.filter(q => mode === 'members' || !q.members).map(q => [q.id, { state: 'NOT_STARTED' }]));
+  // A quest added after the checkpoint was saved has not been started there.
+  const quests: Checkpoint['quests'] = { ...Object.fromEntries(questCatalogue.filter(q => mode === 'members' || !q.members)
+    .map(q => [q.id, { state: 'NOT_STARTED' as const }])), ...(from ? structuredClone(from.quests) : {}) };
   const log: string[] = [], decisionMs: number[] = [];
   // As in the app, a Members account earns with the best method the Money ranking allows at its levels and quests, or the richest training method that pays.
   const rates = new Map<string, EarnRate | null>();

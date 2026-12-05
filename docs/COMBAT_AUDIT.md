@@ -108,9 +108,9 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-101 The Slug Menace | quest-fight | yes | Slug Prince (62) | melee | Slug Prince | Lobster 5 | Retain |
 | S9-103 Beneath Cursed Sands | quest-fight | yes | Head Menaphite Guard (174), Scarab Mage (119), Champion of Scabaras (379), Menaphite Akh (351) | melee | Head Menaphite Guard, Scarab Mage, Champion of Scabaras, Menaphite Akh | Lobster 20 | Retain |
 | S9-104 My Arm's Big Adventure | quest-fight | yes | Baby Roc (75), Giant Roc (172) | melee | Baby Roc, Giant Roc | Lobster 10 | Retain |
+| S9-106 Recipe for Disaster/Freeing Sir Amik Varze | quest-fight | yes | Evil Chicken (Recipe for Disaster) (159), Black dragon (227) | melee | Evil Chicken (Recipe for Disaster), Black dragon | Lobster 10 | Retain |
 | S9-107 Horror from the Deep | quest-fight | yes | Dagannoth (Horror from the Deep) (100), Dagannoth Mother (100) | melee | Dagannoth (Horror from the Deep), Dagannoth Mother | Lobster 10 | Retain |
 | S9-108 Darkness of Hallowvale | quest-fight | yes | Vanstrom Klause (169) | run | Vanstrom Klause | - | Retain |
-| S9-106 Recipe for Disaster/Freeing Sir Amik Varze | quest-fight | yes | Evil Chicken (Recipe for Disaster) (159), Black dragon (227) | melee | Evil Chicken (Recipe for Disaster), Black dragon | Lobster 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2438,6 +2438,28 @@ Evidence:
 
 - OSRS Wiki Baby Roc (level 75, 50 Hitpoints, max hit 8), Giant Roc (level 172, 250 Hitpoints, max hit 14 melee and 20 ranged) and My Arm's Big Adventure, read 2026-12-03.
 
+## S9-106 Recipe for Disaster/Freeing Sir Amik Varze
+
+**Retain.** Freeing Sir Amik Varze: kill the level 159 Evil Chicken in Zanaris and the level 227 black dragon in its lair.
+
+Quest stage lines: 0.6, 0.7.
+
+Assumptions:
+
+- The Evil Chicken only casts, so Protect from Magic blocks it; the black dragon breathes up to 50, cut to at most 10 behind the anti-dragon shield the step carries (fightMechanics.json).
+
+Alternatives:
+
+- The black dragon has stab defence 0, so a stab weapon is fastest.
+
+Changed:
+
+- 2.196.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Evil Chicken (level 159, 120 Hitpoints, magic max hit 21), Black dragon (level 227, 190 Hitpoints, max hit 21, dragonfire 50), Dragonfire and Freeing Sir Amik Varze, read 2026-12-04.
+
 ## S9-107 Horror from the Deep
 
 **Retain.** Horror from the Deep: kill the level 100 Dagannoth, then the level 100 Dagannoth Mother, who takes only the attack her colour names.
@@ -2481,26 +2503,4 @@ Changed:
 Evidence:
 
 - OSRS Wiki Vanstrom Klause (level 169, max hit 16, 8-tick attacks) and Darkness of Hallowvale, read 2026-12-04.
-
-## S9-106 Recipe for Disaster/Freeing Sir Amik Varze
-
-**Retain.** Freeing Sir Amik Varze: kill the level 159 Evil Chicken in Zanaris and the level 227 black dragon in its lair.
-
-Quest stage lines: 0.6, 0.7.
-
-Assumptions:
-
-- The Evil Chicken only casts, so Protect from Magic blocks it; the black dragon breathes up to 50, cut to at most 10 behind the anti-dragon shield the step carries (fightMechanics.json).
-
-Alternatives:
-
-- The black dragon has stab defence 0, so a stab weapon is fastest.
-
-Changed:
-
-- 2.196.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
-
-Evidence:
-
-- OSRS Wiki Evil Chicken (level 159, 120 Hitpoints, magic max hit 21), Black dragon (level 227, 190 Hitpoints, max hit 21, dragonfire 50), Dragonfire and Freeing Sir Amik Varze, read 2026-12-04.
 

@@ -3589,6 +3589,44 @@
       ]
     },
     {
+      "stepId": "S9-106",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Freeing Sir Amik Varze: kill the level 159 Evil Chicken in Zanaris and the level 227 black dragon in its lair.",
+      "enemies": [
+        {
+          "name": "Evil Chicken (Recipe for Disaster)",
+          "level": 159,
+          "maxHit": 21,
+          "table": true
+        },
+        {
+          "name": "Black dragon",
+          "level": 227,
+          "maxHit": 21,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.6",
+        "0.7"
+      ],      "assumptions": [
+        "The Evil Chicken only casts, so Protect from Magic blocks it; the black dragon breathes up to 50, cut to at most 10 behind the anti-dragon shield the step carries (fightMechanics.json)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The black dragon has stab defence 0, so a stab weapon is fastest."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.196.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Evil Chicken (level 159, 120 Hitpoints, magic max hit 21), Black dragon (level 227, 190 Hitpoints, max hit 21, dragonfire 50), Dragonfire and Freeing Sir Amik Varze, read 2026-12-04."
+      ]
+    },
+    {
       "stepId": "S9-107",
       "kind": "quest-fight",
       "mandatory": true,
@@ -3654,44 +3692,6 @@
       ],
       "evidence": [
         "OSRS Wiki Vanstrom Klause (level 169, max hit 16, 8-tick attacks) and Darkness of Hallowvale, read 2026-12-04."
-      ]
-    },
-    {
-      "stepId": "S9-106",
-      "kind": "quest-fight",
-      "mandatory": true,
-      "method": "melee",
-      "objective": "Freeing Sir Amik Varze: kill the level 159 Evil Chicken in Zanaris and the level 227 black dragon in its lair.",
-      "enemies": [
-        {
-          "name": "Evil Chicken (Recipe for Disaster)",
-          "level": 159,
-          "maxHit": 21,
-          "table": true
-        },
-        {
-          "name": "Black dragon",
-          "level": 227,
-          "maxHit": 21,
-          "table": true
-        }
-      ],
-      "lines": [
-        "0.6",
-        "0.7"
-      ],      "assumptions": [
-        "The Evil Chicken only casts, so Protect from Magic blocks it; the black dragon breathes up to 50, cut to at most 10 behind the anti-dragon shield the step carries (fightMechanics.json)."
-      ],
-      "problems": [],
-      "alternatives": [
-        "The black dragon has stab defence 0, so a stab weapon is fastest."
-      ],
-      "decision": "retain",
-      "changed": [
-        "2.196.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
-      ],
-      "evidence": [
-        "OSRS Wiki Evil Chicken (level 159, 120 Hitpoints, magic max hit 21), Black dragon (level 227, 190 Hitpoints, max hit 21, dragonfire 50), Dragonfire and Freeing Sir Amik Varze, read 2026-12-04."
       ]
     }
   ]
