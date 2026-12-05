@@ -551,6 +551,11 @@
       "facts": [
         "No prayer in the final fights. The Culinaromancer hits up to 25 with Magic and 11 with crush; Quest Helper advises keeping your distance (OSRS Wiki)."
       ]
+    },
+    "Outlaw (A Ruff Situation)": {
+      "url": "https://oldschool.runescape.wiki/w/Outlaw_(A_Ruff_Situation)",
+      "forms": true,
+      "facts": ["Both outlaws are fought: level 23 (20 Hitpoints) and level 22 (13 Hitpoints), each hitting up to 3 with crush (OSRS Wiki)."]
     }
   }
 }

@@ -166833,6 +166833,754 @@
      ]
     }
    ]
+  },
+  "S9-126": {
+   "var": [
+    "varbit",
+    15889
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Talk to Talia, twice, in the camp just south-west of the Edgeville Monastery.",
+      "Talk to Gertrude in her house west of Varrock, just south of the Cooks' Guild.",
+      "Interact with the stray dog just south of the western Varrock bank, barking at a guard. ()",
+      "Follow the stray dog to the house just west of the clothes shop.",
+      "Inspect the torn newspaper, chewed box, and rough bedding.",
+      "Follow the dog again until a cutscene triggers just north of the Cooks' Guild.",
+      "Interact with the dog again to ensure the dog is following you, then talk to Picklenose to the south-west of the guild.",
+      "Use Grain (found north of Cooking Guild) on some fur with a needle and thread (or a costume needle) in your inventory to create a stuffed dog.",
+      "Talk to Picklenose again.",
+      "Pick up the stray puppy next to the stray dog.",
+      "Interact with the stray dog and follow her until another cutscene triggers by the gap in the wall north of the Cooks' Guild.",
+      "Kill both outlaws (level 22 and 23) and watch the next cutscene.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Talia at the dog shelter south-west of the Edgeville Monastery.",
+       "s": "Talk to Talia at the dog shelter by the Edgeville Monastery.",
+       "k": "talkToTalia",
+       "at": [
+        3037,
+        3457,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16486
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Talia at the dog shelter south-west of the Edgeville Monastery.",
+       "s": "Talk to Talia at the dog shelter by the Edgeville Monastery.",
+       "k": "talkToTalia",
+       "at": [
+        3037,
+        3457,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16486
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Gertrude in her house west of Varrock, just south of the Cooks' Guild.",
+       "s": "Talk to Gertrude west of Varrock.",
+       "k": "talkToGertrude",
+       "at": [
+        3151,
+        3413,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7723
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Interact with the stray dog barking at a guard, just south of the western Varrock bank.",
+       "s": "Interact with the stray dog by the west Varrock bank guard.",
+       "k": "interactWithStrayDog",
+       "at": [
+        3180,
+        3425,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Follow the stray dog to the house just west of Thessalia's Fine Clothes. If she isn't there, return to the guard just south of the western Varrock bank.",
+       "s": "Follow the stray dog to the house west of Thessalia's shop.",
+       "k": "followStrayDogToDen",
+       "at": [
+        3180,
+        3425,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Inspect the rough bedding in the den.",
+       "s": "Inspect the rough bedding in the den.",
+       "k": "inspectRoughBedding",
+       "at": [
+        3195,
+        3416,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62485
+        ]
+       }
+      },
+      {
+       "t": "Inspect the torn newspaper in the den.",
+       "s": "Inspect the torn newspaper in the den.",
+       "k": "inspectTornNewspaper",
+       "at": [
+        3197,
+        3413,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62488
+        ]
+       }
+      },
+      {
+       "t": "Inspect the chewed box in the den.",
+       "s": "Inspect the chewed box in the den.",
+       "k": "inspectChewedBox",
+       "at": [
+        3195,
+        3413,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62491
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Interact with the stray dog again to have her pick up the puppies' scent.",
+       "s": "Interact with the stray dog to pick up the puppies' scent.",
+       "k": "interactWithStrayDogInDen",
+       "at": [
+        3196,
+        3414,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Follow the stray dog from the den until a cutscene triggers north of the Cooks' Guild.",
+       "s": "Follow the stray dog until a cutscene north of the Cooks' Guild.",
+       "k": "followStrayDogToCooksGuild",
+       "at": [
+        3146,
+        3456,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Interact with the stray dog to watch the cutscene.",
+       "s": "Interact with the stray dog to watch the cutscene.",
+       "k": "interactWithStrayDogAtCooksGuild",
+       "at": [
+        3146,
+        3456,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Talk to the stray dog. Dismiss any pet you have out first.",
+       "s": "Talk to the stray dog. Dismiss any pet you have out first.",
+       "k": "talkToStrayDog",
+       "at": [
+        3146,
+        3456,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to the stray dog. Dismiss any pet you have out first.",
+       "s": "Talk to the stray dog. Dismiss any pet you have out first.",
+       "k": "talkToStrayDog",
+       "at": [
+        3146,
+        3456,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Talk to the stray dog. Dismiss any pet you have out first.",
+       "s": "Talk to the stray dog. Dismiss any pet you have out first.",
+       "k": "talkToStrayDog",
+       "at": [
+        3146,
+        3456,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Talk to the stray dog in its den, west of the Varrock clothes shop.",
+       "s": "Talk to the stray dog in its den, west of the Varrock clothes shop.",
+       "k": "talkToStrayDogInDen",
+       "at": [
+        3197,
+        3415,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Talk to Picklenose south-west of the Cooks' Guild. You must not have a pet out.",
+       "s": "Talk to Picklenose south-west of the Cooks' Guild.",
+       "k": "talkToPicklenose",
+       "at": [
+        3130,
+        3436,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16523
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Use the grain on the fur to make a stuffed dog.",
+       "s": "Use the grain on the fur to make a stuffed dog.",
+       "k": "makeStuffedDog"
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to the stray dog next to the goblins south-west of the Cooks' Guild.",
+       "s": "Talk to the stray dog by the goblins south-west of the Cooks' Guild.",
+       "k": "talkToStrayDogAtGoblins",
+       "at": [
+        3131,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Talk to Picklenose again to trade the stuffed dog for the puppy.",
+       "s": "Talk to Picklenose again to trade the stuffed dog for the puppy.",
+       "k": "talkToPicklenoseAgain",
+       "at": [
+        3130,
+        3436,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16523
+        ]
+       }
+      },
+      {
+       "t": "Use the grain on the fur to make a stuffed dog.",
+       "s": "Use the grain on the fur to make a stuffed dog.",
+       "k": "makeStuffedDog"
+      }
+     ]
+    },
+    {
+     "at": 66,
+     "do": [
+      {
+       "t": "Talk to the stray dog next to the goblins south-west of the Cooks' Guild.",
+       "s": "Talk to the stray dog by the goblins south-west of the Cooks' Guild.",
+       "k": "talkToStrayDogAtGoblins",
+       "at": [
+        3131,
+        3437,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Talk to Picklenose south-west of the cook's guild after handing him the stuffed dog.",
+       "s": "Talk to Picklenose again after handing him the stuffed dog.",
+       "k": "talkToPicklenoseAgainAfterHandingHimTheStuffedDog",
+       "at": [
+        3130,
+        3436,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16523
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Pick up the stray puppy south-west of the cook's guild.",
+       "s": "Pick up the stray puppy south-west of the cook's guild.",
+       "k": "pickUpStrayPuppy2",
+       "at": [
+        3131,
+        3435,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16516
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Talk to the stray dog south-west of the cook's guild to see if she can sniff out the last puppy.",
+       "s": "Ask the stray dog to sniff out the last puppy.",
+       "k": "talkToStrayDogOutsideCooksGuild",
+       "at": [
+        3132,
+        3436,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Interact with the stray dog and follow her until a cutscene triggers by the gap in the wall north of the Cooks' Guild.",
+       "s": "Follow the stray dog to the gap in the wall north of the Cooks' Guild.",
+       "k": "followStrayDogToWall",
+       "at": [
+        3136,
+        3467,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Interact with the stray dog and follow her until a cutscene triggers by the gap in the wall north of the Cooks' Guild.",
+       "s": "Follow the stray dog to the gap in the wall north of the Cooks' Guild.",
+       "k": "followStrayDogToWall",
+       "at": [
+        3136,
+        3467,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Talk to the stray dog near the bandits' camp, ready to fight.",
+       "s": "Talk to the stray dog near the bandits' camp, ready to fight.",
+       "k": "talkToDogToFight",
+       "at": [
+        3136,
+        3467,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Kill both outlaws (level 22 and level 23), then watch the cutscene.",
+       "s": "Kill both outlaws (level 22 and level 23), then watch the cutscene.",
+       "k": "killOutlaws",
+       "at": [
+        3135,
+        3475,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16528
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Talk to the stray dog near the bandits' camp for a cutscene.",
+       "s": "Talk to the stray dog near the bandits' camp for a cutscene.",
+       "k": "talkToDogAfterFight",
+       "at": [
+        3136,
+        3467,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Kill both outlaws (level 22 and level 23), then watch the cutscene.",
+       "s": "Kill both outlaws (level 22 and level 23), then watch the cutscene.",
+       "k": "killOutlaws",
+       "at": [
+        3135,
+        3475,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16528
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to the stray dog near the bandits' camp for a cutscene.",
+       "s": "Talk to the stray dog near the bandits' camp for a cutscene.",
+       "k": "talkToDogAfterFight",
+       "at": [
+        3136,
+        3467,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Kill both outlaws (level 22 and level 23), then watch the cutscene.",
+       "s": "Kill both outlaws (level 22 and level 23), then watch the cutscene.",
+       "k": "killOutlaws",
+       "at": [
+        3135,
+        3475,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16528
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Talk to the stray dog north-west of the cook's guild.",
+       "s": "Talk to the stray dog north-west of the cook's guild.",
+       "k": "talkToStrayDogAfterCollectingLastPuppy",
+       "at": [
+        3136,
+        3477,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to the stray dog in its den, west of the Varrock clothes shop.",
+       "s": "Talk to the stray dog in its den, west of the Varrock clothes shop.",
+       "k": "talkToStrayDogInDenAfterCollectingLastPuppy",
+       "at": [
+        3197,
+        3414,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16504
+        ]
+       }
+      },
+      {
+       "t": "Pick up the puppy spaniel from the den west of the Varrock apothecary.",
+       "s": "Pick up the spaniel puppy from the den.",
+       "k": "pickupPuppy3FromDen",
+       "at": [
+        3196,
+        3413,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16517
+        ]
+       }
+      },
+      {
+       "t": "Pick up the puppy pug from the den west of the Varrock apothecary.",
+       "s": "Pick up the pug puppy from the den.",
+       "k": "pickupPuppy2FromDen",
+       "at": [
+        3196,
+        3416,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16516
+        ]
+       }
+      },
+      {
+       "t": "Pick up the puppy labrador from the den west of the Varrock apothecary.",
+       "s": "Pick up the labrador puppy from the den.",
+       "k": "pickupPuppy1FromDen",
+       "at": [
+        3195,
+        3415,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16515
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Bring the three puppies to Talia at the dog shelter south-west of the Edgeville Monastery.",
+       "s": "Bring the puppies to Talia.",
+       "k": "talkToTaliaWithPuppies",
+       "at": [
+        3037,
+        3457,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16486
+        ]
+       }
+      },
+      {
+       "t": "Pick up the puppy spaniel from the den west of the Varrock apothecary.",
+       "s": "Pick up the spaniel puppy from the den.",
+       "k": "pickupPuppy3FromDen",
+       "at": [
+        3196,
+        3413,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16517
+        ]
+       }
+      },
+      {
+       "t": "Pick up the puppy pug from the den west of the Varrock apothecary.",
+       "s": "Pick up the pug puppy from the den.",
+       "k": "pickupPuppy2FromDen",
+       "at": [
+        3196,
+        3416,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16516
+        ]
+       }
+      },
+      {
+       "t": "Pick up the puppy labrador from the den west of the Varrock apothecary.",
+       "s": "Pick up the labrador puppy from the den.",
+       "k": "pickupPuppy1FromDen",
+       "at": [
+        3195,
+        3415,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16515
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

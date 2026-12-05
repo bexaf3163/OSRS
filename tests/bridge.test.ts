@@ -148,10 +148,12 @@ describe('auto-mark triggers on the route', () => {
     expect(step('S5-05').inGame!.dialogChoices ?? []).toEqual([]);
   });
 
-  it('VARBIT_CHANGED is used only for verified milestones: the Guildmaster questions, the Lady Lumbridge fixed, Ned agreeing to sail, Fairytale II permission, the Radimus notes', () => {
+  it('VARBIT_CHANGED is used only for verified milestones: the Guildmaster questions, the Lady Lumbridge fixed, Ned agreeing to sail, Fairytale II permission, the Radimus notes, A Ruff Situation done', () => {
     const varbits = triggers.filter(({ t }) => t.type === 'VARBIT_CHANGED' && t.bitMask === undefined);
     expect(triggers.filter(({ t }) => t.bitMask !== undefined).map(({ s }) => s.id)).toEqual(['S5-01']);
-    expect(varbits.map(({ s }) => s.id)).toEqual(['S5-06', 'S5-07', 'S9-03', 'S9-105']);
+    expect(varbits.map(({ s }) => s.id)).toEqual(['S5-06', 'S5-07', 'S9-03', 'S9-105', 'S9-126']);
+    // Quest Helper lists A Ruff Situation without a RuneLite quest: its varbit 15889 reaches 120 when it is done.
+    expect(varbits[4].t).toEqual({ type: 'VARBIT_CHANGED', varbitId: 15889, targetValue: 120, atLeast: true });
     // Quest Helper: fullyRepairedHull is varbit 1837 = 1; varp 176 is 7 from goToCrandor on (Ned has agreed); Fairytale II value 40.
     expect(varbits[0].t).toEqual({ type: 'VARBIT_CHANGED', varbitId: 1837, targetValue: 1, atLeast: true });
     expect(varbits[1].t).toEqual({ type: 'VARBIT_CHANGED', varpId: 176, targetValue: 7, atLeast: true });

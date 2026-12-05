@@ -4266,6 +4266,42 @@
       "evidence": [
         "OSRS Wiki Ratcatchers and its quick guide, read 2026-12-07: the King rat has 10 Hitpoints and hits 1 at most, and the cat retreats at 1 Hitpoint."
       ]
+    },
+    {
+      "stepId": "S9-126",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "A Ruff Situation: two outlaws by the gap in the wall north of the Cooks' Guild.",
+      "enemies": [
+        {
+          "name": "Outlaw (A Ruff Situation)",
+          "level": 23,
+          "maxHit": 3,
+          "table": true
+        },
+        {
+          "name": "Outlaw (A Ruff Situation)",
+          "level": 22,
+          "maxHit": 3,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.11"
+      ],
+      "assumptions": [
+        "Both outlaws are fought one after the other (20 and 13 Hitpoints, max hit 3)."
+      ],
+      "problems": [],
+      "alternatives": [],
+      "decision": "retain",
+      "changed": [
+        "2.205.0: new quest; both outlaw versions are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki A Ruff Situation, its quick guide and Outlaw (A Ruff Situation), read 2026-12-08."
+      ]
     }
   ]
 }

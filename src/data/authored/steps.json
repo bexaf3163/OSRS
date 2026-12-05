@@ -19844,5 +19844,90 @@
         "questName": "Ratcatchers"
       }
     }
+  },
+  {
+    "id": "S9-126",
+    "stage": 9,
+    "type": "quest",
+    "title": "A Ruff Situation",
+    "qp": 1,
+    "requires": [],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/A_Ruff_Situation",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/A_Ruff_Situation/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3037,3456,0",
+    "mapLocation": {
+      "x": 3037,
+      "y": 3456,
+      "plane": 0,
+      "label": "The Dog Shelter just south-west of the Edgeville Monastery"
+    },
+    "npc": {
+      "nameEn": "Dog Shelter",
+      "location": "The Dog Shelter just south-west of the Edgeville Monastery",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Dog_Shelter"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Needle",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1733,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Needle.png"
+      },
+      {
+        "nameEn": "Thread",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1734,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Thread.png"
+      },
+      {
+        "nameEn": "Bear fur",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: any fur works, and Baraek in Varrock Square sells some for 20 coins.",
+        "wikiItemId": 948,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bear_fur.png"
+      },
+      {
+        "nameEn": "Grain",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or pick it in the wheat field north of the Cooks' Guild.",
+        "wikiItemId": 1947,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Grain.png"
+      },
+      {
+        "nameEn": "Trout",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: the two outlaws hit 3 at most.",
+        "wikiItemId": 333,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Trout.png",
+        "heals": 7
+      }
+    ],
+    "foes": [
+      "Outlaw (A Ruff Situation)"
+    ],
+    "reward": "1 QP, 1,000 Crafting XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Talia"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Needle",
+        "Thread",
+        "Bear fur",
+        "Grain"
+      ],
+      "completionTrigger": {
+        "type": "VARBIT_CHANGED",
+        "varbitId": 15889,
+        "targetValue": 120,
+        "atLeast": true
+      }
+    }
   }
 ]

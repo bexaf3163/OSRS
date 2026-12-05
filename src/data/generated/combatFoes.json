@@ -6947,6 +6947,52 @@
       "aggressive": true
     },
     {
+      "name": "Outlaw (A Ruff Situation)",
+      "version": "Level 23",
+      "combat": 23,
+      "members": true,
+      "hitpoints": 20,
+      "attackLevel": 18,
+      "strengthLevel": 25,
+      "defenceLevel": 20,
+      "magicLevel": 0,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Outlaw (A Ruff Situation)",
+      "version": "Level 22",
+      "combat": 22,
+      "members": true,
+      "hitpoints": 13,
+      "attackLevel": 14,
+      "strengthLevel": 25,
+      "defenceLevel": 20,
+      "magicLevel": 0,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

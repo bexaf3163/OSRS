@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-120 stages: 92 retained, 27 revised, 0 with a branch, 1 deferred.
+121 stages: 93 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -128,6 +128,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-123 Recipe for Disaster/Freeing King Awowogei | quest-fight | yes | Big Snake (84), Monkey Guard (167), Monkey Archer (86), Monkey Zombie (98) | melee | Big Snake, Monkey Guard, Monkey Archer, Monkey Zombie | Lobster 15 | Retain |
 | S9-124 Recipe for Disaster/Defeating the Culinaromancer | quest-fight | yes | Agrith-Na-Na (146), Flambeed (149), Karamel (136), Dessourt (121), Gelatinnoth Mother (130), Culinaromancer (75) | melee | Agrith-Na-Na, Flambeed, Karamel, Dessourt, Gelatinnoth Mother, Culinaromancer | Shark 20 | Retain |
 | S9-125 Ratcatchers | not-combat | yes | - | none | - | - | Retain |
+| S9-126 A Ruff Situation | quest-fight | yes | Outlaw (A Ruff Situation) (23), Outlaw (A Ruff Situation) (22) | melee | Outlaw (A Ruff Situation) | Trout 3 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2867,4 +2868,22 @@ Quest stage lines: 2.8.
 Evidence:
 
 - OSRS Wiki Ratcatchers and its quick guide, read 2026-12-07: the King rat has 10 Hitpoints and hits 1 at most, and the cat retreats at 1 Hitpoint.
+
+## S9-126 A Ruff Situation
+
+**Retain.** A Ruff Situation: two outlaws by the gap in the wall north of the Cooks' Guild.
+
+Quest stage lines: 0.11.
+
+Assumptions:
+
+- Both outlaws are fought one after the other (20 and 13 Hitpoints, max hit 3).
+
+Changed:
+
+- 2.205.0: new quest; both outlaw versions are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki A Ruff Situation, its quick guide and Outlaw (A Ruff Situation), read 2026-12-08.
 

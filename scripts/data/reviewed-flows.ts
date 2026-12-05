@@ -768,6 +768,9 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Recipe for Disaster/Defeating the Culinaromancer': { revision: 15419175, flow: {
     consumes: [], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The fur, grain and thread become the stuffed dog Picklenose keeps; the needle stays.
+  'A Ruff Situation': { revision: 15418439, flow: { consumes: [{ name: 'Bear fur', count: 1 }, { name: 'Grain', count: 1 }, { name: 'Thread', count: 1 }],
+    receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Jack poisons the cheese from the vial, kwuarm and eggs, the Apothecary takes the antipoison ingredients, the cat eats the sardines;
   // one of the coins buys the snake charm from Ali.
   Ratcatchers: { revision: 15412924, flow: { consumes: [{ name: 'Cheese', count: 4 }, { name: 'Vial', count: 1 }, { name: 'Kwuarm', count: 1 },
