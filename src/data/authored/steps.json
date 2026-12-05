@@ -18205,6 +18205,25 @@
       "S9-18"
     ],
     "membersOnly": true,
+    "requirements": [
+      {
+        "type": "quest",
+        "quest": "Children of the Sun"
+      },
+      {
+        "type": "skill",
+        "skill": "prayer",
+        "min": 43,
+        "when": "start",
+        "boostable": false
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Children of the Sun (S9-18). Prayer 43 for Protect from Melee: the Wiki recommends it against the level 113 Dire Wolf Alpha and the level 193 Minotaur."
+      }
+    ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Meat_and_Greet",
     "quickGuideUrl": "https://oldschool.runescape.wiki/w/Meat_and_Greet/Quick_guide",
     "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1754,3074,0",
