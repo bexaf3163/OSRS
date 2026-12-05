@@ -3939,6 +3939,68 @@
       "evidence": [
         "OSRS Wiki Knight of Varlamore (Twilight's Promise) (level 81, 100 Hitpoints, max hit 8), Cultist (level 34, max hit 4) and Twilight's Promise, read 2026-12-05."
       ]
+    },
+    {
+      "stepId": "S9-115",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Meat and Greet: kill the Dire Wolf Alpha in the Wolf Den, then beat the level 193 Minotaur in the Fortis Colosseum, both under Protect from Melee.",
+      "enemies": [
+        { "name": "Dire Wolf Alpha", "level": 113, "maxHit": 12, "table": true },
+        { "name": "Minotaur (Meat and Greet)", "level": 193, "maxHit": 14, "table": true }
+      ],
+      "lines": [
+        "0.4",
+        "0.11"
+      ],
+      "assumptions": [
+        "Protect from Melee blocks both bosses' main attacks (fightMechanics.json prayer); the Alpha's pups and the Minotaur's magic attack after Moo! still hit."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The Wiki safespots the Alpha behind the stalagmites with Ranged or Magic."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.199.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Dire Wolf Alpha (level 113, 100 Hitpoints, max hit 12), Minotaur (Meat and Greet) (level 193, 240 Hitpoints, max hit 14) and Meat and Greet, read 2026-12-05."
+      ]
+    },
+    {
+      "stepId": "S9-116",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "The Heart of Darkness: survive four waves of Emissary Brawlers and Conjurers, defeat Prince Itzla (level 167), then Amoxliatl (quest version, level 226).",
+      "enemies": [
+        { "name": "Emissary Brawler", "level": 86, "maxHit": 8, "table": true },
+        { "name": "Emissary Conjurer", "level": 71, "maxHit": 8, "table": true },
+        { "name": "Prince Itzla Arkan", "level": 167, "maxHit": 12, "table": true },
+        { "name": "Amoxliatl", "level": 226, "maxHit": 16, "table": true }
+      ],
+      "lines": [
+        "2.0",
+        "4.0",
+        "6.3",
+        "7.0"
+      ],
+      "assumptions": [
+        "The estimate fights 12 level 86 brawlers and 4 conjurers (fightMechanics.json kills), Prince Itzla under Protect from Melee and the 400-Hitpoint quest Amoxliatl under Protect from Magic; her ice spikes and the prince's help are not counted."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Prince Itzla fights beside you in the second trial, so the real wave fight is shorter."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.199.0: new quest; all four foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Emissary Brawler (levels 74 and 86), Emissary Conjurer (71), Prince Itzla Arkan (167, 250 Hitpoints, max hit 12), Amoxliatl (quest version 226, 400 Hitpoints, max hit 16) and The Heart of Darkness, read 2026-12-05."
+      ]
     }
   ]
 }

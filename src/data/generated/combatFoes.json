@@ -5225,6 +5225,197 @@
       "aggressive": true
     },
     {
+      "name": "Dire Wolf Alpha",
+      "combat": 113,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 120,
+      "strengthLevel": 110,
+      "defenceLevel": 80,
+      "magicLevel": 40,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 12,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Minotaur (Meat and Greet)",
+      "combat": 193,
+      "members": true,
+      "hitpoints": 240,
+      "attackLevel": 140,
+      "strengthLevel": 110,
+      "defenceLevel": 100,
+      "magicLevel": 100,
+      "attackBonus": 60,
+      "defence": {
+        "stab": 30,
+        "slash": 20,
+        "crush": 50,
+        "magic": 80,
+        "ranged": 140
+      },
+      "attackStyle": "melee",
+      "maxHit": 14,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 5
+    },
+    {
+      "name": "Emissary Brawler",
+      "version": "Level 74",
+      "combat": 74,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 90,
+      "strengthLevel": 50,
+      "defenceLevel": 70,
+      "magicLevel": 15,
+      "attackBonus": 40,
+      "defence": {
+        "stab": 30,
+        "slash": 30,
+        "crush": 20,
+        "magic": 5,
+        "ranged": 30
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Emissary Brawler",
+      "version": "Level 86",
+      "combat": 86,
+      "members": true,
+      "hitpoints": 55,
+      "attackLevel": 90,
+      "strengthLevel": 70,
+      "defenceLevel": 70,
+      "magicLevel": 15,
+      "attackBonus": 40,
+      "defence": {
+        "stab": 30,
+        "slash": 30,
+        "crush": 20,
+        "magic": 5,
+        "ranged": 30
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 5,
+      "aggressive": true
+    },
+    {
+      "name": "Emissary Conjurer",
+      "version": "1",
+      "combat": 71,
+      "members": true,
+      "hitpoints": 40,
+      "attackLevel": 60,
+      "strengthLevel": 40,
+      "defenceLevel": 70,
+      "magicLevel": 70,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 15,
+        "slash": 15,
+        "crush": 10,
+        "magic": 15,
+        "ranged": 5
+      },
+      "attackStyle": "magic",
+      "maxHit": 8,
+      "speedTicks": 5,
+      "aggressive": true
+    },
+    {
+      "name": "Prince Itzla Arkan",
+      "combat": 167,
+      "members": true,
+      "hitpoints": 250,
+      "attackLevel": 150,
+      "strengthLevel": 110,
+      "defenceLevel": 75,
+      "magicLevel": 55,
+      "attackBonus": 150,
+      "defence": {
+        "stab": 30,
+        "slash": 30,
+        "crush": 20,
+        "magic": 10,
+        "ranged": 30
+      },
+      "attackStyle": "slash",
+      "maxHit": 12,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Amoxliatl",
+      "version": "Post-quest",
+      "combat": 263,
+      "members": true,
+      "hitpoints": 520,
+      "attackLevel": 0,
+      "strengthLevel": 0,
+      "defenceLevel": 80,
+      "magicLevel": 170,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 100,
+        "slash": 100,
+        "crush": 40,
+        "magic": 100,
+        "ranged": 200
+      },
+      "attackStyle": "magic",
+      "maxHit": 22,
+      "speedTicks": 8,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "fire",
+        "percent": 30
+      }
+    },
+    {
+      "name": "Amoxliatl",
+      "version": "Quest",
+      "combat": 226,
+      "members": true,
+      "hitpoints": 400,
+      "attackLevel": 0,
+      "strengthLevel": 0,
+      "defenceLevel": 60,
+      "magicLevel": 140,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 100,
+        "slash": 100,
+        "crush": 40,
+        "magic": 100,
+        "ranged": 200
+      },
+      "attackStyle": "magic",
+      "maxHit": 16,
+      "speedTicks": 8,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 30
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

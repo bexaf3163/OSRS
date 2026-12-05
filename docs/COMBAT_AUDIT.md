@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-109 stages: 81 retained, 27 revised, 0 with a branch, 1 deferred.
+111 stages: 83 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -117,6 +117,8 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-112 Rag and Bone Man I | quest-fight | yes | Giant rat (3), Unicorn (15), Grizzly bear (21), Ram (2), Goblin (2), Big frog (10), Monkey (monster) (3), Giant bat (27) | melee | Giant rat, Unicorn, Grizzly bear, Ram, Goblin, Big frog, Monkey (monster), Giant bat | Lobster 5 | Retain |
 | S9-113 Between a Rock... | quest-fight | yes | Scorpion (14), Arzinian Avatar of Ranging (75) | melee | Scorpion, Arzinian Avatar of Ranging | Lobster 5 | Retain |
 | S9-114 Twilight's Promise | quest-fight | yes | Knight of Varlamore (Twilight's Promise) (81), Cultist (34) | melee | Knight of Varlamore (Twilight's Promise), Cultist | Lobster 10 | Retain |
+| S9-115 Meat and Greet | quest-fight | yes | Dire Wolf Alpha (113), Minotaur (Meat and Greet) (193) | melee | Dire Wolf Alpha, Minotaur (Meat and Greet) | Lobster 10 | Retain |
+| S9-116 The Heart of Darkness | quest-fight | yes | Emissary Brawler (86), Emissary Conjurer (71), Prince Itzla Arkan (167), Amoxliatl (226) | melee | Emissary Brawler, Emissary Conjurer, Prince Itzla Arkan, Amoxliatl | Lobster 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2641,4 +2643,48 @@ Changed:
 Evidence:
 
 - OSRS Wiki Knight of Varlamore (Twilight's Promise) (level 81, 100 Hitpoints, max hit 8), Cultist (level 34, max hit 4) and Twilight's Promise, read 2026-12-05.
+
+## S9-115 Meat and Greet
+
+**Retain.** Meat and Greet: kill the Dire Wolf Alpha in the Wolf Den, then beat the level 193 Minotaur in the Fortis Colosseum, both under Protect from Melee.
+
+Quest stage lines: 0.4, 0.11.
+
+Assumptions:
+
+- Protect from Melee blocks both bosses' main attacks (fightMechanics.json prayer); the Alpha's pups and the Minotaur's magic attack after Moo! still hit.
+
+Alternatives:
+
+- The Wiki safespots the Alpha behind the stalagmites with Ranged or Magic.
+
+Changed:
+
+- 2.199.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Dire Wolf Alpha (level 113, 100 Hitpoints, max hit 12), Minotaur (Meat and Greet) (level 193, 240 Hitpoints, max hit 14) and Meat and Greet, read 2026-12-05.
+
+## S9-116 The Heart of Darkness
+
+**Retain.** The Heart of Darkness: survive four waves of Emissary Brawlers and Conjurers, defeat Prince Itzla (level 167), then Amoxliatl (quest version, level 226).
+
+Quest stage lines: 2.0, 4.0, 6.3, 7.0.
+
+Assumptions:
+
+- The estimate fights 12 level 86 brawlers and 4 conjurers (fightMechanics.json kills), Prince Itzla under Protect from Melee and the 400-Hitpoint quest Amoxliatl under Protect from Magic; her ice spikes and the prince's help are not counted.
+
+Alternatives:
+
+- Prince Itzla fights beside you in the second trial, so the real wave fight is shorter.
+
+Changed:
+
+- 2.199.0: new quest; all four foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Emissary Brawler (levels 74 and 86), Emissary Conjurer (71), Prince Itzla Arkan (167, 250 Hitpoints, max hit 12), Amoxliatl (quest version 226, 400 Hitpoints, max hit 16) and The Heart of Darkness, read 2026-12-05.
 

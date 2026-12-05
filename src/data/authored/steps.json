@@ -18194,5 +18194,152 @@
         "questName": "Twilight's Promise"
       }
     }
+  },
+  {
+    "id": "S9-115",
+    "stage": 9,
+    "type": "quest",
+    "title": "Meat and Greet",
+    "qp": 1,
+    "requires": [
+      "S9-18"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Meat_and_Greet",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Meat_and_Greet/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1754,3074,0",
+    "mapLocation": {
+      "x": 1754,
+      "y": 3074,
+      "plane": 0,
+      "label": "His home in Outer Fortis"
+    },
+    "npc": {
+      "nameEn": "Emelio",
+      "location": "His home in Outer Fortis",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Emelio"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Lobster",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: the Dire Wolf Alpha's pups and the Minotaur's magic still hit under Protect from Melee. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Dire Wolf Alpha",
+      "Minotaur (Meat and Greet)"
+    ],
+    "reward": "1 QP, 8,000 Cooking XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Emelio"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "I'm here about a missing delivery."
+      ],
+      "highlightItems": [
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Meat and Greet"
+      }
+    }
+  },
+  {
+    "id": "S9-116",
+    "stage": 9,
+    "type": "quest",
+    "title": "The Heart of Darkness",
+    "qp": 2,
+    "requires": [
+      "S9-114"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Heart_of_Darkness",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Heart_of_Darkness/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1453,3173,0",
+    "mapLocation": {
+      "x": 1453,
+      "y": 3173,
+      "plane": 0,
+      "label": "The Teomat"
+    },
+    "npc": {
+      "nameEn": "Prince Itzla Arkan",
+      "location": "The Teomat",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Prince_Itzla_Arkan"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 30,
+        "howToGet": "Carried coins (OSRS Wiki item list).",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Bronze pickaxe",
+        "amount": 1,
+        "howToGet": "Any pickaxe you can use; a barrel by the blocked passage also holds pickaxes.",
+        "wikiItemId": 1265,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_pickaxe.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: the emissary waves, Prince Itzla and Amoxliatl all hit back. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Emissary Brawler",
+      "Emissary Conjurer",
+      "Prince Itzla Arkan",
+      "Amoxliatl"
+    ],
+    "reward": "2 QP, 8,000 Mining XP, 8,000 Thieving XP, 8,000 Slayer XP, 8,000 Agility XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Prince Itzla Arkan"
+      ],
+      "dialogChoices": [
+        "I'd like to rent the basement room.",
+        "I'll take it.",
+        "I hear you can offer help to those in need.",
+        "Alright, I'll get mingling.",
+        "Could you remind me what Ximoua is?"
+      ],
+      "highlightItems": [
+        "Coins",
+        "Bronze pickaxe",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The Heart of Darkness"
+      }
+    }
   }
 ]
