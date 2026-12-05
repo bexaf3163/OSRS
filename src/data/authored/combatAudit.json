@@ -4034,7 +4034,7 @@
         { "name": "Basilisk", "level": 61, "maxHit": 5, "table": true },
         { "name": "Dagannoth (Waterbirth Island)", "level": 88, "maxHit": 20, "table": true },
         { "name": "Terrorbird", "level": 28, "maxHit": 3, "table": true },
-        { "name": "Wolf", "level": 64, "maxHit": 6, "table": true },
+        { "name": "Wolf", "level": 11, "maxHit": 2, "table": true },
         { "name": "Ogre", "level": 53, "maxHit": 7, "table": true },
         { "name": "Zogre", "level": 44, "maxHit": 5, "table": true }
       ],
@@ -4043,7 +4043,7 @@
         "1.2"
       ],
       "assumptions": [
-        "Each monster is fought once; the hardest are the level 88 werewolf and dagannoth, the level 86 fire giant and the level 69 mountain troll. The wolf is the level 64 Feldip Hills version (fightMechanics.json version)."
+        "Each monster is fought once; the hardest are the level 88 werewolf and dagannoth, the level 86 fire giant and the level 69 mountain troll. The wolf is the first Wiki version (level 11); the Feldip Hills wolves are stronger but are one kill."
       ],
       "problems": [],
       "alternatives": [

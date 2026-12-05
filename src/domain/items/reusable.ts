@@ -12,6 +12,8 @@ export const REUSABLE = new Set([
   'tinderbox', 'spade', 'hammer', 'knife', 'shears', 'chisel', 'secateurs', 'ghostspeak amulet', 'dramen staff',
   // Keepsakes and talismans a later stage or quest shows or uses again: the Ring of Charos, the Commorb, the underwater gear.
   'ring of charos', 'commorb', 'fishbowl helmet', 'diving apparatus', 'elemental talisman', 'mind talisman', 'death talisman',
+  // Ogre bellows inflate toads for Skrach Uglogwee and again for Mourning's End Part I.
+  'ogre bellows',
   'anti-dragon shield', 'rune shortsword', 'rune scimitar', 'adamant scimitar', 'holy symbol',
   // Bows of quest fights (fightMechanics.json ammo) that the gear data does not list.
   'ogre bow', 'yew shortbow',

@@ -119,7 +119,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-114 Twilight's Promise | quest-fight | yes | Knight of Varlamore (Twilight's Promise) (81), Cultist (34) | melee | Knight of Varlamore (Twilight's Promise), Cultist | Lobster 10 | Retain |
 | S9-115 Meat and Greet | quest-fight | yes | Dire Wolf Alpha (113), Minotaur (Meat and Greet) (193) | melee | Dire Wolf Alpha, Minotaur (Meat and Greet) | Lobster 10 | Retain |
 | S9-116 The Heart of Darkness | quest-fight | yes | Emissary Brawler (86), Emissary Conjurer (71), Prince Itzla Arkan (167), Amoxliatl (226) | melee | Emissary Brawler, Emissary Conjurer, Prince Itzla Arkan, Amoxliatl | Lobster 20 | Retain |
-| S9-117 Rag and Bone Man II | quest-fight | yes | Bat (6), Undead cow (2), Experiment (51), Werewolf (88), Ghoul (42), Zombie (13), Rat (1), Cave goblin (monster) (3), Jackal (21), Snake (desert) (5), Lizard (42), Vulture (31), Seagull (2), Ice giant (53), Mogre (60), Jogre (53), Moss giant (42), Fire giant (86), Jailer (47), Baby blue dragon (48), Mountain troll (69), Bunny (2), Basilisk (61), Dagannoth (Waterbirth Island) (88), Terrorbird (28), Wolf (64), Ogre (53), Zogre (44) | melee | Bat, Undead cow, Experiment, Werewolf, Ghoul, Zombie, Rat, Cave goblin (monster), Jackal, Snake (desert), Lizard, Vulture, Seagull, Ice giant, Mogre, Jogre, Moss giant, Fire giant, Jailer, Baby blue dragon, Mountain troll, Bunny, Basilisk, Dagannoth (Waterbirth Island), Terrorbird, Wolf, Ogre, Zogre | Lobster 20 | Retain |
+| S9-117 Rag and Bone Man II | quest-fight | yes | Bat (6), Undead cow (2), Experiment (51), Werewolf (88), Ghoul (42), Zombie (13), Rat (1), Cave goblin (monster) (3), Jackal (21), Snake (desert) (5), Lizard (42), Vulture (31), Seagull (2), Ice giant (53), Mogre (60), Jogre (53), Moss giant (42), Fire giant (86), Jailer (47), Baby blue dragon (48), Mountain troll (69), Bunny (2), Basilisk (61), Dagannoth (Waterbirth Island) (88), Terrorbird (28), Wolf (11), Ogre (53), Zogre (44) | melee | Bat, Undead cow, Experiment, Werewolf, Ghoul, Zombie, Rat, Cave goblin (monster), Jackal, Snake (desert), Lizard, Vulture, Seagull, Ice giant, Mogre, Jogre, Moss giant, Fire giant, Jailer, Baby blue dragon, Mountain troll, Bunny, Basilisk, Dagannoth (Waterbirth Island), Terrorbird, Wolf, Ogre, Zogre | Lobster 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2697,7 +2697,7 @@ Quest stage lines: 1.1, 1.2.
 
 Assumptions:
 
-- Each monster is fought once; the hardest are the level 88 werewolf and dagannoth, the level 86 fire giant and the level 69 mountain troll. The wolf is the level 64 Feldip Hills version (fightMechanics.json version).
+- Each monster is fought once; the hardest are the level 88 werewolf and dagannoth, the level 86 fire giant and the level 69 mountain troll. The wolf is the first Wiki version (level 11); the Feldip Hills wolves are stronger but are one kill.
 
 Alternatives:
 
