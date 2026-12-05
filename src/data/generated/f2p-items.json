@@ -6630,6 +6630,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Climbing_boots"
   },
   {
+    "id": 8792,
+    "nameEn": "Clockwork",
+    "examine": "A clockwork mechanism.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Clockwork.png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Clockwork"
+  },
+  {
     "id": 453,
     "nameEn": "Coal",
     "examine": "Hmm a non-renewable energy source!",
@@ -7213,6 +7224,15 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cosmic_rune"
+  },
+  {
+    "id": 10593,
+    "nameEn": "Cowbells",
+    "examine": "Every song needs a cowbell.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Cowbells.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cowbells"
   },
   {
     "id": 1739,
@@ -15804,6 +15824,59 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_shortbow_(u)"
   },
   {
+    "id": 8782,
+    "nameEn": "Mahogany plank",
+    "examine": "A plank of expensive mahogany.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mahogany_plank.png",
+    "value": 1500,
+    "highAlch": 900,
+    "lowAlch": 600,
+    "dropSources": [
+      {
+        "monster": "The Mimic#Elite",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "The Mimic#Master",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Gangster",
+        "combatLevel": 50,
+        "rate": "20/256"
+      },
+      {
+        "monster": "Gang boss",
+        "combatLevel": 76,
+        "rate": "20/256"
+      },
+      {
+        "monster": "Skotizo",
+        "combatLevel": 321,
+        "rate": "7/100"
+      },
+      {
+        "monster": "Vampyre kraken",
+        "combatLevel": 211,
+        "rate": "8/120"
+      },
+      {
+        "monster": "Chaos Elemental",
+        "combatLevel": 305,
+        "rate": "5/128"
+      },
+      {
+        "monster": "Revenant dragon",
+        "combatLevel": 135,
+        "rate": "1/33.17"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mahogany_plank"
+  },
+  {
     "id": 1517,
     "nameEn": "Maple logs",
     "examine": "Logs cut from a maple tree.",
@@ -17907,6 +17980,59 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Oak_longbow_(u)"
+  },
+  {
+    "id": 8778,
+    "nameEn": "Oak plank",
+    "examine": "A plank of sturdy oak.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Oak_plank.png",
+    "value": 250,
+    "highAlch": 150,
+    "lowAlch": 100,
+    "dropSources": [
+      {
+        "monster": "Zombie (Tarn's Lair)#Low level",
+        "combatLevel": null,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Gangster",
+        "combatLevel": 50,
+        "rate": "40/256"
+      },
+      {
+        "monster": "Gang boss",
+        "combatLevel": 76,
+        "rate": "40/256"
+      },
+      {
+        "monster": "Maniacal Monkey Archer",
+        "combatLevel": 132,
+        "rate": "3/20"
+      },
+      {
+        "monster": "Maniacal monkey",
+        "combatLevel": 140,
+        "rate": "3/20"
+      },
+      {
+        "monster": "Armoured zombie (Zemouregal's Base)",
+        "combatLevel": 82,
+        "rate": "6/128"
+      },
+      {
+        "monster": "Armoured zombie (Zemouregal's Fort)",
+        "combatLevel": 105,
+        "rate": "6/128"
+      },
+      {
+        "monster": "Vet'ion",
+        "combatLevel": 454,
+        "rate": "5/126"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Oak_plank"
   },
   {
     "id": 843,

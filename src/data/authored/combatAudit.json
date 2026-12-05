@@ -4056,6 +4056,86 @@
       "evidence": [
         "OSRS Wiki pages of each foe and Rag and Bone Man II, read 2026-12-06."
       ]
+    },
+    {
+      "stepId": "S9-118",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Cold War: kill an icelord in the penguins' war room to get out.",
+      "enemies": [
+        { "name": "Icelord", "level": 51, "maxHit": 5, "table": true }
+      ],
+      "lines": [
+        "7.1",
+        "9.0"
+      ],
+      "assumptions": [
+        "One kill is planned; Quest Helper says up to 3 may be needed before the west door opens."
+      ],
+      "problems": [],
+      "alternatives": [],
+      "decision": "retain",
+      "changed": [
+        "2.201.0: new quest; the icelord is in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Icelord (level 51, 60 Hitpoints, max hit 5) and Cold War, read 2026-12-06."
+      ]
+    },
+    {
+      "stepId": "S9-119",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Grim Tales: kill Glod, the level 138 cloud giant above the beanstalk.",
+      "enemies": [
+        { "name": "Glod", "level": 138, "maxHit": 25, "table": true }
+      ],
+      "lines": [
+        "3.3"
+      ],
+      "assumptions": [
+        "Glod turns prayers off, so the estimate fights him without one; his healing below 75 Hitpoints is not counted."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The Wiki advises Magic from the edge of the arena, where his bellow cannot push the player away."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.201.0: new quest; Glod is in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Glod (level 138, 160 Hitpoints, max hit 25) and Grim Tales, read 2026-12-06."
+      ]
+    },
+    {
+      "stepId": "S9-120",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Making Friends with My Arm: kill Don't Know What, then Mother once the Fire of Domination is out.",
+      "enemies": [
+        { "name": "Don't Know What", "level": 163, "maxHit": 10, "table": true },
+        { "name": "Mother", "level": 198, "maxHit": 16, "table": true }
+      ],
+      "lines": [
+        "3.5",
+        "3.6"
+      ],
+      "assumptions": [
+        "Both are fought under Protect from Missiles (fightMechanics.json); their crush attacks still hit. Mother's stun and prayer drain are not counted."
+      ],
+      "problems": [],
+      "alternatives": [],
+      "decision": "retain",
+      "changed": [
+        "2.201.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Don't Know What (level 163, 220 Hitpoints, max hit 10), Mother (level 198, 235 Hitpoints, max hit 16) and the quick guide, read 2026-12-06."
+      ]
     }
   ]
 }

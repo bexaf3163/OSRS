@@ -17,7 +17,9 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', "Rat's tail", 'Burnt meat', 'R
   // Freeing Sir Amik Varze: the vanilla pod grows in the Kharazi Jungle and the dramen branch is cut in the Entrana Dungeon.
   'Vanilla pod', 'Dramen branch',
   // Otto hands out the barbarian rod for Barbarian Fishing.
-  'Barbarian rod']);
+  'Barbarian rod',
+  // Cold War: the cowbells are stolen from a dairy cow during the quest.
+  'Cowbells']);
 // Sold only by the Slayer Equipment shop, never on the exchange: the gate prices them from the shop row in the item data.
 const SHOP_ONLY = new Set(['Ice cooler', 'Fishing explosive']);
 

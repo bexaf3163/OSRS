@@ -435,6 +435,16 @@
       "version": "Quest",
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere" },
       "facts": ["The quest version has 400 Hitpoints instead of 520. Protect from Magic blocks her standard attack; the ice spikes and icy pools still deal typeless damage, which the estimate does not count (OSRS Wiki The Heart of Darkness)."]
+    },
+    "Don't Know What": {
+      "url": "https://oldschool.runescape.wiki/w/Don%27t_Know_What",
+      "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "anywhere", "leaves": "crush" },
+      "facts": ["It attacks with Ranged and crush (max hit 10); its Ranged attack sometimes hits through protection prayers. The quick guide advises Protect from Missiles and melee or Ranged (OSRS Wiki Making Friends with My Arm)."]
+    },
+    "Mother": {
+      "url": "https://oldschool.runescape.wiki/w/Mother",
+      "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "anywhere", "leaves": "crush" },
+      "facts": ["Mother attacks with Ranged and crush (max hit 16), stuns and drains prayer; attacks hurt her once a bucket of water from the barrel puts out the Fire of Domination (OSRS Wiki Making Friends with My Arm)."]
     }
   }
 }

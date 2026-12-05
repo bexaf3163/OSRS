@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-112 stages: 84 retained, 27 revised, 0 with a branch, 1 deferred.
+115 stages: 87 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -120,6 +120,9 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-115 Meat and Greet | quest-fight | yes | Dire Wolf Alpha (113), Minotaur (Meat and Greet) (193) | melee | Dire Wolf Alpha, Minotaur (Meat and Greet) | Lobster 10 | Retain |
 | S9-116 The Heart of Darkness | quest-fight | yes | Emissary Brawler (86), Emissary Conjurer (71), Prince Itzla Arkan (167), Amoxliatl (226) | melee | Emissary Brawler, Emissary Conjurer, Prince Itzla Arkan, Amoxliatl | Lobster 20 | Retain |
 | S9-117 Rag and Bone Man II | quest-fight | yes | Bat (6), Undead cow (2), Experiment (51), Werewolf (88), Ghoul (42), Zombie (13), Rat (1), Cave goblin (monster) (3), Jackal (21), Snake (desert) (5), Lizard (42), Vulture (31), Seagull (2), Ice giant (53), Mogre (60), Jogre (53), Moss giant (42), Fire giant (86), Jailer (47), Baby blue dragon (48), Mountain troll (69), Bunny (2), Basilisk (61), Dagannoth (Waterbirth Island) (88), Terrorbird (28), Wolf (11), Ogre (53), Zogre (44) | melee | Bat, Undead cow, Experiment, Werewolf, Ghoul, Zombie, Rat, Cave goblin (monster), Jackal, Snake (desert), Lizard, Vulture, Seagull, Ice giant, Mogre, Jogre, Moss giant, Fire giant, Jailer, Baby blue dragon, Mountain troll, Bunny, Basilisk, Dagannoth (Waterbirth Island), Terrorbird, Wolf, Ogre, Zogre | Lobster 20 | Retain |
+| S9-118 Cold War | quest-fight | yes | Icelord (51) | melee | Icelord | Lobster 5 | Retain |
+| S9-119 Grim Tales | quest-fight | yes | Glod (138) | melee | Glod | Lobster 10 | Retain |
+| S9-120 Making Friends with My Arm | quest-fight | yes | Don't Know What (163), Mother (198) | melee | Don't Know What, Mother | Lobster 15 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2710,4 +2713,62 @@ Changed:
 Evidence:
 
 - OSRS Wiki pages of each foe and Rag and Bone Man II, read 2026-12-06.
+
+## S9-118 Cold War
+
+**Retain.** Cold War: kill an icelord in the penguins' war room to get out.
+
+Quest stage lines: 7.1, 9.0.
+
+Assumptions:
+
+- One kill is planned; Quest Helper says up to 3 may be needed before the west door opens.
+
+Changed:
+
+- 2.201.0: new quest; the icelord is in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki Icelord (level 51, 60 Hitpoints, max hit 5) and Cold War, read 2026-12-06.
+
+## S9-119 Grim Tales
+
+**Retain.** Grim Tales: kill Glod, the level 138 cloud giant above the beanstalk.
+
+Quest stage lines: 3.3.
+
+Assumptions:
+
+- Glod turns prayers off, so the estimate fights him without one; his healing below 75 Hitpoints is not counted.
+
+Alternatives:
+
+- The Wiki advises Magic from the edge of the arena, where his bellow cannot push the player away.
+
+Changed:
+
+- 2.201.0: new quest; Glod is in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki Glod (level 138, 160 Hitpoints, max hit 25) and Grim Tales, read 2026-12-06.
+
+## S9-120 Making Friends with My Arm
+
+**Retain.** Making Friends with My Arm: kill Don't Know What, then Mother once the Fire of Domination is out.
+
+Quest stage lines: 3.5, 3.6.
+
+Assumptions:
+
+- Both are fought under Protect from Missiles (fightMechanics.json); their crush attacks still hit. Mother's stun and prayer drain are not counted.
+
+Changed:
+
+- 2.201.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Don't Know What (level 163, 220 Hitpoints, max hit 10), Mother (level 198, 235 Hitpoints, max hit 16) and the quick guide, read 2026-12-06.
 

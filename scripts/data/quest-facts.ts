@@ -815,11 +815,32 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [{ name: 'Coins', count: 30 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
+  // The bird hide, the clockwork penguin, the bongos and the penguins' fees use the kit up; the coins, 4 planks and the glass build the workshop table.
+  'Cold War': { revision: 15315223, flow: {
+    consumes: [{ name: 'Coins', count: 10000 }, { name: 'Oak plank', count: 14 }, { name: 'Steel nails', count: 10 }, { name: 'Molten glass', count: 3 },
+      { name: 'Clockwork', count: 1 }, { name: 'Plank', count: 1 }, { name: 'Silk', count: 1 }, { name: 'Raw cod', count: 1 }, { name: 'Swamp tar', count: 1 },
+      { name: 'Feather', count: 5 }, { name: 'Mahogany plank', count: 1 }, { name: 'Leather', count: 1 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The two unfinished tarromin potions become shrinking potions; the dibber, the watering can, the axe and the gloves stay.
+  'Grim Tales': { revision: 15414083, flow: {
+    consumes: [{ name: 'Tarromin potion (unf)', count: 2 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The coffin takes the planks and the cloth, the Apothecary the berries, the tree the rope; the saw, hammer, pickaxe and boots stay.
+  'Making Friends with My Arm': { revision: 15375040, flow: {
+    consumes: [{ name: 'Mahogany plank', count: 5 }, { name: 'Bolt of cloth', count: 1 }, { name: 'Cadava berries', count: 1 }, { name: 'Rope', count: 1 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
 // rather than an increasingly permissive text heuristic silently asserting eligibility.
 const REVIEWED_CLAUSES = new Set([
+  // Cold War: the step builds the workshop and the crafting table 3 in the player's house from its own coins, planks and glass.
+  'Access to a [[crafting table 3]]',
+  'Ability to defeat a level 138 cloud giant—[[Glod]]',
+  'It is beneficial to have a higher [[Agility]] level.',
   'Capable of killing or running away from a [[combat level]] 13 [[skeleton]].',
   'Able to defeat a [[combat level]] 34 [[Count Draynor|vampyre]] with a very high health recovery rate.',
   'Able to defeat or run away from a [[Combat level]] 4 [[gardener]].',

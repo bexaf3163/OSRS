@@ -15,7 +15,7 @@ describe('quest points', () => {
 
   it('F2P — 46 points, with membership — 255', () => {
     expect(maxQpFor('f2p')).toBe(46);
-    expect(maxQpFor('members')).toBe(267);
+    expect(maxQpFor('members')).toBe(271);
     const all = Object.fromEntries(f2p.map((s) => [s.id, 'done' as const]));
     expect(questPoints(f2p, withSteps(all), BASE_QP)).toBe(46);
   });

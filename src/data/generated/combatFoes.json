@@ -6238,6 +6238,136 @@
       "aggressive": true
     },
     {
+      "name": "Icelord",
+      "version": "Melee, 1",
+      "combat": 51,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 40,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 30
+      }
+    },
+    {
+      "name": "Icelord",
+      "version": "Ranged",
+      "combat": 51,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 1,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "ranged",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 30
+      }
+    },
+    {
+      "name": "Glod",
+      "combat": 138,
+      "members": true,
+      "hitpoints": 160,
+      "attackLevel": 115,
+      "strengthLevel": 120,
+      "defenceLevel": 110,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 105,
+        "slash": 110,
+        "crush": 130,
+        "magic": 125,
+        "ranged": 80
+      },
+      "attackStyle": "crush",
+      "maxHit": 25,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Don't Know What",
+      "combat": 163,
+      "members": true,
+      "hitpoints": 220,
+      "attackLevel": 115,
+      "strengthLevel": 90,
+      "defenceLevel": 160,
+      "magicLevel": 60,
+      "attackBonus": 40,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 200,
+        "ranged": 0
+      },
+      "attackStyle": "ranged",
+      "maxHit": 10,
+      "speedTicks": 3,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Mother",
+      "combat": 198,
+      "members": true,
+      "hitpoints": 235,
+      "attackLevel": 105,
+      "strengthLevel": 150,
+      "defenceLevel": 170,
+      "magicLevel": 60,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 200,
+        "ranged": 0
+      },
+      "attackStyle": "ranged",
+      "maxHit": 16,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 7.5
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

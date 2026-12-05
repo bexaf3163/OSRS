@@ -154816,6 +154816,6196 @@
      ]
     }
    ]
+  },
+  "S9-118": {
+   "var": [
+    "varbit",
+    3293
+   ],
+   "route": [
+    {
+     "title": "Penguin spotting",
+     "steps": [
+      "Talk to Larry by the penguin cage in the Ardougne Zoo. (If talking to Larry with all of the items in your inventory, Larry will automatically take you to the iceberg if you select you are ready)Dialogue: \"Okay, why not?\"",
+      "Talk to Larry again. Dialogue: \"Yes, I have all the materials.\", \"Yes\""
+     ]
+    },
+    {
+     "title": "Hello world!",
+     "steps": [
+      "Travel to the dock north-east of Rellekka and speak to LarryDialogue: to sail to the Iceberg.",
+      "Use an oak plank on firm snow patch.",
+      "Use your spade on, or dig next to, the newly built hut to cover it in snow.",
+      "Talk to Larry to enter the bird hide and PAY ATTENTION to this cutscene.",
+      "Talk to Larry. Dialogue: \"That's crazy!\"",
+      "Left-click Travel back to Rellekka using the nearby boat. Dialogue: \"Yes\"",
+      "Talk to Larry on the dock.",
+      "Read the clockwork book."
+     ]
+    },
+    {
+     "title": "Clockwork penguin",
+     "steps": [
+      "Go to your POH and use your Crafting table 3 to turn your steel bar into a clockwork mechanism. Dialogue: \"Clockwork mechanism\"",
+      "Click on the table again and select clockwork toy and then clockwork penguin. Dialogue: \"Clockwork toy\", \"Clockwork penguin\"",
+      "Return to Ardougne and talk to Larry. Dialogue: \"Yes, I have it.\", \"Yes\"",
+      "Talk to Larry once on the iceberg. Dialogue: \"It looks like a warning message to keep us away.\", \"Yes\""
+     ]
+    },
+    {
+     "title": "Suit up!",
+     "steps": [
+      "Return to Ardougne Zoo once again.",
+      "Unequip both hands and cape slots and use the tuxedo-time option on Larry.",
+      "Enter the penguin pen and talk to the penguin. (only one of them has the \"talk-to\" option)",
+      "Read the mission report and exit the pen.",
+      "Talk to Larry to exit the suit.",
+      "Talk to Larry about the mission report"
+     ]
+    },
+    {
+     "title": "Incognito",
+     "steps": [
+      "Talk to Larry in Fred the Farmer's sheep pen in Lumbridge.",
+      "Talk to the penguins who are disguised as a sheep.",
+      "Do the greeting emotes.",
+      "Exit the penguin suit by talking to Larry.",
+      "Talk to Larry again so he teleports you to the Zoo. Dialogue: \"Yes\"",
+      "Use the tuxedo-time option on Larry.",
+      "Enter the penguin pen and talk to penguin. If using Ring of Charos(a), make sure it is equipped. Dialogue: \"The penguins in Lumbridge refuse to talk to me.\", \"I must have left the outpost before they gave out the phrase.\", \"Sure!\" Otherwise, use raw cod on Penguin.Dialogue: \"The penguins in Lumbridge refuse to talk to me.\", \"Uh, I forgot what the phase was.\", \"Sure!\"",
+      "Exit the suit by talking to Larry.",
+      "Talk to Larry again."
+     ]
+    },
+    {
+     "title": "Intelligence",
+     "steps": [
+      "Go back to Fred the Farmer's sheep pen.",
+      "Use the tuxedo-time option on Larry.",
+      "Talk to the sheep penguin.",
+      "Talk to Larry to exit suit.",
+      "Talk to Fred the Farmer. Dialogue: \"I need to talk to you about penguins.\", \"Bully Fred\" (Dialogue: \"I need to talk to you about penguins.\", \"Bully Fred\" if you have not completed sheep shearer)",
+      "Get back into the Penguin suit and talk to the Sheep Penguin. Dialogue: \"The Farmer is harmless.\"",
+      "Talk to Larry again to get teleported to the iceberg. Dialogue: \"Yes\"",
+      "Talk to Larry once at the iceberg."
+     ]
+    },
+    {
+     "title": "Surprise, surprise",
+     "steps": [
+      "Use the tuxedo-time option on Larry",
+      "Talk to KGP Agent north-west of Larry while in the penguin suit.",
+      "Do the greeting emotes.",
+      "Talk to Noodle.",
+      "Talk to Noodle again to receive the ID card and a mission report. Dialogue: \"Yeah, I got it.\"",
+      "Talk to KGP Agent.",
+      "Click on the avalanche.",
+      "Enter the first room to the west and talk to KGP Agent.",
+      "Exit room through the west door and then through the north door.",
+      "Walk north once outside to the agility course."
+     ]
+    },
+    {
+     "title": "Agility course",
+     "steps": [
+      "Climb down the steps and into the water.",
+      "Avoid the moving ice in the water.",
+      "Climb the stepping stone at the end.",
+      "Jump across the next stones until you reach an ice platform.",
+      "After you manage to cross, continue on the path until you come to a shelf with icicles on it. Use the tread-softly option to get across. You have to repeat this several times at each shelf. If you fail, you will be hit taking a small amount of damage.",
+      "Next, you have to climb up the ice using a 'Cross Ice' option. This can be very annoying, as you lose 2 hitpoints each time you fail, and the failure rate is surprisingly high. If you have only the minimal Agility — level 30, for example — a small amount of food may help.",
+      "After that, you have a small cutscene of you sliding down a hill.",
+      "Talk to Agility Instructor.",
+      "Unequip the penguin suit and talk to Larry."
+     ]
+    },
+    {
+     "title": "'Berg bards",
+     "steps": [
+      "Use the tuxedo-time option on Larry and re-enter the outpost.",
+      "Talk to the KGP Agent by the control panel at the end of the main hall.",
+      "Talk to Ping or Pong in the east room.",
+      "Leave the outpost and head back to Larry.",
+      "Unequip the penguin suit.",
+      "Use mahogany plank on the leather to make penguin bongos.",
+      "Use the tuxedo-time option on Larry.",
+      "Re-enter the outpost.",
+      "Talk to Ping or Pong again. Dialogue: \"Yes.\"",
+      "Use the Control panel in the main hall.",
+      "Enter the War Room to the east."
+     ]
+    },
+    {
+     "title": "Conclusive evidence",
+     "steps": [
+      "Kill an icicle-wielding Icelord (you will receive a bonus 40 Attack exp upon killing it.) and exit the pen using the door to the west.",
+      "Use the chasm to the east of the room to return to the surface.",
+      "Talk to Larry.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Larry at the Ardougne Zoo.",
+       "s": "Talk to Larry at the Ardougne Zoo.",
+       "k": "talkToLarry",
+       "at": [
+        2597,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         827
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Larry again.",
+       "s": "Talk to Larry again.",
+       "k": "talkToLarryAgain",
+       "at": [
+        2597,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         827
+        ]
+       }
+      },
+      {
+       "t": "Use an oak plank on the firm snow patch.",
+       "s": "Use an oak plank on the firm snow patch.",
+       "k": "usePlankOnFirmSnow",
+       "at": [
+        2666,
+        3991,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21246
+        ]
+       }
+      },
+      {
+       "t": "Use a spade on the bird hide to cover it in snow.",
+       "s": "Use a spade on the bird hide to cover it in snow.",
+       "k": "useSpadeOnBirdHide",
+       "at": [
+        2666,
+        3991,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21246
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Larry on the iceberg to enter the bird hide.",
+       "s": "Talk to Larry on the iceberg to enter the bird hide.",
+       "k": "learnPenguinEmotes",
+       "at": [
+        2670,
+        3988,
+        1
+       ],
+       "hl": {
+        "npc": [
+         829
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to Larry in Relleka.",
+       "s": "Talk to Larry in Relleka.",
+       "k": "talkToLarryInRelleka",
+       "at": [
+        2707,
+        3732,
+        0
+       ],
+       "hl": {
+        "npc": [
+         828
+        ]
+       }
+      },
+      {
+       "t": "Talk to Larry again.",
+       "s": "Talk to Larry again.",
+       "k": "talkToLarryAfterEmotes",
+       "at": [
+        2670,
+        3988,
+        1
+       ],
+       "hl": {
+        "npc": [
+         829
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Larry in Relleka.",
+       "s": "Talk to Larry in Relleka.",
+       "k": "talkToLarryInRelleka",
+       "at": [
+        2707,
+        3732,
+        0
+       ],
+       "hl": {
+        "npc": [
+         828
+        ]
+       }
+      },
+      {
+       "t": "Click the boat to return to Relleka.",
+       "s": "Click the boat to return to Relleka.",
+       "k": "returnToRelleka",
+       "hl": {
+        "obj": [
+         21175
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Enter your house. Without a crafting table 3, build a workshop (10,000 coins) and the table in it (4 oak planks, then 1 and 2 molten glass).",
+       "s": "Enter your house with a crafting table 3 in its workshop.",
+       "k": "enterPoh"
+      },
+      {
+       "t": "Craft a steel bar into a clockwork at a crafting table 3.",
+       "s": "Craft a steel bar into a clockwork at a crafting table 3.",
+       "k": "makeClockwork",
+       "hl": {
+        "obj": [
+         6798
+        ]
+       }
+      },
+      {
+       "t": "Craft a clockwork penguin at a crafting table 3 or 4.",
+       "s": "Craft a clockwork penguin at a crafting table 3 or 4.",
+       "k": "makePenguin",
+       "hl": {
+        "obj": [
+         6798
+        ]
+       }
+      },
+      {
+       "t": "Talk to Larry back in the Ardougne Zoo.",
+       "s": "Talk to Larry back in the Ardougne Zoo.",
+       "k": "bringSuitToLarry",
+       "at": [
+        2597,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         827
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Larry on the iceberg.",
+       "s": "Talk to Larry on the iceberg.",
+       "k": "talkToLarryOnIcebergWithSuit",
+       "at": [
+        2670,
+        3988,
+        1
+       ],
+       "hl": {
+        "npc": [
+         829
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Unequip cape and weapons and right-click Tuxedo-time Larry at the Ardougne Zoo.",
+       "s": "Unequip cape and weapons, then tuxedo-time Larry at the zoo.",
+       "k": "tuxedoTime",
+       "at": [
+        2597,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         827
+        ]
+       }
+      },
+      {
+       "t": "Enter the penguin pen.",
+       "s": "Enter the penguin pen.",
+       "k": "enterPenguinPen",
+       "at": [
+        2594,
+        3266,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21243
+        ]
+       }
+      },
+      {
+       "t": "Talk to the zoo penguin.",
+       "s": "Talk to the zoo penguin.",
+       "k": "talkToZooPenguin",
+       "at": [
+        2596,
+        3270,
+        0
+       ],
+       "hl": {
+        "npc": [
+         845
+        ]
+       }
+      },
+      {
+       "t": "Perform the correct series of emotes to the penguin.",
+       "s": "Perform the correct series of emotes to the penguin.",
+       "k": "emoteAtPenguin"
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to the zoo penguin.",
+       "s": "Talk to the zoo penguin.",
+       "k": "talkToZooPenguin",
+       "at": [
+        2596,
+        3270,
+        0
+       ],
+       "hl": {
+        "npc": [
+         845
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Tuxedo-time Larry in the Lumbridge sheep farm.",
+       "s": "Tuxedo-time Larry in the Lumbridge sheep farm.",
+       "k": "tuxedoTimeLumbridge",
+       "at": [
+        3212,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         827
+        ]
+       }
+      },
+      {
+       "t": "Talk to Larry to exit the penguin suit.",
+       "s": "Talk to Larry to exit the penguin suit.",
+       "k": "exitSuit",
+       "at": [
+        2597,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         827
+        ]
+       }
+      },
+      {
+       "t": "Talk to the penguins disguised as a sheep in the Lumbridge sheep farm. You will need to use the same 3 emotes as the penguin from the bird hide cutscene.",
+       "s": "Talk to the sheep-penguins in the Lumbridge sheep farm.",
+       "k": "talkToThing",
+       "at": [
+        3201,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         731
+        ]
+       }
+      },
+      {
+       "t": "Perform the correct series of emotes to the penguin.",
+       "s": "Perform the correct series of emotes to the penguin.",
+       "k": "emoteAtPenguinInLumbridge"
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Return to the Ardougne Zoo penguin with either a raw cod, or wearing the ring of charos.",
+       "s": "Return to the zoo penguin with a raw cod or the ring of charos.",
+       "k": "returnToZooPenguin",
+       "at": [
+        2596,
+        3270,
+        0
+       ],
+       "hl": {
+        "npc": [
+         845
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Speak to the sheep-penguins again in the Lumbridge sheep farm.",
+       "s": "Speak to the sheep-penguins again in the Lumbridge sheep farm.",
+       "k": "returnToThing",
+       "at": [
+        3201,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         731
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Talk to Fred the Farmer without the penguin suit.",
+       "s": "Talk to Fred the Farmer without the penguin suit.",
+       "k": "fredTheFarmer",
+       "at": [
+        3189,
+        3273,
+        0
+       ],
+       "hl": {
+        "npc": [
+         732
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Steal a cowbell from a dairy cow.",
+       "s": "Steal a cowbell from a dairy cow.",
+       "k": "stealCowbell",
+       "at": [
+        3172,
+        3318,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8689
+        ]
+       }
+      },
+      {
+       "t": "Speak to the sheep-penguins once again in the Lumbridge sheep farm to learn about the outpost.",
+       "s": "Ask the sheep-penguins in Lumbridge about the outpost.",
+       "k": "askThingAboutOutpost",
+       "at": [
+        3201,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         731
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Tell Larry about the outpost and travel back to the iceberg.",
+       "s": "Tell Larry about the outpost and travel back to the iceberg.",
+       "k": "tellLarryAboutOutpost",
+       "at": [
+        3212,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         827
+        ]
+       }
+      },
+      {
+       "t": "Jump in the penguin suit and talk to the KGP Agent on the north west portion of the iceberg.",
+       "s": "In the penguin suit, talk to the KGP Agent on the iceberg.",
+       "k": "kgpAgent",
+       "at": [
+        2639,
+        4008,
+        1
+       ],
+       "hl": {
+        "npc": [
+         841
+        ]
+       }
+      },
+      {
+       "t": "Do the 3 greeting emotes for the KGP Agent.",
+       "s": "Do the 3 greeting emotes for the KGP Agent.",
+       "k": "emoteAtPenguinOutpost"
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Talk to Noodle.",
+       "s": "Talk to Noodle.",
+       "k": "noodle1",
+       "at": [
+        2644,
+        4008,
+        1
+       ],
+       "hl": {
+        "npc": [
+         844
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Give Noodle the swamp tar to get an ID card and a mission report.",
+       "s": "Give Noodle the swamp tar to get an ID card and a mission report.",
+       "k": "noodle2",
+       "at": [
+        2644,
+        4008,
+        1
+       ],
+       "hl": {
+        "npc": [
+         844
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Talk to the KGP Agent again.",
+       "s": "Talk to the KGP Agent again.",
+       "k": "kgpAgent2",
+       "at": [
+        2639,
+        4008,
+        1
+       ],
+       "hl": {
+        "npc": [
+         841
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Enter the avalanche.",
+       "s": "Enter the avalanche.",
+       "k": "enterAvalanche",
+       "at": [
+        2638,
+        4011,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21158
+        ]
+       }
+      },
+      {
+       "t": "Talk to the KGP Agent in the first room to the west of the entrance.",
+       "s": "Talk to the KGP Agent in the first room to the west of the entrance.",
+       "k": "kgpAgentInAvalanche",
+       "at": [
+        2647,
+        10384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         841
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Enter the avalanche.",
+       "s": "Enter the avalanche.",
+       "k": "enterAvalanche",
+       "at": [
+        2638,
+        4011,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21158
+        ]
+       }
+      },
+      {
+       "t": "Talk to the KGP Agent in the first room to the west of the entrance.",
+       "s": "Talk to the KGP Agent in the first room to the west of the entrance.",
+       "k": "kgpAgentInAvalanche",
+       "at": [
+        2647,
+        10384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         841
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Enter the door to the west of the KGP Agent to begin the agility course.",
+       "s": "Enter the door west of the KGP Agent for the agility course.",
+       "k": "enterAgilityCourse",
+       "at": [
+        2633,
+        10404,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21169
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Agility Instructor.",
+       "s": "Talk to the Agility Instructor.",
+       "k": "agilityDone",
+       "hl": {
+        "npc": [
+         847
+        ]
+       }
+      },
+      {
+       "t": "Cross ice to get up the hill.",
+       "s": "Cross ice to get up the hill.",
+       "k": "agilityCrossIce",
+       "at": [
+        2664,
+        4068,
+        1
+       ]
+      },
+      {
+       "t": "Tread-softly across the icicles.",
+       "s": "Tread-softly across the icicles.",
+       "k": "agilityTreadSoftly",
+       "at": [
+        2663,
+        4082,
+        1
+       ]
+      },
+      {
+       "t": "Jump across the stepping stones.",
+       "s": "Jump across the stepping stones.",
+       "k": "agilityJumpStones",
+       "at": [
+        2635,
+        4065,
+        1
+       ]
+      },
+      {
+       "t": "Avoid the ice and exit the water.",
+       "s": "Avoid the ice and exit the water.",
+       "k": "agilityExitWater",
+       "at": [
+        2630,
+        4057,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21120
+        ]
+       }
+      },
+      {
+       "t": "Walk up to the start of the agility course.",
+       "s": "Walk up to the start of the agility course.",
+       "k": "agilityEnterWater",
+       "at": [
+        2636,
+        4054,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Return to Larry to tell him about the penguin army. You can quickly return to him by removing the penguin suit.",
+       "s": "Tell Larry on the iceberg about the penguin army.",
+       "k": "tellLarryAboutArmy",
+       "at": [
+        2670,
+        3988,
+        1
+       ],
+       "hl": {
+        "npc": [
+         829
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Enter the avalanche as a penguin.",
+       "s": "Enter the avalanche as a penguin.",
+       "k": "enterAvalanche2",
+       "at": [
+        2638,
+        4011,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21158
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ping or Pong in the room to the east.",
+       "s": "Talk to Ping or Pong in the room to the east.",
+       "k": "pingPong1",
+       "at": [
+        2668,
+        10396,
+        0
+       ],
+       "hl": {
+        "npc": [
+         839
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Use the mahogany plank on the leather to make bongos.",
+       "s": "Use the mahogany plank on the leather to make bongos.",
+       "k": "makeBongos"
+      },
+      {
+       "t": "Remove the penguin suit.",
+       "s": "Remove the penguin suit.",
+       "k": "removePenguinSuitForBongos"
+      },
+      {
+       "t": "Steal a cowbell from a dairy cow.",
+       "s": "Steal a cowbell from a dairy cow.",
+       "k": "stealCowbell",
+       "at": [
+        3172,
+        3318,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8689
+        ]
+       }
+      },
+      {
+       "t": "Enter the avalanche as a penguin.",
+       "s": "Enter the avalanche as a penguin.",
+       "k": "enterAvalanche3",
+       "at": [
+        2638,
+        4011,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21158
+        ]
+       }
+      },
+      {
+       "t": "Return to Ping or Pong to give them the bongos and cowbells.",
+       "s": "Return to Ping or Pong to give them the bongos and cowbells.",
+       "k": "pingPong2",
+       "at": [
+        2668,
+        10396,
+        0
+       ],
+       "hl": {
+        "npc": [
+         839
+        ]
+       },
+       "need": "Cowbells"
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Enter the avalanche as a penguin.",
+       "s": "Enter the avalanche as a penguin.",
+       "k": "enterAvalanche3",
+       "at": [
+        2638,
+        4011,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21158
+        ]
+       }
+      },
+      {
+       "t": "Return to Ping or Pong.",
+       "s": "Return to Ping or Pong.",
+       "k": "pingPong3",
+       "at": [
+        2668,
+        10396,
+        0
+       ],
+       "hl": {
+        "npc": [
+         839
+        ]
+       }
+      },
+      {
+       "t": "Open the control room doors via the control panel.",
+       "s": "Open the control room doors via the control panel.",
+       "k": "openControlDoor",
+       "hl": {
+        "obj": [
+         21055
+        ]
+       }
+      },
+      {
+       "t": "Enter the war room and walk a few steps in to be captured.",
+       "s": "Enter the war room and walk a few steps in to be captured.",
+       "k": "enterWarRoom",
+       "at": [
+        2671,
+        10418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21160
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 125,
+     "do": [
+      {
+       "t": "Kill icelords until you are able to leave through the door to the west. May take up to 3 kills.",
+       "s": "Kill icelords until the west door lets you out (up to 3).",
+       "k": "killIcelords",
+       "at": [
+        2647,
+        10425,
+        0
+       ],
+       "hl": {
+        "npc": [
+         852
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Return to Larry to finish the quest.",
+       "s": "Return to Larry to finish the quest.",
+       "k": "tellLarryPlans",
+       "at": [
+        2670,
+        3988,
+        1
+       ],
+       "hl": {
+        "npc": [
+         829
+        ]
+       }
+      },
+      {
+       "t": "Use the chasm to exit the cave.",
+       "s": "Use the chasm to exit the cave.",
+       "k": "useChasm",
+       "at": [
+        2657,
+        10423,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21035
+        ]
+       }
+      },
+      {
+       "t": "Leave through the door to the west.",
+       "s": "Leave through the door to the west.",
+       "k": "exitIcelordPen",
+       "at": [
+        2639,
+        10424,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21167
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-119": {
+   "var": [
+    "varbit",
+    2783
+   ],
+   "route": [
+    {
+     "title": "Griffin's feather",
+     "steps": [
+      "Talk to Sylas by the POH portal in Taverley. Dialogue:",
+      "Talk to Grimgnash the griffin on the NE side of White Wolf Mountain (see map). Dialogue: \"I heard you were a great and mighty Griffin!\", \"There once was a graveyard filled with undead.\", \"There lived a skeleton named Skullrot.\", \"Skullrot was insane!\", \"Skullrot hungrily grabbed the gnome's hair.\", \"Started to strangle the poor gnome.\", \"He saw a hole he could just fit through.\"",
+      "Steal a feather from next to his nest.",
+      "Return to Sylas and give him the feather. Dialogue: \"I should be off, I think.\""
+     ]
+    },
+    {
+     "title": "Rupert's helmet",
+     "steps": [
+      "Go to the stone tower south of the Mind Altar.",
+      "Climb over the crumbling wall on the East side (58 Thieving)",
+      "Talk-into to the drain pipe. Then talk into it again Dialogue: \"I think I might have an idea!\", \"I could try and climb up.\", \"Is there anything up there that can help?\"",
+      "Climb the beard and talk to Rupert the Beard. (59 Agility)",
+      "Climb down the beard and talk to Miazrqa behind the tower. Dialogue: \"I see there is an embarrassed-looking dwarf...\", \"Your second-cousin, twice removed?\", \"I need a key for the house.\", \"I should be off, I think.\""
+     ]
+    },
+    {
+     "title": "Miazrqa's pendant",
+     "steps": [
+      "Enter the basement of the witch's house next to the POH portal in Taverley.",
+      "Go to the piano on the southern wall, play the notes E-F-E-D-C on the right side (upper), then A-E-G-A on the left side (lower).",
+      "Search the piano.",
+      "Add the Shrunk ogleroot to your unfinished potions (52 Herblore).",
+      "Go through the south door on and drink a shrinking potion by the mouse hole.",
+      "Climb up the nails to the north-east.",
+      "Climb up the nails to the south-west.",
+      "Climb up the nails to the south.",
+      "Climb down the nails to the north-east.",
+      "Climb up the nails to the north-east.",
+      "Take the pendant.",
+      "Travel back to the tower and give the pendant to Miazrqa.",
+      "Talk to Rupert.",
+      "Optional: You can talk to Miazrqa and Rupert again to unlock extra humorous dialogue."
+     ]
+    },
+    {
+     "title": "The beanstalk",
+     "steps": [
+      "Give Rupert's helmet to Sylas.",
+      "Plant and water the beans in the plot south-west of the Taverley tree patch (45 Farming).",
+      "Climb up the beanstalk (59 Agility). You cannot climb with a follower/pet, even if it's in your inventory.",
+      "Defeat Glod and pick up the golden goblin.",
+      "Talk to Sylas.",
+      "Use a shrinking potion on the beanstalk then chop it down (71 Woodcutting). Be careful not to drink it!",
+      "Talk to Sylas.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Grimgnash in the north east of White Wolf Mountain.",
+       "s": "Talk to Grimgnash in the north east of White Wolf Mountain.",
+       "k": "talkToGrimgnash",
+       "at": [
+        2862,
+        3511,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5119
+        ]
+       }
+      },
+      {
+       "t": "Steal a feather from Grimgnash.",
+       "s": "Steal a feather from Grimgnash.",
+       "k": "stealFeather",
+       "at": [
+        2864,
+        3510,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24841
+        ]
+       }
+      },
+      {
+       "t": "Bring Sylas in Taverley a griffin feather.",
+       "s": "Bring Sylas in Taverley a griffin feather.",
+       "k": "returnFeatherToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      },
+      {
+       "t": "Climb over the crumbling wall of the tower south east of Goblin Village.",
+       "s": "Climb the crumbling wall of the tower south-east of Goblin Village.",
+       "k": "climbWall",
+       "at": [
+        2971,
+        3462,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24749
+        ]
+       }
+      },
+      {
+       "t": "Talk to the drain pipe.",
+       "s": "Talk to the drain pipe.",
+       "k": "talkToDrainPipe",
+       "at": [
+        2966,
+        3465,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24723
+        ]
+       }
+      },
+      {
+       "t": "Talk to the drain pipe again.",
+       "s": "Talk to the drain pipe again.",
+       "k": "talkToDrainPipeAgain",
+       "at": [
+        2966,
+        3465,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24723
+        ]
+       }
+      },
+      {
+       "t": "Climb the beard.",
+       "s": "Climb the beard.",
+       "k": "climbBeard",
+       "at": [
+        2968,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24776
+        ]
+       }
+      },
+      {
+       "t": "Talk to Rupert the beard.",
+       "s": "Talk to Rupert the beard.",
+       "k": "talkToRupert",
+       "at": [
+        2968,
+        3467,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24774
+        ]
+       }
+      },
+      {
+       "t": "Talk to Miazrqa.",
+       "s": "Talk to Miazrqa.",
+       "k": "talkToMiazrqa",
+       "at": [
+        2968,
+        3473,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5125
+        ]
+       }
+      },
+      {
+       "t": "Climb down the beard.",
+       "s": "Climb down the beard.",
+       "k": "climbDownBeard",
+       "at": [
+        2968,
+        3467,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24774
+        ]
+       }
+      },
+      {
+       "t": "Enter the witch's house.",
+       "s": "Enter the witch's house.",
+       "k": "enterWitchsHouse",
+       "at": [
+        2900,
+        3473,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2861
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder to the basement.",
+       "s": "Go down the ladder to the basement.",
+       "k": "enterWitchBasement",
+       "at": [
+        2907,
+        3476,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24718
+        ]
+       }
+      },
+      {
+       "t": "Play the piano. Press upper E-F-E-D-C, then lower A-E-G-A.",
+       "s": "Play the piano. Press upper E-F-E-D-C, then lower A-E-G-A.",
+       "k": "playPiano",
+       "at": [
+        2908,
+        9870,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24881
+        ]
+       }
+      },
+      {
+       "t": "Press upper E.",
+       "s": "Press upper E.",
+       "k": "upperE"
+      },
+      {
+       "t": "Press upper F.",
+       "s": "Press upper F.",
+       "k": "upperF"
+      },
+      {
+       "t": "Press upper E again.",
+       "s": "Press upper E again.",
+       "k": "upperEAgain"
+      },
+      {
+       "t": "Press upper D.",
+       "s": "Press upper D.",
+       "k": "upperD"
+      },
+      {
+       "t": "Press upper C.",
+       "s": "Press upper C.",
+       "k": "upperC"
+      },
+      {
+       "t": "Press lower A.",
+       "s": "Press lower A.",
+       "k": "lowerA"
+      },
+      {
+       "t": "Press lower E.",
+       "s": "Press lower E.",
+       "k": "lowerE"
+      },
+      {
+       "t": "Press lower G.",
+       "s": "Press lower G.",
+       "k": "lowerG"
+      },
+      {
+       "t": "Presslower A.",
+       "s": "Presslower A.",
+       "k": "lowerAAgain"
+      },
+      {
+       "t": "Right-click search the piano.",
+       "s": "Right-click search the piano.",
+       "k": "searchPiano",
+       "at": [
+        2908,
+        9870,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24881
+        ]
+       }
+      },
+      {
+       "t": "Add the shrunk ogleroot to both your tarromin potion (unf). You'll need the second potion for later in the quest.",
+       "s": "Add the shrunk ogleroot to both tarromin potions (unf).",
+       "k": "makePotions"
+      },
+      {
+       "t": "Return to the witch's house with your shrinking potion.",
+       "s": "Return to the witch's house with your shrinking potion.",
+       "k": "enterWitchsHouseWithPotion",
+       "at": [
+        2900,
+        3473,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2861
+        ]
+       }
+      },
+      {
+       "t": "Climb back up the ladder.",
+       "s": "Climb back up the ladder.",
+       "k": "leaveBasement",
+       "at": [
+        2907,
+        9876,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24717
+        ]
+       }
+      },
+      {
+       "t": "Stand in the south room and drink the shrink-me-quick potion.",
+       "s": "Stand in the south room and drink the shrink-me-quick potion.",
+       "k": "drinkPotion",
+       "at": [
+        2903,
+        3466,
+        0
+       ]
+      },
+      {
+       "t": "Go back down the nails.",
+       "s": "Go back down the nails.",
+       "k": "leaveWrong1",
+       "at": [
+        2277,
+        5551,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24796
+        ]
+       }
+      },
+      {
+       "t": "Go back up the nails.",
+       "s": "Go back up the nails.",
+       "k": "leaveWrong2",
+       "at": [
+        2268,
+        5515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24795
+        ]
+       }
+      },
+      {
+       "t": "Climb the nails in the north east of the room",
+       "s": "Climb the nails in the north east of the room",
+       "k": "climb1",
+       "at": [
+        2282,
+        5543,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24795
+        ]
+       }
+      },
+      {
+       "t": "Climb up the nails in the south west of the room.",
+       "s": "Climb up the nails in the south west of the room.",
+       "k": "climb2",
+       "at": [
+        2268,
+        5520,
+        1
+       ],
+       "hl": {
+        "obj": [
+         24795
+        ]
+       }
+      },
+      {
+       "t": "Climb the nails in the south of the room.",
+       "s": "Climb the nails in the south of the room.",
+       "k": "climb3",
+       "at": [
+        2270,
+        5515,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24795
+        ]
+       }
+      },
+      {
+       "t": "Climb down the nails in the north east of the room.",
+       "s": "Climb down the nails in the north east of the room.",
+       "k": "climb4",
+       "at": [
+        2283,
+        5530,
+        3
+       ],
+       "hl": {
+        "obj": [
+         24796
+        ]
+       }
+      },
+      {
+       "t": "Climb down the nails in the north east of the room.",
+       "s": "Climb down the nails in the north east of the room.",
+       "k": "climb5",
+       "at": [
+        2284,
+        5542,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24795
+        ]
+       }
+      },
+      {
+       "t": "Take the pendant at the top of the house.",
+       "s": "Take the pendant at the top of the house.",
+       "k": "takePendant",
+       "at": [
+        2279,
+        5555,
+        3
+       ],
+       "hl": {
+        "obj": [
+         24886
+        ]
+       }
+      },
+      {
+       "t": "Return the pendant to Miazrqa.",
+       "s": "Return the pendant to Miazrqa.",
+       "k": "givePendant",
+       "at": [
+        2968,
+        3473,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5125
+        ]
+       }
+      },
+      {
+       "t": "Talk to Miazrqa.",
+       "s": "Talk to Miazrqa.",
+       "k": "talkMizAfterPendant",
+       "at": [
+        2968,
+        3473,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5125
+        ]
+       }
+      },
+      {
+       "t": "Talk to Rupert the beard to get his helmet.",
+       "s": "Talk to Rupert the beard to get his helmet.",
+       "k": "talkToRupertAfterAmulet",
+       "at": [
+        2968,
+        3475,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5120
+        ]
+       }
+      },
+      {
+       "t": "Bring Sylas in Taverley Rupert's helmet.",
+       "s": "Bring Sylas in Taverley Rupert's helmet.",
+       "k": "giveHelmetToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylasAfterGivingItems",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylasAfterGivingItems",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylasAfterGivingItems",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 17,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylasAfterGivingItems",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 19,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylasAfterGivingItems",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Plant the magic beans in the earth mound in south east Taverley",
+       "s": "Plant the magic beans in the earth mound in south east Taverley",
+       "k": "plantBean",
+       "at": [
+        2922,
+        3425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24884
+        ]
+       }
+      },
+      {
+       "t": "Use your watering can on the magic beans you just planted in the earth mound",
+       "s": "Water the magic beans in the earth mound.",
+       "k": "waterBean",
+       "at": [
+        2922,
+        3425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24884
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Climb the bean stalk, ready to fight Glod.",
+       "s": "Climb the bean stalk, ready to fight Glod.",
+       "k": "climbBean",
+       "at": [
+        2922,
+        3425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24884
+        ]
+       }
+      },
+      {
+       "t": "Kill Glod.",
+       "s": "Kill Glod.",
+       "k": "killGlod",
+       "hl": {
+        "npc": [
+         5129
+        ]
+       }
+      },
+      {
+       "t": "Climb the bean stalk for another golden goblin.",
+       "s": "Climb the bean stalk for another golden goblin.",
+       "k": "climbBeanForStatue",
+       "at": [
+        2922,
+        3425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24884
+        ]
+       }
+      },
+      {
+       "t": "Pick up the golden goblin.",
+       "s": "Pick up the golden goblin.",
+       "k": "pickUpGoldenGoblin"
+      },
+      {
+       "t": "Bring the golden goblin to Sylas in Taverley.",
+       "s": "Bring the golden goblin to Sylas in Taverley.",
+       "k": "giveGoldenGoblinToSylas",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Use a shrink potion on the bean stalk.",
+       "s": "Use a shrink potion on the bean stalk.",
+       "k": "usePotionOnBean",
+       "at": [
+        2922,
+        3425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24884
+        ]
+       }
+      },
+      {
+       "t": "Chop down the bean stalk.",
+       "s": "Chop down the bean stalk.",
+       "k": "chopBean",
+       "at": [
+        2922,
+        3425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24884
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley.",
+       "k": "talkToSylasFinish",
+       "at": [
+        2892,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5118
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-120": {
+   "var": [
+    "varbit",
+    6528
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to Burntmeat located in the Troll Stronghold kitchen (stairs to the south after entering).Dialogue: \"Yes, I'll take your quest.\", \"Okay.\", or Dialogue: \"Carry on\", \"Yes, I'll take your quest.\", \"Okay.\" if boosts are being used.",
+      "Talk to My Arm located by the herb patch on the roof of the Troll Stronghold (ladder up to the west or Agility shortcut.Dialogue: \"I'm doing another quest for Burntmeat.\", \"Wolfbone said we should go by sea.\"",
+      "Talk to Larry (Fairy ring code then run to the transportation symbol on the coast to the north, east of Rellekka)Dialogue: \"Could I transport My Arm in your boat?\", \"My Arm is a troll.\", or Dialogue: \"Can I transport My Arm in your boat?\", \"My Arm is a troll.\" if you no longer have the clockwork book",
+      "Talk to Larry again.Dialogue: \"Can I transport My Arm in your boat?\", or Dialogue: \"Can I transport My Arm in your boat?\" if you no longer have the clockwork book",
+      "Board the boat."
+     ]
+    },
+    {
+     "title": "Troll Diplomacy",
+     "steps": [
+      "Attempt to mine the cave entrance (do not use your boost yet if you brought one)",
+      "Climb up the rockslides nearby (boosting to 68 Agility if necessary), and use a rope on the tree.",
+      "Climb the rope and cross the ledge.",
+      "Climb the last rockslide and pass the fallen tree.",
+      "Talk to Boulder. Dialogue: \"Wolfbone's sent My Arm from the Troll Stronghold.\", \"I'll be back!\"",
+      "Sneak in via the broken fence just east. Prepare to run past a lot of angry trolls.",
+      "Go south along the city's edge, then west. Once you reach a small alleyway to the north (see image), recover your run energy if necessary.",
+      "Run to the bucket spawn and stand there for a moment.",
+      "Click on the 'little boulder' just north of you, and right before reaching it, click on the hole all the way to the north to climb down.",
+      "Once descended, quickly go south and pass through the narrow gap. DO NOT climb up the ramp.",
+      "Empty your hands and swim further into the cave while avoiding the first set of trolls' stones.",
+      "For the second set of trolls, the final troll will throw rocks, creating stepping stones. When the troll begins throwing, move one tile forward, making a path of 5 stones to the edge of the water. Click one tile toward the cave exit as soon as the throwing animation starts until the path is finished.",
+      "Mine the cave exit (boosting to 72 Mining if necessary).",
+      "Talk to Mother.Dialogue: \"Let's move on with the chat.\"",
+      "After Snowflake leaves, pick all possible options.Dialogue: \"Tell him goutweed is delicious.\", \"Tell him how tough Stronghold trolls are.\", \"Tell him to show respect to his daughter.\", \"Tell him you love his daughter!\"",
+      "Talk to My Arm.Dialogue: \"Mother wasn't very nice to Snowflake in there.\", \"Snowflake, you seemed to like My Arm.\", \"Odd Mushroom, why are you here with us?\", \"Does Mother respect anything except fighting?\", \"I did some fishing and fetched some stuff.\""
+     ]
+    },
+    {
+     "title": "The Wise \"Dead\" Man",
+     "steps": [
+      "Items required: Hammer, saw, 5 mahogany planks, bolt of cloth, cadava berries",
+      "Recommended items: Varrock teleport",
+      "Talk to the Wise Old Man in Draynor Village.Dialogue: \"Ask about My Arm.\", \"Can you pretend you're dead?\", \"You owe me a favour after the Fishing Colony quest.\"",
+      "Build the coffin next to the Wise Old Man.",
+      "Speak to the Apothecary in Varrock.",
+      "Talk to the Wise Old Man back in Draynor Village.Dialogue: \"Ask about My Arm.\"",
+      "Take the Old Man's coffin."
+     ]
+    },
+    {
+     "title": "Matricide",
+     "steps": [
+      "Return to Weiss by travelling with Larry's boat.",
+      "Go through the cave entrance.",
+      "Talk to My Arm by the north entrance.",
+      "Talk to Odd Mushroom.Dialogue: \"I'll never leave you.\"",
+      "Talk to Snowflake.Dialogue: \"So I can't teleport, and I may lose stuff? Okay.\"",
+      "Fight Don't Know What. Use Protect from Missiles and damage him with melee or Ranged.",
+      "Fight Mother. Activate Protect from Missiles. Grab a bucket from the pile and use it on the large barrel of water. Then use the bucket of water on the Fire of Domination to extinguish it, which then makes your attacks effective. Mother will stun the player and drain some Prayer points if able to get into melee range, therefore it's preferred to fight back with Ranged while running from Mother. He can also be safespotted by trapping him east of the staircase and standing immediately south of the stairs in the western-most square."
+     ]
+    },
+    {
+     "title": "A New Leader",
+     "steps": [
+      "Talk to My Arm.",
+      "Talk to the Wise Old Man, and then Snowflake.Dialogue: \"What do you want with goat dung?\"",
+      "Pick up goat poo in the north-east building to get goat dung. (Buckets of water can be found in the building and emptied)",
+      "Talk to Snowflake.",
+      "Read the Weiss fire notes Snowflake gives you.",
+      "Talk to Snowflake.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "s": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToBurntmeat",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToBurntmeat",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "s": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "k": "talkToBurntmeat",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "s": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToBurntmeat",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToBurntmeat",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "s": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "k": "talkToBurntmeat",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "s": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "k": "enterStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Go down the south staircase.",
+       "s": "Go down the south staircase.",
+       "k": "goDownToBurntmeat",
+       "at": [
+        2844,
+        10052,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3789
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs from the prison.",
+       "s": "Go up the stairs from the prison.",
+       "k": "goUpToBurntmeat",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "s": "Talk to Burntmeat in the Troll Stronghold's kitchen.",
+       "k": "talkToBurntmeat",
+       "at": [
+        2845,
+        10057,
+        1
+       ],
+       "hl": {
+        "npc": [
+         4157
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "enterStrongholdAfterStart",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "goUpAfterStart",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "goUpFromF1ToMyArm",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "goUpToMyArmAfterStart",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmUpstairs",
+       "at": [
+        2830,
+        3698,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "enterStrongholdAfterStart",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "goUpAfterStart",
+       "at": [
+        2853,
+        10107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "goUpFromF1ToMyArm",
+       "at": [
+        2843,
+        10052,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3788
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "goUpToMyArmAfterStart",
+       "at": [
+        2831,
+        10077,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18834
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "s": "Talk to My Arm on the roof of the Troll Stronghold.",
+       "k": "talkToMyArmUpstairs",
+       "at": [
+        2830,
+        3698,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Larry north east of Rellekka.",
+       "s": "Talk to Larry north east of Rellekka.",
+       "k": "talkToLarry",
+       "at": [
+        2707,
+        3733,
+        0
+       ],
+       "hl": {
+        "npc": [
+         828
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Talk to Larry again.",
+       "s": "Talk to Larry again.",
+       "k": "talkToLarryAgain",
+       "at": [
+        2707,
+        3733,
+        0
+       ],
+       "hl": {
+        "npc": [
+         828
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Attempt to mine the cave entrance.",
+       "s": "Attempt to mine the cave entrance.",
+       "k": "attemptToMine",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a pickaxe and rope.",
+       "s": "Search the wrecked boat for a pickaxe and rope.",
+       "k": "searchBoatForRopeAndPickaxe",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a pickaxe.",
+       "s": "Search the wrecked boat for a pickaxe.",
+       "k": "searchBoatForPickaxe",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the nearby tree.",
+       "s": "Use a rope on the nearby tree.",
+       "k": "useRope",
+       "at": [
+        2853,
+        3962,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33327
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 41,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a pickaxe and rope.",
+       "s": "Search the wrecked boat for a pickaxe and rope.",
+       "k": "searchBoatForRopeAndPickaxe",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a pickaxe.",
+       "s": "Search the wrecked boat for a pickaxe.",
+       "k": "searchBoatForPickaxe",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the nearby tree.",
+       "s": "Use a rope on the nearby tree.",
+       "k": "useRope",
+       "at": [
+        2853,
+        3962,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33327
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Climb the rope.",
+       "s": "Climb the rope.",
+       "k": "climbRope",
+       "at": [
+        2855,
+        3963,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33328
+        ]
+       }
+      },
+      {
+       "t": "Cross the ledge.",
+       "s": "Cross the ledge.",
+       "k": "crossLedge",
+       "at": [
+        2855,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33190
+        ]
+       }
+      },
+      {
+       "t": "Continue climbing.",
+       "s": "Continue climbing.",
+       "k": "climbRocks3",
+       "at": [
+        2859,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33191
+        ]
+       }
+      },
+      {
+       "t": "Pass the fallen tree.",
+       "s": "Pass the fallen tree.",
+       "k": "passTree",
+       "at": [
+        2857,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33192
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder.",
+       "s": "Talk to Boulder.",
+       "k": "talkToBoulder",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Climb the rope.",
+       "s": "Climb the rope.",
+       "k": "climbRope",
+       "at": [
+        2855,
+        3963,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33328
+        ]
+       }
+      },
+      {
+       "t": "Cross the ledge.",
+       "s": "Cross the ledge.",
+       "k": "crossLedge",
+       "at": [
+        2855,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33190
+        ]
+       }
+      },
+      {
+       "t": "Continue climbing.",
+       "s": "Continue climbing.",
+       "k": "climbRocks3",
+       "at": [
+        2859,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33191
+        ]
+       }
+      },
+      {
+       "t": "Pass the fallen tree.",
+       "s": "Pass the fallen tree.",
+       "k": "passTree",
+       "at": [
+        2857,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33192
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder.",
+       "s": "Talk to Boulder.",
+       "k": "talkToBoulder",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Climb the rope.",
+       "s": "Climb the rope.",
+       "k": "climbRope",
+       "at": [
+        2855,
+        3963,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33328
+        ]
+       }
+      },
+      {
+       "t": "Cross the ledge.",
+       "s": "Cross the ledge.",
+       "k": "crossLedge",
+       "at": [
+        2855,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33190
+        ]
+       }
+      },
+      {
+       "t": "Continue climbing.",
+       "s": "Continue climbing.",
+       "k": "climbRocks3",
+       "at": [
+        2859,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33191
+        ]
+       }
+      },
+      {
+       "t": "Pass the fallen tree.",
+       "s": "Pass the fallen tree.",
+       "k": "passTree",
+       "at": [
+        2857,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33192
+        ]
+       }
+      },
+      {
+       "t": "Sneak into Weiss via the fence to the east.",
+       "s": "Sneak into Weiss via the fence to the east.",
+       "k": "crossFence",
+       "at": [
+        2890,
+        3948,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33219
+        ]
+       }
+      },
+      {
+       "t": "You need to reach the hole at the north west corner, avoiding the trolls and the boulders they throw. Go south, then west, then north.",
+       "s": "Reach the hole in the north-west corner, dodging trolls and boulders.",
+       "k": "goSouthSneak",
+       "at": [
+        2887,
+        3935,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak1",
+       "at": [
+        2879,
+        3922,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak2",
+       "at": [
+        2865,
+        3928,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak3",
+       "at": [
+        2856,
+        3923,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run north to the next point.",
+       "s": "Wait a few seconds, then run north to the next point.",
+       "k": "goNorth",
+       "at": [
+        2859,
+        3939,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, and run into the hole.",
+       "s": "Wait a few seconds, and run into the hole.",
+       "k": "enterHole",
+       "at": [
+        2854,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33227
+        ]
+       }
+      },
+      {
+       "t": "Enter the narrow gap to the south quickly.",
+       "s": "Enter the narrow gap to the south quickly.",
+       "k": "enterNarrowHole",
+       "at": [
+        2704,
+        5794,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33237
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Climb the rope.",
+       "s": "Climb the rope.",
+       "k": "climbRope",
+       "at": [
+        2855,
+        3963,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33328
+        ]
+       }
+      },
+      {
+       "t": "Cross the ledge.",
+       "s": "Cross the ledge.",
+       "k": "crossLedge",
+       "at": [
+        2855,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33190
+        ]
+       }
+      },
+      {
+       "t": "Continue climbing.",
+       "s": "Continue climbing.",
+       "k": "climbRocks3",
+       "at": [
+        2859,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33191
+        ]
+       }
+      },
+      {
+       "t": "Pass the fallen tree.",
+       "s": "Pass the fallen tree.",
+       "k": "passTree",
+       "at": [
+        2857,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33192
+        ]
+       }
+      },
+      {
+       "t": "Sneak into Weiss via the fence to the east.",
+       "s": "Sneak into Weiss via the fence to the east.",
+       "k": "crossFence",
+       "at": [
+        2890,
+        3948,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33219
+        ]
+       }
+      },
+      {
+       "t": "You need to reach the hole at the north west corner, avoiding the trolls and the boulders they throw. Go south, then west, then north.",
+       "s": "Reach the hole in the north-west corner, dodging trolls and boulders.",
+       "k": "goSouthSneak",
+       "at": [
+        2887,
+        3935,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak1",
+       "at": [
+        2879,
+        3922,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak2",
+       "at": [
+        2865,
+        3928,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak3",
+       "at": [
+        2856,
+        3923,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run north to the next point.",
+       "s": "Wait a few seconds, then run north to the next point.",
+       "k": "goNorth",
+       "at": [
+        2859,
+        3939,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, and run into the hole.",
+       "s": "Wait a few seconds, and run into the hole.",
+       "k": "enterHole",
+       "at": [
+        2854,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33227
+        ]
+       }
+      },
+      {
+       "t": "Enter the narrow gap to the south quickly.",
+       "s": "Enter the narrow gap to the south quickly.",
+       "k": "enterNarrowHole",
+       "at": [
+        2704,
+        5794,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33237
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Climb the rope.",
+       "s": "Climb the rope.",
+       "k": "climbRope",
+       "at": [
+        2855,
+        3963,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33328
+        ]
+       }
+      },
+      {
+       "t": "Cross the ledge.",
+       "s": "Cross the ledge.",
+       "k": "crossLedge",
+       "at": [
+        2855,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33190
+        ]
+       }
+      },
+      {
+       "t": "Continue climbing.",
+       "s": "Continue climbing.",
+       "k": "climbRocks3",
+       "at": [
+        2859,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33191
+        ]
+       }
+      },
+      {
+       "t": "Pass the fallen tree.",
+       "s": "Pass the fallen tree.",
+       "k": "passTree",
+       "at": [
+        2857,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33192
+        ]
+       }
+      },
+      {
+       "t": "Sneak into Weiss via the fence to the east.",
+       "s": "Sneak into Weiss via the fence to the east.",
+       "k": "crossFence",
+       "at": [
+        2890,
+        3948,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33219
+        ]
+       }
+      },
+      {
+       "t": "You need to reach the hole at the north west corner, avoiding the trolls and the boulders they throw. Go south, then west, then north.",
+       "s": "Reach the hole in the north-west corner, dodging trolls and boulders.",
+       "k": "goSouthSneak",
+       "at": [
+        2887,
+        3935,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak1",
+       "at": [
+        2879,
+        3922,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak2",
+       "at": [
+        2865,
+        3928,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run west to the next point.",
+       "s": "Wait a few seconds, then run west to the next point.",
+       "k": "goWestSneak3",
+       "at": [
+        2856,
+        3923,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then run north to the next point.",
+       "s": "Wait a few seconds, then run north to the next point.",
+       "k": "goNorth",
+       "at": [
+        2859,
+        3939,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, and run into the hole.",
+       "s": "Wait a few seconds, and run into the hole.",
+       "k": "enterHole",
+       "at": [
+        2854,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33227
+        ]
+       }
+      },
+      {
+       "t": "Enter the narrow gap to the south quickly.",
+       "s": "Enter the narrow gap to the south quickly.",
+       "k": "enterNarrowHole",
+       "at": [
+        2704,
+        5794,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33237
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Climb the rope.",
+       "s": "Climb the rope.",
+       "k": "climbRope",
+       "at": [
+        2855,
+        3963,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33328
+        ]
+       }
+      },
+      {
+       "t": "Cross the ledge.",
+       "s": "Cross the ledge.",
+       "k": "crossLedge",
+       "at": [
+        2855,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33190
+        ]
+       }
+      },
+      {
+       "t": "Continue climbing.",
+       "s": "Continue climbing.",
+       "k": "climbRocks3",
+       "at": [
+        2859,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33191
+        ]
+       }
+      },
+      {
+       "t": "Pass the fallen tree.",
+       "s": "Pass the fallen tree.",
+       "k": "passTree",
+       "at": [
+        2857,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33192
+        ]
+       }
+      },
+      {
+       "t": "Sneak into Weiss via the fence to the east.",
+       "s": "Sneak into Weiss via the fence to the east.",
+       "k": "crossFence",
+       "at": [
+        2890,
+        3948,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33219
+        ]
+       }
+      },
+      {
+       "t": "Enter the water.",
+       "s": "Enter the water.",
+       "k": "enterWater",
+       "at": [
+        2710,
+        5782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33238
+        ]
+       }
+      },
+      {
+       "t": "Swim across the water.",
+       "s": "Swim across the water.",
+       "k": "waterSpot1",
+       "at": [
+        2717,
+        5780,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then swim to the east shore.",
+       "s": "Wait a few seconds, then swim to the east shore.",
+       "k": "leaveWater1",
+       "at": [
+        2730,
+        5781,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33238
+        ]
+       }
+      },
+      {
+       "t": "Enter the water.",
+       "s": "Enter the water.",
+       "k": "enterWater2",
+       "at": [
+        2734,
+        5792,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33331
+        ]
+       }
+      },
+      {
+       "t": "You now need to make a path with the stones thrown at you in the water. Have the troll throw 5 rocks next to each other going out from the north shore.",
+       "s": "Let the troll throw 5 rocks into a path from the north shore.",
+       "k": "placeRocks"
+      },
+      {
+       "t": "Mine the cave exit.",
+       "s": "Mine the cave exit.",
+       "k": "mineCave",
+       "at": [
+        2737,
+        5817,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33247
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "boardBoat",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Search the wrecked boat for a rope.",
+       "s": "Search the wrecked boat for a rope.",
+       "k": "searchBoatForRope",
+       "at": [
+        2856,
+        3971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33195
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks",
+       "at": [
+        2852,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33184
+        ]
+       }
+      },
+      {
+       "t": "Climb the rockslide.",
+       "s": "Climb the rockslide.",
+       "k": "climbRocks2",
+       "at": [
+        2853,
+        3964,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33185
+        ]
+       }
+      },
+      {
+       "t": "Climb the rope.",
+       "s": "Climb the rope.",
+       "k": "climbRope",
+       "at": [
+        2855,
+        3963,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33328
+        ]
+       }
+      },
+      {
+       "t": "Cross the ledge.",
+       "s": "Cross the ledge.",
+       "k": "crossLedge",
+       "at": [
+        2855,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33190
+        ]
+       }
+      },
+      {
+       "t": "Continue climbing.",
+       "s": "Continue climbing.",
+       "k": "climbRocks3",
+       "at": [
+        2859,
+        3961,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33191
+        ]
+       }
+      },
+      {
+       "t": "Pass the fallen tree.",
+       "s": "Pass the fallen tree.",
+       "k": "passTree",
+       "at": [
+        2857,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33192
+        ]
+       }
+      },
+      {
+       "t": "Sneak into Weiss via the fence to the east.",
+       "s": "Sneak into Weiss via the fence to the east.",
+       "k": "crossFence",
+       "at": [
+        2890,
+        3948,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33219
+        ]
+       }
+      },
+      {
+       "t": "Enter the water.",
+       "s": "Enter the water.",
+       "k": "enterWater",
+       "at": [
+        2710,
+        5782,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33238
+        ]
+       }
+      },
+      {
+       "t": "Swim across the water.",
+       "s": "Swim across the water.",
+       "k": "waterSpot1",
+       "at": [
+        2717,
+        5780,
+        0
+       ]
+      },
+      {
+       "t": "Wait a few seconds, then swim to the east shore.",
+       "s": "Wait a few seconds, then swim to the east shore.",
+       "k": "leaveWater1",
+       "at": [
+        2730,
+        5781,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33238
+        ]
+       }
+      },
+      {
+       "t": "Enter the water.",
+       "s": "Enter the water.",
+       "k": "enterWater2",
+       "at": [
+        2734,
+        5792,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33331
+        ]
+       }
+      },
+      {
+       "t": "You now need to make a path with the stones thrown at you in the water. Have the troll throw 5 rocks next to each other going out from the north shore.",
+       "s": "Let the troll throw 5 rocks into a path from the north shore.",
+       "k": "placeRocks"
+      },
+      {
+       "t": "Mine the cave exit.",
+       "s": "Mine the cave exit.",
+       "k": "mineCave",
+       "at": [
+        2737,
+        5817,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33247
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Talk to Mother in Weiss.",
+       "s": "Talk to Mother in Weiss.",
+       "k": "talkToMother",
+       "at": [
+        2872,
+        3932,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8426
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Talk to Mother in Weiss.",
+       "s": "Talk to Mother in Weiss.",
+       "k": "talkToMother",
+       "at": [
+        2872,
+        3932,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8426
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 81,
+     "do": [
+      {
+       "t": "Talk to Mother in Weiss.",
+       "s": "Talk to Mother in Weiss.",
+       "k": "talkToMother",
+       "at": [
+        2872,
+        3932,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8426
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 82,
+     "do": [
+      {
+       "t": "Talk to Mother in Weiss.",
+       "s": "Talk to Mother in Weiss.",
+       "k": "talkToMother",
+       "at": [
+        2872,
+        3932,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8426
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterMeeting",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 86,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterMeeting",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterMeeting",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterMeeting",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterMeeting",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 101,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterMeeting",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterMeeting",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man in Draynor Village.",
+       "s": "Talk to the Wise Old Man in Draynor Village.",
+       "k": "talkToWom",
+       "at": [
+        3088,
+        3255,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2108
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man in Draynor Village.",
+       "s": "Talk to the Wise Old Man in Draynor Village.",
+       "k": "talkToWom",
+       "at": [
+        3088,
+        3255,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2108
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Build the coffin in the Wise Old Man's house.",
+       "s": "Build the coffin in the Wise Old Man's house.",
+       "k": "buildCoffin",
+       "at": [
+        3090,
+        3254,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33332
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 122,
+     "do": [
+      {
+       "t": "Talk to the Apothecary in Varrock.",
+       "s": "Talk to the Apothecary in Varrock.",
+       "k": "talkToApoth",
+       "at": [
+        3196,
+        3403,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5036
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 125,
+     "do": [
+      {
+       "t": "Build the coffin in the Wise Old Man's house.",
+       "s": "Build the coffin in the Wise Old Man's house.",
+       "k": "buildCoffin",
+       "at": [
+        3090,
+        3254,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33332
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 127,
+     "do": [
+      {
+       "t": "Talk to the Apothecary in Varrock.",
+       "s": "Talk to the Apothecary in Varrock.",
+       "k": "talkToApoth",
+       "at": [
+        3196,
+        3403,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5036
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 132,
+     "do": [
+      {
+       "t": "Bring the cadava potion to the Wise Old Man in Draynor Village.",
+       "s": "Bring the cadava potion to the Wise Old Man in Draynor Village.",
+       "k": "talkToWomAfterPrep",
+       "at": [
+        3088,
+        3255,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2108
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 135,
+     "do": [
+      {
+       "t": "Pick up the coffin in the Wise Old Man's house.",
+       "s": "Pick up the coffin in the Wise Old Man's house.",
+       "k": "pickUpCoffin",
+       "at": [
+        3090,
+        3254,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33332
+        ]
+       }
+      },
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatWithWom",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance.",
+       "s": "Enter the cave entrance.",
+       "k": "enterCaveWithWom",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmWithWom",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterGivingWom",
+       "at": [
+        2877,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 145,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 146,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 147,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 148,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 149,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 155,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 165,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 170,
+     "do": [
+      {
+       "t": "Board Larry's boat to Weiss.",
+       "s": "Board Larry's boat to Weiss.",
+       "k": "takeBoatToPrison",
+       "at": [
+        2709,
+        3735,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21176
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance. Be prepared to fight.",
+       "s": "Enter the cave entrance. Be prepared to fight.",
+       "k": "enterCaveToPrison",
+       "at": [
+        2859,
+        3967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33329
+        ]
+       }
+      },
+      {
+       "t": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "s": "Talk to Boulder in Weiss. Be prepared to fight.",
+       "k": "talkToBoulderToEnterPrison",
+       "at": [
+        2865,
+        3947,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8442
+        ]
+       }
+      },
+      {
+       "t": "Talk to Odd Mushroom in the prison.",
+       "s": "Talk to Odd Mushroom in the prison.",
+       "k": "talkToOddMushroom",
+       "at": [
+        2852,
+        10332,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8435
+        ]
+       }
+      },
+      {
+       "t": "Talk to Snowflake. Be prepared to fight Don't Know What. Protect from Ranged, and move around to avoid his attacks.",
+       "s": "Talk to Snowflake, ready to fight Don't Know What.",
+       "k": "talkToSnowflake",
+       "at": [
+        2852,
+        10334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      },
+      {
+       "t": "Kill Don't Know What. Move around and Protect from Ranged to avoid his attacks.",
+       "s": "Kill Don't Know What under Protect from Missiles.",
+       "k": "killDontKnowWhat",
+       "hl": {
+        "npc": [
+         8439
+        ]
+       }
+      },
+      {
+       "t": "You now need to put out the fire. Pick up a bucket from the bucket pile.",
+       "s": "Pick up a bucket from the pile to put out the fire.",
+       "k": "pickUpBucket",
+       "at": [
+        2867,
+        3934,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33309
+        ]
+       }
+      },
+      {
+       "t": "Fill the bucket on the barrel of water.",
+       "s": "Fill the bucket on the barrel of water.",
+       "k": "useBucketOnWater",
+       "at": [
+        2869,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33308
+        ]
+       }
+      },
+      {
+       "t": "Use the full bucket on the Fire of Domination.",
+       "s": "Use the full bucket on the Fire of Domination.",
+       "k": "useBucketOnFire",
+       "at": [
+        2876,
+        3933,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33333
+        ]
+       }
+      },
+      {
+       "t": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "s": "Kill Mother. Protect from Ranged, keep moving and keep your distance.",
+       "k": "killMother",
+       "hl": {
+        "npc": [
+         8430
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 175,
+     "do": [
+      {
+       "t": "Talk to My Arm in Weiss.",
+       "s": "Talk to My Arm in Weiss.",
+       "k": "talkToMyArmAfterFight",
+       "at": [
+        2874,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 178,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man in Weiss.",
+       "s": "Talk to the Wise Old Man in Weiss.",
+       "k": "talkToWomAfterFight",
+       "at": [
+        2873,
+        3936,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8407
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Talk to Snowflake in Weiss.",
+       "s": "Talk to Snowflake in Weiss.",
+       "k": "talkToSnowflakeAfterFight",
+       "at": [
+        2872,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 185,
+     "do": [
+      {
+       "t": "Pick up a bucket of water from the north east building of Weiss.",
+       "s": "Pick up a bucket of water from the north east building of Weiss.",
+       "k": "pickUpBucketForDung"
+      },
+      {
+       "t": "Empty the bucket of water",
+       "s": "Empty the bucket of water",
+       "k": "emptyBucket"
+      },
+      {
+       "t": "Pick up some goat poo from the north east building of Weiss.",
+       "s": "Pick up some goat poo from the north east building of Weiss.",
+       "k": "pickUpGoatDung",
+       "at": [
+        2888,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33214
+        ]
+       }
+      },
+      {
+       "t": "Bring the goat poo to Snowflake.",
+       "s": "Bring the goat poo to Snowflake.",
+       "k": "bringDungToSnowflake",
+       "at": [
+        2872,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 186,
+     "do": [
+      {
+       "t": "Pick up a bucket of water from the north east building of Weiss.",
+       "s": "Pick up a bucket of water from the north east building of Weiss.",
+       "k": "pickUpBucketForDung"
+      },
+      {
+       "t": "Empty the bucket of water",
+       "s": "Empty the bucket of water",
+       "k": "emptyBucket"
+      },
+      {
+       "t": "Pick up some goat poo from the north east building of Weiss.",
+       "s": "Pick up some goat poo from the north east building of Weiss.",
+       "k": "pickUpGoatDung",
+       "at": [
+        2888,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33214
+        ]
+       }
+      },
+      {
+       "t": "Bring the goat poo to Snowflake.",
+       "s": "Bring the goat poo to Snowflake.",
+       "k": "bringDungToSnowflake",
+       "at": [
+        2872,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 190,
+     "do": [
+      {
+       "t": "Talk to Snowflake.",
+       "s": "Talk to Snowflake.",
+       "k": "talkToSnowflakeAfterDung",
+       "at": [
+        2872,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 195,
+     "do": [
+      {
+       "t": "Read the Weiss fire notes.",
+       "s": "Read the Weiss fire notes.",
+       "k": "readNotes"
+      }
+     ]
+    },
+    {
+     "at": 196,
+     "do": [
+      {
+       "t": "Talk to Snowflake to finish.",
+       "s": "Talk to Snowflake to finish.",
+       "k": "talkToSnowflakeToFinish",
+       "at": [
+        2872,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8431
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }
