@@ -3,11 +3,12 @@
 
 import type { Point } from './travel';
 
-/** Template regions of the instances on the route: the Misthalin Mystery manor, Defender of Varrock's Varrock under attack and Cabin Fever's ships. */
+/** Template regions of the instances on the route: the Misthalin Mystery manor, Defender of Varrock's Varrock under attack, Cabin Fever's ships and The Heart of Darkness's Amoxliatl arena. */
 const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 1600, x1: 1700, y0: 4800, y1: 4880 },
   { x0: 3904, x1: 3967, y0: 4864, y1: 4991 },
   { x0: 1792, x1: 1855, y0: 4800, y1: 4863 },
+  { x0: 1344, x1: 1407, y0: 4480, y1: 4543 },
 ];
 
 export function isInstancedPoint(p: Pick<Point, 'x' | 'y'> | null | undefined): boolean {
