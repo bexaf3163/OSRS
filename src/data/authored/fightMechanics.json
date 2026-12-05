@@ -446,6 +446,47 @@
       "url": "https://oldschool.runescape.wiki/w/Mother",
       "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "anywhere", "leaves": "crush" },
       "facts": ["Mother attacks with Ranged and crush (max hit 16), stuns and drains prayer; attacks hurt her once a bucket of water from the barrel puts out the Fire of Domination (OSRS Wiki Making Friends with My Arm)."]
+    },
+    "Dessous": {
+      "url": "https://oldschool.runescape.wiki/w/Dessous",
+      "trip": true,
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 5 },
+      "facts": ["Dessous hits up to 19 with crush; against Protect from Melee he switches to Magic or Ranged of up to 5 (OSRS Wiki Dessous). He is fought on his own trip, at the Canifis graveyard."]
+    },
+    "Ice troll": {
+      "url": "https://oldschool.runescape.wiki/w/Ice_troll",
+      "version": "Level 124",
+      "kills": 5,
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["Desert Treasure I has 5 ice trolls killed behind the ice gate before Kamil (quick guide). The Wiki advises Protect from Melee, as they often hit 20s, and the level 123/124 versions, which have fewer Hitpoints; the estimate fights level 124."]
+    },
+    "Kamil": {
+      "url": "https://oldschool.runescape.wiki/w/Kamil",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 10 },
+      "facts": ["Kamil hits up to 23 in melee and casts two ice spells of up to 5; the quick guide brings him close with Protect from Magic, then fights under Protect from Melee (OSRS Wiki Desert Treasure I)."]
+    },
+    "Fareed": {
+      "url": "https://oldschool.runescape.wiki/w/Fareed",
+      "trip": true,
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 20 },
+      "facts": ["Fareed hits up to 37 with slash (40 without ice gloves); Protect from Melee is strongly advised and leaves his inaccurate Magic of up to about 20. A weapon can be held only with ice gloves on (OSRS Wiki Fareed). He is fought on his own trip, in the smoke dungeon."]
+    },
+    "Damis": {
+      "url": "https://oldschool.runescape.wiki/w/Damis",
+      "trip": true,
+      "forms": true,
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["Damis is fought in two forms in a row, level 103 (90 Hitpoints, max hit 22) and level 174 (200 Hitpoints, max hit 28), only in melee. The Wiki: Protect from Melee mitigates all his damage, and without the bat safespot bring many prayer potions for his prayer drain, which the estimate does not count."]
+    },
+    "Golem guard": {
+      "url": "https://oldschool.runescape.wiki/w/Golem_guard",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["The Golem guard hits with crush up to 18; when the screen shakes, its prayer-piercing slam (up to 28, three times) is avoided by stepping one tile away and is not counted (OSRS Wiki The Curse of Arrav)."]
+    },
+    "Arrav": {
+      "url": "https://oldschool.runescape.wiki/w/Arrav",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["Arrav hits with crush up to 30 and has 600 Hitpoints. His axe throw every three attacks (up to 26) is dodged by stepping beside or behind him, and the armoured zombies' venom pools are walked around; neither is counted (OSRS Wiki The Curse of Arrav)."]
     }
   }
 }

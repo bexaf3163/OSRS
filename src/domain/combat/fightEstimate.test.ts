@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { estimateFight, estimateStepFights, fightLine, stepFightFoes } from './fightEstimate';
+import { estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
 import { gearById, gearPieceByName } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
@@ -226,6 +226,12 @@ describe('one quest fight with your kit', () => {
     const step = stepById.get('S2-08')!;
     expect(estimateStepFights(step, { attack: 20, strength: 20, defence: 1, hitpoints: 20 }, gearOf(IRON))).toHaveLength(1);
     expect(estimateStepFights(step, { attack: 20, strength: 20, defence: 1 }, gearOf(IRON))).toEqual([]);
+  });
+
+  it('Desert Treasure I: a prayer leaves a boss\'s weaker attack at its own max hit, and bosses on their own trips are packed apart', () => {
+    const fights = estimateStepFights(stepById.get('S9-121')!, { attack: 70, strength: 70, defence: 70, hitpoints: 70, prayer: 50 }, gearOf(IRON));
+    expect(fights.find((f) => f.foe.name === 'Dessous')!.worstHit).toBe(5);
+    expect(tripFood(fights)).toBeLessThan(Math.ceil(fights.reduce((n, f) => n + f.food.high, 0)));
   });
 });
 

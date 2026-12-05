@@ -19042,5 +19042,374 @@
         "questName": "Making Friends with My Arm"
       }
     }
+  },
+  {
+    "id": "S9-121",
+    "stage": 9,
+    "type": "quest",
+    "title": "Desert Treasure I",
+    "qp": 3,
+    "requires": [
+      "S7-18",
+      "S9-82",
+      "S9-17",
+      "S9-28",
+      "S8-01",
+      "S7-01"
+    ],
+    "membersOnly": true,
+    "requirements": [
+      { "type": "quest", "quest": "The Dig Site" },
+      { "type": "quest", "quest": "Temple of Ikov" },
+      { "type": "quest", "quest": "The Tourist Trap" },
+      { "type": "quest", "quest": "Troll Stronghold" },
+      { "type": "quest", "quest": "Priest in Peril" },
+      { "type": "quest", "quest": "Waterfall Quest" },
+      { "type": "skill", "skill": "thieving", "min": 53, "when": "start", "boostable": false },
+      { "type": "skill", "skill": "magic", "min": 50, "when": "start", "boostable": false },
+      { "type": "skill", "skill": "firemaking", "min": 50, "when": "start", "boostable": true },
+      { "type": "skill", "skill": "slayer", "min": 10, "when": "start", "boostable": false },
+      { "type": "skill", "skill": "prayer", "min": 43, "when": "start", "boostable": false }
+    ],
+    "fields": [
+      { "label": "Requirements", "text": "The Dig Site, Temple of Ikov, The Tourist Trap, Troll Stronghold, Priest in Peril and Waterfall Quest; Thieving 53, Magic 50, Firemaking 50 and Slayer 10. Prayer 43 for Protect from Melee: the quick guide and the Wiki use it against Fareed, Dessous, Kamil, Damis and the ice trolls." }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Desert_Treasure_I",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Desert_Treasure_I/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3178,3043,0",
+    "mapLocation": {
+      "x": 3178,
+      "y": 3043,
+      "plane": 0,
+      "label": "The Bedabin Camp"
+    },
+    "npc": {
+      "nameEn": "Asgarnia Smith",
+      "location": "The Bedabin Camp",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Asgarnia_Smith"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 650,
+        "howToGet": "Eblis takes 650 coins for the mirrors.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Magic logs",
+        "amount": 12,
+        "howToGet": "Buy on the Grand Exchange (noted is fine).",
+        "wikiItemId": 1513,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Magic_logs.png"
+      },
+      {
+        "nameEn": "Steel bar",
+        "amount": 6,
+        "howToGet": "Buy on the Grand Exchange (noted is fine).",
+        "wikiItemId": 2353,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Steel_bar.png"
+      },
+      {
+        "nameEn": "Molten glass",
+        "amount": 6,
+        "howToGet": "Buy on the Grand Exchange (noted is fine).",
+        "wikiItemId": 1775,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Molten_glass.png"
+      },
+      {
+        "nameEn": "Ashes",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 592,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ashes.png"
+      },
+      {
+        "nameEn": "Charcoal",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 973,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Charcoal.png"
+      },
+      {
+        "nameEn": "Blood rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 565,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blood_rune.png"
+      },
+      {
+        "nameEn": "Bones",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange (noted, so it is not buried by accident).",
+        "wikiItemId": 526,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bones.png"
+      },
+      {
+        "nameEn": "Silver bar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: Ruantun makes the pot from it.",
+        "wikiItemId": 2355,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Silver_bar.png"
+      },
+      {
+        "nameEn": "Garlic powder",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or grind garlic with a pestle and mortar.",
+        "wikiItemId": 4668,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Garlic_powder.png"
+      },
+      {
+        "nameEn": "Spice",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: gnome spice and Evil Dave's spices do not work.",
+        "wikiItemId": 2007,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spice.png"
+      },
+      {
+        "nameEn": "Cake",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: any sweet food for the Troll Child.",
+        "wikiItemId": 1891,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Cake.png"
+      },
+      {
+        "nameEn": "Climbing boots",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Tenzing for 12 gp: Dunstan makes spiked boots from them and an iron bar.",
+        "wikiItemId": 3105,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Climbing_boots.png"
+      },
+      {
+        "nameEn": "Iron bar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: Dunstan needs it for the spiked boots.",
+        "wikiItemId": 2351,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_bar.png"
+      },
+      {
+        "nameEn": "Ice gloves",
+        "amount": 1,
+        "howToGet": "Kept from Family Crest: without them Fareed burns any weapon you hold.",
+        "wikiItemId": 1580,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ice_gloves.png"
+      },
+      {
+        "nameEn": "Facemask",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the smoke dungeon chokes without it (a slayer helmet or gas mask works).",
+        "wikiItemId": 4164,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Facemask.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: it lights the torches in the smoke dungeon.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Lockpick",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: the Bandit Camp chest breaks many of them.",
+        "wikiItemId": 1523,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lockpick.png"
+      },
+      {
+        "nameEn": "Shantay pass",
+        "amount": 10,
+        "howToGet": "Buy at the Shantay Pass for 5 gp each.",
+        "wikiItemId": 1854,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shantay_pass_(item).png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: four bosses and five ice trolls. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Dessous",
+      "Ice troll",
+      "Kamil",
+      "Fareed",
+      "Damis"
+    ],
+    "reward": "3 QP, 20,006.9 Magic XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Asgarnia Smith"
+      ],
+      "dialogChoices": [
+        "Do you have any quests?",
+        "Yes, I'll help you.",
+        "Ask about the Desert Treasure quest.",
+        "Don't read book",
+        "Help him",
+        "Buy a drink",
+        "Buy a beer",
+        "I heard about four diamonds...",
+        "Tell me of The four diamonds of Azzanadra",
+        "Yes",
+        "Yes, I will go get those for you.",
+        "Ask about the Diamonds of Azzanadra",
+        "I am looking for a special Diamond...",
+        "How can I kill Dessous?"
+      ],
+      "highlightItems": [
+        "Coins",
+        "Magic logs",
+        "Steel bar",
+        "Molten glass",
+        "Ashes",
+        "Charcoal",
+        "Blood rune",
+        "Bones",
+        "Silver bar",
+        "Garlic powder",
+        "Spice",
+        "Cake",
+        "Climbing boots",
+        "Iron bar",
+        "Ice gloves",
+        "Facemask",
+        "Tinderbox",
+        "Lockpick",
+        "Shantay pass",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Desert Treasure I"
+      }
+    }
+  },
+  {
+    "id": "S9-122",
+    "stage": 9,
+    "type": "quest",
+    "title": "The Curse of Arrav",
+    "qp": 2,
+    "requires": [
+      "S9-65"
+    ],
+    "optional": true,
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Curse_of_Arrav",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Curse_of_Arrav/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3505,3038,0",
+    "mapLocation": {
+      "x": 3505,
+      "y": 3038,
+      "plane": 0,
+      "label": "The Uzer Oasis"
+    },
+    "npc": {
+      "nameEn": "Elias White",
+      "location": "The Uzer Oasis",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Elias_White"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Dwellberries",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: they go in the canopic jar.",
+        "wikiItemId": 2126,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dwellberries.png"
+      },
+      {
+        "nameEn": "Ring of life",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: it goes in the canopic jar.",
+        "wikiItemId": 2570,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_life.png"
+      },
+      {
+        "nameEn": "Bronze pickaxe",
+        "amount": 1,
+        "howToGet": "Any pickaxe: buy one on the Grand Exchange.",
+        "wikiItemId": 1265,
+        "anyOf": [
+          "Iron pickaxe",
+          "Steel pickaxe",
+          "Black pickaxe",
+          "Mithril pickaxe",
+          "Adamant pickaxe",
+          "Rune pickaxe",
+          "Dragon pickaxe"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_pickaxe.png"
+      },
+      {
+        "nameEn": "Crossbow",
+        "amount": 1,
+        "howToGet": "Any crossbow but the love crossbow: buy one on the Grand Exchange.",
+        "wikiItemId": 837,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Crossbow.png"
+      },
+      {
+        "nameEn": "Mith grapple",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the hallowed grapple does not work.",
+        "wikiItemId": 9419,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mith_grapple.png"
+      },
+      {
+        "nameEn": "Insulated boots",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a Slayer master.",
+        "wikiItemId": 7159,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Insulated_boots.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: the Golem guard, the ice trolls in the Trollheim cave and Arrav. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Golem guard",
+      "Arrav"
+    ],
+    "reward": "2 QP, 40,000 Mining XP, 40,000 Thieving XP, 40,000 Agility XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Elias White"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Dwellberries",
+        "Ring of life",
+        "Bronze pickaxe",
+        "Crossbow",
+        "Mith grapple",
+        "Insulated boots",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The Curse of Arrav"
+      }
+    }
   }
 ]

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-115 stages: 87 retained, 27 revised, 0 with a branch, 1 deferred.
+117 stages: 89 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -123,6 +123,8 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-118 Cold War | quest-fight | yes | Icelord (51) | melee | Icelord | Lobster 5 | Retain |
 | S9-119 Grim Tales | quest-fight | yes | Glod (138) | melee | Glod | Lobster 10 | Retain |
 | S9-120 Making Friends with My Arm | quest-fight | yes | Don't Know What (163), Mother (198) | melee | Don't Know What, Mother | Lobster 15 | Retain |
+| S9-121 Desert Treasure I | quest-fight | yes | Dessous (139), Ice troll (124), Kamil (154), Fareed (167), Damis (174) | melee | Dessous, Ice troll, Kamil, Fareed, Damis | Lobster 20 | Retain |
+| S9-122 The Curse of Arrav | quest-fight | yes | Golem guard (141), Arrav (339) | melee | Golem guard, Arrav | Lobster 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2772,4 +2774,44 @@ Changed:
 Evidence:
 
 - OSRS Wiki Don't Know What (level 163, 220 Hitpoints, max hit 10), Mother (level 198, 235 Hitpoints, max hit 16) and the quick guide, read 2026-12-06.
+
+## S9-121 Desert Treasure I
+
+**Retain.** Desert Treasure I: kill Fareed, both forms of Damis, Dessous, 5 ice trolls and Kamil for the four diamonds.
+
+Quest stage lines: 1.3, 2.5, 3.2, 3.4, 4.0, 4.3, 4.5, 4.7.
+
+Assumptions:
+
+- Dessous, Kamil and Fareed are fought under Protect from Melee, which leaves their weak Magic; Damis's two forms (melee only) and the five level 124 ice trolls are fought under it too, as the Wiki advises. Damis's prayer drain, the bat safespot and the stranger's poison are not counted.
+
+Alternatives:
+
+- Water spells hurt Fareed without ice gloves; fire spells suit Kamil and the ice around the trolls.
+
+Changed:
+
+- 2.202.0: new quest; all five foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Dessous (139, 200 Hitpoints, max hit 19), Kamil (154, 130, 23), Fareed (167, 130, 37), Damis (103 and 174), Ice troll (120-124) and the Desert Treasure I quick guide, read 2026-12-06.
+
+## S9-122 The Curse of Arrav
+
+**Retain.** The Curse of Arrav: kill the Golem guard in the Uzer tomb, then Arrav in Zemouregal's base.
+
+Quest stage lines: 0.6, 2.10.
+
+Assumptions:
+
+- Both are fought under Protect from Melee, which blocks their crush. The golem's slam, Arrav's axe throw and the zombies' venom pools are avoided by moving and are not counted.
+
+Changed:
+
+- 2.202.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Golem guard (level 141, 150 Hitpoints, max hit 18), Arrav (level 339, 600 Hitpoints, max hit 30) and The Curse of Arrav quick guide, read 2026-12-06.
 

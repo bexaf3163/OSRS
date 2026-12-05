@@ -193,7 +193,7 @@ export function estimateFight(inp: FightInput): FightEstimate | null {
 function rollFight(input: FightInput): FightEstimate | null {
   const mech = FIGHT_MECHANICS[input.foe.name] ?? null;
   // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
-  const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves } : input.foe;
+  const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit } : input.foe;
   if (foe.hitpoints <= 0) return null;
   const bare: FightInput = mech?.bare ? { ...input, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : input;
   const cap = mech?.levelCap;
@@ -318,6 +318,16 @@ export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
 export function stepFightCount(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): number {
   const foes = stepFightFoes(step);
   return stepFightNames(step).reduce((n, name) => n + Math.max(1, foes.filter((f) => f.name === name).length), 0);
+}
+
+/** The most food carried at once: fights on a trip of their own (`trip`) are packed apart, every other fight of the step shares one bag. */
+export function tripFood(fights: readonly FightEstimate[]): number {
+  const bags = new Map<string, number>();
+  for (const f of fights) {
+    const key = FIGHT_MECHANICS[f.foe.name]?.trip ? f.foe.name : '';
+    bags.set(key, (bags.get(key) ?? 0) + f.food.high);
+  }
+  return Math.ceil(Math.max(0, ...bags.values()));
 }
 
 /** The estimate for each quest fight of the step with the player's worn gear and levels; empty when the game has not given them. */

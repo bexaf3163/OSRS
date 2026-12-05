@@ -3520,6 +3520,12 @@
   "Raw slimy eel": { "buy": 37, "sell": 12 },
   "Mist rune": { "buy": 76, "sell": 74 },
   "Airtight pot": { "buy": 1900, "sell": 1201 },
-  "Mirror shield": { "buy": 5363, "sell": 5098 }
+  "Mirror shield": { "buy": 5363, "sell": 5098 },
+  "Facemask": { "buy": 2500, "sell": 420 },
+  "Garlic powder": { "buy": 22, "sell": 20 },
+  "Ring of life": { "buy": 1785, "sell": 1714 },
+  "Crossbow": { "buy": 206, "sell": 50 },
+  "Mith grapple": { "buy": 1449, "sell": 1143 },
+  "Insulated boots": { "buy": 741, "sell": 500 }
  }
 }

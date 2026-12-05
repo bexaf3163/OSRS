@@ -161006,6 +161006,3431 @@
      ]
     }
    ]
+  },
+  "S9-121": {
+   "var": [
+    "varbit",
+    358
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to Asgarnia Smith in the Bedabin camp by the magic carpet with at least one inventory slot free. Dialogue: \"Do you have any quests?\", \"Yes, I'll help you.\"",
+      "Go to the Digsite Exam Centre and talk to Terry Balando. Dialogue: \"Ask about the Desert Treasure quest.\"",
+      "Talk to him again for a translation. Dialogue: \"Ask about the Desert Treasure quest.\"",
+      "Talk to Asgarnia Smith in the desert. Dialogue: \"Don't read book\"",
+      "Talk to him again. Dialogue: \"Help him\"",
+      "Run south to the bandit camp and buy a drink in the pub for 650 coins. (If you are wearing any saradomin or zamorak items e.g. unholy blessing, remove them now so you don't get attacked by the Bandits) Dialogue: \"Buy a drink\", \"Buy a beer\"",
+      "Talk to the bartender again. Dialogue: \"I heard about four diamonds...\"",
+      "Talk to Eblis in or just outside of the small rectangular building east of the bar. Dialogue: \"Tell me of The four diamonds of Azzanadra\", \"Yes\", \"Yes, I will go get those for you.\"",
+      "Deliver all the required items to Eblis by using them on him (items can remain noted), then talk to him again.",
+      "Go south-east to the mirrors, and talk to Eblis there."
+     ]
+    },
+    {
+     "title": "Smoke diamond",
+     "steps": [
+      "Equip your facemask and enter the Smoke Dungeon west of Pollnivneach and east of the mirrors",
+      "Light the 4 standing torches, one in each corner of the dungeon, and open the chest in the centre to get the key before any of the torches burns out.",
+      "Use the warm key to open the gate to the east.",
+      "Kill Fareed to get the Smoke diamond. Protect from Melee is strongly advised and attacking with water spell or any range arrow."
+     ]
+    },
+    {
+     "title": "Shadow diamond",
+     "steps": [
+      "Talk to Rasolo outside the house south of Baxtorian Falls. Dialogue: \"Ask about the Diamonds of Azzanadra\", \"Yes\"",
+      "Go to the most southern tent in the Bandit camp. Bring antipoison, food, and 20+ lockpicks (you can bring noted ones and coins to exchange with Tiles in Bandit camp's general store, 5 coins for each lockpick) (For ironmen, note that both lockpicks and antipoisons may be pickpocketed from the Bandits in the vicinity).",
+      "Unlock the secure chest (the 3 locks must be picked consecutively, it can take upwards of 100 tries to open the chest and is dependent upon Thieving level).",
+      "Give the gilded cross to Rasolo. Even if your inventory is full, the cross will instantly be swapped for the ring.",
+      "Equip the visibility ring and climb down the ladder east of Rasolo in the fenced area.",
+      "Run through the dungeon, kill Damis in his 2 forms and pick up the shadow diamond (his second form drains player's prayer rapidly, it is advised to safespot Damis, this can be done by hitting a bat or rat and stacking npcs behind). Kill a Shadow Hound to complete a task in the Hard Kandarin Diary."
+     ]
+    },
+    {
+     "title": "Ice diamond",
+     "steps": [
+      "Give your sweet food to the Troll child north-west of Trollheim by right-clicking and using the cake on the troll child.",
+      "Talk to the Troll child. Dialogue: \"Yes\"",
+      "Enter the ice gate and kill 5 ice trolls.",
+      "Enter the cave.",
+      "Follow the path then kill Kamil (it is advised to approach with protect from magic to force him to teleport into range, then protect from melee, and manually cast your spells).",
+      "Continue west and follow the long icy path.",
+      "Wear spiked boots and climb the ice ledge, follow the new path.",
+      "Go through the gate and smash the trolls frozen in ice by using your fire spell on each of them. Talk to them for the ice diamond."
+     ]
+    },
+    {
+     "title": "Blood diamond",
+     "steps": [
+      "Talk to Malak in the Canifis pub. Dialogue: \"I am looking for a special Diamond...\", \"Yes\", \"How can I kill Dessous?\"",
+      "Travel to the Draynor Sewer and give Ruantun a silver bar for a silver pot.",
+      "Take the silver pot to the High Priest in the Entrana church and he will enchant it.",
+      "Talk to Malak (He will damage you for five hitpoints here, but he cannot kill you).",
+      "Add spices and garlic powder to the pot of blood.",
+      "Prepare for a tough boss fight (combat gear, high healing food).",
+      "Go to the Morytania Graveyard north of Castle Drakan (see map).",
+      "Pour your pot of blood on the tomb and defeat Dessous",
+      "Return to Malak and claim the blood diamond."
+     ]
+    },
+    {
+     "title": "The Ancient Pyramid",
+     "steps": [
+      "Go south-east of Eblis and place a diamond in each of the pyramid's obelisks.",
+      "Enter the pyramid from the top.",
+      "Run through each floor and don't stop or a trap may send you back to the start. Traps may still trigger regardless. Beware Mummies and Scarabs as they can hit over 20.",
+      "Talk to Azzanadra at the end.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to the Archaeologist in the Bedabin Camp; the Shantay Pass carpet flies there. While you carry a diamond, a level 95 stranger may attack with a poisoned dragon dagger.",
+       "s": "Talk to the Archaeologist in the Bedabin Camp.",
+       "k": "talkToArchaeologist",
+       "at": [
+        3177,
+        3043,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12162
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to the Terry Balando in the Exam Centre found south-east of Varrock, directly south of the Digsite.",
+       "s": "Talk to Terry Balando in the Exam Centre south-east of Varrock.",
+       "k": "talkToExpert",
+       "at": [
+        3359,
+        3334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3639
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to the Terry Balando again.",
+       "s": "Talk to the Terry Balando again.",
+       "k": "talkToExpertAgain",
+       "at": [
+        3359,
+        3334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3639
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Talk to the Terry Balando again.",
+       "s": "Talk to the Terry Balando again.",
+       "k": "talkToExpertAgain",
+       "at": [
+        3359,
+        3334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3639
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Bring the translation to the Archaeologist in the Bedabin Camp.",
+       "s": "Bring the translation to the Archaeologist in the Bedabin Camp.",
+       "k": "bringTranslationToArchaeologist",
+       "at": [
+        3177,
+        3043,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12162
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to the Archaeologist again.",
+       "s": "Talk to the Archaeologist again.",
+       "k": "talkToArchaeologistAgainAfterTranslation",
+       "at": [
+        3177,
+        3043,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12162
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Unequip any god-related items you have on, or else you'll be attacked by bandits. Go buy a drink from the pub in the Bandit Camp, then talk to the Bartender again.",
+       "s": "Unequip god items, buy a drink in the Bandit Camp pub, talk again.",
+       "k": "buyDrink",
+       "at": [
+        3159,
+        2978,
+        0
+       ],
+       "hl": {
+        "npc": [
+         687
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Talk to the bartender in the Bandit Camp again.",
+       "s": "Talk to the bartender in the Bandit Camp again.",
+       "k": "talkToBartender",
+       "at": [
+        3159,
+        2978,
+        0
+       ],
+       "hl": {
+        "npc": [
+         687
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to Eblis in the east of the Bandit Camp.",
+       "s": "Talk to Eblis in the east of the Bandit Camp.",
+       "k": "talkToEblis",
+       "at": [
+        3184,
+        2989,
+        0
+       ],
+       "hl": {
+        "npc": [
+         688
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Use the 650 coins, ashes, blood rune, bones, 6 molten glass, 12 magic logs, charcoal and 6 steel bars on Eblis, then talk to him.",
+       "s": "Use the supplies on Eblis, then talk to him.",
+       "k": "bringItemsToEblis"
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Eblis at the mirrors south east of the Bandit Camp.",
+       "s": "Talk to Eblis at the mirrors south east of the Bandit Camp.",
+       "k": "talkToEblisAtMirrors",
+       "at": [
+        3214,
+        2954,
+        0
+       ],
+       "hl": {
+        "npc": [
+         689
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 11,
+     "do": [
+      {
+       "t": "Enter the smokey well west of Pollnivneach. You'll need to run a lot, so bring energy/stamina potions if you can.",
+       "s": "Enter the smoky well north-east of Pollnivneach.",
+       "k": "enterSmokeDungeon",
+       "at": [
+        3310,
+        2962,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6279
+        ]
+       }
+      },
+      {
+       "t": "Light all the torches in the corners of the dungeon. This is timed, so try to do it as fast as possible. Start with the north east torch, and work your way to the south west.",
+       "s": "Light the 4 corner torches quickly, north-east to south-west.",
+       "k": "lightTorch1",
+       "at": [
+        3323,
+        9398,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6405
+        ]
+       }
+      },
+      {
+       "t": "Light all the torches in the corners of the dungeon.",
+       "s": "Light all the torches in the corners of the dungeon.",
+       "k": "lightTorch2",
+       "at": [
+        3321,
+        9355,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6407
+        ]
+       }
+      },
+      {
+       "t": "Light all the torches in the corners of the dungeon.",
+       "s": "Light all the torches in the corners of the dungeon.",
+       "k": "lightTorch3",
+       "at": [
+        3207,
+        9395,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6411
+        ]
+       }
+      },
+      {
+       "t": "Light all the torches in the corners of the dungeon.",
+       "s": "Light all the torches in the corners of the dungeon.",
+       "k": "lightTorch4",
+       "at": [
+        3204,
+        9350,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6409
+        ]
+       }
+      },
+      {
+       "t": "Open the chest in the middle of the dungeon.",
+       "s": "Open the chest in the middle of the dungeon.",
+       "k": "openChest",
+       "at": [
+        3248,
+        9364,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6420
+        ]
+       }
+      },
+      {
+       "t": "Use the warm key on the gate in the east of the dungeon. Be prepared to fight Fareed. If you aren't wearing ice gloves he'll unequip your weapon.",
+       "s": "Use the warm key on the east gate, ready to fight Fareed.",
+       "k": "useWarmKey",
+       "at": [
+        3305,
+        9376,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6452
+        ]
+       }
+      },
+      {
+       "t": "Enter the gate in the east of the dungeon. Be prepared to fight Fareed. If you aren't wearing ice gloves he'll unequip your weapon.",
+       "s": "Enter the east gate, ready to fight Fareed.",
+       "k": "enterFareedRoom",
+       "at": [
+        3305,
+        9376,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6452
+        ]
+       }
+      },
+      {
+       "t": "Kill Fareed. Either use melee with ice gloves, or water spells. Recall that the mysterious stranger can appear and attack you whilst you're holding the diamond.",
+       "s": "Kill Fareed with ice gloves on, or with water spells.",
+       "k": "killFareed",
+       "at": [
+        3315,
+        9375,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3456
+        ]
+       }
+      },
+      {
+       "t": "Talk to Rasolo south of Baxtorian Falls.",
+       "s": "Talk to Rasolo south of Baxtorian Falls.",
+       "k": "talkToRasolo",
+       "at": [
+        2531,
+        3420,
+        0
+       ],
+       "hl": {
+        "npc": [
+         679
+        ]
+       }
+      },
+      {
+       "t": "Bring antipoison, food, and as many lockpicks as you can to the Bandit Camp, and try opening the chest in the south of the Bandit Camp. Keep trying until you succeed.",
+       "s": "Pick the lock of the chest in the south of the Bandit Camp.",
+       "k": "getCross",
+       "at": [
+        3169,
+        2967,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6448
+        ]
+       }
+      },
+      {
+       "t": "Return the cross to Rasolo south of Baxtorian Falls.",
+       "s": "Return the cross to Rasolo south of Baxtorian Falls.",
+       "k": "returnCross",
+       "at": [
+        2531,
+        3420,
+        0
+       ],
+       "hl": {
+        "npc": [
+         679
+        ]
+       }
+      },
+      {
+       "t": "Equip the Ring of Visibility, then go down the ladder in the area east of Rasolo. It's recommended you bring combat gear to safe spot Damis.",
+       "s": "Wear the Ring of Visibility and climb down east of Rasolo.",
+       "k": "enterShadowDungeon",
+       "at": [
+        2547,
+        3421,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6560
+        ]
+       }
+      },
+      {
+       "t": "Go to the far eastern room of the dungeon, and wait for Damis to spawn.",
+       "s": "Wait for Damis in the far eastern room of the dungeon.",
+       "k": "waitForDamis",
+       "at": [
+        2745,
+        5115,
+        0
+       ]
+      },
+      {
+       "t": "Kill both phases of Damis. You can safespot him by attacking a bat and keeping the bat between the two of you.",
+       "s": "Kill both forms of Damis; a bat between you makes a safespot.",
+       "k": "killDamis1",
+       "at": [
+        2745,
+        5115,
+        0
+       ],
+       "hl": {
+        "npc": [
+         682
+        ]
+       }
+      },
+      {
+       "t": "Kill both phases of Damis. You can safespot him by attacking a bat and keeping the bat between the two of you.",
+       "s": "Kill both forms of Damis; a bat between you makes a safespot.",
+       "k": "killDamis2",
+       "at": [
+        2745,
+        5115,
+        0
+       ],
+       "hl": {
+        "npc": [
+         683
+        ]
+       }
+      },
+      {
+       "t": "Talk to Malak in the pub in Canifis.",
+       "s": "Talk to Malak in the pub in Canifis.",
+       "k": "talkToMalak",
+       "at": [
+        3496,
+        3479,
+        0
+       ],
+       "hl": {
+        "npc": [
+         686
+        ]
+       }
+      },
+      {
+       "t": "Ask Malek in the pub in Canifis how to kill Dessous.",
+       "s": "Ask Malek in the pub in Canifis how to kill Dessous.",
+       "k": "askAboutKillingDessous",
+       "at": [
+        3496,
+        3479,
+        0
+       ],
+       "hl": {
+        "npc": [
+         686
+        ]
+       }
+      },
+      {
+       "t": "Bring a silver bar to Ruantun in Draynor Sewer.",
+       "s": "Bring a silver bar to Ruantun in Draynor Sewer.",
+       "k": "enterSewer",
+       "at": [
+        3084,
+        3272,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6434
+        ]
+       },
+       "need": "Silver bar"
+      },
+      {
+       "t": "Bring a silver bar to Ruantun in Draynor Sewer.",
+       "s": "Bring a silver bar to Ruantun in Draynor Sewer.",
+       "k": "talkToRuantun",
+       "at": [
+        3112,
+        9690,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3461
+        ]
+       },
+       "need": "Silver bar"
+      },
+      {
+       "t": "Travel to Entrana with the silver pot and have the High Priest enchant it.",
+       "s": "Have the High Priest of Entrana bless the silver pot.",
+       "k": "blessPot",
+       "at": [
+        2851,
+        3350,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4062
+        ]
+       }
+      },
+      {
+       "t": "Bring the blessed pot to Malak in the pub in Canifis. He'll bite you for a small bit of damage.",
+       "s": "Bring the blessed pot to Malak in the Canifis pub.",
+       "k": "talkToMalakWithPot",
+       "at": [
+        3496,
+        3479,
+        0
+       ],
+       "hl": {
+        "npc": [
+         686
+        ]
+       }
+      },
+      {
+       "t": "Add the garlic powder to the blessed pot.",
+       "s": "Add the garlic powder to the blessed pot.",
+       "k": "addPowder"
+      },
+      {
+       "t": "Add the garlic powder to the blessed pot.",
+       "s": "Add the garlic powder to the blessed pot.",
+       "k": "addPowderToFinish"
+      },
+      {
+       "t": "Use the spice on the blessed pot.",
+       "s": "Use the spice on the blessed pot.",
+       "k": "addSpice"
+      },
+      {
+       "t": "Use the blessed pot on the vampyre tomb in the graveyard south east of Canifis. Be prepared to fight Dessous.",
+       "s": "Use the blessed pot on the vampyre tomb, ready for Dessous.",
+       "k": "usePotOnGrave",
+       "at": [
+        3570,
+        3402,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6437
+        ]
+       }
+      },
+      {
+       "t": "Kill Dessous.",
+       "s": "Kill Dessous.",
+       "k": "killDessous",
+       "at": [
+        3570,
+        3403,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3459
+        ]
+       }
+      },
+      {
+       "t": "Return to Malak in Canifis to get the Blood Diamond. Recall that the mysterious stranger can appear and attack you whilst you're holding the diamond.",
+       "s": "Return to Malak in Canifis for the Blood Diamond.",
+       "k": "talkToMalakForDiamond",
+       "at": [
+        3496,
+        3479,
+        0
+       ],
+       "hl": {
+        "npc": [
+         686
+        ]
+       }
+      },
+      {
+       "t": "Use a cake on the Troll Child north of Trollheim.",
+       "s": "Use a cake on the Troll Child north of Trollheim.",
+       "k": "giveCakeToTroll",
+       "at": [
+        2835,
+        3740,
+        0
+       ],
+       "hl": {
+        "npc": [
+         697
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Troll Child north of Trollheim.",
+       "s": "Talk to the Troll Child north of Trollheim.",
+       "k": "talkToChildTroll",
+       "at": [
+        2835,
+        3740,
+        0
+       ],
+       "hl": {
+        "npc": [
+         696
+        ]
+       }
+      },
+      {
+       "t": "Enter the ice gate east of the troll child. Make sure you're prepared for combat, and your stats to be continually drained.",
+       "s": "Enter the ice gate east of the troll child, ready to fight.",
+       "k": "enterIceGate",
+       "at": [
+        2838,
+        3740,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5043
+        ]
+       }
+      },
+      {
+       "t": "Kill 5 ice trolls.",
+       "s": "Kill 5 ice trolls.",
+       "k": "killIceTrolls",
+       "at": [
+        2854,
+        3733,
+        0
+       ],
+       "hl": {
+        "npc": [
+         699
+        ]
+       }
+      },
+      {
+       "t": "Continue along the path through the cave to the east.",
+       "s": "Continue along the path through the cave to the east.",
+       "k": "enterTrollCave",
+       "at": [
+        2869,
+        3719,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6440
+        ]
+       }
+      },
+      {
+       "t": "Continue along the path until you find Kamil. Kill him with fire spells. Get into melee distance and protect from melee.",
+       "s": "Kill Kamil on the path under Protect from Melee.",
+       "k": "killKamil",
+       "at": [
+        2863,
+        3757,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3458
+        ]
+       }
+      },
+      {
+       "t": "Equip the spiked boots, then continue along the path until you reach an ice ledge. Climb up it.",
+       "s": "Wear the spiked boots and climb the ice ledge.",
+       "k": "climbOnToLedge",
+       "at": [
+        2837,
+        3804,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6455
+        ]
+       }
+      },
+      {
+       "t": "Follow the Ice Path up to the top and enter the gate there.",
+       "s": "Follow the Ice Path up to the top and enter the gate there.",
+       "k": "goThroughPathGate",
+       "at": [
+        2854,
+        3811,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6462
+        ]
+       }
+      },
+      {
+       "t": "Break the ice surrounding the trolls at the end of the path. Fire spells are effective for this.",
+       "s": "Break the ice around the trolls; fire spells work well.",
+       "k": "breakIce1",
+       "at": [
+        2826,
+        3808,
+        2
+       ],
+       "hl": {
+        "npc": [
+         706
+        ]
+       }
+      },
+      {
+       "t": "Break the ice surrounding the trolls at the end of the path. Fire spells are effective for this.",
+       "s": "Break the ice around the trolls; fire spells work well.",
+       "k": "breakIce2",
+       "at": [
+        2826,
+        3812,
+        2
+       ],
+       "hl": {
+        "npc": [
+         707
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Troll Child north of Trollheim to get the ice diamond. Recall that the mysterious stranger can appear and attack you whilst you're holding the diamond.",
+       "s": "Talk to the Troll Child north of Trollheim for the ice diamond.",
+       "k": "talkToChildTrollAfterFreeing",
+       "at": [
+        2835,
+        3740,
+        0
+       ],
+       "hl": {
+        "npc": [
+         696
+        ]
+       }
+      },
+      {
+       "t": "Talk to the troll parents at the end of the Ice Path.",
+       "s": "Talk to the troll parents at the end of the Ice Path.",
+       "k": "talkToTrolls",
+       "at": [
+        2826,
+        3812,
+        2
+       ],
+       "hl": {
+        "npc": [
+         709
+        ]
+       }
+      },
+      {
+       "t": "Pick up the shadow diamond.",
+       "s": "Pick up the shadow diamond.",
+       "k": "pickUpShadowDiamond"
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Place all the diamonds in the obelisks around the pyramid south east of the Bandit Camp. Note a mysterious stranger can appear and attack you whilst you're holding the diamonds.",
+       "s": "Place the diamonds in the obelisks around the pyramid.",
+       "k": "placeBlood",
+       "at": [
+        3221,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6482
+        ]
+       }
+      },
+      {
+       "t": "Place all the diamonds in the obelisks around the pyramid south east of the Bandit Camp. Note a mysterious stranger can appear and attack you whilst you're holding the diamonds.",
+       "s": "Place the diamonds in the obelisks around the pyramid.",
+       "k": "placeSmoke",
+       "at": [
+        3245,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6485
+        ]
+       }
+      },
+      {
+       "t": "Place all the diamonds in the obelisks around the pyramid south east of the Bandit Camp. Note a mysterious stranger can appear and attack you whilst you're holding the diamonds.",
+       "s": "Place the diamonds in the obelisks around the pyramid.",
+       "k": "placeIce",
+       "at": [
+        3245,
+        2886,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6488
+        ]
+       }
+      },
+      {
+       "t": "Place all the diamonds in the obelisks around the pyramid south east of the Bandit Camp. Note a mysterious stranger can appear and attack you whilst you're holding the diamonds.",
+       "s": "Place the diamonds in the obelisks around the pyramid.",
+       "k": "placeShadow",
+       "at": [
+        3221,
+        2886,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6491
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 13,
+     "do": [
+      {
+       "t": "Bring any energy/stamina potions you have, some food, and enter the pyramid south east of the Bandit Camp.",
+       "s": "Enter the pyramid south-east of the Bandit Camp.",
+       "k": "enterPyramid",
+       "at": [
+        3233,
+        2897,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6497
+        ]
+       }
+      },
+      {
+       "t": "Go down to the bottom of the pyramid. You may randomly fall out of the pyramid as you traverse it and need to start again.",
+       "s": "Go down to the bottom of the pyramid; a fall starts you again.",
+       "k": "goDownFromFirstFloor",
+       "at": [
+        2909,
+        4964,
+        3
+       ],
+       "hl": {
+        "obj": [
+         6498
+        ]
+       }
+      },
+      {
+       "t": "Go down to the bottom of the pyramid.",
+       "s": "Go down to the bottom of the pyramid.",
+       "k": "goDownFromSecondFloor",
+       "at": [
+        2846,
+        4973,
+        2
+       ],
+       "hl": {
+        "obj": [
+         6499
+        ]
+       }
+      },
+      {
+       "t": "Go down to the bottom of the pyramid.",
+       "s": "Go down to the bottom of the pyramid.",
+       "k": "goDownFromThirdFloor",
+       "at": [
+        2784,
+        4941,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6500
+        ]
+       }
+      },
+      {
+       "t": "Enter the central room of the bottom floor.",
+       "s": "Enter the central room of the bottom floor.",
+       "k": "enterMiddleOfPyramid",
+       "at": [
+        3234,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6553
+        ]
+       }
+      },
+      {
+       "t": "Talk to Azzanadra to finish the quest!",
+       "s": "Talk to Azzanadra to finish the quest!",
+       "k": "talkToAzz",
+       "at": [
+        3232,
+        9317,
+        0
+       ],
+       "hl": {
+        "npc": [
+         730
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Bring any energy/stamina potions you have, some food, and enter the pyramid south east of the Bandit Camp.",
+       "s": "Enter the pyramid south-east of the Bandit Camp.",
+       "k": "enterPyramid",
+       "at": [
+        3233,
+        2897,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6497
+        ]
+       }
+      },
+      {
+       "t": "Go down to the bottom of the pyramid. You may randomly fall out of the pyramid as you traverse it and need to start again.",
+       "s": "Go down to the bottom of the pyramid; a fall starts you again.",
+       "k": "goDownFromFirstFloor",
+       "at": [
+        2909,
+        4964,
+        3
+       ],
+       "hl": {
+        "obj": [
+         6498
+        ]
+       }
+      },
+      {
+       "t": "Go down to the bottom of the pyramid.",
+       "s": "Go down to the bottom of the pyramid.",
+       "k": "goDownFromSecondFloor",
+       "at": [
+        2846,
+        4973,
+        2
+       ],
+       "hl": {
+        "obj": [
+         6499
+        ]
+       }
+      },
+      {
+       "t": "Go down to the bottom of the pyramid.",
+       "s": "Go down to the bottom of the pyramid.",
+       "k": "goDownFromThirdFloor",
+       "at": [
+        2784,
+        4941,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6500
+        ]
+       }
+      },
+      {
+       "t": "Enter the central room of the bottom floor.",
+       "s": "Enter the central room of the bottom floor.",
+       "k": "enterMiddleOfPyramid",
+       "at": [
+        3234,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6553
+        ]
+       }
+      },
+      {
+       "t": "Talk to Azzanadra to finish the quest!",
+       "s": "Talk to Azzanadra to finish the quest!",
+       "k": "talkToAzz",
+       "at": [
+        3232,
+        9317,
+        0
+       ],
+       "hl": {
+        "npc": [
+         730
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-122": {
+   "var": [
+    "varbit",
+    11479
+   ],
+   "route": [
+    {
+     "title": "Tomb Raiding",
+     "steps": [
+      "Head to Uzer Oasis and talk to Elias White. The quickest way to reach it is via fairy ring code .",
+      "Enter the Uzer Mastaba to the south, on top of the hill.",
+      "Head immediately south to the cave beyond the first room. Search the southernmost skeleton for a mastaba key.",
+      "Head to the central room with the stone boat. Search the skeleton north-west of it for a second mastaba key.",
+      "Head to the south-easternmost part of the area, and search the odd markings on the wall to disable a set of traps, then pull the lever.",
+      "Head to the north-easternmost part of the area (east of the imposing doors) and do the same.",
+      "Open the imposing doors to the west and kill the golem guard. When the game screen shakes, it will stand in place and perform a prayer-piercing attack that hits up to 28 three times in succession. Simply move one tile away from the golem to avoid this.",
+      "Climb the stairs and cross the coloured tiles by walking over either the blue and green or yellow and red tiles on the south side; if the wrong pair of tiles are stepped on after starting the crossing, the player will take moderate damage.",
+      "Pull the lever on the other side of the coloured tiles to disable them.",
+      "Enter the burial chamber and search the shelves in the north of the room to get a canopic jar.",
+      "Enter the room to the south with the Tumeken statue and inspect the southern mural.",
+      "Use 3 dwellberries on the canopic jar, then use the ring of life on it afterward.",
+      "You can log out and log back in to quickly exit the mastaba."
+     ]
+    },
+    {
+     "title": "Fort Invasion",
+     "steps": [
+      "Talk to Elias.",
+      "Make your way to Trollheim. Take the path just north-west of Trollheim (towards the ice gate), then enter the Trollweiss Dungeon directly west of the ice gate. Activate Protect from Melee.",
+      "Follow the tunnel north until you can enter a crevasse to get to the summit of Trollweiss Mountain. Once you've exited the crevasse, run directly east and enter the cave.",
+      "Mine the rubble within the caves to clear the path. Each pile of rubble can only be mined once from each side, so you may have to run around the cave to mine the same rubble from different directions in order to clear it.",
+      "Mine your way to the end of the dungeon, then head up the stairs and speak to Arrav.",
+      "Use the unlocked door in the east and search the tapestry in the room for the base plans and base key."
+     ]
+    },
+    {
+     "title": "Hearty Heist",
+     "steps": [
+      "Head back to Elias at the Uzer Oasis with the plans and key.",
+      "Make your way to the entrance of Zemouregal's Base north of the Digsite and talk to Elias again.",
+      "Enter the base and run through the dungeon until you reach the kitchen (marked by the link= icon). Enter the kitchen through the gate.",
+      "Wear your insulated boots, then enter the sewer system via the pipe on the southern wall.",
+      "Enter the other end of the pipe at the very end of the path.",
+      "Head into the southern room and search the western table for some decoder strips.",
+      "Open the chest for the code key. Read it and take note of the four-letter code.",
+      "Head back and attempt to open the metal doors to the east.",
+      "Enter your code key in order on the decoder strips in the interface that pops up.",
+      "Equip your crossbow and mith grapple, then click on the metal bars above the fire traps to climb over them.",
+      "Attempt to take Arrav's heart to begin a cutscene, after which you'll fight him. Activate Protect from Melee to reduce his damage.",
+      "Upon defeating Arrav, finish watching the cutscene and the ensuing dialogue afterward to complete the quest."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Elias south of Ruins of Uzer to start the quest.",
+       "s": "Talk to Elias south of Ruins of Uzer to start the quest.",
+       "k": "startQuest",
+       "at": [
+        3505,
+        3037,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Elias south of Ruins of Uzer to start the quest.",
+       "s": "Talk to Elias south of Ruins of Uzer to start the quest.",
+       "k": "startQuest",
+       "at": [
+        3505,
+        3037,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Enter the tomb south-west of Elias.",
+       "s": "Enter the tomb south-west of Elias.",
+       "k": "enterTomb",
+       "at": [
+        3486,
+        3023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50201
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Enter the tomb south-west of Elias.",
+       "s": "Enter the tomb south-west of Elias.",
+       "k": "enterTomb",
+       "at": [
+        3486,
+        3023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50201
+        ]
+       }
+      },
+      {
+       "t": "Get the second Mastaba key from the skeleton east of the entrance.",
+       "s": "Get the second Mastaba key from the skeleton east of the entrance.",
+       "k": "getSecondKey",
+       "at": [
+        3880,
+        4585,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50353
+        ]
+       }
+      },
+      {
+       "t": "Get the first Mastaba key from the skeleton in the cave south of the entrance.",
+       "s": "Get the first Mastaba key from the skeleton in the south cave.",
+       "k": "getFirstKey",
+       "at": [
+        3875,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50350
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings to the north to get to the north lever. Search the markings again if you fail.",
+       "s": "Search the odd markings to the north for the north lever.",
+       "k": "getToNorthLever",
+       "at": [
+        3891,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50208
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings to the south to get to the south lever. Search the markings again if you fail.",
+       "s": "Search the odd markings to the south for the south lever.",
+       "k": "getToSouthLever",
+       "at": [
+        3891,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50207
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings next to you to get out.",
+       "s": "Search the Odd markings next to you to get out.",
+       "k": "leaveNorthLever",
+       "at": [
+        3892,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50207
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever to the north-east.",
+       "s": "Pull the lever to the north-east.",
+       "k": "pullNorthLever",
+       "at": [
+        3894,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50205
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings next to you to get out.",
+       "s": "Search the Odd markings next to you to get out.",
+       "k": "leaveSouthLever",
+       "at": [
+        3892,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50208
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever to the south-east.",
+       "s": "Pull the lever to the south-east.",
+       "k": "pullSouthLever",
+       "at": [
+        3894,
+        4553,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50205
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Enter the tomb south-west of Elias.",
+       "s": "Enter the tomb south-west of Elias.",
+       "k": "enterTomb",
+       "at": [
+        3486,
+        3023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50201
+        ]
+       }
+      },
+      {
+       "t": "Get the second Mastaba key from the skeleton east of the entrance.",
+       "s": "Get the second Mastaba key from the skeleton east of the entrance.",
+       "k": "getSecondKey",
+       "at": [
+        3880,
+        4585,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50353
+        ]
+       }
+      },
+      {
+       "t": "Get the first Mastaba key from the skeleton in the cave south of the entrance.",
+       "s": "Get the first Mastaba key from the skeleton in the south cave.",
+       "k": "getFirstKey",
+       "at": [
+        3875,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50350
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings to the north to get to the north lever. Search the markings again if you fail.",
+       "s": "Search the odd markings to the north for the north lever.",
+       "k": "getToNorthLever",
+       "at": [
+        3891,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50208
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings to the south to get to the south lever. Search the markings again if you fail.",
+       "s": "Search the odd markings to the south for the south lever.",
+       "k": "getToSouthLever",
+       "at": [
+        3891,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50207
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings next to you to get out.",
+       "s": "Search the Odd markings next to you to get out.",
+       "k": "leaveNorthLever",
+       "at": [
+        3892,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50207
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever to the north-east.",
+       "s": "Pull the lever to the north-east.",
+       "k": "pullNorthLever",
+       "at": [
+        3894,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50205
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings next to you to get out.",
+       "s": "Search the Odd markings next to you to get out.",
+       "k": "leaveSouthLever",
+       "at": [
+        3892,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50208
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever to the south-east.",
+       "s": "Pull the lever to the south-east.",
+       "k": "pullSouthLever",
+       "at": [
+        3894,
+        4553,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50205
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Open the imposing doors, ready to fight the Golem guard.",
+       "s": "Open the imposing doors, ready to fight the Golem guard.",
+       "k": "enterGolemArena",
+       "at": [
+        3885,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50211
+        ]
+       }
+      },
+      {
+       "t": "Fight the Golem guard. It is weak to crush style weapons. Use Protect from Melee to avoid damage from his attacks. When the screen shakes, step away from him to avoid taking damage.",
+       "s": "Kill the Golem guard under Protect from Melee; crush weapons work.",
+       "k": "fightGolemGuard",
+       "at": [
+        3860,
+        4595,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14125
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings next to you to get out.",
+       "s": "Search the Odd markings next to you to get out.",
+       "k": "leaveSouthLever",
+       "at": [
+        3892,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50208
+        ]
+       }
+      },
+      {
+       "t": "Search the Odd markings next to you to get out.",
+       "s": "Search the Odd markings next to you to get out.",
+       "k": "leaveNorthLever",
+       "at": [
+        3892,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50207
+        ]
+       }
+      },
+      {
+       "t": "Enter the tomb south-west of Elias.",
+       "s": "Enter the tomb south-west of Elias.",
+       "k": "enterTomb",
+       "at": [
+        3486,
+        3023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50201
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Enter the tomb south-west of Elias.",
+       "s": "Enter the tomb south-west of Elias.",
+       "k": "enterTomb",
+       "at": [
+        3486,
+        3023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50201
+        ]
+       }
+      },
+      {
+       "t": "Open the imposing doors to the north-east of the tomb.",
+       "s": "Open the imposing doors to the north-east of the tomb.",
+       "k": "enterGolemArenaWithoutFight",
+       "at": [
+        3885,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50211
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs down the tomb basement.",
+       "s": "Climb the stairs down the tomb basement.",
+       "k": "enterTombBasement",
+       "at": [
+        3860,
+        4596,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55785
+        ]
+       }
+      },
+      {
+       "t": "Cross the coloured tiles on the south side over the blue and green, or the yellow and red ones; a wrong pair hurts. Pull the lever on the far side.",
+       "s": "Cross the coloured tiles on the south side and pull the lever.",
+       "k": "solveTilePuzzle"
+      },
+      {
+       "t": "Search the shelves to the west for an oil-filled canopic jar.",
+       "s": "Search the shelves to the west for an oil-filled canopic jar.",
+       "k": "searchShelvesForUrn",
+       "at": [
+        3854,
+        4722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55796
+        ]
+       }
+      },
+      {
+       "t": "Inspect the murals in the room to the south.",
+       "s": "Inspect the murals in the room to the south.",
+       "k": "inspectMurals",
+       "at": [
+        3852,
+        4687,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55790
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Enter the tomb south-west of Elias.",
+       "s": "Enter the tomb south-west of Elias.",
+       "k": "enterTomb",
+       "at": [
+        3486,
+        3023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50201
+        ]
+       }
+      },
+      {
+       "t": "Open the imposing doors to the north-east of the tomb.",
+       "s": "Open the imposing doors to the north-east of the tomb.",
+       "k": "enterGolemArenaWithoutFight",
+       "at": [
+        3885,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50211
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs down the tomb basement.",
+       "s": "Climb the stairs down the tomb basement.",
+       "k": "enterTombBasement",
+       "at": [
+        3860,
+        4596,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55785
+        ]
+       }
+      },
+      {
+       "t": "Cross the coloured tiles on the south side over the blue and green, or the yellow and red ones; a wrong pair hurts. Pull the lever on the far side.",
+       "s": "Cross the coloured tiles on the south side and pull the lever.",
+       "k": "solveTilePuzzle"
+      },
+      {
+       "t": "Search the shelves to the west for an oil-filled canopic jar.",
+       "s": "Search the shelves to the west for an oil-filled canopic jar.",
+       "k": "searchShelvesForUrn",
+       "at": [
+        3854,
+        4722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55796
+        ]
+       }
+      },
+      {
+       "t": "Inspect the murals in the room to the south.",
+       "s": "Inspect the murals in the room to the south.",
+       "k": "inspectMurals",
+       "at": [
+        3852,
+        4687,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55790
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Quest Helper has no step for this point; follow the Wiki quick guide.",
+       "s": "Follow the Wiki quick guide from here.",
+       "k": "unreachableState"
+      },
+      {
+       "t": "Open the imposing doors to the north-east of the tomb.",
+       "s": "Open the imposing doors to the north-east of the tomb.",
+       "k": "enterGolemArenaWithoutFight",
+       "at": [
+        3885,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50211
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs down the tomb basement.",
+       "s": "Climb the stairs down the tomb basement.",
+       "k": "enterTombBasement",
+       "at": [
+        3860,
+        4596,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55785
+        ]
+       }
+      },
+      {
+       "t": "Enter the tomb south-west of Elias.",
+       "s": "Enter the tomb south-west of Elias.",
+       "k": "enterTomb",
+       "at": [
+        3486,
+        3023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50201
+        ]
+       }
+      },
+      {
+       "t": "Search the shelves to the west for an oil-filled canopic jar.",
+       "s": "Search the shelves to the west for an oil-filled canopic jar.",
+       "k": "searchShelvesForUrn",
+       "at": [
+        3854,
+        4722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55796
+        ]
+       }
+      },
+      {
+       "t": "Put the Dwellberries in the Canopic jar.",
+       "s": "Put the Dwellberries in the Canopic jar.",
+       "k": "combineJarWithDwellberries"
+      },
+      {
+       "t": "Put the Ring of life in the Canopic jar.",
+       "s": "Put the Ring of life in the Canopic jar.",
+       "k": "combineJarWithRingOfLife"
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Return to Elias south of Ruins of Uzer, either by walking out of the tomb or using the fairy ring.",
+       "s": "Return to Elias south of the Ruins of Uzer.",
+       "k": "returnToElias",
+       "at": [
+        3505,
+        3037,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      },
+      {
+       "t": "Return to Elias south of Ruins of Uzer, either by walking out of the tomb or using the fairy ring.",
+       "s": "Return to Elias south of the Ruins of Uzer.",
+       "k": "returnToEliasByWalkingMidway",
+       "at": [
+        3848,
+        4577,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50202
+        ]
+       }
+      },
+      {
+       "t": "Return to Elias south of Ruins of Uzer, either by walking out of the tomb or using the fairy ring.",
+       "s": "Return to Elias south of the Ruins of Uzer.",
+       "k": "returnToEliasByWalkingMidwayGolem",
+       "at": [
+        3885,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50211
+        ]
+       }
+      },
+      {
+       "t": "Return to Elias south of Ruins of Uzer, either by walking out of the tomb or using the fairy ring.",
+       "s": "Return to Elias south of the Ruins of Uzer.",
+       "k": "returnToEliasByWalking",
+       "at": [
+        3894,
+        4714,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55786
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs in the room with the red tile floor and talk to Arrav.",
+       "s": "Climb the stairs in the red-tiled room and talk to Arrav.",
+       "k": "climbUpstairsAndTalkToArrav",
+       "at": [
+        2811,
+        10267,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50508
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs in the room with the red tile floor and talk to Arrav.",
+       "s": "Climb the stairs in the red-tiled room and talk to Arrav.",
+       "k": "climbUpstairsAndTalkToArrav",
+       "at": [
+        2811,
+        10267,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50508
+        ]
+       }
+      },
+      {
+       "t": "Talk to Arrav.",
+       "s": "Talk to Arrav.",
+       "k": "talkToArrav",
+       "at": [
+        2856,
+        3871,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14129
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Enter the cave next to Trollheim. You can use a Trollheim teleport tablet or the GWD Ghommal's Hilt teleport to get close.",
+       "s": "Enter the cave next to Trollheim.",
+       "k": "headToTrollheim",
+       "at": [
+        2821,
+        3744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5007
+        ]
+       }
+      },
+      {
+       "t": "Continue through the Trollheim cave, exiting at the Crevasse to the north-west. Use Protect from Melee to avoid taking damage from the Ice Trolls.",
+       "s": "Go through the Trollheim cave to the Crevasse, praying melee.",
+       "k": "continueThroughTrollheimCave",
+       "at": [
+        2772,
+        10233,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5025
+        ]
+       }
+      },
+      {
+       "t": "Enter the Trollweiss cave to the east.",
+       "s": "Enter the Trollweiss cave to the east.",
+       "k": "enterTrollweissCave",
+       "at": [
+        2809,
+        3861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         55779
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs in the room with the red tile floor and talk to Arrav.",
+       "s": "Climb the stairs in the red-tiled room and talk to Arrav.",
+       "k": "climbUpstairsAndTalkToArrav",
+       "at": [
+        2811,
+        10267,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50508
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to your east and search the tapestry for something to help you with your heist.",
+       "s": "Enter the room to the east and search the tapestry.",
+       "k": "goToNextRoom",
+       "at": [
+        2859,
+        3870,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50514
+        ]
+       }
+      },
+      {
+       "t": "Search the tapestry in the south of the room.",
+       "s": "Search the tapestry in the south of the room.",
+       "k": "searchTapestry",
+       "at": [
+        2861,
+        3865,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50516
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Return to Elias south of Ruins of Uzer and ask him for help interpreting the plans.",
+       "s": "Ask Elias south of the Ruins of Uzer to explain the plans.",
+       "k": "returnToEliasWithBaseItems",
+       "at": [
+        3505,
+        3037,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Return to Elias south of Ruins of Uzer and ask him for help interpreting the plans.",
+       "s": "Ask Elias south of the Ruins of Uzer to explain the plans.",
+       "k": "interpretPlansWithElias",
+       "at": [
+        3505,
+        3037,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Return to Elias south of Ruins of Uzer and ask him for help interpreting the plans.",
+       "s": "Ask Elias south of the Ruins of Uzer to explain the plans.",
+       "k": "interpretPlansWithElias",
+       "at": [
+        3505,
+        3037,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Head to Zemouregal's base east of Varrock's sawmill and talk to Elias.",
+       "s": "Head to Zemouregal's base east of Varrock's sawmill and talk to Elias.",
+       "k": "headToZemouregalsBaseAndTalkToElias",
+       "at": [
+        3341,
+        3516,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "s": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "k": "enterZemouregalsBase",
+       "at": [
+        3343,
+        3515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50689
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor1",
+       "at": [
+        3536,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50149
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor2",
+       "at": [
+        3540,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50150
+        ]
+       }
+      },
+      {
+       "t": "Open the door and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through the door to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor3",
+       "at": [
+        3576,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50152
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "s": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "k": "enterZemouregalsBase",
+       "at": [
+        3343,
+        3515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50689
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor1",
+       "at": [
+        3536,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50149
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor2",
+       "at": [
+        3540,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50150
+        ]
+       }
+      },
+      {
+       "t": "Open the door and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through the door to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor3",
+       "at": [
+        3576,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50152
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base.",
+       "s": "Open the gate and make your way to the back of Zemouregal's base.",
+       "k": "passZemouregalsBaseDoor4",
+       "at": [
+        3605,
+        4603,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "k": "enterZemouregalsBaseSewer",
+       "at": [
+        3609,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50523
+        ]
+       }
+      },
+      {
+       "t": "Head south to exit the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Head south out of the sewers to the back of Zemouregal's base.",
+       "k": "exitZemouregalsBaseSewer",
+       "at": [
+        3741,
+        4573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50525
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "s": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "k": "enterZemouregalsBase",
+       "at": [
+        3343,
+        3515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50689
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor1",
+       "at": [
+        3536,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50149
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor2",
+       "at": [
+        3540,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50150
+        ]
+       }
+      },
+      {
+       "t": "Open the door and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through the door to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor3",
+       "at": [
+        3576,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50152
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base.",
+       "s": "Open the gate and make your way to the back of Zemouregal's base.",
+       "k": "passZemouregalsBaseDoor4",
+       "at": [
+        3605,
+        4603,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "k": "enterZemouregalsBaseSewer",
+       "at": [
+        3609,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50523
+        ]
+       }
+      },
+      {
+       "t": "Head south to exit the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Head south out of the sewers to the back of Zemouregal's base.",
+       "k": "exitZemouregalsBaseSewer",
+       "at": [
+        3741,
+        4573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50525
+        ]
+       }
+      },
+      {
+       "t": "Enter the storage room to the south-east.",
+       "s": "Enter the storage room to the south-east.",
+       "k": "enterStorageRoom",
+       "at": [
+        3609,
+        4572,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Open the chest for the code key.",
+       "s": "Open the chest for the code key.",
+       "k": "openChestForCodeKey",
+       "at": [
+        3609,
+        4565,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50530
+        ]
+       }
+      },
+      {
+       "t": "Exit the storage room.",
+       "s": "Exit the storage room.",
+       "k": "exitStorageRoom",
+       "at": [
+        3609,
+        4572,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Open the metal doors with the code from the code key.",
+       "s": "Open the metal doors with the code from the code key.",
+       "k": "metalDoorSolver"
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "s": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "k": "enterZemouregalsBase",
+       "at": [
+        3343,
+        3515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50689
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor1",
+       "at": [
+        3536,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50149
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor2",
+       "at": [
+        3540,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50150
+        ]
+       }
+      },
+      {
+       "t": "Open the door and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through the door to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor3",
+       "at": [
+        3576,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50152
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base.",
+       "s": "Open the gate and make your way to the back of Zemouregal's base.",
+       "k": "passZemouregalsBaseDoor4",
+       "at": [
+        3605,
+        4603,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "k": "enterZemouregalsBaseSewer",
+       "at": [
+        3609,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50523
+        ]
+       }
+      },
+      {
+       "t": "Head south to exit the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Head south out of the sewers to the back of Zemouregal's base.",
+       "k": "exitZemouregalsBaseSewer",
+       "at": [
+        3741,
+        4573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50525
+        ]
+       }
+      },
+      {
+       "t": "Enter the storage room to the south-east.",
+       "s": "Enter the storage room to the south-east.",
+       "k": "enterStorageRoom",
+       "at": [
+        3609,
+        4572,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Open the chest for the code key.",
+       "s": "Open the chest for the code key.",
+       "k": "openChestForCodeKey",
+       "at": [
+        3609,
+        4565,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50530
+        ]
+       }
+      },
+      {
+       "t": "Exit the storage room.",
+       "s": "Exit the storage room.",
+       "k": "exitStorageRoom",
+       "at": [
+        3609,
+        4572,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Open the metal doors with the code from the code key.",
+       "s": "Open the metal doors with the code from the code key.",
+       "k": "metalDoorSolver"
+      }
+     ]
+    },
+    {
+     "at": 52,
+     "do": [
+      {
+       "t": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "s": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "k": "enterZemouregalsBase",
+       "at": [
+        3343,
+        3515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50689
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor1",
+       "at": [
+        3536,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50149
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor2",
+       "at": [
+        3540,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50150
+        ]
+       }
+      },
+      {
+       "t": "Open the door and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through the door to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor3",
+       "at": [
+        3576,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50152
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base.",
+       "s": "Open the gate and make your way to the back of Zemouregal's base.",
+       "k": "passZemouregalsBaseDoor4",
+       "at": [
+        3605,
+        4603,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "k": "enterZemouregalsBaseSewer",
+       "at": [
+        3609,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50523
+        ]
+       }
+      },
+      {
+       "t": "Head south to exit the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Head south out of the sewers to the back of Zemouregal's base.",
+       "k": "exitZemouregalsBaseSewer",
+       "at": [
+        3741,
+        4573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50525
+        ]
+       }
+      },
+      {
+       "t": "Step through through the metal doors.",
+       "s": "Step through through the metal doors.",
+       "k": "openMetalDoors",
+       "at": [
+        3612,
+        4582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50517
+        ]
+       }
+      },
+      {
+       "t": "Grapple across the pipe",
+       "s": "Grapple across the pipe",
+       "k": "grappleAcross",
+       "at": [
+        3615,
+        4582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50542
+        ]
+       }
+      },
+      {
+       "t": "Take Arrav's heart from the pedestal, ready to fight Arrav. Kill the zombies as they appear (ranged helps), avoid their venom pools, pray melee and step aside when he throws his axe.",
+       "s": "Take Arrav's heart from the pedestal, ready to fight Arrav.",
+       "k": "enterBossRoom",
+       "at": [
+        3638,
+        4582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50539
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 54,
+     "do": [
+      {
+       "t": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "s": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "k": "enterZemouregalsBase",
+       "at": [
+        3343,
+        3515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50689
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor1",
+       "at": [
+        3536,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50149
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor2",
+       "at": [
+        3540,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50150
+        ]
+       }
+      },
+      {
+       "t": "Open the door and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through the door to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor3",
+       "at": [
+        3576,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50152
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base.",
+       "s": "Open the gate and make your way to the back of Zemouregal's base.",
+       "k": "passZemouregalsBaseDoor4",
+       "at": [
+        3605,
+        4603,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "k": "enterZemouregalsBaseSewer",
+       "at": [
+        3609,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50523
+        ]
+       }
+      },
+      {
+       "t": "Head south to exit the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Head south out of the sewers to the back of Zemouregal's base.",
+       "k": "exitZemouregalsBaseSewer",
+       "at": [
+        3741,
+        4573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50525
+        ]
+       }
+      },
+      {
+       "t": "Step through through the metal doors.",
+       "s": "Step through through the metal doors.",
+       "k": "openMetalDoors",
+       "at": [
+        3612,
+        4582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50517
+        ]
+       }
+      },
+      {
+       "t": "Fight Arrav under Protect from Melee. Kill the zombies as they appear (ranged helps) and avoid their venom pools; when he throws his axe, step to the side or behind him.",
+       "s": "Kill Arrav under Protect from Melee; dodge his axe and the venom.",
+       "k": "fightArrav",
+       "at": [
+        3635,
+        4582,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14132
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 56,
+     "do": [
+      {
+       "t": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "s": "Enter Zemouregal's base east of Varrock's sawmill.",
+       "k": "enterZemouregalsBase",
+       "at": [
+        3343,
+        3515,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50689
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor1",
+       "at": [
+        3536,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50149
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor2",
+       "at": [
+        3540,
+        4597,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50150
+        ]
+       }
+      },
+      {
+       "t": "Open the door and make your way to the back of Zemouregal's base. Protect from Melee against the zombies to avoid most damage.",
+       "s": "Go through the door to the back of Zemouregal's base, praying melee.",
+       "k": "passZemouregalsBaseDoor3",
+       "at": [
+        3576,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50152
+        ]
+       }
+      },
+      {
+       "t": "Open the gate and make your way to the back of Zemouregal's base.",
+       "s": "Open the gate and make your way to the back of Zemouregal's base.",
+       "k": "passZemouregalsBaseDoor4",
+       "at": [
+        3605,
+        4603,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50537
+        ]
+       }
+      },
+      {
+       "t": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Enter the sewers and make your way to the back of Zemouregal's base.",
+       "k": "enterZemouregalsBaseSewer",
+       "at": [
+        3609,
+        4598,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50523
+        ]
+       }
+      },
+      {
+       "t": "Head south to exit the sewers and make your way to the back of Zemouregal's base.",
+       "s": "Head south out of the sewers to the back of Zemouregal's base.",
+       "k": "exitZemouregalsBaseSewer",
+       "at": [
+        3741,
+        4573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50525
+        ]
+       }
+      },
+      {
+       "t": "Step through through the metal doors.",
+       "s": "Step through through the metal doors.",
+       "k": "openMetalDoors",
+       "at": [
+        3612,
+        4582,
+        0
+       ],
+       "hl": {
+        "obj": [
+         50517
+        ]
+       }
+      },
+      {
+       "t": "Watch the dialog.",
+       "s": "Watch the dialog.",
+       "k": "watchTheDialog"
+      }
+     ]
+    },
+    {
+     "at": 58,
+     "do": [
+      {
+       "t": "Talk to Elias to finish the quest.",
+       "s": "Talk to Elias to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        3505,
+        3037,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12610
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

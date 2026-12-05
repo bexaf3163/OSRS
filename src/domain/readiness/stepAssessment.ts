@@ -6,7 +6,7 @@ import type { CombatPlanView } from '../combat/combatPlan';
 import { ownedFood } from '../combat/combatPlan';
 import { combatReadiness } from '../combat/combatReadiness';
 import { COMBAT_FOES, foeLabel, healsOf } from '../combat/combatEstimate';
-import { estimateStepFights, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
+import { tripFood, estimateStepFights, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
 import { BAG_SLOTS } from '../prep/prepPlan';
 import { equippedBySlot, gearData } from '../combat/gearAdvisor';
 import { readinessVerdict } from './readinessVerdict';
@@ -73,7 +73,7 @@ export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: G
   const fits = (levels: PlayerStats) => {
     const fights = estimateStepFights(step, levels, gear);
     return fights.length === count && fights.every(f => !f.unmodelled.length && !f.cannot && f.worstHit < levels.hitpoints)
-      && fights.reduce((sum, f) => sum + f.food.high, 0) <= Math.min(26, BAG_SLOTS - otherSlots);
+      && tripFood(fights) <= Math.min(26, BAG_SLOTS - otherSlots);
   };
   if (fits(stats)) return null;
   if (!fits(evenlyTrainedStats(stats, skills, 99, xp))) return null;

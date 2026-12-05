@@ -7273,6 +7273,72 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cowhide"
   },
   {
+    "id": 837,
+    "nameEn": "Crossbow",
+    "examine": "This fires crossbow bolts.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Crossbow.png",
+    "value": 70,
+    "highAlch": 42,
+    "lowAlch": 28,
+    "buyLocations": [
+      {
+        "shopName": "Lowe's Archery Emporium",
+        "location": "Varrock",
+        "owner": "Lowe",
+        "price": 70,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Hickton's Archery Emporium.",
+        "location": "Catherby",
+        "owner": "Hickton",
+        "price": 70,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Gulluck and Sons",
+        "location": "Grand Tree, 2nd floor",
+        "owner": "Gulluck",
+        "price": 70,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Daryl's Ranging Surplus",
+        "location": "Shayzien",
+        "owner": "Daryl",
+        "price": 70,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Lletya Archery Shop",
+        "location": "Lletya",
+        "owner": "Dalldav",
+        "price": 91,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Armoury",
+        "location": "Combat Training Camp",
+        "owner": "Shop keeper (Combat Training Camp)",
+        "price": 105,
+        "stock": 2,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Wilderness - Graveyard of Shadows",
+      "Wilderness - south-east of the Bone Yard",
+      "Land's End - Hugor's house (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crossbow"
+  },
+  {
     "id": 6693,
     "nameEn": "Crushed nest",
     "examine": "A crushed bird's nest.",
@@ -9528,6 +9594,30 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Eye_of_newt"
   },
   {
+    "id": 4164,
+    "nameEn": "Facemask",
+    "examine": "Stops me breathing in too much dust.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Facemask.png",
+    "value": 200,
+    "highAlch": 120,
+    "lowAlch": 80,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Mount Karuulm",
+        "owner": "Konar quo Maten",
+        "price": 200,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Kourend Castle - 2nd floor (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Facemask"
+  },
+  {
     "id": 4593,
     "nameEn": "Fake beard",
     "examine": "Makes me itch.",
@@ -10696,6 +10786,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Garlic"
+  },
+  {
+    "id": 4668,
+    "nameEn": "Garlic powder",
+    "examine": "Finely ground garlic powder.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Garlic_powder.png",
+    "value": 10,
+    "highAlch": 6,
+    "lowAlch": 4,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Garlic_powder"
   },
   {
     "id": 1506,
@@ -12943,6 +13044,27 @@
       "Catherby - house north of the bank (members only)"
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Insect_repellent"
+  },
+  {
+    "id": 7159,
+    "nameEn": "Insulated boots",
+    "examine": "They're heavily insulated wellies.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Insulated_boots.png",
+    "value": 200,
+    "highAlch": 120,
+    "lowAlch": 80,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Mount Karuulm",
+        "owner": "Konar quo Maten",
+        "price": 200,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Insulated_boots"
   },
   {
     "id": 259,
@@ -16379,6 +16501,59 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mist_rune"
+  },
+  {
+    "id": 9419,
+    "nameEn": "Mith grapple",
+    "examine": "A mithril grapple tipped bolt with a rope.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mith_grapple.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "dropSources": [
+      {
+        "monster": "Skeleton brute",
+        "combatLevel": 132,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Angry barbarian spirit",
+        "combatLevel": 166,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Berserk barbarian spirit",
+        "combatLevel": 166,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Enraged barbarian spirit",
+        "combatLevel": 166,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Skeleton heavy",
+        "combatLevel": 130,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Skeleton hero",
+        "combatLevel": 146,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Skeleton thug",
+        "combatLevel": 130,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Skeleton warlord",
+        "combatLevel": 132,
+        "rate": "3/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mith_grapple"
   },
   {
     "id": 888,
@@ -22438,6 +22613,34 @@
     "highAlch": 1215,
     "lowAlch": 810,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_forging"
+  },
+  {
+    "id": 2570,
+    "nameEn": "Ring of life",
+    "examine": "An enchanted ring.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_life.png",
+    "value": 3525,
+    "highAlch": 2115,
+    "lowAlch": 1410,
+    "dropSources": [
+      {
+        "monster": "Gorak#Full",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Chaos Fanatic",
+        "combatLevel": 202,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Dagannoth Rex",
+        "combatLevel": 303,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_life"
   },
   {
     "id": 954,

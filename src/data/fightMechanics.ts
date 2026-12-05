@@ -25,8 +25,12 @@ export interface FightMechanics {
     level: number;
     distance: string;
     /** The foe's other attacks, which still hit: their defence bonus (Strongbones' melee and Ranged under Protect from Magic). */
-    leaves?: 'stab' | 'slash' | 'crush' | 'melee' | 'ranged';
+    leaves?: 'stab' | 'slash' | 'crush' | 'melee' | 'ranged' | 'magic';
+    /** Those other attacks' max hit when the Wiki gives one (Dessous's Magic and Ranged: 5); the foe's own max hit otherwise. */
+    leftMax?: number;
   };
+  /** Fought on a trip of its own: the player banks before it, so its food is carried apart from the step's other fights (Desert Treasure I's bosses). */
+  trip?: boolean;
   /** Every version of the monster is fought in a row, without a break (one shapeshifting opponent). */
   forms?: boolean;
   /** The place allows no weapon, armour or runes (Glarial's Tomb): fought bare-handed, whatever is worn. */

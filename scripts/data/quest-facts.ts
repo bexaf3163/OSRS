@@ -832,6 +832,20 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [{ name: 'Mahogany plank', count: 5 }, { name: 'Bolt of cloth', count: 1 }, { name: 'Cadava berries', count: 1 }, { name: 'Rope', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
+  // Eblis takes the coins and supplies for the mirrors; the pot, the troll's cake and Dunstan's boots use the rest; the chest breaks lockpicks;
+  // the desert takes the Shantay passes. The ice gloves, facemask and tinderbox stay.
+  'Desert Treasure I': { revision: 15421589, flow: {
+    consumes: [{ name: 'Coins', count: 650 }, { name: 'Magic logs', count: 12 }, { name: 'Steel bar', count: 6 }, { name: 'Molten glass', count: 6 },
+      { name: 'Ashes', count: 1 }, { name: 'Charcoal', count: 1 }, { name: 'Blood rune', count: 1 }, { name: 'Bones', count: 1 }, { name: 'Silver bar', count: 1 },
+      { name: 'Garlic powder', count: 1 }, { name: 'Spice', count: 1 }, { name: 'Cake', count: 1 }, { name: 'Climbing boots', count: 1 }, { name: 'Iron bar', count: 1 },
+      { name: 'Lockpick', count: 20 }, { name: 'Shantay pass', count: 10 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The dwellberries and the ring of life go in the canopic jar; the pickaxe, crossbow, grapple and boots stay.
+  'The Curse of Arrav': { revision: 15409921, flow: {
+    consumes: [{ name: 'Dwellberries', count: 3 }, { name: 'Ring of life', count: 1 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
@@ -839,6 +853,9 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
 const REVIEWED_CLAUSES = new Set([
   // Cold War: the step builds the workshop and the crafting table 3 in the player's house from its own coins, planks and glass.
   'Access to a [[crafting table 3]]',
+  // Desert Treasure I: the facemask in the step stands in for the gas mask; Priest in Peril opens the graveyard.
+  "'''or''' the [[gas mask]] from [[Plague City]]",
+  'Access to [[Morytania Graveyard]]',
   'Ability to defeat a level 138 cloud giant—[[Glod]]',
   'It is beneficial to have a higher [[Agility]] level.',
   'Capable of killing or running away from a [[combat level]] 13 [[skeleton]].',

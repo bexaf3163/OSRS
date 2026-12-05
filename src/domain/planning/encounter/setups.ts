@@ -2,7 +2,7 @@ import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
 import { adviseGear, type GearAction } from '../../combat/gearAdvisor';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
+import { tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
@@ -63,10 +63,11 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const quiver = ammo && shots ? [{ nameEn: ammo, amount: Math.max(shots, listed), equip: true, howToGet: '' }] : [];
   const items = (step.itemsRequired ?? []).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
   const others = items.filter(item => !item.equip).length;
-  if (food > Math.min(26, 28 - others)) return null;
+  const carried = tripFood(fights);
+  if (carried > Math.min(26, 28 - others)) return null;
   const authored = (piece: GearPiece) => (step.itemsRequired ?? []).find(item => item.nameEn === piece.name)?.howToGet ?? '';
   const requirements = [ ...worn.map(piece => ({ nameEn: piece.name, wikiItemId: piece.id, amount: 1, equip: true, howToGet: authored(piece) })),
-    ...quiver, ...items, ...(food ? [{ ...authoredFood, amount: food, totalAmount: food, inStep: false }] : []) ];
+    ...quiver, ...items, ...(food ? [{ ...authoredFood, amount: carried, totalAmount: food, inStep: false }] : []) ];
   // Eating delay is the existing combatEstimate model's 3 ticks per piece. Do not count food as free fight time.
   return { label, stats, gear, kit, targets, fight: encounterWork(fights),
     step: { ...step, itemsRequired: requirements, itemsRecommended: (step.itemsRecommended ?? []).filter(item => !item.heals) } };
