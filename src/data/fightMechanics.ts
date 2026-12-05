@@ -35,6 +35,10 @@ export interface FightMechanics {
   levelCap?: number;
   /** The place allows no food (Recruitment Drive's test rooms): the fight must be won on Hitpoints alone. */
   noFood?: boolean;
+  /** The share of the fight the route's one attack type can hurt it (the Dagannoth Mother takes only the attack her colour names): the rest is waited out under her attacks. */
+  hurtShare?: number;
+  /** The fight ends after this many of its attacks, hit or miss, and it cannot be killed (Vanstrom Klause in Darkness of Hallowvale). */
+  withstand?: number;
   /** The fight is shot with this bow and ammunition at the Ranged level, whatever weapon is worn: only that arrow hurts the foe (Temple of Ikov's ice arrows), or melee cannot reach it and the quest supplies the bow (Another Slice of H.A.M.). */
   ammo?: { item: string; bow: string };
   facts: string[];

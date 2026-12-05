@@ -140516,6 +140516,4681 @@
      ]
     }
    ]
+  },
+  "S9-105": {
+   "var": [
+    "varp",
+    139
+   ],
+   "route": [
+    {
+     "title": "Radimus Erkle",
+     "steps": [
+      "Talk to a Legends' Guard east of Ardougne Dialogue: \"Can I speak to someone in charge?\", \"Can I go on the quest?\", \"Yes, I'd like to talk to Grand Vizier Erkle.\". Fairy ring .",
+      "Talk to Radimus. (A machete can be obtained from the cupboards next to Radimus Erkle. Papyrus can be obtained on the table next to him.) Dialogue: \"Yes actually, what's involved?\", \"Yes, it sounds great!\""
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to one of the guards outside the Legends' Guild.",
+       "s": "Talk to one of the guards outside the Legends' Guild.",
+       "k": "talkToGuard",
+       "at": [
+        2729,
+        3348,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3951
+        ]
+       }
+      },
+      {
+       "t": "Talk to Radimus Erkle inside the Legends' Guild's grounds.",
+       "s": "Talk to Radimus Erkle inside the Legends' Guild's grounds.",
+       "k": "talkToRadimus",
+       "at": [
+        2725,
+        3368,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-107": {
+   "var": [
+    "varbit",
+    34
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "To begin the quest use the fairy ring code to teleport to the lighthouse. Alternatively, one could teleport to the Barbarian Outpost using a games necklace or Grouping teleport then hop over the rocks to the north to reach the lighthouse.",
+      "Talk to Larrissa. Dialogue: \"With what?\", \"But how can I help?\", \"Okay, I'll help!\", \"I'll see what I can do\"",
+      "Run east to the second bridge, use a plank on it.",
+      "Jump the bridge and use a second plank on it.",
+      "Head over to Barbarian Outpost, enter the Barbarian Outpost Agility arena and talk to Gunnjorn for a key. In order to enter the arena, you need to have completed the barcrawl miniquest.",
+      "Talk to Larrissa again.",
+      "Go to the roof of the lighthouse and use the swamp tar, tinderbox, and molten glass on the lighting mechanism.",
+      "Climb down to the basement, use 1 of each elemental rune, any sword, and any arrow on the strange wall.",
+      "Open the eastern strange wall of the doorway, climb down the ladder and talk to Jossik.",
+      "Kill the level 100 Dagannoth then the level 100 Dagannoth Mother by using any elemental magic attack from the table below.",
+      "Congratulations, quest complete!",
+      "Take the rusty casket you received from killing the Dagannoth mother to Jossik upstairs to receive a damaged prayer book (choose any, you can buy the others from him afterwards for 5000 coins each). If you didn't receive a casket, he will give you one during the conversation."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Larrissa outside the Lighthouse north of the Barbarian Outpost. You can get here by Fairy Ring (alp), by jumping over the bassalt rocks from the Barbarian Outpost, or from the Fremennik Province.",
+       "s": "Talk to Larrissa outside the Lighthouse north of Barbarian Outpost.",
+       "k": "talkToLarrissa",
+       "at": [
+        2507,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4425
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Use a plank on the bridge east of the Lighthouse.",
+       "s": "Use a plank on the bridge east of the Lighthouse.",
+       "k": "usePlankOnBridge",
+       "at": [
+        2596,
+        3608,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4615
+        ]
+       }
+      },
+      {
+       "t": "Use a plank on the other side of the bridge east of the Lighthouse.",
+       "s": "Use a plank on the other side of the bridge east of the Lighthouse.",
+       "k": "useSecondPlank",
+       "at": [
+        2598,
+        3608,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4616
+        ]
+       }
+      },
+      {
+       "t": "Talk to Gunnjorn in the Barbarian Agility Course south of the lighthouse.",
+       "s": "Talk to Gunnjorn at the Barbarian Agility Course.",
+       "k": "talkToGunnjorn",
+       "at": [
+        2547,
+        3553,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2153
+        ]
+       }
+      },
+      {
+       "t": "Unlock the Lighthouse.",
+       "s": "Unlock the Lighthouse.",
+       "k": "openLighthouse",
+       "at": [
+        2509,
+        3636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4577
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Enter the Lighthouse.",
+       "s": "Enter the Lighthouse.",
+       "k": "enterLighthouse",
+       "at": [
+        2509,
+        3636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4577
+        ]
+       }
+      },
+      {
+       "t": "Go to the top of the lighthouse.",
+       "s": "Go to the top of the lighthouse.",
+       "k": "goToF1",
+       "at": [
+        2443,
+        4601,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4568
+        ]
+       }
+      },
+      {
+       "t": "Go to the top of the lighthouse.",
+       "s": "Go to the top of the lighthouse.",
+       "k": "goToF2",
+       "at": [
+        2443,
+        4601,
+        1
+       ],
+       "hl": {
+        "obj": [
+         4569
+        ]
+       }
+      },
+      {
+       "t": "Use swamp tar on the lighting mechanism.",
+       "s": "Use swamp tar on the lighting mechanism.",
+       "k": "useTar",
+       "at": [
+        2445,
+        4601,
+        2
+       ],
+       "hl": {
+        "obj": [
+         4588
+        ]
+       }
+      },
+      {
+       "t": "Use a tinderbox on the lighting mechanism.",
+       "s": "Use a tinderbox on the lighting mechanism.",
+       "k": "useTinderbox",
+       "at": [
+        2445,
+        4601,
+        2
+       ],
+       "hl": {
+        "obj": [
+         4588
+        ]
+       }
+      },
+      {
+       "t": "Use molten glass on the lighting mechanism.",
+       "s": "Use molten glass on the lighting mechanism.",
+       "k": "useGlass",
+       "at": [
+        2445,
+        4601,
+        2
+       ],
+       "hl": {
+        "obj": [
+         4588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Enter the Lighthouse.",
+       "s": "Enter the Lighthouse.",
+       "k": "enterLighthouse",
+       "at": [
+        2509,
+        3636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4577
+        ]
+       }
+      },
+      {
+       "t": "Go to the top of the lighthouse.",
+       "s": "Go to the top of the lighthouse.",
+       "k": "goToF1",
+       "at": [
+        2443,
+        4601,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4568
+        ]
+       }
+      },
+      {
+       "t": "Go to the top of the lighthouse.",
+       "s": "Go to the top of the lighthouse.",
+       "k": "goToF2",
+       "at": [
+        2443,
+        4601,
+        1
+       ],
+       "hl": {
+        "obj": [
+         4569
+        ]
+       }
+      },
+      {
+       "t": "Use swamp tar on the lighting mechanism.",
+       "s": "Use swamp tar on the lighting mechanism.",
+       "k": "useTar",
+       "at": [
+        2445,
+        4601,
+        2
+       ],
+       "hl": {
+        "obj": [
+         4588
+        ]
+       }
+      },
+      {
+       "t": "Use a tinderbox on the lighting mechanism.",
+       "s": "Use a tinderbox on the lighting mechanism.",
+       "k": "useTinderbox",
+       "at": [
+        2445,
+        4601,
+        2
+       ],
+       "hl": {
+        "obj": [
+         4588
+        ]
+       }
+      },
+      {
+       "t": "Use molten glass on the lighting mechanism.",
+       "s": "Use molten glass on the lighting mechanism.",
+       "k": "useGlass",
+       "at": [
+        2445,
+        4601,
+        2
+       ],
+       "hl": {
+        "obj": [
+         4588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Enter the Lighthouse.",
+       "s": "Enter the Lighthouse.",
+       "k": "enterLighthouse",
+       "at": [
+        2509,
+        3636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4577
+        ]
+       }
+      },
+      {
+       "t": "Go to the basement of the lighthouse.",
+       "s": "Go to the basement of the lighthouse.",
+       "k": "goDownToF1",
+       "at": [
+        2443,
+        4601,
+        1
+       ],
+       "hl": {
+        "obj": [
+         4570
+        ]
+       }
+      },
+      {
+       "t": "Go to the basement of the lighthouse.",
+       "s": "Go to the basement of the lighthouse.",
+       "k": "goDownToF0",
+       "at": [
+        2443,
+        4601,
+        1
+       ],
+       "hl": {
+        "obj": [
+         4569
+        ]
+       }
+      },
+      {
+       "t": "Go to the basement of the lighthouse.",
+       "s": "Go to the basement of the lighthouse.",
+       "k": "goDownToBasement",
+       "at": [
+        2445,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4383
+        ]
+       }
+      },
+      {
+       "t": "Use a sword on the strange wall. You will lose it.",
+       "s": "Use a sword on the strange wall. You will lose it.",
+       "k": "useSword",
+       "at": [
+        2515,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4544
+        ]
+       }
+      },
+      {
+       "t": "Use an arrow on the strange wall.",
+       "s": "Use an arrow on the strange wall.",
+       "k": "useArrow",
+       "at": [
+        2515,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4544
+        ]
+       }
+      },
+      {
+       "t": "Use a fire rune on the strange wall.",
+       "s": "Use a fire rune on the strange wall.",
+       "k": "useFireRune",
+       "at": [
+        2515,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4544
+        ]
+       }
+      },
+      {
+       "t": "Use an earth rune on the strange wall.",
+       "s": "Use an earth rune on the strange wall.",
+       "k": "useEarthRune",
+       "at": [
+        2515,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4544
+        ]
+       }
+      },
+      {
+       "t": "Use a water rune on the strange wall.",
+       "s": "Use a water rune on the strange wall.",
+       "k": "useWaterRune",
+       "at": [
+        2515,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4544
+        ]
+       }
+      },
+      {
+       "t": "Use an air rune on the strange wall.",
+       "s": "Use an air rune on the strange wall.",
+       "k": "useAirRune",
+       "at": [
+        2515,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4544
+        ]
+       }
+      },
+      {
+       "t": "Go through the strange wall, ready for fighting.",
+       "s": "Go through the strange wall, ready for fighting.",
+       "k": "goThroughDoor",
+       "at": [
+        2516,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4545
+        ]
+       }
+      },
+      {
+       "t": "Talk to Jossik.",
+       "s": "Talk to Jossik.",
+       "k": "talkToJossik",
+       "at": [
+        2518,
+        4634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4424
+        ]
+       }
+      },
+      {
+       "t": "Defeat the dagannoth.",
+       "s": "Defeat the dagannoth.",
+       "k": "killDagannoth",
+       "at": [
+        2518,
+        4640,
+        0
+       ],
+       "hl": {
+        "npc": [
+         979
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Enter the Lighthouse.",
+       "s": "Enter the Lighthouse.",
+       "k": "enterLighthouse",
+       "at": [
+        2509,
+        3636,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4577
+        ]
+       }
+      },
+      {
+       "t": "Go to the basement of the lighthouse.",
+       "s": "Go to the basement of the lighthouse.",
+       "k": "goDownToBasement",
+       "at": [
+        2445,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4383
+        ]
+       }
+      },
+      {
+       "t": "Go through the strange wall, ready for fighting.",
+       "s": "Go through the strange wall, ready for fighting.",
+       "k": "goThroughDoor",
+       "at": [
+        2516,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4545
+        ]
+       }
+      },
+      {
+       "t": "Talk to Jossik.",
+       "s": "Talk to Jossik.",
+       "k": "talkToJossik",
+       "at": [
+        2518,
+        4634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4424
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Dagannoth Mother. Only the attack her colour names hurts her: air spells when white, water blue, earth brown, fire red, ranged green and melee orange. Her colour changes every 18 seconds.",
+       "s": "Defeat the Dagannoth Mother with the attack her colour names.",
+       "k": "killMother",
+       "at": [
+        2518,
+        4640,
+        0
+       ],
+       "hl": {
+        "npc": [
+         980
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-108": {
+   "var": [
+    "varbit",
+    2573
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Travel to Burgh de Rott.",
+      "Talk to Veliaf Hurtz in the pub basement. Dialogue: \"Is there something I can do to help out?\", \"Yes, please tell me more.\", \"What is the Sanguinesti region?\", \"How can I search for the Sanguinesti order of the Myreque?\", \"Can you tell me about the Sanguinesti Myreque?\", \"How should I get into the Sanguinesti region?\", \"Okay, thanks.\"",
+      "Go south-east to the docks where there's a hut with a boat in it.",
+      "Use a plank on the boat.",
+      "Use a plank on the boat chute.",
+      "Push the boat down the chute.",
+      "Board the boat."
+     ]
+    },
+    {
+     "title": "Welcome to Meiyerditch",
+     "steps": [
+      "Go north-west a short distance (still on the pier), search the floor then kick it down and climb down.",
+      "Climb over the wall rubble and talk to any Meiyerditch citizen. Dialogue: \"(whisper) Do you know about the Myreque?\", \"(whisper) I really need to meet the Myreque.\", \"How can Old Man Ral help me?\"",
+      "Talk to Old Man Ral to the north. Dialogue: \"Someone said you could help me.\", \"Old Man Ral, the sage of Sanguinesti.\"",
+      "Climb up the ladder in the building south-west of Old Man Ral."
+     ]
+    },
+    {
+     "title": "The sickle logo agility course",
+     "steps": [
+      "Jump south to the floorboards.",
+      "Jump east to the floorboards.",
+      "Go to the north-east corner of the room, push the wall and go across the gap.",
+      "Crawl under the wall to the north.",
+      "Go north to the second room, look on the west side, push the wall and walk across it.",
+      "Climb down the ladder.",
+      "Search the table next to the wall, open the trapdoor table, and climb into it.",
+      "Climb up the shelf.",
+      "Crawl under the wall to the east side.",
+      "Jump to the floorboards to the east.",
+      "Climb down the ladder.",
+      "Search the pots near the eastern door to get a door key and use it to open the door.",
+      "Climb up the ladder in the room to the east.",
+      "Jump south to the floorboards.",
+      "Go east, south, west and climb up the shelf.",
+      "Climb up the ladder.",
+      "Jump south again to the floorboards.",
+      "Climb down the ladder.",
+      "Go east through the rooms and walk across the washing line.",
+      "Climb down the ladder.",
+      "Push the wall to the north and walk across the floor.",
+      "Climb up the shelf to the north.",
+      "Climb down the shelf on the north-eastern side, below the floor.",
+      "Jump to the floorboards to the north-west.",
+      "Jump to the floorboards to the north.",
+      "Go north-west and then east (around a gap in the floor) and jump to the floorboards.",
+      "Climb up the ladder.",
+      "Search the western wall to find a ladder top.",
+      "Climb down the ladder you came up, then repair the nearby broken ladder using the ladder top. Then climb down the fixed ladder. You are now in sector three.",
+      "Open the door and go north and slightly west, then north to a house with a fireplace in it. (go up the ladder if you need a knife)",
+      "Go west through the door into the next room, then north out of the house until you see a barricade.",
+      "Go east past the sickle logo and the house directly south should have a ladder inside. Climb up the ladder.",
+      "Jump to the floorboards to the east.",
+      "Climb down the stairs.",
+      "Go south along the eastern side of the stairs. Search the wall. Use your knife on the wall, then push it.",
+      "Press the decorated wall on the northern side.",
+      "Open the lumpy rug (south-east square of the green rug).",
+      "Climb down the trapdoor to enter the hideout."
+     ]
+    },
+    {
+     "title": "Myreque meetings",
+     "steps": [
+      "Run north and talk to Vertida Sefalatis.",
+      "Travel back to Burgh de Rott.",
+      "Talk to Veliaf Hurtz in the pub basement."
+     ]
+    },
+    {
+     "title": "Urgent business",
+     "steps": [
+      "Travel to the Paterdomus Temple (fairy ring ).",
+      "Talk to Drezel in Paterdomus, underneath the temple.",
+      "Take the west exit, past the monuments.",
+      "Search the bush slightly south-west of the steps leading to the temple.",
+      "Wait for the cutscene to finish.",
+      "Return to speak with Drezel. He will give you runes to use Varrock Teleport.",
+      "Teleport or travel to Varrock and talk to King Roald in the palace. Dialogue: \"Talk to the King about Morytania.\", \"What should I do now?\" The king will teleport you back to Paterdomus if you ask the right question.",
+      "Travel back to Burgh de Rott.",
+      "Talk to Veliaf Hurtz in the pub basement."
+     ]
+    },
+    {
+     "title": "Back to Meiyerditch",
+     "steps": [
+      "Return to Meiyerditch and speak to a Vyrewatch. Dialogue: \"Send me to the mines!\"",
+      "Talk to a Meiyerditch miner to get a pickaxe if you don't have one. Dialogue: \"How do you get out of here?\"",
+      "Mine the daeyalt rocks on the walls until you get 15 daeyalt ore.",
+      "Use all 15 ores on the mine cart, then talk to a Vampyre Juvinate.",
+      "Run to the Myreque Hideout, marked on the map to the right. Follow the blue path from north to south.",
+      "Go south through 3 doors and up the ladder.",
+      "Jump to the floorboards to the east, climb down the stairs and enter the hideout.",
+      "Talk to Vertida. Dialogue: \"Okay, lead the way.\"",
+      "Climb down the ladder, out the door, run south and climb over the wall rubble where you came in to Meiyerditch.",
+      "Run south and climb up the floor.",
+      "Run north up the slope and climb down the ladder.",
+      "Search the rocky surface.",
+      "Go north through the barricade.",
+      "Climb up the ladder.",
+      "Run north along the wall and climb up the ladder.",
+      "Climb down the next ladder.",
+      "Climb the castle wall to the north.",
+      "Run west along the wall clockwise and talk to Safalaan. Make sure you have 4 free inventory spaces.",
+      "Run west along the wall clockwise until you see a sickle logo on the floor of the wall you're walking on, on the north side of the castle.",
+      "Use the papyrus on the charcoal for the first sketch.",
+      "Run west anti-clockwise and do the same for the west sickle for the second sketch.",
+      "Wait for the cutscene to finish.",
+      "Run west anti-clockwise and do the same for the south sickle.",
+      "Let Vanstrom attack you five times, which will knock you out.",
+      "Go back and finish your final sketch.",
+      "Talk to Sarius Guile if she didn't automatically talk to you when Vanstrom knocked you out.",
+      "Speak to a nearby Vyrewatch and use the mine technique to get back to the base.",
+      "Walk to the house directly south-west of the house with the ladder leading to the Myreque Hideout. It contains a fireplace and a portrait on its south wall.",
+      "Use your knife on the fireplace for a message.",
+      "Use your knife on the portrait for a large ornate key.",
+      "Return to the Myreque Hideout.",
+      "Talk to Safalaan. Dialogue: \"I have a message for you Safalaan - it may be important.\". Afterwards, give him the message."
+     ]
+    },
+    {
+     "title": "Locating the laboratory",
+     "steps": [
+      "Exit the base, climb up the stairs, jump the gap, then climb down the ladder.",
+      "Travel north towards the mine until you find a bright, red and yellow tapestry inside a building adjacent to the Eastern city wall.",
+      "Slash the tapestry with your knife.",
+      "Walk through it and use the large ornate key on the statue.",
+      "Open the door, climb-down the staircase and use Telekinetic Grab on Haemalchemy volume 1.",
+      "Return to the base and talk to Safalaan one final time and give him Haemalchemy volume 1."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "Travel back to Burgh de Rott.",
+      "Talk to Veliaf Hurtz in the pub basement. Dialogue: \"I have a message for you from Safalaan.\"",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the Burgh de Rott inn.",
+       "s": "Go down the trapdoor in the Burgh de Rott inn.",
+       "k": "enterBurghPubBasement",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "k": "talkToVeliaf",
+       "at": [
+        3494,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Fix the boat in south Burgh de Rott.",
+       "s": "Fix the boat in south Burgh de Rott.",
+       "k": "usePlankOnBoat",
+       "at": [
+        3524,
+        3178,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12944
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Leave the Myreque base.",
+       "s": "Leave the Myreque base.",
+       "k": "leavePubBasement",
+       "at": [
+        3490,
+        9632,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12779
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Fix the boat chute.",
+       "s": "Fix the boat chute.",
+       "k": "usePlankOnChute",
+       "at": [
+        3523,
+        3175,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12947
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Push the boat.",
+       "s": "Push the boat.",
+       "k": "pushBoat",
+       "at": [
+        3524,
+        3178,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12944
+        ]
+       }
+      },
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Meiyerditch citizen.",
+       "s": "Talk to a Meiyerditch citizen.",
+       "k": "talkToCitizen",
+       "at": [
+        3601,
+        3189,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3780
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the north.",
+       "s": "Climb over the wall rubble to the north.",
+       "k": "climbOverRubble",
+       "at": [
+        3589,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18037
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls and search the marked floor.",
+       "s": "Climb up the walls and search the marked floor.",
+       "k": "kickBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      },
+      {
+       "t": "Climb down the floorboard.",
+       "s": "Climb down the floorboard.",
+       "k": "climbDownBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Push the boat.",
+       "s": "Push the boat.",
+       "k": "pushBoat",
+       "at": [
+        3524,
+        3178,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12944
+        ]
+       }
+      },
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Meiyerditch citizen.",
+       "s": "Talk to a Meiyerditch citizen.",
+       "k": "talkToCitizen",
+       "at": [
+        3601,
+        3189,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3780
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the north.",
+       "s": "Climb over the wall rubble to the north.",
+       "k": "climbOverRubble",
+       "at": [
+        3589,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18037
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls and search the marked floor.",
+       "s": "Climb up the walls and search the marked floor.",
+       "k": "kickBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      },
+      {
+       "t": "Climb down the floorboard.",
+       "s": "Climb down the floorboard.",
+       "k": "climbDownBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Push the boat.",
+       "s": "Push the boat.",
+       "k": "pushBoat",
+       "at": [
+        3524,
+        3178,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12944
+        ]
+       }
+      },
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Meiyerditch citizen.",
+       "s": "Talk to a Meiyerditch citizen.",
+       "k": "talkToCitizen",
+       "at": [
+        3601,
+        3189,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3780
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the north.",
+       "s": "Climb over the wall rubble to the north.",
+       "k": "climbOverRubble",
+       "at": [
+        3589,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18037
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls and search the marked floor.",
+       "s": "Climb up the walls and search the marked floor.",
+       "k": "kickBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      },
+      {
+       "t": "Climb down the floorboard.",
+       "s": "Climb down the floorboard.",
+       "k": "climbDownBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 52,
+     "do": [
+      {
+       "t": "Push the boat.",
+       "s": "Push the boat.",
+       "k": "pushBoat",
+       "at": [
+        3524,
+        3178,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12944
+        ]
+       }
+      },
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Meiyerditch citizen.",
+       "s": "Talk to a Meiyerditch citizen.",
+       "k": "talkToCitizen",
+       "at": [
+        3601,
+        3189,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3780
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the north.",
+       "s": "Climb over the wall rubble to the north.",
+       "k": "climbOverRubble",
+       "at": [
+        3589,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18037
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls and search the marked floor.",
+       "s": "Climb up the walls and search the marked floor.",
+       "k": "kickBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      },
+      {
+       "t": "Climb down the floorboard.",
+       "s": "Climb down the floorboard.",
+       "k": "climbDownBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 54,
+     "do": [
+      {
+       "t": "Push the boat.",
+       "s": "Push the boat.",
+       "k": "pushBoat",
+       "at": [
+        3524,
+        3178,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12944
+        ]
+       }
+      },
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Meiyerditch citizen.",
+       "s": "Talk to a Meiyerditch citizen.",
+       "k": "talkToCitizen",
+       "at": [
+        3601,
+        3189,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3780
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the north.",
+       "s": "Climb over the wall rubble to the north.",
+       "k": "climbOverRubble",
+       "at": [
+        3589,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18037
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls and search the marked floor.",
+       "s": "Climb up the walls and search the marked floor.",
+       "k": "kickBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      },
+      {
+       "t": "Climb down the floorboard.",
+       "s": "Climb down the floorboard.",
+       "k": "climbDownBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Push the boat.",
+       "s": "Push the boat.",
+       "k": "pushBoat",
+       "at": [
+        3524,
+        3178,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12944
+        ]
+       }
+      },
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to Old Man Ral in south western Meiyerditch.",
+       "s": "Talk to Old Man Ral in south western Meiyerditch.",
+       "k": "talkToRal",
+       "at": [
+        3604,
+        3208,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3772
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the north.",
+       "s": "Climb over the wall rubble to the north.",
+       "k": "climbOverRubble",
+       "at": [
+        3589,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18037
+        ]
+       }
+      },
+      {
+       "t": "Climb down the floorboard.",
+       "s": "Climb down the floorboard.",
+       "k": "climbDownBoard",
+       "at": [
+        3589,
+        3173,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18122
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Follow the path to the Meiyerditch Myreque base. When you reach some pots, search them for a key to open the door.",
+       "s": "Search the pots on the path to the Meiyerditch base for the key.",
+       "k": "travelToPots",
+       "at": [
+        3608,
+        3222,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18065
+        ]
+       }
+      },
+      {
+       "t": "Continue until you reach a wall with a ladder piece, and take it.",
+       "s": "Continue until you reach a wall with a ladder piece, and take it.",
+       "k": "travelToLadderPart",
+       "at": [
+        3625,
+        3240,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18115
+        ]
+       }
+      },
+      {
+       "t": "Repair the ladder downstairs.",
+       "s": "Repair the ladder downstairs.",
+       "k": "travelToFixLadder",
+       "at": [
+        3629,
+        3240,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18116
+        ]
+       }
+      },
+      {
+       "t": "Use a knife on the wall you eventually reach.",
+       "s": "Use a knife on the wall you eventually reach.",
+       "k": "travelToMyrequeBase",
+       "at": [
+        3640,
+        3253,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17980
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Press the decorated wall.",
+       "s": "Press the decorated wall.",
+       "k": "pressDecoratedWall",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the rug and enter the trapdoor.",
+       "s": "Open the rug and enter the trapdoor.",
+       "k": "enterRug",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vertida in the north room.",
+       "s": "Talk to Vertida in the north room.",
+       "k": "talkToVertida",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Press the decorated wall.",
+       "s": "Press the decorated wall.",
+       "k": "pressDecoratedWall",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the rug and enter the trapdoor.",
+       "s": "Open the rug and enter the trapdoor.",
+       "k": "enterRug",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vertida in the north room.",
+       "s": "Talk to Vertida in the north room.",
+       "k": "talkToVertida",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the Burgh de Rott inn.",
+       "s": "Go down the trapdoor in the Burgh de Rott inn.",
+       "k": "enterBurghPubBasement",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "k": "talkToVeliaf",
+       "at": [
+        3494,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Go down the trapdoor in the Burgh de Rott inn.",
+       "s": "Go down the trapdoor in the Burgh de Rott inn.",
+       "k": "enterBurghPubBasement",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "k": "talkToVeliaf",
+       "at": [
+        3494,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Go down the trapdoor east of the Paterdomus temple.",
+       "s": "Go down the trapdoor east of the Paterdomus temple.",
+       "k": "goDownToDrezel",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3432
+        ]
+       }
+      },
+      {
+       "t": "Talk to Drezel under the Paterdomus temple.",
+       "s": "Talk to Drezel under the Paterdomus temple.",
+       "k": "talkToDrezel",
+       "at": [
+        3439,
+        9896,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9636
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Search the bushes west of Paterdomus.",
+       "s": "Search the bushes west of Paterdomus.",
+       "k": "searchBushes",
+       "at": [
+        3390,
+        3480,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18121
+        ]
+       }
+      },
+      {
+       "t": "Go up the west ladder.",
+       "s": "Go up the west ladder.",
+       "k": "leaveDrezelToBushes",
+       "at": [
+        3405,
+        9907,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17385
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Go down the trapdoor in the Paterdomus temple to Drezel.",
+       "s": "Go down the trapdoor in the Paterdomus temple to Drezel.",
+       "k": "returnFromBushesToDrezel",
+       "at": [
+        3405,
+        3507,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1579
+        ]
+       }
+      },
+      {
+       "t": "Talk to Drezel under the Paterdomus temple.",
+       "s": "Talk to Drezel under the Paterdomus temple.",
+       "k": "talkToDrezel",
+       "at": [
+        3439,
+        9896,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9636
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 135,
+     "do": [
+      {
+       "t": "Talk to King Roald in Varrock Castle.",
+       "s": "Talk to King Roald in Varrock Castle.",
+       "k": "talkToRoald",
+       "at": [
+        3222,
+        3473,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Talk to King Roald in Varrock Castle.",
+       "s": "Talk to King Roald in Varrock Castle.",
+       "k": "talkToRoald",
+       "at": [
+        3222,
+        3473,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Talk to King Roald in Varrock Castle.",
+       "s": "Talk to King Roald in Varrock Castle.",
+       "k": "talkToRoald",
+       "at": [
+        3222,
+        3473,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Talk to King Roald in Varrock Castle.",
+       "s": "Talk to King Roald in Varrock Castle.",
+       "k": "talkToRoald",
+       "at": [
+        3222,
+        3473,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 170,
+     "do": [
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the Burgh de Rott inn.",
+       "s": "Go down the trapdoor in the Burgh de Rott inn.",
+       "k": "enterBurghPubBasement",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "k": "talkToVeliaf",
+       "at": [
+        3494,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Vyrewatch to be sent to the mines.",
+       "s": "Talk to a Vyrewatch to be sent to the mines.",
+       "k": "goToMines",
+       "at": [
+        3615,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3709
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 daeyalt ore; each one goes into a mine cart. A miner gives you a bronze pickaxe if you have none. Then talk to a vampyre to leave.",
+       "s": "Mine 15 daeyalt ore into the carts, then ask a vampyre to leave.",
+       "k": "mineDaeyaltThenLeave",
+       "at": [
+        2389,
+        4624,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3690
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Press the decorated wall to unlock the base's entrance.",
+       "s": "Press the decorated wall to unlock the base's entrance.",
+       "k": "returnToMeiyBase",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the rug and enter the trapdoor.",
+       "s": "Open the rug and enter the trapdoor.",
+       "k": "enterRug",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vertida in the north room.",
+       "s": "Talk to Vertida in the north room.",
+       "k": "talkToVertida",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 190,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vertida in the north room.",
+       "s": "Talk to Vertida in the north room.",
+       "k": "talkToVertida",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan on the walls.",
+       "s": "Talk to Safalaan on the walls.",
+       "k": "talkToSafalaan",
+       "at": [
+        3585,
+        3331,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 195,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vertida in the north room.",
+       "s": "Talk to Vertida in the north room.",
+       "k": "talkToVertida",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan on the walls.",
+       "s": "Talk to Safalaan on the walls.",
+       "k": "talkToSafalaan",
+       "at": [
+        3585,
+        3331,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 200,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Sketch the north wall of Castle Drakan.",
+       "s": "Sketch the north wall of Castle Drakan.",
+       "k": "drawNorthWall",
+       "at": [
+        3556,
+        3379,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 210,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Sketch the west wall of Castle Drakan.",
+       "s": "Sketch the west wall of Castle Drakan.",
+       "k": "drawWestWall",
+       "at": [
+        3522,
+        3357,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 220,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Sketch the south wall of Castle Drakan. Vanstrom Klause attacks 5 times and cannot be hurt: pray Protect from Melee or survive his hits.",
+       "s": "Sketch the south wall; pray Protect from Melee for Vanstrom.",
+       "k": "drawSouthWall",
+       "at": [
+        3572,
+        3331,
+        0
+       ]
+      },
+      {
+       "t": "Tank Vanstrom for 5 hits or use Protect from Melee.",
+       "s": "Tank Vanstrom for 5 hits or use Protect from Melee.",
+       "k": "tankVanstrom",
+       "at": [
+        3572,
+        3331,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3735
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 230,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Sketch the south wall of Castle Drakan. Vanstrom Klause attacks 5 times and cannot be hurt: pray Protect from Melee or survive his hits.",
+       "s": "Sketch the south wall; pray Protect from Melee for Vanstrom.",
+       "k": "drawSouthWall",
+       "at": [
+        3572,
+        3331,
+        0
+       ]
+      },
+      {
+       "t": "Tank Vanstrom for 5 hits or use Protect from Melee.",
+       "s": "Tank Vanstrom for 5 hits or use Protect from Melee.",
+       "k": "tankVanstrom",
+       "at": [
+        3572,
+        3331,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3735
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 240,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sarius Guile by Castle Drakan's south wall.",
+       "s": "Talk to Sarius Guile by Castle Drakan's south wall.",
+       "k": "talkToSarius",
+       "at": [
+        3572,
+        3331,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3776
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 250,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Climb over the wall rubble to the south.",
+       "s": "Climb over the wall rubble to the south.",
+       "k": "climbBackOverRubble",
+       "at": [
+        3591,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18038
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the floor in the wall to the south.",
+       "s": "Climb up to the floor in the wall to the south.",
+       "k": "climbUpFloor",
+       "at": [
+        3589,
+        3173,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18124
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownWallLadder",
+       "at": [
+        3588,
+        3210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17999
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder.",
+       "s": "Climb down the ladder.",
+       "k": "goDownFromRandomRoom",
+       "at": [
+        3595,
+        3204,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17975
+        ]
+       }
+      },
+      {
+       "t": "Search the rocky surface nearby.",
+       "s": "Search the rocky surface nearby.",
+       "k": "searchRockySurface",
+       "at": [
+        3592,
+        3211,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18056
+        ]
+       }
+      },
+      {
+       "t": "Open the barricade to the north.",
+       "s": "Open the barricade to the north.",
+       "k": "goThroughBarricade",
+       "at": [
+        3589,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18054
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbUpWallLadder",
+       "at": [
+        3593,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18000
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder to the north.",
+       "s": "Climb up the ladder to the north.",
+       "k": "climbLadderSecondWall",
+       "at": [
+        3588,
+        3251,
+        1
+       ],
+       "hl": {
+        "obj": [
+         18002
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north.",
+       "s": "Climb down the ladder to the north.",
+       "k": "climbDownFromThirdWall",
+       "at": [
+        3588,
+        3259,
+        2
+       ],
+       "hl": {
+        "obj": [
+         18001
+        ]
+       }
+      },
+      {
+       "t": "Climb up the wall to the north.",
+       "s": "Climb up the wall to the north.",
+       "k": "climbUpDrakanWalls",
+       "at": [
+        3595,
+        3310,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39173
+        ]
+       }
+      },
+      {
+       "t": "Finish the sketch of Castle Drakan's south wall.",
+       "s": "Finish the sketch of Castle Drakan's south wall.",
+       "k": "finishSouthSketch",
+       "at": [
+        3572,
+        3331,
+        0
+       ]
+      },
+      {
+       "t": "Talk to a Vyrewatch to be sent to the mines.",
+       "s": "Talk to a Vyrewatch to be sent to the mines.",
+       "k": "goToMines",
+       "at": [
+        3615,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3709
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 daeyalt ore; each one goes into a mine cart. A miner gives you a bronze pickaxe if you have none. Then talk to a vampyre to leave.",
+       "s": "Mine 15 daeyalt ore into the carts, then ask a vampyre to leave.",
+       "k": "mineDaeyaltThenLeave",
+       "at": [
+        2389,
+        4624,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3690
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Use a knife on the loose tile in the fireplace.",
+       "s": "Use a knife on the loose tile in the fireplace.",
+       "k": "useKnifeOnFireplace",
+       "at": [
+        3627,
+        3253,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18039
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 260,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Vyrewatch to be sent to the mines.",
+       "s": "Talk to a Vyrewatch to be sent to the mines.",
+       "k": "goToMines",
+       "at": [
+        3615,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3709
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 daeyalt ore; each one goes into a mine cart. A miner gives you a bronze pickaxe if you have none. Then talk to a vampyre to leave.",
+       "s": "Mine 15 daeyalt ore into the carts, then ask a vampyre to leave.",
+       "k": "mineDaeyaltThenLeave",
+       "at": [
+        2389,
+        4624,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3690
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Use a knife on the portrait south of the fireplace.",
+       "s": "Use a knife on the portrait south of the fireplace.",
+       "k": "useKnifeOnPortrait",
+       "at": [
+        3627,
+        3248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18126
+        ]
+       }
+      },
+      {
+       "t": "Inspect the portrait south of the fireplace.",
+       "s": "Inspect the portrait south of the fireplace.",
+       "k": "inspectPortrait",
+       "at": [
+        3627,
+        3248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18126
+        ]
+       }
+      },
+      {
+       "t": "Press the decorated wall to unlock the base's entrance.",
+       "s": "Press the decorated wall to unlock the base's entrance.",
+       "k": "returnToMeiyBase",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the rug and enter the trapdoor.",
+       "s": "Open the rug and enter the trapdoor.",
+       "k": "enterRug",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan in the north room.",
+       "s": "Talk to Safalaan in the north room.",
+       "k": "talkToSafalaanInBase",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 270,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Vyrewatch to be sent to the mines.",
+       "s": "Talk to a Vyrewatch to be sent to the mines.",
+       "k": "goToMines",
+       "at": [
+        3615,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3709
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 daeyalt ore; each one goes into a mine cart. A miner gives you a bronze pickaxe if you have none. Then talk to a vampyre to leave.",
+       "s": "Mine 15 daeyalt ore into the carts, then ask a vampyre to leave.",
+       "k": "mineDaeyaltThenLeave",
+       "at": [
+        2389,
+        4624,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3690
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go up to the surface.",
+       "s": "Go up to the surface.",
+       "k": "leaveMeiyerBase",
+       "at": [
+        3626,
+        9617,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17986
+        ]
+       }
+      },
+      {
+       "t": "Use a knife on the portrait south of the fireplace.",
+       "s": "Use a knife on the portrait south of the fireplace.",
+       "k": "useKnifeOnPortrait",
+       "at": [
+        3627,
+        3248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18126
+        ]
+       }
+      },
+      {
+       "t": "Inspect the portrait south of the fireplace.",
+       "s": "Inspect the portrait south of the fireplace.",
+       "k": "inspectPortrait",
+       "at": [
+        3627,
+        3248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18126
+        ]
+       }
+      },
+      {
+       "t": "Slash the tapestry in the building in north east Meiyerditch.",
+       "s": "Slash the tapestry in the building in north east Meiyerditch.",
+       "k": "useKnifeOnTapestry",
+       "at": [
+        3638,
+        3304,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18125
+        ]
+       }
+      },
+      {
+       "t": "Use the ornate key on the nearby statue.",
+       "s": "Use the ornate key on the nearby statue.",
+       "k": "useKeyOnStatue",
+       "at": [
+        3641,
+        3304,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18127
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 280,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Vyrewatch to be sent to the mines.",
+       "s": "Talk to a Vyrewatch to be sent to the mines.",
+       "k": "goToMines",
+       "at": [
+        3615,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3709
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 daeyalt ore; each one goes into a mine cart. A miner gives you a bronze pickaxe if you have none. Then talk to a vampyre to leave.",
+       "s": "Mine 15 daeyalt ore into the carts, then ask a vampyre to leave.",
+       "k": "mineDaeyaltThenLeave",
+       "at": [
+        2389,
+        4624,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3690
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go up to the surface.",
+       "s": "Go up to the surface.",
+       "k": "leaveMeiyerBase",
+       "at": [
+        3626,
+        9617,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17986
+        ]
+       }
+      },
+      {
+       "t": "Use a knife on the portrait south of the fireplace.",
+       "s": "Use a knife on the portrait south of the fireplace.",
+       "k": "useKnifeOnPortrait",
+       "at": [
+        3627,
+        3248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18126
+        ]
+       }
+      },
+      {
+       "t": "Inspect the portrait south of the fireplace.",
+       "s": "Inspect the portrait south of the fireplace.",
+       "k": "inspectPortrait",
+       "at": [
+        3627,
+        3248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18126
+        ]
+       }
+      },
+      {
+       "t": "Slash the tapestry in the building in north east Meiyerditch.",
+       "s": "Slash the tapestry in the building in north east Meiyerditch.",
+       "k": "useKnifeOnTapestry",
+       "at": [
+        3638,
+        3304,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18125
+        ]
+       }
+      },
+      {
+       "t": "Use the ornate key on the nearby statue.",
+       "s": "Use the ornate key on the nearby statue.",
+       "k": "useKeyOnStatue",
+       "at": [
+        3641,
+        3304,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18127
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 290,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Vyrewatch to be sent to the mines.",
+       "s": "Talk to a Vyrewatch to be sent to the mines.",
+       "k": "goToMines",
+       "at": [
+        3615,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3709
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 daeyalt ore; each one goes into a mine cart. A miner gives you a bronze pickaxe if you have none. Then talk to a vampyre to leave.",
+       "s": "Mine 15 daeyalt ore into the carts, then ask a vampyre to leave.",
+       "k": "mineDaeyaltThenLeave",
+       "at": [
+        2389,
+        4624,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3690
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase to the lab.",
+       "s": "Go down the staircase to the lab.",
+       "k": "goDownToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Search the broken rune case.",
+       "s": "Search the broken rune case.",
+       "k": "getRunes",
+       "at": [
+        3629,
+        9695,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18052
+        ]
+       }
+      },
+      {
+       "t": "Telegrab the Haemalchemy book.",
+       "s": "Telegrab the Haemalchemy book.",
+       "k": "telegrabBook",
+       "at": [
+        3624,
+        9690,
+        0
+       ]
+      },
+      {
+       "t": "Press the decorated wall to unlock the base's entrance.",
+       "s": "Press the decorated wall to unlock the base's entrance.",
+       "k": "returnToMeiyBase",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the rug and enter the trapdoor.",
+       "s": "Open the rug and enter the trapdoor.",
+       "k": "enterRug",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Leave the lab.",
+       "s": "Leave the lab.",
+       "k": "leaveLab",
+       "at": [
+        3637,
+        9697,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18050
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan in the north room.",
+       "s": "Talk to Safalaan in the north room.",
+       "k": "talkToSafalaanInBase",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 300,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      },
+      {
+       "t": "Talk to a Vyrewatch to be sent to the mines.",
+       "s": "Talk to a Vyrewatch to be sent to the mines.",
+       "k": "goToMines",
+       "at": [
+        3615,
+        3263,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3709
+        ]
+       }
+      },
+      {
+       "t": "Mine 15 daeyalt ore; each one goes into a mine cart. A miner gives you a bronze pickaxe if you have none. Then talk to a vampyre to leave.",
+       "s": "Mine 15 daeyalt ore into the carts, then ask a vampyre to leave.",
+       "k": "mineDaeyaltThenLeave",
+       "at": [
+        2389,
+        4624,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3690
+        ]
+       }
+      },
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase to the lab.",
+       "s": "Go down the staircase to the lab.",
+       "k": "goDownToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Search the broken rune case.",
+       "s": "Search the broken rune case.",
+       "k": "getRunes",
+       "at": [
+        3629,
+        9695,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18052
+        ]
+       }
+      },
+      {
+       "t": "Telegrab the Haemalchemy book.",
+       "s": "Telegrab the Haemalchemy book.",
+       "k": "telegrabBook",
+       "at": [
+        3624,
+        9690,
+        0
+       ]
+      },
+      {
+       "t": "Press the decorated wall to unlock the base's entrance.",
+       "s": "Press the decorated wall to unlock the base's entrance.",
+       "k": "returnToMeiyBase",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the rug and enter the trapdoor.",
+       "s": "Open the rug and enter the trapdoor.",
+       "k": "enterRug",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Leave the lab.",
+       "s": "Leave the lab.",
+       "k": "leaveLab",
+       "at": [
+        3637,
+        9697,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18050
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan in the north room.",
+       "s": "Talk to Safalaan in the north room.",
+       "k": "talkToSafalaanInBase",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 310,
+     "do": [
+      {
+       "t": "Climb over the broken wall by the Burgh de Rott inn.",
+       "s": "Climb over the broken wall by the Burgh de Rott inn.",
+       "k": "climbOverBrokenWall",
+       "at": [
+        3491,
+        3230,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12737
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor in the Burgh de Rott inn.",
+       "s": "Go down the trapdoor in the Burgh de Rott inn.",
+       "k": "enterBurghPubBasement",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base under the inn.",
+       "k": "talkToVeliaf",
+       "at": [
+        3494,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-106": {
+   "var": [
+    "varbit",
+    1910
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Ask the cook how you helped Sir Amik Varze. Dialogue: \"More...\", \"More...\", \"Protecting Sir Amik Varze\"",
+      "Use milk on cream.",
+      "Use the pot of cornflour on the milky mixture to receive cornflour mixture.",
+      "Pick a vanilla pod in the Kharazi Jungle (SW of the pool used in Legends' Quest), add it to the cornflour mixture.",
+      "Talk to the Wise Old Man in Draynor, ask about strange beasts, then the Evil Chicken. Dialogue: \"I'd just like to ask you something.\", \"Strange beasts\", \"The Evil Chicken\" Make sure you finish the dialogue or you will not be able to proceed. If you have started Swan Song you will have to travel to Piscatoris Fishing Colony and talk to him in the shack. Bank the brulee as it will be lost if you die in the next step.",
+      "Use a raw chicken on the Evil Chicken shrine in northern Zanaris (where you arrive from the swamp.)",
+      "Run north past the dragons and kill the Evil Chicken, pick up its egg and add it to the brulee.",
+      "Kill a black dragon, there is a safespot to the east, pick up the dragon token.",
+      "Grind a dramen branch with a pestle and mortar to make cinnamon, add it to the brulee.",
+      "Equip ice gloves then rub the token. (It will still work if you don't have ice gloves however you will take some damage) Dialogue: \"Please flambe this creme brulee for me.\"",
+      "Give the Brulee supreme to Sir Amik in Lumbridge.",
+      "Congratulations, section complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Go inspect Sir Amik Varze in Lumbridge Castle.",
+       "s": "Go inspect Sir Amik Varze in Lumbridge Castle.",
+       "k": "enterDiningRoom",
+       "at": [
+        3213,
+        3221,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12349
+        ]
+       }
+      },
+      {
+       "t": "Inspect Sir Amik Varze.",
+       "s": "Inspect Sir Amik Varze.",
+       "k": "inspectAmik",
+       "at": [
+        1865,
+        5321,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12345
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to the Lumbridge Cook and ask him all the options about Sir Amik Varze.",
+       "s": "Ask the Lumbridge Cook about Sir Amik Varze.",
+       "k": "talkToCook",
+       "at": [
+        3209,
+        3215,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4626
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Lumbridge Cook.",
+       "s": "Talk to the Lumbridge Cook.",
+       "k": "enterKitchen",
+       "at": [
+        1861,
+        5316,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12351
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to the Wise Old Man in Draynor Village about strange beasts and the Evil Chicken.",
+       "s": "Talk to the Wise Old Man in Draynor about the Evil Chicken.",
+       "k": "talkToWom",
+       "at": [
+        3088,
+        3255,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2108
+        ]
+       }
+      },
+      {
+       "t": "Travel to Zanaris.",
+       "s": "Go to Zanaris",
+       "k": "enterZanaris"
+      },
+      {
+       "t": "Use a raw chicken on the Chicken Shrine in the north east of Zanaris.",
+       "s": "Use a raw chicken on the Chicken Shrine in the north east of Zanaris.",
+       "k": "useChickenOnShrine",
+       "at": [
+        2453,
+        4477,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12093
+        ]
+       }
+      },
+      {
+       "t": "Kill the Evil Chicken in the north of the range. Pray protect from magic against it.",
+       "s": "Kill the Evil Chicken in north Zanaris with Protect from Magic.",
+       "k": "killEvilChicken",
+       "at": [
+        2455,
+        4399,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1870
+        ]
+       }
+      },
+      {
+       "t": "Pick up the evil chicken egg.",
+       "s": "Pick up the evil chicken egg.",
+       "k": "pickUpEgg"
+      },
+      {
+       "t": "Kill a black dragon.",
+       "s": "Kill a black dragon.",
+       "k": "killBlackDragon",
+       "at": [
+        2461,
+        4367,
+        0
+       ],
+       "hl": {
+        "npc": [
+         252
+        ]
+       }
+      },
+      {
+       "t": "Pick up the dragon token.",
+       "s": "Pick up the dragon token.",
+       "k": "pickUpToken"
+      },
+      {
+       "t": "Use a bucket of milk on a pot of cream.",
+       "s": "Use a bucket of milk on a pot of cream.",
+       "k": "useMilkOnCream"
+      },
+      {
+       "t": "Use cornflour on the milky mixture.",
+       "s": "Use cornflour on the milky mixture.",
+       "k": "useCornflourOnMilky"
+      },
+      {
+       "t": "Add a vanilla pod to the cornflour mixture.",
+       "s": "Add a vanilla pod to the cornflour mixture.",
+       "k": "addPodToCornflourMixture",
+       "pre": [
+        {
+         "item": "Vanilla pod",
+         "at": [
+          2817,
+          2894,
+          0
+         ],
+         "t": "Pick a vanilla pod from the plants near the south-west coast of the Kharazi Jungle (Radimus notes, axe and machete)."
+        }
+       ]
+      },
+      {
+       "t": "Use the evil chickens egg on the brulee.",
+       "s": "Use the evil chickens egg on the brulee.",
+       "k": "useEggOnBrulee"
+      },
+      {
+       "t": "Use a pestle and mortar on the dramen branch.",
+       "s": "Use a pestle and mortar on the dramen branch.",
+       "k": "grindBranch",
+       "pre": [
+        {
+         "item": "Dramen branch",
+         "at": [
+          2860,
+          9734,
+          0
+         ],
+         "t": "Cut a Dramen branch from the tree in the Entrana Dungeon with the zombies' bronze axe; bring no weapons to Entrana."
+        }
+       ]
+      },
+      {
+       "t": "Use the cinnamon on the brulee.",
+       "s": "Use the cinnamon on the brulee.",
+       "k": "useCinnamonOnBrulee"
+      },
+      {
+       "t": "With an anti-dragon shield or ice gloves equipped, rub the dragon token in Lumbridge or Zanaris and ask the fairy dragon to flambe your brulee.",
+       "s": "In Lumbridge or Zanaris, rub the dragon token to flambe the brulee.",
+       "k": "rubToken"
+      },
+      {
+       "t": "Go give the Brulee to Sir Amik Varze to finish the quest.",
+       "s": "Go give the Brulee to Sir Amik Varze to finish the quest.",
+       "k": "enterDiningRoomAgain",
+       "at": [
+        3207,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12348
+        ]
+       }
+      },
+      {
+       "t": "Give the Brulee to Sir Amik Varze to finish the quest.",
+       "s": "Give the Brulee to Sir Amik Varze to finish the quest.",
+       "k": "useBruleeOnVarze",
+       "at": [
+        1865,
+        5321,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12345
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

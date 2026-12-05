@@ -14,6 +14,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', "Rat's tail", 'Burnt meat', 'R
   'Commorb', 'Dead sea slug',
   // My Arm's Big Adventure: Pollnivneach's kebab seller gives the hot sauce, and the camel trough yields the dung.
   'Red hot sauce', 'Ugthanki dung',
+  // Freeing Sir Amik Varze: the vanilla pod grows in the Kharazi Jungle and the dramen branch is cut in the Entrana Dungeon.
+  'Vanilla pod', 'Dramen branch',
   // Otto hands out the barbarian rod for Barbarian Fishing.
   'Barbarian rod']);
 

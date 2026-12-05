@@ -34,6 +34,17 @@ describe('one quest fight with your kit', () => {
     expect(estimateFight({ ...base, foe: named('Mosschin') })?.food.high).toBe(0);
     expect(estimateFight({ ...base, foe: named('Strongbones') })?.food.high).toBeGreaterThan(0);
   });
+  it('a foe hurt a sixth of the time takes six times as long, and a withstood one lasts its attacks (Horror from the Deep, Darkness of Hallowvale)', () => {
+    const base = { levels: { attack: 80, strength: 75, defence: 76, hitpoints: 76, prayer: 47, magic: 41 }, weapon: gearById.get(id('Mithril scimitar'))!,
+      neck: null, armour: IRON.slice(1).map((n) => gearById.get(id(n))!), food: { name: 'Lobster', heals: 12 } };
+    const named = (name: string) => COMBAT_FOES.find((f) => f.name === name)!;
+    const mother = named('Dagannoth Mother');
+    const once = estimateFight({ ...base, foe: { ...mother, name: 'Any dagannoth' } })!;
+    expect(estimateFight({ ...base, foe: mother })!.seconds.mid / once.seconds.mid).toBeCloseTo(6, 0);
+    const vanstrom = estimateFight({ ...base, foe: named('Vanstrom Klause') })!;
+    expect(vanstrom.seconds.mid).toBeCloseTo(5 * 8 * 0.6, 5);
+    expect(vanstrom.food.high).toBe(0);
+  });
   it('a bare-handed fight ignores the kit, and a level cap fights at the capped levels', () => {
     const base = { foe: foe('Black Knight'), levels: { attack: 40, strength: 40, defence: 40, hitpoints: 40 }, weapon: gearById.get(id('Mithril scimitar'))!, neck: null, armour: [], food: { name: 'Trout', heals: 7 } };
     const guardian = COMBAT_FOES.find((f) => f.name === 'Moss Guardian')!;

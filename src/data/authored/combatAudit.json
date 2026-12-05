@@ -3587,6 +3587,112 @@
       "evidence": [
         "OSRS Wiki Baby Roc (level 75, 50 Hitpoints, max hit 8), Giant Roc (level 172, 250 Hitpoints, max hit 14 melee and 20 ranged) and My Arm's Big Adventure, read 2026-12-03."
       ]
+    },
+    {
+      "stepId": "S9-107",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Horror from the Deep: kill the level 100 Dagannoth, then the level 100 Dagannoth Mother, who takes only the attack her colour names.",
+      "enemies": [
+        {
+          "name": "Dagannoth (Horror from the Deep)",
+          "level": 100,
+          "maxHit": 9,
+          "table": true
+        },
+        {
+          "name": "Dagannoth Mother",
+          "level": 100,
+          "maxHit": 9,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.9"
+      ],      "assumptions": [
+        "With one attack type the Mother is hurt a sixth of the time, so the estimate lasts six times as long under her attacks (fightMechanics.json hurtShare)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Bringing air, water, earth and fire spells, a bow and a melee weapon lets every colour be hit."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.196.0: new quest; both dagannoths are in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Dagannoth mother (level 100, 120 Hitpoints, max hit 9 melee and 12x2 ranged, six colours every 18 seconds) and Horror from the Deep, read 2026-12-04."
+      ]
+    },
+    {
+      "stepId": "S9-108",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "run",
+      "objective": "Darkness of Hallowvale: survive five attacks from the level 169 Vanstrom Klause while sketching Castle Drakan; he cannot be killed.",
+      "enemies": [
+        {
+          "name": "Vanstrom Klause",
+          "level": 169,
+          "maxHit": 16,
+          "table": true
+        }
+      ],
+      "lines": [
+        "5.23"
+      ],      "assumptions": [
+        "Protect from Melee avoids his five attacks (fightMechanics.json withstand and prayer)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Without the prayer, food covers five hits of up to 16."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.196.0: new quest; Vanstrom Klause is in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Vanstrom Klause (level 169, max hit 16, 8-tick attacks) and Darkness of Hallowvale, read 2026-12-04."
+      ]
+    },
+    {
+      "stepId": "S9-106",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Freeing Sir Amik Varze: kill the level 159 Evil Chicken in Zanaris and the level 227 black dragon in its lair.",
+      "enemies": [
+        {
+          "name": "Evil Chicken (Recipe for Disaster)",
+          "level": 159,
+          "maxHit": 21,
+          "table": true
+        },
+        {
+          "name": "Black dragon",
+          "level": 227,
+          "maxHit": 21,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.6",
+        "0.7"
+      ],      "assumptions": [
+        "The Evil Chicken only casts, so Protect from Magic blocks it; the black dragon breathes up to 50, cut to at most 10 behind the anti-dragon shield the step carries (fightMechanics.json)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The black dragon has stab defence 0, so a stab weapon is fastest."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.196.0: new quest; both foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Evil Chicken (level 159, 120 Hitpoints, magic max hit 21), Black dragon (level 227, 190 Hitpoints, max hit 21, dragonfire 50), Dragonfire and Freeing Sir Amik Varze, read 2026-12-04."
+      ]
     }
   ]
 }

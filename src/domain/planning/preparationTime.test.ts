@@ -93,6 +93,11 @@ describe('free pickups in the preparation trip', () => {
     expect(time('IN_PROGRESS')!.typical).toBeGreaterThan(1);
     expect(time('NOT_STARTED')).toBeNull();
     expect(time()).toBeNull();
+    // A later quest reached after Dragon Slayer I (Sir Amik Varze, through Legends' and Heroes' Quest) times the giver before it starts.
+    const later = (goalId: string) => preparationTime({ ...frame([giver], 'GATHER'), action: { kind: 'GATHER', goalId } } as never, origin, () => minute, undefined, undefined,
+      { 'Dragon Slayer I': { state: 'NOT_STARTED', source: 'game' } } as never);
+    expect(later('Recipe for Disaster/Freeing Sir Amik Varze')!.typical).toBeGreaterThan(1);
+    expect(later('Cook\'s Assistant')).toBeNull();
   });
 });
 

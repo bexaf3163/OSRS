@@ -170,7 +170,9 @@ export function checkDraft(draft: QuestDraft, qh: QhFacts): string[] {
   if (draft.sources.questHelper !== qh.revision) fails.push(`built from Quest Helper ${draft.sources.questHelper}, facts are ${qh.revision}`);
   if (!same(draft.stages.var, qh.var)) fails.push(`variable ${draft.stages.var} is not Quest Helper's ${qh.var}`);
   const values = Object.keys(qh.machine.stages).map(Number).sort((a, b) => a - b);
-  if (!same(draft.stages.stages.map((s) => s.at), values)) fails.push(`stage values ${draft.stages.stages.map((s) => s.at)} are not Quest Helper's ${values}`);
+  // A step that only starts a quest (Legends' Quest) covers the first Quest Helper stages and earns no quest points.
+  const startOnly = / \(the start only\)$/.test(draft.step.title);
+  if (!same(draft.stages.stages.map((s) => s.at), startOnly ? values.slice(0, draft.stages.stages.length) : values)) fails.push(`stage values ${draft.stages.stages.map((s) => s.at)} are not Quest Helper's ${values}`);
   const names = new Map<string, string>();
   for (const stage of draft.stages.stages) {
     const allowed = new Set(stageOrder(qh.machine, qh.machine.stages[String(stage.at)] ?? { s: '?' }));
@@ -190,7 +192,7 @@ export function checkDraft(draft: QuestDraft, qh: QhFacts): string[] {
     }
   }
   if (draft.step.membersOnly !== qh.members) fails.push(`members ${draft.step.membersOnly} is not Quest Helper's ${qh.members}`);
-  if (draft.step.qp !== draft.facts.rewards.questPoints) fails.push(`quest points ${draft.step.qp} are not the quest card's ${draft.facts.rewards.questPoints}`);
+  if (draft.step.qp !== (startOnly ? 0 : draft.facts.rewards.questPoints)) fails.push(`quest points ${draft.step.qp} are not the quest card's ${draft.facts.rewards.questPoints}`);
   if (draft.facts.source.revision !== draft.sources.wiki.revision) fails.push('facts and step come from different Wiki revisions');
   for (const item of draft.step.itemsRequired) {
     if (!Number.isInteger(item.amount) || item.amount < 1) fails.push(`item "${item.nameEn}": amount ${item.amount}`);

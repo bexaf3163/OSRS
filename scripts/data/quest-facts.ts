@@ -48,6 +48,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // The quest icon ({{SCP|Quest}}) and the start marker ({{Questreqstart|..}}) around the link add nothing.
     const bare = line.replace(/\{\{(?:SCP\|Quest|Questreqstart\|[^{}]*)\}\}/gi, '').replace(/ +/g, ' ');
     if (/^\*\s*(?:Partial c|C)omplet(?:ion of|ed) \[\[[^\]]+\]\](?: quest)?\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
+    // "Started [[Legends' Quest]]" (Freeing Sir Amik Varze), at any depth, is met by the route's step for that quest, a start-only one too.
+    if (/^\*+\s*Started \[\[[^\]]+\]\]\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     if (/^\*\s*(?:Completion of|Must have completed) the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
     const head = lines.slice(0, i).reverse().find(l => /^\*(?!\*)/.test(l)) ?? '';
     if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(line) || !/(?:Completion of|completed) the following quests?/i.test(head)) return [];
@@ -737,6 +739,30 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [{ name: 'Supercompost', count: 7 }, { name: 'Plant cure', count: 1 }, { name: 'Bucket', count: 1 }], receives: [],
     unknownItems: ['Ugthanki dung', 'Red hot sauce'], uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: false,
   } },
+  // The route only starts Legends' Quest: Radimus Erkle hands over his notes, and the machete and papyrus lie in the guild.
+  // Milk, cream, cornflour, the vanilla pod, cinnamon from the dramen branch and the evil chicken's egg become the brulee for Sir Amik.
+  // The pod and branch are untradeable and fetched inside the quest, so they are not inputs brought in (like My Arm's dung).
+  'Recipe for Disaster/Freeing Sir Amik Varze': { revision: 15410427, flow: {
+    consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Pot of cream', count: 1 }, { name: 'Pot of cornflour', count: 1 },
+      { name: 'Raw chicken', count: 1 }], receives: [],
+    unknownItems: ['Vanilla pod', 'Dramen branch'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Planks and nails mend the bridge, glass and swamp tar the light; the strange wall keeps a longsword, an arrow and one rune of each element.
+  'Horror from the Deep': { revision: 15401658, flow: {
+    consumes: [{ name: 'Plank', count: 2 }, { name: 'Steel nails', count: 60 }, { name: 'Molten glass', count: 1 }, { name: 'Swamp tar', count: 1 },
+      { name: 'Bronze longsword', count: 1 }, { name: 'Bronze arrow', count: 1 }, { name: 'Fire rune', count: 1 }, { name: 'Air rune', count: 1 },
+      { name: 'Water rune', count: 1 }, { name: 'Earth rune', count: 1 }],
+    receives: [{ name: 'Rusty casket', count: 1, when: 'complete' }],
+    unknownItems: [], uncertainReceipts: ['Steel nails'], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Planks and nails mend the Meiyerditch way, and one Telekinetic Grab uses an air and a law rune; hammer and knife stay.
+  'Darkness of Hallowvale': { revision: 15419221, flow: {
+    consumes: [{ name: 'Plank', count: 2 }, { name: 'Steel nails', count: 8 }, { name: 'Air rune', count: 1 }, { name: 'Law rune', count: 1 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  "Legends' Quest": { revision: 15385832, flow: {
+    consumes: [], receives: [], unknownItems: ['Radimus notes'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
@@ -847,4 +873,11 @@ const REVIEWED_CLAUSES = new Set([
   // My Arm's Big Adventure: the first line sends the player to the cleanup minigame with a machete; the diary is not on the route.
   'At least 60% favour in the [[Tai Bwo Wannai Cleanup]] [[minigame]] before starting this quest - this will be subtracted from the total favour',
   'Acquiring 100% Tai Bwo Favour rating is a requirement for the [[Medium Karamja Diary]]. If completion of the medium diary is desired, it is recommended to get 100% prior to starting this quest',
+  // Legends' Quest: the route only starts it (no fights); Nezikchened belongs to the rest of the quest, which is held.
+  'The ability to defeat a level 187 demon',
+  // Freeing Sir Amik Varze: the Legends' Quest start (Radimus notes) opens the jungle; the black dragon is in combatFoes.json.
+  'Access to the [[Kharazi Jungle]]',
+  'The ability to defeat a level 227 [[Black dragon]]',
+  // Darkness of Hallowvale: Vanstrom Klause attacks five times and cannot be hurt (fightMechanics.json withstand, Protect from Melee).
+  'The ability to withstand several melee attacks from a level 169 enemy.',
 ].map(clause => clause.toLowerCase()));

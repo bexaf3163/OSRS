@@ -210,7 +210,12 @@ function rollFight(input: FightInput): FightEstimate | null {
   if (mech?.safespot) return fromSafespot(inp, mech.safespot.spell, assumed);
   // Those that come first are fought with the same weapon, without its bonus against the main opponent.
   const first = mech?.weapon ? { ...mech, weapon: mech.weapon, carried: undefined, regenTicks: undefined, specials: undefined, attacks: undefined } : null;
-  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), rolls(foe, inp, mech, mech?.weapon?.damageMultiplier ?? 1)];
+  const main = rolls(foe, inp, mech, mech?.weapon?.damageMultiplier ?? 1);
+  // Hurt only part of the time, the fight lasts 1/share as long and her hits land all of it; withstood, it lasts that many of its attacks.
+  const scale = !main || main === 'cannot' ? 1
+    : mech?.withstand ? mech.withstand * foe.speedTicks * TICK / main.secMean : 1 / (mech?.hurtShare ?? 1);
+  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), main && main !== 'cannot' && scale !== 1
+    ? { ...main, secMean: main.secMean * scale, secVar: mech?.withstand ? 0 : main.secVar * scale ** 2, dmgMean: main.dmgMean * scale, dmgVar: main.dmgVar * scale ** 2 } : main];
   if (parts.some((part) => part === null)) return null;
   const won = parts.filter((part): part is Rolls => part !== 'cannot' && part !== null);
   const best = won[won.length - 1] as Rolls | undefined;

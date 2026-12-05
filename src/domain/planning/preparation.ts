@@ -4,6 +4,7 @@ import type { StepReadiness } from '../readiness/readiness';
 import type { Budget } from '../economy/funding/budget';
 import { purchaseCost, purchaseFees } from '../items/purchaseCost';
 import { nameKey } from '../items/itemKey';
+import { questPrerequisites } from './catalogue';
 import { doseKind } from '../items/doses';
 import type { PurchaseFee } from '../items/purchaseCost';
 import type { CandidateAction, Minutes, PlanningSnapshot } from './contracts';
@@ -33,10 +34,12 @@ export interface PreparationInput {
 
 /** Project existing physical allocations into one subaction. Never select another overall goal here. */
 /** A free source usable now: placed, open, and its quest gate (a giver's "during or after") met by the observed quest state. */
-export function freePickup(source: NonNullable<PrepLine['action']>['acquisition'], quests: PlanningSnapshot['quests']): boolean {
+export function freePickup(source: NonNullable<PrepLine['action']>['acquisition'], quests: PlanningSnapshot['quests'], goalId?: string): boolean {
   const requirement = source?.questAccess;
   const quest = requirement && Object.entries(quests).find(([name]) => nameKey(name) === nameKey(requirement.quest))?.[1];
-  const questAccess = !requirement || quest?.state === 'COMPLETED' || (requirement.state === 'started' && quest?.state === 'IN_PROGRESS');
+  // A later goal is reached only after its prerequisites, so a gate one of them opens is met by then (Duke Horacio's shield for Sir Amik Varze).
+  const questAccess = !requirement || quest?.state === 'COMPLETED' || (requirement.state === 'started' && quest?.state === 'IN_PROGRESS')
+    || (goalId !== undefined && questPrerequisites(goalId).has(nameKey(requirement.quest)));
   return source?.kind === 'free' && !!source.point && questAccess && (source.access === undefined || source.access === 'open');
 }
 
@@ -94,7 +97,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     }
     if (line.where === 'UNKNOWN' || bag === null) return action('VERIFY', line.key, `Check your bank for ${line.name}`, `${line.name} ownership verified`, line);
     if (line.action?.kind === 'GATHER') {
-      if (!freePickup(line.action.acquisition, snapshot.quests)) {
+      if (!freePickup(line.action.acquisition, snapshot.quests, goalId)) {
         // No usable free pickup: gathering it yourself is a real action when a method yields it, with its own time.
         const time = line.action.acquisition?.make ? madeTime(line.action.acquisition.make, Math.max(1, line.count - (bag ?? 0) - equipped)) : input.gather?.(line.name, Math.max(1, line.count - (bag ?? 0) - equipped)) ?? null;
         if (time) return { ...action('GATHER', line.key, `Gather ${line.name}`, `${line.name} acquired`, line), time };

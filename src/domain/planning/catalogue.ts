@@ -41,6 +41,20 @@ export interface QuestFact {
 }
 export const questCatalogue = questFactsJson.items as unknown as readonly QuestFact[];
 
+const prerequisitesOf = new Map<string, ReadonlySet<string>>();
+/** Every prerequisite of a quest, however deep, by name key: the quests finished before it is reached. */
+export function questPrerequisites(id: string): ReadonlySet<string> {
+  const cached = prerequisitesOf.get(id);
+  if (cached) return cached;
+  const out = new Set<string>();
+  const visit = (quest: string) => {
+    for (const r of questCatalogue.find((q) => q.id === quest)?.requirements.quests ?? []) if (!out.has(nameKey(r))) out.add(nameKey(r)), visit(r);
+  };
+  visit(id);
+  prerequisitesOf.set(id, out);
+  return out;
+}
+
 /** What every unfinished prerequisite of a quest, however deep, gives or leaves held (reviewed flows only). */
 export function prerequisiteKeepsakes(id: string, done: (id: string) => boolean): string[] {
   const seen = new Set<string>(), out: string[] = [];

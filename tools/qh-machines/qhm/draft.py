@@ -33,6 +33,8 @@ SUBQUESTS = {
     'Recipe for Disaster/Freeing the Lumbridge Guide': 'RECIPE_FOR_DISASTER_LUMBRIDGE_GUIDE',
     'Recipe for Disaster/Freeing Evil Dave': 'RECIPE_FOR_DISASTER_EVIL_DAVE',
     'Recipe for Disaster/Freeing King Awowogei': 'RECIPE_FOR_DISASTER_MONKEY_AMBASSADOR',
+    'Recipe for Disaster/Freeing Sir Amik Varze': 'RECIPE_FOR_DISASTER_SIR_AMIK_VARZE',
+    'Recipe for Disaster/Defeating the Culinaromancer': 'RECIPE_FOR_DISASTER_FINALE',
 }
 
 

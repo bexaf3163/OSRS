@@ -47,7 +47,7 @@ export function preparationTime(
     // A free spawn or giver hands over one piece per visit; more pieces mean respawn waits nobody has measured.
     // A closed source, or one whose quest gate the observed quests do not meet (preparation.freePickup), stays UNKNOWN here.
     const source = line.action?.kind === 'GATHER' ? line.action.acquisition : undefined;
-    const free = freePickup(source, quests) ? source!.point : undefined;
+    const free = freePickup(source, quests, frame.action?.goalId) ? source!.point : undefined;
     if (!free || line.count - (bag ?? 0) - equipped - (bank ?? 0) > 1) {
       // Gathering it yourself (the Money engine's supply mode) carries its own walk and banking; a made item takes its recipe time.
       const missing = Math.max(1, line.count - (bag ?? 0) - equipped), make = source?.make;

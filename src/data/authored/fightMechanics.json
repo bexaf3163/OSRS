@@ -86,6 +86,38 @@
       "Protect from Magic needs Prayer 37 (OSRS Wiki)."
     ]
   },
+  "Dagannoth Mother": {
+    "url": "https://oldschool.runescape.wiki/w/Dagannoth_mother",
+    "hurtShare": 0.1667,
+    "facts": [
+      "She cycles six colours every 18 seconds and only the attack her colour names hurts her: air, water, earth or fire spells, ranged or melee (OSRS Wiki Dagannoth mother).",
+      "The estimate fights with the route's one attack type, so it hurts her a sixth of the time while she keeps attacking; bringing all six cuts the fight."
+    ]
+  },
+  "Vanstrom Klause": {
+    "url": "https://oldschool.runescape.wiki/w/Darkness_of_Hallowvale",
+    "withstand": 5,
+    "prayer": { "name": "Protect from Melee", "level": 43, "distance": "next to him while you sketch" },
+    "facts": [
+      "In Darkness of Hallowvale the level 169 Vanstrom Klause attacks five times, hit or miss, cannot be hurt, and Protect from Melee avoids the damage (OSRS Wiki Darkness of Hallowvale).",
+      "Protect from Melee needs Prayer 43 (OSRS Wiki)."
+    ]
+  },
+  "Black dragon": {
+    "url": "https://oldschool.runescape.wiki/w/Black_dragon",
+    "attacks": [{ "label": "Dragonfire", "maxHit": 10, "protection": "Dragonfire", "unprotected": 50 }],
+    "facts": [
+      "Black dragons slash for up to 21 and breathe dragonfire for up to 50; the Wiki's dragonfire table shows an anti-dragon shield cutting it to a few points, which the estimate counts as up to 10 (OSRS Wiki Black dragon, Dragonfire)."
+    ]
+  },
+  "Evil Chicken (Recipe for Disaster)": {
+    "url": "https://oldschool.runescape.wiki/w/Evil_Chicken_(Recipe_for_Disaster)",
+    "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere, as it only casts" },
+    "facts": [
+      "The level 159 Evil Chicken attacks only with magic (max hit 21), so Protect from Magic blocks it, as Quest Helper advises (OSRS Wiki Evil Chicken).",
+      "Protect from Magic needs Prayer 37 (OSRS Wiki)."
+    ]
+  },
   "Menaphite Akh": {
     "url": "https://oldschool.runescape.wiki/w/Menaphite_Akh",
     "prayer": { "name": "Protect from Melee", "level": 43, "distance": "next to her, as the Wiki advises melee" },

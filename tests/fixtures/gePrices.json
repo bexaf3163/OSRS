@@ -1261,6 +1261,18 @@
    "buy": 1000,
    "sell": 695
   },
+  "Bronze longsword": {
+   "buy": 114,
+   "sell": 90
+  },
+  "Pot of cream": {
+   "buy": 40,
+   "sell": 27
+  },
+  "Pot of cornflour": {
+   "buy": 1700,
+   "sell": 1000
+  },
   "Cheese": {
    "buy": 54,
    "sell": 53

@@ -4158,6 +4158,73 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bronze_dart"
   },
   {
+    "id": 1291,
+    "nameEn": "Bronze longsword",
+    "examine": "A razor sharp longsword.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_longsword.png",
+    "value": 40,
+    "highAlch": 24,
+    "lowAlch": 16,
+    "buyLocations": [
+      {
+        "shopName": "Varrock Swordshop",
+        "location": "Varrock",
+        "owner": "Shop keeper",
+        "price": 40,
+        "stock": 4,
+        "members": false
+      },
+      {
+        "shopName": "Briget's Weapons",
+        "location": "Shayzien",
+        "owner": "Briget",
+        "price": 40,
+        "stock": 4,
+        "members": true
+      },
+      {
+        "shopName": "Fortis Blacksmith",
+        "location": "Civitas illa Fortis",
+        "owner": "Blacksmith",
+        "price": 40,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Warrior Guild Armoury",
+        "location": "1st floor of Warriors' Guild",
+        "owner": "Anton",
+        "price": 48,
+        "stock": 4,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Zombie#Level 13",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "The Whisperer",
+        "combatLevel": 587,
+        "rate": "1/100"
+      },
+      {
+        "monster": "Chaos druid",
+        "combatLevel": 13,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Zombie (Entrana Dungeon)",
+        "combatLevel": 25,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bronze_longsword"
+  },
+  {
     "id": 1139,
     "nameEn": "Bronze med helm",
     "examine": "A medium sized helmet.",
@@ -8211,6 +8278,16 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragonstone_bolts_(e)"
+  },
+  {
+    "id": 771,
+    "nameEn": "Dramen branch",
+    "examine": "A limb of the fabled Dramen tree.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dramen_branch.png",
+    "value": 15,
+    "highAlch": 9,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dramen_branch"
   },
   {
     "id": 772,
@@ -18947,6 +19024,61 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pot"
   },
   {
+    "id": 7468,
+    "nameEn": "Pot of cornflour",
+    "examine": "It's cornflour in a pot.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_cornflour.png",
+    "value": 10,
+    "highAlch": 6,
+    "lowAlch": 4,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pot_of_cornflour"
+  },
+  {
+    "id": 2130,
+    "nameEn": "Pot of cream",
+    "examine": "Fresh cream.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_cream.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Culinaromancer's Chest",
+        "location": "Lumbridge Castle basement",
+        "owner": "None",
+        "price": 2,
+        "stock": 50,
+        "members": true
+      },
+      {
+        "shopName": "Funch's Fine Groceries",
+        "location": "Grand Tree",
+        "owner": "Heckel Funch",
+        "price": 2,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Grand Tree Groceries",
+        "location": "Grand Tree",
+        "owner": "Hudo",
+        "price": 2,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Zombie (Tarn's Lair)#High level",
+        "combatLevel": null,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pot_of_cream"
+  },
+  {
     "id": 1933,
     "nameEn": "Pot of flour",
     "examine": "There is flour in this pot.",
@@ -29325,6 +29457,15 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Unpowered_orb"
+  },
+  {
+    "id": 7465,
+    "nameEn": "Vanilla pod",
+    "examine": "Surprise, it looks like a vanilla pod.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Vanilla_pod.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vanilla_pod"
   },
   {
     "id": 229,
