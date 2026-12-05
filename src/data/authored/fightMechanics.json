@@ -413,6 +413,28 @@
       "url": "https://oldschool.runescape.wiki/w/Minotaur_(Meat_and_Greet)",
       "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
       "facts": ["Protect from Melee blocks all of its primary damage; after it shouts Moo! one magic attack follows, and at 50% and 25% health it attacks one tick faster (OSRS Wiki Meat and Greet). The estimate does not count the magic attack."]
+    },
+    "Emissary Brawler": {
+      "url": "https://oldschool.runescape.wiki/w/Emissary_Brawler",
+      "version": "Level 86",
+      "kills": 12,
+      "facts": ["The second trial sends four waves: about 12 brawlers (levels 74 and 86) and 4 conjurers (OSRS Wiki The Heart of Darkness). The estimate fights 12 of the level 86 brawlers; Prince Itzla fights beside you and is not counted."]
+    },
+    "Emissary Conjurer": {
+      "url": "https://oldschool.runescape.wiki/w/Emissary_Conjurer",
+      "kills": 4,
+      "facts": ["Waves 3 and 4 of the second trial bring 4 conjurers, who heal themselves and nearby brawlers (OSRS Wiki The Heart of Darkness)."]
+    },
+    "Prince Itzla Arkan": {
+      "url": "https://oldschool.runescape.wiki/w/Prince_Itzla_Arkan",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["The fourth trial: the prince uses melee, and his sword swipe turns prayers off until you turn them on again (OSRS Wiki The Heart of Darkness)."]
+    },
+    "Amoxliatl": {
+      "url": "https://oldschool.runescape.wiki/w/Amoxliatl",
+      "version": "Quest",
+      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere" },
+      "facts": ["The quest version has 400 Hitpoints instead of 520. Protect from Magic blocks her standard attack; the ice spikes and icy pools still deal typeless damage, which the estimate does not count (OSRS Wiki The Heart of Darkness)."]
     }
   }
 }
