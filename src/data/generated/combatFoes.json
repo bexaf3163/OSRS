@@ -6651,6 +6651,302 @@
       "xpBonus": 25
     },
     {
+      "name": "Big Snake",
+      "combat": 84,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 60,
+      "strengthLevel": 60,
+      "defenceLevel": 60,
+      "magicLevel": 1,
+      "attackBonus": 66,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 14,
+      "speedTicks": 6,
+      "aggressive": true,
+      "xpBonus": 2.5
+    },
+    {
+      "name": "Monkey Guard",
+      "version": "Unbearded",
+      "combat": 167,
+      "members": true,
+      "hitpoints": 130,
+      "attackLevel": 130,
+      "strengthLevel": 130,
+      "defenceLevel": 200,
+      "magicLevel": 130,
+      "attackBonus": 50,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5
+    },
+    {
+      "name": "Monkey Archer",
+      "version": "Ape Atoll gate",
+      "combat": 86,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 110,
+      "strengthLevel": 80,
+      "defenceLevel": 80,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "ranged",
+      "maxHit": 20,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Monkey Zombie",
+      "version": "Level 82",
+      "combat": 82,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 100,
+      "strengthLevel": 60,
+      "defenceLevel": 60,
+      "magicLevel": 60,
+      "attackBonus": 15,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Monkey Zombie",
+      "version": "Level 98",
+      "combat": 98,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 150,
+      "strengthLevel": 60,
+      "defenceLevel": 60,
+      "magicLevel": 60,
+      "attackBonus": 35,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Monkey Zombie",
+      "version": "Level 129",
+      "combat": 129,
+      "members": true,
+      "hitpoints": 90,
+      "attackLevel": 150,
+      "strengthLevel": 110,
+      "defenceLevel": 90,
+      "magicLevel": 90,
+      "attackBonus": 35,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 12,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Agrith-Na-Na",
+      "combat": 146,
+      "members": true,
+      "hitpoints": 200,
+      "attackLevel": 83,
+      "strengthLevel": 150,
+      "defenceLevel": 82,
+      "magicLevel": 100,
+      "attackBonus": 100,
+      "defence": {
+        "stab": 100,
+        "slash": 100,
+        "crush": 60,
+        "magic": 100,
+        "ranged": 100
+      },
+      "attackStyle": "crush",
+      "maxHit": 16,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 12.5
+    },
+    {
+      "name": "Flambeed",
+      "combat": 149,
+      "members": true,
+      "hitpoints": 210,
+      "attackLevel": 120,
+      "strengthLevel": 120,
+      "defenceLevel": 75,
+      "magicLevel": 1,
+      "attackBonus": 100,
+      "defence": {
+        "stab": 50,
+        "slash": 50,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 50
+      },
+      "attackStyle": "crush",
+      "maxHit": 25,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 7.5,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Karamel",
+      "combat": 136,
+      "members": true,
+      "hitpoints": 250,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 150,
+        "slash": 150,
+        "crush": 150,
+        "magic": 150,
+        "ranged": 150
+      },
+      "attackStyle": "magic",
+      "maxHit": 7,
+      "speedTicks": 3,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Dessourt",
+      "combat": 121,
+      "members": true,
+      "hitpoints": 130,
+      "attackLevel": 99,
+      "strengthLevel": 99,
+      "defenceLevel": 99,
+      "magicLevel": 1,
+      "attackBonus": 50,
+      "defence": {
+        "stab": 10,
+        "slash": 150,
+        "crush": 150,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 19,
+      "speedTicks": 3,
+      "aggressive": true,
+      "xpBonus": 10
+    },
+    {
+      "name": "Gelatinnoth Mother",
+      "combat": 130,
+      "members": true,
+      "hitpoints": 240,
+      "attackLevel": 50,
+      "strengthLevel": 78,
+      "defenceLevel": 81,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 150,
+        "slash": 150,
+        "crush": 150,
+        "magic": 50,
+        "ranged": 50
+      },
+      "attackStyle": "ranged",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 7.5
+    },
+    {
+      "name": "Culinaromancer",
+      "combat": 75,
+      "members": true,
+      "hitpoints": 150,
+      "attackLevel": 10,
+      "strengthLevel": 100,
+      "defenceLevel": 10,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": -10,
+        "slash": -10,
+        "crush": -10,
+        "magic": -10,
+        "ranged": -10
+      },
+      "attackStyle": "melee",
+      "maxHit": 25,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

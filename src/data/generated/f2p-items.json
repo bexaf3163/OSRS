@@ -11243,6 +11243,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_ring"
   },
   {
+    "id": 4026,
+    "nameEn": "Gorilla greegree",
+    "examine": "A magical talisman in the shape of a gorilla head.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Gorilla_greegree.png",
+    "value": 1000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Gorilla_greegree"
+  },
+  {
     "id": 1947,
     "nameEn": "Grain",
     "examine": "Some wheat heads.",
@@ -14648,6 +14657,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Karambwan_vessel"
   },
   {
+    "id": 4031,
+    "nameEn": "Karamjan monkey greegree",
+    "examine": "A magical talisman in the shape of a Karamjan monkey head.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Karamjan_monkey_greegree.png",
+    "value": 500,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Karamjan_monkey_greegree"
+  },
+  {
     "id": 431,
     "nameEn": "Karamjan rum",
     "examine": "A very strong spirit brewed on Karamja.",
@@ -15800,6 +15818,16 @@
     "highAlch": 1,
     "lowAlch": 1,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lumbridge_teleport_(tablet)"
+  },
+  {
+    "id": 4021,
+    "nameEn": "M'speak amulet",
+    "examine": "It's an Amulet of Monkey Speak. It makes vague chattering noises.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/M'speak_amulet.png",
+    "value": 550,
+    "highAlch": 330,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/M'speak_amulet"
   },
   {
     "id": 975,
@@ -17977,6 +18005,15 @@
     "value": 4,
     "highAlch": 2,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nettle_tea"
+  },
+  {
+    "id": 4024,
+    "nameEn": "Ninja monkey greegree",
+    "examine": "A magical talisman in the shape of a small ninja monkey head.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ninja_monkey_greegree_(small).png",
+    "value": 3000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ninja_monkey_greegree_(small)"
   },
   {
     "id": 10150,
@@ -22489,6 +22526,57 @@
     "iconUrl": "https://oldschool.runescape.wiki/images/Research_package.png",
     "value": 30,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Research_package"
+  },
+  {
+    "id": 131,
+    "nameEn": "Restore potion(1)",
+    "examine": "1 dose of restore potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Restore_potion(1).png",
+    "value": 44,
+    "highAlch": 26,
+    "lowAlch": 17,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Restore_potion"
+  },
+  {
+    "id": 129,
+    "nameEn": "Restore potion(2)",
+    "examine": "2 doses of restore potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Restore_potion(2).png",
+    "value": 66,
+    "highAlch": 39,
+    "lowAlch": 26,
+    "dropSources": [
+      {
+        "monster": "Dagannoth Rex",
+        "combatLevel": 303,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Restore_potion"
+  },
+  {
+    "id": 127,
+    "nameEn": "Restore potion(3)",
+    "examine": "3 doses of restore potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Restore_potion(3).png",
+    "value": 88,
+    "highAlch": 52,
+    "lowAlch": 35,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Restore_potion"
+  },
+  {
+    "id": 2430,
+    "nameEn": "Restore potion(4)",
+    "examine": "4 doses of restore potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Restore_potion(4).png",
+    "value": 110,
+    "highAlch": 66,
+    "lowAlch": 44,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Restore_potion"
   },
   {
     "id": 1592,
@@ -31672,5 +31760,14 @@
     "highAlch": 120,
     "lowAlch": 80,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Zamorak_brew"
+  },
+  {
+    "id": 4029,
+    "nameEn": "Zombie monkey greegree",
+    "examine": "A magical talisman in the shape of a small zombie monkey head.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Zombie_monkey_greegree_(small).png",
+    "value": 500,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Zombie_monkey_greegree_(small)"
   }
 ]

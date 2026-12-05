@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-117 stages: 89 retained, 27 revised, 0 with a branch, 1 deferred.
+119 stages: 91 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -125,6 +125,8 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-120 Making Friends with My Arm | quest-fight | yes | Don't Know What (163), Mother (198) | melee | Don't Know What, Mother | Lobster 15 | Retain |
 | S9-121 Desert Treasure I | quest-fight | yes | Dessous (139), Ice troll (124), Kamil (154), Fareed (167), Damis (174) | melee | Dessous, Ice troll, Kamil, Fareed, Damis | Lobster 20 | Retain |
 | S9-122 The Curse of Arrav | quest-fight | yes | Golem guard (141), Arrav (339) | melee | Golem guard, Arrav | Lobster 20 | Retain |
+| S9-123 Recipe for Disaster/Freeing King Awowogei | quest-fight | yes | Big Snake (84), Monkey Guard (167), Monkey Archer (86), Monkey Zombie (98) | melee | Big Snake, Monkey Guard, Monkey Archer, Monkey Zombie | Lobster 15 | Retain |
+| S9-124 Recipe for Disaster/Defeating the Culinaromancer | quest-fight | yes | Agrith-Na-Na (146), Flambeed (149), Karamel (136), Dessourt (121), Gelatinnoth Mother (130), Culinaromancer (75) | melee | Agrith-Na-Na, Flambeed, Karamel, Dessourt, Gelatinnoth Mother, Culinaromancer | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2814,4 +2816,44 @@ Changed:
 Evidence:
 
 - OSRS Wiki Golem guard (level 141, 150 Hitpoints, max hit 18), Arrav (level 339, 600 Hitpoints, max hit 30) and The Curse of Arrav quick guide, read 2026-12-06.
+
+## S9-123 Recipe for Disaster/Freeing King Awowogei
+
+**Retain.** Recipe for Disaster/Freeing King Awowogei: a Big Snake on Crash Island, and one Monkey Guard, monkey archer and zombie monkey for greegree bones.
+
+Assumptions:
+
+- One of each is killed: the snake for its corpse, the others for the bones Zooknock makes greegrees from. Extra snakes in case the meal burns are not counted.
+
+Alternatives:
+
+- Ranged or Magic suits the Monkey Guard; the quick guide recommends both.
+
+Changed:
+
+- 2.203.0: new quest; all four foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Big Snake, Monkey Guard, Monkey Archer, Monkey Zombie and the Freeing King Awowogei quick guide, read 2026-12-06.
+
+## S9-124 Recipe for Disaster/Defeating the Culinaromancer
+
+**Retain.** Recipe for Disaster/Defeating the Culinaromancer: six bosses through the Lumbridge Castle portal, without prayer.
+
+Assumptions:
+
+- Each boss is its own trip (the player can leave to re-gear), and no prayer works there. The Gelatinnoth Mother is hurt by melee only in her orange phase, a sixth of the fight; Karamel's stat drain and Flambeed's weapon drop (ice gloves stop it) are not counted.
+
+Alternatives:
+
+- Elemental spells matching the Gelatinnoth Mother's colour, and water spells on Flambeed, shorten those fights.
+
+Changed:
+
+- 2.203.0: new quest; all six bosses are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Agrith-Na-Na, Flambeed, Karamel, Dessourt, Gelatinnoth Mother and Culinaromancer, and Quest Helper's Defeating the Culinaromancer, read 2026-12-06.
 

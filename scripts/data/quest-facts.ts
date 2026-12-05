@@ -839,18 +839,33 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
       { name: 'Ashes', count: 1 }, { name: 'Charcoal', count: 1 }, { name: 'Blood rune', count: 1 }, { name: 'Bones', count: 1 }, { name: 'Silver bar', count: 1 },
       { name: 'Garlic powder', count: 1 }, { name: 'Spice', count: 1 }, { name: 'Cake', count: 1 }, { name: 'Climbing boots', count: 1 }, { name: 'Iron bar', count: 1 },
       { name: 'Lockpick', count: 20 }, { name: 'Shantay pass', count: 10 }], receives: [],
-    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
-  } },
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The dwellberries and the ring of life go in the canopic jar; the pickaxe, crossbow, grapple and boots stay.
   'The Curse of Arrav': { revision: 15409921, flow: {
     consumes: [{ name: 'Dwellberries', count: 3 }, { name: 'Ring of life', count: 1 }], receives: [],
-    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
-  } },
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The gold bar and wool become the M'speak amulet, the arrows go into the Jungle Demon; the amulet and the Karamjan greegree are kept.
+  'Monkey Madness I': { revision: 15422949, flow: {
+    consumes: [{ name: 'Gold bar', count: 1 }, { name: 'Ball of wool', count: 1 }, { name: 'Mithril arrow', count: 100 }],
+    receives: [{ name: 'M\'speak amulet', count: 1, when: 'complete' }, { name: 'Karamjan monkey greegree', count: 1, when: 'complete' }],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The talismans cost the coins and the rope stays on the tree; the greegrees Zooknock makes are kept.
+  'Recipe for Disaster/Freeing King Awowogei': { revision: 15371864, flow: {
+    consumes: [{ name: 'Coins', count: 3000 }, { name: 'Rope', count: 1 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Only food and potions are used up in the six fights; the ice gloves stay.
+  'Recipe for Disaster/Defeating the Culinaromancer': { revision: 15419175, flow: {
+    consumes: [], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
 // rather than an increasingly permissive text heuristic silently asserting eligibility.
 const REVIEWED_CLAUSES = new Set([
+  'The ability to defeat a level 84 [[Big Snake]]',
+  // The Culinaromancer: the Barcrawl is a prerequisite of Horror from the Deep; the bosses' fights carry no prayer (fightMechanics.json).
+  "[[Alfred Grimhand's Barcrawl]] miniquest",
+  "The ability to defeat '''all''' enemies without [[Prayer]]",
   // Cold War: the step builds the workshop and the crafting table 3 in the player's house from its own coins, planks and glass.
   'Access to a [[crafting table 3]]',
   // Desert Treasure I: the facemask in the step stands in for the gas mask; Priest in Peril opens the graveyard.

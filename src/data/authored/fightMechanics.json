@@ -487,6 +487,70 @@
       "url": "https://oldschool.runescape.wiki/w/Arrav",
       "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
       "facts": ["Arrav hits with crush up to 30 and has 600 Hitpoints. His axe throw every three attacks (up to 26) is dodged by stepping beside or behind him, and the armoured zombies' venom pools are walked around; neither is counted (OSRS Wiki The Curse of Arrav)."]
+    },
+    "Monkey Guard": {
+      "url": "https://oldschool.runescape.wiki/w/Monkey_Guard",
+      "version": "Unbearded",
+      "facts": [
+        "Recipe for Disaster/Freeing King Awowogei: one Monkey Guard in the Temple of Marimbo for gorilla bones (level 167, 130 Hitpoints, max hit 14; OSRS Wiki quick guide)."
+      ]
+    },
+    "Monkey Archer": {
+      "url": "https://oldschool.runescape.wiki/w/Monkey_Archer",
+      "version": "Ape Atoll gate",
+      "facts": [
+        "One monkey archer in the Marim market for ninja monkey bones (level 86, 50 Hitpoints, Ranged max hit 20; OSRS Wiki quick guide). The Wiki gives the stats once, under its Ape Atoll gate version."
+      ]
+    },
+    "Monkey Zombie": {
+      "url": "https://oldschool.runescape.wiki/w/Monkey_Zombie",
+      "version": "Level 98",
+      "facts": [
+        "One zombie monkey under the temple for its bones; the estimate fights the level 98 version (OSRS Wiki quick guide)."
+      ]
+    },
+    "Agrith-Na-Na": {
+      "url": "https://oldschool.runescape.wiki/w/Agrith-Na-Na",
+      "trip": true,
+      "facts": [
+        "Recipe for Disaster allows no prayer in the final fights, and the player can leave to re-gear between them (OSRS Wiki). Agrith-Na-Na uses Magic at range and melee up close (max hit 16)."
+      ]
+    },
+    "Flambeed": {
+      "url": "https://oldschool.runescape.wiki/w/Flambeed",
+      "trip": true,
+      "facts": [
+        "No prayer in the final fights. Without ice gloves Flambeed makes the player drop the weapon; water spells work well (OSRS Wiki, Quest Helper). Max hit 25."
+      ]
+    },
+    "Karamel": {
+      "url": "https://oldschool.runescape.wiki/w/Karamel",
+      "trip": true,
+      "facts": [
+        "No prayer in the final fights. Karamel drains stats; at melee distance he casts Magic (7 twice) instead of Ranged (20); restore potions undo the drain (OSRS Wiki, Quest Helper)."
+      ]
+    },
+    "Dessourt": {
+      "url": "https://oldschool.runescape.wiki/w/Dessourt",
+      "trip": true,
+      "facts": [
+        "No prayer in the final fights. Dessourt hits up to 19 in melee and 5 with Magic (OSRS Wiki)."
+      ]
+    },
+    "Gelatinnoth Mother": {
+      "url": "https://oldschool.runescape.wiki/w/Gelatinnoth_Mother",
+      "trip": true,
+      "hurtShare": 0.1667,
+      "facts": [
+        "No prayer in the final fights. Her colour names the one style that hurts her (air white, earth brown, fire red, water blue, melee orange, Ranged green); the estimate counts melee, so a sixth of the fight (OSRS Wiki). The Dagannoth Mother uses the same share."
+      ]
+    },
+    "Culinaromancer": {
+      "url": "https://oldschool.runescape.wiki/w/Culinaromancer",
+      "trip": true,
+      "facts": [
+        "No prayer in the final fights. The Culinaromancer hits up to 25 with Magic and 11 with crush; Quest Helper advises keeping your distance (OSRS Wiki)."
+      ]
     }
   }
 }

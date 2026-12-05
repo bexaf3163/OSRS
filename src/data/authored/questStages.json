@@ -164431,6 +164431,1428 @@
      ]
     }
    ]
+  },
+  "S9-123": {
+   "var": [
+    "varbit",
+    1914
+   ],
+   "route": [],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Go inspect Awowogei in Lumbridge Castle.",
+       "s": "Go inspect Awowogei in Lumbridge Castle.",
+       "k": "enterDiningRoom",
+       "at": [
+        3213,
+        3221,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12349
+        ]
+       }
+      },
+      {
+       "t": "Inspect Awowogei.",
+       "s": "Inspect Awowogei.",
+       "k": "inspectAwowogei",
+       "at": [
+        1865,
+        5319,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12347
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Awowogei on Ape Atoll.",
+       "s": "Talk to Awowogei on Ape Atoll.",
+       "k": "talkToAwowogei",
+       "at": [
+        2803,
+        2765,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4771
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to the three monkeys sat in the temple.",
+       "s": "Talk to the three monkeys sat in the temple.",
+       "k": "talkToWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Use a banana on the one of the three monkeys.",
+       "s": "Use a banana on the one of the three monkeys.",
+       "k": "useBananaOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Use some monkey nuts on the one of the three monkeys.",
+       "s": "Use some monkey nuts on the one of the three monkeys.",
+       "k": "useNutsOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Travel to Crash Island with Lumdo.",
+       "s": "Travel to Crash Island with Lumdo.",
+       "k": "goToCrashIsland",
+       "at": [
+        2802,
+        2706,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Enter the hole on Crash Island. Protect melee when entering as you'll be attacked straight away by snakes.",
+       "s": "Enter the hole on Crash Island, praying melee against the snakes.",
+       "k": "enterCrashHole",
+       "at": [
+        2922,
+        2722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15572
+        ]
+       }
+      },
+      {
+       "t": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "s": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "k": "killSnake",
+       "at": [
+        3019,
+        5485,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2978
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the red banana tree on the north west of Ape Atoll as a gorilla.",
+       "s": "As a gorilla, use a rope on the red banana tree north-west.",
+       "k": "useRopeOnTree",
+       "at": [
+        2697,
+        2786,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15580
+        ]
+       },
+       "pre": [
+        {
+         "item": "Gorilla greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a Monkey Guard in the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Leave the hole.",
+       "s": "Leave the hole.",
+       "k": "leaveSnakeHole",
+       "at": [
+        3024,
+        5489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15571
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Ape Atoll with Lumdo.",
+       "s": "Travel back to Ape Atoll with Lumdo.",
+       "k": "returnToApeAtoll",
+       "at": [
+        2892,
+        2723,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Go around the monkey agility course until you reach a hole, and go down it.",
+       "s": "Take the monkey agility course to a hole and go down it.",
+       "k": "enterNutHole",
+       "at": [
+        2758,
+        2729,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15491
+        ]
+       },
+       "pre": [
+        {
+         "item": "Ninja monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a monkey archer in the market for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Take a nut from the bush.",
+       "s": "Take a nut from the bush.",
+       "k": "takeNuts",
+       "at": [
+        3021,
+        5458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16059
+        ]
+       }
+      },
+      {
+       "t": "Grind the tchiki nuts with the pestle and mortar; make extra paste in case you burn the final meal.",
+       "s": "Grind the tchiki nuts with the pestle and mortar.",
+       "k": "grindNuts"
+      },
+      {
+       "t": "Slice the red banana with a knife or slashing weapon; slice extra in case you burn the final meal.",
+       "s": "Slice the red banana with a knife.",
+       "k": "sliceBanana"
+      },
+      {
+       "t": "Use the paste on the snake to stuff it.",
+       "s": "Use the paste on the snake to stuff it.",
+       "k": "stuffSnake"
+      },
+      {
+       "t": "Enter the trapdoor in the monkey temple.",
+       "s": "Enter the trapdoor in the monkey temple.",
+       "k": "enterZombieDungeon",
+       "at": [
+        2807,
+        2785,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4880
+        ]
+       },
+       "pre": [
+        {
+         "item": "Zombie monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a zombie monkey under the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Enter the hole just under where you entered.",
+       "s": "Enter the hole just under where you entered.",
+       "k": "enterCookingHole",
+       "at": [
+        2805,
+        9199,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16061
+        ]
+       }
+      },
+      {
+       "t": "Go across the hot rocks with the zombie greegree equipped. Cook the stuffed snake on the rock at the end of the room.",
+       "s": "With the zombie greegree on, cook the stuffed snake on the hot rock.",
+       "k": "cookSnake",
+       "at": [
+        3056,
+        5485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26175
+        ]
+       }
+      },
+      {
+       "t": "Go give the snake to Awowogei to finish the quest.",
+       "s": "Go give the snake to Awowogei to finish the quest.",
+       "k": "enterDiningRoomAgain",
+       "at": [
+        3207,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12348
+        ]
+       }
+      },
+      {
+       "t": "Give the snake to Awowogei to finish the quest.",
+       "s": "Give the snake to Awowogei to finish the quest.",
+       "k": "useSnakeOnAwowogei",
+       "at": [
+        1865,
+        5319,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12347
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Use a banana on the one of the three monkeys.",
+       "s": "Use a banana on the one of the three monkeys.",
+       "k": "useBananaOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Use some monkey nuts on the one of the three monkeys.",
+       "s": "Use some monkey nuts on the one of the three monkeys.",
+       "k": "useNutsOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Travel to Crash Island with Lumdo.",
+       "s": "Travel to Crash Island with Lumdo.",
+       "k": "goToCrashIsland",
+       "at": [
+        2802,
+        2706,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Enter the hole on Crash Island. Protect melee when entering as you'll be attacked straight away by snakes.",
+       "s": "Enter the hole on Crash Island, praying melee against the snakes.",
+       "k": "enterCrashHole",
+       "at": [
+        2922,
+        2722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15572
+        ]
+       }
+      },
+      {
+       "t": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "s": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "k": "killSnake",
+       "at": [
+        3019,
+        5485,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2978
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the red banana tree on the north west of Ape Atoll as a gorilla.",
+       "s": "As a gorilla, use a rope on the red banana tree north-west.",
+       "k": "useRopeOnTree",
+       "at": [
+        2697,
+        2786,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15580
+        ]
+       },
+       "pre": [
+        {
+         "item": "Gorilla greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a Monkey Guard in the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Leave the hole.",
+       "s": "Leave the hole.",
+       "k": "leaveSnakeHole",
+       "at": [
+        3024,
+        5489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15571
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Ape Atoll with Lumdo.",
+       "s": "Travel back to Ape Atoll with Lumdo.",
+       "k": "returnToApeAtoll",
+       "at": [
+        2892,
+        2723,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Go around the monkey agility course until you reach a hole, and go down it.",
+       "s": "Take the monkey agility course to a hole and go down it.",
+       "k": "enterNutHole",
+       "at": [
+        2758,
+        2729,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15491
+        ]
+       },
+       "pre": [
+        {
+         "item": "Ninja monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a monkey archer in the market for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Take a nut from the bush.",
+       "s": "Take a nut from the bush.",
+       "k": "takeNuts",
+       "at": [
+        3021,
+        5458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16059
+        ]
+       }
+      },
+      {
+       "t": "Grind the tchiki nuts with the pestle and mortar; make extra paste in case you burn the final meal.",
+       "s": "Grind the tchiki nuts with the pestle and mortar.",
+       "k": "grindNuts"
+      },
+      {
+       "t": "Slice the red banana with a knife or slashing weapon; slice extra in case you burn the final meal.",
+       "s": "Slice the red banana with a knife.",
+       "k": "sliceBanana"
+      },
+      {
+       "t": "Use the paste on the snake to stuff it.",
+       "s": "Use the paste on the snake to stuff it.",
+       "k": "stuffSnake"
+      },
+      {
+       "t": "Enter the trapdoor in the monkey temple.",
+       "s": "Enter the trapdoor in the monkey temple.",
+       "k": "enterZombieDungeon",
+       "at": [
+        2807,
+        2785,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4880
+        ]
+       },
+       "pre": [
+        {
+         "item": "Zombie monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a zombie monkey under the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Enter the hole just under where you entered.",
+       "s": "Enter the hole just under where you entered.",
+       "k": "enterCookingHole",
+       "at": [
+        2805,
+        9199,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16061
+        ]
+       }
+      },
+      {
+       "t": "Go across the hot rocks with the zombie greegree equipped. Cook the stuffed snake on the rock at the end of the room.",
+       "s": "With the zombie greegree on, cook the stuffed snake on the hot rock.",
+       "k": "cookSnake",
+       "at": [
+        3056,
+        5485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26175
+        ]
+       }
+      },
+      {
+       "t": "Go give the snake to Awowogei to finish the quest.",
+       "s": "Go give the snake to Awowogei to finish the quest.",
+       "k": "enterDiningRoomAgain",
+       "at": [
+        3207,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12348
+        ]
+       }
+      },
+      {
+       "t": "Give the snake to Awowogei to finish the quest.",
+       "s": "Give the snake to Awowogei to finish the quest.",
+       "k": "useSnakeOnAwowogei",
+       "at": [
+        1865,
+        5319,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12347
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Use a banana on the one of the three monkeys.",
+       "s": "Use a banana on the one of the three monkeys.",
+       "k": "useBananaOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Use some monkey nuts on the one of the three monkeys.",
+       "s": "Use some monkey nuts on the one of the three monkeys.",
+       "k": "useNutsOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Travel to Crash Island with Lumdo.",
+       "s": "Travel to Crash Island with Lumdo.",
+       "k": "goToCrashIsland",
+       "at": [
+        2802,
+        2706,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Enter the hole on Crash Island. Protect melee when entering as you'll be attacked straight away by snakes.",
+       "s": "Enter the hole on Crash Island, praying melee against the snakes.",
+       "k": "enterCrashHole",
+       "at": [
+        2922,
+        2722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15572
+        ]
+       }
+      },
+      {
+       "t": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "s": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "k": "killSnake",
+       "at": [
+        3019,
+        5485,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2978
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the red banana tree on the north west of Ape Atoll as a gorilla.",
+       "s": "As a gorilla, use a rope on the red banana tree north-west.",
+       "k": "useRopeOnTree",
+       "at": [
+        2697,
+        2786,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15580
+        ]
+       },
+       "pre": [
+        {
+         "item": "Gorilla greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a Monkey Guard in the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Leave the hole.",
+       "s": "Leave the hole.",
+       "k": "leaveSnakeHole",
+       "at": [
+        3024,
+        5489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15571
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Ape Atoll with Lumdo.",
+       "s": "Travel back to Ape Atoll with Lumdo.",
+       "k": "returnToApeAtoll",
+       "at": [
+        2892,
+        2723,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Go around the monkey agility course until you reach a hole, and go down it.",
+       "s": "Take the monkey agility course to a hole and go down it.",
+       "k": "enterNutHole",
+       "at": [
+        2758,
+        2729,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15491
+        ]
+       },
+       "pre": [
+        {
+         "item": "Ninja monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a monkey archer in the market for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Take a nut from the bush.",
+       "s": "Take a nut from the bush.",
+       "k": "takeNuts",
+       "at": [
+        3021,
+        5458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16059
+        ]
+       }
+      },
+      {
+       "t": "Grind the tchiki nuts with the pestle and mortar; make extra paste in case you burn the final meal.",
+       "s": "Grind the tchiki nuts with the pestle and mortar.",
+       "k": "grindNuts"
+      },
+      {
+       "t": "Slice the red banana with a knife or slashing weapon; slice extra in case you burn the final meal.",
+       "s": "Slice the red banana with a knife.",
+       "k": "sliceBanana"
+      },
+      {
+       "t": "Use the paste on the snake to stuff it.",
+       "s": "Use the paste on the snake to stuff it.",
+       "k": "stuffSnake"
+      },
+      {
+       "t": "Enter the trapdoor in the monkey temple.",
+       "s": "Enter the trapdoor in the monkey temple.",
+       "k": "enterZombieDungeon",
+       "at": [
+        2807,
+        2785,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4880
+        ]
+       },
+       "pre": [
+        {
+         "item": "Zombie monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a zombie monkey under the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Enter the hole just under where you entered.",
+       "s": "Enter the hole just under where you entered.",
+       "k": "enterCookingHole",
+       "at": [
+        2805,
+        9199,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16061
+        ]
+       }
+      },
+      {
+       "t": "Go across the hot rocks with the zombie greegree equipped. Cook the stuffed snake on the rock at the end of the room.",
+       "s": "With the zombie greegree on, cook the stuffed snake on the hot rock.",
+       "k": "cookSnake",
+       "at": [
+        3056,
+        5485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26175
+        ]
+       }
+      },
+      {
+       "t": "Go give the snake to Awowogei to finish the quest.",
+       "s": "Go give the snake to Awowogei to finish the quest.",
+       "k": "enterDiningRoomAgain",
+       "at": [
+        3207,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12348
+        ]
+       }
+      },
+      {
+       "t": "Give the snake to Awowogei to finish the quest.",
+       "s": "Give the snake to Awowogei to finish the quest.",
+       "k": "useSnakeOnAwowogei",
+       "at": [
+        1865,
+        5319,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12347
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Use a banana on the one of the three monkeys.",
+       "s": "Use a banana on the one of the three monkeys.",
+       "k": "useBananaOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Use some monkey nuts on the one of the three monkeys.",
+       "s": "Use some monkey nuts on the one of the three monkeys.",
+       "k": "useNutsOnWiseMonkeys",
+       "at": [
+        2789,
+        2795,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2977
+        ]
+       }
+      },
+      {
+       "t": "Travel to Crash Island with Lumdo.",
+       "s": "Travel to Crash Island with Lumdo.",
+       "k": "goToCrashIsland",
+       "at": [
+        2802,
+        2706,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Enter the hole on Crash Island. Protect melee when entering as you'll be attacked straight away by snakes.",
+       "s": "Enter the hole on Crash Island, praying melee against the snakes.",
+       "k": "enterCrashHole",
+       "at": [
+        2922,
+        2722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15572
+        ]
+       }
+      },
+      {
+       "t": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "s": "Kill a Big Snake for its corpse. Kill a few in case you burn it.",
+       "k": "killSnake",
+       "at": [
+        3019,
+        5485,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2978
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the red banana tree on the north west of Ape Atoll as a gorilla.",
+       "s": "As a gorilla, use a rope on the red banana tree north-west.",
+       "k": "useRopeOnTree",
+       "at": [
+        2697,
+        2786,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15580
+        ]
+       },
+       "pre": [
+        {
+         "item": "Gorilla greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a Monkey Guard in the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Leave the hole.",
+       "s": "Leave the hole.",
+       "k": "leaveSnakeHole",
+       "at": [
+        3024,
+        5489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15571
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Ape Atoll with Lumdo.",
+       "s": "Travel back to Ape Atoll with Lumdo.",
+       "k": "returnToApeAtoll",
+       "at": [
+        2892,
+        2723,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1454
+        ]
+       }
+      },
+      {
+       "t": "Go around the monkey agility course until you reach a hole, and go down it.",
+       "s": "Take the monkey agility course to a hole and go down it.",
+       "k": "enterNutHole",
+       "at": [
+        2758,
+        2729,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15491
+        ]
+       },
+       "pre": [
+        {
+         "item": "Ninja monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a monkey archer in the market for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Take a nut from the bush.",
+       "s": "Take a nut from the bush.",
+       "k": "takeNuts",
+       "at": [
+        3021,
+        5458,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16059
+        ]
+       }
+      },
+      {
+       "t": "Grind the tchiki nuts with the pestle and mortar; make extra paste in case you burn the final meal.",
+       "s": "Grind the tchiki nuts with the pestle and mortar.",
+       "k": "grindNuts"
+      },
+      {
+       "t": "Slice the red banana with a knife or slashing weapon; slice extra in case you burn the final meal.",
+       "s": "Slice the red banana with a knife.",
+       "k": "sliceBanana"
+      },
+      {
+       "t": "Use the paste on the snake to stuff it.",
+       "s": "Use the paste on the snake to stuff it.",
+       "k": "stuffSnake"
+      },
+      {
+       "t": "Enter the trapdoor in the monkey temple.",
+       "s": "Enter the trapdoor in the monkey temple.",
+       "k": "enterZombieDungeon",
+       "at": [
+        2807,
+        2785,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4880
+        ]
+       },
+       "pre": [
+        {
+         "item": "Zombie monkey greegree",
+         "at": [
+          2805,
+          9145,
+          0
+         ],
+         "npc": "Zooknock",
+         "t": "Buy a monkey talisman (1,000 coins) at the Ape Atoll rune store, kill a zombie monkey under the temple for its bones, and have Zooknock in the Ape Atoll Dungeon make the greegree."
+        }
+       ]
+      },
+      {
+       "t": "Enter the hole just under where you entered.",
+       "s": "Enter the hole just under where you entered.",
+       "k": "enterCookingHole",
+       "at": [
+        2805,
+        9199,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16061
+        ]
+       }
+      },
+      {
+       "t": "Go across the hot rocks with the zombie greegree equipped. Cook the stuffed snake on the rock at the end of the room.",
+       "s": "With the zombie greegree on, cook the stuffed snake on the hot rock.",
+       "k": "cookSnake",
+       "at": [
+        3056,
+        5485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26175
+        ]
+       }
+      },
+      {
+       "t": "Go give the snake to Awowogei to finish the quest.",
+       "s": "Go give the snake to Awowogei to finish the quest.",
+       "k": "enterDiningRoomAgain",
+       "at": [
+        3207,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12348
+        ]
+       }
+      },
+      {
+       "t": "Give the snake to Awowogei to finish the quest.",
+       "s": "Give the snake to Awowogei to finish the quest.",
+       "k": "useSnakeOnAwowogei",
+       "at": [
+        1865,
+        5319,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12347
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-124": {
+   "var": [
+    "varbit",
+    1850
+   ],
+   "route": [],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "k": "enterPortal",
+       "at": [
+        3209,
+        3218,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12354
+        ]
+       },
+       "t": "Enter the portal in Lumbridge Castle once every other Recipe for Disaster part is done.",
+       "s": "Enter the Lumbridge Castle portal once every other part is done."
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Enter the portal in Lumbridge Castle, ready to fight. You can leave between fights to re-gear. Have your ice gloves pre-equipped for the second fight against Flambeed to avoid them making you drop your weapon on the floor.",
+       "s": "Enter the portal in Lumbridge Castle to fight Agrith-Na-Na.",
+       "k": "enterPortal",
+       "at": [
+        3209,
+        3218,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12354
+        ]
+       }
+      },
+      {
+       "t": "Kill Agrith-Na-Na. He uses magic at ranged, and melee up close.",
+       "s": "Kill Agrith-Na-Na. He uses magic at ranged, and melee up close.",
+       "k": "killAgrith",
+       "at": [
+        1900,
+        5355,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4880
+        ]
+       }
+      },
+      {
+       "t": "Enter the portal in Lumbridge Castle to fight Flambeed. Wear ice gloves or keep the inventory full, or he makes you drop your weapon; water spells work well.",
+       "s": "Enter the portal in Lumbridge Castle to fight Flambeed.",
+       "k": "enterPortalFlambeed",
+       "at": [
+        3209,
+        3218,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12354
+        ]
+       }
+      },
+      {
+       "t": "Equip ice gloves and kill Flambeed. Water spells are especially effective. FLAMBEED WILL MAKE YOU DROP YOUR WEAPON ON THE FLOOR if you do not have ice gloves on and have a full inventory.",
+       "s": "Kill Flambeed with ice gloves on; water spells work well.",
+       "k": "killFlambeed",
+       "at": [
+        1900,
+        5355,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4881
+        ]
+       }
+      },
+      {
+       "t": "Enter the portal to fight Karamel. Stand in melee distance, and bring restore potions to as they drain your stats. Fire spells are especially effective.",
+       "s": "Enter the portal in Lumbridge Castle to fight Karamel.",
+       "k": "enterPortalKaramel",
+       "at": [
+        3209,
+        3218,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12354
+        ]
+       }
+      },
+      {
+       "t": "Kill Karamel. Stand in melee distance, and bring restore potions to as they drain your stats. Fire spells are especially effective.",
+       "s": "Kill Karamel at melee distance; restore potions undo his drain.",
+       "k": "killKaramel",
+       "at": [
+        1900,
+        5355,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4882
+        ]
+       }
+      },
+      {
+       "t": "Enter the portal in Lumbridge Castle, ready to fight Dessourt.",
+       "s": "Enter the portal in Lumbridge Castle, ready to fight Dessourt.",
+       "k": "enterPortalDessourt",
+       "at": [
+        3209,
+        3218,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12354
+        ]
+       }
+      },
+      {
+       "t": "Kill Dessourt.",
+       "s": "Kill Dessourt.",
+       "k": "killDessourt",
+       "at": [
+        1900,
+        5355,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4883
+        ]
+       }
+      },
+      {
+       "t": "Enter the portal in Lumbridge Castle, ready to fight the Gelatinnoth mother. You'll need to use air spells when she's white, earth when brown, fire when red and water when blue.",
+       "s": "Enter the portal in Lumbridge Castle to fight the Gelatinnoth Mother.",
+       "k": "enterPortalMother",
+       "at": [
+        3209,
+        3218,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12354
+        ]
+       }
+      },
+      {
+       "t": "Kill the Gelatinnoth mother. You'll need to use air spells when she's white, earth when brown, fire when red and water when blue, melee when orange and ranged when green.",
+       "s": "Kill the Gelatinnoth Mother with the style her colour calls for.",
+       "k": "killMother",
+       "at": [
+        1900,
+        5355,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4884
+        ]
+       }
+      },
+      {
+       "t": "Enter the portal in Lumbridge Castle, ready to fight the Culinaromancer. Try to keep your distance.",
+       "s": "Enter the portal in Lumbridge Castle to fight the Culinaromancer.",
+       "k": "enterPortalCulinaromancer",
+       "at": [
+        3209,
+        3218,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12354
+        ]
+       }
+      },
+      {
+       "t": "Kill the Culinaromancer. Try to keep your distance.",
+       "s": "Kill the Culinaromancer. Try to keep your distance.",
+       "k": "killCulinaromancer",
+       "at": [
+        1900,
+        5355,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4878
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

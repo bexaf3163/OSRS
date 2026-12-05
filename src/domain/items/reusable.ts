@@ -14,6 +14,9 @@ export const REUSABLE = new Set([
   'ring of charos', 'commorb', 'fishbowl helmet', 'diving apparatus', 'elemental talisman', 'mind talisman', 'death talisman',
   // Ogre bellows inflate toads for Skrach Uglogwee and again for Mourning's End Part I.
   'ogre bellows',
+  // Family Crest's ice gloves are worn against Fareed (Desert Treasure I) and again against Flambeed (the Culinaromancer); the greegrees serve
+  // Freeing King Awowogei and later Ape Atoll trips.
+  'ice gloves', "m'speak amulet", 'karamjan monkey greegree', 'gorilla greegree', 'ninja monkey greegree', 'zombie monkey greegree',
   'anti-dragon shield', 'rune shortsword', 'rune scimitar', 'adamant scimitar', 'holy symbol',
   // Bows of quest fights (fightMechanics.json ammo) that the gear data does not list.
   'ogre bow', 'yew shortbow',

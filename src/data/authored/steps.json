@@ -19059,20 +19059,71 @@
     ],
     "membersOnly": true,
     "requirements": [
-      { "type": "quest", "quest": "The Dig Site" },
-      { "type": "quest", "quest": "Temple of Ikov" },
-      { "type": "quest", "quest": "The Tourist Trap" },
-      { "type": "quest", "quest": "Troll Stronghold" },
-      { "type": "quest", "quest": "Priest in Peril" },
-      { "type": "quest", "quest": "Waterfall Quest" },
-      { "type": "skill", "skill": "thieving", "min": 53, "when": "start", "boostable": false },
-      { "type": "skill", "skill": "magic", "min": 50, "when": "start", "boostable": false },
-      { "type": "skill", "skill": "firemaking", "min": 50, "when": "start", "boostable": true },
-      { "type": "skill", "skill": "slayer", "min": 10, "when": "start", "boostable": false },
-      { "type": "skill", "skill": "prayer", "min": 43, "when": "start", "boostable": false }
+      {
+        "type": "quest",
+        "quest": "The Dig Site"
+      },
+      {
+        "type": "quest",
+        "quest": "Temple of Ikov"
+      },
+      {
+        "type": "quest",
+        "quest": "The Tourist Trap"
+      },
+      {
+        "type": "quest",
+        "quest": "Troll Stronghold"
+      },
+      {
+        "type": "quest",
+        "quest": "Priest in Peril"
+      },
+      {
+        "type": "quest",
+        "quest": "Waterfall Quest"
+      },
+      {
+        "type": "skill",
+        "skill": "thieving",
+        "min": 53,
+        "when": "start",
+        "boostable": false
+      },
+      {
+        "type": "skill",
+        "skill": "magic",
+        "min": 50,
+        "when": "start",
+        "boostable": false
+      },
+      {
+        "type": "skill",
+        "skill": "firemaking",
+        "min": 50,
+        "when": "start",
+        "boostable": true
+      },
+      {
+        "type": "skill",
+        "skill": "slayer",
+        "min": 10,
+        "when": "start",
+        "boostable": false
+      },
+      {
+        "type": "skill",
+        "skill": "prayer",
+        "min": 43,
+        "when": "start",
+        "boostable": false
+      }
     ],
     "fields": [
-      { "label": "Requirements", "text": "The Dig Site, Temple of Ikov, The Tourist Trap, Troll Stronghold, Priest in Peril and Waterfall Quest; Thieving 53, Magic 50, Firemaking 50 and Slayer 10. Prayer 43 for Protect from Melee: the quick guide and the Wiki use it against Fareed, Dessous, Kamil, Damis and the ice trolls." }
+      {
+        "label": "Requirements",
+        "text": "The Dig Site, Temple of Ikov, The Tourist Trap, Troll Stronghold, Priest in Peril and Waterfall Quest; Thieving 53, Magic 50, Firemaking 50 and Slayer 10. Prayer 43 for Protect from Melee: the quick guide and the Wiki use it against Fareed, Dessous, Kamil, Damis and the ice trolls."
+      }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Desert_Treasure_I",
     "quickGuideUrl": "https://oldschool.runescape.wiki/w/Desert_Treasure_I/Quick_guide",
@@ -19409,6 +19460,215 @@
       "completionTrigger": {
         "type": "QUEST_COMPLETED",
         "questName": "The Curse of Arrav"
+      }
+    }
+  },
+  {
+    "id": "S9-123",
+    "stage": 9,
+    "type": "quest",
+    "title": "Recipe for Disaster/Freeing King Awowogei",
+    "qp": 1,
+    "requires": [
+      "S9-04",
+      "S9-05"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_King_Awowogei",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Freeing_King_Awowogei/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3213,3221,0",
+    "mapLocation": {
+      "x": 3213,
+      "y": 3221,
+      "plane": 0,
+      "label": "Lumbridge Castle, where the dining room portal leads to Awowogei"
+    },
+    "npc": {
+      "nameEn": "Awowogei",
+      "location": "The Lumbridge Castle dining room",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Awowogei"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "M'speak amulet",
+        "amount": 1,
+        "howToGet": "Kept from Monkey Madness I.",
+        "wikiItemId": 4021,
+        "iconUrl": "https://oldschool.runescape.wiki/images/M'speak_amulet.png"
+      },
+      {
+        "nameEn": "Karamjan monkey greegree",
+        "amount": 1,
+        "howToGet": "Kept from Monkey Madness I.",
+        "wikiItemId": 4031,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Karamjan_monkey_greegree.png"
+      },
+      {
+        "nameEn": "Coins",
+        "amount": 3000,
+        "howToGet": "Three monkey talismans at the Ape Atoll rune store, for the gorilla, ninja and zombie greegrees.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Gorilla greegree",
+        "amount": 1,
+        "howToGet": "Zooknock makes it from a monkey talisman and Monkey Guard bones.",
+        "wikiItemId": 4026,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Gorilla_greegree.png"
+      },
+      {
+        "nameEn": "Ninja monkey greegree",
+        "amount": 1,
+        "howToGet": "Zooknock makes it from a monkey talisman and monkey archer bones.",
+        "wikiItemId": 4024,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ninja_monkey_greegree_(small).png"
+      },
+      {
+        "nameEn": "Zombie monkey greegree",
+        "amount": 1,
+        "howToGet": "Zooknock makes it from a monkey talisman and zombie monkey bones.",
+        "wikiItemId": 4029,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Zombie_monkey_greegree_(small).png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: it goes on the red banana tree.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Pestle and mortar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 233,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: any slashing weapon slices the banana too.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 15,
+        "howToGet": "Buy on the Grand Exchange: the Big Snake, a Monkey Guard, a monkey archer and a zombie monkey. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Big Snake",
+      "Monkey Guard",
+      "Monkey Archer",
+      "Monkey Zombie"
+    ],
+    "reward": "1 QP, 10,000 Cooking XP, 10,000 Agility XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Awowogei"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "M'speak amulet",
+        "Karamjan monkey greegree",
+        "Coins",
+        "Gorilla greegree",
+        "Ninja monkey greegree",
+        "Zombie monkey greegree",
+        "Rope",
+        "Pestle and mortar",
+        "Knife",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Recipe for Disaster - King Awowogei"
+      }
+    }
+  },
+  {
+    "id": "S9-124",
+    "stage": 9,
+    "type": "quest",
+    "title": "Recipe for Disaster/Defeating the Culinaromancer",
+    "qp": 1,
+    "requires": ["S9-121", "S9-107", "S9-78", "S9-58", "S9-74", "S9-59", "S9-60", "S9-61", "S9-123"],
+    "optional": true,
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Defeating_the_Culinaromancer",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Recipe_for_Disaster/Defeating_the_Culinaromancer/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3209,3218,0",
+    "mapLocation": {
+      "x": 3209,
+      "y": 3218,
+      "plane": 0,
+      "label": "The Lumbridge Castle dining room"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Ice gloves",
+        "amount": 1,
+        "howToGet": "Kept from Family Crest: without them Flambeed makes you drop your weapon.",
+        "wikiItemId": 1580,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ice_gloves.png"
+      },
+      {
+        "nameEn": "Restore potion(4)",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange: Karamel drains your stats.",
+        "wikiItemId": 2430,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Restore_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: six bosses without prayer. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "anyOf": [
+          "Monkfish",
+          "Lobster",
+          "Swordfish"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Agrith-Na-Na",
+      "Flambeed",
+      "Karamel",
+      "Dessourt",
+      "Gelatinnoth Mother",
+      "Culinaromancer"
+    ],
+    "reward": "1 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Ice gloves",
+        "Restore potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Recipe for Disaster - Culinaromancer"
       }
     }
   }
