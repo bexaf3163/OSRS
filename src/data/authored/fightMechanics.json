@@ -106,8 +106,10 @@
   "Black dragon": {
     "url": "https://oldschool.runescape.wiki/w/Black_dragon",
     "attacks": [{ "label": "Dragonfire", "maxHit": 10, "protection": "Dragonfire", "unprotected": 50 }],
+    "safespot": { "spell": "Water Blast" },
     "facts": [
-      "Black dragons slash for up to 21 and breathe dragonfire for up to 50; the Wiki's dragonfire table shows an anti-dragon shield cutting it to a few points, which the estimate counts as up to 10 (OSRS Wiki Black dragon, Dragonfire)."
+      "Black dragons slash for up to 21 and breathe dragonfire for up to 50; the Wiki's dragonfire table shows an anti-dragon shield cutting it to a few points, which the estimate counts as up to 10 (OSRS Wiki Black dragon, Dragonfire).",
+      "In the Evil Chicken's lair the level 227 black dragon has a safespot next to the entrance, just inside the corridor to the mine (OSRS Wiki Freeing Sir Amik Varze); melee would need about 57 lobsters at level 86 in rune armour. Freeing Sir Amik Varze shoots it there with Water Blast, its 50% weakness."
     ]
   },
   "Evil Chicken (Recipe for Disaster)": {

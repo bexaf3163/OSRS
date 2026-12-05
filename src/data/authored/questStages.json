@@ -145082,8 +145082,8 @@
        "k": "pickUpEgg"
       },
       {
-       "t": "Kill a black dragon.",
-       "s": "Kill a black dragon.",
+       "t": "Kill a black dragon with Water Blast, its weakness, from the safespot just inside the corridor to the mine east of the entrance; it cannot reach you there.",
+       "s": "Kill a black dragon with Water Blast from the safespot.",
        "k": "killBlackDragon",
        "at": [
         2461,

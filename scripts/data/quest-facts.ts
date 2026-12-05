@@ -742,9 +742,10 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
   // The route only starts Legends' Quest: Radimus Erkle hands over his notes, and the machete and papyrus lie in the guild.
   // Milk, cream, cornflour, the vanilla pod, cinnamon from the dramen branch and the evil chicken's egg become the brulee for Sir Amik.
   // The pod and branch are untradeable and fetched inside the quest, so they are not inputs brought in (like My Arm's dung).
+  // Water Blast at the black dragon from its safespot spends up to 100 casts of runes.
   'Recipe for Disaster/Freeing Sir Amik Varze': { revision: 15410427, flow: {
     consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Pot of cream', count: 1 }, { name: 'Pot of cornflour', count: 1 },
-      { name: 'Raw chicken', count: 1 }], receives: [],
+      { name: 'Raw chicken', count: 1 }, { name: 'Water rune', count: 300 }, { name: 'Air rune', count: 300 }, { name: 'Death rune', count: 100 }], receives: [],
     unknownItems: ['Vanilla pod', 'Dramen branch'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // Planks and nails mend the bridge, glass and swamp tar the light; the strange wall keeps a longsword, an arrow and one rune of each element.

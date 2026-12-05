@@ -2450,7 +2450,7 @@ Assumptions:
 
 Alternatives:
 
-- The black dragon has stab defence 0, so a stab weapon is fastest.
+- Melee works behind the anti-dragon shield, but at level 86 in rune armour it needs about 57 lobsters.
 
 Changed:
 

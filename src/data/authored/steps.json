@@ -17161,6 +17161,27 @@
           "Shark"
         ],
         "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      },
+      {
+        "nameEn": "Water rune",
+        "amount": 300,
+        "howToGet": "Buy on the Grand Exchange: Water Blast (3 water, 3 air, 1 death) for up to 100 casts at the black dragon from its safespot.",
+        "wikiItemId": 555,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Water_rune.png"
+      },
+      {
+        "nameEn": "Air rune",
+        "amount": 300,
+        "howToGet": "Buy on the Grand Exchange: Water Blast (3 water, 3 air, 1 death) for up to 100 casts at the black dragon from its safespot.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Death rune",
+        "amount": 100,
+        "howToGet": "Buy on the Grand Exchange: Water Blast (3 water, 3 air, 1 death) for up to 100 casts at the black dragon from its safespot.",
+        "wikiItemId": 560,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Death_rune.png"
       }
     ],
     "foes": [
