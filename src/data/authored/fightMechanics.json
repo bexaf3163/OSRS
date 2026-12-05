@@ -332,6 +332,57 @@
       "url": "https://oldschool.runescape.wiki/w/Vampyre_Juvinate",
       "weapon": { "item": "Silver sickle (b)" },
       "facts": ["Juvinates take damage only from silver weaponry or with Efaritay's aid; In Aid of the Myreque fights them with the blessed silver sickle from Nature Spirit (combat audit S9-57)."]
+    },
+    "White golem": {
+      "url": "https://oldschool.runescape.wiki/w/White_golem",
+      "weapon": { "item": "Iron dagger", "damageMultiplier": 1 },
+      "facts": ["The White golem has 300 defence against every style but stab, where it has 1 (OSRS Wiki infobox); Spirits of the Elid fights it with the step's iron dagger."]
+    },
+    "Grey golem": {
+      "url": "https://oldschool.runescape.wiki/w/Grey_golem",
+      "weapon": { "item": "Iron scimitar", "damageMultiplier": 1 },
+      "facts": ["The Grey golem is weak only to slash attacks (OSRS Wiki Spirits of the Elid); the estimate fights it with the step's iron scimitar."]
+    },
+    "Black golem": {
+      "url": "https://oldschool.runescape.wiki/w/Black_golem",
+      "weapon": { "item": "Iron mace", "damageMultiplier": 1 },
+      "facts": ["The Black golem is weak only to crush attacks (OSRS Wiki Spirits of the Elid); the estimate fights it with the step's iron mace."]
+    },
+    "Angry unicorn": {
+      "url": "https://oldschool.runescape.wiki/w/A_Soul%27s_Bane",
+      "weapon": { "item": "Anger sword", "damageMultiplier": 10 },
+      "kills": 8,
+      "facts": ["In the rage room each anger weapon hurts only its own creature, at 10 times normal damage; the anger sword hurts angry unicorns, and the rage meter fills after 7 to 8 kills (OSRS Wiki A Soul's Bane). The estimate counts 8."]
+    },
+    "Fear reaper": {
+      "url": "https://oldschool.runescape.wiki/w/Fear_reaper",
+      "kills": 5,
+      "facts": ["Five fear reapers must be killed, one from each searched dark hole (OSRS Wiki A Soul's Bane)."]
+    },
+    "Confusion beast": {
+      "url": "https://oldschool.runescape.wiki/w/Confusion_beast",
+      "kills": 6,
+      "facts": ["Only the real confusion beast takes damage, and it is killed 6 times; illusions vanish after 8 zero hits (OSRS Wiki A Soul's Bane). The estimate counts the 6 real kills."]
+    },
+    "Hopeless creature": {
+      "url": "https://oldschool.runescape.wiki/w/Hopeless_creature",
+      "kills": 15,
+      "facts": ["Five hopeless creatures each die three times before they stay dead (OSRS Wiki A Soul's Bane): 15 kills."]
+    },
+    "Tolna": {
+      "url": "https://oldschool.runescape.wiki/w/Tolna",
+      "company": [{ "foe": "Tolna" }, { "foe": "Tolna" }],
+      "facts": ["Tolna's three level 46 heads attack together in a multicombat room (OSRS Wiki A Soul's Bane); the estimate fights the three at once."]
+    },
+    "Ice troll male": {
+      "url": "https://oldschool.runescape.wiki/w/Ice_troll_male",
+      "kills": 10,
+      "facts": ["The Fremennik Isles needs 10 ice trolls killed in a multicombat cave before the King's bridge opens (OSRS Wiki). The estimate fights 10 males, the hardest hitters (max hit 17); the honour guards who help are not counted."]
+    },
+    "Ice Troll King": {
+      "url": "https://oldschool.runescape.wiki/w/Ice_Troll_King",
+      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere", "leaves": "melee" },
+      "facts": ["The King lands the first strike with magic; the Wiki advises Protect from Magic before crossing the bridge and melee or Magic, never Ranged (OSRS Wiki The Fremennik Isles). Melee up to 21 still hits."]
     }
   }
 }

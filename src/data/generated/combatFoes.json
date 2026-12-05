@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: Infobox Monster of each article, every version (scripts/data/build-combat-foes.ts)",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-05",
   "foes": [
     {
       "name": "Count Draynor",
@@ -4061,81 +4061,6 @@
       }
     },
     {
-      "name": "Dagannoth (Horror from the Deep)",
-      "combat": 100,
-      "members": true,
-      "hitpoints": 120,
-      "attackLevel": 78,
-      "strengthLevel": 78,
-      "defenceLevel": 81,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "stab",
-      "maxHit": 9,
-      "speedTicks": 4,
-      "aggressive": true,
-      "weakness": {
-        "element": "earth",
-        "percent": 35
-      }
-    },
-    {
-      "name": "Dagannoth Mother",
-      "combat": 100,
-      "members": true,
-      "hitpoints": 120,
-      "attackLevel": 78,
-      "strengthLevel": 78,
-      "defenceLevel": 81,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 150,
-        "slash": 150,
-        "crush": 150,
-        "magic": 50,
-        "ranged": 50
-      },
-      "attackStyle": "melee",
-      "maxHit": 9,
-      "speedTicks": 4,
-      "aggressive": true,
-      "xpBonus": 5,
-      "weakness": {
-        "element": "earth",
-        "percent": 35
-      }
-    },
-    {
-      "name": "Vanstrom Klause",
-      "combat": 169,
-      "members": true,
-      "hitpoints": 155,
-      "attackLevel": 150,
-      "strengthLevel": 136,
-      "defenceLevel": 150,
-      "magicLevel": 150,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "melee",
-      "maxHit": 16,
-      "speedTicks": 8,
-      "aggressive": true
-    },
-    {
       "name": "Evil Chicken (Recipe for Disaster)",
       "combat": 159,
       "members": true,
@@ -4211,6 +4136,447 @@
       "weakness": {
         "element": "water",
         "percent": 50
+      }
+    },
+    {
+      "name": "Dagannoth (Horror from the Deep)",
+      "combat": 100,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 78,
+      "strengthLevel": 78,
+      "defenceLevel": 81,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 35
+      }
+    },
+    {
+      "name": "Dagannoth Mother",
+      "combat": 100,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 78,
+      "strengthLevel": 78,
+      "defenceLevel": 81,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 150,
+        "slash": 150,
+        "crush": 150,
+        "magic": 50,
+        "ranged": 50
+      },
+      "attackStyle": "melee",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "earth",
+        "percent": 35
+      }
+    },
+    {
+      "name": "Vanstrom Klause",
+      "combat": 169,
+      "members": true,
+      "hitpoints": 155,
+      "attackLevel": 150,
+      "strengthLevel": 136,
+      "defenceLevel": 150,
+      "magicLevel": 150,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "melee",
+      "maxHit": 16,
+      "speedTicks": 8,
+      "aggressive": true
+    },
+    {
+      "name": "Black golem",
+      "combat": 75,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 80,
+      "strengthLevel": 30,
+      "defenceLevel": 80,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 300,
+        "slash": 300,
+        "crush": 1,
+        "magic": 300,
+        "ranged": 300
+      },
+      "attackStyle": "crush",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5
+    },
+    {
+      "name": "Grey golem",
+      "combat": 75,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 80,
+      "strengthLevel": 30,
+      "defenceLevel": 80,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 300,
+        "slash": 1,
+        "crush": 300,
+        "magic": 300,
+        "ranged": 300
+      },
+      "attackStyle": "crush",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5
+    },
+    {
+      "name": "White golem",
+      "combat": 75,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 80,
+      "strengthLevel": 30,
+      "defenceLevel": 80,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 1,
+        "slash": 300,
+        "crush": 300,
+        "magic": 300,
+        "ranged": 300
+      },
+      "attackStyle": "crush",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5
+    },
+    {
+      "name": "Angry unicorn",
+      "version": "Level 47",
+      "combat": 47,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 38,
+      "strengthLevel": 41,
+      "defenceLevel": 38,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Fear reaper",
+      "version": "Level 42",
+      "combat": 42,
+      "members": true,
+      "hitpoints": 25,
+      "attackLevel": 39,
+      "strengthLevel": 41,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Fear reaper",
+      "version": "Level 55",
+      "combat": 55,
+      "members": true,
+      "hitpoints": 57,
+      "attackLevel": 45,
+      "strengthLevel": 48,
+      "defenceLevel": 45,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Confusion beast",
+      "version": "Level 43 (crush)",
+      "combat": 43,
+      "members": true,
+      "hitpoints": 28,
+      "attackLevel": 42,
+      "strengthLevel": 41,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Confusion beast",
+      "version": "Level 43 (stab)",
+      "combat": 43,
+      "members": true,
+      "hitpoints": 28,
+      "attackLevel": 42,
+      "strengthLevel": 41,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Confusion beast",
+      "version": "Level 63",
+      "combat": 63,
+      "members": true,
+      "hitpoints": 64,
+      "attackLevel": 52,
+      "strengthLevel": 55,
+      "defenceLevel": 52,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Hopeless creature",
+      "version": "Level 40",
+      "combat": 40,
+      "members": true,
+      "hitpoints": 25,
+      "attackLevel": 38,
+      "strengthLevel": 36,
+      "defenceLevel": 39,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Hopeless creature",
+      "version": "Level 71",
+      "combat": 71,
+      "members": true,
+      "hitpoints": 71,
+      "attackLevel": 59,
+      "strengthLevel": 62,
+      "defenceLevel": 59,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Tolna",
+      "combat": 46,
+      "members": true,
+      "hitpoints": 37,
+      "attackLevel": 42,
+      "strengthLevel": 41,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 50,
+        "ranged": 50
+      },
+      "attackStyle": "slash",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Ice troll male",
+      "version": "Variant 1",
+      "combat": 82,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 80,
+      "strengthLevel": 80,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 60,
+      "defence": {
+        "stab": 30,
+        "slash": 60,
+        "crush": 30,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 17,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "fire",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Ice troll male",
+      "version": "Variant 2",
+      "combat": 82,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 80,
+      "strengthLevel": 80,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 60,
+      "defence": {
+        "stab": 30,
+        "slash": 60,
+        "crush": 30,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 17,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Ice Troll King",
+      "combat": 122,
+      "members": true,
+      "hitpoints": 150,
+      "attackLevel": 100,
+      "strengthLevel": 100,
+      "defenceLevel": 80,
+      "magicLevel": 1,
+      "attackBonus": 60,
+      "defence": {
+        "stab": 45,
+        "slash": 45,
+        "crush": 45,
+        "magic": 2000,
+        "ranged": 2000
+      },
+      "attackStyle": "crush",
+      "maxHit": 21,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": -100,
+      "weakness": {
+        "element": "fire",
+        "percent": 35
       }
     },
     {

@@ -764,6 +764,22 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
   "Legends' Quest": { revision: 15385832, flow: {
     consumes: [], receives: [], unknownItems: ['Radimus notes'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
+  // One Telekinetic Grab, thread for the two robe halves, the rope on the crevice and arrows for the channel target; weapons, knife and candle stay.
+  'Spirits of the Elid': { revision: 15420469, flow: {
+    consumes: [{ name: 'Air rune', count: 1 }, { name: 'Law rune', count: 1 }, { name: 'Thread', count: 2 }, { name: 'Rope', count: 1 },
+      { name: 'Bronze arrow', count: 10 }], receives: [],
+    unknownItems: [], uncertainReceipts: ['Bronze arrow'], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The rope stays tied to the rift; the anger weapons stay in the rage room.
+  "A Soul's Bane": { revision: 15421011, flow: {
+    consumes: [{ name: 'Rope', count: 1 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // Tuna for the cat, ores for the king (coal at Mining 2-54), ropes and split logs for the bridges; yak-hide armour and the shield stay.
+  'The Fremennik Isles': { revision: 15413385, flow: {
+    consumes: [{ name: 'Raw tuna', count: 1 }, { name: 'Coal', count: 7 }, { name: 'Rope', count: 8 }, { name: 'Split log', count: 8 }], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
@@ -881,4 +897,9 @@ const REVIEWED_CLAUSES = new Set([
   'The ability to defeat a level 227 [[Black dragon]]',
   // Darkness of Hallowvale: Vanstrom Klause attacks five times and cannot be hurt (fightMechanics.json withstand, Protect from Melee).
   'The ability to withstand several melee attacks from a level 169 enemy.',
+  // Spirits of the Elid: each golem fought with the weapon of its weak style (fightMechanics.json weapon).
+  'Ability to defeat three level 75 golems',
+  // A Soul's Bane and The Fremennik Isles: every room's foes are in combatFoes.json, their counts in fightMechanics.json kills.
+  'The ability to defeat level 45+ enemies.',
+  'The ability to kill a level 122 [[Ice Troll King|Troll King]] (Damage can be reduced) and, separately, 10 rock throwing [[ice troll]]s in a [[multicombat area]].',
 ].map(clause => clause.toLowerCase()));

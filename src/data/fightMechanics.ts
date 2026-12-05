@@ -39,6 +39,8 @@ export interface FightMechanics {
   hurtShare?: number;
   /** The fight ends after this many of its attacks, hit or miss, and it cannot be killed (Vanstrom Klause in Darkness of Hallowvale). */
   withstand?: number;
+  /** The quest kills this many of it one after another (A Soul's Bane's fear reapers, The Fremennik Isles' ice trolls). */
+  kills?: number;
   /** The fight is shot with this bow and ammunition at the Ranged level, whatever weapon is worn: only that arrow hurts the foe (Temple of Ikov's ice arrows), or melee cannot reach it and the quest supplies the bow (Another Slice of H.A.M.). */
   ammo?: { item: string; bow: string };
   facts: string[];

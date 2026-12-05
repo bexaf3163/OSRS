@@ -56,15 +56,19 @@ export interface ItemInfobox {
   iconUrl: string;
 }
 
-/** An item card by the exact name (item_name), e.g. "Energy potion(4)". */
+/** An item card by the exact name (item_name), e.g. "Energy potion(4)", or else by its article: "Yak-hide armour (top)" and "(legs)" share one item name. */
 export async function fetchItemInfobox(fetchFn: FetchFn, name: string): Promise<ItemInfobox | null> {
-  const rows = await bucket(fetchFn,
-    `bucket('infobox_item').select('page_name','item_name','item_id','examine','value','high_alchemy_value','is_members_only','tradeable','image').where('item_name',${quote(name)}).run()`);
+  const by = (field: string) => bucket(fetchFn,
+    `bucket('infobox_item').select('page_name','item_name','item_id','examine','value','high_alchemy_value','is_members_only','tradeable','image').where('${field}',${quote(name)}).run()`);
+  let rows = await by('item_name');
+  // Found by its article, the item keeps that name, so the two pieces stay apart (as the exchange names them).
+  const byPage = !rows.some((r) => num(r.item_id) !== undefined);
+  if (byPage) rows = await by('page_name');
   const row = rows.find((r) => first(r.item_name) === name && num(r.item_id) !== undefined) ?? rows.find((r) => num(r.item_id) !== undefined);
   if (!row) return null;
   return {
     pageName: first(row.page_name),
-    name: first(row.item_name) || name,
+    name: byPage ? name : first(row.item_name) || name,
     id: num(row.item_id)!,
     examine: cleanWikiText(first(row.examine)),
     value: num(row.value) ?? 0,

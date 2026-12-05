@@ -92,7 +92,9 @@ for (const page of PAGES) {
       combat: num(at('combat', i)), hitpoints: endless ? 0 : num(at('hitpoints', i)), attackLevel: num(at(shoots ? 'range' : 'att', i)), strengthLevel: num(at('str', i)),
       defenceLevel: num(at('def', i)), magicLevel: num(at('mage', i)), attackBonus: num(at(shoots ? 'rngbns' : 'attbns', i)),
       stab: num(at('dstab', i)), slash: num(at('dslash', i)), crush: num(at('dcrush', i)), magic: num(at('dmagic', i)),
-      maxHit: num(at('max hit', i)) ?? npcMaxHit(at('max hit', i), num(at('str', i)), num(at('strbns', i))), speedTicks: num(at('attack speed', i)),
+      maxHit: num(at('max hit', i)) ?? npcMaxHit(at('max hit', i), num(at('str', i)), num(at('strbns', i))),
+      // "Varies" (Tolna's heads) counts as the common 4 ticks, faster than the 5 one head states, so damage is not understated.
+      speedTicks: num(at('attack speed', i)) ?? (/^\s*varies/i.test(at('attack speed', i) ?? '') ? 4 : null),
     };
     const missing = Object.entries(row).filter(([, v]) => v === null).map(([k]) => k);
     if (missing.length) { problems.push(`${page}${version ? ` (${version})` : ''}: no ${missing.join(', ')}`); continue; }

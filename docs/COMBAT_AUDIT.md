@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-103 stages: 75 retained, 27 revised, 0 with a branch, 1 deferred.
+106 stages: 78 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -111,6 +111,9 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-106 Recipe for Disaster/Freeing Sir Amik Varze | quest-fight | yes | Evil Chicken (Recipe for Disaster) (159), Black dragon (227) | melee | Evil Chicken (Recipe for Disaster), Black dragon | Lobster 10 | Retain |
 | S9-107 Horror from the Deep | quest-fight | yes | Dagannoth (Horror from the Deep) (100), Dagannoth Mother (100) | melee | Dagannoth (Horror from the Deep), Dagannoth Mother | Lobster 10 | Retain |
 | S9-108 Darkness of Hallowvale | quest-fight | yes | Vanstrom Klause (169) | run | Vanstrom Klause | - | Retain |
+| S9-109 Spirits of the Elid | quest-fight | yes | White golem (75), Grey golem (75), Black golem (75) | melee | Black golem, Grey golem, White golem | Lobster 5 | Retain |
+| S9-110 A Soul's Bane | quest-fight | yes | Angry unicorn (47), Fear reaper (42), Confusion beast (43), Hopeless creature (40), Tolna (46) | melee | Angry unicorn, Fear reaper, Confusion beast, Hopeless creature, Tolna | Lobster 10 | Retain |
+| S9-111 The Fremennik Isles | quest-fight | yes | Ice troll male (82), Ice Troll King (122) | melee | Ice troll male, Ice Troll King | Lobster 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2503,4 +2506,70 @@ Changed:
 Evidence:
 
 - OSRS Wiki Vanstrom Klause (level 169, max hit 16, 8-tick attacks) and Darkness of Hallowvale, read 2026-12-04.
+
+## S9-109 Spirits of the Elid
+
+**Retain.** Spirits of the Elid: kill the level 75 White, Grey and Black golems, each with a weapon of its weak style.
+
+Quest stage lines: 1.5, 1.7, 1.9.
+
+Assumptions:
+
+- Each golem has 300 defence except against its weak style, so the estimate fights it with the step's iron dagger, scimitar or mace (fightMechanics.json weapon).
+
+Alternatives:
+
+- A spear, hasta or bladed staff has all three styles in one weapon.
+
+Changed:
+
+- 2.197.0: new quest; the golems are in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki White, Grey and Black golem (level 75, 80 Hitpoints, max hit 4) and Spirits of the Elid, read 2026-12-05.
+
+## S9-110 A Soul's Bane
+
+**Retain.** A Soul's Bane: fill the rage meter on angry unicorns with the anger sword, then kill 5 fear reapers, the real confusion beast 6 times, 5 hopeless creatures 3 times each and Tolna's three heads.
+
+Quest stage lines: 1.0, 1.1, 2.1, 3.0, 4.0, 4.1, 5.0.
+
+Assumptions:
+
+- The anger sword deals 10 times damage to unicorns; the kill counts follow the Wiki (fightMechanics.json kills), and Tolna's three heads are fought at once (company).
+
+Alternatives:
+
+- Ranged or Magic keeps away from the confusion beasts' poisonous melee.
+
+Changed:
+
+- 2.197.0: new quest; every room's foes are in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki A Soul's Bane and the angry unicorn, fear reaper, confusion beast, hopeless creature and Tolna infoboxes (max hit 5 each), read 2026-12-05.
+
+## S9-111 The Fremennik Isles
+
+**Retain.** The Fremennik Isles: kill 10 ice trolls in a multicombat cave, then the level 122 Ice Troll King under Protect from Magic.
+
+Quest stage lines: 5.0, 5.3, 5.5.
+
+Assumptions:
+
+- The estimate fights 10 male trolls, the hardest hitters, without the honour guards' help (fightMechanics.json kills); Protect from Magic blocks the King's magic and his melee still hits (prayer leaves melee).
+
+Alternatives:
+
+- Fire spells hit the King's elemental weakness, though his magic defence is high.
+
+Changed:
+
+- 2.197.0: new quest; both foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Ice troll male (level 82, max hit 17), Ice Troll King (level 122, 150 Hitpoints, max hit 21) and The Fremennik Isles, read 2026-12-05.
 

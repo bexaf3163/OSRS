@@ -44,6 +44,10 @@ describe('one quest fight with your kit', () => {
     const vanstrom = estimateFight({ ...base, foe: named('Vanstrom Klause') })!;
     expect(vanstrom.seconds.mid).toBeCloseTo(5 * 8 * 0.6, 5);
     expect(vanstrom.food.high).toBe(0);
+    // A Soul's Bane kills 5 fear reapers in a row: five times the time of one.
+    const reaper = named('Fear reaper');
+    const one = estimateFight({ ...base, foe: { ...reaper, name: 'Any reaper' } })!;
+    expect(estimateFight({ ...base, foe: reaper })!.seconds.mid / one.seconds.mid).toBeCloseTo(5, 0);
   });
   it('a bare-handed fight ignores the kit, and a level cap fights at the capped levels', () => {
     const base = { foe: foe('Black Knight'), levels: { attack: 40, strength: 40, defence: 40, hitpoints: 40 }, weapon: gearById.get(id('Mithril scimitar'))!, neck: null, armour: [], food: { name: 'Trout', heals: 7 } };

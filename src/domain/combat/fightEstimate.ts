@@ -214,8 +214,11 @@ function rollFight(input: FightInput): FightEstimate | null {
   // Hurt only part of the time, the fight lasts 1/share as long and her hits land all of it; withstood, it lasts that many of its attacks.
   const scale = !main || main === 'cannot' ? 1
     : mech?.withstand ? mech.withstand * foe.speedTicks * TICK / main.secMean : 1 / (mech?.hurtShare ?? 1);
-  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), main && main !== 'cannot' && scale !== 1
-    ? { ...main, secMean: main.secMean * scale, secVar: mech?.withstand ? 0 : main.secVar * scale ** 2, dmgMean: main.dmgMean * scale, dmgVar: main.dmgVar * scale ** 2 } : main];
+  // Kills in a row are independent fights: their means and variances both add up.
+  const kills = mech?.kills ?? 1;
+  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), main && main !== 'cannot' && (scale !== 1 || kills !== 1)
+    ? { ...main, secMean: main.secMean * scale * kills, secVar: mech?.withstand ? 0 : main.secVar * scale ** 2 * kills,
+      dmgMean: main.dmgMean * scale * kills, dmgVar: main.dmgVar * scale ** 2 * kills } : main];
   if (parts.some((part) => part === null)) return null;
   const won = parts.filter((part): part is Rolls => part !== 'cannot' && part !== null);
   const best = won[won.length - 1] as Rolls | undefined;

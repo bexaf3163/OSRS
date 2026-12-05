@@ -13406,6 +13406,98 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Iron_dagger"
   },
   {
+    "id": 1420,
+    "nameEn": "Iron mace",
+    "examine": "A spiky mace.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Iron_mace.png",
+    "value": 63,
+    "highAlch": 37,
+    "lowAlch": 25,
+    "buyLocations": [
+      {
+        "shopName": "Flynn's Mace Market.",
+        "location": "Falador",
+        "owner": "Flynn",
+        "price": 63,
+        "stock": 4,
+        "members": false
+      },
+      {
+        "shopName": "Briget's Weapons",
+        "location": "Shayzien",
+        "owner": "Briget",
+        "price": 63,
+        "stock": 4,
+        "members": true
+      },
+      {
+        "shopName": "Warrior Guild Armoury",
+        "location": "1st floor of Warriors' Guild",
+        "owner": "Anton",
+        "price": 75,
+        "stock": 4,
+        "members": true
+      },
+      {
+        "shopName": "Spike's Spikes",
+        "location": "Outer Fortis",
+        "owner": "Spike",
+        "price": 81,
+        "stock": 4,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Edgeville - jailhouse",
+      "East Ardougne marketplace (members only)",
+      "Spike's Spikes shop in Outer Fortis (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Zombie#Level 24",
+        "combatLevel": null,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Skeleton (Tarn's Lair)#Medium level",
+        "combatLevel": null,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Barbarian#Low level",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Barbarian#High level",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Dark warrior#Level 8",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Gunthor the brave",
+        "combatLevel": 29,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Barbarian (Barbarian Camp)#Low level",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Barbarian (Barbarian Camp)#High level",
+        "combatLevel": null,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Iron_mace"
+  },
+  {
     "id": 4820,
     "nameEn": "Iron nails",
     "examine": "Keeps things in place fairly permanently.",
@@ -17648,6 +17740,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Needle"
+  },
+  {
+    "id": 10826,
+    "nameEn": "Neitiznot shield",
+    "examine": "A wooden shield with a rope rim.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Neitiznot_shield.png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Neitiznot_shield"
   },
   {
     "id": 4239,
@@ -25784,6 +25887,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Spice"
   },
   {
+    "id": 10812,
+    "nameEn": "Split log",
+    "examine": "Used to repair bridges.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Split_log.png",
+    "value": 90,
+    "highAlch": 54,
+    "lowAlch": 36,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Split_log"
+  },
+  {
     "id": 1379,
     "nameEn": "Staff",
     "examine": "It's a slightly magical stick.",
@@ -30971,6 +31085,28 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Wyvern_bones"
+  },
+  {
+    "id": 10824,
+    "nameEn": "Yak-hide armour (legs)",
+    "examine": "Leg protection, made from smelly yak-hide.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Yak-hide_armour_(legs).png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Yak-hide_armour_(legs)"
+  },
+  {
+    "id": 10822,
+    "nameEn": "Yak-hide armour (top)",
+    "examine": "Smelly yak body armour.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Yak-hide_armour_(top).png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Yak-hide_armour_(top)"
   },
   {
     "id": 1472,

@@ -17500,5 +17500,407 @@
         "questName": "Darkness of Hallowvale"
       }
     }
+  },
+  {
+    "id": "S9-109",
+    "stage": 9,
+    "type": "quest",
+    "title": "Spirits of the Elid",
+    "qp": 2,
+    "requires": [],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Spirits_of_the_Elid",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Spirits_of_the_Elid/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3434,2917,0",
+    "mapLocation": {
+      "x": 3434,
+      "y": 2917,
+      "plane": 0,
+      "label": "Nardah"
+    },
+    "npc": {
+      "nameEn": "Awusah the Mayor",
+      "location": "Nardah",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Awusah_the_Mayor"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Air rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: one Telekinetic Grab on the ancestral key.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Law rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: one Telekinetic Grab on the ancestral key.",
+        "wikiItemId": 563,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Law_rune.png"
+      },
+      {
+        "nameEn": "Needle",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Dommik's Crafting Store in Al Kharid for 1 gp.",
+        "wikiItemId": 1733,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Needle.png"
+      },
+      {
+        "nameEn": "Thread",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange, or from Dommik's Crafting Store in Al Kharid for 1 gp.",
+        "wikiItemId": 1734,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Thread.png"
+      },
+      {
+        "nameEn": "Iron dagger",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the stab weapon for the White golem. A spear, hasta or bladed staff has all three styles.",
+        "wikiItemId": 1203,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_dagger.png"
+      },
+      {
+        "nameEn": "Iron scimitar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the slash weapon for the Grey golem.",
+        "wikiItemId": 1323,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_scimitar.png"
+      },
+      {
+        "nameEn": "Iron mace",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the crush weapon for the Black golem.",
+        "wikiItemId": 1420,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_mace.png"
+      },
+      {
+        "nameEn": "Candle",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the light source for the crevice.",
+        "wikiItemId": 36,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Candle.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a general store for 1 gp.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a general store.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Ned's Handmade Rope in Draynor Village for 16 gp.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Bronze pickaxe",
+        "amount": 1,
+        "howToGet": "Any pickaxe you can use; a bronze pickaxe lies south of the cave entrance.",
+        "wikiItemId": 1265,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_pickaxe.png"
+      },
+      {
+        "nameEn": "Shortbow",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange; a shortbow lies east of the cave entrance.",
+        "wikiItemId": 841,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+      },
+      {
+        "nameEn": "Bronze arrow",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange; bronze arrows lie south of the cave entrance.",
+        "wikiItemId": 882,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png"
+      },
+      {
+        "nameEn": "Waterskin(4)",
+        "amount": 2,
+        "howToGet": "Buy from the Shantay Pass shop, or on the Grand Exchange.",
+        "wikiItemId": 1823,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Waterskin(4).png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 5,
+        "howToGet": "Buy on the Grand Exchange: the golems hit up to 4. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Black golem",
+      "Grey golem",
+      "White golem"
+    ],
+    "reward": "2 QP, 8,000 Prayer XP, 1,000 Thieving XP, 1,000 Magic XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Awusah the Mayor"
+      ],
+      "dialogChoices": [
+        "I am trying to find out the cause of this town's curse.",
+        "River spirits, what are they?",
+        "I come as an emissary from the people of Nardah.",
+        "Is there anything they can do to get their fountain working again?",
+        "I'm after a statue that was thrown down here.",
+        "Maybe I can make a deal for it?",
+        "Ok I agree to the deal."
+      ],
+      "highlightItems": [
+        "Air rune",
+        "Law rune",
+        "Needle",
+        "Thread",
+        "Iron dagger",
+        "Iron scimitar",
+        "Iron mace",
+        "Candle",
+        "Tinderbox",
+        "Knife",
+        "Rope",
+        "Bronze pickaxe",
+        "Shortbow",
+        "Bronze arrow",
+        "Waterskin(4)",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Spirits of the Elid"
+      }
+    }
+  },
+  {
+    "id": "S9-110",
+    "stage": 9,
+    "type": "quest",
+    "title": "A Soul's Bane",
+    "qp": 1,
+    "requires": [],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/A_Soul's_Bane",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/A_Soul's_Bane/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3308,3454,0",
+    "mapLocation": {
+      "x": 3308,
+      "y": 3454,
+      "plane": 0,
+      "label": "Launa"
+    },
+    "npc": {
+      "nameEn": "Launa",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Launa"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Ned's Handmade Rope (100% Wool) in Draynor Village for 16 gp.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Antipoison(4)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: confusion beasts and Tolna poison.",
+        "wikiItemId": 2446,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Antipoison(4).png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: the Rift's rooms are many short fights. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Angry unicorn",
+      "Fear reaper",
+      "Confusion beast",
+      "Hopeless creature",
+      "Tolna"
+    ],
+    "reward": "1 QP, 500 Defence XP, 500 Hitpoints XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Launa"
+      ],
+      "dialogChoices": [
+        "Would you like me to go down and look for your husband and son?"
+      ],
+      "highlightItems": [
+        "Rope",
+        "Antipoison(4)",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "A Soul's Bane"
+      }
+    }
+  },
+  {
+    "id": "S9-111",
+    "stage": 9,
+    "type": "quest",
+    "title": "The Fremennik Isles",
+    "qp": 1,
+    "requires": [
+      "S9-55"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Fremennik_Isles",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Fremennik_Isles/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2646,3710,0",
+    "mapLocation": {
+      "x": 2646,
+      "y": 3710,
+      "plane": 0,
+      "label": "The northernmost dock of Rellekka"
+    },
+    "npc": {
+      "nameEn": "Mord Gunnars",
+      "location": "The northernmost dock of Rellekka",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Mord_Gunnars"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Raw tuna",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or catch one with 35 Fishing.",
+        "wikiItemId": 359,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Raw_tuna.png"
+      },
+      {
+        "nameEn": "Coal",
+        "amount": 7,
+        "howToGet": "Buy on the Grand Exchange or mine it; the ore follows your Mining level: 8 tin ore at level 1, 7 coal at 2-54, 6 mithril ore at 55 or more. Noted ores work.",
+        "wikiItemId": 453,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coal.png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 8,
+        "howToGet": "Buy on the Grand Exchange, or from Ned's Handmade Rope (100% Wool) in Draynor Village for 16 gp.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Split log",
+        "amount": 8,
+        "howToGet": "Buy on the Grand Exchange, or split arctic pine logs with 56 Woodcutting and an axe.",
+        "wikiItemId": 10812,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Split_log.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a general store.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Neitiznot shield",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or make one in the quest with 56 Woodcutting, a hammer, a bronze nail and a ninth rope.",
+        "wikiItemId": 10826,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Neitiznot_shield.png"
+      },
+      {
+        "nameEn": "Yak-hide armour (top)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or craft it with 46 Crafting, a needle and thread.",
+        "wikiItemId": 10822,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Yak-hide_armour_(top).png"
+      },
+      {
+        "nameEn": "Yak-hide armour (legs)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or craft it with 46 Crafting, a needle and thread.",
+        "wikiItemId": 10824,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Yak-hide_armour_(legs).png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: ice trolls hit up to 17 and the King up to 21. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12,
+        "anyOf": [
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+      }
+    ],
+    "foes": [
+      "Ice troll male",
+      "Ice Troll King"
+    ],
+    "reward": "1 QP, 5,000 Construction XP, 5,000 Crafting XP, 10,000 Woodcutting XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Mord Gunnars"
+      ],
+      "dialogChoices": [
+        "Can you ferry me to Jatizso?",
+        "Free stuff please.",
+        "I am ready.",
+        "Yes I have.",
+        "They will be ready in two days.",
+        "Seventeen militia have been trained.",
+        "There are two bridges to repair.",
+        "How do I repair these bridges again?",
+        "Yes, I am.",
+        "They are in a secluded bay, near Etceteria.",
+        "They will be given some potions.",
+        "I have been helping Neitiznot."
+      ],
+      "highlightItems": [
+        "Raw tuna",
+        "Coal",
+        "Rope",
+        "Split log",
+        "Knife",
+        "Neitiznot shield",
+        "Yak-hide armour (top)",
+        "Yak-hide armour (legs)",
+        "Lobster"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The Fremennik Isles"
+      }
+    }
   }
 ]

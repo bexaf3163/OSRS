@@ -145191,6 +145191,3392 @@
      ]
     }
    ]
+  },
+  "S9-109": {
+   "var": [
+    "varbit",
+    1444
+   ],
+   "route": [
+    {
+     "title": "Getting started",
+     "steps": [
+      "Head to Nardah, south of fairy ring , and talk to Awusah the Mayor. Dialogue:",
+      "Head to the house to the north and talk to Ghaslor the Elder. Make sure to receive ballad. Dialogue: \"I am trying to find out the cause of this town's curse.\", \"River spirits, what are they?\"",
+      "Head to the building north of the fountain and west of Ghaslor's house.",
+      "Search the north-west cupboard for a torn robe top and bottom. Click here to continue when searching or you must search it twice.",
+      "Use a needle and thread on the torn robes (make sure you grab both top and bottom) and equip them",
+      "Telegrab the ancestral key on the table in the east side of the building."
+     ]
+    },
+    {
+     "title": "The Golems",
+     "steps": [
+      "Follow the river north until you reach a dungeon's cave opening with a waterfall coming out of it. (Alternatively: Necklace of passage Eagle's Eyrie teleport and go south-west)",
+      "(You can find bronze arrows and a bronze pickaxe south of the cave entrance and a shortbow to the east)",
+      "Use your rope on the root which overhangs the cave.",
+      "Equip the robes of Elidinis and use the ancestral key on the door.",
+      "Head east to the three doors.",
+      "Kill the white golem to the south which is weak to stab.",
+      "Enter the room and clear the water channel via Thieving.",
+      "Kill the Grey golem to the east which is weak to slash.",
+      "Enter the room and clear the water channel with a pickaxe.",
+      "Kill the Black golem to the north-east which is weak to crush.",
+      "Enter the room and clear the water channel by attacking the target on the other side with Ranged or Magic (37 ranged required even if using Magic).",
+      "Go through the north door and talk to one of the spirits. Dialogue: \"I come as an emissary from the people of Nardah.\", \"Is there anything they can do to get their fountain working again?\"",
+      "Head back to Nardah.",
+      ":Note: It is possible to be bugged when exiting the cave. To get out of the bug, simply use the Home teleport spell; if the icon is grey, it is recharging."
+     ]
+    },
+    {
+     "title": "The Genie",
+     "steps": [
+      "Talk to Awusah the Mayor.",
+      "Take the shoes by his door and use a knife on them whilst outside of the house to obtain sole.",
+      "Head west from the Nardah General Store to a crevice. Make sure you have a light source.",
+      "Use a rope on it and head through the door to the north.",
+      "Talk to the Genie to the north Dialogue: \"I'm after a statue that was thrown down here.\", \"Maybe I can make a deal for it?\", \"Ok I agree to the deal.\". Visiting the Genie is a Medium task in the Desert Diary.",
+      "Talk to Genie again.",
+      "Head back to Nardah and use the statuette on the plinth in the Shrine to Elidinis north of the fountain.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Speak to Awusah the Mayor in Nardah.",
+       "s": "Speak to Awusah the Mayor in Nardah.",
+       "k": "speakToAwusah",
+       "at": [
+        3443,
+        2915,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4756
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Speak to Ghaslor the Elder, just north of Awusah.",
+       "s": "Speak to Ghaslor the Elder, just north of Awusah.",
+       "k": "speakToGhaslor",
+       "at": [
+        3441,
+        2932,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4745
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Open and search the cupboard in the north-west corner of the house that is north of the fountain.",
+       "s": "Search the cupboard in the house north of the fountain.",
+       "k": "openCupboard",
+       "at": [
+        3420,
+        2930,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10384
+        ]
+       }
+      },
+      {
+       "t": "Use the needle and thread on the torn robe bottom.",
+       "s": "Use the needle and thread on the torn robe bottom.",
+       "k": "useNeedleTornRobes"
+      },
+      {
+       "t": "Use the needle and thread on the torn robe top.",
+       "s": "Use the needle and thread on the torn robe top.",
+       "k": "useNeedleTornRobesTop"
+      },
+      {
+       "t": "Cast the Telekinetic Grab spell on the ancestral key on the table.",
+       "s": "Cast the Telekinetic Grab spell on the ancestral key on the table.",
+       "k": "telegrabKey",
+       "at": [
+        3432,
+        2929,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10490
+        ]
+       }
+      },
+      {
+       "t": "Use the rope on the root to enter the cave north-west of Nardah where the river turns into a waterfall.",
+       "s": "Use the rope on the root to enter the cave north-west of Nardah.",
+       "k": "enterCave",
+       "at": [
+        3370,
+        3132,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6382
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Use the rope on the root to enter the cave north-west of Nardah where the river turns into a waterfall.",
+       "s": "Use the rope on the root to enter the cave north-west of Nardah.",
+       "k": "enterCave",
+       "at": [
+        3370,
+        3132,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6382
+        ]
+       }
+      },
+      {
+       "t": "Equip the Robes of Elidinis and use the ancestral key on the door.",
+       "s": "Equip the Robes of Elidinis and use the ancestral key on the door.",
+       "k": "useAncestralKey",
+       "at": [
+        3353,
+        9544,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10427
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 27,
+     "do": [
+      {
+       "t": "Use the rope on the root to enter the cave north-west of Nardah where the river turns into a waterfall.",
+       "s": "Use the rope on the root to enter the cave north-west of Nardah.",
+       "k": "enterCave",
+       "at": [
+        3370,
+        3132,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6382
+        ]
+       }
+      },
+      {
+       "t": "Open the door to the south and fight the White golem (level 75) with a stab weapon such as the dagger; other styles barely hurt it.",
+       "s": "Open the south door and fight the White golem with the stab style.",
+       "k": "openStabDoor",
+       "at": [
+        3365,
+        9542,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10420
+        ]
+       }
+      },
+      {
+       "t": "Open the southern door again.",
+       "s": "Open the southern door again.",
+       "k": "openStabDoorAfterGolem",
+       "at": [
+        3365,
+        9542,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10420
+        ]
+       }
+      },
+      {
+       "t": "Clear the water channel in the south room with Thieving, then leave the room.",
+       "s": "Clear the water channel with Thieving, then leave the room.",
+       "k": "clearChannel",
+       "at": [
+        3365,
+        9538,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10407
+        ]
+       }
+      },
+      {
+       "t": "Open the door to the east and fight the Grey golem (level 75) with a slash weapon such as the scimitar; other styles barely hurt it.",
+       "s": "Open the east door and fight the Grey golem with the slash style.",
+       "k": "openSlashDoor",
+       "at": [
+        3374,
+        9547,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10421
+        ]
+       }
+      },
+      {
+       "t": "Open the eastern door again.",
+       "s": "Open the eastern door again.",
+       "k": "openSlashDoorAfterGolem",
+       "at": [
+        3374,
+        9547,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10421
+        ]
+       }
+      },
+      {
+       "t": "Clear the water channel in the east room with your pickaxe, then leave the room.",
+       "s": "Clear the water channel with your pickaxe, then leave the room.",
+       "k": "clearChannel2",
+       "at": [
+        3378,
+        9547,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10405
+        ]
+       }
+      },
+      {
+       "t": "Open the door to the north-east and fight the Black golem (level 75) with a crush weapon such as the mace; other styles barely hurt it.",
+       "s": "Open the north-east door; fight the Black golem with the crush style.",
+       "k": "openCrushDoor",
+       "at": [
+        3372,
+        9556,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10419
+        ]
+       }
+      },
+      {
+       "t": "Open the north-eastern door again.",
+       "s": "Open the north-eastern door again.",
+       "k": "openCrushDoorAfterGolem",
+       "at": [
+        3372,
+        9556,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10419
+        ]
+       }
+      },
+      {
+       "t": "Clear the water channel in the north-east room by shooting the target with Ranged or Magic, then leave the room.",
+       "s": "Shoot the target with Ranged or Magic, then leave the room.",
+       "k": "clearChannel3",
+       "at": [
+        3376,
+        9557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4763
+        ]
+       }
+      },
+      {
+       "t": "Open the door to the north near the lake.",
+       "s": "Open the door to the north near the lake.",
+       "k": "openFarNorthDoor",
+       "at": [
+        3354,
+        9558,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10423
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Use the rope on the root to enter the cave north-west of Nardah where the river turns into a waterfall.",
+       "s": "Use the rope on the root to enter the cave north-west of Nardah.",
+       "k": "enterCave",
+       "at": [
+        3370,
+        3132,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6382
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Water Spirits on the north side of the lake.",
+       "s": "Talk to the Water Spirits on the north side of the lake.",
+       "k": "speakToSpirits",
+       "at": [
+        3364,
+        9589,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4739
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Return to Nardah and speak to Awusah the Mayor.",
+       "s": "Return to Nardah and speak to Awusah the Mayor.",
+       "k": "speakToAwusah2",
+       "at": [
+        3443,
+        2915,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4756
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Take the shoes near the doorway then leave Awusah's house.",
+       "s": "Take the shoes near the doorway then leave Awusah's house.",
+       "k": "takeShoes",
+       "at": [
+        3439,
+        2913,
+        0
+       ]
+      },
+      {
+       "t": "Leave Awusah's home.",
+       "s": "Leave Awusah's home.",
+       "k": "leaveAwusah",
+       "at": [
+        3431,
+        2915,
+        0
+       ]
+      },
+      {
+       "t": "Use a knife on the shoes to cut out the sole.",
+       "s": "Use a knife on the shoes to cut out the sole.",
+       "k": "cutShoes"
+      },
+      {
+       "t": "Light your candle with the tinderbox (tiny bugs attack in the dark), then use the rope on the crevice west of Nardah.",
+       "s": "Enter the crevice to the west of Nardah.",
+       "k": "enterCrevice",
+       "at": [
+        3373,
+        2905,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10416
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Genie in the Crevice.",
+       "s": "Talk to the Genie in the Crevice.",
+       "k": "talkToGenie",
+       "at": [
+        3371,
+        9320,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4738
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to the Genie again with the sole.",
+       "s": "Talk to the Genie again with the sole.",
+       "k": "talkToGenieAgain",
+       "at": [
+        3371,
+        9320,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4738
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Return to Nardah and use the statuette on the statuette plinth in the northern house.",
+       "s": "In Nardah, use the statuette on the plinth in the northern house.",
+       "k": "useStatuette",
+       "at": [
+        3427,
+        2930,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10389
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-110": {
+   "var": [
+    "varbit",
+    2011
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "From Varrock, head north-east towards the Digsite talk to Launa by the rift. Dialogue: \"Would you like me to go down and look for your husband and son?\"",
+      "Enter the rift with your rope."
+     ]
+    },
+    {
+     "title": "Room 1 - Anger",
+     "steps": [
+      "Use weapons from the rack to kill monsters until rage bar is full. (Logging out will reset the rage bar)",
+      "When your rage bar is full you'll get a cutscene (this gives 40 Attack experience!).",
+      "Head east to the next cave."
+     ]
+    },
+    {
+     "title": "Room 2 - Fear",
+     "steps": [
+      "Look inside the dark holes, some will have a fear reaper.",
+      "Kill 5 or 6 reapers to get a cutscene.",
+      "Enter the black hole to the west."
+     ]
+    },
+    {
+     "title": "Room 3 - Confusion",
+     "steps": [
+      "Defeat confusion beasts until you find the one that takes damage. The \"fake\" ones give combat XP on missed hits and will vanish after 8 hits.",
+      "Repeat until one door remains to get the cutscene.",
+      "Enter the remaining confusing door."
+     ]
+    },
+    {
+     "title": "Room 4 - Hopelessness",
+     "steps": [
+      "Kill all the hopeless creatures 3 times each.",
+      "Cross the bridge and prepare to fight Tolna (3 level-46 monsters)."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "Kill the 3 heads.",
+      "Talk to Tolna.",
+      "Talk to him again on the surface.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Launa east of Varrock.",
+       "s": "Talk to Launa east of Varrock.",
+       "k": "talkToLauna",
+       "at": [
+        3307,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1054
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Use a rope on the rift.",
+       "s": "Use a rope on the rift.",
+       "k": "useRopeOnRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Unequip your weapon and shield, then take the anger sword from the weapon rack.",
+       "s": "Unequip your weapon and shield, then take the anger sword.",
+       "k": "takeWeapon",
+       "at": [
+        3012,
+        5244,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13993
+        ]
+       }
+      },
+      {
+       "t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills). Each anger weapon hurts only its own creature.",
+       "s": "Kill angry unicorns with the anger sword until the rage meter fills.",
+       "k": "killAnimals"
+      },
+      {
+       "t": "Kill angry giant rats with the anger mace until the rage meter fills.",
+       "s": "Kill angry giant rats with the anger mace.",
+       "k": "killRats",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1062
+        ]
+       }
+      },
+      {
+       "t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills).",
+       "s": "Kill angry unicorns with the anger sword until the rage meter fills.",
+       "k": "killUnicorn",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1061
+        ]
+       }
+      },
+      {
+       "t": "Kill angry goblins with the anger battleaxe until the rage meter fills.",
+       "s": "Kill angry goblins with the anger battleaxe.",
+       "k": "killGoblins",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1065
+        ]
+       }
+      },
+      {
+       "t": "Kill angry bears with the anger spear until the rage meter fills.",
+       "s": "Kill angry bears with the anger spear.",
+       "k": "killBears",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1060
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Use a rope on the rift.",
+       "s": "Use a rope on the rift.",
+       "k": "useRopeOnRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Unequip your weapon and shield, then take the anger sword from the weapon rack.",
+       "s": "Unequip your weapon and shield, then take the anger sword.",
+       "k": "takeWeapon",
+       "at": [
+        3012,
+        5244,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13993
+        ]
+       }
+      },
+      {
+       "t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills). Each anger weapon hurts only its own creature.",
+       "s": "Kill angry unicorns with the anger sword until the rage meter fills.",
+       "k": "killAnimals"
+      },
+      {
+       "t": "Kill angry giant rats with the anger mace until the rage meter fills.",
+       "s": "Kill angry giant rats with the anger mace.",
+       "k": "killRats",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1062
+        ]
+       }
+      },
+      {
+       "t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills).",
+       "s": "Kill angry unicorns with the anger sword until the rage meter fills.",
+       "k": "killUnicorn",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1061
+        ]
+       }
+      },
+      {
+       "t": "Kill angry goblins with the anger battleaxe until the rage meter fills.",
+       "s": "Kill angry goblins with the anger battleaxe.",
+       "k": "killGoblins",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1065
+        ]
+       }
+      },
+      {
+       "t": "Kill angry bears with the anger spear until the rage meter fills.",
+       "s": "Kill angry bears with the anger spear.",
+       "k": "killBears",
+       "at": [
+        3027,
+        5232,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1060
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Go to the next room.",
+       "s": "Go to the next room.",
+       "k": "leaveAngerRoom",
+       "at": [
+        3038,
+        5229,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13882
+        ]
+       }
+      },
+      {
+       "t": "Look inside the Dark Holes to cause fear reapers to appear. Kill 5 of them. You cannot search the same hole over and over again.",
+       "s": "Search the dark holes for fear reapers and kill 5 of them.",
+       "k": "lookInsideHoles",
+       "at": [
+        3046,
+        5240,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13896
+        ]
+       }
+      },
+      {
+       "t": "Kill the Fear Reaper.",
+       "s": "Kill the Fear Reaper.",
+       "k": "killReaper",
+       "at": [
+        3058,
+        5230,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1066
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Go to the next room.",
+       "s": "Go to the next room.",
+       "k": "leaveAngerRoom",
+       "at": [
+        3038,
+        5229,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13882
+        ]
+       }
+      },
+      {
+       "t": "Look inside the Dark Holes to cause fear reapers to appear. Kill 5 of them. You cannot search the same hole over and over again.",
+       "s": "Search the dark holes for fear reapers and kill 5 of them.",
+       "k": "lookInsideHoles",
+       "at": [
+        3046,
+        5240,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13896
+        ]
+       }
+      },
+      {
+       "t": "Kill the Fear Reaper.",
+       "s": "Kill the Fear Reaper.",
+       "k": "killReaper",
+       "at": [
+        3058,
+        5230,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1066
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Continue to the next room.",
+       "s": "Continue to the next room.",
+       "k": "leaveFearRoom",
+       "at": [
+        3046,
+        5236,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13898
+        ]
+       }
+      },
+      {
+       "t": "Attack the confusion beasts until you find one which takes damage, and kill it. The others will take 8 hits to die.",
+       "s": "Find the confusion beast that takes damage and kill it.",
+       "k": "killRealConfusionBeast",
+       "at": [
+        3055,
+        5199,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1067
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Continue to the next room.",
+       "s": "Continue to the next room.",
+       "k": "leaveFearRoom",
+       "at": [
+        3046,
+        5236,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13898
+        ]
+       }
+      },
+      {
+       "t": "Attack the confusion beasts until you find one which takes damage, and kill it. The others will take 8 hits to die.",
+       "s": "Find the confusion beast that takes damage and kill it.",
+       "k": "killRealConfusionBeast",
+       "at": [
+        3055,
+        5199,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1067
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Leave the room through the confusing door.",
+       "s": "Leave the room through the confusing door.",
+       "k": "leaveConfusionRoom",
+       "at": [
+        3051,
+        5200,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13912
+        ]
+       }
+      },
+      {
+       "t": "Kill each hopeless creature 3 times.",
+       "s": "Kill each hopeless creature 3 times.",
+       "k": "killHopelessCreatures",
+       "at": [
+        3087,
+        5198,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1072
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Leave the room through the confusing door.",
+       "s": "Leave the room through the confusing door.",
+       "k": "leaveConfusionRoom",
+       "at": [
+        3051,
+        5200,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13912
+        ]
+       }
+      },
+      {
+       "t": "Kill each hopeless creature 3 times.",
+       "s": "Kill each hopeless creature 3 times.",
+       "k": "killHopelessCreatures",
+       "at": [
+        3087,
+        5198,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1072
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Continue through the exit of the room.",
+       "s": "Continue through the exit of the room.",
+       "k": "leaveHopelessRoom",
+       "at": [
+        3021,
+        5188,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13933
+        ]
+       }
+      },
+      {
+       "t": "Kill all three of Tolna's heads.",
+       "s": "Kill all three of Tolna's heads.",
+       "k": "killHeads",
+       "at": [
+        2984,
+        5212,
+        1
+       ],
+       "hl": {
+        "npc": [
+         1075
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Continue through the exit of the room.",
+       "s": "Continue through the exit of the room.",
+       "k": "leaveHopelessRoom",
+       "at": [
+        3021,
+        5188,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13933
+        ]
+       }
+      },
+      {
+       "t": "Kill all three of Tolna's heads.",
+       "s": "Kill all three of Tolna's heads.",
+       "k": "killHeads",
+       "at": [
+        2984,
+        5212,
+        1
+       ],
+       "hl": {
+        "npc": [
+         1075
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 11,
+     "do": [
+      {
+       "t": "Enter the rift.",
+       "s": "Enter the rift.",
+       "k": "enterRift",
+       "at": [
+        3310,
+        3452,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13968
+        ]
+       }
+      },
+      {
+       "t": "Talk to Tolna.",
+       "s": "Talk to Tolna.",
+       "k": "talkToTolna",
+       "at": [
+        2984,
+        5212,
+        1
+       ],
+       "hl": {
+        "npc": [
+         1057
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Talk to Tolna outside the rift.",
+       "s": "Talk to Tolna outside the rift.",
+       "k": "talkToTolnaAgain",
+       "at": [
+        3307,
+        3454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1058
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-111": {
+   "var": [
+    "varbit",
+    3311
+   ],
+   "route": [
+    {
+     "title": "The jester outfit",
+     "steps": [
+      "Talk to Mord Gunnars at the most northern dock in Rellekka to be taken to Jatizso. Dialogue: \"Can you ferry me to Jatizso?\"",
+      "Talk to King Gjuki Sorvott IV in the checkered floor room. His cat will intervene.",
+      "Use the raw tuna on the King's cat.",
+      "Speak to the King.",
+      "Give him the required ores.",
+      "Take all four pieces of the jester outfit from the chest behind the king's throne.",
+      "Quick travel back to Rellekka via Mord Gunnars at the docks to the south."
+     ]
+    },
+    {
+     "title": "The spymaster's first task",
+     "steps": [
+      "Quick travel to Neitiznot via Maria Gunnars on the docks next to Mord.",
+      "Remove anything from your weapon and shield slots and put on the Jester outfit (hat, boots, tights, top)",
+      "Speak with Slug Hemligssen north of the bank. Dialogue: \"Free stuff please.\", \"I am ready.\"",
+      "Talk to Mawnis Burowgar in the building south of the bank.",
+      "During the cutscene, follow the commands Mawnis gives using the right-side panel.",
+      "Return to Slug Hemligssen. He will give you 2500 coins. Dialogue: \"Yes I have.\", \"They will be ready in two days.\", \"Seventeen militia have been trained.\", \"There are two bridges to repair.\","
+     ]
+    },
+    {
+     "title": "Bridge repairs",
+     "steps": [
+      "Speak to Mawnis Burowgar again without the Jester Outfit",
+      "Speak to Mawnis Burowgar with the ropes, split logs, and knife in your inventory with at least one empty inventory slot.",
+      "Speak to Thakkrad to learn how to repair the bridges. Dialogue: \"How do I repair these bridges again?\"",
+      "Travel north, across the rope bridge and repair the broken bridges on the east and west sides of the island (right-click option to repair).",
+      "Talk to Mawnis Burowgar.",
+      "Quick travel back to Rellekka via Maria Gunnars at the dock to the south-west."
+     ]
+    },
+    {
+     "title": "The king's tax collector",
+     "steps": [
+      "Quick travel to Jatizso via Mord.",
+      "Speak with King Gjuki Sorvott IV in the building west of the bank.",
+      "Tax the shop keepers of Jatizso:",
+      "Talk to King Gjuki Sorvott IV.",
+      "Collect taxes from the following people for 1,000:",
+      "Speak with King Gjuki Sorvott IV.",
+      "Quick travel back to Rellekka via Mord."
+     ]
+    },
+    {
+     "title": "The spymaster's second task",
+     "steps": [
+      "Quick travel to Neitiznot via Maria.",
+      "Speak with Spymaster Slug Hemligssen again.",
+      "Equip only the jester outfit again.",
+      "Speak with Mawnis to induce another Jester cutscene.",
+      "Speak with Slug once again. Dialogue: \"Yes, I am.\", \"They are in a secluded bay, near Etceteria.\", \"They will be given some potions.\", \"I have been helping Neitiznot.\"",
+      "Ferry back to Rellekka and then to Jatizso.",
+      "Speak to King Gjuki Sorvott IV to obtain the royal decree (1 inv spot needed, otherwise you have to repeat dialogue).",
+      "Travel back to Neitiznot and speak with Mawnis. (Don't forget to take off the jester outfit)",
+      "Buy yak-hide armour (top and leggings), along with the Neitiznot shield from the Grand Exchange, or for Ironmen:",
+      "Speak with Mawnis, who will instruct you to craft a shield. For Ironmen:",
+      "Speak with Mawnis again."
+     ]
+    },
+    {
+     "title": "The troll king",
+     "steps": [
+      "Equip the Neitiznot shield and combat items to fight the Ice Troll King.",
+      "Use Protect from Melee while running to the east side cave entrance of the farthest north isle.",
+      "Enter the cave to start a cutscene.",
+      "Kill ten trolls, you will see a message saying \"You have defeated enough trolls to attack the King.\"",
+      "Turn on Protect from Missiles before crossing the bridge.",
+      "Turn on Protect from Magic for the duration of the fight. Kill the troll king. DO NOT use Protect from Melee because King will use the long distance attack as Dad does.",
+      "Decapitate the troll king's corpse.",
+      "Return to Mawnis Burowgar.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Mord Gunnars on a pier in north Rellekka.",
+       "s": "Talk to Mord Gunnars on a pier in north Rellekka.",
+       "k": "talkToMord",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizso",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjuki",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizso",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjuki",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizso",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "k": "continueTalkingToGjuki",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizso",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Bring King Gjuki Sorvott IV the ores for your Mining level: 8 tin ore at level 1, 7 coal at 2-54, or 6 mithril ore at 55 or more.",
+       "s": "Bring King Gjuki Sorvott IV the ores for your Mining level.",
+       "k": "bringOreToGjuki",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizso",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Talk to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiAfterOre",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizso",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Search the chest behind Gjuki's throne for a silly jester outfit.",
+       "s": "Search the chest behind Gjuki's throne for a silly jester outfit.",
+       "k": "getJesterOutfit",
+       "at": [
+        2407,
+        3800,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21299
+        ]
+       }
+      },
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Talk to Slug Hemligssen wearing nothing but your Silly Jester outfit.",
+       "s": "Talk to Slug Hemligssen wearing nothing but your Silly Jester outfit.",
+       "k": "talkToSlug",
+       "at": [
+        2335,
+        3811,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1895
+        ]
+       }
+      },
+      {
+       "t": "Perform the actions that Mawnis requests of you.",
+       "s": "Perform the actions that Mawnis requests of you.",
+       "k": "performForMawnis"
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizso",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Search the chest behind Gjuki's throne for a silly jester outfit.",
+       "s": "Search the chest behind Gjuki's throne for a silly jester outfit.",
+       "k": "getJesterOutfit",
+       "at": [
+        2407,
+        3800,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21299
+        ]
+       }
+      },
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mawnis in Neitiznot to start spying on him.",
+       "s": "Talk to Mawnis in Neitiznot to start spying on him.",
+       "k": "goSpyOnMawnis",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      },
+      {
+       "t": "Perform the actions that Mawnis requests of you.",
+       "s": "Perform the actions that Mawnis requests of you.",
+       "k": "performForMawnis"
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Report back to Slug Hemligssen.",
+       "s": "Report back to Slug Hemligssen.",
+       "k": "tellSlugReport1",
+       "at": [
+        2335,
+        3811,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Report back to Slug Hemligssen.",
+       "s": "Report back to Slug Hemligssen.",
+       "k": "tellSlugReport1",
+       "at": [
+        2335,
+        3811,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Report back to Slug Hemligssen.",
+       "s": "Report back to Slug Hemligssen.",
+       "k": "tellSlugReport1",
+       "at": [
+        2335,
+        3811,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Take off the jester outfit, and talk to Mawnis.",
+       "s": "Take off the jester outfit, and talk to Mawnis.",
+       "k": "talkToMawnis",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Bring Mawnis the 8 split logs, 8 rope, and a knife.",
+       "s": "Bring Mawnis the 8 split logs, 8 rope, and a knife.",
+       "k": "talkToMawnisWithLogs",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Bring Mawnis the 8 split logs, 8 rope, and a knife.",
+       "s": "Bring Mawnis the 8 split logs, 8 rope, and a knife.",
+       "k": "talkToMawnisWithLogs",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Bring Mawnis the 8 split logs, 8 rope, and a knife.",
+       "s": "Bring Mawnis the 8 split logs, 8 rope, and a knife.",
+       "k": "talkToMawnisWithLogs",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mawnis.",
+       "s": "Talk to Mawnis.",
+       "k": "talkToMawnisAfterItems",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Right-click repair the bridges to the north of Neitiznot. Protect from Missiles before doing this as you'll automatically cross the aggressive trolls.",
+       "s": "Repair the bridges north of Neitiznot; pray Protect from Missiles.",
+       "k": "repairBridge1",
+       "at": [
+        2314,
+        3840,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21310
+        ]
+       }
+      },
+      {
+       "t": "Right-click repair the bridges to the north of Neitiznot; pray Protect from Missiles against the trolls' stones first.",
+       "s": "Repair the bridges north of Neitiznot; pray Protect from Missiles.",
+       "k": "repairBridge2",
+       "at": [
+        2355,
+        3840,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21312
+        ]
+       }
+      },
+      {
+       "t": "Report back to Mawnis.",
+       "s": "Report back to Mawnis.",
+       "k": "talkToMawnisAfterRepair",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznot",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizso",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Report back to Mawnis.",
+       "s": "Report back to Mawnis.",
+       "k": "talkToMawnisAfterRepair",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizsoToReport",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiToReport",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Rellekka with Maria.",
+       "s": "Travel back to Rellekka with Maria.",
+       "k": "leaveNeitiznotToReport",
+       "at": [
+        2311,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 170,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizsoToReport",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiToReport",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Rellekka with Maria.",
+       "s": "Travel back to Rellekka with Maria.",
+       "k": "leaveNeitiznotToReport",
+       "at": [
+        2311,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizsoToReport",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiToReport",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Rellekka with Maria.",
+       "s": "Travel back to Rellekka with Maria.",
+       "k": "leaveNeitiznotToReport",
+       "at": [
+        2311,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 190,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizsoToReport",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiToReport",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Rellekka with Maria.",
+       "s": "Travel back to Rellekka with Maria.",
+       "k": "leaveNeitiznotToReport",
+       "at": [
+        2311,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 200,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizsoToReport",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Collect 5000 coins from Keepa in north east Jatizso.",
+       "s": "Collect 5000 coins from Keepa in north east Jatizso.",
+       "k": "collectFromKeepa",
+       "at": [
+        2417,
+        3816,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1945
+        ]
+       }
+      },
+      {
+       "t": "Collect 5000 coins from Vanligga north of Gjuki's building.",
+       "s": "Collect 5000 coins from Vanligga north of Gjuki's building.",
+       "k": "collectFromVanligga",
+       "at": [
+        2405,
+        3813,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1990
+        ]
+       }
+      },
+      {
+       "t": "Collect 6000 coins from Skuli in north west Jatizso.",
+       "s": "Collect 6000 coins from Skuli in north west Jatizso.",
+       "k": "collectFromSkuli",
+       "at": [
+        2395,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1944
+        ]
+       }
+      },
+      {
+       "t": "Collect 8000 coins from Hring Hring in south west Jatizso.",
+       "s": "Collect 8000 coins from Hring Hring in south west Jatizso.",
+       "k": "collectFromHring",
+       "at": [
+        2397,
+        3797,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1941
+        ]
+       }
+      },
+      {
+       "t": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiAfterCollection1",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 210,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizsoToReport",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Collect tax from Hring Hring in south west Jatizso.",
+       "s": "Collect tax from Hring Hring in south west Jatizso.",
+       "k": "collectFromHringAgain",
+       "at": [
+        2397,
+        3797,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1941
+        ]
+       }
+      },
+      {
+       "t": "Collect tax from Raum in south west Jatizso.",
+       "s": "Collect tax from Raum in south west Jatizso.",
+       "k": "collectFromRaum",
+       "at": [
+        2395,
+        3797,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1943
+        ]
+       }
+      },
+      {
+       "t": "Collect tax from Skuli in north west Jatizso.",
+       "s": "Collect tax from Skuli in north west Jatizso.",
+       "k": "collectFromSkuliAgain",
+       "at": [
+        2395,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1944
+        ]
+       }
+      },
+      {
+       "t": "Collect tax from Keepa in north east Jatizso.",
+       "s": "Collect tax from Keepa in north east Jatizso.",
+       "k": "collectFromKeepaAgain",
+       "at": [
+        2417,
+        3816,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1945
+        ]
+       }
+      },
+      {
+       "t": "Collect tax from Flossi in north east Jatizso.",
+       "s": "Collect tax from Flossi in north east Jatizso.",
+       "k": "collectFromFlosi",
+       "at": [
+        2418,
+        3813,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1942
+        ]
+       }
+      },
+      {
+       "t": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiAfterCollection2",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 230,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotToSpyAgain",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoToSpyAgain",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Talk to Slug Hemligssen wearing nothing but your Silly Jester outfit.",
+       "s": "Talk to Slug Hemligssen wearing nothing but your Silly Jester outfit.",
+       "k": "talkToSlugToSpyAgain",
+       "at": [
+        2335,
+        3811,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 235,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotToSpyAgain",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoToSpyAgain",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mawnis to start spying on him.",
+       "s": "Talk to Mawnis to start spying on him.",
+       "k": "goSpyOnMawnisAgain",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      },
+      {
+       "t": "Perform the actions that Mawnis requests of you.",
+       "s": "Perform the actions that Mawnis requests of you.",
+       "k": "performForMawnisAgain"
+      }
+     ]
+    },
+    {
+     "at": 240,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotToSpyAgain",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoToSpyAgain",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Report to Slug Hemligssen.",
+       "s": "Report to Slug Hemligssen.",
+       "k": "reportBackToSlugAgain",
+       "at": [
+        2335,
+        3811,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 250,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotToSpyAgain",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoToSpyAgain",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Report to Slug Hemligssen.",
+       "s": "Report to Slug Hemligssen.",
+       "k": "reportBackToSlugAgain",
+       "at": [
+        2335,
+        3811,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 260,
+     "do": [
+      {
+       "t": "Travel to Jatizso with Mord.",
+       "s": "Travel to Jatizso with Mord.",
+       "k": "travelToJatizsoAfterSpy2",
+       "at": [
+        2644,
+        3709,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1900
+        ]
+       }
+      },
+      {
+       "t": "Travel back to Rellekka with Maria.",
+       "s": "Travel back to Rellekka with Maria.",
+       "k": "returnToRellekkaFromNeitiznotAfterSpy2",
+       "at": [
+        2311,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1882
+        ]
+       }
+      },
+      {
+       "t": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "s": "Report back to King Gjuki Sorvott IV on Jatizso.",
+       "k": "talkToGjukiAfterSpy2",
+       "at": [
+        2407,
+        3804,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 270,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotWithDecree",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoWithDecree",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Take off your jester outfit, and talk to Mawnis.",
+       "s": "Take off your jester outfit, and talk to Mawnis.",
+       "k": "talkToMawnisWithDecree",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 275,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotAfterDecree",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoAfterDecree",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Take off your jester outfit, and talk to Mawnis.",
+       "s": "Take off your jester outfit, and talk to Mawnis.",
+       "k": "talkToMawnisAfterDecree",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 280,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotAfterDecree",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoAfterDecree",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mawnis with full yak-hide armour.",
+       "s": "Talk to Mawnis with full yak-hide armour.",
+       "k": "getYakArmour",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 290,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotAfterDecree",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Return to Rellekka with Mord.",
+       "s": "Return to Rellekka with Mord.",
+       "k": "returnToRellekkaFromJatizsoAfterDecree",
+       "at": [
+        2420,
+        3781,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1940
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mawnis with a Neitiznot Shield.",
+       "s": "Talk to Mawnis with a Neitiznot Shield.",
+       "k": "makeShield",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 300,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotAfterDecree",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave in the north east of the islands. Be prepared in your yak armour, Neitiznot shield, and a melee weapon.",
+       "s": "Enter the north-east cave in yak armour, with the shield.",
+       "k": "enterCave",
+       "at": [
+        2402,
+        3890,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21584
+        ]
+       }
+      },
+      {
+       "t": "Kill 10 ice trolls in the multicombat cave; honour guards help, and the Neitiznot shield cuts their thrown stones from 6 to 2.",
+       "s": "Kill 10 ice trolls in the multicombat cave.",
+       "k": "killTrolls"
+      },
+      {
+       "t": "Cross the rope bridge. Be prepared to fight the Ice Troll King. Use the Protect from Magic prayer for the fight.",
+       "s": "Cross the rope bridge; pray Protect from Magic against the King.",
+       "k": "enterKingRoom",
+       "at": [
+        2385,
+        10263,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21316
+        ]
+       }
+      },
+      {
+       "t": "Kill the king. Use the Protect from Magic prayer for the fight.",
+       "s": "Kill the king. Use the Protect from Magic prayer for the fight.",
+       "k": "killKing",
+       "at": [
+        2386,
+        10249,
+        1
+       ],
+       "hl": {
+        "npc": [
+         5822
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 310,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotAfterDecree",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave in the north east of the islands. Be prepared in your yak armour, Neitiznot shield, and a melee weapon.",
+       "s": "Enter the north-east cave in yak armour, with the shield.",
+       "k": "enterCave",
+       "at": [
+        2402,
+        3890,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21584
+        ]
+       }
+      },
+      {
+       "t": "Kill 10 ice trolls in the multicombat cave; honour guards help, and the Neitiznot shield cuts their thrown stones from 6 to 2.",
+       "s": "Kill 10 ice trolls in the multicombat cave.",
+       "k": "killTrolls"
+      },
+      {
+       "t": "Cross the rope bridge. Be prepared to fight the Ice Troll King. Use the Protect from Magic prayer for the fight.",
+       "s": "Cross the rope bridge; pray Protect from Magic against the King.",
+       "k": "enterKingRoom",
+       "at": [
+        2385,
+        10263,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21316
+        ]
+       }
+      },
+      {
+       "t": "Kill the king. Use the Protect from Magic prayer for the fight.",
+       "s": "Kill the king. Use the Protect from Magic prayer for the fight.",
+       "k": "killKing",
+       "at": [
+        2386,
+        10249,
+        1
+       ],
+       "hl": {
+        "npc": [
+         5822
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 320,
+     "do": [
+      {
+       "t": "Travel to Neitiznot with Maria Gunnars.",
+       "s": "Travel to Neitiznot with Maria Gunnars.",
+       "k": "travelToNeitiznotAfterDecree",
+       "at": [
+        2644,
+        3710,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1883
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave in the north east of the islands. Be prepared in your yak armour, Neitiznot shield, and a melee weapon.",
+       "s": "Enter the north-east cave in yak armour, with the shield.",
+       "k": "enterCave",
+       "at": [
+        2402,
+        3890,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21584
+        ]
+       }
+      },
+      {
+       "t": "Kill 10 ice trolls in the multicombat cave; honour guards help, and the Neitiznot shield cuts their thrown stones from 6 to 2.",
+       "s": "Kill 10 ice trolls in the multicombat cave.",
+       "k": "killTrolls"
+      },
+      {
+       "t": "Cross the rope bridge. Be prepared to fight the Ice Troll King. Use the Protect from Magic prayer for the fight.",
+       "s": "Cross the rope bridge; pray Protect from Magic against the King.",
+       "k": "enterKingRoom",
+       "at": [
+        2385,
+        10263,
+        1
+       ],
+       "hl": {
+        "obj": [
+         21316
+        ]
+       }
+      },
+      {
+       "t": "Decapitate the king's head.",
+       "s": "Decapitate the king's head.",
+       "k": "decapitateKing",
+       "hl": {
+        "obj": [
+         21622
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 325,
+     "do": [
+      {
+       "t": "Talk to Mawnis with the Ice Troll King's head to complete the quest.",
+       "s": "Talk to Mawnis with the Ice Troll King's head to complete the quest.",
+       "k": "finishQuest",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 330,
+     "do": [
+      {
+       "t": "Talk to Mawnis to complete the quest.",
+       "s": "Talk to Mawnis to complete the quest.",
+       "k": "finishQuestGivenHead",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 331,
+     "do": [
+      {
+       "t": "Talk to Mawnis to complete the quest.",
+       "s": "Talk to Mawnis to complete the quest.",
+       "k": "finishQuestGivenHead",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 332,
+     "do": [
+      {
+       "t": "Talk to Mawnis to complete the quest.",
+       "s": "Talk to Mawnis to complete the quest.",
+       "k": "finishQuestGivenHead",
+       "at": [
+        2335,
+        3800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1878
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: item and bonus infoboxes (Bucket infobox_item, infobox_bonuses), shops (storeline, infobox_shop), requirements from the articles",
-  "updated": "2026-11-24",
+  "updated": "2026-12-05",
   "items": [
     {
       "id": 1205,
@@ -6178,6 +6178,32 @@
       "prayer": 5,
       "speed": 5,
       "iconUrl": "https://oldschool.runescape.wiki/images/Silver_sickle_(b).png"
+    },
+    {
+      "id": 7806,
+      "name": "Anger sword",
+      "slot": "weapon",
+      "kind": "quest",
+      "reqFrom": "Anger sword",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": 2,
+        "slash": 2,
+        "crush": 2,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 2,
+        "crush": 1,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 0,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Anger_sword.png"
     },
     {
       "id": 10150,
