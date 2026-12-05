@@ -155958,7 +155958,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylas",
        "at": [
         2892,
@@ -155978,7 +155978,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylas",
        "at": [
         2892,
@@ -155998,7 +155998,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylas",
        "at": [
         2892,
@@ -156018,7 +156018,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylas",
        "at": [
         2892,
@@ -156038,7 +156038,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylas",
        "at": [
         2892,
@@ -156208,7 +156208,7 @@
       },
       {
        "t": "Enter the witch's house.",
-       "s": "Enter the witch's house.",
+       "s": "Enter the witch's house",
        "k": "enterWitchsHouse",
        "at": [
         2900,
@@ -156223,7 +156223,7 @@
       },
       {
        "t": "Go down the ladder to the basement.",
-       "s": "Go down the ladder to the basement.",
+       "s": "Go down the ladder to the basement",
        "k": "enterWitchBasement",
        "at": [
         2907,
@@ -156333,7 +156333,7 @@
       },
       {
        "t": "Climb back up the ladder.",
-       "s": "Climb back up the ladder.",
+       "s": "Climb back up the ladder",
        "k": "leaveBasement",
        "at": [
         2907,
@@ -156543,7 +156543,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylasAfterGivingItems",
        "at": [
         2892,
@@ -156563,7 +156563,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylasAfterGivingItems",
        "at": [
         2892,
@@ -156583,7 +156583,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylasAfterGivingItems",
        "at": [
         2892,
@@ -156603,7 +156603,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylasAfterGivingItems",
        "at": [
         2892,
@@ -156623,7 +156623,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylasAfterGivingItems",
        "at": [
         2892,
@@ -156778,7 +156778,7 @@
      "do": [
       {
        "t": "Talk to Sylas in Taverley.",
-       "s": "Talk to Sylas in Taverley.",
+       "s": "Talk to Sylas in Taverley",
        "k": "talkToSylasFinish",
        "at": [
         2892,
@@ -156853,7 +156853,7 @@
       "Talk to Odd Mushroom.Dialogue: \"I'll never leave you.\"",
       "Talk to Snowflake.Dialogue: \"So I can't teleport, and I may lose stuff? Okay.\"",
       "Fight Don't Know What. Use Protect from Missiles and damage him with melee or Ranged.",
-      "Fight Mother. Activate Protect from Missiles. Grab a bucket from the pile and use it on the large barrel of water. Then use the bucket of water on the Fire of Domination to extinguish it, which then makes your attacks effective. Mother will stun the player and drain some Prayer points if able to get into melee range, therefore it's preferred to fight back with Ranged while running from Mother. He can also be safespotted by trapping him east of the staircase and standing immediately south of the stairs in the western-most square."
+      "Fight Mother under Protect from Missiles. Grab a bucket from the pile, fill it at the large barrel of water and use it on the Fire of Domination to put it out; then your attacks hurt her. She stuns you and drains Prayer."
      ]
     },
     {
