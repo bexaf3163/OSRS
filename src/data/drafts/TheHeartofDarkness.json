@@ -1,0 +1,2258 @@
+{
+ "quest": "The Heart of Darkness",
+ "status": "draft",
+ "sources": {
+  "questHelper": "077d2357b4bdecf3ac7960d8ae8f02e277e4954f",
+  "wiki": {
+   "title": "The Heart of Darkness",
+   "revision": 15391669
+  },
+  "quickGuide": {
+   "title": "The Heart of Darkness/Quick guide",
+   "revision": 15227052
+  }
+ },
+ "step": {
+  "title": "The Heart of Darkness",
+  "type": "quest",
+  "qp": 2,
+  "membersOnly": true,
+  "wikiUrl": "https://oldschool.runescape.wiki/w/The_Heart_of_Darkness",
+  "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Heart_of_Darkness/Quick_guide",
+  "mapLocation": {
+   "x": 1453,
+   "y": 3173,
+   "plane": 0,
+   "label": "Talk to Prince Itzla Arkan at the Teomat."
+  },
+  "npc": {
+   "nameEn": "Prince Itzla Arkan"
+  },
+  "itemsRequired": [
+   {
+    "nameEn": "coins",
+    "amount": 30,
+    "wikiItemId": 995,
+    "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+    "note": "30 coins"
+   }
+  ],
+  "foes": [
+   "Emissary Brawler",
+   "Emissary Conjurer",
+   "Prince Itzla Arkan",
+   "Amoxliatl"
+  ]
+ },
+ "stages": {
+  "var": [
+   "varbit",
+   11117
+  ],
+  "route": [
+   {
+    "title": "Starting out",
+    "steps": [
+     "Talk to Prince Itzla Arkan at the Teomat to start the quest. Dialogue:",
+     "Talk to him again after the cutscene.",
+     "Travel to the Quetzacalli Gorge (There is a Quetzal landing site that is automatically unlocked).",
+     "Talk to the bartender in the south-west pub and ask to rent the room for 30 coins. Dialogue: \"I'd like to rent the basement room.\", \"I'll take it.\"",
+     "Enter the south-eastern room in the same building (there is no basement) and rest on the bed.",
+     "Talk to the Prince.",
+     "Talk to the shopkeeper in the general store east of the pub about help. Dialogue: \"I hear you can offer help to those in need.\"",
+     "Return to the rented room in the pub and talk to the Prince again.",
+     "Go through the large gate to the north and run all the way east to the Tower of Ascension and talk to the Prince Dialogue: \"Alright, I'll get mingling.\" (just outside the entrance to the tower with the dungeon icon on the minimap).",
+     "Talk to the nearby recruits, Nova, Sergius, Felius, and Caritta.",
+     "Talk to the Prince again Dialogue: \"Could you remind me what Ximoua is?\" (make sure you don't have a pet following you, or you'll be unable to proceed)",
+     "Enter the tower to the west and talk to Forebearer Janus and climb the stairs."
+    ]
+   },
+   {
+    "title": "The First Trial",
+    "steps": [
+     "Use the key to open the south-eastern gate, open the chest to receive a book and scrap of paper",
+     "Open the south-western chest with a keyword. The solution is different for each player.",
+     "Read the poem, then talk to Prince Itzla",
+     "Open the north-western chest with the code, the code is unique for each person.",
+     "Combine the scraps of paper to reveal the passcode.",
+     "Speak the passcode to Forebearer Janus on the current floor. Do not go downstairs to speak with him as this will reset the trial."
+    ]
+   },
+   {
+    "title": "The Second Trial",
+    "steps": [
+     "This is a wave-based combat trial, with melee and mage enemies attacking two at a time, then four at a time. Some of them do a 3x3 AOE attack which can be dodged. Use the bandages from the medical boxes around the room to heal Prince Itzla by left click Healing him during the fight as needed.",
+     "Speak to Forebearer Janus again to start the next trial."
+    ]
+   },
+   {
+    "title": "The Third Trial",
+    "steps": [
+     "Talk to the prince",
+     "You must question each member of the cult to work out who the traitor is. Choose the person who mentions anything about Mictl as this is not part of the Emissaries' beliefs.",
+     "Once you question each one, you'll be given the option to accuse them while talking to them."
+    ]
+   },
+   {
+    "title": "The Final Trial",
+    "steps": [
+     "Fight Prince Itzla.",
+     "Talk to Forebearer Janus.",
+     "Search the chest south to obtain a set of Twilight Emissary robes.",
+     "Equip the emissary robes, speak to Prince Itzla to have him follow you, and then enter the temple to the east.",
+     "After the cutscene, speak with Prince Itzla and then speak with Forebearer Fides.",
+     "Enter the ruins south of the temple and go down the stairs."
+    ]
+   },
+   {
+    "title": "Ice Dungeon",
+    "steps": [
+     "Take a pickaxe from the barrel near the entrance.",
+     "Mine the rocks.",
+     "Run past the Frost Nagua and the spikes and pull the first lever.",
+     "Climb-Down the Ledge, run past the frost crabs while avoiding the traps.",
+     "Slide along the icy ledge, and then enter the room in the north-east and pull the second lever.",
+     "Continue through the cave and jump over the frozen platforms to get to the west side.",
+     "Climb down another ledge, and run into the north-western room with stone chests to pull the third lever",
+     "Walk south-west to the large gate and pull the fourth lever located on the northern wall next to the gate. Note: If you forgot a lever, not all braziers will be lit and the gate will be closed."
+    ]
+   },
+   {
+    "title": "Statue Puzzle",
+    "steps": [
+     "Walk west through the gate and search urns to collect three coloured icons.",
+     "Fix the broken statues in the western area with the corresponding coloured icons.",
+     "Inspect the four markings in the four corners of the area. The first word describes the order in which to activate the four statues to open the frozen door.",
+     "Go through the door, prepared to fight the final boss."
+    ]
+   },
+   {
+    "title": "Final Boss",
+    "steps": [
+     "Fight the Amoxliatl.",
+     "Head to the Sunrise Palace and speak to Servius, Teokan of Ralos to finish up the quest."
+    ]
+   }
+  ],
+  "stages": [
+   {
+    "at": 0,
+    "do": [
+     {
+      "t": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "s": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "k": "talkToItzlaAtTeomat",
+      "at": [
+       1454,
+       3173,
+       0
+      ],
+      "hl": {
+       "npc": [
+        12896
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 2,
+    "do": [
+     {
+      "t": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "s": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "k": "talkToItzlaAtTeomat",
+      "at": [
+       1454,
+       3173,
+       0
+      ],
+      "hl": {
+       "npc": [
+        12896
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 4,
+    "do": [
+     {
+      "t": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "s": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "k": "talkToItzlaAtTeomat",
+      "at": [
+       1454,
+       3173,
+       0
+      ],
+      "hl": {
+       "npc": [
+        12896
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 6,
+    "do": [
+     {
+      "t": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "s": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal.",
+      "k": "talkToItzlaAtTeomat",
+      "at": [
+       1454,
+       3173,
+       0
+      ],
+      "hl": {
+       "npc": [
+        12896
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 8,
+    "do": [
+     {
+      "t": "Talk to the Bartender in the pub in the Gorge.",
+      "s": "Talk to the Bartender in the pub in the Gorge.",
+      "k": "talkToBartender",
+      "at": [
+       1499,
+       3224,
+       0
+      ],
+      "hl": {
+       "npc": [
+        14020
+       ]
+      }
+     },
+     {
+      "t": "Travel on Renu to the Quetzacalli Gorge.",
+      "s": "Travel on Renu to the Quetzacalli Gorge.",
+      "k": "travelToGorge",
+      "at": [
+       1437,
+       3169,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13348
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 10,
+    "do": [
+     {
+      "t": "Talk to the Bartender in the pub in the Gorge.",
+      "s": "Talk to the Bartender in the pub in the Gorge.",
+      "k": "talkToBartender",
+      "at": [
+       1499,
+       3224,
+       0
+      ],
+      "hl": {
+       "npc": [
+        14020
+       ]
+      }
+     },
+     {
+      "t": "Travel on Renu to the Quetzacalli Gorge.",
+      "s": "Travel on Renu to the Quetzacalli Gorge.",
+      "k": "travelToGorge",
+      "at": [
+       1437,
+       3169,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13348
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 12,
+    "do": [
+     {
+      "t": "Rest in the bed in the south-eastern room of the pub.",
+      "s": "Rest in the bed in the south-eastern room of the pub.",
+      "k": "restOnBed",
+      "at": [
+       1505,
+       3225,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55374
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 14,
+    "do": [
+     {
+      "t": "Talk to Prince Itzla Arkan in the bedroom.",
+      "s": "Talk to Prince Itzla Arkan in the bedroom.",
+      "k": "talkToPrinceAfterRest",
+      "at": [
+       1505,
+       3223,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 16,
+    "do": [
+     {
+      "t": "Talk to Prince Itzla Arkan in the bedroom.",
+      "s": "Talk to Prince Itzla Arkan in the bedroom.",
+      "k": "talkToPrinceAfterRest",
+      "at": [
+       1505,
+       3223,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 18,
+    "do": [
+     {
+      "t": "Talk to the shopkeeper east of the pub.",
+      "s": "Talk to the shopkeeper east of the pub.",
+      "k": "talkToShopkeeper",
+      "at": [
+       1517,
+       3223,
+       0
+      ],
+      "hl": {
+       "npc": [
+        14021
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 20,
+    "do": [
+     {
+      "t": "Return to Prince Itzla Arkan in the bedroom.",
+      "s": "Return to Prince Itzla Arkan in the bedroom.",
+      "k": "talkToPrinceInPubAgain",
+      "at": [
+       1505,
+       3223,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 22,
+    "do": [
+     {
+      "t": "Travel past the proudspire to the east to the Tower of Ascension. Talk to the prince there.",
+      "s": "Travel past the proudspire to the east to the Tower of Ascension. Talk to the prince there.",
+      "k": "talkToPrinceAtTower",
+      "at": [
+       1656,
+       3219,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     },
+     {
+      "t": "Before going to the tower, build the landing site in the north of the salvager overlook.",
+      "s": "Before going to the tower, build the landing site in the north of the salvager overlook.",
+      "k": "buildSalvagerOverlookLandingSite",
+      "at": [
+       1613,
+       3302,
+       0
+      ],
+      "hl": {
+       "obj": [
+        52816
+       ]
+      }
+     },
+     {
+      "t": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook.",
+      "s": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook.",
+      "k": "talkToPrinceAtTowerAfterLanding",
+      "at": [
+       1656,
+       3219,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 24,
+    "do": [
+     {
+      "t": "Talk to Nova outside the tower.",
+      "s": "Talk to Nova outside the tower.",
+      "k": "talkToNova",
+      "at": [
+       1659,
+       3224,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13704
+       ]
+      }
+     },
+     {
+      "t": "Talk to Sergius outside the tower.",
+      "s": "Talk to Sergius outside the tower.",
+      "k": "talkToSergius",
+      "at": [
+       1659,
+       3224,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13702
+       ]
+      }
+     },
+     {
+      "t": "Talk to Caritta outside the tower.",
+      "s": "Talk to Caritta outside the tower.",
+      "k": "talkToCaritta",
+      "at": [
+       1659,
+       3224,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13701
+       ]
+      }
+     },
+     {
+      "t": "Talk to Felius outside the tower.",
+      "s": "Talk to Felius outside the tower.",
+      "k": "talkToFelius",
+      "at": [
+       1659,
+       3224,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13700
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 26,
+    "do": [
+     {
+      "t": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook again.",
+      "s": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook again.",
+      "k": "talkToPrinceAfterRecruits",
+      "at": [
+       1656,
+       3219,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 28,
+    "do": [
+     {
+      "t": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook again.",
+      "s": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook again.",
+      "k": "talkToPrinceAfterRecruits",
+      "at": [
+       1656,
+       3219,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     },
+     {
+      "t": "Talk to Forebearer Janus inside the tower.",
+      "s": "Talk to Forebearer Janus inside the tower.",
+      "k": "talkToJanus",
+      "at": [
+       1638,
+       3224,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13714
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 30,
+    "do": [
+     {
+      "t": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook again.",
+      "s": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook again.",
+      "k": "talkToPrinceAfterRecruits",
+      "at": [
+       1656,
+       3219,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13690
+       ]
+      }
+     },
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 32,
+    "do": [
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "pickpocketAscended"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "useKeyOnSouthEastGate"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchChestForBookAndPaper"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "openKeywordChestSouthWest"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "readPoem"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "talkToPrinceAfterPoem"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "openKeywordChestNorthWest"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inputArrows"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "combineScraps"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "readCompletedNote"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "tellJanusPasscode"
+     }
+    ]
+   },
+   {
+    "at": 34,
+    "do": [
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "tellJanusPasscode"
+     },
+     {
+      "t": "Talk to Forebearer Janus, ready to fight.",
+      "s": "Talk to Forebearer Janus, ready to fight.",
+      "k": "startCombatTrial",
+      "at": [
+       1644,
+       3225,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13766
+       ]
+      }
+     },
+     {
+      "t": "Defeat the waves of enemies. Use Protect from Melee. You can heal yourself and the prince using bandages from the chests in the area.",
+      "s": "Defeat the waves of enemies. Use Protect from Melee. You can heal yourself and the prince using bandages from the chests in the area.",
+      "k": "completeCombatTrial",
+      "at": [
+       1644,
+       3225,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13773
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 36,
+    "do": [
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "tellJanusPasscode"
+     },
+     {
+      "t": "Talk to Forebearer Janus, ready to fight.",
+      "s": "Talk to Forebearer Janus, ready to fight.",
+      "k": "startCombatTrial",
+      "at": [
+       1644,
+       3225,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13766
+       ]
+      }
+     },
+     {
+      "t": "Defeat the waves of enemies. Use Protect from Melee. You can heal yourself and the prince using bandages from the chests in the area.",
+      "s": "Defeat the waves of enemies. Use Protect from Melee. You can heal yourself and the prince using bandages from the chests in the area.",
+      "k": "completeCombatTrial",
+      "at": [
+       1644,
+       3225,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13773
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 38,
+    "do": [
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     },
+     {
+      "t": "Talk to Forebearer Janus again to progress to the third trial.",
+      "s": "Talk to Forebearer Janus again to progress to the third trial.",
+      "k": "talkToJanusAfterTrial",
+      "at": [
+       1644,
+       3225,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13766
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 40,
+    "do": [
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     },
+     {
+      "t": "Talk to the prince in the room.",
+      "s": "Talk to the prince in the room.",
+      "k": "talkToPrinceToStartThirdTrial",
+      "at": [
+       1638,
+       3218,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13770
+       ]
+      }
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "talkToTenoch"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "accuseEleuia"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "accuseSilia"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "accuseTenoch"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "talkToEleuia"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "talkToAdrius"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "talkToSilia"
+     }
+    ]
+   },
+   {
+    "at": 42,
+    "do": [
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     },
+     {
+      "t": "Talk to Janus to go to the final trial, ready for a fight.",
+      "s": "Talk to Janus to go to the final trial, ready for a fight.",
+      "k": "goUpToFinalTrial",
+      "at": [
+       1640,
+       3226,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13766
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 44,
+    "do": [
+     {
+      "t": "Climb up the staircase in the tower to the first challenge.",
+      "s": "Climb up the staircase in the tower to the first challenge.",
+      "k": "climbUpToFirstTrial",
+      "at": [
+       1635,
+       3221,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54369
+       ]
+      }
+     },
+     {
+      "t": "Defeat the prince. Use protect from melee. See sidebar for more details.",
+      "s": "Defeat the prince. Use protect from melee. See sidebar for more details.",
+      "k": "fightPrince",
+      "at": [
+       1644,
+       3225,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13784
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 46,
+    "do": [
+     {
+      "t": "Talk to Janus at the bottom of the tower.",
+      "s": "Talk to Janus at the bottom of the tower.",
+      "k": "talkToJanusAfterAllTrials",
+      "at": [
+       1640,
+       3226,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13714
+       ]
+      }
+     },
+     {
+      "t": "Talk to Janus to wrap up the final trial.",
+      "s": "Talk to Janus to wrap up the final trial.",
+      "k": "talkToJanusAfterPrinceFight",
+      "at": [
+       1640,
+       3226,
+       2
+      ],
+      "hl": {
+       "npc": [
+        13766
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 48,
+    "do": [
+     {
+      "t": "Search the chest in the south of the tower for some emissary robes.",
+      "s": "Search the chest in the south of the tower for some emissary robes.",
+      "k": "searchChestForEmissaryRobes",
+      "at": [
+       1638,
+       3217,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54515
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 50,
+    "do": [
+     {
+      "t": "Talk to the prince to have him follow you.",
+      "s": "Talk to the prince to have him follow you.",
+      "k": "talkToItzlaToFollow",
+      "at": [
+       1638,
+       3222,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13691
+       ]
+      }
+     },
+     {
+      "t": "Search the chest in the south of the tower for some emissary robes.",
+      "s": "Search the chest in the south of the tower for some emissary robes.",
+      "k": "searchChestForEmissaryRobes",
+      "at": [
+       1638,
+       3217,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54515
+       ]
+      }
+     },
+     {
+      "t": "Enter the temple to the east of the tower for a cutscene.",
+      "s": "Enter the temple to the east of the tower for a cutscene.",
+      "k": "enterTemple",
+      "at": [
+       1687,
+       3247,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "at": 52,
+    "do": [
+     {
+      "t": "Search the chest in the south of the tower for some emissary robes.",
+      "s": "Search the chest in the south of the tower for some emissary robes.",
+      "k": "searchChestForEmissaryRobes",
+      "at": [
+       1638,
+       3217,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54515
+       ]
+      }
+     },
+     {
+      "t": "Talk to the prince in the temple.",
+      "s": "Talk to the prince in the temple.",
+      "k": "talkToItzlaAfterSermon",
+      "at": [
+       1688,
+       3247,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13691
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 54,
+    "do": [
+     {
+      "t": "Search the chest in the south of the tower for some emissary robes.",
+      "s": "Search the chest in the south of the tower for some emissary robes.",
+      "k": "searchChestForEmissaryRobes",
+      "at": [
+       1638,
+       3217,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54515
+       ]
+      }
+     },
+     {
+      "t": "Talk to the prince in the temple.",
+      "s": "Talk to the prince in the temple.",
+      "k": "talkToItzlaAfterSermon",
+      "at": [
+       1688,
+       3247,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13691
+       ]
+      }
+     },
+     {
+      "t": "Talk to Forebearer Fides in the temple.",
+      "s": "Talk to Forebearer Fides in the temple.",
+      "k": "talkToFides",
+      "at": [
+       1685,
+       3247,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13715
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 56,
+    "do": [
+     {
+      "t": "Search the chest in the south of the tower for some emissary robes.",
+      "s": "Search the chest in the south of the tower for some emissary robes.",
+      "k": "searchChestForEmissaryRobes",
+      "at": [
+       1638,
+       3217,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54515
+       ]
+      }
+     },
+     {
+      "t": "Talk to the prince in the temple.",
+      "s": "Talk to the prince in the temple.",
+      "k": "talkToItzlaAfterSermon",
+      "at": [
+       1688,
+       3247,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13691
+       ]
+      }
+     },
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 58,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     },
+     {
+      "t": "Take a pickaxe from the nearby barrel.",
+      "s": "Take a pickaxe from the nearby barrel.",
+      "k": "takePickaxe",
+      "at": [
+       1696,
+       9633,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54517
+       ]
+      }
+     },
+     {
+      "t": "Mine the nearby rocks.",
+      "s": "Mine the nearby rocks.",
+      "k": "mineRocks",
+      "at": [
+       1690,
+       9634,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54501
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 60,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 62,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     },
+     {
+      "t": "Pull the lever in the south-east of the area. Make sure to avoid the wall spikes.",
+      "s": "Pull the lever in the south-east of the area. Make sure to avoid the wall spikes.",
+      "k": "pullFirstLever",
+      "at": [
+       1695,
+       9604,
+       2
+      ],
+      "hl": {
+       "obj": [
+        55367
+       ]
+      }
+     },
+     {
+      "t": "Climb down the ledge east of the lever.",
+      "s": "Climb down the ledge east of the lever.",
+      "k": "climbDownLedge",
+      "at": [
+       1701,
+       9607,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54531
+       ]
+      }
+     },
+     {
+      "t": "Climb back up the ice to the south-west to pull the first lever.",
+      "s": "Climb back up the ice to the south-west to pull the first lever.",
+      "k": "climbUpLedgeToFirstLever",
+      "at": [
+       1702,
+       9606,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54532
+       ]
+      }
+     },
+     {
+      "t": "Climb across the ice ledge to the north. Avoid the floor spike traps on the way.",
+      "s": "Climb across the ice ledge to the north. Avoid the floor spike traps on the way.",
+      "k": "slideAlongIceLedge",
+      "at": [
+       1714,
+       9632,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54533
+       ]
+      }
+     },
+     {
+      "t": "Climb back across the icy ledge.",
+      "s": "Climb back across the icy ledge.",
+      "k": "slideAlongIceLedgeBackToSecondLever",
+      "at": [
+       1714,
+       9641,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54534
+       ]
+      }
+     },
+     {
+      "t": "Pull the lever in the north-east room. Avoid the floor traps.",
+      "s": "Pull the lever in the north-east room. Avoid the floor traps.",
+      "k": "pullSecondLever",
+      "at": [
+       1711,
+       9660,
+       1
+      ],
+      "hl": {
+       "obj": [
+        55368
+       ]
+      }
+     },
+     {
+      "t": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "s": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "k": "jumpOverFrozenPlatforms",
+      "at": [
+       1686,
+       9659,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54541
+       ]
+      }
+     },
+     {
+      "t": "Climb back up to pull a lever you missed.",
+      "s": "Climb back up to pull a lever you missed.",
+      "k": "climbUpLedgeToSecondLever",
+      "at": [
+       1684,
+       9659,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54542
+       ]
+      }
+     },
+     {
+      "t": "Pull the third lever in the north-west room.",
+      "s": "Pull the third lever in the north-west room.",
+      "k": "pullThirdLever",
+      "at": [
+       1671,
+       9661,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55366
+       ]
+      }
+     },
+     {
+      "t": "Pull the final lever in the south-west, near the gate.",
+      "s": "Pull the final lever in the south-west, near the gate.",
+      "k": "pullFourthLever",
+      "at": [
+       1662,
+       9636,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55365
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 64,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     },
+     {
+      "t": "Climb down the ledge east of the lever.",
+      "s": "Climb down the ledge east of the lever.",
+      "k": "climbDownLedge",
+      "at": [
+       1701,
+       9607,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54531
+       ]
+      }
+     },
+     {
+      "t": "Climb down the shortcut chain to the west of the entrance.",
+      "s": "Climb down the shortcut chain to the west of the entrance.",
+      "k": "climbDownIceShortcut",
+      "at": [
+       1670,
+       9631,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54527
+       ]
+      }
+     },
+     {
+      "t": "Climb across the ice ledge to the north. Avoid the floor spike traps on the way.",
+      "s": "Climb across the ice ledge to the north. Avoid the floor spike traps on the way.",
+      "k": "slideAlongIceLedge",
+      "at": [
+       1714,
+       9632,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54533
+       ]
+      }
+     },
+     {
+      "t": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "s": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "k": "jumpOverFrozenPlatforms",
+      "at": [
+       1686,
+       9659,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54541
+       ]
+      }
+     },
+     {
+      "t": "Pull the chain to unlock a shortcut.",
+      "s": "Pull the chain to unlock a shortcut.",
+      "k": "pullChain",
+      "at": [
+       1670,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55375
+       ]
+      }
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectAirMarkings"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateFourthStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateThirdStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateSecondStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateFirstStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixAirStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixEarthStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixFireStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixWaterStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchWaterUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchFireUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectFireMarkings"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectWaterMarkings"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchEarthUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchAirUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectEarthMarkings"
+     }
+    ]
+   },
+   {
+    "at": 66,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     },
+     {
+      "t": "Climb down the ledge east of the lever.",
+      "s": "Climb down the ledge east of the lever.",
+      "k": "climbDownLedge",
+      "at": [
+       1701,
+       9607,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54531
+       ]
+      }
+     },
+     {
+      "t": "Climb down the shortcut chain to the west of the entrance.",
+      "s": "Climb down the shortcut chain to the west of the entrance.",
+      "k": "climbDownIceShortcut",
+      "at": [
+       1670,
+       9631,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54527
+       ]
+      }
+     },
+     {
+      "t": "Climb across the ice ledge to the north. Avoid the floor spike traps on the way.",
+      "s": "Climb across the ice ledge to the north. Avoid the floor spike traps on the way.",
+      "k": "slideAlongIceLedge",
+      "at": [
+       1714,
+       9632,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54533
+       ]
+      }
+     },
+     {
+      "t": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "s": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "k": "jumpOverFrozenPlatforms",
+      "at": [
+       1686,
+       9659,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54541
+       ]
+      }
+     },
+     {
+      "t": "Pull the chain to unlock a shortcut.",
+      "s": "Pull the chain to unlock a shortcut.",
+      "k": "pullChain",
+      "at": [
+       1670,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55375
+       ]
+      }
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectAirMarkings"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateFourthStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateThirdStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateSecondStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "activateFirstStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixAirStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixEarthStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixFireStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "fixWaterStatue"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchWaterUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchFireUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectFireMarkings"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectWaterMarkings"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchEarthUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "searchAirUrn"
+     },
+     {
+      "t": "",
+      "s": "",
+      "k": "inspectEarthMarkings"
+     }
+    ]
+   },
+   {
+    "at": 68,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     },
+     {
+      "t": "Climb down the ledge east of the lever.",
+      "s": "Climb down the ledge east of the lever.",
+      "k": "climbDownLedge",
+      "at": [
+       1701,
+       9607,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54531
+       ]
+      }
+     },
+     {
+      "t": "Climb down the shortcut chain to the west of the entrance.",
+      "s": "Climb down the shortcut chain to the west of the entrance.",
+      "k": "climbDownIceShortcut",
+      "at": [
+       1670,
+       9631,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54527
+       ]
+      }
+     },
+     {
+      "t": "Climb back up the ice to the south-west to pull the first lever.",
+      "s": "Climb back up the ice to the south-west to pull the first lever.",
+      "k": "climbUpLedgeToFirstLever",
+      "at": [
+       1702,
+       9606,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54532
+       ]
+      }
+     },
+     {
+      "t": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "s": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "k": "jumpOverFrozenPlatforms",
+      "at": [
+       1686,
+       9659,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54541
+       ]
+      }
+     },
+     {
+      "t": "Pull the chain to unlock a shortcut.",
+      "s": "Pull the chain to unlock a shortcut.",
+      "k": "pullChain",
+      "at": [
+       1670,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55375
+       ]
+      }
+     },
+     {
+      "t": "Enter the door to the west, ready for the boss.",
+      "s": "Enter the door to the west, ready for the boss.",
+      "k": "enterFinalBossRoom",
+      "at": [
+       1601,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55355
+       ]
+      }
+     },
+     {
+      "t": "Defeat Amoxliatl. See the sidebar for more details.",
+      "s": "Defeat Amoxliatl. See the sidebar for more details.",
+      "k": "defeatAmoxliatl",
+      "at": [
+       1365,
+       4510,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13685
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 70,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     },
+     {
+      "t": "Climb down the ledge east of the lever.",
+      "s": "Climb down the ledge east of the lever.",
+      "k": "climbDownLedge",
+      "at": [
+       1701,
+       9607,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54531
+       ]
+      }
+     },
+     {
+      "t": "Climb down the shortcut chain to the west of the entrance.",
+      "s": "Climb down the shortcut chain to the west of the entrance.",
+      "k": "climbDownIceShortcut",
+      "at": [
+       1670,
+       9631,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54527
+       ]
+      }
+     },
+     {
+      "t": "Climb back up the ice to the south-west to pull the first lever.",
+      "s": "Climb back up the ice to the south-west to pull the first lever.",
+      "k": "climbUpLedgeToFirstLever",
+      "at": [
+       1702,
+       9606,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54532
+       ]
+      }
+     },
+     {
+      "t": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "s": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "k": "jumpOverFrozenPlatforms",
+      "at": [
+       1686,
+       9659,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54541
+       ]
+      }
+     },
+     {
+      "t": "Pull the chain to unlock a shortcut.",
+      "s": "Pull the chain to unlock a shortcut.",
+      "k": "pullChain",
+      "at": [
+       1670,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55375
+       ]
+      }
+     },
+     {
+      "t": "Enter the door to the west, ready for the boss.",
+      "s": "Enter the door to the west, ready for the boss.",
+      "k": "enterFinalBossRoom",
+      "at": [
+       1601,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55355
+       ]
+      }
+     },
+     {
+      "t": "Defeat Amoxliatl. See the sidebar for more details.",
+      "s": "Defeat Amoxliatl. See the sidebar for more details.",
+      "k": "defeatAmoxliatl",
+      "at": [
+       1365,
+       4510,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13685
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 72,
+    "do": [
+     {
+      "t": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "s": "Go down the stairs south-east of the temple. Be equipped for a fight.",
+      "k": "enterRuins",
+      "at": [
+       1693,
+       3231,
+       0
+      ],
+      "hl": {
+       "obj": [
+        54525
+       ]
+      }
+     },
+     {
+      "t": "Climb down the ledge east of the lever.",
+      "s": "Climb down the ledge east of the lever.",
+      "k": "climbDownLedge",
+      "at": [
+       1701,
+       9607,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54531
+       ]
+      }
+     },
+     {
+      "t": "Climb down the shortcut chain to the west of the entrance.",
+      "s": "Climb down the shortcut chain to the west of the entrance.",
+      "k": "climbDownIceShortcut",
+      "at": [
+       1670,
+       9631,
+       2
+      ],
+      "hl": {
+       "obj": [
+        54527
+       ]
+      }
+     },
+     {
+      "t": "Climb back up the ice to the south-west to pull the first lever.",
+      "s": "Climb back up the ice to the south-west to pull the first lever.",
+      "k": "climbUpLedgeToFirstLever",
+      "at": [
+       1702,
+       9606,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54532
+       ]
+      }
+     },
+     {
+      "t": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "s": "Jump over the frozen platforms to the north-west, and climb down the ledge there.",
+      "k": "jumpOverFrozenPlatforms",
+      "at": [
+       1686,
+       9659,
+       1
+      ],
+      "hl": {
+       "obj": [
+        54541
+       ]
+      }
+     },
+     {
+      "t": "Pull the chain to unlock a shortcut.",
+      "s": "Pull the chain to unlock a shortcut.",
+      "k": "pullChain",
+      "at": [
+       1670,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55375
+       ]
+      }
+     },
+     {
+      "t": "Enter the door to the west, ready for the boss.",
+      "s": "Enter the door to the west, ready for the boss.",
+      "k": "enterFinalBossRoom",
+      "at": [
+       1601,
+       9631,
+       0
+      ],
+      "hl": {
+       "obj": [
+        55355
+       ]
+      }
+     },
+     {
+      "t": "Defeat Amoxliatl. See the sidebar for more details.",
+      "s": "Defeat Amoxliatl. See the sidebar for more details.",
+      "k": "defeatAmoxliatl",
+      "at": [
+       1365,
+       4510,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13685
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "at": 74,
+    "do": [
+     {
+      "t": "Talk to Servius, Teokan of Ralos in the palace in Civitas illa Fortis to complete the quest.",
+      "s": "Talk to Servius, Teokan of Ralos in the palace in Civitas illa Fortis to complete the quest.",
+      "k": "talkToServius",
+      "at": [
+       1681,
+       3168,
+       0
+      ],
+      "hl": {
+       "npc": [
+        13694
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "facts": {
+  "id": "The Heart of Darkness",
+  "stepIds": [
+   "DRAFT"
+  ],
+  "members": false,
+  "requirements": {
+   "skills": {
+    "mining": 55,
+    "thieving": 48,
+    "slayer": 48,
+    "agility": 46
+   },
+   "questPoints": 0,
+   "quests": [
+    "Twilight's Promise"
+   ],
+   "manual": [],
+   "capabilities": [],
+   "unparsed": null,
+   "text": "*{{SCP|Mining|55|link=yes}} {{Boostable|no}} {{Questreqstart|yes}}\n*{{SCP|Thieving|48|link=yes}} {{Boostable|no}} {{Questreqstart|yes}}\n*{{SCP|Slayer|48|link=yes}} {{Boostable|no}} {{Questreqstart|yes}}\n*{{SCP|Agility|46|link=yes}} {{Boostable|no}} {{Questreqstart|yes}}\n*Completion of the following quests:\n**[[Twilight's Promise]]\n***[[Children of the Sun]]"
+  },
+  "rewards": {
+   "questPoints": 2,
+   "xp": {
+    "mining": 8000,
+    "thieving": 8000,
+    "slayer": 8000,
+    "agility": 8000
+   },
+   "coins": 0
+  },
+  "resourceFlow": null,
+  "length": "Medium",
+  "source": {
+   "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15391669",
+   "title": "The Heart of Darkness",
+   "revision": 15391669,
+   "retrievedAt": "2026-12-05T12:56:24.909Z"
+  }
+ },
+ "unknown": [
+  "fight \"Emissary Brawler\": no combat data",
+  "fight \"Emissary Conjurer\": no combat data",
+  "fight \"Prince Itzla Arkan\": no combat data",
+  "fight \"Amoxliatl\": no combat data",
+  "step \"pickpocketAscended\": Quest Helper gives no tile",
+  "step \"useKeyOnSouthEastGate\": Quest Helper gives no tile",
+  "step \"searchChestForBookAndPaper\": Quest Helper gives no tile",
+  "step \"openKeywordChestSouthWest\": Quest Helper gives no tile",
+  "step \"readPoem\": Quest Helper gives no tile",
+  "step \"talkToPrinceAfterPoem\": Quest Helper gives no tile",
+  "step \"openKeywordChestNorthWest\": Quest Helper gives no tile",
+  "step \"inputArrows\": Quest Helper gives no tile",
+  "step \"combineScraps\": Quest Helper gives no tile",
+  "step \"readCompletedNote\": Quest Helper gives no tile",
+  "step \"tellJanusPasscode\": Quest Helper gives no tile",
+  "step \"talkToTenoch\": Quest Helper gives no tile",
+  "step \"accuseEleuia\": Quest Helper gives no tile",
+  "step \"accuseSilia\": Quest Helper gives no tile",
+  "step \"accuseTenoch\": Quest Helper gives no tile",
+  "step \"talkToEleuia\": Quest Helper gives no tile",
+  "step \"talkToAdrius\": Quest Helper gives no tile",
+  "step \"talkToSilia\": Quest Helper gives no tile",
+  "step \"inspectAirMarkings\": Quest Helper gives no tile",
+  "step \"activateFourthStatue\": Quest Helper gives no tile",
+  "step \"activateThirdStatue\": Quest Helper gives no tile",
+  "step \"activateSecondStatue\": Quest Helper gives no tile",
+  "step \"activateFirstStatue\": Quest Helper gives no tile",
+  "step \"fixAirStatue\": Quest Helper gives no tile",
+  "step \"fixEarthStatue\": Quest Helper gives no tile",
+  "step \"fixFireStatue\": Quest Helper gives no tile",
+  "step \"fixWaterStatue\": Quest Helper gives no tile",
+  "step \"searchWaterUrn\": Quest Helper gives no tile",
+  "step \"searchFireUrn\": Quest Helper gives no tile",
+  "step \"inspectFireMarkings\": Quest Helper gives no tile",
+  "step \"inspectWaterMarkings\": Quest Helper gives no tile",
+  "step \"searchEarthUrn\": Quest Helper gives no tile",
+  "step \"searchAirUrn\": Quest Helper gives no tile",
+  "step \"inspectEarthMarkings\": Quest Helper gives no tile",
+  "Quest Helper condition \"ManualRequirement\" is not understood (6)",
+  "what the quest uses up and hands out is not reviewed"
+ ]
+}

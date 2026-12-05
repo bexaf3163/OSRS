@@ -18015,12 +18015,12 @@
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Between_a_Rock...",
     "quickGuideUrl": "https://oldschool.runescape.wiki/w/Between_a_Rock.../Quick_guide",
-    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2821,10168,0",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2731,3713,0",
     "mapLocation": {
-      "x": 2821,
-      "y": 10168,
+      "x": 2731,
+      "y": 3713,
       "plane": 0,
-      "label": "The Keldagrim south-west mine"
+      "label": "The cave entrance to Keldagrim, east of Rellekka; Dondakan is in the south-west mine"
     },
     "npc": {
       "nameEn": "Dondakan the Dwarf",
@@ -18053,7 +18053,7 @@
       {
         "nameEn": "Ammo mould",
         "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Nulodion at the Dwarven Mine for 5 coins.",
+        "howToGet": "Nulodion gives one at the end of Dwarf Cannon; he sells another for 5 coins at the Dwarven Mine camp.",
         "wikiItemId": 4,
         "iconUrl": "https://oldschool.runescape.wiki/images/Ammo_mould.png"
       },

@@ -1,0 +1,2590 @@
+{
+ "title": "The Heart of Darkness",
+ "cls": "TheHeartOfDarkness",
+ "var": [
+  "varbit",
+  11117
+ ],
+ "members": true,
+ "revision": "077d2357b4bdecf3ac7960d8ae8f02e277e4954f",
+ "machine": {
+  "stages": {
+   "0": {
+    "s": "talkToItzlaAtTeomat"
+   },
+   "2": {
+    "s": "talkToItzlaAtTeomat"
+   },
+   "4": {
+    "s": "talkToItzlaAtTeomat"
+   },
+   "6": {
+    "s": "talkToItzlaAtTeomat"
+   },
+   "8": "n1",
+   "10": "n1",
+   "12": {
+    "s": "restOnBed"
+   },
+   "14": {
+    "s": "talkToPrinceAfterRest"
+   },
+   "16": {
+    "s": "talkToPrinceAfterRest"
+   },
+   "18": {
+    "s": "talkToShopkeeper"
+   },
+   "20": {
+    "s": "talkToPrinceInPubAgain"
+   },
+   "22": "n2",
+   "24": "n3",
+   "26": {
+    "s": "talkToPrinceAfterRecruits"
+   },
+   "28": "n4",
+   "30": "n5",
+   "32": "n6",
+   "34": "n8",
+   "36": "n8",
+   "38": "n9",
+   "40": "n10",
+   "42": "n11",
+   "44": "n12",
+   "46": "n13",
+   "48": {
+    "s": "searchChestForEmissaryRobes"
+   },
+   "50": "n14",
+   "52": "n15",
+   "54": "n16",
+   "56": "n17",
+   "58": "n18",
+   "60": {
+    "s": "enterRuins"
+   },
+   "62": "n19",
+   "64": "n20",
+   "66": "n20",
+   "68": "n22",
+   "70": "n22",
+   "72": "n22",
+   "74": {
+    "s": "talkToServius"
+   }
+  },
+  "nodes": {
+   "n1": {
+    "n": "goToPub",
+    "c": [
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         1377,
+         2951,
+         1479,
+         3222,
+         0,
+         3
+        ]
+       ]
+      },
+      {
+       "s": "travelToGorge"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToBartender"
+    }
+   },
+   "n2": {
+    "n": "goTalkToPrinceAtTower",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 11379,
+       "v": 4
+      },
+      {
+       "s": "talkToPrinceAtTowerAfterLanding"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Quetzal feed",
+         "ids": [
+          29307
+         ],
+         "q": 10
+        },
+        {
+         "o": "item",
+         "nm": "Limestone brick",
+         "ids": [
+          3420
+         ],
+         "q": 3
+        },
+        {
+         "o": "item",
+         "nm": "Soft clay",
+         "ids": [
+          1761
+         ],
+         "q": 4
+        }
+       ]
+      },
+      {
+       "s": "buildSalvagerOverlookLandingSite"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToPrinceAtTower"
+    }
+   },
+   "n3": {
+    "n": "goTalkToRecruits",
+    "c": [
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11118,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "talkToFelius"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11119,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "talkToCaritta"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11120,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "talkToSergius"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToNova"
+    }
+   },
+   "n4": {
+    "n": "goEnterTower",
+    "c": [
+     [
+      "r1",
+      {
+       "s": "talkToJanus"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToPrinceAfterRecruits"
+    }
+   },
+   "n5": {
+    "n": "goUpToFirstChallenge",
+    "c": [
+     [
+      "r1",
+      {
+       "s": "climbUpToFirstTrial"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToPrinceAfterRecruits"
+    }
+   },
+   "n6": {
+    "n": "goDoFirstChallenge",
+    "c": [
+     [
+      "r2",
+      "n7"
+     ]
+    ],
+    "d": {
+     "s": "climbUpToFirstTrial"
+    }
+   },
+   "n7": {
+    "n": "firstTrialPuzzle",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        {
+         "o": "?",
+         "d": "ManualRequirement"
+        }
+       ]
+      },
+      {
+       "s": "tellJanusPasscode"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3"
+       ]
+      },
+      {
+       "s": "readCompletedNote"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r4",
+        "r5",
+        {
+         "o": "item",
+         "nm": "Scrap of paper",
+         "ids": [
+          29882
+         ]
+        }
+       ]
+      },
+      {
+       "s": "combineScraps"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r6",
+        "r4",
+        "r5",
+        "r7",
+        "r8",
+        {
+         "o": "wt",
+         "g": 810,
+         "c": 15,
+         "m": [
+          "Confirm"
+         ],
+         "cc": 9
+        }
+       ]
+      },
+      {
+       "s": "inputArrows"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r6",
+        "r4",
+        "r5",
+        "r7",
+        "r8"
+       ]
+      },
+      {
+       "s": "openKeywordChestNorthWest"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r6",
+        "r4",
+        "r5",
+        "r7"
+       ]
+      },
+      {
+       "s": "readPoem"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r6",
+        "r4",
+        "r5",
+        {
+         "o": "vb",
+         "id": 11170,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "talkToPrinceAfterPoem"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r6",
+        "r4",
+        "r5",
+        {
+         "o": "item",
+         "nm": "Poem",
+         "ids": [
+          29879
+         ]
+        }
+       ]
+      },
+      {
+       "s": "readPoem"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r4",
+        {
+         "o": "item",
+         "nm": "Book",
+         "ids": [
+          29878
+         ]
+        }
+       ]
+      },
+      {
+       "s": "openKeywordChestSouthWest"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11165,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "searchChestForBookAndPaper"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        {
+         "o": "item",
+         "nm": "Tower key",
+         "ids": [
+          29877
+         ]
+        }
+       ]
+      },
+      {
+       "s": "useKeyOnSouthEastGate"
+      }
+     ]
+    ],
+    "d": {
+     "s": "pickpocketAscended"
+    }
+   },
+   "n8": {
+    "n": "goDoSecondChallenge",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        {
+         "o": "nor",
+         "a": [
+          {
+           "o": "npc",
+           "id": 13773,
+           "z": [
+            1641,
+            3227,
+            1641,
+            3227,
+            2,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "completeCombatTrial"
+      }
+     ],
+     [
+      "r9",
+      {
+       "s": "startCombatTrial"
+      }
+     ],
+     [
+      "r2",
+      {
+       "s": "tellJanusPasscode"
+      }
+     ]
+    ],
+    "d": {
+     "s": "climbUpToFirstTrial"
+    }
+   },
+   "n9": {
+    "n": "goStartThirdChallenge",
+    "c": [
+     [
+      "r9",
+      {
+       "s": "talkToJanusAfterTrial"
+      }
+     ]
+    ],
+    "d": {
+     "s": "climbUpToFirstTrial"
+    }
+   },
+   "n10": {
+    "n": "goDoThirdChallenge",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10",
+        {
+         "o": "nor",
+         "a": [
+          {
+           "o": "or",
+           "a": [
+            "r11",
+            {
+             "o": "dlg",
+             "m": [
+              "To do my duty, of course. Ralos and Ranul wish us to bring about the end of this world. Only then will we see the birth of a new one.",
+              "The Final Dawn is our destiny. Ralos and Ranul will unite us all and end this world, but in doing so, we will all play a part in forming a new one."
+             ],
+             "who": "Tenoch"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "talkToTenoch"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10",
+        {
+         "o": "nor",
+         "a": [
+          {
+           "o": "or",
+           "a": [
+            {
+             "o": "dlg",
+             "m": [
+              "I always knew people were wrong about me. I knew I would serve a higher purpose. I never cared what it was. I only cared that in doing so, I would be serving the will of Ralos.",
+              "The Final Dawn is an end, but also a beginning. It is when Ralos will use his holy fire to destroy this world so that he and Ranul can build a new one."
+             ],
+             "who": "Silia"
+            },
+            "r12"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "talkToSilia"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10",
+        {
+         "o": "nor",
+         "a": [
+          {
+           "o": "or",
+           "a": [
+            {
+             "o": "dlg",
+             "m": [
+              "To be honest, I wasn't too sure about joining at first. My friend convinced me though. Here we're part of something bigger than ourselves.",
+              "I've never been one for proper worship, but I believe in the teachings of Ralos and Ranul. I hope those teachings guide me through whatever is to come.",
+              "They say the Final Dawn is inevitable. It's the end that we can't escape from. It's a scary thought, but the Twilight Emissaries have embraced it, so I have as well."
+             ],
+             "who": "Adrius"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "talkToAdrius"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10",
+        {
+         "o": "nor",
+         "a": [
+          {
+           "o": "or",
+           "a": [
+            {
+             "o": "dlg",
+             "m": [
+              "I wished to see my god in mortal form and serve his will. In return for my service, the Emissaries promised me they could grant that wish.",
+              "The Final Dawn is the will of Ranul. He will show us all that death is nothing to be feared as he and Ralos guide us into forming a new world."
+             ],
+             "who": "Eleuia"
+            },
+            "r13"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "talkToEleuia"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10",
+        "r11"
+       ]
+      },
+      {
+       "s": "accuseTenoch"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10",
+        "r12"
+       ]
+      },
+      {
+       "s": "accuseSilia"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10",
+        "r13"
+       ]
+      },
+      {
+       "s": "accuseEleuia"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r9",
+        "r10"
+       ]
+      },
+      {
+       "s": "talkToTenoch"
+      }
+     ],
+     [
+      "r9",
+      {
+       "s": "talkToPrinceToStartThirdTrial"
+      }
+     ]
+    ],
+    "d": {
+     "s": "climbUpToFirstTrial"
+    }
+   },
+   "n11": {
+    "n": "goToFourthChallenge",
+    "c": [
+     [
+      "r9",
+      {
+       "s": "goUpToFinalTrial"
+      }
+     ]
+    ],
+    "d": {
+     "s": "climbUpToFirstTrial"
+    }
+   },
+   "n12": {
+    "n": "goDoFourthChallenge",
+    "c": [
+     [
+      "r9",
+      {
+       "s": "fightPrince"
+      }
+     ]
+    ],
+    "d": {
+     "s": "climbUpToFirstTrial"
+    }
+   },
+   "n13": {
+    "n": "wrapUpFourthChallenge",
+    "c": [
+     [
+      "r9",
+      {
+       "s": "talkToJanusAfterPrinceFight"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToJanusAfterAllTrials"
+    }
+   },
+   "n14": {
+    "n": "goToTemple",
+    "c": [
+     [
+      {
+       "o": "or",
+       "a": [
+        {
+         "o": "and",
+         "a": [
+          {
+           "o": "zone",
+           "z": [
+            [
+             1677,
+             3244,
+             1691,
+             3251,
+             0,
+             0
+            ]
+           ]
+          },
+          {
+           "o": "true"
+          }
+         ]
+        },
+        {
+         "o": "and",
+         "a": [
+          "r1",
+          "r14"
+         ]
+        }
+       ]
+      },
+      {
+       "s": "enterTemple"
+      }
+     ],
+     [
+      "r1",
+      {
+       "s": "searchChestForEmissaryRobes"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToItzlaToFollow"
+    }
+   },
+   "n15": {
+    "n": "goTalkAfterSermon",
+    "c": [
+     [
+      "r14",
+      {
+       "s": "talkToItzlaAfterSermon"
+      }
+     ]
+    ],
+    "d": {
+     "s": "searchChestForEmissaryRobes"
+    }
+   },
+   "n16": {
+    "n": "goTalkToFides",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r14",
+        "r1"
+       ]
+      },
+      {
+       "s": "talkToFides"
+      }
+     ],
+     [
+      "r14",
+      {
+       "s": "talkToItzlaAfterSermon"
+      }
+     ]
+    ],
+    "d": {
+     "s": "searchChestForEmissaryRobes"
+    }
+   },
+   "n17": {
+    "n": "goEnterRuins",
+    "c": [
+     [
+      "r1",
+      {
+       "s": "enterRuins"
+      }
+     ],
+     [
+      "r14",
+      {
+       "s": "talkToItzlaAfterSermon"
+      }
+     ]
+    ],
+    "d": {
+     "s": "searchChestForEmissaryRobes"
+    }
+   },
+   "n18": {
+    "n": "goMineRuins",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r15",
+        {
+         "o": "item",
+         "nm": "Any pickaxe",
+         "ids": [
+          25063,
+          25112,
+          23680,
+          23682,
+          20014,
+          13243,
+          25376,
+          12797,
+          23677,
+          11920,
+          1275,
+          23276,
+          1271,
+          1273,
+          12297,
+          1269,
+          1267,
+          1265
+         ]
+        }
+       ]
+      },
+      {
+       "s": "mineRocks"
+      }
+     ],
+     [
+      "r15",
+      {
+       "s": "takePickaxe"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterRuins"
+    }
+   },
+   "n19": {
+    "n": "goPullLevers",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r16",
+        "r17",
+        "r18",
+        {
+         "o": "vb",
+         "id": 11137,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "pullFourthLever"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r16",
+        "r17",
+        "r18"
+       ]
+      },
+      {
+       "s": "pullThirdLever"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r16"
+       ]
+      },
+      {
+       "s": "climbUpLedgeToSecondLever"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r19",
+        "r17",
+        "r18"
+       ]
+      },
+      {
+       "s": "jumpOverFrozenPlatforms"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r19",
+        "r17"
+       ]
+      },
+      {
+       "s": "pullSecondLever"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r19"
+       ]
+      },
+      {
+       "s": "slideAlongIceLedgeBackToSecondLever"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r20",
+        "r17"
+       ]
+      },
+      {
+       "s": "slideAlongIceLedge"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r20"
+       ]
+      },
+      {
+       "s": "climbUpLedgeToFirstLever"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r15",
+        "r17"
+       ]
+      },
+      {
+       "s": "climbDownLedge"
+      }
+     ],
+     [
+      "r15",
+      {
+       "s": "pullFirstLever"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterRuins"
+    }
+   },
+   "n20": {
+    "n": "goToIcePuzzle",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r16",
+        "r21"
+       ]
+      },
+      "n21"
+     ],
+     [
+      "r16",
+      {
+       "s": "pullChain"
+      }
+     ],
+     [
+      "r19",
+      {
+       "s": "jumpOverFrozenPlatforms"
+      }
+     ],
+     [
+      "r20",
+      {
+       "s": "slideAlongIceLedge"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r15",
+        "r21"
+       ]
+      },
+      {
+       "s": "climbDownIceShortcut"
+      }
+     ],
+     [
+      "r15",
+      {
+       "s": "climbDownLedge"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterRuins"
+    }
+   },
+   "n21": {
+    "n": "puzzleStep",
+    "c": [
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "?",
+         "d": "ManualRequirement"
+        }
+       ]
+      },
+      {
+       "s": "inspectAirMarkings"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "?",
+         "d": "ManualRequirement"
+        }
+       ]
+      },
+      {
+       "s": "inspectEarthMarkings"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "or",
+         "a": [
+          "r22",
+          {
+           "o": "item",
+           "nm": "Air icon",
+           "ids": [
+            29887
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "searchAirUrn"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "or",
+         "a": [
+          "r23",
+          {
+           "o": "item",
+           "nm": "Earth icon",
+           "ids": [
+            29886
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "searchEarthUrn"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "?",
+         "d": "ManualRequirement"
+        }
+       ]
+      },
+      {
+       "s": "inspectWaterMarkings"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "?",
+         "d": "ManualRequirement"
+        }
+       ]
+      },
+      {
+       "s": "inspectFireMarkings"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "or",
+         "a": [
+          "r24",
+          {
+           "o": "item",
+           "nm": "Fire icon",
+           "ids": [
+            29885
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "searchFireUrn"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "or",
+         "a": [
+          "r25",
+          {
+           "o": "item",
+           "nm": "Water icon",
+           "ids": [
+            29888
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "s": "searchWaterUrn"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r25"
+       ]
+      },
+      {
+       "s": "fixWaterStatue"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r24"
+       ]
+      },
+      {
+       "s": "fixFireStatue"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r23"
+       ]
+      },
+      {
+       "s": "fixEarthStatue"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        "r22"
+       ]
+      },
+      {
+       "s": "fixAirStatue"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11161,
+         "v": -1
+        }
+       ]
+      },
+      {
+       "s": "activateFirstStatue"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11162,
+         "v": -1
+        }
+       ]
+      },
+      {
+       "s": "activateSecondStatue"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11163,
+         "v": -1
+        }
+       ]
+      },
+      {
+       "s": "activateThirdStatue"
+      }
+     ],
+     [
+      {
+       "o": "nor",
+       "a": [
+        {
+         "o": "vb",
+         "id": 11164,
+         "v": -1
+        }
+       ]
+      },
+      {
+       "s": "activateFourthStatue"
+      }
+     ]
+    ],
+    "d": {
+     "s": "inspectAirMarkings"
+    }
+   },
+   "n22": {
+    "n": "goDoBoss",
+    "c": [
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         1359,
+         4505,
+         1385,
+         4520,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "s": "defeatAmoxliatl"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r16",
+        "r21"
+       ]
+      },
+      {
+       "s": "enterFinalBossRoom"
+      }
+     ],
+     [
+      "r16",
+      {
+       "s": "pullChain"
+      }
+     ],
+     [
+      "r19",
+      {
+       "s": "jumpOverFrozenPlatforms"
+      }
+     ],
+     [
+      "r20",
+      {
+       "s": "climbUpLedgeToFirstLever"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r15",
+        "r21"
+       ]
+      },
+      {
+       "s": "climbDownIceShortcut"
+      }
+     ],
+     [
+      "r15",
+      {
+       "s": "climbDownLedge"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterRuins"
+    }
+   }
+  },
+  "reqs": {
+   "r1": {
+    "o": "vp",
+    "id": 447,
+    "vs": [
+     14053
+    ],
+    "sh": 16
+   },
+   "r2": {
+    "o": "zone",
+    "z": [
+     [
+      1635,
+      3216,
+      1650,
+      3230,
+      1,
+      1
+     ]
+    ]
+   },
+   "r3": {
+    "o": "item",
+    "nm": "Completed note",
+    "ids": [
+     29883
+    ]
+   },
+   "r4": {
+    "o": "item",
+    "nm": "Scrap of paper",
+    "ids": [
+     29880
+    ]
+   },
+   "r5": {
+    "o": "item",
+    "nm": "Scrap of paper",
+    "ids": [
+     29881
+    ]
+   },
+   "r6": {
+    "o": "vb",
+    "id": 11166,
+    "v": 1
+   },
+   "r7": {
+    "o": "vb",
+    "id": 11171,
+    "v": 1
+   },
+   "r8": {
+    "o": "?",
+    "d": "ManualRequirement"
+   },
+   "r9": {
+    "o": "zone",
+    "z": [
+     [
+      1635,
+      3216,
+      1650,
+      3230,
+      2,
+      2
+     ]
+    ]
+   },
+   "r10": {
+    "o": "vb",
+    "id": 11134,
+    "v": 1
+   },
+   "r11": {
+    "o": "dlg",
+    "m": [
+     "To do my duty, of course. Ralos and Ranul wish us to bring about the end of this world. Only then will we will all unite in Mictl.",
+     "The Final Dawn is our destiny. Ralos and Ranul will unite us all and end this world, but after doing so, they will grant us eternal life in Mictl."
+    ],
+    "who": "Tenoch"
+   },
+   "r12": {
+    "o": "dlg",
+    "m": [
+     "I always knew people were wrong about me. I knew I would serve a higher purpose. I never cared what it was. I only cared that in doing so, I would be granted a place in Mictl.",
+     "The Final Dawn is an end, but also a beginning. It is when Ralos will use his holy fire to destroy this world. Then he and Ranul will guide us to Mictl."
+    ],
+    "who": "Silia"
+   },
+   "r13": {
+    "o": "dlg",
+    "m": [
+     "I wished to see my god in mortal form and be granted eternity in Mictl. In return for my service, the Emissaries promised me they could grant that wish.",
+     "The Final Dawn is the will of Ranul. He will show us all that death is nothing to be feared. He and Ralos will lead us into forming a new world before then guiding us to Mictl."
+    ],
+    "who": "Eleuia"
+   },
+   "r14": {
+    "o": "and",
+    "a": [
+     {
+      "o": "item",
+      "nm": "Emissary hood",
+      "ids": [
+       29868
+      ]
+     },
+     {
+      "o": "item",
+      "nm": "Emissary top",
+      "ids": [
+       29870
+      ]
+     },
+     {
+      "o": "item",
+      "nm": "Emissary bottom",
+      "ids": [
+       29872
+      ]
+     },
+     {
+      "o": "item",
+      "nm": "Emissary sandals",
+      "ids": [
+       29874
+      ]
+     }
+    ]
+   },
+   "r15": {
+    "o": "zone",
+    "z": [
+     [
+      1660,
+      9595,
+      1724,
+      9659,
+      2,
+      2
+     ]
+    ]
+   },
+   "r16": {
+    "o": "zone",
+    "z": [
+     [
+      1580,
+      9600,
+      1689,
+      9663,
+      0,
+      0
+     ]
+    ]
+   },
+   "r17": {
+    "o": "vb",
+    "id": 11138,
+    "v": 1
+   },
+   "r18": {
+    "o": "vb",
+    "id": 11139,
+    "v": 1
+   },
+   "r19": {
+    "o": "zone",
+    "z": [
+     [
+      1686,
+      9640,
+      1716,
+      9663,
+      1,
+      1
+     ]
+    ]
+   },
+   "r20": {
+    "o": "zone",
+    "z": [
+     [
+      1699,
+      9602,
+      1726,
+      9639,
+      1,
+      1
+     ]
+    ]
+   },
+   "r21": {
+    "o": "vb",
+    "id": 11174,
+    "v": 1
+   },
+   "r22": {
+    "o": "vb",
+    "id": 11125,
+    "op": ">=",
+    "v": 1
+   },
+   "r23": {
+    "o": "vb",
+    "id": 11126,
+    "op": ">=",
+    "v": 1
+   },
+   "r24": {
+    "o": "vb",
+    "id": 11124,
+    "op": ">=",
+    "v": 1
+   },
+   "r25": {
+    "o": "vb",
+    "id": 11127,
+    "op": ">=",
+    "v": 1
+   }
+  },
+  "alias": {
+   "talkToPrinceAtTowerAfterLanding": [
+    "talkToPrinceAtTower"
+   ],
+   "useKeyOnSouthEastGate": [
+    "pickpocketAscended"
+   ],
+   "searchChestForBookAndPaper": [
+    "pickpocketAscended"
+   ],
+   "openKeywordChestSouthWest": [
+    "pickpocketAscended",
+    "openKeywordChestSouthWestPuzzleWrapped"
+   ],
+   "openKeywordChestSouthWestPuzzleWrapped": [
+    "pickpocketAscended"
+   ],
+   "readPoem": [
+    "pickpocketAscended"
+   ],
+   "talkToPrinceAfterPoem": [
+    "pickpocketAscended"
+   ],
+   "openKeywordChestNorthWest": [
+    "pickpocketAscended"
+   ],
+   "inputArrows": [
+    "pickpocketAscended",
+    "inputArrowsPuzzleWrapped"
+   ],
+   "inputArrowsPuzzleWrapped": [
+    "pickpocketAscended"
+   ],
+   "combineScraps": [
+    "pickpocketAscended"
+   ],
+   "readCompletedNote": [
+    "pickpocketAscended"
+   ],
+   "tellJanusPasscode": [
+    "pickpocketAscended"
+   ],
+   "slideAlongIceLedgeBackToSecondLever": [
+    "pullFirstLever"
+   ],
+   "climbUpLedgeToFirstLever": [
+    "pullFirstLever"
+   ],
+   "climbUpLedgeToSecondLever": [
+    "pullFirstLever"
+   ],
+   "firstStatueStep": [
+    "activateFirstStatue"
+   ],
+   "secondStatueStep": [
+    "activateSecondStatue"
+   ],
+   "thirdStatueStep": [
+    "activateThirdStatue"
+   ],
+   "fourthStatueStep": [
+    "activateFourthStatue"
+   ],
+   "searchAirUrn": [
+    "activateFourthStatue"
+   ],
+   "searchEarthUrn": [
+    "activateFourthStatue"
+   ],
+   "searchWaterUrn": [
+    "activateFourthStatue"
+   ],
+   "searchFireUrn": [
+    "activateFourthStatue"
+   ],
+   "fixAirStatue": [
+    "activateFourthStatue"
+   ],
+   "fixWaterStatue": [
+    "activateFourthStatue"
+   ],
+   "fixEarthStatue": [
+    "activateFourthStatue"
+   ],
+   "fixFireStatue": [
+    "activateFourthStatue"
+   ],
+   "inspectAirMarkings": [
+    "activateFourthStatue"
+   ],
+   "inspectWaterMarkings": [
+    "activateFourthStatue"
+   ],
+   "inspectEarthMarkings": [
+    "activateFourthStatue"
+   ],
+   "inspectFireMarkings": [
+    "activateFourthStatue"
+   ],
+   "activateSecondStatue": [
+    "activateFourthStatue"
+   ],
+   "activateFirstStatue": [
+    "activateFourthStatue"
+   ],
+   "activateThirdStatue": [
+    "activateFourthStatue"
+   ]
+  }
+ },
+ "unknown": {
+  "ManualRequirement": 6
+ },
+ "steps": {
+  "talkToItzlaAtTeomat": {
+   "typ": "NpcStep",
+   "wp": [
+    1454,
+    3173,
+    0
+   ],
+   "ids": [
+    12896
+   ],
+   "text": "Talk to Prince Itzla Arkan at the Teomat. You can travel here using Renu the quetzal."
+  },
+  "talkToBartender": {
+   "typ": "NpcStep",
+   "wp": [
+    1499,
+    3224,
+    0
+   ],
+   "ids": [
+    14020
+   ],
+   "text": "Talk to the Bartender in the pub in the Gorge."
+  },
+  "travelToGorge": {
+   "typ": "NpcStep",
+   "wp": [
+    1437,
+    3169,
+    0
+   ],
+   "ids": [
+    13348
+   ],
+   "text": "Travel on Renu to the Quetzacalli Gorge."
+  },
+  "restOnBed": {
+   "typ": "ObjectStep",
+   "wp": [
+    1505,
+    3225,
+    0
+   ],
+   "ids": [
+    55374
+   ],
+   "text": "Rest in the bed in the south-eastern room of the pub."
+  },
+  "talkToPrinceAfterRest": {
+   "typ": "NpcStep",
+   "wp": [
+    1505,
+    3223,
+    0
+   ],
+   "ids": [
+    13690
+   ],
+   "text": "Talk to Prince Itzla Arkan in the bedroom."
+  },
+  "talkToShopkeeper": {
+   "typ": "NpcStep",
+   "wp": [
+    1517,
+    3223,
+    0
+   ],
+   "ids": [
+    14021
+   ],
+   "text": "Talk to the shopkeeper east of the pub."
+  },
+  "talkToPrinceInPubAgain": {
+   "typ": "NpcStep",
+   "wp": [
+    1505,
+    3223,
+    0
+   ],
+   "ids": [
+    13690
+   ],
+   "text": "Return to Prince Itzla Arkan in the bedroom."
+  },
+  "talkToPrinceAtTower": {
+   "typ": "NpcStep",
+   "wp": [
+    1656,
+    3219,
+    0
+   ],
+   "ids": [
+    13690
+   ],
+   "text": "Travel past the proudspire to the east to the Tower of Ascension. Talk to the prince there."
+  },
+  "talkToPrinceAtTowerAfterLanding": {
+   "typ": "NpcStep",
+   "wp": [
+    1656,
+    3219,
+    0
+   ],
+   "ids": [
+    13690
+   ],
+   "text": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook."
+  },
+  "buildSalvagerOverlookLandingSite": {
+   "typ": "ObjectStep",
+   "wp": [
+    1613,
+    3302,
+    0
+   ],
+   "ids": [
+    52816
+   ],
+   "text": "Before going to the tower, build the landing site in the north of the salvager overlook."
+  },
+  "talkToNova": {
+   "typ": "NpcStep",
+   "wp": [
+    1659,
+    3224,
+    0
+   ],
+   "ids": [
+    13704
+   ],
+   "text": "Talk to Nova outside the tower."
+  },
+  "talkToFelius": {
+   "typ": "NpcStep",
+   "wp": [
+    1659,
+    3224,
+    0
+   ],
+   "ids": [
+    13700
+   ],
+   "text": "Talk to Felius outside the tower."
+  },
+  "talkToCaritta": {
+   "typ": "NpcStep",
+   "wp": [
+    1659,
+    3224,
+    0
+   ],
+   "ids": [
+    13701
+   ],
+   "text": "Talk to Caritta outside the tower."
+  },
+  "talkToSergius": {
+   "typ": "NpcStep",
+   "wp": [
+    1659,
+    3224,
+    0
+   ],
+   "ids": [
+    13702
+   ],
+   "text": "Talk to Sergius outside the tower."
+  },
+  "talkToPrinceAfterRecruits": {
+   "typ": "NpcStep",
+   "wp": [
+    1656,
+    3219,
+    0
+   ],
+   "ids": [
+    13690
+   ],
+   "text": "Talk to the prince at the Tower of Ascension to the south-east of the salvager overlook again."
+  },
+  "talkToJanus": {
+   "typ": "NpcStep",
+   "wp": [
+    1638,
+    3224,
+    0
+   ],
+   "ids": [
+    13714
+   ],
+   "text": "Talk to Forebearer Janus inside the tower."
+  },
+  "climbUpToFirstTrial": {
+   "typ": "ObjectStep",
+   "wp": [
+    1635,
+    3221,
+    0
+   ],
+   "ids": [
+    54369
+   ],
+   "text": "Climb up the staircase in the tower to the first challenge."
+  },
+  "pickpocketAscended": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "useKeyOnSouthEastGate": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "searchChestForBookAndPaper": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "openKeywordChestSouthWest": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "openKeywordChestSouthWestPuzzleWrapped": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "readPoem": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "talkToPrinceAfterPoem": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "openKeywordChestNorthWest": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "inputArrows": {
+   "typ": "ArrowChestPuzzleStep",
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "inputArrowsPuzzleWrapped": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "combineScraps": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "readCompletedNote": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "tellJanusPasscode": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "completeCombatTrial": {
+   "typ": "NpcStep",
+   "wp": [
+    1644,
+    3225,
+    2
+   ],
+   "ids": [
+    13773
+   ],
+   "text": "Defeat the waves of enemies. Use Protect from Melee. You can heal yourself and the prince using bandages from the chests in the area."
+  },
+  "startCombatTrial": {
+   "typ": "NpcStep",
+   "wp": [
+    1644,
+    3225,
+    2
+   ],
+   "ids": [
+    13766
+   ],
+   "text": "Talk to Forebearer Janus, ready to fight."
+  },
+  "talkToJanusAfterTrial": {
+   "typ": "NpcStep",
+   "wp": [
+    1644,
+    3225,
+    2
+   ],
+   "ids": [
+    13766
+   ],
+   "text": "Talk to Forebearer Janus again to progress to the third trial."
+  },
+  "talkToTenoch": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "talkToSilia": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "talkToAdrius": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "talkToEleuia": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "accuseTenoch": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "accuseSilia": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "accuseEleuia": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "talkToPrinceToStartThirdTrial": {
+   "typ": "NpcStep",
+   "wp": [
+    1638,
+    3218,
+    2
+   ],
+   "ids": [
+    13770
+   ],
+   "text": "Talk to the prince in the room."
+  },
+  "goUpToFinalTrial": {
+   "typ": "NpcStep",
+   "wp": [
+    1640,
+    3226,
+    2
+   ],
+   "ids": [
+    13766
+   ],
+   "text": "Talk to Janus to go to the final trial, ready for a fight."
+  },
+  "fightPrince": {
+   "typ": "NpcStep",
+   "wp": [
+    1644,
+    3225,
+    2
+   ],
+   "ids": [
+    13784
+   ],
+   "text": "Defeat the prince. Use protect from melee. See sidebar for more details."
+  },
+  "talkToJanusAfterAllTrials": {
+   "typ": "NpcStep",
+   "wp": [
+    1640,
+    3226,
+    0
+   ],
+   "ids": [
+    13714
+   ],
+   "text": "Talk to Janus at the bottom of the tower."
+  },
+  "talkToJanusAfterPrinceFight": {
+   "typ": "NpcStep",
+   "wp": [
+    1640,
+    3226,
+    2
+   ],
+   "ids": [
+    13766
+   ],
+   "text": "Talk to Janus to wrap up the final trial."
+  },
+  "searchChestForEmissaryRobes": {
+   "typ": "ObjectStep",
+   "wp": [
+    1638,
+    3217,
+    0
+   ],
+   "ids": [
+    54515
+   ],
+   "text": "Search the chest in the south of the tower for some emissary robes."
+  },
+  "talkToItzlaToFollow": {
+   "typ": "NpcStep",
+   "wp": [
+    1638,
+    3222,
+    0
+   ],
+   "ids": [
+    13691
+   ],
+   "text": "Talk to the prince to have him follow you."
+  },
+  "enterTemple": {
+   "typ": "DetailedQuestStep",
+   "wp": [
+    1687,
+    3247,
+    0
+   ],
+   "ids": [],
+   "text": "Enter the temple to the east of the tower for a cutscene."
+  },
+  "talkToItzlaAfterSermon": {
+   "typ": "NpcStep",
+   "wp": [
+    1688,
+    3247,
+    0
+   ],
+   "ids": [
+    13691
+   ],
+   "text": "Talk to the prince in the temple."
+  },
+  "talkToFides": {
+   "typ": "NpcStep",
+   "wp": [
+    1685,
+    3247,
+    0
+   ],
+   "ids": [
+    13715
+   ],
+   "text": "Talk to Forebearer Fides in the temple."
+  },
+  "enterRuins": {
+   "typ": "ObjectStep",
+   "wp": [
+    1693,
+    3231,
+    0
+   ],
+   "ids": [
+    54525
+   ],
+   "text": "Go down the stairs south-east of the temple. Be equipped for a fight."
+  },
+  "mineRocks": {
+   "typ": "ObjectStep",
+   "wp": [
+    1690,
+    9634,
+    2
+   ],
+   "ids": [
+    54501
+   ],
+   "text": "Mine the nearby rocks."
+  },
+  "takePickaxe": {
+   "typ": "ObjectStep",
+   "wp": [
+    1696,
+    9633,
+    2
+   ],
+   "ids": [
+    54517
+   ],
+   "text": "Take a pickaxe from the nearby barrel."
+  },
+  "pullFourthLever": {
+   "typ": "ObjectStep",
+   "wp": [
+    1662,
+    9636,
+    0
+   ],
+   "ids": [
+    55365
+   ],
+   "text": "Pull the final lever in the south-west, near the gate."
+  },
+  "pullThirdLever": {
+   "typ": "ObjectStep",
+   "wp": [
+    1671,
+    9661,
+    0
+   ],
+   "ids": [
+    55366
+   ],
+   "text": "Pull the third lever in the north-west room."
+  },
+  "climbUpLedgeToSecondLever": {
+   "typ": "ObjectStep",
+   "wp": [
+    1684,
+    9659,
+    0
+   ],
+   "ids": [
+    54542
+   ],
+   "text": "Climb back up to pull a lever you missed."
+  },
+  "jumpOverFrozenPlatforms": {
+   "typ": "ObjectStep",
+   "wp": [
+    1686,
+    9659,
+    1
+   ],
+   "ids": [
+    54541
+   ],
+   "text": "Jump over the frozen platforms to the north-west, and climb down the ledge there."
+  },
+  "pullSecondLever": {
+   "typ": "ObjectStep",
+   "wp": [
+    1711,
+    9660,
+    1
+   ],
+   "ids": [
+    55368
+   ],
+   "text": "Pull the lever in the north-east room. Avoid the floor traps."
+  },
+  "slideAlongIceLedgeBackToSecondLever": {
+   "typ": "ObjectStep",
+   "wp": [
+    1714,
+    9641,
+    1
+   ],
+   "ids": [
+    54534
+   ],
+   "text": "Climb back across the icy ledge."
+  },
+  "slideAlongIceLedge": {
+   "typ": "ObjectStep",
+   "wp": [
+    1714,
+    9632,
+    1
+   ],
+   "ids": [
+    54533
+   ],
+   "text": "Climb across the ice ledge to the north. Avoid the floor spike traps on the way."
+  },
+  "climbUpLedgeToFirstLever": {
+   "typ": "ObjectStep",
+   "wp": [
+    1702,
+    9606,
+    1
+   ],
+   "ids": [
+    54532
+   ],
+   "text": "Climb back up the ice to the south-west to pull the first lever."
+  },
+  "climbDownLedge": {
+   "typ": "ObjectStep",
+   "wp": [
+    1701,
+    9607,
+    2
+   ],
+   "ids": [
+    54531
+   ],
+   "text": "Climb down the ledge east of the lever."
+  },
+  "pullFirstLever": {
+   "typ": "ObjectStep",
+   "wp": [
+    1695,
+    9604,
+    2
+   ],
+   "ids": [
+    55367
+   ],
+   "text": "Pull the lever in the south-east of the area. Make sure to avoid the wall spikes."
+  },
+  "inspectAirMarkings": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "inspectEarthMarkings": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "searchAirUrn": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "searchEarthUrn": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "inspectWaterMarkings": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "inspectFireMarkings": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "searchFireUrn": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "searchWaterUrn": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "fixWaterStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "fixFireStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "fixEarthStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "fixAirStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "activateFirstStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "firstStatueStep": {
+   "typ": "ObjectStep",
+   "wp": [
+    1650,
+    9642,
+    0
+   ],
+   "ids": [
+    54459
+   ],
+   "text": "Activate the first statue in the order."
+  },
+  "activateSecondStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "secondStatueStep": {
+   "typ": "ObjectStep",
+   "wp": [
+    1650,
+    9642,
+    0
+   ],
+   "ids": [
+    54459
+   ],
+   "text": "Activate the second statue in the order."
+  },
+  "activateThirdStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "thirdStatueStep": {
+   "typ": "ObjectStep",
+   "wp": [
+    1650,
+    9642,
+    0
+   ],
+   "ids": [
+    54459
+   ],
+   "text": "Activate the third statue in the order."
+  },
+  "activateFourthStatue": {
+   "typ": null,
+   "wp": null,
+   "ids": [],
+   "text": null
+  },
+  "fourthStatueStep": {
+   "typ": "ObjectStep",
+   "wp": [
+    1650,
+    9642,
+    0
+   ],
+   "ids": [
+    54459
+   ],
+   "text": "Activate the fourth statue in the order."
+  },
+  "pullChain": {
+   "typ": "ObjectStep",
+   "wp": [
+    1670,
+    9631,
+    0
+   ],
+   "ids": [
+    55375
+   ],
+   "text": "Pull the chain to unlock a shortcut."
+  },
+  "climbDownIceShortcut": {
+   "typ": "ObjectStep",
+   "wp": [
+    1670,
+    9631,
+    2
+   ],
+   "ids": [
+    54527
+   ],
+   "text": "Climb down the shortcut chain to the west of the entrance."
+  },
+  "defeatAmoxliatl": {
+   "typ": "NpcStep",
+   "wp": [
+    1365,
+    4510,
+    0
+   ],
+   "ids": [
+    13685
+   ],
+   "text": "Defeat Amoxliatl. See the sidebar for more details."
+  },
+  "enterFinalBossRoom": {
+   "typ": "ObjectStep",
+   "wp": [
+    1601,
+    9631,
+    0
+   ],
+   "ids": [
+    55355
+   ],
+   "text": "Enter the door to the west, ready for the boss."
+  },
+  "talkToServius": {
+   "typ": "NpcStep",
+   "wp": [
+    1681,
+    3168,
+    0
+   ],
+   "ids": [
+    13694
+   ],
+   "text": "Talk to Servius, Teokan of Ralos in the palace in Civitas illa Fortis to complete the quest."
+  }
+ }
+}

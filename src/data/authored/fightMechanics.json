@@ -403,6 +403,16 @@
       "url": "https://oldschool.runescape.wiki/w/Cultist",
       "kills": 8,
       "facts": ["Twilight's Promise ends with 8 cultists (level 34, max hit 4) storming the Teomat (OSRS Wiki)."]
+    },
+    "Dire Wolf Alpha": {
+      "url": "https://oldschool.runescape.wiki/w/Dire_Wolf_Alpha",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "ranged" },
+      "facts": ["The Alpha hits with strong melee; its pups shoot ranged only while the player is in melee distance (OSRS Wiki Meat and Greet). Quest Helper advises Protect from Melee."]
+    },
+    "Minotaur (Meat and Greet)": {
+      "url": "https://oldschool.runescape.wiki/w/Minotaur_(Meat_and_Greet)",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["Protect from Melee blocks all of its primary damage; after it shouts Moo! one magic attack follows, and at 50% and 25% health it attacks one tick faster (OSRS Wiki Meat and Greet). The estimate does not count the magic attack."]
     }
   }
 }

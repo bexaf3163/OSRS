@@ -795,6 +795,16 @@ const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullable<Quest
     consumes: [{ name: 'Bronze arrow', count: 50 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
+  // The railing, toolkit and parts are handed out inside the quest; Nulodion gives the ammo mould at the end.
+  'Dwarf Cannon': { revision: 15421952, flow: {
+    consumes: [], receives: [{ name: 'Ammo mould', count: 1 }],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
+  // The kebab, spices and test kebabs are made and handed out inside the quest; nothing is bought.
+  'Meat and Greet': { revision: 15391667, flow: {
+    consumes: [], receives: [],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
+  } },
 };
 
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
