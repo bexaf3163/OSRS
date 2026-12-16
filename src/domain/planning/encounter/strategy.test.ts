@@ -348,6 +348,23 @@ describe('a fight won only behind a protection prayer', () => {
     expect(encounterSetups(step, snapshot, prices, false, { currentOnly: true })).toEqual([]);
   });
 
+  it('trains past the safe level when its food overflows the bag (Perilous Moons in rune and dragon: route turn 446)', async () => {
+    const { allSteps } = await import('../../../data');
+    const { encounterSetups } = await import('./setups');
+    const { readFileSync } = await import('node:fs');
+    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+    const stats = { attack: 66, strength: 66, defence: 63, hitpoints: 64, ranged: 1, magic: 1, prayer: 43 };
+    const equipment = ['Rune scimitar', 'Amulet of power', 'Dragon platelegs', 'Rune kiteshield', 'Dragon chainbody', 'Dragon med helm'].map((n) => {
+      const p = gearPieceByName(n)!; return { id: p.id, name: p.name, slot: p.slot, count: 1 };
+    });
+    const gear = { equipment, inventory: [], coins: 2_330, bankCoins: 0 };
+    const player = buildPlayerState({ mode: 'members', connected: true, player: 'Test', stats, progress: emptyProgress(), questsDone: [],
+      owned: { bankSeen: true, items: new Map() }, gear, position: { x: 3222, y: 3218, plane: 0 } } as never);
+    const snapshot = { scope: { characterId: 'Test', mode: 'members', gameSessionId: 't', snapshotRevision: 1 }, player, combat: { stats, gear },
+      quests: {}, xp: {} } as unknown as PlanningSnapshot;
+    expect(encounterSetups(allSteps.find((s) => s.id === 'S9-129')!, snapshot, prices, false, {}).length).toBeGreaterThan(0);
+  });
+
   it('fights a foe with a carried weapon when it beats the worn one (Dessourt: stab defence 10, slash 150)', () => {
     const stats = { attack: 70, strength: 70, defence: 70, hitpoints: 70, ranged: 1, magic: 1, prayer: 43 };
     const equipment = ['Rune full helm', 'Rune platebody', 'Rune platelegs', 'Rune kiteshield', 'Rune scimitar'].map((n) => { const p = gearPieceByName(n)!; return { id: p.id, name: p.name, slot: p.slot, count: 1 }; });

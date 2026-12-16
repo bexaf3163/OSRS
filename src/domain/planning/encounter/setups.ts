@@ -197,16 +197,20 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
         `Train ${targets.map(t => t.skill).join(', ')} to ${level}${kit.length ? `, then ${names(kit)}` : ''}`, targets, protection) : null;
     };
     const plain = safeTrainingLevel(step, stats, base, melee, xp);
+    // A safe level can still overflow the bag with food (quest items, a spare weapon): then the worn kit's level bounds nothing,
+    // and a higher level wins in a stronger kit or the worn one (Perilous Moons in rune and dragon: safe at 85, food fits at 86).
+    const plainRow = plain ? even(plain, base, []) : null;
     const unlocked = (level: number) => {
       const kit = fullKit(advice(evenlyTrainedStats(stats, melee, level, xp)));
-      return kit.length && !kit.some(a => a.source.kind === 'ge' && ironman !== false) ? even(level, wearing(base, kit.map(a => a.item)), kit) : null;
+      if (kit.some(a => a.source.kind === 'ge' && ironman !== false)) return null;
+      return kit.length ? even(level, wearing(base, kit.map(a => a.item)), kit) : plainRow ? null : even(level, base, []);
     };
-    let low = Math.min(...melee.map(skill => stats[skill])) + 1, high = plain ?? 99, found = unlocked(high);
+    let low = Math.min(...melee.map(skill => stats[skill])) + 1, high = plainRow ? plain! : 99, found = unlocked(high);
     while (found && low < high) {
       const mid = Math.floor((low + high) / 2), row = unlocked(mid);
       if (row) { high = mid; found = row; } else low = mid + 1;
     }
-    for (const row of [plain ? even(plain, base, []) : null, found]) if (row) result.push(row);
+    for (const row of [plainRow, found]) if (row) result.push(row);
   }
   // Relevant wearable unlocks: train only the skill the existing advisor says is missing, then re-evaluate that kit.
   for (const lock of picked.locked) {
