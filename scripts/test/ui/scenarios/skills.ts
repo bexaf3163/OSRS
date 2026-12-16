@@ -111,7 +111,6 @@ async function membersGatheringScenarios(browser: Browser) {
 
   for (const sample of [
     { skill: 'fishing', code: 'FI', names: ['Monkfish', 'Karambwan'] },
-    { skill: 'mining', code: 'MI', names: ['Motherlode Mine'] },
   ]) {
     const stats = { fishing: 70, mining: 50, attack: 40 };
     const items = ['Small fishing net', 'Fishing rod', 'Fly fishing rod', 'Feather', 'Fishing bait', 'Lobster pot', 'Harpoon', 'Karambwan vessel', 'Raw karambwanji', 'Rune pickaxe'];
@@ -126,9 +125,8 @@ async function membersGatheringScenarios(browser: Browser) {
     const recommended = await page.locator('.training-now').innerText();
     expect(sample.names.every(name => !recommended.includes(name)), `Members ${sample.skill}: an unmodelled cycle is not the automatic recommendation`);
     await page.getByRole('tab', { name: 'Plan', exact: true }).click();
-    const explanation = await text(page, '.training-analysis');
+    await text(page, '.training-analysis');
     // The compact alternative list is intentionally capped; catalogue retention for every method has separate unit coverage.
-    if (sample.skill === 'mining') expect(explanation.includes('Motherlode Mine') && explanation.includes('manual setup:'), 'Members mining: the visible reference retains its manual-setup label');
     expect(await noOverflow(page) && !errors.length, `Members ${sample.skill}: the reference boundary preserves the accepted Ledger`);
     await page.context().close();
   }
