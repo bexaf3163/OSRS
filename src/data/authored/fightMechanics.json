@@ -591,9 +591,10 @@
     "Ranis Drakan": {
       "url": "https://oldschool.runescape.wiki/w/Ranis_Drakan",
       "weapon": { "item": "Ivandis flail", "damageMultiplier": 1.2 },
+      "trip": true,
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "out of his reach, as he never moves in his first two phases", "leaves": "magic", "leftMax": 10 },
       "company": [{ "foe": "Vyrewatch", "version": "Level 87" }, { "foe": "Vyrewatch", "version": "Level 87" }, { "foe": "Vyrewatch", "version": "Level 87" }, { "foe": "Vyrewatch", "version": "Level 87" }],
-      "facts": ["Ranis Drakan (level 233, 400 Hitpoints) is only harmed by the Ivandis flail, which deals 20% more damage to vampyres (OSRS Wiki Ivandis flail).", "His melee and magic hits go up to 20 through protection prayers, which halve them. He never moves in his first two phases, so a player out of his reach takes only magic, at up to 10 with Protect from Magic (OSRS Wiki A Taste of Hope).", "At 65% and 25% of his health he summons two level 87 vyrewatch, fought with the same flail. His blood bombs and charged explosion are dodged by moving. Blood Barrage heals him by half the damage it deals, which the estimate does not count (OSRS Wiki Ranis Drakan)."]
+      "facts": ["Ranis Drakan (level 233, 400 Hitpoints) is only harmed by the Ivandis flail, which deals 20% more damage to vampyres (OSRS Wiki Ivandis flail).", "His melee and magic hits go up to 20 through protection prayers, which halve them. He never moves in his first two phases, so a player out of his reach takes only magic, at up to 10 with Protect from Magic (OSRS Wiki A Taste of Hope).", "At 65% and 25% of his health he summons two level 87 vyrewatch, fought with the same flail. His blood bombs and charged explosion are dodged by moving. You can bank in Ver Sinhaza before Kael starts the fight. Blood Barrage heals him by half the damage it deals, which the estimate does not count (OSRS Wiki Ranis Drakan)."]
     }
   }
 }

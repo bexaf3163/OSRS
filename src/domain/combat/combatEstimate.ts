@@ -48,6 +48,8 @@ export interface CombatFoe {
   /** The wiki's experience bonus in percent: Brutus +100 (twice the XP for each point of damage). */
   xpBonus?: number;
   weakness?: { element: string; percent: number }; // OSRS Wiki elemental weakness: that % more accuracy and base max hit for its element's spells
+  /** The infobox's magic attack bonus, for a foe that attacks with magic; absent when the infobox has none. */
+  magicBonus?: number;
   /** Never dies ("∞" hitpoints, the Gemstone Crab): its fights are rated by damage dealt, not kills (combatRates endlessRate). */
   endless?: true;
 }

@@ -130,7 +130,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-125 Ratcatchers | not-combat | yes | - | none | - | - | Retain |
 | S9-126 A Ruff Situation | quest-fight | yes | Outlaw (A Ruff Situation) (23), Outlaw (A Ruff Situation) (22) | melee | Outlaw (A Ruff Situation) | Trout 3 | Retain |
 | S9-129 Perilous Moons | quest-fight | yes | Sulphur Nagua (Perilous Moons) (98), Blue Moon (329), Blood Moon (329), Eclipse Moon (329) | melee | Sulphur Nagua (Perilous Moons), Blue Moon, Blood Moon, Eclipse Moon | Shark 20 | Retain |
-| S9-131 A Taste of Hope | quest-fight | yes | Abomination (149), Ranis Drakan (233), Vyrewatch (87) | melee | Abomination, Ranis Drakan | Lobster 20 | Retain |
+| S9-131 A Taste of Hope | quest-fight | yes | Abomination (149), Ranis Drakan (233), Vyrewatch (87) | melee | Abomination, Ranis Drakan | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 

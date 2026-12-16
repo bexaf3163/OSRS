@@ -130,7 +130,7 @@ describe('the food of a quest fight (combat audit, 2.66.0)', () => {
   });
 
   it("a strong kit asks for its own smaller amount: the route's amount is never a floor", () => {
-    const strong = { ...live, stats: { attack: 60, strength: 60, defence: 60, hitpoints: 60 }, owned: owned({}) };
+    const strong = { ...live, stats: { attack: 40, strength: 40, defence: 40, hitpoints: 40 }, owned: owned({}) };
     const pick = foodPicks(allSteps, at, strong)['S4-01'];
     const written = Number(stepById.get('S4-01')!.itemsRequired!.find((i) => i.nameEn === 'Salmon')!.amount);
     expect(pick).toMatchObject({ essential: true });

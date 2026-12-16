@@ -21,6 +21,17 @@ describe('one quest fight with your kit', () => {
     expect(estimateFight({ ...base, foe: { ...base.foe, name: 'Synthetic ranged foe', attackStyle: 'ranged' } })?.unmodelled)
       .not.toContain('unsupported incoming ranged attack model');
   });
+  it('rolls a magic foe with its infobox magic attack bonus and widens the band only when that bonus is missing', () => {
+    const base = { levels: { attack: 80, strength: 75, defence: 76, hitpoints: 76, prayer: 47, magic: 41 }, weapon: gearById.get(id('Mithril scimitar'))!,
+      neck: null, armour: IRON.slice(1).map((n) => gearById.get(id(n))!), food: { name: 'Lobster', heals: 12 } };
+    const mage = { ...foe('Black Knight'), attackStyle: 'magic' };
+    const unknown = estimateFight({ ...base, foe: mage })!, known = estimateFight({ ...base, foe: { ...mage, magicBonus: 0 } })!;
+    expect(unknown.assumed.join(' ')).toMatch(/magic attack bonus counted as 0/);
+    expect(known.assumed.join(' ')).not.toMatch(/counted as 0/);
+    expect(known.damage.high).toBeLessThan(unknown.damage.high);
+    expect(estimateFight({ ...base, foe: { ...mage, magicBonus: 100 } })!.foeHitChance).toBeGreaterThan(known.foeHitChance);
+  });
+
   it('a plain "Melee" foe hits the weakest melee defence, and a prayer that leaves attacks still costs food (Land of the Goblins)', () => {
     const base = { levels: { attack: 80, strength: 75, defence: 76, hitpoints: 76, prayer: 47, magic: 41 }, weapon: gearById.get(id('Mithril scimitar'))!,
       neck: null, armour: IRON.slice(1).map((n) => gearById.get(id(n))!), food: { name: 'Lobster', heals: 12 } };

@@ -72,6 +72,8 @@ export interface CombatFoe {
   /** Elemental weakness (OSRS Wiki Elemental weakness): a strike, bolt or blast of this element gets this many percent more magic accuracy and
    * this share of its base max hit added. Absent when the infobox has none. */
   weakness?: { element: string; percent: number };
+  /** The infobox's magic attack bonus, for a foe that attacks with magic; absent when the infobox has none. */
+  magicBonus?: number;
 }
 
 const foes: CombatFoe[] = [];
@@ -119,6 +121,8 @@ for (const page of PAGES) {
     };
     // Versions that differ only by where they stand ("1", "2"... of the Hill Giant) carry the same numbers: the first is kept.
     const same = (a: CombatFoe) => JSON.stringify({ ...a, version: undefined }) === JSON.stringify({ ...foe, version: undefined });
+    const magicBonus = num(at('amagic', i));
+    if (foe.attackStyle === 'magic' && magicBonus !== null) foe.magicBonus = magicBonus;
     if (!foes.some(same)) foes.push(foe);
   }
 }

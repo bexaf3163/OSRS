@@ -82,11 +82,11 @@ function foeChance(foe: CombatFoe, inp: FightInput, style: TrainStyle, weapon: G
   const stance = style === 'defensive' ? 3 : 0;
   const effDef = inp.levels.defence + stance + 8;
   if (foe.attackStyle === 'magic') {
-    // OSRS (the Wiki DPS calculator): magic level 70%, defence level 30%, then the stance and +8. Its own magic attack bonus is not in the table: counted as 0.
+    // OSRS (the Wiki DPS calculator): magic level 70%, defence level 30%, then the stance and +8. Its own magic attack bonus comes from the infobox, counted as 0 when absent.
     const magic = inp.levels.magic ?? 1;
     const eff = Math.floor(magic * 0.7) + Math.floor(inp.levels.defence * 0.3) + stance + 8;
     const bonus = gear.reduce((s, p) => s + (p?.defence.magic ?? 0), 0);
-    return hitChance((foe.magicLevel + 9) * 64, eff * (bonus + 64));
+    return hitChance((foe.magicLevel + 9) * ((foe.magicBonus ?? 0) + 64), eff * (bonus + 64));
   }
   // The Wiki's plain "Melee" names no style, so the weakest melee defence counts.
   const type = (['stab', 'slash', 'crush', 'ranged'] as const).find((t) => t === foe.attackStyle) ?? (foe.attackStyle === 'melee' ? null : 'crush');
@@ -211,7 +211,7 @@ function rollFight(input: FightInput): FightEstimate | null {
     currentHp: Math.min(bare.currentHp ?? cap, cap),
   };
   const assumed: string[] = [];
-  if (foe.attackStyle === 'magic') assumed.push(`${foeLabel(foe)} attacks with magic: its magic attack bonus counted as 0${inp.levels.magic === undefined ? ', your Magic as 1' : ''}`);
+  if (foe.attackStyle === 'magic') assumed.push(`${foeLabel(foe)} attacks with magic: ${foe.magicBonus === undefined ? 'its magic attack bonus counted as 0' : `magic attack bonus ${foe.magicBonus}`}${inp.levels.magic === undefined ? ', your Magic as 1' : ''}`);
   if (inp.unknownPieces) assumed.push(`${inp.unknownPieces} worn item${inp.unknownPieces > 1 ? 's' : ''} without data counted as no armour`);
   if (inp.currentHp == null) assumed.push('you start at full health');
   if (mech) assumed.push(...mech.facts);
@@ -232,7 +232,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   const best = won[won.length - 1] as Rolls | undefined;
   const sum = (key: 'atkMean' | 'atkVar' | 'secMean' | 'secVar' | 'dmgMean' | 'dmgVar', parts = won) => parts.reduce((n, part) => n + part[key], 0);
   const worstHit = Math.max(foe.maxHit, ...won.map((part) => part.worst));
-  const margin = (inp.unknownPieces ? 0.35 : 0.15) + (foe.aggressive ? 0.1 : 0) + (foe.attackStyle === 'magic' ? 0.15 : 0);
+  const margin = (inp.unknownPieces ? 0.35 : 0.15) + (foe.aggressive ? 0.1 : 0) + (foe.attackStyle === 'magic' && foe.magicBonus === undefined ? 0.15 : 0);
   const seconds = spread(sum('secMean'), sum('secVar'), margin);
   const damage = spread(sum('dmgMean'), sum('dmgVar'), margin);
   const startHp = Math.min(inp.levels.hitpoints, inp.currentHp ?? inp.levels.hitpoints);

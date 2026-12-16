@@ -20382,17 +20382,15 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Death_rune.png"
       },
       {
-        "nameEn": "Lobster",
+        "nameEn": "Shark",
         "amount": 20,
-        "howToGet": "Buy on the Grand Exchange: Ranis Drakan's hits go through protection prayers. Preparation sizes the amount for your levels and armour.",
-        "wikiItemId": 379,
-        "heals": 12,
+        "howToGet": "Buy on the Grand Exchange: Ranis Drakan's hits go through protection prayers, and the Wiki recommends high healing food such as sharks. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
         "anyOf": [
-          "Swordfish",
-          "Monkfish",
-          "Shark"
+          "Manta ray"
         ],
-        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
       }
     ],
     "foes": [

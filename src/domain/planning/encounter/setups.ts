@@ -64,7 +64,9 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const items = (step.itemsRequired ?? []).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
   const others = items.filter(item => !item.equip).length;
   const carried = tripFood(fights);
-  if (carried > Math.min(26, 28 - others)) return null;
+  // A fight on a trip of its own starts from the bank, so only the shared bag holds the step's other items.
+  const shared = Math.ceil(fights.filter((f) => !FIGHT_MECHANICS[f.foe.name]?.trip).reduce((sum, f) => sum + Math.max(0, f.food.high), 0));
+  if (carried > 26 || shared > 28 - others) return null;
   const authored = (piece: GearPiece) => (step.itemsRequired ?? []).find(item => item.nameEn === piece.name)?.howToGet ?? '';
   const requirements = [ ...worn.map(piece => ({ nameEn: piece.name, wikiItemId: piece.id, amount: 1, equip: true, howToGet: authored(piece) })),
     ...quiver, ...items, ...(food ? [{ ...authoredFood, amount: carried, totalAmount: food, inStep: false }] : []) ];
