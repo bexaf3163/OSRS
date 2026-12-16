@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: item and bonus infoboxes (Bucket infobox_item, infobox_bonuses), shops (storeline, infobox_shop), requirements from the articles",
-  "updated": "2026-12-05",
+  "updated": "2026-12-16",
   "items": [
     {
       "id": 1205,
@@ -6235,6 +6235,34 @@
       "strength": 0,
       "speed": 4,
       "iconUrl": "https://oldschool.runescape.wiki/images/Noose_wand.png"
+    },
+    {
+      "id": 29084,
+      "name": "Sulphur blades",
+      "slot": "weapon",
+      "kind": "tool",
+      "category": "slash sword",
+      "twoHanded": true,
+      "reqFrom": "Sulphur blades",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 11,
+        "slash": 72,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 64,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Sulphur_blades.png"
     },
     {
       "id": 10010,
