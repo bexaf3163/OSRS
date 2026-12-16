@@ -3530,6 +3530,7 @@
   "Weeds": { "buy": 214, "sell": 213 },
   "Barley malt": { "buy": 1275, "sell": 1228 },
   "Ale yeast": { "buy": 4352, "sell": 1513 },
+  "Uncut opal": { "buy": 44, "sell": 38 },
   "Big fishing net": { "buy": 311, "sell": 10 }
  }
 }

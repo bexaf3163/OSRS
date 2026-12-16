@@ -14803,6 +14803,51 @@
         "Temple of the Eye gives the medium pouch, so the walkers drop the large one next.",
         "Being skulled in the Abyss and the Wilderness walk are risks the time does not include."
       ]
+    },
+    {
+      "id": "cut-opals-crushed-gem",
+      "title": "Cut uncut opals until one crushes",
+      "family": "processing",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "A failed opal cut leaves a crushed gem, which no shop or exchange sells; the lower your Crafting, the sooner one crushes.",
+      "requirements": [
+        { "kind": "item", "role": "tool", "any": [{ "id": 1755, "name": "Chisel" }], "note": "The chisel stays in the bag." }
+      ],
+      "inputs": [
+        { "item": { "id": 1625, "name": "Uncut opal" }, "qty": 1 }
+      ],
+      "outputs": [
+        { "item": { "id": 1633, "name": "Crushed gem" }, "qty": 1, "chanceByLevel": { "skill": "crafting", "low": 128, "high": 250, "miss": true } }
+      ],
+      "rate": {
+        "unit": "cut",
+        "perHour": { "slow": 1500, "typical": 2400, "fast": 3000 },
+        "basis": "wiki-guide",
+        "assumes": "A cut takes 2 ticks (1.2 seconds), 3,000 an hour; the slower figures allow for banking the opals."
+      },
+      "trip": { "bagSlots": 27, "overheadSeconds": 8, "note": "The chisel takes one slot; the Grand Exchange bank booths are beside the counters." },
+      "spot": { "x": 3165, "y": 3490, "plane": 0, "label": "Grand Exchange" },
+      "bank": { "x": 3164, "y": 3489, "plane": 0, "label": "Grand Exchange bank" },
+      "saleSeconds": 0,
+      "risk": "low",
+      "intensity": "low",
+      "marketDependence": "Uncut opals are bought at the exchange; the crushed gem is kept.",
+      "guide": [
+        { "kind": "prepare", "text": "Buy a few uncut opals at the Grand Exchange and take a chisel." },
+        { "kind": "perform", "text": "Use the chisel on the opals until one crushes; keep the crushed gem." }
+      ],
+      "sources": [
+        { "url": "https://oldschool.runescape.wiki/w/Crushed_gem", "title": "Crushed gem", "revision": 15273740, "revisedAt": "2026-07-24", "retrievedAt": "2026-12-16", "used": "only from failed opal, jade or red topaz cuts; the opal cut chart (129/256 at level 1, 251/256 at 99); 2 ticks a cut; item id 1633" }
+      ],
+      "verifiedAt": "2026-12-16",
+      "confidence": "LOW",
+      "assumptions": [
+        "Opal is cut because it needs Crafting 1 and is the cheapest of the three gems.",
+        "The cut opals that do not crush are not sold or counted.",
+        "Uncut opal id 1625 from the Wiki price API mapping, retrieved 2026-12-16."
+      ]
     }
   ]
 }
