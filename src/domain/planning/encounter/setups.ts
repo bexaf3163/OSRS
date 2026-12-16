@@ -131,9 +131,12 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   };
   const choices = free(picked.choices).flatMap(a => { const c = eligible(a); return c && (c.how === 'wear' || c.cost !== null) ? [c] : []; });
   const gain = (a: GearAction) => a.gain.kind === 'dps' ? a.gain.after.dps : a.gain.after;
-  // A foe with a melee weakness (a hit type defended 50+ below another: the Moons' 0 against 100) fought beside others gets its own best weapon as a spare, swapped in for its fight.
-  const weak = (f: (typeof foes)[number]) => Math.max(f.defence.stab, f.defence.slash, f.defence.crush) - Math.min(f.defence.stab, f.defence.slash, f.defence.crush) >= 50;
-  const spares = foes.length < 2 ? [] : foes.filter(weak).flatMap((foe) => adviseGear({ levels: stats, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes: [foe], questsDone })
+  // Foes with melee weaknesses of different hit types (a type defended 50+ below another: the Moons' 0 against 100), none with a weapon of
+  // its own fight, each get their own best weapon as a spare, swapped in for that fight.
+  const spread = (f: (typeof foes)[number]) => Math.max(f.defence.stab, f.defence.slash, f.defence.crush) - Math.min(f.defence.stab, f.defence.slash, f.defence.crush);
+  const weakest = (f: (typeof foes)[number]) => (['stab', 'slash', 'crush'] as const).reduce((a, k) => (f.defence[k] < f.defence[a] ? k : a));
+  const weak = foes.filter((f) => spread(f) >= 50 && !FIGHT_MECHANICS[f.name]?.weapon);
+  const spares = new Set(weak.map(weakest)).size < 2 ? [] : weak.flatMap((foe) => adviseGear({ levels: stats, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes: [foe], questsDone })
     .choices.filter((a) => a.slot === 'weapon').flatMap((a) => { const c = eligible(a); return c && (c.how === 'wear' || c.cost !== null) ? [c] : []; })
     // shortcut: spare costs are not in the setup comparison, so a spare is an owned weapon or the cheapest upgrade; replace when spares join the kit's costs.
     .sort((a, b) => Number(b.how === 'wear') - Number(a.how === 'wear') || (a.cost ?? 0) - (b.cost ?? 0) || gain(b) - gain(a)).slice(0, 1));
