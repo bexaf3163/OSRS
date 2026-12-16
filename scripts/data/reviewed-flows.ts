@@ -118,7 +118,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [], receives: [], unknownItems: [], partialDelivery: false, fromStartOnly: true,
   } },
   // The pickaxe and lit candle are kept; the brooch, book, key and silverware stay quest items.
-  'The Lost Tribe': { revision: 15392360, flow: {
+  'The Lost Tribe': { revision: 15409910, flow: {
     consumes: [], receives: [], unknownItems: ['Brooch', 'Goblin symbol book', 'Key', 'Silverware', 'Peace treaty'], partialDelivery: false, fromStartOnly: true,
   } },
   // The rope stays on the boulder and the plank may stay at the flat stone; mud, fruit and rocks are quest items.
@@ -205,7 +205,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     partialDelivery: false, fromStartOnly: true,
   } },
   // Melina keeps the sapphire amulet; the spade and the ghostspeak amulet are kept, the key, journal, scroll and letter are quest items.
-  'Making History': { revision: 15315243, flow: {
+  'Making History': { revision: 15423882, flow: {
     consumes: [{ name: 'Sapphire amulet', count: 1 }], receives: [],
     unknownItems: ['Ecto-token', 'Enchanted key', 'Chest', 'Journal', 'Scroll', 'Letter'],
     partialDelivery: true, fromStartOnly: true,
@@ -290,7 +290,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     partialDelivery: true, fromStartOnly: true,
   } },
   // The chisel is kept; the Zealot's key, glowing fungus and crystal are quest items, the lobsters are eaten against Treus Dayth.
-  'Haunted Mine': { revision: 15413380, flow: {
+  'Haunted Mine': { revision: 15423529, flow: {
     consumes: [], receives: [],
     unknownItems: ["Zealot's key", 'Glowing fungus', 'Innocent-looking key', 'Crystal'],
     uncertainReceipts: ['Lobster'],
@@ -340,7 +340,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // The logs, damp planks, barrels, ropes and keys are found in the caverns; the axe, tinderbox and spade are kept.
-  "Olaf's Quest": { revision: 15396084, flow: {
+  "Olaf's Quest": { revision: 15423645, flow: {
     consumes: [], receives: [], unknownItems: ['Windswept logs', 'Damp planks', 'Unusual fish', 'Rotten barrel', 'Rope', 'Key'],
     uncertainReceipts: ['Lobster', 'Chaos rune', 'Air rune'], partialDelivery: false, fromStartOnly: false,
   } },
@@ -360,7 +360,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: false,
   } },
   // Rohak drinks the ales and bakes the rock cake from the ingredients and 300 coins; the gloves are kept.
-  'Recipe for Disaster/Freeing the Mountain Dwarf': { revision: 15389712, flow: {
+  'Recipe for Disaster/Freeing the Mountain Dwarf': { revision: 15430315, flow: {
     consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Pot of flour', count: 1 }, { name: 'Egg', count: 1 }, { name: 'Bowl of water', count: 1 }, { name: 'Asgarnian ale', count: 4 }, { name: 'Coins', count: 304 }],
     receives: [], unknownItems: ['Asgoldian ale', 'Dwarven rock cake'],
     uncertainReceipts: ['Asgarnian ale', 'Coins', 'Bucket', 'Pot', 'Bowl', 'Trout'], partialDelivery: false, fromStartOnly: false,
@@ -455,7 +455,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Law rune', 'Air rune'], partialDelivery: false, fromStartOnly: false,
   } },
   // Caleb takes the five fish, the rubies go into the ring and necklace, Johnathon drinks the antipoison; the blasts burn runes; the steel gauntlets are the reward.
-  'Family Crest': { revision: 15403894, flow: {
+  'Family Crest': { revision: 15423476, flow: {
     consumes: [{ name: 'Shrimps', count: 1 }, { name: 'Salmon', count: 1 }, { name: 'Tuna', count: 1 }, { name: 'Bass', count: 1 }, { name: 'Swordfish', count: 1 }, { name: 'Ruby', count: 2 }, { name: 'Antipoison(4)', count: 1 }],
     receives: [{ name: 'Steel gauntlets', count: 1, when: 'complete' }],
     unknownItems: ['Crest part', 'Perfect gold ore', 'Perfect gold bar', 'Perfect ring', 'Perfect necklace', 'Family crest'],
@@ -614,7 +614,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // The rope stays tied on the rocks; the death talisman charges the crystal and is kept, the chisel and mourner set stay.
-  "Mourning's End Part II": { revision: 15351344, flow: {
+  "Mourning's End Part II": { revision: 15432887, flow: {
     consumes: [{ name: 'Rope', count: 1 }], receives: [{ name: 'Crystal trinket', count: 1, when: 'complete' }],
     unknownItems: ['New key', 'Blackened crystal', 'Newly made crystal', 'Mirror', 'Yellow crystal', 'Cyan crystal', 'Blue crystal', 'Fractured crystal', 'Item list'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
@@ -663,7 +663,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: ['Vanilla pod', 'Dramen branch'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // Planks and nails mend the bridge, glass and swamp tar the light; the strange wall keeps a longsword, an arrow and one rune of each element.
-  'Horror from the Deep': { revision: 15401658, flow: {
+  'Horror from the Deep': { revision: 15430308, flow: {
     consumes: [{ name: 'Plank', count: 2 }, { name: 'Steel nails', count: 60 }, { name: 'Molten glass', count: 1 }, { name: 'Swamp tar', count: 1 },
       { name: 'Bronze longsword', count: 1 }, { name: 'Bronze arrow', count: 1 }, { name: 'Fire rune', count: 1 }, { name: 'Air rune', count: 1 },
       { name: 'Water rune', count: 1 }, { name: 'Earth rune', count: 1 }],
@@ -757,7 +757,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Dwellberries', count: 3 }, { name: 'Ring of life', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The gold bar and wool become the M'speak amulet, the arrows go into the Jungle Demon; the amulet and the Karamjan greegree are kept.
-  'Monkey Madness I': { revision: 15432884, flow: {
+  'Monkey Madness I': { revision: 15435446, flow: {
     consumes: [{ name: 'Gold bar', count: 1 }, { name: 'Ball of wool', count: 1 }, { name: 'Mithril arrow', count: 100 }],
     receives: [{ name: 'M\'speak amulet', count: 1, when: 'complete' }, { name: 'Karamjan monkey greegree', count: 1, when: 'complete' }],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },

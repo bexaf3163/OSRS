@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { wikiArticle } from './wiki.ts';
 import { questFacts } from './quest-facts.ts';
+import { REVIEWED_FLOWS } from './reviewed-flows.ts';
 import { deriveQuests } from '../../src/data/quests.ts';
 import type { Step } from '../../src/types/index.ts';
 
@@ -24,3 +25,8 @@ for (const quest of quests) {
 if (!items.length || new Set(items.map(q => q.id)).size !== quests.length) throw new Error('Incomplete or duplicated quest catalogue');
 writeFileSync(new URL('../../src/data/generated/questFacts.json', import.meta.url), JSON.stringify({ items }, null, 2) + '\n');
 console.log(`Verified ${items.length} quests with source revisions`);
+// A Wiki edit drops a reviewed flow (fail closed), which leaves the route short of that quest's items: say so here, not in a route gate run.
+for (const { source } of items) {
+  const reviewed = REVIEWED_FLOWS[source.title]?.revision;
+  if (reviewed && reviewed !== source.revision) console.warn(`Reviewed flow dropped: ${source.title} was reviewed at ${reviewed}, the Wiki is at ${source.revision}; diff them and update reviewed-flows.ts`);
+}
