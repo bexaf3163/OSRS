@@ -1,0 +1,28 @@
+name: checkpoints
+# Rewrites tests/fixtures/membersGateCheckpoints.json from a whole Members route run (about 40 minutes on one runner), so a
+# route change does not need that run on a local machine: `gh workflow run checkpoints.yml --ref <branch>`, then
+# `gh run download <run> -n members-gate-checkpoints -D tests/fixtures` and commit the file.
+on:
+  workflow_dispatch:
+
+jobs:
+  checkpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      GATE_CHECKPOINTS: '5'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run gate:f2p -- -t "Members"
+      # The file is written before the gate's own checks, so a slow or failed run still shows where the parts would split.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: members-gate-checkpoints
+          path: tests/fixtures/membersGateCheckpoints.json
