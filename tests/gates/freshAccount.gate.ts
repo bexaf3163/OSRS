@@ -14,9 +14,9 @@ import { buildPlayerState, type PlayerState } from '../../src/domain/player/play
 import { toolFamilyOf } from '../../src/domain/items/toolTiers';
 import { emptyProgress } from '../../src/domain/persistence/progress';
 import { questCatalogue } from '../../src/domain/planning/catalogue';
-import type { CommittedDecision, PlanningSnapshot } from '../../src/domain/planning/contracts';
+import type { CommittedDecision, Minutes, PlanningSnapshot } from '../../src/domain/planning/contracts';
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
-import { bestEarnRate, earnAction, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
+import { bestEarnRate, earnAction, gatherTime, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
 import { gearData, gearPieceByName } from '../../src/domain/combat/gearAdvisor';
 import { nameKey } from '../../src/domain/items/itemKey';
 import { combatLevel, levelForXp, xpForLevel } from '../../src/domain/player/xp';
@@ -111,13 +111,21 @@ function play(mode: GameMode) {
   const log: string[] = [], decisionMs: number[] = [];
   // As in the app, a Members account earns with the best method the Money ranking allows at its levels and quests, or the richest training method that pays.
   const rates = new Map<string, EarnRate | null>();
+  const supplyOf = (levels: Record<string, number>, done: string[]) => {
+    const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices, snap: fakeSnap({ levels: { ...levels, combat: combatLevel(levels) ?? 3 }, members: true, quests: Object.fromEntries(done.map(id => [id, 'DONE'])) }) });
+    return supply;
+  };
   const ranked = (levels: Record<string, number>, done: string[], cash: number, player: PlayerState) => {
     const key = `${JSON.stringify(levels)}|${done.join(',')}|${Math.floor(cash / 1000)}`;
-    if (!rates.has(key)) {
-      const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices, snap: fakeSnap({ levels: { ...levels, combat: combatLevel(levels) ?? 3 }, members: true, quests: Object.fromEntries(done.map(id => [id, 'DONE'])) }) });
-      rates.set(key, richerEarn(bestEarnRate(supply, cash), trainingEarnRate(player, { prices })));
-    }
+    if (!rates.has(key)) rates.set(key, richerEarn(bestEarnRate(supplyOf(levels, done), cash), trainingEarnRate(player, { prices })));
     return rates.get(key) ?? rate;
+  };
+  // As in the app (decisionContext.tsx), an item no shop or exchange sells is gathered by the Money engine's supply mode (the large pouch).
+  const gathered = new Map<string, Minutes | null>();
+  const gatherFor = (levels: Record<string, number>, done: string[], cash: number) => (name: string, count: number) => {
+    const key = `${name}:${count}|${JSON.stringify(levels)}|${done.join(',')}|${Math.floor(cash / 1000)}`;
+    if (!gathered.has(key)) gathered.set(key, gatherTime(supplyOf(levels, done), new Map([[name, count]]), cash));
+    return gathered.get(key)!;
   };
   // GATE_MAX_TURNS cuts a run short for profiling; the run then fails its quest count.
   for (; turn < (Number(process.env.GATE_MAX_TURNS) || MAX_TURNS[mode]); turn++) {
@@ -137,7 +145,7 @@ function play(mode: GameMode) {
     const earn: RuntimePlanInput['earn'] = (step, gp, _budget, goalId) => earnAction(snapshot, step, goalId, gp, richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, gp, { prices })));
     const started = performance.now();
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
-      detail: id => itemById.get(id), ironman: false, earn, walk });
+      detail: id => itemById.get(id), ironman: false, earn, walk, gather: mode === 'members' ? gatherFor(stats, done, coins) : undefined });
     decisionMs.push(performance.now() - started);
     if (!d) break;
     previous = d;

@@ -3557,6 +3557,49 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Boots_of_lightness"
   },
   {
+    "id": 1777,
+    "nameEn": "Bow string",
+    "examine": "I need a bow stave to attach this to.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Bow_string.png",
+    "value": 10,
+    "highAlch": 6,
+    "lowAlch": 4,
+    "buyLocations": [
+      {
+        "shopName": "~ Uglug's stuffsies ~",
+        "location": "Jiggig",
+        "owner": "Uglug Nar",
+        "price": 10,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Spiritual ranger",
+        "combatLevel": 158,
+        "rate": "18/128"
+      },
+      {
+        "monster": "Zamorak ranger",
+        "combatLevel": 82,
+        "rate": "2/50"
+      },
+      {
+        "monster": "Mutated Bloodveld",
+        "combatLevel": 123,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Insatiable mutated Bloodveld",
+        "combatLevel": 278,
+        "rate": "4/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bow_string"
+  },
+  {
     "id": 1923,
     "nameEn": "Bowl",
     "examine": "Useful for mixing things.",
@@ -15208,6 +15251,16 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lantern_lens"
   },
   {
+    "id": 6819,
+    "nameEn": "Large pouch",
+    "examine": "A large pouch used for storing essence.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Large_pouch_(Devious_Minds).png",
+    "value": 30,
+    "highAlch": 18,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Large_pouch_(Devious_Minds)"
+  },
+  {
     "id": 4699,
     "nameEn": "Lava rune",
     "examine": "A combined Earth and Fire Rune.",
@@ -16851,6 +16904,99 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mith_grapple"
+  },
+  {
+    "id": 1315,
+    "nameEn": "Mithril 2h sword",
+    "examine": "A two handed sword.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mithril_2h_sword.png",
+    "value": 2600,
+    "highAlch": 1560,
+    "lowAlch": 1040,
+    "buyLocations": [
+      {
+        "shopName": "Gaius' Two Handed Shop.",
+        "location": "Taverley",
+        "owner": "Gaius",
+        "price": 2600,
+        "stock": 1,
+        "members": true
+      },
+      {
+        "shopName": "Gulluck and Sons",
+        "location": "Grand Tree, 2nd floor",
+        "owner": "Gulluck",
+        "price": 2600,
+        "stock": 1,
+        "members": true
+      },
+      {
+        "shopName": "Briget's Weapons",
+        "location": "Shayzien",
+        "owner": "Briget",
+        "price": 2600,
+        "stock": 1,
+        "members": true
+      },
+      {
+        "shopName": "Weapons galore",
+        "location": "Jatizso",
+        "owner": "Skuli Myrka",
+        "price": 2860,
+        "stock": 4,
+        "members": true
+      },
+      {
+        "shopName": "Warrior Guild Armoury",
+        "location": "1st floor of Warriors' Guild",
+        "owner": "Anton",
+        "price": 3120,
+        "stock": 1,
+        "members": true
+      },
+      {
+        "shopName": "Armoury",
+        "location": "Combat Training Camp",
+        "owner": "Shop keeper (Combat Training Camp)",
+        "price": 3900,
+        "stock": 1,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Green dragon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "5/128"
+      },
+      {
+        "monster": "Bronze dragon#Standard",
+        "combatLevel": null,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Black dragon#Regular",
+        "combatLevel": null,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Zombie (Tarn's Lair)#High level",
+        "combatLevel": null,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Red dragon",
+        "combatLevel": 152,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Dagannoth Rex",
+        "combatLevel": 303,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mithril_2h_sword"
   },
   {
     "id": 888,

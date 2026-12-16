@@ -787,4 +787,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   Pandemonium: { revision: 15432059, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The knife, net, rope and pestle come from the Neypotzli camp crates; the food and potions made there are eaten in the fights.
   'Perilous Moons': { revision: 15422216, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The sword and the bow string become the bow-sword the monk keeps; the large pouch is destroyed on the altar (a colossal pouch would survive).
+  'Devious Minds': { revision: 15292315, flow: { consumes: [{ name: 'Mithril 2h sword', count: 1 }, { name: 'Bow string', count: 1 },
+    { name: 'Large pouch', count: 1 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };
