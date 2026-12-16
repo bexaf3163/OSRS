@@ -94,10 +94,14 @@ function play(mode: GameMode) {
   const add = (name: string, n: number) => bag.set(name, Math.max(0, (bag.get(name) ?? 0) + n));
   // A quest amulet the gear data lacks (the Ghostspeak amulet) is still worn on the neck, never in the weapon slot.
   const slotOf = (name: string) => { const p = gearPieceByName(name); return p ? (p.slot === 'neck' ? 'amulet' : p.slot) : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
+  // As in the game, a two-handed weapon and a shield take each other off (the Sulphur blades for the Naguas).
+  const clash = (a: string, b: string) => {
+    const slots = [slotOf(a), slotOf(b)];
+    return slots[0] === slots[1] || (slots.includes('weapon') && slots.includes('shield') && [a, b].some(n => gearPieceByName(n)?.twoHanded));
+  };
   const equip = (name: string) => {
-    const slot = slotOf(name);
     add(name, -1);
-    for (let i = worn.length - 1; i >= 0; i--) if (slotOf(worn[i]) === slot) { add(worn[i], 1); worn.splice(i, 1); }
+    for (let i = worn.length - 1; i >= 0; i--) if (clash(worn[i], name)) { add(worn[i], 1); worn.splice(i, 1); }
     worn.push(name);
   };
   let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0;
