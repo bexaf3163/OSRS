@@ -70,13 +70,13 @@ describe('complete encounter strategy comparison', () => {
   });
   it('offers a bow user the bow the Ranged level unlocks, with arrows it fires, when the worn bow is not safe', () => {
     const result = createTacticalResolver(fixture(1, 5000, ['Shortbow'], [], { ranged: 20, arrows: 500, arrow: 'Bronze arrow' })).resolve(fight, 'test');
-    expect(result.action).toMatchObject({ kind: 'BUY', title: 'Get Willow shortbow' });
+    expect(result.action).toMatchObject({ kind: 'BUY', title: 'Get and equip Willow shortbow' });
     expect(result.encounter?.reasons[0]).toMatch(/^Combat strategy: Willow shortbow \+ (Bronze|Mithril) arrow\./);
     expect(result.step.itemsRequired).toContainEqual(expect.objectContaining({ nameEn: 'Willow shortbow', equip: true }));
   });
   it('buys a justified affordable upgrade when its complete preparation is faster than training', () => {
     const result = createTacticalResolver(fixture(20)).resolve(fight, 'test');
-    expect(result.action).toMatchObject({ kind: 'BUY', title: 'Get Mithril scimitar' });
+    expect(result.action).toMatchObject({ kind: 'BUY', title: 'Get and equip Mithril scimitar' });
     expect(result.step.itemsRequired).toContainEqual(expect.objectContaining({ nameEn: 'Mithril scimitar', equip: true }));
     expect(result.action?.executionStep).toBe(result.step);
     expect(result.encounter?.reasons.join(' ')).toContain('Train attack to 26');
@@ -213,7 +213,7 @@ describe('complete encounter strategy comparison', () => {
     input.snapshot.quests = { [goal.id]: { state: 'NOT_STARTED', source: 'game' } };
     const decision = runtimeDecision({ ...input, steps: [fight], catalogue: [goal], intent: { kind: 'quest', questId: goal.id },
       ironman: false, detail: id => itemById.get(id) })!;
-    expect(decision.activeAction).toMatchObject({ kind: 'BUY', title: 'Get Mithril scimitar', stepId: fight.id });
+    expect(decision.activeAction).toMatchObject({ kind: 'BUY', title: 'Get and equip Mithril scimitar', stepId: fight.id });
     expect(decision.why.join(' ')).toContain('Combat strategy: Mithril scimitar');
     const execution = decisionStep(decision, [fight])!;
     const activity = resolveActiveActivity({ steps: [fight], progress: input.progress, decided: execution, activeStepId: fight.id });
@@ -260,7 +260,7 @@ describe('complete encounter strategy comparison', () => {
     const input = fixture(20);
     input.walk = () => null; // No route at all: every option is incomplete, and none may win by what it leaves out.
     const result = createTacticalResolver(input).resolve(fight, 'test');
-    expect(result.action).toMatchObject({ kind: 'BUY', title: 'Get Mithril scimitar' });
+    expect(result.action).toMatchObject({ kind: 'BUY', title: 'Get and equip Mithril scimitar' });
     expect(result.preparationMinutes).toBeNull();
     expect(result.encounter?.reasons[0]).toContain('Time comparison incomplete');
   });

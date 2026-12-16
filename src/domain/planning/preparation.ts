@@ -129,7 +129,9 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
       check.reasons = [...check.reasons, 'Confirm the offer and available coins before buying'];
       return check;
     }
-    const buy = action('BUY', line.key, `Get ${line.name}`, `${line.name} acquired in usable form`, line);
+    // A single piece to wear is bought and put on in one step, not a second "Equip" step for the same piece.
+    const wear = line.equip && count === 1;
+    const buy = action('BUY', line.key, `Get ${wear ? 'and equip ' : ''}${line.name}`, `${line.name} ${wear ? 'observed worn' : 'acquired in usable form'}`, line);
     buy.gpCost = price === null ? null : { amount: price, pieces: piecesToBuy(line, count, bag + equipped), confidence: line.marketPrice?.state === 'current' ? 'MEDIUM' : 'LOW', source: line.action.purchase?.source ?? 'Shared acquisition quote' };
     return buy;
   }

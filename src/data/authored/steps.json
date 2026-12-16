@@ -9101,6 +9101,13 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Oak_longbow.png"
       },
       {
+        "nameEn": "Coins",
+        "amount": 400,
+        "howToGet": "Spent on Rune-Draw with Robin: 25 coins a game until you win four times (OSRS Wiki asks for about 400).",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
         "nameEn": "Knife",
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange, or from Funch's Fine Groceries in Grand Tree for 6 gp.",

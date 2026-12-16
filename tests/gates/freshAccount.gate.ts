@@ -94,6 +94,12 @@ function play(mode: GameMode) {
   const add = (name: string, n: number) => bag.set(name, Math.max(0, (bag.get(name) ?? 0) + n));
   // A quest amulet the gear data lacks (the Ghostspeak amulet) is still worn on the neck, never in the weapon slot.
   const slotOf = (name: string) => { const p = gearPieceByName(name); return p ? (p.slot === 'neck' ? 'amulet' : p.slot) : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
+  const equip = (name: string) => {
+    const slot = slotOf(name);
+    add(name, -1);
+    for (let i = worn.length - 1; i >= 0; i--) if (slotOf(worn[i]) === slot) { add(worn[i], 1); worn.splice(i, 1); }
+    worn.push(name);
+  };
   let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0;
   // A quest added after the checkpoint was saved has not been started there.
   const quests: Checkpoint['quests'] = { ...Object.fromEntries(questCatalogue.filter(q => mode === 'members' || !q.members)
@@ -171,17 +177,15 @@ function play(mode: GameMode) {
         break;
       }
       case 'BUY': {
-        const name = a.title.replace(/^Get /, ''), unit = prices.buy(name)?.price;
+        const name = a.title.replace(/^Get (and equip )?/, ''), unit = prices.buy(name)?.price;
         add(name, a.gpCost?.pieces ?? (unit && a.gpCost ? Math.max(1, Math.round(a.gpCost.amount / unit)) : countOf(name)));
         coins -= a.gpCost?.amount ?? 0;
+        if (a.title.startsWith('Get and equip ')) equip(name);
         break;
       }
       case 'WITHDRAW': { const name = subject ?? nameFrom(a.id.split(':').slice(2).join(':')); add(name, bank.get(name) ?? 0); bank.set(name, 0); break; }
       case 'EQUIP': {
-        const name = a.title.replace(/^Equip /, '').replace(/ before the fight$/, ''), slot = slotOf(name);
-        add(name, -1);
-        for (let i = worn.length - 1; i >= 0; i--) if (slotOf(worn[i]) === slot) { add(worn[i], 1); worn.splice(i, 1); }
-        worn.push(name);
+        equip(a.title.replace(/^Equip /, '').replace(/ before the fight$/, ''));
         break;
       }
       case 'GATHER': { const name = subject ?? nameFrom(a.id.split(':').slice(2).join(':')); add(name, countOf(name)); break; }

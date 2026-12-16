@@ -17,7 +17,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Sheep Shearer': { revision: 15421927, flow: {
     consumes: [{ name: 'Ball of wool', count: 20 }], receives: [], acquisitionTools: ['Shears'], partialDelivery: true,
   } },
-  'Rune Mysteries': { revision: 15412972, flow: {
+  'Rune Mysteries': { revision: 15430324, flow: {
     // The newly given talisman is handed over and returned: one net new talisman, never a purchase of the player's old one.
     consumes: [], receives: [{ name: 'Air talisman', count: 1, when: 'complete' }],
     unknownItems: ['Research package', 'Notes'], partialDelivery: false, fromStartOnly: true,
@@ -65,7 +65,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     partialDelivery: false, fromStartOnly: true,
   } },
   // Nothing is used up; the Varlamore Envoy is a quest book. The reward coins are paid at the end.
-  'The Depths of Despair': { revision: 15365598, flow: {
+  'The Depths of Despair': { revision: 15428000, flow: {
     consumes: [], receives: [], unknownItems: ['The Varlamore Envoy'], partialDelivery: false, fromStartOnly: true,
   } },
   // The address label and the totem are quest items; only boat fares are paid.
@@ -73,7 +73,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [], receives: [], unknownItems: ['Address label', 'Totem'], partialDelivery: false, fromStartOnly: true,
   } },
   // The bellows take the leather and thread; four coal smelt the elemental ore. The knife and needle are kept.
-  'Elemental Workshop I': { revision: 15421930, flow: {
+  'Elemental Workshop I': { revision: 15432274, flow: {
     consumes: [{ name: 'Coal', count: 4 }, { name: 'Leather', count: 1 }, { name: 'Thread', count: 1 }],
     receives: [{ name: 'Elemental shield', count: 1, when: 'complete' }],
     unknownItems: ['Battered book', 'Battered key', 'Stone bowl', 'Elemental ore', 'Elemental metal'], partialDelivery: false, fromStartOnly: true,
@@ -114,7 +114,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Bronze bar'], partialDelivery: true, fromStartOnly: true,
   } },
   // A short Varlamore tale: nothing is brought or used up.
-  'Children of the Sun': { revision: 15391674, flow: {
+  'Children of the Sun': { revision: 15431140, flow: {
     consumes: [], receives: [], unknownItems: [], partialDelivery: false, fromStartOnly: true,
   } },
   // The pickaxe and lit candle are kept; the brooch, book, key and silverware stay quest items.
@@ -139,13 +139,13 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [], receives: [], unknownItems: ['Scorpion cage', 'Jail key'], partialDelivery: false, fromStartOnly: true,
   } },
   // The logs, salt, sap, linen and a waterskin go into the embalming and the guardian; the gate keeps the pass; the kitten stays yours and the catspeak amulet is the reward.
-  "Icthlarin's Little Helper": { revision: 15401465, flow: {
+  "Icthlarin's Little Helper": { revision: 15431048, flow: {
     consumes: [{ name: 'Willow logs', count: 1 }, { name: 'Bag of salt', count: 1 }, { name: 'Bucket of sap', count: 1 }, { name: 'Linen', count: 1 },
       { name: 'Waterskin(4)', count: 1 }, { name: 'Shantay pass', count: 1 }], receives: [{ name: 'Catspeak amulet', count: 1, when: 'complete' }],
     unknownItems: ['Holy symbol', 'Canopic jar', 'Crondis canopic jar', 'Het canopic jar', 'Apmeken canopic jar', 'Scabaras canopic jar'], partialDelivery: true, fromStartOnly: true,
   } },
   // The coins buy the clothes; the runes cast Telekinetic Grab; logs, coal and the bar feed the spinning machine and the axe; the pie and sapphires are handed in.
-  'The Giant Dwarf': { revision: 15412711, flow: {
+  'The Giant Dwarf': { revision: 15430115, flow: {
     consumes: [{ name: 'Coins', count: 200 }, { name: 'Air rune', count: 1 }, { name: 'Law rune', count: 1 }, { name: 'Logs', count: 1 }, { name: 'Coal', count: 1 },
       { name: 'Iron bar', count: 1 }, { name: 'Sapphire', count: 3 }, { name: 'Redberry pie', count: 1 }], receives: [],
     unknownItems: ['Book on costumes', 'Exquisite clothes', 'Exquisite boots', 'Dwarven battleaxe', 'Left boot', 'Right boot'], partialDelivery: true, fromStartOnly: true,
@@ -189,9 +189,10 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   } },
   // The milky nettle tea goes to the Old Crone, silk and thread repair the model ship, the slime dyes the bedsheet and the oak longbow
   // is signed for Ak-Haranu; the dyes left over and the tools are kept, the ecto-tokens pay the boat to Dragontooth Island.
-  'Ghosts Ahoy': { revision: 15360836, flow: {
+  // Since the December 2026 update each Rune-Draw game with Robin costs 25 coins and takes at least four wins; the Wiki asks for about 400.
+  'Ghosts Ahoy': { revision: 15433789, flow: {
     consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Nettle tea', count: 1 }, { name: 'Silk', count: 1 }, { name: 'Thread', count: 1 },
-      { name: 'Bucket of slime', count: 1 }, { name: 'Oak longbow', count: 1 }],
+      { name: 'Bucket of slime', count: 1 }, { name: 'Oak longbow', count: 1 }, { name: 'Coins', count: 400 }],
     receives: [],
     unknownItems: ['Ecto-token', 'Model ship', 'Map scrap', 'Treasure map', 'Book of haricanto', 'Translation manual', 'Bedsheet', 'Petition form', 'Bone key', 'Chest key', 'Robes'],
     uncertainReceipts: ['Red dye', 'Yellow dye', 'Blue dye'],
@@ -210,7 +211,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     partialDelivery: true, fromStartOnly: true,
   } },
   // The pot is filled with flour and kept; the thread, flypaper, prints and items of the suspects are quest items.
-  'Murder Mystery': { revision: 15421935, flow: {
+  'Murder Mystery': { revision: 15430322, flow: {
     consumes: [], receives: [],
     unknownItems: ['Pungent pot', "Criminal's dagger", 'Flypaper', "Criminal's thread", 'Silver cup', 'Silver pot', 'Silver book', 'Silver bottle', 'Silver necklace', 'Silver needle', 'Killers print'],
     partialDelivery: false, fromStartOnly: true,
@@ -296,7 +297,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     partialDelivery: false, fromStartOnly: true,
   } },
   // Planks, cloth and nails become furniture; the hammer, saw and waxwood are free quest items.
-  "Daddy's Home": { revision: 15418248, flow: {
+  "Daddy's Home": { revision: 15430506, flow: {
     consumes: [{ name: 'Plank', count: 10 }, { name: 'Bolt of cloth', count: 5 }, { name: 'Steel nails', count: 100 }], receives: [],
     unknownItems: ['Hammer', 'Saw', 'Waxwood log', 'Waxwood plank'],
     uncertainReceipts: ['Lobster'], partialDelivery: false, fromStartOnly: false,
@@ -322,7 +323,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // The chaos runes charge the wand and Surok keeps the bowl; the talisman is kept.
-  'What Lies Below': { revision: 15410882, flow: {
+  'What Lies Below': { revision: 15433913, flow: {
     consumes: [{ name: 'Chaos rune', count: 15 }, { name: 'Bowl', count: 1 }], receives: [],
     unknownItems: ["Rat's letter", 'Wand', 'Infused wand', 'Folder', 'Used folder', 'Intel', "Surok's letter", 'Beacon ring'],
     uncertainReceipts: ['Trout'], partialDelivery: false, fromStartOnly: false,
@@ -353,7 +354,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Salmon'], partialDelivery: false, fromStartOnly: false,
   } },
   // The slop of compromise uses every ingredient; the knife is kept.
-  'Recipe for Disaster/Freeing the Goblin generals': { revision: 15361105, flow: {
+  'Recipe for Disaster/Freeing the Goblin generals': { revision: 15432105, flow: {
     consumes: [{ name: 'Bread', count: 1 }, { name: 'Orange', count: 1 }, { name: 'Blue dye', count: 1 }, { name: 'Spice', count: 1 }, { name: 'Fishing bait', count: 1 }, { name: 'Bucket of water', count: 1 }, { name: 'Charcoal', count: 1 }],
     receives: [], unknownItems: ['Soggy bread', 'Orange slices', 'Blue orange slices', 'Spicy maggots', 'Slop of compromise'],
     uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: false,
@@ -365,13 +366,13 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Asgarnian ale', 'Coins', 'Bucket', 'Pot', 'Bowl', 'Trout'], partialDelivery: false, fromStartOnly: false,
   } },
   // Nung makes the diving helmet from the fishbowl and wire; one cod and one bread become the fishcake.
-  'Recipe for Disaster/Freeing Pirate Pete': { revision: 15420223, flow: {
+  'Recipe for Disaster/Freeing Pirate Pete': { revision: 15431181, flow: {
     consumes: [{ name: 'Empty fishbowl', count: 1 }, { name: 'Bronze wire', count: 3 }, { name: 'Raw cod', count: 1 }, { name: 'Bread', count: 1 }],
     receives: [], ensures: ['Fishbowl helmet', 'Diving apparatus'], unknownItems: ['Mudskipper hide', 'Kelp', 'Ground kelp', 'Crab meat', 'Ground crab meat', 'Ground cod', 'Breadcrumbs', 'Raw fishcake', 'Cooked fishcake', 'Rock'],
     uncertainReceipts: ['Raw cod', 'Bread', 'Trout'], partialDelivery: false, fromStartOnly: false,
   } },
   // The chompy is cooked on Karamja and handed to Rantz's kids; one log burns; the Jubbly goes to Skrach; bow, bellows and tools stay.
-  'Recipe for Disaster/Freeing Skrach Uglogwee': { revision: 15381314, flow: {
+  'Recipe for Disaster/Freeing Skrach Uglogwee': { revision: 15430316, flow: {
     consumes: [{ name: 'Raw chompy', count: 1 }, { name: 'Logs', count: 1 }, { name: 'Ball of wool', count: 1 }],
     receives: [], unknownItems: ['Skewered chompy', 'Cooked chompy', 'Bloated toad', 'Balloon toad', 'Rock', 'Raw jubbly', 'Cooked jubbly'],
     uncertainReceipts: ['Ball of wool', 'Ogre arrow'], partialDelivery: false, fromStartOnly: false,
@@ -401,7 +402,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Chisel', 'Bronze pickaxe'], partialDelivery: false, fromStartOnly: false,
   } },
   // Traiborn enchants the milk, egg and flour, which become the guide's cake; the tin may come back.
-  'Recipe for Disaster/Freeing the Lumbridge Guide': { revision: 15375111, flow: {
+  'Recipe for Disaster/Freeing the Lumbridge Guide': { revision: 15430320, flow: {
     consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Egg', count: 1 }, { name: 'Pot of flour', count: 1 }], receives: [],
     unknownItems: ['Enchanted milk', 'Enchanted egg', 'Enchanted flour', 'Raw guide cake', 'Cake of guidance'],
     uncertainReceipts: ['Cake tin'], partialDelivery: false, fromStartOnly: false,
@@ -420,7 +421,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Shortbow', 'Cake'], partialDelivery: false, fromStartOnly: false,
   } },
   // The altars turn the dramen staff into the lunar staff; the herbs go into the potion; the thread sews the clothes. Tools, talismans and the lantern stay.
-  'Lunar Diplomacy': { revision: 15400334, flow: {
+  'Lunar Diplomacy': { revision: 15432035, flow: {
     consumes: [{ name: 'Dramen staff', count: 1 }, { name: 'Guam leaf', count: 1 }, { name: 'Marrentill', count: 1 }, { name: 'Thread', count: 2 }],
     receives: [],
     unknownItems: ['Lunar staff', 'Emerald lens', 'Emerald lantern', 'Suqah tooth', 'Suqah hide', 'Suqah leather', 'Lunar ore', 'Lunar bar', 'Lunar helm', 'Lunar torso', 'Lunar gloves', 'Lunar boots', 'Lunar legs', 'Lunar amulet', 'Lunar ring', 'Lunar cape', 'Special vial', 'Waking sleep vial', 'Seal of passage'],
@@ -472,7 +473,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: ['Lever', 'Shiny key', 'Pendant of Lucien', 'Armadyl pendant', 'Staff of Armadyl'], uncertainReceipts: ['Ice arrows'], partialDelivery: false, fromStartOnly: false,
   } },
   // Nothing is used up: the lantern and tinderbox stay, and the keris is the prize from the chasm.
-  'Contact!': { revision: 15327950, flow: {
+  'Contact!': { revision: 15431017, flow: {
     consumes: [], receives: [{ name: 'Keris', count: 1, when: 'complete' }], unknownItems: ["Kaleef's parchment"], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // Hild's enchantment takes the death runes; the cake, milk, logs and seeds go into Unferth's chores; tools, clothes, cat and amulet stay.
@@ -481,7 +482,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     receives: [], unknownItems: ['Catspeak amulet (e)', "Doctor's hat", 'Nurse hat'], uncertainReceipts: ['Vial of water'], partialDelivery: false, fromStartOnly: false,
   } },
   // The cat's hell-rat spices season the stew, which Dave eats; the cat stays yours.
-  'Recipe for Disaster/Freeing Evil Dave': { revision: 15366289, flow: {
+  'Recipe for Disaster/Freeing Evil Dave': { revision: 15430317, flow: {
     consumes: [{ name: 'Stew', count: 1 }], receives: [],
     unknownItems: ['Red spice', 'Orange spice', 'Brown spice', 'Yellow spice', 'Spicy stew'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
@@ -491,12 +492,12 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     receives: [], unknownItems: ['Nettle-water', 'Chocolatey milk', 'Hangover cure'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // Sir Tiffy takes 10,000 coins for the Commorb; the Mage of Zamorak takes the essence; the lantern stays.
-  'Wanted!': { revision: 15391809, flow: {
+  'Wanted!': { revision: 15430307, flow: {
     consumes: [{ name: 'Coins', count: 10000 }, { name: 'Rune essence', count: 20 }],
     receives: [], ensures: ['Commorb'], unknownItems: ["Solus's hat"], uncertainReceipts: ['Lobster'], partialDelivery: false, fromStartOnly: false,
   } },
   // The test rooms allow no items: everything used is found inside and stays there.
-  'Recruitment Drive': { revision: 15395322, flow: {
+  'Recruitment Drive': { revision: 15430309, flow: {
     consumes: [], receives: [], unknownItems: ['Steel warhammer', 'Grain', 'Chicken', 'Fox', 'Vial', 'Cake tin', 'Gypsum', 'Knife', 'Spade', 'Key', 'Bronze key', 'Initiate sallet'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
@@ -514,7 +515,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   } },
   // Oronwen sews the fur and silk, the gnome takes the crunchies, logs and leather, the dyes colour four toads,
   // the still burns the coal; the mourner gear stays for Part II and the bellows refill.
-  "Mourning's End Part I": { revision: 15366066, flow: {
+  "Mourning's End Part I": { revision: 15432886, flow: {
     consumes: [{ name: 'Bear fur', count: 1 }, { name: 'Silk', count: 2 }, { name: 'Red dye', count: 1 }, { name: 'Yellow dye', count: 1 }, { name: 'Green dye', count: 1 }, { name: 'Blue dye', count: 1 }, { name: 'Bucket of water', count: 1 }, { name: 'Feather', count: 1 }, { name: 'Toad crunchies', count: 1 }, { name: 'Magic logs', count: 1 }, { name: 'Leather', count: 1 }, { name: 'Coal', count: 9 }, { name: 'Rotten apple', count: 1 }],
     receives: [], ensures: ['Gas mask', 'Mourner top', 'Mourner trousers', 'Mourner gloves', 'Mourner boots', 'Mourner cloak'], unknownItems: ['Mourner letter', 'Bloody mourner top', 'Ripped mourner trousers', 'Soap', 'Fixed device', 'Red toad', 'Yellow toad', 'Green toad', 'Blue toad', 'Barrel', 'Apple barrel', 'Barrel of coal tar', 'Barrel of naphtha', 'Naphtha apple mix', 'Toxic naphtha', 'Toxic powder', 'Sieve', 'Teleport crystal'],
     uncertainReceipts: ['Ogre bellows'], partialDelivery: false, fromStartOnly: false,
@@ -527,14 +528,14 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Rope', 'Bronze arrow', 'Chaos rune', 'Air rune', 'Lobster'], partialDelivery: false, fromStartOnly: false,
   } },
   // One lit arrow cuts the guide rope and a rope stays over the pit; everything else is found and used inside the pass.
-  'Underground Pass': { revision: 15392817, flow: {
+  'Underground Pass': { revision: 15432426, flow: {
     consumes: [{ name: 'Bronze arrow', count: 1 }, { name: 'Rope', count: 1 }],
     receives: [], unknownItems: ['Fire arrow', 'Plank', 'Orb of light', 'Railing', 'Unicorn horn', "Paladin's badge", "Witch's cat", 'Amulet of Doomion', 'Amulet of Holthion', 'Amulet of Othainian',
       'Bucket of dwarf brew', "Klank's gauntlets", "Iban's dove", "Zamorak robe", 'Doll of Iban', "Iban's shadow", "Iban's conscience", "Iban's ashes"],
     uncertainReceipts: ['Rope', 'Bronze arrow', 'Bucket', 'Lobster'], partialDelivery: false, fromStartOnly: false,
   } },
   // Dunstan builds the sled from the maple logs, iron bar and rope; the tar and wax are mixed in the cake tin and spread on it.
-  'Troll Romance': { revision: 15375194, flow: {
+  'Troll Romance': { revision: 15433956, flow: {
     consumes: [{ name: 'Maple logs', count: 1 }, { name: 'Iron bar', count: 1 }, { name: 'Rope', count: 1 }, { name: 'Swamp tar', count: 1 }, { name: 'Bucket of wax', count: 1 }],
     receives: [], unknownItems: ['Wax', 'Sled', 'Trollweiss'],
     uncertainReceipts: ['Cake tin', 'Chaos rune', 'Air rune', 'Lobster'], partialDelivery: false, fromStartOnly: false,
@@ -625,7 +626,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   } },
   // Planks and nails build the barricade and the crate, which holds the wooden cats; the holy symbol, underwater gear and
   // Ring of Charos stay. The Barrelchest drops its anchor and Brother Tranquility's prayer book is kept.
-  'The Great Brain Robbery': { revision: 15405353, flow: {
+  'The Great Brain Robbery': { revision: 15433934, flow: {
     consumes: [{ name: 'Wooden cat', count: 10 }, { name: 'Plank', count: 8 }, { name: 'Steel nails', count: 38 }],
     receives: [{ name: 'Barrelchest anchor', count: 1, when: 'complete' }, { name: 'Prayer book', count: 1, when: 'complete' }],
     unknownItems: ['Wolf whistle', 'Crate part'], uncertainReceipts: ['Steel nails'], partialDelivery: false, fromStartOnly: false,
@@ -656,7 +657,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // Milk, cream, cornflour, the vanilla pod, cinnamon from the dramen branch and the evil chicken's egg become the brulee for Sir Amik.
   // The pod and branch are untradeable and fetched inside the quest, so they are not inputs brought in (like My Arm's dung).
   // Water Blast at the black dragon from its safespot spends up to 100 casts of runes.
-  'Recipe for Disaster/Freeing Sir Amik Varze': { revision: 15410427, flow: {
+  'Recipe for Disaster/Freeing Sir Amik Varze': { revision: 15430312, flow: {
     consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Pot of cream', count: 1 }, { name: 'Pot of cornflour', count: 1 },
       { name: 'Raw chicken', count: 1 }, { name: 'Water rune', count: 300 }, { name: 'Air rune', count: 300 }, { name: 'Death rune', count: 100 }], receives: [],
     unknownItems: ['Vanilla pod', 'Dramen branch'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
@@ -694,7 +695,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // 8 coins buy the vinegar and 60 pay the Karamja boats; the pots and logs go into the bones, the tinderbox stays.
-  'Rag and Bone Man I': { revision: 15411580, flow: {
+  'Rag and Bone Man I': { revision: 15432885, flow: {
     consumes: [{ name: 'Coins', count: 68 }, { name: 'Pot', count: 8 }, { name: 'Logs', count: 8 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
@@ -740,32 +741,32 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Tarromin potion (unf)', count: 2 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The coffin takes the planks and the cloth, the Apothecary the berries, the tree the rope; the saw, hammer, pickaxe and boots stay.
-  'Making Friends with My Arm': { revision: 15375040, flow: {
+  'Making Friends with My Arm': { revision: 15424676, flow: {
     consumes: [{ name: 'Mahogany plank', count: 5 }, { name: 'Bolt of cloth', count: 1 }, { name: 'Cadava berries', count: 1 }, { name: 'Rope', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Eblis takes the coins and supplies for the mirrors; the pot, the troll's cake and Dunstan's boots use the rest; the chest breaks lockpicks;
   // the desert takes the Shantay passes. The ice gloves, facemask and tinderbox stay.
-  'Desert Treasure I': { revision: 15421589, flow: {
+  'Desert Treasure I': { revision: 15432785, flow: {
     consumes: [{ name: 'Coins', count: 650 }, { name: 'Magic logs', count: 12 }, { name: 'Steel bar', count: 6 }, { name: 'Molten glass', count: 6 },
       { name: 'Ashes', count: 1 }, { name: 'Charcoal', count: 1 }, { name: 'Blood rune', count: 1 }, { name: 'Bones', count: 1 }, { name: 'Silver bar', count: 1 },
       { name: 'Garlic powder', count: 1 }, { name: 'Spice', count: 1 }, { name: 'Cake', count: 1 }, { name: 'Climbing boots', count: 1 }, { name: 'Iron bar', count: 1 },
       { name: 'Lockpick', count: 20 }, { name: 'Shantay pass', count: 10 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The dwellberries and the ring of life go in the canopic jar; the pickaxe, crossbow, grapple and boots stay.
-  'The Curse of Arrav': { revision: 15409921, flow: {
+  'The Curse of Arrav': { revision: 15429622, flow: {
     consumes: [{ name: 'Dwellberries', count: 3 }, { name: 'Ring of life', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The gold bar and wool become the M'speak amulet, the arrows go into the Jungle Demon; the amulet and the Karamjan greegree are kept.
-  'Monkey Madness I': { revision: 15422949, flow: {
+  'Monkey Madness I': { revision: 15432884, flow: {
     consumes: [{ name: 'Gold bar', count: 1 }, { name: 'Ball of wool', count: 1 }, { name: 'Mithril arrow', count: 100 }],
     receives: [{ name: 'M\'speak amulet', count: 1, when: 'complete' }, { name: 'Karamjan monkey greegree', count: 1, when: 'complete' }],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The talismans cost the coins and the rope stays on the tree; the greegrees Zooknock makes are kept.
-  'Recipe for Disaster/Freeing King Awowogei': { revision: 15371864, flow: {
+  'Recipe for Disaster/Freeing King Awowogei': { revision: 15430311, flow: {
     consumes: [{ name: 'Coins', count: 3000 }, { name: 'Rope', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Only food and potions are used up in the six fights; the ice gloves stay.
-  'Recipe for Disaster/Defeating the Culinaromancer': { revision: 15419175, flow: {
+  'Recipe for Disaster/Defeating the Culinaromancer': { revision: 15430314, flow: {
     consumes: [], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The fur, grain and thread become the stuffed dog Picklenose keeps; the needle stays.
@@ -773,7 +774,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Jack poisons the cheese from the vial, kwuarm and eggs, the Apothecary takes the antipoison ingredients, the cat eats the sardines;
   // one of the coins buys the snake charm from Ali.
-  Ratcatchers: { revision: 15412924, flow: { consumes: [{ name: 'Cheese', count: 4 }, { name: 'Vial', count: 1 }, { name: 'Kwuarm', count: 1 },
+  Ratcatchers: { revision: 15430355, flow: { consumes: [{ name: 'Cheese', count: 4 }, { name: 'Vial', count: 1 }, { name: 'Kwuarm', count: 1 },
     { name: "Red spiders' eggs", count: 1 }, { name: 'Marrentill', count: 1 }, { name: 'Unicorn horn dust', count: 1 }, { name: 'Bucket of milk', count: 1 },
     { name: 'Pot', count: 1 }, { name: 'Weeds', count: 1 }, { name: 'Coins', count: 101 }, { name: 'Raw sardine', count: 8 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
