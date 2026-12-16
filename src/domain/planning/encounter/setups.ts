@@ -135,7 +135,8 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const weak = (f: (typeof foes)[number]) => Math.max(f.defence.stab, f.defence.slash, f.defence.crush) - Math.min(f.defence.stab, f.defence.slash, f.defence.crush) >= 50;
   const spares = foes.length < 2 ? [] : foes.filter(weak).flatMap((foe) => adviseGear({ levels: stats, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes: [foe], questsDone })
     .choices.filter((a) => a.slot === 'weapon').flatMap((a) => { const c = eligible(a); return c && (c.how === 'wear' || c.cost !== null) ? [c] : []; })
-    .sort((a, b) => gain(b) - gain(a)).slice(0, 1));
+    // shortcut: spare costs are not in the setup comparison, so a spare is an owned weapon or the cheapest upgrade; replace when spares join the kit's costs.
+    .sort((a, b) => Number(b.how === 'wear') - Number(a.how === 'wear') || (a.cost ?? 0) - (b.cost ?? 0) || gain(b) - gain(a)).slice(0, 1));
   const armed = spares.length ? { ...step, itemsRequired: [...(step.itemsRequired ?? []), ...[...new Map(spares.map((a) => [a.item.id, a.item])).values()].map((p) => ({ nameEn: p.name, wikiItemId: p.id, amount: 1, howToGet: '' }))] } : step;
   // At most cheap/best/owned per slot, plus combined affordable and full kits. Preserve different safety/cost tradeoffs.
   const kits: GearAction[][] = [[]];

@@ -80,9 +80,12 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
   }, [advance]);
 
   /** "Mark as done": the step closes, the next unclosed one is at once in the centre. */
-  const complete = (id: string) => {
-    setStep(id, 'done');
+  const complete = (id: string, status: 'done' | 'skipped' = 'done') => {
+    const after = near(order.findIndex((row) => row.stepId === id) + 1);
+    setStep(id, status);
     setFollow(true);
+    // With no planner pick to follow (offline, or the pick was this step) the next row of the order opens; a new pick still takes over.
+    if (after && (!suggested || suggested.id === id)) select(after.id);
   };
   useEffect(() => {
     if (!follow || !suggested || isClosed(progress, suggested.id)) return;
@@ -148,7 +151,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
         onDone={complete}
         nextId={upcoming?.id}
         prev={ranked > 0 ? near(ranked - 1) : undefined}
-        next={ranked >= 0 ? near(ranked + 1) : undefined}
+        next={near(ranked + 1)}
         onSelect={select}
         position={ranked >= 0 ? { at: ranked, total: order.length } : null}
         busy={switching}

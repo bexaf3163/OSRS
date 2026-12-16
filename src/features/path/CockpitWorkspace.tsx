@@ -39,7 +39,7 @@ const VIEWS: { id: View; title: string; key?: string }[] = [
 interface Props {
   step: Step;
   suggested: boolean;
-  onDone: (id: string) => void;
+  onDone: (id: string, status?: 'done' | 'skipped') => void;
   nextId?: string;
   /** The neighbours in the route, for the hotbar's Previous and Next. */
   prev?: Step;
@@ -132,7 +132,7 @@ export function CockpitWorkspace({ step, suggested, onDone, nextId, prev, next, 
         game: game && (() => void game()),
         done: closed ? undefined : () => onDone(step.id),
         map: target ? () => { setView('travel'); setMapRequest(true); } : undefined,
-        skip: step.optional && !closed ? () => setStep(step.id, 'skipped') : undefined,
+        skip: step.optional && !closed ? () => onDone(step.id, 'skipped') : undefined,
         remove: status === 'done' || status === 'skipped' ? () => setStep(step.id, null) : undefined,
       }}
       labels={{ fix: canFix ? 'FIX' : 'PREPARATION' }}

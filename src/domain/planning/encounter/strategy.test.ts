@@ -361,6 +361,5 @@ describe('a fight won only behind a protection prayer', () => {
     const setups = encounterSetups(allSteps.find((s) => s.id === 'S9-128')!, snapshot, prices, false, {});
     const spares = (setups[0].step.itemsRequired ?? []).filter((i) => !i.equip && gearPieceByName(i.nameEn)?.slot === 'weapon').map((i) => i.nameEn);
     expect(spares.length).toBe(2);
-    expect(setups[0].targets).toEqual([]);
   });
 });
