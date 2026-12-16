@@ -556,32 +556,6 @@
       "url": "https://oldschool.runescape.wiki/w/Outlaw_(A_Ruff_Situation)",
       "forms": true,
       "facts": ["Both outlaws are fought: level 23 (20 Hitpoints) and level 22 (13 Hitpoints), each hitting up to 3 with crush (OSRS Wiki)."]
-    },
-    "Sulphur Nagua (Perilous Moons)": {
-      "url": "https://oldschool.runescape.wiki/w/Sulphur_Nagua_(Perilous_Moons)",
-      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
-      "facts": ["Level 98 with 100 Hitpoints and a slash attack up to 11; Protect from Melee will negate its damage (OSRS Wiki Perilous Moons/Quick guide)."]
-    },
-    "Blue Moon": {
-      "url": "https://oldschool.runescape.wiki/w/Blue_Moon",
-      "chain": [4, 8, 20],
-      "boost": { "flat": 3, "percent": 10, "prayers": true },
-      "trip": true,
-      "facts": ["Level 329 with 500 Hitpoints; each attack is up to three hits of 4, 8 and 20, and a miss ends it; protection prayers do not help and its crush defence is 0 (OSRS Wiki Blue Moon, Moons of Peril/Strategies).", "Moonlight potions made in the camp boost Attack, Strength and Defence by 10% + 3 and restore prayer, so the best Skin, Strength and Reflexes prayers stay on; from 45 Herblore the potions boost more, which is not counted (OSRS Wiki Moonlight potion, Moons of Peril/Strategies). Each moon has its own chamber, so food is restocked between them."]
-    },
-    "Blood Moon": {
-      "url": "https://oldschool.runescape.wiki/w/Blood_Moon",
-      "chain": [4, 8, 20],
-      "boost": { "flat": 3, "percent": 10, "prayers": true },
-      "trip": true,
-      "facts": ["Level 329 with 500 Hitpoints; each attack is up to three hits of 4, 8 and 20, and a miss ends it; protection prayers do not help and its slash defence is 0 (OSRS Wiki Blood Moon, Moons of Peril/Strategies).", "Moonlight potions made in the camp boost Attack, Strength and Defence by 10% + 3 and restore prayer, so the best Skin, Strength and Reflexes prayers stay on; from 45 Herblore the potions boost more, which is not counted (OSRS Wiki Moonlight potion, Moons of Peril/Strategies). Each moon has its own chamber, so food is restocked between them."]
-    },
-    "Eclipse Moon": {
-      "url": "https://oldschool.runescape.wiki/w/Eclipse_Moon",
-      "chain": [4, 8, 20],
-      "boost": { "flat": 3, "percent": 10, "prayers": true },
-      "trip": true,
-      "facts": ["Level 329 with 500 Hitpoints; each attack is up to three hits of 4, 8 and 20, and a miss ends it; protection prayers do not help and its stab defence is 0 (OSRS Wiki Eclipse Moon, Moons of Peril/Strategies). Its flat armour of 6 lowers every hit, which the estimate does not count.", "Moonlight potions made in the camp boost Attack, Strength and Defence by 10% + 3 and restore prayer, so the best Skin, Strength and Reflexes prayers stay on; from 45 Herblore the potions boost more, which is not counted (OSRS Wiki Moonlight potion, Moons of Peril/Strategies). Each moon has its own chamber, so food is restocked between them."]
     }
   }
 }

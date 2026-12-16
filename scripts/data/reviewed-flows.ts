@@ -783,6 +783,4 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Forgettable Tale...': { revision: 15413443, flow: { consumes: [{ name: 'Beer', count: 2 }, { name: 'Cabbage', count: 1 },
     { name: 'Barley malt', count: 2 }, { name: 'Bucket of water', count: 2 }, { name: 'Ale yeast', count: 1 }, { name: 'Kebab', count: 1 },
     { name: 'Beer glass', count: 1 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
-  // The knife, net, rope and pestle come from the Neypotzli camp crates; the food and potions made there are eaten in the fights.
-  'Perilous Moons': { revision: 15422216, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

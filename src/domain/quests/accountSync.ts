@@ -3,6 +3,7 @@
 
 import type { PlayerStats, Progress, Step } from '../../types';
 import { isClosed } from './next-step';
+import type { ObservedQuestState } from '../player/questObservation';
 
 export interface SyncCandidate {
   step: Step;
@@ -33,13 +34,17 @@ export function syncCandidates(steps: readonly Step[], p: Progress, questsDone: 
   return out;
 }
 
-/** Steps marked done whose quest the game says is not completed: the game is the truth, so these marks come off. */
-export function contradictedMarks(steps: readonly Step[], p: Progress, questsDone: readonly string[]): Step[] {
-  const done = new Set(questsDone.map(questKey));
-  return steps.filter((step) => {
-    const t = step.inGame?.completionTrigger;
-    return p.steps[step.id] === 'done' && t?.type === 'QUEST_COMPLETED' && !!t.questName && !done.has(questKey(t.questName));
-  });
+/** Steps marked done whose quest the game reads as not started or in progress: the game is the truth, so these marks come off. A quest the game could not read (UNKNOWN) keeps its mark. */
+export function contradictedMarks(steps: readonly Step[], p: Progress, states: Readonly<Record<string, ObservedQuestState>>): Step[] {
+  return steps.filter((step) => p.steps[step.id] === 'done' && gameReadsOpen(step, states));
+}
+
+/** The step finishes a quest that the game reads as not started or in progress. */
+export function gameReadsOpen(step: Step, states: Readonly<Record<string, ObservedQuestState>>): boolean {
+  const t = step.inGame?.completionTrigger;
+  if (t?.type !== 'QUEST_COMPLETED' || !t.questName) return false;
+  const name = questKey(t.questName);
+  return Object.entries(states).some(([q, s]) => (s === 'NOT_STARTED' || s === 'IN_PROGRESS') && questKey(q) === name);
 }
 
 /**

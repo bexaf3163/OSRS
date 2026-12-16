@@ -348,18 +348,13 @@ describe('a fight won only behind a protection prayer', () => {
     expect(encounterSetups(step, snapshot, prices, false, { currentOnly: true })).toEqual([]);
   });
 
-  it('carries a spare weapon for each foe weak to another hit type (the Perilous Moons)', async () => {
-    const { allSteps } = await import('../../../data');
-    const { encounterSetups } = await import('./setups');
-    const { readFileSync } = await import('node:fs');
-    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
-    const stats = { attack: 80, strength: 80, defence: 80, hitpoints: 80, ranged: 1, magic: 1, prayer: 43 };
+  it('fights a foe with a carried weapon when it beats the worn one (Dessourt: stab defence 10, slash 150)', () => {
+    const stats = { attack: 70, strength: 70, defence: 70, hitpoints: 70, ranged: 1, magic: 1, prayer: 43 };
     const equipment = ['Rune full helm', 'Rune platebody', 'Rune platelegs', 'Rune kiteshield', 'Rune scimitar'].map((n) => { const p = gearPieceByName(n)!; return { id: p.id, name: p.name, slot: p.slot, count: 1 }; });
-    const gear = { equipment, inventory: [], coins: 2_000_000, bankCoins: 0 };
-    const player = buildPlayerState({ mode: 'members', connected: true, player: 'Test', stats, progress: emptyProgress(), questsDone: [], owned: { bankSeen: true, items: new Map() }, gear, position: { x: 3222, y: 3218, plane: 0 } } as never);
-    const snapshot = { scope: { characterId: 'Test', mode: 'members', gameSessionId: 't', snapshotRevision: 1 }, player, combat: { stats, gear }, quests: {}, xp: {} } as unknown as PlanningSnapshot;
-    const setups = encounterSetups(allSteps.find((s) => s.id === 'S9-128')!, snapshot, prices, false, {});
-    const spares = (setups[0].step.itemsRequired ?? []).filter((i) => !i.equip && gearPieceByName(i.nameEn)?.slot === 'weapon').map((i) => i.nameEn);
-    expect(spares.length).toBe(2);
+    const gear = { equipment, inventory: [], coins: 0, bankCoins: 0 };
+    const step = { foes: ['Dessourt'], itemsRequired: [] } as unknown as Step;
+    const armed = { ...step, itemsRequired: [{ nameEn: 'Rune dagger', amount: 1, howToGet: '' }] } as unknown as Step;
+    const time = (s: Step) => estimateStepFights(s, stats, gear)[0].seconds.mid;
+    expect(time(armed)).toBeLessThan(time(step));
   });
 });

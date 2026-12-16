@@ -9,7 +9,7 @@ async function ledgerScenarios(browser: Browser) {
   // What reached RuneLite for a step: the snapshot (protocol 6), the active step or a navigation target that names it.
   const sent = (page: Page, id: string) => page.evaluate((id) => (window as unknown as { __posts: { path: string; body?: unknown }[] }).__posts.filter((p) => p.path !== '/status' && JSON.stringify(p.body ?? '').includes(`"${id}"`)).length, id);
   const navPosts = (page: Page) => page.evaluate(() => (window as unknown as { __posts: { path: string }[] }).__posts.filter((p) => p.path === '/nav-target').length);
-  const { page, errors } = await open(browser, 1440, { progress: progressBefore('S2-09'), status: { protocol: 8, inGame: true, activeStepId: null, player: 'Fixture', questStates: questStatesBefore('S2-09') } }, '#/step/S2-09');
+  const { page, errors } = await open(browser, 1440, { progress: progressBefore('S2-09'), status: { protocol: 8, inGame: true, activeStepId: null, player: 'Fixture', questStates: unread(questStatesBefore('S2-09'), 'S2-09') } }, '#/step/S2-09');
   await page.waitForSelector('.la-hotbar', { timeout: 5000 });
   const title = () => page.locator('#step-view-title').innerText();
   const hud = page.locator('.la-hud');
@@ -65,7 +65,7 @@ async function ledgerScenarios(browser: Browser) {
   // The planner's order is the only list on Path (2.82.4: the old guide's walkthrough is gone): a row opens its step and
   // "To the current step" returns to the Decision's step.
   const row = (id: string) => page.locator(`.planner-row[data-step="${id}"]`);
-  expect(await page.locator('.la-rrow, [id^="rail-"]').count() === 0, 'ledger path: no guide walkthrough rows');
+  expect(await page.locator('.la-roadlist, [id^="rail-"]').count() === 0, 'ledger path: no guide walkthrough rows');
   const ids = await page.locator('.planner-row').evaluateAll((els) => els.map((el) => el.getAttribute('data-step') ?? ''));
   const other = ids.slice(1).find((id) => id && id !== 'S2-09')!;
   await row(other).click();
@@ -170,7 +170,11 @@ async function ledgerScenarios(browser: Browser) {
   await settle(page);
   await slot(/skip step/i).click();
   await settle(page);
-  expect((await saved(page))['S3-05'] === 'skipped', 'ledger hotbar: SKIP STEP skips an optional step');
+  expect((await saved(page))['S3-05'] === 'skipped' && (await title()) !== titleOf('S3-05'), 'ledger hotbar: SKIP STEP skips an optional step and opens the next one');
+  await page.evaluate(() => { location.hash = '#/journal'; });
+  await settle(page);
+  await page.evaluate(() => { location.hash = '#/step/S3-05'; });
+  await settle(page);
   await page.keyboard.press('u');
   await settle(page);
   expect(!(await saved(page))['S3-05'], 'ledger hotbar: U removes the skip');
@@ -296,8 +300,14 @@ async function f2pNextOptional(browser: Browser) {
   expect(pointed.includes('S3-05'), `optional quest open: the stage check points the game at Shield of Arrav's step, where the plugin reads it (${pointed.join(', ')})`);
   expect(!errors.length && await noOverflow(page), 'optional quest open: no console errors or horizontal overflow');
   await page.context().close();
-  // Closed in the route (skipped, or marked done as on the owner's account): set aside, so the game gets no check and the Path its checkpoints.
-  for (const mark of ['skipped', 'done'] as const) {
+  // Skipped in the route: set aside, so the game gets no check and the Path its checkpoints.
+  // Marked done while the game reads Shield of Arrav in progress (owner, 2026-12-16): the game wins and the mark comes off.
+  ({ page, errors } = await at('done'));
+  await settle(page);
+  const marks = await page.evaluate(() => (JSON.parse(localStorage.getItem('osrs-put:progress') ?? '{}').steps ?? {}) as Record<string, string>);
+  expect(marks['S3-05'] !== 'done', 'optional quest done: a done mark the game contradicts is removed');
+  await page.context().close();
+  for (const mark of ['skipped'] as const) {
     ({ page, errors } = await at(mark));
     await settle(page);
     const next = await page.getByRole('region', { name: 'Next action' }).innerText();
@@ -309,6 +319,12 @@ async function f2pNextOptional(browser: Browser) {
     expect(!errors.length && await noOverflow(page), `optional quest ${mark}: no console errors or horizontal overflow`);
     await page.context().close();
   }
+}
+
+// The plugin could not read this step's quest (UNKNOWN), so the route's own Done decides it.
+function unread(observation: ReturnType<typeof questStatesBefore>, id: string) {
+  const quest = (steps.find((s) => s.id === id) as { inGame?: { completionTrigger?: { questName?: string } } } | undefined)?.inGame?.completionTrigger?.questName ?? '';
+  return { ...observation, states: { ...observation.states, [quest]: 'UNKNOWN' as const } };
 }
 
 // A downloaded update (2.92.1 feedback): the notice is a Ledger plaque with the Ledger's gold button, its release note one line, nothing overflows.

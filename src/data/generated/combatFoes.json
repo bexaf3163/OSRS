@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: Infobox Monster of each article, every version (scripts/data/build-combat-foes.ts)",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-05",
   "foes": [
     {
       "name": "Count Draynor",
@@ -6991,110 +6991,6 @@
       "maxHit": 3,
       "speedTicks": 4,
       "aggressive": true
-    },
-    {
-      "name": "Sulphur Nagua (Perilous Moons)",
-      "combat": 98,
-      "members": true,
-      "hitpoints": 100,
-      "attackLevel": 90,
-      "strengthLevel": 105,
-      "defenceLevel": 40,
-      "magicLevel": 50,
-      "attackBonus": 90,
-      "defence": {
-        "stab": 50,
-        "slash": 50,
-        "crush": 10,
-        "magic": 200,
-        "ranged": 200
-      },
-      "attackStyle": "slash",
-      "maxHit": 6,
-      "speedTicks": 4,
-      "aggressive": false
-    },
-    {
-      "name": "Blue Moon",
-      "combat": 329,
-      "members": true,
-      "hitpoints": 500,
-      "attackLevel": 258,
-      "strengthLevel": 100,
-      "defenceLevel": 60,
-      "magicLevel": 100,
-      "attackBonus": 100,
-      "defence": {
-        "stab": 100,
-        "slash": 100,
-        "crush": 0,
-        "magic": 500,
-        "ranged": 500
-      },
-      "attackStyle": "slash",
-      "maxHit": 32,
-      "speedTicks": 6,
-      "aggressive": true,
-      "xpBonus": 17.5,
-      "weakness": {
-        "element": "air",
-        "percent": 15
-      }
-    },
-    {
-      "name": "Blood Moon",
-      "combat": 329,
-      "members": true,
-      "hitpoints": 500,
-      "attackLevel": 258,
-      "strengthLevel": 100,
-      "defenceLevel": 60,
-      "magicLevel": 100,
-      "attackBonus": 100,
-      "defence": {
-        "stab": 100,
-        "slash": 0,
-        "crush": 100,
-        "magic": 500,
-        "ranged": 500
-      },
-      "attackStyle": "slash",
-      "maxHit": 32,
-      "speedTicks": 6,
-      "aggressive": true,
-      "xpBonus": 17.5,
-      "weakness": {
-        "element": "air",
-        "percent": 15
-      }
-    },
-    {
-      "name": "Eclipse Moon",
-      "version": "Regular",
-      "combat": 329,
-      "members": true,
-      "hitpoints": 500,
-      "attackLevel": 258,
-      "strengthLevel": 100,
-      "defenceLevel": 60,
-      "magicLevel": 100,
-      "attackBonus": 100,
-      "defence": {
-        "stab": 0,
-        "slash": 100,
-        "crush": 100,
-        "magic": 500,
-        "ranged": 500
-      },
-      "attackStyle": "slash",
-      "maxHit": 32,
-      "speedTicks": 6,
-      "aggressive": true,
-      "xpBonus": 17.5,
-      "weakness": {
-        "element": "air",
-        "percent": 15
-      }
     },
     {
       "name": "Cow",

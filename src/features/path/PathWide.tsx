@@ -6,6 +6,7 @@ import { stepById } from '../../data';
 import { useStore } from '../../state/store';
 import { useQuestPoints } from '../../state/hooks/useQuestPoints';
 import { isClosed } from '../../domain/quests/next-step';
+import { gameReadsOpen } from '../../domain/quests/accountSync';
 import { useBridge } from '../../state/bridge';
 import { useActiveActivity, useTrackedTraining } from '../../state/readinessContext';
 import { CockpitWorkspace } from './CockpitWorkspace';
@@ -27,7 +28,7 @@ import type { CommittedDecision } from '../../domain/planning/contracts';
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey: number }) {
-  const { progress, maxQp, steps, setStep } = useStore();
+  const { progress, maxQp, steps, setStep, notify } = useStore();
   const qp = useQuestPoints();
   const { advance, navTarget, questInstruction, state, inGame, activeStepId, questStates } = useBridge();
   const { setSuggested } = useWiki();
@@ -63,9 +64,13 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
     if (focus) window.setTimeout(() => center.current?.querySelector<HTMLElement>('.step-view-title')?.focus({ preventScroll: true }), 0);
   }, [execution?.id]);
 
-  // Navigation by the link #/step/S3-05.
+  // Navigation by the link #/step/S3-05: once per visit, so a mark (a new planner pick) does not pull the page back to it.
+  const linked = useRef('');
   useEffect(() => {
-    if (focusStep && steps.some((s) => s.id === focusStep)) select(focusStep);
+    const visit = `${focusStep}:${focusKey}`;
+    if (!focusStep || linked.current === visit || !steps.some((s) => s.id === focusStep)) return;
+    linked.current = visit;
+    select(focusStep);
   }, [focusStep, focusKey, steps, select]);
 
 
@@ -81,6 +86,12 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
 
   /** "Mark as done": the step closes, the next unclosed one is at once in the centre. */
   const complete = (id: string, status: 'done' | 'skipped' = 'done') => {
+    // The connected game is the truth: a quest it reads as unfinished is not marked done by hand (Skip still sets it aside).
+    const step = stepById.get(id);
+    if (status === 'done' && step && state === 'online' && questStates && gameReadsOpen(step, questStates.states)) {
+      notify(`The game shows ${step.title} as not finished, so it stays open.`);
+      return;
+    }
     const after = near(order.findIndex((row) => row.stepId === id) + 1);
     setStep(id, status);
     setFollow(true);
