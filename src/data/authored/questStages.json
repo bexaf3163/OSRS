@@ -173761,7 +173761,7 @@
       "Use the blood potion on the door Dialogue: \"Yes.\", open and search the chest to receive the old notes.",
       "Talk to Safalaan with the notes Dialogue: \"Here you go.\".",
       "Return to the Myreque hideout and speak to Safalaan to start a cutscene.",
-      "Defeat the abomination. (Note: Complete the post-fight dialogue until the point where the Myreque leave or you'll have to return to the Hideout.)"
+      "Let Vertida kill the abomination while you hide behind the brick wall. (Note: Complete the post-fight dialogue until the point where the Myreque leave or you'll have to return to the Hideout.)"
      ]
     },
     {
@@ -175086,8 +175086,8 @@
        }
       },
       {
-       "t": "Kill the abomination: from the hallway south of the room it cannot reach you, so cast Water Blast from there.",
-       "s": "Kill the abomination with Water Blast from the hallway.",
+       "t": "Hide behind the brick wall and let Vertida kill the abomination: it cannot reach you there, and Vertida does not die in the fight.",
+       "s": "Hide behind the brick wall while Vertida kills the abomination",
        "k": "killAbomination",
        "at": [
         3627,
@@ -175136,8 +175136,8 @@
        }
       },
       {
-       "t": "Kill the abomination: from the hallway south of the room it cannot reach you, so cast Water Blast from there.",
-       "s": "Kill the abomination with Water Blast from the hallway.",
+       "t": "Hide behind the brick wall and let Vertida kill the abomination: it cannot reach you there, and Vertida does not die in the fight.",
+       "s": "Hide behind the brick wall while Vertida kills the abomination",
        "k": "killAbomination",
        "at": [
         3627,

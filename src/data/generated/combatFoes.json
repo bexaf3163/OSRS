@@ -7116,29 +7116,6 @@
       }
     },
     {
-      "name": "Abomination",
-      "combat": 149,
-      "members": true,
-      "hitpoints": 200,
-      "attackLevel": 110,
-      "strengthLevel": 110,
-      "defenceLevel": 110,
-      "magicLevel": 110,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 80,
-        "slash": 80,
-        "crush": 80,
-        "magic": 20,
-        "ranged": 180
-      },
-      "attackStyle": "slash",
-      "maxHit": 23,
-      "speedTicks": 5,
-      "aggressive": true,
-      "xpBonus": 5
-    },
-    {
       "name": "Ranis Drakan",
       "combat": 233,
       "members": true,
