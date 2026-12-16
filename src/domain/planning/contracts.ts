@@ -88,7 +88,8 @@ export interface CandidateAction {
   completionEvidence: readonly Evidence[];
   expectedEffects: readonly ExpectedEffect[];
   time: Minutes | null;
-  gpCost: { amount: number; confidence: Confidence; source: string } | null;
+  /** pieces: how many items a purchase's amount buys, at the shop or exchange price the plan chose. */
+  gpCost: { amount: number; pieces?: number; confidence: Confidence; source: string } | null;
   /** Authored execution content to display; it does not determine objective order. */
   stepId?: string;
   destination?: WorldPoint;

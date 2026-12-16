@@ -172,7 +172,7 @@ function play(mode: GameMode) {
       }
       case 'BUY': {
         const name = a.title.replace(/^Get /, ''), unit = prices.buy(name)?.price;
-        add(name, unit && a.gpCost ? Math.max(1, Math.round(a.gpCost.amount / unit)) : countOf(name));
+        add(name, a.gpCost?.pieces ?? (unit && a.gpCost ? Math.max(1, Math.round(a.gpCost.amount / unit)) : countOf(name)));
         coins -= a.gpCost?.amount ?? 0;
         break;
       }

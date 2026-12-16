@@ -3,6 +3,7 @@ import { buildPlayerState } from '../player/playerState';
 import { emptyProgress } from '../persistence/progress';
 import { scopedRateKeyOf } from './methodRates';
 import { trainingItemScope } from './trainingRouter';
+import { combatLevel } from '../player/xp';
 
 const stateOf = (levels: Record<string, number>, items: Record<string, number>, quests: string[] = []) => buildPlayerState({
   mode: 'members', connected: true, player: 'P', stats: { attack: 40, strength: 40, defence: 40, hitpoints: 40, ranged: 40, magic: 40, prayer: 40, crafting: 20, woodcutting: 20, ...levels },
@@ -26,5 +27,17 @@ describe('scopedRateKeyOf', () => {
     expect(key({ attack: 41 }, { 'Leather': 5 })).toBe(base);
     expect(key({ attack: 50 }, { 'Leather': 5 })).not.toBe(base);
     expect(key({}, { 'Leather': 5 }, ['Dragon Slayer I'])).not.toBe(base);
+  });
+
+  it('keeps the exact combat level where monsters at a mining spot start or stop attacking', () => {
+    const mining = trainingItemScope('mining');
+    // Defence 10 to 19 is one tier, so only the spot monsters' attack range can split the key: combat 27 to 29 crosses
+    // the level 14 monsters' range (28) at Defence 17.
+    const levels = (defence: number) => ({ attack: 35, strength: 34, defence, hitpoints: 10, ranged: 1, magic: 1, prayer: 1 });
+    const attacked = (defence: number) => JSON.stringify(mining.danger!.map((t) => (combatLevel(levels(defence) as never) ?? 0) <= t));
+    const key = (defence: number) => scopedRateKeyOf(stateOf(levels(defence), {}), mining);
+    expect(mining.danger?.length).toBeGreaterThan(0);
+    for (let defence = 11; defence < 20; defence++) expect(key(defence) === key(10)).toBe(attacked(defence) === attacked(10));
+    expect(key(17)).not.toBe(key(10));
   });
 });

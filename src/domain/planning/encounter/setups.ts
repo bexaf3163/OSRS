@@ -87,8 +87,13 @@ export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: b
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. No fabricated kit, prices or monster stats. */
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
   options: { currentOnly?: boolean } = {}): EncounterSetup[] {
-  const { stats, gear } = snapshot.combat ?? {};
-  if (!snapshot.player.connected || !stats || !gear?.equipment || !stepFightNames(step).length) return [];
+  const { stats: observedStats, gear } = snapshot.combat ?? {};
+  if (!snapshot.player.connected || !observedStats || !gear?.equipment || !stepFightNames(step).length) return [];
+  // A foe that needs a protection prayer (fightMechanics.json) is lost below its Prayer level with any kit, so every setup
+  // trains Prayer to it first (The Heart of Darkness: Protect from Melee at 43).
+  const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0));
+  const pray = prayerLevel > (observedStats.prayer ?? 1) ? { skill: 'prayer', level: prayerLevel } : null;
+  const stats = pray ? { ...observedStats, prayer: prayerLevel } : observedStats;
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).
   const estimates = estimateStepFights(step, stats, gear);
   if (estimates.length !== stepFightCount(step) || estimates.some(f => f.unmodelled.length)) return [];
@@ -104,7 +109,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const observed = forecast(step, stats, base, [], protection.length ? protection.map(piece => piece.name).join(' + ') : 'Current equipment', [], protection,
     protection.length ? undefined : estimates);
   const current = observed && { ...observed, current: true as const };
-  if (options.currentOnly) return current ? [current] : [];
+  if (options.currentOnly) return current && !pray ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
   // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there.
@@ -207,5 +212,5 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     const ready = forecast(step, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection);
     if (ready) result.push(ready);
   }
-  return result;
+  return pray ? result.map(({ current: _current, ...setup }) => ({ ...setup, label: `Train Prayer to ${pray.level}, then ${setup.label}`, targets: [pray, ...setup.targets] })) : result;
 }

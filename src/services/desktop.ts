@@ -10,6 +10,8 @@ export interface RuneliteCheck {
   clientVersion: string | null;
   /** Whether a Jagex Account session is saved (~/.runelite/credentials.properties). */
   credentials: boolean;
+  /** Jagex refused the saved session at the last launch and no new one is saved yet. Older builds do not report it. */
+  loginExpired?: boolean;
 }
 
 export interface RuneliteLaunch {

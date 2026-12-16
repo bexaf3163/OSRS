@@ -320,6 +320,27 @@ describe('starting RuneLite from the desktop app', () => {
     expect(findClient(repo(['client-1.12.40.jar', 'injected-client-1.12.39.jar']))).toBeNull();
     expect(findClient(join(tmpdir(), 'no-such-folder'))).toBeNull();
   });
+
+  it('keeps the Jagex Launcher saving the sign-in and notices a new one', () => {
+    const { keepSavingLogin, sessionMark, loginRefused } = require('../electron/runelite-launcher.cjs') as {
+      keepSavingLogin: (file: string) => boolean; sessionMark: (file: string) => string | null; loginRefused: (log: string) => boolean;
+    };
+    const { readFileSync } = require('node:fs') as typeof import('node:fs');
+    const dir = mkdtempSync(join(tmpdir(), 'rl-login-'));
+    const settings = join(dir, 'settings.json'), credentials = join(dir, 'credentials.properties');
+    writeFileSync(settings, JSON.stringify({ debug: false, clientArguments: ['--safe'] }));
+    expect(keepSavingLogin(settings)).toBe(true);
+    expect(keepSavingLogin(settings)).toBe(true);
+    expect(JSON.parse(readFileSync(settings, 'utf8'))).toEqual({ debug: false, clientArguments: ['--safe', '--insecure-write-credentials'] });
+    expect(keepSavingLogin(join(dir, 'missing.json'))).toBe(false);
+    writeFileSync(credentials, '#Do not share\nJX_SESSION_ID=old\n');
+    const old = sessionMark(credentials);
+    writeFileSync(credentials, '#Do not share\nJX_SESSION_ID=new\n');
+    expect(old).toMatch(/^[0-9a-f]{64}$/);
+    expect(sessionMark(credentials)).not.toBe(old);
+    expect(loginRefused('ERROR injected-client - Client error: Login authentication error. Response code: 401 Unauthorized')).toBe(true);
+    expect(loginRefused('INFO injected-client - read 5 credentials from disk')).toBe(false);
+  });
 });
 
 describe('the handshake of the app and plugin versions', () => {

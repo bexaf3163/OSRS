@@ -51,10 +51,12 @@ export const madeTime = (make: { seconds: number; yield: number }, count: number
 
 /** Coins to buy what a line still misses, fee included; null when the price is unknown. */
 function buyCost(line: PrepLine, count: number, held: number): number | null {
+  return purchaseCost({ price: line.action?.price ?? line.marketPrice?.unit, fee: line.action?.purchase?.fee }, piecesToBuy(line, count, held));
+}
+// Missing doses are bought as whole potions of the named size.
+function piecesToBuy(line: PrepLine, count: number, held: number): number {
   const missing = Math.max(0, count - held);
-  // Missing doses are bought as whole potions of the named size.
-  const pieces = line.unit === 'dose' ? Math.ceil(missing / (doseKind(line.name)?.per ?? 1)) : missing;
-  return purchaseCost({ price: line.action?.price ?? line.marketPrice?.unit, fee: line.action?.purchase?.fee }, pieces);
+  return line.unit === 'dose' ? Math.ceil(missing / (doseKind(line.name)?.per ?? 1)) : missing;
 }
 
 export function resolvePreparation(input: PreparationInput): CandidateAction | null {
@@ -128,7 +130,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
       return check;
     }
     const buy = action('BUY', line.key, `Get ${line.name}`, `${line.name} acquired in usable form`, line);
-    buy.gpCost = price === null ? null : { amount: price, confidence: line.marketPrice?.state === 'current' ? 'MEDIUM' : 'LOW', source: line.action.purchase?.source ?? 'Shared acquisition quote' };
+    buy.gpCost = price === null ? null : { amount: price, pieces: piecesToBuy(line, count, bag + equipped), confidence: line.marketPrice?.state === 'current' ? 'MEDIUM' : 'LOW', source: line.action.purchase?.source ?? 'Shared acquisition quote' };
     return buy;
   }
   for (const rule of input.encounter ? [] : plan.safety ?? []) if (rule.worn && rule.equipped !== true) {

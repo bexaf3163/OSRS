@@ -195,6 +195,7 @@ function RuneLiteBridge() {
               {check.credentials
                 ? <li className="is-ok">✓ The Jagex Account sign-in is saved</li>
                 : <li className="is-warn">! The Jagex Account sign-in is not saved — see below</li>}
+              {check.loginExpired && <li className="is-warn">! Jagex refused the saved sign-in, as after a session reset. Open the Jagex Launcher, sign in if it asks and press Play once. RuneLite with the bridge then restarts with the new sign-in by itself, and you can close the extra RuneLite window.</li>}
             </ul>
           )}
           {check && !check.credentials && (
@@ -208,7 +209,7 @@ function RuneLiteBridge() {
                 <li>In the Start menu open <strong>RuneLite (configure)</strong>.</li>
                 <li>In the <strong>Client arguments</strong> field enter <code className="code">--insecure-write-credentials</code> and press Save.</li>
                 <li>Start RuneLite through the <strong>Jagex Launcher</strong> as usual and close it when it opens.</li>
-                <li>Leave the Client arguments field empty again — from then on RuneLite with the bridge signs in by itself.</li>
+                <li>Keep the argument there. OSRS Path adds it by itself when it can, so after a Jagex session reset one Play in the Jagex Launcher saves the new sign-in.</li>
               </ol>
               <p className="small muted">
                 The session is stored in the file <code className="code">%USERPROFILE%\.runelite\credentials.properties</code> — it gives access

@@ -2,7 +2,8 @@
 // that models the method - combat (combatRates.ts: melee, Ranged, Magic) or gathering (skillingRates.ts: Woodcutting, Fishing, Mining). Each engine
 // answers null when it has nothing honest to say; then the wiki's guide stays.
 
-import { coinsOf, type PlayerState } from '../player/playerState';
+import { coinsOf, levelOf, type PlayerState } from '../player/playerState';
+import { combatLevel } from '../player/xp';
 import { nameKey } from '../items/itemKey';
 import type { PriceView } from '../market/quotes';
 import type { TradeRestriction } from '../market/tradeRestriction';
@@ -126,8 +127,16 @@ export function rateKeyOf(s: PlayerState): string {
 export interface ItemScope { id: string; has: (key: string) => boolean; levels: ReadonlySet<string>; quests: ReadonlySet<string>;
   /** Levels the scope reads only against thresholds (gear tiers, spot danger, protection prayers): keyed by tier, so a level-up
    * inside a tier keeps the forecast (a Magic level-up no longer recomputes every Crafting forecast). */
-  tiers?: ReadonlySet<string> }
+  tiers?: ReadonlySet<string>;
+  /** Twice the levels of monsters at the scope's spots: a combat level at or below one is attacked, so these flags key the exact
+   * combat level that tiered stats would hide (route gate part 2, 2.206.0: iron mining spot safety). */
+  danger?: readonly number[] }
 const TIERS = [1, 5, 10, 20, 30, 37, 40, 43, 50, 60, 70, 75, 80, 85, 90, 99];
+const dangerFlags = (s: PlayerState, scope: ItemScope) => {
+  if (!scope.danger?.length) return '';
+  const combat = combatLevel(Object.fromEntries(Object.keys(s.levels).map((k) => [k, levelOf(s, k)])) as never);
+  return scope.danger.map((t) => (combat !== null && combat <= t ? 1 : 0)).join('');
+};
 const tierOf = (level: number) => TIERS.filter((t) => t <= level).at(-1) ?? level;
 const scopedKeys = new WeakMap<PlayerState, Map<string, string>>();
 /** rateKeyOf with only the scope's owned items, levels and quests: states that differ elsewhere (a log chopped or a Woodcutting
@@ -144,7 +153,7 @@ export function scopedRateKeyOf(s: PlayerState, scope: ItemScope): string {
       // Worn gear by the same scope: a skill that fights keeps all of it (FIGHT_ITEMS), others only their tools (route gate part 2, 2.191.0).
       equipment: picked(s.equipment, scope, e => Object.fromEntries(Object.entries(e).filter(([, v]) => scope.has(nameKey(v))))),
       equipmentItems: s.equipmentItems && picked(s.equipmentItems, scope, w => w.filter(i => scope.has(nameKey(i.name)))) });
-    const full =`${scope.id}|${rest}|${s.owned ? scopedItemsOf(s.owned.items, scope) : '-'}`;
+    const full =`${scope.id}|${rest}|${s.owned ? scopedItemsOf(s.owned.items, scope) : '-'}|${dangerFlags(s, scope)}`;
     id = scopedIds.get(full);
     if (id === undefined) {
       // Ids keep counting after a clear, so a key never takes an id another key's cached result still holds.

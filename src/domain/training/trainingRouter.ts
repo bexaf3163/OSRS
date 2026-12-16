@@ -323,7 +323,7 @@ export function trainingItemScope(skill: string): ItemScope {
   }
   const has = fights ? (k: string) => names.has(k) || FIGHT_ITEMS.has(k) || KIT_ITEM.test(k) : (k: string) => names.has(k);
   const own = FIGHT_STATS[skill] ?? (fights ? COMBAT_STATS : []);
-  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, quests: questsRead(), tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
+  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, quests: questsRead(), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
   return scope;
 }
 
