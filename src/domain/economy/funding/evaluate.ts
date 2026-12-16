@@ -404,7 +404,8 @@ export function evaluate(m: FundingMethod, ctx: EvalContext): MethodEvaluation {
     }
     // Under a restriction the exchange refuses the sale; an unknown restriction lets the plan go ahead but says so.
     const restricted = isRestrictedItem(f.item.name);
-    let sellable = true;
+    // An item-only method keeps what it yields (a quest's untradeable pouch): nothing is priced or sold.
+    let sellable = !m.supplyOnly;
     if (restricted && snap.restriction.state === 'RESTRICTED') sellable = false;
     if (restricted && snap.restriction.state === 'UNKNOWN') restrictedUnknown = true;
     const price = sellView(f, ctx);

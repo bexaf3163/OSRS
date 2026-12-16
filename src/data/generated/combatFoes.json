@@ -7789,6 +7789,29 @@
       "maxHit": 4,
       "speedTicks": 5,
       "aggressive": true
+    },
+    {
+      "name": "Abyssal walker",
+      "combat": 81,
+      "members": true,
+      "hitpoints": 95,
+      "attackLevel": 5,
+      "strengthLevel": 100,
+      "defenceLevel": 95,
+      "magicLevel": 1,
+      "attackBonus": 5,
+      "defence": {
+        "stab": 75,
+        "slash": 75,
+        "crush": 0,
+        "magic": 75,
+        "ranged": 75
+      },
+      "attackStyle": "crush",
+      "maxHit": 13,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": -75
     }
   ]
 }

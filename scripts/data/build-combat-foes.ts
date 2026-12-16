@@ -19,10 +19,13 @@ const COMBAT = new Set(['attack', 'strength', 'defence', 'ranged', 'magic']);
 /** Opponents a fight's mechanics say come first (fightMechanics.json company): estimated with it, so their numbers are needed too. */
 const COMPANY = Object.values((JSON.parse(readFileSync(`${root}src/data/authored/fightMechanics.json`, 'utf8')) as { foes: Record<string, { company?: { foe: string }[] }> }).foes)
   .flatMap((m) => (m.company ?? []).map((c) => c.foe));
+/** The Money engine's combat methods (fundingMethods.json): their kills are timed by the same estimate (abyssal walkers for a pouch). */
+const FUNDING_FOES = (JSON.parse(readFileSync(`${root}src/data/authored/fundingMethods.json`, 'utf8')) as { methods: { combat?: { foe: string } }[] }).methods
+  .flatMap((m) => m.combat ? [m.combat.foe] : []);
 const PAGES = [...new Set([...STEPS.flatMap((s) => [...(s.foes ?? []), ...(s.threats ?? [])]),
   ...METHODS.filter((m) => [m.skill].flat().some((s) => COMBAT.has(s))).flatMap((m) => m.npcNames ?? []), ...TRAINER_FOES, ...COMPANY,
   // A fight the route walks past (combat audit S3-02), so no step names it as its foe.
-  'Black Knight'])];
+  'Black Knight', ...FUNDING_FOES])];
 
 
 /** The infobox fields as written: "|hitpoints1 = 10". */

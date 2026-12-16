@@ -101,6 +101,8 @@ export interface FundingMethod {
   family: Family;
   access: 'f2p' | 'members';
   repeatable: boolean;
+  /** Run only for an item it yields (a quest's untradeable drop): never ranked or listed as a way to earn; the supply engine still times it. */
+  supplyOnly?: boolean;
   summary: string;
   requirements: Requirement[];
   /** Consumed per unit: supplies, ingredients, fees. */

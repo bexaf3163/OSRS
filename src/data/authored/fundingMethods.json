@@ -14754,6 +14754,55 @@
         "Supplies are bought and products sold at the exchange at the instant prices.",
         "Item ids from the wiki infoboxes, retrieved 2026-11-16."
       ]
+    },
+    {
+      "id": "abyssal-walkers-large-pouch",
+      "title": "Kill abyssal walkers for a large pouch",
+      "family": "combat",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "Abyssal walkers drop the large pouch to a player who owns the small and medium pouches; Devious Minds takes it.",
+      "requirements": [
+        { "kind": "quest", "quest": "Enter the Abyss", "state": "complete" },
+        { "kind": "quest", "quest": "Temple of the Eye", "state": "complete" }
+      ],
+      "inputs": [],
+      "outputs": [
+        { "item": { "id": 5512, "name": "Large pouch" }, "qty": 1, "chance": [1, 5] }
+      ],
+      "rate": {
+        "unit": "kill",
+        "perHour": { "slow": 30, "typical": 45, "fast": 60 },
+        "basis": "combat-model",
+        "assumes": "No published kill rate: the fallback is one to two minutes a kill for 95 hitpoints; with your gear the combat model gives the pace."
+      },
+      "trip": { "bagSlots": 28, "overheadSeconds": 60, "note": "One trip: the Mage of Zamorak north of the Wilderness ditch teleports you in." },
+      "spot": { "x": 3035, "y": 4852, "plane": 0, "label": "The Abyss, where the Mage of Zamorak's teleport lands" },
+      "bank": { "x": 3093, "y": 3495, "plane": 0, "label": "Edgeville Bank" },
+      "saleSeconds": 0,
+      "risk": "high",
+      "intensity": "moderate",
+      "marketDependence": "The pouch cannot be traded; only the food is bought.",
+      "combat": { "foe": "Abyssal walker", "versions": [], "food": ["Trout", "Salmon", "Tuna", "Lobster", "Swordfish"] },
+      "guide": [
+        { "kind": "prepare", "text": "Take food and the small and medium pouches; bring nothing you would hate to lose, because the Abyss skulls you." },
+        { "kind": "travel", "text": "Cross the Wilderness ditch north of Edgeville and ask the Mage of Zamorak to teleport you into the Abyss." },
+        { "kind": "perform", "text": "Kill abyssal walkers until the large pouch drops." },
+        { "kind": "bank", "text": "Leave the Abyss and bank in Edgeville." }
+      ],
+      "sources": [
+        { "url": "https://oldschool.runescape.wiki/w/Abyssal_walker", "title": "Abyssal walker", "revision": 15414098, "revisedAt": "2026-11-24", "retrievedAt": "2026-12-16", "used": "combat stats and the 1/5 pouch drops (raised from 1/42 on 2026-08-12)" },
+        { "url": "https://oldschool.runescape.wiki/w/Large_pouch", "title": "Large pouch", "revision": 15395862, "revisedAt": "2026-11-06", "retrievedAt": "2026-12-16", "used": "dropped only to an owner of the smaller pouches; item id 5512" },
+        { "url": "https://oldschool.runescape.wiki/w/Abyss", "title": "Abyss", "revision": 15435054, "revisedAt": "2026-12-15", "retrievedAt": "2026-12-16", "used": "entry skulls the player and drains prayer; the outer ring is multicombat" }
+      ],
+      "verifiedAt": "2026-12-16",
+      "confidence": "LOW",
+      "assumptions": [
+        "The kill rate has no published figure; the combat model times the kills with your gear.",
+        "Temple of the Eye gives the medium pouch, so the walkers drop the large one next.",
+        "Being skulled in the Abyss and the Wilderness walk are risks the time does not include."
+      ]
     }
   ]
 }

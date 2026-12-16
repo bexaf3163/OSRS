@@ -2,7 +2,7 @@
 // method (the Money section's own ranking). The local funding machine still runs the method; this only prices the wait.
 import type { Step } from '../../types';
 import { evaluate, type EvalContext, type Range3 } from '../economy/funding/evaluate';
-import { METHODS } from '../economy/funding/methods';
+import { METHODS, SUPPLY_METHODS } from '../economy/funding/methods';
 import type { FundingMethod } from '../economy/funding/types';
 import type { Minutes } from './contracts';
 import { sumMinutes } from './cost';
@@ -100,7 +100,7 @@ function gatherOne(base: SupplyBase, name: string, count: number, cash: number |
 }
 
 // shortcut: each item is its own trip, so two items from one spot are counted twice; replace with a joint supply plan.
-export function gatherTime(base: SupplyBase, items: ReadonlyMap<string, number>, cash: number | null, methods: readonly FundingMethod[] = METHODS): Minutes | null {
+export function gatherTime(base: SupplyBase, items: ReadonlyMap<string, number>, cash: number | null, methods: readonly FundingMethod[] = SUPPLY_METHODS): Minutes | null {
   return items.size ? sumMinutes([...items].map(([name, count]) => gatherOne(base, name, count, cash, methods))) : null;
 }
 

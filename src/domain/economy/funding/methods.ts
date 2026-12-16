@@ -12,8 +12,11 @@ const wiki = fundingWikiJson as unknown as Catalogue & { extras?: Record<string,
 // A hand-modelled method keeps its own steps; its wiki guide's own words (why it pays, its tips) come with the wiki build.
 const withExtras = (m: FundingMethod): FundingMethod => ({ ...wiki.extras?.[m.id], ...m });
 export const CATALOGUE: Catalogue = { ...authored, methods: [...authored.methods.map(withExtras), ...wiki.methods] };
-export const METHODS: readonly FundingMethod[] = CATALOGUE.methods;
-const BY_ID = new Map(METHODS.map((m) => [m.id, m]));
+/** Every method, the item-only ones too: what the supply engine may run to get an item. */
+export const SUPPLY_METHODS: readonly FundingMethod[] = CATALOGUE.methods;
+/** The ways to earn coins (the Money section and the earn ranking). */
+export const METHODS: readonly FundingMethod[] = SUPPLY_METHODS.filter((m) => !m.supplyOnly);
+const BY_ID = new Map(SUPPLY_METHODS.map((m) => [m.id, m]));
 
 export function methodById(id: string): FundingMethod | undefined {
   return BY_ID.get(id);
@@ -42,6 +45,8 @@ export interface ValidationContext {
   quests?: ReadonlySet<string>;
   /** The combat foes by name and the free versions each has. */
   foes?: ReadonlyMap<string, readonly string[]>;
+  /** The same with the members versions too, which a members method may fight. */
+  memberFoes?: ReadonlyMap<string, readonly string[]>;
 }
 
 function placeProblems(p: Place | undefined, what: string): string[] {
@@ -117,7 +122,7 @@ export function validateCatalogue(c: Catalogue, ctx: ValidationContext = {}): st
       // A wiki-paced method may lack one (its page lists several monsters): it keeps the wiki's pace, never personalised.
       if (!m.combat) { if (m.rate.basis !== 'wiki-guide') note(m.id, 'a combat method needs its combat profile'); }
       else if (ctx.foes) {
-        const versions = ctx.foes.get(m.combat.foe);
+        const versions = (m.access === 'members' ? ctx.memberFoes ?? ctx.foes : ctx.foes).get(m.combat.foe);
         if (!versions) note(m.id, `combat: no data for ${m.combat.foe}`);
         else for (const v of m.combat.versions ?? []) if (!versions.includes(v)) note(m.id, `combat: ${m.combat.foe} has no free version "${v}"`);
       }

@@ -8,13 +8,17 @@ import { combatLevel } from '../../src/domain/player/xp';
 import { ctxOf, fakePrices, fakeSnap } from './helpers';
 import { allQuests, itemById, fundingCoverageJson as coverageJson, fundingWikiJson } from '../../src/data';
 import { COMBAT_FOES } from '../../src/domain/combat/combatEstimate';
-import { CATALOGUE, chanceOf, DEPENDABLE_CHANCE, expectedQty, isDependable, METHODS, methodById, validateCatalogue } from '../../src/domain/economy/funding/methods';
+import { CATALOGUE, chanceOf, DEPENDABLE_CHANCE, expectedQty, isDependable, METHODS, methodById, SUPPLY_METHODS, validateCatalogue } from '../../src/domain/economy/funding/methods';
 import type { Catalogue } from '../../src/domain/economy/funding/types';
 
 const quests = new Set(allQuests.map((q) => q.title));
 const foes = new Map<string, string[]>();
-for (const f of COMBAT_FOES) if (!f.members) foes.set(f.name, [...(foes.get(f.name) ?? []), f.version ?? '']);
-const ctx = { quests, foes };
+const memberFoes = new Map<string, string[]>();
+for (const f of COMBAT_FOES) {
+  if (!f.members) foes.set(f.name, [...(foes.get(f.name) ?? []), f.version ?? '']);
+  memberFoes.set(f.name, [...(memberFoes.get(f.name) ?? []), f.version ?? '']);
+}
+const ctx = { quests, foes, memberFoes };
 const wiki = fundingWikiJson as unknown as { methods: { id: string }[]; notBuilt: { id: string }[] };
 const WIKI = new Set(wiki.methods.map((m) => m.id));
 const authored = METHODS.filter((m) => !WIKI.has(m.id));
@@ -22,6 +26,13 @@ const authored = METHODS.filter((m) => !WIKI.has(m.id));
 describe('the method catalogue', () => {
   it('passes its own validation against the route and the combat data', () => {
     expect(validateCatalogue(CATALOGUE, ctx)).toEqual([]);
+  });
+
+  it('keeps an item-only method (a quest pouch) out of the ways to earn, but the supply engine may run it', () => {
+    const id = 'abyssal-walkers-large-pouch';
+    expect(METHODS.some((m) => m.id === id)).toBe(false);
+    expect(SUPPLY_METHODS.some((m) => m.id === id)).toBe(true);
+    expect(methodById(id)?.supplyOnly).toBe(true);
   });
 
   it('has the methods the audit promised, with stable ids', () => {
