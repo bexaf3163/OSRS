@@ -790,4 +790,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The sword and the bow string become the bow-sword the monk keeps; the large pouch is destroyed on the altar (a colossal pouch would survive).
   'Devious Minds': { revision: 15292315, flow: { consumes: [{ name: 'Mithril 2h sword', count: 1 }, { name: 'Bow string', count: 1 },
     { name: 'Large pouch', count: 1 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The Nature Spirit enchants the secateurs into the magic secateurs, which are kept. Mortifer's 3 random items are used up too; which
+  // ones is only known in the game, so they are not listed (their time is in the quest's length band).
+  'Fairytale I - Growing Pains': { revision: 15432795, flow: { consumes: [{ name: 'Secateurs', count: 1 }],
+    receives: [{ name: 'Magic secateurs', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };
