@@ -778,4 +778,9 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     { name: "Red spiders' eggs", count: 1 }, { name: 'Marrentill', count: 1 }, { name: 'Unicorn horn dust', count: 1 }, { name: 'Bucket of milk', count: 1 },
     { name: 'Pot', count: 1 }, { name: 'Weeds', count: 1 }, { name: 'Coins', count: 101 }, { name: 'Raw sardine', count: 8 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Beers go to the drunken dwarf and Gauss, the cabbage to the rowdy dwarf (one item from his random list), the malts, water and
+  // yeast into the vat; the glass is filled with kelda stout and drunk with the kebab at the end. The rake and dibber stay.
+  'Forgettable Tale...': { revision: 15413443, flow: { consumes: [{ name: 'Beer', count: 2 }, { name: 'Cabbage', count: 1 },
+    { name: 'Barley malt', count: 2 }, { name: 'Bucket of water', count: 2 }, { name: 'Ale yeast', count: 1 }, { name: 'Kebab', count: 1 },
+    { name: 'Beer glass', count: 1 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

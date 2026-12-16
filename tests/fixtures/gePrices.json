@@ -3527,6 +3527,8 @@
   "Crossbow": { "buy": 206, "sell": 50 },
   "Mith grapple": { "buy": 1449, "sell": 1143 },
   "Insulated boots": { "buy": 741, "sell": 500 },
-  "Weeds": { "buy": 214, "sell": 213 }
+  "Weeds": { "buy": 214, "sell": 213 },
+  "Barley malt": { "buy": 1275, "sell": 1228 },
+  "Ale yeast": { "buy": 4352, "sell": 1513 }
  }
 }

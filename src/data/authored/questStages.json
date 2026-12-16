@@ -167581,6 +167581,1902 @@
      ]
     }
    ]
+  },
+  "S9-127": {
+   "var": [
+    "varbit",
+    822
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to Commander Veldaban in Keldagrim, just west of the bank. This will begin a cutscene (note: If you click the east side of the bridge directly as the cutscene begins your avatar will migrate east during the cutscene). Dialogue: \"Very interested!\", \"Yes.\", \"Sounds like just the job for me!\"",
+      "Buy 3 beers from the pub south of the drunken dwarf's house if you don't have them already. Dialogue: \"I'd like a beer please.\", \"Pay.\"",
+      "Speak to the drunken dwarf in the middle of East Keldagrim (north-east of the kebab shop, there's a bar south). Dialogue: \"I need to know about the Red Axe...\"",
+      "Talk to him again and give him a beer. Dialogue: \"I need to know about the Red Axe...\""
+     ]
+    },
+    {
+     "title": "Getting the seeds",
+     "steps": [
+      "Speak to the rowdy dwarf outside the East Keldagrim pub, he will request a random item. Get it and bring it to him. (If you buy it at the Grand Exchange, use the free minecart transport north-west in the GE.)",
+      "Travel to the tunnel under White Wolf Mountain (Optional: Buy White Wolf Mountain ticket (100 coins) from Keldagrim Cart Conductor to travel to the White Wolf Mountain tunnel. Use the south minecart track.)",
+      "Talk to Khorvak in the pub under White Wolf Mountain Dialogue: \"What if I offer you a drink?\".",
+      "Give a dwarven stout to Khorvak. (If you didn't bring a dwarven stout, pick up the dwarven stout spawn from table in pub.)",
+      "(Optional) Buy a Keldagrim ticket from the Cart Conductor under White Wolf Mountain for 100 coins (50 if Ring of Charos(a) is used) to get back to Keldagrim, or teleport to Blast Furnace minigame.",
+      "Talk to Gauss in the bar south of the bank (western side of Keldagrim). Give him cheers with another beer."
+     ]
+    },
+    {
+     "title": "Planting the crops",
+     "steps": [
+      "Go to the \"Kelda Hops Patch\" just south-east of the bank. Speak with Rind The Gardener, or you will receive a message that you should ask for permission before using the patch.",
+      "Plant the kelda seeds (there is a rake south of the patch).",
+      "They will grow in 15–20 minutes and cannot die. You will get a chat notification when ready (you can be logged out while waiting).",
+      "Harvest the kelda hops."
+     ]
+    },
+    {
+     "title": "Brewing",
+     "steps": [
+      "Go upstairs in the East Keldagrim pub.",
+      "If you did not bring ale yeast, buy ale yeast from Blandebir for 25 coins (empty pot spawn can be found near the vat). Dialogue: \"Do you have any spare ale yeast?\", \"That's a good deal - please fill my pot with ale yeast for 25GP.\"",
+      "Add to the vat in this order:",
+      "Wait 15–20 minutes for the notification again.",
+      "Turn the valve and use an empty beer glass on the barrel.",
+      "Return to the drunken dwarf's house, north-east of the Kebab shop, and talk about the Red Axe. Dialogue: \"I need to know about the Red Axe...\""
+     ]
+    },
+    {
+     "title": "Exploring the closed tunnel",
+     "steps": [
+      "Talk to the southernmost cart conductor in south-eastern Keldagrim. Dialogue: \"Ask about closed off tunnel.\"",
+      "Talk to the director of the mining company you joined in The Giant Dwarf, which is located upstairs in either the west or the east marketplace (Palace). If you don't remember which company you joined just go from director to director. The only one with time to speak with you is yours. Dialogue: \"Can you help me with a boarded up tunnel?\"",
+      "Return to the minecarts and ride the southernmost cart (no ticket necessary, but need both hands free)."
+     ]
+    },
+    {
+     "title": "=Room 1=",
+     "steps": [
+      "Search the box.",
+      "Use the dwarven machinery.",
+      "Set up the path shown in the \"Part 1\" image and click OK.",
+      "Ride the cart, collect more stones from the box.",
+      "Return on the cart to the start point, then input the next path.",
+      "Collect the stones and return again.",
+      "Input the third path to move on to the next room."
+     ]
+    },
+    {
+     "title": "=Room 2=",
+     "steps": [
+      "Listen to the conversation, crawl to the other side, and leave."
+     ]
+    },
+    {
+     "title": "=Room 3=",
+     "steps": [
+      "Complete the puzzle in the same manner as the first one."
+     ]
+    },
+    {
+     "title": "=Room 4=",
+     "steps": [
+      "Search the crates and bookshelves until you've read 3 documents relating to the Red Axe, then continue into the next room."
+     ]
+    },
+    {
+     "title": "=Room 5=",
+     "steps": [
+      "Complete the puzzle in the same manner as the previous ones."
+     ]
+    },
+    {
+     "title": "=Room 6=",
+     "steps": [
+      "Watch the cutscene."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "Buy a kebab from the kebab shop and a beer in the pub (both in East Keldagrim) if you don't already have them.",
+      "Talk to Commander Veldaban (west of the bank).",
+      "Return back to the eastern pub (on the east side of Keldagrim) and drink your beer and eat your kebab.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to Commander Veldaban, west of the bank in Keldagrim.",
+       "s": "Talk to Commander Veldaban, west of the bank in Keldagrim.",
+       "k": "talkToVeldaban",
+       "at": [
+        2827,
+        10214,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6045
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to the drunken dwarf in the middle of East Keldagrim, north-east of the kebab shop, and give him a beer.",
+       "s": "Give the drunken dwarf in East Keldagrim a beer.",
+       "k": "talkToDrunkDwarf",
+       "at": [
+        2913,
+        10221,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2408
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to the drunken dwarf in the middle of East Keldagrim, north-east of the kebab shop, and give him a beer.",
+       "s": "Give the drunken dwarf in East Keldagrim a beer.",
+       "k": "talkToDrunkDwarf",
+       "at": [
+        2913,
+        10221,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2408
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to the rowdy dwarf circling the Laughing Miner pub and give him the item he asks for. If it is not one you have, wait a few minutes and ask again until he wants the cabbage.",
+       "s": "Give the rowdy dwarf the item he asks for; ask again for the cabbage.",
+       "k": "talkToRowdyDwarf",
+       "need": "Cabbage",
+       "at": [
+        2914,
+        10198,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2393
+        ]
+       }
+      },
+      {
+       "t": "Get a ticket to White Wolf Mountain from a cart conductor.",
+       "s": "Get a ticket to White Wolf Mountain from a cart conductor.",
+       "k": "getWWMTicket",
+       "at": [
+        2906,
+        10172,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2388
+        ]
+       }
+      },
+      {
+       "t": "Travel to White Wolf Mountain.",
+       "s": "Travel to White Wolf Mountain.",
+       "k": "travelToWWM",
+       "at": [
+        2919,
+        10169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         7028
+        ]
+       }
+      },
+      {
+       "t": "Talk to Khorvak in the pub under White Wolf Mountain and give him a dwarven stout. One spawns on a table in the pub.",
+       "s": "Give Khorvak in the White Wolf Mountain pub a dwarven stout.",
+       "k": "talkToKhorvak",
+       "at": [
+        2864,
+        9878,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4895
+        ]
+       }
+      },
+      {
+       "t": "Get a ticket and travel back to Keldagrim.",
+       "s": "Get a ticket and travel back to Keldagrim.",
+       "k": "getKeldaTicket",
+       "at": [
+        2875,
+        9871,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2390
+        ]
+       }
+      },
+      {
+       "t": "Take the cart back to White Wolf Mountain.",
+       "s": "Take the cart back to White Wolf Mountain.",
+       "k": "takeCartFromWWMToKelda",
+       "at": [
+        2875,
+        9868,
+        0
+       ],
+       "hl": {
+        "obj": [
+         7030
+        ]
+       }
+      },
+      {
+       "t": "Talk to Gauss in the bar south of the Keldagrim bank and give him a beer.",
+       "s": "Give Gauss in the bar south of the Keldagrim bank a beer.",
+       "k": "talkToGauss",
+       "need": "Beer",
+       "at": [
+        2839,
+        10196,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2402
+        ]
+       }
+      },
+      {
+       "t": "Talk to Rind the Gardener at the kelda hops patch south-east of the bank for permission to use the patch.",
+       "s": "Ask Rind the Gardener for the kelda hops patch south-east of the bank.",
+       "k": "talkToRind",
+       "at": [
+        2854,
+        10196,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2375
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Rake the kelda hops patch. A rake lies south of the patch.",
+       "s": "Rake the kelda hops patch. A rake lies south of the patch.",
+       "k": "rakeKelda",
+       "at": [
+        2854,
+        10203,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8877
+        ]
+       }
+      },
+      {
+       "t": "Plant the kelda seeds in the patch with a seed dibber. They grow in 15 to 20 minutes and cannot die.",
+       "s": "Plant the kelda seeds in the patch with a seed dibber.",
+       "k": "plantKelda",
+       "at": [
+        2854,
+        10203,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8877
+        ]
+       }
+      },
+      {
+       "t": "Wait for the kelda hops to grow. This'll take 15-20 minutes.",
+       "s": "Wait for the kelda hops to grow. This'll take 15-20 minutes.",
+       "k": "waitForKelda"
+      },
+      {
+       "t": "Harvest the kelda hops when they have grown.",
+       "s": "Harvest the kelda hops when they have grown.",
+       "k": "harvestHops",
+       "at": [
+        2854,
+        10203,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8877
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Go upstairs in Keldagrim's east pub.",
+       "s": "Go upstairs in Keldagrim's east pub.",
+       "k": "goUpstairsPub",
+       "at": [
+        2916,
+        10196,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6085
+        ]
+       }
+      },
+      {
+       "t": "Pick up the pot in the brewing room.",
+       "s": "Pick up the pot in the brewing room.",
+       "k": "pickupPot"
+      },
+      {
+       "t": "Buy yeast from Blandebir. You can get a pot from the table in the brewing room.",
+       "s": "Buy ale yeast from Blandebir; a pot is on the brewing room table.",
+       "k": "buyYeast",
+       "at": [
+        2916,
+        10193,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3241
+        ]
+       }
+      },
+      {
+       "t": "Add 2 buckets of water to the vat.",
+       "s": "Add 2 buckets of water to the vat.",
+       "k": "addWater",
+       "at": [
+        2918,
+        10195,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11670
+        ]
+       }
+      },
+      {
+       "t": "Add 2 barley malts to the vat.",
+       "s": "Add 2 barley malts to the vat.",
+       "k": "addMalts",
+       "at": [
+        2918,
+        10195,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11670
+        ]
+       }
+      },
+      {
+       "t": "Add the kelda hops to the vat.",
+       "s": "Add the kelda hops to the vat.",
+       "k": "addKelda",
+       "at": [
+        2918,
+        10195,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11670
+        ]
+       }
+      },
+      {
+       "t": "Add the yeast to the vat.",
+       "s": "Add the yeast to the vat.",
+       "k": "addYeast",
+       "at": [
+        2918,
+        10195,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11670
+        ]
+       }
+      },
+      {
+       "t": "Wait for the kelda to brew. This'll take 15-20 minutes.",
+       "s": "Wait for the kelda to brew. This'll take 15-20 minutes.",
+       "k": "waitBrewing"
+      },
+      {
+       "t": "Turn the valve on the vat when the stout has brewed.",
+       "s": "Turn the valve on the vat when the stout has brewed.",
+       "k": "turnValve",
+       "at": [
+        2918,
+        10193,
+        1
+       ],
+       "hl": {
+        "obj": [
+         23936
+        ]
+       }
+      },
+      {
+       "t": "Use an empty beer glass on the barrel to fill it with kelda stout.",
+       "s": "Use an empty beer glass on the barrel to fill it with kelda stout.",
+       "k": "useGlassOnBarrel",
+       "at": [
+        2917,
+        10193,
+        1
+       ],
+       "hl": {
+        "obj": [
+         24957
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to the drunken dwarf in the middle of East Keldagrim, north-east of the kebab shop, and give him a beer.",
+       "s": "Give the drunken dwarf in East Keldagrim a beer.",
+       "k": "talkToDrunkDwarf",
+       "at": [
+        2913,
+        10221,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2408
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs.",
+       "s": "Go downstairs.",
+       "k": "goDownFromPub",
+       "at": [
+        2915,
+        10196,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6086
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to the drunken dwarf in the middle of East Keldagrim, north-east of the kebab shop, and give him a beer.",
+       "s": "Give the drunken dwarf in East Keldagrim a beer.",
+       "k": "talkToDrunkDwarf",
+       "at": [
+        2913,
+        10221,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2408
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs.",
+       "s": "Go downstairs.",
+       "k": "goDownFromPub",
+       "at": [
+        2915,
+        10196,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6086
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to the southernmost cart conductor in south-east Keldagrim and ask him about the closed-off tunnel.",
+       "s": "Ask the southernmost cart conductor about the closed-off tunnel.",
+       "k": "talkToCartConductor",
+       "at": [
+        2922,
+        10166,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2392
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Go up to the Consortium.",
+       "s": "Go up to the Consortium.",
+       "k": "goUpToDirector",
+       "at": [
+        2895,
+        10210,
+        0
+       ],
+       "hl": {
+        "obj": [
+         6087
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Ride the southernmost cart into the closed-off tunnel. It needs no ticket, but both hands must be free.",
+       "s": "Ride the southernmost cart into the closed-off tunnel, hands free.",
+       "k": "takeSecretCart",
+       "at": [
+        2919,
+        10164,
+        0
+       ],
+       "hl": {
+        "obj": [
+         7028
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs.",
+       "s": "Go downstairs.",
+       "k": "goDownFromDirector",
+       "at": [
+        2895,
+        10210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6088
+        ]
+       }
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchBox1",
+       "at": [
+        1862,
+        4954,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle1",
+       "at": [
+        1860,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle1P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle1P2"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle1Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle1Ok"
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchPuzzle1Box",
+       "at": [
+        1898,
+        4985,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle2",
+       "at": [
+        1860,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Take the cart back.",
+       "s": "Take the cart back.",
+       "k": "returnFromPuzzle1",
+       "at": [
+        1897,
+        4987,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8925
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle2P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle2P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle2P3"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle2Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle2Ok"
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchPuzzle2Box",
+       "at": [
+        1897,
+        4986,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle3",
+       "at": [
+        1860,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Take the cart back.",
+       "s": "Take the cart back.",
+       "k": "returnFromPuzzle2",
+       "at": [
+        1897,
+        4984,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8925
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle3P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle3P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle3P3"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle3P4"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle3Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle3Ok"
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Ride the southernmost cart into the closed-off tunnel. It needs no ticket, but both hands must be free.",
+       "s": "Ride the southernmost cart into the closed-off tunnel, hands free.",
+       "k": "takeSecretCart",
+       "at": [
+        2919,
+        10164,
+        0
+       ],
+       "hl": {
+        "obj": [
+         7028
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs.",
+       "s": "Go downstairs.",
+       "k": "goDownFromDirector",
+       "at": [
+        2895,
+        10210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6088
+        ]
+       }
+      },
+      {
+       "t": "Leave the east exit once you finish listening to the conversation.",
+       "s": "Leave the east exit once you finish listening to the conversation.",
+       "k": "leaveListeningRoom1",
+       "at": [
+        1889,
+        4982,
+        2
+       ],
+       "hl": {
+        "obj": [
+         8884
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Ride the southernmost cart into the closed-off tunnel. It needs no ticket, but both hands must be free.",
+       "s": "Ride the southernmost cart into the closed-off tunnel, hands free.",
+       "k": "takeSecretCart",
+       "at": [
+        2919,
+        10164,
+        0
+       ],
+       "hl": {
+        "obj": [
+         7028
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs.",
+       "s": "Go downstairs.",
+       "k": "goDownFromDirector",
+       "at": [
+        2895,
+        10210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6088
+        ]
+       }
+      },
+      {
+       "t": "Leave the east exit once you finish listening to the conversation.",
+       "s": "Leave the east exit once you finish listening to the conversation.",
+       "k": "leaveListeningRoom1",
+       "at": [
+        1889,
+        4982,
+        2
+       ],
+       "hl": {
+        "obj": [
+         8884
+        ]
+       }
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchBox2",
+       "at": [
+        1860,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle4",
+       "at": [
+        1862,
+        4954,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle4P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle4P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle4P3"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle4Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle4Ok"
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchPuzzle4Box",
+       "at": [
+        1898,
+        4985,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle5",
+       "at": [
+        1862,
+        4954,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle5P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle5P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle5P3"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle5P4"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle5Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle5Ok"
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchPuzzle5Box",
+       "at": [
+        1906,
+        4985,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Take the cart back.",
+       "s": "Take the cart back.",
+       "k": "returnFromPuzzle4",
+       "at": [
+        1898,
+        4987,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8925
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle6",
+       "at": [
+        1862,
+        4954,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle6P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle6P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle6P3"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle6P4"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle6P5"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle6Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle6Ok"
+      },
+      {
+       "t": "Take the cart back.",
+       "s": "Take the cart back.",
+       "k": "returnFromPuzzle5",
+       "at": [
+        1906,
+        4987,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8925
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Ride the southernmost cart into the closed-off tunnel. It needs no ticket, but both hands must be free.",
+       "s": "Ride the southernmost cart into the closed-off tunnel, hands free.",
+       "k": "takeSecretCart",
+       "at": [
+        2919,
+        10164,
+        0
+       ],
+       "hl": {
+        "obj": [
+         7028
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs.",
+       "s": "Go downstairs.",
+       "k": "goDownFromDirector",
+       "at": [
+        2895,
+        10210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6088
+        ]
+       }
+      },
+      {
+       "t": "Search the nearby bookcase.",
+       "s": "Search the nearby bookcase.",
+       "k": "searchBookcase",
+       "at": [
+        1904,
+        4967,
+        2
+       ],
+       "hl": {
+        "obj": [
+         8910
+        ]
+       }
+      },
+      {
+       "t": "Search the crates with paper on them.",
+       "s": "Search the crates with paper on them.",
+       "k": "searchCrate1",
+       "at": [
+        1906,
+        4965,
+        2
+       ],
+       "hl": {
+        "obj": [
+         8914
+        ]
+       }
+      },
+      {
+       "t": "Search the crates with paper on them.",
+       "s": "Search the crates with paper on them.",
+       "k": "searchCrate2",
+       "at": [
+        1910,
+        4966,
+        2
+       ],
+       "hl": {
+        "obj": [
+         8915
+        ]
+       }
+      },
+      {
+       "t": "Leave the library.",
+       "s": "Leave the library.",
+       "k": "leaveLibrary",
+       "at": [
+        1914,
+        4965,
+        2
+       ],
+       "hl": {
+        "obj": [
+         8884
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 118,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Ride the southernmost cart into the closed-off tunnel. It needs no ticket, but both hands must be free.",
+       "s": "Ride the southernmost cart into the closed-off tunnel, hands free.",
+       "k": "takeSecretCart",
+       "at": [
+        2919,
+        10164,
+        0
+       ],
+       "hl": {
+        "obj": [
+         7028
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs.",
+       "s": "Go downstairs.",
+       "k": "goDownFromDirector",
+       "at": [
+        2895,
+        10210,
+        1
+       ],
+       "hl": {
+        "obj": [
+         6088
+        ]
+       }
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchBox3",
+       "at": [
+        1862,
+        4954,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle7",
+       "at": [
+        1860,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle7P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle7P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle7P3"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle7P4"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle7Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle7Ok"
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchPuzzle7Box",
+       "at": [
+        1906,
+        4987,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle8",
+       "at": [
+        1860,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle8P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle8P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle8P3"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle8P4"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle8P5"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle8P6"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle8Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle8Ok"
+      },
+      {
+       "t": "Search the box.",
+       "s": "Search the box.",
+       "k": "searchPuzzle8Box",
+       "at": [
+        1898,
+        4986,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8879
+        ]
+       }
+      },
+      {
+       "t": "Take the cart back.",
+       "s": "Take the cart back.",
+       "k": "returnFromPuzzle7",
+       "at": [
+        1906,
+        4984,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8925
+        ]
+       }
+      },
+      {
+       "t": "Use the dwarven machinery.",
+       "s": "Use the dwarven machinery.",
+       "k": "startPuzzle9",
+       "at": [
+        1860,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8878
+        ]
+       }
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle9P1"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle9P2"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle9P3"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle9P4"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle9P5"
+      },
+      {
+       "t": "Click the marked junction until it's got the green piece in.",
+       "s": "Click the marked junction until it's got the green piece in.",
+       "k": "puzzle9P6"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle9P7"
+      },
+      {
+       "t": "Click the marked junction until it's got the yellow piece in.",
+       "s": "Click the marked junction until it's got the yellow piece in.",
+       "k": "puzzle9P8"
+      },
+      {
+       "t": "Take the cart.",
+       "s": "Take the cart.",
+       "k": "takePuzzle9Cart",
+       "at": [
+        1864,
+        4957,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8924
+        ]
+       }
+      },
+      {
+       "t": "Click the Ok button.",
+       "s": "Click the Ok button.",
+       "k": "puzzle9Ok"
+      },
+      {
+       "t": "Take the cart back.",
+       "s": "Take the cart back.",
+       "k": "returnFromPuzzle8",
+       "at": [
+        1897,
+        4984,
+        3
+       ],
+       "hl": {
+        "obj": [
+         8925
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 119,
+     "do": [
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "watchCutscene"
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "Talk to Commander Veldaban, west of the bank in Keldagrim.",
+       "s": "Talk to Commander Veldaban, west of the bank in Keldagrim.",
+       "k": "talkToVeldaban",
+       "at": [
+        2827,
+        10214,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6045
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Travel to Keldagrim.",
+       "s": "Travel to Keldagrim.",
+       "k": "travelToKeldagrim",
+       "at": [
+        3140,
+        3504,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16168
+        ]
+       }
+      },
+      {
+       "t": "In the eastern pub, drink your kelda stout and eat your kebab.",
+       "s": "In the eastern pub, drink your kelda stout and eat your kebab.",
+       "k": "eatKebab",
+       "at": [
+        2915,
+        10193,
+        0
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

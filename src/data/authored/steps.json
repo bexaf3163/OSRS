@@ -19936,5 +19936,133 @@
         "atLeast": true
       }
     }
+  },
+  {
+    "id": "S9-127",
+    "stage": 9,
+    "type": "quest",
+    "title": "Forgettable Tale...",
+    "qp": 2,
+    "requires": [
+      "S9-26",
+      "S7-13"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Forgettable_Tale...",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Forgettable_Tale.../Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2826,10214,0",
+    "mapLocation": {
+      "x": 2826,
+      "y": 10214,
+      "plane": 0,
+      "label": "The Dwarven Black Guard headquarters in Keldagrim"
+    },
+    "npc": {
+      "nameEn": "Veldaban",
+      "location": "The Dwarven Black Guard headquarters in Keldagrim",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Veldaban"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Beer",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange, or from the Blue Moon Inn in Varrock for 2 gp: one for the drunken dwarf, one for Gauss.",
+        "wikiItemId": 1917,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Beer.png"
+      },
+      {
+        "nameEn": "Cabbage",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange or pick one in a field: it is on the rowdy dwarf's list.",
+        "wikiItemId": 1965,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Cabbage.png"
+      },
+      {
+        "nameEn": "Barley malt",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 6008,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Barley_malt.png"
+      },
+      {
+        "nameEn": "Bucket of water",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange, or fill buckets at a fountain or sink.",
+        "wikiItemId": 1929,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bucket_of_water.png"
+      },
+      {
+        "nameEn": "Ale yeast",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Blandebir for 25 gp.",
+        "wikiItemId": 5767,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ale_yeast.png"
+      },
+      {
+        "nameEn": "Seed dibber",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a farming shop for 6 gp.",
+        "wikiItemId": 5343,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Seed_dibber.png"
+      },
+      {
+        "nameEn": "Rake",
+        "amount": 1,
+        "howToGet": "A rake lies south of the kelda hops patch during the quest.",
+        "wikiItemId": 5341,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rake.png"
+      },
+      {
+        "nameEn": "Kebab",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Karim in Al Kharid for 1 gp.",
+        "wikiItemId": 1971,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Kebab.png"
+      },
+      {
+        "nameEn": "Beer glass",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from the Deeper Lode in Lovakengj for 2 gp.",
+        "wikiItemId": 1919,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Beer_glass.png"
+      }
+    ],
+    "reward": "2 QP, 5,000 Cooking XP, 5,000 Farming XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Veldaban"
+      ],
+      "dialogChoices": [
+        "Very interested!",
+        "Yes.",
+        "Sounds like just the job for me!",
+        "I'd like a beer please.",
+        "Pay.",
+        "I need to know about the Red Axe...",
+        "What if I offer you a drink?",
+        "Do you have any spare ale yeast?",
+        "That's a good deal - please fill my pot with ale yeast for 25GP.",
+        "Ask about closed off tunnel.",
+        "Can you help me with a boarded up tunnel?"
+      ],
+      "highlightItems": [
+        "Beer",
+        "Cabbage",
+        "Barley malt",
+        "Bucket of water",
+        "Ale yeast",
+        "Seed dibber",
+        "Rake",
+        "Kebab",
+        "Beer glass"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Forgettable Tale..."
+      }
+    }
   }
 ]

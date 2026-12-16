@@ -1115,6 +1115,40 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Airtight_pot"
   },
   {
+    "id": 5767,
+    "nameEn": "Ale yeast",
+    "examine": "A pot filled with ale yeast.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ale_yeast.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Blandebir",
+        "location": "",
+        "price": 25,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Vasile",
+        "location": "",
+        "price": 25,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Lucrezia",
+        "location": "",
+        "price": 25,
+        "stock": "∞",
+        "members": false
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ale_yeast"
+  },
+  {
     "id": 4,
     "nameEn": "Ammo mould",
     "examine": "Used to make cannon ammunition.",
@@ -1979,6 +2013,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Barbarian_rod"
   },
   {
+    "id": 6008,
+    "nameEn": "Barley malt",
+    "examine": "A handful of barley malt.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Barley_malt.png",
+    "value": 4,
+    "highAlch": 2,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Barley_malt"
+  },
+  {
     "id": 365,
     "nameEn": "Bass",
     "examine": "Wow, this is a big fish.",
@@ -2454,6 +2499,37 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Beer"
+  },
+  {
+    "id": 1919,
+    "nameEn": "Beer glass",
+    "examine": "I need to fill this with beer.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Beer_glass.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "The Deeper Lode",
+        "location": "Lovakengj",
+        "owner": "Fuggy",
+        "price": 2,
+        "stock": 0,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Citharede Abbey mine",
+      "Corsair Cove (1st floor)",
+      "Civitas illa Fortis (members only)",
+      "Civitas illa Fortis - Sunrise Palace (1st floor) (members only)",
+      "Pollnivneach (members only)",
+      "Burthorpe (members only)",
+      "Hosidius - Mess hall (members only)",
+      "Brimhaven (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Beer_glass"
   },
   {
     "id": 532,
@@ -14692,6 +14768,92 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Karamjan_rum"
+  },
+  {
+    "id": 1971,
+    "nameEn": "Kebab",
+    "examine": "A meaty kebab.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Kebab.png",
+    "value": 3,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Karim",
+        "location": "",
+        "price": 1,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Ali the Kebab seller",
+        "location": "",
+        "price": 3,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Kjut's Kebabs",
+        "location": "Keldagrim",
+        "owner": "Kjut",
+        "price": 1,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "Deepfin Inn",
+        "location": "Deepfin Point",
+        "owner": "Brikka",
+        "price": 3,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "The Deeper Lode",
+        "location": "Lovakengj",
+        "owner": "Fuggy",
+        "price": 4,
+        "stock": 2,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Entrana - house north of the bridge (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Sergeant Strongstack",
+        "combatLevel": 141,
+        "rate": "1/6"
+      },
+      {
+        "monster": "Desert Lizard",
+        "combatLevel": 24,
+        "rate": "13/128"
+      },
+      {
+        "monster": "Small Lizard",
+        "combatLevel": 12,
+        "rate": "13/128"
+      },
+      {
+        "monster": "Lizard",
+        "combatLevel": 42,
+        "rate": "13/128"
+      },
+      {
+        "monster": "Drink troll",
+        "combatLevel": 14,
+        "rate": "1/10"
+      },
+      {
+        "monster": "Dinky the drink troll",
+        "combatLevel": null,
+        "rate": "1/10"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Kebab"
   },
   {
     "id": 4591,

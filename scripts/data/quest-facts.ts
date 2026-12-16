@@ -71,7 +71,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // A bare {{Questreqstart}} (no parameter) marks a line too (The Writing's on the Wall); a footnote is about another quest
     // (The Great Brain Robbery: Cabin Fever's own Crafting level), which that quest's card states itself.
     const structure = line.replace(/\{\{(?:SCP|Questreq|Boostable|Questreqstart)(?:\|[^{}]*)?}}/gi, '')
-      .replace(/<ref>[\s\S]*?<\/ref>/gi, '').replace(/\[\[(?:Quest points)(?:\|[^\]]*)?]]/gi, '').trim();
+      // {{Refn|...}} is a footnote too (Forgettable Tale: the game lists Cooking 20, the stout needs 22).
+      .replace(/<ref>[\s\S]*?<\/ref>/gi, '').replace(/\{\{Refn\|[^{}]*\}\}/gi, '').replace(/\[\[(?:Quest points)(?:\|[^\]]*)?]]/gi, '').trim();
     if (!structure) return false;
     // Exact reviewed clauses deliberately fail closed if the source introduces another mechanic.
     return !REVIEWED_CLAUSES.has(structure.toLowerCase());
