@@ -785,4 +785,6 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     { name: 'Beer glass', count: 1 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The hammer and saw build the cargo hold and stay; the cargo is the quest's own crate, carried from Port Sarim and delivered.
   Pandemonium: { revision: 15432059, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The knife, net, rope and pestle come from the Neypotzli camp crates; the food and potions made there are eaten in the fights.
+  'Perilous Moons': { revision: 15422216, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

@@ -108,7 +108,8 @@ for (const page of PAGES) {
       attackLevel: row.attackLevel!, strengthLevel: row.strengthLevel!, defenceLevel: row.defenceLevel!, magicLevel: row.magicLevel!, attackBonus: row.attackBonus!,
       defence: { stab: row.stab!, slash: row.slash!, crush: row.crush!, magic: row.magic!, ...(ranged !== null ? { ranged } : {}) },
       // The Icefiend's infobox says "Magical" for a magic attack.
-      attackStyle: plain(at('attack style', i)).toLowerCase().split(/[,\s]+/)[0].replace(/^magical$/, 'magic'), maxHit: row.maxHit!, speedTicks: row.speedTicks!,
+      // A typeless part is a special attack beside the rolled style (the Moons of Peril list "Typeless, slash"); the max hit stays the total.
+      attackStyle: (plain(at('attack style', i)).toLowerCase().split(/[,\s]+/).find((s) => s && s !== 'typeless') ?? 'typeless').replace(/^magical$/, 'magic'), maxHit: row.maxHit!, speedTicks: row.speedTicks!,
       aggressive: /yes/i.test(at('aggressive', i) ?? ''), ...(endless ? { endless: true as const } : {}),
       ...(xpBonus ? { xpBonus } : {}),
       ...(element && percent ? { weakness: { element, percent } } : {}),
