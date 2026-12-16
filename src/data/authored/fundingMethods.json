@@ -14848,6 +14848,96 @@
         "The cut opals that do not crush are not sold or counted.",
         "Uncut opal id 1625 from the Wiki price API mapping, retrieved 2026-12-16."
       ]
+    },
+    {
+      "id": "dig-red-vine-worms",
+      "title": "Dig red vine worms in McGrubor's Wood",
+      "family": "collecting",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "A spade at the red worm vines in McGrubor's Wood digs up a red vine worm every time; no shop or exchange sells them.",
+      "requirements": [
+        { "kind": "item", "role": "tool", "any": [{ "id": 952, "name": "Spade" }], "note": "The spade stays in the bag." }
+      ],
+      "inputs": [],
+      "outputs": [
+        { "item": { "id": 25, "name": "Red vine worm" }, "qty": 1, "stack": true }
+      ],
+      "rate": {
+        "unit": "worm",
+        "perHour": { "slow": 300, "typical": 600, "fast": 1200 },
+        "basis": "wiki-guide",
+        "assumes": "No published pace: one dig gives a worm every time; a few seconds a dig is assumed, and the walk dominates."
+      },
+      "trip": { "bagSlots": 27, "overheadSeconds": 30, "note": "Climb through the loose northern railing; the guard dogs inside the fence are aggressive." },
+      "spot": { "x": 2631, "y": 3496, "plane": 0, "label": "The red worm vines in McGrubor's Wood" },
+      "bank": { "x": 2725, "y": 3492, "plane": 0, "label": "Seers' Village bank" },
+      "saleSeconds": 0,
+      "risk": "moderate",
+      "intensity": "low",
+      "marketDependence": "Nothing is bought or sold.",
+      "guide": [
+        { "kind": "travel", "text": "Enter McGrubor's Wood through the loose northern railing, or by fairy ring A L S." },
+        { "kind": "perform", "text": "Dig with a spade beside the red worm vines." }
+      ],
+      "sources": [
+        { "url": "https://oldschool.runescape.wiki/w/Red_vine_worm", "title": "Red vine worm", "revision": 15412693, "revisedAt": "2026-11-22", "retrievedAt": "2026-12-16", "used": "dug at the red worm vines with a spade, one every time; untradeable; item id 25" },
+        { "url": "https://oldschool.runescape.wiki/w/McGrubor%27s_Wood", "title": "McGrubor's Wood", "revision": 15290184, "revisedAt": "2026-08-08", "retrievedAt": "2026-12-16", "used": "entry by the loose northern railing or fairy ring A L S; aggressive guard dogs" },
+        { "url": "https://oldschool.runescape.wiki/w/Seers%27_Village_bank", "title": "Seers' Village bank", "revision": 15387112, "revisedAt": "2026-10-31", "retrievedAt": "2026-12-16", "used": "bank tile 2725,3492" }
+      ],
+      "verifiedAt": "2026-12-16",
+      "confidence": "LOW",
+      "assumptions": [
+        "The vine tile (2631,3496) is Fishing Contest's own dig line from Quest Helper.",
+        "The dig pace has no published figure; the time is mostly the walk."
+      ]
+    },
+    {
+      "id": "search-volencia-moss",
+      "title": "Search the Karamja jungle mine rocks for volencia moss",
+      "family": "collecting",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "The rocks of the Karamja jungle mine give grimy volencia moss to a player on Jungle Potion's moss step; Herblore 3 cleans it.",
+      "requirements": [
+        { "kind": "quest", "quest": "Jungle Potion", "state": "complete" },
+        { "kind": "level", "skill": "herblore", "level": 3 }
+      ],
+      "inputs": [],
+      "outputs": [
+        { "item": { "id": 1532, "name": "Volencia moss" }, "qty": 1 }
+      ],
+      "rate": {
+        "unit": "moss",
+        "perHour": { "slow": 300, "typical": 600, "fast": 1200 },
+        "basis": "wiki-guide",
+        "assumes": "No published pace: each search gives a moss every time; a few seconds a search and a clean are assumed, and the walk dominates."
+      },
+      "trip": { "bagSlots": 28, "overheadSeconds": 30, "note": "Search the rocks, then clean the grimy moss." },
+      "spot": { "x": 2851, "y": 3036, "plane": 0, "label": "Karamja jungle mine, south-east of Tai Bwo Wannai" },
+      "bank": { "x": 2852, "y": 2954, "plane": 0, "label": "Shilo Village bank" },
+      "saleSeconds": 0,
+      "risk": "low",
+      "intensity": "low",
+      "marketDependence": "Nothing is bought or sold.",
+      "guide": [
+        { "kind": "travel", "text": "Go to the jungle mine north of Shilo Village, south-east of Tai Bwo Wannai." },
+        { "kind": "perform", "text": "Search the rocks for grimy volencia moss, then clean it." }
+      ],
+      "sources": [
+        { "url": "https://oldschool.runescape.wiki/w/Volencia_moss", "title": "Volencia moss", "revision": 15384854, "revisedAt": "2026-10-28", "retrievedAt": "2026-12-16", "used": "cleaned from grimy volencia moss at Herblore 3 (partial Jungle Potion); untradeable; item id 1532" },
+        { "url": "https://oldschool.runescape.wiki/w/Grimy_volencia_moss", "title": "Grimy volencia moss", "revision": 15384856, "revisedAt": "2026-10-28", "retrievedAt": "2026-12-16", "used": "searched from the Karamja jungle mine rocks, one every time" },
+        { "url": "https://oldschool.runescape.wiki/w/Shilo_Village_bank", "title": "Shilo Village bank", "revision": 15211926, "revisedAt": "2026-05-17", "retrievedAt": "2026-12-16", "used": "bank polygon around 2852,2954" }
+      ],
+      "verifiedAt": "2026-12-16",
+      "confidence": "LOW",
+      "assumptions": [
+        "The rock tile (2851,3036) is Jungle Potion's own search line from Quest Helper.",
+        "A finished Jungle Potion still lets the player search the rocks (the Wiki asks only for its moss step).",
+        "The search pace has no published figure; the time is mostly the walk."
+      ]
     }
   ]
 }
