@@ -7,7 +7,8 @@
   "herbsPerSeed": 8.8,
   "sources": {
     "herbs": "https://oldschool.runescape.wiki/w/Herb_patch/Seeds (revision 15322384): level, plant XP, harvest XP per herb; 8.8 herbs per seed with ultracompost, magic secateurs and the Farming cape",
-    "run": "https://oldschool.runescape.wiki/w/Farming_runs (revision 15403911): a herb-only run takes 5 to 10 minutes, after a break of about 80 minutes"
+    "run": "https://oldschool.runescape.wiki/w/Farming_runs (revision 15403911): a herb-only run takes 5 to 10 minutes, after a break of about 80 minutes",
+    "tiles": "https://oldschool.runescape.wiki/w/Allotment_patch/Patches (revision 15407853): map marker centres of the farming spots"
   },
   "herbs": [
     {
@@ -135,19 +136,31 @@
     {
       "name": "Falador",
       "unlock": null,
-      "tile": null,
+      "tile": {
+        "x": 3055,
+        "y": 3308,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Falador_farm"
     },
     {
       "name": "Catherby",
       "unlock": null,
-      "tile": null,
+      "tile": {
+        "x": 2810,
+        "y": 3464,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Catherby"
     },
     {
       "name": "Ardougne",
       "unlock": null,
-      "tile": null,
+      "tile": {
+        "x": 2667,
+        "y": 3375,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Ardougne"
     },
     {
@@ -155,13 +168,21 @@
       "unlock": {
         "quest": "Priest in Peril"
       },
-      "tile": null,
+      "tile": {
+        "x": 3602,
+        "y": 3526,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Port_Phasmatys"
     },
     {
       "name": "Hosidius",
       "unlock": null,
-      "tile": null,
+      "tile": {
+        "x": 1735,
+        "y": 3555,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Hosidius"
     },
     {
@@ -169,7 +190,11 @@
       "unlock": {
         "quest": "Children of the Sun"
       },
-      "tile": null,
+      "tile": {
+        "x": 1586,
+        "y": 3099,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Civitas_illa_Fortis"
     },
     {
@@ -177,7 +202,11 @@
       "unlock": {
         "quest": "My Arm's Big Adventure"
       },
-      "tile": null,
+      "tile": {
+        "x": 2828,
+        "y": 3696,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Troll_Stronghold_(location)"
     },
     {
@@ -185,7 +214,11 @@
       "unlock": {
         "quest": "Making Friends with My Arm"
       },
-      "tile": null,
+      "tile": {
+        "x": 2847,
+        "y": 3933,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Weiss"
     },
     {
@@ -194,7 +227,11 @@
         "skill": "farming",
         "level": 65
       },
-      "tile": null,
+      "tile": {
+        "x": 1239,
+        "y": 3727,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Farming_Guild"
     },
     {
@@ -202,7 +239,11 @@
       "unlock": {
         "diary": "Morytania Elite"
       },
-      "tile": null,
+      "tile": {
+        "x": 3790,
+        "y": 2838,
+        "plane": 0
+      },
       "url": "https://oldschool.runescape.wiki/w/Harmony_Island"
     }
   ]

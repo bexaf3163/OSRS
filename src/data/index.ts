@@ -117,6 +117,7 @@ export { default as styleGearJson } from './generated/styleGear.json';
 export { default as toolProgressionJson } from './authored/toolProgression.json';
 export { default as trainersJson } from './generated/trainers.json';
 export { default as trainingMethodsJson } from './authored/trainingMethods.json';
+export { default as cropRunsJson } from './authored/cropRuns.json';
 export { default as transportJson } from './authored/transport.json';
 export { default as transportNetJson } from './generated/transportNet.json';
 export { default as weightsJson } from './generated/weights.json';
