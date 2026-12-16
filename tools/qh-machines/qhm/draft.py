@@ -72,6 +72,9 @@ def lay_out(cls):
     for f in os.listdir(pkg):
         if f.endswith('.java'):
             shutil.copy(os.path.join(pkg, f), dst)
+    sections = os.path.join(pkg, 'sections')  # The Path of Glouphrie keeps its steps in section classes
+    if os.path.isdir(sections):
+        shutil.copytree(sections, os.path.join(dst, 'sections'), dirs_exist_ok=True)
 
 
 def main():

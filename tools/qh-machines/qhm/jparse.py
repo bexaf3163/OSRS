@@ -485,7 +485,7 @@ def parse_class(src):
             break
         i += 1
     methods, fields, ctor = {}, [], []
-    order = []
+    order, params = [], {}
     while not p.at('}') and p.peek()[0] != 'eof':
         start = p.i
         # the header up to '{' or ';' at zero bracket depth
@@ -530,6 +530,9 @@ def parse_class(src):
                 else:
                     methods[mname] = body
                     order.append(mname)
+                    # the parameter names: an id right before ',' or the closing ')' of the header
+                    params[mname] = [header[k][1] for k in range(paren + 1, len(header) - 1)
+                                     if header[k][0] == 'id' and header[k + 1] in (('op', ','), ('op', ')'))]
                 continue
             # a nested one: we skip it
             p.i = j
@@ -553,4 +556,4 @@ def parse_class(src):
                 fields.append(('decl', fname, e))
             continue
     return {'name': name, 'extends': extends, 'methods': methods, 'ctor': ctor, 'fields': fields, 'imports': imports,
-            'static_imports': static_imports, 'order': order}
+            'static_imports': static_imports, 'order': order, 'params': params}

@@ -125,6 +125,15 @@ class Unk:
         self.what = what
 
 
+class Section:
+    """A quest section object (The Path of Glouphrie's StartingOff): setup(quest) builds its steps in its own fields."""
+    def __init__(self, typ):
+        self.typ, self.env = typ, None
+
+
+QUEST_REF = Unk('quest')  # a section's `quest` parameter: its fields are the main class's
+
+
 class Step:
     def __init__(self, kind, name=None):
         self.kind = kind          # 'leaf' | 'cond'
@@ -175,6 +184,7 @@ class Interp:
         self.ret = None  # the value of the last plain 'return name;'
         self.unknown = []
         self.this_stack = []
+        self.sections = []  # the section objects whose methods run now
         self.depth = 0
         self.imports = dict(self.main['imports'])
         self.static_imports = dict(self.main['static_imports'])
@@ -312,6 +322,10 @@ class Interp:
                 return self.shadowed[name] if name in self.shadowed else self.env.get(name, Unk('this.' + name))
             if cls in self.env and not cls[0].isupper():
                 v = self.env[cls]
+                if isinstance(v, Section):
+                    return v.env.get(name, Unk('field')) if v.env is not None else Unk('field')
+                if v is QUEST_REF:
+                    return self.env.get(name, Unk('field'))
                 return Unk('field')
             if cls == 'ItemCollections':
                 ids = [self.const_item(n) for n in COLLECTIONS.get(name, [])]
@@ -407,6 +421,9 @@ class Interp:
             return req('?', d=typ)
         if typ == 'Requirement' or e[3] == 'anon':
             return req('?', d='anon')
+        if typ in self.classes and typ != self.main['name'] and 'setup' in self.classes[typ]['methods'] \
+                and not str(self.classes[typ].get('extends') or '').endswith('Step'):
+            return Section(typ)
         if typ in self.classes and typ != self.main['name']:
             return self.make_helper_step(typ, args)
         if typ.endswith('Step') or typ in ('ConditionalStep', 'QuestStep'):
@@ -768,13 +785,35 @@ class Interp:
         args = [self.ev(a) for a in rawargs]
         return self.dispatch(target, name, args)
 
+    def section_call(self, sec, name, args):
+        """A section's method runs in the section's own fields, seeded with the main class's, so `quest.x` and plain x
+        both read the quest; what it assigns stays the section's."""
+        cls = self.classes[sec.typ]
+        if name not in cls['methods']:
+            return Unk('call ' + name)
+        saved = self.env
+        self.env = sec.env if sec.env is not None else dict(saved)
+        for param, arg in zip(cls.get('params', {}).get(name, []), args):
+            self.env[param] = QUEST_REF if arg is None else arg
+        self.sections.append(sec)
+        try:
+            self.call_method(cls, name)
+        finally:
+            self.sections.pop()
+            sec.env, self.env = self.env, saved
+        return None
+
     def current_class(self):
         # inside a helper class — it; otherwise the main one
+        if self.sections:
+            return self.classes[self.sections[-1].typ]
         if self.this_stack and hasattr(self.this_stack[-1], 'helper'):
             return self.classes[self.this_stack[-1].helper]
         return self.main
 
     def dispatch(self, target, name, args):
+        if isinstance(target, Section):
+            return self.section_call(target, name, args)
         if isinstance(target, tuple) and target and target[0] == 'range' and name == 'forEach' and args and isinstance(args[0], tuple) and args[0][0] == 'closure':
             _, params, kind, body = args[0]
             for i in range(target[1], target[2]):
@@ -904,9 +943,10 @@ def collect_classes(cls_name, qdir):
     classes[cls_name] = parse_class(open(main, encoding='utf-8').read())
     d = os.path.join(SP, 'qhpkg', qdir)
     if os.path.isdir(d):
-        for fn in os.listdir(d):
+        # the package's own files and its sections/ folder (The Path of Glouphrie)
+        for root, fn in [(root, fn) for root, _, names in os.walk(d) for fn in sorted(names)]:
             if fn.endswith('.java') and fn[:-5] != cls_name:
-                src = open(os.path.join(d, fn), encoding='utf-8').read()
+                src = open(os.path.join(root, fn), encoding='utf-8').read()
                 if src.strip():
                     try:
                         c = parse_class(src)
