@@ -44,8 +44,11 @@ export function f2pAdviceFor(skill: string): F2pSkillAdvice | null {
   return F2P_SKILL_ADVICE[skill as SkillName] ?? null;
 }
 
+export const f2pReached = (advice: F2pSkillAdvice, level?: number): boolean =>
+  advice.target !== null && level !== undefined && Number.isFinite(level) && level >= advice.target;
+
 export function f2pAdviceLabel(advice: F2pSkillAdvice, level?: number): string {
-  if (advice.target !== null && level !== undefined && Number.isFinite(level) && level >= advice.target) return `✓ ${advice.target} reached`;
+  if (f2pReached(advice, level)) return `✓ ${advice.target} reached`;
   return advice.target !== null ? `${MARK[advice.priority]} F2P → ${advice.target}`
     : advice.priority === 'members' ? '↓ Prefer members' : '· Passive';
 }

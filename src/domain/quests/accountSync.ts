@@ -33,6 +33,15 @@ export function syncCandidates(steps: readonly Step[], p: Progress, questsDone: 
   return out;
 }
 
+/** Steps marked done whose quest the game says is not completed: the game is the truth, so these marks come off. */
+export function contradictedMarks(steps: readonly Step[], p: Progress, questsDone: readonly string[]): Step[] {
+  const done = new Set(questsDone.map(questKey));
+  return steps.filter((step) => {
+    const t = step.inGame?.completionTrigger;
+    return p.steps[step.id] === 'done' && t?.type === 'QUEST_COMPLETED' && !!t.questName && !done.has(questKey(t.questName));
+  });
+}
+
 /**
  * Steps BEFORE the furthest step that is closed or confirmed by the game and that the game can neither confirm nor deny:
  * no in-game signal (setting up the client, banking, buying) or only items (they were used or sold on the way). They are

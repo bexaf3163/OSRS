@@ -1,5 +1,5 @@
 // "Sync with the account": the game knows the completed quests and the levels reached — steps with such an auto-mark
-// can be closed at once. It only marks (removes nothing) and has undo.
+// can be closed at once, with undo. Marks the game contradicts come off by themselves (QuestSync).
 
 import { useMemo, useState } from 'react';
 import { useBridge } from '../state/bridge';
@@ -55,7 +55,7 @@ export function AccountSync({ compact = false }: { compact?: boolean }) {
       <p className="muted small">
         The plugin reports which quests are completed and which levels are reached. Steps with such an auto-mark can be closed at once without doing
         them again. Prerequisite links do not prove other steps were completed. Goals that also need items or retained stock stay unverified here,
-        and notes cannot be read back from the game. It only marks, it removes nothing.
+        and notes cannot be read back from the game. A quest marked done that the game says is not finished loses its mark.
       </p>
       {state !== 'online' && <p className="muted small">No link with RuneLite — start the game with the plugin.</p>}
       {old && <p className="notice small">Plugin 2.12 (protocol 5) is needed: restart RuneLite from the app.</p>}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { syncCandidates, earlierUnverified } from '../src/domain/quests/accountSync';
+import { contradictedMarks, syncCandidates, earlierUnverified } from '../src/domain/quests/accountSync';
 import { emptyProgress } from '../src/domain/persistence/progress';
 import type { Step } from '../src/types';
 
@@ -33,4 +33,12 @@ describe('account sync requires proof of the complete goal', () => {
     expect(proved.map(c => c.step.id)).toEqual(['QUEST']);
     expect(earlierUnverified(steps, emptyProgress(), proved, ['Goblin Diplomacy'], null).map(c => c.step.id)).toEqual(['BUY']);
   });
+});
+
+it('a quest marked done that the game says is not finished loses its mark (Shield of Arrav in progress)', () => {
+  const arrav = { id: 'ARRAV', requires: [], inGame: { completionTrigger: { type: 'QUEST_COMPLETED', questName: 'Shield of Arrav' } } } as unknown as Step;
+  const doric = { id: 'DORIC', requires: [], inGame: { completionTrigger: { type: 'QUEST_COMPLETED', questName: "Doric's Quest" } } } as unknown as Step;
+  const p = { ...emptyProgress(), steps: { ARRAV: 'done', DORIC: 'done' } } as ReturnType<typeof emptyProgress>;
+  expect(contradictedMarks([arrav, doric], p, ["Doric's Quest"]).map((s) => s.id)).toEqual(['ARRAV']);
+  expect(contradictedMarks([arrav, doric], p, ["Doric's Quest", 'Shield of Arrav'])).toEqual([]);
 });

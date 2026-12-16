@@ -10,7 +10,7 @@ import { useBridge } from '../../state/bridge';
 import { useTracked } from '../../state/hooks/useTracked';
 import { SkillDetailPage } from './SkillDetail';
 import { Eyebrow, Page } from '../../ledger';
-import { f2pAdviceFor, f2pAdviceLabel, F2P_PRIORITY_LABEL } from '../../domain/training/f2pSkillAdvice';
+import { f2pAdviceFor, f2pAdviceLabel, f2pReached, F2P_PRIORITY_LABEL } from '../../domain/training/f2pSkillAdvice';
 import { hrefTo } from '../../domain/pages/pages';
 import { usePlayerState } from '../../state/playerStateContext';
 import { usePriceView } from '../../state/hooks/usePriceView';
@@ -102,7 +102,7 @@ function SkillCard({ skill, id, need }: { skill: Skill; id: string; need?: numbe
     <SkillGlyph skill={id} size={28} />
     <span className="skill-name">{name}</span>
     <span className="muted">{levelOf(progress, id)}{isTracked && <span className="visually-hidden">, followed in the game</span>}</span>
-    {advice && <span className={`f2p-skill-badge is-${advice.priority}`} title={`${F2P_PRIORITY_LABEL[advice.priority]}. ${advice.reason}`}>
+    {advice && <span className={`f2p-skill-badge is-${f2pReached(advice, knownLevel) ? 'reached' : advice.priority}`} title={`${F2P_PRIORITY_LABEL[advice.priority]}. ${advice.reason}`}>
       {f2pAdviceLabel(advice, knownLevel)}
     </span>}
     {questLine && <span className={`skill-badge${need !== undefined && level < need ? ' is-good' : ''}`}>{questLine}</span>}
