@@ -184,6 +184,7 @@
 ["everything present","S9-128","READY",["item:Hammer:OK","item:Saw:OK"]],
 ["everything present","S9-129","READY",["item:Shark ×20:OK"]],
 ["everything present","S9-130","READY",["item:Mithril 2h sword:OK","item:Bow string:OK","item:Large pouch:OK"]],
+["everything present","S9-131","READY",["item:Knife:OK","item:Emerald:OK","item:Chisel:OK","item:Enchant emerald or jade:OK","item:Water rune ×300:OK","item:Air rune ×300:OK","item:Death rune ×100:OK","item:Lobster ×20 (or Swordfish, Monkfish…):OK","coins:1,000 gp:OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -369,6 +370,7 @@
 ["in the bank","S9-128","MINOR_PREP",["item:Hammer:BANK","item:Saw:BANK"]],
 ["in the bank","S9-129","MINOR_PREP",["item:Shark ×20:BANK"]],
 ["in the bank","S9-130","MINOR_PREP",["item:Mithril 2h sword:BANK","item:Bow string:BANK","item:Large pouch:BANK"]],
+["in the bank","S9-131","MINOR_PREP",["item:Knife:BANK","item:Emerald:BANK","item:Chisel:BANK","item:Enchant emerald or jade:BANK","item:Water rune ×300:BANK","item:Air rune ×300:BANK","item:Death rune ×100:BANK","item:Lobster ×20 (or Swordfish, Monkfish…):BANK","coins:1,000 gp:BANK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -554,6 +556,7 @@
 ["part","S9-128","MISSING_ITEM",["item:Hammer:MISSING","item:Saw:MISSING"]],
 ["part","S9-129","MISSING_ITEM",["item:Shark ×20:PARTIAL"]],
 ["part","S9-130","MISSING_ITEM",["item:Mithril 2h sword:MISSING","item:Bow string:MISSING","item:Large pouch:MISSING"]],
+["part","S9-131","MISSING_ITEM",["item:Knife:MISSING","item:Emerald:MISSING","item:Chisel:MISSING","item:Enchant emerald or jade:MISSING","coins:1,000 gp:MISSING","item:Water rune ×300:PARTIAL","item:Air rune ×300:PARTIAL","item:Death rune ×100:PARTIAL","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -739,6 +742,7 @@
 ["nothing","S9-128","MISSING_ITEM",["item:Hammer:MISSING","item:Saw:MISSING"]],
 ["nothing","S9-129","MISSING_ITEM",["item:Shark ×20:MISSING"]],
 ["nothing","S9-130","MISSING_ITEM",["item:Mithril 2h sword:MISSING","item:Bow string:MISSING","item:Large pouch:MISSING"]],
+["nothing","S9-131","MISSING_ITEM",["item:Knife:MISSING","item:Emerald:MISSING","item:Chisel:MISSING","item:Enchant emerald or jade:MISSING","item:Water rune ×300:MISSING","item:Air rune ×300:MISSING","item:Death rune ×100:MISSING","coins:1,000 gp:MISSING","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -924,6 +928,7 @@
 ["bank not open","S9-128","UNKNOWN",["item:Hammer:UNKNOWN","item:Saw:UNKNOWN"]],
 ["bank not open","S9-129","UNKNOWN",["item:Shark ×20:UNKNOWN"]],
 ["bank not open","S9-130","UNKNOWN",["item:Mithril 2h sword:UNKNOWN","item:Bow string:UNKNOWN","item:Large pouch:UNKNOWN"]],
+["bank not open","S9-131","UNKNOWN",["item:Knife:UNKNOWN","item:Emerald:UNKNOWN","item:Chisel:UNKNOWN","item:Enchant emerald or jade:UNKNOWN","item:Water rune ×300:UNKNOWN","item:Air rune ×300:UNKNOWN","item:Death rune ×100:UNKNOWN","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN","coins:1,000 gp:UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1108,5 +1113,6 @@
 ["no connection","S9-127","UNKNOWN",["item:Beer ×2:UNKNOWN","item:Cabbage:UNKNOWN","item:Barley malt ×2:UNKNOWN","item:Bucket of water ×2:UNKNOWN","item:Ale yeast:UNKNOWN","item:Seed dibber:UNKNOWN","item:Kebab:UNKNOWN","item:Beer glass:UNKNOWN"]],
 ["no connection","S9-128","UNKNOWN",["item:Hammer:UNKNOWN","item:Saw:UNKNOWN"]],
 ["no connection","S9-129","UNKNOWN",["item:Shark ×20:UNKNOWN"]],
-["no connection","S9-130","UNKNOWN",["item:Mithril 2h sword:UNKNOWN","item:Bow string:UNKNOWN","item:Large pouch:UNKNOWN"]]
+["no connection","S9-130","UNKNOWN",["item:Mithril 2h sword:UNKNOWN","item:Bow string:UNKNOWN","item:Large pouch:UNKNOWN"]],
+["no connection","S9-131","UNKNOWN",["item:Knife:UNKNOWN","item:Emerald:UNKNOWN","item:Chisel:UNKNOWN","item:Enchant emerald or jade:UNKNOWN","item:Water rune ×300:UNKNOWN","item:Air rune ×300:UNKNOWN","item:Death rune ×100:UNKNOWN","item:Lobster ×20 (or Swordfish, Monkfish…):UNKNOWN","coins:1,000 gp:UNKNOWN"]]
 ]

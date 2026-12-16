@@ -794,4 +794,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // ones is only known in the game, so they are not listed (their time is in the quest's length band).
   'Fairytale I - Growing Pains': { revision: 15432795, flow: { consumes: [{ name: 'Secateurs', count: 1 }],
     receives: [{ name: 'Magic secateurs', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Harpert takes the coins, the tablet enchants the sickle and the rod becomes the flail; the runes are the abomination's Water Blasts.
+  'A Taste of Hope': { revision: 15365042, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 },
+    { name: 'Water rune', count: 300 }, { name: 'Air rune', count: 300 }, { name: 'Death rune', count: 100 }], receives: [],
+    unknownItems: ['Rod of Ivandis'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

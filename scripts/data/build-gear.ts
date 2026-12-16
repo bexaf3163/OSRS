@@ -86,6 +86,7 @@ const EXTRA: { name: string; kind: string; set?: string }[] = [
   { name: 'Noose wand', kind: 'tool' },
   // A training method's kit, worn while it trains (Sulphur Naguas): fights met while it is wielded must still be estimated.
   { name: 'Sulphur blades', kind: 'tool' },
+  { name: 'Ivandis flail', kind: 'quest' },
   { name: 'Insect net', kind: 'tool' },
 ];
 

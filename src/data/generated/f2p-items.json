@@ -9513,6 +9513,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Empty_sack"
   },
   {
+    "id": 8017,
+    "nameEn": "Enchant emerald or jade",
+    "examine": "A tablet containing a magic spell.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Enchant_emerald_or_jade.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Enchant_emerald_or_jade"
+  },
+  {
     "id": 3014,
     "nameEn": "Energy potion(1)",
     "examine": "1 dose of energy potion.",
@@ -23144,6 +23155,26 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_life"
+  },
+  {
+    "id": 7646,
+    "nameEn": "Rod of Ivandis",
+    "examine": "A partially charged rod.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Rod_of_Ivandis.png",
+    "value": 1000,
+    "highAlch": 600,
+    "buyLocations": [
+      {
+        "shopName": "Efaritay's Supplies",
+        "location": "Castle Drakan",
+        "owner": "Efaritay Hallow",
+        "price": 1000,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rod_of_Ivandis"
   },
   {
     "id": 954,

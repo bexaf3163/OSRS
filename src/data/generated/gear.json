@@ -6265,6 +6265,44 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Sulphur_blades.png"
     },
     {
+      "id": 22398,
+      "name": "Ivandis flail",
+      "slot": "weapon",
+      "kind": "quest",
+      "category": "staff",
+      "req": {
+        "attack": 40
+      },
+      "reqFrom": "Ivandis flail",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": 24,
+        "slash": 38,
+        "crush": 62,
+        "magic": 8,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 4,
+        "slash": 4,
+        "crush": 2,
+        "magic": 8,
+        "ranged": 0
+      },
+      "strength": 42,
+      "prayer": 5,
+      "speed": 5,
+      "shops": [
+        {
+          "shop": "Vertida Sefalatis",
+          "location": "",
+          "price": 20000
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Ivandis_flail.png"
+    },
+    {
       "id": 10010,
       "name": "Insect net",
       "slot": "weapon",

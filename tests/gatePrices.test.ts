@@ -23,7 +23,9 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', "Rat's tail", 'Burnt meat', 'R
   // Monkey Madness I leaves the amulet and Karamjan greegree; Zooknock makes the other greegrees for Freeing King Awowogei.
   "M'speak amulet", 'Karamjan monkey greegree', 'Gorilla greegree', 'Ninja monkey greegree', 'Zombie monkey greegree',
   // Devious Minds: the abyssal walkers drop the large pouch (an item-only money method).
-  'Large pouch']);
+  'Large pouch',
+  // A Taste of Hope: Veliaf hands the rod back.
+  'Rod of Ivandis']);
 // Sold only by the Slayer Equipment shop, never on the exchange: the gate prices them from the shop row in the item data.
 const SHOP_ONLY = new Set(['Ice cooler', 'Fishing explosive']);
 

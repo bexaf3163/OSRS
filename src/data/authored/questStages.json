@@ -173714,6 +173714,2023 @@
      ]
     }
    ]
+  },
+  "S9-131": {
+   "var": [
+    "varbit",
+    6396
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Speak to Garth Dialogue: \"Yes please.\".",
+      "Travel to the Myreque Hideout in Meiyerditch, the following method can be used to arrive there quickly:",
+      "Climb down the trapdoor and speak to Safalaan in the north part of the underground base.",
+      "Return to the Theatre of Blood."
+     ]
+    },
+    {
+     "title": "Vampyric Espionage",
+     "steps": [
+      "Attempt to climb up the rubble west of the bank, within Ver Sinhaza.",
+      "Speak to Harpert west of the bank and pay him 1,000 coins Dialogue: \"Fine, here's the money.\".",
+      "Climb the rubble.",
+      "Climb the steam vent directly to the north-east when it is inactive.",
+      "Run to the north and jump off the roof.",
+      "Continue north and climb up the third vent.",
+      "Run east and climb up and down the roof section to cross the gap.",
+      "Run east and then south to the red window, look through it. (Be sure you complete the dialogue once the cut-scene is finished, otherwise your quest log won't update. Your health will be restored upon completing the dialogue.)"
+     ]
+    },
+    {
+     "title": "The myth of Serafina",
+     "steps": [
+      "Return to Safalaan using the method listed above and speak to him Dialogue: \"I do.\".",
+      "Speak to Flaygian Screwte Dialogue: \"Anything to report?\", \"Why?\".",
+      "Speak to Safalaan.",
+      "Go to Serafina's house.",
+      "Speak to Safalaan.",
+      "Search the crates and barrels around the basement to obtain mysterious meat, mysterious herb, a vial and a pestle and mortar (the last two being optional if you brought them with you)",
+      "Use the mysterious herb on the vial of water.",
+      "Use the pestle and mortar on the mysterious meat.",
+      "Use the mysterious crushed meat on the unfinished potion.",
+      "Use the finished potion on the door.",
+      "Speak to Safalaan Dialogue: \"Yes.\".",
+      "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water.",
+      "Use the blood potion on the door Dialogue: \"Yes.\", open and search the chest to receive the old notes.",
+      "Talk to Safalaan with the notes Dialogue: \"Here you go.\".",
+      "Return to the Myreque hideout and speak to Safalaan to start a cutscene.",
+      "Defeat the abomination. (Note: Complete the post-fight dialogue until the point where the Myreque leave or you'll have to return to the Hideout.)"
+     ]
+    },
+    {
+     "title": "The legendary weapon",
+     "steps": [
+      "Teleport to Burgh de Rott, and take the boat to Meiyerditch.",
+      "Head to Old Man Ral's house in the centre of southern Meiyerditch. Enter the secondary Myreque base via the trapdoor in the north room.",
+      "Speak to Safalaan.",
+      "Speak to Vertida Sefalatis.",
+      "Read Flaygian's notes.",
+      "If you haven't made another rod of Ivandis, you can now return to Veliaf Hurtz at Burgh de Rott hideout to reclaim it.",
+      "In Old Man Ral's basement, search the nearby crates to find a silver sickle (b) and a chain.",
+      "Attach the emerald to the sickle to create an emerald sickle (b).",
+      "Then, cast Lvl-2 Enchant on the emerald sickle, or use an enchant emerald or jade tablet on it.",
+      "Finally, use the chain on the Enchanted emerald sickle (b) or the rod of Ivandis to create the Ivandis flail.",
+      "Speak to Safalaan."
+     ]
+    },
+    {
+     "title": "The Taste of Hope",
+     "steps": [
+      "Go to the Theatre of Blood (run east of Old Man Ral's house and go through the Ver Sinhaza castle walls) and speak to Kael Forshaw by the noticeboard.",
+      "Defeat Ranis Drakan.",
+      "Speak to Kael Forshaw again."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "Speak to Safalaan, found in the hideout under Old Man Ral's house.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Garth outside the Theatre of Blood.",
+       "s": "Talk to Garth outside the Theatre of Blood.",
+       "k": "talkToGarth",
+       "at": [
+        3668,
+        3217,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8206
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Garth outside the Theatre of Blood.",
+       "s": "Talk to Garth outside the Theatre of Blood.",
+       "k": "talkToGarth",
+       "at": [
+        3668,
+        3217,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8206
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Garth outside the Theatre of Blood.",
+       "s": "Talk to Garth outside the Theatre of Blood.",
+       "k": "talkToGarth",
+       "at": [
+        3668,
+        3217,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8206
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Ask a vyrewatch to send you to the mines, mine 15 daeyalt ore, ask a vampyre juvinate to leave, then press the decorated wall of the old Myreque route.",
+       "s": "Press the decorated wall on the way to the Myreque hideout.",
+       "k": "pressDecoratedWall",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the lumpy rug south-east of the decorated wall and climb down the trapdoor into the Myreque hideout.",
+       "s": "Climb down the trapdoor under the lumpy rug.",
+       "k": "enterBase",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan in the north room.",
+       "s": "Talk to Safalaan in the north room.",
+       "k": "talkToSafalaan",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Return to the Theatre of Blood and try to climb the rubble west of the bank in Ver Sinhaza.",
+       "s": "Try to climb the rubble west of the Ver Sinhaza bank.",
+       "k": "climbRubbleAtBank",
+       "at": [
+        3642,
+        3207,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32650
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Return to the Theatre of Blood and try to climb the rubble west of the bank in Ver Sinhaza.",
+       "s": "Try to climb the rubble west of the Ver Sinhaza bank.",
+       "k": "climbRubbleAtBank",
+       "at": [
+        3642,
+        3207,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32650
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Harpert near the rubble and pay him 1,000 coins to distract the guard.",
+       "s": "Pay Harpert 1,000 coins near the rubble.",
+       "k": "talkToHarpert",
+       "at": [
+        3644,
+        3211,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8212
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Talk to Harpert near the rubble and pay him 1,000 coins to distract the guard.",
+       "s": "Pay Harpert 1,000 coins near the rubble.",
+       "k": "talkToHarpert",
+       "at": [
+        3644,
+        3211,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8212
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Attempt to climb the rubble again.",
+       "s": "Attempt to climb the rubble again.",
+       "k": "climbRubbleAfterHarpert",
+       "at": [
+        3642,
+        3207,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32650
+        ]
+       }
+      },
+      {
+       "t": "Climb the vent to the north when the steam stops coming out.",
+       "s": "Climb the vent to the north when the steam stops coming out.",
+       "k": "climbSteamVent",
+       "at": [
+        3644,
+        3214,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32551
+        ]
+       }
+      },
+      {
+       "t": "Jump off the roof to the north.",
+       "s": "Jump off the roof to the north.",
+       "k": "jumpOffRoof",
+       "at": [
+        3644,
+        3225,
+        2
+       ],
+       "hl": {
+        "obj": [
+         32553
+        ]
+       }
+      },
+      {
+       "t": "Climb the vent to the north when steam stops coming out.",
+       "s": "Climb the vent to the north when steam stops coming out.",
+       "k": "climbSecondVent",
+       "at": [
+        3641,
+        3235,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32551
+        ]
+       }
+      },
+      {
+       "t": "Climb the roof to the east.",
+       "s": "Climb the roof to the east.",
+       "k": "climbUpToRoof",
+       "at": [
+        3660,
+        3237,
+        2
+       ],
+       "hl": {
+        "obj": [
+         32554
+        ]
+       }
+      },
+      {
+       "t": "Climb down to the east.",
+       "s": "Climb down to the east.",
+       "k": "climbDownFromRoof",
+       "at": [
+        3665,
+        3237,
+        3
+       ],
+       "hl": {
+        "obj": [
+         32555
+        ]
+       }
+      },
+      {
+       "t": "Look through the window at the end of the path.",
+       "s": "Look through the window at the end of the path.",
+       "k": "lookThroughWindow",
+       "at": [
+        3687,
+        3221,
+        2
+       ],
+       "hl": {
+        "obj": [
+         32548
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Ask a vyrewatch to send you to the mines, mine 15 daeyalt ore, ask a vampyre juvinate to leave, then press the decorated wall of the old Myreque route.",
+       "s": "Press the decorated wall on the way to the Myreque hideout.",
+       "k": "pressDecoratedWallReturn",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the lumpy rug south-east of the decorated wall and climb down the trapdoor into the Myreque hideout.",
+       "s": "Climb down the trapdoor under the lumpy rug.",
+       "k": "returnToBase",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan in the north room.",
+       "s": "Talk to Safalaan in the north room.",
+       "k": "talkToSafalaanAfterSpying",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Ask a vyrewatch to send you to the mines, mine 15 daeyalt ore, ask a vampyre juvinate to leave, then press the decorated wall of the old Myreque route.",
+       "s": "Press the decorated wall on the way to the Myreque hideout.",
+       "k": "pressDecoratedWallReturn",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the lumpy rug south-east of the decorated wall and climb down the trapdoor into the Myreque hideout.",
+       "s": "Climb down the trapdoor under the lumpy rug.",
+       "k": "returnToBase",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan in the north room.",
+       "s": "Talk to Safalaan in the north room.",
+       "k": "talkToSafalaanAfterSpying",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Ask a vyrewatch to send you to the mines, mine 15 daeyalt ore, ask a vampyre juvinate to leave, then press the decorated wall of the old Myreque route.",
+       "s": "Press the decorated wall on the way to the Myreque hideout.",
+       "k": "pressDecoratedWallReturn",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the lumpy rug south-east of the decorated wall and climb down the trapdoor into the Myreque hideout.",
+       "s": "Climb down the trapdoor under the lumpy rug.",
+       "k": "returnToBase",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Flaygian.",
+       "s": "Talk to Flaygian.",
+       "k": "talkToFlaygian",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8224
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Ask a vyrewatch to send you to the mines, mine 15 daeyalt ore, ask a vampyre juvinate to leave, then press the decorated wall of the old Myreque route.",
+       "s": "Press the decorated wall on the way to the Myreque hideout.",
+       "k": "pressDecoratedWallReturn",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the lumpy rug south-east of the decorated wall and climb down the trapdoor into the Myreque hideout.",
+       "s": "Climb down the trapdoor under the lumpy rug.",
+       "k": "returnToBase",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Flaygian.",
+       "s": "Talk to Flaygian.",
+       "k": "talkToFlaygian",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8224
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Ask a vyrewatch to send you to the mines, mine 15 daeyalt ore, ask a vampyre juvinate to leave, then press the decorated wall of the old Myreque route.",
+       "s": "Press the decorated wall on the way to the Myreque hideout.",
+       "k": "pressDecoratedWallReturn",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the lumpy rug south-east of the decorated wall and climb down the trapdoor into the Myreque hideout.",
+       "s": "Climb down the trapdoor under the lumpy rug.",
+       "k": "returnToBase",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan again.",
+       "s": "Talk to Safalaan again.",
+       "k": "talkToSafalaanAfterFlaygian",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Ask a vyrewatch to send you to the mines, mine 15 daeyalt ore, ask a vampyre juvinate to leave, then press the decorated wall of the old Myreque route.",
+       "s": "Press the decorated wall on the way to the Myreque hideout.",
+       "k": "pressDecoratedWallReturn",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Open the lumpy rug south-east of the decorated wall and climb down the trapdoor into the Myreque hideout.",
+       "s": "Climb down the trapdoor under the lumpy rug.",
+       "k": "returnToBase",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan again.",
+       "s": "Talk to Safalaan again.",
+       "k": "talkToSafalaanAfterFlaygian",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Return to the surface.",
+       "s": "Return to the surface.",
+       "k": "goUpToSerafinaHouse",
+       "at": [
+        3626,
+        9617,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17986
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan.",
+       "s": "Talk to Safalaan.",
+       "k": "talkToSafalaanInSerafinaHouse",
+       "at": [
+        3596,
+        9675,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Search the barrel in the north east corner.",
+       "s": "Search the barrel in the north east corner.",
+       "k": "searchForHerb",
+       "at": [
+        3599,
+        9678,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate in the west of the room for mysterious meat.",
+       "s": "Search the crate in the west of the room for mysterious meat.",
+       "k": "searchForMeat",
+       "at": [
+        3593,
+        9677,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate near the staircase for a pestle and mortar.",
+       "s": "Search the crate near the staircase for a pestle and mortar.",
+       "k": "searchForPestle",
+       "at": [
+        3594,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Search a crate in the south east corner for a vial.",
+       "s": "Search a crate in the south east corner for a vial.",
+       "k": "searchForVial",
+       "at": [
+        3598,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Use the mysterious herb on the vial of water.",
+       "s": "Use the mysterious herb on the vial of water.",
+       "k": "useHerbOnVial"
+      },
+      {
+       "t": "Grind the mysterious meat with the pestle and mortar.",
+       "s": "Grind the mysterious meat with the pestle and mortar.",
+       "k": "usePestleOnMeat"
+      },
+      {
+       "t": "Use the crushed meat on the unfinished potion.",
+       "s": "Use the crushed meat on the unfinished potion.",
+       "k": "useMeatOnPotion"
+      },
+      {
+       "t": "Use the potion on the door.",
+       "s": "Use the potion on the door.",
+       "k": "usePotionOnDoor",
+       "at": [
+        3596,
+        9680,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 81,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Search the barrel in the north east corner.",
+       "s": "Search the barrel in the north east corner.",
+       "k": "searchForHerb",
+       "at": [
+        3599,
+        9678,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate in the west of the room for mysterious meat.",
+       "s": "Search the crate in the west of the room for mysterious meat.",
+       "k": "searchForMeat",
+       "at": [
+        3593,
+        9677,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate near the staircase for a pestle and mortar.",
+       "s": "Search the crate near the staircase for a pestle and mortar.",
+       "k": "searchForPestle",
+       "at": [
+        3594,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Search a crate in the south east corner for a vial.",
+       "s": "Search a crate in the south east corner for a vial.",
+       "k": "searchForVial",
+       "at": [
+        3598,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Use the mysterious herb on the vial of water.",
+       "s": "Use the mysterious herb on the vial of water.",
+       "k": "useHerbOnVial"
+      },
+      {
+       "t": "Grind the mysterious meat with the pestle and mortar.",
+       "s": "Grind the mysterious meat with the pestle and mortar.",
+       "k": "usePestleOnMeat"
+      },
+      {
+       "t": "Use the crushed meat on the unfinished potion.",
+       "s": "Use the crushed meat on the unfinished potion.",
+       "k": "useMeatOnPotion"
+      },
+      {
+       "t": "Use the potion on the door.",
+       "s": "Use the potion on the door.",
+       "k": "usePotionOnDoor",
+       "at": [
+        3596,
+        9680,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 82,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Search a crate in the south east corner for a vial.",
+       "s": "Search a crate in the south east corner for a vial.",
+       "k": "searchForVial",
+       "at": [
+        3598,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Safalaan for his blood.",
+       "s": "Talk to Safalaan for his blood.",
+       "k": "talkToSafalaanAfterPotion",
+       "at": [
+        3596,
+        9675,
+        0
+       ]
+      },
+      {
+       "t": "Search the barrel in the north east corner.",
+       "s": "Search the barrel in the north east corner.",
+       "k": "searchForHerb",
+       "at": [
+        3599,
+        9678,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate in the west of the room for mysterious meat.",
+       "s": "Search the crate in the west of the room for mysterious meat.",
+       "k": "searchForMeat",
+       "at": [
+        3593,
+        9677,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate near the staircase for a pestle and mortar.",
+       "s": "Search the crate near the staircase for a pestle and mortar.",
+       "k": "searchForPestle",
+       "at": [
+        3594,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Use the mysterious herb on the vial of Safalaan's blood.",
+       "s": "Use the mysterious herb on the vial of Safalaan's blood.",
+       "k": "useHerbOnBlood"
+      },
+      {
+       "t": "Grind the mysterious meat with the pestle and mortar.",
+       "s": "Grind the mysterious meat with the pestle and mortar.",
+       "k": "usePestleOnMeat"
+      },
+      {
+       "t": "Use the crushed meat on the unfinished blood potion.",
+       "s": "Use the crushed meat on the unfinished blood potion.",
+       "k": "useMeatOnBlood"
+      },
+      {
+       "t": "Use the blood potion on the door.",
+       "s": "Use the blood potion on the door.",
+       "k": "useBloodOnDoor",
+       "at": [
+        3596,
+        9680,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 83,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Search a crate in the south east corner for a vial.",
+       "s": "Search a crate in the south east corner for a vial.",
+       "k": "searchForVial",
+       "at": [
+        3598,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Safalaan for his blood.",
+       "s": "Talk to Safalaan for his blood.",
+       "k": "talkToSafalaanAfterPotion",
+       "at": [
+        3596,
+        9675,
+        0
+       ]
+      },
+      {
+       "t": "Search the barrel in the north east corner.",
+       "s": "Search the barrel in the north east corner.",
+       "k": "searchForHerb",
+       "at": [
+        3599,
+        9678,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate in the west of the room for mysterious meat.",
+       "s": "Search the crate in the west of the room for mysterious meat.",
+       "k": "searchForMeat",
+       "at": [
+        3593,
+        9677,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate near the staircase for a pestle and mortar.",
+       "s": "Search the crate near the staircase for a pestle and mortar.",
+       "k": "searchForPestle",
+       "at": [
+        3594,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Use the mysterious herb on the vial of Safalaan's blood.",
+       "s": "Use the mysterious herb on the vial of Safalaan's blood.",
+       "k": "useHerbOnBlood"
+      },
+      {
+       "t": "Grind the mysterious meat with the pestle and mortar.",
+       "s": "Grind the mysterious meat with the pestle and mortar.",
+       "k": "usePestleOnMeat"
+      },
+      {
+       "t": "Use the crushed meat on the unfinished blood potion.",
+       "s": "Use the crushed meat on the unfinished blood potion.",
+       "k": "useMeatOnBlood"
+      },
+      {
+       "t": "Use the blood potion on the door.",
+       "s": "Use the blood potion on the door.",
+       "k": "useBloodOnDoor",
+       "at": [
+        3596,
+        9680,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 84,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Search a crate in the south east corner for a vial.",
+       "s": "Search a crate in the south east corner for a vial.",
+       "k": "searchForVial",
+       "at": [
+        3598,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Safalaan for his blood.",
+       "s": "Talk to Safalaan for his blood.",
+       "k": "talkToSafalaanAfterPotion",
+       "at": [
+        3596,
+        9675,
+        0
+       ]
+      },
+      {
+       "t": "Search the barrel in the north east corner.",
+       "s": "Search the barrel in the north east corner.",
+       "k": "searchForHerb",
+       "at": [
+        3599,
+        9678,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate in the west of the room for mysterious meat.",
+       "s": "Search the crate in the west of the room for mysterious meat.",
+       "k": "searchForMeat",
+       "at": [
+        3593,
+        9677,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate near the staircase for a pestle and mortar.",
+       "s": "Search the crate near the staircase for a pestle and mortar.",
+       "k": "searchForPestle",
+       "at": [
+        3594,
+        9671,
+        0
+       ]
+      },
+      {
+       "t": "Use the mysterious herb on the vial of Safalaan's blood.",
+       "s": "Use the mysterious herb on the vial of Safalaan's blood.",
+       "k": "useHerbOnBlood"
+      },
+      {
+       "t": "Grind the mysterious meat with the pestle and mortar.",
+       "s": "Grind the mysterious meat with the pestle and mortar.",
+       "k": "usePestleOnMeat"
+      },
+      {
+       "t": "Use the crushed meat on the unfinished blood potion.",
+       "s": "Use the crushed meat on the unfinished blood potion.",
+       "k": "useMeatOnBlood"
+      },
+      {
+       "t": "Use the blood potion on the door.",
+       "s": "Use the blood potion on the door.",
+       "k": "useBloodOnDoor",
+       "at": [
+        3596,
+        9680,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Search the chest for some notes.",
+       "s": "Search the chest for some notes.",
+       "k": "getOldNotes",
+       "at": [
+        3596,
+        9683,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32572
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan with the notes.",
+       "s": "Talk to Safalaan with the notes.",
+       "k": "talkToSafalaanWithNotes",
+       "at": [
+        3596,
+        9675,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 86,
+     "do": [
+      {
+       "t": "Enter Serafina's house in west Meiyerditch.",
+       "s": "Enter Serafina's house in west Meiyerditch.",
+       "k": "enterSerafinaHouse",
+       "at": [
+        3593,
+        3274,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32560
+        ]
+       }
+      },
+      {
+       "t": "Search the chest for some notes.",
+       "s": "Search the chest for some notes.",
+       "k": "getOldNotes",
+       "at": [
+        3596,
+        9683,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32572
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan with the notes.",
+       "s": "Talk to Safalaan with the notes.",
+       "k": "talkToSafalaanWithNotes",
+       "at": [
+        3596,
+        9675,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "pressDecoratedWallAfterSerafina",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "enterBaseAfterSerafina",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan, ready for a fight.",
+       "s": "Talk to Safalaan, ready for a fight.",
+       "k": "talkToSafalaanForAbominationFight",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3775
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "pressDecoratedWallAfterSerafina",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "enterBaseAfterSerafina",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Kill the abomination: from the hallway south of the room it cannot reach you, so cast Water Blast from there.",
+       "s": "Kill the abomination with Water Blast from the hallway.",
+       "k": "killAbomination",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8260
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "pressDecoratedWallAfterSerafina",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "enterBaseAfterSerafina",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Kill the abomination: from the hallway south of the room it cannot reach you, so cast Water Blast from there.",
+       "s": "Kill the abomination with Water Blast from the hallway.",
+       "k": "killAbomination",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8260
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "pressDecoratedWallAfterSerafina",
+       "at": [
+        3638,
+        3251,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18146
+        ]
+       }
+      },
+      {
+       "t": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "s": "Prepare for a fight, then return to the Meiyerditch Myreque base.",
+       "k": "enterBaseAfterSerafina",
+       "at": [
+        3639,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18120
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan.",
+       "s": "Talk to Safalaan.",
+       "k": "talkToSafalaanAfterAbominationFight",
+       "at": [
+        3627,
+        9644,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8219
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterOldManRalBasement",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan.",
+       "s": "Talk to Safalaan.",
+       "k": "talkToSafalaanInRalBasement",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterOldManRalBasement",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan.",
+       "s": "Talk to Safalaan.",
+       "k": "talkToSafalaanInRalBasement",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterOldManRalBasement",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vertida.",
+       "s": "Talk to Vertida.",
+       "k": "talkToVertidaInRalBasement",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      },
+      {
+       "t": "Read Flaygian's notes.",
+       "s": "Read Flaygian's notes.",
+       "k": "readFlaygianNotes"
+      }
+     ]
+    },
+    {
+     "at": 125,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterOldManRalBasement",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Search the north west crate for a blessed sickle.",
+       "s": "Search the north west crate for a blessed sickle.",
+       "k": "getSickle",
+       "at": [
+        3597,
+        9615,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32575
+        ]
+       }
+      },
+      {
+       "t": "Search the south east crate for a chain.",
+       "s": "Search the south east crate for a chain.",
+       "k": "getChain",
+       "at": [
+        3601,
+        9610,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32576
+        ]
+       }
+      },
+      {
+       "t": "Use an emerald on the blessed sickle.",
+       "s": "Use an emerald on the blessed sickle.",
+       "k": "useEmeraldOnSickle"
+      },
+      {
+       "t": "Cast Lvl-2 Enchant on the emerald sickle, or break an enchant emerald tablet.",
+       "s": "Enchant the emerald sickle.",
+       "k": "enchantSickle"
+      },
+      {
+       "t": "Use the chain on the enchanted emerald sickle or the rod of Ivandis to make the Ivandis flail.",
+       "s": "Make the Ivandis flail.",
+       "k": "addSickleToRod",
+       "pre": [
+        {
+         "item": "Rod of Ivandis",
+         "alt": [
+          "Rod of Ivandis (1)",
+          "Rod of Ivandis (2)",
+          "Rod of Ivandis (3)",
+          "Rod of Ivandis (4)",
+          "Rod of Ivandis (5)",
+          "Rod of Ivandis (6)",
+          "Rod of Ivandis (7)",
+          "Rod of Ivandis (8)",
+          "Rod of Ivandis (9)",
+          "Rod of Ivandis (10)"
+         ],
+         "at": [
+          3494,
+          9628,
+          0
+         ],
+         "npc": "Veliaf Hurtz",
+         "t": "Reclaim the rod of Ivandis from Veliaf Hurtz in the basement under the Burgh de Rott pub."
+        }
+       ]
+      },
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterRalWithFlail",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan again.",
+       "s": "Talk to Safalaan again.",
+       "k": "talkToSafalaanAfterFlail",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterOldManRalBasement",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Search the north west crate for a blessed sickle.",
+       "s": "Search the north west crate for a blessed sickle.",
+       "k": "getSickle",
+       "at": [
+        3597,
+        9615,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32575
+        ]
+       }
+      },
+      {
+       "t": "Search the south east crate for a chain.",
+       "s": "Search the south east crate for a chain.",
+       "k": "getChain",
+       "at": [
+        3601,
+        9610,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32576
+        ]
+       }
+      },
+      {
+       "t": "Use an emerald on the blessed sickle.",
+       "s": "Use an emerald on the blessed sickle.",
+       "k": "useEmeraldOnSickle"
+      },
+      {
+       "t": "Cast Lvl-2 Enchant on the emerald sickle, or break an enchant emerald tablet.",
+       "s": "Enchant the emerald sickle.",
+       "k": "enchantSickle"
+      },
+      {
+       "t": "Use the chain on the enchanted emerald sickle or the rod of Ivandis to make the Ivandis flail.",
+       "s": "Make the Ivandis flail.",
+       "k": "addSickleToRod",
+       "pre": [
+        {
+         "item": "Rod of Ivandis",
+         "alt": [
+          "Rod of Ivandis (1)",
+          "Rod of Ivandis (2)",
+          "Rod of Ivandis (3)",
+          "Rod of Ivandis (4)",
+          "Rod of Ivandis (5)",
+          "Rod of Ivandis (6)",
+          "Rod of Ivandis (7)",
+          "Rod of Ivandis (8)",
+          "Rod of Ivandis (9)",
+          "Rod of Ivandis (10)"
+         ],
+         "at": [
+          3494,
+          9628,
+          0
+         ],
+         "npc": "Veliaf Hurtz",
+         "t": "Reclaim the rod of Ivandis from Veliaf Hurtz in the basement under the Burgh de Rott pub."
+        }
+       ]
+      },
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterRalWithFlail",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan again.",
+       "s": "Talk to Safalaan again.",
+       "k": "talkToSafalaanAfterFlail",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 135,
+     "do": [
+      {
+       "t": "Talk to Kael outside the Theatre of Blood, prepared to fight Ranis.",
+       "s": "Talk to Kael outside the Theatre of Blood, prepared to fight Ranis.",
+       "k": "talkToKael",
+       "at": [
+        3659,
+        3218,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8231
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Talk to Kael outside the Theatre of Blood, prepared to fight Ranis.",
+       "s": "Talk to Kael outside the Theatre of Blood, prepared to fight Ranis.",
+       "k": "talkToKael",
+       "at": [
+        3659,
+        3218,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8231
+        ]
+       }
+      },
+      {
+       "t": "Defeat Ranis with the Ivandis flail: step away when he charges, lure the vyrewatch into his blood bombs, and pray Protect from Melee in his last phase.",
+       "s": "Defeat Ranis Drakan with the Ivandis flail.",
+       "k": "killRanis",
+       "at": [
+        2082,
+        4891,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8244
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 145,
+     "do": [
+      {
+       "t": "Talk to Kael outside the Theatre of Blood again.",
+       "s": "Talk to Kael outside the Theatre of Blood again.",
+       "k": "talkToKaelAgain",
+       "at": [
+        3659,
+        3218,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8231
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterRalForEnd",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan to complete the quest!",
+       "s": "Talk to Safalaan to complete the quest!",
+       "k": "talkToSafalaanForEnd",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 155,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterRalForEnd",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan to complete the quest!",
+       "s": "Talk to Safalaan to complete the quest!",
+       "k": "talkToSafalaanForEnd",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south-west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house.",
+       "k": "enterRalForEnd",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Talk to Safalaan to complete the quest!",
+       "s": "Talk to Safalaan to complete the quest!",
+       "k": "talkToSafalaanForEnd",
+       "at": [
+        3598,
+        9614,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8216
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

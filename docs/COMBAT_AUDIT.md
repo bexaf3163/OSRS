@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-122 stages: 94 retained, 27 revised, 0 with a branch, 1 deferred.
+123 stages: 95 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -130,6 +130,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-125 Ratcatchers | not-combat | yes | - | none | - | - | Retain |
 | S9-126 A Ruff Situation | quest-fight | yes | Outlaw (A Ruff Situation) (23), Outlaw (A Ruff Situation) (22) | melee | Outlaw (A Ruff Situation) | Trout 3 | Retain |
 | S9-129 Perilous Moons | quest-fight | yes | Sulphur Nagua (Perilous Moons) (98), Blue Moon (329), Blood Moon (329), Eclipse Moon (329) | melee | Sulphur Nagua (Perilous Moons), Blue Moon, Blood Moon, Eclipse Moon | Shark 20 | Retain |
+| S9-131 A Taste of Hope | quest-fight | yes | Abomination (149), Ranis Drakan (233), Vyrewatch (87) | melee | Abomination, Ranis Drakan | Lobster 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2906,4 +2907,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki Perilous Moons, its quick guide, Sulphur Nagua (Perilous Moons), Blue Moon, Moons of Peril/Strategies and Moonlight potion, read 2026-12-16.
+
+## S9-131 A Taste of Hope
+
+**Retain.** A Taste of Hope: the abomination, then Ranis Drakan with the Ivandis flail.
+
+Quest stage lines: 2.15, 4.1.
+
+Assumptions:
+
+- The abomination is safespotted from the hallway with the step's Water Blast runes. Ranis is fought with the Ivandis flail (+20% damage against vampyres). He never moves in his first two phases, so you stay out of melee reach and Protect from Magic halves his hits. The four vyrewatch he summons are fought first with the same flail. His blood bombs and charged explosion are dodged by moving.
+
+Alternatives:
+
+- Vertida can kill the abomination while the player hides behind the brick wall; Protect from Melee stops Ranis in his last quarter (max hit 6).
+
+Changed:
+
+- 2.214.0: new quest; Abomination, Ranis Drakan and Vyrewatch are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki A Taste of Hope (rev 15365042), its quick guide, Ranis Drakan (rev 15403543) and Ivandis flail (rev 15403675), read 2026-12-16.
 
