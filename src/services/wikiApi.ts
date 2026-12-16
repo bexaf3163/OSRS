@@ -64,7 +64,11 @@ export async function fetchItemInfobox(fetchFn: FetchFn, name: string): Promise<
   // Found by its article, the item keeps that name, so the two pieces stay apart (as the exchange names them).
   const byPage = !rows.some((r) => num(r.item_id) !== undefined);
   if (byPage) rows = await by('page_name');
-  const row = rows.find((r) => first(r.item_name) === name && num(r.item_id) !== undefined) ?? rows.find((r) => num(r.item_id) !== undefined);
+  // Two pages can name the same item (Large pouch and its Devious Minds copy): the page titled with the name is the item itself.
+  const named = rows.filter((r) => first(r.item_name) === name && num(r.item_id) !== undefined);
+  // shortcut: the lowest id on that page is the base version (New 5512 before Degraded 5513); replace when the bucket's version order is read.
+  const own = named.filter((r) => first(r.page_name) === name).sort((a, b) => num(a.item_id)! - num(b.item_id)!);
+  const row = own[0] ?? named[0] ?? rows.find((r) => num(r.item_id) !== undefined);
   if (!row) return null;
   return {
     pageName: first(row.page_name),

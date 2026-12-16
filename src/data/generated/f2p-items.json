@@ -15251,14 +15251,14 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lantern_lens"
   },
   {
-    "id": 6819,
+    "id": 5512,
     "nameEn": "Large pouch",
     "examine": "A large pouch used for storing essence.",
     "members": true,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Large_pouch_(Devious_Minds).png",
-    "value": 30,
-    "highAlch": 18,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Large_pouch_(Devious_Minds)"
+    "iconUrl": "https://oldschool.runescape.wiki/images/Large_pouch.png",
+    "value": 600,
+    "highAlch": 360,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Large_pouch"
   },
   {
     "id": 4699,

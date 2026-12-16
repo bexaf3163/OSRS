@@ -9,7 +9,7 @@ import { nearestBankTo } from '../travel/stepPlaces';
 import { heldOf, levelOf, type PlayerState, type WorldPoint } from '../player/playerState';
 import { SHOP_TOWN, accessSuffix, shopAccess, shopKey, spawnAccess, type AccessState } from '../market/shopAccess';
 import { nameKey } from '../items/itemKey';
-import { recipesJson, stepsJson } from '../../data';
+import { fundingMethodsJson, recipesJson, stepsJson } from '../../data';
 import { purchaseCost, type PurchaseFee } from '../items/purchaseCost';
 import { SAVE_GP } from '../market/shopConstants';
 import { NOT_SOLD_PRICE } from '../market/itemPrice';
@@ -26,6 +26,9 @@ export interface Recipe {
   from: { nameEn: string; count: number; how: string; npc?: string }[];
 }
 export const RECIPES = (recipesJson as { recipes: Record<string, Recipe> }).recipes;
+/** Items an item-only money method yields (fundingMethods.json supplyOnly: the abyssal walkers' large pouch), which no drop table names. */
+const SUPPLY_ONLY = new Map((fundingMethodsJson as unknown as { methods: { supplyOnly?: boolean; title: string; outputs: { item: { name: string } }[] }[] }).methods
+  .filter((m) => m.supplyOnly).flatMap((m) => m.outputs.map((o) => [o.item.name, m.title] as const)));
 
 export interface SourceOption {
   kind: SourceKind;
@@ -194,7 +197,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
     const top = d.dropSources[0];
     // The wiki names some drop tables with an anchor ("Scurrius#non-MVP"): the monster is the part before it.
     out.push({ kind: 'drop', label: `Dropped by ${top.monster.replace(/#.*/, '')}`, note: top.rate });
-  }
+  } else if (SUPPLY_ONLY.has(input.name)) out.push({ kind: 'drop', label: SUPPLY_ONLY.get(input.name)! });
   // Made last of all: its ingredients are their own lines (prepPlan), its time is the recipe's.
   const recipe = RECIPES[input.name];
   if (recipe) {

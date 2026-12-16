@@ -20,6 +20,11 @@ describe('usable acquisition sources before unlocated references', () => {
     }
   });
 
+  it('gathers an item that only an item-only money method yields (the large pouch from abyssal walkers)', () => {
+    const plan = planSources({ name: 'Large pouch', need: 1, shortage: true, detail: itemById.get(5512) }, player());
+    expect(plan.primary).toMatchObject({ kind: 'drop', label: 'Kill abyssal walkers for a large pouch' });
+  });
+
   it('retains unlocated free sources when they are the only allowed strategy, without making up a tile', () => {
     const detail = itemById.get(1265)!;
     const result = planSources({ name: detail.nameEn, need: 1, shortage: true, detail, kinds: ['free'] }, player());
