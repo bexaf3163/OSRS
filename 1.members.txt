@@ -1,0 +1,192 @@
+268: Spirits of the Elid | TRAIN | Seagulls at Port Sarim: ranged to 5 | cb 54/44/38/42 | 11287 gp | 4746 ms
+269: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 15 | cb 54/44/38/42 | 11287 gp | 3270 ms
+270: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 20 | cb 54/44/38/42 | 11287 gp | 3031 ms
+271: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 21 | cb 54/44/38/42 | 11287 gp | 3009 ms
+272: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 25 | cb 54/44/38/42 | 11287 gp | 1075 ms
+273: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 26 | cb 54/44/38/42 | 11287 gp | 1060 ms
+274: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 30 | cb 54/44/38/42 | 11287 gp | 1064 ms
+275: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 35 | cb 54/44/38/42 | 11287 gp | 3101 ms
+276: Spirits of the Elid | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 37 | cb 54/44/38/42 | 11287 gp | 1157 ms
+277: Spirits of the Elid | BUY | Get Adamant pickaxe | cb 54/44/38/42 | 11287 gp | 3073 ms
+278: Spirits of the Elid | TRAIN | Iron, dropping the ore: mining to 37 | cb 54/44/38/42 | 9779 gp | 3710 ms
+279: Spirits of the Elid | BUY | Get Iron dagger | cb 54/44/38/42 | 9779 gp | 3417 ms
+280: Spirits of the Elid | BUY | Get Iron scimitar | cb 54/44/38/42 | 9744 gp | 3304 ms
+281: Spirits of the Elid | BUY | Get Iron warhammer | cb 54/44/38/42 | 9599 gp | 2489 ms
+282: Spirits of the Elid | BUY | Get Needle | cb 54/44/38/42 | 9557 gp | 2515 ms
+283: Spirits of the Elid | BUY | Get Thread | cb 54/44/38/42 | 9466 gp | 773 ms
+284: Spirits of the Elid | BUY | Get Waterskin(4) | cb 54/44/38/42 | 9452 gp | 740 ms
+285: Spirits of the Elid | BUY | Get Candle | cb 54/44/38/42 | 8954 gp | 769 ms
+286: Spirits of the Elid | BUY | Get Air rune | cb 54/44/38/42 | 8687 gp | 809 ms
+287: Spirits of the Elid | BUY | Get Law rune | cb 54/44/38/42 | 8681 gp | 769 ms
+288: Spirits of the Elid | BUY | Get Shortbow | cb 54/44/38/42 | 8561 gp | 742 ms
+289: Spirits of the Elid | BUY | Get Bronze arrow | cb 54/44/38/42 | 8508 gp | 2283 ms
+290: Spirits of the Elid | BUY | Get Rope | cb 54/44/38/42 | 8468 gp | 723 ms
+291: Spirits of the Elid | BUY | Get Lobster | cb 54/44/38/42 | 8391 gp | 765 ms
+292: Spirits of the Elid | QUEST | Spirits of the Elid | cb 54/44/38/42 | 7359 gp | 787 ms
+293: Scrambled! | BUY | Get Logs | cb 54/44/38/42 | 7359 gp | 1726 ms
+294: Scrambled! | BUY | Get Raw sardine | cb 54/44/38/42 | 7340 gp | 777 ms
+295: Scrambled! | TRAIN | Cook Sardine: cooking to 5 | cb 54/44/38/42 | 7080 gp | 771 ms
+296: Scrambled! | TRAIN | Cook Sardine: cooking to 15 | cb 54/44/38/42 | 7080 gp | 3079 ms
+297: Scrambled! | TRAIN | Cook Sardine: cooking to 20 | cb 54/44/38/42 | 7080 gp | 3193 ms
+298: Scrambled! | TRAIN | Cook Sardine: cooking to 25 | cb 54/44/38/42 | 7080 gp | 2751 ms
+299: Scrambled! | TRAIN | Cook Sardine: cooking to 30 | cb 54/44/38/42 | 7080 gp | 2299 ms
+300: Scrambled! | TRAIN | Cook Sardine: cooking to 35 | cb 54/44/38/42 | 7080 gp | 2663 ms
+301: Scrambled! | TRAIN | Cook Sardine: cooking to 36 | cb 54/44/38/42 | 7080 gp | 2722 ms
+302: Scrambled! | BUY | Get Bronze bar | cb 54/44/38/42 | 7080 gp | 3766 ms
+303: Scrambled! | BUY | Get Iron bar | cb 54/44/38/42 | 6268 gp | 737 ms
+304: Scrambled! | TRAIN | Giants' Foundry (bronze/iron swords): smithing to 29 | cb 54/44/38/42 | 3916 gp | 738 ms
+305: Scrambled! | TRAIN | Giants' Foundry (bronze/iron swords): smithing to 30 | cb 54/44/38/42 | 3916 gp | 973 ms
+306: Scrambled! | TRAIN | Giants' Foundry (bronze/iron swords): smithing to 33 | cb 54/44/38/42 | 3916 gp | 900 ms
+307: Scrambled! | TRAIN | Giants' Foundry (bronze/iron swords): smithing to 35 | cb 54/44/38/42 | 3916 gp | 856 ms
+308: Scrambled! | BUY | Get Air rune | cb 54/44/38/42 | 3916 gp | 857 ms
+309: Scrambled! | EARN | Earn 5400 gp: Make Amulet of defence | cb 54/44/38/42 | 3196 gp | 749 ms
+310: Scrambled! | BUY | Get Chaos rune | cb 54/44/38/42 | 8596 gp | 707 ms
+311: Scrambled! | QUEST | Scrambled! | cb 54/44/38/42 | 3196 gp | 620 ms
+312: Big Chompy Bird Hunting | TRAIN | Arrow shafts: fletching to 5 | cb 54/44/38/42 | 3196 gp | 2489 ms
+313: Big Chompy Bird Hunting | BUY | Get Bronze axe | cb 54/44/38/42 | 3196 gp | 1157 ms
+314: Big Chompy Bird Hunting | BUY | Get Wolf bones | cb 54/44/38/42 | 3108 gp | 2142 ms
+315: Big Chompy Bird Hunting | BUY | Get Feather | cb 54/44/38/42 | 1112 gp | 749 ms
+316: Big Chompy Bird Hunting | QUEST | Big Chompy Bird Hunting | cb 54/44/38/42 | 1097 gp | 692 ms
+317: Death on the Isle | QUEST | Death on the Isle | cb 54/44/38/42 | 1097 gp | 2312 ms
+318: Enlightened Journey | BUY | Get Logs | cb 54/44/38/42 | 1097 gp | 2224 ms
+319: Enlightened Journey | BUY | Get Ball of wool | cb 54/44/38/42 | 926 gp | 774 ms
+320: Enlightened Journey | BUY | Get Red dye | cb 54/44/38/42 | 869 gp | 666 ms
+321: Enlightened Journey | EARN | Earn 15849 gp: Make Amulet of defence | cb 54/44/38/42 | 266 gp | 679 ms
+322: Enlightened Journey | BUY | Get Yellow dye | cb 54/44/38/42 | 16115 gp | 728 ms
+323: Enlightened Journey | GATHER | Free: Cooks' Guild - 1st floor | cb 54/44/38/42 | 15740 gp | 742 ms
+324: Enlightened Journey | BUY | Get Candle | cb 54/44/38/42 | 15740 gp | 430 ms
+325: Enlightened Journey | BUY | Get Empty sack | cb 54/44/38/42 | 15473 gp | 652 ms
+326: Enlightened Journey | BUY | Get Potatoes(10) | cb 54/44/38/42 | 15457 gp | 660 ms
+327: Enlightened Journey | BUY | Get Willow branch | cb 54/44/38/42 | 13957 gp | 680 ms
+328: Enlightened Journey | BUY | Get Silk | cb 54/44/38/42 | 589 gp | 693 ms
+329: Enlightened Journey | BUY | Get Papyrus | cb 54/44/38/42 | 449 gp | 696 ms
+330: Enlightened Journey | QUEST | Enlightened Journey | cb 54/44/38/42 | 266 gp | 438 ms
+331: Sea Slug | BUY | Get Swamp paste | cb 54/44/38/42 | 266 gp | 1011 ms
+332: Sea Slug | QUEST | Sea Slug | cb 54/44/38/42 | 242 gp | 1654 ms
+333: The Giant Dwarf | BUY | Get Logs | cb 54/44/38/42 | 242 gp | 669 ms
+334: The Giant Dwarf | EARN | Earn 1016 gp: Make Amulet of defence | cb 54/44/38/42 | 223 gp | 750 ms
+335: The Giant Dwarf | BUY | Get Sapphire | cb 54/44/38/42 | 1239 gp | 749 ms
+336: The Giant Dwarf | BUY | Get Redberry pie | cb 54/44/38/42 | 798 gp | 663 ms
+337: The Giant Dwarf | BUY | Get Coal | cb 54/44/38/42 | 678 gp | 699 ms
+338: The Giant Dwarf | BUY | Get Law rune | cb 54/44/38/42 | 543 gp | 1451 ms
+339: The Giant Dwarf | QUEST | The Giant Dwarf | cb 54/44/38/42 | 423 gp | 712 ms
+340: Meat and Greet | EARN | Earn 1118 gp: Make Amulet of defence | cb 54/44/38/42 | 423 gp | 1399 ms
+341: Meat and Greet | BUY | Get Lobster | cb 54/44/38/42 | 1541 gp | 653 ms
+342: Meat and Greet | QUEST | Meat and Greet | cb 54/44/38/42 | 423 gp | 583 ms
+343: The Writing's on the Wall | QUEST | The Writing's on the Wall | cb 54/44/38/42 | 423 gp | 2322 ms
+344: Monk's Friend | BUY | Get Logs | cb 54/44/38/42 | 423 gp | 537 ms
+345: Monk's Friend | BUY | Get Jug of water | cb 54/44/38/42 | 404 gp | 933 ms
+346: Monk's Friend | QUEST | Monk's Friend | cb 54/44/38/42 | 385 gp | 668 ms
+347: The Ribbiting Tale of a Lily Pad Labour Dispute | QUEST | The Ribbiting Tale of a Lily Pad Labour Dispute | cb 54/44/38/42 | 385 gp | 715 ms
+348: The Knight's Sword | BUY | Get Redberry pie | cb 54/44/38/42 | 385 gp | 678 ms
+349: The Knight's Sword | BUY | Get Trout | cb 54/44/38/42 | 265 gp | 707 ms
+350: The Knight's Sword | QUEST | The Knight's Sword | cb 54/44/38/42 | 170 gp | 723 ms
+351: The Tourist Trap | BUY | Get Logs | cb 54/44/38/42 | 170 gp | 2102 ms
+352: The Tourist Trap | TRAIN | Make Shortbow (u): fletching to 10 | cb 54/44/38/42 | 18 gp | 686 ms
+353: The Tourist Trap | EARN | Earn 1592 gp: Make Amulet of defence | cb 54/44/38/42 | 18 gp | 473 ms
+354: The Tourist Trap | BUY | Get Waterskin(4) | cb 54/44/38/42 | 1610 gp | 743 ms
+355: The Tourist Trap | BUY | Get Desert shirt | cb 54/44/38/42 | 1112 gp | 649 ms
+356: The Tourist Trap | BUY | Get Desert robe | cb 54/44/38/42 | 769 gp | 650 ms
+357: The Tourist Trap | BUY | Get Desert boots | cb 54/44/38/42 | 426 gp | 647 ms
+358: The Tourist Trap | BUY | Get Shantay pass | cb 54/44/38/42 | 83 gp | 631 ms
+359: The Tourist Trap | BUY | Get Feather | cb 54/44/38/42 | 48 gp | 631 ms
+360: The Tourist Trap | QUEST | The Tourist Trap | cb 54/44/38/42 | 18 gp | 402 ms
+361: The Hand in the Sand | EARN | Earn 974 gp: Make Amulet of defence | cb 54/44/38/42 | 18 gp | 409 ms
+362: The Hand in the Sand | BUY | Get Bucket of sand | cb 54/44/38/42 | 992 gp | 626 ms
+363: The Hand in the Sand | GATHER | Free: Barbarian Village | cb 54/44/38/42 | 984 gp | 665 ms
+364: The Hand in the Sand | BUY | Get Redberries | cb 54/44/38/42 | 984 gp | 401 ms
+365: The Hand in the Sand | BUY | Get Vial | cb 54/44/38/42 | 887 gp | 616 ms
+366: The Hand in the Sand | EARN | Earn 957 gp: Make Amulet of defence | cb 54/44/38/42 | 883 gp | 646 ms
+367: The Hand in the Sand | BUY | Get White berries | cb 54/44/38/42 | 1840 gp | 607 ms
+368: The Hand in the Sand | BUY | Get Lantern lens | cb 54/44/38/42 | 1048 gp | 669 ms
+369: The Hand in the Sand | QUEST | The Hand in the Sand | cb 54/44/38/42 | 1033 gp | 1426 ms
+370: Fishing Contest | BUY | Get Garlic | cb 54/44/38/42 | 1033 gp | 1993 ms
+371: Fishing Contest | BUY | Get Fishing rod | cb 54/44/38/42 | 1014 gp | 664 ms
+372: Fishing Contest | QUEST | Fishing Contest | cb 54/44/38/42 | 895 gp | 624 ms
+373: Forgettable Tale... | BUY | Get Beer | cb 54/44/38/42 | 895 gp | 704 ms
+374: Forgettable Tale... | BUY | Get Beer glass | cb 54/44/38/42 | 891 gp | 690 ms
+375: Forgettable Tale... | BUY | Get Bucket of water | cb 54/44/38/42 | 866 gp | 672 ms
+376: Forgettable Tale... | BUY | Get Cabbage | cb 54/44/38/42 | 802 gp | 615 ms
+377: Forgettable Tale... | BUY | Get Kebab | cb 54/44/38/42 | 769 gp | 629 ms
+378: Forgettable Tale... | BUY | Get Seed dibber | cb 54/44/38/42 | 699 gp | 631 ms
+379: Forgettable Tale... | EARN | Earn 6902 gp: Make Amulet of defence | cb 54/44/38/42 | 464 gp | 626 ms
+380: Forgettable Tale... | BUY | Get Ale yeast | cb 54/44/38/42 | 7366 gp | 711 ms
+381: Forgettable Tale... | BUY | Get Barley malt | cb 54/44/38/42 | 3014 gp | 633 ms
+382: Forgettable Tale... | QUEST | Forgettable Tale... | cb 54/44/38/42 | 464 gp | 465 ms
+383: Elemental Workshop I | BUY | Get Needle | cb 54/44/38/42 | 464 gp | 2217 ms
+384: Elemental Workshop I | BUY | Get Thread | cb 54/44/38/42 | 373 gp | 744 ms
+385: Elemental Workshop I | BUY | Get Leather | cb 54/44/38/42 | 366 gp | 626 ms
+386: Elemental Workshop I | EARN | Earn 540 gp: Make Amulet of defence | cb 54/44/38/42 | 193 gp | 624 ms
+387: Elemental Workshop I | BUY | Get Coal | cb 54/44/38/42 | 733 gp | 588 ms
+388: Elemental Workshop I | QUEST | Elemental Workshop I | cb 54/44/38/42 | 193 gp | 567 ms
+389: Elemental Workshop II | EARN | Earn 1080 gp: Make Amulet of defence | cb 54/44/38/42 | 193 gp | 1058 ms
+390: Elemental Workshop II | BUY | Get Coal | cb 54/44/38/42 | 1273 gp | 682 ms
+391: Elemental Workshop II | QUEST | Elemental Workshop II | cb 54/44/38/42 | 193 gp | 719 ms
+392: Tears of Guthix | BUY | Get Maple logs | cb 54/44/38/42 | 193 gp | 2429 ms
+393: Tears of Guthix | TRAIN | Maple logs: firemaking to 49 | cb 54/44/38/42 | 4 gp | 929 ms
+394: Tears of Guthix | EARN | Earn 1810 gp: Make Amulet of defence | cb 54/44/38/42 | 4 gp | 663 ms
+395: Tears of Guthix | BUY | Get Sapphire | cb 54/44/38/42 | 1814 gp | 687 ms
+396: Tears of Guthix | BUY | Get Bullseye lantern | cb 54/44/38/42 | 1667 gp | 626 ms
+397: Tears of Guthix | BUY | Get Rope | cb 54/44/38/42 | 81 gp | 704 ms
+398: Tears of Guthix | QUEST | Tears of Guthix | cb 54/44/38/42 | 4 gp | 489 ms
+399: Jungle Potion | QUEST | Jungle Potion | cb 54/44/38/42 | 4 gp | 557 ms
+400: Tai Bwo Wannai Trio | EARN | Earn 5452 gp: Make Amulet of defence | cb 54/44/38/42 | 4 gp | 767 ms
+401: Tai Bwo Wannai Trio | BUY | Get Agility potion(4) | cb 54/44/38/42 | 5456 gp | 627 ms
+402: Tai Bwo Wannai Trio | BUY | Get Iron spear | cb 54/44/38/42 | 5221 gp | 828 ms
+403: Tai Bwo Wannai Trio | BUY | Get Pestle and mortar | cb 54/44/38/42 | 4226 gp | 644 ms
+404: Tai Bwo Wannai Trio | BUY | Get Jogre bones | cb 54/44/38/42 | 1726 gp | 615 ms
+405: Tai Bwo Wannai Trio | BUY | Get Raw karambwan | cb 54/44/38/42 | 856 gp | 608 ms
+406: Tai Bwo Wannai Trio | BUY | Get Sliced banana | cb 54/44/38/42 | 651 gp | 1501 ms
+407: Tai Bwo Wannai Trio | BUY | Get Seaweed | cb 54/44/38/42 | 201 gp | 639 ms
+408: Tai Bwo Wannai Trio | BUY | Get Karamjan rum | cb 54/44/38/42 | 194 gp | 680 ms
+409: Tai Bwo Wannai Trio | BUY | Get Air rune | cb 54/44/38/42 | 104 gp | 635 ms
+410: Tai Bwo Wannai Trio | QUEST | Tai Bwo Wannai Trio | cb 54/44/38/42 | 64 gp | 608 ms
+411: Twilight's Promise | EARN | Earn 196 gp: Make Amulet of defence | cb 54/44/38/42 | 64 gp | 2138 ms
+412: Twilight's Promise | BUY | Get Bronze arrow | cb 54/44/38/42 | 260 gp | 593 ms
+413: Twilight's Promise | EARN | Earn 602 gp: Make Amulet of defence | cb 54/44/38/42 | 64 gp | 884 ms
+414: Twilight's Promise | BUY | Get Lobster | cb 54/44/38/42 | 666 gp | 597 ms
+415: Twilight's Promise | QUEST | Twilight's Promise | cb 54/44/38/42 | 64 gp | 548 ms
+416: The Heart of Darkness | TRAIN | Iron, dropping the ore: mining to 41 | cb 54/44/38/42 | 64 gp | 1084 ms
+417: The Heart of Darkness | EARN | Earn 19009 gp: Make Amulet of defence | cb 54/44/38/42 | 64 gp | 2837 ms
+418: The Heart of Darkness | BUY | Get Rune pickaxe | cb 54/44/38/42 | 19073 gp | 572 ms
+419: The Heart of Darkness | TRAIN | Iron, dropping the ore: mining to 55 | cb 54/44/38/42 | 64 gp | 1976 ms
+420: The Heart of Darkness | TRAIN | Fruit stalls in Hosidius: thieving to 45 | cb 54/44/38/42 | 64 gp | 2373 ms
+421: The Heart of Darkness | TRAIN | Blackjack in Pollnivneach: thieving to 48 | cb 54/44/38/42 | 64 gp | 537 ms
+422: The Heart of Darkness | TRAIN | Brimhaven Agility Arena: agility to 40 | cb 54/44/38/42 | 64 gp | 467 ms
+423: The Heart of Darkness | TRAIN | Brimhaven Agility Arena: agility to 46 | cb 54/44/38/42 | 64 gp | 504 ms
+424: The Heart of Darkness | EQUIP | Equip Amulet of strength | cb 54/44/38/42 | 64 gp | 490 ms
+425: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): defence to 40 | cb 54/44/38/42 | 64 gp | 2254 ms
+426: The Heart of Darkness | EARN | Earn 129136 gp: Make Amulet of defence | cb 54/44/40/43 | 64 gp | 2618 ms
+427: The Heart of Darkness | BUY | Get and equip Rune platelegs | cb 54/44/40/43 | 129200 gp | 600 ms
+428: The Heart of Darkness | BUY | Get and equip Rune platebody | cb 54/44/40/43 | 91581 gp | 2303 ms
+429: The Heart of Darkness | BUY | Get and equip Rune full helm | cb 54/44/40/43 | 53223 gp | 2138 ms
+430: The Heart of Darkness | BUY | Get and equip Rune kiteshield | cb 54/44/40/43 | 32757 gp | 2200 ms
+431: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): defence to 55 | cb 54/44/40/43 | 64 gp | 1881 ms
+432: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): strength to 55 | cb 54/44/55/49 | 64 gp | 2444 ms
+433: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): attack to 55 | cb 54/55/55/52 | 64 gp | 2633 ms
+434: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): attack to 60 | cb 55/55/55/52 | 64 gp | 2570 ms
+435: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): strength to 60 | cb 60/55/55/55 | 64 gp | 2592 ms
+436: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): defence to 60 | cb 60/60/55/57 | 64 gp | 2346 ms
+437: The Heart of Darkness | EARN | Earn 400914 gp: Make Amulet of defence | cb 60/60/60/58 | 64 gp | 2261 ms
+438: The Heart of Darkness | BUY | Get and equip Dragon chainbody | cb 60/60/60/58 | 400978 gp | 617 ms
+439: The Heart of Darkness | BUY | Get and equip Dragon med helm | cb 60/60/60/58 | 219978 gp | 1882 ms
+440: The Heart of Darkness | BUY | Get and equip Dragon platelegs | cb 60/60/60/58 | 161206 gp | 1487 ms | time unknown
+441: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): attack to 66 | cb 60/60/60/58 | 64 gp | 1362 ms | time unknown
+442: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): strength to 66 | cb 66/60/60/61 | 64 gp | 2171 ms | time unknown
+443: The Heart of Darkness | TRAIN | Gemstone Crab (Tlati Rainforest): defence to 63 | cb 66/66/60/63 | 64 gp | 1457 ms | time unknown
+444: The Heart of Darkness | EARN | Earn 2266 gp: Make Amulet of defence | cb 66/66/63/64 | 64 gp | 1122 ms | time unknown
+445: The Heart of Darkness | EQUIP | Equip Amulet of power | cb 66/66/63/64 | 2330 gp | 498 ms | time unknown
+446: The Heart of Darkness | BUY | Get Lobster | cb 66/66/63/64 | 2330 gp | 1204 ms | time unknown
+447: The Heart of Darkness | QUEST | The Heart of Darkness | cb 66/66/63/64 | 94 gp | 764 ms | time unknown
+448: Temple of Ikov | TRAIN | Gemstone Crab with a bow (Tlati Rainforest): ranged to 40 | cb 66/66/63/64 | 94 gp | 648 ms | time unknown
+449: Temple of Ikov | EARN | Earn 3281 gp: Make Amulet of defence | cb 66/66/63/64 | 94 gp | 1569 ms | time unknown
+450: Temple of Ikov | BUY | Get Limpwurt root | cb 66/66/63/64 | 3375 gp | 465 ms | time unknown
+451: Temple of Ikov | BUY | Get Yew shortbow | cb 66/66/63/64 | 415 gp | 721 ms | time unknown
+452: Temple of Ikov | EARN | Earn 1548 gp: Make Amulet of defence | cb 66/66/63/64 | 94 gp | 1066 ms | time unknown
+453: Temple of Ikov | BUY | Get Lobster | cb 66/66/63/64 | 1642 gp | 538 ms | time unknown
+454: Temple of Ikov | QUEST | Temple of Ikov | cb 66/66/63/64 | 94 gp | 371 ms | time unknown
+455: Zogre Flesh Eaters | EARN | Earn 13100 gp: Make Amulet of defence | cb 66/66/63/64 | 94 gp | 765 ms | time unknown
+456: Zogre Flesh Eaters | BUY | Get Bronze brutal | cb 66/66/63/64 | 13194 gp | 443 ms | time unknown
+457: Zogre Flesh Eaters | EARN | Earn 860 gp: Make Amulet of defence | cb 66/66/63/64 | 94 gp | 415 ms | time unknown
+458: Zogre Flesh Eaters | BUY | Get Lobster | cb 66/66/63/64 | 954 gp | 457 ms | time unknown
+459: Zogre Flesh Eaters | QUEST | Zogre Flesh Eaters | cb 66/66/63/64 | 94 gp | 377 ms | time unknown
