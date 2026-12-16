@@ -38,6 +38,20 @@ export function isDependable(f: Flow): boolean {
   return chanceOf(f) >= DEPENDABLE_CHANCE;
 }
 
+/** The game's skilling roll (OSRS Wiki "Skilling success rate"): a straight line in 256ths from level 1 to 99. */
+export function levelChance(c: NonNullable<Flow['chanceByLevel']>, level: number): [number, number] {
+  const l = Math.min(99, Math.max(1, level));
+  const success = 1 + Math.floor((c.low * (99 - l)) / 98 + (c.high * (l - 1)) / 98 + 0.5);
+  return [c.miss ? 256 - success : success, 256];
+}
+
+/** The method with its level-charted chances fixed for this player; an unknown level takes the cautious end. */
+export function levelledChances(m: FundingMethod, level: (skill: string) => number | undefined): FundingMethod {
+  if (!m.outputs.some((f) => f.chanceByLevel)) return m;
+  return { ...m, outputs: m.outputs.map((f) => f.chanceByLevel
+    ? { ...f, chance: levelChance(f.chanceByLevel, level(f.chanceByLevel.skill) ?? (f.chanceByLevel.miss ? 99 : 1)) } : f) };
+}
+
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 export interface ValidationContext {
@@ -66,6 +80,11 @@ function flowProblems(f: Flow, what: string): string[] {
   if (f.chance) {
     const [n, d] = f.chance;
     if (!Number.isInteger(n) || !Number.isInteger(d) || n <= 0 || d <= 0 || n > d) out.push(`${what}: chance ${n}/${d} is not a probability`);
+  }
+  if (f.chanceByLevel) {
+    const { skill, low, high } = f.chanceByLevel;
+    if (!(ALL_SKILLS as readonly string[]).includes(skill)) out.push(`${what}: chanceByLevel: unknown skill ${skill}`);
+    if (!Number.isInteger(low) || !Number.isInteger(high) || low < 0 || low > high || high > 255) out.push(`${what}: chanceByLevel: need 0 <= low <= high <= 255`);
   }
   if (f.item?.id === 995 && f.item.name !== 'Coins') out.push(`${what}: id 995 is Coins`);
   return out;

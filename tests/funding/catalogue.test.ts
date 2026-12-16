@@ -8,7 +8,7 @@ import { combatLevel } from '../../src/domain/player/xp';
 import { ctxOf, fakePrices, fakeSnap } from './helpers';
 import { allQuests, itemById, fundingCoverageJson as coverageJson, fundingWikiJson } from '../../src/data';
 import { COMBAT_FOES } from '../../src/domain/combat/combatEstimate';
-import { CATALOGUE, chanceOf, DEPENDABLE_CHANCE, expectedQty, isDependable, METHODS, methodById, SUPPLY_METHODS, validateCatalogue } from '../../src/domain/economy/funding/methods';
+import { CATALOGUE, chanceOf, DEPENDABLE_CHANCE, expectedQty, isDependable, levelChance, METHODS, methodById, SUPPLY_METHODS, validateCatalogue } from '../../src/domain/economy/funding/methods';
 import type { Catalogue } from '../../src/domain/economy/funding/types';
 
 const quests = new Set(allQuests.map((q) => q.title));
@@ -26,6 +26,14 @@ const authored = METHODS.filter((m) => !WIKI.has(m.id));
 describe('the method catalogue', () => {
   it('passes its own validation against the route and the combat data', () => {
     expect(validateCatalogue(CATALOGUE, ctx)).toEqual([]);
+  });
+
+  it('charts a level-scaled chance as the game rolls it: an opal cut succeeds 129/256 at level 1 and 251/256 at 99 (OSRS Wiki chart)', () => {
+    const opal = { skill: 'crafting', low: 128, high: 250 };
+    expect(levelChance(opal, 1)).toEqual([129, 256]);
+    expect(levelChance(opal, 99)).toEqual([251, 256]);
+    expect(levelChance({ ...opal, miss: true }, 1)).toEqual([127, 256]);
+    expect(levelChance(opal, 120)).toEqual([251, 256]);
   });
 
   it('keeps an item-only method (a quest pouch) out of the ways to earn, but the supply engine may run it', () => {

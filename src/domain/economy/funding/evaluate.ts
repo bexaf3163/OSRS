@@ -22,7 +22,7 @@ import { nameKey } from '../../items/itemKey';
 import { isRestrictedItem } from '../../market/tradeRestriction';
 import { TILES_PER_SECOND, type Point } from '../../travel/travel';
 import { geTax } from '../../market/ge';
-import { expectedQty, isDependable } from './methods';
+import { expectedQty, isDependable, levelledChances } from './methods';
 import { absorbs, ABSORB_SHARE, CONFIDENCE_RANK, type Confidence, type PriceView, type UnitPrice } from '../../market/quotes';
 import { protectedQty, reserveGap, type FundingSnapshot } from './snapshot';
 import type { Flow, FundingMethod, Requirement } from './types';
@@ -267,8 +267,9 @@ function sellView(f: Flow, ctx: EvalContext): UnitPrice | null {
   return ctx.prices.sell(f.item.name, f.item.id);
 }
 
-export function evaluate(m: FundingMethod, ctx: EvalContext): MethodEvaluation {
+export function evaluate(method: FundingMethod, ctx: EvalContext): MethodEvaluation {
   const { snap, prices } = ctx;
+  const m = levelledChances(method, (skill) => snap.level(skill));
   const blockers: Blocker[] = [];
   const cautions: string[] = [];
   const checks: RequirementCheck[] = [];

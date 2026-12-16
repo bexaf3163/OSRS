@@ -17,6 +17,9 @@ export interface Flow {
   qty: number;
   /** [numerator, denominator] of the chance per unit, as the wiki states it (3/128). Absent means certain. */
   chance?: [number, number];
+  /** A chance the wiki charts by a skill level, out of 256 at level 1 (low) and 99 (high); `miss` counts the failed rolls
+   *  (a crushed gem from a failed cut). Resolved to `chance` for the player's level when a method is evaluated. */
+  chanceByLevel?: { skill: string; low: number; high: number; miss?: boolean };
   /** Stackable items (runes, arrows, coins) take one bag slot however many there are; everything else one slot each. */
   stack?: boolean;
   note?: string;
