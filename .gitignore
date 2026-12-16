@@ -15,3 +15,6 @@ runelite-bridge/.gradle/
 runelite-bridge/bin/
 audit-temp/
 docs/route-export.md
+# Route gate turn logs (GATE_LOG=1)
+*.members.txt
+*.f2p.txt
