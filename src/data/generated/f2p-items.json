@@ -2594,6 +2594,113 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Big_bones"
   },
   {
+    "id": 305,
+    "nameEn": "Big fishing net",
+    "examine": "Useful for catching lots of fish.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Big_fishing_net.png",
+    "value": 20,
+    "highAlch": 12,
+    "lowAlch": 8,
+    "buyLocations": [
+      {
+        "shopName": "Harry's Fishing Shop.",
+        "location": "Catherby",
+        "owner": "Harry",
+        "price": 20,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Fishing Guild Shop.",
+        "location": "Fishing Guild",
+        "owner": "Roachey",
+        "price": 20,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Tynan's Fishing Supplies",
+        "location": "Port Piscarilius",
+        "owner": "Tynan",
+        "price": 20,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Picaria's Fishing Shop",
+        "location": "Sunset Coast",
+        "owner": "Picaria",
+        "price": 20,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Henderson's Catch of the Day",
+        "location": "The Pandemonium",
+        "owner": "Henderson",
+        "price": 20,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Sulisal's Superb Fishing Store",
+        "location": "Kastori",
+        "owner": "Sulisal",
+        "price": 20,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Elder Krill's Fishing Stall",
+        "location": "The Summer Shore",
+        "owner": "Elder Krill",
+        "price": 20,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Fremennik Fish Monger",
+        "location": "Rellekka",
+        "owner": "Fish monger",
+        "price": 26,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Island Fishmonger",
+        "location": "Miscellania",
+        "owner": "Fishmonger",
+        "price": 26,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Etceteria Fish",
+        "location": "Etceteria",
+        "owner": "Fishmonger",
+        "price": 26,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Port Piscarilius (members only)",
+      "Isle of Souls (members only)",
+      "Fishing Guild (members only)",
+      "Sunset Coast (members only)",
+      "Shipwreck Cove (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Hermit crab",
+        "combatLevel": 19,
+        "rate": "2/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Big_fishing_net"
+  },
+  {
     "id": 5521,
     "nameEn": "Binding necklace",
     "examine": "A necklace embedded with mystical power.",

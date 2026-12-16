@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-121 stages: 93 retained, 27 revised, 0 with a branch, 1 deferred.
+122 stages: 94 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -129,6 +129,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-124 Recipe for Disaster/Defeating the Culinaromancer | quest-fight | yes | Agrith-Na-Na (146), Flambeed (149), Karamel (136), Dessourt (121), Gelatinnoth Mother (130), Culinaromancer (75) | melee | Agrith-Na-Na, Flambeed, Karamel, Dessourt, Gelatinnoth Mother, Culinaromancer | Shark 20 | Retain |
 | S9-125 Ratcatchers | not-combat | yes | - | none | - | - | Retain |
 | S9-126 A Ruff Situation | quest-fight | yes | Outlaw (A Ruff Situation) (23), Outlaw (A Ruff Situation) (22) | melee | Outlaw (A Ruff Situation) | Trout 3 | Retain |
+| S9-128 Perilous Moons | quest-fight | yes | Sulphur Nagua (Perilous Moons) (98), Blue Moon (329), Blood Moon (329), Eclipse Moon (329) | melee | Sulphur Nagua (Perilous Moons), Blue Moon, Blood Moon, Eclipse Moon | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2886,4 +2887,23 @@ Changed:
 Evidence:
 
 - OSRS Wiki A Ruff Situation, its quick guide and Outlaw (A Ruff Situation), read 2026-12-08.
+
+## S9-128 Perilous Moons
+
+**Retain.** Perilous Moons: the sulphur nagua, then the Blue, Blood and Eclipse Moons in their own chambers.
+
+Quest stage lines: 0.1.
+
+Assumptions:
+
+- Protect from Melee negates the nagua's damage; the moons hit through prayers, so each moon is its own trip with food from the bank.
+- Each moon attack is a chain of up to three hits (4, 8, 20) that ends at the first miss; the camp's moonlight potions boost Attack, Strength and Defence by 10% + 3; a moon weak to another hit type gets its own weapon, swapped in for its fight. The Eclipse Moon's flat armour is not counted.
+
+Changed:
+
+- 2.208.0: new quest; chain hits, camp potion boost and a spare weapon per moon are fight mechanics.
+
+Evidence:
+
+- OSRS Wiki Perilous Moons, its quick guide, Sulphur Nagua (Perilous Moons), Blue Moon, Moons of Peril/Strategies and Moonlight potion, read 2026-12-16.
 

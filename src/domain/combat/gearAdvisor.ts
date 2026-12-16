@@ -462,8 +462,11 @@ export function trainingWeapons(lv: Levels, mode: GameMode, quests?: ReadonlySet
   return data.items.filter((p) => p.slot === 'weapon' && WEAPON_KINDS.has(p.kind) && allowed(p, lv, mode, quests));
 }
 
-/** Attack and strength prayers by prayer level (OSRS Wiki: the level and multiplier of each). */
-const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength'; mult: number; effect: string }[] = [
+/** Attack, strength and defence prayers by prayer level (OSRS Wiki: the level and multiplier of each). */
+export const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength' | 'defence'; mult: number; effect: string }[] = [
+  { name: 'Thick Skin', level: 1, kind: 'defence', mult: 1.05, effect: '+5% Defence' },
+  { name: 'Rock Skin', level: 10, kind: 'defence', mult: 1.1, effect: '+10% Defence' },
+  { name: 'Steel Skin', level: 28, kind: 'defence', mult: 1.15, effect: '+15% Defence' },
   { name: 'Burst of Strength', level: 4, kind: 'strength', mult: 1.05, effect: '+5% Strength' },
   { name: 'Clarity of Thought', level: 7, kind: 'attack', mult: 1.05, effect: '+5% Attack' },
   { name: 'Superhuman Strength', level: 13, kind: 'strength', mult: 1.1, effect: '+10% Strength' },

@@ -203,6 +203,19 @@ export function swingDamage(chance: number, maxHit: number): { mean: number; squ
   return { mean: (chance * maxHit) / 2, square: (chance * maxHit * (2 * maxHit + 1)) / 6 };
 }
 
+/** A series of hits that ends at the first miss: hit k lands only when all before it did, so with chance^k. */
+export function chainDamage(chance: number, maxHits: readonly number[]): { mean: number; square: number } {
+  let reach = 1, half = 0, mean = 0, square = 0;
+  for (const m of maxHits) {
+    reach *= chance;
+    mean += (reach * m) / 2;
+    // Its own second moment plus twice its product with each earlier hit, which always landed with it.
+    square += reach * ((m * (2 * m + 1)) / 6 + m * half);
+    half += m / 2;
+  }
+  return { mean, square };
+}
+
 /** Incoming damage over the same attack-count distribution used to time the fight. */
 export function counterDamage(foe: CombatFoe, maxHit: number, chance: number, attackTicks: number, defenceLevel: number, defenceBonus: number, zeroIsOne = true): { mean: number; variance: number } {
   if (foe.maxHit === 0) return { mean: 0, variance: 0 };

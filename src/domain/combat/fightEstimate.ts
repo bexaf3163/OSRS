@@ -5,10 +5,10 @@
 // estimate: the range holds about 9 outcomes in 10, and no kit guarantees survival.
 
 import { stepFood as foodOfStep } from '../player/foodStock';
-import { equippedBySlot, gearData, gearPieceByName, meleeAs, relevantDefence, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
+import { equippedBySlot, gearData, gearPieceByName, meleeAs, PRAYERS, relevantDefence, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step } from '../../types';
-import { attackCounts, attacksToKill, COMBAT_FOES, foeLabel, hitChance, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
+import { attackCounts, attacksToKill, chainDamage, COMBAT_FOES, foeLabel, hitChance, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
 import { THREATS } from '../../data/threats';
 import { FIGHT_MECHANICS, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
 import { nameKey } from '../items/itemKey';
@@ -146,7 +146,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
     if (!settled) continue;
     const { weakened, hit, max, hp, a } = settled;
     const foeC = foeChance(weakened, inp, style, weapon);
-    const plain = swingDamage(foeC, foe.maxHit);
+    const plain = mech?.chain ? chainDamage(foeC, mech.chain) : swingDamage(foeC, foe.maxHit);
     const other = others.map((n) => swingDamage(1, n)).sort((x, y) => y.mean - x.mean)[0];
     const swing = other && other.mean > plain.mean ? other : plain;
     const sw = swingsPerFight(attackCounts(hp, max, hit.hitChance), hit.speed / TICK, foe.speedTicks);
@@ -195,7 +195,15 @@ function rollFight(input: FightInput): FightEstimate | null {
   // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
   const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit } : input.foe;
   if (foe.hitpoints <= 0) return null;
-  const bare: FightInput = mech?.bare ? { ...input, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : input;
+  const boost = mech?.boost;
+  // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
+  const raise = (k: 'attack' | 'strength' | 'defence', b: NonNullable<typeof boost>) => Math.floor((input.levels[k] + Math.floor((input.levels[k] * b.percent) / 100) + b.flat)
+    * (b.prayers ? PRAYERS.filter((p) => p.kind === k && (input.levels.prayer ?? 1) >= p.level).pop()?.mult ?? 1 : 1));
+  const boosted: FightInput = boost ? {
+    ...input,
+    levels: { ...input.levels, ...Object.fromEntries((['attack', 'strength', 'defence'] as const).map((k) => [k, raise(k, boost)])) },
+  } : input;
+  const bare: FightInput = mech?.bare ? { ...boosted, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : boosted;
   const cap = mech?.levelCap;
   const inp: FightInput = cap === undefined ? bare : {
     ...bare,
@@ -353,6 +361,7 @@ export function estimateStepFights(
   // The step's own kit is what the fight is done with: an item it requires is carried there, whatever the bag holds now.
   const carried = (step.itemsRequired ?? []).flatMap((item) => [item.nameEn, ...(item.anyOf ?? [])]);
   const worn = gear.equipment.map((piece) => piece.name);
+  const spares = carried.map((n) => gearPieceByName(n)).filter((p): p is GearPiece => p?.slot === 'weapon' && !shootsOnly(p) && p.id !== eq.weapon?.piece?.id && !(p.twoHanded && eq.shield));
   // A safespot spell's casts: the fewest its runes pay for, a rune the staff gives counted as endless (worn, or in the step's
   // kit: it is wielded to cast, and nothing reaches the player on the spot).
   const castsOf = (name: string) => {
@@ -366,12 +375,13 @@ export function estimateStepFights(
     const listed = FIGHT_MECHANICS[foe.name]?.company ?? [];
     const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1));
     if (company.length !== listed.length) return []; // No numbers for one that comes first: no estimate, never a smaller fight.
-    const e = estimateFight({
+    // A melee weapon the step carries is swapped in when it beats this foe faster (each Moon is weak to another hit type).
+    const e = [eq.weapon?.piece ?? null, ...spares].map((weapon) => estimateFight({
       foe, levels: { ...(lv as FightInput['levels']), ...(magic !== null ? { magic } : {}), ...(ranged !== null ? { ranged } : {}), ...(prayer !== null ? { prayer } : {}) },
-      weapon: eq.weapon?.piece ?? null, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
+      weapon, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
       armour, unknownPieces, food: f, carried, worn, company,
       ...(FIGHT_MECHANICS[foe.name]?.safespot ? { casts: castsOf(FIGHT_MECHANICS[foe.name].safespot!.spell) } : {}),
-    });
+    })).filter((x): x is FightEstimate => x !== null).sort((a, b) => a.seconds.mid - b.seconds.mid)[0];
     return e ? [e] : [];
   });
 }

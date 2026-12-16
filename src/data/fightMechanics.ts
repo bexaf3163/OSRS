@@ -41,6 +41,10 @@ export interface FightMechanics {
   noFood?: boolean;
   /** The share of the fight the route's one attack type can hurt it (the Dagannoth Mother takes only the attack her colour names): the rest is waited out under her attacks. */
   hurtShare?: number;
+  /** Its basic attack is this series of max hits, and a miss ends the series (the Moons of Peril: 4, 8, 20). */
+  chain?: number[];
+  /** The fight area's free potion boosts Attack, Strength and Defence by flat + percent% (the moonlight potion); prayers: it also restores prayer, so the best boost prayers stay on. */
+  boost?: { flat: number; percent: number; prayers?: boolean };
   /** The fight ends after this many of its attacks, hit or miss, and it cannot be killed (Vanstrom Klause in Darkness of Hallowvale). */
   withstand?: number;
   /** The quest kills this many of it one after another (A Soul's Bane's fear reapers, The Fremennik Isles' ice trolls). */

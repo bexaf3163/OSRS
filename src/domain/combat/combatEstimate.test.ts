@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attacksToKill, estimateCombat, foeVariants, hitChance, type CombatFoe, type EstimateInput } from './combatEstimate';
+import { attacksToKill, chainDamage, estimateCombat, foeVariants, hitChance, swingDamage, type CombatFoe, type EstimateInput } from './combatEstimate';
 import { gearById, meleeHit } from './gearAdvisor';
 import type { GearPiece } from '../../types';
 
@@ -245,4 +245,19 @@ describe('the combat log from /status', () => {
     expect(parseCombatLog({ stepId: 'S3-08', foes: [] })).toBeNull();
     expect(parseCombatLog(null)).toBeNull();
   });
+});
+
+it('a chain of hits that ends at the first miss: exact moments of the Moons 4, 8, 20 series', () => {
+  const p = 0.6, maxes = [4, 8, 20];
+  let mean = 0, square = 0;
+  for (let k = 0; k <= maxes.length; k++) {
+    const pk = p ** k * (k < maxes.length ? 1 - p : 1), landed = maxes.slice(0, k);
+    const m = landed.reduce((s, x) => s + x / 2, 0), v = landed.reduce((s, x) => s + (x * (x + 2)) / 12, 0);
+    mean += pk * m;
+    square += pk * (v + m * m);
+  }
+  const chain = chainDamage(p, maxes);
+  expect(chain.mean).toBeCloseTo(mean, 9);
+  expect(chain.square).toBeCloseTo(square, 9);
+  expect(chainDamage(p, [32])).toEqual(swingDamage(p, 32));
 });

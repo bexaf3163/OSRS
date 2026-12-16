@@ -130,12 +130,18 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     return source?.kind === 'shop' ? { ...a, source, cost: source.price + (source.toll ?? 0) } : null;
   };
   const choices = free(picked.choices).flatMap(a => { const c = eligible(a); return c && (c.how === 'wear' || c.cost !== null) ? [c] : []; });
+  const gain = (a: GearAction) => a.gain.kind === 'dps' ? a.gain.after.dps : a.gain.after;
+  // A foe with a melee weakness (a hit type defended 50+ below another: the Moons' 0 against 100) fought beside others gets its own best weapon as a spare, swapped in for its fight.
+  const weak = (f: (typeof foes)[number]) => Math.max(f.defence.stab, f.defence.slash, f.defence.crush) - Math.min(f.defence.stab, f.defence.slash, f.defence.crush) >= 50;
+  const spares = foes.length < 2 ? [] : foes.filter(weak).flatMap((foe) => adviseGear({ levels: stats, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes: [foe], questsDone })
+    .choices.filter((a) => a.slot === 'weapon').flatMap((a) => { const c = eligible(a); return c && (c.how === 'wear' || c.cost !== null) ? [c] : []; })
+    .sort((a, b) => gain(b) - gain(a)).slice(0, 1));
+  const armed = spares.length ? { ...step, itemsRequired: [...(step.itemsRequired ?? []), ...[...new Map(spares.map((a) => [a.item.id, a.item])).values()].map((p) => ({ nameEn: p.name, wikiItemId: p.id, amount: 1, howToGet: '' }))] } : step;
   // At most cheap/best/owned per slot, plus combined affordable and full kits. Preserve different safety/cost tradeoffs.
   const kits: GearAction[][] = [[]];
   for (const slot of ['weapon', 'neck', 'body', 'legs', 'head', 'shield']) {
     const rows = choices.filter(a => a.slot === slot);
     if (!rows.length) continue;
-    const gain = (a: GearAction) => a.gain.kind === 'dps' ? a.gain.after.dps : a.gain.after;
     const best = [...rows].sort((a, b) => gain(b) - gain(a) || (a.cost ?? Infinity) - (b.cost ?? Infinity))[0];
     const cheap = [...rows].sort((a, b) => (a.cost ?? Infinity) - (b.cost ?? Infinity) || gain(b) - gain(a))[0];
     const owned = rows.filter(a => a.how === 'wear').sort((a, b) => gain(b) - gain(a))[0];
@@ -153,14 +159,14 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     if (seen.has(key)) continue;
     seen.add(key);
     const worn = wearing(base, kit.map(a => a.item)), label = kit.length ? names(kit) : 'Current equipment';
-    if (kit.length) { const ready = forecast(step, stats, worn, kit, label, [], protection); if (ready) result.push(ready); }
+    if (kit.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection); if (ready) result.push(ready); }
     // Training on every individual armour permutation is redundant. Compare current kit and both advisor bundles.
     if (kit.length && !kits.slice(-2).includes(kit)) continue;
     for (const skill of melee) {
       const target = fightTrainingTarget(step, stats, worn, skill, xp);
       if (!target) continue;
       const trained = trainedCombatStats(stats, skill, target.level, xp);
-      const ready = forecast(step, trained, worn, kit, `Train ${skill} to ${target.level}${kit.length ? `, then ${label}` : ''}`, [target], protection);
+      const ready = forecast(armed, trained, worn, kit, `Train ${skill} to ${target.level}${kit.length ? `, then ${label}` : ''}`, [target], protection);
       if (ready) result.push(ready);
     }
   }
@@ -174,7 +180,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
       if (!piece || !arrow || (name === held && arrow === quiver) || !arrowsFor(name).includes(arrow)) continue;
       const worn = wearing(base, [piece]);
       const shooting = { ...worn, equipment: [...worn.equipment!.filter(p => p.slot !== 'ammo'), { id: 0, name: arrow, slot: 'ammo', count: 0 }] };
-      const ready = forecast(step, stats, shooting, [], `${name} + ${arrow}`, [], name === held ? protection : [...protection, piece]);
+      const ready = forecast(armed, stats, shooting, [], `${name} + ${arrow}`, [], name === held ? protection : [...protection, piece]);
       if (ready) result.push(ready);
     }
   }
@@ -183,7 +189,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   if (!current && melee.length > 1) {
     const even = (level: number, worn: GearState, kit: readonly GearAction[]) => {
       const targets = melee.filter(skill => stats[skill] < level).sort((a, b) => stats[a] - stats[b]).map(skill => ({ skill, level }));
-      return targets.length > 1 ? forecast(step, evenlyTrainedStats(stats, melee, level, xp), worn, kit,
+      return targets.length > 1 ? forecast(armed, evenlyTrainedStats(stats, melee, level, xp), worn, kit,
         `Train ${targets.map(t => t.skill).join(', ')} to ${level}${kit.length ? `, then ${names(kit)}` : ''}`, targets, protection) : null;
     };
     const plain = safeTrainingLevel(step, stats, base, melee, xp);
@@ -209,7 +215,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     const upgraded = found && eligible(found);
     if (!upgraded || (ironman !== false && upgraded.source.kind === 'ge')) continue;
     if (!free([upgraded]).length) continue;
-    const ready = forecast(step, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection);
+    const ready = forecast(armed, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection);
     if (ready) result.push(ready);
   }
   return pray ? result.map(({ current: _current, ...setup }) => ({ ...setup, label: `Train Prayer to ${pray.level}, then ${setup.label}`, targets: [pray, ...setup.targets] })) : result;

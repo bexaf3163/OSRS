@@ -20064,5 +20064,98 @@
         "questName": "Forgettable Tale..."
       }
     }
+  },
+  {
+    "id": "S9-128",
+    "stage": 9,
+    "type": "quest",
+    "title": "Perilous Moons",
+    "qp": 2,
+    "requires": [
+      "S9-114"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Perilous_Moons",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Perilous_Moons/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1436,3122,0",
+    "mapLocation": {
+      "x": 1436,
+      "y": 3122,
+      "plane": 0,
+      "label": "The entrance to Cam Torum"
+    },
+    "npc": {
+      "nameEn": "Zuma",
+      "location": "The entrance to Cam Torum",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Zuma"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Take it from the fishing supply crates at the Neypotzli camps during the quest.",
+        "wikiItemId": 946,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Big fishing net",
+        "amount": 1,
+        "howToGet": "Take it from the fishing supply crates at the Neypotzli camps during the quest.",
+        "wikiItemId": 305,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Big_fishing_net.png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Take it from the hunter supply crates at the Neypotzli camps during the quest.",
+        "wikiItemId": 954,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Pestle and mortar",
+        "amount": 1,
+        "howToGet": "Take it from the herblore supply crates at the Neypotzli camps during the quest.",
+        "wikiItemId": 233,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: the three moons hit through protection prayers. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Sulphur Nagua (Perilous Moons)",
+      "Blue Moon",
+      "Blood Moon",
+      "Eclipse Moon"
+    ],
+    "reward": "2 QP, 40,000 Slayer XP, 5,000 Runecraft XP, 5,000 Hunter XP, 5,000 Fishing XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Zuma"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Knife",
+        "Big fishing net",
+        "Rope",
+        "Pestle and mortar",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Perilous Moons"
+      }
+    }
   }
 ]
