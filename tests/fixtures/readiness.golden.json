@@ -181,6 +181,7 @@
 ["everything present","S9-125","READY",["item:Catspeak amulet:OK","item:Cheese ×4:OK","item:Vial:OK","item:Kwuarm:OK","item:Red spiders' eggs:OK","item:Marrentill:OK","item:Unicorn horn dust:OK","item:Bucket of milk:OK","item:Pot:OK","item:Weeds:OK","item:Tinderbox:OK","item:Raw sardine ×8:OK","coins:101 gp:OK"]],
 ["everything present","S9-126","READY",["item:Needle:OK","item:Thread:OK","item:Bear fur:OK","item:Grain:OK","item:Trout ×3:OK"]],
 ["everything present","S9-127","READY",["item:Beer ×2:OK","item:Cabbage:OK","item:Barley malt ×2:OK","item:Bucket of water ×2:OK","item:Ale yeast:OK","item:Seed dibber:OK","item:Kebab:OK","item:Beer glass:OK"]],
+["everything present","S9-128","READY",["item:Hammer:OK","item:Saw:OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -363,6 +364,7 @@
 ["in the bank","S9-125","MINOR_PREP",["item:Catspeak amulet:BANK","item:Cheese ×4:BANK","item:Vial:BANK","item:Kwuarm:BANK","item:Red spiders' eggs:BANK","item:Marrentill:BANK","item:Unicorn horn dust:BANK","item:Bucket of milk:BANK","item:Pot:BANK","item:Weeds:BANK","item:Tinderbox:BANK","item:Raw sardine ×8:BANK","coins:101 gp:BANK"]],
 ["in the bank","S9-126","MINOR_PREP",["item:Needle:BANK","item:Thread:BANK","item:Bear fur:BANK","item:Grain:BANK","item:Trout ×3:BANK"]],
 ["in the bank","S9-127","MINOR_PREP",["item:Beer ×2:BANK","item:Cabbage:BANK","item:Barley malt ×2:BANK","item:Bucket of water ×2:BANK","item:Ale yeast:BANK","item:Seed dibber:BANK","item:Kebab:BANK","item:Beer glass:BANK"]],
+["in the bank","S9-128","MINOR_PREP",["item:Hammer:BANK","item:Saw:BANK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -545,6 +547,7 @@
 ["part","S9-125","MISSING_ITEM",["item:Catspeak amulet:MISSING","item:Vial:MISSING","item:Kwuarm:MISSING","item:Red spiders' eggs:MISSING","item:Marrentill:MISSING","item:Unicorn horn dust:MISSING","item:Bucket of milk:MISSING","item:Pot:MISSING","item:Weeds:MISSING","item:Tinderbox:MISSING","coins:101 gp:MISSING","item:Cheese ×4:PARTIAL","item:Raw sardine ×8:PARTIAL"]],
 ["part","S9-126","MISSING_ITEM",["item:Needle:MISSING","item:Thread:MISSING","item:Bear fur:MISSING","item:Grain:MISSING","item:Trout ×3:PARTIAL"]],
 ["part","S9-127","MISSING_ITEM",["item:Cabbage:MISSING","item:Ale yeast:MISSING","item:Seed dibber:MISSING","item:Kebab:MISSING","item:Beer glass:MISSING","item:Beer ×2:PARTIAL","item:Barley malt ×2:PARTIAL","item:Bucket of water ×2:PARTIAL"]],
+["part","S9-128","MISSING_ITEM",["item:Hammer:MISSING","item:Saw:MISSING"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -727,6 +730,7 @@
 ["nothing","S9-125","MISSING_ITEM",["item:Catspeak amulet:MISSING","item:Cheese ×4:MISSING","item:Vial:MISSING","item:Kwuarm:MISSING","item:Red spiders' eggs:MISSING","item:Marrentill:MISSING","item:Unicorn horn dust:MISSING","item:Bucket of milk:MISSING","item:Pot:MISSING","item:Weeds:MISSING","item:Tinderbox:MISSING","item:Raw sardine ×8:MISSING","coins:101 gp:MISSING"]],
 ["nothing","S9-126","MISSING_ITEM",["item:Needle:MISSING","item:Thread:MISSING","item:Bear fur:MISSING","item:Grain:MISSING","item:Trout ×3:MISSING"]],
 ["nothing","S9-127","MISSING_ITEM",["item:Beer ×2:MISSING","item:Cabbage:MISSING","item:Barley malt ×2:MISSING","item:Bucket of water ×2:MISSING","item:Ale yeast:MISSING","item:Seed dibber:MISSING","item:Kebab:MISSING","item:Beer glass:MISSING"]],
+["nothing","S9-128","MISSING_ITEM",["item:Hammer:MISSING","item:Saw:MISSING"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -909,6 +913,7 @@
 ["bank not open","S9-125","UNKNOWN",["item:Catspeak amulet:UNKNOWN","item:Cheese ×4:UNKNOWN","item:Vial:UNKNOWN","item:Kwuarm:UNKNOWN","item:Red spiders' eggs:UNKNOWN","item:Marrentill:UNKNOWN","item:Unicorn horn dust:UNKNOWN","item:Bucket of milk:UNKNOWN","item:Pot:UNKNOWN","item:Weeds:UNKNOWN","item:Tinderbox:UNKNOWN","item:Raw sardine ×8:UNKNOWN","coins:101 gp:UNKNOWN"]],
 ["bank not open","S9-126","UNKNOWN",["item:Needle:UNKNOWN","item:Thread:UNKNOWN","item:Bear fur:UNKNOWN","item:Grain:UNKNOWN","item:Trout ×3:UNKNOWN"]],
 ["bank not open","S9-127","UNKNOWN",["item:Beer ×2:UNKNOWN","item:Cabbage:UNKNOWN","item:Barley malt ×2:UNKNOWN","item:Bucket of water ×2:UNKNOWN","item:Ale yeast:UNKNOWN","item:Seed dibber:UNKNOWN","item:Kebab:UNKNOWN","item:Beer glass:UNKNOWN"]],
+["bank not open","S9-128","UNKNOWN",["item:Hammer:UNKNOWN","item:Saw:UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1090,5 +1095,6 @@
 ["no connection","S9-124","UNKNOWN",["item:Ice gloves:UNKNOWN","item:Restore potion(4) ×2 (8 doses):UNKNOWN","item:Shark ×20 (or Monkfish, Lobster…):UNKNOWN"]],
 ["no connection","S9-125","UNKNOWN",["item:Catspeak amulet:UNKNOWN","item:Cheese ×4:UNKNOWN","item:Vial:UNKNOWN","item:Kwuarm:UNKNOWN","item:Red spiders' eggs:UNKNOWN","item:Marrentill:UNKNOWN","item:Unicorn horn dust:UNKNOWN","item:Bucket of milk:UNKNOWN","item:Pot:UNKNOWN","item:Weeds:UNKNOWN","item:Tinderbox:UNKNOWN","item:Raw sardine ×8:UNKNOWN","coins:101 gp:UNKNOWN"]],
 ["no connection","S9-126","UNKNOWN",["item:Needle:UNKNOWN","item:Thread:UNKNOWN","item:Bear fur:UNKNOWN","item:Grain:UNKNOWN","item:Trout ×3:UNKNOWN"]],
-["no connection","S9-127","UNKNOWN",["item:Beer ×2:UNKNOWN","item:Cabbage:UNKNOWN","item:Barley malt ×2:UNKNOWN","item:Bucket of water ×2:UNKNOWN","item:Ale yeast:UNKNOWN","item:Seed dibber:UNKNOWN","item:Kebab:UNKNOWN","item:Beer glass:UNKNOWN"]]
+["no connection","S9-127","UNKNOWN",["item:Beer ×2:UNKNOWN","item:Cabbage:UNKNOWN","item:Barley malt ×2:UNKNOWN","item:Bucket of water ×2:UNKNOWN","item:Ale yeast:UNKNOWN","item:Seed dibber:UNKNOWN","item:Kebab:UNKNOWN","item:Beer glass:UNKNOWN"]],
+["no connection","S9-128","UNKNOWN",["item:Hammer:UNKNOWN","item:Saw:UNKNOWN"]]
 ]

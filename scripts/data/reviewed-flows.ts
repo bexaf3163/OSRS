@@ -783,4 +783,6 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Forgettable Tale...': { revision: 15413443, flow: { consumes: [{ name: 'Beer', count: 2 }, { name: 'Cabbage', count: 1 },
     { name: 'Barley malt', count: 2 }, { name: 'Bucket of water', count: 2 }, { name: 'Ale yeast', count: 1 }, { name: 'Kebab', count: 1 },
     { name: 'Beer glass', count: 1 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The hammer and saw build the cargo hold and stay; the cargo is the quest's own crate, carried from Port Sarim and delivered.
+  Pandemonium: { revision: 15432059, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

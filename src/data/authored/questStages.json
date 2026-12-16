@@ -169477,6 +169477,1362 @@
      ]
     }
    ]
+  },
+  "S9-128": {
+   "var": [
+    "varbit",
+    18314
+   ],
+   "route": [
+    {
+     "title": "Salvaging",
+     "steps": [
+      "Talk to Will or Anne at the south docks of Port Sarim Dialogue: \"Yes\", \"I guess I'm ready...\" to accept their shipwreck salvaging job.",
+      "Navigate the helm to take control of the ship.",
+      "Navigate south through the Bay of Sarim until you reach east of the Karamja Shipyard.",
+      "Un-set the sails when Will says you have arrived.",
+      "Deploy the salvaging hook, after which you will be pushed overboard."
+     ]
+    },
+    {
+     "title": "Facilities",
+     "steps": [
+      "Talk to 'Squawking' Steve Beanie at the Pandemonium Pub.",
+      "Talk to Ribs just to the north to discuss the map. Dialogue: \"Any\"",
+      "Talk to 'Squawking' Steve Beanie again. Dialogue: \"About Will and Anne...\", \"Do you have any idea where Will and Anne might have gone?\"",
+      "Head east to the docks and talk to Junior Jim to get a raft in exchange for the salvaged old cup. He will take you to the shipyard.",
+      "Board the gangplank to your raft and build a cargo hold in the facility hotspot.",
+      "Disembark the gangplank and talk to Junior Jim again to return to the Pandemonium and receive a Captain's log."
+     ]
+    },
+    {
+     "title": "Cargo courier",
+     "steps": [
+      "Board the gangplank to the north-east.",
+      "Navigate north through Mudskipper Sound and the Bay of Sarim until you reach Port Sarim.",
+      "Take cargo from the ledger table near the docks and board the gangplank again.",
+      "Navigate back to the docks at the Pandemonium.",
+      "Disembark the gangplank and deposit the cargo at the ledger table.",
+      "Talk to Junior Jim to let him know you delivered his cargo.",
+      "Talk to 'Squawking' Steve Beanie in the pub for an update on Will and Anne.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks of Port Sarim to start the quest.",
+       "s": "Talk to Will or Anne on the docks of Port Sarim to start the quest.",
+       "k": "talkToWill",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks of Port Sarim to start the quest.",
+       "s": "Talk to Will or Anne on the docks of Port Sarim to start the quest.",
+       "k": "talkToWill",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks to board the ship.",
+       "s": "Talk to Will or Anne on the docks to board the ship.",
+       "k": "boardWAShip",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks of Port Sarim to start the quest.",
+       "s": "Talk to Will or Anne on the docks of Port Sarim to start the quest.",
+       "k": "talkToWill",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      },
+      {
+       "t": "Listen to the job explanation.",
+       "s": "Listen to the job explanation.",
+       "k": "explainJob",
+       "at": [
+        3056,
+        3190,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks to board the ship.",
+       "s": "Talk to Will or Anne on the docks to board the ship.",
+       "k": "boardWAShip",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm",
+       "hl": {
+        "obj": [
+         59620
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails",
+       "hl": {
+        "obj": [
+         59553
+        ]
+       }
+      },
+      {
+       "t": "Sail south to the wreck north of the Pandemonium!",
+       "s": "Sail south to the wreck north of the Pandemonium!",
+       "k": "navigateShip",
+       "at": [
+        3031,
+        3039,
+        0
+       ]
+      },
+      {
+       "t": "Learn about the other part of your job.",
+       "s": "Learn about the other part of your job.",
+       "k": "explainJob2",
+       "at": [
+        3027,
+        3048,
+        0
+       ]
+      },
+      {
+       "t": "Deploy the Salvaging Hook.",
+       "s": "Deploy the Salvaging Hook.",
+       "k": "salvageShipwreck",
+       "at": [
+        3843,
+        6402,
+        1
+       ],
+       "hl": {
+        "obj": [
+         60480
+        ]
+       }
+      },
+      {
+       "t": "Watch the salvaging cutscene.",
+       "s": "Watch the salvaging cutscene.",
+       "k": "watchSalvageCutscene"
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks to board the ship.",
+       "s": "Talk to Will or Anne on the docks to board the ship.",
+       "k": "boardWAShip",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm",
+       "hl": {
+        "obj": [
+         59620
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails",
+       "hl": {
+        "obj": [
+         59553
+        ]
+       }
+      },
+      {
+       "t": "Sail south to the wreck north of the Pandemonium!",
+       "s": "Sail south to the wreck north of the Pandemonium!",
+       "k": "navigateShip",
+       "at": [
+        3031,
+        3039,
+        0
+       ]
+      },
+      {
+       "t": "Learn about the other part of your job.",
+       "s": "Learn about the other part of your job.",
+       "k": "explainJob2",
+       "at": [
+        3027,
+        3048,
+        0
+       ]
+      },
+      {
+       "t": "Deploy the Salvaging Hook.",
+       "s": "Deploy the Salvaging Hook.",
+       "k": "salvageShipwreck",
+       "at": [
+        3843,
+        6402,
+        1
+       ],
+       "hl": {
+        "obj": [
+         60480
+        ]
+       }
+      },
+      {
+       "t": "Watch the salvaging cutscene.",
+       "s": "Watch the salvaging cutscene.",
+       "k": "watchSalvageCutscene"
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks to board the ship.",
+       "s": "Talk to Will or Anne on the docks to board the ship.",
+       "k": "boardWAShip",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm",
+       "hl": {
+        "obj": [
+         59620
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails",
+       "hl": {
+        "obj": [
+         59553
+        ]
+       }
+      },
+      {
+       "t": "Sail south to the wreck north of the Pandemonium!",
+       "s": "Sail south to the wreck north of the Pandemonium!",
+       "k": "navigateShip",
+       "at": [
+        3031,
+        3039,
+        0
+       ]
+      },
+      {
+       "t": "Learn about the other part of your job.",
+       "s": "Learn about the other part of your job.",
+       "k": "explainJob2",
+       "at": [
+        3027,
+        3048,
+        0
+       ]
+      },
+      {
+       "t": "Deploy the Salvaging Hook.",
+       "s": "Deploy the Salvaging Hook.",
+       "k": "salvageShipwreck",
+       "at": [
+        3843,
+        6402,
+        1
+       ],
+       "hl": {
+        "obj": [
+         60480
+        ]
+       }
+      },
+      {
+       "t": "Watch the salvaging cutscene.",
+       "s": "Watch the salvaging cutscene.",
+       "k": "watchSalvageCutscene"
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Talk to Will or Anne on the docks to board the ship.",
+       "s": "Talk to Will or Anne on the docks to board the ship.",
+       "k": "boardWAShip",
+       "at": [
+        3025,
+        3208,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm",
+       "hl": {
+        "obj": [
+         59620
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails",
+       "hl": {
+        "obj": [
+         59553
+        ]
+       }
+      },
+      {
+       "t": "Sail south to the wreck north of the Pandemonium!",
+       "s": "Sail south to the wreck north of the Pandemonium!",
+       "k": "navigateShip",
+       "at": [
+        3031,
+        3039,
+        0
+       ]
+      },
+      {
+       "t": "Learn about the other part of your job.",
+       "s": "Learn about the other part of your job.",
+       "k": "explainJob2",
+       "at": [
+        3027,
+        3048,
+        0
+       ]
+      },
+      {
+       "t": "Deploy the Salvaging Hook.",
+       "s": "Deploy the Salvaging Hook.",
+       "k": "salvageShipwreck",
+       "at": [
+        3843,
+        6402,
+        1
+       ],
+       "hl": {
+        "obj": [
+         60480
+        ]
+       }
+      },
+      {
+       "t": "Watch the salvaging cutscene.",
+       "s": "Watch the salvaging cutscene.",
+       "k": "watchSalvageCutscene"
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Talk to 'Squawking' Steve Beanie behind the bar to learn about where you are.",
+       "s": "Ask 'Squawking' Steve Beanie behind the bar where you are.",
+       "k": "learnWhereYouAre",
+       "at": [
+        3050,
+        2966,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14967
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Talk to 'Squawking' Steve Beanie about Will and Anne.",
+       "s": "Talk to 'Squawking' Steve Beanie about Will and Anne.",
+       "k": "learnWhoWAare",
+       "at": [
+        3050,
+        2966,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14967
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Ribs near the door to learn about the map.",
+       "s": "Talk to Ribs near the door to learn about the map.",
+       "k": "talkToRibs",
+       "at": [
+        3051,
+        2973,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14970
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Ask 'Squawking' Steve Beanie behind the bar about Will and Anne's location.",
+       "s": "Ask Steve Beanie at the bar where Will and Anne have gone.",
+       "k": "findLocationWA",
+       "at": [
+        3050,
+        2966,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14967
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Ask Junior Jim by the docks about getting a ship.",
+       "s": "Ask Junior Jim by the docks about getting a ship.",
+       "k": "informAboutShip",
+       "at": [
+        3059,
+        2979,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14972
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Hand over the cup to Junior Jim and receive your mighty vessel!",
+       "s": "Hand over the cup to Junior Jim and receive your mighty vessel!",
+       "k": "showCup",
+       "at": [
+        3059,
+        2979,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14972
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Junior Jim to enter the shipyard.",
+       "s": "Talk to Junior Jim to enter the shipyard.",
+       "k": "enterShipyard",
+       "at": [
+        3059,
+        2979,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14972
+        ]
+       }
+      },
+      {
+       "t": "Pick up a saw from the crate of saws.",
+       "s": "Pick up a saw from the crate of saws.",
+       "k": "getSaw",
+       "has": "Saw",
+       "hl": {
+        "obj": [
+         59733
+        ]
+       }
+      },
+      {
+       "t": "Pick up a hammer from the crate of hammers.",
+       "s": "Pick up a hammer from the crate of hammers.",
+       "k": "getHammer",
+       "has": "Hammer",
+       "hl": {
+        "obj": [
+         59732
+        ]
+       }
+      },
+      {
+       "t": "Board your vessel.",
+       "s": "Board your vessel.",
+       "k": "embarkShipSY",
+       "hl": {
+        "obj": [
+         59829
+        ]
+       }
+      },
+      {
+       "t": "Build the Cargo Hold.",
+       "s": "Build the Cargo Hold.",
+       "k": "buildCargoHold",
+       "hl": {
+        "obj": [
+         59663
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Get back to the Pandemonium. You can travel with Captain Tobias on Port Sarim dock for 30gp.",
+       "s": "Sail with Captain Tobias from Port Sarim to the Pandemonium (30 gp).",
+       "k": "getToPandemonium",
+       "at": [
+        3027,
+        3218,
+        0
+       ]
+      },
+      {
+       "t": "Leave the shipyard using the portal.",
+       "s": "Leave the shipyard using the portal.",
+       "k": "leaveShipyard",
+       "hl": {
+        "obj": [
+         59722
+        ]
+       }
+      },
+      {
+       "t": "Talk to Junior Jim to get a log book.",
+       "s": "Talk to Junior Jim to get a log book.",
+       "k": "getLogBook",
+       "at": [
+        3059,
+        2979,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14972
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Talk to Junior Jim for a new job.",
+       "s": "Talk to Junior Jim for a new job.",
+       "k": "getNewJob",
+       "at": [
+        3059,
+        2979,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14972
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Board your raft by the gangplank north-east of the Pandemonium docks.",
+       "s": "Board your raft by the gangplank north-east of the docks.",
+       "k": "boardShip",
+       "at": [
+        3070,
+        2987,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Board your raft by the gangplank north-east of the Pandemonium docks.",
+       "s": "Board your raft by the gangplank north-east of the docks.",
+       "k": "boardShip",
+       "at": [
+        3070,
+        2987,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm2",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59556
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails2",
+       "hl": {
+        "obj": [
+         59530
+        ]
+       }
+      },
+      {
+       "t": "Sail north through Mudskipper Sound and the Bay of Sarim to Port Sarim; the buoy there can dock the raft.",
+       "s": "Sail north through Mudskipper Sound to Port Sarim.",
+       "k": "sailToPortSarim"
+      },
+      {
+       "t": "Leave your ship.",
+       "s": "Leave your ship.",
+       "k": "disembarkShipPS",
+       "at": [
+        3051,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         59831
+        ]
+       }
+      },
+      {
+       "t": "Let go of the helm.",
+       "s": "Let go of the helm.",
+       "k": "letGoOfHelm",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59555
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Board your raft by the gangplank north-east of the Pandemonium docks.",
+       "s": "Board your raft by the gangplank north-east of the docks.",
+       "k": "boardShip",
+       "at": [
+        3070,
+        2987,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm2",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59556
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails2",
+       "hl": {
+        "obj": [
+         59530
+        ]
+       }
+      },
+      {
+       "t": "Sail north through Mudskipper Sound and the Bay of Sarim to Port Sarim; the buoy there can dock the raft.",
+       "s": "Sail north through Mudskipper Sound to Port Sarim.",
+       "k": "sailToPortSarim"
+      },
+      {
+       "t": "Leave your ship.",
+       "s": "Leave your ship.",
+       "k": "disembarkShipPS",
+       "at": [
+        3051,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         59831
+        ]
+       }
+      },
+      {
+       "t": "Let go of the helm.",
+       "s": "Let go of the helm.",
+       "k": "letGoOfHelm",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59555
+        ]
+       }
+      },
+      {
+       "t": "Pick up the cargo from the ledger table on the docks.",
+       "s": "Pick up the cargo from the ledger table on the docks.",
+       "k": "pickupCargo",
+       "at": [
+        3028,
+        3194,
+        0
+       ],
+       "hl": {
+        "obj": [
+         60320
+        ]
+       }
+      },
+      {
+       "t": "Board your raft again by the gangplank, carrying the cargo.",
+       "s": "Board your raft again with the cargo.",
+       "k": "boardShip2"
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Board your raft by the gangplank north-east of the Pandemonium docks.",
+       "s": "Board your raft by the gangplank north-east of the docks.",
+       "k": "boardShip",
+       "at": [
+        3070,
+        2987,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm2",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59556
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails2",
+       "hl": {
+        "obj": [
+         59530
+        ]
+       }
+      },
+      {
+       "t": "Sail north through Mudskipper Sound and the Bay of Sarim to Port Sarim; the buoy there can dock the raft.",
+       "s": "Sail north through Mudskipper Sound to Port Sarim.",
+       "k": "sailToPortSarim"
+      },
+      {
+       "t": "Leave your ship.",
+       "s": "Leave your ship.",
+       "k": "disembarkShipPS",
+       "at": [
+        3051,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         59831
+        ]
+       }
+      },
+      {
+       "t": "Let go of the helm.",
+       "s": "Let go of the helm.",
+       "k": "letGoOfHelm",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59555
+        ]
+       }
+      },
+      {
+       "t": "Pick up the cargo from the ledger table on the docks.",
+       "s": "Pick up the cargo from the ledger table on the docks.",
+       "k": "pickupCargo",
+       "at": [
+        3028,
+        3194,
+        0
+       ],
+       "hl": {
+        "obj": [
+         60320
+        ]
+       }
+      },
+      {
+       "t": "Board your raft again by the gangplank, carrying the cargo.",
+       "s": "Board your raft again with the cargo.",
+       "k": "boardShip2"
+      },
+      {
+       "t": "Deposit the crate into your cargo hold.",
+       "s": "Deposit the crate into your cargo hold.",
+       "k": "dropCargoInCargoHold",
+       "hl": {
+        "obj": [
+         60245
+        ]
+       }
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm3",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59556
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails3",
+       "hl": {
+        "obj": [
+         59530
+        ]
+       }
+      },
+      {
+       "t": "Sail back south to the docks at the Pandemonium.",
+       "s": "Sail back south to the Pandemonium docks.",
+       "k": "sailToPandemonium"
+      },
+      {
+       "t": "Let go of the helm.",
+       "s": "Let go of the helm.",
+       "k": "letGoOfHelm2",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59555
+        ]
+       }
+      },
+      {
+       "t": "Board your raft at the Pandemonium docks if you have left it.",
+       "s": "Board your raft at the Pandemonium docks if you have left it.",
+       "k": "boardShip3"
+      },
+      {
+       "t": "Pick up the cargo from your ship's cargo hold.",
+       "s": "Pick up the cargo from your ship's cargo hold.",
+       "k": "pickupCargoShip",
+       "hl": {
+        "obj": [
+         60245
+        ]
+       }
+      },
+      {
+       "t": "Leave your ship.",
+       "s": "Leave your ship.",
+       "k": "disembarkShipP",
+       "at": [
+        3070,
+        2987,
+        0
+       ],
+       "hl": {
+        "obj": [
+         59831
+        ]
+       }
+      },
+      {
+       "t": "Deliver the cargo at the ledger table on the docks.",
+       "s": "Deliver the cargo at the ledger table on the docks.",
+       "k": "deliverCargo",
+       "at": [
+        3061,
+        2985,
+        0
+       ],
+       "hl": {
+        "obj": [
+         60321
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Board your raft by the gangplank north-east of the Pandemonium docks.",
+       "s": "Board your raft by the gangplank north-east of the docks.",
+       "k": "boardShip",
+       "at": [
+        3070,
+        2987,
+        0
+       ]
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm2",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59556
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails2",
+       "hl": {
+        "obj": [
+         59530
+        ]
+       }
+      },
+      {
+       "t": "Sail north through Mudskipper Sound and the Bay of Sarim to Port Sarim; the buoy there can dock the raft.",
+       "s": "Sail north through Mudskipper Sound to Port Sarim.",
+       "k": "sailToPortSarim"
+      },
+      {
+       "t": "Leave your ship.",
+       "s": "Leave your ship.",
+       "k": "disembarkShipPS",
+       "at": [
+        3051,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         59831
+        ]
+       }
+      },
+      {
+       "t": "Let go of the helm.",
+       "s": "Let go of the helm.",
+       "k": "letGoOfHelm",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59555
+        ]
+       }
+      },
+      {
+       "t": "Pick up the cargo from the ledger table on the docks.",
+       "s": "Pick up the cargo from the ledger table on the docks.",
+       "k": "pickupCargo",
+       "at": [
+        3028,
+        3194,
+        0
+       ],
+       "hl": {
+        "obj": [
+         60320
+        ]
+       }
+      },
+      {
+       "t": "Board your raft again by the gangplank, carrying the cargo.",
+       "s": "Board your raft again with the cargo.",
+       "k": "boardShip2"
+      },
+      {
+       "t": "Deposit the crate into your cargo hold.",
+       "s": "Deposit the crate into your cargo hold.",
+       "k": "dropCargoInCargoHold",
+       "hl": {
+        "obj": [
+         60245
+        ]
+       }
+      },
+      {
+       "t": "Navigate using the helm.",
+       "s": "Navigate using the helm.",
+       "k": "takeHelm3",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59556
+        ]
+       }
+      },
+      {
+       "t": "Raise your sails.",
+       "s": "Raise your sails.",
+       "k": "raiseSails3",
+       "hl": {
+        "obj": [
+         59530
+        ]
+       }
+      },
+      {
+       "t": "Sail back south to the docks at the Pandemonium.",
+       "s": "Sail back south to the Pandemonium docks.",
+       "k": "sailToPandemonium"
+      },
+      {
+       "t": "Let go of the helm.",
+       "s": "Let go of the helm.",
+       "k": "letGoOfHelm2",
+       "at": [
+        3843,
+        6460,
+        1
+       ],
+       "hl": {
+        "obj": [
+         59555
+        ]
+       }
+      },
+      {
+       "t": "Board your raft at the Pandemonium docks if you have left it.",
+       "s": "Board your raft at the Pandemonium docks if you have left it.",
+       "k": "boardShip3"
+      },
+      {
+       "t": "Pick up the cargo from your ship's cargo hold.",
+       "s": "Pick up the cargo from your ship's cargo hold.",
+       "k": "pickupCargoShip",
+       "hl": {
+        "obj": [
+         60245
+        ]
+       }
+      },
+      {
+       "t": "Leave your ship.",
+       "s": "Leave your ship.",
+       "k": "disembarkShipP",
+       "at": [
+        3070,
+        2987,
+        0
+       ],
+       "hl": {
+        "obj": [
+         59831
+        ]
+       }
+      },
+      {
+       "t": "Deliver the cargo at the ledger table on the docks.",
+       "s": "Deliver the cargo at the ledger table on the docks.",
+       "k": "deliverCargo",
+       "at": [
+        3061,
+        2985,
+        0
+       ],
+       "hl": {
+        "obj": [
+         60321
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Tell Junior Jim about your delivery.",
+       "s": "Tell Junior Jim about your delivery.",
+       "k": "talkToJim",
+       "at": [
+        3059,
+        2979,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14972
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Meet 'Squawking' Steve Beanie and Old Grog at the bar.",
+       "s": "Meet 'Squawking' Steve Beanie and Old Grog at the bar.",
+       "k": "meetGrog",
+       "at": [
+        3050,
+        2966,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Talk to 'Squawking' Steve Beanie to finish the quest.",
+       "s": "Talk to 'Squawking' Steve Beanie to finish the quest.",
+       "k": "finishQuest",
+       "at": [
+        3050,
+        2966,
+        0
+       ],
+       "hl": {
+        "npc": [
+         14967
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }
