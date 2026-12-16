@@ -156,6 +156,7 @@ export function normalizeProgress(raw: unknown, known: Known): Normalized | null
     const manual = ownedManualOf(raw.ownedManual);
     if (Object.keys(manual).length) p.ownedManual = manual;
     if (raw.sellRestrictions === 'lifted' || raw.sellRestrictions === 'active') p.sellRestrictions = raw.sellRestrictions;
+    if (typeof raw.herbRunAt === 'string' && !Number.isNaN(Date.parse(raw.herbRunAt))) p.herbRunAt = raw.herbRunAt;
     const goals = isObject(raw.trainingGoals)
       ? Object.fromEntries(Object.entries(raw.trainingGoals).filter(([, g]) => g === 'xp' || g === 'coins')) as Record<string, TrainingGoal> : {};
     if (Object.keys(goals).length) p.trainingGoals = goals;
@@ -325,6 +326,12 @@ export function withTrainingGoal(p: Progress, skill: string, goal: TrainingGoal)
   const goals = goal === 'balanced' ? rest : { ...rest, [skill]: goal };
   const { trainingGoals: _old, ...base } = p;
   return touch(Object.keys(goals).length ? { ...base, trainingGoals: goals } : base);
+}
+
+/** The herbs of a herb run were planted at this time (null forgets it). */
+export function withHerbRun(p: Progress, at: string | null): Progress {
+  const { herbRunAt: _drop, ...rest } = p;
+  return touch(at === null ? rest : { ...rest, herbRunAt: at });
 }
 
 export function withSellRestrictions(p: Progress, value: 'lifted' | 'active' | null): Progress {

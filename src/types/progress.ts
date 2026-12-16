@@ -31,6 +31,8 @@ export interface Progress {
    * Absent means the app decides from the game's quest points and total level (lib/tradeRestriction.ts).
    */
   sellRestrictions?: 'lifted' | 'active';
+  /** When the herbs of the last herb run were planted (ISO); the next run is due when they have grown. */
+  herbRunAt?: string;
   /** The player's training goal per skill (absent: balanced): the fastest XP or the most coins, always without losing coins. */
   trainingGoals?: Partial<Record<string, TrainingGoal>>;
   /** The player's ticks of tasks that have no game check: "<stepId>:<taskId>" to true (a task with a game check is not stored here). */

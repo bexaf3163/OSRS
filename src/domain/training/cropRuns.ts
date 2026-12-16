@@ -20,14 +20,18 @@ export interface HerbRun {
   everyMinutes: number;
 }
 
+// The game and the Wiki spell some quest names differently (apostrophes, case).
+const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
 /** Patches open to the player: no unlock, a finished quest or the Farming level. A diary cannot be read, so its patch stays out. */
 export function openPatches(farming: number, questsDone: ReadonlySet<string>): Patch[] {
-  return DATA.patches.filter(({ unlock: u }) => !u || (u.quest ? questsDone.has(u.quest) : u.skill === 'farming' && farming >= (u.level ?? Infinity)));
+  const done = new Set([...questsDone].map(key));
+  return DATA.patches.filter(({ unlock: u }) => !u || (u.quest ? done.has(key(u.quest)) : u.skill === 'farming' && farming >= (u.level ?? Infinity)));
 }
 
 // shortcut: the Wiki's 8.8 herbs a seed include magic secateurs (+10%) and the Farming cape (+5%), which act on the chance to save a
 // harvest life; dividing the average out is an approximation, replace with the Wiki farming calculator's yield model.
-const herbsPerSeed = (questsDone: ReadonlySet<string>) => DATA.herbsPerSeed / 1.05 / (questsDone.has('Fairytale I - Growing Pains') ? 1 : 1.1);
+const herbsPerSeed = (questsDone: ReadonlySet<string>) => DATA.herbsPerSeed / 1.05 / ([...questsDone].some((q) => key(q) === key('Fairytale I - Growing Pains')) ? 1 : 1.1);
 
 export function herbRun(farming: number, questsDone: ReadonlySet<string>, prices: PriceView): HerbRun | null {
   const patches = openPatches(farming, questsDone), compost = prices.buy('Ultracompost')?.price;

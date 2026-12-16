@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { known, stepById } from '../../data';
 import {
   emptyProgress, exportFileName, exportProgress, gameModeOf, importProgress, loadProgress, normalizeProgress, saveProgress, STORAGE_KEY,
-  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withLevel, withNote, withStep, withTrainingGoal,
+  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withHerbRun, withLevel, withNote, withStep, withTrainingGoal,
 } from './progress';
 import { retiredStep } from '../../../tests/fixtures/retiredSteps';
 
@@ -122,6 +122,12 @@ describe('progress: storage', () => {
     expect(withTrainingGoal(withTrainingGoal(p, 'ranged', 'balanced'), 'cooking', 'balanced').trainingGoals).toBeUndefined();
     const n = normalizeProgress({ version: 3, steps: {}, trainingGoals: { ranged: 'coins', magic: 'fast', cooking: 'balanced' } }, known)!;
     expect(n.progress.trainingGoals).toEqual({ ranged: 'coins' });
+  });
+
+  it('keeps the herb run planting time and drops a broken one', () => {
+    const at = '2026-12-16T10:00:00.000Z';
+    expect(normalizeProgress(withHerbRun(emptyProgress(), at), known)!.progress.herbRunAt).toBe(at);
+    expect(normalizeProgress({ version: 3, steps: {}, herbRunAt: 'soon' }, known)!.progress.herbRunAt).toBeUndefined();
   });
 
   it('is saved and read', () => {
