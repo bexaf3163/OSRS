@@ -3564,7 +3564,7 @@
       "id": "fa-tithe",
       "skill": "farming",
       "from": 34,
-      "to": 99,
+      "to": 54,
       "name": "Tithe Farm",
       "members": true,
       "needs": [
@@ -3575,15 +3575,67 @@
         }
       ],
       "xph": [
-        90000,
-        100000
+        28273,
+        28980
       ],
       "effort": "medium",
       "cost": "free",
       "risk": "none",
       "where": "Tithe Farm (Hosidius)",
-      "note": "The wiki's figures are for level 74+; at 34 it is noticeably slower.",
-      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Farming_training",
+      "note": "Plant, water and harvest Golovanova seeds, the best tier at this level. The Wiki gives 28,273 XP an hour for its basic run of 20 plants, and 28,980 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Tithe_Farm/Strategies",
+      "place": "Tithe Farm"
+    },
+    {
+      "id": "fa-tithe-54",
+      "skill": "farming",
+      "from": 54,
+      "to": 74,
+      "name": "Tithe Farm (Bologano seeds)",
+      "members": true,
+      "needs": [
+        {
+          "type": "skill",
+          "skill": "farming",
+          "min": 54
+        }
+      ],
+      "xph": [
+        65970,
+        67619
+      ],
+      "effort": "medium",
+      "cost": "free",
+      "risk": "none",
+      "where": "Tithe Farm (Hosidius)",
+      "note": "Plant, water and harvest Bologano seeds, the best tier at this level. The Wiki gives 65,970 XP an hour for its basic run of 20 plants, and 67,619 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Tithe_Farm/Strategies",
+      "place": "Tithe Farm"
+    },
+    {
+      "id": "fa-tithe-74",
+      "skill": "farming",
+      "from": 74,
+      "to": null,
+      "name": "Tithe Farm (Logavano seeds)",
+      "members": true,
+      "needs": [
+        {
+          "type": "skill",
+          "skill": "farming",
+          "min": 74
+        }
+      ],
+      "xph": [
+        108380,
+        111090
+      ],
+      "effort": "medium",
+      "cost": "free",
+      "risk": "none",
+      "where": "Tithe Farm (Hosidius)",
+      "note": "Plant, water and harvest Logavano seeds, the best tier at this level. The Wiki gives 108,380 XP an hour for its basic run of 20 plants, and 111,090 with the farmer's outfit (OSRS Wiki Tithe Farm/Strategies, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Tithe_Farm/Strategies",
       "place": "Tithe Farm"
     },
     {
