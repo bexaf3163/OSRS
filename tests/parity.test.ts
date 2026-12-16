@@ -62,7 +62,7 @@ describe('readiness and the unified requirements give one answer', () => {
         }
         for (const it of preflightItems(step)) {
           if (it.id === COINS || nameKey(it.nameEn) === 'coins') continue;
-          const row = r.requirements.find((x) => x.kind === 'item' && x.label.startsWith(it.nameEn));
+          const row = r.requirements.find((x) => x.kind === 'item' && x.item === it.nameEn);
           if (!row) continue;
           const alt = ownAlternatives(it);
           const req: Requirement = it.equip
