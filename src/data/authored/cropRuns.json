@@ -1,0 +1,209 @@
+{
+  "growMinutes": 80,
+  "runMinutes": [
+    5,
+    10
+  ],
+  "herbsPerSeed": 8.8,
+  "sources": {
+    "herbs": "https://oldschool.runescape.wiki/w/Herb_patch/Seeds (revision 15322384): level, plant XP, harvest XP per herb; 8.8 herbs per seed with ultracompost, magic secateurs and the Farming cape",
+    "run": "https://oldschool.runescape.wiki/w/Farming_runs (revision 15403911): a herb-only run takes 5 to 10 minutes, after a break of about 80 minutes"
+  },
+  "herbs": [
+    {
+      "seed": "Guam seed",
+      "level": 9,
+      "product": "Grimy guam leaf",
+      "plantXp": 11,
+      "harvestXp": 12.5,
+      "url": "https://oldschool.runescape.wiki/w/Guam_seed"
+    },
+    {
+      "seed": "Marrentill seed",
+      "level": 14,
+      "product": "Grimy marrentill",
+      "plantXp": 13.5,
+      "harvestXp": 15,
+      "url": "https://oldschool.runescape.wiki/w/Marrentill_seed"
+    },
+    {
+      "seed": "Tarromin seed",
+      "level": 19,
+      "product": "Grimy tarromin",
+      "plantXp": 16,
+      "harvestXp": 18,
+      "url": "https://oldschool.runescape.wiki/w/Tarromin_seed"
+    },
+    {
+      "seed": "Harralander seed",
+      "level": 26,
+      "product": "Grimy harralander",
+      "plantXp": 21.5,
+      "harvestXp": 24,
+      "url": "https://oldschool.runescape.wiki/w/Harralander_seed"
+    },
+    {
+      "seed": "Ranarr seed",
+      "level": 32,
+      "product": "Grimy ranarr weed",
+      "plantXp": 27,
+      "harvestXp": 30.5,
+      "url": "https://oldschool.runescape.wiki/w/Ranarr_seed"
+    },
+    {
+      "seed": "Toadflax seed",
+      "level": 38,
+      "product": "Grimy toadflax",
+      "plantXp": 34,
+      "harvestXp": 38.5,
+      "url": "https://oldschool.runescape.wiki/w/Toadflax_seed"
+    },
+    {
+      "seed": "Irit seed",
+      "level": 44,
+      "product": "Grimy irit leaf",
+      "plantXp": 43,
+      "harvestXp": 48.5,
+      "url": "https://oldschool.runescape.wiki/w/Irit_seed"
+    },
+    {
+      "seed": "Avantoe seed",
+      "level": 50,
+      "product": "Grimy avantoe",
+      "plantXp": 54.5,
+      "harvestXp": 61.5,
+      "url": "https://oldschool.runescape.wiki/w/Avantoe_seed"
+    },
+    {
+      "seed": "Kwuarm seed",
+      "level": 56,
+      "product": "Grimy kwuarm",
+      "plantXp": 69,
+      "harvestXp": 78,
+      "url": "https://oldschool.runescape.wiki/w/Kwuarm_seed"
+    },
+    {
+      "seed": "Snapdragon seed",
+      "level": 62,
+      "product": "Grimy snapdragon",
+      "plantXp": 87.5,
+      "harvestXp": 98.5,
+      "url": "https://oldschool.runescape.wiki/w/Snapdragon_seed"
+    },
+    {
+      "seed": "Huasca seed",
+      "level": 65,
+      "product": "Grimy huasca",
+      "plantXp": 86.5,
+      "harvestXp": 110,
+      "url": "https://oldschool.runescape.wiki/w/Huasca_seed"
+    },
+    {
+      "seed": "Cadantine seed",
+      "level": 67,
+      "product": "Grimy cadantine",
+      "plantXp": 106.5,
+      "harvestXp": 120,
+      "url": "https://oldschool.runescape.wiki/w/Cadantine_seed"
+    },
+    {
+      "seed": "Lantadyme seed",
+      "level": 73,
+      "product": "Grimy lantadyme",
+      "plantXp": 134.5,
+      "harvestXp": 151.5,
+      "url": "https://oldschool.runescape.wiki/w/Lantadyme_seed"
+    },
+    {
+      "seed": "Dwarf weed seed",
+      "level": 79,
+      "product": "Grimy dwarf weed",
+      "plantXp": 170.5,
+      "harvestXp": 192,
+      "url": "https://oldschool.runescape.wiki/w/Dwarf_weed_seed"
+    },
+    {
+      "seed": "Torstol seed",
+      "level": 85,
+      "product": "Grimy torstol",
+      "plantXp": 199.5,
+      "harvestXp": 224.5,
+      "url": "https://oldschool.runescape.wiki/w/Torstol_seed"
+    }
+  ],
+  "patches": [
+    {
+      "name": "Falador",
+      "unlock": null,
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Falador_farm"
+    },
+    {
+      "name": "Catherby",
+      "unlock": null,
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Catherby"
+    },
+    {
+      "name": "Ardougne",
+      "unlock": null,
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Ardougne"
+    },
+    {
+      "name": "Port Phasmatys",
+      "unlock": {
+        "quest": "Priest in Peril"
+      },
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Port_Phasmatys"
+    },
+    {
+      "name": "Hosidius",
+      "unlock": null,
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Hosidius"
+    },
+    {
+      "name": "Civitas illa Fortis",
+      "unlock": {
+        "quest": "Children of the Sun"
+      },
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Civitas_illa_Fortis"
+    },
+    {
+      "name": "Troll Stronghold",
+      "unlock": {
+        "quest": "My Arm's Big Adventure"
+      },
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Troll_Stronghold_(location)"
+    },
+    {
+      "name": "Weiss",
+      "unlock": {
+        "quest": "Making Friends with My Arm"
+      },
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Weiss"
+    },
+    {
+      "name": "Farming Guild",
+      "unlock": {
+        "skill": "farming",
+        "level": 65
+      },
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Farming_Guild"
+    },
+    {
+      "name": "Harmony Island",
+      "unlock": {
+        "diary": "Morytania Elite"
+      },
+      "tile": null,
+      "url": "https://oldschool.runescape.wiki/w/Harmony_Island"
+    }
+  ]
+}
