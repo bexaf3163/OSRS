@@ -5,10 +5,11 @@ import { useBridge } from '../../state/bridge';
 import { useStore } from '../../state/store';
 import { usePriceView } from '../../state/hooks/usePriceView';
 import { herbRun } from '../../domain/training/cropRuns';
+import { NavigateButton } from '../../ui/NavigateButton';
 
 export function HerbRunCard() {
   const { mode, progress, setHerbRun } = useStore();
-  const { stats, questsDone } = useBridge();
+  const { stats, questsDone, enabled } = useBridge();
   const prices = usePriceView(mode === 'members');
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -23,7 +24,9 @@ export function HerbRunCard() {
   const herb = run.herb.seed.replace(/ seed$/, '');
   return (
     <section className="plaque plaque-tip" aria-label="Herb run">
-      <p><strong>{left > 0 ? `Herb run in ${left} min` : 'Herb run ready'}</strong> · {herb} in {run.patches.map((p) => p.name).join(', ')}</p>
+      <p><strong>{left > 0 ? `Herb run in ${left} min` : 'Herb run ready'}</strong> · {herb} in {run.patches.map((p, i) => (
+        <span key={p.name}>{i ? ', ' : ''}{p.name}{enabled && <> <NavigateButton target={{ label: `${p.name} herb patch`, ...p.tile }} compact /></>}</span>
+      ))}</p>
       <p className="muted small">
         About {run.net.toLocaleString('en-US')} gp and {run.xp.toLocaleString('en-US')} Farming XP after seeds, ultracompost and tax;
         {' '}{run.minutes.fast} to {run.minutes.slow} minutes. <a href={run.herb.url} target="_blank" rel="noreferrer">{herb} on the Wiki</a>
