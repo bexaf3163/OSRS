@@ -25,7 +25,9 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', "Rat's tail", 'Burnt meat', 'R
   // Devious Minds: the abyssal walkers drop the large pouch (an item-only money method).
   'Large pouch',
   // A Taste of Hope: Veliaf hands the rod back.
-  'Rod of Ivandis']);
+  'Rod of Ivandis',
+  // The Path of Glouphrie: the dungeon key and the crystal chime are found or made in the quest.
+  'Key (Tree Gnome Village Dungeon)', 'Crystal chime']);
 // Sold only by the Slayer Equipment shop, never on the exchange: the gate prices them from the shop row in the item data.
 const SHOP_ONLY = new Set(['Ice cooler', 'Fishing explosive']);
 

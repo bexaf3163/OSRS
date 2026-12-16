@@ -7140,6 +7140,75 @@
       "magicBonus": 0
     },
     {
+      "name": "Warped Terrorbird",
+      "version": "Level 96",
+      "combat": 96,
+      "members": true,
+      "hitpoints": 150,
+      "attackLevel": 40,
+      "strengthLevel": 90,
+      "defenceLevel": 20,
+      "magicLevel": 60,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 50,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 62
+      },
+      "attackStyle": "ranged",
+      "maxHit": 10,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Warped Terrorbird",
+      "version": "Level 138",
+      "combat": 138,
+      "members": true,
+      "hitpoints": 200,
+      "attackLevel": 70,
+      "strengthLevel": 150,
+      "defenceLevel": 60,
+      "magicLevel": 160,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 50,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 62
+      },
+      "attackStyle": "ranged",
+      "maxHit": 16,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Evil Creature",
+      "version": "Standard",
+      "combat": 1,
+      "members": true,
+      "hitpoints": 1,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

@@ -795,6 +795,9 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Fairytale I - Growing Pains': { revision: 15432795, flow: { consumes: [{ name: 'Secateurs', count: 1 }],
     receives: [{ name: 'Magic secateurs', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Harpert takes the coins, the tablet enchants the sickle and the rod becomes the flail. Vertida kills the abomination.
-  'A Taste of Hope': { revision: 15365042, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [],
+  'A Taste of Hope': { revision: 15436085, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [],
     unknownItems: ['Rod of Ivandis'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The crossbow and mith grapple only cross the river and are kept; the key, discs and crystal chime are made or found in the quest.
+  'The Path of Glouphrie': { revision: 15374620, flow: { consumes: [], receives: [], unknownItems: ['Key (Tree Gnome Village Dungeon)', 'Crystal chime'],
+    uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

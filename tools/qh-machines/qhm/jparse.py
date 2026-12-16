@@ -289,8 +289,11 @@ class Parser:
             self.next()
             return None
         if tok == ('op', '{'):
-            self.skip_balanced('{', '}')
-            return ('skip', '{...}')
+            # a nested block (The Path of Glouphrie's sections): its statements run, its names end with it
+            self.next()
+            body = self.block()
+            self.expect('}')
+            return ('block', body)
         if tok == ('id', 'if') and self.peek(1) == ('op', '(') and self.peek(2) in (('id', 'client'), ('id', 'questHelperPlugin')):
             # if (client.getRealSkillLevel(...) >= n) { x = A; } else { x = B; }: the live client picks one definition,
             # which a generator cannot know; the else one asks the least of the player (Royal Trouble: coal, no

@@ -4363,6 +4363,43 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bronze_brutal"
   },
   {
+    "id": 9174,
+    "nameEn": "Bronze crossbow",
+    "examine": "A bronze crossbow.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_crossbow.png",
+    "value": 73,
+    "highAlch": 43,
+    "lowAlch": 29,
+    "buyLocations": [
+      {
+        "shopName": "Crossbow Shop (Keldagrim)",
+        "location": "Keldagrim Palace",
+        "owner": "Hirko",
+        "price": 219,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Crossbow Shop (Dwarven Mine)",
+        "location": "Dwarven Mines",
+        "owner": "Hura",
+        "price": 262,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Crossbow Shop (White Wolf Mountain)",
+        "location": "White Wolf Mountain",
+        "owner": "Holoy",
+        "price": 262,
+        "stock": 0,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bronze_crossbow"
+  },
+  {
     "id": 806,
     "nameEn": "Bronze dart",
     "examine": "A deadly throwing dart with a bronze tip.",
@@ -7591,6 +7628,15 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Crushed_nest"
+  },
+  {
+    "id": 28577,
+    "nameEn": "Crystal chime",
+    "examine": "It makes a sound.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Crystal_chime.png",
+    "value": 3000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crystal_chime"
   },
   {
     "id": 23762,
@@ -15015,6 +15061,15 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Kebab"
+  },
+  {
+    "id": 293,
+    "nameEn": "Key (Tree Gnome Village Dungeon)",
+    "examine": "I found this in a cave beneath the Tree Gnome Village (used in the Waterfall Quest).",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Key_(Tree_Gnome_Village_Dungeon).png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Key_(Tree_Gnome_Village_Dungeon)"
   },
   {
     "id": 4591,

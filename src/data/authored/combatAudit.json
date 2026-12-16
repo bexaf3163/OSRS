@@ -4390,6 +4390,45 @@
       "evidence": [
         "OSRS Wiki A Taste of Hope (rev 15365042), its quick guide, Ranis Drakan (rev 15403543) and Ivandis flail (rev 15403675), read 2026-12-16."
       ]
+    },
+    {
+      "stepId": "S9-132",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "The Path of Glouphrie: the evil creature, then three Warped Terrorbirds in the Poison Waste Dungeon.",
+      "enemies": [
+        {
+          "name": "Evil Creature",
+          "level": 1,
+          "maxHit": 1,
+          "table": true
+        },
+        {
+          "name": "Warped Terrorbird",
+          "level": 138,
+          "maxHit": 16,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.18",
+        "1.11"
+      ],
+      "assumptions": [
+        "The evil creature has 1 Hitpoint. The three level 138 terrorbirds are fought one at a time behind the pillars with the crystal chime carried; they swap to the style you are not praying against, so no prayer is counted."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Earmuffs or a Slayer helmet with Protect from Missiles stop the level 96 terrorbirds on the way through the dungeon."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.216.0: new quest; Warped Terrorbird and Evil Creature are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki The Path of Glouphrie (rev 15374620), its quick guide (rev 15172868) and Warped terrorbird (rev 15416367), read 2026-12-17."
+      ]
     }
   ]
 }

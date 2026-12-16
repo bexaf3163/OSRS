@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-123 stages: 95 retained, 27 revised, 0 with a branch, 1 deferred.
+124 stages: 96 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -131,6 +131,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-126 A Ruff Situation | quest-fight | yes | Outlaw (A Ruff Situation) (23), Outlaw (A Ruff Situation) (22) | melee | Outlaw (A Ruff Situation) | Trout 3 | Retain |
 | S9-129 Perilous Moons | quest-fight | yes | Sulphur Nagua (Perilous Moons) (98), Blue Moon (329), Blood Moon (329), Eclipse Moon (329) | melee | Sulphur Nagua (Perilous Moons), Blue Moon, Blood Moon, Eclipse Moon | Shark 20 | Retain |
 | S9-131 A Taste of Hope | quest-fight | yes | Ranis Drakan (233), Vyrewatch (87) | melee | Ranis Drakan | Shark 20 | Retain |
+| S9-132 The Path of Glouphrie | quest-fight | yes | Evil Creature (1), Warped Terrorbird (138) | melee | Warped Terrorbird, Evil Creature | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2929,4 +2930,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki A Taste of Hope (rev 15365042), its quick guide, Ranis Drakan (rev 15403543) and Ivandis flail (rev 15403675), read 2026-12-16.
+
+## S9-132 The Path of Glouphrie
+
+**Retain.** The Path of Glouphrie: the evil creature, then three Warped Terrorbirds in the Poison Waste Dungeon.
+
+Quest stage lines: 0.18, 1.11.
+
+Assumptions:
+
+- The evil creature has 1 Hitpoint. The three level 138 terrorbirds are fought one at a time behind the pillars with the crystal chime carried; they swap to the style you are not praying against, so no prayer is counted.
+
+Alternatives:
+
+- Earmuffs or a Slayer helmet with Protect from Missiles stop the level 96 terrorbirds on the way through the dungeon.
+
+Changed:
+
+- 2.216.0: new quest; Warped Terrorbird and Evil Creature are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki The Path of Glouphrie (rev 15374620), its quick guide (rev 15172868) and Warped terrorbird (rev 15416367), read 2026-12-17.
 

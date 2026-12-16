@@ -128,7 +128,7 @@ class Unk:
 class Section:
     """A quest section object (The Path of Glouphrie's StartingOff): setup(quest) builds its steps in its own fields."""
     def __init__(self, typ):
-        self.typ, self.env = typ, None
+        self.typ, self.env, self.name = typ, None, None
 
 
 QUEST_REF = Unk('quest')  # a section's `quest` parameter: its fields are the main class's
@@ -240,6 +240,21 @@ class Interp:
             if self.depth > 0 and name in self.env:
                 self.shadowed.setdefault(name, self.env[name])
             self.bind(name, val)
+        elif k == 'block':
+            # shortcut: blocks run only inside sections; Recruitment Drive's room blocks would add 17 leaves without
+            # stage lines, run them everywhere once S9-70 has its room lines
+            if not self.sections:
+                return
+            before = dict(self.env)
+            for x in s[1]:
+                self.stmt(x)
+            # Java block scope: a name declared in the block ends with it; assignments to outer names stay
+            for x in s[1]:
+                if x and x[0] == 'decl':
+                    if x[1] in before:
+                        self.env[x[1]] = before[x[1]]
+                    else:
+                        self.env.pop(x[1], None)
         elif k == 'multi':
             for x in s[1]:
                 self.stmt(x)
@@ -263,6 +278,9 @@ class Interp:
     def bind(self, name, val):
         self.env[name] = val
         if isinstance(val, Step) and val.name is None:
+            # a section's step is named after its section: two sections may each have a `talk`
+            val.name = '%s.%s' % (self.sections[-1].name, name) if self.sections else name
+        if isinstance(val, Section) and val.name is None:
             val.name = name
 
     # ------------------------------------------------------------ expressions
@@ -906,6 +924,9 @@ class Interp:
         if name == 'copy':
             c = Step(st.kind)
             c.default, c.entries, c.lock, c.subs = st.default, list(st.entries), st.lock, list(st.subs)
+            for attr in ('typ', 'wp', 'ids', 'text'):  # a copy keeps the original's place and text (Glouphrie's ladder)
+                if hasattr(st, attr):
+                    setattr(c, attr, getattr(st, attr))
             return c
         # the other step methods are a "fluent" interface (they return the same step) or stubs
         return st

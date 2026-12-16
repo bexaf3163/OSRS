@@ -71127,21 +71127,41 @@
       {
        "t": "Ask the Costumer in the theatre cellar about the hidden passage.",
        "s": "Ask the Costumer about the hidden passage.",
+       "hl": {
+        "npc": [
+         13837
+        ]
+       },
        "k": "talkToCostumerAboutHiddenPassage"
       },
       {
        "t": "Ask the Costumer in the theatre cellar about the stained costume.",
        "s": "Ask the Costumer about the stained costume.",
+       "hl": {
+        "npc": [
+         13837
+        ]
+       },
        "k": "talkToCostumerAboutStainedCostume"
       },
       {
        "t": "Ask the Costumer in the theatre cellar about the poison.",
        "s": "Ask the Costumer about the poison.",
+       "hl": {
+        "npc": [
+         13837
+        ]
+       },
        "k": "talkToCostumerAboutPoison"
       },
       {
        "t": "Ask the Costumer in the theatre cellar about the actors.",
        "s": "Ask the Costumer about the actors.",
+       "hl": {
+        "npc": [
+         13837
+        ]
+       },
        "k": "talkToCostumerAboutActors"
       },
       {
@@ -134032,6 +134052,11 @@
       {
        "t": "Return to Aemilia and Francis with the cloth.",
        "s": "Return to Aemilia and Francis with the cloth.",
+       "hl": {
+        "npc": [
+         14213
+        ]
+       },
        "k": "returnToTheParentsWithCloth"
       }
      ],
@@ -134118,6 +134143,11 @@
       {
        "t": "Return to Aemilia and Francis with the boy.",
        "s": "Return to Aemilia and Francis with the boy.",
+       "hl": {
+        "npc": [
+         14213
+        ]
+       },
        "k": "returnToTheParentsWithBoy"
       }
      ],
@@ -134234,6 +134264,11 @@
       {
        "t": "Enter the cave west of Auburnvale again.",
        "s": "Enter the cave west of Auburnvale again.",
+       "hl": {
+        "obj": [
+         56439
+        ]
+       },
        "k": "enterCave2"
       },
       {
@@ -134274,6 +134309,11 @@
       {
        "t": "Enter the cave west of Auburnvale again.",
        "s": "Enter the cave west of Auburnvale again.",
+       "hl": {
+        "obj": [
+         56439
+        ]
+       },
        "k": "enterCave2"
       }
      ]
@@ -134705,11 +134745,21 @@
       {
        "t": "Cross the gangplank to Bill Teach's ship.",
        "s": "Cross the gangplank to Bill Teach's ship.",
+       "hl": {
+        "obj": [
+         11209
+        ]
+       },
        "k": "moveToCapt2"
       },
       {
        "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
        "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "hl": {
+        "npc": [
+         4016
+        ]
+       },
        "k": "moveToMos2"
       },
       {
@@ -134765,11 +134815,21 @@
       {
        "t": "Cross the gangplank to Bill Teach's ship.",
        "s": "Cross the gangplank to Bill Teach's ship.",
+       "hl": {
+        "obj": [
+         11209
+        ]
+       },
        "k": "moveToCapt2"
       },
       {
        "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
        "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "hl": {
+        "npc": [
+         4016
+        ]
+       },
        "k": "moveToMos2"
       },
       {
@@ -135035,6 +135095,11 @@
       {
        "t": "Cross the gangplank to Bill Teach's ship.",
        "s": "Cross the gangplank to Bill Teach's ship.",
+       "hl": {
+        "obj": [
+         11209
+        ]
+       },
        "k": "moveToCapt3"
       },
       {
@@ -135055,11 +135120,21 @@
       {
        "t": "Talk to Bill Teach to travel to Mos Le'Harmless.",
        "s": "Talk to Bill Teach to travel to Mos Le'Harmless.",
+       "hl": {
+        "npc": [
+         4016
+        ]
+       },
        "k": "moveToMos3"
       },
       {
        "t": "Talk to Brother Tranquility to travel to Harmony.",
        "s": "Talk to Brother Tranquility to travel to Harmony.",
+       "hl": {
+        "npc": [
+         550
+        ]
+       },
        "k": "tranqTpToHarmony3"
       },
       {
@@ -175725,6 +175800,1329 @@
        "hl": {
         "npc": [
          8216
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-132": {
+   "var": [
+    "varbit",
+    15288
+   ],
+   "route": [
+    {
+     "title": "Bolren's Little Dumpling",
+     "steps": [
+      "Talk to King Bolren in the Tree Gnome Village. Dialogue: \"Yes.\"",
+      "Squeeze through the loose railing to the south-west, and then run east to the ladder down to the Tree Gnome Village dungeon.",
+      "Run west and talk to Golrie about anti-illusion devices. Dialogue: \"I need your help with a device.\"",
+      "Enter the storeroom via the tunnel in the eastern area of the dungeon.",
+      "Push the monolith north.",
+      "Search the nearby chest for some discs.",
+      "Push the south-west monolith north.",
+      "Push the north-west monolith east.",
+      "Search the two chests by the northern tunnel.",
+      "Push the small monolith south.",
+      "Push the north-west monolith west.",
+      "Search the chest for the strongroom key and crystal chime seed.",
+      "Click on the singing bowl to create the crystal chime from the seed. You may have to instead select the 'Sing-crystal' on the singing bowl to complete this step.",
+      "Push the south-east monolith west.",
+      "Enter the strongroom to the west.",
+      "Click the book on the lectern and watch each cutscene by selecting the chapter headers. (NOTE: DROPPED ITEMS WILL DISAPPEAR AFTER THE CUTSCENE)",
+      "Operate Yewnock's machine.",
+      "Referencing the table to the right, insert discs on the left side of the machine to equal the values on the right side. Use Yewnock's exchanger to obtain shapes of lesser values. (NOTE: PICK UP ANY ITEMS YOU'VE DROPPED PRIOR TO CONFIRMING THE DISCS IN YEWNOCK'S MACHINE). If you are having trouble, see the full guide here.",
+      "Return to King Bolren and kill the evil creature.",
+      "Talk to him again."
+     ]
+    },
+    {
+     "title": "The Warped Depths",
+     "steps": [
+      "Use the Spirit Tree to travel to the Tree Gnome Stronghold.",
+      "Make your way to the Grand Tree and climb up the ladder once.",
+      "Talk to Gianne jnr. in the north-west corner. Dialogue: \"I need your help finding a certain gnome.\"",
+      "Make your way to the Galarpos Mountains just east of the Poison Waste. The quickest way to travel there is by using the fairy ring code and then running north-west. Alternatively, teleporting to Castle Wars via ring of dueling, then heading south-west alongside the river is also fairly quick.",
+      "Use a crossbow and mith grapple on the tree in the middle of the river to cross into the mountains.",
+      "Talk to Longramble.",
+      "Talk to the dying spirit tree.",
+      "Use the crystal chime on the tree. Note: Keep the Crystal chime in your inventory after this, as it needs to be in your inventory to damage the dungeon monsters.",
+      "Talk to the tree.",
+      "Go west into the Poison Waste Dungeon entrance by entering the sewer and climbing up the ladder.",
+      "Travel through the dungeon until you reach a room with a pit in the centre that is connected to three other rooms.",
+      "Enter the east room and kill the three blue Warped Terrorbirds.",
+      "Finish the final dialogue with Hazelmere to complete the quest."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to King Bolren in the Tree Gnome Village to start the quest.",
+       "s": "Talk to King Bolren in the Tree Gnome Village to start the quest.",
+       "k": "startingOff.talkToKingBolren",
+       "at": [
+        2542,
+        3169,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4963
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to King Bolren again.",
+       "s": "Talk to King Bolren again.",
+       "k": "startingOff.talkToKingBolrenAgain",
+       "at": [
+        2542,
+        3169,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4963
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Climb down the ladder to the Tree Gnome Village dungeon.",
+       "s": "Climb down into the Tree Gnome Village dungeon",
+       "k": "startingOff.climbDownIntoTreeGnomeVillageDungeon",
+       "at": [
+        2533,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5250
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren, then run east to the dungeon ladder.",
+       "s": "Squeeze through the loose railing",
+       "k": "startingOff.enterTreeGnomeVillageMazeFromMiddle",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Talk to Golrie in the Tree Gnome Village dungeon. Dialogue: \"I need your help with a device.\"",
+       "s": "Talk to Golrie in the dungeon",
+       "k": "startingOff.talk",
+       "at": [
+        2580,
+        4450,
+        0
+       ],
+       "hl": {
+        "npc": [
+         892
+        ]
+       }
+      },
+      {
+       "t": "Get the Tree Gnome Village dungeon key from the crate to the north-east.",
+       "s": "Get the dungeon key from the crate to the north-east",
+       "k": "startingOff.getKey",
+       "at": [
+        2548,
+        9565,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1990
+        ]
+       }
+      },
+      {
+       "t": "Unlock the gate with the Tree Gnome Village dungeon key, then talk to Golrie again.",
+       "s": "Unlock the gate to Golrie",
+       "k": "startingOff.unlockDoor",
+       "at": [
+        2515,
+        9575,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1991
+        ]
+       }
+      },
+      {
+       "t": "You'll need to talk to Golrie again after giving him the key.",
+       "s": "You'll need to talk to Golrie again after giving him the key.",
+       "k": "startingOff.talkPreRovingElves",
+       "at": [
+        2514,
+        9580,
+        0
+       ],
+       "hl": {
+        "npc": [
+         892
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Climb down the ladder to the Tree Gnome Village dungeon.",
+       "s": "Climb down into the Tree Gnome Village dungeon",
+       "k": "unveilEvil.climbIntoDungeon",
+       "at": [
+        2533,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5250
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren.",
+       "s": "Squeeze through the loose railing",
+       "k": "unveilEvil.squeezeThroughRailing",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enter",
+       "at": [
+        2608,
+        4451,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enterStoreroomPreRovingElves",
+       "at": [
+        2544,
+        9571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Climb down the ladder to the Tree Gnome Village dungeon.",
+       "s": "Climb down into the Tree Gnome Village dungeon",
+       "k": "unveilEvil.climbIntoDungeon",
+       "at": [
+        2533,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5250
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren.",
+       "s": "Squeeze through the loose railing",
+       "k": "unveilEvil.squeezeThroughRailing",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enter",
+       "at": [
+        2608,
+        4451,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enterStoreroomPreRovingElves",
+       "at": [
+        2544,
+        9571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Solve the monolith puzzle in the storeroom: push the monoliths and search the chests for discs, the strongroom key and the crystal chime seed (Wiki quick guide).",
+       "s": "Solve the monolith puzzle in the storeroom",
+       "k": "unveilEvil.solveMonolithPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Climb down the ladder to the Tree Gnome Village dungeon.",
+       "s": "Climb down into the Tree Gnome Village dungeon",
+       "k": "unveilEvil.climbIntoDungeon",
+       "at": [
+        2533,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5250
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren.",
+       "s": "Squeeze through the loose railing",
+       "k": "unveilEvil.squeezeThroughRailing",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enter",
+       "at": [
+        2608,
+        4451,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enterStoreroomPreRovingElves",
+       "at": [
+        2544,
+        9571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Solve the monolith puzzle in the storeroom: push the monoliths and search the chests for discs, the strongroom key and the crystal chime seed (Wiki quick guide).",
+       "s": "Solve the monolith puzzle in the storeroom",
+       "k": "unveilEvil.solveMonolithPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Climb down the ladder to the Tree Gnome Village dungeon.",
+       "s": "Climb down into the Tree Gnome Village dungeon",
+       "k": "unveilEvil.climbIntoDungeon",
+       "at": [
+        2533,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5250
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren.",
+       "s": "Squeeze through the loose railing",
+       "k": "unveilEvil.squeezeThroughRailing",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enter",
+       "at": [
+        2608,
+        4451,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enterStoreroomPreRovingElves",
+       "at": [
+        2544,
+        9571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Solve the monolith puzzle in the storeroom: push the monoliths and search the chests for discs, the strongroom key and the crystal chime seed (Wiki quick guide).",
+       "s": "Solve the monolith puzzle in the storeroom",
+       "k": "unveilEvil.solveMonolithPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Climb down the ladder to the Tree Gnome Village dungeon.",
+       "s": "Climb down into the Tree Gnome Village dungeon",
+       "k": "unveilEvil.climbIntoDungeon",
+       "at": [
+        2533,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5250
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren.",
+       "s": "Squeeze through the loose railing",
+       "k": "unveilEvil.squeezeThroughRailing",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enter",
+       "at": [
+        2608,
+        4451,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enterStoreroomPreRovingElves",
+       "at": [
+        2544,
+        9571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Click the lectern.",
+       "s": "Click the lectern.",
+       "k": "unveilEvil.clickLectern",
+       "hl": {
+        "obj": [
+         49673
+        ]
+       }
+      },
+      {
+       "t": "Click Chapter 1 to learn about the mysterious stranger.",
+       "s": "Click Chapter 1 to learn about the mysterious stranger.",
+       "k": "unveilEvil.clickChapter1"
+      },
+      {
+       "t": "Click Chapter 2 to learn about the great king's death.",
+       "s": "Click Chapter 2 to learn about the great king's death.",
+       "k": "unveilEvil.clickChapter2"
+      },
+      {
+       "t": "Click Chapter 3 to learn about the old foe.",
+       "s": "Click Chapter 3 to learn about the old foe.",
+       "k": "unveilEvil.clickChapter3"
+      },
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "unveilEvil.watchLoreCutscene"
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Climb down the ladder to the Tree Gnome Village dungeon.",
+       "s": "Climb down into the Tree Gnome Village dungeon",
+       "k": "unveilEvil.climbIntoDungeon",
+       "at": [
+        2533,
+        3155,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5250
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren.",
+       "s": "Squeeze through the loose railing",
+       "k": "unveilEvil.squeezeThroughRailing",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enterStoreroom",
+       "at": [
+        2608,
+        4451,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Enter the storeroom to the east in the Tree Gnome Village dungeon.",
+       "s": "Enter the storeroom to the east",
+       "k": "unveilEvil.enterStoreroomPreRovingElves",
+       "at": [
+        2544,
+        9571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49620
+        ]
+       }
+      },
+      {
+       "t": "Solve the disc puzzle.",
+       "s": "Solve the disc puzzle.",
+       "k": "unveilEvil.solveYewnocksMachinePuzzle"
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "unveilEvil.watchCutscene"
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Kill the evil creature (level 1) next to King Bolren in the Tree Gnome Village.",
+       "s": "Kill the evil creature by King Bolren",
+       "k": "informKingBolren.kill",
+       "at": [
+        2542,
+        3169,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12477
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the loose railing south-west of King Bolren.",
+       "s": "Squeeze through the loose railing",
+       "k": "informKingBolren.squeezeThroughRailing",
+       "at": [
+        2515,
+        3161,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2186
+        ]
+       }
+      },
+      {
+       "t": "Exit the storeroom.",
+       "s": "Exit the storeroom.",
+       "k": "informKingBolren.exitStoreroom",
+       "hl": {
+        "obj": [
+         49623
+        ]
+       }
+      },
+      {
+       "t": "Exit the dungeon.",
+       "s": "Exit the dungeon.",
+       "k": "informKingBolren.exitDungeonPreRovingElves",
+       "at": [
+        2533,
+        9555,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17387
+        ]
+       }
+      },
+      {
+       "t": "Exit the dungeon.",
+       "s": "Exit the dungeon.",
+       "k": "informKingBolren.exitDungeon",
+       "at": [
+        2597,
+        4435,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5251
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to King Bolren about your next step.",
+       "s": "Talk to King Bolren about your next step.",
+       "k": "informKingBolren.informKingBolren",
+       "at": [
+        2542,
+        3169,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4963
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Climb the ladder in the Grand Tree up to Gianne jnr.",
+       "s": "Climb the Grand Tree to Gianne jnr.",
+       "k": "informKingBolren.climbUpToGianneJnr",
+       "at": [
+        2466,
+        3495,
+        0
+       ]
+      },
+      {
+       "t": "Climb down the Grand Tree ladder to Gianne jnr.",
+       "s": "Climb down to Gianne jnr.",
+       "k": "informKingBolren.climbGrandTreeF3ToF2",
+       "at": [
+        2466,
+        3495,
+        3
+       ]
+      },
+      {
+       "t": "Climb down the Grand Tree ladder to Gianne jnr.",
+       "s": "Climb down to Gianne jnr.",
+       "k": "informKingBolren.climbGrandTreeF2ToF1",
+       "at": [
+        2466,
+        3495,
+        2
+       ]
+      },
+      {
+       "t": "Talk to Gianne jnr. in Tree Gnome Stronghold to ask for Longramble's whereabouts.",
+       "s": "Ask Gianne jnr. where Longramble is",
+       "k": "informKingBolren.talkToGianneJnr",
+       "at": [
+        2439,
+        3502,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2547
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Go to the Galarpos Mountains east of the Poison Waste (fairy ring BKP), then use a crossbow and mith grapple on the tree in the river to cross to Longramble.",
+       "s": "Grapple across the river to Longramble",
+       "k": "findLongramble.goToLongramble",
+       "at": [
+        2333,
+        3081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49590
+        ]
+       }
+      },
+      {
+       "t": "Talk to Longramble.",
+       "s": "Talk to Longramble",
+       "k": "findLongramble.actuallyTalkToLongramble",
+       "at": [
+        2340,
+        3094,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12466
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Go to the Galarpos Mountains east of the Poison Waste (fairy ring BKP), then use a crossbow and mith grapple on the tree in the river to cross to Longramble.",
+       "s": "Grapple across the river to Longramble",
+       "k": "findLongramble.goToLongramble",
+       "at": [
+        2333,
+        3081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49590
+        ]
+       }
+      },
+      {
+       "t": "Talk to Longramble.",
+       "s": "Talk to Longramble",
+       "k": "findLongramble.actuallyTalkToLongramble",
+       "at": [
+        2340,
+        3094,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12466
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to the dying spirit tree next to Longramble.",
+       "s": "Talk to the dying spirit tree",
+       "k": "findLongramble.talk",
+       "at": [
+        2339,
+        3111,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49598
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Talk to the dying spirit tree next to Longramble.",
+       "s": "Talk to the dying spirit tree",
+       "k": "findLongramble.talk",
+       "at": [
+        2339,
+        3111,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49598
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Talk to the dying spirit tree next to Longramble.",
+       "s": "Talk to the dying spirit tree",
+       "k": "findLongramble.talk",
+       "at": [
+        2339,
+        3111,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49598
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Use the Crystal Chime on the Spirit Tree.",
+       "s": "Use the Crystal Chime on the Spirit Tree.",
+       "k": "findLongramble.useCrystalChime",
+       "at": [
+        2339,
+        3111,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49598
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Talk to the dying spirit tree next to Longramble.",
+       "s": "Talk to the dying spirit tree",
+       "k": "findLongramble.talk",
+       "at": [
+        2339,
+        3111,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49598
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Enter the sewer to the west of the Spirit tree.",
+       "s": "Enter the sewer to the west of the Spirit tree.",
+       "k": "theWarpedDepths.enterSewer",
+       "at": [
+        2322,
+        3101,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49868
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer1Ladder",
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the east.",
+       "s": "Climb down the ladder to the east.",
+       "k": "theWarpedDepths.sewer2Ladder",
+       "at": [
+        1529,
+        4236,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49701
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer3Ladder",
+       "at": [
+        1529,
+        4253,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north-west. Re-activate your run if you step in any puddles.",
+       "s": "Climb down the ladder to the north-west",
+       "k": "theWarpedDepths.sewer4Ladder",
+       "at": [
+        1486,
+        4282,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49701
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer5Ladder",
+       "at": [
+        1499,
+        4282,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Go to the boss room to the north. Re-activate your run if you step in any puddles.",
+       "s": "Go to the boss room to the north",
+       "k": "theWarpedDepths.bossDoor",
+       "at": [
+        1506,
+        4319,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49889
+        ]
+       }
+      },
+      {
+       "t": "Kill the three Warped Terrorbirds in the east room with the crystal chime in your bag. Use the pillars to fight one at a time; they swap to the style you are not praying against.",
+       "s": "Kill the three Warped Terrorbirds",
+       "k": "theWarpedDepths.bossStep"
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Enter the sewer to the west of the Spirit tree.",
+       "s": "Enter the sewer to the west of the Spirit tree.",
+       "k": "theWarpedDepths.enterSewer",
+       "at": [
+        2322,
+        3101,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49868
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer1Ladder",
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the east.",
+       "s": "Climb down the ladder to the east.",
+       "k": "theWarpedDepths.sewer2Ladder",
+       "at": [
+        1529,
+        4236,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49701
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer3Ladder",
+       "at": [
+        1529,
+        4253,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north-west. Re-activate your run if you step in any puddles.",
+       "s": "Climb down the ladder to the north-west",
+       "k": "theWarpedDepths.sewer4Ladder",
+       "at": [
+        1486,
+        4282,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49701
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer5Ladder",
+       "at": [
+        1499,
+        4282,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Go to the boss room to the north. Re-activate your run if you step in any puddles.",
+       "s": "Go to the boss room to the north",
+       "k": "theWarpedDepths.bossDoor",
+       "at": [
+        1506,
+        4319,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49889
+        ]
+       }
+      },
+      {
+       "t": "Kill the three Warped Terrorbirds in the east room with the crystal chime in your bag. Use the pillars to fight one at a time; they swap to the style you are not praying against.",
+       "s": "Kill the three Warped Terrorbirds",
+       "k": "theWarpedDepths.bossStep"
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Enter the sewer to the west of the Spirit tree.",
+       "s": "Enter the sewer to the west of the Spirit tree.",
+       "k": "theWarpedDepths.enterSewer",
+       "at": [
+        2322,
+        3101,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49868
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer1Ladder",
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the east.",
+       "s": "Climb down the ladder to the east.",
+       "k": "theWarpedDepths.sewer2Ladder",
+       "at": [
+        1529,
+        4236,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49701
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer3Ladder",
+       "at": [
+        1529,
+        4253,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to the north-west. Re-activate your run if you step in any puddles.",
+       "s": "Climb down the ladder to the north-west",
+       "k": "theWarpedDepths.sewer4Ladder",
+       "at": [
+        1486,
+        4282,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49701
+        ]
+       }
+      },
+      {
+       "t": "Climb up the ladder.",
+       "s": "Climb up the ladder",
+       "k": "theWarpedDepths.sewer5Ladder",
+       "at": [
+        1499,
+        4282,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49700
+        ]
+       }
+      },
+      {
+       "t": "Go to the boss room to the north. Re-activate your run if you step in any puddles.",
+       "s": "Go to the boss room to the north",
+       "k": "theWarpedDepths.bossDoor",
+       "at": [
+        1506,
+        4319,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49889
+        ]
+       }
+      },
+      {
+       "t": "Kill the three Warped Terrorbirds in the east room with the crystal chime in your bag. Use the pillars to fight one at a time; they swap to the style you are not praying against.",
+       "s": "Kill the three Warped Terrorbirds",
+       "k": "theWarpedDepths.bossStep"
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Peek through the heavy door.",
+       "s": "Peek through the heavy door.",
+       "k": "theWarpedDepths.peekHeavyDoor",
+       "hl": {
+        "obj": [
+         49909
+        ]
+       }
+      },
+      {
+       "t": "Watch the final cutscene.",
+       "s": "Watch the final cutscene.",
+       "k": "theWarpedDepths.watchFinalCutscene"
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Talk to Hazelmere. If you didn't have room for all 4 lamps, you can speak to Hazelmere after the quest to recover any lost lamps.",
+       "s": "Talk to Hazelmere to finish the quest",
+       "k": "theWarpedDepths.talkToHazelmere",
+       "at": [
+        2678,
+        3086,
+        1
+       ],
+       "hl": {
+        "npc": [
+         1422
         ]
        }
       }
