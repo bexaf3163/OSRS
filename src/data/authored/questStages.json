@@ -23842,7 +23842,7 @@
      "at": 60,
      "do": [
       {
-       "t": "Get the 3 items Mortifer named, which your quest journal lists. They are 3 in a row from the ordered list of 31 on the Wiki page. Crushed gem (a failed opal cut), Volencia moss (rocks in the Karamja jungle mine north of Shilo) and Red vine worm (dig in McGrubor's Wood) are not on the exchange. Then enter the Grotto in the south of Mort Myre.",
+       "t": "Get the 3 items Mortifer named, which your quest journal lists: 3 in a row from the list of 31 on the Wiki page. Crushed gem, Volencia moss and Red vine worm are not on the exchange. Then enter the Grotto in south Mort Myre.",
        "s": "Get what Mortifer named, then enter the Grotto (south Mort Myre)",
        "at": [
         3440,
