@@ -6,7 +6,8 @@ import type { Point } from './travel';
 /**
  * Template regions of the instances on the route: the Misthalin Mystery manor, Defender of Varrock's Varrock under attack, Cabin Fever's ships and The Heart
  * of Darkness's Amoxliatl arena. Two quest-only areas are added too: Grim Tales' shrunk-down rooms (only the quest's potion reaches them) and Making
- * Friends with My Arm's cave below Weiss (only the quest's hole leads in, and its exit is mined out).
+ * Friends with My Arm's cave below Weiss (only the quest's hole leads in, and its exit is mined out). The deck of the player's boat is the last
+ * (Pandemonium's helm and salvage tiles): the boat sails the sea, so no walk reaches it.
  */
 const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 1600, x1: 1700, y0: 4800, y1: 4880 },
@@ -15,6 +16,7 @@ const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 1344, x1: 1407, y0: 4480, y1: 4543 },
   { x0: 2262, x1: 2286, y0: 5513, y1: 5560 },
   { x0: 2699, x1: 2741, y0: 5777, y1: 5816 },
+  { x0: 3840, x1: 3903, y0: 6400, y1: 6463 },
 ];
 
 export function isInstancedPoint(p: Pick<Point, 'x' | 'y'> | null | undefined): boolean {
