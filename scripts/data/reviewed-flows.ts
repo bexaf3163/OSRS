@@ -158,9 +158,9 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Troll Stronghold': { revision: 15410562, flow: {
     consumes: [], receives: [], unknownItems: ['Prison key', 'Cell key 1', 'Cell key 2'], partialDelivery: false, fromStartOnly: true,
   } },
-  // Nothing is brought (the Wilderness visit carries nothing to lose); the scrying orb is a quest item.
+  // Nothing is brought (the Wilderness visit carries nothing to lose); the scrying orb is a quest item. The reward is the small pouch.
   'Enter the Abyss': { revision: 15292255, flow: {
-    consumes: [], receives: [], unknownItems: ['Scrying orb'], partialDelivery: false, fromStartOnly: true,
+    consumes: [], receives: [{ name: 'Small pouch', count: 1, when: 'complete' }], unknownItems: ['Scrying orb'], partialDelivery: false, fromStartOnly: true,
   } },
   // The vodka and pineapple make the drunk parrot; the logs, grain, chickens and ranarr potion go to Eadgar and Sanfew. The boots and pestle are kept.
   "Eadgar's Ruse": { revision: 15376618, flow: {
@@ -395,9 +395,9 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     receives: [], unknownItems: ['Ring of charos(a)', 'Orchid seed', 'Snowdrop seed', 'Delphinium seed', 'White tree shoot', 'White tree sapling', 'Rose seed', 'Vine seed', 'Rune shards', 'Rune dust', 'Magic plant cure', 'Trolley'],
     uncertainReceipts: ['Plant cure'], partialDelivery: false, fromStartOnly: false,
   } },
-  // The water brews the strong tea; the chisel and pickaxe stay.
+  // The water brews the strong tea; the chisel and pickaxe stay. The reward is a medium pouch when the player has none.
   'Temple of the Eye': { revision: 15304735, flow: {
-    consumes: [{ name: 'Bucket of water', count: 1 }], receives: [],
+    consumes: [{ name: 'Bucket of water', count: 1 }], receives: [{ name: 'Medium pouch', count: 1, when: 'complete' }],
     unknownItems: ['Strong tea', 'Abyssal incantation', 'Unstrung lyre', 'Eye of the abyss'],
     uncertainReceipts: ['Chisel', 'Bronze pickaxe'], partialDelivery: false, fromStartOnly: false,
   } },
