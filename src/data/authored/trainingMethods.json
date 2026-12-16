@@ -414,9 +414,10 @@
     },
     {
       "id": "mi-motherlode",
+      "perHour": { "makes": [{ "name": "Coal", "qty": 209 }] },
       "skill": "mining",
       "from": 30,
-      "to": null,
+      "to": 40,
       "name": "Motherlode Mine",
       "members": true,
       "needs": [
@@ -425,14 +426,173 @@
           "skill": "mining"
         }
       ],
-      "xph": null,
+      "xph": [
+        13000,
+        26000
+      ],
       "effort": "afk",
       "cost": "profit",
       "risk": "none",
-      "where": "Motherlode Mine (Falador)",
-      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Mining_training",
-      "manualSetup": "Reference method: set up the pay-dirt, hopper, sack and bank cycle manually. The complete processing route, yield and personalized rate are not modelled yet.",
-      "note": "The Wiki gives a rate only at level 90 with top gear (about 52,000–62,000 XP/h). Golden nuggets from the sack buy the prospector kit (+2.5% Mining XP) (OSRS Wiki, checked 2026-11-02)."
+      "where": "The Motherlode Mine in the Dwarven Mine under Falador",
+      "note": "Mine the ore veins, put the pay-dirt in the hopper and bank the ores from the sack. The Wiki guide gives 13,000 XP an hour at level 30 from about 215 pay-dirt an hour. The ores per hour are its chances at this level; golden nuggets are not counted (OSRS Wiki Motherlode Mine, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+      "place": "Falador"
+    },
+    {
+      "id": "mi-motherlode-40",
+      "perHour": { "makes": [{ "name": "Gold ore", "qty": 26 }, { "name": "Coal", "qty": 218 }] },
+      "skill": "mining",
+      "from": 40,
+      "to": 50,
+      "name": "Motherlode Mine (level 40)",
+      "members": true,
+      "needs": [
+        {
+          "type": "tool",
+          "skill": "mining"
+        }
+      ],
+      "xph": [
+        26000,
+        33000
+      ],
+      "effort": "afk",
+      "cost": "profit",
+      "risk": "none",
+      "where": "The Motherlode Mine in the Dwarven Mine under Falador",
+      "note": "Mine the ore veins, put the pay-dirt in the hopper and bank the ores from the sack. The Wiki guide gives 26,000 XP an hour at level 40 from about 250 pay-dirt an hour. The ores per hour are its chances at this level; golden nuggets are not counted (OSRS Wiki Motherlode Mine, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+      "place": "Falador"
+    },
+    {
+      "id": "mi-motherlode-50",
+      "perHour": { "makes": [{ "name": "Gold ore", "qty": 61 }, { "name": "Coal", "qty": 294 }] },
+      "skill": "mining",
+      "from": 50,
+      "to": 61,
+      "name": "Motherlode Mine (level 50)",
+      "members": true,
+      "needs": [
+        {
+          "type": "tool",
+          "skill": "mining"
+        }
+      ],
+      "xph": [
+        33000,
+        45000
+      ],
+      "effort": "afk",
+      "cost": "profit",
+      "risk": "none",
+      "where": "The Motherlode Mine in the Dwarven Mine under Falador",
+      "note": "Mine the ore veins, put the pay-dirt in the hopper and bank the ores from the sack. The Wiki guide gives 33,000 XP an hour at level 50 from about 365 pay-dirt an hour. The ores per hour are its chances at this level; golden nuggets are not counted (OSRS Wiki Motherlode Mine, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+      "place": "Falador"
+    },
+    {
+      "id": "mi-motherlode-61",
+      "perHour": { "makes": [{ "name": "Mithril ore", "qty": 88 }, { "name": "Gold ore", "qty": 90 }, { "name": "Coal", "qty": 289 }] },
+      "skill": "mining",
+      "from": 61,
+      "to": 70,
+      "name": "Motherlode Mine (upper floor, level 61)",
+      "members": true,
+      "needs": [
+        {
+          "type": "tool",
+          "skill": "mining"
+        }
+      ],
+      "xph": [
+        45000,
+        48000
+      ],
+      "effort": "afk",
+      "cost": "profit",
+      "risk": "none",
+      "where": "The Motherlode Mine in the Dwarven Mine under Falador",
+      "note": "Mine the ore veins, put the pay-dirt in the hopper and bank the ores from the sack. The Wiki guide gives 45,000 XP an hour at level 61 from about 480 pay-dirt an hour, with the upper floor (level 57 and 100 golden nuggets), a dragon pickaxe and the prospector outfit; a rune pickaxe is slower. The ores per hour are its chances at this level; golden nuggets are not counted (OSRS Wiki Motherlode Mine, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+      "place": "Falador"
+    },
+    {
+      "id": "mi-motherlode-70",
+      "perHour": { "makes": [{ "name": "Adamantite ore", "qty": 22 }, { "name": "Mithril ore", "qty": 123 }, { "name": "Gold ore", "qty": 125 }, { "name": "Coal", "qty": 285 }] },
+      "skill": "mining",
+      "from": 70,
+      "to": 80,
+      "name": "Motherlode Mine (upper floor, level 70)",
+      "members": true,
+      "needs": [
+        {
+          "type": "tool",
+          "skill": "mining"
+        }
+      ],
+      "xph": [
+        48000,
+        52000
+      ],
+      "effort": "afk",
+      "cost": "profit",
+      "risk": "none",
+      "where": "The Motherlode Mine in the Dwarven Mine under Falador",
+      "note": "Mine the ore veins, put the pay-dirt in the hopper and bank the ores from the sack. The Wiki guide gives 48,000 XP an hour at level 70 from about 570 pay-dirt an hour, with the upper floor (level 57 and 100 golden nuggets), a dragon pickaxe and the prospector outfit; a rune pickaxe is slower. The ores per hour are its chances at this level; golden nuggets are not counted (OSRS Wiki Motherlode Mine, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+      "place": "Falador"
+    },
+    {
+      "id": "mi-motherlode-80",
+      "perHour": { "makes": [{ "name": "Adamantite ore", "qty": 58 }, { "name": "Mithril ore", "qty": 153 }, { "name": "Gold ore", "qty": 151 }, { "name": "Coal", "qty": 256 }] },
+      "skill": "mining",
+      "from": 80,
+      "to": 90,
+      "name": "Motherlode Mine (upper floor, level 80)",
+      "members": true,
+      "needs": [
+        {
+          "type": "tool",
+          "skill": "mining"
+        }
+      ],
+      "xph": [
+        52000,
+        59000
+      ],
+      "effort": "afk",
+      "cost": "profit",
+      "risk": "none",
+      "where": "The Motherlode Mine in the Dwarven Mine under Falador",
+      "note": "Mine the ore veins, put the pay-dirt in the hopper and bank the ores from the sack. The Wiki guide gives 52,000 XP an hour at level 80 from about 635 pay-dirt an hour, with the upper floor (level 57 and 100 golden nuggets), a dragon pickaxe and the prospector outfit; a rune pickaxe is slower. The ores per hour are its chances at this level; golden nuggets are not counted (OSRS Wiki Motherlode Mine, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+      "place": "Falador"
+    },
+    {
+      "id": "mi-motherlode-90",
+      "perHour": { "makes": [{ "name": "Runite ore", "qty": 11 }, { "name": "Adamantite ore", "qty": 104 }, { "name": "Mithril ore", "qty": 188 }, { "name": "Gold ore", "qty": 178 }, { "name": "Coal", "qty": 229 }] },
+      "skill": "mining",
+      "from": 90,
+      "to": null,
+      "name": "Motherlode Mine (upper floor, level 90)",
+      "members": true,
+      "needs": [
+        {
+          "type": "tool",
+          "skill": "mining"
+        }
+      ],
+      "xph": [
+        59000,
+        64000
+      ],
+      "effort": "afk",
+      "cost": "profit",
+      "risk": "none",
+      "where": "The Motherlode Mine in the Dwarven Mine under Falador",
+      "note": "Mine the ore veins, put the pay-dirt in the hopper and bank the ores from the sack. The Wiki guide gives 59,000 XP an hour at level 90 from about 730 pay-dirt an hour, with the upper floor (level 57 and 100 golden nuggets), a dragon pickaxe and the prospector outfit; a rune pickaxe is slower. The ores per hour are its chances at this level; golden nuggets are not counted (OSRS Wiki Motherlode Mine, checked 2026-12-16).",
+      "url": "https://oldschool.runescape.wiki/w/Motherlode_Mine",
+      "place": "Falador"
     },
     {
       "id": "mi-granite",

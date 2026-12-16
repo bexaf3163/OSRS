@@ -382,7 +382,7 @@ describe('guide-only gathering methods use the shared manual-setup boundary', ()
   const state = () => stateOf({ fishing: 70, mining: 50, attack: 40 }, {
     'Small fishing net': [1, 0], 'Karambwan vessel': [1, 0], 'Raw karambwanji': [100, 0], 'Rune pickaxe': [1, 0],
   }, 'members', true, ['Swan Song']);
-  it.each(['fi-monk', 'fi-karambwan', 'mi-motherlode'])('%s stays available as reference, without an unsupported default route', id => {
+  it.each(['fi-monk', 'fi-karambwan'])('%s stays available as reference, without an unsupported default route', id => {
     const m = method(id), s = state(), skill = m.skills[0];
     expect(gatherRate(m, skill, s)).toBeNull();
     expect(m.manualSetup).toBeTruthy();
