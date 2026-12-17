@@ -11534,7 +11534,144 @@
         "type": "QUEST_COMPLETED",
         "questName": "In Aid of the Myreque"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "repairs",
+        "title": "Patching up Burgh de Rott",
+        "take": [
+          {
+            "nameEn": "Bucket",
+            "amount": 5
+          },
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Steel nails",
+            "amount": 44
+          },
+          {
+            "nameEn": "Plank",
+            "amount": 11
+          },
+          {
+            "nameEn": "Swamp paste",
+            "amount": 1
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 3
+          },
+          {
+            "nameEn": "Bronze axe",
+            "amount": 10
+          },
+          {
+            "nameEn": "Raw mackerel",
+            "amount": 10
+          }
+        ],
+        "note": "Bring a piece of food you do not mind losing to the ghasts. The axes and mackerel are for the general store and the chest."
+      },
+      {
+        "id": "village",
+        "fromLine": "talkToRazvanAfterRepairs",
+        "title": "Defending the village",
+        "take": [
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Steel bar",
+            "amount": 2
+          },
+          {
+            "nameEn": "Coal",
+            "amount": 1
+          },
+          {
+            "nameEn": "Silver sickle (b)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Salmon",
+            "amount": 15
+          }
+        ],
+        "note": "Repair and light the furnace, then fight Gadderanks and the vampyre juvinates with the blessed sickle."
+      },
+      {
+        "id": "ivan",
+        "fromLine": "talkToVeliafAfterFight",
+        "title": "Transporting Ivan",
+        "take": [
+          {
+            "nameEn": "Silver sickle (b)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Salmon",
+            "amount": 15
+          }
+        ],
+        "note": "Bank any follower first: Ivan Strom will not leave with one. Feed him if his health gets low."
+      },
+      {
+        "id": "rod",
+        "fromLine": "goDownToDrezel",
+        "title": "The rod of Ivandis",
+        "take": [
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Soft clay",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mithril bar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Silver bar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Water rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Cosmic rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Sapphire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          }
+        ],
+        "note": "Drezel tells you about the rod; it is made from these at the coffin."
+      }
+    ]
   },
   {
     "id": "S9-58",
