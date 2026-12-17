@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: Infobox Monster of each article, every version (scripts/data/build-combat-foes.ts)",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "foes": [
     {
       "name": "Count Draynor",
@@ -7207,6 +7207,50 @@
       "maxHit": 1,
       "speedTicks": 4,
       "aggressive": false
+    },
+    {
+      "name": "Leech (A Shell of a Friend)",
+      "combat": 39,
+      "members": true,
+      "hitpoints": 25,
+      "attackLevel": 80,
+      "strengthLevel": 20,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "SnelmLover500",
+      "combat": 50,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 35,
+      "magicLevel": 10,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 10,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
     },
     {
       "name": "Cow",

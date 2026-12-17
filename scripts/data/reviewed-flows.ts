@@ -800,4 +800,6 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The crossbow and mith grapple only cross the river and are kept; the key, discs and crystal chime are made or found in the quest.
   'The Path of Glouphrie': { revision: 15374620, flow: { consumes: [], receives: [], unknownItems: ['Key (Tree Gnome Village Dungeon)', 'Crystal chime'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Leaves, branches, dew and sticks are gathered on the island and the bronze axe lies there; nothing is bought or kept.
+  'A Shell of a Friend': { revision: 15418709, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

@@ -177129,6 +177129,347 @@
      ]
     }
    ]
+  },
+  "S9-133": {
+   "var": [
+    "varbit",
+    16854
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Gather 5 fresh leaves which spawn to the north-east of the island. (You will be told when you have collected enough leaves.)",
+      "Return to the snail and defeat the leech attacking it. The leech cannot actually kill the snail as it has a max hit of 3 while the snail has enough hitpoints and regeneration once it is below half health to counter any damage it receives.",
+      "Talk to the snail to give it 5 fresh leaves.",
+      "Gather 5 dew-covered branches from the branch spawns to south-east of island. Strip them to receive 10 restorative dew.",
+      "Return to the island and heal the snail by talking to it.",
+      "Name the snail from the list of names provided.",
+      "Gather 5 strong sticks to the east of the island. Pick up the bronze axe from spawn here if you didn't bring a woodcutting axe.",
+      "Build the snail shelter by clicking on the hollow tree on the island and talk to the snail once more.",
+      "Gather more food by collecting 5 more fresh leaves to the north-east of the island.",
+      "Return to the island and kill SnelmLover500.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to the Juvenile Snail.",
+       "s": "Talk to the Juvenile Snail.",
+       "k": "talkToSnail",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16882
+        ]
+       }
+      },
+      {
+       "t": "Cross the stepping stone to reach a small island in the Haunted Woods. (West of fairy ring ALQ)",
+       "s": "Cross the stepping stone to the island west of fairy ring ALQ",
+       "k": "startTheQuest",
+       "at": [
+        3568,
+        3488,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Defeat the Leech (level 39) attacking the snail. It will not attack you.",
+       "s": "Defeat the leech (level 39) attacking the snail",
+       "k": "killLeech",
+       "at": [
+        3565,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16883
+        ]
+       }
+      },
+      {
+       "t": "Pick up 5 fresh leaves north-east of the island.",
+       "s": "Pick up 5 fresh leaves north-east of the island.",
+       "k": "pickUpFirstLeaves",
+       "at": [
+        3575,
+        3508,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to the snail to feed it the leaves.",
+       "s": "Talk to the snail to feed it the leaves.",
+       "k": "feedSnail",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16882
+        ]
+       }
+      },
+      {
+       "t": "Pick up 5 fresh leaves north-east of the island.",
+       "s": "Pick up 5 fresh leaves north-east of the island.",
+       "k": "pickUpFirstLeaves",
+       "at": [
+        3575,
+        3508,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Pick up 5 dew-covered branches south-east of the island.",
+       "s": "Pick up 5 dew-covered branches south-east of the island.",
+       "k": "pickUpBranches",
+       "at": [
+        3575,
+        3483,
+        0
+       ]
+      },
+      {
+       "t": "Strip the dew-covered branches in your inventory to get 10 restorative dew.",
+       "s": "Strip the dew-covered branches for 10 restorative dew",
+       "k": "stripBranches"
+      },
+      {
+       "t": "Talk to the snail to heal its wounds with the dew.",
+       "s": "Talk to the snail to heal its wounds with the dew.",
+       "k": "healSnail",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to the snail to choose a name for it.",
+       "s": "Talk to the snail to choose a name for it.",
+       "k": "nameSnail",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to the snail to choose a name for it.",
+       "s": "Talk to the snail to choose a name for it.",
+       "k": "nameSnail",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Build a shelter for the snail on the island.",
+       "s": "Build a shelter for the snail on the island.",
+       "k": "buildShelter",
+       "at": [
+        3563,
+        3492,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33159
+        ]
+       }
+      },
+      {
+       "t": "Pick up 5 strong sticks east of the island.",
+       "s": "Pick up 5 strong sticks east of the island.",
+       "k": "pickUpStrongSticks",
+       "at": [
+        3581,
+        3486,
+        0
+       ]
+      },
+      {
+       "t": "Pick up the bronze axe east of the island.",
+       "s": "Pick up the bronze axe east of the island.",
+       "k": "pickUpBronzeAxe",
+       "at": [
+        3581,
+        3486,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Talk to the snail on the island.",
+       "s": "Talk to the snail on the island.",
+       "k": "talkToSnailAfterShelter",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to the snail on the island.",
+       "s": "Talk to the snail on the island.",
+       "k": "talkToSnailAfterShelter",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16882
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Pick up 5 more fresh leaves north-east of the island.",
+       "s": "Pick up 5 more fresh leaves north-east of the island.",
+       "k": "pickUpSecondLeaves",
+       "at": [
+        3575,
+        3508,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Defeat SnelmLover500 (level 50) on the island to finish the quest.",
+       "s": "Defeat SnelmLover500 (level 50) on the island to finish the quest.",
+       "k": "killSnelmLover",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16885
+        ]
+       }
+      },
+      {
+       "t": "Pick up 5 more fresh leaves north-east of the island.",
+       "s": "Pick up 5 more fresh leaves north-east of the island.",
+       "k": "pickUpSecondLeaves",
+       "at": [
+        3575,
+        3508,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Defeat SnelmLover500 (level 50) on the island to finish the quest.",
+       "s": "Defeat SnelmLover500 (level 50) on the island to finish the quest.",
+       "k": "killSnelmLover",
+       "at": [
+        3564,
+        3493,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16885
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

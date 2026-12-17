@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-124 stages: 96 retained, 27 revised, 0 with a branch, 1 deferred.
+125 stages: 97 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -132,6 +132,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-129 Perilous Moons | quest-fight | yes | Sulphur Nagua (Perilous Moons) (98), Blue Moon (329), Blood Moon (329), Eclipse Moon (329) | melee | Sulphur Nagua (Perilous Moons), Blue Moon, Blood Moon, Eclipse Moon | Shark 20 | Retain |
 | S9-131 A Taste of Hope | quest-fight | yes | Ranis Drakan (233), Vyrewatch (87) | melee | Ranis Drakan | Shark 20 | Retain |
 | S9-132 The Path of Glouphrie | quest-fight | yes | Evil Creature (1), Warped Terrorbird (138) | melee | Warped Terrorbird, Evil Creature | Shark 10 | Retain |
+| S9-133 A Shell of a Friend | quest-fight | yes | Leech (A Shell of a Friend) (39), SnelmLover500 (50) | melee | Leech (A Shell of a Friend), SnelmLover500 | Trout 3 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2952,4 +2953,22 @@ Changed:
 Evidence:
 
 - OSRS Wiki The Path of Glouphrie (rev 15374620), its quick guide (rev 15172868) and Warped terrorbird (rev 15416367), read 2026-12-17.
+
+## S9-133 A Shell of a Friend
+
+**Retain.** A Shell of a Friend: the leech attacking the juvenile snail, then SnelmLover500 by the snail's shelter.
+
+Quest stage lines: 0.1, 0.9.
+
+Assumptions:
+
+- Both fights are on the snail's island west of fairy ring ALQ; the aggressive feral vampyres nearby are walked past, not fought.
+
+Changed:
+
+- 2.217.0: new quest; Leech (A Shell of a Friend) and SnelmLover500 are in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki A Shell of a Friend (rev 15418709), Leech (A Shell of a Friend) (rev 15407125) and SnelmLover500 (rev 15407130), read 2026-12-17.
 

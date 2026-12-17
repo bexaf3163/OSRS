@@ -4429,6 +4429,30 @@
       "evidence": [
         "OSRS Wiki The Path of Glouphrie (rev 15374620), its quick guide (rev 15172868) and Warped terrorbird (rev 15416367), read 2026-12-17."
       ]
+    },
+    {
+      "stepId": "S9-133",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "A Shell of a Friend: the leech attacking the juvenile snail, then SnelmLover500 by the snail's shelter.",
+      "enemies": [
+        { "name": "Leech (A Shell of a Friend)", "level": 39, "maxHit": 3, "table": true },
+        { "name": "SnelmLover500", "level": 50, "maxHit": 6, "table": true }
+      ],
+      "lines": ["0.1", "0.9"],
+      "assumptions": [
+        "Both fights are on the snail's island west of fairy ring ALQ; the aggressive feral vampyres nearby are walked past, not fought."
+      ],
+      "problems": [],
+      "alternatives": [],
+      "decision": "retain",
+      "changed": [
+        "2.217.0: new quest; Leech (A Shell of a Friend) and SnelmLover500 are in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki A Shell of a Friend (rev 15418709), Leech (A Shell of a Friend) (rev 15407125) and SnelmLover500 (rev 15407130), read 2026-12-17."
+      ]
     }
   ]
 }

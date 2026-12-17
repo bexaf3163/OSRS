@@ -20515,5 +20515,58 @@
         "questName": "The Path of Glouphrie"
       }
     }
+  },
+  {
+    "id": "S9-133",
+    "stage": 9,
+    "type": "quest",
+    "title": "A Shell of a Friend",
+    "qp": 2,
+    "requires": [
+      "S8-01"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/A_Shell_of_a_Friend",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/A_Shell_of_a_Friend/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3564,3493,0",
+    "mapLocation": {
+      "x": 3564,
+      "y": 3493,
+      "plane": 0,
+      "label": "The Haunted Woods"
+    },
+    "npc": {
+      "nameEn": "Juvenile Snail",
+      "location": "The Haunted Woods",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Juvenile_Snail"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Trout",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: the leech hits 3 at most and SnelmLover500 6.",
+        "wikiItemId": 333,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Trout.png",
+        "heals": 7
+      }
+    ],
+    "foes": [
+      "Leech (A Shell of a Friend)",
+      "SnelmLover500"
+    ],
+    "reward": "2 QP, 2,500 Herblore XP, 2,500 Construction XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Juvenile Snail"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "A Shell of a Friend"
+      }
+    }
   }
 ]

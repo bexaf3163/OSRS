@@ -66,6 +66,9 @@ def main():
         for f in os.listdir(pkg):
             if f.endswith('.java'):
                 shutil.copy(os.path.join(pkg, f), dst)
+        # The Path of Glouphrie keeps its steps in section classes, as draft.lay_out copies them
+        if os.path.isdir(os.path.join(pkg, 'sections')):
+            shutil.copytree(os.path.join(pkg, 'sections'), os.path.join(dst, 'sections'), dirs_exist_ok=True)
     for name, dest in (('ItemCollections.java', 'qhcore'), ('QuestVarbits.java', ''), ('QuestVarPlayer.java', '')):
         hits = index.get(name, [])
         if len(hits) != 1:
