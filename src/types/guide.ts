@@ -4,6 +4,8 @@ import type { Block } from './route';
 export interface SkillSection {
   title: string;
   blocks: Block[];
+  /** Shown only in this game mode; unset shows in both. */
+  mode?: 'f2p' | 'members';
 }
 
 export interface Skill {

@@ -32,12 +32,12 @@
               [
                 "15",
                 "Oak",
-                "37,5"
+                "37.5"
               ],
               [
                 "30",
                 "Willow",
-                "67,5"
+                "67.5"
               ],
               [
                 "45",
@@ -51,7 +51,89 @@
               ]
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Trees",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Level",
+              "Tree",
+              "XP per log"
+            ],
+            "rows": [
+              [
+                "1",
+                "Regular",
+                "25"
+              ],
+              [
+                "15",
+                "Oak",
+                "37.5"
+              ],
+              [
+                "30",
+                "Willow",
+                "67.5"
+              ],
+              [
+                "35",
+                "Teak",
+                "85"
+              ],
+              [
+                "45",
+                "Maple",
+                "100"
+              ],
+              [
+                "50",
+                "Mahogany",
+                "125"
+              ],
+              [
+                "60",
+                "Yew",
+                "175"
+              ],
+              [
+                "75",
+                "Magic",
+                "250"
+              ],
+              [
+                "90",
+                "Redwood",
+                "380"
+              ]
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
+        "title": "With membership",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Oaks at Seers' Village or Hosidius** from 15: plenty of trees next to a bank."
+              },
+              {
+                "text": "**Teak trees from 35** are the fastest members XP for a long time: on Ape Atoll, Fossil Island, the Isle of Souls and in Prifddinas. Drop the logs and keep chopping."
+              },
+              {
+                "text": "**Woodcutting Guild (Woodcutting 60, Hosidius):** an invisible +7 Woodcutting boost inside, with yews, magic trees and redwoods."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "Good to know",
@@ -92,7 +174,28 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Inventory full?** For XP drop the logs (shift + click); for money bank them."
+              },
+              {
+                "text": "**The character stopped chopping.** The tree has disappeared for a while; move to a neighbouring one."
+              },
+              {
+                "text": "**Where do I get a better axe?** The Grand Exchange, or Bob's Brilliant Axes in Lumbridge (up to steel)."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Woodcutting",
@@ -249,7 +352,120 @@
               ]
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Fish",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Level",
+              "Fish",
+              "XP",
+              "Tackle"
+            ],
+            "rows": [
+              [
+                "1",
+                "Shrimps",
+                "10",
+                "Small fishing net"
+              ],
+              [
+                "5",
+                "Sardine",
+                "20",
+                "Fishing rod + Fishing bait"
+              ],
+              [
+                "15",
+                "Anchovies",
+                "40",
+                "Small fishing net"
+              ],
+              [
+                "20",
+                "Trout",
+                "50",
+                "Fly fishing rod + Feather"
+              ],
+              [
+                "30",
+                "Salmon",
+                "70",
+                "Fly fishing rod + Feather"
+              ],
+              [
+                "35",
+                "Tuna",
+                "80",
+                "Harpoon"
+              ],
+              [
+                "40",
+                "Lobster",
+                "90",
+                "Lobster pot"
+              ],
+              [
+                "48",
+                "Leaping trout",
+                "50 (+5 Strength, +5 Agility)",
+                "Barbarian rod + feathers or bait"
+              ],
+              [
+                "50",
+                "Swordfish",
+                "100",
+                "Harpoon"
+              ],
+              [
+                "62",
+                "Monkfish",
+                "120",
+                "Small fishing net (after Swan Song)"
+              ],
+              [
+                "65",
+                "Karambwan",
+                "50",
+                "Karambwan vessel + Raw karambwanji"
+              ],
+              [
+                "76",
+                "Shark",
+                "110",
+                "Harpoon"
+              ]
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
+        "title": "With membership",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Barbarian Fishing (Fishing 48, Agility 15, Strength 15):** at Otto's Grotto south of the Barbarian Outpost. Leaping fish also give Strength and Agility XP; drop them as you go."
+              },
+              {
+                "text": "**Tempoross (Fishing 35):** a team minigame at Tempoross Cove, by boat from Port Sarim. You catch and cook harpoonfish to fight the spirit; the reward pool gives loot and angler outfit pieces."
+              },
+              {
+                "text": "**Fishing Guild (Fishing 68):** an invisible +7 Fishing boost inside, a bank next to the spots, and sharks from 76."
+              },
+              {
+                "text": "**Monkfish (62)** at the Piscatoris Fishing Colony after Swan Song, and **karambwan (65)** near the DKP fairy ring after Tai Bwo Wannai Trio, are good fish to sell or eat."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "How to get to Karamja",
@@ -280,7 +496,28 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Where do I get tackle?** Gerrant's Fishy Business in Port Sarim sells nets, rods, feathers, bait, pots and harpoons. The Barbarian rod lies under Otto's bed."
+              },
+              {
+                "text": "**The fishing spot is gone.** Spots sometimes move; look for the fish icon nearby."
+              },
+              {
+                "text": "**Drop or cook?** For Fishing XP drop the fish. For food cook it yourself, which trains Cooking as well."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Fishing",
@@ -444,7 +681,7 @@
               [
                 "1",
                 "Copper, Tin",
-                "17,5",
+                "17.5",
                 "Bronze"
               ],
               [
@@ -485,7 +722,123 @@
               ]
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Ore",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Level",
+              "Rock",
+              "XP",
+              "What for"
+            ],
+            "rows": [
+              [
+                "1",
+                "Clay",
+                "5",
+                "Quests, pottery"
+              ],
+              [
+                "1",
+                "Copper, Tin",
+                "17.5",
+                "Bronze"
+              ],
+              [
+                "15",
+                "Iron",
+                "35",
+                "Iron and steel, fast early XP"
+              ],
+              [
+                "20",
+                "Silver",
+                "40",
+                "Jewellery"
+              ],
+              [
+                "30",
+                "Coal",
+                "50",
+                "Steel and above"
+              ],
+              [
+                "30",
+                "Pay-dirt (Motherlode Mine)",
+                "60",
+                "Coal, gold and higher ores, almost AFK"
+              ],
+              [
+                "35",
+                "Sandstone",
+                "30–60",
+                "Desert Quarry; sand for glass"
+              ],
+              [
+                "40",
+                "Gold",
+                "65",
+                "Jewellery"
+              ],
+              [
+                "40",
+                "Gem rocks",
+                "65",
+                "Uncut gems (Shilo Village mine)"
+              ],
+              [
+                "45",
+                "Granite",
+                "50–75",
+                "The fastest XP in the Desert Quarry"
+              ],
+              [
+                "55",
+                "Mithril",
+                "80",
+                "Mithril"
+              ],
+              [
+                "70",
+                "Adamantite",
+                "95",
+                "Adamant"
+              ],
+              [
+                "85",
+                "Runite",
+                "125",
+                "Rune"
+              ],
+              [
+                "92",
+                "Amethyst",
+                "240",
+                "Mining Guild only"
+              ]
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
+        "title": "Motherlode Mine",
+        "blocks": [
+          {
+            "t": "p",
+            "text": "Mine the ore veins, put the pay-dirt in the hopper and collect the ore from the sack. Every pay-dirt gives 60 XP whatever ore it turns into, so the mine is calm XP with ore to sell."
+          },
+          {
+            "t": "p",
+            "text": "When the water wheels stop, fix the broken strut with a hammer. The upper floor needs Mining 57 (no boosts) and a one-time 100 golden nuggets, and its own hopper costs 50 more. The prospector kit costs 180 nuggets and adds 2.5% Mining XP."
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "How to mine iron fastest",
@@ -494,7 +847,8 @@
             "t": "p",
             "text": "Stand so that 2–3 iron rocks are next to you. Mine them in a circle: while one recovers you mine another. When the inventory is full drop the ore (shift + click). This is the fastest Mining XP in the free version."
           }
-        ]
+        ],
+        "mode": "f2p"
       },
       {
         "title": "Frequently asked questions",
@@ -516,7 +870,31 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Granite or Motherlode?** Granite from 45 is faster XP but needs full attention and waterskins in the desert heat; the Motherlode Mine is slower and nearly AFK, and its ore sells."
+              },
+              {
+                "text": "**Mining Guild (Mining 60):** in the members area you get an invisible +7 Mining boost and rocks respawn 50% faster. The boost does not open higher rocks."
+              },
+              {
+                "text": "**Runite rocks** take 12 minutes to come back, 6 minutes in the Mining Guild and the Wilderness."
+              },
+              {
+                "text": "**What kind of rock is it?** Hover the cursor: the name says which ore it is. An empty rock is grey and will recover soon."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Mining",
@@ -550,7 +928,31 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Where to work",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Blast Furnace (Keldagrim):** needs The Giant Dwarf started. Put ore and coal on the conveyor belt and collect the bars; ice gloves or a bucket of water cool them. The coffer takes 72,000 coins an hour, and below Smithing 60 the foreman charges 2,500 coins per 10 minutes."
+              },
+              {
+                "text": "**Giants' Foundry:** Kovac's minigame after The Sleeping Giants. You melt bars or metal items into a giant sword mould; better metal gives more XP."
+              },
+              {
+                "text": "**Cannonballs (Smithing 35):** after Dwarf Cannon, with an ammo mould. One steel bar makes 4 cannonballs for 25.6 XP: slow, but almost AFK at the Edgeville furnace."
+              },
+              {
+                "text": "**Anvil:** south of the west Varrock bank is the nearest to a bank."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "Bars",
@@ -568,31 +970,31 @@
                 "Bronze",
                 "1",
                 "1 copper + 1 tin",
-                "6,2"
+                "6.2"
               ],
               [
                 "Iron",
                 "15",
                 "1 iron, comes out in about half the cases",
-                "12,5"
+                "12.5"
               ],
               [
                 "Silver",
                 "20",
                 "1 silver",
-                "13,7"
+                "13.7"
               ],
               [
                 "Steel",
                 "30",
                 "1 iron + 2 coal",
-                "17,5"
+                "17.5"
               ],
               [
                 "Gold",
                 "40",
                 "1 gold",
-                "22,5"
+                "22.5"
               ],
               [
                 "Mithril",
@@ -604,7 +1006,7 @@
                 "Adamant",
                 "70",
                 "1 adamant + 6 coal",
-                "37,5"
+                "37.5"
               ],
               [
                 "Rune",
@@ -755,7 +1157,25 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**The iron did not smelt.** In a normal furnace an iron bar comes out in about half the cases; the Blast Furnace always makes it. The spell Superheat Item (Magic 43) also always smelts iron."
+              },
+              {
+                "text": "**Is your own cheaper than bought?** Usually not: ready-made armour on the GE is often cheaper than the bars. Smith for XP, and check the prices before you start."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Smithing",
@@ -793,7 +1213,7 @@
               [
                 "1",
                 "Leather gloves",
-                "13,8"
+                "13.8"
               ],
               [
                 "7",
@@ -803,7 +1223,7 @@
               [
                 "9",
                 "Leather cowl",
-                "18,5"
+                "18.5"
               ],
               [
                 "11",
@@ -853,7 +1273,7 @@
               [
                 "27",
                 "Cutting an emerald (Emerald)",
-                "67,5"
+                "67.5"
               ],
               [
                 "34",
@@ -863,7 +1283,7 @@
               [
                 "43",
                 "Cutting a diamond (Diamond)",
-                "107,5"
+                "107.5"
               ]
             ]
           },
@@ -1172,25 +1592,25 @@
               [
                 "1",
                 "Wind Strike",
-                "5,5",
+                "5.5",
                 "The first combat magic"
               ],
               [
                 "5 / 9 / 13",
                 "Water / Earth / Fire Strike",
-                "7,5 / 9,5 / 11,5",
+                "7.5 / 9.5 / 11.5",
                 "Stronger strikes"
               ],
               [
                 "7",
                 "Lvl-1 Enchant",
-                "17,5",
+                "17.5",
                 "A sapphire amulet into an Amulet of magic"
               ],
               [
                 "17–35",
                 "Wind, Water, Earth, Fire Bolt",
-                "13,5–22,5",
+                "13.5–22.5",
                 "The next level of damage"
               ],
               [
@@ -1232,7 +1652,7 @@
               [
                 "41–59",
                 "Wind, Water, Earth, Fire Blast",
-                "25,5–34,5",
+                "25.5–34.5",
                 "Strong combat magic"
               ],
               [
@@ -1313,7 +1733,7 @@
             "rows": [
               [
                 "Regular (Bones)",
-                "4,5",
+                "4.5",
                 "Almost any monsters: chickens, cows, goblins"
               ],
               [
@@ -1452,7 +1872,7 @@
               [
                 "2",
                 "Mind",
-                "5,5",
+                "5.5",
                 "North of Falador"
               ],
               [
@@ -1464,7 +1884,7 @@
               [
                 "9",
                 "Earth",
-                "6,5",
+                "6.5",
                 "North-east of Varrock"
               ],
               [
@@ -1476,7 +1896,7 @@
               [
                 "20",
                 "Body",
-                "7,5",
+                "7.5",
                 "South of Edgeville Monastery"
               ]
             ]

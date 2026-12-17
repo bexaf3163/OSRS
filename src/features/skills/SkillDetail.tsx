@@ -179,7 +179,7 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
         <>
           {skill.intro.length > 0 && <div className="prose section"><Blocks blocks={skill.intro} /></div>}
 
-          {skill.sections.map((sec) => (
+          {skill.sections.filter((sec) => !sec.mode || sec.mode === mode).map((sec) => (
             <section key={sec.title} className="section prose"><h2>{sec.title}</h2><Blocks blocks={sec.blocks} /></section>
           ))}
           <section className="section prose"><h2>{xpData.title}</h2><XpTable /><Blocks blocks={xpData.note} />
