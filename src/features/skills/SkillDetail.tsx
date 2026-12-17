@@ -7,6 +7,7 @@ import { usePlannerSkillGoals } from '../../state/decision';
 import { formatXp } from '../../domain/quests/goals';
 import { levelOf } from '../../domain/persistence/progress';
 import { questNeedLabel, questSkillNeeds } from '../../domain/planning/questLevelNeeds';
+import { HerbRunCard } from './HerbRunCard';
 import { clampLevel, levelForXp, MAX_LEVEL, xpForLevel } from '../../domain/player/xp';
 import { SkillGlyph } from '../../ui/SectionShell';
 import { Blocks } from '../../ui/Blocks';
@@ -123,6 +124,7 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
         <p className="small muted">{f2p?.reason}</p>
         <button type="button" className="link-btn" onClick={() => setTab('calculator')}>Choose a custom goal</button>
       </section> : <TrainingCard skill={card.skill} target={card.target} followed={card.followed} advice={shared} view="summary" />}
+      {card.skill === 'farming' && <HerbRunCard />}
       {!defer && <p className="small muted">Want to train past level {card.target ?? level}? <button type="button" className="link-btn" onClick={() => setTab('calculator')}>Choose your own goal</button></p>}
       </>
       )}

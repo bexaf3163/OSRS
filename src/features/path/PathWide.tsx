@@ -17,7 +17,7 @@ import { TrackedSkillCard } from './step/TrackedSkillCard';
 import { AccountSync } from '../../ui/AccountSync';
 import { Welcome } from './Welcome';
 import { ManualConfirm } from './ManualConfirm';
-import { HerbRunCard } from './HerbRunCard';
+import { HerbRunCard } from '../skills/HerbRunCard';
 import { Eyebrow, Icon, Page } from '../../ledger';
 import { objectiveSteps, plannerOrder, useDecision } from '../../state/decision';
 import { PlannerOrder } from './PlannerOrder';
