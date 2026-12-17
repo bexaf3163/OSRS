@@ -188,6 +188,7 @@
 ["everything present","S9-132","READY",["item:Bronze crossbow (or Crossbow, Iron crossbow…):OK","item:Mith grapple:OK","item:Shark ×10 (or Manta ray):OK"]],
 ["everything present","S9-133","READY",["item:Trout ×3:OK"]],
 ["everything present","S9-134","READY",["item:Shark ×10 (or Manta ray):OK"]],
+["everything present","S9-135","READY",["item:Seal of Passage:OK","item:Cabbages(10):OK","item:Potatoes(10):OK","item:Onions(10):OK","item:Astral rune:OK","item:Hammer:OK","item:Pestle and mortar:OK","item:Tinderbox:OK","item:Staff of fire:OK","item:Air rune ×240:OK","item:Death rune ×60:OK","item:Shark ×20 (or Manta ray):OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -377,6 +378,7 @@
 ["in the bank","S9-132","MINOR_PREP",["item:Bronze crossbow (or Crossbow, Iron crossbow…):BANK","item:Mith grapple:BANK","item:Shark ×10 (or Manta ray):BANK"]],
 ["in the bank","S9-133","MINOR_PREP",["item:Trout ×3:BANK"]],
 ["in the bank","S9-134","MINOR_PREP",["item:Shark ×10 (or Manta ray):BANK"]],
+["in the bank","S9-135","MINOR_PREP",["item:Seal of Passage:BANK","item:Cabbages(10):BANK","item:Potatoes(10):BANK","item:Onions(10):BANK","item:Astral rune:BANK","item:Hammer:BANK","item:Pestle and mortar:BANK","item:Tinderbox:BANK","item:Staff of fire:BANK","item:Air rune ×240:BANK","item:Death rune ×60:BANK","item:Shark ×20 (or Manta ray):BANK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -566,6 +568,7 @@
 ["part","S9-132","MISSING_ITEM",["item:Mith grapple:MISSING","item:Shark ×10 (or Manta ray):PARTIAL","item:Bronze crossbow (or Crossbow, Iron crossbow…):UNKNOWN"]],
 ["part","S9-133","MISSING_ITEM",["item:Trout ×3:PARTIAL"]],
 ["part","S9-134","MISSING_ITEM",["item:Shark ×10 (or Manta ray):PARTIAL"]],
+["part","S9-135","MISSING_ITEM",["item:Seal of Passage:MISSING","item:Cabbages(10):MISSING","item:Potatoes(10):MISSING","item:Onions(10):MISSING","item:Astral rune:MISSING","item:Hammer:MISSING","item:Pestle and mortar:MISSING","item:Tinderbox:MISSING","item:Staff of fire:MISSING","item:Air rune ×240:PARTIAL","item:Death rune ×60:PARTIAL","item:Shark ×20 (or Manta ray):PARTIAL"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -755,6 +758,7 @@
 ["nothing","S9-132","MISSING_ITEM",["item:Mith grapple:MISSING","item:Shark ×10 (or Manta ray):MISSING","item:Bronze crossbow (or Crossbow, Iron crossbow…):UNKNOWN"]],
 ["nothing","S9-133","MISSING_ITEM",["item:Trout ×3:MISSING"]],
 ["nothing","S9-134","MISSING_ITEM",["item:Shark ×10 (or Manta ray):MISSING"]],
+["nothing","S9-135","MISSING_ITEM",["item:Seal of Passage:MISSING","item:Cabbages(10):MISSING","item:Potatoes(10):MISSING","item:Onions(10):MISSING","item:Astral rune:MISSING","item:Hammer:MISSING","item:Pestle and mortar:MISSING","item:Tinderbox:MISSING","item:Staff of fire:MISSING","item:Air rune ×240:MISSING","item:Death rune ×60:MISSING","item:Shark ×20 (or Manta ray):MISSING"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -944,6 +948,7 @@
 ["bank not open","S9-132","UNKNOWN",["item:Bronze crossbow (or Crossbow, Iron crossbow…):UNKNOWN","item:Mith grapple:UNKNOWN","item:Shark ×10 (or Manta ray):UNKNOWN"]],
 ["bank not open","S9-133","UNKNOWN",["item:Trout ×3:UNKNOWN"]],
 ["bank not open","S9-134","UNKNOWN",["item:Shark ×10 (or Manta ray):UNKNOWN"]],
+["bank not open","S9-135","UNKNOWN",["item:Seal of Passage:UNKNOWN","item:Cabbages(10):UNKNOWN","item:Potatoes(10):UNKNOWN","item:Onions(10):UNKNOWN","item:Astral rune:UNKNOWN","item:Hammer:UNKNOWN","item:Pestle and mortar:UNKNOWN","item:Tinderbox:UNKNOWN","item:Staff of fire:UNKNOWN","item:Air rune ×240:UNKNOWN","item:Death rune ×60:UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1132,5 +1137,6 @@
 ["no connection","S9-131","UNKNOWN",["item:Knife:UNKNOWN","item:Emerald:UNKNOWN","item:Chisel:UNKNOWN","item:Enchant emerald or jade:UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","coins:1,000 gp:UNKNOWN"]],
 ["no connection","S9-132","UNKNOWN",["item:Bronze crossbow (or Crossbow, Iron crossbow…):UNKNOWN","item:Mith grapple:UNKNOWN","item:Shark ×10 (or Manta ray):UNKNOWN"]],
 ["no connection","S9-133","UNKNOWN",["item:Trout ×3:UNKNOWN"]],
-["no connection","S9-134","UNKNOWN",["item:Shark ×10 (or Manta ray):UNKNOWN"]]
+["no connection","S9-134","UNKNOWN",["item:Shark ×10 (or Manta ray):UNKNOWN"]],
+["no connection","S9-135","UNKNOWN",["item:Seal of Passage:UNKNOWN","item:Cabbages(10):UNKNOWN","item:Potatoes(10):UNKNOWN","item:Onions(10):UNKNOWN","item:Astral rune:UNKNOWN","item:Hammer:UNKNOWN","item:Pestle and mortar:UNKNOWN","item:Tinderbox:UNKNOWN","item:Staff of fire:UNKNOWN","item:Air rune ×240:UNKNOWN","item:Death rune ×60:UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN"]]
 ]

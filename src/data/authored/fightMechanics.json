@@ -602,6 +602,16 @@
       "trip": true,
       "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 22 },
       "facts": ["The Skeletal Horror (level 220, 300 Hitpoints, max hit 22) is fought in the asylum basement right after a cutscene. Protect from Melee negates its melee and its skeletal hands; it occasionally casts a magic attack, and the shadow rifts are walked away from (OSRS Wiki Rag and Bone Man III, Skeletal Horror).", "The Wiki gives no separate magic max hit, so the estimate counts the magic attack at the full 22."]
+    },
+    "The Everlasting": {
+      "url": "https://oldschool.runescape.wiki/w/The_Everlasting",
+      "safespot": { "spell": "Fire Blast" },
+      "facts": ["The level 223 Everlasting (230 Hitpoints, max hit 24) can be safespotted standing directly west of the lectern on the north side of the arena (OSRS Wiki Dream Mentor); Quest Helper safespots it by the entry book.", "It has Magic 1 and no magic defence, so the estimate casts Fire Blast from the safespot."]
+    },
+    "The Untouchable": {
+      "url": "https://oldschool.runescape.wiki/w/The_Untouchable",
+      "safespot": { "spell": "Fire Blast" },
+      "facts": ["The level 274 Untouchable (90 Hitpoints, max hit 26, Defence 434) can be safespotted with Magic or a halberd (OSRS Wiki Dream Mentor).", "It has Magic 1 and no magic defence, so the estimate casts Fire Blast from the safespot."]
     }
   }
 }

@@ -423,7 +423,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The altars turn the dramen staff into the lunar staff; the herbs go into the potion; the thread sews the clothes. Tools, talismans and the lantern stay.
   'Lunar Diplomacy': { revision: 15432035, flow: {
     consumes: [{ name: 'Dramen staff', count: 1 }, { name: 'Guam leaf', count: 1 }, { name: 'Marrentill', count: 1 }, { name: 'Thread', count: 2 }],
-    receives: [],
+    receives: [{ name: 'Seal of passage', count: 1, when: 'start' }],
     unknownItems: ['Lunar staff', 'Emerald lens', 'Emerald lantern', 'Suqah tooth', 'Suqah hide', 'Suqah leather', 'Lunar ore', 'Lunar bar', 'Lunar helm', 'Lunar torso', 'Lunar gloves', 'Lunar boots', 'Lunar legs', 'Lunar amulet', 'Lunar ring', 'Lunar cape', 'Special vial', 'Waking sleep vial', 'Seal of passage'],
     uncertainReceipts: ['Coins'], partialDelivery: false, fromStartOnly: false,
   } },
@@ -804,4 +804,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'A Shell of a Friend': { revision: 15418709, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Two wish-list bones come from a cow and a chicken; the dream runs take nothing, and the earmuffs lie in the asylum.
   'Rag and Bone Man III': { revision: 15427619, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Cyrisus eats from the three sacks; the goutweed and astral rune go into the dream potion. The seal, tools and staff are kept.
+  'Dream Mentor': { revision: 15350904, flow: { consumes: [{ name: 'Cabbages(10)', count: 1 }, { name: 'Potatoes(10)', count: 1 }, { name: 'Onions(10)', count: 1 },
+    { name: 'Goutweed', count: 1 }, { name: 'Astral rune', count: 1 }], receives: [], unknownItems: ['Goutweed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

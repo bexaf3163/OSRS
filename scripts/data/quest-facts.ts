@@ -92,6 +92,10 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
 // rather than an increasingly permissive text heuristic silently asserting eligibility.
 const REVIEWED_CLAUSES = new Set([
+  // Dream Mentor: the four dream bosses are fought in a row with no prayer, which fightMechanics.json gives them none.
+  'The ability to defeat 4 powerful monsters without the use of prayer',
+  // Dream Mentor's combat level 85 is read as skills.combat; the planner reaches it through Attack and Strength (meleeTargets).
+  '[[Combat level|Combat]]',
   // Ratcatchers: Keldagrim opens once The Giant Dwarf is started, which the next clause requires.
   'Access to [[Keldagrim]]',
   'The ability to defeat a level 84 [[Big Snake]]',

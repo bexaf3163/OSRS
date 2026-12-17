@@ -19,6 +19,8 @@ export const REUSABLE = new Set([
   'ice gloves', "m'speak amulet", 'karamjan monkey greegree', 'gorilla greegree', 'ninja monkey greegree', 'zombie monkey greegree',
   // The catspeak amulet from Icthlarin's Little Helper is worn in Ratcatchers and again in A Tail of Two Cats.
   'catspeak amulet',
+  // Brundt's seal of passage from Lunar Diplomacy lets you stay on Lunar Isle again in Dream Mentor.
+  'seal of passage',
   'anti-dragon shield', 'rune shortsword', 'rune scimitar', 'adamant scimitar', 'holy symbol',
   // Bows of quest fights (fightMechanics.json ammo) that the gear data does not list.
   'ogre bow', 'yew shortbow',

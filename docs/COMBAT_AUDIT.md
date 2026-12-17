@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-126 stages: 98 retained, 27 revised, 0 with a branch, 1 deferred.
+127 stages: 99 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -134,6 +134,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-132 The Path of Glouphrie | quest-fight | yes | Evil Creature (1), Warped Terrorbird (138) | melee | Warped Terrorbird, Evil Creature | Shark 10 | Retain |
 | S9-133 A Shell of a Friend | quest-fight | yes | Leech (A Shell of a Friend) (39), SnelmLover500 (50) | melee | Leech (A Shell of a Friend), SnelmLover500 | Trout 3 | Retain |
 | S9-134 Rag and Bone Man III | quest-fight | yes | Ancient Banshee (113), Skeletal Horror (220) | melee | Ancient Banshee, Skeletal Horror | Shark 10 | Retain |
+| S9-135 Dream Mentor | quest-fight | yes | The Inadequacy (343), The Everlasting (223), The Untouchable (274), The Illusive (108) | melee | The Inadequacy, The Everlasting, The Untouchable, The Illusive | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2992,4 +2993,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki Rag and Bone Man III (rev 15427619), Skeletal Horror (rev 15415970) and Ancient Banshee (rev 15435141), read 2026-12-17.
+
+## S9-135 Dream Mentor
+
+**Retain.** Dream Mentor: the Inadequacy, the Everlasting, the Untouchable and the Illusive in a row in the dream, without prayer.
+
+Quest stage lines: 0.4, 1.1, 1.5, 2.2.
+
+Assumptions:
+
+- The four fights come in a row with no prayer and no bank, so their food shares one bag. The Everlasting and the Untouchable are fought with Fire Blast from the safespots by the entry book (fightMechanics.json); the Inadequacy and the Illusive in melee, though the Wiki recommends Magic, which hits all four well. Cyrisus's occasional attacks and Vengeance are not counted.
+
+Alternatives:
+
+- Magic for all four fights, which the Wiki recommends (a trident of the seas, Iban Blast or Blood Rush).
+
+Changed:
+
+- 2.220.0: new quest; the four bosses are in combatFoes.json, the safespots in fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Dream Mentor (rev 15350904), The Inadequacy (rev 15383114), The Everlasting (rev 15383111), The Untouchable (rev 15424626) and The Illusive (rev 15383113), read 2026-12-17.
 

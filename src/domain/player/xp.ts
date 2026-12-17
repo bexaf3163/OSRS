@@ -57,3 +57,17 @@ export function combatLevel(l: Levels): number | null {
   const magic = 0.325 * Math.floor(1.5 * (l.magic ?? 1));
   return Math.floor(base + Math.max(melee, ranged, magic));
 }
+
+/** Attack and Strength levels that bring the combat level to `target`, raising the lower of the two first; null when a level is unknown or 99 in both is not enough. */
+export function meleeTargets(l: Levels, target: number): { attack: number; strength: number } | null {
+  let { attack, strength } = l;
+  if (attack === undefined || strength === undefined) return null;
+  for (;;) {
+    const cb = combatLevel({ ...l, attack, strength });
+    if (cb === null) return null;
+    if (cb >= target) return { attack, strength };
+    if (attack >= 99 && strength >= 99) return null;
+    if (attack <= strength && attack < 99) attack++;
+    else strength++;
+  }
+}

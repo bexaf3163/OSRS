@@ -3,7 +3,7 @@ import type { QuestFact } from './catalogue';
 import { canSupplyQuestDelivery, projectedQuestPoints, questSkillTargets, remainingQuestSteps } from './catalogue';
 import type { ActionCost, CandidateAction, CostExpression, ExpectedEffect, Minutes, ObjectiveEvaluation, PlannerModel, PlanningSnapshot, Projection, QuestEvidence, ResourceChange } from './contracts';
 import { noTime, sumExpressions, sumMinutes } from './cost';
-import { xpForLevel } from '../player/xp';
+import { meleeTargets, xpForLevel } from '../player/xp';
 import { levelOf } from '../player/playerState';
 import { prerequisiteFrontier, questGraph } from './questGraph';
 import { acceptsDecision } from './scope';
@@ -118,9 +118,20 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     return result;
   }
 
+  /** A combat level is reached through Attack and Strength, so a combat target names those instead (meleeTargets); unreachable keeps it for the check. */
+  function viaMelee(t: Readonly<Record<string, number>>, projection: Projection): Record<string, number> {
+    const { combat } = t, rest: Record<string, number> = { ...t };
+    delete rest.combat;
+    const melee = combat === undefined ? null
+      : meleeTargets(Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'prayer', 'ranged', 'magic'].map(s => [s, level(projection, s)])), combat);
+    if (!melee) return { ...t };
+    for (const [skill, min] of Object.entries(melee)) rest[skill] = Math.max(rest[skill] ?? 0, min);
+    return rest;
+  }
+
   function evaluateStep(quest: QuestFact, step: Step, projection: Projection): ObjectiveEvaluation {
     const questSteps = remainingQuestSteps(quest, byStep, snapshot.quests[quest.id]);
-  const targets = questSkillTargets(quest, questSteps);
+    const targets = viaMelee(questSkillTargets(quest, questSteps), projection);
     const hardTargets = { ...quest.requirements.skills };
     for (const skill of Object.keys(hardTargets)) {
       const declarations = step.requirements?.filter(r => r.type === 'skill' && r.skill === skill) ?? [];
@@ -129,6 +140,9 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     for (const requirement of step.requirements ?? []) if (requirement.type === 'skill' && requirement.when !== 'during') {
       hardTargets[requirement.skill] = Math.max(hardTargets[requirement.skill] ?? 0, requirement.min);
     }
+    const hardMelee = viaMelee(hardTargets, projection);
+    if (!('combat' in hardMelee)) delete hardTargets.combat;
+    Object.assign(hardTargets, hardMelee);
     const unknownSkill = Object.keys(hardTargets).find(skill => levelOf(snapshot.player, skill) === undefined);
     if (unknownSkill) return check(quest, 'VERIFY', `Read your ${unknownSkill} level`, `Observed ${unknownSkill} level`);
     const training = Object.entries(targets).map(([skill, target]) => {

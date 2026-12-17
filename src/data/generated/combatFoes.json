@@ -7306,6 +7306,94 @@
       }
     },
     {
+      "name": "The Inadequacy",
+      "combat": 343,
+      "members": true,
+      "hitpoints": 180,
+      "attackLevel": 564,
+      "strengthLevel": 170,
+      "defenceLevel": 240,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 18,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "The Everlasting",
+      "combat": 223,
+      "members": true,
+      "hitpoints": 230,
+      "attackLevel": 187,
+      "strengthLevel": 231,
+      "defenceLevel": 120,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 24,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
+      "name": "The Untouchable",
+      "combat": 274,
+      "members": true,
+      "hitpoints": 90,
+      "attackLevel": 187,
+      "strengthLevel": 255,
+      "defenceLevel": 434,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 26,
+      "speedTicks": 6,
+      "aggressive": false
+    },
+    {
+      "name": "The Illusive",
+      "combat": 108,
+      "members": true,
+      "hitpoints": 144,
+      "attackLevel": 72,
+      "strengthLevel": 71,
+      "defenceLevel": 105,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

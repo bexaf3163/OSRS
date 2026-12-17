@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { xpData } from '../../data';
-import { clampLevel, coherentSkillXp, levelForXp, xpBetween, xpForLevel } from './xp';
+import { clampLevel, coherentSkillXp, levelForXp, meleeTargets, xpBetween, xpForLevel } from './xp';
 
 describe('experience', () => {
   it('validates exact XP against real level without clamping invalid facts into valid ones', () => {
@@ -45,5 +45,16 @@ describe('experience', () => {
     expect(clampLevel(150)).toBe(99);
     expect(clampLevel(12.7)).toBe(12);
     expect(clampLevel(Number.NaN)).toBe(1);
+  });
+});
+
+describe('a combat level target', () => {
+  const levels = { attack: 60, strength: 60, defence: 60, hitpoints: 60, prayer: 43, ranged: 1, magic: 1 };
+  it('raises Attack and Strength evenly until the formula reaches it', () => {
+    expect(meleeTargets(levels, 85)).toEqual({ attack: 77, strength: 77 });
+    expect(meleeTargets(levels, 70)).toEqual({ attack: 60, strength: 60 });
+  });
+  it('gives nothing when 99 Attack and Strength are not enough', () => {
+    expect(meleeTargets({ ...levels, defence: 1, hitpoints: 10 }, 126)).toBeNull();
   });
 });

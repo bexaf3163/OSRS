@@ -4477,6 +4477,32 @@
       "evidence": [
         "OSRS Wiki Rag and Bone Man III (rev 15427619), Skeletal Horror (rev 15415970) and Ancient Banshee (rev 15435141), read 2026-12-17."
       ]
+    },
+    {
+      "stepId": "S9-135",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Dream Mentor: the Inadequacy, the Everlasting, the Untouchable and the Illusive in a row in the dream, without prayer.",
+      "enemies": [
+        { "name": "The Inadequacy", "level": 343, "maxHit": 18, "table": true },
+        { "name": "The Everlasting", "level": 223, "maxHit": 24, "table": true },
+        { "name": "The Untouchable", "level": 274, "maxHit": 26, "table": true },
+        { "name": "The Illusive", "level": 108, "maxHit": 8, "table": true }
+      ],
+      "lines": ["0.4", "1.1", "1.5", "2.2"],
+      "assumptions": [
+        "The four fights come in a row with no prayer and no bank, so their food shares one bag. The Everlasting and the Untouchable are fought with Fire Blast from the safespots by the entry book (fightMechanics.json); the Inadequacy and the Illusive in melee, though the Wiki recommends Magic, which hits all four well. Cyrisus's occasional attacks and Vengeance are not counted."
+      ],
+      "problems": [],
+      "alternatives": ["Magic for all four fights, which the Wiki recommends (a trident of the seas, Iban Blast or Blood Rush)."],
+      "decision": "retain",
+      "changed": [
+        "2.220.0: new quest; the four bosses are in combatFoes.json, the safespots in fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Dream Mentor (rev 15350904), The Inadequacy (rev 15383114), The Everlasting (rev 15383111), The Untouchable (rev 15424626) and The Illusive (rev 15383113), read 2026-12-17."
+      ]
     }
   ]
 }

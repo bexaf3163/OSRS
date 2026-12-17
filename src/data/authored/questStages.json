@@ -179161,6 +179161,879 @@
      ]
     }
    ]
+  },
+  "S9-135": {
+   "var": [
+    "varbit",
+    3618
+   ],
+   "route": [
+    {
+     "title": "Helping the fallen man",
+     "steps": [
+      "Travel to Lunar Isle.",
+      "Enter the mine in the north-east area of Lunar Isle.",
+      "Crawl through the cave entrance ( Quest minimap icon).",
+      "Talk to the fallen man, follow the dialogue and close the interface when it appears.",
+      "Feed him 4 food, starting with one you have seven of, while cycling through your different foods. Avoid using the same food twice in a row.",
+      "Talk to him again. Dialogue: \"Just don't worry.\", \"Of course.\"",
+      "Feed him 4 more food as before.",
+      "Talk to him and keep reassuring him with positive responses until he sits up (cutscene).",
+      "Feed him 6 more food.",
+      "Talk again multiple times using positive responses until he stands up (cutscene), and once more after he stands up.",
+      "Talk to 'Bird's-Eye' Jack in the bank. Dialogue: \"Cyrisus in the mine\"",
+      "Select the following equipment (if your combat level is determined by your melee skills):",
+      "Return and talk to Cyrisus for a cutscene. Dialogue: \"Talk about the Armament\"",
+      "Use food on him until his health is at 100%.",
+      "Talk to him again multiple times, giving positive responses until you receive a cutscene. If you don't receive it, feed him a couple more times."
+     ]
+    },
+    {
+     "title": "Dream potion",
+     "steps": [
+      "Talk to the Oneiromancer at the Astral Altar for a dream vial. Dialogue: \"Cyrisus.\"",
+      "(Optional) Change your spellbook as necessary if you wish to use magic in the final fight.",
+      "Fill the vial with water, add a goutweed.",
+      "Use your hammer on an Astral rune, then grind the shards with a pestle and mortar.",
+      "Add your ground astral rune to the dream vial to complete the potion.",
+      "Prepare for 4 fights. Prayers and emergency teleports won't work. Do not bank your Seal of Passage; not even 'Birds-Eye' Jack will serve you without it yet."
+     ]
+    },
+    {
+     "title": "Dreamland",
+     "steps": [
+      "Light the Ceremonial Brazier in the dream hall building.",
+      "Talk to Cyrisus. Dialogue: \"Yes, let's go!\"",
+      "During the fight, you can leave at any time by using the lectern, although this will force you to re-battle any defeated bosses.",
+      "Return to the Oneiromancer. Dialogue: \"Cyrisus.\"",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Attempt to talk to the fallen man.",
+       "s": "Attempt to talk to the fallen man.",
+       "k": "talkToCyrisus",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3465
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Attempt to talk to the fallen man.",
+       "s": "Attempt to talk to the fallen man.",
+       "k": "talkToCyrisus",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3465
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Feed the fallen man 4 food. You'll need to alternate between at least 3 different types of food.",
+       "s": "Feed Cyrisus 4 food, at least 3 kinds in turn",
+       "k": "feed4Food",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3465
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Talk to the fallen man.",
+       "s": "Talk to the fallen man.",
+       "k": "talkToCyrisus2",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3466
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Feed the fallen man 4 food. You'll need to alternate between at least 3 different types of food.",
+       "s": "Feed Cyrisus 4 food, at least 3 kinds in turn",
+       "k": "feed4Food2",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3466
+        ]
+       }
+      },
+      {
+       "t": "Talk to the fallen man.",
+       "s": "Talk to the fallen man.",
+       "k": "talkToCyrisus3",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3466
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Feed the fallen man 4 food. You'll need to alternate between at least 3 different types of food.",
+       "s": "Feed Cyrisus 4 food, at least 3 kinds in turn",
+       "k": "feed4Food2",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3466
+        ]
+       }
+      },
+      {
+       "t": "Talk to the fallen man.",
+       "s": "Talk to the fallen man.",
+       "k": "talkToCyrisus3",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3466
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Feed Cyrisus 6 food. You'll need to alternate between at least 3 different types of food.",
+       "s": "Feed Cyrisus 6 food, at least 3 kinds in turn",
+       "k": "feed6Food",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3467
+        ]
+       }
+      },
+      {
+       "t": "Talk to Cyrisus.",
+       "s": "Talk to Cyrisus.",
+       "k": "talkToCyrisus4",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3467
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCave",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Feed Cyrisus 6 food. You'll need to alternate between at least 3 different types of food.",
+       "s": "Feed Cyrisus 6 food, at least 3 kinds in turn",
+       "k": "feed6Food",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3467
+        ]
+       }
+      },
+      {
+       "t": "Talk to Cyrisus.",
+       "s": "Talk to Cyrisus.",
+       "k": "talkToCyrisus4",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3467
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to 'Bird's-Eye' Jack in the Lunar Isle bank for Cyrisus's equipment.",
+       "s": "Talk to Bird's-Eye Jack at the bank for Cyrisus's equipment",
+       "k": "talkToJack",
+       "at": [
+        2099,
+        3921,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3472
+        ]
+       }
+      },
+      {
+       "t": "Talk to 'Bird's-Eye' Jack in the Lunar Isle bank.",
+       "s": "Talk to 'Bird's-Eye' Jack in the Lunar Isle bank.",
+       "k": "goUpToSurface",
+       "at": [
+        2330,
+        10353,
+        2
+       ],
+       "hl": {
+        "obj": [
+         14995
+        ]
+       }
+      },
+      {
+       "t": "Talk to 'Bird's-Eye' Jack in the Lunar Isle bank.",
+       "s": "Talk to 'Bird's-Eye' Jack in the Lunar Isle bank.",
+       "k": "leaveCave",
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Pick a helmet, top, legs, boots and weapon for Cyrisus from his bank account; it is guess and check.",
+       "s": "Pick armour and a weapon for Cyrisus at the bank",
+       "k": "selectEquipment"
+      },
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goBackDownToCyrisus",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave entrance on the north wall.",
+       "s": "Enter the cave entrance on the north wall.",
+       "k": "enterCyrisusCaveAgain",
+       "at": [
+        2335,
+        10346,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11399
+        ]
+       }
+      },
+      {
+       "t": "Give Cyrisus his equipment.",
+       "s": "Give Cyrisus his equipment.",
+       "k": "giveCyrisusGear",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3468
+        ]
+       }
+      },
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "goBackDownAfterGearing",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Feed Cyrisus alternating types of food.",
+       "s": "Feed Cyrisus alternating types of food.",
+       "k": "useFood3",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3468
+        ]
+       }
+      },
+      {
+       "t": "Talk to Cyrisus until he's fully recovered.",
+       "s": "Talk to Cyrisus until he's fully recovered.",
+       "k": "supportCyrisusToRecovery",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3468
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Talk to Cyrisus.",
+       "s": "Talk to Cyrisus.",
+       "k": "talkAfterHelping",
+       "at": [
+        2346,
+        10360,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3468
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to the Oneiromancer in the south east of Lunar Isle.",
+       "s": "Talk to the Oneiromancer in the south east of Lunar Isle.",
+       "k": "talkToOneiromancer",
+       "at": [
+        2151,
+        3867,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3835
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to the Oneiromancer in the south east of Lunar Isle.",
+       "s": "Talk to the Oneiromancer in the south east of Lunar Isle.",
+       "k": "talkToOneiromancer",
+       "at": [
+        2151,
+        3867,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3835
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Fill the vial with water.",
+       "s": "Fill the vial with water.",
+       "k": "fillVialWithWater",
+       "at": [
+        2091,
+        3922,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16705
+        ]
+       }
+      },
+      {
+       "t": "Add a goutweed to the dream vial.",
+       "s": "Add a goutweed to the dream vial.",
+       "k": "addGoutweed",
+       "pre": [
+        {
+         "item": "Goutweed",
+         "id": 3261,
+         "at": [
+          2857,
+          10074,
+          0
+         ],
+         "t": "Search the goutweed crates in the Troll Stronghold storeroom under Burntmeat's kitchen, keeping away from the troll guards."
+        }
+       ]
+      },
+      {
+       "t": "Use a hammer on an astral rune.",
+       "s": "Use a hammer on an astral rune.",
+       "k": "useHammerOnAstralRune"
+      },
+      {
+       "t": "Use a pestle and mortar on the astral rune shards.",
+       "s": "Use a pestle and mortar on the astral rune shards.",
+       "k": "usePestleOnShards"
+      },
+      {
+       "t": "Add the ground astral rune to the dream vial.",
+       "s": "Add the ground astral rune to the dream vial.",
+       "k": "useGroundAstralOnVial"
+      },
+      {
+       "t": "Equip your combat gear and food, then light the brazier in the west of Lunar Isle's town. The four fights come in a row without prayer, only the lectern leads out, and magic hits all four well.",
+       "s": "Light the brazier in the west of the town, ready to fight",
+       "k": "lightBrazier",
+       "at": [
+        2073,
+        3912,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17025
+        ]
+       }
+      },
+      {
+       "t": "Talk to Cyrisus to enter the dream.",
+       "s": "Talk to Cyrisus to enter the dream.",
+       "k": "talkToCyrisusForDream",
+       "at": [
+        2075,
+        3912,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3468
+        ]
+       }
+      },
+      {
+       "t": "Kill The Illusive.",
+       "s": "Kill The Illusive.",
+       "k": "killIllusive",
+       "at": [
+        1824,
+        5150,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3476
+        ]
+       }
+      },
+      {
+       "t": "Kill The Inadequacy.",
+       "s": "Kill The Inadequacy.",
+       "k": "killInadaquacy",
+       "at": [
+        1824,
+        5150,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3473
+        ]
+       }
+      },
+      {
+       "t": "Kill The Everlasting. You can safe spot it by the entry book.",
+       "s": "Kill The Everlasting. You can safe spot it by the entry book.",
+       "k": "killEverlasting",
+       "at": [
+        1824,
+        5150,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3474
+        ]
+       }
+      },
+      {
+       "t": "Kill The Untouchable. You can safe spot it by the entry book.",
+       "s": "Kill The Untouchable. You can safe spot it by the entry book.",
+       "k": "killUntouchable",
+       "at": [
+        1824,
+        5150,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3475
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Talk to the Oneiromancer to finish the quest!",
+       "s": "Talk to the Oneiromancer to finish the quest!",
+       "k": "returnToOneiromancer",
+       "at": [
+        2151,
+        3867,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3835
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }
