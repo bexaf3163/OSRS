@@ -242,6 +242,20 @@
         ]
       },
       {
+        "title": "Wintertodt",
+        "blocks": [
+          {
+            "t": "p",
+            "text": "From Firemaking 50 the Wintertodt in the far north of Great Kourend is the main members method. Chop bruma roots, burn them in a brazier, fix a broken brazier with a hammer and light it again with a tinderbox."
+          },
+          {
+            "t": "p",
+            "text": "Earn at least 500 points in a round to get a supply crate. The cold hurts, so bring food and warm clothing. Dying there is not safe: you lose items. The pyromancer outfit from the crates adds 2.5% Firemaking XP."
+          }
+        ],
+        "mode": "members"
+      },
+      {
         "title": "Frequently asked questions",
         "blocks": [
           {
@@ -258,7 +272,28 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**\"You can't light a fire here\".** There is already a fire on this tile or lighting one is not allowed. Step to a neighbouring empty tile."
+              },
+              {
+                "text": "**Where is the tinderbox?** The Lumbridge General Store."
+              },
+              {
+                "text": "**Why fires?** You can cook on them anywhere."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Firemaking",
@@ -599,7 +634,85 @@
               ]
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "What to cook",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Level",
+              "Food",
+              "XP",
+              "Heals"
+            ],
+            "rows": [
+              [
+                "1",
+                "Shrimps, chicken, beef",
+                "30",
+                "3"
+              ],
+              [
+                "15",
+                "Trout",
+                "70",
+                "7"
+              ],
+              [
+                "25",
+                "Salmon",
+                "90",
+                "9"
+              ],
+              [
+                "30",
+                "Karambwan (after Tai Bwo Wannai Trio)",
+                "190",
+                "18"
+              ],
+              [
+                "30",
+                "Tuna",
+                "100",
+                "10"
+              ],
+              [
+                "35",
+                "Jug of wine",
+                "200",
+                "11"
+              ],
+              [
+                "40",
+                "Lobster",
+                "120",
+                "12"
+              ],
+              [
+                "45",
+                "Swordfish",
+                "140",
+                "14"
+              ],
+              [
+                "62",
+                "Monkfish",
+                "150",
+                "16"
+              ],
+              [
+                "80",
+                "Shark",
+                "210",
+                "20"
+              ]
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "How to cook a lot at once",
@@ -640,7 +753,31 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Why does food burn?** The chance to burn drops with level and is lower on a range than on a fire. Cooking gauntlets from Family Crest burn lobsters, swordfish, monkfish, sharks and anglerfish less often."
+              },
+              {
+                "text": "**Where is a fire next to a bank?** In the Rogues' Den under Burthorpe an everlasting fire stands one tile from the banker Emerald Benedict."
+              },
+              {
+                "text": "**Karambwan** is fast Cooking XP from 30 once Tai Bwo Wannai Trio teaches you to cook it safely, and it is good food that you can eat in the same tick as other food."
+              },
+              {
+                "text": "**How much food to take into combat?** As much as fits after the gear: usually 15–20 pieces of the best fish you can cook."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Cooking",
@@ -1303,6 +1440,26 @@
         ]
       },
       {
+        "title": "With membership",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Glassblowing (orbs from 46):** blow molten glass into unpowered orbs with a glassblowing pipe, 52.5 XP each, at any bank."
+              },
+              {
+                "text": "**Battlestaves (from 54):** attach an elemental orb to a battlestaff: water at 54 (100 XP), then earth, fire, and air at 66. Buy both at the Grand Exchange."
+              },
+              {
+                "text": "**Dragonhide bodies (from 63):** a green d'hide body takes tanned green dragon leather and thread and gives 186 XP; higher hides follow."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
         "title": "Frequently asked questions",
         "blocks": [
           {
@@ -1322,7 +1479,28 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Out of hides?** The cows east of Lumbridge are an endless source, and you train combat along the way."
+              },
+              {
+                "text": "**The Crafting Guild** west of Falador opens at Crafting 40 and needs a Brown apron. Inside are gold, clay and a bank."
+              },
+              {
+                "text": "**The most expensive part of Crafting** is the materials from the GE. The planner picks the method that keeps your coins at zero or above."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Crafting",
@@ -1430,7 +1608,88 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Weapons and armour by level",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Metal",
+              "Attack (weapon)",
+              "Defence (armour)"
+            ],
+            "rows": [
+              [
+                "Bronze, iron",
+                "1",
+                "1"
+              ],
+              [
+                "Steel",
+                "5",
+                "5"
+              ],
+              [
+                "Black",
+                "10",
+                "10"
+              ],
+              [
+                "Mithril",
+                "20",
+                "20"
+              ],
+              [
+                "Adamant",
+                "30",
+                "30"
+              ],
+              [
+                "Rune",
+                "40",
+                "40 (the platebody only after Dragon Slayer I)"
+              ]
+            ]
+          },
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**For training** use a scimitar: fast and accurate. From Attack 60 the dragon scimitar replaces the rune one; it needs Monkey Madness I and costs 100,000 coins from Daga on Ape Atoll."
+              },
+              {
+                "text": "**Dragon longsword** is the other Attack 60 weapon; it needs Lost City."
+              },
+              {
+                "text": "**Against demons** use Silverlight from the quest Demon Slayer."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
+        "title": "Where to train with membership",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Gemstone Crab (Tlati Rainforest):** endless health, so you hit it until it burrows and no food is needed. Low attention all the way to 99."
+              },
+              {
+                "text": "**Sulphur Naguas (Neypotzli, from 55):** open after Perilous Moons. A double-hitting weapon works best; the Wiki gives about 75,000 XP an hour at Strength 60, and moonlight potions are made inside."
+              },
+              {
+                "text": "**Maniacal monkeys (Kruk's Dungeon, from 75):** after Monkey Madness II. Pray Protect from Melee and gather them in a stack: 200,000 XP an hour or more."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "Frequently asked questions",
@@ -1512,7 +1771,82 @@
             "t": "p",
             "text": "Armour: leather from 1 (you can sew it yourself, see \"Crafting\"), a hard leather body from Defence 10, green dragonhide (Green d'hide) from Ranged 40; the body only after Dragon Slayer I."
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Equipment by level",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Level",
+              "Bow",
+              "Arrows"
+            ],
+            "rows": [
+              [
+                "1",
+                "Shortbow",
+                "Bronze, iron"
+              ],
+              [
+                "5",
+                "Oak shortbow",
+                "Steel arrow"
+              ],
+              [
+                "20",
+                "Willow shortbow",
+                "Mithril arrow"
+              ],
+              [
+                "30",
+                "Maple shortbow",
+                "Adamant arrow"
+              ],
+              [
+                "40",
+                "Yew shortbow",
+                "The best arrows you can afford"
+              ],
+              [
+                "50",
+                "Magic shortbow",
+                "The best arrows you can afford"
+              ]
+            ]
+          },
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Dragonhide bodies:** green at Ranged 40, blue at 50, red at 60, black at 70; every body also needs Defence 40. The green body needs Dragon Slayer I."
+              },
+              {
+                "text": "**Leather and hard leather** cover the first levels, as in the free game."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
+        "title": "Where to train with membership",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Gemstone Crab with a bow (Tlati Rainforest):** endless health and no defence, so it is calm XP from level 1. XP follows your damage at 87.5% of the usual rate."
+              },
+              {
+                "text": "**Chinning maniacal monkeys (Kruk's Dungeon, from 45):** after Monkey Madness II. Throw grey chinchompas at stacked monkeys: the Wiki gives 290,000 XP an hour at 45 and 470,000 at 65. It is the fastest Ranged XP and costs far more than it earns."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "Styles",
@@ -1684,6 +2018,26 @@
         ]
       },
       {
+        "title": "With membership",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Enchanting crossbow bolts (from 4):** each cast enchants 10 bolts. Opal at 4, sapphire 7, pearl 24, emerald 27, topaz 29, ruby 49, diamond 57, dragonstone 68, onyx 87."
+              },
+              {
+                "text": "**Ice Burst on maniacal monkeys (from 70):** Ancient Magicks come from Desert Treasure I, and Kruk's Dungeon from Monkey Madness II. Autocast it with a water staff: about 1,085 casts an hour, each 4 chaos and 2 death runes."
+              },
+              {
+                "text": "**Spellbooks:** Ancient Magicks after Desert Treasure I, the Lunar spellbook after Lunar Diplomacy, and the Arceuus spellbook in Great Kourend."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
         "title": "Frequently asked questions",
         "blocks": [
           {
@@ -1700,7 +2054,25 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Does armour hinder magic?** Yes, metal lowers spell accuracy. A mage is better in robes (Wizard robe)."
+              },
+              {
+                "text": "**An efficient trick:** from 55 you can turn forged platebodies into gold with High Level Alchemy on the way between the anvil and the bank."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Magic",
@@ -1758,7 +2130,59 @@
               ]
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Bones",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Bone",
+              "XP",
+              "Where from"
+            ],
+            "rows": [
+              [
+                "Regular (Bones)",
+                "4.5",
+                "Almost any monster: chickens, cows, goblins"
+              ],
+              [
+                "Fiendish ashes",
+                "10",
+                "Imps (scatter them)"
+              ],
+              [
+                "Big (Big bones)",
+                "15",
+                "Giant frogs, hill, moss and ice giants"
+              ],
+              [
+                "Vile ashes",
+                "25",
+                "Lesser demons"
+              ],
+              [
+                "Babydragon bones",
+                "30",
+                "Baby dragons"
+              ],
+              [
+                "Bull bones",
+                "40",
+                "Brutus, after The Ides of Milk (bury only)"
+              ],
+              [
+                "Dragon bones",
+                "72",
+                "Adult dragons"
+              ]
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "Useful prayers",
@@ -1811,6 +2235,26 @@
         ]
       },
       {
+        "title": "Where to train with membership",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Gilded altar at a house party:** at the Rimmington house portal on world 330, offer bones at a host's gilded altar with both incense burners lit. It gives 350% of the burying XP; Phials in the Rimmington General Store unnotes bones for 5 coins each."
+              },
+              {
+                "text": "**Libation bowl at the Teomat (Varlamore, from 30):** bless bones at the exposed altar, break them into blessed bone shards with a chisel and offer the shards with blessed sunfire wine."
+              },
+              {
+                "text": "**Chaos altar (level 38 Wilderness):** also 350%, and half the offerings are not used up. Player killers visit, so bring only what you can lose."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
+      },
+      {
         "title": "Frequently asked questions",
         "blocks": [
           {
@@ -1827,7 +2271,25 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Prayer runs out fast.** Turn it on only against hard monsters and turn it off right after the fight."
+              },
+              {
+                "text": "**Piety (Prayer 70, Defence 70)** needs King's Ransom and the Knight Waves Training Grounds; Chivalry opens at Prayer 60 the same way."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Prayer",
@@ -1901,7 +2363,115 @@
               ]
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Altars",
+        "blocks": [
+          {
+            "t": "table",
+            "head": [
+              "Level",
+              "Rune",
+              "XP per essence",
+              "Note"
+            ],
+            "rows": [
+              [
+                "1",
+                "Air",
+                "5",
+                "South of Falador"
+              ],
+              [
+                "2",
+                "Mind",
+                "5.5",
+                "North of Falador"
+              ],
+              [
+                "5",
+                "Water",
+                "6",
+                "Lumbridge Swamp"
+              ],
+              [
+                "9",
+                "Earth",
+                "6.5",
+                "North-east of Varrock"
+              ],
+              [
+                "14",
+                "Fire",
+                "7",
+                "North of Al Kharid"
+              ],
+              [
+                "20",
+                "Body",
+                "7.5",
+                "South of Edgeville Monastery"
+              ],
+              [
+                "23",
+                "Lava",
+                "10",
+                "Fire Altar with earth runes and an earth talisman"
+              ],
+              [
+                "27",
+                "Cosmic",
+                "8",
+                "Zanaris, after Lost City"
+              ],
+              [
+                "35",
+                "Chaos",
+                "8.5",
+                "Wilderness"
+              ],
+              [
+                "40",
+                "Astral",
+                "8.7",
+                "Lunar Isle, after Lunar Diplomacy"
+              ],
+              [
+                "44",
+                "Nature",
+                "9",
+                "Karamja"
+              ],
+              [
+                "54",
+                "Law",
+                "9.5",
+                "Entrana: no weapons or armour"
+              ],
+              [
+                "65",
+                "Death",
+                "10",
+                "After Mourning's End Part II"
+              ],
+              [
+                "77",
+                "Blood",
+                "23.8",
+                "Arceuus, dark essence fragments"
+              ],
+              [
+                "90",
+                "Soul",
+                "29.7",
+                "Arceuus, dark essence fragments"
+              ]
+            ]
+          }
+        ],
+        "mode": "members"
       },
       {
         "title": "Frequently asked questions",
@@ -1923,7 +2493,28 @@
               }
             ]
           }
-        ]
+        ],
+        "mode": "f2p"
+      },
+      {
+        "title": "Frequently asked questions",
+        "blocks": [
+          {
+            "t": "ul",
+            "items": [
+              {
+                "text": "**Guardians of the Rift (Runecraft 27):** the minigame in the Temple of the Eye after the quest. You mine the essence inside, so no essence is bought, and the rewards include essence pouches and the Raiments of the Eye."
+              },
+              {
+                "text": "**Lava runes (23)** are fast XP: craft pure essence at the Fire Altar while carrying earth runes and an earth talisman."
+              },
+              {
+                "text": "**A tiara** takes no inventory space: it is made from a silver bar with a mould (Crafting 23) and bound to a talisman at the altar."
+              }
+            ]
+          }
+        ],
+        "mode": "members"
       }
     ],
     "nameEn": "Runecraft",
