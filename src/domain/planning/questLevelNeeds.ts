@@ -16,12 +16,21 @@ export function questLevelNeeds(progress: Progress, members: boolean): ReadonlyM
 /** The same highest need with the first open quest, in catalogue order, that asks for it: the reason a Members skill checkpoint names. */
 export function questSkillNeeds(progress: Progress, members: boolean): ReadonlyMap<string, { level: number; quest: string }> {
   const out = new Map<string, { level: number; quest: string }>();
-  for (const quest of questCatalogue) {
-    if ((quest.members && !members) || quest.stepIds.every((id) => isClosed(progress, id))) continue;
-    const steps = quest.stepIds.flatMap((id) => stepById.get(id) ?? []);
-    for (const [skill, level] of Object.entries(questSkillTargets(quest, steps))) if (level > (out.get(skill)?.level ?? 0)) out.set(skill, { level, quest: quest.id });
+  for (const { quest, targets } of openQuestTargets(progress, members)) {
+    for (const [skill, level] of Object.entries(targets)) if (level > (out.get(skill)?.level ?? 0)) out.set(skill, { level, quest });
   }
   return out;
+}
+
+/** Every open quest that needs this skill, highest level first, with its first step: the Members skill page's quest list. */
+export function questsNeedingSkill(progress: Progress, members: boolean, skill: string): { quest: string; step: string; level: number }[] {
+  return openQuestTargets(progress, members).flatMap(({ quest, step, targets }) => (targets[skill] ? [{ quest, step, level: targets[skill] }] : []))
+    .sort((a, b) => b.level - a.level);
+}
+
+function openQuestTargets(progress: Progress, members: boolean): { quest: string; step: string; targets: Readonly<Record<string, number>> }[] {
+  return questCatalogue.filter((q) => !(q.members && !members) && !q.stepIds.every((id) => isClosed(progress, id)))
+    .map((q) => ({ quest: q.id, step: q.stepIds[0], targets: questSkillTargets(q, q.stepIds.flatMap((id) => stepById.get(id) ?? [])) }));
 }
 
 /** The Members tile's status line, in the free-to-play tile's marks. */

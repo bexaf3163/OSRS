@@ -6,7 +6,7 @@ import { isClosed } from '../../domain/quests/next-step';
 import { usePlannerSkillGoals } from '../../state/decision';
 import { formatXp } from '../../domain/quests/goals';
 import { levelOf } from '../../domain/persistence/progress';
-import { questNeedLabel, questSkillNeeds } from '../../domain/planning/questLevelNeeds';
+import { questNeedLabel, questSkillNeeds, questsNeedingSkill } from '../../domain/planning/questLevelNeeds';
 import { HerbRunCard } from './HerbRunCard';
 import { clampLevel, levelForXp, MAX_LEVEL, xpForLevel } from '../../domain/player/xp';
 import { SkillGlyph } from '../../ui/SectionShell';
@@ -87,6 +87,7 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
   const f2p = mode === 'f2p' ? f2pAdviceFor(card.skill) : null;
   const questNeed = questNeeds?.get(card.skill);
   const questWhy = questNeed && `${questNeed.quest} needs level ${questNeed.level}.`;
+  const questList = useMemo(() => (mode === 'members' ? questsNeedingSkill(progress, true, card.skill) : []), [mode, progress, card.skill]);
   const defer = f2p?.target === null && requestedGoal === undefined && !ownTraining;
 
   return (
@@ -136,6 +137,9 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
 
       {tab === 'reference' && (<>
       {mode === 'f2p' && <F2pSkillNote skill={card.skill} level={progress.levels?.[card.skill]} />}
+      {questList.length > 0 && <section className="section skill-related"><h2>Open quests that need {levelById.get(card.skill)?.name ?? card.skill}</h2>
+        <ul className="link-list">{questList.map((n) => <li key={n.quest} className={levelOf(progress, card.skill) >= n.level ? 'is-done' : ''}>
+          <a href={hrefTo.step(n.step)}>{n.quest}</a> · level {n.level}</li>)}</ul></section>}
 
       <section className="card skill-level-editor"><h2>Levels and live experience</h2>
       <section className="levels-card" aria-label="Levels">

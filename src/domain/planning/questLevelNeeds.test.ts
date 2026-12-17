@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProgress } from '../persistence/progress';
-import { questLevelNeeds, questNeedLabel, questSkillNeeds, SKILL_TAB_ORDER } from './questLevelNeeds';
+import { questLevelNeeds, questNeedLabel, questSkillNeeds, questsNeedingSkill, SKILL_TAB_ORDER } from './questLevelNeeds';
 
 describe('the Members skill tiles', () => {
   it('list every skill once, in the in-game tab order', () => {
@@ -20,6 +20,12 @@ describe('the Members skill tiles', () => {
     const need = questSkillNeeds(emptyProgress(), true).get('agility');
     expect(need?.level).toBe(questLevelNeeds(emptyProgress(), true).get('agility'));
     expect(need?.quest).toMatch(/\w/);
+  });
+  it('lists every open quest that needs a skill, highest first', () => {
+    const list = questsNeedingSkill(emptyProgress(), true, 'agility');
+    expect(list[0].level).toBe(questLevelNeeds(emptyProgress(), true).get('agility'));
+    expect(list.length).toBeGreaterThan(1);
+    expect(list.every((n, i) => i === 0 || list[i - 1].level >= n.level)).toBe(true);
   });
   it('read like the free-to-play marks', () => {
     expect(questNeedLabel(undefined, 5)).toBe('· No quest needs it');
