@@ -10,7 +10,7 @@ import { nameKey } from '../items/itemKey';
 //    Supported action-XP and remaining-work calculations use the shared models, not a second UI formula.
 
 import type { GameMode, Progress, Step, TrainingGoal } from '../../types';
-import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson } from '../../data';
+import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
 import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
 import { hoursText, purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
@@ -284,7 +284,7 @@ const questsRead = (): Set<string> => {
       else walk(v);
     }
   };
-  [methodsJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson].forEach(walk);
+  [methodsJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson].forEach(walk);
   return (readQuests = out);
 };
 const KIT_ITEM = / rune$|staff|arrows?$|bolts?$|darts?$|knife$|knives$|javelin|thrownaxe|bow$|bow \(u\)$| ore$|^coal$/;
@@ -299,8 +299,7 @@ export function trainingItemScope(skill: string): ItemScope {
   const names = new Set<string>(['coins']);
   const add = (...list: (string | undefined)[]) => list.forEach(n => n && names.add(nameKey(n)));
   let fights = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'slayer'].includes(skill);
-  // Combat levels decide danger at a spot and which gear is worn; shop and spawn rules ask for a few skills.
-  const levels = new Set<string>([skill, 'attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', ...ACCESS_RULE_SKILLS]);
+  const levels = new Set<string>([skill, 'attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', ...ACCESS_RULE_SKILLS]); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
   for (const m of methodsFor(skill)) {
     if (m.kit || m.npcNames?.length) fights = true;
     for (const n of m.needs) {
@@ -316,6 +315,7 @@ export function trainingItemScope(skill: string): ItemScope {
       r?.requires?.forEach(q => levels.add(q.skill));
       if (r?.facility === 'fire') levels.add('firemaking');
     }
+    for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.id]?.tasks ?? []) Object.keys(t.skills).forEach(s => s !== 'combat' && levels.add(s)); // Slayer tasks' levels (slayerRates.ts)
     for (const id of SKILLING.methods[m.id] ?? []) {
       const r = SKILLING.resources.find(x => x.id === id);
       if (r) add(r.tool, ...SKILLING.tools[r.tool]?.tiers.map(t => t.item) ?? [], ...toolFamilyOf(r.tool) ?? [], ...r.products.map(p => p.name));
