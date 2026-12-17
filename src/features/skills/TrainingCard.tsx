@@ -93,6 +93,9 @@ function Alternative({ v }: { v: MethodView }) {
 }
 
 
+/** Skills whose rate engines read the worn gear (combatRates, slayerRates). */
+const GEAR_RATED = ['attack', 'strength', 'defence', 'ranged', 'magic', 'slayer'];
+
 export function TrainingCard({ skill, target, followed = null, view = 'full', advice: given }: { skill: string; target: number; followed?: string | null; view?: 'full' | 'summary' | 'analysis'; /** Advice the page already computed for this skill and goal. */ advice?: TrainingAdvice }) {
   const own = useTrainingAdvice(given ? null : skill, target, followed);
   const advice = given ?? own;
@@ -155,7 +158,7 @@ export function TrainingCard({ skill, target, followed = null, view = 'full', ad
               <p className="training-now"><strong>{shown!.method.name}</strong>{advice.actionTarget != null && (!advice.followed || shown!.method.id === best.method.id) && <span className="muted"> · to {advice.actionTarget}</span>}</p>
               {equipmentHint && <p className="small muted training-equipment"><strong>Equipment:</strong> {equipmentHint}</p>}
               {view === 'full' ? <p className="small muted">{shown!.reason}</p> : <>
-                <p className="small muted">{shown!.method.xph ? `${[...new Set(shown!.method.xph.map(n => Math.round(n).toLocaleString('en-US')))].join('–')} XP/h · ${shown!.method.rateSource === 'model' ? 'Estimated for your setup' : 'Guide estimate'}` : 'XP rate not estimated'}</p>
+                <p className="small muted">{shown!.method.xph ? `${[...new Set(shown!.method.xph.map(n => Math.round(n).toLocaleString('en-US')))].join('–')} XP/h · ${shown!.method.rateSource === 'model' ? 'Estimated for your setup' : 'Guide estimate'}` : `XP rate not estimated${GEAR_RATED.includes(skill) && state.equipmentKnown !== true ? ': it needs your worn gear, read when RuneLite is connected' : ''}`}</p>
                 <p className="small training-economics">
                   {/* The net the choice used: loot and supplies alone carry the 10% planning margin on both sides and can read as a loss. */}
                   {shown!.method.marketNetPerHour != null && shown!.method.lootPerHour != null ? `Net ≈ ${shown!.method.marketNetPerHour < 0 ? '−' : '+'}${Math.abs(Math.round(shown!.method.marketNetPerHour)).toLocaleString('en-US')} gp/h at market prices`

@@ -13,7 +13,7 @@ import { SkillGlyph } from '../../ui/SectionShell';
 
 const title = (skill: string) => skill[0].toUpperCase() + skill.slice(1);
 // The worst case, as the ledger counts it.
-const coinWord = ([worst]: [number, number]) => (worst >= 0 ? `earns ${worst.toLocaleString('en-US')}+ coins` : `costs up to ${(-worst).toLocaleString('en-US')} coins`);
+const coinWord = ([worst, best]: [number, number]) => (worst === 0 && best === 0 ? 'costs no coins' : worst >= 0 ? `earns ${worst.toLocaleString('en-US')}+ coins` : `costs up to ${(-worst).toLocaleString('en-US')} coins`);
 
 /** Skill checkpoints in order, each with its method, time and coins; the coins at hand are carried down the list (the ledger), so a row
  *  that spends more than the rows before it earned is flagged with the money-making it needs first. */
