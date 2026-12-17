@@ -12760,7 +12760,88 @@
         "type": "QUEST_COMPLETED",
         "questName": "Troll Romance"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "hitch",
+        "title": "Hitch",
+        "take": [
+          {
+            "nameEn": "Climbing boots",
+            "amount": 1
+          }
+        ],
+        "note": "Reach the Troll Stronghold."
+      },
+      {
+        "id": "survival",
+        "fromLine": "talkToTenzing",
+        "title": "Survival techniques",
+        "take": [
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          },
+          {
+            "nameEn": "Maple logs",
+            "amount": 1
+          },
+          {
+            "nameEn": "Iron bar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Swamp tar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bucket of wax",
+            "amount": 1
+          },
+          {
+            "nameEn": "Cake tin",
+            "amount": 1
+          }
+        ],
+        "note": "Dunstan makes the sled; the tar and wax make it slide."
+      },
+      {
+        "id": "sledding",
+        "fromLine": "enterTrollCave",
+        "title": "Sledding",
+        "take": [
+          {
+            "nameEn": "Climbing boots",
+            "amount": 1
+          }
+        ],
+        "note": "Sled down the slope and pick the trollweiss."
+      },
+      {
+        "id": "love",
+        "fromLine": "enterStrongholdForFight",
+        "title": "The things we do for love",
+        "take": [
+          {
+            "nameEn": "Staff of fire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Chaos rune",
+            "amount": 60
+          },
+          {
+            "nameEn": "Air rune",
+            "amount": 180
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 6
+          }
+        ],
+        "note": "Arrg is fought from a safespot with Fire Bolt."
+      }
+    ]
   },
   {
     "id": "S9-66",
@@ -16208,7 +16289,108 @@
         "type": "QUEST_COMPLETED",
         "questName": "Land of the Goblins"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "dream",
+        "title": "Grubfoot's dream",
+        "take": [
+          {
+            "nameEn": "Bullseye lantern",
+            "amount": 1
+          }
+        ],
+        "note": "No pets may follow you."
+      },
+      {
+        "id": "impostor",
+        "fromLine": "talkToMakeoverMage",
+        "title": "Impostor among goblins",
+        "take": [
+          {
+            "nameEn": "Toadflax potion (unf)",
+            "amount": 1
+          }
+        ],
+        "note": "The pharmakos berry turns it into the goblin potion."
+      },
+      {
+        "id": "temple",
+        "fromLine": "goBackToGoblinCave",
+        "title": "The Temple of the Tribes",
+        "take": [
+          {
+            "nameEn": "Vial",
+            "amount": 1
+          },
+          {
+            "nameEn": "Goblin mail",
+            "amount": 1
+          },
+          {
+            "nameEn": "Black dye",
+            "amount": 1
+          }
+        ],
+        "note": "No pets. Black mushrooms, a vial and a pestle make the black dye."
+      },
+      {
+        "id": "crypt",
+        "fromLine": "enterNorthEastRoomForKey",
+        "title": "Keys to the crypt",
+        "take": [
+          {
+            "nameEn": "Fishing rod",
+            "amount": 1
+          },
+          {
+            "nameEn": "Raw slimy eel",
+            "amount": 1
+          },
+          {
+            "nameEn": "Coins",
+            "amount": 5
+          },
+          {
+            "nameEn": "Yellow dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Blue dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Orange dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Purple dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Aggie's whitefish and the dyed goblin mail get you past each priest."
+      },
+      {
+        "id": "priests",
+        "fromLine": "enterGoblinCaveForKilling",
+        "title": "High priests of ages past",
+        "take": [
+          {
+            "nameEn": "Bullseye lantern",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Say each priest's name before you fight him."
+      }
+    ]
   },
   {
     "id": "S9-91",
@@ -17148,7 +17330,128 @@
         "type": "QUEST_COMPLETED",
         "questName": "The Great Brain Robbery"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "scouting",
+        "title": "Scouting Harmony",
+        "take": [
+          {
+            "nameEn": "Plank",
+            "amount": 4
+          },
+          {
+            "nameEn": "Steel nails",
+            "amount": 20
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Fishbowl helmet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Diving apparatus",
+            "amount": 1
+          }
+        ],
+        "note": "Repair the underwater stairs; the helmet and apparatus let you breathe."
+      },
+      {
+        "id": "prayer",
+        "fromLine": "searchBookcase",
+        "title": "The prayer book",
+        "take": [
+          {
+            "nameEn": "Holy symbol",
+            "amount": 1
+          }
+        ],
+        "note": "Read the prayer book in the monastery and recite the prayer."
+      },
+      {
+        "id": "doctor",
+        "fromLine": "goToF1Fenk",
+        "title": "The doctor",
+        "take": [
+          {
+            "nameEn": "Ring of Charos",
+            "amount": 1
+          },
+          {
+            "nameEn": "Plank",
+            "amount": 4
+          },
+          {
+            "nameEn": "Wooden cat",
+            "amount": 10
+          },
+          {
+            "nameEn": "Steel nails",
+            "amount": 30
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          }
+        ],
+        "note": "Keep 2 inventory spaces free for the crate parts and the wolf whistle."
+      },
+      {
+        "id": "transplants",
+        "fromLine": "goToHarmonyForBrainItems",
+        "title": "Making the transplants",
+        "take": [
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Fishbowl helmet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Diving apparatus",
+            "amount": 1
+          },
+          {
+            "nameEn": "Staff of air",
+            "amount": 1
+          },
+          {
+            "nameEn": "Death rune",
+            "amount": 100
+          }
+        ],
+        "note": "The Imcando hammer does not work. Sorebones is fought from a safespot with Wind Blast."
+      },
+      {
+        "id": "battle",
+        "fromLine": "enterChurchForFight",
+        "title": "The big battle",
+        "take": [
+          {
+            "nameEn": "Fishbowl helmet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Diving apparatus",
+            "amount": 1
+          },
+          {
+            "nameEn": "Staff of air",
+            "amount": 1
+          },
+          {
+            "nameEn": "Death rune",
+            "amount": 100
+          }
+        ],
+        "note": "Wind Blast the Barrelchest from its safespot."
+      }
+    ]
   },
   {
     "id": "S9-101",
