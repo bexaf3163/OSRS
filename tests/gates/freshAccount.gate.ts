@@ -64,8 +64,9 @@ const MEMBERS_UNKNOWN_TIME_DEBT = 0;
 // The app runs this decision on every game update. CI fails when a run's median or slowest-5% decision gets about twice as slow as
 // on 2026-11-22 (CI, per part: F2P 72/337 ms, Members at most 1,303/4,541 ms); local runs only print the times, as parallel parts
 // share the CPU. Raise a budget only with the owner's agreement. The owner raised the Members median to 2,800 ms on 2026-12-06, as part 2
-// sat at 2,200-2,670 ms on CI and failed on runner noise alone.
-const DECISION_BUDGET_MS: Record<GameMode, { p50: number; p95: number }> = { f2p: { p50: 150, p95: 700 }, members: { p50: 2_800, p95: 9_000 } };
+// sat at 2,200-2,670 ms on CI and failed on runner noise alone. On 2026-12-17 the owner raised the Members p95 to 12,000 ms, as part 1's cold
+// opening turns sat at 9,069-10,607 ms on CI with unchanged local times.
+const DECISION_BUDGET_MS: Record<GameMode, { p50: number; p95: number }> = { f2p: { p50: 150, p95: 700 }, members: { p50: 2_800, p95: 12_000 } };
 const withinBudget = (mode: GameMode, ms: { p50: number; p95: number }) => {
   if (!process.env.CI) return;
   expect(ms.p50, `${mode} median decision time (ms)`).toBeLessThanOrEqual(DECISION_BUDGET_MS[mode].p50);
