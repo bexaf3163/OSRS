@@ -1038,6 +1038,55 @@
           ]
         },
         {
+          "title": "What to build at home",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "Level",
+                "Item",
+                "Room",
+                "Materials",
+                "XP"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Crude wooden chair",
+                  "Parlour",
+                  "2 planks, 2 steel nails",
+                  "57"
+                ],
+                [
+                  "19",
+                  "Oak chair",
+                  "Parlour",
+                  "2 oak planks",
+                  "120"
+                ],
+                [
+                  "33",
+                  "Oak larder",
+                  "Kitchen",
+                  "8 oak planks",
+                  "480"
+                ],
+                [
+                  "52",
+                  "Mahogany table",
+                  "Dining room",
+                  "6 mahogany planks",
+                  "840"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "text": "Build, remove and build again in building mode; the plan itself trains with Mahogany Homes contracts."
+            }
+          ]
+        },
+        {
           "title": "A cheap alternative: Mahogany Homes",
           "blocks": [
             {
