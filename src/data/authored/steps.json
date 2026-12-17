@@ -17106,7 +17106,92 @@
         "type": "QUEST_COMPLETED",
         "questName": "Mourning's End Part II"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "temple",
+        "title": "Entering the temple",
+        "take": [
+          {
+            "nameEn": "Gas mask",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner top",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner trousers",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner gloves",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner boots",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner cloak",
+            "amount": 1
+          },
+          {
+            "nameEn": "Chisel",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Wear the full mourner gear and keep 3 inventory spaces free."
+      },
+      {
+        "id": "puzzles",
+        "fromLine": "goBackIntoMournerHQ",
+        "title": "The light puzzles",
+        "take": [
+          {
+            "nameEn": "Gas mask",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner top",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner trousers",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner gloves",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner boots",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner cloak",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          },
+          {
+            "nameEn": "Death talisman",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Bring the new key; the death talisman lets you finish the puzzles in one trip."
+      }
+    ]
   },
   {
     "id": "S9-99",
@@ -17894,7 +17979,96 @@
         "type": "QUEST_COMPLETED",
         "questName": "My Arm's Big Adventure"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "adventurer",
+        "title": "The adventurer",
+        "take": [
+          {
+            "nameEn": "Climbing boots",
+            "amount": 1
+          }
+        ],
+        "note": "Burntmeat sends you up to My Arm on the Troll Stronghold roof."
+      },
+      {
+        "id": "goutweed",
+        "fromLine": "useBucketOnPot",
+        "title": "Getting the goutweed",
+        "take": [
+          {
+            "nameEn": "Bucket",
+            "amount": 4
+          },
+          {
+            "nameEn": "Ugthanki dung",
+            "amount": 3
+          },
+          {
+            "nameEn": "Red hot sauce",
+            "amount": 1
+          },
+          {
+            "nameEn": "Supercompost",
+            "amount": 7
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Climbing boots",
+            "amount": 1
+          }
+        ],
+        "note": "Ali the Camel Man's camel gives dung for the red hot sauce. Keep one inventory slot free."
+      },
+      {
+        "id": "tubers",
+        "fromLine": "talkToBarnaby",
+        "title": "Getting the tubers",
+        "take": [
+          {
+            "nameEn": "Machete",
+            "amount": 1
+          }
+        ],
+        "note": "At 60% Tai Bwo Wannai favour you need nothing; otherwise cut the jungle."
+      },
+      {
+        "id": "farm",
+        "fromLine": "enterStrongholdForFight",
+        "title": "Teaching a troll to farm",
+        "take": [
+          {
+            "nameEn": "Rake",
+            "amount": 1
+          },
+          {
+            "nameEn": "Seed dibber",
+            "amount": 1
+          },
+          {
+            "nameEn": "Plant cure",
+            "amount": 1
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Climbing boots",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Bring food for the Baby Roc and the Giant Roc."
+      }
+    ]
   },
   {
     "id": "S9-105",
@@ -18935,7 +19109,88 @@
         "type": "QUEST_COMPLETED",
         "questName": "The Fremennik Isles"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "jester",
+        "title": "The jester outfit and the ore",
+        "take": [
+          {
+            "nameEn": "Raw tuna",
+            "amount": 1
+          },
+          {
+            "nameEn": "Coal",
+            "amount": 7
+          }
+        ],
+        "note": "King Gjuki Sorvott IV wants the ore your Mining level picks."
+      },
+      {
+        "id": "bridge",
+        "fromLine": "talkToMawnis",
+        "title": "Bridge repairs",
+        "take": [
+          {
+            "nameEn": "Rope",
+            "amount": 8
+          },
+          {
+            "nameEn": "Split log",
+            "amount": 8
+          },
+          {
+            "nameEn": "Knife",
+            "amount": 1
+          }
+        ],
+        "note": "Keep one inventory slot free."
+      },
+      {
+        "id": "yak",
+        "fromLine": "getYakArmour",
+        "title": "The spymaster's second task",
+        "take": [
+          {
+            "nameEn": "Yak-hide armour (top)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Yak-hide armour (legs)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Neitiznot shield",
+            "amount": 1
+          }
+        ],
+        "note": "Keep a slot free for the royal decree."
+      },
+      {
+        "id": "king",
+        "fromLine": "enterCave",
+        "title": "The troll king",
+        "take": [
+          {
+            "nameEn": "Neitiznot shield",
+            "amount": 1
+          },
+          {
+            "nameEn": "Yak-hide armour (top)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Yak-hide armour (legs)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 20
+          }
+        ],
+        "note": "Wear the yak-hide armour and the shield with a one-handed weapon; pray Protect from Melee in the cave."
+      }
+    ]
   },
   {
     "id": "S9-112",
@@ -20173,7 +20428,68 @@
         "type": "QUEST_COMPLETED",
         "questName": "Making Friends with My Arm"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "diplomacy",
+        "title": "Troll diplomacy",
+        "take": [
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          },
+          {
+            "nameEn": "Climbing boots",
+            "amount": 1
+          }
+        ],
+        "note": "The pickaxe and rope can also be found on the boat."
+      },
+      {
+        "id": "coffin",
+        "fromLine": "talkToWom",
+        "title": "The Wise Old Man's coffin",
+        "take": [
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Saw",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mahogany plank",
+            "amount": 5
+          },
+          {
+            "nameEn": "Bolt of cloth",
+            "amount": 1
+          },
+          {
+            "nameEn": "Cadava berries",
+            "amount": 1
+          }
+        ],
+        "note": "Build the coffin, then the Apothecary makes the potion."
+      },
+      {
+        "id": "matricide",
+        "fromLine": "takeBoatToPrison",
+        "title": "Matricide",
+        "take": [
+          {
+            "nameEn": "Lobster",
+            "amount": 15
+          }
+        ],
+        "note": "Ranged suits the fight best; Mother hits through Prayer."
+      }
+    ]
   },
   {
     "id": "S9-121",
