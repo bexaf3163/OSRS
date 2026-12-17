@@ -296,6 +296,9 @@
     },
     {
       "id": "fi-monk",
+      "perHour": { "makes": [{ "name": "Raw monkfish", "qty": 298 }] },
+      "xpa": 120,
+      "act": "monkfish|monkfish",
       "skill": "fishing",
       "from": 62,
       "to": 99,
@@ -324,6 +327,8 @@
     },
     {
       "id": "fi-karambwan",
+      "xpa": 50,
+      "act": "karambwan|karambwans",
       "skill": "fishing",
       "from": 65,
       "to": 99,
@@ -414,6 +419,8 @@
     },
     {
       "id": "mi-motherlode",
+      "xpa": 60,
+      "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Coal", "qty": 209 }] },
       "skill": "mining",
       "from": 30,
@@ -440,6 +447,8 @@
     },
     {
       "id": "mi-motherlode-40",
+      "xpa": 60,
+      "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Gold ore", "qty": 26 }, { "name": "Coal", "qty": 218 }] },
       "skill": "mining",
       "from": 40,
@@ -466,6 +475,8 @@
     },
     {
       "id": "mi-motherlode-50",
+      "xpa": 60,
+      "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Gold ore", "qty": 61 }, { "name": "Coal", "qty": 294 }] },
       "skill": "mining",
       "from": 50,
@@ -492,6 +503,8 @@
     },
     {
       "id": "mi-motherlode-61",
+      "xpa": 60,
+      "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Mithril ore", "qty": 88 }, { "name": "Gold ore", "qty": 90 }, { "name": "Coal", "qty": 289 }] },
       "skill": "mining",
       "from": 61,
@@ -518,6 +531,8 @@
     },
     {
       "id": "mi-motherlode-70",
+      "xpa": 60,
+      "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Adamantite ore", "qty": 22 }, { "name": "Mithril ore", "qty": 123 }, { "name": "Gold ore", "qty": 125 }, { "name": "Coal", "qty": 285 }] },
       "skill": "mining",
       "from": 70,
@@ -544,6 +559,8 @@
     },
     {
       "id": "mi-motherlode-80",
+      "xpa": 60,
+      "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Adamantite ore", "qty": 58 }, { "name": "Mithril ore", "qty": 153 }, { "name": "Gold ore", "qty": 151 }, { "name": "Coal", "qty": 256 }] },
       "skill": "mining",
       "from": 80,
@@ -570,6 +587,8 @@
     },
     {
       "id": "mi-motherlode-90",
+      "xpa": 60,
+      "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Runite ore", "qty": 11 }, { "name": "Adamantite ore", "qty": 104 }, { "name": "Mithril ore", "qty": 188 }, { "name": "Gold ore", "qty": 178 }, { "name": "Coal", "qty": 229 }] },
       "skill": "mining",
       "from": 90,
@@ -637,6 +656,8 @@
     },
     {
       "id": "ag-alkharid",
+      "xpa": 216,
+      "act": "lap|laps",
       "skill": "agility",
       "from": 20,
       "to": 30,
@@ -688,6 +709,8 @@
     },
     {
       "id": "ag-canifis",
+      "xpa": 240,
+      "act": "lap|laps",
       "skill": "agility",
       "from": 40,
       "to": 50,
@@ -718,6 +741,8 @@
     },
     {
       "id": "ag-falador",
+      "xpa": 586,
+      "act": "lap|laps",
       "skill": "agility",
       "from": 50,
       "to": 60,
@@ -744,6 +769,8 @@
     },
     {
       "id": "ag-seers",
+      "xpa": 570,
+      "act": "lap|laps",
       "perHour": { "makes": [{ "name": "Amylase crystal", "qty": 124 }] },
       "skill": "agility",
       "from": 60,
@@ -771,6 +798,8 @@
     },
     {
       "id": "ag-pollnivneach",
+      "xpa": 890,
+      "act": "lap|laps",
       "perHour": { "makes": [{ "name": "Amylase crystal", "qty": 135 }] },
       "skill": "agility",
       "from": 70,
@@ -798,6 +827,8 @@
     },
     {
       "id": "ag-rellekka",
+      "xpa": 780,
+      "act": "lap|laps",
       "skill": "agility",
       "from": 80,
       "to": 90,
@@ -824,6 +855,8 @@
     },
     {
       "id": "ag-ardougne",
+      "xpa": 889,
+      "act": "lap|laps",
       "perHour": { "makes": [{ "name": "Amylase crystal", "qty": 171 }] },
       "skill": "agility",
       "from": 90,
@@ -3237,6 +3270,7 @@
     },
     {
       "id": "th-knights",
+      "perHour": { "coins": 51008, "uses": [{ "name": "Dodgy necklace", "qty": 4 }] },
       "skill": "thieving",
       "from": 55,
       "to": null,
@@ -3259,7 +3293,7 @@
       "cost": "profit",
       "risk": "low",
       "where": "The East Ardougne market",
-      "note": "Wear a Dodgy necklace and bring food; the medium Ardougne diary adds 10% success. Open the coin pouches before they fill.",
+      "note": "Wear a Dodgy necklace and bring food; the medium Ardougne diary adds 10% success. Open the coin pouches before they fill. Coins are 50 a pickpocket with about 4 dodgy necklaces an hour (Wiki: about 200 from 55 to 95); food is not counted (OSRS Wiki Thieving training, checked 2026-12-17).",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Thieving_training",
       "place": "East Ardougne",
       "npcNames": [
