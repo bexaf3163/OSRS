@@ -38,6 +38,71 @@
           ]
         },
         {
+          "title": "Courses",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "Level",
+                "Course",
+                "XP per lap"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Gnome Stronghold Agility Course",
+                  "110.5"
+                ],
+                [
+                  "10",
+                  "Draynor Village Rooftop Course",
+                  "120"
+                ],
+                [
+                  "20",
+                  "Al Kharid Rooftop Course",
+                  "216"
+                ],
+                [
+                  "30",
+                  "Varrock Rooftop Course",
+                  "270"
+                ],
+                [
+                  "40",
+                  "Canifis Rooftop Course (after Priest in Peril)",
+                  "240"
+                ],
+                [
+                  "50",
+                  "Falador Rooftop Course",
+                  "586"
+                ],
+                [
+                  "60",
+                  "Seers' Village Rooftop Course",
+                  "570"
+                ],
+                [
+                  "70",
+                  "Pollnivneach Rooftop Course",
+                  "890"
+                ],
+                [
+                  "80",
+                  "Rellekka Rooftop Course",
+                  "780"
+                ],
+                [
+                  "90",
+                  "Ardougne Rooftop Course",
+                  "889"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "title": "Quests with Agility XP",
           "blocks": [
             {
@@ -119,7 +184,7 @@
                   "text": "**Which course is best for Graceful?** Canifis, from level 40 to 60 and beyond: it has the most marks right up to the Ardougne course."
                 },
                 {
-                  "text": "**Train Agility separately or along the way?** For the route 25 and 40 are enough. After that train when you want: running is faster and there are more shortcuts."
+                  "text": "**Train Agility separately or along the way?** Train to the quest checkpoint on this page; past it, train when you want: running is faster and there are more shortcuts."
                 }
               ]
             }
@@ -167,13 +232,53 @@
           ]
         },
         {
+          "title": "What to steal from",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "Level",
+                "Target",
+                "XP",
+                "Where"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Man or woman (pickpocket)",
+                  "8",
+                  "Lumbridge, Draynor, Varrock"
+                ],
+                [
+                  "5",
+                  "Baker's stall",
+                  "16",
+                  "East Ardougne market"
+                ],
+                [
+                  "25",
+                  "Fruit stall",
+                  "28.5",
+                  "Hosidius"
+                ],
+                [
+                  "55",
+                  "Knight of Ardougne (pickpocket)",
+                  "84.3",
+                  "East Ardougne market"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "title": "Quests with Thieving XP",
           "blocks": [
             {
               "t": "ul",
               "items": [
                 {
-                  "text": "**Fight Arena** (S7-02) — 2 175."
+                  "text": "**Fight Arena** (S7-02) — 2,175."
                 },
                 {
                   "text": "Without big requirements: **Biohazard** (1,250), **Hazeel Cult** (1,500), **Tower of Life** (500), **Tribal Totem** (1,775, needs Thieving 21). Together with the Fight Arena that is 7,200 XP, level 24."
@@ -475,7 +580,7 @@
               "t": "ul",
               "items": [
                 {
-                  "text": "**Fairytale I - Growing Pains** (S9-02) — 3 500."
+                  "text": "**Fairytale I - Growing Pains** (S9-02) — 3,500."
                 },
                 {
                   "text": "**Forgettable Tale...** (17): 5,000, **The Garden of Death** (20): 10,000, **Garden of Tranquillity** (25): 5,000, **My Arm's Big Adventure** (29): 5,000, **Enlightened Journey** (30): 3,000, the Recipe for Disaster subquest with the goblins: 1,000."
@@ -563,7 +668,7 @@
                   "text": "**Fairytale II** in full requires Herblore 57."
                 },
                 {
-                  "text": "The route does not require **Herblore**."
+                  "text": "The skill page names the open quests that need **Herblore** and the level each one needs."
                 }
               ]
             }
@@ -588,6 +693,76 @@
                 {
                   "text": "The reward is 250 XP, level 3 at once, and 4 quest points."
                 }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Potions",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "Level",
+                "Potion",
+                "Unfinished potion + secondary",
+                "XP"
+              ],
+              "rows": [
+                [
+                  "3",
+                  "Attack potion",
+                  "Guam + eye of newt",
+                  "25"
+                ],
+                [
+                  "5",
+                  "Antipoison",
+                  "Marrentill + unicorn horn dust",
+                  "37.5"
+                ],
+                [
+                  "12",
+                  "Strength potion",
+                  "Tarromin + limpwurt root",
+                  "50"
+                ],
+                [
+                  "30",
+                  "Defence potion",
+                  "Ranarr + white berries",
+                  "75"
+                ],
+                [
+                  "38",
+                  "Prayer potion",
+                  "Ranarr + snape grass",
+                  "87.5"
+                ],
+                [
+                  "45",
+                  "Super attack",
+                  "Irit + eye of newt",
+                  "100"
+                ],
+                [
+                  "55",
+                  "Super strength",
+                  "Kwuarm + limpwurt root",
+                  "125"
+                ],
+                [
+                  "63",
+                  "Super restore",
+                  "Snapdragon + red spiders' eggs",
+                  "142.5"
+                ],
+                [
+                  "81",
+                  "Saradomin brew",
+                  "Toadflax + crushed nest",
+                  "180"
+                ]
               ]
             }
           ]
@@ -684,8 +859,72 @@
                   "text": "**Members quests:** Eagles' Peak (27), At First Light (46) and others."
                 },
                 {
-                  "text": "The route does not require **Hunter**."
+                  "text": "The skill page names the open quests that need **Hunter** and the level each one needs."
                 }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Creatures",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "Level",
+                "Creature",
+                "XP",
+                "Where"
+              ],
+              "rows": [
+                [
+                  "7",
+                  "Feldip weasel",
+                  "48",
+                  "Feldip Hunter area"
+                ],
+                [
+                  "15",
+                  "Ruby harvest",
+                  "24",
+                  "North of Falador or the Piscatoris Hunter area"
+                ],
+                [
+                  "25",
+                  "Sapphire glacialis",
+                  "34",
+                  "Rellekka Hunter area"
+                ],
+                [
+                  "39",
+                  "Embertailed jerboa",
+                  "137",
+                  "Locus Oasis in the Avium Savannah"
+                ],
+                [
+                  "43",
+                  "Spotted kebbit (falconry)",
+                  "104",
+                  "Piscatoris falconry area"
+                ],
+                [
+                  "49",
+                  "Razor-backed kebbit",
+                  "348.5",
+                  "Piscatoris Hunter area"
+                ],
+                [
+                  "63",
+                  "Carnivorous chinchompa",
+                  "265",
+                  "Tlati Rainforest"
+                ],
+                [
+                  "80",
+                  "Herbiboar",
+                  "1,950 at 80",
+                  "Mushroom Forest on Fossil Island"
+                ]
               ]
             }
           ]
@@ -700,7 +939,7 @@
                   "text": "**The Natural history quiz** (a miniquest in the Varrock Museum): 1,000."
                 },
                 {
-                  "text": "**Eagles' Peak** (27) — 2 500, **The Ascent of Arceuus** (12) — 1 500, **Perilous Moons** (20) — 5 000."
+                  "text": "**Eagles' Peak** (27) — 2,500, **The Ascent of Arceuus** (12) — 1,500, **Perilous Moons** (20) — 5,000."
                 }
               ]
             }
@@ -773,7 +1012,7 @@
                   "text": "**Members quests:** some require Construction, for example Cold War (34)."
                 },
                 {
-                  "text": "The route does not require **Construction**."
+                  "text": "The skill page names the open quests that need **Construction** and the level each one needs."
                 }
               ]
             }
@@ -862,13 +1101,93 @@
           ]
         },
         {
+          "title": "What to fletch",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "Level",
+                "Item",
+                "XP"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Arrow shafts",
+                  "5 per log"
+                ],
+                [
+                  "5",
+                  "Shortbow (u)",
+                  "5"
+                ],
+                [
+                  "10",
+                  "Longbow (u)",
+                  "10"
+                ],
+                [
+                  "20",
+                  "Oak shortbow (u)",
+                  "16.5"
+                ],
+                [
+                  "25",
+                  "Oak longbow (u)",
+                  "25"
+                ],
+                [
+                  "35",
+                  "Willow shortbow (u)",
+                  "33.3"
+                ],
+                [
+                  "40",
+                  "Willow longbow (u)",
+                  "41.5"
+                ],
+                [
+                  "50",
+                  "Maple shortbow (u)",
+                  "50"
+                ],
+                [
+                  "55",
+                  "Maple longbow (u)",
+                  "58.3"
+                ],
+                [
+                  "65",
+                  "Yew shortbow (u)",
+                  "67.5"
+                ],
+                [
+                  "70",
+                  "Yew longbow (u)",
+                  "75"
+                ],
+                [
+                  "80",
+                  "Magic shortbow (u)",
+                  "83.3"
+                ],
+                [
+                  "85",
+                  "Magic longbow (u)",
+                  "91.5"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "title": "Quests with Fletching XP",
           "blocks": [
             {
               "t": "ul",
               "items": [
                 {
-                  "text": "**Animal Magnetism** (S8-05) — 1 000."
+                  "text": "**Animal Magnetism** (S8-05) — 1,000."
                 },
                 {
                   "text": "**Big Chompy Bird Hunting** (5): 262, **Zogre Flesh Eaters**: 2,000. Together with Animal Magnetism that is level 18."

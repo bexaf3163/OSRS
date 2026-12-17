@@ -3894,6 +3894,8 @@
     },
     {
       "id": "hu-weasel",
+      "xpa": 48,
+      "act": "catch|catches",
       "skill": "hunter",
       "from": 9,
       "to": 15,
@@ -3920,6 +3922,8 @@
     },
     {
       "id": "hu-ruby",
+      "xpa": 24,
+      "act": "catch|catches",
       "skill": "hunter",
       "from": 15,
       "to": 25,
@@ -3951,6 +3955,8 @@
     },
     {
       "id": "hu-sapphire",
+      "xpa": 34,
+      "act": "catch|catches",
       "skill": "hunter",
       "from": 25,
       "to": 43,
@@ -3977,6 +3983,8 @@
     },
     {
       "id": "hu-falconry",
+      "xpa": 104,
+      "act": "catch|catches",
       "perHour": { "coins": -500 },
       "skill": "hunter",
       "from": 43,
@@ -3997,6 +4005,8 @@
     },
     {
       "id": "hu-razor",
+      "xpa": 348.5,
+      "act": "catch|catches",
       "perHour": { "uses": [{ "name": "Ring of pursuit", "qty": 33 }], "makes": [{ "name": "Long kebbit spike", "qty": 330 }] },
       "skill": "hunter",
       "from": 49,
@@ -4155,6 +4165,8 @@
     },
     {
       "id": "hu-jerboa",
+      "xpa": 137,
+      "act": "catch|catches",
       "skill": "hunter",
       "from": 39,
       "to": 43,
@@ -4177,6 +4189,8 @@
     },
     {
       "id": "hu-chin-63",
+      "xpa": 265,
+      "act": "chinchompa|chinchompas",
       "perHour": { "makes": [{ "name": "Red chinchompa", "qty": 230 }] },
       "skill": "hunter",
       "from": 63,
@@ -4200,6 +4214,8 @@
     },
     {
       "id": "hu-chin-80",
+      "xpa": 265,
+      "act": "chinchompa|chinchompas",
       "perHour": { "makes": [{ "name": "Red chinchompa", "qty": 434 }] },
       "skill": "hunter",
       "from": 80,
