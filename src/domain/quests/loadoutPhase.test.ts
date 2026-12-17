@@ -60,6 +60,17 @@ describe('confirmed bank-to-bank quest phases', () => {
   });
 });
 
+describe('a later bank trip before the step starts', () => {
+  it('is a trip line to get now, not one to take out of the bank', () => {
+    const progress = emptyProgress();
+    const owned = { bankSeen: true, items: new Map(['Rope', 'Air rune'].map(name => [name.toLowerCase(), { name, carried: 0, noted: 0, bank: 0 }])) };
+    const state = buildPlayerState({ mode: 'members', progress, stats: null, gear: null, questsDone: null, connected: true, owned });
+    const before = createReadinessEngine({ mode: 'members', qp: 200, progress, steps: [waterfall], state, questInstruction: null });
+    expect(before.plan(waterfall, { ahead: 0 }).lines.find(l => l.name === 'Air rune')).toMatchObject({ trip: true, where: 'MISSING' });
+    expect(before.plan(waterfall, { ahead: 0 }).lines.find(l => l.name === 'Rope')?.trip).toBeUndefined();
+  });
+});
+
 describe('the bag of a fight in a step split into bank trips', () => {
   it('holds the trip that takes the food, and every item when the step has no trips', () => {
     const inTrip = inFightTrip(stepById.get('S9-135')!, 'Shark');

@@ -109,6 +109,8 @@ export interface PrepLine {
   unnote?: number;
   /** Additional usable units allocated to this deadline; the same bag stock cannot cover another deadline again. */
   bagShortfall?: number;
+  /** An item of a later bank trip of the step being prepared: bought before the step starts, taken from the bank on that trip. */
+  trip?: true;
 }
 
 export interface PrepScore {
@@ -302,7 +304,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
     const bankKnown = t.held.bank !== null || t.held.source === 'manual';
     let bankPool = t.held.bank ?? Math.max(0, (t.held.total ?? 0) - bagPool - notedPool);
     const known = t.held.presence !== 'UNKNOWN';
-    const groups = new Map<PrepTiming, { need: number; ids: string[]; bag: number; bank: number; noted: number; missing: number; unknown: number }>();
+    const groups = new Map<string, { timing: PrepTiming; trip: boolean; need: number; ids: string[]; bag: number; bank: number; noted: number; missing: number; unknown: number }>();
     for (const a of t.allocation.filter((x) => x.need > 0)) {
       const idx = a.stepIndex ?? ids.indexOf(a.stepId);
       // An item of a later loadout of the same step is taken on the next visit to the bank, not before the first stretch (no runes into the tomb).
@@ -310,7 +312,8 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
       if (idx <= 0 && phaseNeed === 'PAST') continue;
       const later = !inStep && idx <= 0 && phaseNeed === 'SOON';
       const timing: PrepTiming = inStep ? 'IN_STEP' : later ? 'LATER' : idx <= 0 ? 'NOW' : idx <= 2 ? 'SOON' : 'LATER';
-      const g = groups.get(timing) ?? { need: 0, ids: [], bag: 0, bank: 0, noted: 0, missing: 0, unknown: 0 };
+      const group = later ? 'TRIP' : timing;
+      const g = groups.get(group) ?? { timing, trip: later, need: 0, ids: [], bag: 0, bank: 0, noted: 0, missing: 0, unknown: 0 };
       const fromBag = Math.min(bagPool, a.need);
       bagPool -= fromBag;
       let rest = a.need - fromBag;
@@ -330,11 +333,12 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
       }
       g.need += a.need; g.bag += fromBag; g.bank += fromBank + fromNotes; g.noted += fromNotes;
       g.ids.push(a.stepId);
-      groups.set(timing, g);
+      groups.set(group, g);
     }
     let cumulativeSupply = 0;
     const selectedSupply = new Map<string, number>();
-    for (const [timing, g] of groups) {
+    for (const g of groups.values()) {
+      const { timing } = g;
       const foodTake = t.food && !inStep ? foodCarry(t.food, cumulativeSupply += g.need).take.flatMap(item => {
         const key = `${nameKey(item.name)}:${item.noted}`;
         const count = item.count - (selectedSupply.get(key) ?? 0);
@@ -394,7 +398,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
       const potions = [...packages.reduce((m, p) => m.set(p.name, (m.get(p.name) ?? 0) + p.count), new Map<string, number>())].map(([name, count]) => ({ name, count }));
       const why = whyOf(t.line, g.ids, allIds, step.id, ids, heals.get(t.line.nameEn.toLowerCase()));
       lines.push({
-        key: timing === 'NOW' || timing === 'IN_STEP' ? t.line.key : `${t.line.key}@${timing.toLowerCase()}`,
+        key: timing === 'NOW' || timing === 'IN_STEP' ? t.line.key : `${t.line.key}@${g.trip ? 'trip' : timing.toLowerCase()}`,
         name: t.line.nameEn, count: g.need, exact: t.line.exact, where,
         have: { bag: t.held.bag, noted: t.held.noted, bank: t.held.bank, equipped },
         toGet, priority, timing, ...(supply ? { supply } : {}), ...(action ? { action } : {}),
@@ -405,6 +409,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
         ...(t.food ? { food: t.food } : {}),
         ...(foodTake.length ? { foodTake } : {}),
         ...(itemTake.length ? { itemTake } : {}),
+        ...(g.trip ? { trip: true as const } : {}),
       });
     }
   }
