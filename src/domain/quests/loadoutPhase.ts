@@ -9,6 +9,12 @@ function confirmedLine(step: Step, instruction: QuestInstruction | null) {
   return step.questStages?.stages.find(stage => stage.at === instruction.stageAt)?.do[instruction.lineIndex] ?? null;
 }
 
+/** Whether an item rides in the fight's bag: a step split into bank trips carries only the trip that takes the food (Dream Mentor's dream). */
+export function inFightTrip(step: Pick<Step, 'loadouts'>, food: string | undefined): (name: string) => boolean {
+  const trip = food === undefined ? undefined : step.loadouts?.find(l => l.take.some(t => nameKey(t.nameEn) === nameKey(food)));
+  return name => !trip || trip.take.some(t => nameKey(t.nameEn) === nameKey(name));
+}
+
 /** At a confirmed entry guard the recommended food takes the guide's amount and advice for that entry, and stays a recommendation:
  * only the player's own fight estimate makes food required (combat/foodPlan.ts). */
 export function entryFoodStep(step: Step, instruction: QuestInstruction | null = null): Step {

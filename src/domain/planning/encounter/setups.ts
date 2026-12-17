@@ -11,6 +11,7 @@ import { safetyRulesOf } from '../../prep/safety';
 import { arrowsFor, rangedNeeds } from '../../combat/rangedLoadout';
 import { FIGHT_MECHANICS } from '../../../data/fightMechanics';
 import { stepFood } from '../../player/foodStock';
+import { inFightTrip } from '../../quests/loadoutPhase';
 import { evenlyTrainedStats, fightTrainingTarget, safeTrainingLevel, trainedCombatStats } from '../../readiness/stepAssessment';
 import type { PriceView } from '../../market/quotes';
 import type { PlanningSnapshot, Minutes } from '../contracts';
@@ -62,7 +63,8 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const listed = Number((step.itemsRequired ?? []).find(item => item.nameEn === ammo)?.amount) || 0;
   const quiver = ammo && shots ? [{ nameEn: ammo, amount: Math.max(shots, listed), equip: true, howToGet: '' }] : [];
   const items = (step.itemsRequired ?? []).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
-  const others = items.filter(item => !item.equip).length;
+  const inTrip = inFightTrip(step, authoredFood.nameEn);
+  const others = items.filter(item => !item.equip && inTrip(item.nameEn)).length;
   const carried = tripFood(fights);
   // A fight on a trip of its own starts from the bank, so only the shared bag holds the step's other items.
   const shared = Math.ceil(fights.filter((f) => !FIGHT_MECHANICS[f.foe.name]?.trip).reduce((sum, f) => sum + Math.max(0, f.food.high), 0));

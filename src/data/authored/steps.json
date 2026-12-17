@@ -20795,6 +20795,96 @@
         "type": "QUEST_COMPLETED",
         "questName": "Dream Mentor"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "feed",
+        "title": "Feeding Cyrisus in the Lunar Isle mine",
+        "take": [
+          {
+            "nameEn": "Seal of Passage",
+            "amount": 1,
+            "note": "keeps you on Lunar Isle"
+          },
+          {
+            "nameEn": "Cabbages(10)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Potatoes(10)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Onions(10)",
+            "amount": 1
+          }
+        ],
+        "note": "Feed him 4, 4 and then 6 food, never the same kind twice in a row, then food until his health is full."
+      },
+      {
+        "id": "potion",
+        "fromLine": "talkToOneiromancer",
+        "title": "The dream potion at the Astral Altar",
+        "take": [
+          {
+            "nameEn": "Seal of Passage",
+            "amount": 1,
+            "note": "keeps you on Lunar Isle"
+          },
+          {
+            "nameEn": "Goutweed",
+            "amount": 1,
+            "note": "from the Troll Stronghold storeroom"
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Pestle and mortar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Astral rune",
+            "amount": 1
+          }
+        ],
+        "note": "The Oneiromancer gives the dream vial; the astral rune is crushed into it."
+      },
+      {
+        "id": "dream",
+        "fromLine": "lightBrazier",
+        "title": "The dream: four fights in a row",
+        "take": [
+          {
+            "nameEn": "Seal of Passage",
+            "amount": 1,
+            "note": "keeps you on Lunar Isle"
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          },
+          {
+            "nameEn": "Staff of fire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Air rune",
+            "amount": 240
+          },
+          {
+            "nameEn": "Death rune",
+            "amount": 60
+          }
+        ],
+        "note": "Prayer does not work in the dream. Fire Blast The Everlasting and The Untouchable from their safespots."
+      }
+    ]
   }
 ]

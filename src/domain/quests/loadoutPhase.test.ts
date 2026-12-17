@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { currentLoadoutStep, loadoutNeed, loadoutPhase } from './loadoutPhase';
+import { currentLoadoutStep, inFightTrip, loadoutNeed, loadoutPhase } from './loadoutPhase';
 import { buildPlayerState } from '../player/playerState';
 import { createReadinessEngine } from '../readiness/readinessEngine';
 import { emptyProgress } from '../persistence/progress';
@@ -57,5 +57,14 @@ describe('confirmed bank-to-bank quest phases', () => {
     expect(missing.readiness(waterfall).problems.find(r => r.item?.includes('pebble'))?.detail).toContain('Golrie');
     expect(missing.readiness(waterfall).problems.find(r => r.item?.includes('pebble'))?.action?.label).not.toContain('shopping');
     expect(missing.plan(waterfall, { ahead: 0 }).now.find(l => l.name.includes('pebble'))?.action?.kind).toBe('GATHER');
+  });
+});
+
+describe('the bag of a fight in a step split into bank trips', () => {
+  it('holds the trip that takes the food, and every item when the step has no trips', () => {
+    const inTrip = inFightTrip(stepById.get('S9-135')!, 'Shark');
+    expect(inTrip('Tinderbox')).toBe(true);
+    expect(inTrip('Cabbages(10)')).toBe(false);
+    expect(inFightTrip({}, 'Shark')('Cabbages(10)')).toBe(true);
   });
 });

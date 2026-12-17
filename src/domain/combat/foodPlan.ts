@@ -6,6 +6,7 @@ import type { Progress, Step, StepItemRequirement } from '../../types';
 import { gearById, gearData } from './gearAdvisor';
 import type { GearPiece } from '../../types';
 import { isClosed } from '../quests/next-step';
+import { inFightTrip } from '../quests/loadoutPhase';
 import { stepGoals, type Fights, type StepEstimateContext } from './combatEstimate';
 import { combatPlanView } from './combatPlan';
 import type { OwnedState } from '../items/checklist';
@@ -76,7 +77,8 @@ function fightPick(s: Step, steps: Step[], progress: Progress, live: Live): Food
   if (!fights.length) return null;
   const need = Math.ceil(fights.reduce((a, f) => a + Math.max(0, f.food.high), 0));
   // One bag at most, beside the step's other items: a fight that needs more is not won by buying more, and the readiness verdict says so.
-  const others = (s.itemsRequired ?? []).filter((i) => i !== food && !i.inStep).length;
+  const inTrip = inFightTrip(s, food.nameEn);
+  const others = (s.itemsRequired ?? []).filter((i) => i !== food && !i.inStep && inTrip(i.nameEn)).length;
   const trip = Math.min(need, Math.max(1, Math.min(26, 28 - others)));
   const missing = [...new Set(fights.flatMap((f) => f.unmodelled))];
   const extra = missing.length ? Math.max(0, (parseAmount(food.amount) ?? 0) - trip) : 0;

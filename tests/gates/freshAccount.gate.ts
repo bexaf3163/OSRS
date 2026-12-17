@@ -91,7 +91,9 @@ function play(mode: GameMode) {
   let blocked: string | undefined;
   const xp: Record<string, number> = from ? { ...from.xp } : Object.fromEntries(SKILLS.map(s => [s, s === 'hitpoints' ? xpForLevel(10) : 0]));
   const bag = new Map<string, number>(from?.bag), bank = new Map<string, number>(from?.bank), worn: string[] = [...from?.worn ?? []];
-  const add = (name: string, n: number) => bag.set(name, Math.max(0, (bag.get(name) ?? 0) + n));
+  // Items are kept under the route's spelling, as the planner matches names without case ("Seal of passage" from a flow).
+  const spelling = new Map(NAMES.map(n => [nameKey(n), n]));
+  const add = (given: string, n: number) => { const name = spelling.get(nameKey(given)) ?? given; bag.set(name, Math.max(0, (bag.get(name) ?? 0) + n)); };
   // A quest amulet the gear data lacks (the Ghostspeak amulet) is still worn on the neck, never in the weapon slot.
   const slotOf = (name: string) => { const p = gearPieceByName(name); return p ? (p.slot === 'neck' ? 'amulet' : p.slot) : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
   // As in the game, a two-handed weapon and a shield take each other off (the Sulphur blades for the Naguas).
