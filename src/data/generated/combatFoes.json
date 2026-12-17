@@ -7253,6 +7253,59 @@
       "aggressive": true
     },
     {
+      "name": "Ancient Banshee",
+      "combat": 113,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 120,
+      "strengthLevel": 90,
+      "defenceLevel": 60,
+      "magicLevel": 60,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 15,
+        "slash": 15,
+        "crush": 15,
+        "magic": 0,
+        "ranged": 15
+      },
+      "attackStyle": "magic",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 25
+      },
+      "magicBonus": 0
+    },
+    {
+      "name": "Skeletal Horror",
+      "combat": 220,
+      "members": true,
+      "hitpoints": 300,
+      "attackLevel": 120,
+      "strengthLevel": 100,
+      "defenceLevel": 50,
+      "magicLevel": 150,
+      "attackBonus": 40,
+      "defence": {
+        "stab": 120,
+        "slash": 80,
+        "crush": 10,
+        "magic": 140,
+        "ranged": 120
+      },
+      "attackStyle": "melee",
+      "maxHit": 22,
+      "speedTicks": 6,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 30
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

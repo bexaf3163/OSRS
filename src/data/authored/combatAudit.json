@@ -4453,6 +4453,30 @@
       "evidence": [
         "OSRS Wiki A Shell of a Friend (rev 15418709), Leech (A Shell of a Friend) (rev 15407125) and SnelmLover500 (rev 15407130), read 2026-12-17."
       ]
+    },
+    {
+      "stepId": "S9-134",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Rag and Bone Man III: the Ancient Banshee in the asylum, then the Skeletal Horror in its basement.",
+      "enemies": [
+        { "name": "Ancient Banshee", "level": 113, "maxHit": 7, "table": true },
+        { "name": "Skeletal Horror", "level": 220, "maxHit": 22, "table": true }
+      ],
+      "lines": [],
+      "assumptions": [
+        "The Skeletal Horror is fought under Protect from Melee, which negates its melee and hands; its occasional magic attack is counted at the full max hit of 22. The Ancient Banshee hits up to 7 and is counted without prayer. The three level 10 Lost Souls are fought in the dream, where your items are taken, so nothing is prepared for them."
+      ],
+      "problems": [],
+      "alternatives": ["The Wiki safespots the banshee in front of the gatestone with a noxious halberd."],
+      "decision": "retain",
+      "changed": [
+        "2.219.0: new quest; Ancient Banshee and Skeletal Horror are in combatFoes.json, the horror's prayer in fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Rag and Bone Man III (rev 15427619), Skeletal Horror (rev 15415970) and Ancient Banshee (rev 15435141), read 2026-12-17."
+      ]
     }
   ]
 }

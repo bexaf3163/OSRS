@@ -177462,6 +177462,1705 @@
      ]
     }
    ]
+  },
+  "S9-134": {
+   "var": [
+    "varbit",
+    16877
+   ],
+   "route": [],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man north-east of Varrock to start the quest.",
+       "s": "Talk to the Odd Old Man north-east of Varrock to start the quest.",
+       "k": "startQuest",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Kill a cow in Lumbridge for its bones (any two bones on the wish list will do).",
+       "s": "Kill a cow in Lumbridge for its bones",
+       "k": "killCowInLumbridge",
+       "at": [
+        3255,
+        3263,
+        0
+       ]
+      },
+      {
+       "t": "Kill a chicken in Lumbridge for its bones.",
+       "s": "Kill a chicken in Lumbridge for its bones",
+       "k": "killChickenInLumbridge",
+       "at": [
+        3232,
+        3294,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Kill a cow in Lumbridge for its bones (any two bones on the wish list will do).",
+       "s": "Kill a cow in Lumbridge for its bones",
+       "k": "killCowInLumbridge",
+       "at": [
+        3255,
+        3263,
+        0
+       ]
+      },
+      {
+       "t": "Kill a chicken in Lumbridge for its bones.",
+       "s": "Kill a chicken in Lumbridge for its bones",
+       "k": "killChickenInLumbridge",
+       "at": [
+        3232,
+        3294,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "s": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "k": "returnToOddOldMan",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "s": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "k": "returnToOddOldMan",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Die to the Tolna heads. This is a safe death.",
+       "s": "Die to the Tolna heads. This is a safe death.",
+       "k": "dieToTolna"
+      },
+      {
+       "t": "Equip Sedridor's staff and kill the Tolna heads.",
+       "s": "Equip Sedridor's staff and kill the Tolna heads.",
+       "k": "killTolna"
+      },
+      {
+       "t": "Talk to Archmage Sedridor.",
+       "s": "Talk to Archmage Sedridor.",
+       "k": "talkToArchmageSedridor",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Talk to Archmage Sedridor after making his bed.",
+       "s": "Talk to Archmage Sedridor after making his bed.",
+       "k": "talkToArchmageSedridorAfterMakingTheBed",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Make the wizard's bed.",
+       "s": "Make the wizard's bed.",
+       "k": "makeBed",
+       "at": [
+        3100,
+        9573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63351
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraiborn",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill Archmage Sedridor.",
+       "s": "Kill Archmage Sedridor.",
+       "k": "killSedridor",
+       "hl": {
+        "npc": [
+         16905
+        ]
+       }
+      },
+      {
+       "t": "Pick up Sedridor's staff from the ground",
+       "s": "Pick up Sedridor's staff from the ground",
+       "k": "pickUpSedridorsStaff"
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraibornAgain",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill the Lost Souls attacking the king.",
+       "s": "Kill the Lost Souls attacking the king.",
+       "k": "killTheLostSoulsSurroundingTheKing",
+       "at": [
+        2954,
+        5799,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16903
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Roald.",
+       "s": "Talk to King Roald.",
+       "k": "talkToKing",
+       "at": [
+        2954,
+        5800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16902
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn in Camdozaal, south-west of where the king is being pummeled by ghosts.",
+       "s": "Talk to Wizard Traiborn in Camdozaal, south-west of the king",
+       "k": "talkToTraibornInCamdozaal",
+       "at": [
+        2931,
+        5773,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16907
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Gielinor Guide.",
+       "s": "Talk to the Gielinor Guide.",
+       "k": "talkToGielinorGuide",
+       "at": [
+        1365,
+        4642,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16899
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert again.",
+       "s": "Talk to the Survival Expert again.",
+       "k": "talkToSurvivalInstructorAgain",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Fish some shrimp with your hands.",
+       "s": "Fish some shrimp with your hands.",
+       "k": "catchShrimpWithYourHands",
+       "at": [
+        1375,
+        4628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16901
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert.",
+       "s": "Talk to the Survival Expert.",
+       "k": "talkToSurvivalInstructor",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Talk to Romeo when he appears.",
+       "s": "Talk to Romeo when he appears.",
+       "k": "talkToRomeo",
+       "at": [
+        3299,
+        5914,
+        1
+       ],
+       "hl": {
+        "npc": [
+         16898
+        ]
+       }
+      },
+      {
+       "t": "Talk to Death.",
+       "s": "Talk to Death.",
+       "k": "talkToDeath",
+       "at": [
+        3179,
+        5727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "s": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "k": "returnToOddOldMan",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Die to the Tolna heads. This is a safe death.",
+       "s": "Die to the Tolna heads. This is a safe death.",
+       "k": "dieToTolna"
+      },
+      {
+       "t": "Equip Sedridor's staff and kill the Tolna heads.",
+       "s": "Equip Sedridor's staff and kill the Tolna heads.",
+       "k": "killTolna"
+      },
+      {
+       "t": "Talk to Archmage Sedridor.",
+       "s": "Talk to Archmage Sedridor.",
+       "k": "talkToArchmageSedridor",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Talk to Archmage Sedridor after making his bed.",
+       "s": "Talk to Archmage Sedridor after making his bed.",
+       "k": "talkToArchmageSedridorAfterMakingTheBed",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Make the wizard's bed.",
+       "s": "Make the wizard's bed.",
+       "k": "makeBed",
+       "at": [
+        3100,
+        9573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63351
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraiborn",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill Archmage Sedridor.",
+       "s": "Kill Archmage Sedridor.",
+       "k": "killSedridor",
+       "hl": {
+        "npc": [
+         16905
+        ]
+       }
+      },
+      {
+       "t": "Pick up Sedridor's staff from the ground",
+       "s": "Pick up Sedridor's staff from the ground",
+       "k": "pickUpSedridorsStaff"
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraibornAgain",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill the Lost Souls attacking the king.",
+       "s": "Kill the Lost Souls attacking the king.",
+       "k": "killTheLostSoulsSurroundingTheKing",
+       "at": [
+        2954,
+        5799,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16903
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Roald.",
+       "s": "Talk to King Roald.",
+       "k": "talkToKing",
+       "at": [
+        2954,
+        5800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16902
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn in Camdozaal, south-west of where the king is being pummeled by ghosts.",
+       "s": "Talk to Wizard Traiborn in Camdozaal, south-west of the king",
+       "k": "talkToTraibornInCamdozaal",
+       "at": [
+        2931,
+        5773,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16907
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Gielinor Guide.",
+       "s": "Talk to the Gielinor Guide.",
+       "k": "talkToGielinorGuide",
+       "at": [
+        1365,
+        4642,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16899
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert again.",
+       "s": "Talk to the Survival Expert again.",
+       "k": "talkToSurvivalInstructorAgain",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Fish some shrimp with your hands.",
+       "s": "Fish some shrimp with your hands.",
+       "k": "catchShrimpWithYourHands",
+       "at": [
+        1375,
+        4628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16901
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert.",
+       "s": "Talk to the Survival Expert.",
+       "k": "talkToSurvivalInstructor",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Talk to Romeo when he appears.",
+       "s": "Talk to Romeo when he appears.",
+       "k": "talkToRomeo",
+       "at": [
+        3299,
+        5914,
+        1
+       ],
+       "hl": {
+        "npc": [
+         16898
+        ]
+       }
+      },
+      {
+       "t": "Talk to Death.",
+       "s": "Talk to Death.",
+       "k": "talkToDeath",
+       "at": [
+        3179,
+        5727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "s": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "k": "returnToOddOldMan",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Die to the Tolna heads. This is a safe death.",
+       "s": "Die to the Tolna heads. This is a safe death.",
+       "k": "dieToTolna"
+      },
+      {
+       "t": "Equip Sedridor's staff and kill the Tolna heads.",
+       "s": "Equip Sedridor's staff and kill the Tolna heads.",
+       "k": "killTolna"
+      },
+      {
+       "t": "Talk to Archmage Sedridor.",
+       "s": "Talk to Archmage Sedridor.",
+       "k": "talkToArchmageSedridor",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Talk to Archmage Sedridor after making his bed.",
+       "s": "Talk to Archmage Sedridor after making his bed.",
+       "k": "talkToArchmageSedridorAfterMakingTheBed",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Make the wizard's bed.",
+       "s": "Make the wizard's bed.",
+       "k": "makeBed",
+       "at": [
+        3100,
+        9573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63351
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraiborn",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill Archmage Sedridor.",
+       "s": "Kill Archmage Sedridor.",
+       "k": "killSedridor",
+       "hl": {
+        "npc": [
+         16905
+        ]
+       }
+      },
+      {
+       "t": "Pick up Sedridor's staff from the ground",
+       "s": "Pick up Sedridor's staff from the ground",
+       "k": "pickUpSedridorsStaff"
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraibornAgain",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill the Lost Souls attacking the king.",
+       "s": "Kill the Lost Souls attacking the king.",
+       "k": "killTheLostSoulsSurroundingTheKing",
+       "at": [
+        2954,
+        5799,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16903
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Roald.",
+       "s": "Talk to King Roald.",
+       "k": "talkToKing",
+       "at": [
+        2954,
+        5800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16902
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn in Camdozaal, south-west of where the king is being pummeled by ghosts.",
+       "s": "Talk to Wizard Traiborn in Camdozaal, south-west of the king",
+       "k": "talkToTraibornInCamdozaal",
+       "at": [
+        2931,
+        5773,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16907
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Gielinor Guide.",
+       "s": "Talk to the Gielinor Guide.",
+       "k": "talkToGielinorGuide",
+       "at": [
+        1365,
+        4642,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16899
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert again.",
+       "s": "Talk to the Survival Expert again.",
+       "k": "talkToSurvivalInstructorAgain",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Fish some shrimp with your hands.",
+       "s": "Fish some shrimp with your hands.",
+       "k": "catchShrimpWithYourHands",
+       "at": [
+        1375,
+        4628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16901
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert.",
+       "s": "Talk to the Survival Expert.",
+       "k": "talkToSurvivalInstructor",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Talk to Romeo when he appears.",
+       "s": "Talk to Romeo when he appears.",
+       "k": "talkToRomeo",
+       "at": [
+        3299,
+        5914,
+        1
+       ],
+       "hl": {
+        "npc": [
+         16898
+        ]
+       }
+      },
+      {
+       "t": "Talk to Death.",
+       "s": "Talk to Death.",
+       "k": "talkToDeath",
+       "at": [
+        3179,
+        5727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "s": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "k": "returnToOddOldMan",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Die to the Tolna heads. This is a safe death.",
+       "s": "Die to the Tolna heads. This is a safe death.",
+       "k": "dieToTolna"
+      },
+      {
+       "t": "Equip Sedridor's staff and kill the Tolna heads.",
+       "s": "Equip Sedridor's staff and kill the Tolna heads.",
+       "k": "killTolna"
+      },
+      {
+       "t": "Talk to Archmage Sedridor.",
+       "s": "Talk to Archmage Sedridor.",
+       "k": "talkToArchmageSedridor",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Talk to Archmage Sedridor after making his bed.",
+       "s": "Talk to Archmage Sedridor after making his bed.",
+       "k": "talkToArchmageSedridorAfterMakingTheBed",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Make the wizard's bed.",
+       "s": "Make the wizard's bed.",
+       "k": "makeBed",
+       "at": [
+        3100,
+        9573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63351
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraiborn",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill Archmage Sedridor.",
+       "s": "Kill Archmage Sedridor.",
+       "k": "killSedridor",
+       "hl": {
+        "npc": [
+         16905
+        ]
+       }
+      },
+      {
+       "t": "Pick up Sedridor's staff from the ground",
+       "s": "Pick up Sedridor's staff from the ground",
+       "k": "pickUpSedridorsStaff"
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraibornAgain",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill the Lost Souls attacking the king.",
+       "s": "Kill the Lost Souls attacking the king.",
+       "k": "killTheLostSoulsSurroundingTheKing",
+       "at": [
+        2954,
+        5799,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16903
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Roald.",
+       "s": "Talk to King Roald.",
+       "k": "talkToKing",
+       "at": [
+        2954,
+        5800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16902
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn in Camdozaal, south-west of where the king is being pummeled by ghosts.",
+       "s": "Talk to Wizard Traiborn in Camdozaal, south-west of the king",
+       "k": "talkToTraibornInCamdozaal",
+       "at": [
+        2931,
+        5773,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16907
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Gielinor Guide.",
+       "s": "Talk to the Gielinor Guide.",
+       "k": "talkToGielinorGuide",
+       "at": [
+        1365,
+        4642,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16899
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert again.",
+       "s": "Talk to the Survival Expert again.",
+       "k": "talkToSurvivalInstructorAgain",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Fish some shrimp with your hands.",
+       "s": "Fish some shrimp with your hands.",
+       "k": "catchShrimpWithYourHands",
+       "at": [
+        1375,
+        4628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16901
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert.",
+       "s": "Talk to the Survival Expert.",
+       "k": "talkToSurvivalInstructor",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Talk to Romeo when he appears.",
+       "s": "Talk to Romeo when he appears.",
+       "k": "talkToRomeo",
+       "at": [
+        3299,
+        5914,
+        1
+       ],
+       "hl": {
+        "npc": [
+         16898
+        ]
+       }
+      },
+      {
+       "t": "Talk to Death.",
+       "s": "Talk to Death.",
+       "k": "talkToDeath",
+       "at": [
+        3179,
+        5727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "s": "Return to the Odd Old Man, ready to give him a piece of your mind.",
+       "k": "returnToOddOldMan",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Die to the Tolna heads. This is a safe death.",
+       "s": "Die to the Tolna heads. This is a safe death.",
+       "k": "dieToTolna"
+      },
+      {
+       "t": "Equip Sedridor's staff and kill the Tolna heads.",
+       "s": "Equip Sedridor's staff and kill the Tolna heads.",
+       "k": "killTolna"
+      },
+      {
+       "t": "Talk to Archmage Sedridor.",
+       "s": "Talk to Archmage Sedridor.",
+       "k": "talkToArchmageSedridor",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Talk to Archmage Sedridor after making his bed.",
+       "s": "Talk to Archmage Sedridor after making his bed.",
+       "k": "talkToArchmageSedridorAfterMakingTheBed",
+       "at": [
+        3102,
+        9572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16904
+        ]
+       }
+      },
+      {
+       "t": "Make the wizard's bed.",
+       "s": "Make the wizard's bed.",
+       "k": "makeBed",
+       "at": [
+        3100,
+        9573,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63351
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraiborn",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill Archmage Sedridor.",
+       "s": "Kill Archmage Sedridor.",
+       "k": "killSedridor",
+       "hl": {
+        "npc": [
+         16905
+        ]
+       }
+      },
+      {
+       "t": "Pick up Sedridor's staff from the ground",
+       "s": "Pick up Sedridor's staff from the ground",
+       "k": "pickUpSedridorsStaff"
+      },
+      {
+       "t": "Talk to Wizard Traiborn.",
+       "s": "Talk to Wizard Traiborn.",
+       "k": "talkToTraibornAgain",
+       "at": [
+        3116,
+        9564,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16906
+        ]
+       }
+      },
+      {
+       "t": "Kill the Lost Souls attacking the king.",
+       "s": "Kill the Lost Souls attacking the king.",
+       "k": "killTheLostSoulsSurroundingTheKing",
+       "at": [
+        2954,
+        5799,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16903
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Roald.",
+       "s": "Talk to King Roald.",
+       "k": "talkToKing",
+       "at": [
+        2954,
+        5800,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16902
+        ]
+       }
+      },
+      {
+       "t": "Talk to Wizard Traiborn in Camdozaal, south-west of where the king is being pummeled by ghosts.",
+       "s": "Talk to Wizard Traiborn in Camdozaal, south-west of the king",
+       "k": "talkToTraibornInCamdozaal",
+       "at": [
+        2931,
+        5773,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16907
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Gielinor Guide.",
+       "s": "Talk to the Gielinor Guide.",
+       "k": "talkToGielinorGuide",
+       "at": [
+        1365,
+        4642,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16899
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert again.",
+       "s": "Talk to the Survival Expert again.",
+       "k": "talkToSurvivalInstructorAgain",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Fish some shrimp with your hands.",
+       "s": "Fish some shrimp with your hands.",
+       "k": "catchShrimpWithYourHands",
+       "at": [
+        1375,
+        4628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16901
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Survival Expert.",
+       "s": "Talk to the Survival Expert.",
+       "k": "talkToSurvivalInstructor",
+       "at": [
+        1375,
+        4631,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16900
+        ]
+       }
+      },
+      {
+       "t": "Talk to Romeo when he appears.",
+       "s": "Talk to Romeo when he appears.",
+       "k": "talkToRomeo",
+       "at": [
+        3299,
+        5914,
+        1
+       ],
+       "hl": {
+        "npc": [
+         16898
+        ]
+       }
+      },
+      {
+       "t": "Talk to Death.",
+       "s": "Talk to Death.",
+       "k": "talkToDeath",
+       "at": [
+        3179,
+        5727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Take a leap of faith into the pit.",
+       "s": "Take a leap of faith into the pit.",
+       "k": "jump",
+       "hl": {
+        "obj": [
+         63370
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man north-east of Varrock to get sent back to the dungeon.",
+       "s": "Talk to the Odd Old Man to be sent back to the dungeon",
+       "k": "talkToOddOldManToGetSentBack",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Horrifying Creature in the north-west room.",
+       "s": "Talk to the Horrifying Creature in the north-west room.",
+       "k": "talkToHorrifyingCreature",
+       "at": [
+        1359,
+        4785,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man north-east of Varrock to get sent back to the dungeon.",
+       "s": "Talk to the Odd Old Man to be sent back to the dungeon",
+       "k": "talkToOddOldManToGetSentBack",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Destroy the last gatestone. Avoid the shadows. If you get hit, you get teleported back and take some damage.",
+       "s": "Destroy the last gatestone, avoiding the shadows",
+       "k": "destroyGatestone4",
+       "at": [
+        1356,
+        4739,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63357
+        ]
+       }
+      },
+      {
+       "t": "Head towards the last gatestone in the south-west of the asylum.",
+       "s": "Head towards the last gatestone in the south-west of the asylum.",
+       "k": "headToLastGatestone",
+       "at": [
+        1390,
+        4742,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63368
+        ]
+       }
+      },
+      {
+       "t": "Head towards the last gatestone in the south-west of the asylum.",
+       "s": "Head towards the last gatestone in the south-west of the asylum.",
+       "k": "leaveLittlePlace",
+       "at": [
+        1400,
+        4746,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63367
+        ]
+       }
+      },
+      {
+       "t": "Go through the door to the east to kill the banshee.",
+       "s": "Go through the door to the east to kill the banshee.",
+       "k": "goThroughEastDoor1",
+       "at": [
+        1379,
+        4781,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63365
+        ]
+       }
+      },
+      {
+       "t": "Unlock the door to your south-east.",
+       "s": "Unlock the door to your south-east.",
+       "k": "unlockDoor",
+       "at": [
+        1400,
+        4746,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63367
+        ]
+       }
+      },
+      {
+       "t": "Unlock the door with the code 3118: the condition notes from the desk mention patient #3118.",
+       "s": "Unlock the door with the code 3118 from the condition notes",
+       "k": "solveDoorLockPW"
+      },
+      {
+       "t": "Destroy the third gatestone.",
+       "s": "Destroy the third gatestone.",
+       "k": "destroyGatestone3",
+       "at": [
+        1397,
+        4745,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63357
+        ]
+       }
+      },
+      {
+       "t": "Destroy the second gatestone.",
+       "s": "Destroy the second gatestone.",
+       "k": "destroyGatestone2",
+       "at": [
+        1384,
+        4789,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63357
+        ]
+       }
+      },
+      {
+       "t": "Kill the Ancient Banshee.",
+       "s": "Kill the Ancient Banshee.",
+       "k": "killBanshee",
+       "hl": {
+        "npc": [
+         16919
+        ]
+       }
+      },
+      {
+       "t": "Search the desk north-west of the Horrifying Creature for some earmuffs.",
+       "s": "Search the desk north-west of the creature for earmuffs",
+       "k": "searchDeskForEarmuffs",
+       "at": [
+        1353,
+        4787,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63359
+        ]
+       }
+      },
+      {
+       "t": "Search the desk north-west of the Horrifying Creature for a key and some earmuffs.",
+       "s": "Search the desk north-west of the creature for a key and earmuffs",
+       "k": "pickupAsylumKey",
+       "at": [
+        1353,
+        4787,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63359
+        ]
+       }
+      },
+      {
+       "t": "Destroy the first gatestone, just north-east of the horrifying creature.",
+       "s": "Destroy the first gatestone north-east of the horrifying creature",
+       "k": "destroyGatestone1",
+       "at": [
+        1364,
+        4790,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63357
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man north-east of Varrock to get sent back to the dungeon.",
+       "s": "Talk to the Odd Old Man to be sent back to the dungeon",
+       "k": "talkToOddOldManToGetSentBack",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs in the north of the asylum, ready for a fight.",
+       "s": "Climb down the stairs in the north of the asylum, ready for a fight.",
+       "k": "goDownToFight",
+       "at": [
+        1371,
+        4790,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63361
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man north-east of Varrock to get sent back to the dungeon.",
+       "s": "Talk to the Odd Old Man to be sent back to the dungeon",
+       "k": "talkToOddOldManToGetSentBack",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16895
+        ]
+       }
+      },
+      {
+       "t": "Kill the Skeletal Horror. Use Protect from Melee to avoid most damage. Avoid the Shadow Rifts on the ground.",
+       "s": "Kill the Skeletal Horror with Protect from Melee; avoid the rifts",
+       "k": "killHeadlessSkeleton",
+       "at": [
+        1374,
+        4830,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16912
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Talk to the Odd Old Man north-east of Varrock to finish the quest.",
+       "s": "Talk to the Odd Old Man north-east of Varrock to finish the quest.",
+       "k": "talkToOddOldManToFinishQuest",
+       "at": [
+        3361,
+        3506,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16896
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

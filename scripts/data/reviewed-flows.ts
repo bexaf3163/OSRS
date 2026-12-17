@@ -802,4 +802,6 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Leaves, branches, dew and sticks are gathered on the island and the bronze axe lies there; nothing is bought or kept.
   'A Shell of a Friend': { revision: 15418709, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Two wish-list bones come from a cow and a chicken; the dream runs take nothing, and the earmuffs lie in the asylum.
+  'Rag and Bone Man III': { revision: 15427619, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

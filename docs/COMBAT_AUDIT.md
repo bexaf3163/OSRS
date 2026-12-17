@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-125 stages: 97 retained, 27 revised, 0 with a branch, 1 deferred.
+126 stages: 98 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -133,6 +133,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-131 A Taste of Hope | quest-fight | yes | Ranis Drakan (233), Vyrewatch (87) | melee | Ranis Drakan | Shark 20 | Retain |
 | S9-132 The Path of Glouphrie | quest-fight | yes | Evil Creature (1), Warped Terrorbird (138) | melee | Warped Terrorbird, Evil Creature | Shark 10 | Retain |
 | S9-133 A Shell of a Friend | quest-fight | yes | Leech (A Shell of a Friend) (39), SnelmLover500 (50) | melee | Leech (A Shell of a Friend), SnelmLover500 | Trout 3 | Retain |
+| S9-134 Rag and Bone Man III | quest-fight | yes | Ancient Banshee (113), Skeletal Horror (220) | melee | Ancient Banshee, Skeletal Horror | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -2971,4 +2972,24 @@ Changed:
 Evidence:
 
 - OSRS Wiki A Shell of a Friend (rev 15418709), Leech (A Shell of a Friend) (rev 15407125) and SnelmLover500 (rev 15407130), read 2026-12-17.
+
+## S9-134 Rag and Bone Man III
+
+**Retain.** Rag and Bone Man III: the Ancient Banshee in the asylum, then the Skeletal Horror in its basement.
+
+Assumptions:
+
+- The Skeletal Horror is fought under Protect from Melee, which negates its melee and hands; its occasional magic attack is counted at the full max hit of 22. The Ancient Banshee hits up to 7 and is counted without prayer. The three level 10 Lost Souls are fought in the dream, where your items are taken, so nothing is prepared for them.
+
+Alternatives:
+
+- The Wiki safespots the banshee in front of the gatestone with a noxious halberd.
+
+Changed:
+
+- 2.219.0: new quest; Ancient Banshee and Skeletal Horror are in combatFoes.json, the horror's prayer in fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Rag and Bone Man III (rev 15427619), Skeletal Horror (rev 15415970) and Ancient Banshee (rev 15435141), read 2026-12-17.
 

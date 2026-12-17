@@ -596,6 +596,12 @@
       "version": "Level 138",
       "kills": 3,
       "facts": ["Three level 138 Warped Terrorbirds (200 Hitpoints each, max hit 16) are fought in the east room, one at a time behind the pillars; they only take damage while you carry the crystal chime (OSRS Wiki The Path of Glouphrie).", "They swap to the style you are not praying against, so the estimate counts no prayer; they are weakest to crush (OSRS Wiki quick guide, Warped terrorbird)."]
+    },
+    "Skeletal Horror": {
+      "url": "https://oldschool.runescape.wiki/w/Skeletal_Horror",
+      "trip": true,
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 22 },
+      "facts": ["The Skeletal Horror (level 220, 300 Hitpoints, max hit 22) is fought in the asylum basement right after a cutscene. Protect from Melee negates its melee and its skeletal hands; it occasionally casts a magic attack, and the shadow rifts are walked away from (OSRS Wiki Rag and Bone Man III, Skeletal Horror).", "The Wiki gives no separate magic max hit, so the estimate counts the magic attack at the full 22."]
     }
   }
 }
