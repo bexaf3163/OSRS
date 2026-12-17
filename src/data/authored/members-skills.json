@@ -599,7 +599,7 @@
               "t": "ul",
               "items": [
                 {
-                  "text": "Herbs grow in 80 minutes. Three herb patches are available at once: by Falador, Catherby and Ardougne. One more in Morytania after Priest in Peril."
+                  "text": "Herbs grow in 80 minutes. Falador, Catherby, Ardougne and Hosidius have herb patches from the start; Port Phasmatys opens after Priest in Peril, Civitas illa Fortis after Children of the Sun, the Troll Stronghold after My Arm's Big Adventure, Weiss after Making Friends with My Arm, the Farming Guild at Farming 65 and Harmony Island with the elite Morytania diary. The herb run card on the Train tab picks the herb and the patches you have open."
                 },
                 {
                   "text": "Always put in ultracompost: the disease risk is lower and the yield is bigger."
@@ -1043,6 +1043,41 @@
             {
               "t": "p",
               "text": "Orders to repair furniture in NPCs' houses in Falador, Varrock, East Ardougne and Hosidius. Start with Amy in Falador once you have your own house. You need planks, steel bars, a saw and a hammer, and no nails. Slower, but cheaper and calmer. The orders give points: they buy the Carpenter's outfit, which adds XP."
+            },
+            {
+              "t": "table",
+              "head": [
+                "Level",
+                "Contracts",
+                "Planks an hour",
+                "XP an hour"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "Beginner",
+                  "About 375 planks",
+                  "35,000–50,000"
+                ],
+                [
+                  "20",
+                  "Novice",
+                  "About 400 oak planks",
+                  "80,000–95,000"
+                ],
+                [
+                  "50",
+                  "Adept",
+                  "About 500 teak planks",
+                  "130,000–150,000"
+                ],
+                [
+                  "70",
+                  "Expert",
+                  "About 463 mahogany planks",
+                  "185,000–210,000"
+                ]
+              ]
             }
           ]
         },

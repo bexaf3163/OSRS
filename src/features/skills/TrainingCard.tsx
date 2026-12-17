@@ -159,7 +159,7 @@ export function TrainingCard({ skill, target, followed = null, view = 'full', ad
                 <p className="small training-economics">
                   {/* The net the choice used: loot and supplies alone carry the 10% planning margin on both sides and can read as a loss. */}
                   {shown!.method.marketNetPerHour != null && shown!.method.lootPerHour != null ? `Net ≈ ${shown!.method.marketNetPerHour < 0 ? '−' : '+'}${Math.abs(Math.round(shown!.method.marketNetPerHour)).toLocaleString('en-US')} gp/h at market prices`
-                    : shown!.method.lootPerHour != null ? `Loot ≈ ${Math.round(shown!.method.lootPerHour).toLocaleString('en-US')} gp/h` : shown!.method.cost === 'free' ? 'Earns and costs nothing' : 'Earnings not estimated'}
+                    : shown!.method.lootPerHour != null ? `Loot ≈ ${Math.round(shown!.method.lootPerHour).toLocaleString('en-US')} gp/h` : shown!.method.cost === 'free' ? 'Costs nothing · earnings not counted' : 'Earnings not estimated'}
                   {shown!.method.costPerHour != null ? ` · Supplies ≈ ${Math.round(shown!.method.costPerHour).toLocaleString('en-US')} gp/h` : shown!.method.cost === 'cost' ? ' · Supply cost unknown' : ''}
                 </p>
                 {drop && <p className="small training-drop">{drop.text}</p>}
@@ -316,7 +316,7 @@ function GoalChoice({ skill }: { skill: string }) {
 function coinsText([low, high]: [number, number]): string {
   const f = (n: number) => Math.abs(n).toLocaleString('en-US');
   const span = (a: number, b: number) => (a === b ? f(a) : `${f(a)}-${f(b)}`);
-  if (low === 0 && high === 0) return 'No coins earned or spent on the way.';
+  if (low === 0 && high === 0) return 'Costs no coins on the way.';
   if (low >= 0) return `Earns about ${span(low, high)} coins on the way.`;
   if (high <= 0) return `Costs about ${span(high, low)} coins on the way.`;
   return `Between ${f(low)} coins spent and ${f(high)} earned on the way.`;
