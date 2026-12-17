@@ -41,7 +41,7 @@ export interface RuntimePlanInput {
   /** What the character can teleport with now (levels, carried runes or tablets); absent means walking only. */
   teleports?: TeleportInput | null;
   /** Minutes to gather pieces of an item yourself (gatherTime over the Money engine); absent keeps gathering UNKNOWN. */
-  gather?: (name: string, count: number) => Minutes | null;
+  gather?: (name: string, count: number, train: (skill: string, level: number) => Minutes | null) => Minutes | null;
 }
 
 /** Capabilities the readiness engine proves: a step whose fights it assessed is combat-ready and survivable. Regeneration is
@@ -86,6 +86,7 @@ export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | nu
   // Training time to a level from the shared training cost, measured from the observed state (train-then-earn, S61).
   const trainingCost = createTrainingCost(snapshot, options), observed = observedProjection(snapshot);
   const train = (skill: string, level: number) => trainingCost(skill, level, observed);
+  const gather = input.gather && ((name: string, count: number) => input.gather!(name, count, train));
   // A fight the encounter engine can win: now, with the current levels and gear, or after some training and kit.
   const winnings = new Map<string, boolean>();
   const winnable = (step: Step, currentOnly = false): boolean => {
@@ -123,8 +124,8 @@ export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | nu
     snapshot, progress: input.progress, prices, window,
     restriction: input.restriction, ironman, walk,
     earn: (step, gp, budget, goalId) => input.earn(step, gp, budget, goalId, train),
-    gather: input.gather,
-    preparationTime: frame => preparationTime(frame, origin, walk, input.gather, undefined, snapshot.quests),
+    gather,
+    preparationTime: frame => preparationTime(frame, origin, walk, gather, undefined, snapshot.quests),
   });
   // Unknown quests and steps without an encounter need only the original length/route estimate. Resolving their full
   // preparation here would eagerly scan every unopened quest on each STATS event, before any candidate can use it.

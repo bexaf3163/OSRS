@@ -30,14 +30,14 @@ describe('the earn adapter', () => {
 });
 
 const prices = fakePrices(Object.fromEntries(METHODS.flatMap(m => m.outputs.map(out => [out.item.name, { buy: 100, sell: 80 }]))));
-const base = (levels: Record<string, number>) => {
-  const { cash: _cash, mode: _mode, target: _target, needItems: _need, ...rest } = ctxOf({ prices, snap: fakeSnap({ levels, bankSeen: true }) });
+const base = (levels: Record<string, number>, members = false) => {
+  const { cash: _cash, mode: _mode, target: _target, needItems: _need, ...rest } = ctxOf({ prices, snap: fakeSnap({ levels, bankSeen: true, members }) });
   return rest;
 };
 
 describe('gathering quest items yourself (Money engine supply mode)', () => {
+  const all = Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'mining', 'woodcutting', 'fishing', 'crafting', 'smithing', 'cooking', 'magic', 'ranged', 'prayer', 'firemaking'].map(s => [s, 99]));
   it('times an item a method yields and keeps one no method yields UNKNOWN', () => {
-    const all = Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'mining', 'woodcutting', 'fishing', 'crafting', 'smithing', 'cooking', 'magic', 'ranged', 'prayer', 'firemaking'].map(s => [s, 99]));
     const one = gatherTime(base(all), new Map([['Cowhide', 1]]), 5_000);
     expect(one?.source).toContain('for Cowhide');
     expect(one!.typical).toBeGreaterThan(0);
@@ -47,6 +47,14 @@ describe('gathering quest items yourself (Money engine supply mode)', () => {
     expect(both!.typical).toBeCloseTo(one!.typical + gatherTime(base(all), new Map([['Iron ore', 1]]), 5_000)!.typical, 5);
     expect(gatherTime(base(all), new Map([['Nothing yields this item', 1]]), 5_000)).toBeNull();
     expect(gatherTime(base(all), new Map(), 5_000)).toBeNull();
+  });
+
+  it('counts the training or the coins to start first when that alone blocks the gather', () => {
+    const gloves = new Map([['Ice gloves', 1]]), train = () => ({ fast: 60, typical: 90, slow: 120, source: 'Training' });
+    expect(gatherTime(base({ ...all, mining: 40 }, true), gloves, 5_000)).toBeNull();
+    expect(gatherTime(base({ ...all, mining: 40 }, true), gloves, 5_000, train)!.typical).toBeGreaterThan(90);
+    // Without coins for the pickaxe the gather earns them first.
+    expect(gatherTime(base(all, true), gloves, 0)!.typical).toBeGreaterThan(gatherTime(base(all, true), gloves, 5_000)!.typical);
   });
 });
 

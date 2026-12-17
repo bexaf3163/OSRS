@@ -14938,6 +14938,69 @@
         "A finished Jungle Potion still lets the player search the rocks (the Wiki asks only for its moss step).",
         "The search pace has no published figure; the time is mostly the walk."
       ]
+    },
+    {
+      "id": "ice-queen-ice-gloves",
+      "title": "Kill the Ice Queen for ice gloves",
+      "family": "combat",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "The Ice Queen under White Wolf Mountain always drops ice gloves; Heroes' Quest and Desert Treasure I take them.",
+      "requirements": [
+        { "kind": "level", "skill": "mining", "level": 50 },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [],
+          "family": "pickaxe"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": { "id": 1580, "name": "Ice gloves" },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "kill",
+        "perHour": { "slow": 20, "typical": 30, "fast": 40 },
+        "basis": "combat-model",
+        "assumes": "No published kill rate: the fallback is two to three minutes a kill for 104 hitpoints with the walk through the lair; with your gear the combat model gives the pace."
+      },
+      "trip": { "bagSlots": 28, "overheadSeconds": 120, "note": "One trip: mine the rockslide north of Taverley, go down through the lair maze and kill the queen." },
+      "spot": { "x": 2866, "y": 9956, "plane": 0, "label": "Ice Queen's Lair" },
+      "bank": { "x": 2807, "y": 3441, "plane": 0, "label": "Catherby bank" },
+      "saleSeconds": 0,
+      "risk": "low",
+      "intensity": "moderate",
+      "marketDependence": "The gloves cannot be bought; only the food is.",
+      "combat": {
+        "foe": "Ice Queen",
+        "versions": [],
+        "food": [
+          "Trout",
+          "Salmon",
+          "Tuna",
+          "Lobster",
+          "Swordfish"
+        ]
+      },
+      "guide": [
+        { "kind": "prepare", "text": "Take a pickaxe, food and Protect from Melee; the queen hits up to 10." },
+        { "kind": "travel", "text": "Mine the rockslide at the north end of White Wolf Mountain (Mining 50, boostable) and follow the lair maze down to the queen." },
+        { "kind": "perform", "text": "Kill the Ice Queen; she always drops the ice gloves." }
+      ],
+      "sources": [
+        { "url": "https://oldschool.runescape.wiki/w/Ice_Queen", "title": "Ice Queen", "revision": 15430663, "revisedAt": "2026-12-10", "retrievedAt": "2026-12-17", "used": "lair tile 2866,9956, Mining 50 rockslide at 2837,3518, ice gloves always dropped, respawn 50" },
+        { "url": "https://oldschool.runescape.wiki/w/Ice_gloves", "title": "Ice gloves", "revision": 15360598, "revisedAt": "2026-10-02", "retrievedAt": "2026-12-17", "used": "dropped only by the Ice Queen, Heroes' Quest not needed; item id 1580" }
+      ],
+      "verifiedAt": "2026-12-17",
+      "confidence": "LOW",
+      "assumptions": [
+        "The kill rate has no published figure; the time is mostly the walk through the lair."
+      ]
     }
   ]
 }

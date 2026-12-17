@@ -49,10 +49,8 @@ function trainThenEarn(snapshot: PlanningSnapshot, step: Step, goalId: string, r
 }
 
 function earnNow(snapshot: PlanningSnapshot, step: Step, goalId: string, requiredGp: number, rate: EarnRate | null): CandidateAction | null {
-  if (!rate || !Number.isFinite(requiredGp) || requiredGp <= 0) return null;
-  const rates = [rate.netPerHour.fast, rate.netPerHour.typical, rate.netPerHour.slow];
-  if (rates.some(perHour => !Number.isFinite(perHour) || perHour <= 0)) return null;
-  const minutes = (perHour: number) => requiredGp / perHour * 60;
+  const time = earnTime(requiredGp, rate);
+  if (!rate || !time) return null;
   const gp = Math.ceil(requiredGp);
   const liquid = liquidOf(snapshot.player);
   const predicate = liquid.complete && liquid.amount !== null ? `Liquid GP covers ${Math.ceil(liquid.amount + gp)}`
@@ -62,9 +60,18 @@ function earnNow(snapshot: PlanningSnapshot, step: Step, goalId: string, require
     feasibility: 'READY', prerequisites: [],
     completionEvidence: [{ source: 'Observed liquid GP', snapshotRevision: snapshot.scope.snapshotRevision, predicate }],
     expectedEffects: [], gpCost: null, sourceIds: [rate.source ?? `funding:${rate.methodId}`],
-    time: { fast: minutes(Math.max(...rates)), typical: minutes(rate.netPerHour.typical), slow: minutes(Math.min(...rates)), source: `${rate.title}: net coins an hour from the Money ranking` },
+    time,
     reasons: [`Short of ${gp} gp for ${step.title}`, 'Earning time from the best dependable method for this character'],
   };
+}
+
+/** Minutes to earn the coins at the rate, or null when either is unknown. */
+function earnTime(requiredGp: number, rate: EarnRate | null): Minutes | null {
+  if (!rate || !Number.isFinite(requiredGp) || requiredGp <= 0) return null;
+  const rates = [rate.netPerHour.fast, rate.netPerHour.typical, rate.netPerHour.slow];
+  if (rates.some(perHour => !Number.isFinite(perHour) || perHour <= 0)) return null;
+  const minutes = (perHour: number) => requiredGp / perHour * 60;
+  return { fast: minutes(Math.max(...rates)), typical: minutes(rate.netPerHour.typical), slow: minutes(Math.min(...rates)), source: `${rate.title}: net coins an hour from the Money ranking` };
 }
 
 /** The character's best dependable earning method, ranked as the Money section ranks it (rankMethods over the earn mode). */
@@ -91,31 +98,49 @@ export const richerEarn = (a: EarnRate | null, b: EarnRate | null) => !a || (b &
 // yields keeps the whole gathering UNKNOWN for the planner.
 export type SupplyBase = Omit<EvalContext, 'cash' | 'mode' | 'target' | 'needItems'>;
 
-function gatherOne(base: SupplyBase, name: string, count: number, cash: number | null, methods: readonly FundingMethod[]): Minutes | null {
-  const best = methods.filter(m => m.outputs.some(out => out.item.name === name))
-    .map(m => evaluate(m, { ...base, cash, mode: 'supply', target: 0, needItems: new Map([[name, count]]) }))
-    .filter(e => e.eligible && e.minutes)
-    .sort((a, b) => a.minutes!.slow - b.minutes!.slow || (a.method.id < b.method.id ? -1 : 1))[0];
-  return best ? { ...best.minutes!, source: `${best.method.title} for ${name} (Money engine, supply mode)` } : null;
+function gatherOne(base: SupplyBase, name: string, count: number, cash: number | null, methods: readonly FundingMethod[], train?: TrainFirst['train']): Minutes | null {
+  const ctx: EvalContext = { ...base, cash, mode: 'supply', target: 0, needItems: new Map([[name, count]]) };
+  const best = methods.filter(m => m.outputs.some(out => out.item.name === name)).flatMap(m => {
+    const e = evaluate(m, ctx);
+    if (e.eligible && e.minutes) return [{ id: m.id, title: m.title, minutes: e.minutes }];
+    // A gather blocked only by one skill's level counts the training to it first, as earning does (S61).
+    const up = train && levelled(m, ctx);
+    if (up) {
+      const minutes = up.raised.minutes && sumMinutes([train!(up.skill, up.level), { ...up.raised.minutes, source: m.title }]);
+      return minutes ? [{ id: m.id, title: `${m.title} after ${up.skill} ${up.level}`, minutes }] : [];
+    }
+    // A gather short only of coins to start earns them first at the best dependable rate.
+    const missing = e.upfront.minimum - (cash ?? 0);
+    const rich = cash !== null && e.blockers.every(b => b.kind === 'capital') ? evaluate(m, { ...ctx, cash: e.upfront.minimum }) : null;
+    const minutes = rich?.eligible && rich.minutes ? sumMinutes([earnTime(missing, bestEarnRate(base, cash)), { ...rich.minutes, source: m.title }]) : null;
+    return minutes ? [{ id: m.id, title: `${m.title} after earning ${Math.ceil(missing)} gp`, minutes }] : [];
+  }).sort((a, b) => a.minutes.slow - b.minutes.slow || (a.id < b.id ? -1 : 1))[0];
+  return best ? { ...best.minutes, source: `${best.title} for ${name} (Money engine, supply mode)` } : null;
 }
 
 // shortcut: each item is its own trip, so two items from one spot are counted twice; replace with a joint supply plan.
-export function gatherTime(base: SupplyBase, items: ReadonlyMap<string, number>, cash: number | null, methods: readonly FundingMethod[] = SUPPLY_METHODS): Minutes | null {
-  return items.size ? sumMinutes([...items].map(([name, count]) => gatherOne(base, name, count, cash, methods))) : null;
+export function gatherTime(base: SupplyBase, items: ReadonlyMap<string, number>, cash: number | null, train?: TrainFirst['train'], methods: readonly FundingMethod[] = SUPPLY_METHODS): Minutes | null {
+  return items.size ? sumMinutes([...items].map(([name, count]) => gatherOne(base, name, count, cash, methods, train))) : null;
 }
 
 /** Methods blocked only by levels in one skill, each re-judged as if that level were reached. */
 export function levelledEarnRates(base: SupplyBase, cash: number | null): LevelledRate[] {
   const ctx = { ...base, cash, mode: 'earn' as const, target: BROWSE_TARGET };
   return METHODS.flatMap(m => {
-    const e = evaluate(m, ctx), levels = e.blockers.map(b => b.levels);
-    if (e.eligible || !levels.length || levels.some(l => !l) || new Set(levels.map(l => l!.skill)).size !== 1) return [];
-    const skill = levels[0]!.skill, current = base.snap.level(skill);
-    if (current === undefined) return [];
-    const level = current + Math.max(...levels.map(l => l!.missing));
-    const raised = evaluate(m, { ...ctx, snap: { ...base.snap, level: (s: string) => (s === skill ? level : base.snap.level(s)) } });
-    return raised.eligible && raised.netPerHour && raised.netPerHour.slow > 0 ? [{ methodId: m.id, title: m.title, netPerHour: raised.netPerHour, skill, level }] : [];
+    const up = levelled(m, ctx), net = up?.raised.netPerHour;
+    return up && net && net.slow > 0 ? [{ methodId: m.id, title: m.title, netPerHour: net, skill: up.skill, level: up.level }] : [];
   });
+}
+
+/** The method re-judged at the level of the one skill whose levels alone block it, or null. */
+function levelled(m: FundingMethod, ctx: EvalContext) {
+  const e = evaluate(m, ctx), levels = e.blockers.map(b => b.levels);
+  if (e.eligible || !levels.length || levels.some(l => !l) || new Set(levels.map(l => l!.skill)).size !== 1) return null;
+  const skill = levels[0]!.skill, current = ctx.snap.level(skill);
+  if (current === undefined) return null;
+  const level = current + Math.max(...levels.map(l => l!.missing));
+  const raised = evaluate(m, { ...ctx, snap: { ...ctx.snap, level: (s: string) => (s === skill ? level : ctx.snap.level(s)) } });
+  return raised.eligible ? { skill, level, raised } : null;
 }
 
 /** Minutes for a sale at the exchange. shortcut: fixed, replace with the walk to the Grand Exchange once the earn step has a place. */
