@@ -13266,7 +13266,128 @@
         "type": "QUEST_COMPLETED",
         "questName": "Regicide"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "pass",
+        "title": "Back through the Underground Pass",
+        "take": [
+          {
+            "nameEn": "Shortbow",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze arrow",
+            "amount": 5
+          },
+          {
+            "nameEn": "Rope",
+            "amount": 2
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Light an arrow to shoot the bridge rope; no broad, ice or amethyst arrows."
+      },
+      {
+        "id": "isafdar",
+        "fromLine": "talkToTracker",
+        "title": "Traversing Isafdar",
+        "take": [
+          {
+            "nameEn": "Staff of fire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Chaos rune",
+            "amount": 30
+          },
+          {
+            "nameEn": "Air rune",
+            "amount": 90
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Follow the tracks to the Tyras camp and kill the Tyras guard (level 110)."
+      },
+      {
+        "id": "bomb",
+        "fromLine": "take2Barrels",
+        "title": "Preparing the bomb",
+        "take": [
+          {
+            "nameEn": "Limestone",
+            "amount": 1
+          },
+          {
+            "nameEn": "Leather gloves",
+            "amount": 1
+          },
+          {
+            "nameEn": "Pestle and mortar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Ball of wool",
+            "amount": 4
+          },
+          {
+            "nameEn": "Coal",
+            "amount": 8
+          }
+        ],
+        "note": "Fill two barrels with coal-tar; the second one is for Mourning's End Part I."
+      },
+      {
+        "id": "assassination",
+        "fromLine": "useRabbitOnGuard",
+        "title": "Royal assassination",
+        "take": [
+          {
+            "nameEn": "Cooked rabbit",
+            "amount": 1
+          },
+          {
+            "nameEn": "Shortbow",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze arrow",
+            "amount": 5
+          },
+          {
+            "nameEn": "Rope",
+            "amount": 2
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 10
+          }
+        ],
+        "note": "Bring the barrel bomb back through the pass to the catapult."
+      }
+    ]
   },
   {
     "id": "S9-69",
@@ -15700,7 +15821,108 @@
         "type": "QUEST_COMPLETED",
         "questName": "Mourning's End Part I"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "top",
+        "title": "The mourner top",
+        "take": [
+          {
+            "nameEn": "Bucket of water",
+            "amount": 1
+          },
+          {
+            "nameEn": "Trout",
+            "amount": 3
+          }
+        ],
+        "note": "Kill a mourner for the bloody top and wash it at the laundry."
+      },
+      {
+        "id": "trousers",
+        "fromLine": "talkToOronwen",
+        "title": "The trousers",
+        "take": [
+          {
+            "nameEn": "Bear fur",
+            "amount": 1
+          },
+          {
+            "nameEn": "Silk",
+            "amount": 2
+          }
+        ],
+        "note": "Oronwen in Lletya makes the trousers."
+      },
+      {
+        "id": "gnome",
+        "fromLine": "enterMournerBaseForGnome",
+        "title": "The gnome in the basement",
+        "take": [
+          {
+            "nameEn": "Feather",
+            "amount": 1
+          },
+          {
+            "nameEn": "Magic logs",
+            "amount": 1
+          },
+          {
+            "nameEn": "Leather",
+            "amount": 1
+          },
+          {
+            "nameEn": "Toad crunchies",
+            "amount": 1
+          }
+        ],
+        "note": "Wear the full mourner gear and keep 2 inventory spaces free."
+      },
+      {
+        "id": "sheep",
+        "fromLine": "askAboutToads",
+        "title": "Dyeing the sheep",
+        "take": [
+          {
+            "nameEn": "Ogre bellows",
+            "amount": 1
+          },
+          {
+            "nameEn": "Red dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Yellow dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Green dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Blue dye",
+            "amount": 1
+          }
+        ],
+        "note": "Fill the toads with the bellows, dye them and shoot the sheep."
+      },
+      {
+        "id": "poison",
+        "fromLine": "pickUpRottenApple",
+        "title": "Poisoning the food supply",
+        "take": [
+          {
+            "nameEn": "Coal",
+            "amount": 9
+          },
+          {
+            "nameEn": "Rotten apple",
+            "amount": 1
+          }
+        ],
+        "note": "The coal makes the barrel of naphtha if you have none left from Regicide."
+      }
+    ]
   },
   {
     "id": "S9-89",
