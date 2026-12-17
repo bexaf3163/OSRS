@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { xpData } from '../../data';
-import { clampLevel, coherentSkillXp, levelForXp, meleeTargets, xpBetween, xpForLevel } from './xp';
+import { clampLevel, coherentSkillXp, levelForXp, meleeTargets, sideXp, xpBetween, xpForLevel } from './xp';
 
 describe('experience', () => {
   it('validates exact XP against real level without clamping invalid facts into valid ones', () => {
@@ -57,5 +57,15 @@ describe('a combat level target', () => {
   });
   it('gives nothing when 99 melee levels are not enough', () => {
     expect(meleeTargets(levels, 126)).toBeNull();
+  });
+});
+
+describe('XP a fight gives other skills', () => {
+  it('credits Hitpoints for melee and Ranged, and melee plus Hitpoints for Slayer', () => {
+    expect(sideXp('strength', 4000)).toEqual({ hitpoints: 1330 });
+    expect(sideXp('ranged', 4000)).toEqual({ hitpoints: 1330 });
+    expect(sideXp('slayer', 3000)).toEqual({ attack: 4000, strength: 4000, defence: 4000, hitpoints: 3990 });
+    expect(sideXp('mining', 4000)).toEqual({});
+    expect(sideXp('slayer', 0)).toEqual({});
   });
 });

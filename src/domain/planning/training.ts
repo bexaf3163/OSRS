@@ -7,13 +7,13 @@ import { trackedTraining } from '../training/trackedTraining';
 import { trackedTrainingContext } from '../training/skillTrack';
 import type { TrackedSkill } from '../training/skillTrack';
 import { levelOf } from '../player/playerState';
-import { coherentSkillXp, levelForXp, xpForLevel } from '../player/xp';
+import { coherentSkillXp, levelForXp, sideXp, xpForLevel } from '../player/xp';
 import { processingGoalFlows } from '../training/processingGoal';
 import { adviseTraining, priceKeyOf, trainingItemScope } from '../training/trainingRouter';
 import { scopedMemo, scopedRateKeyOf } from '../training/methodRates';
 import type { PlayerState } from '../player/playerState';
 import type { GameMode } from '../../types';
-import type { CandidateAction, Minutes, PlanningSnapshot, Projection, ResourceChange } from './contracts';
+import type { CandidateAction, ExpectedEffect, Minutes, PlanningSnapshot, Projection, ResourceChange } from './contracts';
 import { noTime, validMinutes } from './cost';
 import { acceptsDecision } from './scope';
 import { projectedTrainingState } from './resources';
@@ -32,6 +32,11 @@ export interface TrainingCandidate {
 export interface TrainingOptions {
   prices?: PriceView | null; restriction?: TradeRestriction['state'];
   selection?: TrackedSkill;
+}
+
+/** The XP a training fight gives other skills (Hitpoints; melee for Slayer) as projected effects, so later plans start from it. */
+export function sideEffects(skill: string, gained: number): ExpectedEffect[] {
+  return Object.entries(sideXp(skill, gained)).map(([s, amount]) => ({ kind: 'xp' as const, skill: s, amount: Math.floor(amount), afterSuccessOnly: true as const }));
 }
 
 /** Adapt the shared training engine; no copied rates, per-skill routes or hypothetical gear become observed facts. */
@@ -78,7 +83,7 @@ export function prerequisiteTraining(input: TrainingOptions & {
     title: `${advice.best.method.name}: ${skill} to ${phase}`, stepId: training.step.id,
     // The tactical resolver must first verify the generated step's actual kit/skill/access/safety requirements.
     feasibility: 'PREP_REQUIRED', prerequisites: [], completionEvidence: [{ ...evidence[0], predicate: `${skill} >= ${phase}` }],
-    expectedEffects: [{ kind: 'skill-floor', skill, level: phase, afterSuccessOnly: true }],
+    expectedEffects: [{ kind: 'skill-floor', skill, level: phase, afterSuccessOnly: true }, ...sideEffects(skill, xpForLevel(phase) - (exactXp?.[skill] ?? xpForLevel(level)))],
     time: phase === training.target ? remaining : null, gpCost: null, sourceIds: ['trainingRouter', advice.best.method.url], reasons: [advice.reason],
     destination: { x: training.step.mapLocation.x, y: training.step.mapLocation.y, plane: training.step.mapLocation.plane },
   } };

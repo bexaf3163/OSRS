@@ -20,6 +20,7 @@ import { evaluate, itemRequirement, type ReqState, type Requirement } from '../p
 import { coinsOf, heldExact, heldOf, levelOf, questOf, type PlayerState } from '../player/playerState';
 import { isClosed } from '../quests/next-step';
 import { xpForLevel } from '../player/xp';
+import { atLevel, withSideLevels } from './levelCopies';
 import { rangedEquipment, rangedNeeds, RANGED_WATCH, withArrow } from '../combat/rangedLoadout';
 import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../combat/magicPlan';
 import { STYLE_GEAR } from '../combat/styleGear';
@@ -800,7 +801,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
     // then compared on its own model rate, not on the wiki's guide against today's model rates.
     if (lv === level || lv % FORECAST_STEP === 0 || milestones.has(lv)) {
       // Every leg, the first too, carries the tool its stage plans, so all legs are rated by the same model, not some by the wiki guess.
-      const base = atLevel(projectedState, skill, lv);
+      const base = withSideLevels(atLevel(projectedState, skill, lv), input.state, skill, xpForLevel(lv) - (input.xp ?? xpForLevel(level)));
       projected = withPlannedKit(base, skill, lv);
       // Melee (and Slayer, whose XP is melee damage) forecasts with the weapon and armour the Gear page would wear or buy at these levels and coins, as Ranged does with its kit.
       // Asked only where this skill unlocks a piece: between unlocks the kit bought before is carried on (projectedState).
@@ -883,18 +884,6 @@ function trainingMilestones(skill: string, methods: readonly TrainingMethod[], m
 
 /** Future legs of the path are re-rated every this many levels. */
 const FORECAST_STEP = 5;
-/** The same player at another level of one skill: what the path forecasts with. */
-// One copy per state, skill and level, so caches keyed on the state object (withPlannedKit, rateKeyOf) hit across methods and turns.
-const levelCopies = new WeakMap<PlayerState, Map<string, PlayerState>>();
-export function atLevel(state: PlayerState, skill: string, value: number): PlayerState {
-  let kept = levelCopies.get(state);
-  if (!kept) levelCopies.set(state, kept = new Map());
-  const key = `${skill}|${value}`;
-  let out = kept.get(key);
-  if (!out) kept.set(key, out = { ...state, levels: { ...state.levels, [skill]: { ...(state.levels[skill] ?? { source: 'profile' }), known: true, value } } } as PlayerState);
-  return out;
-}
-
 /** Reuse the selected phases and model quantities; unsupported consumable forecasts stay absent. */
 export function trainingStockNeeds(path: readonly PathLeg[], skill: string, state: PlayerState, xp: number, prices?: PriceView | null): MethodNeed[] | undefined {
   const window: PathLeg[] = [];

@@ -19,7 +19,7 @@ import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/plannin
 import { bestEarnRate, earnAction, gatherTime, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
 import { gearData, gearPieceByName } from '../../src/domain/combat/gearAdvisor';
 import { nameKey } from '../../src/domain/items/itemKey';
-import { combatLevel, levelForXp, xpForLevel } from '../../src/domain/player/xp';
+import { combatLevel, levelForXp, sideXp, xpForLevel } from '../../src/domain/player/xp';
 import { isReusable } from '../../src/domain/items/reusable';
 import { carryOverFrom } from '../../src/domain/prep/shopping';
 import { ctxOf, fakePrices, fakeSnap } from '../funding/helpers';
@@ -54,7 +54,6 @@ const walk: RuntimePlanInput['walk'] = (from, to) => {
 };
 const F2P_SKILLS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'prayer', 'magic', 'cooking', 'woodcutting', 'fletching', 'fishing',
   'firemaking', 'crafting', 'smithing', 'mining', 'runecraft'];
-const MELEE = new Set(['attack', 'strength', 'defence']);
 // The Members cap grows with the route: 166 quests take about 1,320 turns (2.201.0).
 const MAX_TURNS: Record<GameMode, number> = { f2p: 300, members: 1600 };
 const UNKNOWN_TIME_DEBT = 0;
@@ -107,7 +106,7 @@ function play(mode: GameMode) {
     for (let i = worn.length - 1; i >= 0; i--) if (clash(worn[i], name)) { add(worn[i], 1); worn.splice(i, 1); }
     worn.push(name);
   };
-  let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0;
+  let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0, routeMinutes = 0;
   // A quest added after the checkpoint was saved has not been started there.
   const quests: Checkpoint['quests'] = { ...Object.fromEntries(questCatalogue.filter(q => mode === 'members' || !q.members)
     .map(q => [q.id, { state: 'NOT_STARTED' as const }])), ...(from ? structuredClone(from.quests) : {}) };
@@ -154,7 +153,9 @@ function play(mode: GameMode) {
     previous = d;
     const a = d.activeAction;
     if (!d.estimatedRemaining) unknownTime++;
-    log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms${d.estimatedRemaining ? '' : ' | time unknown'}`);
+    // Route clock: the typical minutes of every planned action so far (from this part's start when GATE_SEGMENT is set).
+    routeMinutes += a.time?.typical ?? 0;
+    log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms | h ${(routeMinutes / 60).toFixed(1)}${d.estimatedRemaining ? '' : ' | time unknown'}`);
     // CI shows only the console, so an untimed turn names itself and its unknown parts there.
     if (!d.estimatedRemaining) console.log(`Untimed turn ${log.at(-1)} | ${JSON.stringify(d.candidates?.[0]?.unknown ?? [])} ${JSON.stringify(d.candidates?.[0]?.laterUnknown?.slice(0, 3) ?? [])}`);
     if (a.kind === 'VERIFY' || a.kind === 'MANUAL_WAIT') { blocked = `turn ${turn}: ${a.kind} ${a.title}\n${log.slice(-8).join('\n')}`; break; }
@@ -210,7 +211,7 @@ function play(mode: GameMode) {
         if (m) {
           const gain = Math.max(0, xpForLevel(Number(m[2])) - xp[m[1]]);
           xp[m[1]] += gain;
-          if (MELEE.has(m[1])) xp.hitpoints += Math.floor(gain * 1.33 / 4);
+          for (const [skill, side] of Object.entries(sideXp(m[1], gain))) xp[skill] = (xp[skill] ?? 0) + Math.floor(side);
         }
         const e = /then earn ([\d,]+) gp/.exec(a.title);
         if (e) coins += Number(e[1].replace(/,/g, ''));
@@ -242,6 +243,7 @@ function play(mode: GameMode) {
   // The app runs the same decision on every game update, so this is also its delay for this route.
   const ms = decisionMs.sort((a, b) => a - b), at = (q: number) => Math.round(ms[Math.floor(q * (ms.length - 1))] ?? 0);
   console.log(`Route gate (${mode}) decision time: p50 ${at(0.5)} ms, p95 ${at(0.95)} ms, max ${at(1)} ms`);
+  console.log(`Route gate (${mode}) planned action time: ${(routeMinutes / 60).toFixed(1)} h`);
   const earned = [...new Set(log.filter(l => l.includes(' | EARN | ')).map(l => l.split(' | ')[2].replace(/^Earn [\d,]+ gp: /, '')))];
   console.log(`Route gate (${mode}) earned with: ${earned.join(', ') || 'nothing'}.`);
   // GATE_LOG=<file> keeps the whole turn log for diagnosis.

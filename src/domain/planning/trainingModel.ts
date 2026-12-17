@@ -4,7 +4,7 @@ import type { TrackedSkill } from '../training/skillTrack';
 import type { CandidateAction, ExpectedEffect, Minutes, ObjectiveEvaluation, PlannerModel, PlanningSnapshot, Projection, ResourceChange } from './contracts';
 import { noTime, totalCost } from './cost';
 import { acceptsDecision } from './scope';
-import { createTrainingCost, prerequisiteTraining } from './training';
+import { createTrainingCost, prerequisiteTraining, sideEffects } from './training';
 import type { TrainingCandidate, TrainingOptions } from './training';
 
 export interface TrainingModelAdapters {
@@ -38,7 +38,9 @@ export function createTrainingModel(snapshot: PlanningSnapshot, selection: Track
       const work = cost(selection.skill, candidate.target, projection);
       const action = prepared.action ?? { ...candidate.action, feasibility: 'READY' as const };
       const waiting = action.kind === 'VERIFY' || action.kind === 'MANUAL_WAIT';
+      const startXp = projection.xp[selection.skill] ?? xpForLevel(projection.levels?.[selection.skill] ?? levelOf(snapshot.player, selection.skill) ?? 1);
       const effects: ExpectedEffect[] = [{ kind: 'skill-floor', skill: selection.skill, level: candidate.target, afterSuccessOnly: true },
+        ...sideEffects(selection.skill, xpForLevel(candidate.target) - startXp),
         ...(prepared.resources == null ? [{ kind: 'resources-unknown' as const, source: 'Shared training goal forecast', afterSuccessOnly: true as const }]
           : prepared.resources.map(change => ({ kind: 'resources' as const, change, afterSuccessOnly: true as const }))),
         // The whole goal's own consumption, after its acquisition: unmodelled consumption cannot leave balances to later objectives.
