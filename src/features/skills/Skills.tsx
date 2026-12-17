@@ -109,7 +109,7 @@ function SkillCard({ skill, id, need }: { skill: Skill; id: string; need?: numbe
   </>;
   return (
     <article className={`skill-card card skill-tile ${isTracked ? 'is-tracked' : ''}`}>
-      {id === 'hitpoints' ? <div className="skill-card-link">{content}<span className="visually-hidden">Gained in combat; no separate F2P target.</span></div>
+      {id === 'hitpoints' ? <div className="skill-card-link">{content}<span className="visually-hidden">Gained in combat; no separate target.</span></div>
         : <a className="skill-card-link" href={hrefTo.skills(skill.id, id)} aria-label={`${name}, level ${levelOf(progress, id)}${live ? ', live' : ', saved'}${advice ? `, ${F2P_PRIORITY_LABEL[advice.priority]}, ${f2pAdviceLabel(advice, knownLevel)}` : ''}${questLine ? `, ${questLine}` : ''}`}>
           {content}
         </a>}

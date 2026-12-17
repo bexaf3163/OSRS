@@ -10,11 +10,16 @@ export const SKILL_TAB_ORDER = ['attack', 'hitpoints', 'mining', 'strength', 'ag
 
 /** The highest level each skill needs for a quest the route has not finished: the guide's minima and its steps' own requirements. */
 export function questLevelNeeds(progress: Progress, members: boolean): ReadonlyMap<string, number> {
-  const out = new Map<string, number>();
+  return new Map([...questSkillNeeds(progress, members)].map(([skill, need]) => [skill, need.level]));
+}
+
+/** The same highest need with the first open quest, in catalogue order, that asks for it: the reason a Members skill checkpoint names. */
+export function questSkillNeeds(progress: Progress, members: boolean): ReadonlyMap<string, { level: number; quest: string }> {
+  const out = new Map<string, { level: number; quest: string }>();
   for (const quest of questCatalogue) {
     if ((quest.members && !members) || quest.stepIds.every((id) => isClosed(progress, id))) continue;
     const steps = quest.stepIds.flatMap((id) => stepById.get(id) ?? []);
-    for (const [skill, level] of Object.entries(questSkillTargets(quest, steps))) out.set(skill, Math.max(out.get(skill) ?? 0, level));
+    for (const [skill, level] of Object.entries(questSkillTargets(quest, steps))) if (level > (out.get(skill)?.level ?? 0)) out.set(skill, { level, quest: quest.id });
   }
   return out;
 }

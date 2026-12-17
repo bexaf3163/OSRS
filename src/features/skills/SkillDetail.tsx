@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import type { Skill } from '../../types';
 import { findSkill, levelById, xpData } from '../../data';
 import { useStore } from '../../state/store';
@@ -6,6 +6,7 @@ import { isClosed } from '../../domain/quests/next-step';
 import { usePlannerSkillGoals } from '../../state/decision';
 import { formatXp } from '../../domain/quests/goals';
 import { levelOf } from '../../domain/persistence/progress';
+import { questNeedLabel, questSkillNeeds } from '../../domain/planning/questLevelNeeds';
 import { clampLevel, levelForXp, MAX_LEVEL, xpForLevel } from '../../domain/player/xp';
 import { SkillGlyph } from '../../ui/SectionShell';
 import { Blocks } from '../../ui/Blocks';
@@ -61,7 +62,11 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
   }) : [];
   const planned = ahead.length && ahead.length < focused.levelSkills.length
     ? trainingFocus({ levelSkills: ahead, goalOf, levelOf: (id) => levelOf(progress, id) }) : byPlanner;
-  const checkpoint = mode === 'f2p' ? f2pAdviceFor(planned.skill)?.target : null;
+  // Members: the checkpoint is the highest level an open quest still needs, named on the page; reached, the engine's next stage sets the goal.
+  const questNeeds = useMemo(() => (mode === 'members' ? questSkillNeeds(progress, true) : null), [mode, progress]);
+  const plannedNeed = questNeeds?.get(planned.skill);
+  const checkpoint = mode === 'f2p' ? f2pAdviceFor(planned.skill)?.target
+    : plannedNeed && plannedNeed.level > levelOf(progress, planned.skill) ? plannedNeed.level : null;
   const training = useTrackedTraining();
   const ownTraining = training && focused.levelSkills.includes(training.step.followsMethod ?? '') ? training : null;
   // Without a planner need and nothing else setting the goal, one engine advice for the lagging skill sets it; the card
@@ -79,6 +84,8 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
     : ownTraining ? { skill: ownTraining.step.followsMethod!, target: ownTraining.target, followed: null } : { skill: focus.skill, target: focus.target, followed: null };
   const shared = engine && card.skill === engine.skill && card.target === engine.target && !card.followed ? engine : undefined;
   const f2p = mode === 'f2p' ? f2pAdviceFor(card.skill) : null;
+  const questNeed = questNeeds?.get(card.skill);
+  const questWhy = questNeed && `${questNeed.quest} needs level ${questNeed.level}.`;
   const defer = f2p?.target === null && requestedGoal === undefined && !ownTraining;
 
   return (
@@ -109,7 +116,8 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
 
       {tab === 'guide' && (
       <>
-      {focus.source === 'preparation' || focus.source === 'planner' ? <FocusNote focus={focus} why={plannerGoals.get(focus.skill)?.why} /> : f2p && <p className="small muted f2p-skill-checkpoint">{f2pAdviceLabel(f2p, progress.levels?.[card.skill])} <button type="button" className="link-btn" onClick={() => setTab('reference')}>Why?</button></p>}
+      {focus.source === 'preparation' || focus.source === 'planner' ? <FocusNote focus={focus} why={plannerGoals.get(focus.skill)?.why} />
+        : questNeed ? <p className="small muted f2p-skill-checkpoint"><strong>{questNeedLabel(questNeed.level, progress.levels?.[card.skill])}</strong> · {questWhy}</p> : f2p && <p className="small muted f2p-skill-checkpoint">{f2pAdviceLabel(f2p, progress.levels?.[card.skill])} <button type="button" className="link-btn" onClick={() => setTab('reference')}>Why?</button></p>}
       {defer ? <section className="training training-summary" aria-label="What to train with">
         <p className="training-now"><strong>Save dedicated training for membership</strong></p>
         <p className="small muted">{f2p?.reason}</p>
@@ -120,7 +128,7 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
       )}
 
       {tab === 'plan' && <>
-        <FocusNote focus={focus} why={plannerGoals.get(focus.skill)?.why} />
+        <FocusNote focus={focus} why={plannerGoals.get(focus.skill)?.why ?? questWhy} />
         <TrainingCard skill={card.skill} target={card.target} followed={card.followed} advice={shared} view="analysis" />
       </>}
 
@@ -179,7 +187,7 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
 /** Says where the goal below comes from: a level the planner needs (with its action), or the training engine's next method change. */
 function FocusNote({ focus, why }: { focus: TrainingFocus; why?: string }) {
   if (focus.source === 'preparation') return <p className="muted small focus-note">Preparation needs {levelById.get(focus.skill)?.name ?? focus.skill} {focus.target}.</p>;
-  if (focus.source === 'checkpoint') return <p className="muted small focus-note">Suggested F2P checkpoint: {focus.target}. It is optional, not a membership requirement.</p>;
+  if (focus.source === 'checkpoint') return <p className="muted small focus-note">{why ? <>Quest checkpoint: {focus.target}. {why}</> : <>Suggested F2P checkpoint: {focus.target}. It is optional, not a membership requirement.</>}</p>;
   if (focus.source === 'tracked') return <p className="muted small focus-note">Following your selected training goal: {focus.target}.</p>;
   const name = levelById.get(focus.skill)?.name ?? focus.skill;
   if (focus.source === 'planner') return <p className="muted small focus-note">The planner needs {name} {focus.target}{why ? <>: {why}</> : null}.</p>;

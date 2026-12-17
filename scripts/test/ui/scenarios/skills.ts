@@ -306,11 +306,11 @@ async function whatToTrainWith(browser: Browser) {
   expect(await noOverflow(page), 'what to train with: no horizontal scrolling');
   await page.goto(`${BASE}#/skills/WC`);
   await waitFor(page, '.training', 5000);
-  // No planner need: the goal is where the engine changes method, Willow trees until Teak trees take over at 35.
+  // No planner need: a Members goal is the level an open quest needs (Woodcutting 71 for Grim Tales), as F2P goals are its checkpoints.
   const head = await text(page, '.page-head');
   await page.getByRole('tab', { name: 'Plan', exact: true }).click();
   const note = await text(page, '.focus-note');
-  expect(head.includes('Goal 35') && note.includes('switches to Teak trees'), `what to train with: the default goal is the engine's next method (${head} / ${note})`);
+  expect(head.includes('Goal 71') && note.includes('Quest checkpoint: 71'), `what to train with: the default goal is the level an open quest needs (${head} / ${note})`);
   // An explicit goal past the rune axe (41): the time covers the whole plan, every stage rated with its planned axe.
   await page.goto(`${BASE}#/skills/WC/woodcutting?goal=50`);
   await waitFor(page, '.training', 5000);
