@@ -29,7 +29,7 @@ export function CheckpointList({ rows, label }: { rows: readonly SkillCheckpoint
         <SkillGlyph skill={row.skill} size={30} />
         <div className="f2p-next-text">
           <b>{title(row.skill)} <span className="f2p-next-levels">{row.level} → {row.target}</span></b>
-          <span className="muted">{row.method ?? 'No supported method yet'}{row.time ? ` · ${formatHours(row.time)}` : ''}{row.coins ? ` · ${coinWord(row.coins)}` : ''}</span>
+          <span className="muted">{row.method ?? row.opens ?? 'No supported method yet'}{row.time ? ` · ${formatHours(row.time)}` : ''}{row.coins ? ` · ${coinWord(row.coins)}` : ''}</span>
           {balances && balances[i] < 0 && <span className="f2p-next-short">Short by {(-balances[i]).toLocaleString('en-US')} coins here{perHour > 0 ? `, about ${(-balances[i] / perHour).toFixed(1)} h of money-making first` : ''}</span>}
         </div>
         <span className={`la-chip ${row.priority === 'good' ? 'la-e' : ''}`}>{row.priority === 'good' ? 'Worth it' : 'Optional'}</span>

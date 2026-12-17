@@ -67,6 +67,8 @@ function trackedTrainingFresh(tracked: TrackedSkill, observed: PlayerState, mode
 
 export interface SkillCheckpoint {
   skill: SkillName; level: number; target: number; priority: 'good' | 'optional'; phase: number; method: string | null; time: TimeEstimate | null;
+  /** Why no method trains it yet (the engine's reason, such as a quest to do first) when method is null. */
+  opens?: string;
   /** Coins the plan earns (+) or spends (-) on the way, [worst, best]; null or missing when a leg's price is unknown. */
   coins?: [number, number] | null;
 }
@@ -101,7 +103,7 @@ export function membersCheckpoints(observed: PlayerState, needs: ReadonlyMap<str
     const level = levelOf(observed, skill);
     if (level === undefined || level >= target || !methodsFor(skill).length) return [];
     const plan = adviseTraining({ skill, target, state: observed, mode: 'members', ...market, xp: xp[skill] });
-    return [{ skill: skill as SkillName, level, target, priority: 'good', phase: 0, method: plan.best?.method.name ?? null, time: plan.time, coins: plan.coins ?? null }];
+    return [{ skill: skill as SkillName, level, target, priority: 'good', phase: 0, method: plan.best?.method.name ?? null, ...(plan.best ? {} : { opens: plan.reason }), time: plan.time, coins: plan.coins ?? null }];
   });
   const earns = (r: SkillCheckpoint) => (r.coins?.[0] ?? -1) >= 0;
   return [...rows.filter(earns), ...rows.filter((r) => !earns(r))];

@@ -154,6 +154,15 @@ describe('the coin ledger and the Members earn-then-spend order', () => {
   });
 });
 
+describe('a quest skill no method trains yet', () => {
+  it('says what opens it, as the skill page does', () => {
+    const st = buildPlayerState({ mode: 'members', connected: true, stats: { herblore: 1 }, progress: emptyProgress(), questsDone: [], gear: { equipment: [], inventory: [], coins: 0, bankCoins: 0 }, owned: { bankSeen: true, items: new Map() } });
+    const [row] = membersCheckpoints(st, new Map([['herblore', 52]]));
+    expect(row.method).toBeNull();
+    expect(row.opens).toContain('Druidic Ritual');
+  });
+});
+
 describe('training methods that earn coins, for the Money page', () => {
   it('lists only methods open in the mode that earn, most coins an hour first', () => {
     const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
