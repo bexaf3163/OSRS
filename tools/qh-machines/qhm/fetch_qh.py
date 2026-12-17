@@ -69,6 +69,17 @@ def main():
         # The Path of Glouphrie keeps its steps in section classes, as draft.lay_out copies them
         if os.path.isdir(os.path.join(pkg, 'sections')):
             shutil.copytree(os.path.join(pkg, 'sections'), os.path.join(dst, 'sections'), dirs_exist_ok=True)
+        rev = getattr(C, 'PINNED', {}).get(sid)
+        if rev:
+            # quests.py PINNED keeps this quest on an older Quest Helper commit
+            rel = os.path.relpath(pkg, repo).replace('\\', '/')
+            for f in out('git', '-C', repo, 'ls-tree', '--name-only', rev, rel + '/').split('\n'):
+                if f.endswith('.java'):
+                    body = out('git', '-C', repo, 'show', f'{rev}:{f}') + '\n'
+                    name = os.path.basename(f)
+                    for target in [os.path.join(dst, name)] + ([os.path.join(WORK, 'qh', name)] if name == cls + '.java' else []):
+                        with open(target, 'w', encoding='utf-8', newline='') as fh:
+                            fh.write(body)
     for name, dest in (('ItemCollections.java', 'qhcore'), ('QuestVarbits.java', ''), ('QuestVarPlayer.java', '')):
         hits = index.get(name, [])
         if len(hits) != 1:

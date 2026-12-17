@@ -27,3 +27,7 @@ PARTS = {
 # (d30e570, partial route milestones), and the Quest Helper revision it came from gives another goInvestigate. S9-105 is Legends' Quest
 # cut to stage 0 (the guard and Radimus Erkle), which is all the route starts.
 KEPT = {'S9-03', 'S9-105', 'S9-112', 'S9-117'}
+
+# Quests laid out from an older Quest Helper commit: from b7cd994 The Slug Menace builds its empty-rune steps in a
+# helper method (setupEmptyRuneSteps) the interpreter does not run, so its machine would lose that branch.
+PINNED = {'S9-101': '077d235'}

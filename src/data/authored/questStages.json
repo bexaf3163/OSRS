@@ -23721,6 +23721,7 @@
        ],
        "hl": {
         "npc": [
+         5837,
          1840
         ]
        },
@@ -23907,7 +23908,22 @@
          2406
         ]
        },
-       "pre": [{"item": "Lobster", "id": 379, "n": 10, "alt": ["Trout", "Salmon", "Tuna", "Swordfish", "Monkfish", "Shark"], "t": "The Tanglefoot hits hard and cannot be skipped"}],
+       "pre": [
+        {
+         "item": "Lobster",
+         "id": 379,
+         "n": 10,
+         "alt": [
+          "Trout",
+          "Salmon",
+          "Tuna",
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+         ],
+         "t": "The Tanglefoot hits hard and cannot be skipped"
+        }
+       ],
        "k": "enterZanarisForFight"
       },
       {
@@ -23964,7 +23980,14 @@
        "name": "Lobster",
        "id": 379,
        "count": 10,
-       "alt": ["Trout", "Salmon", "Tuna", "Swordfish", "Monkfish", "Shark"],
+       "alt": [
+        "Trout",
+        "Salmon",
+        "Tuna",
+        "Swordfish",
+        "Monkfish",
+        "Shark"
+       ],
        "where": "10 or more, or better food you already own: the Tanglefoot hits hard and cannot be skipped."
       }
      ]
@@ -23982,6 +24005,7 @@
        ],
        "hl": {
         "npc": [
+         5837,
          1840
         ]
        },
@@ -24361,19 +24385,19 @@
        "k": "talkToCaranock"
       },
       {
-       "t": "Return to King Narnode Shareen in the Tree Gnome Stronghold.",
-       "s": "Return to King Narnode Shareen",
+       "t": "Talk to Daero on the 1st floor of the Tree Gnome Stronghold.",
+       "s": "Talk to Daero on the 1st floor of the Tree Gnome Stronghold.",
        "at": [
-        2465,
-        3496,
-        0
+        2482,
+        3486,
+        1
        ],
        "hl": {
         "npc": [
-         8019
+         1444
         ]
        },
-       "k": "talkToNarnodeAfterShipyard"
+       "k": "talkToDaeroTravel"
       },
       {
        "t": "Talk to Daero on the 1st floor of the Tree Gnome Stronghold. Make sure to go through all of the Chat Options until you're given a 'Leave...' option. Dialogue: “Leave” → “Who is it?” → “Yes” → “Talk about the 10th squad”.",
@@ -25321,7 +25345,44 @@
       {
        "t": "Prepare to fight the Jungle Demon: wear your bow and arrows (it is a ranged fight), drink a Prayer potion and have food. Once you're ready, equip the 10th squad sigil.",
        "s": "Prepare for the Jungle Demon; equip the 10th squad sigil",
-       "pre": [{"item": "Lobster", "id": 379, "n": 15, "alt": ["Trout", "Salmon", "Tuna", "Swordfish", "Monkfish", "Shark"], "t": "The Jungle Demon hits up to 32 and there is no bank on the island"}, {"item": "Maple shortbow", "id": 853, "n": 1, "alt": ["Maple longbow", "Willow shortbow", "Willow longbow", "Oak shortbow", "Oak longbow"], "t": "The Jungle Demon is a ranged fight: its ranged defence is +0"}, {"item": "Mithril arrow", "id": 888, "n": 100, "alt": ["Adamant arrow", "Steel arrow"]}],
+       "pre": [
+        {
+         "item": "Lobster",
+         "id": 379,
+         "n": 15,
+         "alt": [
+          "Trout",
+          "Salmon",
+          "Tuna",
+          "Swordfish",
+          "Monkfish",
+          "Shark"
+         ],
+         "t": "The Jungle Demon hits up to 32 and there is no bank on the island"
+        },
+        {
+         "item": "Maple shortbow",
+         "id": 853,
+         "n": 1,
+         "alt": [
+          "Maple longbow",
+          "Willow shortbow",
+          "Willow longbow",
+          "Oak shortbow",
+          "Oak longbow"
+         ],
+         "t": "The Jungle Demon is a ranged fight: its ranged defence is +0"
+        },
+        {
+         "item": "Mithril arrow",
+         "id": 888,
+         "n": 100,
+         "alt": [
+          "Adamant arrow",
+          "Steel arrow"
+         ]
+        }
+       ],
        "k": "prepareForBattle"
       },
       {
@@ -34097,7 +34158,12 @@
       {
        "t": "Add 10 feathers to the prototype dart tip.",
        "s": "Add 10 feathers to the prototype dart tip.",
-       "hl": {"item":["Feather","Prototype dart tip"]},
+       "hl": {
+        "item": [
+         "Feather",
+         "Prototype dart tip"
+        ]
+       },
        "k": "useFeatherOnTip"
       },
       {
@@ -34198,7 +34264,12 @@
       {
        "t": "Add 10 feathers to the prototype dart tip.",
        "s": "Add 10 feathers to the prototype dart tip.",
-       "hl": {"item":["Feather","Prototype dart tip"]},
+       "hl": {
+        "item": [
+         "Feather",
+         "Prototype dart tip"
+        ]
+       },
        "k": "useFeatherOnTip"
       },
       {
@@ -34299,7 +34370,12 @@
       {
        "t": "Add 10 feathers to the prototype dart tip.",
        "s": "Add 10 feathers to the prototype dart tip.",
-       "hl": {"item":["Feather","Prototype dart tip"]},
+       "hl": {
+        "item": [
+         "Feather",
+         "Prototype dart tip"
+        ]
+       },
        "k": "useFeatherOnTip"
       },
       {
@@ -34826,6 +34902,21 @@
          18924
         ]
        }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
+        ]
+       }
       }
      ]
     },
@@ -35164,6 +35255,21 @@
        "hl": {
         "obj": [
          18924
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
         ]
        }
       }
@@ -35506,6 +35612,21 @@
          18924
         ]
        }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
+        ]
+       }
       }
      ]
     },
@@ -35844,6 +35965,21 @@
        "hl": {
         "obj": [
          18924
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
         ]
        }
       }
@@ -36186,6 +36322,21 @@
          18924
         ]
        }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
+        ]
+       }
       }
      ]
     },
@@ -36524,6 +36675,21 @@
        "hl": {
         "obj": [
          18924
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
         ]
        }
       }
@@ -36866,6 +37032,21 @@
          18924
         ]
        }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
+        ]
+       }
       }
      ]
     },
@@ -37204,6 +37385,21 @@
        "hl": {
         "obj": [
          18924
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
         ]
        }
       }
@@ -37546,6 +37742,21 @@
          18924
         ]
        }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
+        ]
+       }
       }
      ]
     },
@@ -37884,6 +38095,21 @@
        "hl": {
         "obj": [
          18924
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the wooden cart to escape with Ana.",
+       "s": "Right-click search the wooden cart to escape with Ana.",
+       "k": "rideCart",
+       "at": [
+        3288,
+        3024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2682
         ]
        }
       }
@@ -56377,18 +56603,18 @@
        }
       },
       {
-       "t": "Get 2 x granite (5kg). You can mine some nearby.",
-       "s": "Get 2 x granite (5kg). You can mine some nearby.",
+       "t": "Mine granite in the quarry nearby until you have 2 x granite (5kg).",
+       "s": "Mine granite in the quarry nearby until you have 2 x granite (5kg).",
        "has": "Granite (5kg)",
        "k": "getGranite",
        "at": [
-        3190,
-        2925,
+        3167,
+        2911,
         0
        ],
        "hl": {
-        "npc": [
-         3580
+        "obj": [
+         11387
         ]
        }
       },
@@ -56598,6 +56824,21 @@
        }
       },
       {
+       "t": "Open any door to the central room.",
+       "s": "Open any door to the central room.",
+       "k": "openCentreDoor",
+       "at": [
+        3104,
+        9312,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11051
+        ]
+       }
+      },
+      {
        "t": "Open the central room's doors using the metal letters. Go up the ladder in the central room.",
        "s": "Open the central doors with the metal letters and climb the ladder.",
        "k": "goUpToPuzzles",
@@ -56646,6 +56887,11 @@
          10987
         ]
        }
+      },
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "watchCutscene"
       }
      ]
     },
@@ -56831,6 +57077,11 @@
          11016
         ]
        }
+      },
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "watchCutscene"
       }
      ]
     },
@@ -57036,6 +57287,21 @@
          3577
         ]
        }
+      },
+      {
+       "t": "Climb over the pile of bones.",
+       "s": "Climb over the pile of bones.",
+       "k": "climbOverBones",
+       "at": [
+        3104,
+        9307,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3571
+        ]
+       }
       }
      ]
     },
@@ -57175,6 +57441,56 @@
        "hl": {
         "obj": [
          11027
+        ]
+       }
+      },
+      {
+       "t": "Climb over the pile of bones.",
+       "s": "Climb over the pile of bones.",
+       "k": "climbOverBones",
+       "at": [
+        3104,
+        9307,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3571
+        ]
+       }
+      },
+      {
+       "t": "Take sandstone from the rubble next to the south wall.",
+       "s": "Take sandstone from the rubble next to the south wall.",
+       "k": "takeSandstoneFromRubble",
+       "at": [
+        3108,
+        9295,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11040
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to the Boneguard to finish the quest.",
+       "s": "Talk to the Boneguard to finish the quest.",
+       "k": "talkToAkthankos",
+       "at": [
+        3105,
+        9297,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3577
         ]
        }
       }
@@ -74610,7 +74926,7 @@
       {
        "t": "Talk to Surok Magis in the Varrock Library.",
        "s": "Talk to Surok Magis in the Varrock Library.",
-       "k": "talkToSurokNoLetter",
+       "k": "talkToSurok",
        "at": [
         3211,
         3493,
@@ -74618,6 +74934,7 @@
        ],
        "hl": {
         "npc": [
+         6186,
          3205
         ]
        }
@@ -76295,6 +76612,16 @@
          4142
         ]
        }
+      },
+      {
+       "t": "Kill Lanzig, Borrokar, Lensa, or Freidir in Rellekka for a 1/17 lyre drop. It's recommended to hop worlds to skip their respawn timers.",
+       "s": "Or kill Lanzig, Borrokar, Lensa or Freidir for a lyre (1/17 drop)",
+       "k": "killForLyre",
+       "at": [
+        2664,
+        3650,
+        0
+       ]
       },
       {
        "t": "Use a knife on the branch to make an unstrung lyre",
@@ -83540,74 +83867,9 @@
        }
       },
       {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap5",
-       "at": [
-        2430,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap4",
-       "at": [
-        2432,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap3",
-       "at": [
-        2435,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap2",
-       "at": [
-        2440,
-        9678,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap1",
-       "at": [
-        2443,
-        9678,
-        0
-       ],
+       "t": "Either disable or walk past the traps to the west.",
+       "s": "Either disable or walk past the traps to the west.",
+       "k": "passTraps",
        "hl": {
         "obj": [
          3234
@@ -83950,74 +84212,9 @@
        }
       },
       {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap5",
-       "at": [
-        2430,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap4",
-       "at": [
-        2432,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap3",
-       "at": [
-        2435,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap2",
-       "at": [
-        2440,
-        9678,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap1",
-       "at": [
-        2443,
-        9678,
-        0
-       ],
+       "t": "Either disable or walk past the traps to the west.",
+       "s": "Either disable or walk past the traps to the west.",
+       "k": "passTraps",
        "hl": {
         "obj": [
          3234
@@ -84455,74 +84652,9 @@
        }
       },
       {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap5",
-       "at": [
-        2430,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap4",
-       "at": [
-        2432,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap3",
-       "at": [
-        2435,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap2",
-       "at": [
-        2440,
-        9678,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap1",
-       "at": [
-        2443,
-        9678,
-        0
-       ],
+       "t": "Either disable or walk past the traps to the west.",
+       "s": "Either disable or walk past the traps to the west.",
+       "k": "passTraps",
        "hl": {
         "obj": [
          3234
@@ -85120,74 +85252,9 @@
        }
       },
       {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap5",
-       "at": [
-        2430,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap4",
-       "at": [
-        2432,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap3",
-       "at": [
-        2435,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap2",
-       "at": [
-        2440,
-        9678,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap1",
-       "at": [
-        2443,
-        9678,
-        0
-       ],
+       "t": "Either disable or walk past the traps to the west.",
+       "s": "Either disable or walk past the traps to the west.",
+       "k": "passTraps",
        "hl": {
         "obj": [
          3234
@@ -85685,74 +85752,9 @@
        }
       },
       {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap5",
-       "at": [
-        2430,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap4",
-       "at": [
-        2432,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap3",
-       "at": [
-        2435,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap2",
-       "at": [
-        2440,
-        9678,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap1",
-       "at": [
-        2443,
-        9678,
-        0
-       ],
+       "t": "Either disable or walk past the traps to the west.",
+       "s": "Either disable or walk past the traps to the west.",
+       "k": "passTraps",
        "hl": {
         "obj": [
          3234
@@ -86305,74 +86307,9 @@
        }
       },
       {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap5",
-       "at": [
-        2430,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap4",
-       "at": [
-        2432,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap3",
-       "at": [
-        2435,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap2",
-       "at": [
-        2440,
-        9678,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap1",
-       "at": [
-        2443,
-        9678,
-        0
-       ],
+       "t": "Either disable or walk past the traps to the west.",
+       "s": "Either disable or walk past the traps to the west.",
+       "k": "passTraps",
        "hl": {
         "obj": [
          3234
@@ -87112,74 +87049,9 @@
        }
       },
       {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap5",
-       "at": [
-        2430,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap4",
-       "at": [
-        2432,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap3",
-       "at": [
-        2435,
-        9676,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap2",
-       "at": [
-        2440,
-        9678,
-        0
-       ],
-       "hl": {
-        "obj": [
-         3234
-        ]
-       }
-      },
-      {
-       "t": "Either disable or walk past the traps.",
-       "s": "Either disable or walk past the traps.",
-       "k": "passTrap1",
-       "at": [
-        2443,
-        9678,
-        0
-       ],
+       "t": "Either disable or walk past the traps to the west.",
+       "s": "Either disable or walk past the traps to the west.",
+       "k": "passTraps",
        "hl": {
         "obj": [
          3234
@@ -96183,6 +96055,36 @@
          2587
         ]
        }
+      },
+      {
+       "t": "Pick some nettles whilst wearing gloves. You can find them south of the Draynor Village jail or near the yew trees in Edgeville. Pick a few in case the tea boils over.",
+       "s": "Pick nettles with gloves south of the Draynor jail or in Edgeville",
+       "k": "pickNettles",
+       "hl": {
+        "obj": [
+         1181
+        ]
+       }
+      },
+      {
+       "t": "Use the nettles on a bowl of water. Make a few in case the tea boils over when you cook it.",
+       "s": "Use the nettles on a bowl of water",
+       "k": "useNettlesOnBowl"
+      },
+      {
+       "t": "Cook the nettle-water to make nettle tea. You can use the range in Rimmington near Skippy, or any other range or fire.",
+       "s": "Cook the nettle-water on a range or fire for nettle tea",
+       "k": "cookNettleWater",
+       "at": [
+        2970,
+        3209,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9682
+        ]
+       }
       }
      ]
     },
@@ -96201,6 +96103,36 @@
        "hl": {
         "npc": [
          2588
+        ]
+       }
+      },
+      {
+       "t": "Pick some nettles whilst wearing gloves. You can find them south of the Draynor Village jail or near the yew trees in Edgeville. Pick a few in case the tea boils over.",
+       "s": "Pick nettles with gloves south of the Draynor jail or in Edgeville",
+       "k": "pickNettles",
+       "hl": {
+        "obj": [
+         1181
+        ]
+       }
+      },
+      {
+       "t": "Use the nettles on a bowl of water. Make a few in case the tea boils over when you cook it.",
+       "s": "Use the nettles on a bowl of water",
+       "k": "useNettlesOnBowl"
+      },
+      {
+       "t": "Cook the nettle-water to make nettle tea. You can use the range in Rimmington near Skippy, or any other range or fire.",
+       "s": "Cook the nettle-water on a range or fire for nettle tea",
+       "k": "cookNettleWater",
+       "at": [
+        2970,
+        3209,
+        0
+       ],
+       "hl": {
+        "obj": [
+         9682
         ]
        }
       }
@@ -141447,7 +141379,7 @@
       {
        "t": "Climb over the broken wall by the Burgh de Rott inn.",
        "s": "Climb over the broken wall by the Burgh de Rott inn.",
-       "k": "climbOverBrokenWall",
+       "k": "climbOverBrokenWallToBoat",
        "at": [
         3491,
         3230,
@@ -142522,7 +142454,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -142597,7 +142529,7 @@
       {
        "t": "Open the rug and enter the trapdoor.",
        "s": "Open the rug and enter the trapdoor.",
-       "k": "enterRug",
+       "k": "enterRugAgain",
        "at": [
         3639,
         3249,
@@ -142612,7 +142544,7 @@
       {
        "t": "Talk to Vertida in the north room.",
        "s": "Talk to Vertida in the north room.",
-       "k": "talkToVertida",
+       "k": "talkToVertidaAgain",
        "at": [
         3627,
         9644,
@@ -142632,7 +142564,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -142797,7 +142729,7 @@
       {
        "t": "Talk to Vertida in the north room.",
        "s": "Talk to Vertida in the north room.",
-       "k": "talkToVertida",
+       "k": "talkToVertidaAgain",
        "at": [
         3627,
         9644,
@@ -142832,7 +142764,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -142997,7 +142929,7 @@
       {
        "t": "Talk to Vertida in the north room.",
        "s": "Talk to Vertida in the north room.",
-       "k": "talkToVertida",
+       "k": "talkToVertidaAgain",
        "at": [
         3627,
         9644,
@@ -143032,7 +142964,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -143212,7 +143144,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -143392,7 +143324,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -143587,7 +143519,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -143782,7 +143714,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -143967,7 +143899,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -144207,7 +144139,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -144312,7 +144244,7 @@
       {
        "t": "Open the rug and enter the trapdoor.",
        "s": "Open the rug and enter the trapdoor.",
-       "k": "enterRug",
+       "k": "enterRugAgain",
        "at": [
         3639,
         3249,
@@ -144347,7 +144279,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -144487,7 +144419,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -144627,7 +144559,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -144742,7 +144674,7 @@
       {
        "t": "Open the rug and enter the trapdoor.",
        "s": "Open the rug and enter the trapdoor.",
-       "k": "enterRug",
+       "k": "enterRugAgain",
        "at": [
         3639,
         3249,
@@ -144792,7 +144724,7 @@
       {
        "t": "Board the boat.",
        "s": "Board the boat.",
-       "k": "boardBoat",
+       "k": "boardBoatAgain",
        "at": [
         3523,
         3170,
@@ -144907,7 +144839,7 @@
       {
        "t": "Open the rug and enter the trapdoor.",
        "s": "Open the rug and enter the trapdoor.",
-       "k": "enterRug",
+       "k": "enterRugAgain",
        "at": [
         3639,
         3249,
@@ -149242,6 +149174,21 @@
          4894
         ]
        }
+      },
+      {
+       "t": "Buy an ammo mould from Nulodion's shop next to Rolad. You'll need it later to make a gold cannonball.",
+       "s": "Buy an ammo mould from Nulodion if you have none",
+       "k": "buyAmmoMould",
+       "at": [
+        3012,
+        3453,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1400
+        ]
+       }
       }
      ]
     },
@@ -149478,7 +149425,7 @@
       {
        "t": "Use a gold bar on a furnace to make a gold cannonball.",
        "s": "Use a gold bar on a furnace to make a gold cannonball.",
-       "k": "makeGoldCannonball"
+       "k": "useGoldBarOnFurnace"
       },
       {
        "t": "Return to Dondakan with the book and the gold cannonball.",
@@ -149768,7 +149715,7 @@
       {
        "t": "Mine 15 gold ores: 6 stop the Avatar healing and 15 lower it from level 125 to 75. Keep the ore in your inventory and keep the gold helmet on.",
        "s": "Mine 15 gold ores and keep them in your inventory for the fight.",
-       "k": "mine6GoldOre"
+       "k": "mineGoldRocks"
       },
       {
        "t": "TALK to the central wall of flame.",
@@ -155117,7 +155064,7 @@
       {
        "t": "Talk to Larry in Relleka.",
        "s": "Talk to Larry in Relleka.",
-       "k": "talkToLarryInRelleka",
+       "k": "talkToLarryInRellekka",
        "at": [
         2707,
         3732,
@@ -155152,7 +155099,7 @@
       {
        "t": "Talk to Larry in Relleka.",
        "s": "Talk to Larry in Relleka.",
-       "k": "talkToLarryInRelleka",
+       "k": "talkToLarryInRellekka",
        "at": [
         2707,
         3732,
@@ -155167,7 +155114,7 @@
       {
        "t": "Click the boat to return to Relleka.",
        "s": "Click the boat to return to Relleka.",
-       "k": "returnToRelleka",
+       "k": "returnToRellekka",
        "hl": {
         "obj": [
          21175
@@ -155368,6 +155315,21 @@
        "t": "Perform the correct series of emotes to the penguin.",
        "s": "Perform the correct series of emotes to the penguin.",
        "k": "emoteAtPenguinInLumbridge"
+      },
+      {
+       "t": "Leave the penguin pen.",
+       "s": "Leave the penguin pen.",
+       "k": "leavePenguinPen",
+       "at": [
+        2594,
+        3266,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21243
+        ]
+       }
       }
      ]
     },
@@ -155388,6 +155350,11 @@
          845
         ]
        }
+      },
+      {
+       "t": "Perform the correct series of emotes to the penguin.",
+       "s": "Perform the correct series of emotes to the penguin.",
+       "k": "emoteAtPenguin"
       }
      ]
     },
@@ -155408,6 +155375,11 @@
          731
         ]
        }
+      },
+      {
+       "t": "Perform the correct series of emotes to the penguin in the Lumbridge sheep farm.",
+       "s": "Perform the emotes to the penguin in the Lumbridge sheep farm",
+       "k": "emoteAtPenguinInLumbridge"
       }
      ]
     },
@@ -155463,6 +155435,11 @@
          731
         ]
        }
+      },
+      {
+       "t": "Perform the correct series of emotes to the penguin in the Lumbridge sheep farm.",
+       "s": "Perform the emotes to the penguin in the Lumbridge sheep farm",
+       "k": "emoteAtPenguinInLumbridge"
       }
      ]
     },
@@ -155792,7 +155769,7 @@
       {
        "t": "Steal a cowbell from a dairy cow.",
        "s": "Steal a cowbell from a dairy cow.",
-       "k": "stealCowbell",
+       "k": "stealCowbellForBand",
        "at": [
         3172,
         3318,
@@ -155892,6 +155869,21 @@
        "hl": {
         "obj": [
          21160
+        ]
+       }
+      },
+      {
+       "t": "Tuxedo-time Larry on the iceberg.",
+       "s": "Tuxedo-time Larry on the iceberg.",
+       "k": "tuxedoTimeForBand",
+       "at": [
+        2670,
+        3988,
+        1
+       ],
+       "hl": {
+        "npc": [
+         829
         ]
        }
       }
@@ -161763,9 +161755,9 @@
        }
       },
       {
-       "t": "Use a cake on the Troll Child north of Trollheim.",
-       "s": "Use a cake on the Troll Child north of Trollheim.",
-       "k": "giveCakeToTroll",
+       "t": "Use a cake or another sweet on the Troll Child north of Trollheim.",
+       "s": "Use a cake or another sweet on the Troll Child north of Trollheim.",
+       "k": "giveSweetTreatToTroll",
        "at": [
         2835,
         3740,
