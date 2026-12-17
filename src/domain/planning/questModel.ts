@@ -118,7 +118,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     return result;
   }
 
-  /** A combat level is reached through Attack and Strength, so a combat target names those instead (meleeTargets); unreachable keeps it for the check. */
+  /** A combat level is reached through the melee levels, so a combat target names those instead (meleeTargets); unreachable keeps it for the check. */
   function viaMelee(t: Readonly<Record<string, number>>, projection: Projection): Record<string, number> {
     const { combat } = t, rest: Record<string, number> = { ...t };
     delete rest.combat;
@@ -184,9 +184,9 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     if (!projection.scope || !acceptsDecision(snapshot.scope, projection.scope) || projection.invalidResources) return null;
     if (remainingCache.has(projection)) return remainingCache.get(projection)!;
     const unfinished = facts.filter(q => !projection.completed.has(q.id));
-    const maximum = new Map<string, number>();
+    const maximum: Record<string, number> = {};
     for (const q of unfinished) for (const [skill, target] of Object.entries(questSkillTargets(q, remainingQuestSteps(q, byStep, snapshot.quests[q.id])))) {
-      maximum.set(skill, Math.max(maximum.get(skill) ?? 0, target));
+      maximum[skill] = Math.max(maximum[skill] ?? 0, target);
     }
     const terms = unfinished.flatMap(q => {
       const id = snapshot.quests[q.id]?.stepId ?? q.stepIds[0], step = byStep.get(id);
@@ -196,7 +196,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     // A per-quest estimate from the current facts is the same in every branch, so a quest whose preparation is unknown cancels between alternatives.
     if (adapters.preparationOf) for (const q of unfinished) terms.push(term(adapters.preparationOf(q), `preparation:${q.id}`));
     else terms.push(term(adapters.remainingPreparation(unfinished, projection), `joint-preparation:branch${branch(projection)}`));
-    for (const [skill, target] of maximum) {
+    for (const [skill, target] of Object.entries(viaMelee(maximum, projection))) {
       const xp = projection.xp[skill];
       const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, projection);
       terms.push(term(time, `training:${skill}:${target}:branch${branch(projection)}`));

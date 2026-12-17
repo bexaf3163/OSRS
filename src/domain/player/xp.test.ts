@@ -50,11 +50,12 @@ describe('experience', () => {
 
 describe('a combat level target', () => {
   const levels = { attack: 60, strength: 60, defence: 60, hitpoints: 60, prayer: 43, ranged: 1, magic: 1 };
-  it('raises Attack and Strength evenly until the formula reaches it', () => {
-    expect(meleeTargets(levels, 85)).toEqual({ attack: 77, strength: 77 });
-    expect(meleeTargets(levels, 70)).toEqual({ attack: 60, strength: 60 });
+  it('buys the melee levels with the least XP per combat point until the formula reaches it', () => {
+    expect(meleeTargets(levels, 85)).toEqual({ attack: 70, strength: 70, defence: 68 });
+    expect(meleeTargets(levels, 70)).toEqual({ attack: 60, strength: 60, defence: 60 });
+    expect(meleeTargets({ attack: 1, strength: 1, defence: 1, prayer: 1 }, 85)).toEqual({ attack: 75, strength: 75, defence: 72 });
   });
-  it('gives nothing when 99 Attack and Strength are not enough', () => {
-    expect(meleeTargets({ ...levels, defence: 1, hitpoints: 10 }, 126)).toBeNull();
+  it('gives nothing when 99 melee levels are not enough', () => {
+    expect(meleeTargets(levels, 126)).toBeNull();
   });
 });

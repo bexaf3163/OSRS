@@ -58,16 +58,28 @@ export function combatLevel(l: Levels): number | null {
   return Math.floor(base + Math.max(melee, ranged, magic));
 }
 
-/** Attack and Strength levels that bring the combat level to `target`, raising the lower of the two first; null when a level is unknown or 99 in both is not enough. */
-export function meleeTargets(l: Levels, target: number): { attack: number; strength: number } | null {
-  let { attack, strength } = l;
-  if (attack === undefined || strength === undefined) return null;
+const MELEE_WEIGHT: Readonly<Record<string, number>> = { attack: 0.325, strength: 0.325, defence: 0.25 };
+
+/** Attack, Strength and Defence levels that bring the combat level to `target`, each step buying the level with the least XP per combat point;
+ * Hitpoints grows passively by 1.33 XP per 4 melee XP (OSRS Wiki /Hitpoints, as the gate counts it). Null when a level is unknown or 99s are not enough. */
+export function meleeTargets(l: Levels, target: number): Record<string, number> | null {
+  const raised: Record<string, number> = {};
+  for (const skill of Object.keys(MELEE_WEIGHT)) {
+    const level = l[skill];
+    if (level === undefined) return null;
+    raised[skill] = level;
+  }
+  const hpXp = xpForLevel(l.hitpoints ?? 10);
+  const cost = (s: string) => xpBetween(raised[s], raised[s] + 1) / MELEE_WEIGHT[s];
+  let gained = 0;
   for (;;) {
-    const cb = combatLevel({ ...l, attack, strength });
+    const cb = combatLevel({ ...l, ...raised, hitpoints: levelForXp(hpXp + Math.floor(gained * 1.33 / 4)) });
     if (cb === null) return null;
-    if (cb >= target) return { attack, strength };
-    if (attack >= 99 && strength >= 99) return null;
-    if (attack <= strength && attack < 99) attack++;
-    else strength++;
+    if (cb >= target) return raised;
+    const open = Object.keys(raised).filter(s => raised[s] < MAX_LEVEL);
+    if (!open.length) return null;
+    const pick = open.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+    gained += xpBetween(raised[pick], raised[pick] + 1);
+    raised[pick]++;
   }
 }
