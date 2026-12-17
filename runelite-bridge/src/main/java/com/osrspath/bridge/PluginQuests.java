@@ -68,7 +68,7 @@ final class PluginQuests
 		}
 		else
 		{
-			String say = incantationHint(v);
+			String say = pickHint(v);
 			if (say != null)
 			{
 				v = v.withNote(say);
@@ -96,23 +96,28 @@ final class PluginQuests
 		SwingUtilities.invokeLater(() -> p.show(shown));
 	}
 
-	/** Demon Slayer, the fight with Delrith: the words to say in order, read from the account's own varbits (they are random per account). Keyed by the quest stage
-	 * (killDelrithStep), not by a route step code, so a renumbered or moved step keeps it. */
-	private String incantationHint(StepGuide.View v)
+	/** A pick the quest keeps in varbits (Delrith's incantation, Malignius Mortifer's items), on the stage line that needs it. Keyed by the
+	 * stage line (VarbitPick.key), not by a route step code, so a renumbered or moved step keeps it. */
+	private String pickHint(StepGuide.View v)
 	{
 		StepGuide.StageView sv = v.getStage();
 		if (plugin.target == null || sv == null || sv.getSteps() == null || sv.getCursor() < 0 || sv.getCursor() >= sv.getSteps().size()
-			|| !"killDelrithStep".equals(sv.getSteps().get(sv.getCursor()).getK()) || plugin.client.getGameState() != GameState.LOGGED_IN)
+			|| plugin.client.getGameState() != GameState.LOGGED_IN)
 		{
 			return null;
 		}
-		int[] values = new int[Incantation.VARBITS.length];
+		VarbitPick pick = VarbitPick.forKey(sv.getSteps().get(sv.getCursor()).getK());
+		if (pick == null)
+		{
+			return null;
+		}
+		int[] values = new int[pick.varbits.length];
 		for (int i = 0; i < values.length; i++)
 		{
-			values[i] = plugin.client.getVarbitValue(Incantation.VARBITS[i]);
+			values[i] = plugin.client.getVarbitValue(pick.varbits[i]);
 		}
-		String order = Incantation.order(values);
-		return order == null ? null : "Say in the dialogue, in this order: " + order;
+		String words = pick.words(values, pick.anchor == 0 ? 0 : plugin.client.getVarbitValue(pick.anchor));
+		return words == null ? null : pick.prefix + words;
 	}
 
 	/** Latches of Quest Helper conditions: they live while the player is on this quest and has not left the game. */
