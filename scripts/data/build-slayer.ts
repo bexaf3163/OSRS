@@ -19,7 +19,8 @@ const MASTERS = [
 
 /** What a cell shows: "[[A|B]]s" is "Bs", templates and tags dropped. */
 const shown = (cell: string) => cell.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/\{\{[^}]*\}\}|<[^>]*>/g, '').trim();
-const key = (monster: string) => shown(monster).toLowerCase();
+// A plural 's' is dropped: master tables say "Kalphite" and "Suqahs" where the rate table says "Kalphites" and "Suqah".
+const key = (monster: string) => shown(monster).toLowerCase().replace(/s$/, '');
 
 /** The melee rate of a "Approx. XP/h" cell: the "(Melee)" figure, else the first one whose label names no other
  *  style or tool (cannon, Magic, a bow). Null when every figure needs something melee does not. */

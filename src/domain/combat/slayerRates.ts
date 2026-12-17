@@ -25,7 +25,7 @@ export function slayerRate(m: TrainingMethod, skill: string, state: PlayerState)
   let all = 0, rated = 0, low = 0, high = 0;
   for (const t of master.tasks.filter((t) => assignable(t, state))) {
     all += t.weight;
-    const rate = RATES[t.monster.toLowerCase()];
+    const rate = RATES[t.monster.toLowerCase().replace(/s$/, '')];
     if (!rate?.[0]) continue;
     rated += t.weight;
     low += t.weight * Math.min(rate[0], cap);
