@@ -9186,7 +9186,124 @@
         "type": "QUEST_COMPLETED",
         "questName": "Ghosts Ahoy"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "start",
+        "title": "Beginning the quest",
+        "take": [
+          {
+            "nameEn": "Ghostspeak amulet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Ecto-token",
+            "amount": 31
+          }
+        ],
+        "note": "The tokens pay the Port Phasmatys gate and Necrovarus."
+      },
+      {
+        "id": "crone",
+        "fromLine": "talkToCrone",
+        "title": "The old crone and her nettle tea",
+        "take": [
+          {
+            "nameEn": "Ghostspeak amulet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bucket of milk",
+            "amount": 1
+          },
+          {
+            "nameEn": "Nettle tea",
+            "amount": 1
+          }
+        ],
+        "note": "Milky nettle tea in her cup earns the toy ship."
+      },
+      {
+        "id": "book",
+        "fromLine": "talkToCroneAgainForShip",
+        "title": "The book of Haricanto",
+        "take": [
+          {
+            "nameEn": "Ghostspeak amulet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Silk",
+            "amount": 1
+          },
+          {
+            "nameEn": "Needle",
+            "amount": 1
+          },
+          {
+            "nameEn": "Thread",
+            "amount": 1
+          },
+          {
+            "nameEn": "Knife",
+            "amount": 1
+          },
+          {
+            "nameEn": "Red dye",
+            "amount": 3
+          },
+          {
+            "nameEn": "Yellow dye",
+            "amount": 3
+          },
+          {
+            "nameEn": "Blue dye",
+            "amount": 3
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Trout",
+            "amount": 5
+          }
+        ],
+        "note": "Dye the model ship flag to match the pirate ship, and beat the Giant lobster (level 32) in the chest."
+      },
+      {
+        "id": "manual",
+        "fromLine": "enterPhasForManual",
+        "title": "The translation manual",
+        "take": [
+          {
+            "nameEn": "Coins",
+            "amount": 400
+          },
+          {
+            "nameEn": "Oak longbow",
+            "amount": 1
+          }
+        ],
+        "note": "Robin trades the manual for the longbow game."
+      },
+      {
+        "id": "robes",
+        "fromLine": "enterPhasForRobe",
+        "title": "The robes and the petition",
+        "take": [
+          {
+            "nameEn": "Ghostspeak amulet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bucket of slime",
+            "amount": 1
+          }
+        ],
+        "note": "Slime the bedsheet, then collect the villagers' signatures."
+      }
+    ]
   },
   {
     "id": "S9-34",
@@ -14428,7 +14545,135 @@
         "type": "QUEST_COMPLETED",
         "questName": "Lunar Diplomacy"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "start",
+        "title": "Starting out: the lighthouse lantern",
+        "take": [
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bullseye lantern",
+            "amount": 1
+          }
+        ],
+        "note": "The lantern lens is swapped and lit for the pirates on the ship."
+      },
+      {
+        "id": "isle",
+        "fromLine": "talkToOneiromancer",
+        "title": "Lunar Isle and the waking sleep vial",
+        "take": [
+          {
+            "nameEn": "Guam leaf",
+            "amount": 1
+          },
+          {
+            "nameEn": "Marrentill",
+            "amount": 1
+          },
+          {
+            "nameEn": "Pestle and mortar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 15,
+            "note": "or other food, for the Suqah"
+          }
+        ],
+        "note": "Lunar Isle has a bank. Keep the Seal of passage on you."
+      },
+      {
+        "id": "staff",
+        "fromLine": "enterAirAltar",
+        "title": "The lunar staff",
+        "take": [
+          {
+            "nameEn": "Dramen staff",
+            "amount": 1
+          },
+          {
+            "nameEn": "Air talisman",
+            "amount": 1
+          },
+          {
+            "nameEn": "Fire talisman",
+            "amount": 1
+          },
+          {
+            "nameEn": "Water talisman",
+            "amount": 1
+          },
+          {
+            "nameEn": "Earth talisman",
+            "amount": 1
+          }
+        ],
+        "note": "Use the staff on the air, fire, water and earth altars."
+      },
+      {
+        "id": "clothes",
+        "fromLine": "enterMine",
+        "title": "The ceremonial clothes",
+        "take": [
+          {
+            "nameEn": "Coins",
+            "amount": 1000
+          },
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Needle",
+            "amount": 1
+          },
+          {
+            "nameEn": "Thread",
+            "amount": 2
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 15,
+            "note": "or other food, for the Suqah"
+          }
+        ],
+        "note": "Mine and smelt the lunar ore, then make the helmet, tiara, ring and robes."
+      },
+      {
+        "id": "dream",
+        "fromLine": "useVialOnKindling",
+        "title": "Dreamville",
+        "take": [
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze axe",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 15,
+            "note": "or other food, for the Suqah"
+          }
+        ],
+        "note": "Wear the lunar gear and bring combat spells for Me (level 79)."
+      }
+    ]
   },
   {
     "id": "S9-82",
@@ -17830,7 +18075,108 @@
         "type": "QUEST_COMPLETED",
         "questName": "Spirits of the Elid"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "start",
+        "title": "Getting started",
+        "take": [
+          {
+            "nameEn": "Air rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Law rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Needle",
+            "amount": 1
+          },
+          {
+            "nameEn": "Thread",
+            "amount": 2
+          },
+          {
+            "nameEn": "Waterskin(4)",
+            "amount": 2
+          }
+        ],
+        "note": "Telekinetic Grab takes the key; the needle and thread mend the robes."
+      },
+      {
+        "id": "golems",
+        "fromLine": "useAncestralKey",
+        "title": "The golems",
+        "take": [
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1
+          },
+          {
+            "nameEn": "Iron dagger",
+            "amount": 1
+          },
+          {
+            "nameEn": "Iron scimitar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Iron warhammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Shortbow",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze arrow",
+            "amount": 10
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 5
+          },
+          {
+            "nameEn": "Waterskin(4)",
+            "amount": 2
+          }
+        ],
+        "note": "Each golem is weak to one of stab, slash and crush; the bow and arrows hit the far targets."
+      },
+      {
+        "id": "genie",
+        "fromLine": "takeShoes",
+        "title": "The genie",
+        "take": [
+          {
+            "nameEn": "Candle",
+            "amount": 1
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Knife",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          },
+          {
+            "nameEn": "Waterskin(4)",
+            "amount": 2
+          }
+        ],
+        "note": "Cut the shoes, then light the candle in the crevice."
+      }
+    ]
   },
   {
     "id": "S9-110",
@@ -18900,7 +19246,124 @@
         "type": "QUEST_COMPLETED",
         "questName": "Cold War"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "start",
+        "title": "Penguin spotting",
+        "take": [
+          {
+            "nameEn": "Oak plank",
+            "amount": 10
+          },
+          {
+            "nameEn": "Steel nails",
+            "amount": 10
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          }
+        ],
+        "note": "No followers allowed. Note the three emotes the left penguin does."
+      },
+      {
+        "id": "clockwork",
+        "fromLine": "enterPoh",
+        "title": "The clockwork penguin",
+        "take": [
+          {
+            "nameEn": "Coins",
+            "amount": 10000
+          },
+          {
+            "nameEn": "Oak plank",
+            "amount": 4
+          },
+          {
+            "nameEn": "Saw",
+            "amount": 1
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Molten glass",
+            "amount": 3
+          },
+          {
+            "nameEn": "Clockwork",
+            "amount": 1
+          },
+          {
+            "nameEn": "Plank",
+            "amount": 1
+          },
+          {
+            "nameEn": "Silk",
+            "amount": 1
+          }
+        ],
+        "note": "A workshop with a crafting table 3 in your house; the coins and planks build it if you have none."
+      },
+      {
+        "id": "incognito",
+        "fromLine": "tuxedoTime",
+        "title": "Incognito",
+        "take": [
+          {
+            "nameEn": "Raw cod",
+            "amount": 1
+          }
+        ],
+        "note": "Or wear a Ring of charos(a)."
+      },
+      {
+        "id": "intelligence",
+        "fromLine": "tuxedoTimeLumbridge",
+        "title": "Intelligence",
+        "take": [
+          {
+            "nameEn": "Feather",
+            "amount": 5
+          },
+          {
+            "nameEn": "Swamp tar",
+            "amount": 1
+          }
+        ],
+        "note": "Keep the clockwork suit on you."
+      },
+      {
+        "id": "bards",
+        "fromLine": "makeBongos",
+        "title": "'Berg bards and the Icelords",
+        "take": [
+          {
+            "nameEn": "Mahogany plank",
+            "amount": 1
+          },
+          {
+            "nameEn": "Leather",
+            "amount": 1
+          },
+          {
+            "nameEn": "Cowbells",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 5
+          }
+        ],
+        "note": "The cowbells come from Fred the Farmer's cows."
+      }
+    ]
   },
   {
     "id": "S9-119",
@@ -19487,7 +19950,144 @@
         "type": "QUEST_COMPLETED",
         "questName": "Desert Treasure I"
       }
-    }
+    },
+    "loadouts": [
+      {
+        "id": "eblis",
+        "title": "Starting out: the items for Eblis",
+        "take": [
+          {
+            "nameEn": "Coins",
+            "amount": 650
+          },
+          {
+            "nameEn": "Ashes",
+            "amount": 1
+          },
+          {
+            "nameEn": "Blood rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bones",
+            "amount": 1
+          },
+          {
+            "nameEn": "Molten glass",
+            "amount": 6
+          },
+          {
+            "nameEn": "Magic logs",
+            "amount": 12
+          },
+          {
+            "nameEn": "Charcoal",
+            "amount": 1
+          },
+          {
+            "nameEn": "Steel bar",
+            "amount": 6
+          },
+          {
+            "nameEn": "Shantay pass",
+            "amount": 10
+          }
+        ],
+        "note": "Eblis in the bandit camp takes these for the mirrors."
+      },
+      {
+        "id": "smoke",
+        "fromLine": "enterSmokeDungeon",
+        "title": "The smoke diamond",
+        "take": [
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Facemask",
+            "amount": 1
+          },
+          {
+            "nameEn": "Ice gloves",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 20,
+            "note": "or other food"
+          }
+        ],
+        "note": "Light the four torches in the smoke dungeon, then fight Fareed with the ice gloves on."
+      },
+      {
+        "id": "shadow",
+        "fromLine": "talkToRasolo",
+        "title": "The shadow diamond",
+        "take": [
+          {
+            "nameEn": "Lockpick",
+            "amount": 20
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 20,
+            "note": "or other food"
+          }
+        ],
+        "note": "Damis drains Prayer in his second form; Protect from Melee works in the first."
+      },
+      {
+        "id": "blood",
+        "fromLine": "talkToMalak",
+        "title": "The blood diamond",
+        "take": [
+          {
+            "nameEn": "Silver bar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Spice",
+            "amount": 1
+          },
+          {
+            "nameEn": "Garlic powder",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 20,
+            "note": "or other food"
+          }
+        ],
+        "note": "Ruantun blesses the pot; Dessous rises from the grave in Morytania."
+      },
+      {
+        "id": "ice",
+        "fromLine": "giveSweetTreatToTroll",
+        "title": "The ice diamond",
+        "take": [
+          {
+            "nameEn": "Cake",
+            "amount": 1
+          },
+          {
+            "nameEn": "Climbing boots",
+            "amount": 1
+          },
+          {
+            "nameEn": "Iron bar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lobster",
+            "amount": 20,
+            "note": "or other food"
+          }
+        ],
+        "note": "Dunstan makes spiked boots from the climbing boots and iron bar. Five ice trolls come before Kamil."
+      }
+    ]
   },
   {
     "id": "S9-122",
