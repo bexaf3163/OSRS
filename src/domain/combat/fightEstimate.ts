@@ -338,6 +338,31 @@ export function tripFood(fights: readonly FightEstimate[]): number {
   return Math.ceil(Math.max(0, ...bags.values()));
 }
 
+export const BREW = 'Saradomin brew(4)', RESTORE = 'Super restore(4)';
+export const brewDose = (hitpoints: number): number => Math.floor(hitpoints * 15 / 100) + 2;
+/**
+ * The same bags healed with Saradomin brews instead of food `heals` a piece: a dose heals ⌊Hitpoints × 15/100⌋ + 2, four a potion, and a super
+ * restore dose undoes two brew doses' drain (OSRS Wiki Saradomin brew). Per bag: [brews, restores].
+ */
+export function tripBrews(fights: readonly FightEstimate[], heals: number, hitpoints: number): Map<string, [number, number]> {
+  const dose = brewDose(hitpoints);
+  const need = new Map<string, number>();
+  for (const f of fights) {
+    const key = FIGHT_MECHANICS[f.foe.name]?.trip ? f.foe.name : '';
+    need.set(key, (need.get(key) ?? 0) + f.food.high * heals * USABLE[0]);
+  }
+  return new Map([...need].map(([key, hp]) => {
+    const doses = Math.ceil(hp / dose);
+    return [key, [Math.ceil(doses / 4), Math.ceil(doses / 2 / 4)]];
+  }));
+}
+
+/** A brew dose drains Attack, Strength, Ranged and Magic by ⌊level × 10/100⌋ + 2; with a restore every two doses the fight averages one dose's drain. */
+export function brewedStats<T extends Partial<Record<string, number>>>(stats: T): T {
+  const drained = ['attack', 'strength', 'ranged', 'magic'].flatMap(k => stats[k] === undefined ? [] : [[k, stats[k]! - Math.floor(stats[k]! * 10 / 100) - 2]]);
+  return { ...stats, ...Object.fromEntries(drained) };
+}
+
 /** The estimate for each quest fight of the step with the player's worn gear and levels; empty when the game has not given them. */
 export function estimateStepFights(
   step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'itemsRequired' | 'itemsRecommended'>, stats: Partial<Record<string, number>> | null, gear: GearState | null,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
+import { brewedStats, tripBrews, type FightEstimate, estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
 import { gearById, gearPieceByName } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
@@ -258,5 +258,14 @@ describe('the opponents of a step (combat audit, 2.66.0)', () => {
     expect(stepFightNames(retiredStep('S4-03')!)).toEqual([]);
     // fightMechanics.json version: Between a Rock's scorpions and its avatar after 15 gold ore.
     expect(stepFightFoes(stepById.get('S9-113')!).map((f) => [f.name, f.combat])).toEqual([['Scorpion', 14], ['Arzinian Avatar of Ranging', 75]]);
+  });
+});
+
+describe('brews', () => {
+  it('heal a bag with brews and one super restore dose for two brew doses, at one dose of drain', () => {
+    // 10 pieces of 20-heal food at 85% use is 170 Hitpoints; a dose heals ⌊87 × 15/100⌋ + 2 = 15, so 12 doses: 3 brews and 6 restore doses.
+    const fight = { foe: { name: 'Goblin' }, food: { low: 0, mid: 0, high: 10 } } as unknown as FightEstimate;
+    expect(tripBrews([fight], 20, 87).get('')).toEqual([3, 2]);
+    expect(brewedStats({ attack: 75, defence: 60 })).toEqual({ attack: 66, defence: 60 });
   });
 });

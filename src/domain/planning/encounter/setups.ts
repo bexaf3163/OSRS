@@ -2,7 +2,7 @@ import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
 import { adviseGear, type GearAction } from '../../combat/gearAdvisor';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
+import { BREW, RESTORE, brewDose, brewedStats, tripBrews, tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
@@ -50,7 +50,7 @@ function wearing(gear: GearState, pieces: readonly GearPiece[]): GearState {
 
 /** Assemble the shared model's exact combat-food need and selected kit; quest hand-ins remain untouched. */
 function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly GearAction[], label: string,
-  targets: EncounterSetup['targets'] = [], protection: readonly GearPiece[] = [], assessed?: FightEstimate[]): EncounterSetup | null {
+  targets: EncounterSetup['targets'] = [], protection: readonly GearPiece[] = [], members = false, assessed?: FightEstimate[]): EncounterSetup | null {
   if (gear.equipment?.some(p => p.slot === 'shield') && gear.equipment.some(p => p.slot === 'weapon' && gearById.get(p.id)?.twoHanded)) return null;
   if (safetyRulesOf(step).some(rule => rule.worn && !gear.equipment?.some(p => rule.names.includes(p.name)))) return null;
   const fights = assessed ?? estimateStepFights(step, stats, gear);
@@ -68,12 +68,24 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const carried = tripFood(fights);
   // A fight on a trip of its own starts from the bank, so only the shared bag holds the step's other items.
   const shared = Math.ceil(fights.filter((f) => !FIGHT_MECHANICS[f.foe.name]?.trip).reduce((sum, f) => sum + Math.max(0, f.food.high), 0));
-  if (carried > 26 || shared > 28 - others) return null;
+  // A members fight whose food cannot fit one trip heals with Saradomin brews and super restores instead, killing slower on one dose's drain.
+  const brewing = members && !!authoredFood.heals && (carried > 26 || shared > 28 - others);
+  const used = brewing ? estimateStepFights(step, brewedStats(stats), gear) : fights;
+  if (brewing && (used.length !== fights.length || used.some(f => f.unmodelled.length || f.cannot || f.worstHit >= stats.hitpoints))) return null;
+  const bags = brewing ? [...tripBrews(used, authoredFood.heals!, stats.hitpoints)] : [];
+  const bag = bags.reduce<[string, [number, number]] | undefined>((m, b) => !m || b[1][0] + b[1][1] > m[1][0] + m[1][1] ? b : m, undefined);
+  const sharedBag = bags.find(([key]) => key === '')?.[1] ?? [0, 0];
+  if (bag ? bag[1][0] + bag[1][1] > 26 || sharedBag[0] + sharedBag[1] > 28 - others : carried > 26 || shared > 28 - others) return null;
+  const total = (i: 0 | 1) => bags.reduce((n, [, b]) => n + b[i], 0);
+  const supply = bag ? [
+    { nameEn: BREW, amount: bag[1][0], totalAmount: total(0), heals: 4 * brewDose(stats.hitpoints), howToGet: '', inStep: false },
+    { nameEn: RESTORE, amount: bag[1][1], totalAmount: total(1), howToGet: '', inStep: false },
+  ] : food ? [{ ...authoredFood, amount: carried, totalAmount: food, inStep: false }] : [];
   const authored = (piece: GearPiece) => (step.itemsRequired ?? []).find(item => item.nameEn === piece.name)?.howToGet ?? '';
   const requirements = [ ...worn.map(piece => ({ nameEn: piece.name, wikiItemId: piece.id, amount: 1, equip: true, howToGet: authored(piece) })),
-    ...quiver, ...items, ...(food ? [{ ...authoredFood, amount: carried, totalAmount: food, inStep: false }] : []) ];
+    ...quiver, ...items, ...supply ];
   // Eating delay is the existing combatEstimate model's 3 ticks per piece. Do not count food as free fight time.
-  return { label, stats, gear, kit, targets, fight: encounterWork(fights),
+  return { label, stats, gear, kit, targets, fight: encounterWork(used),
     step: { ...step, itemsRequired: requirements, itemsRecommended: (step.itemsRecommended ?? []).filter(item => !item.heals) } };
 }
 
@@ -91,6 +103,7 @@ export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: b
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. No fabricated kit, prices or monster stats. */
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
   options: { currentOnly?: boolean } = {}): EncounterSetup[] {
+  const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};
   let gear = snapshot.combat?.gear;
   if (!snapshot.player.connected || !observedStats || !gear?.equipment || !stepFightNames(step).length) return [];
@@ -132,7 +145,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const bare = stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.bare);
   const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && taken.has('shield')));
   const observed = forecast(step, stats, base, [], protection.length ? protection.map(piece => piece.name).join(' + ') : 'Current equipment', [], protection,
-    protection.length ? undefined : estimates);
+    members, protection.length ? undefined : estimates);
   const current = observed && { ...observed, current: true as const };
   if (options.currentOnly) return current && !pray ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
@@ -188,14 +201,14 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     if (seen.has(key)) continue;
     seen.add(key);
     const worn = wearing(base, kit.map(a => a.item)), label = kit.length ? names(kit) : 'Current equipment';
-    if (kit.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection); if (ready) result.push(ready); }
+    if (kit.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members); if (ready) result.push(ready); }
     // Training on every individual armour permutation is redundant. Compare current kit and both advisor bundles.
     if (kit.length && !kits.slice(-2).includes(kit)) continue;
     for (const skill of melee) {
-      const target = fightTrainingTarget(step, stats, worn, skill, xp);
+      const target = fightTrainingTarget(step, stats, worn, skill, xp, members);
       if (!target) continue;
       const trained = trainedCombatStats(stats, skill, target.level, xp);
-      const ready = forecast(armed, trained, worn, kit, `Train ${skill} to ${target.level}${kit.length ? `, then ${label}` : ''}`, [target], protection);
+      const ready = forecast(armed, trained, worn, kit, `Train ${skill} to ${target.level}${kit.length ? `, then ${label}` : ''}`, [target], protection, members);
       if (ready) result.push(ready);
     }
   }
@@ -209,7 +222,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
       if (!piece || !arrow || (name === held && arrow === quiver) || !arrowsFor(name).includes(arrow)) continue;
       const worn = wearing(base, [piece]);
       const shooting = { ...worn, equipment: [...worn.equipment!.filter(p => p.slot !== 'ammo'), { id: 0, name: arrow, slot: 'ammo', count: 0 }] };
-      const ready = forecast(armed, stats, shooting, [], `${name} + ${arrow}`, [], name === held ? protection : [...protection, piece]);
+      const ready = forecast(armed, stats, shooting, [], `${name} + ${arrow}`, [], name === held ? protection : [...protection, piece], members);
       if (ready) result.push(ready);
     }
   }
@@ -219,9 +232,9 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     const even = (level: number, worn: GearState, kit: readonly GearAction[]) => {
       const targets = melee.filter(skill => stats[skill] < level).sort((a, b) => stats[a] - stats[b]).map(skill => ({ skill, level }));
       return targets.length > 1 ? forecast(armed, evenlyTrainedStats(stats, melee, level, xp), worn, kit,
-        `Train ${targets.map(t => t.skill).join(', ')} to ${level}${kit.length ? `, then ${names(kit)}` : ''}`, targets, protection) : null;
+        `Train ${targets.map(t => t.skill).join(', ')} to ${level}${kit.length ? `, then ${names(kit)}` : ''}`, targets, protection, members) : null;
     };
-    const plain = safeTrainingLevel(step, stats, base, melee, xp);
+    const plain = safeTrainingLevel(step, stats, base, melee, xp, members);
     // A safe level can still overflow the bag with food (quest items, a spare weapon): then the worn kit's level bounds nothing,
     // and a higher level wins in a stronger kit or the worn one (Perilous Moons in rune and dragon: safe at 85, food fits at 86).
     const plainRow = plain ? even(plain, base, []) : null;
@@ -248,7 +261,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     const upgraded = found && eligible(found);
     if (!upgraded || (ironman !== false && upgraded.source.kind === 'ge')) continue;
     if (!free([upgraded]).length) continue;
-    const ready = forecast(armed, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection);
+    const ready = forecast(armed, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection, members);
     if (ready) result.push(ready);
   }
   return pray ? result.map(({ current: _current, ...setup }) => ({ ...setup, label: `Train Prayer to ${pray.level}, then ${setup.label}`, targets: [pray, ...setup.targets] })) : result;

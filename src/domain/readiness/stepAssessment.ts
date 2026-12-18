@@ -1,3 +1,4 @@
+import { stepFood } from '../player/foodStock';
 import type { PlayerStats, Step } from '../../types';
 import type { GearState } from '../../services/runeliteBridge';
 import type { OwnedState } from '../items/checklist';
@@ -6,7 +7,7 @@ import type { CombatPlanView } from '../combat/combatPlan';
 import { ownedFood } from '../combat/combatPlan';
 import { combatReadiness } from '../combat/combatReadiness';
 import { COMBAT_FOES, foeLabel, healsOf } from '../combat/combatEstimate';
-import { tripFood, estimateStepFights, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
+import { brewedStats, tripBrews, tripFood, estimateStepFights, type FightEstimate, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
 import { BAG_SLOTS } from '../prep/prepPlan';
 import { equippedBySlot, gearData } from '../combat/gearAdvisor';
 import { readinessVerdict } from './readinessVerdict';
@@ -53,8 +54,8 @@ export function trainedCombatStats(stats: PlayerStats, skill: string, level: num
 /** First safe target for ONE skill, with the other melee skills unchanged. Compare these targets using trainingRouter times.
  * An unmodelled encounter never becomes safe by increasing its ordinary damage-roll inputs. */
 export function fightTrainingTarget(step: Step, stats: PlayerStats | null, gear: GearState | null,
-  skill = 'attack', xp: Readonly<Record<string, number>> = {}): { skill: string; level: number } | null {
-  const level = safeTrainingLevel(step, stats, gear, [skill], xp);
+  skill = 'attack', xp: Readonly<Record<string, number>> = {}, members = false): { skill: string; level: number } | null {
+  const level = safeTrainingLevel(step, stats, gear, [skill], xp, members);
   return level === null ? null : { skill, level };
 }
 
@@ -65,15 +66,21 @@ export function evenlyTrainedStats(stats: PlayerStats, skills: readonly string[]
 
 /** First level at which the fight is safe once every listed melee skill below it has reached it; null when it is safe now or never. */
 export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: GearState | null,
-  skills: readonly string[], xp: Readonly<Record<string, number>> = {}): number | null {
+  skills: readonly string[], xp: Readonly<Record<string, number>> = {}, members = false): number | null {
   const count = stepFightFoes(step).length;
   if (!count || count !== stepFightCount(step) || !stats || !skills.length || skills.some(skill => !FIGHT_SKILLS.includes(skill))
     || ['hitpoints', ...MELEE, ...skills].some(s => !Number.isInteger(stats[s]) || stats[s] < 1 || stats[s] > 99)) return null;
   const otherSlots = (step.itemsRequired ?? []).filter(item => !item.heals && !item.equip).length;
   const fits = (levels: PlayerStats) => {
+    const room = Math.min(26, BAG_SLOTS - otherSlots);
+    const safe = (fights: FightEstimate[]) => fights.length === count && fights.every(f => !f.unmodelled.length && !f.cannot && f.worstHit < levels.hitpoints);
     const fights = estimateStepFights(step, levels, gear);
-    return fights.length === count && fights.every(f => !f.unmodelled.length && !f.cannot && f.worstHit < levels.hitpoints)
-      && tripFood(fights) <= Math.min(26, BAG_SLOTS - otherSlots);
+    if (!safe(fights)) return false;
+    if (tripFood(fights) <= room) return true;
+    // A members fight whose food does not fit heals with brews and restores instead (encounter setups' forecast).
+    const heals = stepFood(step)?.heals;
+    const brewed = members && heals ? estimateStepFights(step, brewedStats(levels), gear) : [];
+    return safe(brewed) && Math.max(0, ...[...tripBrews(brewed, heals!, levels.hitpoints).values()].map(([b, r]) => b + r)) <= room;
   };
   if (fits(stats)) return null;
   if (!fits(evenlyTrainedStats(stats, skills, 99, xp))) return null;
