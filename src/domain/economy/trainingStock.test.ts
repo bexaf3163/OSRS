@@ -115,6 +115,11 @@ describe('shared optional bank stocking', () => {
     expect(engine.prep(st).ready).toBe(true);
     expect(engine.prep(st).tasks).toEqual([]);
   });
+  it('gives the plan line the whole-goal amount, so the buy card asks for it in one visit', () => {
+    const st = step();
+    const engine = createReadinessEngine({ steps: [st], state: state(), progress: emptyProgress(), qp: 0, mode: 'f2p', prices: prices() });
+    expect(engine.plan(st).lines.find((l) => l.name === 'Iron arrow')?.stock).toBeGreaterThan(100);
+  });
   it('does not rebuy a future tool already banked below its use level', () => {
     const st = { ...step(), stockItems: [item('Steel axe', 1)] };
     expect(run(state(2000, { 'Steel axe': 1 }), prices(), st).stock).toEqual([]);

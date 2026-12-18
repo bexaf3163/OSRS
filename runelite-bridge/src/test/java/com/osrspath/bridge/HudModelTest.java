@@ -54,6 +54,15 @@ public class HudModelTest
 			HudAdvice.prepareLines(in, b).stream().noneMatch(l -> l.getText().startsWith("Coif") || l.getText().startsWith("Mithril")));
 	}
 
+	@Test
+	public void stockTargetSizesTheShoppingCard()
+	{
+		PrepPlan p = plan(line("Gold bar", 13, "INVENTORY", "CRITICAL", "NOW", null, null), line("Diamond", 13, "INVENTORY", "CRITICAL", "NOW", null, null));
+		p.line("Gold bar").setStock(260);
+		StepGuide.View v = view(S403, p, item("Gold bar", StepGuide.Have.NONE, 0, 13, 0, 0, null, false), item("Diamond", StepGuide.Have.NONE, 0, 13, 0, 0, null, false));
+		assertEquals("260 Gold bar, 13 Diamond", HudBlocks.block(input(v, quiet(), null)).status);
+	}
+
 	// ---------- Builders ----------
 
 	/** An item with its live figures: name, state, with you, needed, in the bank (-1 not seen), worn, healing (food), substitutes. */

@@ -32,7 +32,7 @@ export const MAX_BUYS = 8;
 export interface PrepPlanPayload {
   stepId: string;
   score: { percent: number | null; verdict: 'READY' | 'NOT_READY' | 'UNKNOWN'; critical: number; important: number; optimizations: number; unknown: number };
-  lines: { name: string; need: number; where: PrepWhere; priority: PrepPriority; timing: PrepTiming; supply?: Exclude<Supply, 'ENOUGH'>; action?: string; price?: string; unnote?: number; equip?: boolean }[];
+  lines: { name: string; need: number; where: PrepWhere; priority: PrepPriority; timing: PrepTiming; supply?: Exclude<Supply, 'ENOUGH'>; action?: string; price?: string; unnote?: number; equip?: boolean; stock?: number }[];
   /** "Do not take now": what will be needed later. */
   later: string[];
   recovery?: { title: string; steps: string[] };
@@ -162,7 +162,8 @@ export function coinsCover(plan: Pick<PrepPlan, 'lines' | 'coins'>): string | un
   const buys = plan.lines.filter((l) => l.timing === 'NOW' && l.action?.kind === 'BUY' && (l.action.price ?? 0) > 0 && l.count > 0);
   const setCost = buys.reduce((sum, l) => sum + l.count * l.action!.price!, 0);
   const have = plan.coins.have ?? 0;
-  if (!buys.length || have < setCost) return undefined;
+  // A whole-goal stock target already sizes the purchase; spending every coin would contradict it.
+  if (!buys.length || have < setCost || buys.some((l) => l.stock)) return undefined;
   const pieces = buys.map((l) => `${Math.floor((have / setCost) * l.count).toLocaleString('en-US')} ${l.name}`);
   return `your ${have.toLocaleString('en-US')} coins buy ${pieces.join(' + ')}`;
 }
@@ -194,6 +195,7 @@ export function planPayload(plan: PrepPlan, extras: PlanExtras = {}): PrepPlanPa
       ...(l.action ? { action: clipText(l.action.kind === 'BUY' && cover ? `${l.action.label}; ${cover}` : l.action.label, 120) } : {}),
       ...(l.marketPrice ? { price: clipText(l.marketPrice.text, 120) } : {}),
       ...(l.unnote ? { unnote: l.unnote } : {}),
+      ...(l.stock ? { stock: Math.min(l.stock, 10_000_000) } : {}),
     }));
   const weight = weightText(plan);
   const slots = slotsText(plan);

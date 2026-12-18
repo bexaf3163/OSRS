@@ -117,6 +117,8 @@ public class PrepPlan
 		private String price;
 		/** Units physically held as notes, requiring a bank action before use; absent in older clients. */
 		private Integer unnote;
+		/** How many to hold for the rest of the training goal when the coins cover more than this trip (app 2.230+): the shopping card asks for that many. */
+		private Integer stock;
 
 		boolean lowSupply()
 		{
@@ -364,7 +366,8 @@ public class PrepPlan
 			for (Line l : lines)
 			{
 				if (l == null || l.name == null || l.name.isEmpty() || ActiveTarget.tooLong(l.name) || l.need < 0 || l.need > ShoppingPlan.MAX_COUNT
-					|| ActiveTarget.tooLong(l.action) || ActiveTarget.tooLong(l.price) || (l.unnote != null && (l.unnote < 0 || l.unnote > l.need)))
+					|| ActiveTarget.tooLong(l.action) || ActiveTarget.tooLong(l.price) || (l.unnote != null && (l.unnote < 0 || l.unnote > l.need))
+					|| (l.stock != null && (l.stock < 0 || l.stock > ShoppingPlan.MAX_COUNT)))
 				{
 					return "invalid plan row";
 				}

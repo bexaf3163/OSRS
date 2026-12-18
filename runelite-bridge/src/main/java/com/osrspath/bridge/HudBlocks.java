@@ -143,6 +143,11 @@ final class HudBlocks
 		{
 			String name = PrepPlan.rawName(i.getName());
 			int left = i.getCount() < 0 ? i.getNeed() : i.getNeed() - i.getCount();
+			PrepPlan.Line plan = prep == null ? null : prep.line(i.getName());
+			if (plan != null && plan.getStock() != null)
+			{
+				left = Math.max(left, plan.getStock() - Math.max(0, i.getCount()));
+			}
 			names.add(left > 1 ? left + " " + name : name);
 			if (i != first)
 			{

@@ -111,6 +111,8 @@ export interface PrepLine {
   bagShortfall?: number;
   /** An item of a later bank trip of the step being prepared: bought before the step starts, taken from the bank on that trip. */
   trip?: true;
+  /** How many to hold for the rest of the training goal when the coins cover more than this trip (trainingStock): bought in one exchange visit. */
+  stock?: number;
 }
 
 export interface PrepScore {

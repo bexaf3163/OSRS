@@ -15,6 +15,8 @@ import type { UpgradeRecommendation } from '../training/gearUpgradeRouter';
 import { dependencyFacts, type DependencyFact } from '../quests/next-step';
 import { levelOf, ownedCountOf } from '../player/playerState';
 import { stockShoppingContext, stockUpShopping } from '../economy/trainingStock';
+import type { ShopRow } from '../economy/shoppingView';
+import { nameKey } from '../items/itemKey';
 
 export interface ReadinessEngine {
   readonly ctx: ReadinessContext;
@@ -77,16 +79,26 @@ export function createReadinessEngine(ctx: ReadinessContext): ReadinessEngine {
     return r;
   };
 
+  const stockMemo = new WeakMap<Step, ShopRow[]>();
+  // Whole-goal extras the coins cover beyond this trip: the Buy task's note and the plan lines' holding target.
+  const stockOf = (step: Step): ShopRow[] => {
+    let hit = stockMemo.get(step);
+    if (!hit) {
+      const window = step.stockItems?.length ? tripWindow(road(step), ctx.progress, step) : [];
+      hit = step.stockItems?.length ? stockUpShopping(window.length ? window : [step], stockShoppingContext(ctx.state, ctx.prices, ctx.qp), ctx.prices).stock : [];
+      stockMemo.set(step, hit);
+    }
+    return hit;
+  };
   const prep = (step: Step): PrepRoute => {
     step = entry(step);
     const hit = prepMemo.get(step);
     if (hit) return hit;
     const r = buildPrepRoute(readiness(step), step);
     const buy = r.tasks.find(t => t.kind === 'buy' && t.need === 'REQUIRED');
-    if (buy && step.stockItems?.length) {
-      const window = tripWindow(road(step), ctx.progress, step);
-      const stocked = stockUpShopping(window.length ? window : [entry(step)], stockShoppingContext(ctx.state, ctx.prices, ctx.qp), ctx.prices);
-      if (stocked.stock.length) buy.detail = `Buy together if convenient: ${stocked.stock.map(row => `${row.name} ×${row.qty}`).join(', ')}. Bank these extras for later; they do not block this step.`;
+    const stock = buy ? stockOf(step) : [];
+    if (buy && stock.length) {
+      buy.detail = `Buy together if convenient: ${stock.map(row => `${row.name} ×${row.qty}`).join(', ')}. Bank these extras for later; they do not block this step.`;
     }
     prepMemo.set(step, r);
     return r;
@@ -148,6 +160,11 @@ export function createReadinessEngine(ctx: ReadinessContext): ReadinessEngine {
       const p = buildPrepPlan({
         step, steps: road(step), progress: ctx.progress, state: ctx.state,
         trip: tripOf(step, opts.ahead), readiness: readiness(step), prices: ctx.prices, upgrade: up ?? null, recovery: rec, questInstruction: ctx.state.connected ? ctx.questInstruction : null,
+      });
+      const stock = stockOf(step);
+      if (stock.length) p.lines = p.lines.map((l) => {
+        const row = stock.find((r) => nameKey(r.name) === nameKey(l.name));
+        return row ? { ...l, stock: row.required } : l;
       });
       const rows = memo ?? new Map<string, PrepPlan>();
       rows.set(key, p);
