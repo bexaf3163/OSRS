@@ -97,7 +97,7 @@ describe('existing training engine as a prerequisite estimator', () => {
 describe('forecast coins', () => {
   it('reads coins in quarter steps of the leading digit and keeps small amounts exact', () => {
     const state = (coins: number) => buildPlayerState({ mode: 'f2p', progress: { levels: {}, trainingGoals: {} }, stats: null, gear: { equipment: [], inventory: [], coins, bankCoins: 0 }, owned: null, questsDone: null });
-    expect(coinsOf(coinSteps(state(543))).bag).toBe(525);
+    expect(coinsOf(coinSteps(state(543))).bag).toBe(550);
     const small = state(80);
     expect(coinSteps(small)).toBe(small);
   });

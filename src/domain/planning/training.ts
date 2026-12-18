@@ -92,13 +92,13 @@ export function prerequisiteTraining(input: TrainingOptions & {
 // The projected states of a decision, and the next observations (a log chopped), differ mostly in items a skill never reads, so a
 // forecast is kept by the skill's item scope instead of the whole state.
 const forecasts = new Map<string, { out: Minutes | null; state?: PlayerState }>();
-// A forecast reads coins rounded down to a quarter of their leading digit (543 -> 525), so a turn's small spend or earning reuses the
+// A forecast reads coins rounded to the nearest quarter of their leading digit (543 -> 550), so a turn's small spend or earning reuses the
 // later quests' training forecasts; the current step still plans with the exact coins (trackedTraining).
 const stepped = new WeakMap<PlayerState, PlayerState>();
 const coinStep = (c: PlayerState['coins']['bag']): PlayerState['coins']['bag'] => {
   if (!c.known || c.value < 100) return c;
   const unit = 10 ** Math.floor(Math.log10(c.value)) / 4;
-  return { ...c, value: Math.floor(c.value / unit) * unit };
+  return { ...c, value: Math.round(c.value / unit) * unit };
 };
 export function coinSteps(state: PlayerState): PlayerState {
   let out = stepped.get(state);
