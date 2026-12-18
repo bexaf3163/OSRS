@@ -1,3 +1,4 @@
+import { inFightTrip } from '../quests/loadoutPhase';
 import { stepFood } from '../player/foodStock';
 import type { PlayerStats, Step } from '../../types';
 import type { GearState } from '../../services/runeliteBridge';
@@ -70,7 +71,9 @@ export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: G
   const count = stepFightFoes(step).length;
   if (!count || count !== stepFightCount(step) || !stats || !skills.length || skills.some(skill => !FIGHT_SKILLS.includes(skill))
     || ['hitpoints', ...MELEE, ...skills].some(s => !Number.isInteger(stats[s]) || stats[s] < 1 || stats[s] > 99)) return null;
-  const otherSlots = (step.itemsRequired ?? []).filter(item => !item.heals && !item.equip).length;
+  // The step's other items that go on the fight's trip, as the encounter setups count them.
+  const inTrip = inFightTrip(step, (stepFood(step) ?? { nameEn: 'Trout' }).nameEn);
+  const otherSlots = (step.itemsRequired ?? []).filter(item => !item.heals && !item.equip && inTrip(item.nameEn)).length;
   const fits = (levels: PlayerStats) => {
     // A fight on a trip of its own packs a whole bag; the step's other items share the rest's (encounter setups' forecast).
     const room = Math.min(26, BAG_SLOTS - otherSlots);

@@ -1,3 +1,5 @@
+import { levelOf } from '../player/playerState';
+import { meleeTargets } from '../player/xp';
 import type { Step } from '../../types';
 import type { PrepLine, PrepPlan } from '../prep/prepPlan';
 import type { StepReadiness } from '../readiness/readiness';
@@ -77,7 +79,10 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
   const unknown = structural.find(req => req.state === 'UNKNOWN');
   if (unknown) return action('VERIFY', unknown.kind + unknown.label, `Check ${unknown.label}`, `${unknown.label} verified`);
   const skill = structural.find(req => req.kind === 'skill' && req.stat);
-  if (skill?.stat) return input.train(skill.stat.skill, skill.stat.min)
+  // A combat level is reached through the melee levels (questModel's viaMelee): the first one below its target trains.
+  const levels = Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'prayer', 'ranged', 'magic'].map(s => [s, levelOf(snapshot.player, s)]));
+  const melee = skill?.stat?.skill === 'combat' ? Object.entries(meleeTargets(levels, skill.stat.min) ?? {}).find(([s, lv]) => (levels[s] ?? 0) < lv) : undefined;
+  if (skill?.stat) return input.train(melee?.[0] ?? skill.stat.skill, melee?.[1] ?? skill.stat.min)
     ?? action('VERIFY', skill.label, `Choose a supported method for ${skill.label}`, 'Training prerequisites and method verified');
   const blocked = structural.find(req => req.kind !== 'skill');
   if (blocked) return action('MANUAL_WAIT', blocked.label, blocked.label, `${blocked.label} resolved`);

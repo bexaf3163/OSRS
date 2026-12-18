@@ -7,12 +7,12 @@ import type { Step } from '../../types';
 import type { PreparationInput } from './preparation';
 import { resolvePreparation } from './preparation';
 
-function fixture(stock: { bag?: number; bank?: number; noted?: number; bankSeen?: boolean; equip?: boolean; cash?: number } = {}): PreparationInput {
+function fixture(stock: { bag?: number; bank?: number; noted?: number; bankSeen?: boolean; equip?: boolean; cash?: number; combat?: number } = {}): PreparationInput {
   const name = stock.equip ? 'Black kiteshield' : 'Iron arrow';
-  const step: Step = { id: 'fixture', stage: 1, type: 'skill', title: 'Fixture goal', requires: [], doneWhen: 'Fixture goal verified',
+  const step: Step = { id: 'fixture', stage: 1, type: 'skill', title: 'Fixture goal', requires: [], doneWhen: 'Fixture goal verified', ...(stock.combat ? { requirements: [{ type: 'skill' as const, skill: 'combat', min: stock.combat }] } : {}),
     itemsRequired: [{ nameEn: name, amount: stock.equip ? 1 : 100, howToGet: '', ...(stock.equip ? { equip: true } : {}) }] };
   const progress = emptyProgress();
-  const state = buildPlayerState({ mode: 'f2p', stats: { defence: 10 }, progress,
+  const state = buildPlayerState({ mode: 'f2p', stats: stock.combat ? { attack: 10, strength: 10, defence: 10, hitpoints: 12, prayer: 1, ranged: 1, magic: 1 } : { defence: 10 }, progress,
     owned: { bankSeen: stock.bankSeen ?? true, items: new Map([[nameKey(name), { name, carried: stock.bag ?? 0, noted: stock.noted ?? 0, ...(stock.bank !== undefined ? { bank: stock.bank } : {}) }]]) },
     gear: { equipment: [], inventory: [], coins: stock.cash ?? 5000, bankCoins: stock.bankSeen === false ? null : 0 }, questsDone: [] });
   const engine = createReadinessEngine({ state, steps: [step], progress, qp: 0, mode: 'f2p' });
@@ -170,5 +170,13 @@ describe('one shared tactical preparation resolver', () => {
     input.earn = earn;
     resolvePreparation(input);
     expect(earn).toHaveBeenCalledWith(300);
+  });
+});
+
+describe('combat requirements', () => {
+  it('train the melee level a combat requirement needs, not a skill named combat', () => {
+    const asked: [string, number][] = [];
+    resolvePreparation({ ...fixture({ bag: 100, combat: 20 }), train: (skill, target) => (asked.push([skill, target]), null) });
+    expect(asked[0]?.[0]).toMatch(/^(attack|strength|defence)$/);
   });
 });

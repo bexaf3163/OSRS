@@ -150,8 +150,9 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   if (options.currentOnly) return current && !pray ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
-  // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there.
-  const spell = stepFightFoes(step).some(foe => FIGHT_MECHANICS[foe.name]?.safespot);
+  // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there. A step that also
+  // has a fight in reach (Dream Mentor's Inadequacy) changes with the melee skills.
+  const spell = stepFightFoes(step).every(foe => FIGHT_MECHANICS[foe.name]?.safespot);
   const melee = (spell ? ['magic'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
   const questsDone = new Set(Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id));
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.
