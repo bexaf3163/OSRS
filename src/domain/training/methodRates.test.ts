@@ -29,6 +29,14 @@ describe('scopedRateKeyOf', () => {
     expect(key({}, { 'Leather': 5 }, ['Dragon Slayer I'])).not.toBe(base);
   });
 
+  it('keys a level only shop and spawn rules read by the rule levels it reaches, in forecasts only', () => {
+    const woodcutting = trainingItemScope('woodcutting');
+    const key = (mining: number, stepped = true) => scopedRateKeyOf(stateOf({ mining }, {}), woodcutting, stepped);
+    expect(woodcutting.steps?.get('mining')).toContain(60);
+    expect(key(20)).toBe(key(59));
+    expect(key(59)).not.toBe(key(60));
+    expect(key(20, false)).not.toBe(key(59, false));
+  });
   it('keeps the exact combat level where monsters at a mining spot start or stop attacking', () => {
     const mining = trainingItemScope('mining');
     // Defence 10 to 19 is one tier, so only the spot monsters' attack range can split the key: combat 27 to 29 crosses

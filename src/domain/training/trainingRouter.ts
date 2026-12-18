@@ -11,7 +11,7 @@ import { nameKey } from '../items/itemKey';
 
 import type { GameMode, Progress, Step, TrainingGoal } from '../../types';
 import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
-import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS } from '../market/shopAccess';
+import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS, accessRuleLevels } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
 import { hoursText, purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
 import { toolFamilyOf, toolUse } from '../items/toolTiers';
@@ -300,7 +300,7 @@ export function trainingItemScope(skill: string): ItemScope {
   const names = new Set<string>(['coins']);
   const add = (...list: (string | undefined)[]) => list.forEach(n => n && names.add(nameKey(n)));
   let fights = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'slayer'].includes(skill);
-  const levels = new Set<string>([skill, 'attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', ...ACCESS_RULE_SKILLS]); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
+  const levels = new Set<string>([skill, 'attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer']); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
   for (const m of methodsFor(skill)) {
     if (m.kit || m.npcNames?.length) fights = true;
     for (const n of m.needs) {
@@ -324,7 +324,10 @@ export function trainingItemScope(skill: string): ItemScope {
   }
   const has = fights ? (k: string) => names.has(k) || FIGHT_ITEMS.has(k) || KIT_ITEM.test(k) : (k: string) => names.has(k);
   const own = FIGHT_STATS[skill] ?? (fights ? COMBAT_STATS : []);
-  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, quests: questsRead(), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
+  // Shop and spawn rules read a few more skills, each only against the levels its rules ask for.
+  const steps = new Map(ACCESS_RULE_SKILLS.filter(s => !levels.has(s)).map(s => [s, accessRuleLevels(s)]));
+  for (const s of steps.keys()) levels.add(s);
+  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, steps, quests: questsRead(), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
   return scope;
 }
 
