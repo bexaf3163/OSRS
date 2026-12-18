@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createTrainingCost, prerequisiteTraining } from './training';
-import { buildPlayerState } from '../player/playerState';
+import { coinSteps, createTrainingCost, prerequisiteTraining } from './training';
+import { buildPlayerState, coinsOf } from '../player/playerState';
 import { observedProjection, projectSuccess } from './decision';
 import type { PlanningSnapshot } from './contracts';
 
@@ -91,5 +91,14 @@ describe('existing training engine as a prerequisite estimator', () => {
     expect(crab.action.title).toContain('Gemstone Crab');
     expect(crab.combatXp).toBe(true);
     expect(crab.step?.mapLocation).toBeTruthy();
+  });
+});
+
+describe('forecast coins', () => {
+  it('reads coins in quarter steps of the leading digit and keeps small amounts exact', () => {
+    const state = (coins: number) => buildPlayerState({ mode: 'f2p', progress: { levels: {}, trainingGoals: {} }, stats: null, gear: { equipment: [], inventory: [], coins, bankCoins: 0 }, owned: null, questsDone: null });
+    expect(coinsOf(coinSteps(state(543))).bag).toBe(525);
+    const small = state(80);
+    expect(coinSteps(small)).toBe(small);
   });
 });

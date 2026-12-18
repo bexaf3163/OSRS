@@ -161,7 +161,8 @@ export function createReadinessEngine(ctx: ReadinessContext): ReadinessEngine {
         step, steps: road(step), progress: ctx.progress, state: ctx.state,
         trip: tripOf(step, opts.ahead), readiness: readiness(step), prices: ctx.prices, upgrade: up ?? null, recovery: rec, questInstruction: ctx.state.connected ? ctx.questInstruction : null,
       });
-      const stock = stockOf(step);
+      // Only a plan that buys something can buy extra.
+      const stock = p.lines.some((l) => l.action?.kind === 'BUY') ? stockOf(step) : [];
       if (stock.length) p.lines = p.lines.map((l) => {
         const row = stock.find((r) => nameKey(r.name) === nameKey(l.name));
         return row ? { ...l, stock: row.required } : l;

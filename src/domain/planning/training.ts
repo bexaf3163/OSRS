@@ -92,11 +92,28 @@ export function prerequisiteTraining(input: TrainingOptions & {
 // The projected states of a decision, and the next observations (a log chopped), differ mostly in items a skill never reads, so a
 // forecast is kept by the skill's item scope instead of the whole state.
 const forecasts = new Map<string, { out: Minutes | null; state?: PlayerState }>();
+// A forecast reads coins rounded down to a quarter of their leading digit (543 -> 525), so a turn's small spend or earning reuses the
+// later quests' training forecasts; the current step still plans with the exact coins (trackedTraining).
+const stepped = new WeakMap<PlayerState, PlayerState>();
+const coinStep = (c: PlayerState['coins']['bag']): PlayerState['coins']['bag'] => {
+  if (!c.known || c.value < 100) return c;
+  const unit = 10 ** Math.floor(Math.log10(c.value)) / 4;
+  return { ...c, value: Math.floor(c.value / unit) * unit };
+};
+export function coinSteps(state: PlayerState): PlayerState {
+  let out = stepped.get(state);
+  if (!out) {
+    const bag = coinStep(state.coins.bag), bank = coinStep(state.coins.bank);
+    stepped.set(state, out = bag === state.coins.bag && bank === state.coins.bank ? state : { ...state, coins: { bag, bank } });
+  }
+  return out;
+}
 function forecastMinutes(skill: string, target: number, xp: number, context: { state: PlayerState; mode: GameMode }, options: TrainingOptions): Minutes | null {
-  const key = [skill, target, xp, scopedRateKeyOf(context.state, trainingItemScope(skill)), context.state.connected ? 1 : 0, context.mode,
+  const state = coinSteps(context.state);
+  const key = [skill, target, xp, scopedRateKeyOf(state, trainingItemScope(skill)), state.connected ? 1 : 0, context.mode,
     priceKeyOf(options.prices), options.restriction ?? '-', options.selection ? JSON.stringify(options.selection) : '-'].join('|');
-  return scopedMemo(forecasts, key, context.state, `${skill} to ${target}`, () => {
-    const advice = adviseTraining({ skill, target, state: context.state, mode: context.mode, xp, prices: options.prices, restriction: options.restriction });
+  return scopedMemo(forecasts, key, state,`${skill} to ${target}`, () => {
+    const advice = adviseTraining({ skill, target, state, mode: context.mode, xp, prices: options.prices, restriction: options.restriction });
     const time = advice.time;
     if (!time || !advice.path.length || advice.path[advice.path.length - 1].toLevel !== target) return null;
     const estimate = { fast: time.minHours * 60, typical: (time.minHours + time.maxHours) * 30, slow: time.maxHours * 60,
