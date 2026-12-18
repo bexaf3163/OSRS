@@ -328,14 +328,19 @@ export function stepFightCount(step: Pick<Step, 'foes' | 'threats' | 'pacing'>):
   return stepFightNames(step).reduce((n, name) => n + Math.max(1, foes.filter((f) => f.name === name).length), 0);
 }
 
-/** The most food carried at once: fights on a trip of their own (`trip`) are packed apart, every other fight of the step shares one bag. */
-export function tripFood(fights: readonly FightEstimate[]): number {
+/** Food pieces per bag: fights on a trip of their own (`trip`) are packed apart, every other fight of the step shares one bag (''). */
+export function foodBags(fights: readonly FightEstimate[]): Map<string, number> {
   const bags = new Map<string, number>();
   for (const f of fights) {
     const key = FIGHT_MECHANICS[f.foe.name]?.trip ? f.foe.name : '';
     bags.set(key, (bags.get(key) ?? 0) + f.food.high);
   }
-  return Math.ceil(Math.max(0, ...bags.values()));
+  return bags;
+}
+
+/** The most food carried at once. */
+export function tripFood(fights: readonly FightEstimate[]): number {
+  return Math.ceil(Math.max(0, ...foodBags(fights).values()));
 }
 
 export const BREW = 'Saradomin brew(4)', RESTORE = 'Super restore(4)';

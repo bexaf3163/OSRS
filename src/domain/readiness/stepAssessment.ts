@@ -7,7 +7,7 @@ import type { CombatPlanView } from '../combat/combatPlan';
 import { ownedFood } from '../combat/combatPlan';
 import { combatReadiness } from '../combat/combatReadiness';
 import { COMBAT_FOES, foeLabel, healsOf } from '../combat/combatEstimate';
-import { brewedStats, tripBrews, tripFood, estimateStepFights, type FightEstimate, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
+import { brewedStats, foodBags, tripBrews, estimateStepFights, type FightEstimate, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
 import { BAG_SLOTS } from '../prep/prepPlan';
 import { equippedBySlot, gearData } from '../combat/gearAdvisor';
 import { readinessVerdict } from './readinessVerdict';
@@ -72,15 +72,17 @@ export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: G
     || ['hitpoints', ...MELEE, ...skills].some(s => !Number.isInteger(stats[s]) || stats[s] < 1 || stats[s] > 99)) return null;
   const otherSlots = (step.itemsRequired ?? []).filter(item => !item.heals && !item.equip).length;
   const fits = (levels: PlayerStats) => {
+    // A fight on a trip of its own packs a whole bag; the step's other items share the rest's (encounter setups' forecast).
     const room = Math.min(26, BAG_SLOTS - otherSlots);
+    const fit = (bags: Iterable<[string, number]>) => [...bags].every(([key, n]) => n <= (key ? 26 : room));
     const safe = (fights: FightEstimate[]) => fights.length === count && fights.every(f => !f.unmodelled.length && !f.cannot && f.worstHit < levels.hitpoints);
     const fights = estimateStepFights(step, levels, gear);
     if (!safe(fights)) return false;
-    if (tripFood(fights) <= room) return true;
+    if (fit(foodBags(fights))) return true;
     // A members fight whose food does not fit heals with brews and restores instead (encounter setups' forecast).
     const heals = stepFood(step)?.heals;
     const brewed = members && heals ? estimateStepFights(step, brewedStats(levels), gear) : [];
-    return safe(brewed) && Math.max(0, ...[...tripBrews(brewed, heals!, levels.hitpoints).values()].map(([b, r]) => b + r)) <= room;
+    return safe(brewed) && fit([...tripBrews(brewed, heals!, levels.hitpoints)].map(([key, [b, r]]) => [key, b + r]));
   };
   if (fits(stats)) return null;
   if (!fits(evenlyTrainedStats(stats, skills, 99, xp))) return null;
