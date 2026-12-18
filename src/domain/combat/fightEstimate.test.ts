@@ -266,6 +266,6 @@ describe('brews', () => {
     // 10 pieces of 20-heal food at 85% use is 170 Hitpoints; a dose heals ⌊87 × 15/100⌋ + 2 = 15, so 12 doses: 3 brews and 6 restore doses.
     const fight = { foe: { name: 'Goblin' }, food: { low: 0, mid: 0, high: 10 } } as unknown as FightEstimate;
     expect(tripBrews([fight], 20, 87).get('')).toEqual([3, 2]);
-    expect(brewedStats({ attack: 75, defence: 60 })).toEqual({ attack: 66, defence: 60 });
+    expect(brewedStats({ attack: 75, strength: 1, defence: 60 })).toEqual({ attack: 66, strength: 1, defence: 60 });
   });
 });

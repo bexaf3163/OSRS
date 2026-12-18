@@ -364,7 +364,7 @@ export function tripBrews(fights: readonly FightEstimate[], heals: number, hitpo
 
 /** A brew dose drains Attack, Strength, Ranged and Magic by ⌊level × 10/100⌋ + 2; with a restore every two doses the fight averages one dose's drain. */
 export function brewedStats<T extends Partial<Record<string, number>>>(stats: T): T {
-  const drained = ['attack', 'strength', 'ranged', 'magic'].flatMap(k => stats[k] === undefined ? [] : [[k, stats[k]! - Math.floor(stats[k]! * 10 / 100) - 2]]);
+  const drained = ['attack', 'strength', 'ranged', 'magic'].flatMap(k => stats[k] === undefined ? [] : [[k, Math.max(1, stats[k]! - Math.floor(stats[k]! * 10 / 100) - 2)]]);
   return { ...stats, ...Object.fromEntries(drained) };
 }
 
