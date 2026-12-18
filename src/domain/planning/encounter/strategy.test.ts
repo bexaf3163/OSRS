@@ -89,6 +89,11 @@ describe('complete encounter strategy comparison', () => {
     expect(result.encounter?.reasons[0]).toContain('Train attack to 26');
     expect(result.step.itemsRequired?.some(i => i.nameEn === 'Mithril scimitar')).toBe(false);
   });
+  it('swaps a worn bow without arrows for the owned weapon that fights, instead of a review', () => {
+    const result = createTacticalResolver(fixture(40, 5000, ['Maple shortbow'], ['Mithril scimitar'])).resolve(fight, 'test');
+    expect(result.action?.kind).not.toBe('VERIFY');
+    expect(result.step.itemsRequired).toContainEqual(expect.objectContaining({ nameEn: 'Mithril scimitar', equip: true }));
+  });
   it('withdraws suitable owned equipment instead of rebuying it', () => {
     const input = fixture(20, 0, [], ['Mithril scimitar']);
     const before = JSON.stringify([...input.snapshot.player.owned!.items]);

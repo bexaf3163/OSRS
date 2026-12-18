@@ -209,11 +209,21 @@ function withLoot(r: (ModelRate & { secondsPerKill: number }) | null, foe: strin
     lootPerHour: (3600 / (secondsPerKill + extra)) * each, loot: spot!.guide ? 'Drops' : spot!.sell };
 }
 
+/** A bow has no melee hit, so a bow user trains melee with the owned melee weapon of most strength their levels wield; none owned: no rate. */
+function meleeStandIn(state: PlayerState): GearPiece | null {
+  const levels = Object.fromEntries(Object.entries(state.levels).flatMap(([k, v]) => v.known ? [[k, v.value]] : []));
+  const owned = (p: GearPiece) => { const i = state.owned?.items.get(nameKey(p.name)); return (i?.carried ?? 0) + (i?.bank ?? 0) > 0; };
+  return trainingWeapons(levels as unknown as Levels, state.mode, state.quests.known ? new Set(state.quests.value) : undefined)
+    .filter(owned).sort((a, b) => b.strength - a.strength)[0] ?? null;
+}
+
 /** The worn items as gear pieces by slot; null when a worn weapon is unknown to the gear data (the model does not guess its hit). */
 function worn(state: PlayerState): { weapon: GearPiece | null; neck: GearPiece | null; armour: GearPiece[]; unknown: number } | null {
   const e = state.equipment;
-  const weapon = e.weapon ? gearPieceByName(e.weapon) : null;
-  if (e.weapon && (!weapon || shootsOnly(weapon))) return null; // Unknown, or a bow: no melee hit.
+  const held = e.weapon ? gearPieceByName(e.weapon) : null;
+  if (e.weapon && !held) return null; // Unknown: no melee hit.
+  const weapon = held && shootsOnly(held) ? meleeStandIn(state) : held;
+  if (held && !weapon) return null;
   const armour: GearPiece[] = [];
   let unknown = 0;
   for (const slot of ['head', 'body', 'legs', 'shield'] as const) {

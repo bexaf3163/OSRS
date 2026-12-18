@@ -31,6 +31,15 @@ describe('combat purchases use Gear eligibility and the same fight estimate', ()
     expect(rune?.costPerHour).not.toBeNull();
     expect(s.equipment).toEqual(before);
   });
+  it('rates melee with the owned melee weapon of a player holding a bow, and gives no rate without one', () => {
+    const archer = (bank: number) => combatRate(method, 'attack', buildPlayerState({
+      mode: 'f2p', stats: { attack: 40, strength: 30, defence: 10, hitpoints: 30 }, progress: emptyProgress(), questsDone: [], connected: true,
+      gear: { equipment: [{ id: 841, name: 'Shortbow', slot: 'weapon' }], inventory: [], coins: 100, bankCoins: 0 },
+      owned: { bankSeen: true, items: new Map([['mithril scimitar', { name: 'Mithril scimitar', carried: 0, noted: 0, bank }]]) },
+    }), { prices });
+    expect(archer(1)?.basis).toBe('Mithril scimitar');
+    expect(archer(0)).toBeNull();
+  });
   it('never offers a weapon whose requirement is unmet, a members weapon on F2P, or an unverified item', () => {
     expect(combatUpgrades(method, 'attack', state(30), { prices }).some((u) => u.tool === 'Rune scimitar')).toBe(false);
     const weapons = trainingWeapons({ attack: 99, strength: 99, defence: 99 }, 'f2p');

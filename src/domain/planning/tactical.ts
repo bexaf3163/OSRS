@@ -134,7 +134,9 @@ export function createTacticalResolver(input: TacticalInput) {
       const order = new Set(readiness.requirements.filter(req => req.kind === 'qp' || req.kind === 'quest').map(req => req.label));
       const ready = !assessment.unassessedFights.length && (['READY', 'READY_CAUTIONS'].includes(assessment.verdict.level)
         || (assessment.verdict.level === 'NOT_MET' && plan.blockers.every(blocker => order.has(blocker.label))));
-      if (fight && !assessment.unassessedFights.length) {
+      // A worn kit that cannot fight (a bow without arrows, a quest tool in the weapon slot) leaves the fights unassessed; the encounter
+      // strategies plan their own kit, so they still try. Setups need every fight modelled, so unmodelled foes stay a review.
+      if (fight) {
         const encounter = chooseEncounter(player === snapshot.player ? input : { ...input, snapshot: { ...snapshot, player } }, execution, goalId, trainingStep => resolve(trainingStep, goalId, chain), candidateFor, budget.reserve);
         if (encounter) {
           const byGoal = frames.get(step) ?? new Map<string, TacticalFrame>();
@@ -142,7 +144,7 @@ export function createTacticalResolver(input: TacticalInput) {
           frames.set(step, byGoal);
           return encounter;
         }
-        action = prepare(false) ?? check(step, goalId, 'Verify a safe, feasible combat preparation strategy');
+        if (!assessment.unassessedFights.length) action = prepare(false) ?? check(step, goalId, 'Verify a safe, feasible combat preparation strategy');
       }
       if (!action && fight) action = prepare(false);
       if (!action && assessment.unassessedFights.length) action = check(step, goalId, `Review the combat strategy for ${assessment.unassessedFights.join(', ')}`);

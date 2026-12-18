@@ -91,7 +91,8 @@ export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: b
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. No fabricated kit, prices or monster stats. */
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
   options: { currentOnly?: boolean } = {}): EncounterSetup[] {
-  const { stats: observedStats, gear } = snapshot.combat ?? {};
+  const { stats: observedStats } = snapshot.combat ?? {};
+  let gear = snapshot.combat?.gear;
   if (!snapshot.player.connected || !observedStats || !gear?.equipment || !stepFightNames(step).length) return [];
   // A foe that needs a protection prayer (fightMechanics.json) is lost below its Prayer level with any kit, so every setup
   // trains Prayer to it first (The Heart of Darkness: Protect from Melee at 43).
@@ -99,14 +100,34 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const pray = prayerLevel > (observedStats.prayer ?? 1) ? { skill: 'prayer', level: prayerLevel } : null;
   const stats = pray ? { ...observedStats, prayer: prayerLevel } : observedStats;
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).
-  const estimates = estimateStepFights(step, stats, gear);
-  if (estimates.length !== stepFightCount(step) || estimates.some(f => f.unmodelled.length)) return [];
+  const count = stepFightCount(step);
+  let estimates = estimateStepFights(step, stats, gear);
+  let modelled = estimates;
+  let standIn: GearPiece[] = [];
+  if (estimates.length !== count) {
+    // A worn weapon that cannot attack here (a bow with no arrows worn) gives way to the owned weapon that fights fastest, with the
+    // owned shield a one-handed one frees the slot for, as the player would swap; with none, the fights are modelled bare-handed
+    // and the setups below bring a weapon or the bow's arrows.
+    const bare = { ...gear, equipment: gear.equipment.filter(p => p.slot !== 'weapon' && p.slot !== 'ammo') };
+    const owned = [...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0).flatMap(i => gearPieceByName(i.name) ?? []);
+    const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit) }))
+      .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
+    const armed = fastest(owned.filter(p => p.slot === 'weapon').map(p => wearing(bare, [p])));
+    const shielded = armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded) && !bare.equipment.some(p => p.slot === 'shield')
+      ? fastest(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p]))) : undefined;
+    const swap = shielded ?? armed;
+    if (swap) ({ kit: gear, fights: estimates } = swap);
+    // The stand-in is put on like protection: every setup wears it, and no kit replaces it.
+    standIn = swap ? swap.kit.equipment!.filter(p => p.slot === 'weapon' || p.slot === 'shield').flatMap(p => gearPieceByName(p.name) ?? []) : [];
+    modelled = swap ? estimates : estimateStepFights(step, stats, bare);
+  }
+  if (modelled.length !== count || modelled.some(f => f.unmodelled.length)) return [];
   // Protection the fight must be worn with (safety rules) is part of every setup: its slot is taken before any kit is compared.
   const guards = safetyRulesOf(step).filter(rule => rule.worn).flatMap(rule => gearPieceByName(rule.names[0]) ?? []);
-  const protection = guards.filter(piece => !gear.equipment!.some(p => p.slot === piece.slot && safetyRulesOf(step).some(rule => rule.names.includes(p.name))));
+  const protection = [...guards.filter(piece => !gear.equipment!.some(p => p.slot === piece.slot && safetyRulesOf(step).some(rule => rule.names.includes(p.name)))), ...standIn];
   const base = wearing(gear, protection);
   // A fight done with its own weapon (fightMechanics.json) gains nothing from another one.
-  const taken = new Set([...guards.map(piece => piece.slot), ...(stepFightFoes(step).some(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
+  const taken = new Set([...[...guards, ...standIn].map(piece => piece.slot), ...(stepFightFoes(step).some(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
   // A bare-handed fight (fightMechanics.json) gains nothing from any piece.
   const bare = stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.bare);
   const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && taken.has('shield')));
