@@ -1495,6 +1495,57 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Anti-dragon_shield"
   },
   {
+    "id": 2458,
+    "nameEn": "Antifire potion(1)",
+    "examine": "1 dose of anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Antifire_potion(1).png",
+    "value": 132,
+    "highAlch": 79,
+    "lowAlch": 52,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Antifire_potion"
+  },
+  {
+    "id": 2456,
+    "nameEn": "Antifire potion(2)",
+    "examine": "2 doses of anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Antifire_potion(2).png",
+    "value": 198,
+    "highAlch": 118,
+    "lowAlch": 79,
+    "dropSources": [
+      {
+        "monster": "Dagannoth Rex",
+        "combatLevel": 303,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Antifire_potion"
+  },
+  {
+    "id": 2454,
+    "nameEn": "Antifire potion(3)",
+    "examine": "3 doses of anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Antifire_potion(3).png",
+    "value": 264,
+    "highAlch": 158,
+    "lowAlch": 105,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Antifire_potion"
+  },
+  {
+    "id": 2452,
+    "nameEn": "Antifire potion(4)",
+    "examine": "4 doses of anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Antifire_potion(4).png",
+    "value": 330,
+    "highAlch": 198,
+    "lowAlch": 132,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Antifire_potion"
+  },
+  {
     "id": 179,
     "nameEn": "Antipoison(1)",
     "examine": "1 dose of antipoison potion.",
@@ -1866,6 +1917,17 @@
     "highAlch": 28,
     "lowAlch": 19,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Avantoe"
+  },
+  {
+    "id": 103,
+    "nameEn": "Avantoe potion (unf)",
+    "examine": "I need another ingredient to finish this Avantoe potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Avantoe_potion_(unf).png",
+    "value": 48,
+    "highAlch": 28,
+    "lowAlch": 19,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Avantoe_potion_(unf)"
   },
   {
     "id": 534,
@@ -7174,6 +7236,72 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Coins"
   },
   {
+    "id": 9745,
+    "nameEn": "Combat potion(1)",
+    "examine": "1 dose of combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Combat_potion(1).png",
+    "value": 52,
+    "highAlch": 31,
+    "lowAlch": 20,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Combat_potion"
+  },
+  {
+    "id": 9743,
+    "nameEn": "Combat potion(2)",
+    "examine": "2 doses of combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Combat_potion(2).png",
+    "value": 105,
+    "highAlch": 63,
+    "lowAlch": 42,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Combat_potion"
+  },
+  {
+    "id": 9741,
+    "nameEn": "Combat potion(3)",
+    "examine": "3 doses of combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Combat_potion(3).png",
+    "value": 160,
+    "highAlch": 96,
+    "lowAlch": 64,
+    "dropSources": [
+      {
+        "monster": "Skeleton (Tarn's Lair)#Low level",
+        "combatLevel": null,
+        "rate": "5/128"
+      },
+      {
+        "monster": "Sergeant Strongstack",
+        "combatLevel": 141,
+        "rate": "2/127"
+      },
+      {
+        "monster": "Sergeant Steelwill",
+        "combatLevel": 142,
+        "rate": "2/127"
+      },
+      {
+        "monster": "Sergeant Grimspike",
+        "combatLevel": 142,
+        "rate": "2/127"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Combat_potion"
+  },
+  {
+    "id": 9739,
+    "nameEn": "Combat potion(4)",
+    "examine": "4 doses of combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Combat_potion(4).png",
+    "value": 215,
+    "highAlch": 129,
+    "lowAlch": 86,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Combat_potion"
+  },
+  {
     "id": 6635,
     "nameEn": "Commorb",
     "examine": "A Temple Knight Communication Orb. Top Secret!",
@@ -8662,6 +8790,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_harpoon"
   },
   {
+    "id": 241,
+    "nameEn": "Dragon scale dust",
+    "examine": "Finely ground scale of Dragon.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dragon_scale_dust.png",
+    "value": 52,
+    "highAlch": 31,
+    "lowAlch": 20,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_scale_dust"
+  },
+  {
     "id": 1702,
     "nameEn": "Dragonstone amulet",
     "examine": "I wonder if I can get this enchanted.",
@@ -8785,6 +8924,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dwarf_weed"
+  },
+  {
+    "id": 109,
+    "nameEn": "Dwarf weed potion (unf)",
+    "examine": "I need another ingredient to finish this Dwarf Weed potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dwarf_weed_potion_(unf).png",
+    "value": 70,
+    "highAlch": 42,
+    "lowAlch": 28,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dwarf_weed_potion_(unf)"
   },
   {
     "id": 2126,
@@ -11247,6 +11397,17 @@
       "Entrana - house west of furnace (members only)"
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Glassblowing_pipe"
+  },
+  {
+    "id": 9736,
+    "nameEn": "Goat horn dust",
+    "examine": "Finely ground goat horn.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Goat_horn_dust.png",
+    "value": 12,
+    "highAlch": 7,
+    "lowAlch": 4,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Goat_horn_dust"
   },
   {
     "id": 288,
@@ -15377,6 +15538,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lantadyme"
   },
   {
+    "id": 2483,
+    "nameEn": "Lantadyme potion (unf)",
+    "examine": "I need another ingredient to finish this Lantadyme potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Lantadyme_potion_(unf).png",
+    "value": 68,
+    "highAlch": 40,
+    "lowAlch": 27,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Lantadyme_potion_(unf)"
+  },
+  {
     "id": 4542,
     "nameEn": "Lantern lens",
     "examine": "A roughly circular disc of glass.",
@@ -16420,6 +16592,83 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_longbow_(u)"
+  },
+  {
+    "id": 3046,
+    "nameEn": "Magic potion(1)",
+    "examine": "1 dose of Magic potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Magic_potion(1).png",
+    "value": 150,
+    "highAlch": 90,
+    "lowAlch": 60,
+    "dropSources": [
+      {
+        "monster": "Blood Reaver",
+        "combatLevel": 174,
+        "rate": "11/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_potion"
+  },
+  {
+    "id": 3044,
+    "nameEn": "Magic potion(2)",
+    "examine": "2 doses of Magic potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Magic_potion(2).png",
+    "value": 200,
+    "highAlch": 120,
+    "lowAlch": 80,
+    "dropSources": [
+      {
+        "monster": "Grotesque Guardians",
+        "combatLevel": null,
+        "rate": "6/142"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_potion"
+  },
+  {
+    "id": 3042,
+    "nameEn": "Magic potion(3)",
+    "examine": "3 doses of Magic potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Magic_potion(3).png",
+    "value": 250,
+    "highAlch": 150,
+    "lowAlch": 100,
+    "dropSources": [
+      {
+        "monster": "Commander Zilyana",
+        "combatLevel": 596,
+        "rate": "8/127"
+      },
+      {
+        "monster": "Elite Black Knight",
+        "combatLevel": 138,
+        "rate": "3/122"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_potion"
+  },
+  {
+    "id": 3040,
+    "nameEn": "Magic potion(4)",
+    "examine": "4 doses of Magic potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Magic_potion(4).png",
+    "value": 300,
+    "highAlch": 180,
+    "lowAlch": 120,
+    "dropSources": [
+      {
+        "monster": "Possessed Priest",
+        "combatLevel": 91,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_potion"
   },
   {
     "id": 72,
@@ -20196,6 +20445,43 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pot_of_flour"
   },
   {
+    "id": 3138,
+    "nameEn": "Potato cactus",
+    "examine": "How am I supposed to eat that?!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Potato_cactus.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "freeSpawns": [
+      "Kalphite Lair - Queen's chamber (members only)",
+      "Kalphite Lair (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Spiritual warrior#Zaros",
+        "combatLevel": null,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Kalphite Queen",
+        "combatLevel": 333,
+        "rate": "8/126"
+      },
+      {
+        "monster": "Blood Reaver",
+        "combatLevel": 174,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Undead Druid",
+        "combatLevel": 105,
+        "rate": "2/100"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Potato_cactus"
+  },
+  {
     "id": 5318,
     "nameEn": "Potato seed",
     "examine": "A potato seed - plant in an allotment.",
@@ -20705,6 +20991,136 @@
     "highAlch": 15,
     "lowAlch": 10,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ranarr_weed"
+  },
+  {
+    "id": 173,
+    "nameEn": "Ranging potion(1)",
+    "examine": "1 dose of ranging potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ranging_potion(1).png",
+    "value": 144,
+    "highAlch": 86,
+    "lowAlch": 57,
+    "dropSources": [
+      {
+        "monster": "Scurrius#non-MVP",
+        "combatLevel": null,
+        "rate": "3/33"
+      },
+      {
+        "monster": "Scurrius#MVP",
+        "combatLevel": null,
+        "rate": "3/100"
+      },
+      {
+        "monster": "Elite Black Knight",
+        "combatLevel": 138,
+        "rate": "3/122"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranging_potion"
+  },
+  {
+    "id": 171,
+    "nameEn": "Ranging potion(2)",
+    "examine": "2 doses of ranging potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ranging_potion(2).png",
+    "value": 216,
+    "highAlch": 129,
+    "lowAlch": 86,
+    "dropSources": [
+      {
+        "monster": "Spiritual ranger#Zaros",
+        "combatLevel": null,
+        "rate": "11/128"
+      },
+      {
+        "monster": "Grotesque Guardians",
+        "combatLevel": null,
+        "rate": "6/142"
+      },
+      {
+        "monster": "The Leviathan",
+        "combatLevel": 593,
+        "rate": "1/5.4"
+      },
+      {
+        "monster": "Spindel",
+        "combatLevel": 302,
+        "rate": "5/54"
+      },
+      {
+        "monster": "Callisto",
+        "combatLevel": 470,
+        "rate": "1/18"
+      },
+      {
+        "monster": "Vet'ion",
+        "combatLevel": 454,
+        "rate": "1/18"
+      },
+      {
+        "monster": "Venenatis",
+        "combatLevel": 464,
+        "rate": "1/18"
+      },
+      {
+        "monster": "Artio",
+        "combatLevel": 320,
+        "rate": "1/18"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranging_potion"
+  },
+  {
+    "id": 169,
+    "nameEn": "Ranging potion(3)",
+    "examine": "3 doses of ranging potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ranging_potion(3).png",
+    "value": 288,
+    "highAlch": 172,
+    "lowAlch": 115,
+    "dropSources": [
+      {
+        "monster": "Zombie (Tarn's Lair)#Medium level",
+        "combatLevel": null,
+        "rate": "5/128"
+      },
+      {
+        "monster": "Kalphite Queen",
+        "combatLevel": 333,
+        "rate": "1/9"
+      },
+      {
+        "monster": "Phantom Muspah",
+        "combatLevel": 741,
+        "rate": "1/9"
+      },
+      {
+        "monster": "Alchemical Hydra",
+        "combatLevel": 426,
+        "rate": "7/101"
+      },
+      {
+        "monster": "Kree'arra",
+        "combatLevel": 580,
+        "rate": "8/127"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranging_potion"
+  },
+  {
+    "id": 2444,
+    "nameEn": "Ranging potion(4)",
+    "examine": "4 doses of ranging potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ranging_potion(4).png",
+    "value": 360,
+    "highAlch": 216,
+    "lowAlch": 144,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ranging_potion"
   },
   {
     "id": 300,
@@ -28767,6 +29183,50 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Super_defence"
   },
   {
+    "id": 3022,
+    "nameEn": "Super energy(1)",
+    "examine": "1 dose of super energy potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_energy(1).png",
+    "value": 90,
+    "highAlch": 54,
+    "lowAlch": 36,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_energy"
+  },
+  {
+    "id": 3020,
+    "nameEn": "Super energy(2)",
+    "examine": "2 doses of super energy potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_energy(2).png",
+    "value": 160,
+    "highAlch": 96,
+    "lowAlch": 64,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_energy"
+  },
+  {
+    "id": 3018,
+    "nameEn": "Super energy(3)",
+    "examine": "3 doses of super energy potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_energy(3).png",
+    "value": 230,
+    "highAlch": 138,
+    "lowAlch": 92,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_energy"
+  },
+  {
+    "id": 3016,
+    "nameEn": "Super energy(4)",
+    "examine": "4 doses of super energy potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_energy(4).png",
+    "value": 300,
+    "highAlch": 180,
+    "lowAlch": 120,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_energy"
+  },
+  {
     "id": 3030,
     "nameEn": "Super restore(1)",
     "examine": "1 dose of super restore potion.",
@@ -29015,6 +29475,87 @@
     "highAlch": 165,
     "lowAlch": 110,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Super_strength"
+  },
+  {
+    "id": 185,
+    "nameEn": "Superantipoison(1)",
+    "examine": "1 dose of super antipoison potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Superantipoison(1).png",
+    "value": 144,
+    "highAlch": 86,
+    "lowAlch": 57,
+    "freeSpawns": [
+      "Observatory Dungeon entrance (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Superantipoison"
+  },
+  {
+    "id": 183,
+    "nameEn": "Superantipoison(2)",
+    "examine": "2 doses of super antipoison potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Superantipoison(2).png",
+    "value": 216,
+    "highAlch": 129,
+    "lowAlch": 86,
+    "dropSources": [
+      {
+        "monster": "Kalphite Queen",
+        "combatLevel": 333,
+        "rate": "1/9"
+      },
+      {
+        "monster": "Temple Spider",
+        "combatLevel": 75,
+        "rate": "8/100"
+      },
+      {
+        "monster": "Tribesman",
+        "combatLevel": 32,
+        "rate": "3/138"
+      },
+      {
+        "monster": "Tribeswoman",
+        "combatLevel": 32,
+        "rate": "3/138"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Superantipoison"
+  },
+  {
+    "id": 181,
+    "nameEn": "Superantipoison(3)",
+    "examine": "3 doses of super antipoison potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Superantipoison(3).png",
+    "value": 288,
+    "highAlch": 172,
+    "lowAlch": 115,
+    "dropSources": [
+      {
+        "monster": "Tribesman",
+        "combatLevel": 32,
+        "rate": "1/138"
+      },
+      {
+        "monster": "Tribeswoman",
+        "combatLevel": 32,
+        "rate": "1/138"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Superantipoison"
+  },
+  {
+    "id": 2448,
+    "nameEn": "Superantipoison(4)",
+    "examine": "4 doses of super antipoison potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Superantipoison(4).png",
+    "value": 360,
+    "highAlch": 216,
+    "lowAlch": 144,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Superantipoison"
   },
   {
     "id": 6034,
@@ -31871,6 +32412,65 @@
     "highAlch": 60,
     "lowAlch": 40,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Willow_shortbow_(u)"
+  },
+  {
+    "id": 245,
+    "nameEn": "Wine of Zamorak",
+    "examine": "An evil wine for an evil god.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Wine_of_Zamorak.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "freeSpawns": [
+      "Asgarnia - Chaos Temple",
+      "Asgarnia - Chaos Temple (1st floor)",
+      "Wilderness - Chaos Temple",
+      "Wilderness - Deep Wilderness Dungeon (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Greater Nechryael#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "2/112"
+      },
+      {
+        "monster": "Greater Nechryael#Regular",
+        "combatLevel": null,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Nechryarch#Greater",
+        "combatLevel": null,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Kalphite Queen",
+        "combatLevel": 333,
+        "rate": "10/126"
+      },
+      {
+        "monster": "Balfrug Kreeyath",
+        "combatLevel": 151,
+        "rate": "8/127"
+      },
+      {
+        "monster": "Zakl'n Gritch",
+        "combatLevel": 142,
+        "rate": "8/127"
+      },
+      {
+        "monster": "Tstanon Karlak",
+        "combatLevel": 145,
+        "rate": "8/127"
+      },
+      {
+        "monster": "Chaos Fanatic",
+        "combatLevel": 202,
+        "rate": "6/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Wine_of_Zamorak"
   },
   {
     "id": 1017,

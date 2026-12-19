@@ -1,16 +1,46 @@
 {
- "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18",
+ "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18; herblore potions added 2026-12-19",
  "prices": {
-  "Amylase crystal": { "buy": 397, "sell": 391 },
-  "Saradomin brew(4)": { "buy": 5700, "sell": 5624 },
-  "Super restore(4)": { "buy": 8500, "sell": 8497 },
-  "Chinchompa": { "buy": 895, "sell": 853 },
-  "Hallowfell": { "buy": 1690928, "sell": 1626281 },
-  "Lava rune": { "buy": 40, "sell": 37 },
-  "Long kebbit spike": { "buy": 50, "sell": 46 },
-  "Ring of pursuit": { "buy": 1390, "sell": 1390 },
-  "Sulphur blades": { "buy": 48505, "sell": 41753 },
-  "Teak plank": { "buy": 870, "sell": 854 },
+  "Amylase crystal": {
+   "buy": 397,
+   "sell": 391
+  },
+  "Saradomin brew(4)": {
+   "buy": 5700,
+   "sell": 5624
+  },
+  "Super restore(4)": {
+   "buy": 8500,
+   "sell": 8497
+  },
+  "Chinchompa": {
+   "buy": 895,
+   "sell": 853
+  },
+  "Hallowfell": {
+   "buy": 1690928,
+   "sell": 1626281
+  },
+  "Lava rune": {
+   "buy": 40,
+   "sell": 37
+  },
+  "Long kebbit spike": {
+   "buy": 50,
+   "sell": 46
+  },
+  "Ring of pursuit": {
+   "buy": 1390,
+   "sell": 1390
+  },
+  "Sulphur blades": {
+   "buy": 48505,
+   "sell": 41753
+  },
+  "Teak plank": {
+   "buy": 870,
+   "sell": 854
+  },
   "Adamant 2h sword": {
    "buy": 3670,
    "sell": 3519
@@ -296,7 +326,7 @@
    "sell": 274
   },
   "Bronze longsword": {
-   "buy": 106,
+   "buy": 114,
    "sell": 90
   },
   "Bronze mace": {
@@ -1278,10 +1308,6 @@
   "Yak-hide armour (legs)": {
    "buy": 462,
    "sell": 200
-  },
-  "Bronze longsword": {
-   "buy": 114,
-   "sell": 90
   },
   "Pot of cream": {
    "buy": 40,
@@ -3511,38 +3537,169 @@
    "buy": 136,
    "sell": 131
   },
-  "Dragon scimitar": { "buy": 59266, "sell": 59250 },
-  "Dragon warhammer": { "buy": 11338816, "sell": 10984934 },
-  "Dragon battleaxe": { "buy": 119500, "sell": 119400 },
-  "Dragon 2h sword": { "buy": 134750, "sell": 130030 },
-  "Dragon axe": { "buy": 65000, "sell": 58000 },
-  "Dragon pickaxe": { "buy": 619505, "sell": 603397 },
-  "Dragon full helm": { "buy": 40130006, "sell": 38609672 },
-  "Dragon med helm": { "buy": 58772, "sell": 58550 },
-  "Dragon platebody": { "buy": 2170000, "sell": 2125536 },
-  "Dragon chainbody": { "buy": 181000, "sell": 166100 },
-  "Dragon platelegs": { "buy": 161142, "sell": 160900 },
-  "Dragon plateskirt": { "buy": 165220, "sell": 161023 },
-  "Dragon kiteshield": { "buy": 58498000, "sell": 55334576 },
-  "Dragon sq shield": { "buy": 309316, "sell": 299007 },
-  "Granite (500g)": { "buy": 686, "sell": 90 },
-  "Purple dye": { "buy": 469, "sell": 250 },
-  "Raw slimy eel": { "buy": 37, "sell": 12 },
-  "Mist rune": { "buy": 76, "sell": 74 },
-  "Airtight pot": { "buy": 1900, "sell": 1201 },
-  "Mirror shield": { "buy": 5363, "sell": 5098 },
-  "Facemask": { "buy": 2500, "sell": 420 },
-  "Garlic powder": { "buy": 22, "sell": 20 },
-  "Ring of life": { "buy": 1785, "sell": 1714 },
-  "Crossbow": { "buy": 206, "sell": 50 },
-  "Mith grapple": { "buy": 1449, "sell": 1143 },
-  "Insulated boots": { "buy": 741, "sell": 500 },
-  "Weeds": { "buy": 214, "sell": 213 },
-  "Barley malt": { "buy": 1275, "sell": 1228 },
-  "Ale yeast": { "buy": 4352, "sell": 1513 },
-  "Uncut opal": { "buy": 44, "sell": 38 },
-  "Big fishing net": { "buy": 311, "sell": 10 },
-  "Enchant emerald or jade": { "buy": 952, "sell": 595 },
-  "Bronze crossbow": { "buy": 611, "sell": 241 }
+  "Dragon scimitar": {
+   "buy": 59266,
+   "sell": 59250
+  },
+  "Dragon warhammer": {
+   "buy": 11338816,
+   "sell": 10984934
+  },
+  "Dragon battleaxe": {
+   "buy": 119500,
+   "sell": 119400
+  },
+  "Dragon 2h sword": {
+   "buy": 134750,
+   "sell": 130030
+  },
+  "Dragon axe": {
+   "buy": 65000,
+   "sell": 58000
+  },
+  "Dragon pickaxe": {
+   "buy": 619505,
+   "sell": 603397
+  },
+  "Dragon full helm": {
+   "buy": 40130006,
+   "sell": 38609672
+  },
+  "Dragon med helm": {
+   "buy": 58772,
+   "sell": 58550
+  },
+  "Dragon platebody": {
+   "buy": 2170000,
+   "sell": 2125536
+  },
+  "Dragon chainbody": {
+   "buy": 181000,
+   "sell": 166100
+  },
+  "Dragon platelegs": {
+   "buy": 161142,
+   "sell": 160900
+  },
+  "Dragon plateskirt": {
+   "buy": 165220,
+   "sell": 161023
+  },
+  "Dragon kiteshield": {
+   "buy": 58498000,
+   "sell": 55334576
+  },
+  "Dragon sq shield": {
+   "buy": 309316,
+   "sell": 299007
+  },
+  "Granite (500g)": {
+   "buy": 686,
+   "sell": 90
+  },
+  "Purple dye": {
+   "buy": 469,
+   "sell": 250
+  },
+  "Raw slimy eel": {
+   "buy": 37,
+   "sell": 12
+  },
+  "Mist rune": {
+   "buy": 76,
+   "sell": 74
+  },
+  "Airtight pot": {
+   "buy": 1900,
+   "sell": 1201
+  },
+  "Mirror shield": {
+   "buy": 5363,
+   "sell": 5098
+  },
+  "Facemask": {
+   "buy": 2500,
+   "sell": 420
+  },
+  "Garlic powder": {
+   "buy": 22,
+   "sell": 20
+  },
+  "Ring of life": {
+   "buy": 1785,
+   "sell": 1714
+  },
+  "Crossbow": {
+   "buy": 206,
+   "sell": 50
+  },
+  "Mith grapple": {
+   "buy": 1449,
+   "sell": 1143
+  },
+  "Insulated boots": {
+   "buy": 741,
+   "sell": 500
+  },
+  "Weeds": {
+   "buy": 214,
+   "sell": 213
+  },
+  "Barley malt": {
+   "buy": 1275,
+   "sell": 1228
+  },
+  "Ale yeast": {
+   "buy": 4352,
+   "sell": 1513
+  },
+  "Uncut opal": {
+   "buy": 44,
+   "sell": 38
+  },
+  "Big fishing net": {
+   "buy": 311,
+   "sell": 10
+  },
+  "Enchant emerald or jade": {
+   "buy": 952,
+   "sell": 595
+  },
+  "Bronze crossbow": {
+   "buy": 611,
+   "sell": 241
+  },
+  "Dragon scale dust": {
+   "buy": 66,
+   "sell": 61
+  },
+  "Restore potion(3)": {
+   "buy": 34,
+   "sell": 20
+  },
+  "Combat potion(3)": {
+   "buy": 106,
+   "sell": 77
+  },
+  "Superantipoison(3)": {
+   "buy": 1299,
+   "sell": 1266
+  },
+  "Super energy(3)": {
+   "buy": 2280,
+   "sell": 1920
+  },
+  "Antifire potion(3)": {
+   "buy": 712,
+   "sell": 750
+  },
+  "Ranging potion(3)": {
+   "buy": 1631,
+   "sell": 1582
+  },
+  "Magic potion(3)": {
+   "buy": 71,
+   "sell": 56
+  }
  }
 }

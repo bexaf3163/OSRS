@@ -3660,6 +3660,222 @@
       "source": "https://oldschool.runescape.wiki/w/Saradomin_brew"
     },
     {
+      "id": "he-restore-potion",
+      "skill": "herblore",
+      "level": 22,
+      "xp": 62.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Harralander potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Red spiders' eggs",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Restore potion(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Restore_potion"
+    },
+    {
+      "id": "he-energy-potion",
+      "skill": "herblore",
+      "level": 26,
+      "xp": 67.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Harralander potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Chocolate dust",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Energy potion(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Energy_potion"
+    },
+    {
+      "id": "he-combat-potion",
+      "skill": "herblore",
+      "level": 36,
+      "xp": 84,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Harralander potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Goat horn dust",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Combat potion(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Combat_potion"
+    },
+    {
+      "id": "he-super-antipoison",
+      "skill": "herblore",
+      "level": 48,
+      "xp": 106.3,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Irit potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Unicorn horn dust",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Superantipoison(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Superantipoison"
+    },
+    {
+      "id": "he-super-energy",
+      "skill": "herblore",
+      "level": 52,
+      "xp": 117.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Avantoe potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Mort myre fungus",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Super energy(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Super_energy"
+    },
+    {
+      "id": "he-antifire-potion",
+      "skill": "herblore",
+      "level": 69,
+      "xp": 157.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Lantadyme potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Dragon scale dust",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Antifire potion(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Antifire_potion"
+    },
+    {
+      "id": "he-ranging-potion",
+      "skill": "herblore",
+      "level": 72,
+      "xp": 162.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Dwarf weed potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Wine of Zamorak",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Ranging potion(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Ranging_potion"
+    },
+    {
+      "id": "he-magic-potion",
+      "skill": "herblore",
+      "level": 76,
+      "xp": 172.5,
+      "ticks": 2,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Lantadyme potion (unf)",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Potato cactus",
+          "qty": 1,
+          "stacks": false
+        }
+      ],
+      "output": {
+        "name": "Magic potion(3)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Magic_potion"
+    },
+    {
       "id": "he-clean-guam",
       "skill": "herblore",
       "level": 3,
@@ -5007,7 +5223,12 @@
       "he-defence-potion",
       "he-prayer-potion",
       "he-super-attack",
-      "he-super-strength"
+      "he-super-strength",
+      "he-restore-potion",
+      "he-energy-potion",
+      "he-combat-potion",
+      "he-super-antipoison",
+      "he-super-energy"
     ],
     "he-high": [
       "he-super-attack",
@@ -5015,7 +5236,10 @@
       "he-super-restore",
       "he-super-defence",
       "he-zamorak-brew",
-      "he-saradomin-brew"
+      "he-saradomin-brew",
+      "he-antifire-potion",
+      "he-ranging-potion",
+      "he-magic-potion"
     ],
     "he-clean": [
       "he-clean-guam",
