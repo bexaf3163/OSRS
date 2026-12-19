@@ -108,6 +108,10 @@ describe('Slayer', () => {
     expect(strong.xph[1]).toBeLessThanOrEqual(meleeDamagePerHour(at(99, 85))! + 1);
     expect(weak.xph[1]).toBeLessThan(strong.xph[1]);
     expect(slayerRate(method('sl-nieve'), 'slayer', { ...at(99, 85), mode: 'f2p' })).toBeNull();
+    // Vannaka's low tasks have no Wiki rate: the player's own kills of each task's monster time them.
+    const vannaka = slayerRate(method('sl-vannaka'), 'slayer', at(50, 20), market)!;
+    expect(vannaka.xph[1]).toBeGreaterThan(0);
+    expect(vannaka.xph[1]).toBeLessThanOrEqual(meleeDamagePerHour(at(50, 20))! + 1);
   });
 
   it('a Slayer plan wears the melee kit it buys all the way to 99, as a melee plan does', async () => {

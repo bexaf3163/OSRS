@@ -82,8 +82,8 @@ export const DEFAULT_FOOD_SLOTS = 26;
 /** A foe that never dies (the Gemstone Crab): no kills, food or bank trips to model, so its fights need no combat preparation check. */
 export const endlessFoe = (name: string): CombatFoe | undefined => COMBAT_FOES.find((f) => f.name === name && f.endless);
 
-export function foeVariants(name: string): CombatFoe[] {
-  return COMBAT_FOES.filter((f) => f.name === name && !f.members);
+export function foeVariants(name: string, members = false): CombatFoe[] {
+  return COMBAT_FOES.filter((f) => f.name === name && (members || !f.members));
 }
 
 /** Why an opponent is not safe for this much health: a hit of more than half of it, or a special attack and a hit together. Null - safe. */

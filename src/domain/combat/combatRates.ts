@@ -262,7 +262,7 @@ export function killPace(m: TrainingMethod, skill: string, state: PlayerState, p
   return r ? { secondsPerKill: r.secondsPerKill, foodPerKill: r.foodPerKill ?? 0, food: r.food ?? null } : null;
 }
 
-function meleeRate(npc: string, skill: 'attack' | 'strength' | 'defence', state: PlayerState, prices?: PriceView | null): KillRate | null {
+export function meleeRate(npc: string, skill: 'attack' | 'strength' | 'defence', state: PlayerState, prices?: PriceView | null, members = false): KillRate | null {
   const lv = { attack: levelOf(state, 'attack'), strength: levelOf(state, 'strength'), defence: levelOf(state, 'defence'), hitpoints: levelOf(state, 'hitpoints') };
   if (Object.values(lv).some((v) => v === undefined)) return null;
   const levels = lv as { attack: number; strength: number; defence: number; hitpoints: number };
@@ -272,7 +272,7 @@ function meleeRate(npc: string, skill: 'attack' | 'strength' | 'defence', state:
   const terms = termsOf(npc);
   const from = xpForLevel(levels[skill]);
   const to = xpForLevel(Math.min(99, levels[skill] + MELEE_LEVELS));
-  const best = foeVariants(npc).filter(atLevels).filter((f) => !unsafe(f, terms, levels.hitpoints)).flatMap((foe) => {
+  const best = foeVariants(npc, members).filter(atLevels).filter((f) => !unsafe(f, terms, levels.hitpoints)).flatMap((foe) => {
     const e = estimateCombat({
       foe, levels, goals: [{ skill, exp: to }], weapon: gear.weapon, neck: gear.neck, armour: gear.armour, unknownPieces: gear.unknown, food,
       xp: { [skill]: from }, ...terms,

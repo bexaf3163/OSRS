@@ -22,10 +22,13 @@ const COMPANY = Object.values((JSON.parse(readFileSync(`${root}src/data/authored
 /** The Money engine's combat methods (fundingMethods.json): their kills are timed by the same estimate (abyssal walkers for a pouch). */
 const FUNDING_FOES = (JSON.parse(readFileSync(`${root}src/data/authored/fundingMethods.json`, 'utf8')) as { methods: { combat?: { foe: string } }[] }).methods
   .flatMap((m) => m.combat ? [m.combat.foe] : []);
+/** The monsters of Slayer tasks the Wiki gives no rate, whose kills time the task (slayerRates.ts, build-slayer.ts). */
+const SLAYER_FOES = Object.values((JSON.parse(readFileSync(`${root}src/data/generated/slayer.json`, 'utf8')) as { masters: Record<string, { tasks: { foe?: string }[] }> }).masters)
+  .flatMap((m) => m.tasks.flatMap((t) => t.foe ?? []));
 const PAGES = [...new Set([...STEPS.flatMap((s) => [...(s.foes ?? []), ...(s.threats ?? [])]),
   ...METHODS.filter((m) => [m.skill].flat().some((s) => COMBAT.has(s))).flatMap((m) => m.npcNames ?? []), ...TRAINER_FOES, ...COMPANY,
   // A fight the route walks past (combat audit S3-02), so no step names it as its foe.
-  'Black Knight', ...FUNDING_FOES])];
+  'Black Knight', ...FUNDING_FOES, ...SLAYER_FOES])];
 
 
 /** The infobox fields as written: "|hitpoints1 = 10". */

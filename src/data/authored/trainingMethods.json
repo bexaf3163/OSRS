@@ -3842,11 +3842,19 @@
       ]
     },
     {
+      "id": "sl-vannaka", "skill": ["slayer"], "from": 1, "to": null, "name": "Vannaka's Slayer tasks", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 40 }],
+      "effort": "medium", "cost": "free", "risk": "low",
+      "where": "Vannaka in Edgeville Dungeon gives the task; kill the assigned monsters in melee",
+      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often he gives it, and never above the damage your own melee deals an hour. A task the Wiki gives no rate counts the hitpoints of the monsters your own melee kills in an hour. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Vannaka", "place": "Edgeville"
+    },
+    {
       "id": "sl-chaeldar", "skill": ["slayer"], "from": 1, "to": null, "name": "Chaeldar's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 70 }, { "type": "quest", "quest": "Lost City" }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Chaeldar in Zanaris gives the task; kill the assigned monsters in melee",
-      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often she gives it, and never above the damage your own melee deals an hour. Travel, food and potions are not counted.",
+      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often she gives it, and never above the damage your own melee deals an hour. A task the Wiki gives no rate counts the hitpoints of the monsters your own melee kills in an hour. Travel, food and potions are not counted.",
       "url": "https://oldschool.runescape.wiki/w/Chaeldar", "place": "Zanaris"
     },
     {
@@ -3854,7 +3862,7 @@
       "needs": [{ "type": "skill", "skill": "combat", "min": 75 }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Konar quo Maten on Mount Karuulm gives the task and the area to kill it in; kill the assigned monsters in melee",
-      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often she gives it, and never above the damage your own melee deals an hour. Travel, food and potions are not counted.",
+      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often she gives it, and never above the damage your own melee deals an hour. A task the Wiki gives no rate counts the hitpoints of the monsters your own melee kills in an hour. Travel, food and potions are not counted.",
       "url": "https://oldschool.runescape.wiki/w/Konar_quo_Maten", "place": "Mount Karuulm"
     },
     {
@@ -3862,7 +3870,7 @@
       "needs": [{ "type": "skill", "skill": "combat", "min": 85 }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Nieve in the Tree Gnome Stronghold gives the task; kill the assigned monsters in melee",
-      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often she gives it, and never above the damage your own melee deals an hour. Travel, food and potions are not counted.",
+      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often she gives it, and never above the damage your own melee deals an hour. A task the Wiki gives no rate counts the hitpoints of the monsters your own melee kills in an hour. Travel, food and potions are not counted.",
       "url": "https://oldschool.runescape.wiki/w/Nieve/Slayer_assignments", "place": "Tree Gnome Stronghold"
     },
     {
@@ -3870,7 +3878,7 @@
       "needs": [{ "type": "skill", "skill": "combat", "min": 100 }, { "type": "skill", "skill": "slayer", "min": 50 }, { "type": "quest", "quest": "Shilo Village" }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Duradel in Shilo Village gives the task; kill the assigned monsters in melee",
-      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often he gives it, and never above the damage your own melee deals an hour. Travel, food and potions are not counted.",
+      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often he gives it, and never above the damage your own melee deals an hour. A task the Wiki gives no rate counts the hitpoints of the monsters your own melee kills in an hour. Travel, food and potions are not counted.",
       "url": "https://oldschool.runescape.wiki/w/Duradel/Slayer_assignments", "place": "Shilo Village"
     },
     {

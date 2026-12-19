@@ -1,7 +1,499 @@
 {
   "source": "OSRS Wiki Slayer master assignment tables and Slayer training task summary (melee XP an hour), scripts/data/build-slayer.ts",
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-19",
   "masters": {
+    "sl-vannaka": {
+      "name": "Vannaka",
+      "tasks": [
+        {
+          "monster": "Aberrant spectres",
+          "weight": 8,
+          "skills": {
+            "slayer": 60,
+            "combat": 65
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Aberrant spectre"
+        },
+        {
+          "monster": "Abyssal demons",
+          "weight": 5,
+          "skills": {
+            "slayer": 85,
+            "combat": 85
+          },
+          "quests": [
+            "Priest in Peril",
+            "Fairytale II - Cure a Queen"
+          ],
+          "anyQuest": true,
+          "foe": "Abyssal demon"
+        },
+        {
+          "monster": "Ankou",
+          "weight": 8,
+          "skills": {
+            "combat": 40
+          },
+          "quests": [],
+          "foe": "Ankou"
+        },
+        {
+          "monster": "Basilisks",
+          "weight": 8,
+          "skills": {
+            "slayer": 40,
+            "combat": 40,
+            "defence": 20
+          },
+          "quests": [],
+          "foe": "Basilisk"
+        },
+        {
+          "monster": "Bloodveld",
+          "weight": 8,
+          "skills": {
+            "slayer": 50,
+            "combat": 50
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Bloodveld"
+        },
+        {
+          "monster": "Blue dragons",
+          "weight": 7,
+          "skills": {
+            "combat": 65
+          },
+          "quests": [
+            "Dragon Slayer I"
+          ],
+          "foe": "Blue dragon"
+        },
+        {
+          "monster": "Brine rats",
+          "weight": 7,
+          "skills": {
+            "slayer": 47,
+            "combat": 45
+          },
+          "quests": [
+            "Olaf's Quest"
+          ],
+          "foe": "Brine rat"
+        },
+        {
+          "monster": "Cockatrice",
+          "weight": 8,
+          "skills": {
+            "slayer": 25,
+            "combat": 25,
+            "defence": 20
+          },
+          "quests": [],
+          "foe": "Cockatrice"
+        },
+        {
+          "monster": "Crabs",
+          "weight": 8,
+          "skills": {},
+          "quests": [],
+          "foe": "Sand Crab"
+        },
+        {
+          "monster": "Crocodiles",
+          "weight": 6,
+          "skills": {
+            "combat": 50
+          },
+          "quests": [],
+          "foe": "Crocodile"
+        },
+        {
+          "monster": "Dagannoth",
+          "weight": 7,
+          "skills": {
+            "combat": 75
+          },
+          "quests": [
+            "Horror from the Deep"
+          ],
+          "foe": "Dagannoth"
+        },
+        {
+          "monster": "Dust devils",
+          "weight": 8,
+          "skills": {
+            "slayer": 65,
+            "combat": 70
+          },
+          "quests": [
+            "Desert Treasure I"
+          ],
+          "foe": "Dust devil"
+        },
+        {
+          "monster": "Elves",
+          "weight": 7,
+          "skills": {
+            "combat": 70
+          },
+          "quests": [
+            "Regicide"
+          ],
+          "foe": "Elf Warrior"
+        },
+        {
+          "monster": "Fever spiders",
+          "weight": 7,
+          "skills": {
+            "slayer": 42,
+            "combat": 40
+          },
+          "quests": [
+            "Rum Deal"
+          ],
+          "foe": "Fever spider"
+        },
+        {
+          "monster": "Fire giants",
+          "weight": 7,
+          "skills": {
+            "combat": 65
+          },
+          "quests": [],
+          "foe": "Fire giant"
+        },
+        {
+          "monster": "Gargoyles",
+          "weight": 5,
+          "skills": {
+            "slayer": 75,
+            "combat": 80
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Gargoyle"
+        },
+        {
+          "monster": "Ghouls",
+          "weight": 7,
+          "skills": {
+            "combat": 25
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Ghoul"
+        },
+        {
+          "monster": "Gryphons",
+          "weight": 10,
+          "skills": {
+            "slayer": 51,
+            "sailing": 45
+          },
+          "quests": [
+            "Troubled Tortugans"
+          ],
+          "foe": "Gryphon"
+        },
+        {
+          "monster": "Harpie Bug Swarms",
+          "weight": 8,
+          "skills": {
+            "slayer": 33,
+            "combat": 45,
+            "firemaking": 33
+          },
+          "quests": [],
+          "foe": "Harpie Bug Swarm"
+        },
+        {
+          "monster": "Hellhounds",
+          "weight": 7,
+          "skills": {
+            "combat": 75
+          },
+          "quests": [],
+          "foe": "Hellhound"
+        },
+        {
+          "monster": "Hill Giants",
+          "weight": 7,
+          "skills": {
+            "combat": 25
+          },
+          "quests": [],
+          "foe": "Hill Giant"
+        },
+        {
+          "monster": "Hobgoblins",
+          "weight": 7,
+          "skills": {
+            "combat": 20
+          },
+          "quests": [],
+          "foe": "Hobgoblin"
+        },
+        {
+          "monster": "Ice giants",
+          "weight": 7,
+          "skills": {
+            "combat": 50
+          },
+          "quests": [],
+          "foe": "Ice giant"
+        },
+        {
+          "monster": "Ice warriors",
+          "weight": 7,
+          "skills": {
+            "combat": 45
+          },
+          "quests": [],
+          "foe": "Ice warrior"
+        },
+        {
+          "monster": "Infernal Mages",
+          "weight": 8,
+          "skills": {
+            "slayer": 45,
+            "combat": 40
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Infernal Mage"
+        },
+        {
+          "monster": "Jellies",
+          "weight": 8,
+          "skills": {
+            "slayer": 52,
+            "combat": 57
+          },
+          "quests": [],
+          "foe": "Jelly"
+        },
+        {
+          "monster": "Jungle horrors",
+          "weight": 8,
+          "skills": {
+            "combat": 65
+          },
+          "quests": [
+            "Cabin Fever"
+          ],
+          "foe": "Jungle horror"
+        },
+        {
+          "monster": "Kalphite",
+          "weight": 7,
+          "skills": {
+            "combat": 15
+          },
+          "quests": [],
+          "foe": "Kalphite Worker"
+        },
+        {
+          "monster": "Kurask",
+          "weight": 7,
+          "skills": {
+            "slayer": 70,
+            "combat": 65
+          },
+          "quests": [],
+          "foe": "Kurask"
+        },
+        {
+          "monster": "Lesser demons",
+          "weight": 7,
+          "skills": {
+            "combat": 60
+          },
+          "quests": [],
+          "foe": "Lesser demon"
+        },
+        {
+          "monster": "Mogres",
+          "weight": 7,
+          "skills": {
+            "slayer": 32,
+            "combat": 30
+          },
+          "quests": [
+            "Skippy and the Mogres"
+          ],
+          "foe": "Mogre"
+        },
+        {
+          "monster": "Molanisks",
+          "weight": 7,
+          "skills": {
+            "slayer": 39,
+            "combat": 50
+          },
+          "quests": [
+            "Death to the Dorgeshuun"
+          ],
+          "foe": "Molanisk"
+        },
+        {
+          "monster": "Moss giants",
+          "weight": 7,
+          "skills": {
+            "combat": 40
+          },
+          "quests": [],
+          "foe": "Moss giant"
+        },
+        {
+          "monster": "Nechryael",
+          "weight": 5,
+          "skills": {
+            "slayer": 80,
+            "combat": 85
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Nechryael"
+        },
+        {
+          "monster": "Ogres",
+          "weight": 7,
+          "skills": {
+            "combat": 40
+          },
+          "quests": [],
+          "foe": "Ogre"
+        },
+        {
+          "monster": "Otherworldly beings",
+          "weight": 8,
+          "skills": {
+            "combat": 40
+          },
+          "quests": [
+            "Lost City"
+          ],
+          "foe": "Otherworldly being"
+        },
+        {
+          "monster": "Pyrefiends",
+          "weight": 8,
+          "skills": {
+            "slayer": 30,
+            "combat": 25
+          },
+          "quests": [],
+          "foe": "Pyrefiend"
+        },
+        {
+          "monster": "Sea snakes",
+          "weight": 6,
+          "skills": {
+            "slayer": 40,
+            "combat": 50
+          },
+          "quests": [
+            "Royal Trouble"
+          ],
+          "foe": "Sea Snake Young"
+        },
+        {
+          "monster": "Shades",
+          "weight": 8,
+          "skills": {
+            "combat": 30
+          },
+          "quests": [],
+          "foe": "Loar Shade"
+        },
+        {
+          "monster": "Shadow warriors",
+          "weight": 8,
+          "skills": {
+            "combat": 60
+          },
+          "quests": [
+            "Legends' Quest"
+          ],
+          "foe": "Shadow warrior"
+        },
+        {
+          "monster": "Spiritual creatures",
+          "weight": 8,
+          "skills": {
+            "slayer": 63,
+            "combat": 60
+          },
+          "quests": [
+            "Death Plateau"
+          ],
+          "foe": "Spiritual warrior"
+        },
+        {
+          "monster": "Terror dogs",
+          "weight": 6,
+          "skills": {
+            "slayer": 40,
+            "combat": 60
+          },
+          "quests": [
+            "Haunted Mine"
+          ],
+          "foe": "Terror dog"
+        },
+        {
+          "monster": "Trolls",
+          "weight": 7,
+          "skills": {
+            "combat": 60
+          },
+          "quests": [],
+          "foe": "Mountain troll"
+        },
+        {
+          "monster": "Turoth",
+          "weight": 8,
+          "skills": {
+            "slayer": 55,
+            "combat": 60
+          },
+          "quests": [],
+          "foe": "Turoth"
+        },
+        {
+          "monster": "Vampyres",
+          "weight": 7,
+          "skills": {
+            "combat": 35
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Feral Vampyre"
+        },
+        {
+          "monster": "Werewolves",
+          "weight": 7,
+          "skills": {
+            "combat": 60
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Werewolf"
+        }
+      ]
+    },
     "sl-chaeldar": {
       "name": "Chaeldar",
       "tasks": [
@@ -14,7 +506,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Aberrant spectre"
         },
         {
           "monster": "Abyssal demons",
@@ -27,7 +520,8 @@
             "Priest in Peril",
             "Fairytale II - Cure a Queen"
           ],
-          "anyQuest": true
+          "anyQuest": true,
+          "foe": "Abyssal demon"
         },
         {
           "monster": "Basilisks",
@@ -37,7 +531,8 @@
             "combat": 40,
             "defence": 20
           },
-          "quests": []
+          "quests": [],
+          "foe": "Basilisk"
         },
         {
           "monster": "Black demons",
@@ -45,7 +540,8 @@
           "skills": {
             "combat": 80
           },
-          "quests": []
+          "quests": [],
+          "foe": "Black demon"
         },
         {
           "monster": "Bloodveld",
@@ -56,7 +552,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Bloodveld"
         },
         {
           "monster": "Blue dragons",
@@ -66,7 +563,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Blue dragon"
         },
         {
           "monster": "Brine rats",
@@ -77,7 +575,8 @@
           },
           "quests": [
             "Olaf's Quest"
-          ]
+          ],
+          "foe": "Brine rat"
         },
         {
           "monster": "Cave horrors",
@@ -88,7 +587,8 @@
           },
           "quests": [
             "Cabin Fever"
-          ]
+          ],
+          "foe": "Cave horror"
         },
         {
           "monster": "Cave kraken",
@@ -98,7 +598,8 @@
             "combat": 80,
             "magic": 50
           },
-          "quests": []
+          "quests": [],
+          "foe": "Cave kraken"
         },
         {
           "monster": "Crabs",
@@ -106,7 +607,8 @@
           "skills": {
             "slayer": 1
           },
-          "quests": []
+          "quests": [],
+          "foe": "Sand Crab"
         },
         {
           "monster": "Custodian stalker",
@@ -126,7 +628,8 @@
           },
           "quests": [
             "Horror from the Deep"
-          ]
+          ],
+          "foe": "Dagannoth"
         },
         {
           "monster": "Dust devils",
@@ -137,7 +640,8 @@
           },
           "quests": [
             "Desert Treasure I"
-          ]
+          ],
+          "foe": "Dust devil"
         },
         {
           "monster": "Elves",
@@ -147,7 +651,8 @@
           },
           "quests": [
             "Regicide"
-          ]
+          ],
+          "foe": "Elf Warrior"
         },
         {
           "monster": "Fever spiders",
@@ -158,7 +663,8 @@
           },
           "quests": [
             "Rum Deal"
-          ]
+          ],
+          "foe": "Fever spider"
         },
         {
           "monster": "Fire giants",
@@ -166,7 +672,8 @@
           "skills": {
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Fire giant"
         },
         {
           "monster": "Fossil Island Wyverns",
@@ -189,7 +696,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Gargoyle"
         },
         {
           "monster": "Greater demons",
@@ -197,7 +705,8 @@
           "skills": {
             "combat": 70
           },
-          "quests": []
+          "quests": [],
+          "foe": "Greater demon"
         },
         {
           "monster": "Gryphons",
@@ -208,7 +717,8 @@
           },
           "quests": [
             "Troubled Tortugans"
-          ]
+          ],
+          "foe": "Gryphon"
         },
         {
           "monster": "Hellhounds",
@@ -216,7 +726,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Hellhound"
         },
         {
           "monster": "Jellies",
@@ -225,7 +736,8 @@
             "slayer": 52,
             "combat": 57
           },
-          "quests": []
+          "quests": [],
+          "foe": "Jelly"
         },
         {
           "monster": "Jungle horrors",
@@ -235,7 +747,8 @@
           },
           "quests": [
             "Cabin Fever"
-          ]
+          ],
+          "foe": "Jungle horror"
         },
         {
           "monster": "Kalphite",
@@ -243,7 +756,8 @@
           "skills": {
             "combat": 15
           },
-          "quests": []
+          "quests": [],
+          "foe": "Kalphite Worker"
         },
         {
           "monster": "Kurask",
@@ -252,7 +766,8 @@
             "slayer": 70,
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Kurask"
         },
         {
           "monster": "Lesser demons",
@@ -260,7 +775,8 @@
           "skills": {
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Lesser demon"
         },
         {
           "monster": "Lesser Nagua",
@@ -281,7 +797,8 @@
           },
           "quests": [
             "Lost City"
-          ]
+          ],
+          "foe": "Zygomite"
         },
         {
           "monster": "Nechryael",
@@ -292,7 +809,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Nechryael"
         },
         {
           "monster": "Shadow warriors",
@@ -302,7 +820,8 @@
           },
           "quests": [
             "Legends' Quest"
-          ]
+          ],
+          "foe": "Shadow warrior"
         },
         {
           "monster": "Skeletal Wyverns",
@@ -313,7 +832,8 @@
           },
           "quests": [
             "Elemental Workshop I"
-          ]
+          ],
+          "foe": "Skeletal Wyvern"
         },
         {
           "monster": "Spiritual creatures",
@@ -324,7 +844,8 @@
           },
           "quests": [
             "Death Plateau"
-          ]
+          ],
+          "foe": "Spiritual warrior"
         },
         {
           "monster": "Trolls",
@@ -332,7 +853,8 @@
           "skills": {
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Mountain troll"
         },
         {
           "monster": "Turoth",
@@ -341,7 +863,8 @@
             "slayer": 55,
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Turoth"
         },
         {
           "monster": "Wyrms",
@@ -349,7 +872,8 @@
           "skills": {
             "slayer": 62
           },
-          "quests": []
+          "quests": [],
+          "foe": "Wyrm"
         }
       ]
     },
@@ -363,7 +887,8 @@
             "slayer": 60,
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Aberrant spectre"
         },
         {
           "monster": "Abyssal demons",
@@ -376,7 +901,8 @@
             "Priest in Peril",
             "Fairytale II - Cure a Queen"
           ],
-          "anyQuest": true
+          "anyQuest": true,
+          "foe": "Abyssal demon"
         },
         {
           "monster": "Ankou",
@@ -384,7 +910,8 @@
           "skills": {
             "combat": 40
           },
-          "quests": []
+          "quests": [],
+          "foe": "Ankou"
         },
         {
           "monster": "Black demons",
@@ -392,7 +919,8 @@
           "skills": {
             "combat": 80
           },
-          "quests": []
+          "quests": [],
+          "foe": "Black demon"
         },
         {
           "monster": "Black dragons",
@@ -402,7 +930,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Black dragon"
         },
         {
           "monster": "Bloodveld",
@@ -411,7 +940,8 @@
             "slayer": 50,
             "combat": 50
           },
-          "quests": []
+          "quests": [],
+          "foe": "Bloodveld"
         },
         {
           "monster": "Blue dragons",
@@ -422,7 +952,8 @@
           "quests": [
             "Dragon Slayer I",
             "Watchtower"
-          ]
+          ],
+          "foe": "Blue dragon"
         },
         {
           "monster": "Brine rats",
@@ -433,7 +964,8 @@
           },
           "quests": [
             "Olaf's Quest"
-          ]
+          ],
+          "foe": "Brine rat"
         },
         {
           "monster": "Cave kraken",
@@ -443,7 +975,8 @@
             "combat": 80,
             "magic": 50
           },
-          "quests": []
+          "quests": [],
+          "foe": "Cave kraken"
         },
         {
           "monster": "Dagannoth",
@@ -453,7 +986,8 @@
           },
           "quests": [
             "Horror from the Deep"
-          ]
+          ],
+          "foe": "Dagannoth"
         },
         {
           "monster": "Dark beasts",
@@ -464,7 +998,8 @@
           },
           "quests": [
             "Mourning's End Part II"
-          ]
+          ],
+          "foe": "Dark beast"
         },
         {
           "monster": "Drakes",
@@ -472,7 +1007,8 @@
           "skills": {
             "slayer": 84
           },
-          "quests": []
+          "quests": [],
+          "foe": "Drake"
         },
         {
           "monster": "Dust devils",
@@ -483,7 +1019,8 @@
           },
           "quests": [
             "Desert Treasure I"
-          ]
+          ],
+          "foe": "Dust devil"
         },
         {
           "monster": "Fire giants",
@@ -491,7 +1028,8 @@
           "skills": {
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Fire giant"
         },
         {
           "monster": "Fossil Island Wyverns",
@@ -514,7 +1052,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Gargoyle"
         },
         {
           "monster": "Greater demons",
@@ -522,7 +1061,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Greater demon"
         },
         {
           "monster": "Hellhounds",
@@ -530,7 +1070,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Hellhound"
         },
         {
           "monster": "Hydras",
@@ -538,7 +1079,8 @@
           "skills": {
             "slayer": 95
           },
-          "quests": []
+          "quests": [],
+          "foe": "Hydra"
         },
         {
           "monster": "Jellies",
@@ -547,7 +1089,8 @@
             "slayer": 52,
             "combat": 57
           },
-          "quests": []
+          "quests": [],
+          "foe": "Jelly"
         },
         {
           "monster": "Kalphite",
@@ -555,7 +1098,8 @@
           "skills": {
             "combat": 15
           },
-          "quests": []
+          "quests": [],
+          "foe": "Kalphite Worker"
         },
         {
           "monster": "Kurask",
@@ -566,7 +1110,8 @@
           },
           "quests": [
             "Song of the Elves"
-          ]
+          ],
+          "foe": "Kurask"
         },
         {
           "monster": "Lesser Nagua",
@@ -597,7 +1142,8 @@
           },
           "quests": [
             "Lost City"
-          ]
+          ],
+          "foe": "Zygomite"
         },
         {
           "monster": "Nechryael",
@@ -606,7 +1152,8 @@
             "slayer": 80,
             "combat": 85
           },
-          "quests": []
+          "quests": [],
+          "foe": "Nechryael"
         },
         {
           "monster": "Skeletal Wyverns",
@@ -617,7 +1164,8 @@
           },
           "quests": [
             "Elemental Workshop I"
-          ]
+          ],
+          "foe": "Skeletal Wyvern"
         },
         {
           "monster": "Smoke devils",
@@ -626,7 +1174,8 @@
             "slayer": 93,
             "combat": 85
           },
-          "quests": []
+          "quests": [],
+          "foe": "Smoke devil"
         },
         {
           "monster": "Trolls",
@@ -634,7 +1183,8 @@
           "skills": {
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Mountain troll"
         },
         {
           "monster": "Turoth",
@@ -643,7 +1193,8 @@
             "slayer": 55,
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Turoth"
         },
         {
           "monster": "Waterfiends",
@@ -651,7 +1202,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Waterfiend"
         },
         {
           "monster": "Wyrms",
@@ -659,7 +1211,8 @@
           "skills": {
             "slayer": 62
           },
-          "quests": []
+          "quests": [],
+          "foe": "Wyrm"
         }
       ]
     },
@@ -675,7 +1228,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Aberrant spectre"
         },
         {
           "monster": "Abyssal demons",
@@ -688,7 +1242,8 @@
             "Priest in Peril",
             "Fairytale II - Cure a Queen"
           ],
-          "anyQuest": true
+          "anyQuest": true,
+          "foe": "Abyssal demon"
         },
         {
           "monster": "Ankou",
@@ -696,7 +1251,8 @@
           "skills": {
             "combat": 40
           },
-          "quests": []
+          "quests": [],
+          "foe": "Ankou"
         },
         {
           "monster": "Araxytes",
@@ -704,7 +1260,8 @@
           "skills": {
             "slayer": 92
           },
-          "quests": []
+          "quests": [],
+          "foe": "Araxyte"
         },
         {
           "monster": "Black demons",
@@ -712,7 +1269,8 @@
           "skills": {
             "combat": 80
           },
-          "quests": []
+          "quests": [],
+          "foe": "Black demon"
         },
         {
           "monster": "Black dragons",
@@ -722,7 +1280,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Black dragon"
         },
         {
           "monster": "Bloodveld",
@@ -733,7 +1292,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Bloodveld"
         },
         {
           "monster": "Blue dragons",
@@ -743,7 +1303,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Blue dragon"
         },
         {
           "monster": "Brine rats",
@@ -754,7 +1315,8 @@
           },
           "quests": [
             "Olaf's Quest"
-          ]
+          ],
+          "foe": "Brine rat"
         },
         {
           "monster": "Cave horrors",
@@ -765,7 +1327,8 @@
           },
           "quests": [
             "Cabin Fever"
-          ]
+          ],
+          "foe": "Cave horror"
         },
         {
           "monster": "Cave kraken",
@@ -775,7 +1338,8 @@
             "combat": 80,
             "magic": 50
           },
-          "quests": []
+          "quests": [],
+          "foe": "Cave kraken"
         },
         {
           "monster": "Custodian stalker",
@@ -795,7 +1359,8 @@
           },
           "quests": [
             "Horror from the Deep"
-          ]
+          ],
+          "foe": "Dagannoth"
         },
         {
           "monster": "Dark beasts",
@@ -806,7 +1371,8 @@
           },
           "quests": [
             "Mourning's End Part II"
-          ]
+          ],
+          "foe": "Dark beast"
         },
         {
           "monster": "Drakes",
@@ -814,7 +1380,8 @@
           "skills": {
             "slayer": 84
           },
-          "quests": []
+          "quests": [],
+          "foe": "Drake"
         },
         {
           "monster": "Dust devils",
@@ -825,7 +1392,8 @@
           },
           "quests": [
             "Desert Treasure I"
-          ]
+          ],
+          "foe": "Dust devil"
         },
         {
           "monster": "Elves",
@@ -835,7 +1403,8 @@
           },
           "quests": [
             "Regicide"
-          ]
+          ],
+          "foe": "Elf Warrior"
         },
         {
           "monster": "Fire giants",
@@ -843,7 +1412,8 @@
           "skills": {
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Fire giant"
         },
         {
           "monster": "Fossil Island Wyverns",
@@ -866,7 +1436,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Frost dragon"
         },
         {
           "monster": "Gargoyles",
@@ -877,7 +1448,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Gargoyle"
         },
         {
           "monster": "Greater demons",
@@ -885,7 +1457,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Greater demon"
         },
         {
           "monster": "Hellhounds",
@@ -893,7 +1466,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Hellhound"
         },
         {
           "monster": "Kalphite",
@@ -901,7 +1475,8 @@
           "skills": {
             "combat": 15
           },
-          "quests": []
+          "quests": [],
+          "foe": "Kalphite Worker"
         },
         {
           "monster": "Kurask",
@@ -910,7 +1485,8 @@
             "slayer": 70,
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Kurask"
         },
         {
           "monster": "Metal dragons",
@@ -931,7 +1507,8 @@
           },
           "quests": [
             "Lost City"
-          ]
+          ],
+          "foe": "Zygomite"
         },
         {
           "monster": "Nechryael",
@@ -942,7 +1519,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Nechryael"
         },
         {
           "monster": "Scabarites",
@@ -963,7 +1541,8 @@
           },
           "quests": [
             "Elemental Workshop I"
-          ]
+          ],
+          "foe": "Skeletal Wyvern"
         },
         {
           "monster": "Smoke devils",
@@ -972,7 +1551,8 @@
             "slayer": 93,
             "combat": 85
           },
-          "quests": []
+          "quests": [],
+          "foe": "Smoke devil"
         },
         {
           "monster": "Spiritual creatures",
@@ -983,7 +1563,8 @@
           },
           "quests": [
             "Death Plateau"
-          ]
+          ],
+          "foe": "Spiritual warrior"
         },
         {
           "monster": "Suqahs",
@@ -993,7 +1574,8 @@
           },
           "quests": [
             "Lunar Diplomacy"
-          ]
+          ],
+          "foe": "Suqah"
         },
         {
           "monster": "Trolls",
@@ -1001,7 +1583,8 @@
           "skills": {
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Mountain troll"
         },
         {
           "monster": "Turoth",
@@ -1010,7 +1593,8 @@
             "slayer": 55,
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Turoth"
         },
         {
           "monster": "Wyrms",
@@ -1018,7 +1602,8 @@
           "skills": {
             "slayer": 62
           },
-          "quests": []
+          "quests": [],
+          "foe": "Wyrm"
         }
       ]
     },
@@ -1034,7 +1619,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Aberrant spectre"
         },
         {
           "monster": "Abyssal Demons",
@@ -1047,7 +1633,8 @@
             "Priest in Peril",
             "Fairytale II - Cure a Queen"
           ],
-          "anyQuest": true
+          "anyQuest": true,
+          "foe": "Abyssal demon"
         },
         {
           "monster": "Ankou",
@@ -1055,7 +1642,8 @@
           "skills": {
             "combat": 40
           },
-          "quests": []
+          "quests": [],
+          "foe": "Ankou"
         },
         {
           "monster": "Araxytes",
@@ -1063,7 +1651,8 @@
           "skills": {
             "slayer": 92
           },
-          "quests": []
+          "quests": [],
+          "foe": "Araxyte"
         },
         {
           "monster": "Black Demons",
@@ -1071,7 +1660,8 @@
           "skills": {
             "combat": 80
           },
-          "quests": []
+          "quests": [],
+          "foe": "Black demon"
         },
         {
           "monster": "Black Dragons",
@@ -1081,7 +1671,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Black dragon"
         },
         {
           "monster": "Bloodveld",
@@ -1092,7 +1683,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Bloodveld"
         },
         {
           "monster": "Blue Dragons",
@@ -1102,7 +1694,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Blue dragon"
         },
         {
           "monster": "Cave Horrors",
@@ -1113,7 +1706,8 @@
           },
           "quests": [
             "Cabin Fever"
-          ]
+          ],
+          "foe": "Cave horror"
         },
         {
           "monster": "Cave Kraken",
@@ -1123,7 +1717,8 @@
             "combat": 80,
             "magic": 50
           },
-          "quests": []
+          "quests": [],
+          "foe": "Cave kraken"
         },
         {
           "monster": "Dagannoth",
@@ -1133,7 +1728,8 @@
           },
           "quests": [
             "Horror from the Deep"
-          ]
+          ],
+          "foe": "Dagannoth"
         },
         {
           "monster": "Dark Beasts",
@@ -1144,7 +1740,8 @@
           },
           "quests": [
             "Mourning's End Part II"
-          ]
+          ],
+          "foe": "Dark beast"
         },
         {
           "monster": "Drakes",
@@ -1152,7 +1749,8 @@
           "skills": {
             "slayer": 84
           },
-          "quests": []
+          "quests": [],
+          "foe": "Drake"
         },
         {
           "monster": "Dust Devils",
@@ -1163,7 +1761,8 @@
           },
           "quests": [
             "Desert Treasure I"
-          ]
+          ],
+          "foe": "Dust devil"
         },
         {
           "monster": "Elves",
@@ -1173,7 +1772,8 @@
           },
           "quests": [
             "Regicide"
-          ]
+          ],
+          "foe": "Elf Warrior"
         },
         {
           "monster": "Fire Giants",
@@ -1181,7 +1781,8 @@
           "skills": {
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Fire giant"
         },
         {
           "monster": "Fossil Island Wyverns",
@@ -1204,7 +1805,8 @@
           },
           "quests": [
             "Dragon Slayer I"
-          ]
+          ],
+          "foe": "Frost dragon"
         },
         {
           "monster": "Gargoyles",
@@ -1215,7 +1817,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Gargoyle"
         },
         {
           "monster": "Greater Demons",
@@ -1223,7 +1826,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Greater demon"
         },
         {
           "monster": "Hellhounds",
@@ -1231,7 +1835,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Hellhound"
         },
         {
           "monster": "Kalphite",
@@ -1239,7 +1844,8 @@
           "skills": {
             "combat": 15
           },
-          "quests": []
+          "quests": [],
+          "foe": "Kalphite Worker"
         },
         {
           "monster": "Kurask",
@@ -1248,7 +1854,8 @@
             "slayer": 70,
             "combat": 65
           },
-          "quests": []
+          "quests": [],
+          "foe": "Kurask"
         },
         {
           "monster": "Metal Dragons",
@@ -1269,7 +1876,8 @@
           },
           "quests": [
             "Lost City"
-          ]
+          ],
+          "foe": "Zygomite"
         },
         {
           "monster": "Nechryael",
@@ -1280,7 +1888,8 @@
           },
           "quests": [
             "Priest in Peril"
-          ]
+          ],
+          "foe": "Nechryael"
         },
         {
           "monster": "Skeletal Wyverns",
@@ -1291,7 +1900,8 @@
           },
           "quests": [
             "Elemental Workshop I"
-          ]
+          ],
+          "foe": "Skeletal Wyvern"
         },
         {
           "monster": "Smoke Devils",
@@ -1300,7 +1910,8 @@
             "slayer": 93,
             "combat": 85
           },
-          "quests": []
+          "quests": [],
+          "foe": "Smoke devil"
         },
         {
           "monster": "Spiritual Creatures",
@@ -1311,7 +1922,8 @@
           },
           "quests": [
             "Death Plateau"
-          ]
+          ],
+          "foe": "Spiritual warrior"
         },
         {
           "monster": "Suqahs",
@@ -1321,7 +1933,8 @@
           },
           "quests": [
             "Lunar Diplomacy"
-          ]
+          ],
+          "foe": "Suqah"
         },
         {
           "monster": "Trolls",
@@ -1329,7 +1942,8 @@
           "skills": {
             "combat": 60
           },
-          "quests": []
+          "quests": [],
+          "foe": "Mountain troll"
         },
         {
           "monster": "Waterfiends",
@@ -1337,7 +1951,8 @@
           "skills": {
             "combat": 75
           },
-          "quests": []
+          "quests": [],
+          "foe": "Waterfiend"
         },
         {
           "monster": "Wyrms",
@@ -1345,7 +1960,8 @@
           "skills": {
             "slayer": 62
           },
-          "quests": []
+          "quests": [],
+          "foe": "Wyrm"
         }
       ]
     }

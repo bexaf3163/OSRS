@@ -5,12 +5,12 @@
 // Run: npm run build-slayer
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { num, wikitables, wikitext } from './wiki.ts';
+import { num, wikiArticle, wikitables, wikitext } from './wiki.ts';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = `${root}src/data/generated/slayer.json`;
-// Vannaka is left out: the Wiki rates under a third of his task weight, too little for a mean.
 const MASTERS = [
+  { method: 'sl-vannaka', name: 'Vannaka', page: 'Vannaka' },
   { method: 'sl-chaeldar', name: 'Chaeldar', page: 'Chaeldar' },
   { method: 'sl-konar', name: 'Konar quo Maten', page: 'Konar quo Maten' },
   { method: 'sl-nieve', name: 'Nieve', page: 'Nieve/Slayer assignments' },
@@ -42,7 +42,7 @@ for (const row of summary.rows) {
 
 const access = wikitables(training)[0].rows;
 const methods = (JSON.parse(readFileSync(`${root}src/data/authored/trainingMethods.json`, 'utf8')) as { methods: { id: string; needs?: { type: string; skill?: string; min?: number; quest?: string }[] }[] }).methods;
-const masters: Record<string, { name: string; tasks: { monster: string; weight: number; skills: Record<string, number>; quests: string[]; anyQuest?: true }[] }> = {};
+const masters: Record<string, { name: string; tasks: { monster: string; weight: number; skills: Record<string, number>; quests: string[]; anyQuest?: true; foe?: string }[] }> = {};
 for (const master of MASTERS) {
   // The master's own requirements ("[[Lost City]], 70 combat or 99 Slayer") against the method's needs.
   const use = access.find((r) => shown(r[0]).startsWith(master.name))?.[2].split(' or ')[0] ?? '';
@@ -67,6 +67,16 @@ for (const master of MASTERS) {
   });
   masters[master.method] = { name: master.name, tasks };
 }
+/** A task's monster article, which times its kills when the Wiki gives the task no rate (slayerRates.ts): the master's name in the singular ("Hill Giants" is "Hill Giant"), or for a task of mixed monsters the one players train on. */
+const FOES: Record<string, string> = { crab: 'Sand Crab', elve: 'Elf Warrior', kalphite: 'Kalphite Worker', shade: 'Loar Shade', 'spiritual creature': 'Spiritual warrior', 'sea snake': 'Sea Snake Young', troll: 'Mountain troll', vampyre: 'Feral Vampyre' };
+const foes = new Map<string, string | null>();
+for (const t of Object.values(masters).flatMap(m => m.tasks)) {
+  const k = key(t.monster);
+  if (!foes.has(k)) foes.set(k, await wikiArticle(FOES[k] ?? shown(t.monster).replace(/ies$/, 'y').replace(/ves$/, 'f').replace(/([^s])s$/, '$1'))
+    .then(a => /\{\{\s*Infobox Monster/i.test(a.wikitext) ? a.title : null, () => null));
+  const foe = foes.get(k);
+  if (foe) t.foe = foe;
+}
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 writeFileSync(OUT, JSON.stringify({
@@ -77,5 +87,6 @@ writeFileSync(OUT, JSON.stringify({
 }, null, 2) + '\n');
 for (const [id, m] of Object.entries(masters)) {
   const all = m.tasks.reduce((a, t) => a + t.weight, 0), known = m.tasks.reduce((a, t) => a + (rates[key(t.monster)] ? t.weight : 0), 0);
-  console.log(`${id}: ${m.tasks.length} tasks, ${Math.round((known / all) * 100)}% of the weight has a melee rate`);
+  const timed = m.tasks.reduce((a, t) => a + (!rates[key(t.monster)] && t.foe ? t.weight : 0), 0);
+  console.log(`${id}: ${m.tasks.length} tasks, ${Math.round((known / all) * 100)}% of the weight has a melee rate, ${Math.round((timed / all) * 100)}% more a monster article`);
 }
