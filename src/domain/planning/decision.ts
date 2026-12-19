@@ -121,9 +121,6 @@ function compareOwn(a: ObjectiveEvaluation, b: ObjectiveEvaluation): number {
 }
 
 /** Two quest horizons; a bounded shortlist avoids a graph search on every observation. */
-/** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped). */
-const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons'];
-
 export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options: DecisionOptions = {}): CommittedDecision | null {
   const projection = observedProjection(snapshot);
   const ids = [...new Set(model.objectiveIds)].sort().filter(id => !projection.completed.has(id));
@@ -169,11 +166,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   if (constrained && !scored.length) return null;
   // Reliable executable work outranks an unrelated unknown/partner check. Explicit locks can still request a check.
   const priority = (v: ObjectiveEvaluation) => v.activeAction.kind === 'MANUAL_WAIT' ? 2 : v.activeAction.kind === 'VERIFY' ? 1 : 0;
-  // Owner 2026-12-16: the first Members hours reach these quests before Grandmaster and heavy Master boss quests, so their next
-  // prerequisites rank first among equally ready objectives; time decides among the rest.
-  const early = new Set(EARLY_GOALS.filter(id => ids.includes(id)).flatMap(id => model.prerequisitesFor?.(id, projection) ?? [id]));
-  const earlier = (a: { value: ObjectiveEvaluation }, b: { value: ObjectiveEvaluation }) => Number(early.has(b.value.objectiveId)) - Number(early.has(a.value.objectiveId));
-  scored.sort((a, b) => priority(a.value) - priority(b.value) || earlier(a, b) || compareEstimates(a, b)
+  scored.sort((a, b) => priority(a.value) - priority(b.value) || compareEstimates(a, b)
     || compareOwn(a.value, b.value) || compareId(a.value.objectiveId, b.value.objectiveId));
   let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? scored[0];
   if (!chosen) return null;
@@ -187,7 +180,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   // Only a proven, material saving replaces the running objective: an unknown time proves nothing, so two objectives that cannot be
   // compared never trade places on every observation (an equip, a bank read).
   const provablyFaster = !!(incumbentMinutes && chosenMinutes && chosenMinutes.typical < incumbentMinutes.typical * (1 - threshold));
-  if (!options.lockedObjectiveId && incumbent && priority(incumbent.value) <= priority(chosen.value) && (begun || (!provablyFaster && earlier(incumbent, chosen) <= 0))) chosen = incumbent;
+  if (!options.lockedObjectiveId && incumbent && priority(incumbent.value) <= priority(chosen.value) && (begun || !provablyFaster)) chosen = incumbent;
   const { value, estimate } = chosen;
   const comparableUnmeasured = !estimate && scored.some(row => row !== chosen && comparableKnown(row.expression, chosen.expression));
   // A feasible objective whose time cannot be compared is never dropped silently: when even its known part is below the
@@ -206,7 +199,6 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
     const verdict = row === chosen
       ? (options.lockedObjectiveId && row.value.objectiveId === options.lockedObjectiveId ? 'Chosen: your selected goal'
         : row === incumbent && row !== scored[0] ? 'Chosen: current objective kept; nothing else is clearly faster'
-        : early.has(row.value.objectiveId) && !priority(row.value) ? 'Chosen: an early Members quest, or one it needs, comes before the rest'
         : priority(row.value) > 0 ? `Chosen: no objective is ready to do yet. First: ${row.value.activeAction.title}`
         : total(row) !== null ? `Chosen: lowest known total time (about ${total(row)} min to finish the open quests)`
         : comparableUnmeasured ? `Chosen: lowest known time (about ${Math.round(row.expression!.known.typical)} min); unmeasured quests are assumed to cost the same either way`
