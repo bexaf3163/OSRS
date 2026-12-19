@@ -543,6 +543,61 @@
       "source": "https://oldschool.runescape.wiki/w/Magic_tree"
     },
     {
+      "id": "redwood",
+      "skill": "woodcutting",
+      "object": "Redwood tree",
+      "tool": "axe",
+      "ticks": 4,
+      "cascade": false,
+      "products": [
+        {
+          "name": "Redwood logs",
+          "level": 90,
+          "xp": 380,
+          "respawn": [
+            119.4,
+            119.4
+          ]
+        }
+      ],
+      "byTool": {
+        "Bronze axe": {
+          "low": 2,
+          "high": 6
+        },
+        "Iron axe": {
+          "low": 3,
+          "high": 9
+        },
+        "Steel axe": {
+          "low": 4,
+          "high": 12
+        },
+        "Black axe": {
+          "low": 4,
+          "high": 14
+        },
+        "Mithril axe": {
+          "low": 5,
+          "high": 15
+        },
+        "Adamant axe": {
+          "low": 6,
+          "high": 18
+        },
+        "Rune axe": {
+          "low": 7,
+          "high": 21
+        },
+        "Dragon axe": {
+          "low": 7,
+          "high": 30
+        }
+      },
+      "lifetime": 440,
+      "source": "https://oldschool.runescape.wiki/w/Redwood_tree"
+    },
+    {
       "id": "copper",
       "skill": "mining",
       "object": "Copper rocks",
@@ -1386,6 +1441,19 @@
       "bank": "Seers' Village Bank"
     },
     {
+      "resource": "redwood",
+      "label": "Woodcutting Guild, first floor",
+      "place": {
+        "x": 1568,
+        "y": 3483,
+        "plane": 1,
+        "label": "Woodcutting Guild, first floor"
+      },
+      "count": 12,
+      "members": true,
+      "bank": "Woodcutting Guild chest"
+    },
+    {
       "resource": "mahogany",
       "label": "Isle of Souls",
       "place": {
@@ -1461,6 +1529,9 @@
     ],
     "wc-magic": [
       "magic"
+    ],
+    "wc-redwood": [
+      "redwood"
     ]
   }
 }

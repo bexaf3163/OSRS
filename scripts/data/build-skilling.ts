@@ -142,7 +142,8 @@ for (const s of defs.spots) {
   if (!spawnCache.has(r.object)) spawnCache.set(r.object, locLines(await wikitext(r.object), 'ObjectLocLine'));
   const line = spawnCache.get(r.object)!.find((l) => l.location === s.location && l.pts.length);
   if (!line) { fail(what, `no ObjectLocLine with location "${s.location}" on ${r.object}`); continue; }
-  const label = `${line.location.replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, '$2')}`;
+  // "{{FloorNumber|uk=1}}" (the redwoods) reads as the floor's name.
+  const label = `${line.location.replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, '$2').replace(/\{\{FloorNumber\|uk=(\d)\}\}/g, (_, n: string) => `${['ground', 'first', 'second', 'third'][Number(n)] ?? n} floor`)}`;
   const claims = [s.triangle, s.halvedRespawn, s.guild].filter((c): c is Said => c !== undefined);
   if ((s.guild && !s.guild.evidence.includes(`${s.guild.level}`)) || !(await Promise.all(claims.map(said))).every(Boolean)) {
     fail(what, 'a triangle, respawn or level line is not on its page'); continue;

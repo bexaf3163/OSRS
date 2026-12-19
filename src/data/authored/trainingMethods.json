@@ -156,6 +156,13 @@
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training", "place": "Seers' Village Bank", "objectNames": ["Magic tree"]
     },
     {
+      "id": "wc-redwood", "skill": "woodcutting", "from": 90, "to": null, "name": "Redwood trees", "members": true,
+      "needs": [{ "type": "tool", "skill": "woodcutting" }], "xpa": 380, "act": "log|logs", "effort": "afk", "cost": "profit", "risk": "none",
+      "where": "The redwood trees on the first floor of the Woodcutting Guild in Hosidius",
+      "note": "Banked chopping: the model uses your level and usable axe, the climb to the guild's bank chest and the price of the logs.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Woodcutting_training", "place": "Woodcutting Guild chest", "objectNames": ["Redwood tree"]
+    },
+    {
       "id": "wc-teak",
       "skill": "woodcutting",
       "from": 35,
