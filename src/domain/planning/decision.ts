@@ -121,6 +121,9 @@ function compareOwn(a: ObjectiveEvaluation, b: ObjectiveEvaluation): number {
 }
 
 /** Two quest horizons; a bounded shortlist avoids a graph search on every observation. */
+/** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped), and the extra route time they may cost. */
+const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons'], EARLY_MARGIN = 0.1;
+
 export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options: DecisionOptions = {}): CommittedDecision | null {
   const projection = observedProjection(snapshot);
   const ids = [...new Set(model.objectiveIds)].sort().filter(id => !projection.completed.has(id));
@@ -168,7 +171,13 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   const priority = (v: ObjectiveEvaluation) => v.activeAction.kind === 'MANUAL_WAIT' ? 2 : v.activeAction.kind === 'VERIFY' ? 1 : 0;
   scored.sort((a, b) => priority(a.value) - priority(b.value) || compareEstimates(a, b)
     || compareOwn(a.value, b.value) || compareId(a.value.objectiveId, b.value.objectiveId));
-  let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? scored[0];
+  // Owner 2026-12-16: the first Members hours reach the early quests before Grandmaster and heavy Master boss quests. A ready early quest,
+  // or one it needs, with a known time wins while the whole route stays within EARLY_MARGIN of the fastest choice.
+  const early = new Set(EARLY_GOALS.filter(id => ids.includes(id)).flatMap(id => model.prerequisitesFor?.(id, projection) ?? [id]));
+  const fastest = scored[0]?.estimate;
+  const preferred = fastest && !priority(scored[0].value) && !early.has(scored[0].value.objectiveId) ? scored.find(row => early.has(row.value.objectiveId)
+    && !priority(row.value) && row.estimate && row.estimate.typical <= fastest.typical * (1 + EARLY_MARGIN)) : undefined;
+  let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? preferred ?? scored[0];
   if (!chosen) return null;
   const previous = options.previous;
   const incumbent = previous && sameSession(snapshot.scope, previous) ? scored.find(row => row.value.objectiveId === previous.objectiveId) : null;
@@ -199,6 +208,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
     const verdict = row === chosen
       ? (options.lockedObjectiveId && row.value.objectiveId === options.lockedObjectiveId ? 'Chosen: your selected goal'
         : row === incumbent && row !== scored[0] ? 'Chosen: current objective kept; nothing else is clearly faster'
+        : row === preferred ? 'Chosen: an early Members quest, or one it needs, within ' + Math.round(EARLY_MARGIN * 100) + '% of the fastest route'
         : priority(row.value) > 0 ? `Chosen: no objective is ready to do yet. First: ${row.value.activeAction.title}`
         : total(row) !== null ? `Chosen: lowest known total time (about ${total(row)} min to finish the open quests)`
         : comparableUnmeasured ? `Chosen: lowest known time (about ${Math.round(row.expression!.known.typical)} min); unmeasured quests are assumed to cost the same either way`

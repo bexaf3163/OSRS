@@ -38,6 +38,12 @@ describe('canonical decision and source isolation', () => {
     expect(decide(snapshot(), model)?.alternatives[0]).toMatchObject({ id: 'slow', comparisonReason: expect.stringContaining('minutes') });
   });
 
+  it('prefers a ready early Members quest within the margin of the fastest route', () => {
+    const model: PlannerModel = { objectiveIds: ['fast', 'A Taste of Hope'], evaluate: id => evaluation(id, id === 'fast' ? 2 : 20), remaining: () => minutes(0) };
+    expect(decide(snapshot(), model)?.objectiveId).toBe('A Taste of Hope');
+    expect(decide(snapshot(), { ...model, evaluate: id => evaluation(id, id === 'fast' ? 2 : 20, id === 'fast' ? 'QUEST' : 'VERIFY') })?.objectiveId).toBe('fast');
+  });
+
   it('never drops a feasible objective silently because its time is unknown', () => {
     const model: PlannerModel = {
       objectiveIds: ['known', 'mystery'],
