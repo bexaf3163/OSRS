@@ -468,7 +468,9 @@ export const SWITCH_GAIN = 1.1;
  */
 function compare(xpLeft?: number, level?: number, coinRate: number | null = null, goal: TrainingGoal = 'balanced') {
   return (a: MethodView, b: MethodView): number => {
-    if (Boolean(a.fundingShortfall) !== Boolean(b.fundingShortfall)) return Number(Boolean(a.fundingShortfall)) - Number(Boolean(b.fundingShortfall));
+    // A kit short of coins costs the hours to earn the gap at the coin rate (48k Sulphur blades against hours saved at the Naguas); without paces or a rate it waits.
+    const timed = !!coinRate && !!xpLeft && xpLeft > 0 && !!practicalRate(a.method) && !!practicalRate(b.method);
+    if (!timed && Boolean(a.fundingShortfall) !== Boolean(b.fundingShortfall)) return Number(Boolean(a.fundingShortfall)) - Number(Boolean(b.fundingShortfall));
     if (Boolean(a.unpriced) !== Boolean(b.unpriced)) return Number(Boolean(a.unpriced)) - Number(Boolean(b.unpriced));
     if (Boolean(a.method.manualSetup) !== Boolean(b.method.manualSetup)) return Number(Boolean(a.method.manualSetup)) - Number(Boolean(b.method.manualSetup));
     const uncheckedEntry = (v: MethodView) => v.unchecked.some(n => n.kind === 'skill' || n.kind === 'quest');
@@ -510,7 +512,7 @@ function compare(xpLeft?: number, level?: number, coinRate: number | null = null
     const pb = practicalRate(b.method);
     if (pa && pb && xpLeft && xpLeft > 0) {
       // The hours to the goal, less what the banked drops are worth in hours (lootValue.ts: the same rule as the fight plans).
-      const hours = (v: MethodView, p: number) => xpLeft / p + setupHours(v);
+      const hours = (v: MethodView, p: number) => xpLeft / p + setupHours(v) + (coinRate ? (v.fundingShortfall ?? 0) / (coinRate * 60) : 0);
       // Methods are ranked at market prices; the planning margin would make every expensive recipe lose to the cheapest one.
       const coinsA = a.method.marketNetPerHour ?? netCoinsPerHour(a.method);
       const coinsB = b.method.marketNetPerHour ?? netCoinsPerHour(b.method);

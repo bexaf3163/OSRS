@@ -42,6 +42,13 @@ describe('what the money allows', () => {
     const board = prices({ 'Test ore': 100 }, {});
     expect(advice([costly, fast], state(), board).best?.method.id).toBe('fast');
   });
+  it('a faster method short of a few coins for its kit wins once a coin rate prices the earning below the hours it saves', () => {
+    const slow = method('slow', { xph: [10000, 10000], costPerHour: 0, lootPerHour: 0 });
+    const costly = method('costly', { ...rich, id: 'costly', xph: [100000, 100000], needs: [{ type: 'item', name: 'Test ore', count: 10 }] });
+    const best = advice([slow, costly], state(), prices({ 'Test ore': 100 }, { Cowhide: 100 })).best!;
+    expect(best.method.id).toBe('costly');
+    expect(best.fundingShortfall).toBe(900);
+  });
   it('zero cash keeps an executable new-skill method ahead of an unpriced batch', () => {
     const supplied = method('future-supplied', { xph: [1000, 1000], needs: [] });
     const unpriced = method('future-unpriced', { xph: [100000, 100000], consumables: [{ name: 'Test ore', qty: 1 }], needs: [{ type: 'item', name: 'Test ore', count: 1 }] });
