@@ -97,7 +97,8 @@ for (const r of defs.resources) {
     const info = templates(await wikitext(name), INFO[r.skill])[0];
     if (!info) { fail(r.id, `${name} has no {{${INFO[r.skill]}}}`); continue; }
     const level = num(info.level ?? info.skill1lvl1 ?? info.skill1lvl);
-    const xp = num(info.xp ?? info.skill1exp ?? info.skill1exp1);
+    // Versioned logs list the plain tree first ("xp1 = 100", "xp2 = 110" with the Kandarin diary).
+    const xp = num(info.xp ?? info.xp1 ?? info.skill1exp ?? info.skill1exp1);
     if (!(level >= 1) || !(xp > 0)) { fail(r.id, `${name}: level ${level}, xp ${xp} not understood`); continue; }
     // A fishing cascade names its lines by the fish ("Herring", "Raw salmon"); a rock or a tree has one line, or one per axe.
     const line = r.tool === 'axe' ? null : chart.lines.find((l) => plain(l.label) === plain(name)) ?? (chart.lines.length === 1 ? chart.lines[0] : null);

@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki, the {{Map}} template in the article",
-  "updated": "2026-12-03",
+  "updated": "2026-12-19",
   "locations": {
     "Lumbridge": {
       "x": 3188,
@@ -1485,6 +1485,1023 @@
         "Lumbridge swamp mine"
       ],
       "page": "Copper rocks"
+    },
+    "Catherby Bank": {
+      "x": 2810,
+      "y": 3442,
+      "plane": 0,
+      "label": "Catherby Bank",
+      "kind": "bank",
+      "page": "Catherby bank",
+      "members": true
+    },
+    "Zanaris Bank": {
+      "x": 2383,
+      "y": 4459,
+      "plane": 0,
+      "label": "Zanaris Bank",
+      "kind": "bank",
+      "page": "Zanaris bank",
+      "members": true,
+      "quest": "Lost City"
+    },
+    "Seers' Village Bank": {
+      "x": 2725,
+      "y": 3492,
+      "plane": 0,
+      "label": "Seers' Village Bank",
+      "kind": "bank",
+      "page": "Seers' Village bank",
+      "members": true
+    },
+    "Ardougne south Bank": {
+      "x": 2653,
+      "y": 3284,
+      "plane": 0,
+      "label": "Ardougne south Bank",
+      "kind": "bank",
+      "page": "Ardougne south bank",
+      "members": true
+    },
+    "Ardougne north Bank": {
+      "x": 2617,
+      "y": 3333,
+      "plane": 0,
+      "label": "Ardougne north Bank",
+      "kind": "bank",
+      "page": "Ardougne north bank",
+      "members": true
+    },
+    "Yanille Bank": {
+      "x": 2613,
+      "y": 3093,
+      "plane": 0,
+      "label": "Yanille Bank",
+      "kind": "bank",
+      "page": "Yanille bank",
+      "members": true
+    },
+    "Gnome Stronghold south Bank": {
+      "x": 2446,
+      "y": 3424,
+      "plane": 0,
+      "label": "Gnome Stronghold south Bank",
+      "kind": "bank",
+      "page": "Gnome Stronghold south bank",
+      "members": true
+    },
+    "Gnome Stronghold north Bank": {
+      "x": 2444,
+      "y": 3485,
+      "plane": 1,
+      "label": "Gnome Stronghold north Bank",
+      "kind": "bank",
+      "page": "Gnome Stronghold north bank",
+      "members": true
+    },
+    "Shilo Village Bank": {
+      "x": 2852,
+      "y": 2955,
+      "plane": 0,
+      "label": "Shilo Village Bank",
+      "kind": "bank",
+      "page": "Shilo Village bank",
+      "members": true,
+      "quest": "Shilo Village"
+    },
+    "Shantay Pass Bank": {
+      "x": 3308,
+      "y": 3119,
+      "plane": 0,
+      "label": "Shantay Pass Bank",
+      "kind": "bank",
+      "page": "Shantay Pass",
+      "members": true
+    },
+    "Legends' Guild Bank": {
+      "x": 2733,
+      "y": 3379,
+      "plane": 2,
+      "label": "Legends' Guild Bank",
+      "kind": "bank",
+      "page": "Legends' Guild bank",
+      "members": true,
+      "quest": "Legends' Quest"
+    },
+    "Mage Arena Bank": {
+      "x": 3090,
+      "y": 3956,
+      "plane": 0,
+      "label": "Mage Arena Bank",
+      "kind": "bank",
+      "page": "Mage Arena bank",
+      "members": true,
+      "quest": "Mage Arena I"
+    },
+    "Fishing Guild Bank": {
+      "x": 2588,
+      "y": 3416,
+      "plane": 0,
+      "label": "Fishing Guild Bank",
+      "kind": "bank",
+      "page": "Fishing Guild bank",
+      "members": true
+    },
+    "Canifis Bank": {
+      "x": 3512,
+      "y": 3478,
+      "plane": 0,
+      "label": "Canifis Bank",
+      "kind": "bank",
+      "page": "Canifis bank",
+      "members": true,
+      "quest": "Priest in Peril"
+    },
+    "Etceteria Bank": {
+      "x": 2620,
+      "y": 3895,
+      "plane": 0,
+      "label": "Etceteria Bank",
+      "kind": "bank",
+      "page": "Etceteria bank",
+      "members": true,
+      "quest": "Throne of Miscellania"
+    },
+    "Port Phasmatys Bank": {
+      "x": 3692,
+      "y": 3468,
+      "plane": 0,
+      "label": "Port Phasmatys Bank",
+      "kind": "bank",
+      "page": "Port Phasmatys bank",
+      "members": true,
+      "quest": "Ghosts Ahoy"
+    },
+    "Keldagrim Bank": {
+      "x": 2838,
+      "y": 10210,
+      "plane": 0,
+      "label": "Keldagrim Bank",
+      "kind": "bank",
+      "page": "Keldagrim bank",
+      "members": true,
+      "quest": "The Giant Dwarf"
+    },
+    "Emerald Benedict's Bank": {
+      "x": 3042,
+      "y": 4972,
+      "plane": 0,
+      "label": "Emerald Benedict's Bank",
+      "kind": "bank",
+      "page": "Emerald Benedict",
+      "members": true
+    },
+    "Lletya Bank": {
+      "x": 2352,
+      "y": 3162,
+      "plane": 0,
+      "label": "Lletya Bank",
+      "kind": "bank",
+      "page": "Lletya bank",
+      "members": true,
+      "quest": "Mourning's End Part I"
+    },
+    "Tzhaar City Bank": {
+      "x": 2446,
+      "y": 5179,
+      "plane": 0,
+      "label": "Tzhaar City Bank",
+      "kind": "bank",
+      "page": "Mor Ul Rek north bank",
+      "members": true
+    },
+    "Nardah Bank": {
+      "x": 3427,
+      "y": 2891,
+      "plane": 0,
+      "label": "Nardah Bank",
+      "kind": "bank",
+      "page": "Nardah bank",
+      "members": true
+    },
+    "Mos Le'Harmless Bank": {
+      "x": 3681,
+      "y": 2982,
+      "plane": 0,
+      "label": "Mos Le'Harmless Bank",
+      "kind": "bank",
+      "page": "Mos Le'Harmless bank",
+      "members": true,
+      "quest": "Cabin Fever"
+    },
+    "Culinaromancer's Chest": {
+      "x": 3219,
+      "y": 9623,
+      "plane": 0,
+      "label": "Culinaromancer's Chest",
+      "kind": "bank",
+      "page": "Culinaromancer's Chest",
+      "members": true,
+      "quest": "Recipe for Disaster"
+    },
+    "Burgh de Rott Bank": {
+      "x": 3496,
+      "y": 3211,
+      "plane": 0,
+      "label": "Burgh de Rott Bank",
+      "kind": "bank",
+      "page": "Burgh de Rott bank",
+      "members": true,
+      "quest": "In Aid of the Myreque"
+    },
+    "Void Knights' Outpost Bank": {
+      "x": 2667,
+      "y": 2653,
+      "plane": 0,
+      "label": "Void Knights' Outpost Bank",
+      "kind": "bank",
+      "page": "Void Knights' Outpost bank",
+      "members": true
+    },
+    "Piscatoris Bank": {
+      "x": 2330,
+      "y": 3690,
+      "plane": 0,
+      "label": "Piscatoris Bank",
+      "kind": "bank",
+      "page": "Piscatoris bank",
+      "members": true,
+      "quest": "Swan Song"
+    },
+    "Warriors' Guild Bank": {
+      "x": 2843,
+      "y": 3543,
+      "plane": 0,
+      "label": "Warriors' Guild Bank",
+      "kind": "bank",
+      "page": "Warriors' Guild bank",
+      "members": true,
+      "quest": "Warriors' Guild"
+    },
+    "Lunar Isle Bank": {
+      "x": 2101,
+      "y": 3919,
+      "plane": 0,
+      "label": "Lunar Isle Bank",
+      "kind": "bank",
+      "page": "Lunar Isle bank",
+      "members": true,
+      "quest": "Lunar Diplomacy"
+    },
+    "Sophanem Bank": {
+      "x": 3312,
+      "y": 2799,
+      "plane": 0,
+      "label": "Sophanem Bank",
+      "kind": "bank",
+      "page": "Sophanem bank",
+      "members": true,
+      "quest": "Contact!"
+    },
+    "Tarn's Lair Bank": {
+      "x": 3195,
+      "y": 4570,
+      "plane": 0,
+      "label": "Tarn's Lair Bank",
+      "kind": "bank",
+      "page": "Odovacar",
+      "members": true,
+      "quest": "Haunted Mine"
+    },
+    "Neitiznot Bank": {
+      "x": 2337,
+      "y": 3807,
+      "plane": 0,
+      "label": "Neitiznot Bank",
+      "kind": "bank",
+      "page": "Neitiznot bank",
+      "members": true,
+      "quest": "Fremennik Isles"
+    },
+    "Jatizso Bank": {
+      "x": 2417,
+      "y": 3801,
+      "plane": 0,
+      "label": "Jatizso Bank",
+      "kind": "bank",
+      "page": "Jatizso bank",
+      "members": true,
+      "quest": "Fremennik Isles"
+    },
+    "Dorgesh-Kaan Bank": {
+      "x": 2702,
+      "y": 5350,
+      "plane": 0,
+      "label": "Dorgesh-Kaan Bank",
+      "kind": "bank",
+      "page": "Dorgesh-Kaan bank",
+      "members": true,
+      "quest": "Death to the Dorgeshuun"
+    },
+    "Camelot PvP chest": {
+      "x": 2757,
+      "y": 3478,
+      "plane": 0,
+      "label": "Camelot PvP chest",
+      "kind": "bank",
+      "page": "PvP world",
+      "members": true
+    },
+    "Blast Furnace Bank": {
+      "x": 2931,
+      "y": 10195,
+      "plane": 0,
+      "label": "Blast Furnace Bank",
+      "kind": "bank",
+      "page": "Blast Furnace",
+      "members": true,
+      "quest": "The Giant Dwarf"
+    },
+    "Motherlode Mine chest": {
+      "x": 3119,
+      "y": 9698,
+      "plane": 0,
+      "label": "Motherlode Mine chest",
+      "kind": "bank",
+      "page": "Motherlode Mine",
+      "members": true
+    },
+    "Crafting Guild chest": {
+      "x": 2936,
+      "y": 3280,
+      "plane": 0,
+      "label": "Crafting Guild chest",
+      "kind": "bank",
+      "page": "Crafting Guild",
+      "members": true,
+      "quest": "Falador Diary"
+    },
+    "Barbarian Outpost chest": {
+      "x": 2537,
+      "y": 3574,
+      "plane": 0,
+      "label": "Barbarian Outpost chest",
+      "kind": "bank",
+      "page": "Barbarian Outpost",
+      "members": true
+    },
+    "Port Khazard chest": {
+      "x": 2662,
+      "y": 3161,
+      "plane": 0,
+      "label": "Port Khazard chest",
+      "kind": "bank",
+      "page": "Port Khazard",
+      "members": true
+    },
+    "Cook's Guild Bank": {
+      "x": 3148,
+      "y": 3448,
+      "plane": 0,
+      "label": "Cook's Guild Bank",
+      "kind": "bank",
+      "page": "Cooks' Guild",
+      "members": true,
+      "quest": "Varrock Diary"
+    },
+    "Arceuus Bank": {
+      "x": 1630,
+      "y": 3745,
+      "plane": 0,
+      "label": "Arceuus Bank",
+      "kind": "bank",
+      "page": "Arceuus bank",
+      "members": true
+    },
+    "Blast mine chests": {
+      "x": 1489,
+      "y": 3864,
+      "plane": 0,
+      "label": "Blast mine chests",
+      "kind": "bank",
+      "page": "Blast mine",
+      "members": true
+    },
+    "Charcoal camp chest": {
+      "x": 1717,
+      "y": 3464,
+      "plane": 0,
+      "label": "Charcoal camp chest",
+      "kind": "bank",
+      "page": "Charcoal furnace",
+      "members": true
+    },
+    "Hosidius Bank": {
+      "x": 1748,
+      "y": 3599,
+      "plane": 0,
+      "label": "Hosidius Bank",
+      "kind": "bank",
+      "page": "Hosidius bank",
+      "members": true
+    },
+    "Hosidius Kitchen chest": {
+      "x": 1676,
+      "y": 3616,
+      "plane": 0,
+      "label": "Hosidius Kitchen chest",
+      "kind": "bank",
+      "page": "Hosidius Kitchen",
+      "members": true
+    },
+    "Kourend Castle Bank": {
+      "x": 1612,
+      "y": 3682,
+      "plane": 2,
+      "label": "Kourend Castle Bank",
+      "kind": "bank",
+      "page": "Kourend Castle bank",
+      "members": true
+    },
+    "Lovakengj Bank": {
+      "x": 1526,
+      "y": 3739,
+      "plane": 0,
+      "label": "Lovakengj Bank",
+      "kind": "bank",
+      "page": "Lovakengj bank",
+      "members": true
+    },
+    "Lovakengj mine Bank": {
+      "x": 1438,
+      "y": 3829,
+      "plane": 0,
+      "label": "Lovakengj mine Bank",
+      "kind": "bank",
+      "page": "Lovakengj mine bank",
+      "members": true
+    },
+    "Port Piscarilius Bank": {
+      "x": 1803,
+      "y": 3788,
+      "plane": 0,
+      "label": "Port Piscarilius Bank",
+      "kind": "bank",
+      "page": "Port Piscarilius bank",
+      "members": true
+    },
+    "Shayzien Bank": {
+      "x": 1487,
+      "y": 3593,
+      "plane": 0,
+      "label": "Shayzien Bank",
+      "kind": "bank",
+      "page": "Shayzien bank",
+      "members": true
+    },
+    "Sulphur mine chest": {
+      "x": 1455,
+      "y": 3860,
+      "plane": 0,
+      "label": "Sulphur mine chest",
+      "kind": "bank",
+      "page": "Sulphur mine",
+      "members": true
+    },
+    "Vinery chest": {
+      "x": 1809,
+      "y": 3567,
+      "plane": 0,
+      "label": "Vinery chest",
+      "kind": "bank",
+      "page": "Vinery",
+      "members": true
+    },
+    "Ape Atoll Bank": {
+      "x": 2781,
+      "y": 2784,
+      "plane": 0,
+      "label": "Ape Atoll Bank",
+      "kind": "bank",
+      "page": "Ape Atoll bank",
+      "members": true,
+      "quest": "Monkey Madness II"
+    },
+    "Woodcutting Guild chest": {
+      "x": 1589,
+      "y": 3475,
+      "plane": 0,
+      "label": "Woodcutting Guild chest",
+      "kind": "bank",
+      "page": "Woodcutting Guild",
+      "members": true
+    },
+    "Ent dungeon chest": {
+      "x": 1549,
+      "y": 9875,
+      "plane": 0,
+      "label": "Ent dungeon chest",
+      "kind": "bank",
+      "page": "Woodcutting Guild",
+      "members": true
+    },
+    "Wintertodt chest": {
+      "x": 1638,
+      "y": 3942,
+      "plane": 0,
+      "label": "Wintertodt chest",
+      "kind": "bank",
+      "page": "Wintertodt",
+      "members": true
+    },
+    "Ourania Bank": {
+      "x": 3016,
+      "y": 5625,
+      "plane": 0,
+      "label": "Ourania Bank",
+      "kind": "bank",
+      "page": "Ourania Altar",
+      "members": true
+    },
+    "Land's End chest": {
+      "x": 1513,
+      "y": 3421,
+      "plane": 0,
+      "label": "Land's End chest",
+      "kind": "bank",
+      "page": "Land's End",
+      "members": true
+    },
+    "Mount Quidamortem Bank": {
+      "x": 1252,
+      "y": 3570,
+      "plane": 0,
+      "label": "Mount Quidamortem Bank",
+      "kind": "bank",
+      "page": "Mount Quidamortem bank",
+      "members": true
+    },
+    "Mor Ul Rek east Bank": {
+      "x": 2543,
+      "y": 5144,
+      "plane": 0,
+      "label": "Mor Ul Rek east Bank",
+      "kind": "bank",
+      "page": "Mor Ul Rek east bank",
+      "members": true,
+      "quest": "Fire cape"
+    },
+    "Mining Guild chest": {
+      "x": 3012,
+      "y": 9718,
+      "plane": 0,
+      "label": "Mining Guild chest",
+      "kind": "bank",
+      "page": "Mining Guild",
+      "members": true
+    },
+    "Fossil Island Bank": {
+      "x": 3739,
+      "y": 3802,
+      "plane": 0,
+      "label": "Fossil Island Bank",
+      "kind": "bank",
+      "page": "Fossil Island bank",
+      "members": true,
+      "quest": "Bone Voyage"
+    },
+    "Bank Chest-wreck": {
+      "x": 3772,
+      "y": 3898,
+      "plane": 0,
+      "label": "Bank Chest-wreck",
+      "kind": "bank",
+      "page": "Bank Chest-wreck",
+      "members": true,
+      "quest": "Bone Voyage"
+    },
+    "Volcanic Mine chest": {
+      "x": 3819,
+      "y": 3809,
+      "plane": 0,
+      "label": "Volcanic Mine chest",
+      "kind": "bank",
+      "page": "Volcanic Mine",
+      "members": true,
+      "quest": "Bone Voyage"
+    },
+    "Myths' Guild chest": {
+      "x": 2463,
+      "y": 2848,
+      "plane": 1,
+      "label": "Myths' Guild chest",
+      "kind": "bank",
+      "page": "Myths' Guild",
+      "members": true,
+      "quest": "Dragon Slayer II"
+    },
+    "Ver Sinhaza Bank": {
+      "x": 3648,
+      "y": 3204,
+      "plane": 0,
+      "label": "Ver Sinhaza Bank",
+      "kind": "bank",
+      "page": "Ver Sinhaza bank",
+      "members": true,
+      "quest": "Priest in Peril"
+    },
+    "Farming Guild chest": {
+      "x": 1253,
+      "y": 3742,
+      "plane": 0,
+      "label": "Farming Guild chest",
+      "kind": "bank",
+      "page": "Farming Guild",
+      "members": true
+    },
+    "Farming Guild Bank": {
+      "x": 1246,
+      "y": 3759,
+      "plane": 0,
+      "label": "Farming Guild Bank",
+      "kind": "bank",
+      "page": "Farming Guild bank",
+      "members": true
+    },
+    "Mount Karuulm chest": {
+      "x": 1321,
+      "y": 3822,
+      "plane": 0,
+      "label": "Mount Karuulm chest",
+      "kind": "bank",
+      "page": "Mount Karuulm",
+      "members": true
+    },
+    "Prifddinas south Bank": {
+      "x": 3297,
+      "y": 6060,
+      "plane": 0,
+      "label": "Prifddinas south Bank",
+      "kind": "bank",
+      "page": "Prifddinas south bank",
+      "members": true,
+      "quest": "Song of the Elves"
+    },
+    "Prifddinas north Bank": {
+      "x": 3257,
+      "y": 6108,
+      "plane": 0,
+      "label": "Prifddinas north Bank",
+      "kind": "bank",
+      "page": "Prifddinas north bank",
+      "members": true,
+      "quest": "Song of the Elves"
+    },
+    "Darkmeyer Bank": {
+      "x": 3602,
+      "y": 3366,
+      "plane": 0,
+      "label": "Darkmeyer Bank",
+      "kind": "bank",
+      "page": "Darkmeyer bank",
+      "members": true,
+      "quest": "Sins of the Father"
+    },
+    "Hallowed Sepulchre": {
+      "x": 2400,
+      "y": 5983,
+      "plane": 0,
+      "label": "Hallowed Sepulchre",
+      "kind": "bank",
+      "page": "Hallowed Sepulchre",
+      "members": true,
+      "quest": "Sins of the Father"
+    },
+    "Trouble Brewing chest": {
+      "x": 3810,
+      "y": 3020,
+      "plane": 0,
+      "label": "Trouble Brewing chest",
+      "kind": "bank",
+      "page": "Trouble Brewing",
+      "members": true,
+      "quest": "Cabin Fever"
+    },
+    "Unkah chest": {
+      "x": 3156,
+      "y": 2837,
+      "plane": 0,
+      "label": "Unkah chest",
+      "kind": "bank",
+      "page": "Ruins of Unkah",
+      "members": true
+    },
+    "Shayzien Encampment bank chest": {
+      "x": 1485,
+      "y": 3646,
+      "plane": 0,
+      "label": "Shayzien Encampment bank chest",
+      "kind": "bank",
+      "page": "Shayzien Encampment",
+      "members": true
+    },
+    "Ancient Prison Bank": {
+      "x": 2904,
+      "y": 5205,
+      "plane": 0,
+      "label": "Ancient Prison Bank",
+      "kind": "bank",
+      "page": "Ashuelot Reis",
+      "members": true,
+      "quest": "The Frozen Door"
+    },
+    "Guardians of the Rift chest": {
+      "x": 3619,
+      "y": 9473,
+      "plane": 0,
+      "label": "Guardians of the Rift chest",
+      "kind": "bank",
+      "page": "Guardians of the Rift",
+      "members": true,
+      "quest": "Guardians of the Rift"
+    },
+    "Giants' Foundry chest": {
+      "x": 3462,
+      "y": 9588,
+      "plane": 0,
+      "label": "Giants' Foundry chest",
+      "kind": "bank",
+      "page": "Giants' Foundry",
+      "members": true,
+      "quest": "Sleeping Giants"
+    },
+    "Tombs of Amascut Bank": {
+      "x": 3345,
+      "y": 2725,
+      "plane": 0,
+      "label": "Tombs of Amascut Bank",
+      "kind": "bank",
+      "page": "Tombs of Amascut",
+      "members": true,
+      "quest": "Beneath Cursed Sands"
+    },
+    "Daimon's Crater chests": {
+      "x": 3426,
+      "y": 4064,
+      "plane": 0,
+      "label": "Daimon's Crater chests",
+      "kind": "bank",
+      "page": "Daimon's Crater",
+      "members": true
+    },
+    "Cam Torum Bank": {
+      "x": 1456,
+      "y": 9568,
+      "plane": 0,
+      "label": "Cam Torum Bank",
+      "kind": "bank",
+      "page": "Cam Torum bank",
+      "members": true,
+      "quest": "Perilous Moons"
+    },
+    "Hunter Guild Bank": {
+      "x": 1542,
+      "y": 3040,
+      "plane": 0,
+      "label": "Hunter Guild Bank",
+      "kind": "bank",
+      "page": "Hunter Guild",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Fortis east Bank": {
+      "x": 1780,
+      "y": 3096,
+      "plane": 0,
+      "label": "Fortis east Bank",
+      "kind": "bank",
+      "page": "Fortis east bank",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Fortis west Bank": {
+      "x": 1648,
+      "y": 3118,
+      "plane": 0,
+      "label": "Fortis west Bank",
+      "kind": "bank",
+      "page": "Fortis west bank",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Fortis Colosseum chest": {
+      "x": 1805,
+      "y": 9501,
+      "plane": 0,
+      "label": "Fortis Colosseum chest",
+      "kind": "bank",
+      "page": "Fortis Colosseum",
+      "members": true,
+      "quest": "Glory"
+    },
+    "Mage Training Arena chest": {
+      "x": 3367,
+      "y": 3318,
+      "plane": 1,
+      "label": "Mage Training Arena chest",
+      "kind": "bank",
+      "page": "Mage Training Arena",
+      "members": true
+    },
+    "Alchemical Society chest": {
+      "x": 1399,
+      "y": 9313,
+      "plane": 0,
+      "label": "Alchemical Society chest",
+      "kind": "bank",
+      "page": "Alchemical Society",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Aldarin Bank": {
+      "x": 1399,
+      "y": 2927,
+      "plane": 0,
+      "label": "Aldarin Bank",
+      "kind": "bank",
+      "page": "Aldarin bank",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Mistrock Bank": {
+      "x": 1382,
+      "y": 2866,
+      "plane": 0,
+      "label": "Mistrock Bank",
+      "kind": "bank",
+      "page": "Mistrock bank",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Quetzacalli Gorge Bank": {
+      "x": 1520,
+      "y": 3229,
+      "plane": 0,
+      "label": "Quetzacalli Gorge Bank",
+      "kind": "bank",
+      "page": "Quetzacalli Gorge bank",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Auburnvale Bank": {
+      "x": 1416,
+      "y": 3353,
+      "plane": 0,
+      "label": "Auburnvale Bank",
+      "kind": "bank",
+      "page": "Auburnvale bank",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "Tal Teklan Bank": {
+      "x": 1244,
+      "y": 3121,
+      "plane": 0,
+      "label": "Tal Teklan Bank",
+      "kind": "bank",
+      "page": "Tal Teklan bank",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
+    "The Pandemonium bank crab": {
+      "x": 3039,
+      "y": 3000,
+      "plane": 0,
+      "label": "The Pandemonium bank crab",
+      "kind": "bank",
+      "page": "The Pandemonium",
+      "members": true
+    },
+    "Deepfin Point chest": {
+      "x": 1936,
+      "y": 2754,
+      "plane": 0,
+      "label": "Deepfin Point chest",
+      "kind": "bank",
+      "page": "Deepfin Point",
+      "members": true
+    },
+    "The Great Conch Bank": {
+      "x": 3179,
+      "y": 2422,
+      "plane": 0,
+      "label": "The Great Conch Bank",
+      "kind": "bank",
+      "page": "The Great Conch bank",
+      "members": true,
+      "quest": "Troubled Tortugans"
+    },
+    "The Onyx Crest chest": {
+      "x": 2985,
+      "y": 2268,
+      "plane": 0,
+      "label": "The Onyx Crest chest",
+      "kind": "bank",
+      "page": "The Onyx Crest",
+      "members": true
+    },
+    "Charred Island chest": {
+      "x": 2655,
+      "y": 2387,
+      "plane": 0,
+      "label": "Charred Island chest",
+      "kind": "bank",
+      "page": "Charred Island",
+      "members": true
+    },
+    "Port Roberts Bank": {
+      "x": 1883,
+      "y": 3316,
+      "plane": 0,
+      "label": "Port Roberts Bank",
+      "kind": "bank",
+      "page": "Port Roberts bank",
+      "members": true
+    },
+    "Sunbleak Island chest": {
+      "x": 2194,
+      "y": 2314,
+      "plane": 0,
+      "label": "Sunbleak Island chest",
+      "kind": "bank",
+      "page": "Sunbleak Island",
+      "members": true
+    },
+    "Bank boat": {
+      "x": 2280,
+      "y": 2544,
+      "plane": 0,
+      "label": "Bank boat",
+      "kind": "bank",
+      "page": "Bank boat",
+      "members": true
+    },
+    "Buccaneers' Haven chest": {
+      "x": 2097,
+      "y": 3687,
+      "plane": 0,
+      "label": "Buccaneers' Haven chest",
+      "kind": "bank",
+      "page": "Buccaneers' Haven",
+      "members": true
+    },
+    "Deepfin Mine western chest": {
+      "x": 2011,
+      "y": 9185,
+      "plane": 0,
+      "label": "Deepfin Mine western chest",
+      "kind": "bank",
+      "page": "Deepfin Mine",
+      "members": true
+    },
+    "Deepfin Mine eastern chest": {
+      "x": 2093,
+      "y": 9197,
+      "plane": 0,
+      "label": "Deepfin Mine eastern chest",
+      "kind": "bank",
+      "page": "Deepfin Mine",
+      "members": true
+    },
+    "Red Rock chest": {
+      "x": 2809,
+      "y": 2521,
+      "plane": 0,
+      "label": "Red Rock chest",
+      "kind": "bank",
+      "page": "Red Rock",
+      "members": true,
+      "quest": "The Red Reef"
+    },
+    "Sangvesti Bank": {
+      "x": 2581,
+      "y": 7832,
+      "plane": 0,
+      "label": "Sangvesti Bank",
+      "kind": "bank",
+      "page": "Sangvesti bank",
+      "members": true,
+      "quest": "The Blood Moon Rises"
+    },
+    "Wyrmscraig chest": {
+      "x": 2586,
+      "y": 2260,
+      "plane": 0,
+      "label": "Wyrmscraig chest",
+      "kind": "bank",
+      "page": "Wyrmscraig",
+      "members": true,
+      "quest": "Fallen From Grace"
     },
     "Lumbridge Bank": {
       "x": 3208,

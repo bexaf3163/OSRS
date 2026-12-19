@@ -58,6 +58,15 @@ describe('Members gathering through the shared resource model', () => {
     expect(gatherRate(method('wc-oak-p2p'), 'woodcutting', stateOf({ woodcutting: 20 }, { 'Iron axe': [1, 0] }, 'members'))).not.toBeNull();
   });
 
+  it('rates the Members maple, mahogany and magic trees at their wiki spots, each from its own level', () => {
+    const at = (id: string, woodcutting: number) => gatherRate(method(id), 'woodcutting', stateOf({ woodcutting, attack: 40 }, { 'Rune axe': [1, 0] }, 'members'));
+    expect(at('wc-maple', 60)?.spot).toMatchObject({ label: "Seers' Village" });
+    expect(at('wc-mahogany', 60)?.spot).toMatchObject({ label: 'Isle of Souls' });
+    expect(at('wc-magic', 80)?.spot).toMatchObject({ label: "Sorcerer's Tower" });
+    expect(at('wc-magic', 60)).toBeNull();
+    expect(mid(at('wc-magic', 80)!)).toBeLessThan(mid(at('wc-teak', 80)!));
+  });
+
   it('does not estimate a Members method on a free account, even when its resource also has free locations', () => {
     const free = stateOf({ woodcutting: 55 }, { 'Rune axe': [1, 0] });
     expect(gatherRate(method('wc-oak-p2p'), 'woodcutting', free)).toBeNull();

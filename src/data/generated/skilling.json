@@ -1,6 +1,6 @@
 {
   "source": "scripts/data/skilling.defs.json checked against the OSRS Wiki (skilling success charts, info templates, tool tables, action lengths, ObjectLocLine spawns) by scripts/data/build-skilling.ts",
-  "generatedAt": "2026-11-22",
+  "generatedAt": "2026-12-19",
   "tools": {
     "axe": {
       "skill": "woodcutting",
@@ -376,6 +376,171 @@
       },
       "lifetime": 50,
       "source": "https://oldschool.runescape.wiki/w/Teak_tree"
+    },
+    {
+      "id": "maple",
+      "skill": "woodcutting",
+      "object": "Maple tree",
+      "tool": "axe",
+      "ticks": 4,
+      "cascade": false,
+      "products": [
+        {
+          "name": "Maple logs",
+          "level": 45,
+          "xp": 100,
+          "respawn": [
+            35.4,
+            35.4
+          ]
+        }
+      ],
+      "byTool": {
+        "Bronze axe": {
+          "low": 8,
+          "high": 25
+        },
+        "Iron axe": {
+          "low": 12,
+          "high": 37
+        },
+        "Steel axe": {
+          "low": 16,
+          "high": 50
+        },
+        "Black axe": {
+          "low": 18,
+          "high": 56
+        },
+        "Mithril axe": {
+          "low": 20,
+          "high": 62
+        },
+        "Adamant axe": {
+          "low": 24,
+          "high": 75
+        },
+        "Rune axe": {
+          "low": 28,
+          "high": 87
+        },
+        "Dragon axe": {
+          "low": 30,
+          "high": 93
+        }
+      },
+      "lifetime": 100,
+      "source": "https://oldschool.runescape.wiki/w/Maple_tree"
+    },
+    {
+      "id": "mahogany",
+      "skill": "woodcutting",
+      "object": "Mahogany tree",
+      "tool": "axe",
+      "ticks": 4,
+      "cascade": false,
+      "products": [
+        {
+          "name": "Mahogany logs",
+          "level": 50,
+          "xp": 125,
+          "respawn": [
+            8.4,
+            8.4
+          ]
+        }
+      ],
+      "byTool": {
+        "Bronze axe": {
+          "low": 8,
+          "high": 25
+        },
+        "Iron axe": {
+          "low": 12,
+          "high": 38
+        },
+        "Steel axe": {
+          "low": 16,
+          "high": 50
+        },
+        "Black axe": {
+          "low": 18,
+          "high": 54
+        },
+        "Mithril axe": {
+          "low": 20,
+          "high": 63
+        },
+        "Adamant axe": {
+          "low": 25,
+          "high": 75
+        },
+        "Rune axe": {
+          "low": 29,
+          "high": 88
+        },
+        "Dragon axe": {
+          "low": 34,
+          "high": 94
+        }
+      },
+      "lifetime": 100,
+      "source": "https://oldschool.runescape.wiki/w/Mahogany_tree"
+    },
+    {
+      "id": "magic",
+      "skill": "woodcutting",
+      "object": "Magic tree",
+      "tool": "axe",
+      "ticks": 4,
+      "cascade": false,
+      "products": [
+        {
+          "name": "Magic logs",
+          "level": 75,
+          "xp": 250,
+          "respawn": [
+            119.4,
+            119.4
+          ]
+        }
+      ],
+      "byTool": {
+        "Bronze axe": {
+          "low": 2,
+          "high": 6
+        },
+        "Iron axe": {
+          "low": 3,
+          "high": 9
+        },
+        "Steel axe": {
+          "low": 4,
+          "high": 12
+        },
+        "Black axe": {
+          "low": 5,
+          "high": 13
+        },
+        "Mithril axe": {
+          "low": 5,
+          "high": 15
+        },
+        "Adamant axe": {
+          "low": 6,
+          "high": 18
+        },
+        "Rune axe": {
+          "low": 7,
+          "high": 21
+        },
+        "Dragon axe": {
+          "low": 7,
+          "high": 22
+        }
+      },
+      "lifetime": 390,
+      "source": "https://oldschool.runescape.wiki/w/Magic_tree"
     },
     {
       "id": "copper",
@@ -1195,6 +1360,45 @@
       "why": "No bank on foot from Karamja: the boat and the Port Sarim deposit box are not modelled yet, so the catch is dropped."
     },
     {
+      "resource": "maple",
+      "label": "Seers' Village",
+      "place": {
+        "x": 2729,
+        "y": 3481,
+        "plane": 0,
+        "label": "Seers' Village"
+      },
+      "count": 9,
+      "members": true,
+      "bank": "Seers' Village Bank"
+    },
+    {
+      "resource": "magic",
+      "label": "Sorcerer's Tower",
+      "place": {
+        "x": 2698,
+        "y": 3396,
+        "plane": 0,
+        "label": "Sorcerer's Tower"
+      },
+      "count": 4,
+      "members": true,
+      "bank": "Seers' Village Bank"
+    },
+    {
+      "resource": "mahogany",
+      "label": "Isle of Souls",
+      "place": {
+        "x": 2191,
+        "y": 2994,
+        "plane": 0,
+        "label": "Isle of Souls"
+      },
+      "count": 2,
+      "members": true,
+      "why": "Normal chopping at the wiki-listed trees. Bank travel from this spot is not modelled; drop logs rather than assuming sale income."
+    },
+    {
       "resource": "teak",
       "label": "Isle of Souls",
       "place": {
@@ -1248,6 +1452,15 @@
     ],
     "wc-teak": [
       "teak"
+    ],
+    "wc-maple": [
+      "maple"
+    ],
+    "wc-mahogany": [
+      "mahogany"
+    ],
+    "wc-magic": [
+      "magic"
     ]
   }
 }
