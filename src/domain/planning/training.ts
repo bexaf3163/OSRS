@@ -84,7 +84,8 @@ export function prerequisiteTraining(input: TrainingOptions & {
     // The tactical resolver must first verify the generated step's actual kit/skill/access/safety requirements.
     feasibility: 'PREP_REQUIRED', prerequisites: [], completionEvidence: [{ ...evidence[0], predicate: `${skill} >= ${phase}` }],
     expectedEffects: [{ kind: 'skill-floor', skill, level: phase, afterSuccessOnly: true }, ...sideEffects(skill, xpForLevel(phase) - (exactXp?.[skill] ?? xpForLevel(level)))],
-    time: phase === training.target ? remaining : null, gpCost: null, sourceIds: ['trainingRouter', advice.best.method.url], reasons: [advice.reason],
+    // A phase short of the goal gets its own forecast, so the route clock counts every phase.
+    time: phase === training.target ? remaining : forecastMinutes(skill, phase, exactXp?.[skill] ?? xpForLevel(level), { state: snapshot.player, mode: snapshot.scope.mode }, input), gpCost: null, sourceIds: ['trainingRouter', advice.best.method.url], reasons: [advice.reason],
     destination: { x: training.step.mapLocation.x, y: training.step.mapLocation.y, plane: training.step.mapLocation.plane },
   } };
 }
