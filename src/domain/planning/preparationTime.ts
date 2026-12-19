@@ -11,7 +11,7 @@ import { BANKS, dist } from '../travel/travel';
 import { BANK_SECONDS } from '../travel/bankTrip';
 
 // shortcut: shops and the exchange reuse the bank's service seconds; replace with measured visit times (brief 10).
-const SERVICE: Minutes = {
+export const SERVICE: Minutes = {
   fast: BANK_SECONDS[0] / 60, typical: (BANK_SECONDS[0] + BANK_SECONDS[1]) / 120, slow: BANK_SECONDS[1] / 60,
   source: 'One bank, shop or exchange visit (bank service seconds)',
 };

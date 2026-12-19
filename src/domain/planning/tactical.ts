@@ -10,7 +10,8 @@ import { buildBudget } from '../economy/funding/budget';
 import type { Budget } from '../economy/funding/budget';
 import { buildSnapshot } from '../economy/funding/snapshot';
 import { levelOf } from '../player/playerState';
-import { noTime } from './cost';
+import { noTime, sumMinutes } from './cost';
+import { SERVICE } from './preparationTime';
 import type { CandidateAction, Minutes, PlanningSnapshot } from './contracts';
 import { resolvePreparation } from './preparation';
 import { prerequisiteTraining } from './training';
@@ -151,6 +152,11 @@ export function createTacticalResolver(input: TacticalInput) {
       else if (!action && !ready) action = check(step, goalId, assessment.verdict.headline);
     }
     // A detour carries its own kit, stock and budget, not the parent quest's shopping card.
+    // A purchase carries the walk to its shop and one visit there, so the route clock counts every shopping trip (preparationTime.ts times the whole trip).
+    if (action?.kind === 'BUY' && action.time === null && action.destination && input.walk) {
+      const walked = input.walk(snapshot.player.position.known ? snapshot.player.position.value : null, action.destination);
+      if (walked) action = { ...action, time: sumMinutes([walked, SERVICE]) };
+    }
     const child = nested as TacticalFrame | null;
     const base = child ? { step: child.step, plan: child.plan, readiness: child.readiness, budget: child.budget, action }
       : { step: execution, plan, readiness, budget, action };

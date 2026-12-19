@@ -61,6 +61,11 @@ describe('a better tool tier is weighed over its whole use', () => {
     const frame = createTacticalResolver({ snapshot, progress: emptyProgress(), prices, window: [], ironman: false, earn: () => null }).resolve(candidate.step!, 'Woodcutting');
     expect(frame.action).toMatchObject({ kind: 'BUY', title: 'Get Adamant axe' });
     expect(toInGameTarget(frame.step)?.checklist?.map(item => item.name)).toContain('Adamant axe');
+    // With a walk model the purchase carries its walk to the shop and one visit there.
+    const walk = () => ({ fast: 2, typical: 3, slow: 4, source: 'test walk' });
+    const timed = createTacticalResolver({ snapshot, progress: emptyProgress(), prices, window: [], ironman: false, earn: () => null, walk }).resolve(candidate.step!, 'Woodcutting');
+    expect(frame.action?.time).toBeNull();
+    expect(timed.action?.time?.typical).toBeGreaterThan(3);
   });
 
   it('the Skills card states the engine\'s own equipment decision, never a fixed note', () => {
