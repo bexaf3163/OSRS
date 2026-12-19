@@ -3863,6 +3863,14 @@
       ]
     },
     {
+      "id": "sl-mazchna", "skill": ["slayer"], "from": 1, "to": null, "name": "Mazchna's Slayer tasks", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 20 }, { "type": "quest", "quest": "Priest in Peril" }],
+      "effort": "medium", "cost": "free", "risk": "low",
+      "where": "Mazchna in Canifis gives the task; kill the assigned monsters in melee",
+      "note": "The rate is the Wiki's melee XP an hour for each task this master can give you, weighted by how often he gives it, and never above the damage your own melee deals an hour. A task the Wiki gives no rate counts the hitpoints of the monsters your own melee kills in an hour. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Mazchna/Slayer_assignments", "place": "Canifis"
+    },
+    {
       "id": "sl-vannaka", "skill": ["slayer"], "from": 1, "to": null, "name": "Vannaka's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 40 }],
       "effort": "medium", "cost": "free", "risk": "low",

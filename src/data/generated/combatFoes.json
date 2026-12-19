@@ -8232,6 +8232,924 @@
       "xpBonus": -75
     },
     {
+      "name": "Banshee",
+      "combat": 23,
+      "members": true,
+      "hitpoints": 22,
+      "attackLevel": 22,
+      "strengthLevel": 15,
+      "defenceLevel": 22,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 5,
+        "crush": 5,
+        "magic": 0,
+        "ranged": 5
+      },
+      "attackStyle": "magic",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 30
+      },
+      "magicBonus": 0
+    },
+    {
+      "name": "Catablepon",
+      "version": "Level 49",
+      "combat": 49,
+      "members": false,
+      "hitpoints": 40,
+      "attackLevel": 45,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 60,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 40,
+        "slash": 30,
+        "crush": 20,
+        "magic": 20,
+        "ranged": 40
+      },
+      "attackStyle": "stab",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Catablepon",
+      "version": "Level 64",
+      "combat": 64,
+      "members": false,
+      "hitpoints": 70,
+      "attackLevel": 55,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 45,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 40,
+        "crush": 30,
+        "magic": 30,
+        "ranged": 50
+      },
+      "attackStyle": "stab",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Catablepon",
+      "version": "Level 68",
+      "combat": 68,
+      "members": false,
+      "hitpoints": 50,
+      "attackLevel": 65,
+      "strengthLevel": 60,
+      "defenceLevel": 60,
+      "magicLevel": 60,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 40,
+        "crush": 30,
+        "magic": 30,
+        "ranged": 50
+      },
+      "attackStyle": "stab",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Cave bug",
+      "version": "Level 6",
+      "combat": 6,
+      "members": true,
+      "hitpoints": 5,
+      "attackLevel": 6,
+      "strengthLevel": 5,
+      "defenceLevel": 6,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 10
+      },
+      "attackStyle": "stab",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Cave bug",
+      "version": "Level 96",
+      "combat": 96,
+      "members": true,
+      "hitpoints": 93,
+      "attackLevel": 82,
+      "strengthLevel": 80,
+      "defenceLevel": 84,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 72,
+        "slash": 59,
+        "crush": 35,
+        "magic": 25,
+        "ranged": 95
+      },
+      "attackStyle": "crush",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Cave crawler",
+      "version": "Standard (1)",
+      "combat": 23,
+      "members": true,
+      "hitpoints": 22,
+      "attackLevel": 22,
+      "strengthLevel": 18,
+      "defenceLevel": 18,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 10
+      },
+      "attackStyle": "stab",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Cave slime",
+      "combat": 23,
+      "members": true,
+      "hitpoints": 25,
+      "attackLevel": 13,
+      "strengthLevel": 13,
+      "defenceLevel": 35,
+      "magicLevel": 13,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Cockatrice",
+      "combat": 37,
+      "members": true,
+      "hitpoints": 37,
+      "attackLevel": 22,
+      "strengthLevel": 37,
+      "defenceLevel": 37,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 0,
+        "magic": 10,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Sand Crab",
+      "version": "Active",
+      "combat": 15,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "earth",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Sand Crab",
+      "version": "Hidden",
+      "combat": 15,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 1,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 20
+      }
+    },
+    {
+      "name": "Crawling Hand",
+      "version": "Level 7",
+      "combat": 7,
+      "members": true,
+      "hitpoints": 15,
+      "attackLevel": 7,
+      "strengthLevel": 3,
+      "defenceLevel": 3,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Crawling Hand",
+      "version": "Level 8 (1)",
+      "combat": 8,
+      "members": true,
+      "hitpoints": 16,
+      "attackLevel": 8,
+      "strengthLevel": 4,
+      "defenceLevel": 4,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 1,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Crawling Hand",
+      "version": "Level 12 (1)",
+      "combat": 12,
+      "members": true,
+      "hitpoints": 19,
+      "attackLevel": 11,
+      "strengthLevel": 7,
+      "defenceLevel": 7,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Guard dog",
+      "version": "Normal",
+      "combat": 44,
+      "members": true,
+      "hitpoints": 49,
+      "attackLevel": 35,
+      "strengthLevel": 36,
+      "defenceLevel": 37,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": false
+    },
+    {
+      "name": "Ghost",
+      "version": "Level 19",
+      "combat": 19,
+      "members": false,
+      "hitpoints": 25,
+      "attackLevel": 13,
+      "strengthLevel": 13,
+      "defenceLevel": 18,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 5,
+        "crush": 5,
+        "magic": -5,
+        "ranged": 5
+      },
+      "attackStyle": "crush",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Ghost",
+      "version": "Level 76",
+      "combat": 76,
+      "members": false,
+      "hitpoints": 75,
+      "attackLevel": 63,
+      "strengthLevel": 63,
+      "defenceLevel": 68,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 45,
+        "slash": 45,
+        "crush": 5,
+        "magic": -5,
+        "ranged": 45
+      },
+      "attackStyle": "crush",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Ghost",
+      "version": "Level 77",
+      "combat": 77,
+      "members": false,
+      "hitpoints": 80,
+      "attackLevel": 63,
+      "strengthLevel": 63,
+      "defenceLevel": 68,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 55,
+        "slash": 55,
+        "crush": 5,
+        "magic": 55,
+        "ranged": 55
+      },
+      "attackStyle": "crush",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Hobgoblin",
+      "version": "Hobgoblin",
+      "combat": 28,
+      "members": false,
+      "hitpoints": 29,
+      "attackLevel": 22,
+      "strengthLevel": 24,
+      "defenceLevel": 24,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Hobgoblin",
+      "version": "Hobgoblin (armed)",
+      "combat": 42,
+      "members": false,
+      "hitpoints": 49,
+      "attackLevel": 33,
+      "strengthLevel": 31,
+      "defenceLevel": 36,
+      "magicLevel": 1,
+      "attackBonus": 8,
+      "defence": {
+        "stab": 1,
+        "slash": 1,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 5,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
+      "name": "Hobgoblin",
+      "version": "Hobgoblin (GWD)",
+      "combat": 47,
+      "members": true,
+      "hitpoints": 52,
+      "attackLevel": 39,
+      "strengthLevel": 39,
+      "defenceLevel": 35,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Ice warrior",
+      "version": "Normal",
+      "combat": 57,
+      "members": false,
+      "hitpoints": 59,
+      "attackLevel": 47,
+      "strengthLevel": 47,
+      "defenceLevel": 47,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 30,
+        "slash": 40,
+        "crush": 20,
+        "magic": 10,
+        "ranged": 30
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Ice warrior",
+      "version": "Ice Queen's Lair",
+      "combat": 57,
+      "members": true,
+      "hitpoints": 59,
+      "attackLevel": 47,
+      "strengthLevel": 47,
+      "defenceLevel": 47,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 30,
+        "slash": 40,
+        "crush": 20,
+        "magic": 10,
+        "ranged": 30
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "fire",
+        "percent": 100
+      }
+    },
+    {
+      "name": "Kalphite Worker",
+      "combat": 28,
+      "members": true,
+      "hitpoints": 40,
+      "attackLevel": 20,
+      "strengthLevel": 20,
+      "defenceLevel": 20,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 5,
+        "crush": 1,
+        "magic": 10,
+        "ranged": 10
+      },
+      "attackStyle": "crush",
+      "maxHit": 3,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Killerwatt",
+      "version": "Idle",
+      "combat": 55,
+      "members": true,
+      "hitpoints": 51,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 40,
+      "magicLevel": 67,
+      "attackBonus": 30,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 10,
+        "magic": 20,
+        "ranged": -10
+      },
+      "attackStyle": "stab",
+      "maxHit": 8,
+      "speedTicks": 2,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 60
+      }
+    },
+    {
+      "name": "Killerwatt",
+      "version": "Attacking",
+      "combat": 55,
+      "members": true,
+      "hitpoints": 51,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 40,
+      "magicLevel": 67,
+      "attackBonus": 30,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 10,
+        "magic": 20,
+        "ranged": -10
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 2,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 60
+      }
+    },
+    {
+      "name": "Pyrefiend",
+      "version": "Level 43",
+      "combat": 43,
+      "members": true,
+      "hitpoints": 45,
+      "attackLevel": 52,
+      "strengthLevel": 30,
+      "defenceLevel": 22,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 10,
+        "magic": 0,
+        "ranged": 10
+      },
+      "attackStyle": "magic",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "water",
+        "percent": 100
+      },
+      "magicBonus": 0
+    },
+    {
+      "name": "Pyrefiend",
+      "version": "Level 48",
+      "combat": 48,
+      "members": true,
+      "hitpoints": 48,
+      "attackLevel": 60,
+      "strengthLevel": 36,
+      "defenceLevel": 22,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 10,
+        "magic": 0,
+        "ranged": 10
+      },
+      "attackStyle": "magic",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 100
+      },
+      "magicBonus": 0
+    },
+    {
+      "name": "Rockslug",
+      "version": "Adult",
+      "combat": 29,
+      "members": true,
+      "hitpoints": 27,
+      "attackLevel": 22,
+      "strengthLevel": 27,
+      "defenceLevel": 27,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "earth",
+        "percent": 25
+      }
+    },
+    {
+      "name": "Feral Vampyre",
+      "version": "Level 61",
+      "combat": 61,
+      "members": true,
+      "hitpoints": 40,
+      "attackLevel": 55,
+      "strengthLevel": 60,
+      "defenceLevel": 55,
+      "magicLevel": 40,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Feral Vampyre",
+      "version": "Level 64 (Burgh de Rott/Crombwick Manor)",
+      "combat": 64,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 55,
+      "strengthLevel": 60,
+      "defenceLevel": 30,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 7,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Feral Vampyre",
+      "version": "Level 70 (Temple Trekking)",
+      "combat": 70,
+      "members": true,
+      "hitpoints": 75,
+      "attackLevel": 90,
+      "strengthLevel": 46,
+      "defenceLevel": 30,
+      "magicLevel": 0,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Feral Vampyre",
+      "version": "Level 72 (Spider)",
+      "combat": 72,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 65,
+      "strengthLevel": 70,
+      "defenceLevel": 65,
+      "magicLevel": 50,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Feral Vampyre",
+      "version": "Level 77 (God Wars Dungeon)",
+      "combat": 77,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 65,
+      "strengthLevel": 66,
+      "defenceLevel": 81,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Feral Vampyre",
+      "version": "Level 100 (Temple Trekking)",
+      "combat": 100,
+      "members": true,
+      "hitpoints": 135,
+      "attackLevel": 105,
+      "strengthLevel": 76,
+      "defenceLevel": 30,
+      "magicLevel": 0,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Feral Vampyre",
+      "version": "Level 130 (Temple Trekking)",
+      "combat": 130,
+      "members": true,
+      "hitpoints": 185,
+      "attackLevel": 120,
+      "strengthLevel": 116,
+      "defenceLevel": 30,
+      "magicLevel": 0,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 13,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Wall beast",
+      "version": "Beast",
+      "combat": 49,
+      "members": true,
+      "hitpoints": 105,
+      "attackLevel": 30,
+      "strengthLevel": 30,
+      "defenceLevel": 16,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Aberrant spectre",
       "combat": 96,
       "members": true,
@@ -8512,82 +9430,6 @@
       "maxHit": 9,
       "speedTicks": 4,
       "aggressive": false
-    },
-    {
-      "name": "Cockatrice",
-      "combat": 37,
-      "members": true,
-      "hitpoints": 37,
-      "attackLevel": 22,
-      "strengthLevel": 37,
-      "defenceLevel": 37,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 10,
-        "slash": 10,
-        "crush": 0,
-        "magic": 10,
-        "ranged": 0
-      },
-      "attackStyle": "stab",
-      "maxHit": 5,
-      "speedTicks": 4,
-      "aggressive": false
-    },
-    {
-      "name": "Sand Crab",
-      "version": "Active",
-      "combat": 15,
-      "members": true,
-      "hitpoints": 60,
-      "attackLevel": 1,
-      "strengthLevel": 1,
-      "defenceLevel": 1,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "crush",
-      "maxHit": 1,
-      "speedTicks": 4,
-      "aggressive": false,
-      "weakness": {
-        "element": "earth",
-        "percent": 20
-      }
-    },
-    {
-      "name": "Sand Crab",
-      "version": "Hidden",
-      "combat": 15,
-      "members": true,
-      "hitpoints": 60,
-      "attackLevel": 1,
-      "strengthLevel": 1,
-      "defenceLevel": 1,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "crush",
-      "maxHit": 1,
-      "speedTicks": 4,
-      "aggressive": true,
-      "weakness": {
-        "element": "earth",
-        "percent": 20
-      }
     },
     {
       "name": "Crocodile",
@@ -8906,129 +9748,6 @@
       }
     },
     {
-      "name": "Hobgoblin",
-      "version": "Hobgoblin",
-      "combat": 28,
-      "members": false,
-      "hitpoints": 29,
-      "attackLevel": 22,
-      "strengthLevel": 24,
-      "defenceLevel": 24,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "crush",
-      "maxHit": 3,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Hobgoblin",
-      "version": "Hobgoblin (armed)",
-      "combat": 42,
-      "members": false,
-      "hitpoints": 49,
-      "attackLevel": 33,
-      "strengthLevel": 31,
-      "defenceLevel": 36,
-      "magicLevel": 1,
-      "attackBonus": 8,
-      "defence": {
-        "stab": 1,
-        "slash": 1,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "stab",
-      "maxHit": 5,
-      "speedTicks": 6,
-      "aggressive": true
-    },
-    {
-      "name": "Hobgoblin",
-      "version": "Hobgoblin (GWD)",
-      "combat": 47,
-      "members": true,
-      "hitpoints": 52,
-      "attackLevel": 39,
-      "strengthLevel": 39,
-      "defenceLevel": 35,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "crush",
-      "maxHit": 5,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Ice warrior",
-      "version": "Normal",
-      "combat": 57,
-      "members": false,
-      "hitpoints": 59,
-      "attackLevel": 47,
-      "strengthLevel": 47,
-      "defenceLevel": 47,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 30,
-        "slash": 40,
-        "crush": 20,
-        "magic": 10,
-        "ranged": 30
-      },
-      "attackStyle": "slash",
-      "maxHit": 6,
-      "speedTicks": 4,
-      "aggressive": true,
-      "weakness": {
-        "element": "fire",
-        "percent": 100
-      }
-    },
-    {
-      "name": "Ice warrior",
-      "version": "Ice Queen's Lair",
-      "combat": 57,
-      "members": true,
-      "hitpoints": 59,
-      "attackLevel": 47,
-      "strengthLevel": 47,
-      "defenceLevel": 47,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 30,
-        "slash": 40,
-        "crush": 20,
-        "magic": 10,
-        "ranged": 30
-      },
-      "attackStyle": "slash",
-      "maxHit": 6,
-      "speedTicks": 4,
-      "aggressive": true,
-      "weakness": {
-        "element": "fire",
-        "percent": 100
-      }
-    },
-    {
       "name": "Infernal Mage",
       "combat": 66,
       "members": true,
@@ -9104,32 +9823,6 @@
       "weakness": {
         "element": "fire",
         "percent": 25
-      }
-    },
-    {
-      "name": "Kalphite Worker",
-      "combat": 28,
-      "members": true,
-      "hitpoints": 40,
-      "attackLevel": 20,
-      "strengthLevel": 20,
-      "defenceLevel": 20,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 5,
-        "slash": 5,
-        "crush": 1,
-        "magic": 10,
-        "ranged": 10
-      },
-      "attackStyle": "crush",
-      "maxHit": 3,
-      "speedTicks": 4,
-      "aggressive": false,
-      "weakness": {
-        "element": "fire",
-        "percent": 40
       }
     },
     {
@@ -9229,62 +9922,6 @@
         "element": "air",
         "percent": 35
       }
-    },
-    {
-      "name": "Pyrefiend",
-      "version": "Level 43",
-      "combat": 43,
-      "members": true,
-      "hitpoints": 45,
-      "attackLevel": 52,
-      "strengthLevel": 30,
-      "defenceLevel": 22,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 10,
-        "slash": 10,
-        "crush": 10,
-        "magic": 0,
-        "ranged": 10
-      },
-      "attackStyle": "magic",
-      "maxHit": 4,
-      "speedTicks": 4,
-      "aggressive": false,
-      "weakness": {
-        "element": "water",
-        "percent": 100
-      },
-      "magicBonus": 0
-    },
-    {
-      "name": "Pyrefiend",
-      "version": "Level 48",
-      "combat": 48,
-      "members": true,
-      "hitpoints": 48,
-      "attackLevel": 60,
-      "strengthLevel": 36,
-      "defenceLevel": 22,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 10,
-        "slash": 10,
-        "crush": 10,
-        "magic": 0,
-        "ranged": 10
-      },
-      "attackStyle": "magic",
-      "maxHit": 5,
-      "speedTicks": 4,
-      "aggressive": true,
-      "weakness": {
-        "element": "water",
-        "percent": 100
-      },
-      "magicBonus": 0
     },
     {
       "name": "Sea Snake Young",
@@ -9607,167 +10244,6 @@
       "maxHit": 10,
       "speedTicks": 4,
       "aggressive": false
-    },
-    {
-      "name": "Feral Vampyre",
-      "version": "Level 61",
-      "combat": 61,
-      "members": true,
-      "hitpoints": 40,
-      "attackLevel": 55,
-      "strengthLevel": 60,
-      "defenceLevel": 55,
-      "magicLevel": 40,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "stab",
-      "maxHit": 7,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Feral Vampyre",
-      "version": "Level 64 (Burgh de Rott/Crombwick Manor)",
-      "combat": 64,
-      "members": true,
-      "hitpoints": 80,
-      "attackLevel": 55,
-      "strengthLevel": 60,
-      "defenceLevel": 30,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "slash",
-      "maxHit": 7,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Feral Vampyre",
-      "version": "Level 70 (Temple Trekking)",
-      "combat": 70,
-      "members": true,
-      "hitpoints": 75,
-      "attackLevel": 90,
-      "strengthLevel": 46,
-      "defenceLevel": 30,
-      "magicLevel": 0,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "slash",
-      "maxHit": 6,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Feral Vampyre",
-      "version": "Level 72 (Spider)",
-      "combat": 72,
-      "members": true,
-      "hitpoints": 50,
-      "attackLevel": 65,
-      "strengthLevel": 70,
-      "defenceLevel": 65,
-      "magicLevel": 50,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "stab",
-      "maxHit": 8,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Feral Vampyre",
-      "version": "Level 77 (God Wars Dungeon)",
-      "combat": 77,
-      "members": true,
-      "hitpoints": 60,
-      "attackLevel": 65,
-      "strengthLevel": 66,
-      "defenceLevel": 81,
-      "magicLevel": 1,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "slash",
-      "maxHit": 8,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Feral Vampyre",
-      "version": "Level 100 (Temple Trekking)",
-      "combat": 100,
-      "members": true,
-      "hitpoints": 135,
-      "attackLevel": 105,
-      "strengthLevel": 76,
-      "defenceLevel": 30,
-      "magicLevel": 0,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "slash",
-      "maxHit": 9,
-      "speedTicks": 4,
-      "aggressive": true
-    },
-    {
-      "name": "Feral Vampyre",
-      "version": "Level 130 (Temple Trekking)",
-      "combat": 130,
-      "members": true,
-      "hitpoints": 185,
-      "attackLevel": 120,
-      "strengthLevel": 116,
-      "defenceLevel": 30,
-      "magicLevel": 0,
-      "attackBonus": 0,
-      "defence": {
-        "stab": 0,
-        "slash": 0,
-        "crush": 0,
-        "magic": 0,
-        "ranged": 0
-      },
-      "attackStyle": "slash",
-      "maxHit": 13,
-      "speedTicks": 4,
-      "aggressive": true
     },
     {
       "name": "Black demon",

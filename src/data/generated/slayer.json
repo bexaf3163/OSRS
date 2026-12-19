@@ -2,6 +2,304 @@
   "source": "OSRS Wiki Slayer master assignment tables and Slayer training task summary (melee XP an hour), scripts/data/build-slayer.ts",
   "generatedAt": "2026-12-19",
   "masters": {
+    "sl-mazchna": {
+      "name": "Mazchna",
+      "tasks": [
+        {
+          "monster": "Banshees",
+          "weight": 8,
+          "skills": {
+            "slayer": 15,
+            "combat": 20
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Banshee"
+        },
+        {
+          "monster": "Bats",
+          "weight": 7,
+          "skills": {
+            "combat": 5
+          },
+          "quests": [],
+          "foe": "Bat"
+        },
+        {
+          "monster": "Bears",
+          "weight": 6,
+          "skills": {
+            "combat": 13
+          },
+          "quests": [],
+          "foe": "Grizzly bear"
+        },
+        {
+          "monster": "Catablepon",
+          "weight": 8,
+          "skills": {
+            "combat": 35
+          },
+          "quests": [],
+          "foe": "Catablepon"
+        },
+        {
+          "monster": "Cave bugs",
+          "weight": 8,
+          "skills": {
+            "slayer": 7
+          },
+          "quests": [],
+          "foe": "Cave bug"
+        },
+        {
+          "monster": "Cave crawlers",
+          "weight": 8,
+          "skills": {
+            "slayer": 10,
+            "combat": 10
+          },
+          "quests": [],
+          "foe": "Cave crawler"
+        },
+        {
+          "monster": "Cave slimes",
+          "weight": 8,
+          "skills": {
+            "slayer": 17,
+            "combat": 15
+          },
+          "quests": [],
+          "foe": "Cave slime"
+        },
+        {
+          "monster": "Cockatrice",
+          "weight": 8,
+          "skills": {
+            "slayer": 25,
+            "combat": 25,
+            "defence": 20
+          },
+          "quests": [],
+          "foe": "Cockatrice"
+        },
+        {
+          "monster": "Crabs",
+          "weight": 8,
+          "skills": {
+            "slayer": 1
+          },
+          "quests": [],
+          "foe": "Sand Crab"
+        },
+        {
+          "monster": "Crawling Hands",
+          "weight": 8,
+          "skills": {
+            "slayer": 5
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Crawling Hand"
+        },
+        {
+          "monster": "Dogs",
+          "weight": 7,
+          "skills": {
+            "combat": 15
+          },
+          "quests": [],
+          "foe": "Guard dog"
+        },
+        {
+          "monster": "Flesh Crawlers",
+          "weight": 7,
+          "skills": {
+            "combat": 15
+          },
+          "quests": [],
+          "foe": "Flesh Crawler"
+        },
+        {
+          "monster": "Ghosts",
+          "weight": 7,
+          "skills": {
+            "combat": 13
+          },
+          "quests": [],
+          "foe": "Ghost"
+        },
+        {
+          "monster": "Ghouls",
+          "weight": 7,
+          "skills": {
+            "combat": 25
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Ghoul"
+        },
+        {
+          "monster": "Hill Giants",
+          "weight": 7,
+          "skills": {
+            "combat": 25
+          },
+          "quests": [],
+          "foe": "Hill Giant"
+        },
+        {
+          "monster": "Hobgoblins",
+          "weight": 7,
+          "skills": {
+            "combat": 20
+          },
+          "quests": [],
+          "foe": "Hobgoblin"
+        },
+        {
+          "monster": "Ice warriors",
+          "weight": 7,
+          "skills": {
+            "combat": 45
+          },
+          "quests": [],
+          "foe": "Ice warrior"
+        },
+        {
+          "monster": "Kalphite",
+          "weight": 6,
+          "skills": {
+            "combat": 15
+          },
+          "quests": [],
+          "foe": "Kalphite Worker"
+        },
+        {
+          "monster": "Killerwatts",
+          "weight": 6,
+          "skills": {
+            "slayer": 37,
+            "combat": 50
+          },
+          "quests": [
+            "Ernest the Chicken"
+          ],
+          "foe": "Killerwatt"
+        },
+        {
+          "monster": "Lizards",
+          "weight": 8,
+          "skills": {
+            "slayer": 22
+          },
+          "quests": [],
+          "foe": "Lizard"
+        },
+        {
+          "monster": "Mogres",
+          "weight": 8,
+          "skills": {
+            "slayer": 32,
+            "combat": 30
+          },
+          "quests": [
+            "Skippy and the Mogres"
+          ],
+          "foe": "Mogre"
+        },
+        {
+          "monster": "Pyrefiends",
+          "weight": 8,
+          "skills": {
+            "slayer": 30,
+            "combat": 25
+          },
+          "quests": [],
+          "foe": "Pyrefiend"
+        },
+        {
+          "monster": "Rockslugs",
+          "weight": 8,
+          "skills": {
+            "slayer": 20,
+            "combat": 20
+          },
+          "quests": [],
+          "foe": "Rockslug"
+        },
+        {
+          "monster": "Scorpions",
+          "weight": 7,
+          "skills": {
+            "combat": 7
+          },
+          "quests": [],
+          "foe": "Scorpion"
+        },
+        {
+          "monster": "Shades",
+          "weight": 8,
+          "skills": {
+            "combat": 30
+          },
+          "quests": [],
+          "foe": "Loar Shade"
+        },
+        {
+          "monster": "Skeletons",
+          "weight": 7,
+          "skills": {
+            "combat": 15
+          },
+          "quests": [],
+          "foe": "Skeleton"
+        },
+        {
+          "monster": "Vampyres",
+          "weight": 6,
+          "skills": {
+            "combat": 35
+          },
+          "quests": [
+            "Priest in Peril"
+          ],
+          "foe": "Feral Vampyre"
+        },
+        {
+          "monster": "Wall beasts",
+          "weight": 7,
+          "skills": {
+            "slayer": 35,
+            "combat": 30,
+            "defence": 5
+          },
+          "quests": [],
+          "foe": "Wall beast"
+        },
+        {
+          "monster": "Wolves",
+          "weight": 7,
+          "skills": {
+            "combat": 20
+          },
+          "quests": [],
+          "foe": "Wolf"
+        },
+        {
+          "monster": "Zombies",
+          "weight": 7,
+          "skills": {
+            "combat": 10
+          },
+          "quests": [],
+          "foe": "Zombie"
+        }
+      ]
+    },
     "sl-vannaka": {
       "name": "Vannaka",
       "tasks": [

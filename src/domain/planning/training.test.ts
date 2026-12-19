@@ -96,7 +96,7 @@ describe('existing training engine as a prerequisite estimator', () => {
   it('times a training phase short of the goal on its own', () => {
     const stats = { attack: 30, strength: 30, defence: 20, hitpoints: 25, ranged: 1, magic: 1, prayer: 30, slayer: 1 } as never;
     const members: PlanningSnapshot = { ...snapshot(), scope: { ...snapshot().scope, mode: 'members' },
-      player: buildPlayerState({ mode: 'members', connected: true, progress: { levels: {} }, stats, questsDone: ['Priest in Peril'], owned: { bankSeen: true, items: new Map() },
+      player: buildPlayerState({ mode: 'members', connected: true, progress: { levels: {} }, stats, questsDone: [], owned: { bankSeen: true, items: new Map() },
         gear: { equipment: [{ id: 1333, name: 'Rune scimitar', slot: 'weapon' }], inventory: [], coins: 0, bankCoins: 0 } } as never) };
     const phase = prerequisiteTraining({ snapshot: members, goalId: 'quest', skill: 'slayer', target: 48 })!;
     expect(phase.action.title).not.toMatch(/to 48$/);

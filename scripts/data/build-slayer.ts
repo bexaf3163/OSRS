@@ -10,6 +10,7 @@ import { num, wikiArticle, wikitables, wikitext } from './wiki.ts';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = `${root}src/data/generated/slayer.json`;
 const MASTERS = [
+  { method: 'sl-mazchna', name: 'Mazchna', page: 'Mazchna/Slayer assignments' },
   { method: 'sl-vannaka', name: 'Vannaka', page: 'Vannaka' },
   { method: 'sl-chaeldar', name: 'Chaeldar', page: 'Chaeldar' },
   { method: 'sl-konar', name: 'Konar quo Maten', page: 'Konar quo Maten' },
@@ -68,7 +69,7 @@ for (const master of MASTERS) {
   masters[master.method] = { name: master.name, tasks };
 }
 /** A task's monster article, which times its kills when the Wiki gives the task no rate (slayerRates.ts): the master's name in the singular ("Hill Giants" is "Hill Giant"), or for a task of mixed monsters the one players train on. */
-const FOES: Record<string, string> = { crab: 'Sand Crab', elve: 'Elf Warrior', kalphite: 'Kalphite Worker', shade: 'Loar Shade', 'spiritual creature': 'Spiritual warrior', 'sea snake': 'Sea Snake Young', troll: 'Mountain troll', vampyre: 'Feral Vampyre' };
+const FOES: Record<string, string> = { bear: 'Grizzly bear', dog: 'Guard dog', crab: 'Sand Crab', elve: 'Elf Warrior', kalphite: 'Kalphite Worker', shade: 'Loar Shade', 'spiritual creature': 'Spiritual warrior', 'sea snake': 'Sea Snake Young', troll: 'Mountain troll', vampyre: 'Feral Vampyre' };
 const foes = new Map<string, string | null>();
 for (const t of Object.values(masters).flatMap(m => m.tasks)) {
   const k = key(t.monster);

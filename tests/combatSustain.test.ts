@@ -112,6 +112,7 @@ describe('Slayer', () => {
     const vannaka = slayerRate(method('sl-vannaka'), 'slayer', at(50, 20), market)!;
     expect(vannaka.xph[1]).toBeGreaterThan(0);
     expect(vannaka.xph[1]).toBeLessThanOrEqual(meleeDamagePerHour(at(50, 20))! + 1);
+    expect(slayerRate(method('sl-mazchna'), 'slayer', at(30, 1), market)!.xph[1]).toBeGreaterThan(0);
   });
 
   it('a Slayer plan wears the melee kit it buys all the way to 99, as a melee plan does', async () => {
