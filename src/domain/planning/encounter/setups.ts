@@ -150,10 +150,12 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   if (options.currentOnly) return current && !pray ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
-  // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there. A step that also
-  // has a fight in reach (Dream Mentor's Inadequacy) changes with the melee skills.
-  const spell = stepFightFoes(step).every(foe => FIGHT_MECHANICS[foe.name]?.safespot);
+  // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there. A step with both kinds
+  // (Scrambled!, Dream Mentor) trains one skill of either kind, or its melee skills together.
+  const safespots = stepFightFoes(step).map(foe => !!FIGHT_MECHANICS[foe.name]?.safespot);
+  const spell = safespots.every(Boolean);
   const melee = (spell ? ['magic'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
+  const single = !spell && safespots.some(Boolean) ? [...melee, 'magic'] : melee;
   const questsDone = new Set(Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id));
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.
   const geQuotes = gearMarketPrices(prices), foes = stepFightFoes(step), advised = new Map<string, ReturnType<typeof adviseGear>>();
@@ -205,7 +207,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     if (kit.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members); if (ready) result.push(ready); }
     // Training on every individual armour permutation is redundant. Compare current kit and both advisor bundles.
     if (kit.length && !kits.slice(-2).includes(kit)) continue;
-    for (const skill of melee) {
+    for (const skill of single) {
       const target = fightTrainingTarget(step, stats, worn, skill, xp, members);
       if (!target) continue;
       const trained = trainedCombatStats(stats, skill, target.level, xp);
