@@ -7,7 +7,7 @@
 import { processingJson } from '../../data';
 import { bankTrip, tripMinutes } from '../travel/bankTrip';
 import { skillChance } from '../player/skillChance';
-import { coinsPerMinute, coinTimeShare, dropValue } from '../market/lootValue';
+import { coinsPerMinute, coinTimeShare, dropValue, losing } from '../market/lootValue';
 import { coinsOf, heldOf, levelOf, type PlayerState } from '../player/playerState';
 import { itemRequirement } from '../player/requirements';
 import { requirementCost } from '../market/needPrice';
@@ -278,7 +278,10 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
       // Kit feasibility precedes XP; an uncertain wallet is neither zero cash nor confirmed buying power.
       const funding = best ? o.fundingRank - best.fundingRank : 0;
       const byRate = best !== null && (o.score < best.score * 0.98 || (o.score <= best.score * 1.02 && far(o) < far(best)));
-      if (!best || funding < 0 || (!funding && byRate)) best = o;
+      // Plus-or-zero (owner, 2026-11-23) holds between recipes too: one that loses coins yields to one that does not.
+      const loses = (x: Option) => x.rate.marketNetPerHour !== undefined && losing(x.rate.marketNetPerHour, coinRate);
+      const loss = best ? Number(loses(o)) - Number(loses(best)) : 0;
+      if (!best || funding < 0 || (!funding && (loss < 0 || (!loss && byRate)))) best = o;
     }
   }
   return best?.rate ?? null;

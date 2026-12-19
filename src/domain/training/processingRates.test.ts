@@ -116,7 +116,7 @@ describe('a recipe must be feasible with the player’s current kit and budget',
   const reg: ProcessingRegistry = {
     stations: [],
     recipes: [
-      { id: 'future-fast', skill: 'smithing', level: 1, xp: 1000, ticks: 4, facility: null, tools: [], inputs: [{ name: 'Expensive input', qty: 1, stacks: false }], output: null },
+      { id: 'future-fast', skill: 'smithing', level: 1, xp: 1000, ticks: 4, facility: null, tools: [], inputs: [{ name: 'Expensive input', qty: 1, stacks: false }], output: { name: 'Fast product', qty: 1 } },
       { id: 'future-owned', skill: 'smithing', level: 1, xp: 10, ticks: 4, facility: null, tools: [], inputs: [{ name: 'Owned input', qty: 1, stacks: false }], output: null },
     ], methods: { 'future-budget-method': ['future-fast', 'future-owned'] },
   };
@@ -129,7 +129,14 @@ describe('a recipe must be feasible with the player’s current kit and budget',
       ['owned input', { name: 'Owned input', carried: 0, noted: 0, bank: stock ? 28 : undefined }],
     ]) },
   });
-  const quotes = prices({ 'Expensive input': 100, 'Owned input': 1 }, {});
+  // The fast recipe earns (its product sells above its input) and the owned one breaks even, so plus-or-zero leaves the choice to kit and budget.
+  const quotes = prices({ 'Expensive input': 100, 'Owned input': 1 }, { 'Fast product': 150 });
+
+  it('picks a recipe that loses coins only when every other one loses too (plus-or-zero)', () => {
+    const unsold = { ...reg, recipes: reg.recipes.map((r) => (r.id === 'future-fast' ? { ...r, output: null } : r)) };
+    expect(processRate(m, 'smithing', state(2800, true), { prices: quotes }, unsold)?.basis).toBe('Owned input');
+    expect(processRate(m, 'smithing', state(2800, true), { prices: quotes }, reg)?.basis).toBe('Fast product');
+  });
 
   it('chooses owned inputs over a kit the known wallet cannot buy', () => {
     expect(processRate(m, 'smithing', state(0, true), { prices: quotes }, reg)?.basis).toBe('Owned input');
@@ -138,7 +145,7 @@ describe('a recipe must be feasible with the player’s current kit and budget',
   it('sizes a faster first batch to the known wallet without assuming future income', () => {
     expect(processRate(m, 'smithing', state(99, true), { prices: quotes }, reg)?.basis).toBe('Owned input');
     const small = processRate(m, 'smithing', state(100, true), { prices: quotes }, reg);
-    expect(small?.basis).toBe('Expensive input');
+    expect(small?.basis).toBe('Fast product');
     expect(small?.batchActions).toBe(1);
     expect(small?.needs).toContainEqual({ type: 'item', name: 'Expensive input', count: 1 });
     expect(small?.warning).toContain('replenishment is not assumed');
@@ -153,7 +160,7 @@ describe('a recipe must be feasible with the player’s current kit and budget',
     const st = state(100, true);
     st.coins.bank = { known: false };
     const r = processRate(m, 'smithing', st, { prices: quotes }, reg);
-    expect(r?.basis).toBe('Expensive input');
+    expect(r?.basis).toBe('Fast product');
     expect(r?.needs).toContainEqual({ type: 'item', name: 'Expensive input', count: 1 });
     expect(st.coins.bank.known).toBe(false);
   });
@@ -169,7 +176,7 @@ describe('a recipe must be feasible with the player’s current kit and budget',
 
   it('allows declared mixtures for newly added identical recipes, without inventing mixed sale income', () => {
     const mixed = { ...m, name: 'Mixed future inputs', needs: [{ type: 'item' as const, name: 'Expensive input', count: 28, anyOf: ['Owned input'] }] };
-    const same = { ...reg, recipes: reg.recipes.map(r => ({ ...r, xp: 10 })) };
+    const same = { ...reg, recipes: reg.recipes.map(r => ({ ...r, xp: 10, output: null })) };
     const st = state(0, true);
     st.owned!.items.set('expensive input', { name: 'Expensive input', carried: 14, noted: 0, bank: 0 });
     st.owned!.items.set('owned input', { name: 'Owned input', carried: 14, noted: 0, bank: 0 });
@@ -190,9 +197,9 @@ describe('a recipe must be feasible with the player’s current kit and budget',
   });
 
   it('keeps uncertain recipes available when no confirmed alternative exists', () => {
-    expect(processRate(m, 'smithing', state(0, false), { prices: quotes }, reg)?.basis).toBe('Expensive input');
+    expect(processRate(m, 'smithing', state(0, false), { prices: quotes }, reg)?.basis).toBe('Fast product');
     const only = { ...reg, methods: { [m.id]: ['future-fast'] } };
-    expect(processRate(m, 'smithing', state(null, true), { prices: quotes }, only)?.basis).toBe('Expensive input');
+    expect(processRate(m, 'smithing', state(null, true), { prices: quotes }, only)?.basis).toBe('Fast product');
   });
 
   it('does not invent a kit price when a required purchase is unpriced', () => {
