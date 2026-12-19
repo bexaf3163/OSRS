@@ -262,11 +262,27 @@ export function killPace(m: TrainingMethod, skill: string, state: PlayerState, p
   return r ? { secondsPerKill: r.secondsPerKill, foodPerKill: r.foodPerKill ?? 0, food: r.food ?? null } : null;
 }
 
+/** Melee rates by what they read (opponent, style, mode, the melee levels and the kit worn for the fight), per price view: forecasts ask the same ones again and again. */
+const meleeRates = new WeakMap<object, Map<string, KillRate | null>>();
 export function meleeRate(npc: string, skill: 'attack' | 'strength' | 'defence', state: PlayerState, prices?: PriceView | null, members = false): KillRate | null {
+  const gear = worn(state);
+  const byPrices = meleeRates.get(prices ?? meleeRates) ?? new Map<string, KillRate | null>();
+  meleeRates.set(prices ?? meleeRates, byPrices);
+  const kit = gear && [gear.weapon?.name, gear.neck?.name, ...gear.armour.map((p) => p.name), gear.unknown].join(',');
+  const key = [npc, skill, members, state.mode, ...(['attack', 'strength', 'defence', 'hitpoints'] as const).map((s) => levelOf(state, s)), kit].join('|');
+  if (!byPrices.has(key)) {
+    if (byPrices.size >= 20_000) byPrices.clear();
+    byPrices.set(key, meleeRateFresh(npc, skill, state, prices, members, gear));
+  }
+  const rate = byPrices.get(key)!;
+  return rate && { ...rate };
+}
+
+function meleeRateFresh(npc: string, skill: 'attack' | 'strength' | 'defence', state: PlayerState, prices: PriceView | null | undefined, members: boolean,
+  gear: ReturnType<typeof worn>): KillRate | null {
   const lv = { attack: levelOf(state, 'attack'), strength: levelOf(state, 'strength'), defence: levelOf(state, 'defence'), hitpoints: levelOf(state, 'hitpoints') };
   if (Object.values(lv).some((v) => v === undefined)) return null;
   const levels = lv as { attack: number; strength: number; defence: number; hitpoints: number };
-  const gear = worn(state);
   const food = FOODS.find((f) => f.name === 'Salmon') ?? FOODS[0];
   if (!gear || !food || levels[skill] >= 99) return null;
   const terms = termsOf(npc);
