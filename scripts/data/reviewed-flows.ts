@@ -190,7 +190,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The milky nettle tea goes to the Old Crone, silk and thread repair the model ship, the slime dyes the bedsheet and the oak longbow
   // is signed for Ak-Haranu; the dyes left over and the tools are kept, the ecto-tokens pay the boat to Dragontooth Island.
   // Since the December 2026 update each Rune-Draw game with Robin costs 25 coins and takes at least four wins; the Wiki asks for about 400.
-  'Ghosts Ahoy': { revision: 15433789, flow: {
+  'Ghosts Ahoy': { revision: 15437252, flow: {
     consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Nettle tea', count: 1 }, { name: 'Silk', count: 1 }, { name: 'Thread', count: 1 },
       { name: 'Bucket of slime', count: 1 }, { name: 'Oak longbow', count: 1 }, { name: 'Coins', count: 400 }],
     receives: [],
@@ -334,7 +334,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Trout', 'Chaos rune', 'Air rune'], partialDelivery: false, fromStartOnly: false,
   } },
   // The coins pay the merchants and the shark enchants the lyre; the lyre drops from Lanzig and the tinderbox is kept.
-  'The Fremennik Trials': { revision: 15414071, flow: {
+  'The Fremennik Trials': { revision: 15437795, flow: {
     consumes: [{ name: 'Coins', count: 5252 }, { name: 'Raw shark', count: 1 }], receives: [],
     unknownItems: ['Golden fleece', 'Golden wool', 'Branch', 'Unstrung lyre', 'Lyre', 'Enchanted lyre', 'Strange object', 'Lit strange object', 'Low alcohol keg', 'Hunters talisman', 'Charged hunters talisman', 'Fremennik ballad', 'Exotic flower', 'Warriors contract', 'Weather forecast', 'Sea fishing map', 'Promissory note', 'Legendary cocktail', 'Champions token', 'Unusual fish', 'Custom bow string', 'Tracking map', 'Fiscal statement', 'Fremennik blade', 'Pet rock', 'Lalli stew'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
@@ -570,7 +570,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Coal', 'Rope', 'Plank', 'Pickaxe'], partialDelivery: false, fromStartOnly: false,
   } },
   // The quest's own golem drop and mined deposit become the imbued barronite for the Sacred Forge; bottles, key and shield are quest items too.
-  'Defender of Varrock': { revision: 15405355, flow: {
+  'Defender of Varrock': { revision: 15437693, flow: {
     consumes: [], receives: [],
     unknownItems: ['Chaos core', 'Barronite deposit', 'Imbued barronite', 'Grubby key (Defender of Varrock)', 'Bottle (Defender of Varrock)', 'Bottle of mist', 'Shield of Arrav (item)'],
     uncertainReceipts: ['Antique lamp'], partialDelivery: false, fromStartOnly: false,
@@ -608,7 +608,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Insect repellent', "Beekeeper's hat", 'Magic insect net', 'Bird snare'], partialDelivery: false, fromStartOnly: false,
   } },
   // A mystery: nothing is brought or used up; the letters, knife, certificate and cutting are clues.
-  "The Writing's on the Wall": { revision: 15422494, flow: {
+  "The Writing's on the Wall": { revision: 15437819, flow: {
     consumes: [], receives: [],
     unknownItems: ['Letter (Bernard Holland)', 'Letter (Jack Holland)', "Bloody knife (The Writing's on the Wall)", "Certificate (The Writing's on the Wall)", 'Newspaper cutting'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
@@ -632,7 +632,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: ['Wolf whistle', 'Crate part'], uncertainReceipts: ['Steel nails'], partialDelivery: false, fromStartOnly: false,
   } },
   // Five essences become the empty runes that the altars charge; spare essence, the swamp paste, chisel, talismans and Commorb stay.
-  'The Slug Menace': { revision: 15420282, flow: {
+  'The Slug Menace': { revision: 15437004, flow: {
     consumes: [{ name: 'Rune essence', count: 5 }], receives: [],
     unknownItems: ['Dead sea slug'], uncertainReceipts: ['Rune essence'], partialDelivery: false, fromStartOnly: false,
   } },
@@ -663,7 +663,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: ['Vanilla pod', 'Dramen branch'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // Planks and nails mend the bridge, glass and swamp tar the light; the strange wall keeps a longsword, an arrow and one rune of each element.
-  'Horror from the Deep': { revision: 15430308, flow: {
+  'Horror from the Deep': { revision: 15437798, flow: {
     consumes: [{ name: 'Plank', count: 2 }, { name: 'Steel nails', count: 60 }, { name: 'Molten glass', count: 1 }, { name: 'Swamp tar', count: 1 },
       { name: 'Bronze longsword', count: 1 }, { name: 'Bronze arrow', count: 1 }, { name: 'Fire rune', count: 1 }, { name: 'Air rune', count: 1 },
       { name: 'Water rune', count: 1 }, { name: 'Earth rune', count: 1 }],
@@ -730,7 +730,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // The bird hide, the clockwork penguin, the bongos and the penguins' fees use the kit up; the coins, 4 planks and the glass build the workshop table.
-  'Cold War': { revision: 15315223, flow: {
+  'Cold War': { revision: 15436517, flow: {
     consumes: [{ name: 'Coins', count: 10000 }, { name: 'Oak plank', count: 14 }, { name: 'Steel nails', count: 10 }, { name: 'Molten glass', count: 3 },
       { name: 'Clockwork', count: 1 }, { name: 'Plank', count: 1 }, { name: 'Silk', count: 1 }, { name: 'Raw cod', count: 1 }, { name: 'Swamp tar', count: 1 },
       { name: 'Feather', count: 5 }, { name: 'Mahogany plank', count: 1 }, { name: 'Leather', count: 1 }], receives: [],
@@ -746,7 +746,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Eblis takes the coins and supplies for the mirrors; the pot, the troll's cake and Dunstan's boots use the rest; the chest breaks lockpicks;
   // the desert takes the Shantay passes. The ice gloves, facemask and tinderbox stay.
-  'Desert Treasure I': { revision: 15432785, flow: {
+  'Desert Treasure I': { revision: 15436801, flow: {
     consumes: [{ name: 'Coins', count: 650 }, { name: 'Magic logs', count: 12 }, { name: 'Steel bar', count: 6 }, { name: 'Molten glass', count: 6 },
       { name: 'Ashes', count: 1 }, { name: 'Charcoal', count: 1 }, { name: 'Blood rune', count: 1 }, { name: 'Bones', count: 1 }, { name: 'Silver bar', count: 1 },
       { name: 'Garlic powder', count: 1 }, { name: 'Spice', count: 1 }, { name: 'Cake', count: 1 }, { name: 'Climbing boots', count: 1 }, { name: 'Iron bar', count: 1 },
@@ -770,7 +770,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The fur, grain and thread become the stuffed dog Picklenose keeps; the needle stays.
-  'A Ruff Situation': { revision: 15418439, flow: { consumes: [{ name: 'Bear fur', count: 1 }, { name: 'Grain', count: 1 }, { name: 'Thread', count: 1 }],
+  'A Ruff Situation': { revision: 15437381, flow: { consumes: [{ name: 'Bear fur', count: 1 }, { name: 'Grain', count: 1 }, { name: 'Thread', count: 1 }],
     receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Jack poisons the cheese from the vial, kwuarm and eggs, the Apothecary takes the antipoison ingredients, the cat eats the sardines;
   // one of the coins buys the snake charm from Ali.
@@ -795,7 +795,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Fairytale I - Growing Pains': { revision: 15432795, flow: { consumes: [{ name: 'Secateurs', count: 1 }],
     receives: [{ name: 'Magic secateurs', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Harpert takes the coins, the tablet enchants the sickle and the rod becomes the flail. Vertida kills the abomination.
-  'A Taste of Hope': { revision: 15436085, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [],
+  'A Taste of Hope': { revision: 15437472, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [],
     unknownItems: ['Rod of Ivandis'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The crossbow and mith grapple only cross the river and are kept; the key, discs and crystal chime are made or found in the quest.
   'The Path of Glouphrie': { revision: 15374620, flow: { consumes: [], receives: [], unknownItems: ['Key (Tree Gnome Village Dungeon)', 'Crystal chime'],
@@ -803,7 +803,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // Leaves, branches, dew and sticks are gathered on the island and the bronze axe lies there; nothing is bought or kept.
   'A Shell of a Friend': { revision: 15418709, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Two wish-list bones come from a cow and a chicken; the dream runs take nothing, and the earmuffs lie in the asylum.
-  'Rag and Bone Man III': { revision: 15427619, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  'Rag and Bone Man III': { revision: 15437020, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Cyrisus eats from the three sacks; the goutweed and astral rune go into the dream potion. The seal, tools and staff are kept.
   // The goutweed is untradeable and taken from the Troll Stronghold storeroom inside the quest, so it is not an input brought in (like Sir Amik's pod).
   'Dream Mentor': { revision: 15350904, flow: { consumes: [{ name: 'Cabbages(10)', count: 1 }, { name: 'Potatoes(10)', count: 1 }, { name: 'Onions(10)', count: 1 },

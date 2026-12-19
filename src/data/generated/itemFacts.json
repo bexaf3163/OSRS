@@ -79,6 +79,18 @@
    "limit": 125,
    "highAlch": 765
   },
+  "Amulet of fury": {
+   "id": 6585,
+   "members": true,
+   "limit": 8,
+   "highAlch": 121200
+  },
+  "Amulet of glory": {
+   "id": 1704,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 10575
+  },
   "Amulet of magic": {
    "id": 1727,
    "members": false,
@@ -115,6 +127,12 @@
    "limit": 10000,
    "highAlch": 270
   },
+  "Antifire potion(3)": {
+   "id": 2454,
+   "members": true,
+   "limit": 2000,
+   "highAlch": 158
+  },
   "Antipoison(3)": {
    "id": 175,
    "members": false,
@@ -133,6 +151,30 @@
    "limit": 2000,
    "highAlch": 7
   },
+  "Avantoe": {
+   "id": 261,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 28
+  },
+  "Avantoe potion (unf)": {
+   "id": 103,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 28
+  },
+  "Babydragon bones": {
+   "id": 534,
+   "members": true,
+   "limit": 3000,
+   "highAlch": 1
+  },
+  "Barb-tail harpoon": {
+   "id": 10129,
+   "members": true,
+   "limit": 40,
+   "highAlch": 21
+  },
   "Battlestaff": {
    "id": 1391,
    "members": true,
@@ -144,6 +186,12 @@
    "members": false,
    "limit": 3000,
    "highAlch": 1
+  },
+  "Binding necklace": {
+   "id": 5521,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 855
   },
   "Bird snare": {
    "id": 10006,
@@ -174,6 +222,12 @@
    "members": false,
    "limit": 4,
    "highAlch": 87
+  },
+  "Blood rune": {
+   "id": 565,
+   "members": true,
+   "limit": 25000,
+   "highAlch": 240
   },
   "Blue d'hide body": {
    "id": 2499,
@@ -210,6 +264,12 @@
    "members": false,
    "limit": 3000,
    "highAlch": 1
+  },
+  "Box trap": {
+   "id": 10008,
+   "members": true,
+   "limit": 250,
+   "highAlch": 19
   },
   "Bronze arrow": {
    "id": 882,
@@ -253,11 +313,29 @@
    "limit": 125,
    "highAlch": 28
   },
+  "Cadantine": {
+   "id": 265,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 39
+  },
   "Cadantine potion (unf)": {
    "id": 107,
    "members": true,
    "limit": 10000,
    "highAlch": 39
+  },
+  "Cheese": {
+   "id": 1985,
+   "members": false,
+   "limit": 13000,
+   "highAlch": 2
+  },
+  "Chinchompa": {
+   "id": 10033,
+   "members": true,
+   "limit": 7000,
+   "highAlch": 84
   },
   "Chisel": {
    "id": 1755,
@@ -265,11 +343,23 @@
    "limit": 40,
    "highAlch": 1
   },
+  "Chocolate dust": {
+   "id": 1975,
+   "members": false,
+   "limit": 13000,
+   "highAlch": 1
+  },
   "Coal": {
    "id": 453,
    "members": false,
    "limit": 13000,
    "highAlch": 27
+  },
+  "Combat potion(3)": {
+   "id": 9741,
+   "members": true,
+   "limit": 2000,
+   "highAlch": 96
   },
   "Cooked chicken": {
    "id": 2140,
@@ -307,6 +397,18 @@
    "limit": 11000,
    "highAlch": 120
   },
+  "Dagannoth bones": {
+   "id": 6729,
+   "members": true,
+   "limit": 7500,
+   "highAlch": 90
+  },
+  "Death rune": {
+   "id": 560,
+   "members": false,
+   "limit": 25000,
+   "highAlch": 108
+  },
   "Defence potion(3)": {
    "id": 133,
    "members": true,
@@ -331,6 +433,18 @@
    "limit": 10000,
    "highAlch": 2115
   },
+  "Diamond bolts": {
+   "id": 9340,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 115
+  },
+  "Diamond bolts (e)": {
+   "id": 9243,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 126
+  },
   "Diamond necklace": {
    "id": 1662,
    "members": false,
@@ -349,11 +463,59 @@
    "limit": 40,
    "highAlch": 33000
   },
+  "Dragon bones": {
+   "id": 536,
+   "members": true,
+   "limit": 7500,
+   "highAlch": 96
+  },
+  "Dragon harpoon": {
+   "id": 21028,
+   "members": true,
+   "limit": 5,
+   "highAlch": 33000
+  },
   "Dragon pickaxe": {
    "id": 11920,
    "members": true,
    "limit": 40,
    "highAlch": 58770
+  },
+  "Dragon scale dust": {
+   "id": 241,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 31
+  },
+  "Dragonstone amulet": {
+   "id": 1702,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 10575
+  },
+  "Dragonstone bolts": {
+   "id": 9341,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 580
+  },
+  "Dragonstone bolts (e)": {
+   "id": 9244,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 637
+  },
+  "Dwarf weed": {
+   "id": 267,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 42
+  },
+  "Dwarf weed potion (unf)": {
+   "id": 109,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 42
   },
   "Earth battlestaff": {
    "id": 1399,
@@ -403,6 +565,18 @@
    "limit": 10000,
    "highAlch": 765
   },
+  "Emerald bolts": {
+   "id": 9338,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 31
+  },
+  "Emerald bolts (e)": {
+   "id": 9241,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 35
+  },
   "Emerald necklace": {
    "id": 1658,
    "members": false,
@@ -414,6 +588,12 @@
    "members": false,
    "limit": 10000,
    "highAlch": 765
+  },
+  "Energy potion(3)": {
+   "id": 3010,
+   "members": false,
+   "limit": 2000,
+   "highAlch": 66
   },
   "Eye of newt": {
    "id": 221,
@@ -487,6 +667,12 @@
    "limit": 40,
    "highAlch": 1
   },
+  "Goat horn dust": {
+   "id": 9736,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 7
+  },
   "Gold amulet (u)": {
    "id": 1673,
    "members": false,
@@ -535,11 +721,113 @@
    "limit": 13000,
    "highAlch": 30
   },
+  "Grimy avantoe": {
+   "id": 211,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 10
+  },
+  "Grimy cadantine": {
+   "id": 215,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 13
+  },
+  "Grimy dwarf weed": {
+   "id": 217,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 14
+  },
+  "Grimy guam leaf": {
+   "id": 199,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 7
+  },
+  "Grimy harralander": {
+   "id": 205,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 9
+  },
+  "Grimy huasca": {
+   "id": 30094,
+   "members": true,
+   "limit": null,
+   "highAlch": 15
+  },
+  "Grimy irit leaf": {
+   "id": 209,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 10
+  },
+  "Grimy kwuarm": {
+   "id": 213,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 12
+  },
+  "Grimy lantadyme": {
+   "id": 2485,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 13
+  },
+  "Grimy marrentill": {
+   "id": 201,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 8
+  },
+  "Grimy ranarr weed": {
+   "id": 207,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 18
+  },
+  "Grimy snapdragon": {
+   "id": 3051,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 12
+  },
+  "Grimy tarromin": {
+   "id": 203,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 9
+  },
+  "Grimy toadflax": {
+   "id": 3049,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 11
+  },
+  "Grimy torstol": {
+   "id": 219,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 15
+  },
+  "Guam leaf": {
+   "id": 249,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 1
+  },
   "Guam potion (unf)": {
    "id": 91,
    "members": true,
    "limit": 10000,
    "highAlch": 1
+  },
+  "Hallowfell": {
+   "id": 34027,
+   "members": true,
+   "limit": 100,
+   "highAlch": 750000
   },
   "Hammer": {
    "id": 2347,
@@ -565,17 +853,41 @@
    "limit": 40,
    "highAlch": 3
   },
+  "Harralander": {
+   "id": 255,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 12
+  },
+  "Harralander potion (unf)": {
+   "id": 97,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 12
+  },
   "Herring": {
    "id": 347,
    "members": false,
    "limit": 6000,
    "highAlch": 6
   },
+  "Huasca": {
+   "id": 30097,
+   "members": true,
+   "limit": null,
+   "highAlch": 45
+  },
   "Insect net": {
    "id": 10010,
    "members": true,
    "limit": 125,
    "highAlch": 12
+  },
+  "Irit leaf": {
+   "id": 259,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 24
   },
   "Irit potion (unf)": {
    "id": 101,
@@ -655,17 +967,41 @@
    "limit": 40,
    "highAlch": 3
   },
+  "Kwuarm": {
+   "id": 263,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 32
+  },
   "Kwuarm potion (unf)": {
    "id": 105,
    "members": true,
    "limit": 10000,
    "highAlch": 32
   },
+  "Lantadyme": {
+   "id": 2481,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 40
+  },
+  "Lantadyme potion (unf)": {
+   "id": 2483,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 40
+  },
   "Lantern lens": {
    "id": 4542,
    "members": true,
    "limit": 10000,
    "highAlch": 42
+  },
+  "Law rune": {
+   "id": 563,
+   "members": false,
+   "limit": 18000,
+   "highAlch": 144
   },
   "Leather": {
    "id": 1741,
@@ -727,6 +1063,12 @@
    "limit": 40,
    "highAlch": 12
   },
+  "Lockpick": {
+   "id": 1523,
+   "members": true,
+   "limit": 250,
+   "highAlch": 12
+  },
   "Logs": {
    "id": 1511,
    "members": false,
@@ -751,11 +1093,23 @@
    "limit": 10000,
    "highAlch": 768
   },
+  "Magic potion(3)": {
+   "id": 3042,
+   "members": true,
+   "limit": 2000,
+   "highAlch": 150
+  },
   "Magic shortbow (u)": {
    "id": 72,
    "members": true,
    "limit": 10000,
    "highAlch": 480
+  },
+  "Mahogany logs": {
+   "id": 6332,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 30
   },
   "Maple logs": {
    "id": 1517,
@@ -774,6 +1128,12 @@
    "members": true,
    "limit": 10000,
    "highAlch": 120
+  },
+  "Marrentill": {
+   "id": 251,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 3
   },
   "Marrentill potion (unf)": {
    "id": 93,
@@ -841,6 +1201,12 @@
    "limit": 13000,
    "highAlch": 138
   },
+  "Mort myre fungus": {
+   "id": 2970,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 1
+  },
   "Nature rune": {
    "id": 561,
    "members": false,
@@ -877,17 +1243,71 @@
    "limit": 10000,
    "highAlch": 30
   },
+  "Onyx amulet": {
+   "id": 6581,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 120600
+  },
+  "Onyx bolts": {
+   "id": 9342,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 8179
+  },
+  "Onyx bolts (e)": {
+   "id": 9245,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 9000
+  },
+  "Opal bolts": {
+   "id": 879,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 4
+  },
+  "Opal bolts (e)": {
+   "id": 9236,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 4
+  },
+  "Pearl bolts": {
+   "id": 880,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 7
+  },
+  "Pearl bolts (e)": {
+   "id": 9238,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 9
+  },
   "Pike": {
    "id": 351,
    "members": false,
    "limit": 6000,
    "highAlch": 12
   },
+  "Pizza base": {
+   "id": 2283,
+   "members": false,
+   "limit": 11000,
+   "highAlch": 2
+  },
   "Plain pizza": {
    "id": 2289,
    "members": false,
    "limit": 10000,
    "highAlch": 24
+  },
+  "Potato cactus": {
+   "id": 3138,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 1
   },
   "Prayer potion(3)": {
    "id": 139,
@@ -906,6 +1326,18 @@
    "members": true,
    "limit": 10000,
    "highAlch": 15
+  },
+  "Ranarr weed": {
+   "id": 257,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 15
+  },
+  "Ranging potion(3)": {
+   "id": 169,
+   "members": true,
+   "limit": 2000,
+   "highAlch": 172
   },
   "Raw anchovies": {
    "id": 321,
@@ -1021,6 +1453,18 @@
    "limit": 13000,
    "highAlch": 4
   },
+  "Redwood logs": {
+   "id": 19669,
+   "members": true,
+   "limit": 12000,
+   "highAlch": 270
+  },
+  "Restore potion(3)": {
+   "id": 127,
+   "members": true,
+   "limit": 2000,
+   "highAlch": 52
+  },
   "Ring of forging": {
    "id": 2568,
    "members": false,
@@ -1044,6 +1488,18 @@
    "members": false,
    "limit": 10000,
    "highAlch": 1215
+  },
+  "Ruby bolts": {
+   "id": 9339,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 75
+  },
+  "Ruby bolts (e)": {
+   "id": 9242,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 82
   },
   "Ruby necklace": {
    "id": 1660,
@@ -1110,6 +1566,18 @@
    "members": false,
    "limit": 10000,
    "highAlch": 540
+  },
+  "Sapphire bolts": {
+   "id": 9337,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 22
+  },
+  "Sapphire bolts (e)": {
+   "id": 9240,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 24
   },
   "Sapphire necklace": {
    "id": 1656,
@@ -1183,6 +1651,12 @@
    "limit": 40,
    "highAlch": 3
   },
+  "Snapdragon": {
+   "id": 3000,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 35
+  },
   "Snapdragon potion (unf)": {
    "id": 3004,
    "members": true,
@@ -1194,6 +1668,12 @@
    "members": true,
    "limit": 13000,
    "highAlch": 6
+  },
+  "Soul rune": {
+   "id": 566,
+   "members": true,
+   "limit": 25000,
+   "highAlch": 180
   },
   "Steel axe": {
    "id": 1353,
@@ -1243,6 +1723,18 @@
    "limit": 2000,
    "highAlch": 7
   },
+  "Sulphur blades": {
+   "id": 29084,
+   "members": true,
+   "limit": 15,
+   "highAlch": 18000
+  },
+  "Sunfire splinters": {
+   "id": 28924,
+   "members": true,
+   "limit": 30000,
+   "highAlch": 60
+  },
   "Super attack(3)": {
    "id": 145,
    "members": true,
@@ -1254,6 +1746,12 @@
    "members": true,
    "limit": 2000,
    "highAlch": 158
+  },
+  "Super energy(3)": {
+   "id": 3018,
+   "members": true,
+   "limit": 2000,
+   "highAlch": 138
   },
   "Super restore(3)": {
    "id": 3026,
@@ -1267,11 +1765,23 @@
    "limit": 2000,
    "highAlch": 132
   },
+  "Superantipoison(3)": {
+   "id": 181,
+   "members": true,
+   "limit": 2000,
+   "highAlch": 172
+  },
   "Swordfish": {
    "id": 373,
    "members": false,
    "limit": 6000,
    "highAlch": 48
+  },
+  "Tarromin": {
+   "id": 253,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 6
   },
   "Tarromin potion (unf)": {
    "id": 95,
@@ -1303,11 +1813,47 @@
    "limit": 13000,
    "highAlch": 1
   },
+  "Tinderbox": {
+   "id": 590,
+   "members": false,
+   "limit": 40,
+   "highAlch": 1
+  },
+  "Toadflax": {
+   "id": 2998,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 28
+  },
   "Toadflax potion (unf)": {
    "id": 3002,
    "members": true,
    "limit": 10000,
    "highAlch": 28
+  },
+  "Tomato": {
+   "id": 1982,
+   "members": false,
+   "limit": 13000,
+   "highAlch": 2
+  },
+  "Topaz bolts": {
+   "id": 9336,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 13
+  },
+  "Topaz bolts (e)": {
+   "id": 9239,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 14
+  },
+  "Torstol": {
+   "id": 269,
+   "members": true,
+   "limit": 11000,
+   "highAlch": 45
   },
   "Torstol potion (unf)": {
    "id": 111,
@@ -1410,6 +1956,18 @@
    "members": true,
    "limit": 10000,
    "highAlch": 60
+  },
+  "Wine of Zamorak": {
+   "id": 245,
+   "members": false,
+   "limit": 11000,
+   "highAlch": 1
+  },
+  "Wyvern bones": {
+   "id": 6812,
+   "members": true,
+   "limit": 7500,
+   "highAlch": 96
   },
   "Yew logs": {
    "id": 1515,
