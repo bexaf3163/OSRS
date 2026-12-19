@@ -12,6 +12,8 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       GATE_CHECKPOINTS: '5'
+      # The whole turn log too, for route analysis without a slow local run.
+      GATE_LOG: route
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,3 +28,8 @@ jobs:
         with:
           name: members-gate-checkpoints
           path: tests/fixtures/membersGateCheckpoints.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: members-gate-log
+          path: route.members.txt
