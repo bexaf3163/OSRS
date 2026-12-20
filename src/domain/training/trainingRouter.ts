@@ -86,6 +86,8 @@ export interface TrainingMethod {
   perHour?: { coins?: number; makes?: { name: string; qty: number }[]; uses?: { name: string; qty: number }[] };
   /** Initial processing batch; subsequent replenishment is not guaranteed. */
   batchActions?: number;
+  /** See ModelRate.walletCapped. */
+  walletCapped?: true;
   consumables?: ModelRate['consumables'];
   /** The spot the gathering engine picked among the method's candidates, and whether a full bag is banked or dropped there. */
   spot?: RateSpot;
@@ -678,7 +680,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
     if (hit) return hit;
     const r = methodRate(m, skill, state, { prices, restriction });
     const out: TrainingMethod = r ? {
-      ...m, xph: [Math.round(r.xph[0]), Math.round(r.xph[1])], rateSource: 'model', rateBasis: r.basis, ...(r.batchActions !== undefined ? { batchActions: r.batchActions } : {}), ...(r.consumables ? { consumables: r.consumables } : {}), costPerHour: r.costPerHour,
+      ...m, xph: [Math.round(r.xph[0]), Math.round(r.xph[1])], rateSource: 'model', rateBasis: r.basis, ...(r.batchActions !== undefined ? { batchActions: r.batchActions } : {}), ...(r.walletCapped ? { walletCapped: r.walletCapped } : {}), ...(r.consumables ? { consumables: r.consumables } : {}), costPerHour: r.costPerHour,
       ...(r.methodName ? { name: r.methodName } : {}),
       ...(r.selectedTool ? { selectedTool: r.selectedTool } : {}),
       ...(r.ammo ? { ammo: r.ammo } : {}),

@@ -43,6 +43,8 @@ export interface ModelRate {
   exactNeeds?: boolean;
   /** Executable initial processing actions, not supplies for the entire goal. */
   batchActions?: number;
+  /** The first batch is cut to the coins at hand, so its small hourly cost is no proof of breaking even (losesTo). */
+  walletCapped?: true;
   /** Expected inputs per XP action; initialReserve covers an unread partly used first unit. Tools/staff are excluded. */
   consumables?: (Consumption & { name: string; anyOf?: string[] })[];
   /** What the cost is spent on, when it is not arrows (Ranged) or runes (Magic): "feathers". */

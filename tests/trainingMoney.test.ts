@@ -59,6 +59,13 @@ describe('what the money allows', () => {
       expect(advice(order, state(), board).best?.method.id).toBe('costly');
     }
   });
+  it('a first batch cut to the coins at hand is no proof of breaking even', () => {
+    const paid = method('paid', { xph: [100000, 100000], cost: 'cost', costPerHour: 300000, lootPerHour: 0 });
+    const cheap = method('cheap', { xph: [5000, 5000], cost: 'cost', costPerHour: 100, lootPerHour: 0 });
+    const board = prices({}, { Cowhide: 100 });
+    expect(advice([paid, cheap], state(), board).best?.method.id).toBe('cheap');
+    expect(advice([paid, { ...cheap, walletCapped: true }], state(), board).best?.method.id).toBe('paid');
+  });
   it('zero cash keeps an executable new-skill method ahead of an unpriced batch', () => {
     const supplied = method('future-supplied', { xph: [1000, 1000], needs: [] });
     const unpriced = method('future-unpriced', { xph: [100000, 100000], consumables: [{ name: 'Test ore', qty: 1 }], needs: [{ type: 'item', name: 'Test ore', count: 1 }] });

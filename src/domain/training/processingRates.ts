@@ -210,6 +210,7 @@ function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; 
     ...(lootPerHour > 0 && r.output ? { lootPerHour, loot: r.output.name } : {}),
     ...(atMarket.costPerHour !== null ? { marketNetPerHour: atMarket.lootPerHour - atMarket.costPerHour } : {}),
     ...(at.spot ? { spot: at.spot } : {}),
+    ...(capped ? { walletCapped: true as const } : {}),
     ...((capped || r.wholeBatch) ? { warning: [
       ...(capped ? [`First batch: ${actions} actions. Recheck supplies before refilling; replenishment is not assumed.`] : []),
       ...(r.wholeBatch ? ['Walking and banking estimate; no teleports or essence pouches.'] : []),
@@ -280,7 +281,7 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
       const byRate = best !== null && (o.score < best.score * 0.98 || (o.score <= best.score * 1.02 && far(o) < far(best)));
       // Plus-or-zero (owner, 2026-11-23) holds between recipes too: one that loses coins yields to one that does not.
       const loses = (x: Option) => x.rate.marketNetPerHour !== undefined && losing(x.rate.marketNetPerHour, coinRate);
-      const loss = best ? Number(loses(o)) - Number(loses(best)) : 0;
+      const loss = best && !o.rate.walletCapped && !best.rate.walletCapped ? Number(loses(o)) - Number(loses(best)) : 0;
       if (!best || funding < 0 || (!funding && (loss < 0 || (!loss && byRate)))) best = o;
     }
   }
