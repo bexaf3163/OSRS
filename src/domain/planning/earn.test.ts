@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { bestEarnRate, earnAction, gatherTime, levelledEarnRates, richerEarn, trainingEarnRate } from './earn';
+import { bestEarnRate, earnAction, gatherTime, herbRunRate, levelledEarnRates, richerEarn, trainingEarnRate } from './earn';
+import type { HerbRun } from '../training/cropRuns';
 import { emptyProgress } from '../persistence/progress';
 import { ctxOf, fakePrices, fakeSnap } from '../../../tests/funding/helpers';
 import { METHODS } from '../economy/funding/methods';
@@ -141,5 +142,18 @@ describe('earning by training', () => {
     expect(trainingEarnRate(at(0), { prices: ge })?.netPerHour.typical ?? 0).toBeLessThan(rich.netPerHour.typical);
     expect(richerEarn(rate, rich)).toBe(rich);
     expect(earnAction(snapshot, step, 'g', 1_500, rich)!.sourceIds).toEqual(['trainingRouter']);
+  });
+});
+
+describe('herb run earning', () => {
+  const run = { herb: { product: 'Grimy toadflax' }, net: 20_000, cost: 1_000, minutes: { fast: 5, typical: 7.5, slow: 10 } } as HerbRun;
+  it('pays a shortfall its net covers in the minutes of a whole run, so a small shortfall is a slow rate', () => {
+    expect(herbRunRate(run, 10_000, 5_000)!.netPerHour.typical).toBe(80_000);
+    expect(herbRunRate(run, 20_000, 5_000)!.netPerHour.typical).toBe(160_000);
+  });
+  it('needs the cash for its seeds and a net that covers the shortfall', () => {
+    expect(herbRunRate(run, 10_000, 500)).toBeNull();
+    expect(herbRunRate(run, 30_000, 5_000)).toBeNull();
+    expect(herbRunRate(null, 10_000, 5_000)).toBeNull();
   });
 });

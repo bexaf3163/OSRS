@@ -16,7 +16,8 @@ import { emptyProgress } from '../../src/domain/persistence/progress';
 import { questCatalogue } from '../../src/domain/planning/catalogue';
 import type { CommittedDecision, Minutes, PlanningSnapshot } from '../../src/domain/planning/contracts';
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
-import { bestEarnRate, earnAction, gatherTime, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
+import { bestEarnRate, earnAction, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
+import { herbRun } from '../../src/domain/training/cropRuns';
 import { gearData, gearPieceByName } from '../../src/domain/combat/gearAdvisor';
 import { nameKey } from '../../src/domain/items/itemKey';
 import { combatLevel, levelForXp, sideXp, xpForLevel } from '../../src/domain/player/xp';
@@ -83,6 +84,8 @@ interface Checkpoint {
   position: { x: number; y: number; plane: number }; quests: Record<string, { state: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'; stepId?: string }>;
   /** Minutes left on each started step that waits (the farming contract's crop). */
   timers?: Record<string, number>;
+  /** Minutes until the herbs of the last herb run have grown. */
+  herbIn?: number;
 }
 
 // One fresh account played through the route of a mode; it stops at the first check and returns what is left.
@@ -114,6 +117,7 @@ function play(mode: GameMode) {
   let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0, routeMinutes = 0;
   // Route minute at which each started waiting step is ready.
   const timers: Record<string, number> = { ...from?.timers };
+  let herbReadyAt = from?.herbIn ?? 0;
   const waits = () => Object.fromEntries(Object.entries(timers).map(([id, at]) => [id, at - routeMinutes]));
   // A quest added after the checkpoint was saved has not been started there.
   const quests: Checkpoint['quests'] = { ...Object.fromEntries(questCatalogue.filter(q => mode === 'members' || !q.members)
@@ -142,7 +146,7 @@ function play(mode: GameMode) {
     const stats = Object.fromEntries(SKILLS.map(s => [s, Math.max(1, levelForXp(xp[s]))]));
     const done = Object.entries(quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id);
     if (done.length >= stopAt) break;
-    if (writeParts) snaps.push({ t: Date.now(), done: done.length, cp: JSON.stringify({ turn, done: done.length, xp, bag: [...bag], bank: [...bank], worn, coins, position, quests, timers: waits() }) });
+    if (writeParts) snaps.push({ t: Date.now(), done: done.length, cp: JSON.stringify({ turn, done: done.length, xp, bag: [...bag], bank: [...bank], worn, coins, position, quests, timers: waits(), herbIn: Math.max(0, herbReadyAt - routeMinutes) }) });
     const owned = { bankSeen: true, items: new Map(NAMES.map(n => [n.toLowerCase(), { name: n, carried: bag.get(n) ?? 0, bank: bank.get(n) ?? 0, noted: 0 }])) };
     const equipment = worn.map(n => ({ id: gearPieceByName(n)?.id ?? 1, name: n, slot: slotOf(n), count: 1 }));
     const gear = { equipment, inventory: [...bag].filter(([, c]) => c > 0).map(([name, count]) => ({ id: 1, name, count })), coins, bankCoins: 0 };
@@ -152,7 +156,10 @@ function play(mode: GameMode) {
       bankRead: { kind: 'current' }, xp: Object.fromEntries(SKILLS.map(s => [s, { known: true, value: xp[s], source: 'game' }])),
       manual: { 'Shield of Arrav:partner': true, "Heroes' Quest:partner": true }, questPoints: { known: true, value: qp, source: 'game' },
       quests: Object.fromEntries(Object.entries(quests).map(([id, q]) => [id, { ...q, source: 'game' }])) } as unknown as PlanningSnapshot;
-    const earn: RuntimePlanInput['earn'] = (step, gp, _budget, goalId) => earnAction(snapshot, step, goalId, gp, richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, gp, { prices })));
+    // A herb run pays when its herbs have grown (the gate's clock) and the coins buy its seeds.
+    const herbs = () => (mode === 'members' && routeMinutes >= herbReadyAt ? herbRun(stats.farming, new Set(done), prices) : null);
+    const earn: RuntimePlanInput['earn'] = (step, gp, _budget, goalId) => earnAction(snapshot, step, goalId, gp,
+      richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, gp, { prices })), herbRunRate(herbs(), gp, coins)));
     const started = performance.now();
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
       detail: id => itemById.get(id), ironman: false, earn, walk, gather: mode === 'members' ? gatherFor(stats, done, coins) : undefined, waits: waits() });
@@ -216,7 +223,13 @@ function play(mode: GameMode) {
         break;
       }
       case 'GATHER': { const name = subject ?? nameFrom(a.id.split(':').slice(2).join(':')); add(name, countOf(name)); break; }
-      case 'EARN': { const m = /Earn ([\d,]+) gp/.exec(a.title); coins += m ? Number(m[1].replace(/,/g, '')) : 0; break; }
+      case 'EARN': {
+        const run = a.id.endsWith(':herb-run') ? herbs() : null;
+        const m = /Earn ([\d,]+) gp/.exec(a.title);
+        if (run) { coins += run.net; xp.farming = (xp.farming ?? 0) + run.xp; herbReadyAt = routeMinutes + run.everyMinutes; }
+        else coins += m ? Number(m[1].replace(/,/g, '')) : 0;
+        break;
+      }
       case 'TRAIN': {
         const m = /TRAIN:([a-z]+):(\d+)/.exec(a.id) ?? /Train ([a-z]+) to (\d+)/.exec(a.title);
         if (m) {

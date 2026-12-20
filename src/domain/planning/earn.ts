@@ -15,6 +15,7 @@ import type { PlayerState } from '../player/playerState';
 import type { Market } from '../training/methodRates';
 import { heldProducts } from '../training/processingRates';
 import { trainingMethodIdOf } from '../training/methodStep';
+import type { HerbRun } from '../training/cropRuns';
 
 export interface EarnRate { methodId: string; title: string; netPerHour: Range3; /** Where the figure comes from when not the Money ranking. */ source?: string }
 
@@ -157,4 +158,13 @@ export function productSaleRate(player: PlayerState, step: Step, requiredGp: num
   if (!held.length || value < requiredGp) return null;
   const perHour = value * 60 / SALE_MINUTES;
   return { methodId: `sell:${methodId}`, title: `Sell ${held.map((p) => `${p.count} ${p.name}`).join(', ')}`, netPerHour: { fast: perHour, typical: perHour, slow: perHour }, source: 'heldProducts' };
+}
+
+/** A ready herb run (OSRS Wiki Farming runs) pays a shortfall its net covers when the cash at hand buys its seeds and compost.
+ * The run takes its own minutes whatever the shortfall, so its rate is the shortfall over the run, and the growing costs nothing. */
+export function herbRunRate(run: HerbRun | null, requiredGp: number, cash: number | null): EarnRate | null {
+  if (!run || cash === null || requiredGp <= 0 || run.net < requiredGp || cash < run.cost) return null;
+  const perHour = (minutes: number) => requiredGp * 60 / minutes;
+  return { methodId: 'herb-run', title: `Herb run (${run.herb.product})`, source: 'cropRuns',
+    netPerHour: { fast: perHour(run.minutes.fast), typical: perHour(run.minutes.typical), slow: perHour(run.minutes.slow) } };
 }

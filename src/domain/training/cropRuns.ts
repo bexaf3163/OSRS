@@ -15,6 +15,8 @@ export interface HerbRun {
   xp: number;
   /** Coins after the seeds, the ultracompost and the exchange tax on the herbs. */
   net: number;
+  /** Coins spent before the harvest: a seed and an ultracompost per patch. */
+  cost: number;
   minutes: { fast: number; typical: number; slow: number };
   /** The herbs are ready again this many minutes after planting. */
   everyMinutes: number;
@@ -43,7 +45,7 @@ export function herbRun(farming: number, questsDone: ReadonlySet<string>, prices
     if (herb.level > farming || seed == null || sell == null) continue;
     const net = Math.round(patches.length * (netSale(sell, 1, herb.product) * herbs - seed - compost));
     if (net < 0 || (best && net <= best.net)) continue;
-    best = { herb, patches, net, xp: Math.round(patches.length * (herb.plantXp + herbs * herb.harvestXp)), minutes: { fast, typical: (fast + slow) / 2, slow }, everyMinutes: DATA.growMinutes };
+    best = { herb, patches, net, cost: patches.length * (seed + compost), xp: Math.round(patches.length * (herb.plantXp + herbs * herb.harvestXp)), minutes: { fast, typical: (fast + slow) / 2, slow }, everyMinutes: DATA.growMinutes };
   }
   return best;
 }

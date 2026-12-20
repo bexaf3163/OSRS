@@ -22,10 +22,12 @@ import { planningWindow } from '../domain/planning/window';
 import type { CommittedDecision } from '../domain/planning/contracts';
 import { DecisionCtx, PlanWindowCtx, decisionStep, type DecisionValue } from './decision';
 import type { Step } from '../types';
-import { bestEarnRate, earnAction, gatherTime, productSaleRate, levelledEarnRates, richerEarn, trainingEarnRate, type EarnRate, type LevelledRate, type SupplyBase } from '../domain/planning/earn';
+import { bestEarnRate, earnAction, gatherTime, herbRunRate, productSaleRate, levelledEarnRates, richerEarn, trainingEarnRate, type EarnRate, type LevelledRate, type SupplyBase } from '../domain/planning/earn';
 import { liquidOf } from '../domain/economy/funding/snapshot';
 import { useEvalBaseFactory, useFunding, useSnapshotFactory } from './fundingContext';
 import { levelForXp } from '../domain/player/xp';
+import { levelOf } from '../domain/player/playerState';
+import { herbRun } from '../domain/training/cropRuns';
 import type { Minutes } from '../domain/planning/contracts';
 import { travelInputOf } from '../domain/travel/travelInput';
 
@@ -114,12 +116,16 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
       if (minutes === null && from) missed.set(legKey(from, to), { from, to });
       return minutes;
     };
+    // A herb run pays when the herbs of the last one (the Herb run card's Planted) have grown and the coins buy its seeds.
+    const herbs = snapshot.scope.mode === 'members' ? herbRun(levelOf(snapshot.player, 'farming') ?? 1, new Set(Object.entries(snapshot.quests).flatMap(([id, q]) => (q.state === 'COMPLETED' ? [id] : []))), prices) : null;
+    const ripe = herbs && (!progress.herbRunAt || Date.now() >= Date.parse(progress.herbRunAt) + herbs.everyMinutes * 60_000) ? herbs : null;
     const decision = runtimeDecision({
       snapshot, intent: readOnly ? null : intent, previous: previous.current, progress, prices, steps, waits,
       detail: id => itemById.get(id), ironman: bridge.accountType === 'ironman', restriction: trade.state, walk, teleports, gather,
       earn: (step, gp, budget, goalId, train) => budget.liquid.amount === null || !budget.liquid.complete ? null
         : earnAction(snapshot, step, goalId, Math.max(0, gp - budget.liquid.amount),
-          richerEarn(rate(), productSaleRate(snapshot.player, step, Math.max(0, gp - budget.liquid.amount), { prices, restriction: trade.state })), train ? { levelled: levelled(), train } : undefined),
+          richerEarn(richerEarn(rate(), productSaleRate(snapshot.player, step, Math.max(0, gp - budget.liquid.amount), { prices, restriction: trade.state })),
+            herbRunRate(ripe, Math.max(0, gp - budget.liquid.amount), budget.liquid.amount)), train ? { levelled: levelled(), train } : undefined),
     });
     const current = decisionStep(decision, steps);
     return {
