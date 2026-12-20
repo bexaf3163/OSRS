@@ -180243,7 +180243,7 @@
        }
       },
       {
-       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch. Read the Prayer to Brassica, then harvest the perfect cabbage, potato and rosemary. Keep two cabbages.",
        "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
        "k": "growCrops",
        "at": [
@@ -180399,8 +180399,8 @@
        }
       },
       {
-       "t": "Give Dishop Dennis a cabbage.",
-       "s": "Give Dishop Dennis a cabbage.",
+       "t": "Talk to Dishop Dennis again with a cabbage in your bag.",
+       "s": "Talk to Dishop Dennis again with a cabbage.",
        "k": "bringDennisCabbage",
        "at": [
         1296,
@@ -180412,8 +180412,7 @@
          16888,
          16887
         ]
-       },
-       "need": "Cabbage"
+       }
       }
      ]
     },
@@ -180468,7 +180467,7 @@
        }
       },
       {
-       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch. Read the Prayer to Brassica, then harvest the perfect cabbage, potato and rosemary. Keep two cabbages.",
        "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
        "k": "growCrops",
        "at": [
@@ -180671,7 +180670,7 @@
        }
       },
       {
-       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch. Read the Prayer to Brassica, then harvest the perfect cabbage, potato and rosemary. Keep two cabbages.",
        "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
        "k": "growCrops",
        "at": [
@@ -180944,7 +180943,7 @@
        }
       },
       {
-       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch. Read the Prayer to Brassica, then harvest the perfect cabbage, potato and rosemary. Keep two cabbages.",
        "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
        "k": "growCrops",
        "at": [
