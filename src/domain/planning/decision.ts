@@ -121,8 +121,8 @@ function compareOwn(a: ObjectiveEvaluation, b: ObjectiveEvaluation): number {
 }
 
 /** Two quest horizons; a bounded shortlist avoids a graph search on every observation. */
-/** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped), and the extra route time they may cost. */
-const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons'], EARLY_MARGIN = 0.1;
+/** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped; Monkey Madness I for the dragon scimitar, owner 2026-12-20), and the extra route time they may cost. */
+const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons', 'Monkey Madness I'], EARLY_MARGIN = 0.1;
 
 export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options: DecisionOptions = {}): CommittedDecision | null {
   const projection = observedProjection(snapshot);
