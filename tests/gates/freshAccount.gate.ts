@@ -26,6 +26,7 @@ import { ctxOf, fakePrices, fakeSnap } from '../funding/helpers';
 import type { GameMode, Step } from '../../src/types';
 import { SKILL_NAMES } from '../../src/domain/training/skillTrack';
 import { scopeCheck } from '../../src/domain/training/methodRates';
+import { isUnderground } from '../../src/domain/travel/map';
 
 // TRAINING_SCOPE_VERIFY=N recomputes every Nth training forecast reused across states and fails on any difference (CI checks a sample).
 scopeCheck.every = Number(process.env.TRAINING_SCOPE_VERIFY) || 0;
@@ -49,7 +50,9 @@ const recipeItems = (Object.values(JSON.parse(readFileSync('src/data/generated/p
 const rate = { methodId: 'cowhides', title: 'Collect cowhides', netPerHour: { fast: 25_000, typical: 18_000, slow: 12_000 } };
 const walk: RuntimePlanInput['walk'] = (from, to) => {
   if (!from) return null;
-  const tiles = Math.max(Math.abs(from.x - to.x), Math.abs(from.y - to.y));
+  // A dungeon lies 6,400 tiles north of the place above it (map.ts): its distance is the one on the surface, not across the map.
+  const flat = (p: { y: number }) => (isUnderground(p) ? p.y - 6400 : p.y);
+  const tiles = Math.max(Math.abs(from.x - to.x), Math.abs(flat(from) - flat(to)));
   return { fast: tiles / 150, typical: tiles / 100, slow: tiles / 50, source: 'gate: straight-line walking' };
 };
 const F2P_SKILLS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'prayer', 'magic', 'cooking', 'woodcutting', 'fletching', 'fishing',
