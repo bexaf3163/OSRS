@@ -808,4 +808,9 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The goutweed is untradeable and taken from the Troll Stronghold storeroom inside the quest, so it is not an input brought in (like Sir Amik's pod).
   'Dream Mentor': { revision: 15350904, flow: { consumes: [{ name: 'Cabbages(10)', count: 1 }, { name: 'Potatoes(10)', count: 1 }, { name: 'Onions(10)', count: 1 },
     { name: 'Astral rune', count: 1 }], receives: [], unknownItems: ['Goutweed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Dishop Dennis hands out the seeds, compost and prayer; the cabbages are picked or harvested and the bowls are in his crates.
+  // The lamp is not assigned XP.
+  'A New Leaf': { revision: 15427690, flow: { consumes: [{ name: 'Vial of water', count: 1 }], receives: [],
+    unknownItems: ['Communication cabbage', 'Prayer to Brassica', 'Perfect cabbage stew', 'Brassican sentience potion', 'Sprout spy', 'Seed of growth'],
+    uncertainReceipts: ['Antique lamp'], partialDelivery: false, fromStartOnly: false } },
 };

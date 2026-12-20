@@ -219,6 +219,29 @@ class Interp:
                 self.stages[0] = self.ret
         return self.stages
 
+    def call_helper(self, cls, name, args):
+        """A method of the quest called from its steps (A New Leaf's dennisStep): its parameters are bound for the call and
+        it returns what it returns. A step it builds in a local variable is named by the caller's assignment."""
+        params = cls.get('params', {}).get(name, [])
+        saved = {p: self.env[p] for p in params if p in self.env}
+        for p, a in zip(params, args):
+            self.env[p] = a
+        self.ret = None
+        try:
+            self.call_method(cls, name)
+        finally:
+            for p in params:
+                self.env.pop(p, None)
+            self.env.update(saved)
+        ret, self.ret = self.ret, None
+        # shortcut: a helper that assembles a conditional step (Jungle Potion's getReturnHerbStep, Monkey Madness I's
+        # climbDownTo) stays unmodelled, because its inner steps have no lines yet; model it when those quests get them.
+        if not isinstance(ret, Step) or ret.kind == 'cond':
+            return None
+        if ret.name in {s[1] for s in cls['methods'].get(name) or [] if s[0] == 'decl'}:
+            ret.name = None
+        return ret
+
     def call_method(self, cls, name, args=None):
         body = cls['methods'].get(name)
         if body is None:
@@ -771,8 +794,7 @@ class Interp:
                     self.call_method(cls, name)
                 return None
             if name in self.current_class()['methods']:
-                self.call_method(self.current_class(), name)
-                return None
+                return self.call_helper(self.current_class(), name, [self.ev(a) for a in rawargs])
             if name == 'addStep' and self.this_stack:
                 return self.add_step(self.this_stack[-1], [self.ev(a) for a in rawargs])
             if name in ('List', 'asList'):

@@ -612,6 +612,31 @@
       "url": "https://oldschool.runescape.wiki/w/The_Untouchable",
       "safespot": { "spell": "Fire Blast" },
       "facts": ["The level 274 Untouchable (90 Hitpoints, max hit 26, Defence 434) can be safespotted with Magic or a halberd (OSRS Wiki Dream Mentor).", "It has Magic 1 and no magic defence, so the estimate casts Fire Blast from the safespot."]
+    },
+    "Gardener of Armadyl": {
+      "url": "https://oldschool.runescape.wiki/w/Gardener_of_Armadyl",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["A New Leaf ends with five chefs and farmers who all attack at once with melee, so Protect from Melee negates all damage (OSRS Wiki A New Leaf). The estimate fights them one after another, which undercounts the damage taken without the prayer.", "The level 64 Gardener of Armadyl has 90 Hitpoints and stabs for up to 5 (OSRS Wiki Gardener of Armadyl)."]
+    },
+    "Bandit cactus cultivator": {
+      "url": "https://oldschool.runescape.wiki/w/Bandit_cactus_cultivator",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["One of the five A New Leaf opponents who attack at once with melee, which Protect from Melee negates (OSRS Wiki A New Leaf). The level 57 cultivator crushes for up to 6 (OSRS Wiki Bandit cactus cultivator)."]
+    },
+    "Fermenter of chaos": {
+      "url": "https://oldschool.runescape.wiki/w/Fermenter_of_chaos",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["One of the five A New Leaf opponents who attack at once with melee, which Protect from Melee negates (OSRS Wiki A New Leaf). The level 53 fermenter slashes for up to 6 (OSRS Wiki Fermenter of chaos)."]
+    },
+    "Sir Loin": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Loin",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["One of the five A New Leaf opponents who attack at once with melee, which Protect from Melee negates (OSRS Wiki A New Leaf). The level 52 Sir Loin crushes for up to 9 (OSRS Wiki Sir Loin)."]
+    },
+    "Goblin meat tenderiser": {
+      "url": "https://oldschool.runescape.wiki/w/Goblin_meat_tenderiser",
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
+      "facts": ["One of the five A New Leaf opponents who attack at once with melee, which Protect from Melee negates (OSRS Wiki A New Leaf). The level 50 tenderiser crushes for up to 19, the hardest hitter of the five (OSRS Wiki Goblin meat tenderiser)."]
     }
   }
 }

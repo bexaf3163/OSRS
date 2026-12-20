@@ -3823,6 +3823,109 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bowl"
   },
   {
+    "id": 1923,
+    "nameEn": "Bowl",
+    "examine": "Useful for mixing things.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Bowl.png",
+    "value": 4,
+    "highAlch": 2,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Karamja General Store",
+        "location": "Musa Point (Karamja)",
+        "owner": "Shop keeper",
+        "price": 4,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Rimmington General Store",
+        "location": "Rimmington",
+        "owner": "Shop keeper (Rimmington)",
+        "price": 5,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Falador General Store",
+        "location": "Falador",
+        "owner": "Shop keeper",
+        "price": 5,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Lumbridge General Store",
+        "location": "Lumbridge",
+        "owner": "Shop keeper, Shop assistant",
+        "price": 5,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Varrock General Store",
+        "location": "Varrock",
+        "owner": "Shop keeper",
+        "price": 5,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Al Kharid General Store",
+        "location": "Al Kharid",
+        "owner": "Shop keeper",
+        "price": 5,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Edgeville General Store",
+        "location": "Edgeville",
+        "owner": "Shop keeper",
+        "price": 5,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Culinaromancer's Chest",
+        "location": "Lumbridge Castle basement",
+        "owner": "None",
+        "price": 4,
+        "stock": 50,
+        "members": true
+      },
+      {
+        "shopName": "Moon Clan General Store.",
+        "location": "Lunar Isle",
+        "owner": "Melana Moonlander",
+        "price": 4,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Shantay Pass Shop",
+        "location": "Shantay Pass",
+        "owner": "Shantay",
+        "price": 4,
+        "stock": 0,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Lumbridge Castle kitchen",
+      "Cooks' Guild - 1st floor",
+      "Entrana - house west of furnace (1st floor) (members only)",
+      "Kandarin - north of the East Ardougne allotment patch (members only)",
+      "Hosidius - Little Shop of Horace (members only)",
+      "Cam Torum (members only)",
+      "Civitas illa Fortis (members only)",
+      "Civitas illa Fortis 1st floor (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bowl"
+  },
+  {
     "id": 1921,
     "nameEn": "Bowl of water",
     "examine": "It's a bowl of water.",
@@ -5761,6 +5864,224 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cabbage"
   },
   {
+    "id": 1965,
+    "nameEn": "Cabbage",
+    "examine": "Yuck I don't like cabbage.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Cabbage.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Food Store",
+        "location": "Port Sarim",
+        "owner": "Wydin",
+        "price": 1,
+        "stock": 3,
+        "members": false
+      },
+      {
+        "shopName": "Cook (Blue Moon Inn)",
+        "location": "",
+        "price": 1,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Lunderwin",
+        "location": "",
+        "price": 10000000000,
+        "stock": "N/A",
+        "members": false
+      },
+      {
+        "shopName": "Vanessa's Farming shop.",
+        "location": "Catherby",
+        "owner": "Vanessa",
+        "price": 1,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Richard's Farming shop.",
+        "location": "North of East Ardougne",
+        "owner": "Richard",
+        "price": 1,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Sarah's Farming shop.",
+        "location": "South Falador Farm",
+        "owner": "Sarah",
+        "price": 1,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Alice's Farming shop.",
+        "location": "Alice's farm",
+        "owner": "Alice",
+        "price": 1,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Grand Tree Groceries",
+        "location": "Grand Tree",
+        "owner": "Hudo",
+        "price": 1,
+        "stock": 10,
+        "members": true
+      },
+      {
+        "shopName": "Miscellanian Food Shop",
+        "location": "Miscellania Expansion",
+        "owner": "Osvald",
+        "price": 1,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Sigmund the Merchant (shop)",
+        "location": "Rellekka",
+        "owner": "Sigmund the Merchant",
+        "price": 1,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Al Kharid Palace - western room",
+      "Lumbridge Castle cellar",
+      "Realm of Memories",
+      "Kebos Lowlands - Battlefront (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Tortoise#No riders",
+        "combatLevel": null,
+        "rate": "20/128"
+      },
+      {
+        "monster": "Tortoise#With riders",
+        "combatLevel": null,
+        "rate": "20/128"
+      },
+      {
+        "monster": "Outlaw",
+        "combatLevel": 32,
+        "rate": "6/128"
+      },
+      {
+        "monster": "Imp",
+        "combatLevel": 2,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Farmer#Free-to-play",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Mugger",
+        "combatLevel": 6,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Man",
+        "combatLevel": 2,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Al Kharid warrior",
+        "combatLevel": 9,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cabbage"
+  },
+  {
+    "id": 5324,
+    "nameEn": "Cabbage seed",
+    "examine": "A cabbage seed - plant in an allotment.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Cabbage_seed_1.png",
+    "value": 3,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Draynor Seed Market",
+        "location": "Draynor Village",
+        "owner": "Olivia",
+        "price": 3,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Amelia's Seed Shop",
+        "location": "Farming Guild",
+        "owner": "Amelia",
+        "price": 3,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Port Roberts Veg Stall",
+        "location": "Port Roberts",
+        "owner": "Marla",
+        "price": 3,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Tortoise#No riders",
+        "combatLevel": null,
+        "rate": "10/128"
+      },
+      {
+        "monster": "Tortoise#With riders",
+        "combatLevel": null,
+        "rate": "10/128"
+      },
+      {
+        "monster": "White Knight#Level 42",
+        "combatLevel": null,
+        "rate": "1/25"
+      },
+      {
+        "monster": "Farmer#Members",
+        "combatLevel": null,
+        "rate": "1/37.9"
+      },
+      {
+        "monster": "Guard",
+        "combatLevel": 21,
+        "rate": "1/38"
+      },
+      {
+        "monster": "Hobgoblin#Unarmed",
+        "combatLevel": null,
+        "rate": "1/38"
+      },
+      {
+        "monster": "White Knight#Level 38",
+        "combatLevel": null,
+        "rate": "1/38"
+      },
+      {
+        "monster": "White Knight#Level 39",
+        "combatLevel": null,
+        "rate": "1/38"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cabbage_seed"
+  },
+  {
     "id": 5324,
     "nameEn": "Cabbage seed",
     "examine": "A cabbage seed - plant in an allotment.",
@@ -7309,6 +7630,101 @@
     "iconUrl": "https://oldschool.runescape.wiki/images/Commorb.png",
     "value": 1,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Commorb"
+  },
+  {
+    "id": 6032,
+    "nameEn": "Compost",
+    "examine": "Good for plants, helps them grow.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Compost.png",
+    "value": 20,
+    "highAlch": 12,
+    "lowAlch": 8,
+    "buyLocations": [
+      {
+        "shopName": "Lyra",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Elstan",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Bolongo",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Dantaera",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Ellena",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Dreven",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Frizzy Skernip",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Fayeth",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Heskel",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Liliwen",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Gangster",
+        "combatLevel": 50,
+        "rate": "25/256"
+      },
+      {
+        "monster": "Gang boss",
+        "combatLevel": 76,
+        "rate": "25/256"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Compost"
   },
   {
     "id": 2140,
@@ -20561,6 +20977,85 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Potato_seed"
   },
   {
+    "id": 5318,
+    "nameEn": "Potato seed",
+    "examine": "A potato seed - plant in an allotment.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Potato_seed_1.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Draynor Seed Market",
+        "location": "Draynor Village",
+        "owner": "Olivia",
+        "price": 2,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Amelia's Seed Shop",
+        "location": "Farming Guild",
+        "owner": "Amelia",
+        "price": 2,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Port Roberts Veg Stall",
+        "location": "Port Roberts",
+        "owner": "Marla",
+        "price": 2,
+        "stock": 20,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Farmer#Members-only",
+        "combatLevel": null,
+        "rate": "1/9.5"
+      },
+      {
+        "monster": "White Knight#Level 42",
+        "combatLevel": null,
+        "rate": "1/12"
+      },
+      {
+        "monster": "Guard",
+        "combatLevel": 21,
+        "rate": "1/19"
+      },
+      {
+        "monster": "Hobgoblin#Unarmed",
+        "combatLevel": null,
+        "rate": "1/19"
+      },
+      {
+        "monster": "White Knight#Level 38",
+        "combatLevel": null,
+        "rate": "1/19"
+      },
+      {
+        "monster": "White Knight#Level 39",
+        "combatLevel": null,
+        "rate": "1/19"
+      },
+      {
+        "monster": "Hill Giant",
+        "combatLevel": 28,
+        "rate": "1/19"
+      },
+      {
+        "monster": "Black Knight",
+        "combatLevel": 33,
+        "rate": "1/19"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Potato_seed"
+  },
+  {
     "id": 5438,
     "nameEn": "Potatoes(10)",
     "examine": "There are 10 potatoes in this sack.",
@@ -23860,6 +24355,77 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rope"
+  },
+  {
+    "id": 5097,
+    "nameEn": "Rosemary seed",
+    "examine": "A rosemary seed - plant in a flower patch.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Rosemary_seed_1.png",
+    "value": 4,
+    "highAlch": 2,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Draynor Seed Market",
+        "location": "Draynor Village",
+        "owner": "Olivia",
+        "price": 4,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Amelia's Seed Shop",
+        "location": "Farming Guild",
+        "owner": "Amelia",
+        "price": 4,
+        "stock": 20,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Tortoise#No riders",
+        "combatLevel": null,
+        "rate": "1/1,013"
+      },
+      {
+        "monster": "Obor#Members",
+        "combatLevel": null,
+        "rate": "1/404"
+      },
+      {
+        "monster": "Tortoise#With riders",
+        "combatLevel": null,
+        "rate": "1/599"
+      },
+      {
+        "monster": "Cockathrice",
+        "combatLevel": 89,
+        "rate": "1/322"
+      },
+      {
+        "monster": "Head Guard",
+        "combatLevel": 84,
+        "rate": "1/331"
+      },
+      {
+        "monster": "Black Knight Titan",
+        "combatLevel": 120,
+        "rate": "1/434"
+      },
+      {
+        "monster": "Vyrewatch",
+        "combatLevel": 87,
+        "rate": "1/5,131"
+      },
+      {
+        "monster": "Sergeant (Shayzien)",
+        "combatLevel": 84,
+        "rate": "1/331"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rosemary_seed"
   },
   {
     "id": 1984,

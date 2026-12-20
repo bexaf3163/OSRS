@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-127 stages: 99 retained, 27 revised, 0 with a branch, 1 deferred.
+128 stages: 100 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -135,6 +135,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-133 A Shell of a Friend | quest-fight | yes | Leech (A Shell of a Friend) (39), SnelmLover500 (50) | melee | Leech (A Shell of a Friend), SnelmLover500 | Trout 3 | Retain |
 | S9-134 Rag and Bone Man III | quest-fight | yes | Ancient Banshee (113), Skeletal Horror (220) | melee | Ancient Banshee, Skeletal Horror | Shark 10 | Retain |
 | S9-135 Dream Mentor | quest-fight | yes | The Inadequacy (343), The Everlasting (223), The Untouchable (274), The Illusive (108) | melee | The Inadequacy, The Everlasting, The Untouchable, The Illusive | Shark 20 | Retain |
+| S9-137 A New Leaf | quest-fight | yes | Gardener of Armadyl (64), Bandit cactus cultivator (57), Fermenter of chaos (53), Sir Loin (52), Goblin meat tenderiser (50) | melee | Gardener of Armadyl, Bandit cactus cultivator, Fermenter of chaos, Sir Loin, Goblin meat tenderiser | Lobster 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3015,4 +3016,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki Dream Mentor (rev 15350904), The Inadequacy (rev 15383114), The Everlasting (rev 15383111), The Untouchable (rev 15424626) and The Illusive (rev 15383113), read 2026-12-17.
+
+## S9-137 A New Leaf
+
+**Retain.** A New Leaf: five chefs and farmers attack together in an instance in the wheat field south of Dishop Dennis's farmhouse.
+
+Quest stage lines: 5.1.
+
+Assumptions:
+
+- All five attack at once with melee, so Protect from Melee negates all damage (fightMechanics.json). Without the prayer the estimate fights them one after another, which undercounts the damage taken. Leaving the instance resets the fight.
+
+Alternatives:
+
+- Food instead of the prayer below Prayer 43, which the Wiki recommends for a low combat level.
+
+Changed:
+
+- 2.245.0: new quest; the five opponents are in combatFoes.json, their prayer in fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki A New Leaf (rev 15427690), Gardener of Armadyl (rev 15415902), Bandit cactus cultivator (rev 15415868), Fermenter of chaos (rev 15415893), Sir Loin (rev 15415966) and Goblin meat tenderiser (rev 15415912), read 2026-12-20.
 

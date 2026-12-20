@@ -10536,6 +10536,67 @@
         "revision": 15396605,
         "retrievedAt": "2026-12-20T05:49:58.938Z"
       }
+    },
+    {
+      "id": "A New Leaf",
+      "stepIds": [
+        "S9-137"
+      ],
+      "members": true,
+      "requirements": {
+        "skills": {
+          "farming": 45,
+          "cooking": 35,
+          "herblore": 32
+        },
+        "questPoints": 0,
+        "quests": [
+          "Priest in Peril",
+          "Farming contracts"
+        ],
+        "manual": [],
+        "capabilities": [],
+        "unparsed": null,
+        "text": "*Completion of the following quests:\n** [[Priest in Peril]]\n*{{SCP|Farming|45|link=yes}} {{Boostable|no}} {{Questreqstart|}}\n*{{SCP|Cooking|35|link=yes}} {{Boostable|}} {{Questreqstart|}}\n*{{SCP|Herblore|32|link=yes}} {{Boostable|}} {{Questreqstart|}}\n*Have completed at least one farming contract"
+      },
+      "rewards": {
+        "questPoints": 2,
+        "xp": {
+          "farming": 10000,
+          "cooking": 2000,
+          "herblore": 2000
+        },
+        "coins": 0
+      },
+      "resourceFlow": {
+        "consumes": [
+          {
+            "name": "Vial of water",
+            "count": 1
+          }
+        ],
+        "receives": [],
+        "unknownItems": [
+          "Communication cabbage",
+          "Prayer to Brassica",
+          "Perfect cabbage stew",
+          "Brassican sentience potion",
+          "Sprout spy",
+          "Seed of growth"
+        ],
+        "uncertainReceipts": [
+          "Antique lamp"
+        ],
+        "partialDelivery": false,
+        "fromStartOnly": false
+      },
+      "length": "Short",
+      "source": {
+        "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15427690",
+        "title": "A New Leaf",
+        "revision": 15427690,
+        "retrievedAt": "2026-12-20T06:13:41.752Z"
+      }
     }
   ]
 }

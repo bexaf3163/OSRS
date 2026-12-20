@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: Infobox Monster of each article, every version (scripts/data/build-combat-foes.ts)",
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-20",
   "foes": [
     {
       "name": "Count Draynor",
@@ -7390,6 +7390,116 @@
       },
       "attackStyle": "crush",
       "maxHit": 8,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
+      "name": "Gardener of Armadyl",
+      "combat": 64,
+      "members": true,
+      "hitpoints": 90,
+      "attackLevel": 45,
+      "strengthLevel": 45,
+      "defenceLevel": 50,
+      "magicLevel": 50,
+      "attackBonus": 30,
+      "defence": {
+        "stab": 55,
+        "slash": 55,
+        "crush": 55,
+        "magic": 55,
+        "ranged": 55
+      },
+      "attackStyle": "stab",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Bandit cactus cultivator",
+      "combat": 57,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Fermenter of chaos",
+      "combat": 53,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 45,
+      "strengthLevel": 50,
+      "defenceLevel": 30,
+      "magicLevel": 50,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Sir Loin",
+      "combat": 52,
+      "members": true,
+      "hitpoints": 65,
+      "attackLevel": 40,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 55,
+      "defence": {
+        "stab": 100,
+        "slash": 100,
+        "crush": 100,
+        "magic": -11,
+        "ranged": 85
+      },
+      "attackStyle": "crush",
+      "maxHit": 9,
+      "speedTicks": 7,
+      "aggressive": true
+    },
+    {
+      "name": "Goblin meat tenderiser",
+      "combat": 50,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 30,
+      "strengthLevel": 65,
+      "defenceLevel": 30,
+      "magicLevel": 1,
+      "attackBonus": 40,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 19,
       "speedTicks": 6,
       "aggressive": true
     },

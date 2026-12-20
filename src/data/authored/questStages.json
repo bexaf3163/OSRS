@@ -180120,6 +180120,1049 @@
      ]
     }
    ]
+  },
+  "S9-137": {
+   "var": [
+    "varbit",
+    16857
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Pick and eat a cabbage from the Hosidus cabbage patch next to the farming patch to receive a Communication cabbage."
+     ]
+    },
+    {
+     "title": "The Brass(ican) tacks",
+     "steps": [
+      "Travel to the east of the Farming Guild and speak with Dishop Dennis."
+     ]
+    },
+    {
+     "title": "= The stew =",
+     "steps": [
+      "Plant the potato, rosemary, and cabbage then use the Prayer to Brassica to fully grow the crops. Dennis suggests the patches in the farming guild.",
+      "Harvest one potato, one rosemary, and three cabbage.",
+      "Bring the perfect potato, perfect rosemary, and perfect cabbage back to the farm to the east of the Farming Guild and put them in the cooking pot in the fireplace.",
+      "Use four bowls, you can collect bowls from the crate in the room, on the cooking pot to get four perfect cabbage stew, then talk to Dishop about who to give them to.",
+      "Give the perfect cabbage stew to the following people:",
+      "Bring cabbage back to Dishop Dennis and talk:"
+     ]
+    },
+    {
+     "title": "= The potion =",
+     "steps": [
+      "Speak with Allanna in the Farming Guild. Dialogue: \"I'm told you might have a book on brewing potions from cabbages?\" (Need to have completed 1 Farming contract to receive the book)",
+      "Read the book.",
+      "Grab 1 compost and return to speak to Dishop Dennis. Dialogue: \"Can we discuss the tasks you have given me?\", \"Can we talk about communicating with Brassica Prime?\"",
+      "USE the cabbage on the vial of water to create Cabbage water then use the Blessed compost on the cabbage water to create Brassican sentience potion.",
+      "Talk to Dishop Dennis."
+     ]
+    },
+    {
+     "title": "Brussel scouts",
+     "steps": [
+      "Plant sprout spies at the following ranges. If the player has completed the The Grand Tree quest, they can use the gnome glider from Al Kharid to the Grand Tree to quickly reach the gnome restaurant."
+     ]
+    },
+    {
+     "title": "Levelling the field",
+     "steps": [
+      "Speak to Dishop Dennis. Dialogue: \"Can we discuss the tasks you have given me?\", \"Can we talk about sprout spies?\", \"Is there anything else you need help with?\", \"I can do that. Let's get to it\"",
+      "Kill all the chefs and farmers.",
+      "Talk to Dishop Dennis again to finish the quest."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Pick a cabbage in the field south of Hosidius to get a communication cabbage. Keep two normal cabbages for later.",
+       "s": "Pick a cabbage south of Hosidius. Keep two more for later.",
+       "k": "pickCabbage",
+       "at": [
+        1747,
+        3555,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1161
+        ]
+       },
+       "has": "Communication cabbage"
+      },
+      {
+       "t": "Eat the communication cabbage.",
+       "s": "Eat the communication cabbage.",
+       "k": "eatCabbage"
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Dishop Dennis in the farmhouse east of the Farming Guild and ask how you can help the Church of Brassica.",
+       "s": "Talk to Dishop Dennis in the farmhouse east of the Farming Guild.",
+       "k": "talkToDennis",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Ask Dishop Dennis about making and distributing stew. Keep six inventory slots free for the seeds, compost, onions and the Prayer to Brassica he gives.",
+       "s": "Ask Dishop Dennis about the stew. Keep six inventory slots free.",
+       "k": "askAboutStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
+       "k": "growCrops",
+       "at": [
+        1267,
+        3727,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33693,
+         33694,
+         33649
+        ]
+       }
+      },
+      {
+       "t": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "s": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "k": "cookStew",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis who to deliver the stew to.",
+       "s": "Ask Dishop Dennis who to deliver the stew to.",
+       "k": "askWhoToDeliverTo",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Use a bowl on the cooking pot for each person who still needs stew. Bowls are in the crates in the farmhouse.",
+       "s": "Fill a bowl of stew for each person who still needs one.",
+       "k": "fillBowls",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "s": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "k": "giveStewToJane",
+       "at": [
+        1247,
+        3727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8587,
+         8586
+        ]
+       }
+      },
+      {
+       "t": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "s": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "k": "giveStewToSergeant",
+       "at": [
+        1250,
+        3716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10725
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "s": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "k": "giveStewToMary",
+       "at": [
+        1240,
+        3678,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10502
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "s": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "k": "giveStewToKonar",
+       "at": [
+        1308,
+        3786,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8623
+        ]
+       }
+      },
+      {
+       "t": "Tell Dishop Dennis you have delivered the stew.",
+       "s": "Tell Dishop Dennis you have delivered the stew.",
+       "k": "reportStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis about communicating with Brassica Prime.",
+       "s": "Ask Dishop Dennis about communicating with Brassica Prime.",
+       "k": "askAboutPotion",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Give Dishop Dennis a cabbage.",
+       "s": "Give Dishop Dennis a cabbage.",
+       "k": "bringDennisCabbage",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       },
+       "need": "Cabbage"
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Ask Dishop Dennis about communicating with Brassica Prime.",
+       "s": "Ask Dishop Dennis about communicating with Brassica Prime.",
+       "k": "askAboutPotion",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Talk to Allanna in the Farming Guild to get her book. She only gives it to you if you have completed a farming contract.",
+       "s": "Get the book from Allanna in the Farming Guild.",
+       "k": "getBookFromAllanna",
+       "at": [
+        1250,
+        3733,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8531
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis about making and distributing stew. Keep six inventory slots free for the seeds, compost, onions and the Prayer to Brassica he gives.",
+       "s": "Ask Dishop Dennis about the stew. Keep six inventory slots free.",
+       "k": "askAboutStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
+       "k": "growCrops",
+       "at": [
+        1267,
+        3727,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33693,
+         33694,
+         33649
+        ]
+       }
+      },
+      {
+       "t": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "s": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "k": "cookStew",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis who to deliver the stew to.",
+       "s": "Ask Dishop Dennis who to deliver the stew to.",
+       "k": "askWhoToDeliverTo",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Use a bowl on the cooking pot for each person who still needs stew. Bowls are in the crates in the farmhouse.",
+       "s": "Fill a bowl of stew for each person who still needs one.",
+       "k": "fillBowls",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "s": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "k": "giveStewToJane",
+       "at": [
+        1247,
+        3727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8587,
+         8586
+        ]
+       }
+      },
+      {
+       "t": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "s": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "k": "giveStewToSergeant",
+       "at": [
+        1250,
+        3716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10725
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "s": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "k": "giveStewToMary",
+       "at": [
+        1240,
+        3678,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10502
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "s": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "k": "giveStewToKonar",
+       "at": [
+        1308,
+        3786,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8623
+        ]
+       }
+      },
+      {
+       "t": "Tell Dishop Dennis you have delivered the stew.",
+       "s": "Tell Dishop Dennis you have delivered the stew.",
+       "k": "reportStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Use a cabbage on a vial of water. Be careful not to eat it.",
+       "s": "Use a cabbage on a vial of water. Be careful not to eat it.",
+       "k": "makeCabbageWater"
+      },
+      {
+       "t": "Ask Dishop Dennis to bless a bucket of compost.",
+       "s": "Ask Dishop Dennis to bless a bucket of compost.",
+       "k": "blessCompost",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Use the blessed compost on the cabbage water.",
+       "s": "Use the blessed compost on the cabbage water.",
+       "k": "addCompostToPotion"
+      },
+      {
+       "t": "Give the Brassican sentience potion to Dishop Dennis.",
+       "s": "Give the Brassican sentience potion to Dishop Dennis.",
+       "k": "givePotionToDennis",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis about making and distributing stew. Keep six inventory slots free for the seeds, compost, onions and the Prayer to Brassica he gives.",
+       "s": "Ask Dishop Dennis about the stew. Keep six inventory slots free.",
+       "k": "askAboutStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
+       "k": "growCrops",
+       "at": [
+        1267,
+        3727,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33693,
+         33694,
+         33649
+        ]
+       }
+      },
+      {
+       "t": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "s": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "k": "cookStew",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis who to deliver the stew to.",
+       "s": "Ask Dishop Dennis who to deliver the stew to.",
+       "k": "askWhoToDeliverTo",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Use a bowl on the cooking pot for each person who still needs stew. Bowls are in the crates in the farmhouse.",
+       "s": "Fill a bowl of stew for each person who still needs one.",
+       "k": "fillBowls",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "s": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "k": "giveStewToJane",
+       "at": [
+        1247,
+        3727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8587,
+         8586
+        ]
+       }
+      },
+      {
+       "t": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "s": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "k": "giveStewToSergeant",
+       "at": [
+        1250,
+        3716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10725
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "s": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "k": "giveStewToMary",
+       "at": [
+        1240,
+        3678,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10502
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "s": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "k": "giveStewToKonar",
+       "at": [
+        1308,
+        3786,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8623
+        ]
+       }
+      },
+      {
+       "t": "Tell Dishop Dennis you have delivered the stew.",
+       "s": "Tell Dishop Dennis you have delivered the stew.",
+       "k": "reportStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Dishop Dennis.",
+       "s": "Talk to Dishop Dennis.",
+       "k": "continueWithDennis",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Use a sprout spy on the range in the White Knights' Castle in Falador.",
+       "s": "Use a sprout spy on the range in the White Knights' Castle in Falador.",
+       "k": "placeFaladorSpy",
+       "at": [
+        2967,
+        3331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26181
+        ]
+       }
+      },
+      {
+       "t": "Use a sprout spy on the clay oven in the Hosidius mess hall.",
+       "s": "Use a sprout spy on the clay oven in the Hosidius mess hall.",
+       "k": "placeHosidiusSpy",
+       "at": [
+        1648,
+        3627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21302
+        ]
+       }
+      },
+      {
+       "t": "Use a sprout spy on the gnome cooker upstairs in the Gnome Restaurant area of the Tree Gnome Stronghold.",
+       "s": "Use a sprout spy on the Gnome Restaurant cooker upstairs.",
+       "k": "placeGnomeSpy",
+       "at": [
+        2447,
+        3510,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17131
+        ]
+       }
+      },
+      {
+       "t": "Use a sprout spy on the cooking range in Sarah's house in Port Phasmatys.",
+       "s": "Use a sprout spy on Sarah's cooking range in Port Phasmatys.",
+       "k": "placePhasmatysSpy",
+       "at": [
+        3676,
+        3467,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16641
+        ]
+       }
+      },
+      {
+       "t": "Use a sprout spy on the range in the kebab shop north of Al Kharid bank.",
+       "s": "Use a sprout spy on the kebab shop range north of Al Kharid bank.",
+       "k": "placeAlKharidSpy",
+       "at": [
+        3271,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26181
+        ]
+       }
+      },
+      {
+       "t": "Tell Dishop Dennis you have placed all the sprout spies. The seed of growth teleports you to the Farming Guild.",
+       "s": "Tell Dishop Dennis you placed the sprout spies.",
+       "k": "reportSpies",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis about making and distributing stew. Keep six inventory slots free for the seeds, compost, onions and the Prayer to Brassica he gives.",
+       "s": "Ask Dishop Dennis about the stew. Keep six inventory slots free.",
+       "k": "askAboutStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Plant a cabbage seed and a potato seed in the Farming Guild allotments and a rosemary seed in the flower patch, with compost. Read the Prayer to Brassica to grow them instantly, then harvest the perfect cabbage, perfect potato and perfect rosemary. Keep two normal cabbages.",
+       "s": "Plant the seeds in the Farming Guild, read the prayer and harvest.",
+       "k": "growCrops",
+       "at": [
+        1267,
+        3727,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33693,
+         33694,
+         33649
+        ]
+       }
+      },
+      {
+       "t": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "s": "Use the perfect cabbage on the cooking pot in Dennis's farmhouse.",
+       "k": "cookStew",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Ask Dishop Dennis who to deliver the stew to.",
+       "s": "Ask Dishop Dennis who to deliver the stew to.",
+       "k": "askWhoToDeliverTo",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Use a bowl on the cooking pot for each person who still needs stew. Bowls are in the crates in the farmhouse.",
+       "s": "Fill a bowl of stew for each person who still needs one.",
+       "k": "fillBowls",
+       "at": [
+        1293,
+        3722,
+        0
+       ],
+       "hl": {
+        "obj": [
+         63342
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "s": "Give stew to Guildmaster Jane in the Farming Guild.",
+       "k": "giveStewToJane",
+       "at": [
+        1247,
+        3727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8587,
+         8586
+        ]
+       }
+      },
+      {
+       "t": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "s": "Give stew to a Sergeant outside the entrance of the Farming Guild.",
+       "k": "giveStewToSergeant",
+       "at": [
+        1250,
+        3716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10725
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "s": "Give stew to Mary in the farmhouse south of the Farming Guild.",
+       "k": "giveStewToMary",
+       "at": [
+        1240,
+        3678,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10502
+        ]
+       }
+      },
+      {
+       "t": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "s": "Give stew to Konar quo Maten on top of Mount Karuulm.",
+       "k": "giveStewToKonar",
+       "at": [
+        1308,
+        3786,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8623
+        ]
+       }
+      },
+      {
+       "t": "Tell Dishop Dennis you have delivered the stew.",
+       "s": "Tell Dishop Dennis you have delivered the stew.",
+       "k": "reportStew",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to Dishop Dennis to be teleported into the fight. Protect from Melee blocks all damage.",
+       "s": "Talk to Dishop Dennis to start the fight.",
+       "k": "startFight",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to Dishop Dennis to be teleported into the fight. Protect from Melee blocks all damage.",
+       "s": "Talk to Dishop Dennis to start the fight.",
+       "k": "startFight",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      },
+      {
+       "t": "Kill the five chefs and farmers. Leaving the instance resets the fight.",
+       "s": "Kill the five chefs and farmers. Leaving the instance resets the fight.",
+       "k": "killFarmers",
+       "hl": {
+        "npc": [
+         16892,
+         16893,
+         16890,
+         16889,
+         16891
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Tell Dishop Dennis you have defeated the chefs and farmers.",
+       "s": "Tell Dishop Dennis you defeated the chefs and farmers.",
+       "k": "finishQuest",
+       "at": [
+        1296,
+        3722,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16888,
+         16887
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

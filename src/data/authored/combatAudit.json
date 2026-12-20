@@ -4503,6 +4503,33 @@
       "evidence": [
         "OSRS Wiki Dream Mentor (rev 15350904), The Inadequacy (rev 15383114), The Everlasting (rev 15383111), The Untouchable (rev 15424626) and The Illusive (rev 15383113), read 2026-12-17."
       ]
+    },
+    {
+      "stepId": "S9-137",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "A New Leaf: five chefs and farmers attack together in an instance in the wheat field south of Dishop Dennis's farmhouse.",
+      "enemies": [
+        { "name": "Gardener of Armadyl", "level": 64, "maxHit": 5, "table": true },
+        { "name": "Bandit cactus cultivator", "level": 57, "maxHit": 6, "table": true },
+        { "name": "Fermenter of chaos", "level": 53, "maxHit": 6, "table": true },
+        { "name": "Sir Loin", "level": 52, "maxHit": 9, "table": true },
+        { "name": "Goblin meat tenderiser", "level": 50, "maxHit": 19, "table": true }
+      ],
+      "lines": ["5.1"],
+      "assumptions": [
+        "All five attack at once with melee, so Protect from Melee negates all damage (fightMechanics.json). Without the prayer the estimate fights them one after another, which undercounts the damage taken. Leaving the instance resets the fight."
+      ],
+      "problems": [],
+      "alternatives": ["Food instead of the prayer below Prayer 43, which the Wiki recommends for a low combat level."],
+      "decision": "retain",
+      "changed": [
+        "2.245.0: new quest; the five opponents are in combatFoes.json, their prayer in fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki A New Leaf (rev 15427690), Gardener of Armadyl (rev 15415902), Bandit cactus cultivator (rev 15415868), Fermenter of chaos (rev 15415893), Sir Loin (rev 15415966) and Goblin meat tenderiser (rev 15415912), read 2026-12-20."
+      ]
     }
   ]
 }

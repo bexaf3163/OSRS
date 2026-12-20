@@ -27,7 +27,9 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Seal of Passage', 'Goutweed',
   // A Taste of Hope: Veliaf hands the rod back.
   'Rod of Ivandis',
   // The Path of Glouphrie: the dungeon key and the crystal chime are found or made in the quest.
-  'Key (Tree Gnome Village Dungeon)', 'Crystal chime']);
+  'Key (Tree Gnome Village Dungeon)', 'Crystal chime',
+  // A New Leaf: Dishop Dennis hands out the seeds and the compost.
+  'Compost', 'Rosemary seed']);
 // Sold only by the Slayer Equipment shop, never on the exchange: the gate prices them from the shop row in the item data.
 const SHOP_ONLY = new Set(['Ice cooler', 'Fishing explosive']);
 
