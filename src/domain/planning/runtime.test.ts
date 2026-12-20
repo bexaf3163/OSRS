@@ -52,6 +52,16 @@ describe('the runtime planner over the real catalogue and steps', () => {
     expect([decision.objectiveId, decision.requestedObjectiveId]).toContain(goal.id);
   });
 
+  it('a waiting step gives way to other work, and when nothing else is left the plan waits for it', () => {
+    const quest = questCatalogue.find(q => q.id === runtimeDecision(input(snapshot()))!.objectiveId)!;
+    const id = quest.stepIds[0];
+    const steps = f2pSteps.map(s => (s.id === id ? { ...s, activity: { skills: {}, length: 'Short', wait: { fast: 20, typical: 53, slow: 140 } } } : s));
+    expect(runtimeDecision(input(snapshot(), { steps, waits: { [id]: 30 } }))!.objectiveId).not.toBe(quest.id);
+    const alone = runtimeDecision(input(snapshot(), { steps, catalogue: [quest], waits: { [id]: 30 } }))!;
+    expect(alone.objectiveId).toBe(quest.id);
+    expect(alone.candidates!.find(c => c.id === quest.id)!.knownMinutes).toBeGreaterThanOrEqual(35);
+  });
+
   it('commits nothing once every F2P quest is complete: no skill grind is forced as the F2P objective (S105)', () => {
     expect(runtimeDecision(input(snapshot(questCatalogue.filter(q => !q.members).map(q => q.id))))).toBeNull();
   });

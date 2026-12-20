@@ -42,6 +42,23 @@ export interface RuntimePlanInput {
   teleports?: TeleportInput | null;
   /** Minutes to gather pieces of an item yourself (gatherTime over the Money engine); absent keeps gathering UNKNOWN. */
   gather?: (name: string, count: number, train: (skill: string, level: number) => Minutes | null) => Minutes | null;
+  /** Minutes left on each started step that waits (0 or less: ready to finish); absent means the caller tracks no timers. */
+  waits?: Readonly<Record<string, number>>;
+}
+
+// shortcut: a fixed collection after the wait (harvest, hand in); replace with step data when a second waiting step differs.
+const COLLECT: Minutes = { fast: 2, typical: 5, slow: 10, source: 'collect after the wait' };
+
+/** A step that waits (Step.activity.wait): a caller that tracks timers counts its start as the band, and once started the minutes
+ * left plus the collection; one that tracks none counts the whole wait as work. */
+function withWait(band: Minutes | null, step: Step, waits: RuntimePlanInput['waits']): Minutes | null {
+  const wait = step.activity?.wait;
+  if (!band || !wait) return band;
+  if (!waits) return sumMinutes([band, { ...wait, source: 'OSRS Wiki growth time' }]);
+  const left = waits[step.id];
+  if (left === undefined) return band;
+  const rest = Math.max(0, left);
+  return { fast: COLLECT.fast + rest, typical: COLLECT.typical + rest, slow: COLLECT.slow + rest, source: COLLECT.source };
 }
 
 /** Capabilities the readiness engine proves: a step whose fights it assessed is combat-ready and survivable. Regeneration is
@@ -73,9 +90,17 @@ export function questWork(step: Step, goal: QuestFact): Minutes | null {
 const toWinMemo = new WeakMap<PriceView, Map<string, Minutes | null>>();
 
 export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | null {
+  // A quest whose step is waiting gives way to other work; when nothing else is left, waiting for it is the plan.
+  const waiting = new Set((input.catalogue ?? questCatalogue).filter(q => q.stepIds.some(id => (input.waits?.[id] ?? 0) > 0)).map(q => q.id));
+  const first = waiting.size ? decideRuntime(input, waiting) : null;
+  const workable = first && first.activeAction.kind !== 'VERIFY' && first.activeAction.kind !== 'MANUAL_WAIT';
+  return workable ? first : decideRuntime(input, new Set());
+}
+
+function decideRuntime(input: RuntimePlanInput, waiting: ReadonlySet<string>): CommittedDecision | null {
   const { snapshot, prices, steps, ironman } = input;
   // A closed optional quest is set aside unless the player asks for it by name.
-  const aside = setAsideQuests(input.catalogue ?? questCatalogue, steps, input.progress, snapshot.quests);
+  const aside = new Set([...setAsideQuests(input.catalogue ?? questCatalogue, steps, input.progress, snapshot.quests), ...waiting]);
   const catalogue = (input.catalogue ?? questCatalogue).filter(quest => !aside.has(quest.id) || (input.intent?.kind === 'quest' && input.intent.questId === quest.id));
   const current = input.previous?.activeAction.executionStep ?? (input.previous && steps.find(step => step.id === input.previous!.activeAction.stepId));
   const window = input.previous && current ? planningWindow({ snapshot, decision: input.previous, current, catalogue, steps }) : [];
@@ -182,7 +207,7 @@ export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | nu
         work: (step, goal) => {
           const encounter = encounterOf(step, goal);
           if (!encounter && laterFight(step, goal)) return null;
-          const band = questWork(step, goal);
+          const band = withWait(questWork(step, goal), step, input.waits);
           if (!encounter || !band) return band;
           // The length band is a prepared player's quest, fight included: its allowance is the fight as prepared (the chosen setup), not the
           // current kit's longer one; the training and kit are preparation. Never add the fight twice, never price a negative remainder:

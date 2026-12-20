@@ -22477,7 +22477,12 @@
       "skills": {
         "farming": 45
       },
-      "length": "Long"
+      "length": "Short",
+      "wait": {
+        "fast": 20,
+        "typical": 53,
+        "slow": 140
+      }
     },
     "requirements": [
       {

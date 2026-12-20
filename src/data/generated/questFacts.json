@@ -10537,7 +10537,7 @@
         "partialDelivery": false,
         "fromStartOnly": false
       },
-      "length": "Long",
+      "length": "Short",
       "source": {
         "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15396605",
         "title": "Farming contracts",

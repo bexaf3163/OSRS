@@ -212,7 +212,13 @@ export interface Step {
   requirements?: StepRequirement[];
   optional?: boolean;
   /** An activity the route models as a step (the first farming contract): its Wiki page has no quest details, so its prerequisites and Wiki length band are authored here. */
-  activity?: { skills: Record<string, number>; length: string };
+  activity?: {
+    skills: Record<string, number>;
+    /** The Wiki length band of the active part. */
+    length: string;
+    /** Minutes it waits after its start (a crop growing, from the Wiki); other steps go on meanwhile. */
+    wait?: { fast: number; typical: number; slow: number };
+  };
 
   wikiUrl?: string;
   quickGuideUrl?: string;
