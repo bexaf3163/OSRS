@@ -18,13 +18,15 @@ import type { NavTargetPayload, QuestInstruction } from '../../services/runelite
 import { upgradeNav, type UpgradeRecommendation } from '../training/gearUpgradeRouter';
 import { aggregateShopping, type ShoppingLine } from './shopping';
 import { plural } from '../text/format';
-import { heldOf, wornItemsOf, type PlayerState } from '../player/playerState';
+import { heldOf, wornItemsOf, type PlayerState, type WorldPoint } from '../player/playerState';
 import { countWorn } from '../items/equipmentCount';
 import { carryOf, displayName, doseKind, shortText, takeFromBank } from '../items/doses';
 import { heldUnits } from '../player/heldUnits';
 import type { StepReadiness } from '../readiness/readiness';
 import { planSources, RECIPES } from './sourceRouter';
-import type { SourceOption } from './sourceRouter';
+import type { SourceOption, SourcePlan } from './sourceRouter';
+import { dist } from '../travel/travel';
+import { SAVE_GP } from '../market/shopConstants';
 import { sourceAction } from './acquisitionAction';
 import { safetyBlockers, safetyRulesOf } from './safety';
 import type { StepSafety } from './safety';
@@ -283,6 +285,32 @@ function recipeLines(parent: PrepLine, step: Step, state: PlayerState): PrepLine
 const ORDER: Record<PrepPriority, number> = { CRITICAL: 0, IMPORTANT: 1, OPTIMIZATION: 2, OPTIONAL: 3 };
 const TIMING: Record<PrepTiming, number> = { NOW: 0, SOON: 1, IN_STEP: 2, LATER: 3 };
 
+/**
+ * One exchange stop for several shop purchases (the owner's "the nearer goes first", 2026-11-09, taken over the whole trip): when the walk to
+ * the exchange is shorter than the chained walk through the shops, every one the exchange also sells within SAVE_GP of its shop price is
+ * bought there together. A bigger saving keeps its cheaper shop.
+ */
+function exchangeBasket(bought: Map<PrepLine, SourcePlan>, here: WorldPoint | null, coins: number | null, stepId: string): void {
+  if (!here) return;
+  const picks = [...bought].flatMap(([l, plan]) => {
+    const shop = plan.primary;
+    const ge = plan.alternatives.find((o) => o.kind === 'ge');
+    const n = l.toGet ?? 0;
+    return l.action?.kind === 'BUY' && shop?.kind === 'shop' && shop.point && shop.price !== undefined && ge?.point && ge.price !== undefined
+      && n > 0 && (ge.price - shop.price) * n < SAVE_GP ? [{ l, shop: shop.point, ge, n }] : [];
+  });
+  if (picks.length < 2) return;
+  let at: WorldPoint = here;
+  let chain = 0;
+  for (const left = picks.map((p) => p.shop); left.length;) {
+    const next = left.reduce((best, p, k) => (dist(at, p) < dist(at, left[best]) ? k : best), 0);
+    chain += dist(at, left[next]);
+    at = left.splice(next, 1)[0];
+  }
+  if (dist(here, picks[0].ge.point!) >= chain) return;
+  for (const p of picks) p.l.action = sourceAction(p.ge, p.l.name, p.n, coins, stepId) ?? p.l.action;
+}
+
 /** Every source of the line in this step belongs to a loadout other than the first one. */
 export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
   const { step, state, trip } = i;
@@ -292,6 +320,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
   const coinsTotal = state.coins.bag.known && state.coins.bank.known ? state.coins.bag.value + state.coins.bank.value : null;
   const danger = Boolean(step.foes?.length);
   const lines: PrepLine[] = [];
+  const bought = new Map<PrepLine, SourcePlan>();
   const phase = loadoutPhase(step, i.questInstruction);
 
   for (const t of trip.lines) {
@@ -358,6 +387,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
       const priority: PrepPriority = inStep ? 'OPTIONAL' : timing === 'NOW' ? 'CRITICAL' : 'IMPORTANT';
       const toGet = where === 'UNKNOWN' ? null : where === 'MISSING' ? g.missing : where === 'BANK' ? g.bank : 0;
       let action: PrepAction | undefined;
+      let sourcePlan: SourcePlan | undefined;
       const acquired = phase?.confirmed ? step.itemsRequired?.find(item => item.inStep && item.phase === phase.id && item.nameEn === t.line.nameEn) : undefined;
       if (inStep && !satisfied) {
         action = { kind: 'GATHER', label: 'You get it during the step' };
@@ -375,7 +405,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
         }, state);
         action = sourceAction(plan.primary, t.line.nameEn, potions, coinsTotal, step.id) ?? { kind: 'BUY', label: shortText(t.line.nameEn, g.missing), href: hrefTo.shopping() };
       } else if (where === 'MISSING') {
-        const plan = planSources({ name: t.line.nameEn, need: g.missing, shortage: true, detail: t.line.id !== undefined ? detail(t.line.id) : undefined, manualKey: t.line.key,
+        const plan = sourcePlan = planSources({ name: t.line.nameEn, need: g.missing, shortage: true, detail: t.line.id !== undefined ? detail(t.line.id) : undefined, manualKey: t.line.key,
           ...(i.prices !== undefined ? { gePrice: itemPrice(i.prices, t.line.nameEn, t.line.id, g.missing).unit } : {}),
         }, state);
         // No source the player can surely use (only a guild shop behind an unconfirmed door, say): the route's own way to get it, the shop as an "or".
@@ -413,6 +443,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
         ...(itemTake.length ? { itemTake } : {}),
         ...(g.trip ? { trip: true as const } : {}),
       });
+      if (sourcePlan) bought.set(lines[lines.length - 1], sourcePlan);
     }
   }
 
@@ -440,6 +471,8 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
       l.action = { kind: 'UPGRADE', label: `Equip ${l.name}` };
     }
   }
+
+  exchangeBasket(bought, state.position.known ? state.position.value : null, coinsTotal, step.id);
 
   // Made items: if one is missing, its ingredients are planned too; an item that is only made gets them first.
   for (const l of [...lines]) {
