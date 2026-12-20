@@ -468,9 +468,10 @@ export const SWITCH_GAIN = 1.1;
  */
 function compare(xpLeft?: number, level?: number, coinRate: number | null = null, goal: TrainingGoal = 'balanced') {
   return (a: MethodView, b: MethodView): number => {
-    // A kit short of coins costs the hours to earn the gap at the coin rate (48k Sulphur blades against hours saved at the Naguas); without paces or a rate it waits.
-    const timed = !!coinRate && !!xpLeft && xpLeft > 0 && !!practicalRate(a.method) && !!practicalRate(b.method);
-    if (!timed && Boolean(a.fundingShortfall) !== Boolean(b.fundingShortfall)) return Number(Boolean(a.fundingShortfall)) - Number(Boolean(b.fundingShortfall));
+    // A kit short of coins costs the hours to earn the gap at the coin rate (48k Sulphur blades against hours saved at the Naguas); a short
+    // method without a pace or a coin rate waits behind funded ones. Judged per method, not per pair, so the order stays transitive.
+    const waits = (v: MethodView) => Boolean(v.fundingShortfall) && !(coinRate && xpLeft && xpLeft > 0 && practicalRate(v.method));
+    if (Boolean(a.fundingShortfall) !== Boolean(b.fundingShortfall) && (waits(a) || waits(b))) return Number(Boolean(a.fundingShortfall)) - Number(Boolean(b.fundingShortfall));
     if (Boolean(a.unpriced) !== Boolean(b.unpriced)) return Number(Boolean(a.unpriced)) - Number(Boolean(b.unpriced));
     if (Boolean(a.method.manualSetup) !== Boolean(b.method.manualSetup)) return Number(Boolean(a.method.manualSetup)) - Number(Boolean(b.method.manualSetup));
     const uncheckedEntry = (v: MethodView) => v.unchecked.some(n => n.kind === 'skill' || n.kind === 'quest');

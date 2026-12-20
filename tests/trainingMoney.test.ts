@@ -49,6 +49,16 @@ describe('what the money allows', () => {
     expect(best.method.id).toBe('costly');
     expect(best.fundingShortfall).toBe(900);
   });
+  it('keeps one order with a method that has no pace: the priced shortfall still competes by hours, whatever the input order', () => {
+    const slow = method('slow', { xph: [10000, 10000], costPerHour: 0, lootPerHour: 0 });
+    // Unpaced and needing a bought item too, as Bury bones is in the route, so the comparator's supplied-first step does not decide.
+    const unpaced = method('unpaced', { xph: null, costPerHour: 0, lootPerHour: 0, needs: [{ type: 'item', name: 'Test ore', count: 1 }] });
+    const costly = method('costly', { ...rich, id: 'costly', xph: [100000, 100000], needs: [{ type: 'item', name: 'Test ore', count: 10 }] });
+    const board = prices({ 'Test ore': 100 }, { Cowhide: 100 });
+    for (const order of [[slow, unpaced, costly], [unpaced, costly, slow], [costly, slow, unpaced], [unpaced, slow, costly]]) {
+      expect(advice(order, state(), board).best?.method.id).toBe('costly');
+    }
+  });
   it('zero cash keeps an executable new-skill method ahead of an unpriced batch', () => {
     const supplied = method('future-supplied', { xph: [1000, 1000], needs: [] });
     const unpriced = method('future-unpriced', { xph: [100000, 100000], consumables: [{ name: 'Test ore', qty: 1 }], needs: [{ type: 'item', name: 'Test ore', count: 1 }] });
