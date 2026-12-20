@@ -33,6 +33,8 @@ export interface Progress {
   sellRestrictions?: 'lifted' | 'active';
   /** When the herbs of the last herb run were planted (ISO); the next run is due when they have grown. */
   herbRunAt?: string;
+  /** When the game first showed each waiting step (Step.activity.wait) started (ISO), by step ID: its timer runs from here. */
+  waitStartedAt?: Record<string, string>;
   /** The player's training goal per skill (absent: balanced): the fastest XP or the most coins, always without losing coins. */
   trainingGoals?: Partial<Record<string, TrainingGoal>>;
   /** The player's ticks of tasks that have no game check: "<stepId>:<taskId>" to true (a task with a game check is not stored here). */

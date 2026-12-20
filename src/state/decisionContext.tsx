@@ -37,10 +37,17 @@ export function PlanWindowProvider({ children }: { children: ReactNode }) {
 }
 
 export function DecisionProvider({ children }: { children: ReactNode }) {
-  const { progress, steps } = useStore();
+  const { progress, steps, setWaitStarted } = useStore();
   const { state } = usePlayerState();
   const bridge = useBridge();
   const prices = usePriceView(true);
+  const waits = useWaits(progress.waitStartedAt, steps);
+  // A waiting step's timer starts when the game shows it past its first stage (the farming contract taken).
+  const instruction = bridge.questInstruction;
+  useEffect(() => {
+    const step = instruction && !instruction.peeking ? steps.find(s => s.id === instruction.stepId) : undefined;
+    if (step?.activity?.wait && instruction!.stageAt > 0) setWaitStarted(step.id, new Date().toISOString());
+  }, [instruction, steps, setWaitStarted]);
   const trade = useTradeRestriction();
   const { intent, readOnly } = usePlanningIntent();
   const previous = useRef<CommittedDecision | undefined>(undefined);
@@ -108,7 +115,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
       return minutes;
     };
     const decision = runtimeDecision({
-      snapshot, intent: readOnly ? null : intent, previous: previous.current, progress, prices, steps,
+      snapshot, intent: readOnly ? null : intent, previous: previous.current, progress, prices, steps, waits,
       detail: id => itemById.get(id), ironman: bridge.accountType === 'ironman', restriction: trade.state, walk, teleports, gather,
       earn: (step, gp, budget, goalId, train) => budget.liquid.amount === null || !budget.liquid.complete ? null
         : earnAction(snapshot, step, goalId, Math.max(0, gp - budget.liquid.amount),
@@ -119,7 +126,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
       decision, missed: [...missed.values()],
       window: decision && current ? planningWindow({ snapshot, decision, current, catalogue: questCatalogue, steps }) : [],
     };
-  }, [snapshot, routes, rate, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly]);
+  }, [snapshot, routes, rate, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
   useEffect(() => { if (value.decision) previous.current = value.decision; }, [value.decision]);
   // Published upward only when its steps change: a new array of the same steps must not recompute readiness.
   const { setWindow } = useContext(PlanWindowCtx);
@@ -132,6 +139,22 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
 
 interface Leg { from: WorldPoint; to: WorldPoint }
 const legKey = (from: WorldPoint, to: WorldPoint) => `${from.x},${from.y},${from.plane}>${to.x},${to.y},${to.plane}`;
+
+/** Minutes left on each started waiting step; the plan is redone when the nearest one is up, so it moves back to that step. */
+function useWaits(started: Readonly<Record<string, string>> | undefined, steps: readonly Step[]): Readonly<Record<string, number>> {
+  const [now, setNow] = useState(() => Date.now());
+  const ends = useMemo(() => Object.entries(started ?? {}).flatMap(([id, at]) => {
+    const wait = steps.find(s => s.id === id)?.activity?.wait;
+    return wait ? [[id, Date.parse(at) + wait.typical * 60_000] as const] : [];
+  }), [started, steps]);
+  useEffect(() => {
+    const next = Math.min(...ends.map(([, end]) => end).filter(end => end > now));
+    if (!Number.isFinite(next)) return;
+    const timer = setTimeout(() => setNow(Date.now()), next - now + 1_000);
+    return () => clearTimeout(timer);
+  }, [ends, now]);
+  return useMemo(() => Object.fromEntries(ends.map(([id, end]) => [id, (end - now) / 60_000])), [ends, now]);
+}
 
 /** Asks the shared route worker once per snapshot for each walking leg the planner could not cost. A reply for an older
  * snapshot is refused, and a leg without a route stays UNKNOWN rather than a straight line. */

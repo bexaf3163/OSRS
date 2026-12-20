@@ -180038,7 +180038,7 @@
   "S9-136": {
    "var": [
     "varbit",
-    7964
+    7963
    ],
    "route": [
     {
@@ -180070,7 +180070,12 @@
          8587
         ]
        }
-      },
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
       {
        "t": "Buy the seed she names on the Grand Exchange or at a farming shop.",
        "s": "Buy the seed Jane names.",

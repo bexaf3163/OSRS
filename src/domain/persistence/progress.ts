@@ -157,6 +157,10 @@ export function normalizeProgress(raw: unknown, known: Known): Normalized | null
     if (Object.keys(manual).length) p.ownedManual = manual;
     if (raw.sellRestrictions === 'lifted' || raw.sellRestrictions === 'active') p.sellRestrictions = raw.sellRestrictions;
     if (typeof raw.herbRunAt === 'string' && !Number.isNaN(Date.parse(raw.herbRunAt))) p.herbRunAt = raw.herbRunAt;
+  if (isObject(raw.waitStartedAt)) {
+    const started = Object.fromEntries(Object.entries(raw.waitStartedAt).filter(([id, at]) => known.stepIds.has(id) && typeof at === 'string' && !Number.isNaN(Date.parse(at))));
+    if (Object.keys(started).length) p.waitStartedAt = started as Record<string, string>;
+  }
     const goals = isObject(raw.trainingGoals)
       ? Object.fromEntries(Object.entries(raw.trainingGoals).filter(([, g]) => g === 'xp' || g === 'coins')) as Record<string, TrainingGoal> : {};
     if (Object.keys(goals).length) p.trainingGoals = goals;
@@ -326,6 +330,11 @@ export function withTrainingGoal(p: Progress, skill: string, goal: TrainingGoal)
   const goals = goal === 'balanced' ? rest : { ...rest, [skill]: goal };
   const { trainingGoals: _old, ...base } = p;
   return touch(Object.keys(goals).length ? { ...base, trainingGoals: goals } : base);
+}
+
+/** A waiting step was first seen started in the game at this time. */
+export function withWaitStarted(p: Progress, stepId: string, at: string): Progress {
+  return touch({ ...p, waitStartedAt: { ...p.waitStartedAt, [stepId]: at } });
 }
 
 /** The herbs of a herb run were planted at this time (null forgets it). */

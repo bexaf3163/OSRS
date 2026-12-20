@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { known, stepById } from '../../data';
 import {
   emptyProgress, exportFileName, exportProgress, gameModeOf, importProgress, loadProgress, normalizeProgress, saveProgress, STORAGE_KEY,
-  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withHerbRun, withLevel, withNote, withStep, withTrainingGoal,
+  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withHerbRun, withLevel, withNote, withStep, withTrainingGoal, withWaitStarted,
 } from './progress';
 import { retiredStep } from '../../../tests/fixtures/retiredSteps';
 
@@ -128,6 +128,12 @@ describe('progress: storage', () => {
     const at = '2026-12-16T10:00:00.000Z';
     expect(normalizeProgress(withHerbRun(emptyProgress(), at), known)!.progress.herbRunAt).toBe(at);
     expect(normalizeProgress({ version: 3, steps: {}, herbRunAt: 'soon' }, known)!.progress.herbRunAt).toBeUndefined();
+  });
+
+  it('keeps the start of a waiting step and drops a broken time or an unknown step', () => {
+    const at = '2026-12-20T10:00:00.000Z';
+    expect(normalizeProgress(withWaitStarted(emptyProgress(), 'S9-136', at), known)!.progress.waitStartedAt).toEqual({ 'S9-136': at });
+    expect(normalizeProgress({ version: 3, steps: {}, waitStartedAt: { 'S9-136': 'soon', 'S0-00': at } }, known)!.progress.waitStartedAt).toBeUndefined();
   });
 
   it('is saved and read', () => {
