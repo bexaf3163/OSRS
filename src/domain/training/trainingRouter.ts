@@ -88,6 +88,8 @@ export interface TrainingMethod {
   batchActions?: number;
   /** See ModelRate.walletCapped. */
   walletCapped?: true;
+  /** A method the owner allows at a loss (Scurrius, owner 2026-12-20): the plus-or-zero rule does not set it aside. */
+  paid?: true;
   consumables?: ModelRate['consumables'];
   /** The spot the gathering engine picked among the method's candidates, and whether a full bag is banked or dropped there. */
   spot?: RateSpot;

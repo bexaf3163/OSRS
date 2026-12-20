@@ -72,7 +72,12 @@ export interface SpotTerms {
   specialMaxHit?: number;
   /** Others of the group join when one is attacked: the estimate is less sure, as with an aggressive opponent. */
   groupAggro?: boolean;
+  /** A protection prayer against the opponent's main style. */
+  prayer?: Protection;
 }
+
+/** A protection prayer the player can pray at a spot: the style it leaves and that style's max hit (none: it blocks every hit). */
+export interface Protection { name: string; level: number; leaves?: string; leftMax?: number; /** The share of the attacks in the style left (absent: all). */ leftShare?: number }
 
 export const COMBAT_FOES = (combatFoesJson as { foes: CombatFoe[] }).foes;
 /** Two inventory cells kept for potions/other supplies in the default training estimate. */

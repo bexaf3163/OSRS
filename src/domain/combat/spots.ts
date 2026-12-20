@@ -8,7 +8,7 @@
 
 import { trainersJson } from '../../data';
 import type { GamePoint } from '../../types';
-import type { SpotTerms } from './combatEstimate';
+import type { Protection, SpotTerms } from './combatEstimate';
 
 export interface Spot {
   /** The opponent's name as combatFoes.json has it. */
@@ -38,6 +38,8 @@ export interface Spot {
   specialMaxHit?: number;
   /** Others of the group join when one is attacked. */
   groupAggro?: boolean;
+  /** A protection prayer against the opponent's main style (Scurrius: Protect from Melee leaves his magic). */
+  prayer?: Protection;
   /** The always-drop worth picking up to sell, one a kill. */
   sell?: string;
   /** A money guide of fundingWiki.json whose per-kill outputs are the loot worth picking up (Ogress Warriors' rune drops), in place of `sell` alone. */
@@ -77,7 +79,7 @@ export function spotsOf(members: boolean): Map<string, Spot> {
       ...(t.waypoints?.length ? { waypoints: t.waypoints.map((p) => ({ ...p })) } : {}),
       ...(t.proper ? { proper: true } : {}), ...(t.bank ? { bank: t.bank } : {}), ...(t.requires ? { requires: { ...t.requires } } : {}),
       ...(t.betweenKills ? { betweenKills: [...t.betweenKills] as [number, number] } : {}), ...(t.freeHeal ? { freeHeal: true } : {}),
-      ...(t.specialMaxHit ? { specialMaxHit: t.specialMaxHit } : {}), ...(t.groupAggro ? { groupAggro: true } : {}), ...(t.sell ? { sell: t.sell } : {}), ...(t.guide ? { guide: t.guide } : {}),
+      ...(t.specialMaxHit ? { specialMaxHit: t.specialMaxHit } : {}), ...(t.groupAggro ? { groupAggro: true } : {}), ...(t.prayer ? { prayer: t.prayer } : {}), ...(t.sell ? { sell: t.sell } : {}), ...(t.guide ? { guide: t.guide } : {}),
     });
   }
   return out;
@@ -93,7 +95,7 @@ export function spotTerms(spots: ReadonlyMap<string, Spot>): Record<string, Spot
     out[foe] = {
       ...(trip ? { tripMinutes: trip.minutes } : {}), ...(spot.betweenKills ? { betweenKills: spot.betweenKills } : {}),
       ...(spot.freeHeal ? { freeHeal: true } : {}), ...(spot.specialMaxHit ? { specialMaxHit: spot.specialMaxHit } : {}),
-      ...(spot.groupAggro ? { groupAggro: true } : {}),
+      ...(spot.groupAggro ? { groupAggro: true } : {}), ...(spot.prayer ? { prayer: spot.prayer } : {}),
     };
   }
   return out;

@@ -55,7 +55,7 @@ export function withHourlyCoins(m: TrainingMethod, prices: PriceView | null | un
 /** A known loss of coins against a known break-even or gain, both weighed against the coin rate; without prices nothing is judged. */
 export const losesTo = (loser: TrainingMethod, other: TrainingMethod, coinRate: number | null): boolean => {
   // A free method without a rate (Camdozaal) is no plan to swap a paid one for (owner: a method must make sense).
-  if (loser.coinsUnknown || other.coinsUnknown) return false;
+  if (loser.paid || loser.coinsUnknown || other.coinsUnknown) return false;
   // A first batch cut to a few coins costs little an hour without breaking even (fiendish ashes at 73 gp against the gilded altar).
   if (other.walletCapped) return false;
   const a = loser.marketNetPerHour ?? netCoinsPerHour(loser), b = other.marketNetPerHour ?? netCoinsPerHour(other);

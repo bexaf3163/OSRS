@@ -43,6 +43,7 @@ const SPELL_TICKS = 5;
 const MELEE_LEVELS = 3;
 
 const MELEE = new Set(['attack', 'strength', 'defence']);
+const PRAYER_POTION = 'Prayer potion(4)';
 
 /** The food one trip needs by the fight model; optional when no fight can bring you to the eating point. */
 function modelFood(recovery: { nextTrip: number; foodOptional: boolean }, name: string): MethodNeed[] {
@@ -113,7 +114,7 @@ export function combatRate(m: TrainingMethod, skill: string, state: PlayerState,
   if (m.kind !== 'method' || !m.skills.includes(skill) || (m.members && state.mode !== 'members') || !m.npcNames?.length || state.equipmentKnown !== true) return null;
   const endless = endlessFoe(m.npcNames[0]);
   if (endless) return endlessRate(m, skill, state, market.prices, endless);
-  if (MELEE.has(skill) && m.skills.includes(skill)) return withLoot(meleeRate(m.npcNames[0], skill as 'attack' | 'strength' | 'defence', state, market.prices), m.npcNames[0], market, state);
+  if (MELEE.has(skill) && m.skills.includes(skill)) return withLoot(meleeRate(m.npcNames[0], skill as 'attack' | 'strength' | 'defence', state, market.prices, m.members), m.npcNames[0], market, state);
   // Slayer XP is the HP of each monster killed on task: a quarter of the melee XP of the same kills, in the best style.
   if (skill === 'slayer') {
     const foe = m.npcNames[0];
@@ -257,7 +258,7 @@ type KillRate = ModelRate & { secondsPerKill: number; foodPerKill?: number; food
  * combat methods with it when its own melee estimate cannot use the worn weapon). Null when the model has no answer. */
 export function killPace(m: TrainingMethod, skill: string, state: PlayerState, prices?: PriceView | null): { secondsPerKill: number; foodPerKill: number; food: string | null } | null {
   if (m.kind !== 'method' || !m.skills.includes(skill) || !m.npcNames?.length || state.equipmentKnown !== true) return null;
-  const r = MELEE.has(skill) ? meleeRate(m.npcNames[0], skill as 'attack' | 'strength' | 'defence', state, prices)
+  const r = MELEE.has(skill) ? meleeRate(m.npcNames[0], skill as 'attack' | 'strength' | 'defence', state, prices, m.members)
     : skill === 'ranged' && m.kit === 'f2p-bow' ? rangedRate(m, state, prices) : null;
   return r ? { secondsPerKill: r.secondsPerKill, foodPerKill: r.foodPerKill ?? 0, food: r.food ?? null } : null;
 }
@@ -269,7 +270,7 @@ export function meleeRate(npc: string, skill: 'attack' | 'strength' | 'defence',
   const byPrices = meleeRates.get(prices ?? meleeRates) ?? new Map<string, KillRate | null>();
   meleeRates.set(prices ?? meleeRates, byPrices);
   const kit = gear && [gear.weapon?.name, gear.neck?.name, ...gear.armour.map((p) => p.name), gear.unknown].join(',');
-  const key = [npc, skill, members, state.mode, ...(['attack', 'strength', 'defence', 'hitpoints'] as const).map((s) => levelOf(state, s)), kit].join('|');
+  const key = [npc, skill, members, state.mode, ...(['attack', 'strength', 'defence', 'hitpoints', 'prayer'] as const).map((s) => levelOf(state, s)), kit].join('|');
   if (!byPrices.has(key)) {
     if (byPrices.size >= 20_000) byPrices.clear();
     byPrices.set(key, meleeRateFresh(npc, skill, state, prices, members, gear));
@@ -288,7 +289,16 @@ function meleeRateFresh(npc: string, skill: 'attack' | 'strength' | 'defence', s
   const terms = termsOf(npc);
   const from = xpForLevel(levels[skill]);
   const to = xpForLevel(Math.min(99, levels[skill] + MELEE_LEVELS));
-  const best = foeVariants(npc, members).filter(atLevels).filter((f) => !unsafe(f, terms, levels.hitpoints)).flatMap((foe) => {
+  // A protection prayer the player can pray turns the opponent into the style it leaves (none: no hits).
+  const prayer = levelOf(state, 'prayer') ?? 1;
+  const pray = terms.prayer && prayer >= terms.prayer.level ? terms.prayer : null;
+  // shortcut: a ranged style that is left keeps the melee attack roll, the infobox data has no ranged attack level.
+  const shield = (f: CombatFoe): CombatFoe => (pray ? {
+    ...f, attackStyle: pray.leaves ?? f.attackStyle, maxHit: pray.leftMax ?? 0,
+    ...(pray.leaves === 'magic' ? { attackLevel: f.magicLevel, attackBonus: f.magicBonus ?? f.attackBonus } : {}),
+    speedTicks: f.speedTicks / (pray.leftShare ?? 1),
+  } : f);
+  const best = foeVariants(npc, members).filter(atLevels).map(shield).filter((f) => !unsafe(f, terms, levels.hitpoints)).flatMap((foe) => {
     const e = estimateCombat({
       foe, levels, goals: [{ skill, exp: to }], weapon: gear.weapon, neck: gear.neck, armour: gear.armour, unknownPieces: gear.unknown, food,
       xp: { [skill]: from }, ...terms,
@@ -299,13 +309,19 @@ function meleeRateFresh(npc: string, skill: 'attack' | 'strength' | 'defence', s
   const xp = to - from;
   // The food eaten is the cost (owned food is used up too): none eaten is 0; eaten without a known price is unknown, never free.
   const foodPrice = supplyPrice(food.name, prices, state.mode);
-  const costPerHour = best.food.mid <= 0 ? 0 : foodPrice === null ? null : (best.food.mid * foodPrice * 60) / Math.max(1e-6, best.totalMinutes.mid);
+  const foodCost = best.food.mid <= 0 ? 0 : foodPrice === null ? null : (best.food.mid * foodPrice * 60) / Math.max(1e-6, best.totalMinutes.mid);
+  // The prayer drains a point every 3 s at prayer bonus 0 (drain effect 12, OSRS Wiki Prayer); a dose restores 7 + a quarter of the level.
+  // shortcut: no prayer bonus and no flicking; the potions do not shorten the food trips.
+  const potions = pray ? 1_200 / (7 + Math.floor(prayer / 4)) / 4 : 0;
+  const potionPrice = potions ? supplyPrice(PRAYER_POTION, prices, state.mode) : 0;
+  const costPerHour = foodCost === null || potionPrice === null ? null : foodCost + potions * potionPrice;
   return {
-    xph: [(xp * 60) / best.totalMinutes.high, (xp * 60) / Math.max(1e-6, best.totalMinutes.low)], costPerHour, ...(best.food.mid > 0 ? { costName: food.name.toLowerCase() } : {}),
+    xph: [(xp * 60) / best.totalMinutes.high, (xp * 60) / Math.max(1e-6, best.totalMinutes.low)], costPerHour, ...(best.food.mid > 0 || potions ? { costName: [best.food.mid > 0 ? food.name.toLowerCase() : '', potions ? 'prayer potions' : ''].filter(Boolean).join(' and ') } : {}),
     exactNeeds: true,
     needs: [
       ...[gear.weapon, gear.neck, ...gear.armour].filter((p): p is GearPiece => p !== null).map(p => ({ type: 'item' as const, name: p.name, count: 1, equip: true })),
       ...(best.nextTrip > 0 ? [{ type: 'item' as const, name: food.name, count: Math.ceil(best.nextTrip), refill: Math.ceil(best.nextTrip), anyOf: FOODS.filter(f => f.name !== food.name).map(f => f.name), ...(best.foodOptional ? { optional: true } : {}) }] : []),
+      ...(potions ? [{ type: 'item' as const, name: PRAYER_POTION, count: Math.ceil(potions), refill: Math.ceil(potions) }] : []),
     ],
     basis: gear.weapon?.name ?? 'unarmed',
     secondsPerKill: (best.totalMinutes.mid * 60) / best.kills, foodPerKill: best.food.mid / best.kills, food: food.name,

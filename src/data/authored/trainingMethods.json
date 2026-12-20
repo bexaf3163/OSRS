@@ -3143,6 +3143,11 @@
         "Lesser demon"
       ]
     },
+    { "id": "me-scurrius", "skill": ["attack", "strength", "defence"], "from": 50, "to": 75, "name": "Scurrius (Varrock Sewers)", "members": true, "paid": true,
+      "needs": [{ "type": "skill", "skill": "prayer", "min": 43 }], "effort": "high", "cost": "cost", "risk": "low",
+      "where": "Varrock Sewers, through the manhole east of Varrock Palace", "place": "Varrock Sewers",
+      "note": "Scurrius, the rat boss, with Protect from Melee. Prayer potions cost more than the big bones bring, so this is a paid method the owner allows (2026-12-20). The Scurrius spine (1/33) makes a bone mace, stronger against rats, which is not modelled yet.",
+      "npcNames": ["Scurrius"], "url": "https://oldschool.runescape.wiki/w/Scurrius/Strategies" },
     {
       "id": "me-gc",
       "skill": [

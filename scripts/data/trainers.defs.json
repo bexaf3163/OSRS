@@ -71,6 +71,16 @@
       "waypoints": [{"x": 2523, "y": 2861, "plane": 0, "label": "The Corsair Cove Dungeon entrance, west of Corsair Cove"}, {"x": 1989, "y": 8986, "plane": 0, "label": "Corsair Cove Dungeon: an Ogress Warrior safespot"}],
       "npcNames": ["Ogress Warrior"], "goal": "Corsair Cove Dungeon: Ogress Warriors from a safespot",
       "where": "Ogress Warriors in the Corsair Cove Dungeon, west of Corsair Cove. Stand on a safespot the wiki marks next to the first group and attack with Ranged or Magic: they hit up to 8 in melee and cannot reach you there. Bank at the Corsair Cove bank, or alch the rune drops to stay longer."
+    },
+    {
+      "foe": "Scurrius", "name": "Scurrius", "proper": true, "location": "Varrock Sewers", "levels": [200], "bank": "Varrock East Bank",
+      "bankWhy": "Varrock East Bank is the closest bank to the manhole east of Varrock Palace.", "sell": "Big bones",
+      "label": "Scurrius' lair, Varrock Sewers",
+      "waypoints": [{"x": 3236, "y": 3458, "plane": 0, "label": "Varrock Sewers manhole, east of Varrock Palace"}, {"x": 3299, "y": 9867, "plane": 0, "label": "Scurrius' lair, Varrock Sewers"}],
+      "npcNames": ["Scurrius"], "goal": "Varrock Sewers: Scurrius",
+      "where": "Scurrius in his lair in the north-east of the Varrock Sewers. Pray Protect from Melee: his magic hits up to 8 and his ranged up to 7, and step out of the falling rocks (up to 22). Bank at Varrock East Bank.",
+      "betweenKills": [18, 21], "betweenWhy": "The wiki's respawn, 30 ticks (18 s), and a few seconds to step back to the middle.", "specialMaxHit": 22,
+      "prayer": {"name": "Protect from Melee", "level": 43, "leaves": "magic", "leftMax": 8, "leftShare": 0.5}
     }
   ]
 }

@@ -8037,6 +8037,56 @@
       }
     },
     {
+      "name": "Scurrius",
+      "version": "Solo",
+      "combat": 200,
+      "members": true,
+      "hitpoints": 500,
+      "attackLevel": 300,
+      "strengthLevel": 100,
+      "defenceLevel": 60,
+      "magicLevel": 50,
+      "attackBonus": 150,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 20,
+        "magic": 10,
+        "ranged": 20
+      },
+      "attackStyle": "magic",
+      "maxHit": 13,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 20,
+      "magicBonus": 150
+    },
+    {
+      "name": "Scurrius",
+      "version": "Group",
+      "combat": 250,
+      "members": true,
+      "hitpoints": 1500,
+      "attackLevel": 300,
+      "strengthLevel": 100,
+      "defenceLevel": 100,
+      "magicLevel": 100,
+      "attackBonus": 150,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 20,
+        "magic": 10,
+        "ranged": 20
+      },
+      "attackStyle": "magic",
+      "maxHit": 13,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 42.5,
+      "magicBonus": 150
+    },
+    {
       "name": "Gemstone Crab",
       "combat": 160,
       "members": true,

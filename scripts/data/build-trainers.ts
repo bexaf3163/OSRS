@@ -42,6 +42,8 @@ interface Def {
   freeHeal?: boolean;
   specialMaxHit?: number;
   groupAggro?: boolean;
+  /** The protection prayer the guide prays here (combatEstimate Protection). */
+  prayer?: { name: string; level: number; leaves?: string; leftMax?: number };
 }
 
 const defs = JSON.parse(readFileSync(`${root}scripts/data/trainers.defs.json`, 'utf8')) as { spots: Def[] };

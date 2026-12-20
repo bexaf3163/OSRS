@@ -1,6 +1,6 @@
 {
   "source": "scripts/data/trainers.defs.json checked against the OSRS Wiki (LocLine spawns, drop tables) and scripts/data/build-trainers.ts",
-  "generatedAt": "2026-11-23",
+  "generatedAt": "2026-12-20",
   "trainers": [
     {
       "foe": "Cow",
@@ -319,6 +319,60 @@
       ],
       "members": false,
       "source": "https://oldschool.runescape.wiki/w/Ogress_Warrior"
+    },
+    {
+      "foe": "Scurrius",
+      "name": "Scurrius",
+      "proper": true,
+      "levels": [
+        200
+      ],
+      "bank": "Varrock East Bank",
+      "sell": "Big bones",
+      "waypoints": [
+        {
+          "x": 3236,
+          "y": 3458,
+          "plane": 0,
+          "label": "Varrock Sewers manhole, east of Varrock Palace"
+        },
+        {
+          "x": 3299,
+          "y": 9867,
+          "plane": 0,
+          "label": "Scurrius' lair, Varrock Sewers"
+        }
+      ],
+      "npcNames": [
+        "Scurrius"
+      ],
+      "goal": "Varrock Sewers: Scurrius",
+      "where": "Scurrius in his lair in the north-east of the Varrock Sewers. Pray Protect from Melee: his magic hits up to 8 and his ranged up to 7, and step out of the falling rocks (up to 22). Bank at Varrock East Bank.",
+      "betweenKills": [
+        18,
+        21
+      ],
+      "specialMaxHit": 22,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "leaves": "magic",
+        "leftMax": 8,
+        "leftShare": 0.5
+      },
+      "always": [
+        "Big bones",
+        "Raw rat meat"
+      ],
+      "place": {
+        "x": 3299,
+        "y": 9867,
+        "plane": 0,
+        "label": "Scurrius' lair, Varrock Sewers"
+      },
+      "members": true,
+      "spawns": 1,
+      "source": "https://oldschool.runescape.wiki/w/Scurrius"
     }
   ]
 }

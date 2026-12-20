@@ -138,6 +138,18 @@ describe('a prayer that blocks all a foe does at range', () => {
     expect(fight(43).cannot).toBeUndefined();
     expect(fight(30).cannot).toBe('Protect from Magic needs Prayer 37');
   });
+
+  it('Scurrius: Protect from Melee leaves his magic, and the prayer potions are a cost', () => {
+    const at = (prayer: number) => buildPlayerState({ mode: 'members', stats: { attack: 60, strength: 60, defence: 60, hitpoints: 60, prayer, ranged: 1, magic: 1 }, progress: emptyProgress(), questsDone: [], connected: true,
+      gear: { inventory: [], coins: 100, bankCoins: 0, equipment: [{ id: 1333, name: 'Rune scimitar', slot: 'weapon' }] }, owned: null });
+    const prices: PriceView = { ...market, buy: (n) => (n === 'Prayer potion(4)' ? quote(8_000) : market.buy(n)) };
+    const r = combatRate(method('me-scurrius'), 'strength', at(43), { prices });
+    expect(r?.costName).toContain('prayer potions');
+    expect(r!.costPerHour).toBeGreaterThan(0);
+    const unprayed = combatRate(method('me-scurrius'), 'strength', at(42), { prices })!;
+    expect(unprayed.costName).toBe('salmon');
+    expect(unprayed.xph![1]).toBeLessThan(r!.xph![1]);
+  });
 });
 
 describe('a monster fought in consecutive forms', () => {
