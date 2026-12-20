@@ -10528,7 +10528,15 @@
         "xp": {},
         "coins": 0
       },
-      "resourceFlow": null,
+      "resourceFlow": {
+        "consumes": [],
+        "receives": [],
+        "uncertainReceipts": [
+          "Seed pack"
+        ],
+        "partialDelivery": false,
+        "fromStartOnly": false
+      },
       "length": "Long",
       "source": {
         "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15396605",
