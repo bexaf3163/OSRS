@@ -90,17 +90,17 @@ export function questWork(step: Step, goal: QuestFact): Minutes | null {
 const toWinMemo = new WeakMap<PriceView, Map<string, Minutes | null>>();
 
 export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | null {
-  // A quest whose step is waiting gives way to other work; when nothing else is left, waiting for it is the plan.
-  const waiting = new Set((input.catalogue ?? questCatalogue).filter(q => q.stepIds.some(id => (input.waits?.[id] ?? 0) > 0)).map(q => q.id));
-  const first = waiting.size ? decideRuntime(input, waiting) : null;
-  const workable = first && first.activeAction.kind !== 'VERIFY' && first.activeAction.kind !== 'MANUAL_WAIT';
-  return workable ? first : decideRuntime(input, new Set());
+  // A quest whose step is waiting gives way to other work; when nothing else can be done, waiting for it is the plan.
+  const waiting = Object.values(input.waits ?? {}).some(left => left > 0);
+  const first = decideRuntime(input, waiting);
+  const workable = !waiting || (first && first.activeAction.kind !== 'VERIFY' && first.activeAction.kind !== 'MANUAL_WAIT');
+  return workable ? first : decideRuntime(input, false);
 }
 
-function decideRuntime(input: RuntimePlanInput, waiting: ReadonlySet<string>): CommittedDecision | null {
+function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDecision | null {
   const { snapshot, prices, steps, ironman } = input;
   // A closed optional quest is set aside unless the player asks for it by name.
-  const aside = new Set([...setAsideQuests(input.catalogue ?? questCatalogue, steps, input.progress, snapshot.quests), ...waiting]);
+  const aside = setAsideQuests(input.catalogue ?? questCatalogue, steps, input.progress, snapshot.quests);
   const catalogue = (input.catalogue ?? questCatalogue).filter(quest => !aside.has(quest.id) || (input.intent?.kind === 'quest' && input.intent.questId === quest.id));
   const current = input.previous?.activeAction.executionStep ?? (input.previous && steps.find(step => step.id === input.previous!.activeAction.stepId));
   const window = input.previous && current ? planningWindow({ snapshot, decision: input.previous, current, catalogue, steps }) : [];
@@ -226,6 +226,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: ReadonlySet<string>): C
         // shortcut: each quest's preparation is resolved from the current facts, so stock two quests share is counted for both; replace with forecastProcurement's joint allocation.
         preparationOf,
         remainingPreparation: goals => sumMinutes(goals.map(preparationOf)),
+        waiting: waiting ? step => (input.waits?.[step.id] ?? 0) > 0 : undefined,
       },
     },
     training: {

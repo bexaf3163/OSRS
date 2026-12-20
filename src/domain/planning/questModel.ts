@@ -31,6 +31,8 @@ export interface QuestModelAdapters {
   remainingPreparation(goals: readonly QuestFact[], projection: Projection): Minutes | null;
   /** One quest's preparation from the current facts alone (not the projection). When present it replaces the joint term per quest. */
   preparationOf?(goal: QuestFact): Minutes | null;
+  /** A started step still waiting (Step.activity.wait): other work goes first. */
+  waiting?(step: Step): boolean;
 }
 
 function effectsOf(quest: QuestFact): ExpectedEffect[] {
@@ -109,7 +111,8 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       const at = evidence.stepId ? quest.stepIds.indexOf(evidence.stepId) : 0;
       const remaining = at < 0 ? [] : quest.stepIds.slice(at);
       const step = byStep.get(remaining[0]);
-      result = step && remaining.every(id => byStep.has(id)) ? evaluateStep(quest, step, projection)
+      result = step && adapters.waiting?.(step) ? check(quest, 'MANUAL_WAIT', `Come back when ${step.title} is ready`, `${step.id} is ready`, step.id)
+        : step && remaining.every(id => byStep.has(id)) ? evaluateStep(quest, step, projection)
         : check(quest, 'VERIFY', 'The authored quest stage needs review', `Execution content for ${id} is available`);
     }
     const evaluations = cached ?? new Map<string, ObjectiveEvaluation | null>();
