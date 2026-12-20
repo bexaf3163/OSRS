@@ -180034,6 +180034,92 @@
      ]
     }
    ]
+  },
+  "S9-136": {
+   "var": [
+    "varbit",
+    7964
+   ],
+   "route": [
+    {
+     "title": "The first contract",
+     "steps": [
+      "Enter the Farming Guild (Farming 45) and ask Guildmaster Jane for a contract.",
+      "Buy the seed she names and plant it in the guild patch of that kind.",
+      "Do other things while it grows: 20 minutes to 2 hours 20 at Farming 45.",
+      "Harvest it (for a bush, check its health) and return to Guildmaster Jane for your seed pack."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Enter the Farming Guild (Farming 45) and ask Guildmaster Jane for a farming contract.",
+       "s": "Ask Guildmaster Jane for a farming contract.",
+       "k": "askJaneForContract",
+       "at": [
+        1249,
+        3727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8586,
+         8587
+        ]
+       }
+      },
+      {
+       "t": "Buy the seed she names on the Grand Exchange or at a farming shop.",
+       "s": "Buy the seed Jane names.",
+       "k": "buyContractSeed",
+       "at": [
+        1249,
+        3737,
+        0
+       ]
+      },
+      {
+       "t": "Plant it in the guild patch of that kind with your rake, seed dibber and spade.",
+       "s": "Plant it in the guild patch of that kind.",
+       "k": "plantContractSeed",
+       "at": [
+        1249,
+        3737,
+        0
+       ]
+      },
+      {
+       "t": "Do other things while it grows: 20 minutes to 2 hours 20 at Farming 45 (OSRS Wiki, Farming contracts).",
+       "s": "Let the crop grow: 20 minutes to 2 hours 20.",
+       "k": "waitContractCrop",
+       "at": [
+        1249,
+        3737,
+        0
+       ]
+      },
+      {
+       "t": "Harvest it (for a bush, check its health), then talk to Guildmaster Jane for your seed pack.",
+       "s": "Harvest it, then claim your seed pack from Guildmaster Jane.",
+       "k": "claimContractReward",
+       "at": [
+        1249,
+        3727,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8586,
+         8587
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

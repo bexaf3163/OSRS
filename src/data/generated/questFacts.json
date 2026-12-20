@@ -10505,6 +10505,37 @@
         "revision": 15350904,
         "retrievedAt": "2026-12-17T06:05:18.343Z"
       }
+    },
+    {
+      "id": "Farming contracts",
+      "stepIds": [
+        "S9-136"
+      ],
+      "members": true,
+      "requirements": {
+        "skills": {
+          "farming": 45
+        },
+        "questPoints": 0,
+        "quests": [],
+        "manual": [],
+        "capabilities": [],
+        "unparsed": null,
+        "text": "45 farming"
+      },
+      "rewards": {
+        "questPoints": 0,
+        "xp": {},
+        "coins": 0
+      },
+      "resourceFlow": null,
+      "length": "Long",
+      "source": {
+        "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15396605",
+        "title": "Farming contracts",
+        "revision": 15396605,
+        "retrievedAt": "2026-12-20T05:49:58.938Z"
+      }
     }
   ]
 }

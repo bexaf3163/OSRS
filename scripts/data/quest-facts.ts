@@ -2,6 +2,22 @@ import { num, templates } from './wiki.ts';
 import type { WikiArticle } from './wiki.ts';
 import { REVIEWED_FLOWS } from './reviewed-flows.ts';
 
+/** Wiki prerequisite clauses that name an activity the route models as a step of its own: the clause becomes that step's Wiki title. */
+const ACTIVITY_CLAUSES: Record<string, string> = { 'have completed at least one farming contract': 'Farming contracts' };
+
+/** An activity step's facts: its Wiki page has no quest details, so its prerequisites and length band come from the step (Step.activity). */
+export function activityFacts(article: WikiArticle, stepIds: string[], retrievedAt: string, activity: { skills: Record<string, number>; length: string }) {
+  return {
+    id: article.title, stepIds, members: true,
+    requirements: { skills: activity.skills, questPoints: 0, quests: [], manual: [], capabilities: [], unparsed: null,
+      text: Object.entries(activity.skills).map(([skill, level]) => `${level} ${skill}`).join(', ') },
+    rewards: { questPoints: 0, xp: {}, coins: 0 },
+    resourceFlow: REVIEWED_FLOWS[article.title]?.revision === article.revision ? REVIEWED_FLOWS[article.title].flow : null,
+    length: activity.length,
+    source: { url: `https://oldschool.runescape.wiki/w/Special:Redirect/revision/${article.revision}`, title: article.title, revision: article.revision, retrievedAt },
+  };
+}
+
 /** Factual fields only. Guide length is not a measured duration; lamps never become assigned XP. */
 export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt: string) {
   const details = templates(article.wikitext, 'Quest details')[0];
@@ -47,6 +63,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // A partial start (Creature of Fenkenstrain's Restless Ghost) is kept as the whole quest: stricter, and its keepsakes count.
     // The quest icon ({{SCP|Quest}}) and the start marker ({{Questreqstart|..}}) around the link add nothing.
     const bare = line.replace(/\{\{(?:SCP\|Quest|Questreqstart\|[^{}]*)\}\}/gi, '').replace(/ +/g, ' ');
+    const activity = ACTIVITY_CLAUSES[bare.replace(/^\*+\s*/, '').replace(/[.\s]+$/, '').toLowerCase()];
+    if (activity) return consumed.add(i), [activity];
     if (/^\*\s*(?:Partial c|C)omplet(?:ion of|ed) \[\[[^\]]+\]\](?: quest)?\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     // "Started [[Legends' Quest]]" (Freeing Sir Amik Varze) or "[[The Giant Dwarf]] started" (Ratcatchers), at any depth, is met by the
     // route's step for that quest, a start-only one too.

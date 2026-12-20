@@ -189,6 +189,7 @@
 ["everything present","S9-133","READY",["item:Trout ×3:OK"]],
 ["everything present","S9-134","READY",["item:Shark ×10 (or Manta ray):OK"]],
 ["everything present","S9-135","READY",["item:Seal of Passage:OK","item:Cabbages(10):OK","item:Potatoes(10):OK","item:Onions(10):OK"]],
+["everything present","S9-136","READY",["skill:Farming 45:OK","item:Spade:OK","item:Rake:OK","item:Seed dibber:OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -379,6 +380,7 @@
 ["in the bank","S9-133","MINOR_PREP",["item:Trout ×3:BANK"]],
 ["in the bank","S9-134","MINOR_PREP",["item:Shark ×10 (or Manta ray):BANK"]],
 ["in the bank","S9-135","MINOR_PREP",["item:Seal of Passage:BANK","item:Cabbages(10):BANK","item:Potatoes(10):BANK","item:Onions(10):BANK"]],
+["in the bank","S9-136","MINOR_PREP",["item:Spade:BANK","item:Rake:BANK","item:Seed dibber:BANK","skill:Farming 45:UNKNOWN"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -569,6 +571,7 @@
 ["part","S9-133","MISSING_ITEM",["item:Trout ×3:PARTIAL"]],
 ["part","S9-134","MISSING_ITEM",["item:Shark ×10 (or Manta ray):PARTIAL"]],
 ["part","S9-135","MISSING_ITEM",["item:Seal of Passage:MISSING","item:Cabbages(10):MISSING","item:Potatoes(10):MISSING","item:Onions(10):MISSING"]],
+["part","S9-136","MISSING_ITEM",["item:Spade:MISSING","item:Rake:MISSING","item:Seed dibber:MISSING","skill:Farming 45:UNKNOWN"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -759,6 +762,7 @@
 ["nothing","S9-133","MISSING_ITEM",["item:Trout ×3:MISSING"]],
 ["nothing","S9-134","MISSING_ITEM",["item:Shark ×10 (or Manta ray):MISSING"]],
 ["nothing","S9-135","MISSING_ITEM",["item:Seal of Passage:MISSING","item:Cabbages(10):MISSING","item:Potatoes(10):MISSING","item:Onions(10):MISSING"]],
+["nothing","S9-136","MISSING_ITEM",["item:Spade:MISSING","item:Rake:MISSING","item:Seed dibber:MISSING","skill:Farming 45:UNKNOWN"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -949,6 +953,7 @@
 ["bank not open","S9-133","UNKNOWN",["item:Trout ×3:UNKNOWN"]],
 ["bank not open","S9-134","UNKNOWN",["item:Shark ×10 (or Manta ray):UNKNOWN"]],
 ["bank not open","S9-135","UNKNOWN",["item:Seal of Passage:UNKNOWN","item:Cabbages(10):UNKNOWN","item:Potatoes(10):UNKNOWN","item:Onions(10):UNKNOWN"]],
+["bank not open","S9-136","UNKNOWN",["skill:Farming 45:UNKNOWN","item:Spade:UNKNOWN","item:Rake:UNKNOWN","item:Seed dibber:UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1138,5 +1143,6 @@
 ["no connection","S9-132","UNKNOWN",["item:Bronze crossbow (or Crossbow, Iron crossbow…):UNKNOWN","item:Mith grapple:UNKNOWN","item:Shark ×10 (or Manta ray):UNKNOWN"]],
 ["no connection","S9-133","UNKNOWN",["item:Trout ×3:UNKNOWN"]],
 ["no connection","S9-134","UNKNOWN",["item:Shark ×10 (or Manta ray):UNKNOWN"]],
-["no connection","S9-135","UNKNOWN",["item:Seal of Passage:UNKNOWN","item:Cabbages(10):UNKNOWN","item:Potatoes(10):UNKNOWN","item:Onions(10):UNKNOWN"]]
+["no connection","S9-135","UNKNOWN",["item:Seal of Passage:UNKNOWN","item:Cabbages(10):UNKNOWN","item:Potatoes(10):UNKNOWN","item:Onions(10):UNKNOWN"]],
+["no connection","S9-136","UNKNOWN",["skill:Farming 45:UNKNOWN","item:Spade:UNKNOWN","item:Rake:UNKNOWN","item:Seed dibber:UNKNOWN"]]
 ]

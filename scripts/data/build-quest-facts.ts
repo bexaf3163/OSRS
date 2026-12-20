@@ -1,7 +1,7 @@
 // Refresh canonical quest requirements/rewards; authored walkthroughs and historical step IDs stay in place.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { wikiArticle } from './wiki.ts';
-import { questFacts } from './quest-facts.ts';
+import { activityFacts, questFacts } from './quest-facts.ts';
 import { REVIEWED_FLOWS } from './reviewed-flows.ts';
 import { deriveQuests } from '../../src/data/quests.ts';
 import type { Step } from '../../src/types/index.ts';
@@ -17,7 +17,8 @@ for (const quest of quests) {
   const sub = step.title.split(' — ');
   const page = sub.length === 2 ? sub.join('/') : decodeURIComponent(new URL(step.wikiUrl!).pathname.split('/').pop()!).replaceAll('_', ' ');
   // Membership comes from the route step (checked against Quest Helper): many Members cards do not state it.
-  const facts = { ...questFacts(await wikiArticle(page), quest.parts.length ? quest.parts : [step.id], retrievedAt), members: step.membersOnly === true };
+  const article = await wikiArticle(page), ids = quest.parts.length ? quest.parts : [step.id];
+  const facts = { ...(step.activity ? activityFacts(article, ids, retrievedAt, step.activity) : questFacts(article, ids, retrievedAt)), members: step.membersOnly === true };
   // A step that only starts a quest still needs its requirements (the Legends' Guild admits only players who meet them all), but fights nothing and earns nothing.
   items.push(/ \(the start only\)$/.test(step.title)
     ? { ...facts, requirements: { ...facts.requirements, capabilities: [] }, rewards: { questPoints: 0, xp: {}, coins: 0 } } : facts);

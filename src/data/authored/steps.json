@@ -22464,5 +22464,95 @@
         "note": "Prayer does not work in the dream. Fire Blast The Everlasting and The Untouchable from their safespots."
       }
     ]
+  },
+  {
+    "id": "S9-136",
+    "stage": 9,
+    "type": "quest",
+    "title": "Farming contracts (the first one)",
+    "qp": 0,
+    "requires": [],
+    "membersOnly": true,
+    "optional": true,
+    "activity": {
+      "skills": {
+        "farming": 45
+      },
+      "length": "Long"
+    },
+    "requirements": [
+      {
+        "type": "skill",
+        "skill": "farming",
+        "min": 45,
+        "when": "start",
+        "boostable": true
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Farming 45 (boosts work) to enter the Farming Guild."
+      },
+      {
+        "label": "Important",
+        "text": "Jane names a random crop your level allows (at Farming 45: one of 14, growing 20 minutes to 2 hours 20, about 53 on average). Buy its seed, and do other things while it grows."
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Farming_contracts",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1249,3727,0",
+    "mapLocation": {
+      "x": 1249,
+      "y": 3727,
+      "plane": 0,
+      "label": "Guildmaster Jane, Farming Guild"
+    },
+    "npc": {
+      "nameEn": "Guildmaster Jane",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Guildmaster_Jane"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a farming shop or general store.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Rake",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a farming shop.",
+        "wikiItemId": 5341,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rake.png"
+      },
+      {
+        "nameEn": "Seed dibber",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a farming shop.",
+        "wikiItemId": 5343,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Seed_dibber.png"
+      }
+    ],
+    "reward": "A seed pack; the game counts your first completed contract.",
+    "doneWhen": "Guildmaster Jane counts one completed contract (the game's contract count is 1).",
+    "inGame": {
+      "npcNames": [
+        "Guildmaster Jane"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Spade",
+        "Rake",
+        "Seed dibber"
+      ],
+      "completionTrigger": {
+        "type": "VARBIT_CHANGED",
+        "varbitId": 7964,
+        "targetValue": 1,
+        "atLeast": true
+      }
+    }
   }
 ]
