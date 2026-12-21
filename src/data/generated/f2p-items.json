@@ -28191,6 +28191,87 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Staff_of_air"
   },
   {
+    "id": 1385,
+    "nameEn": "Staff of earth",
+    "examine": "A Magical staff.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Staff_of_earth.png",
+    "value": 1500,
+    "highAlch": 900,
+    "lowAlch": 600,
+    "buyLocations": [
+      {
+        "shopName": "Zaff's Superior Staffs!",
+        "location": "Varrock",
+        "owner": "Zaff",
+        "price": 1500,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Magic Guild Store (Runes and Staves)",
+        "location": "Wizards' Guild",
+        "owner": "Wizard Akutha",
+        "price": 1500,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Baba Yaga's Magic Shop.",
+        "location": "Lunar Isle",
+        "owner": "Baba Yaga",
+        "price": 1500,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Filamina's Wares",
+        "location": "Arceuus",
+        "owner": "Filamina",
+        "price": 1500,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Elgan's Exceptional Staffs!",
+        "location": "Prifddinas",
+        "owner": "Elgan",
+        "price": 1500,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Sebamo's Sublime Staffs",
+        "location": "Auburnvale",
+        "owner": "Sebamo",
+        "price": 1500,
+        "stock": 2,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Wilderness - Lava Maze"
+    ],
+    "dropSources": [
+      {
+        "monster": "Earth elemental#Regular",
+        "combatLevel": null,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Brassican Mage",
+        "combatLevel": 140,
+        "rate": "1/50"
+      },
+      {
+        "monster": "Earth warrior",
+        "combatLevel": 51,
+        "rate": "2/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Staff_of_earth"
+  },
+  {
     "id": 1387,
     "nameEn": "Staff of fire",
     "examine": "A Magical staff.",

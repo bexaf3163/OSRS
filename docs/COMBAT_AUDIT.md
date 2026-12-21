@@ -147,7 +147,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-151 The General's Shadow | quest-fight | yes | Bouncer (ghost) (160) | melee | Bouncer (ghost) | Lobster 10 | Retain |
 | S9-152 Mage Arena I | quest-fight | yes | Kolodion (112) | safespot | Kolodion | - | Retain |
 | S9-153 The Fremennik Exiles | quest-fight | yes | Basilisk Youngling (57), Monstrous Basilisk (The Fremennik Exiles) (135), Typhor (218), The Jormungand (363) | melee | Basilisk Youngling, Monstrous Basilisk (The Fremennik Exiles), Typhor, The Jormungand | Shark 10 | Retain |
-| S9-154 Barbarian Training | quest-fight | yes | Mithril dragon (304) | melee | Mithril dragon | Shark 10 | Retain |
+| S9-154 Barbarian Training | quest-fight | yes | Mithril dragon (304) | other | Mithril dragon | Shark 10 | Retain |
 | S9-155 Mage Arena II | quest-fight | yes | Porazdir (235), Justiciar Zachariah (348), Derwen (235) | other | Porazdir, Justiciar Zachariah, Derwen | Shark 15 | Retain |
 
 ## S1-06 The Restless Ghost
@@ -3305,15 +3305,16 @@ Quest stage lines: 3.1, 7.1.
 
 Assumptions:
 
-- The kills come from the supply method ancient-cavern-mithril-dragons-chewed-bones, timed by the combat model; Protect from Melee leaves its 40% magic share up to 18, and the anti-dragon shield keeps dragonfire to 10 (fightMechanics.json).
+- The kills come from the supply method ancient-cavern-mithril-dragons-chewed-bones, timed by the combat model. The quest's own fight is cast with Earth Wave from range (the Wiki strategy, and its earth weakness of 50%); Protect from Missiles leaves its 40% magic share up to 18, and the anti-dragon shield keeps dragonfire to 10 (fightMechanics.json).
 
 Alternatives:
 
-- Ranged or Magic with Protect from Missiles or Magic, and a super antifire, which the Wiki also suggests.
+- Melee with Protect from Melee, which the Wiki strategy advises only from about 90 combat; Ranged with Protect from Missiles.
 
 Changed:
 
 - 2.254.0: new miniquest; the mithril dragon is in combatFoes.json and fightMechanics.json.
+- 2.256.0: cast with Earth Wave instead of melee, which had the route train melee to about 95 for 165 hours first.
 
 Evidence:
 

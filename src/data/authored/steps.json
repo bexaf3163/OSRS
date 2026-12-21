@@ -24726,6 +24726,27 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Anti-dragon_shield.png"
       },
       {
+        "nameEn": "Staff of earth",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: it gives the earth runes for Earth Wave on the mithril dragons, up to 130 casts at 70 Magic.",
+        "wikiItemId": 1385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Staff_of_earth.png"
+      },
+      {
+        "nameEn": "Air rune",
+        "amount": 650,
+        "howToGet": "Buy on the Grand Exchange: 5 a cast of Earth Wave on the mithril dragons, up to 130 casts at 70 Magic.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Blood rune",
+        "amount": 130,
+        "howToGet": "Buy on the Grand Exchange: 1 a cast of Earth Wave on the mithril dragons, up to 130 casts at 70 Magic.",
+        "wikiItemId": 565,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blood_rune.png"
+      },
+      {
         "nameEn": "Shark",
         "amount": 10,
         "howToGet": "Buy on the Grand Exchange: mithril dragons hit up to 28 in melee and 18 with magic. Preparation sizes the amount for your levels and armour.",
