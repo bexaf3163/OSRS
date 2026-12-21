@@ -28,8 +28,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven st
   "M'speak amulet", 'Karamjan monkey greegree', 'Gorilla greegree', 'Ninja monkey greegree', 'Zombie monkey greegree',
   // Devious Minds: the abyssal walkers drop the large pouch (an item-only money method).
   'Large pouch',
-  // A Taste of Hope: Veliaf hands the rod back.
-  'Rod of Ivandis',
+  // A Taste of Hope: Veliaf hands the rod back, and the rod becomes the flail that Sins of the Father turns into the Blisterwood flail.
+  'Rod of Ivandis', 'Ivandis flail',
   // The Path of Glouphrie: the dungeon key and the crystal chime are found or made in the quest.
   'Key (Tree Gnome Village Dungeon)', 'Crystal chime',
   // A New Leaf: Dishop Dennis hands out the seeds and the compost.

@@ -33,8 +33,10 @@ const PAGES = [...new Set([...STEPS.flatMap((s) => [...(s.foes ?? []), ...(s.thr
 
 
 /** The infobox fields as written: "|hitpoints1 = 10". */
-function fields(text: string): Map<string, string> {
-  const box = /\{\{Infobox Monster([\s\S]*?)\n\}\}/.exec(text)?.[1] ?? '';
+function fields(text: string, quest?: string): Map<string, string> {
+  // A {{Switch infobox}} tab labelled with the route name's quest holds that quest's monster box (Vanstrom Klause, "Vampyre (Sins of the Father)").
+  const tab = quest ? [...text.matchAll(/^\|text\d+[ \t]*=[ \t]*(.*)\n\|item\d+[ \t]*=[ \t]*\n?\{\{Infobox Monster([\s\S]*?)\n\}\}/gm)].find((m) => m[1].includes(`(${quest})`)) : undefined;
+  const box = tab?.[2] ?? /\{\{Infobox Monster([\s\S]*?)\n\}\}/.exec(text)?.[1] ?? '';
   const out = new Map<string, string>();
   // Spaces only, never a line break: an empty field ("|xpbonus = ") must not take the next line as its value.
   for (const m of box.matchAll(/^\|[ \t]*([a-z0-9 ]+?)[ \t]*=[ \t]*(.*)$/gim)) out.set(m[1].toLowerCase(), m[2].trim());
@@ -85,7 +87,7 @@ const problems: string[] = [];
 for (const page of PAGES) {
   // A route name "Foe (Quest)" with no page of its own is that foe under the quest's own fight rules (Hopespear's Will refights the Land of the Goblins priests bare-handed).
   const own = /^(.*) \(([^)]+)\)$/.exec(page);
-  const f = fields(await wikitext(page).catch((e) => (own && QUESTS.has(own[2]) ? wikitext(own[1]) : Promise.reject(e))));
+  const f = fields(await wikitext(page).catch((e) => (own && QUESTS.has(own[2]) ? wikitext(own[1]) : Promise.reject(e))), own?.[2]);
   const versions: string[] = [];
   for (let i = 1; f.has(`version${i}`); i++) versions.push(f.get(`version${i}`)!);
   const at = (key: string, i: number) => f.get(`${key}${i + 1}`) ?? f.get(key);

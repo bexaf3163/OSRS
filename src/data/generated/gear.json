@@ -6303,6 +6303,44 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Ivandis_flail.png"
     },
     {
+      "id": 24699,
+      "name": "Blisterwood flail",
+      "slot": "weapon",
+      "kind": "quest",
+      "category": "staff",
+      "req": {
+        "attack": 50
+      },
+      "reqFrom": "Blisterwood flail",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": 30,
+        "slash": 44,
+        "crush": 68,
+        "magic": 8,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 4,
+        "slash": 4,
+        "crush": 2,
+        "magic": 8,
+        "ranged": 0
+      },
+      "strength": 46,
+      "prayer": 5,
+      "speed": 5,
+      "shops": [
+        {
+          "shop": "Vertida Sefalatis",
+          "location": "",
+          "price": 40000
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Blisterwood_flail.png"
+    },
+    {
       "id": 4156,
       "name": "Mirror shield",
       "slot": "shield",

@@ -15208,6 +15208,56 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Iron_warhammer"
   },
   {
+    "id": 22398,
+    "nameEn": "Ivandis flail",
+    "examine": "A legendary flail.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ivandis_flail.png",
+    "value": 20000,
+    "buyLocations": [
+      {
+        "shopName": "Vertida Sefalatis",
+        "location": "",
+        "price": 20000,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Ivan's Supplies",
+        "location": "Meiyerditch",
+        "owner": "Ivan Strom",
+        "price": 20000,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Efaritay's Supplies",
+        "location": "Castle Drakan",
+        "owner": "Efaritay Hallow",
+        "price": 20000,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "Old Man Ral's Supplies",
+        "location": "Meiyerditch",
+        "owner": "Old Man Ral",
+        "price": 20000,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "Lost Property shop",
+        "location": "Edgeville",
+        "owner": "Perdu",
+        "price": 30000,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ivandis_flail"
+  },
+  {
     "id": 1611,
     "nameEn": "Jade",
     "examine": "A semi precious stone.",
@@ -32506,6 +32556,69 @@
     "value": 10,
     "highAlch": 6,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Volcanic_sulphur"
+  },
+  {
+    "id": 9636,
+    "nameEn": "Vyrewatch legs",
+    "examine": "Dress like the powerful vyrewatch!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Vyrewatch_legs.png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "buyLocations": [
+      {
+        "shopName": "Trader Sven's Black-market Goods.",
+        "location": "Meiyerditch",
+        "owner": "Trader Sven",
+        "price": 650,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vyrewatch_legs"
+  },
+  {
+    "id": 9638,
+    "nameEn": "Vyrewatch shoes",
+    "examine": "Dress like the powerful vyrewatch!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Vyrewatch_shoes.png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "buyLocations": [
+      {
+        "shopName": "Trader Sven's Black-market Goods.",
+        "location": "Meiyerditch",
+        "owner": "Trader Sven",
+        "price": 650,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vyrewatch_shoes"
+  },
+  {
+    "id": 9634,
+    "nameEn": "Vyrewatch top",
+    "examine": "Dress like the powerful vyrewatch!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Vyrewatch_top.png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "buyLocations": [
+      {
+        "shopName": "Trader Sven's Black-market Goods.",
+        "location": "Meiyerditch",
+        "owner": "Trader Sven",
+        "price": 650,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vyrewatch_top"
   },
   {
     "id": 1395,

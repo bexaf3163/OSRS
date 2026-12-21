@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-140 stages: 112 retained, 27 revised, 0 with a branch, 1 deferred.
+141 stages: 113 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -148,6 +148,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-152 Mage Arena I | quest-fight | yes | Kolodion (112) | safespot | Kolodion | - | Retain |
 | S9-153 The Fremennik Exiles | quest-fight | yes | Basilisk Youngling (57), Monstrous Basilisk (The Fremennik Exiles) (135), Typhor (218), The Jormungand (363) | melee | Basilisk Youngling, Monstrous Basilisk (The Fremennik Exiles), Typhor, The Jormungand | Shark 10 | Retain |
 | S9-154 Barbarian Training | quest-fight | yes | Mithril dragon (304) | melee | Mithril dragon | Shark 10 | Retain |
+| S9-155 Sins of the Father | quest-fight | yes | Kroy (133), Nail beast (141), Vampyre Juvinate (Sins of the Father) (119), Mutated Bloodveld (123), Damien Leucurte (204), Vanstrom Klause (Sins of the Father) (459) | melee | Kroy, Nail beast, Vampyre Juvinate (Sins of the Father), Mutated Bloodveld, Damien Leucurte, Vanstrom Klause (Sins of the Father) | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3317,4 +3318,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki Barbarian Training (rev 15422978), Mithril dragon (rev 15437322), Chewed bones (rev 15266247) and Ancient Cavern (rev 15358063), read 2026-12-21.
+
+## S9-155 Sins of the Father
+
+**Retain.** Sins of the Father: Kroy, three nail beasts, two juvinates, a mutated bloodveld, Damien Leucurte, then Vanstrom Klause with the Blisterwood flail.
+
+Quest stage lines: 0.4, 2.15, 3.10, 5.7, 6.4.
+
+Assumptions:
+
+- The juvinates and Damien are fought with the Ivandis flail (+20% damage against vampyres) and Vanstrom with the Blisterwood flail (+25%). Protect from Magic halves Vanstrom's magic, and his 200-Hitpoint second phase is counted as healing. His special attacks are dodged by moving; the nail beasts are fought as their three versions in a row (fightMechanics.json).
+
+Alternatives:
+
+- Kroy and the mutated bloodveld can be safespotted with Ranged or Magic, which the Wiki also suggests.
+
+Changed:
+
+- 2.254.0: new quest; the Sins of the Father tab of Vanstrom Klause's Switch infobox is read into combatFoes.json, and the fights are in fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Sins of the Father (rev 15414134), Vanstrom Klause (rev 15414358), Blisterwood flail (rev 15403674), Kroy (rev 15344384), Nail beast (rev 15199688), Vampyre Juvinate (rev 15392016), Mutated Bloodveld (rev 15436625) and Damien Leucurte (rev 15374322), read 2026-12-21.
 
