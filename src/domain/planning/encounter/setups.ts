@@ -134,7 +134,8 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
       ? fastest(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p]))) : undefined;
     const swap = shielded ?? armed;
     if (swap) ({ kit: gear, fights: estimates } = swap);
-    // The stand-in is put on like protection: every setup wears it, and no kit replaces it.
+    // The stand-in is put on like protection: every setup starts from it, and a kit may swap in a stronger one-handed
+    // weapon (Barbarian Training: an adamant shortsword stand-in cannot fight mithril dragons, so no setup was left).
     standIn = swap ? swap.kit.equipment!.filter(p => p.slot === 'weapon' || p.slot === 'shield').flatMap(p => gearPieceByName(p.name) ?? []) : [];
     modelled = swap ? estimates : estimateStepFights(step, stats, bare);
   }
@@ -146,7 +147,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const protection = [...guards.filter(piece => !gear.equipment!.some(p => p.slot === piece.slot && safetyRulesOf(step).some(rule => rule.names.includes(p.name)))), ...standIn];
   const base = wearing(gear, protection);
   // A fight done with its own weapon (fightMechanics.json) gains nothing from another one.
-  const taken = new Set([...[...guards, ...standIn].map(piece => piece.slot), ...(stepFightFoes(step).some(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
+  const taken = new Set([...guards.map(piece => piece.slot), ...(stepFightFoes(step).some(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
   // A bare-handed fight (fightMechanics.json) gains nothing from any piece.
   const bare = stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.bare);
   const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && taken.has('shield')));

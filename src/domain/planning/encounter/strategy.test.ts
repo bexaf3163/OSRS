@@ -389,5 +389,7 @@ describe('a shield the fight must wear', () => {
     const setups = encounterSetups(dragon, input.snapshot, input.prices, false);
     expect(setups.length).toBeGreaterThan(0);
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Rune 2h sword'))).toBe(false);
+    // The stand-in is only where the kits start: one may swap in a stronger one-handed weapon on sale.
+    expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon' && p.name !== 'Bronze scimitar'))).toBe(true);
   });
 });
