@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-132 stages: 104 retained, 27 revised, 0 with a branch, 1 deferred.
+133 stages: 105 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -140,6 +140,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-139 Legends' Quest | quest-fight | yes | Ranalph Devere (92), Irvig Senay (100), San Tojalon (106), Nezikchened (187) | melee | Ranalph Devere, Irvig Senay, San Tojalon, Nezikchened | Shark 10 | Retain |
 | S9-140 Fairytale II - Cure a Queen | quest-fight | yes | Gorak (145) | melee | Gorak | Shark 10 | Retain |
 | S9-141 Knight Waves Training Ground | quest-fight | yes | Sir Bedivere (110), Sir Pelleas (112), Sir Tristram (115), Sir Palomedes (118), Sir Lucan (120), Sir Gawain (122), Sir Kay (124), Sir Lancelot (127) | melee | Sir Bedivere, Sir Pelleas, Sir Tristram, Sir Palomedes, Sir Lucan, Sir Gawain, Sir Kay, Sir Lancelot | Monkfish 15 | Retain |
+| S9-142 Lair of Tarn Razorlor | quest-fight | yes | Tarn (69) | melee | Tarn | Lobster 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3115,6 +3116,7 @@ Evidence:
 Assumptions:
 
 - Prayer, Ranged and Magic do not work in the training ground, so only melee is estimated (fightMechanics.json melee).
+- Teleporting out and back resumes at the same knight, so each knight is a trip of its own with its own food (fightMechanics.json trip).
 - Each knight lowers a combat stat and disappears if left too long; neither is counted.
 
 Alternatives:
@@ -3128,4 +3130,27 @@ Changed:
 Evidence:
 
 - OSRS Wiki Knight Waves Training Ground (rev 15385972) and the eight knights (revs 15294814 to 15294885), read 2026-12-21.
+
+## S9-142 Lair of Tarn Razorlor
+
+**Retain.** Lair of Tarn Razorlor: Tarn as a mutant, then as a ghost, at the end of his lair.
+
+Quest stage lines: 3.0, 4.0, 4.1, 4.2, 4.4, 5.0, 5.1, 5.3.
+
+Assumptions:
+
+- Both forms have the same stats, so the estimate fights Tarn twice (fightMechanics.json kills 2).
+- The lair traps and the undead on the way are not counted.
+
+Alternatives:
+
+- Protect from Melee, which the Wiki recommends at Prayer 43.
+
+Changed:
+
+- 2.250.0: new miniquest; Tarn is in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Lair of Tarn Razorlor (rev 15422658) and Tarn (rev 15207953), read 2026-12-21.
 

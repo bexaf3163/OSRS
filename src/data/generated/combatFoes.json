@@ -7953,6 +7953,28 @@
       "xpBonus": 17.5
     },
     {
+      "name": "Tarn",
+      "combat": 69,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 40,
+      "strengthLevel": 80,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 50,
+        "crush": 50,
+        "magic": 50,
+        "ranged": 50
+      },
+      "attackStyle": "crush",
+      "maxHit": 9,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

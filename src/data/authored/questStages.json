@@ -191949,6 +191949,1312 @@
      ]
     }
    ]
+  },
+  "S9-142": {
+   "var": [
+    "varbit",
+    3290
+   ],
+   "route": [
+    {
+     "title": "Starting off",
+     "steps": [
+      "The entrance is the same cave as the Haunted Mine quest (west of Burgh de Rott, south of Zealot, Climb-over mine cart, Crawl-down cart tunnel).",
+      "Once inside the mine, Level 1, go north to the end of the path."
+     ]
+    },
+    {
+     "title": "Reaching the bank",
+     "steps": [
+      "When entering the lair, go east past the floor traps, which are indicated by <span style=\"line-height:21px;\">a big X across the floor tile,</span> and attacking monsters to the end of the passage.",
+      "Follow the path heading north (disarm the two wall traps by \"searching\" them, the southern one being attached to the western wall, the north one being attached to the eastern wall) the banker carrying a huge backpack at the end of the hall in a little room.",
+      "It costs 100 coins each time to use the bank. Some of the undead in the lair drop coins.",
+      "This is the last place to restock or heal prior to moving on to Tarn Razorlor."
+     ]
+    },
+    {
+     "title": "Getting to Tarn Razorlor",
+     "steps": [
+      "Note: It is recommended that you have Auto Retaliate OFF whilst in the lair, because after disabling a wall trap, you don't want to run back across the spikes straight into the trap again."
+     ]
+    },
+    {
+     "title": "Preparations",
+     "steps": [
+      "Make sure you check your health, prayer (if you're going to use it) and have your equipment in order to start the fight, as once you enter there will be little time for any preparations. Note: Wearing the salve amulet is not required to start or end this fight.",
+      "At least 2 prayer potions and/or 15 pieces of food (monkfish or better) left is recommended prior to entering Tarn's room."
+     ]
+    },
+    {
+     "title": "Strategies",
+     "steps": [
+      "The fight itself is fairly easy with high level combat stats (60+).",
+      "He can attack with both melee and magic, but attacks solely with melee if approached. Since the terror dogs can only use melee, Protect from Melee is strongly recommended.",
+      "Tarn Razorlor is the only monster required to be killed, so ignoring the minions and turning off Auto Retaliate is recommended.",
+      "Prayer is drained constantly, regardless of the use of prayers. Make sure you keep an eye on it.",
+      "During the fight with Tarn Razorlor, you can manoeuvre the terror dogs behind Tarn allowing you to only be attacked by Tarn himself, therefore eliminating the terror dogs from the fight completely."
+     ]
+    },
+    {
+     "title": "Fighting Tarn Razorlor",
+     "steps": [
+      "A cut scene of Tarn transforming into a green mutant with lashing tentacles and unleashing two level-110 terror dogs appears upon entering the room. After this cut scene, the fight will begin. Animated steel armour (level 53) will also attack if moved near them.",
+      "As soon as the cut scene ends, turn on Protect from Melee and attack Tarn, who is level 69 Combat. Be sure to turn on prayer before eating as well, as there seems to be a delay before you can consume food.",
+      "If you poison him in mutant form, the poison will carry over to his ghost form.",
+      "After his first form is defeated, he will turn into a ghost, but this form is easier to defeat.",
+      "As soon as Tarn is defeated, the northern door will open up. Go inside.",
+      "Tarn's diary is in this next room on a table. Read through it to complete the miniquest.",
+      "You can use the diary with a salve amulet to create a salve amulet (e). This does not need to be done in the boss room, and you can enchant multiple salve amulets."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Enter the Haunted Mine. If you have a Slayer Ring, instead teleport to Tarn's Lair to skip most of this.",
+       "s": "Enter the Haunted Mine (a Slayer ring skips to Tarn's Lair)",
+       "k": "tarnRoute.enterHauntedMine",
+       "at": [
+        3440,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4913
+        ]
+       }
+      },
+      {
+       "t": "Enter the entrance to the north.",
+       "s": "Enter the entrance to the north.",
+       "k": "tarnRoute.enterLair",
+       "at": [
+        3424,
+        9661,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15833
+        ]
+       }
+      },
+      {
+       "t": "Follow the path east then north, and go through the door you reach.",
+       "s": "Follow the path east then north, and go through the door you reach.",
+       "k": "tarnRoute.searchWallRoom1",
+       "at": [
+        3196,
+        4557,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20588
+        ]
+       }
+      },
+      {
+       "t": "Follow the path west then north, and go through the door you reach.",
+       "s": "Follow the path west then north, and go through the door you reach.",
+       "k": "tarnRoute.searchWall2Room1",
+       "at": [
+        3197,
+        4562,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20588
+        ]
+       }
+      },
+      {
+       "t": "Follow the path west then north, and go through the door you reach.",
+       "s": "Follow the path west then north, and go through the door you reach.",
+       "k": "tarnRoute.goThroughRoom1",
+       "at": [
+        3195,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20517
+        ]
+       }
+      },
+      {
+       "t": "Continue to the west of the room.",
+       "s": "Continue to the west of the room.",
+       "k": "tarnRoute.goThroughRoom2",
+       "at": [
+        3174,
+        4577,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20513
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door.",
+       "s": "Go through the north door.",
+       "k": "tarnRoute.goThroughRoom3",
+       "at": [
+        3168,
+        4580,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20523
+        ]
+       }
+      },
+      {
+       "t": "Go through the west door.",
+       "s": "Go through the west door.",
+       "k": "tarnRoute.goThroughRoom4",
+       "at": [
+        3165,
+        4589,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20525
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door.",
+       "s": "Go through the north door.",
+       "k": "tarnRoute.goThroughRoom5",
+       "at": [
+        3154,
+        4597,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20533
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the west ledge.",
+       "s": "Jump across the pillars to the west ledge.",
+       "k": "tarnRoute.jumpToPillar1",
+       "at": [
+        3148,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20543
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar2",
+       "at": [
+        3146,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20544
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar3",
+       "at": [
+        3144,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20545
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar4",
+       "at": [
+        3142,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20546
+        ]
+       }
+      },
+      {
+       "t": "Jump to the ledge.",
+       "s": "Jump to the ledge.",
+       "k": "tarnRoute.jumpToSwitch",
+       "at": [
+        3140,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20562
+        ]
+       }
+      },
+      {
+       "t": "Search the floor.",
+       "s": "Search the floor.",
+       "k": "tarnRoute.pressSwitch",
+       "at": [
+        3138,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20634
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpBackToPillar4",
+       "at": [
+        3142,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20546
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpBackToPillar3",
+       "at": [
+        3144,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20545
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToPillar5",
+       "at": [
+        3144,
+        4597,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20547
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToPillar6",
+       "at": [
+        3144,
+        4599,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20548
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToNorthLedge",
+       "at": [
+        3144,
+        4601,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20563
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east.",
+       "s": "Follow the path to the east.",
+       "k": "tarnRoute.searchWallRoom6",
+       "at": [
+        3149,
+        4604,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20590
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east.",
+       "s": "Follow the path to the east.",
+       "k": "tarnRoute.searchWall2Room6",
+       "at": [
+        3154,
+        4605,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20590
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east. Avoid the walls which will occasionally stick out and knock you down, marked with a skull.",
+       "s": "Follow the path east; avoid the walls marked with a skull",
+       "k": "tarnRoute.goThroughRoom6",
+       "at": [
+        3176,
+        4598,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20535
+        ]
+       }
+      },
+      {
+       "t": "Activate Protect from Magic and jump across the pillars. Go down the stairs.",
+       "s": "Pray Protect from Magic, jump the pillars, go down the stairs",
+       "k": "tarnRoute.goThroughRoom7",
+       "at": [
+        3193,
+        4598,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17098
+        ]
+       }
+      },
+      {
+       "t": "Enter the north passageway, and be prepared to fight.",
+       "s": "Enter the north passageway, and be prepared to fight.",
+       "k": "tarnRoute.enterBossRoom",
+       "at": [
+        3185,
+        4602,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20539
+        ]
+       }
+      },
+      {
+       "t": "Kill Mutant and Ghost Tarn.",
+       "s": "Kill Mutant and Ghost Tarn.",
+       "k": "killTarn",
+       "at": [
+        3186,
+        4619,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6477
+        ]
+       }
+      },
+      {
+       "t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.",
+       "s": "Go into the north passage (a terror dog here is a diary task)",
+       "k": "enterFinalRoom",
+       "at": [
+        3186,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15774
+        ]
+       }
+      },
+      {
+       "t": "Pick up Tarn's diary. Quest complete!",
+       "s": "Pick up Tarn's diary. Quest complete!",
+       "k": "pickUpDiary"
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Enter the Haunted Mine. If you have a Slayer Ring, instead teleport to Tarn's Lair to skip most of this.",
+       "s": "Enter the Haunted Mine (a Slayer ring skips to Tarn's Lair)",
+       "k": "tarnRoute.enterHauntedMine",
+       "at": [
+        3440,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4913
+        ]
+       }
+      },
+      {
+       "t": "Enter the entrance to the north.",
+       "s": "Enter the entrance to the north.",
+       "k": "tarnRoute.enterLair",
+       "at": [
+        3424,
+        9661,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15833
+        ]
+       }
+      },
+      {
+       "t": "Follow the path east then north, and go through the door you reach.",
+       "s": "Follow the path east then north, and go through the door you reach.",
+       "k": "tarnRoute.searchWallRoom1",
+       "at": [
+        3196,
+        4557,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20588
+        ]
+       }
+      },
+      {
+       "t": "Follow the path west then north, and go through the door you reach.",
+       "s": "Follow the path west then north, and go through the door you reach.",
+       "k": "tarnRoute.searchWall2Room1",
+       "at": [
+        3197,
+        4562,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20588
+        ]
+       }
+      },
+      {
+       "t": "Follow the path west then north, and go through the door you reach.",
+       "s": "Follow the path west then north, and go through the door you reach.",
+       "k": "tarnRoute.goThroughRoom1",
+       "at": [
+        3195,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20517
+        ]
+       }
+      },
+      {
+       "t": "Continue to the west of the room.",
+       "s": "Continue to the west of the room.",
+       "k": "tarnRoute.goThroughRoom2",
+       "at": [
+        3174,
+        4577,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20513
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door.",
+       "s": "Go through the north door.",
+       "k": "tarnRoute.goThroughRoom3",
+       "at": [
+        3168,
+        4580,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20523
+        ]
+       }
+      },
+      {
+       "t": "Go through the west door.",
+       "s": "Go through the west door.",
+       "k": "tarnRoute.goThroughRoom4",
+       "at": [
+        3165,
+        4589,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20525
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door.",
+       "s": "Go through the north door.",
+       "k": "tarnRoute.goThroughRoom5",
+       "at": [
+        3154,
+        4597,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20533
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the west ledge.",
+       "s": "Jump across the pillars to the west ledge.",
+       "k": "tarnRoute.jumpToPillar1",
+       "at": [
+        3148,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20543
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar2",
+       "at": [
+        3146,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20544
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar3",
+       "at": [
+        3144,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20545
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar4",
+       "at": [
+        3142,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20546
+        ]
+       }
+      },
+      {
+       "t": "Jump to the ledge.",
+       "s": "Jump to the ledge.",
+       "k": "tarnRoute.jumpToSwitch",
+       "at": [
+        3140,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20562
+        ]
+       }
+      },
+      {
+       "t": "Search the floor.",
+       "s": "Search the floor.",
+       "k": "tarnRoute.pressSwitch",
+       "at": [
+        3138,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20634
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpBackToPillar4",
+       "at": [
+        3142,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20546
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpBackToPillar3",
+       "at": [
+        3144,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20545
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToPillar5",
+       "at": [
+        3144,
+        4597,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20547
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToPillar6",
+       "at": [
+        3144,
+        4599,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20548
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToNorthLedge",
+       "at": [
+        3144,
+        4601,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20563
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east.",
+       "s": "Follow the path to the east.",
+       "k": "tarnRoute.searchWallRoom6",
+       "at": [
+        3149,
+        4604,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20590
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east.",
+       "s": "Follow the path to the east.",
+       "k": "tarnRoute.searchWall2Room6",
+       "at": [
+        3154,
+        4605,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20590
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east. Avoid the walls which will occasionally stick out and knock you down, marked with a skull.",
+       "s": "Follow the path east; avoid the walls marked with a skull",
+       "k": "tarnRoute.goThroughRoom6",
+       "at": [
+        3176,
+        4598,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20535
+        ]
+       }
+      },
+      {
+       "t": "Activate Protect from Magic and jump across the pillars. Go down the stairs.",
+       "s": "Pray Protect from Magic, jump the pillars, go down the stairs",
+       "k": "tarnRoute.goThroughRoom7",
+       "at": [
+        3193,
+        4598,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17098
+        ]
+       }
+      },
+      {
+       "t": "Enter the north passageway, and be prepared to fight.",
+       "s": "Enter the north passageway, and be prepared to fight.",
+       "k": "tarnRoute.enterBossRoom",
+       "at": [
+        3185,
+        4602,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20539
+        ]
+       }
+      },
+      {
+       "t": "Kill Mutant and Ghost Tarn.",
+       "s": "Kill Mutant and Ghost Tarn.",
+       "k": "killTarn",
+       "at": [
+        3186,
+        4619,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6477
+        ]
+       }
+      },
+      {
+       "t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.",
+       "s": "Go into the north passage (a terror dog here is a diary task)",
+       "k": "enterFinalRoom",
+       "at": [
+        3186,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15774
+        ]
+       }
+      },
+      {
+       "t": "Pick up Tarn's diary. Quest complete!",
+       "s": "Pick up Tarn's diary. Quest complete!",
+       "k": "pickUpDiary"
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Enter the Haunted Mine. If you have a Slayer Ring, instead teleport to Tarn's Lair to skip most of this.",
+       "s": "Enter the Haunted Mine (a Slayer ring skips to Tarn's Lair)",
+       "k": "tarnRoute.enterHauntedMine",
+       "at": [
+        3440,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4913
+        ]
+       }
+      },
+      {
+       "t": "Enter the entrance to the north.",
+       "s": "Enter the entrance to the north.",
+       "k": "tarnRoute.enterLair",
+       "at": [
+        3424,
+        9661,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15833
+        ]
+       }
+      },
+      {
+       "t": "Follow the path east then north, and go through the door you reach.",
+       "s": "Follow the path east then north, and go through the door you reach.",
+       "k": "tarnRoute.searchWallRoom1",
+       "at": [
+        3196,
+        4557,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20588
+        ]
+       }
+      },
+      {
+       "t": "Follow the path west then north, and go through the door you reach.",
+       "s": "Follow the path west then north, and go through the door you reach.",
+       "k": "tarnRoute.searchWall2Room1",
+       "at": [
+        3197,
+        4562,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20588
+        ]
+       }
+      },
+      {
+       "t": "Follow the path west then north, and go through the door you reach.",
+       "s": "Follow the path west then north, and go through the door you reach.",
+       "k": "tarnRoute.goThroughRoom1",
+       "at": [
+        3195,
+        4571,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20517
+        ]
+       }
+      },
+      {
+       "t": "Continue to the west of the room.",
+       "s": "Continue to the west of the room.",
+       "k": "tarnRoute.goThroughRoom2",
+       "at": [
+        3174,
+        4577,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20513
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door.",
+       "s": "Go through the north door.",
+       "k": "tarnRoute.goThroughRoom3",
+       "at": [
+        3168,
+        4580,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20523
+        ]
+       }
+      },
+      {
+       "t": "Go through the west door.",
+       "s": "Go through the west door.",
+       "k": "tarnRoute.goThroughRoom4",
+       "at": [
+        3165,
+        4589,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20525
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door.",
+       "s": "Go through the north door.",
+       "k": "tarnRoute.goThroughRoom5",
+       "at": [
+        3154,
+        4597,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20533
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the west ledge.",
+       "s": "Jump across the pillars to the west ledge.",
+       "k": "tarnRoute.jumpToPillar1",
+       "at": [
+        3148,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20543
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar2",
+       "at": [
+        3146,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20544
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar3",
+       "at": [
+        3144,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20545
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars.",
+       "s": "Jump across the pillars.",
+       "k": "tarnRoute.jumpToPillar4",
+       "at": [
+        3142,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20546
+        ]
+       }
+      },
+      {
+       "t": "Jump to the ledge.",
+       "s": "Jump to the ledge.",
+       "k": "tarnRoute.jumpToSwitch",
+       "at": [
+        3140,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20562
+        ]
+       }
+      },
+      {
+       "t": "Search the floor.",
+       "s": "Search the floor.",
+       "k": "tarnRoute.pressSwitch",
+       "at": [
+        3138,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20634
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpBackToPillar4",
+       "at": [
+        3142,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20546
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpBackToPillar3",
+       "at": [
+        3144,
+        4595,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20545
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToPillar5",
+       "at": [
+        3144,
+        4597,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20547
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToPillar6",
+       "at": [
+        3144,
+        4599,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20548
+        ]
+       }
+      },
+      {
+       "t": "Jump across the pillars to the north side.",
+       "s": "Jump across the pillars to the north side.",
+       "k": "tarnRoute.jumpToNorthLedge",
+       "at": [
+        3144,
+        4601,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20563
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east.",
+       "s": "Follow the path to the east.",
+       "k": "tarnRoute.searchWallRoom6",
+       "at": [
+        3149,
+        4604,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20590
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east.",
+       "s": "Follow the path to the east.",
+       "k": "tarnRoute.searchWall2Room6",
+       "at": [
+        3154,
+        4605,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20590
+        ]
+       }
+      },
+      {
+       "t": "Follow the path to the east. Avoid the walls which will occasionally stick out and knock you down, marked with a skull.",
+       "s": "Follow the path east; avoid the walls marked with a skull",
+       "k": "tarnRoute.goThroughRoom6",
+       "at": [
+        3176,
+        4598,
+        1
+       ],
+       "hl": {
+        "obj": [
+         20535
+        ]
+       }
+      },
+      {
+       "t": "Activate Protect from Magic and jump across the pillars. Go down the stairs.",
+       "s": "Pray Protect from Magic, jump the pillars, go down the stairs",
+       "k": "tarnRoute.goThroughRoom7",
+       "at": [
+        3193,
+        4598,
+        1
+       ],
+       "hl": {
+        "obj": [
+         17098
+        ]
+       }
+      },
+      {
+       "t": "Enter the north passageway, and be prepared to fight.",
+       "s": "Enter the north passageway, and be prepared to fight.",
+       "k": "tarnRoute.enterBossRoom",
+       "at": [
+        3185,
+        4602,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20539
+        ]
+       }
+      },
+      {
+       "t": "Kill Mutant and Ghost Tarn.",
+       "s": "Kill Mutant and Ghost Tarn.",
+       "k": "killTarn",
+       "at": [
+        3186,
+        4619,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6477
+        ]
+       }
+      },
+      {
+       "t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.",
+       "s": "Go into the north passage (a terror dog here is a diary task)",
+       "k": "enterFinalRoom",
+       "at": [
+        3186,
+        4627,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15774
+        ]
+       }
+      },
+      {
+       "t": "Pick up Tarn's diary. Quest complete!",
+       "s": "Pick up Tarn's diary. Quest complete!",
+       "k": "pickUpDiary"
+      }
+     ]
+    }
+   ]
   }
  }
 }

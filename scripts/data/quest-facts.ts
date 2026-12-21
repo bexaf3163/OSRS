@@ -11,12 +11,15 @@ export function activityFacts(article: WikiArticle, stepIds: string[], retrieved
     id: article.title, stepIds, members: true,
     requirements: { skills: activity.skills, questPoints: 0, quests: activity.quests ?? [], manual: [], capabilities: [], unparsed: null,
       text: Object.entries(activity.skills).map(([skill, level]) => `${level} ${skill}`).join(', ') },
-    rewards: { questPoints: 0, xp: rewardXp(/^==\s*Rewards\s*==\s*$([\s\S]*?)(?=^==[^=]|(?![\s\S]))/m.exec(article.wikitext)?.[1] ?? '', article.title), coins: 0 },
+    rewards: { questPoints: 0, xp: rewardXp(rewardsSection(article.wikitext), article.title), coins: 0 },
     resourceFlow: REVIEWED_FLOWS[article.title]?.revision === article.revision ? REVIEWED_FLOWS[article.title].flow : null,
     length: activity.length,
     source: { url: `https://oldschool.runescape.wiki/w/Special:Redirect/revision/${article.revision}`, title: article.title, revision: article.revision, retrievedAt },
   };
 }
+
+/** The page's ==Rewards== section, for a page with no rewards box. */
+const rewardsSection = (wikitext: string) => /^==\s*Rewards?\s*==\s*$([\s\S]*?)(?=^==[^=]|(?![\s\S]))/m.exec(wikitext)?.[1] ?? '';
 
 /** Reward XP bullets ("*{{SCP|Attack|20,000}} [[Attack]] experience"): a quest rewards box, or an activity's Rewards section. */
 function rewardXp(text: string, title: string): Record<string, number> {
@@ -50,7 +53,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     else skills[skill] = Math.max(skills[skill] ?? 0, min);
   }
   // SCP also annotates skill requirements inside unlock descriptions (e.g. Sailing 60), not just XP.
-  Object.assign(xp, rewardXp(reward.rewards ?? '', article.title));
+  // A miniquest with no rewards box (Lair of Tarn Razorlor) lists its XP in the Rewards section.
+  Object.assign(xp, rewardXp(reward.rewards ?? rewardsSection(article.wikitext), article.title));
   // Only a direct reward bullet is immediate cash. Chest access, retrieval fees and later claims are not liquid quest rewards.
   let coins: number | null = 0;
   for (const line of (reward.rewards ?? '').split(/\r?\n/).filter(line => /\bcoins\b/i.test(line))) {
@@ -76,6 +80,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // "Started [[Legends' Quest]]" (Freeing Sir Amik Varze) or "[[The Giant Dwarf]] started" (Ratcatchers), at any depth, is met by the
     // route's step for that quest, a start-only one too.
     if (/^\*+\s*(Started \[\[[^\]]+\]\]|\[\[[^\]]+\]\] started)\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
+    // Lair of Tarn Razorlor: "The [[Haunted Mine]] quest is required to access [[Tarn's Lair]]."
+    if (/^\*+\s*The \[\[[^\]]+\]\] quest is required to access \[\[[^\]]+\]\]\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     if (/^\*\s*(?:Completion of|Must have completed) the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
     // A Kingdom Divided: "**The above quests all require the following quests to be completed:" heads the prerequisites' own prerequisites.
     if (/^\*+\s*The above quests all require the following quests to be completed:?\s*$/i.test(line)) return consumed.add(i), [];

@@ -7,8 +7,8 @@ import { questGraph } from '../../src/domain/planning/questGraph';
 describe('revision-backed quest facts', () => {
   it('preserves executable authored IDs and only actual quest prerequisites in an acyclic graph', () => {
     const items = questFactsJson.items;
-    // 185 quests and two activity steps: the first farming contract (A New Leaf needs it) and Knight Waves.
-    expect(items.length).toBe(187);
+    // 186 quests and two activity steps: the first farming contract (A New Leaf needs it) and Knight Waves.
+    expect(items.length).toBe(188);
     expect(items.filter(q => !q.members).length).toBe(23);
     // Members cards write prerequisites as "Completion of [[A]]" or a list under "Completion of the following quests".
     expect(items.find(q => q.id === 'Nature Spirit')!.requirements.quests).toEqual(['Priest in Peril', 'The Restless Ghost']);

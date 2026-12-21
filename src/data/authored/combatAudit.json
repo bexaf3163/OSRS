@@ -4635,6 +4635,7 @@
       "lines": [],
       "assumptions": [
         "Prayer, Ranged and Magic do not work in the training ground, so only melee is estimated (fightMechanics.json melee).",
+        "Teleporting out and back resumes at the same knight, so each knight is a trip of its own with its own food (fightMechanics.json trip).",
         "Each knight lowers a combat stat and disappears if left too long; neither is counted."
       ],
       "problems": [],
@@ -4647,6 +4648,37 @@
       ],
       "evidence": [
         "OSRS Wiki Knight Waves Training Ground (rev 15385972) and the eight knights (revs 15294814 to 15294885), read 2026-12-21."
+      ]
+    },
+    {
+      "stepId": "S9-142",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Lair of Tarn Razorlor: Tarn as a mutant, then as a ghost, at the end of his lair.",
+      "enemies": [
+        {
+          "name": "Tarn",
+          "level": 69,
+          "maxHit": 9,
+          "table": true
+        }
+      ],
+      "lines": ["3.0", "4.0", "4.1", "4.2", "4.4", "5.0", "5.1", "5.3"],
+      "assumptions": [
+        "Both forms have the same stats, so the estimate fights Tarn twice (fightMechanics.json kills 2).",
+        "The lair traps and the undead on the way are not counted."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Protect from Melee, which the Wiki recommends at Prayer 43."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.250.0: new miniquest; Tarn is in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Lair of Tarn Razorlor (rev 15422658) and Tarn (rev 15207953), read 2026-12-21."
       ]
     }
   ]

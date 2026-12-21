@@ -808,8 +808,8 @@ class Interp:
             if name in ('List', 'asList'):
                 return flat([self.ev(a) for a in rawargs])
             return Unk('call ' + name)
-        # this.steps.get(null) — the default step of the helper conditional step
-        if obj == ('field', ('name', 'this'), 'steps') and name == 'get' and self.this_stack:
+        # this.steps.get(null) — the default step of the helper conditional step; TarnRoute (Lair of Tarn Razorlor) drops the `this.`
+        if name == 'get' and self.this_stack and (obj == ('field', ('name', 'this'), 'steps') or (obj == ('name', 'steps') and 'steps' not in self.env)):
             return self.this_stack[-1].default
         # getQuestHelper().getQuest().getName() — the quest name
         if name == 'getName' and obj[0] == 'call' and obj[2] == 'getQuest':
