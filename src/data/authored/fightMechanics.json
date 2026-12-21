@@ -1,6 +1,10 @@
 {
   "note": "What a plain damage roll does not cover in a fight, as the OSRS Wiki states it. One entry per opponent, every fact with its article; fightEstimate.ts applies them, and an opponent whose extra attacks have no entry here stays unmodelled. Checked against the Wiki on 2026-11-10.",
   "protections": {
+    "Basilisk gaze": [
+      "V's shield",
+      "Mirror shield"
+    ],
     "Dragonfire": ["Anti-dragon shield", "Dragonfire shield", "Dragonfire ward", "Ancient wyvern shield"]
   },
   "foes": {
@@ -876,6 +880,73 @@
         "Hopespear's Will: Strongbones (level 184, 200 Hitpoints) uses melee, magic and ranged up to 18, lowers Attack, Strength and Defence by 1 + 5% and summons level 29 skoblins, which are not counted (OSRS Wiki Strongbones rev 15386980).",
         "Fought without weapons, armour or spells, or the bone is not dropped; you can leave the crypt to restock between priests (OSRS Wiki Hopespear's Will rev 15431271).",
         "The Wiki prays Piety and Protect from Melee with 2 to 3 prayer potions and drinks super combat potions; the estimate counts one carried potion and the 15% boost prayers, and no protection prayer, because his attacks mix three styles with no Wiki share (OSRS Wiki Hopespear's Will rev 15431271)."
+      ]
+    },
+    "Basilisk Youngling": {
+      "url": "https://oldschool.runescape.wiki/w/Basilisk_Youngling",
+      "trip": true,
+      "attacks": [
+        {
+          "label": "constant hits without a mirror shield",
+          "maxHit": 0,
+          "protection": "Basilisk gaze",
+          "unprotected": 6
+        }
+      ],
+      "facts": [
+        "The Fremennik Exiles: the youngling (level 57, 60 Hitpoints) hits constant 6s and drains stats without a mirror shield (OSRS Wiki Basilisk Youngling rev 15438590).",
+        "It attacks from the sand pit north of Freygerd's house, its own trip (OSRS Wiki The Fremennik Exiles rev 15415518)."
+      ]
+    },
+    "Monstrous Basilisk (The Fremennik Exiles)": {
+      "url": "https://oldschool.runescape.wiki/w/Monstrous_Basilisk_(The_Fremennik_Exiles)",
+      "trip": true,
+      "kills": 10,
+      "facts": [
+        "Defending Rellekka takes 100%: each monstrous basilisk (level 135, 170 Hitpoints) adds 10%, so the estimate kills 10, its own trip; its gaze drains every combat stat without a mirror shield or V's shield, which the fight wears (OSRS Wiki Monstrous Basilisk rev 15200171, OSRS Wiki The Fremennik Exiles rev 15415518)."
+      ]
+    },
+    "Typhor": {
+      "url": "https://oldschool.runescape.wiki/w/Typhor",
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere, as the Wiki advises for the whole fight",
+        "leaves": "melee",
+        "leftShare": 0.5
+      },
+      "attacks": [
+        {
+          "label": "stat drain and hits without V's shield",
+          "maxHit": 0,
+          "protection": "Basilisk gaze",
+          "unprotected": 18
+        }
+      ],
+      "facts": [
+        "The Fremennik Exiles: Typhor (level 218, 360 Hitpoints) uses magic and melee up to 20; the Wiki prays Protect from Magic for the whole fight, which blocks his magic, so the estimate counts every attack as melee up to 20 (OSRS Wiki Typhor rev 15425135, OSRS Wiki The Fremennik Exiles rev 15415518).",
+        "Without V's shield he drains stats and hits 18s; the Jormungand follows with no bank, so both share one bag (OSRS Wiki The Fremennik Exiles rev 15415518)."
+      ]
+    },
+    "The Jormungand": {
+      "url": "https://oldschool.runescape.wiki/w/The_Jormungand",
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere, as the Wiki advises for the whole fight",
+        "leaves": "melee"
+      },
+      "attacks": [
+        {
+          "label": "stat drain and hits without V's shield",
+          "maxHit": 0,
+          "protection": "Basilisk gaze",
+          "unprotected": 18
+        }
+      ],
+      "facts": [
+        "The Fremennik Exiles: the Jormungand (level 363, 600 Hitpoints) uses magic and melee up to 22; Protect from Magic cuts his magic to 7, so the estimate counts every attack as melee up to 22 (OSRS Wiki The Jormungand rev 15215873, OSRS Wiki The Fremennik Exiles rev 15415518).",
+        "His gaze is dodged by walking away and his bind by clicking free; neither is counted (OSRS Wiki The Jormungand rev 15215873)."
       ]
     }
   }

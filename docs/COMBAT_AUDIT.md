@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-136 stages: 108 retained, 27 revised, 0 with a branch, 1 deferred.
+137 stages: 109 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -144,6 +144,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-145 His Faithful Servants | quest-fight | yes | Verac the Defiled (115), Dharok the Wretched (115), Ahrim the Blighted (98), Torag the Corrupted (115), Karil the Tainted (98), Guthan the Infested (115) | melee | Verac the Defiled, Dharok the Wretched, Ahrim the Blighted, Torag the Corrupted, Karil the Tainted, Guthan the Infested | Shark 10 | Retain |
 | S9-147 The Final Dawn | quest-fight | yes | Emissary Enforcer (196), Lucius (160), Chimalli (160), Ennius Tullus (306), Augur Metzli (396) | melee | Emissary Enforcer, Lucius, Chimalli, Ennius Tullus, Augur Metzli | Shark 10 | Retain |
 | S9-148 Hopespear's Will | quest-fight | yes | Snothead (Hopespear's Will) (32), Snailfeet (Hopespear's Will) (56), Mosschin (Hopespear's Will) (88), Redeyes (Hopespear's Will) (121), Strongbones (Hopespear's Will) (184) | melee | Snothead (Hopespear's Will), Snailfeet (Hopespear's Will), Mosschin (Hopespear's Will), Redeyes (Hopespear's Will), Strongbones (Hopespear's Will) | Shark 10 | Retain |
+| S9-150 The Fremennik Exiles | quest-fight | yes | Basilisk Youngling (57), Monstrous Basilisk (The Fremennik Exiles) (135), Typhor (218), The Jormungand (363) | melee | Basilisk Youngling, Monstrous Basilisk (The Fremennik Exiles), Typhor, The Jormungand | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3224,4 +3225,28 @@ Changed:
 Evidence:
 
 - OSRS Wiki Hopespear's Will (rev 15431271), Snothead (rev 15386977), Snailfeet (rev 15412980), Mosschin (rev 15386979), Redeyes (rev 15386984) and Strongbones (rev 15386980), read 2026-12-21.
+
+## S9-150 The Fremennik Exiles
+
+**Retain.** The Fremennik Exiles: the basilisk youngling, ten monstrous basilisks in the Rellekka market, then Typhor and the Jormungand with no bank between.
+
+Quest stage lines: 0.3, 4.2, 5.2, 5.4, 5.5, 5.6.
+
+Assumptions:
+
+- Every fight wears V's shield or a mirror shield against the gaze (fightMechanics.json Basilisk gaze, a worn safety rule).
+- Typhor picks melee or magic at random, so under Protect from Magic half his attacks hit as melee (prayer leftShare 0.5).
+- The Jormungand's split between melee and magic is not on the Wiki, so every attack counts as melee up to 22; his gaze and bind specials are dodged and not counted.
+
+Alternatives:
+
+- Magic or Ranged against the Jormungand, which the Wiki says deals damage more slowly under Protect from Magic.
+
+Changed:
+
+- 2.253.0: new quest; the four foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki The Fremennik Exiles (rev 15415518), Basilisk Youngling (rev 15438590), Monstrous Basilisk (rev 15200171), Typhor (rev 15425135) and The Jormungand (rev 15215873), read 2026-12-21.
 

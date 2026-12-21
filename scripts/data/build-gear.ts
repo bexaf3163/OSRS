@@ -87,6 +87,9 @@ const EXTRA: { name: string; kind: string; set?: string }[] = [
   // A training method's kit, worn while it trains (Sulphur Naguas): fights met while it is wielded must still be estimated.
   { name: 'Sulphur blades', kind: 'tool' },
   { name: 'Ivandis flail', kind: 'quest' },
+  // The Fremennik Exiles: the shields that turn a basilisk's gaze (fightMechanics.json protections).
+  { name: 'Mirror shield', kind: 'quest' },
+  { name: "V's shield", kind: 'quest' },
   { name: 'Insect net', kind: 'tool' },
 ];
 

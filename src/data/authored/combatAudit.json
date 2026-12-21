@@ -4863,6 +4863,63 @@
       "evidence": [
         "OSRS Wiki Hopespear's Will (rev 15431271), Snothead (rev 15386977), Snailfeet (rev 15412980), Mosschin (rev 15386979), Redeyes (rev 15386984) and Strongbones (rev 15386980), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-150",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "The Fremennik Exiles: the basilisk youngling, ten monstrous basilisks in the Rellekka market, then Typhor and the Jormungand with no bank between.",
+      "enemies": [
+        {
+          "name": "Basilisk Youngling",
+          "level": 57,
+          "maxHit": 5,
+          "table": true
+        },
+        {
+          "name": "Monstrous Basilisk (The Fremennik Exiles)",
+          "level": 135,
+          "maxHit": 11,
+          "table": true
+        },
+        {
+          "name": "Typhor",
+          "level": 218,
+          "maxHit": 20,
+          "table": true
+        },
+        {
+          "name": "The Jormungand",
+          "level": 363,
+          "maxHit": 22,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.3",
+        "4.2",
+        "5.2",
+        "5.4",
+        "5.5",
+        "5.6"
+      ],
+      "assumptions": [
+        "Every fight wears V's shield or a mirror shield against the gaze (fightMechanics.json Basilisk gaze, a worn safety rule).",
+        "Typhor picks melee or magic at random, so under Protect from Magic half his attacks hit as melee (prayer leftShare 0.5).",
+        "The Jormungand's split between melee and magic is not on the Wiki, so every attack counts as melee up to 22; his gaze and bind specials are dodged and not counted."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Magic or Ranged against the Jormungand, which the Wiki says deals damage more slowly under Protect from Magic."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.253.0: new quest; the four foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki The Fremennik Exiles (rev 15415518), Basilisk Youngling (rev 15438590), Monstrous Basilisk (rev 15200171), Typhor (rev 15425135) and The Jormungand (rev 15215873), read 2026-12-21."
+      ]
     }
   ]
 }

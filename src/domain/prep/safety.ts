@@ -1,6 +1,6 @@
 import type { Step } from '../../types';
 import { THREATS } from '../../data/threats';
-import { PROTECTIONS } from '../../data/fightMechanics';
+import { FIGHT_MECHANICS, PROTECTIONS } from '../../data/fightMechanics';
 import { stepFightNames } from '../combat/fightEstimate';
 import type { PrepLine } from './prepPlan';
 
@@ -31,6 +31,11 @@ export function safetyRulesOf(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
       const hit = Math.max(0, ...(THREATS[foe]?.hits ?? []).filter((h) => rule.hazard.test(h.label)).map((h) => h.n));
       if (hit > 0) { out.push({ names: rule.names, label: rule.label, detail: rule.detail(foe, hit), ...(rule.worn ? { worn: true } : {}) }); break; }
     }
+  }
+  // A protection the fight's own mechanics name (fightMechanics.json attacks: V's shield against the Jormungand's gaze) is worn the same way; a safespot takes no hits.
+  for (const foe of stepFightNames(step)) for (const a of FIGHT_MECHANICS[foe]?.safespot ? [] : FIGHT_MECHANICS[foe]?.attacks ?? []) {
+    const names = a.protection ? PROTECTIONS[a.protection] : undefined;
+    if (names && (a.unprotected ?? 0) > a.maxHit && !out.some((r) => r.names[0] === names[0])) out.push({ names: [...names], label: `No ${a.protection} protection`, detail: `Do not go without it: ${foe}'s ${a.label} hits up to ${a.unprotected}.`, worn: true });
   }
   return out;
 }

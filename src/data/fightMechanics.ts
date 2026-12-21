@@ -30,6 +30,8 @@ export interface FightMechanics {
     leaves?: 'stab' | 'slash' | 'crush' | 'melee' | 'ranged' | 'magic';
     /** Those other attacks' max hit when the Wiki gives one (Dessous's Magic and Ranged: 5); the foe's own max hit otherwise. */
     leftMax?: number;
+    /** The share of its attacks in the style left, when the Wiki gives one (Typhor picks melee or magic at random: 0.5); all of them otherwise. */
+    leftShare?: number;
   };
   /** Fought on a trip of its own: the player banks before it, so its food is carried apart from the step's other fights (Desert Treasure I's bosses). */
   trip?: boolean;

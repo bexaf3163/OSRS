@@ -108,7 +108,8 @@ describe('Dragon Slayer I: the checks before the quest and before the ship', () 
   });
 
   it('the rule follows the opponent, not a step: any fight whose attack the wiki labels dragonfire, and any dragonfire shield satisfies it', () => {
-    expect(allSteps.filter((s) => safetyRulesOf(s).length).map((s) => s.id)).toEqual(['S5-08']);
+    // The Fremennik Exiles wears V's shield against the basilisks' gaze, a protection its own fight mechanics name.
+    expect(allSteps.filter((s) => safetyRulesOf(s).length).map((s) => s.id)).toEqual(['S5-08', 'S9-150']);
     expect(safetyRulesOf(stepById.get('S5-08')!)[0].detail).toBe("Do not go without it: Elvarg's dragonfire hits up to 70. Duke Horacio in Lumbridge Castle gives it free.");
     const line = (name: string, where: 'MISSING' | 'INVENTORY' | 'EQUIPPED') => ({ name, where }) as never;
     const rules = (id: string) => safetyRulesOf(stepById.get(id)!);

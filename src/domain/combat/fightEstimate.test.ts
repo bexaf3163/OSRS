@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
 import { brewedStats, tripBrews, type FightEstimate, estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
+import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import { gearById, gearPieceByName } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import { retiredStep } from '../../../tests/fixtures/retiredSteps';
@@ -274,6 +275,15 @@ describe('brews', () => {
     const bow = { equipment: [{ id: id('Maple shortbow'), name: 'Maple shortbow', slot: 'weapon' }, { id: 884, name: 'Mithril arrow', slot: 'ammo', count: 500 }], inventory: [], coins: 0, bankCoins: 0 } as GearState;
     expect(estimateStepFights(step, lv, bow)).toEqual([]);
     expect(estimateStepFights(step, lv, gearOf(['Mithril scimitar']))).toHaveLength(8);
+  });
+
+  it('a prayer\'s left style hits only its Wiki share of the attacks (Typhor: melee or magic at random)', () => {
+    const base = { levels: { attack: 85, strength: 85, defence: 85, hitpoints: 85, prayer: 70 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+    const typhor = COMBAT_FOES.find((f) => f.name === 'Typhor')!;
+    const mech = FIGHT_MECHANICS.Typhor!;
+    (FIGHT_MECHANICS as Record<string, typeof mech>)['Typhor (every attack)'] = { ...mech, prayer: { ...mech.prayer!, leftShare: undefined } };
+    const half = estimateFight({ ...base, foe: typhor })!, all = estimateFight({ ...base, foe: { ...typhor, name: 'Typhor (every attack)' } })!;
+    expect(half.damage.mid).toBeLessThan(all.damage.mid);
   });
 
   it('a bought boost counts only when the step carries its potion (Hopespear\'s Will)', () => {

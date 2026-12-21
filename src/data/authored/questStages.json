@@ -205689,6 +205689,1296 @@
      ]
     }
    ]
+  },
+  "S9-150": {
+   "var": [
+    "varbit",
+    9459
+   ],
+   "route": [
+    {
+     "title": "A disturbance in Rellekka",
+     "steps": [
+      "Buy 2 kegs of beer from Thora in the Longhall before you start the quest to save time later. (bank them when you have the chance to reduce weight while running around)",
+      "Talk to Brundt in the Longhall to start the quest. Dialogue: \"Do you have any quests?\", \"Yes.\" or Dialogue: \"Do you have any quests?\", \"Yes.\"",
+      "Go north and talk to Freygerd in the house south of the sandpit.",
+      "Equip your mirror shield (to avoid taking damage and stat drain), then search the sandpit (to the north) and kill the Basilisk Youngling (level 53).",
+      "Pick up the Unsealed letter and read it.",
+      "Search the rockslide west of the house to get the Fang.",
+      "Search the boxes south of the house to get the Venom gland.",
+      "Talk to Freygerd to give her the items.",
+      "Return to Brundt to receive a note, read it, then talk to him again for a cutscene. Dialogue: \"Ask about the investigation.\" or Dialogue: \"Ask about the investigation.\"",
+      "Go south-east of Rellekka, following the dirt path, and talk to Brundt. Go through all chat options to learn how to restore V's shield. Dialogue: \"Where can I find a Fremennik Shield?\", \"Where can I get Lunar Glass?\", \"How do I make the Polishing Rock?\", \"How do I make V's Sigil?\""
+     ]
+    },
+    {
+     "title": "=Fremennik shield=",
+     "steps": [
+      "Obtain a Fremennik shield (this is not the tradeable Neitiznot shield)."
+     ]
+    },
+    {
+     "title": "=Lunar glass and V's sigil=",
+     "steps": [
+      "Go to Baba Yaga on Lunar Isle to turn your molten glass into molten glass (i). Dialogue: or Dialogue: if using lunar spellbook and Ourania teleport is not unlocked.",
+      "Head north-east of the town to Lunar Isle mine and mine stalagmites for 3 lunar ore.",
+      "Leave the mine and travel to the Astral Altar with 100 astral runes in your inventory and craft on the altar to obtain Lunar glass. Then return to Rellekka.",
+      "Smelt 3 lunar bars in a furnace (Rellekka is convenient) or you can use Superheat Item.",
+      "Smith the V sigil on an anvil (Rellekka is convenient).",
+      "Talk to the Fossegrimen to enchant the sigil. (Found by summoning at the Strange altar south-west of Rellekka) Dialogue: \"Ask about V's Sigil.\"."
+     ]
+    },
+    {
+     "title": "=Polishing rock=",
+     "steps": [
+      "Head east of Rellekka to the Mountain Camp",
+      "Follow the path north of the Mountain Camp and inspect the Large Geyser. Use your pet rock on the Geyser. Dialogue: \"It's for the good of the Province!\"",
+      "Go to Rellekka and talk to Peer the Seer found south-west of the Rellekka market.",
+      "Return to the geyser and wear the ice gloves, if you forget you may re-equip them and try again.",
+      "Inspect the large geyser to the west to get the polishing rock.",
+      "Use any of the components together while having a glassblowing pipe in the inventory to create V's shield."
+     ]
+    },
+    {
+     "title": "Basilisks in the Market",
+     "steps": [
+      "Talk to Brundt south-east of Rellekka.",
+      "Return to the Longhall and talk to Brundt again.",
+      "Wield V's shield and fight the basilisks until you reach 100%. You have to hit a basilisk at least once to make its death count towards completion.",
+      "Travel on the Fremennik Boat to the Island of Stone."
+     ]
+    },
+    {
+     "title": "Island of Stone",
+     "steps": [
+      "Speak with Brundt to explain the cave door puzzle.",
+      "Solve the cave door puzzle ().",
+      "Equip V's shield and keep it equipped for the full fight.",
+      "Enter the cave.",
+      "Fight Typhor (level 218)",
+      "There is a checkpoint after Typhor is defeated. You may wish to teleport out between fights to resupply. If you do, you can return to the Island of Stone by talking to Haskell on the western-most pier in Rellekka (the same one the Waterbirth Island boat is on)",
+      "Fight The Jormungand (level 363). There are two special attacks to avoid:",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Buy 2 kegs of beer from Thora in Rellekka. She will be unavailable to trade later in the quest.",
+       "s": "Buy 2 kegs of beer from Thora in Rellekka before the quest.",
+       "k": "buyKegs",
+       "at": [
+        2662,
+        3673,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3932
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt in Rellekka's longhall.",
+       "s": "Talk to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundt",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Buy 2 kegs of beer from Thora in Rellekka. She will be unavailable to trade later in the quest.",
+       "s": "Buy 2 kegs of beer from Thora in Rellekka before the quest.",
+       "k": "buyKegs",
+       "at": [
+        2662,
+        3673,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3932
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt in Rellekka's longhall.",
+       "s": "Talk to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundt",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Freygerd in north Rellekka.",
+       "s": "Talk to Freygerd in north Rellekka.",
+       "k": "talkToFreygerd",
+       "at": [
+        2668,
+        3703,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3942
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Search the sand pit near Freygerd, ready to fight a basilisk youngling.",
+       "s": "Search the sand pit near Freygerd, ready to fight a youngling.",
+       "k": "searchSandpit",
+       "at": [
+        2668,
+        3708,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4373
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Basilisk Youngling.",
+       "s": "Defeat the Basilisk Youngling.",
+       "k": "killYoungling",
+       "at": [
+        2666,
+        3708,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9282
+        ]
+       }
+      },
+      {
+       "t": "Search the sand pit near Freygerd for a letter.",
+       "s": "Search the sand pit near Freygerd for a letter.",
+       "k": "searchSandpitForLetter",
+       "at": [
+        2668,
+        3708,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4373
+        ]
+       }
+      },
+      {
+       "t": "Pick up the letter.",
+       "s": "Pick up the letter.",
+       "k": "pickupLetter"
+      },
+      {
+       "t": "Read the letter.",
+       "s": "Read the letter.",
+       "k": "readLetter"
+      },
+      {
+       "t": "Search the rockslide west of the sand pit.",
+       "s": "Search the rockslide west of the sand pit.",
+       "k": "searchRockslide",
+       "at": [
+        2659,
+        3704,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20091
+        ]
+       }
+      },
+      {
+       "t": "Search the boxes south of Freygerd.",
+       "s": "Search the boxes south of Freygerd.",
+       "k": "searchBoxes",
+       "at": [
+        2668,
+        3699,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20092
+        ]
+       }
+      },
+      {
+       "t": "Return to Freygerd with the items you found.",
+       "s": "Return to Freygerd with the items you found.",
+       "k": "talkToFreygardWithItems",
+       "at": [
+        2668,
+        3703,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3942
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtAgain",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtAgain",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtAgain",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "talkToBrundtSouthEastOfRellekka",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutSigil",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutRock",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutGlass",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutShield",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "talkToBrundtSouthEastOfRellekka",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutSigil",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutRock",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutGlass",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutShield",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "talkToBrundtSouthEastOfRellekka",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutSigil",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutRock",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutGlass",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka, asking him all available questions.",
+       "s": "Ask Brundt, south-east of Rellekka, all his questions.",
+       "k": "askAboutShield",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      },
+      {
+       "t": "Get a Fremennik shield: Rellekka market guards drop one 1 in 128 kills, or Bardur in the Waterbirth Island Dungeon sells one for 150,000 coins.",
+       "s": "Get a Fremennik shield from the Rellekka market guards.",
+       "k": "getFremennikShield"
+      },
+      {
+       "t": "Talk to Baba Yaga in the chicken-legged house in the north of Lunar Isle's town.",
+       "s": "Talk to Baba Yaga in the chicken-legged house.",
+       "k": "enterYagaHouse",
+       "at": [
+        2085,
+        3931,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3836
+        ]
+       }
+      },
+      {
+       "t": "Talk to Baba Yaga.",
+       "s": "Talk to Baba Yaga.",
+       "k": "talkToYaga",
+       "at": [
+        2451,
+        4646,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3837
+        ]
+       }
+      },
+      {
+       "t": "Use the Lunar Altar to make some lunar glass.",
+       "s": "Use the Lunar Altar to make some lunar glass.",
+       "k": "makeLunarGlass",
+       "at": [
+        2158,
+        3864,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34771
+        ]
+       }
+      },
+      {
+       "t": "Enter the mine in the north east of Lunar Isle.",
+       "s": "Enter the mine in the north east of Lunar Isle.",
+       "k": "enterMine",
+       "at": [
+        2142,
+        3944,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14996
+        ]
+       }
+      },
+      {
+       "t": "Mine 3 lunar ores from the stalagmites in the area.",
+       "s": "Mine 3 lunar ores from the stalagmites in the area.",
+       "k": "mine3Ores",
+       "hl": {
+        "obj": [
+         15251
+        ]
+       }
+      },
+      {
+       "t": "Smelt the lunar ore into bars at any furnace.",
+       "s": "Smelt the lunar ore into bars at any furnace.",
+       "k": "smeltLunarBars"
+      },
+      {
+       "t": "Make the V sigil on any anvil.",
+       "s": "Make the V sigil on any anvil.",
+       "k": "smithSigil"
+      },
+      {
+       "t": "Talk to the Fossegrimen south west of Rellekka to enchant the sigil.",
+       "s": "Talk to the Fossegrimen south west of Rellekka to enchant the sigil.",
+       "k": "talkToFossegrimen",
+       "at": [
+        2626,
+        3598,
+        0
+       ],
+       "hl": {
+        "npc": [
+         808
+        ]
+       }
+      },
+      {
+       "t": "Inspect the geyser north of the Mountain Camp.",
+       "s": "Inspect the geyser north of the Mountain Camp.",
+       "k": "inspectGeyser",
+       "at": [
+        2766,
+        3675,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20094
+        ]
+       }
+      },
+      {
+       "t": "Talk to Peer the Seer south west of the Rellekka market.",
+       "s": "Talk to Peer the Seer south west of the Rellekka market.",
+       "k": "talkToPeer",
+       "at": [
+        2633,
+        3667,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the geyser again.",
+       "s": "Inspect the geyser again.",
+       "k": "inspectGeyserWithIceGloves",
+       "at": [
+        2766,
+        3675,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20094
+        ]
+       }
+      },
+      {
+       "t": "Retrieve your rock from the geyser.",
+       "s": "Retrieve your rock from the geyser.",
+       "k": "retrieveRock",
+       "at": [
+        2766,
+        3675,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20094
+        ]
+       }
+      },
+      {
+       "t": "Use the shield parts together to make V's Shield.",
+       "s": "Use the shield parts together to make V's Shield.",
+       "k": "createShield"
+      },
+      {
+       "t": "Talk to Brundt south east of Rellekka with V's shield.",
+       "s": "Talk to Brundt south east of Rellekka with V's shield.",
+       "k": "talkToBrundtWithShield",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Talk to Brundt with 2 kegs of beer.",
+       "s": "Talk to Brundt with 2 kegs of beer.",
+       "k": "talkToBrundtWithBeers",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Talk to Brundt with 2 kegs of beer.",
+       "s": "Talk to Brundt with 2 kegs of beer.",
+       "k": "talkToBrundtWithBeers",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to Brundt with 2 kegs of beer.",
+       "s": "Talk to Brundt with 2 kegs of beer.",
+       "k": "talkToBrundtWithBeers",
+       "at": [
+        2705,
+        3634,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9266
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtBackInRellekka",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtBackInRellekka",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 76,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtBackInRellekka",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 77,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtBackInRellekka",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      },
+      {
+       "t": "Kill basilisks until you're told to stop.",
+       "s": "Kill basilisks until you're told to stop.",
+       "k": "killBasilisks",
+       "at": [
+        2644,
+        3677,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9283
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Return to Brundt in Rellekka's longhall.",
+       "s": "Return to Brundt in Rellekka's longhall.",
+       "k": "talkToBrundtBackInRellekka",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      },
+      {
+       "t": "Kill basilisks until you're told to stop.",
+       "s": "Kill basilisks until you're told to stop.",
+       "k": "killBasilisks",
+       "at": [
+        2644,
+        3677,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9283
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Take the boat to the Isle of Stone.",
+       "s": "Take the boat to the Isle of Stone.",
+       "k": "travelToIsleOfStone",
+       "at": [
+        2623,
+        3693,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37432
+        ]
+       }
+      },
+      {
+       "t": "Talk to Brundt outside the cave entrance.",
+       "s": "Talk to Brundt outside the cave entrance.",
+       "k": "talkToBrundtOutsidePuzzle",
+       "at": [
+        2466,
+        4010,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9267
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Take the boat to the Isle of Stone.",
+       "s": "Take the boat to the Isle of Stone.",
+       "k": "travelToIsleOfStone",
+       "at": [
+        2623,
+        3693,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37432
+        ]
+       }
+      },
+      {
+       "t": "Attempt to open the door and solve the puzzle. It's Mastermind, where a red tick means you have one of the correct runes in the wrong position, and a green tick means a correct rune in the correct position.",
+       "s": "Solve the Mastermind rune puzzle on the cave door.",
+       "k": "solvePuzzle",
+       "at": [
+        2465,
+        4012,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37433
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Take the boat to the Isle of Stone.",
+       "s": "Take the boat to the Isle of Stone.",
+       "k": "travelToIsleOfStone",
+       "at": [
+        2623,
+        3693,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37432
+        ]
+       }
+      },
+      {
+       "t": "Enter the door, ready to fight.",
+       "s": "Enter the door, ready to fight.",
+       "k": "enterCaveToFight",
+       "at": [
+        2465,
+        4012,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37433
+        ]
+       }
+      },
+      {
+       "t": "Fight Typhor, who attacks with both Melee and Magic. He is weak to crush.",
+       "s": "Fight Typhor, who uses melee and magic. He is weak to crush.",
+       "k": "fightTyphor",
+       "at": [
+        2457,
+        10384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9295
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Take the boat to the Isle of Stone.",
+       "s": "Take the boat to the Isle of Stone.",
+       "k": "travelToIsleOfStone",
+       "at": [
+        2623,
+        3693,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37432
+        ]
+       }
+      },
+      {
+       "t": "Enter the door, ready to fight.",
+       "s": "Enter the door, ready to fight.",
+       "k": "enterCaveToFight",
+       "at": [
+        2465,
+        4012,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37433
+        ]
+       }
+      },
+      {
+       "t": "Fight Typhor, who attacks with both Melee and Magic. He is weak to crush.",
+       "s": "Fight Typhor, who uses melee and magic. He is weak to crush.",
+       "k": "fightTyphor",
+       "at": [
+        2457,
+        10384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9295
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Take the boat to the Isle of Stone.",
+       "s": "Take the boat to the Isle of Stone.",
+       "k": "travelToIsleOfStone",
+       "at": [
+        2623,
+        3693,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37432
+        ]
+       }
+      },
+      {
+       "t": "Enter the door, ready to fight.",
+       "s": "Enter the door, ready to fight.",
+       "k": "enterCaveToFight",
+       "at": [
+        2465,
+        4012,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37433
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Jormungand.",
+       "s": "Defeat the Jormungand.",
+       "k": "fightJormungand",
+       "at": [
+        2457,
+        10384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9289
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Take the boat to the Isle of Stone.",
+       "s": "Take the boat to the Isle of Stone.",
+       "k": "travelToIsleOfStone",
+       "at": [
+        2623,
+        3693,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37432
+        ]
+       }
+      },
+      {
+       "t": "Enter the door, ready to fight.",
+       "s": "Enter the door, ready to fight.",
+       "k": "enterCaveToFight",
+       "at": [
+        2465,
+        4012,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37433
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Jormungand.",
+       "s": "Defeat the Jormungand.",
+       "k": "fightJormungand",
+       "at": [
+        2457,
+        10384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9289
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Take the boat to the Isle of Stone.",
+       "s": "Take the boat to the Isle of Stone.",
+       "k": "travelToIsleOfStone",
+       "at": [
+        2623,
+        3693,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37432
+        ]
+       }
+      },
+      {
+       "t": "Enter the door, ready to fight.",
+       "s": "Enter the door, ready to fight.",
+       "k": "enterCaveToFight",
+       "at": [
+        2465,
+        4012,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37433
+        ]
+       }
+      },
+      {
+       "t": "Watch the cutscenes.",
+       "s": "Watch the cutscenes.",
+       "k": "watchCutscenes"
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Talk to Brundt in Rellekka's longhall to finish the quest.",
+       "s": "Talk to Brundt in Rellekka's longhall to finish the quest.",
+       "k": "talkToBrundtToFinish",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 125,
+     "do": [
+      {
+       "t": "Talk to Brundt in Rellekka's longhall to finish the quest.",
+       "s": "Talk to Brundt in Rellekka's longhall to finish the quest.",
+       "k": "talkToBrundtToFinish",
+       "at": [
+        2658,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

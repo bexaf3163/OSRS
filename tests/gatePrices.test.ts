@@ -16,6 +16,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven st
   'Ring of visibility',
   // Forthos Dungeon monsters drop the tattered pages for In Search of Knowledge (fundingMethods.json supply method).
   'Tattered sun page', 'Tattered moon page', 'Tattered temple page',
+  // The Fremennik Exiles: Askeladden gives the pet rock; Rellekka market guards drop the Fremennik shield (fundingMethods.json supply method).
+  'Pet rock', 'Fremennik shield',
   // My Arm's Big Adventure: Pollnivneach's kebab seller gives the hot sauce, and the camel trough yields the dung.
   'Red hot sauce', 'Ugthanki dung',
   // Freeing Sir Amik Varze: the vanilla pod grows in the Kharazi Jungle and the dramen branch is cut in the Entrana Dungeon.

@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: item and bonus infoboxes (Bucket infobox_item, infobox_bonuses), shops (storeline, infobox_shop), requirements from the articles",
-  "updated": "2026-12-17",
+  "updated": "2026-12-21",
   "items": [
     {
       "id": 1205,
@@ -6301,6 +6301,62 @@
         }
       ],
       "iconUrl": "https://oldschool.runescape.wiki/images/Ivandis_flail.png"
+    },
+    {
+      "id": 4156,
+      "name": "Mirror shield",
+      "slot": "shield",
+      "kind": "quest",
+      "req": {
+        "defence": 20
+      },
+      "reqFrom": "Mirror shield",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 10,
+        "slash": 15,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 10
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Mirror_shield.png"
+    },
+    {
+      "id": 24265,
+      "name": "V's shield",
+      "slot": "shield",
+      "kind": "quest",
+      "req": {
+        "defence": 40
+      },
+      "reqFrom": "V's shield",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 27,
+        "slash": 31,
+        "crush": 29,
+        "magic": 5,
+        "ranged": 29
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/V's_shield.png"
     },
     {
       "id": 10010,

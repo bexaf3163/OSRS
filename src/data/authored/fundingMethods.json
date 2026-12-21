@@ -14939,6 +14939,114 @@
       ]
     },
     {
+      "id": "rellekka-market-guards-fremennik-shield",
+      "title": "Kill Rellekka market guards for a Fremennik shield",
+      "family": "combat",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "Rellekka market guards drop a Fremennik shield 1 in 128 kills; The Fremennik Exiles makes it into V's shield.",
+      "requirements": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": {
+            "id": 3758,
+            "name": "Fremennik shield"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            128
+          ]
+        }
+      ],
+      "rate": {
+        "unit": "kill",
+        "perHour": {
+          "slow": 30,
+          "typical": 45,
+          "fast": 60
+        },
+        "basis": "combat-model",
+        "assumes": "No published kill rate: the combat model times the kills with your gear; the fallback is the walker pace."
+      },
+      "trip": {
+        "bagSlots": 28,
+        "overheadSeconds": 60,
+        "note": "One trip: the guards stand around the Rellekka market stalls and do not attack first."
+      },
+      "spot": {
+        "x": 2644,
+        "y": 3677,
+        "plane": 0,
+        "label": "Rellekka market"
+      },
+      "bank": {
+        "x": 2725,
+        "y": 3492,
+        "plane": 0,
+        "label": "Seers' Village Bank"
+      },
+      "saleSeconds": 0,
+      "risk": "low",
+      "intensity": "moderate",
+      "marketDependence": "The shield cannot be traded; only the food is bought.",
+      "combat": {
+        "foe": "Market Guard",
+        "versions": [],
+        "food": [
+          "Trout",
+          "Salmon",
+          "Tuna",
+          "Lobster",
+          "Swordfish"
+        ]
+      },
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Take food and your combat gear."
+        },
+        {
+          "kind": "travel",
+          "text": "Go to the Rellekka market."
+        },
+        {
+          "kind": "perform",
+          "text": "Kill the market guards until a Fremennik shield drops."
+        },
+        {
+          "kind": "bank",
+          "text": "Bank in Seers' Village."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Market_Guard",
+          "title": "Market Guard",
+          "revision": 15393913,
+          "revisedAt": "2026-11-04",
+          "retrievedAt": "2026-12-21",
+          "used": "combat stats, the Rellekka market spot and the 1/128 Fremennik shield drop"
+        },
+        {
+          "url": "https://oldschool.runescape.wiki/w/Fremennik_shield",
+          "title": "Fremennik shield",
+          "revision": 15418224,
+          "revisedAt": "2026-11-28",
+          "retrievedAt": "2026-12-21",
+          "used": "dropped by Rellekka market guards and Waterbirth Island dagannoths; Bardur sells one for 150,000 coins during The Fremennik Exiles; item id 3758"
+        }
+      ],
+      "verifiedAt": "2026-12-21",
+      "confidence": "LOW",
+      "assumptions": [
+        "The kill rate has no published figure; the combat model times the kills with your gear.",
+        "Bardur's 150,000-coin shield needs a trip through the Waterbirth Island Dungeon, which is not modelled."
+      ]
+    },
+    {
       "id": "cut-opals-crushed-gem",
       "title": "Cut uncut opals until one crushes",
       "family": "processing",
