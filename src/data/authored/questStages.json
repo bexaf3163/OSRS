@@ -206371,6 +206371,287 @@
      ]
     }
    ]
+  },
+  "S9-152": {
+   "var": [
+    "varp",
+    267
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Travel to the Mage Arena bank.",
+      "Gear up in low-risk items in preparation for the fight, which will take place in deep Wilderness.",
+      "Talk to Kolodion at the Mage Arena bank. Dialogue: \"Can I fight here?\", \"Yes indeedy.\", \"Okay, let's fight.\" (: You will be teleported into the arena which is in level 54 wilderness.)",
+      "Kill Kolodion's 5 forms. (Note: You may safespot Kolodion by trapping him behind a skeleton within the arena.)",
+      "Step-into Sparkling pool north-east.",
+      "Go north and pray-at the Statue of Saradomin, Guthix, or Zamorak.",
+      "Pick up the corresponding Saradomin, Guthix, or Zamorak cape.",
+      "Go south and talk to the Chamber Guardian to receive the corresponding Saradomin, Guthix, or Zamorak staff.",
+      "Step-into Sparkling pool south.",
+      "Talk to Kolodion.",
+      "Congratulations, miniquest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Pull the lever in the building north of the Mage Arena. This is IN THE WILDERNESS, so don't bring anything you don't want to lose.",
+       "s": "Pull the lever in the house north of the Mage Arena (Wilderness).",
+       "k": "enterCavern",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kolodion, ready for fighting him in the Mage Arena.",
+       "s": "Talk to Kolodion, ready for fighting him in the Mage Arena.",
+       "k": "talkToKolodion",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Defeat Kolodion's various forms.",
+       "s": "Defeat Kolodion's various forms.",
+       "k": "fightKolodion",
+       "at": [
+        3105,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1604
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Defeat Kolodion's various forms.",
+       "s": "Defeat Kolodion's various forms.",
+       "k": "fightKolodion",
+       "at": [
+        3105,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1604
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Defeat Kolodion's various forms.",
+       "s": "Defeat Kolodion's various forms.",
+       "k": "fightKolodion",
+       "at": [
+        3105,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1604
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Defeat Kolodion's various forms.",
+       "s": "Defeat Kolodion's various forms.",
+       "k": "fightKolodion",
+       "at": [
+        3105,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1604
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Defeat Kolodion's various forms.",
+       "s": "Defeat Kolodion's various forms.",
+       "k": "fightKolodion",
+       "at": [
+        3105,
+        3934,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1604
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Pull the lever in the building north of the Mage Arena. This is IN THE WILDERNESS, so don't bring anything you don't want to lose.",
+       "s": "Pull the lever in the house north of the Mage Arena (Wilderness).",
+       "k": "enterCavernForPool",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Enter the sparkling pool.",
+       "s": "Enter the sparkling pool.",
+       "k": "enterPool",
+       "at": [
+        2542,
+        4720,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2878
+        ]
+       }
+      },
+      {
+       "t": "Pray at the statue of the god whose cape you want. Pick up the cape which appears.",
+       "s": "Pray at the statue of your god and pick up the cape that appears.",
+       "k": "prayStatue",
+       "at": [
+        2507,
+        4720,
+        0
+       ]
+      },
+      {
+       "t": "Talk to the Chamber Guardian for your staff.",
+       "s": "Talk to the Chamber Guardian for your staff.",
+       "k": "talkToGuardian",
+       "at": [
+        2508,
+        4695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1602
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Pull the lever in the building north of the Mage Arena. This is IN THE WILDERNESS, so don't bring anything you don't want to lose.",
+       "s": "Pull the lever in the house north of the Mage Arena (Wilderness).",
+       "k": "enterCavernForPool",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Enter the sparkling pool.",
+       "s": "Enter the sparkling pool.",
+       "k": "enterPool",
+       "at": [
+        2542,
+        4720,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2878
+        ]
+       }
+      },
+      {
+       "t": "Pray at the statue of the god whose cape you want. Pick up the cape which appears.",
+       "s": "Pray at the statue of your god and pick up the cape that appears.",
+       "k": "prayStatue",
+       "at": [
+        2507,
+        4720,
+        0
+       ]
+      },
+      {
+       "t": "Talk to the Chamber Guardian for your staff.",
+       "s": "Talk to the Chamber Guardian for your staff.",
+       "k": "talkToGuardian",
+       "at": [
+        2508,
+        4695,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1602
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

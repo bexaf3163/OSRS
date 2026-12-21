@@ -950,6 +950,21 @@
         "The Fremennik Exiles: the Jormungand (level 363, 600 Hitpoints) uses magic and melee up to 22; Protect from Magic cuts his magic to 7, so the estimate counts every attack as melee up to 22 (OSRS Wiki The Jormungand rev 15215873, OSRS Wiki The Fremennik Exiles rev 15415518).",
         "His gaze is dodged by walking away and his bind by clicking free; neither is counted (OSRS Wiki The Jormungand rev 15215873)."
       ]
+    },
+    "Kolodion": {
+      "url": "https://oldschool.runescape.wiki/w/Kolodion",
+      "forms": true,
+      "safespot": {
+        "spell": "Fire Blast"
+      },
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "at any distance, since every form attacks only with Magic"
+      },
+      "facts": [
+        "Mage Arena I: Kolodion changes into five forms in a row, every one attacks only with Magic up to 20, and only Magic hurts him, so Protect from Magic blocks all of it while Fire Blast (Magic 59, the best the 60 Magic requirement allows) is cast (OSRS Wiki Kolodion rev 15372805, Mage Arena I rev 15397852)."
+      ]
     }
   }
 }

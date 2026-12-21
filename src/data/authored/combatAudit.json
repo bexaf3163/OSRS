@@ -4893,6 +4893,41 @@
       "evidence": [
         "OSRS Wiki The General's Shadow (rev 15404136), The General's Shadow/Quick guide (rev 15292359), Bouncer (ghost) (rev 15396135), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-152",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "safespot",
+      "objective": "Mage Arena I: beat Kolodion's five forms with Magic only; Protect from Magic blocks every attack, so the fight is the Fire Blast casts.",
+      "enemies": [
+        {
+          "name": "Kolodion",
+          "level": 112,
+          "maxHit": 20,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.1",
+        "0.2",
+        "0.3"
+      ],
+      "assumptions": [
+        "Only the demon form is estimated: the Wiki gives the human, ogre, spider and ghost forms (224 Hitpoints together) no bonuses, so their casts are not counted and the step's 300 Death runes leave a margin for them.",
+        "Protect from Magic stays on for the whole fight and Prayer potions pay for it (fightMechanics.json prayer)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Iban Blast or Wave spells, which the Wiki names as faster; the spell data stops at Fire Blast."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.253.0: new miniquest; a fight behind a prayer that blocks all of it uses the safespot casts estimate."
+      ],
+      "evidence": [
+        "OSRS Wiki Mage Arena I (rev 15397852) and Kolodion (rev 15372805), read 2026-12-21."
+      ]
     }
   ]
 }

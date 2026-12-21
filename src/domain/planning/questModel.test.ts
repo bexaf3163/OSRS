@@ -59,6 +59,16 @@ describe('source-aware quest model', () => {
     expect(projectSuccess(start, evaluation.effects).resources?.gp).toEqual({ floor: 100, complete: false });
     expect(observed.player.coins.bag.known).toBe(false);
   });
+  it('names only what a reviewed flow consumes when the flow cannot be forecast, so kept quest kit survives', () => {
+    const observed = snapshot(), shared = adapters();
+    const quest: QuestFact = { ...goal('kept ring'), resourceFlow: { consumes: [{ name: 'Coins', count: 40 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } };
+    observed.quests = { [quest.id]: { state: 'NOT_STARTED', source: 'game' } };
+    shared.prepare = () => ({ action: null, minutes: null, capabilities: {}, resources: null }) as ReturnType<QuestModelAdapters['prepare']>;
+    const step = { ...allSteps[0], id: quest.id, requires: [], itemsRequired: [{ nameEn: 'Ring of visibility', amount: 1, howToGet: '' }, { nameEn: 'Coins', amount: 40, howToGet: '' }] };
+    const evaluation = createQuestModel(observed, [quest], [step], shared).evaluate(quest.id, observedProjection(observed))!;
+    expect(evaluation.effects).toContainEqual(expect.objectContaining({ kind: 'resources-unknown', items: ['Coins'] }));
+  });
+
   it('removes false global ordering while retaining Dragon Slayer intra-quest IDs and order', () => {
     const steps = questExecutionSteps(allSteps);
     expect(steps.find(s => s.id === 'S2-12')!.requires).toEqual([]); // Goblin Diplomacy does not require Prince Ali.

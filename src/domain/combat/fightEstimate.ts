@@ -51,6 +51,8 @@ export interface FightEstimate {
   /** Fought from a safespot with this spell (fightMechanics.json safespot): the casts it takes. */
   spell?: string;
   casts?: Range;
+  /** The prayer that blocks every attack while the spell is cast (Kolodion's Protect from Magic). */
+  prayer?: string;
   /** Shot with a bow: the shots it takes, each with an arrow from the quiver. */
   shots?: Range;
 }
@@ -216,7 +218,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   if (inp.unknownPieces) assumed.push(`${inp.unknownPieces} worn item${inp.unknownPieces > 1 ? 's' : ''} without data counted as no armour`);
   if (inp.currentHp == null) assumed.push('you start at full health');
   if (mech) assumed.push(...mech.facts);
-  if (mech?.safespot) return fromSafespot(inp, mech.safespot.spell, assumed);
+  if (mech?.safespot) return fromSafespot(inp, mech.safespot.spell, assumed, mech.prayer);
   // Those that come first are fought with the same weapon, without its bonus against the main opponent.
   const first = mech?.weapon ? { ...mech, weapon: mech.weapon, carried: undefined, regenTicks: undefined, specials: undefined, attacks: undefined } : null;
   const main = rolls(foe, inp, mech, mech?.weapon?.damageMultiplier ?? 1);
@@ -280,7 +282,9 @@ const SPELL_TICKS = 5;
 /** From a spot it cannot reach: no damage and no food. The fight is the casts until it dies, at the Magic level and the worn magic attack
  * bonus; nothing can hit you there, so a piece that lowers that bonus is taken off (the route says so). 'cannot' below the spell's level
  * or when the step's runes pay for fewer casts than the estimate's high end. */
-function fromSafespot(inp: FightInput, name: string, assumed: string[]): FightEstimate {
+function fromSafespot(inp: FightInput, name: string, assumed: string[], prayer?: FightMechanics['prayer']): FightEstimate {
+  if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, which the kit's prayer potions cover`);
+  const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
   const spell = SPELLS.find((s) => s.name === name);
   const magic = inp.levels.magic;
   const bonus = [inp.weapon, inp.neck, ...inp.armour].reduce((n, p) => n + Math.max(0, p?.attack.magic ?? 0), 0);
@@ -289,14 +293,14 @@ function fromSafespot(inp: FightInput, name: string, assumed: string[]): FightEs
   const casts = a && Number.isFinite(a.mean) ? spread(a.mean, a.variance, inp.unknownPieces ? 0.35 : 0.15) : null;
   const cannot = spell && magic !== undefined && magic < spell.level ? `${spell.name} needs Magic ${spell.level}`
     : casts && inp.casts !== undefined && casts.high > inp.casts ? `the step's runes pay for ${inp.casts} casts of ${name}; up to ${Math.ceil(casts.high)} may be needed`
-      : undefined;
+      : unprayed;
   const unmodelled = [...(!spell ? [`no spell data for ${name}`] : []), ...(magic === undefined ? ['unread Magic level'] : []),
     ...(inp.unknownPieces ? ['worn equipment without verified combat bonuses'] : [])];
   const seconds = casts && !cannot ? { low: casts.low * SPELL_TICKS * TICK, mid: casts.mid * SPELL_TICKS * TICK, high: casts.high * SPELL_TICKS * TICK } : NEVER;
   return {
     foe: inp.foe, style: 'accurate', seconds, damage: NONE, food: NONE, foodName: inp.food.name, hitChance: hit?.chance ?? 0, maxHit: hit?.maxHit ?? 0,
     foeHitChance: 0, worstHit: 0, assumed: [...new Set(assumed)], extra: [], unmodelled, ...(cannot ? { cannot } : {}),
-    spell: name, ...(casts ? { casts } : {}),
+    spell: name, ...(casts ? { casts } : {}), ...(prayer ? { prayer: prayer.name } : {}),
   };
 }
 
@@ -422,7 +426,7 @@ const sec = (s: number) => (s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60
 /** "Count Draynor: about 40 s on Aggressive; you take about 5 damage (up to 12); bring 2 Trout or more." */
 export function fightLine(e: FightEstimate): string {
   if (e.cannot) return `${foeLabel(e.foe)}: ${e.cannot}.`;
-  if (e.spell && e.casts) return `${foeLabel(e.foe)}: about ${Math.round(e.casts.mid)} casts of ${e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)} from the safespot; it cannot reach you there.`;
+  if (e.spell && e.casts) return `${foeLabel(e.foe)}: about ${Math.round(e.casts.mid)} casts of ${e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
   const dmg = `you take about ${Math.round(e.damage.mid)} damage (up to ${Math.ceil(e.damage.high)})`;
   const food = e.food.high <= 0 ? 'your health covers it; carry a few pieces anyway' : `bring ${e.food.high} ${e.foodName} or more`;
   const arrows = e.shots ? `; up to ${Math.ceil(e.shots.high)} arrows` : '';

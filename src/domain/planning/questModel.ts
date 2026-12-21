@@ -172,7 +172,9 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     // Completing this macro also entails its prerequisite training. Later quests must not train that gap twice.
     const effects: ExpectedEffect[] = [...Object.entries(targets).map(([skill, level]) => ({ kind: 'skill-floor' as const, skill, level, afterSuccessOnly: true as const })),
       ...(prepared.resources == null ? [{ kind: 'resources-unknown' as const, source: quest.source.url, afterSuccessOnly: true as const,
-        items: questSteps.flatMap(s => (s.itemsRequired ?? []).flatMap(item => [item.nameEn, ...(item.anyOf ?? [])])) }]
+        // A reviewed flow names what the quest hands in (Curse of the Empty Lord keeps the Ring of visibility); without one, any step item may go.
+        items: quest.resourceFlow ? quest.resourceFlow.consumes.map(item => item.name)
+          : questSteps.flatMap(s => (s.itemsRequired ?? []).flatMap(item => [item.nameEn, ...(item.anyOf ?? [])])) }]
         : prepared.resources.map(change => ({ kind: 'resources' as const, change, afterSuccessOnly: true as const }))), ...effectsOf(quest)];
     const comparisonCost = sumExpressions([term(prepare, `prepare:${quest.id}:branch${branch(projection)}`),
       term(travel, `travel:${quest.id}:branch${branch(projection)}`), term(work, workKey(quest, projection, step))]);

@@ -8390,6 +8390,30 @@
       }
     },
     {
+      "name": "Kolodion",
+      "version": "Demon",
+      "combat": 112,
+      "members": true,
+      "hitpoints": 107,
+      "attackLevel": 85,
+      "strengthLevel": 98,
+      "defenceLevel": 105,
+      "magicLevel": 400,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "magic",
+      "maxHit": 20,
+      "speedTicks": 4,
+      "aggressive": true,
+      "magicBonus": 0
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

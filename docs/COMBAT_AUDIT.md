@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-137 stages: 109 retained, 27 revised, 0 with a branch, 1 deferred.
+138 stages: 110 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -145,6 +145,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-147 The Final Dawn | quest-fight | yes | Emissary Enforcer (196), Lucius (160), Chimalli (160), Ennius Tullus (306), Augur Metzli (396) | melee | Emissary Enforcer, Lucius, Chimalli, Ennius Tullus, Augur Metzli | Shark 10 | Retain |
 | S9-148 Hopespear's Will | quest-fight | yes | Snothead (Hopespear's Will) (32), Snailfeet (Hopespear's Will) (56), Mosschin (Hopespear's Will) (88), Redeyes (Hopespear's Will) (121), Strongbones (Hopespear's Will) (184) | melee | Snothead (Hopespear's Will), Snailfeet (Hopespear's Will), Mosschin (Hopespear's Will), Redeyes (Hopespear's Will), Strongbones (Hopespear's Will) | Shark 10 | Retain |
 | S9-151 The General's Shadow | quest-fight | yes | Bouncer (ghost) (160) | melee | Bouncer (ghost) | Lobster 10 | Retain |
+| S9-152 Mage Arena I | quest-fight | yes | Kolodion (112) | safespot | Kolodion | - | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3245,4 +3246,27 @@ Changed:
 Evidence:
 
 - OSRS Wiki The General's Shadow (rev 15404136), The General's Shadow/Quick guide (rev 15292359), Bouncer (ghost) (rev 15396135), read 2026-12-21.
+
+## S9-152 Mage Arena I
+
+**Retain.** Mage Arena I: beat Kolodion's five forms with Magic only; Protect from Magic blocks every attack, so the fight is the Fire Blast casts.
+
+Quest stage lines: 0.1, 0.2, 0.3.
+
+Assumptions:
+
+- Only the demon form is estimated: the Wiki gives the human, ogre, spider and ghost forms (224 Hitpoints together) no bonuses, so their casts are not counted and the step's 300 Death runes leave a margin for them.
+- Protect from Magic stays on for the whole fight and Prayer potions pay for it (fightMechanics.json prayer).
+
+Alternatives:
+
+- Iban Blast or Wave spells, which the Wiki names as faster; the spell data stops at Fire Blast.
+
+Changed:
+
+- 2.253.0: new miniquest; a fight behind a prayer that blocks all of it uses the safespot casts estimate.
+
+Evidence:
+
+- OSRS Wiki Mage Arena I (rev 15397852) and Kolodion (rev 15372805), read 2026-12-21.
 

@@ -19,7 +19,7 @@ export interface FightMechanics {
   specials?: { label: string; afterAttacks: number; hitpointsShare: number; maxHit: number }[];
   /** Other attacks with no known share: always lands, rolls 0..maxHit; unprotected applies without the named protection worn. */
   attacks?: { label: string; maxHit: number; protection?: string; unprotected?: number }[];
-  /** The route fights it from a spot it cannot reach, with this spell: no damage taken, the casts its runes pay for. */
+  /** The route fights it from a spot it cannot reach, or behind a `prayer` that blocks all it does (Kolodion, whom only Magic hurts), with this spell: no damage taken, the casts its runes pay for. */
   safespot?: { spell: string };
   /** At this distance every attack of the foe is one that this prayer blocks (the Jungle Demon's magic): no damage while it is on. */
   prayer?: {

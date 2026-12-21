@@ -184,6 +184,15 @@ describe('one quest fight with your kit', () => {
     expect(estimateFight({ ...base, levels: lv })!.unmodelled).toContain('unread Magic level');
   });
 
+  it('Kolodion is fought with Fire Blast behind Protect from Magic, which needs Prayer 37', () => {
+    const base = { foe: COMBAT_FOES.find((f) => f.name === 'Kolodion')!, weapon: null, neck: null, armour: [], food: { name: 'Lobster', heals: 12 }, casts: 300 };
+    const lv = { attack: 40, strength: 40, defence: 40, hitpoints: 40, magic: 60 };
+    const e = estimateFight({ ...base, levels: { ...lv, prayer: 43 } })!;
+    expect(e).toMatchObject({ spell: 'Fire Blast', prayer: 'Protect from Magic', damage: { high: 0 } });
+    expect(fightLine(e)).toMatch(/behind Protect from Magic; it cannot hurt you through it\.$/);
+    expect(estimateFight({ ...base, levels: { ...lv, prayer: 30 } })!.cannot).toBe('Protect from Magic needs Prayer 37');
+  });
+
   it('a bow has no melee hit: no melee fight is estimated with one worn, as with a weapon the data does not know', () => {
     const lv = { attack: 40, strength: 40, defence: 40, hitpoints: 40 };
     expect(estimateStepFights(stepById.get('S2-08')!, lv, gearOf(['Mithril scimitar'])).length).toBeGreaterThan(0);
