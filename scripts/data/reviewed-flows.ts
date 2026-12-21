@@ -155,7 +155,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [], receives: [], unknownItems: ['Poison', 'Hazeel scroll', 'Chest key', 'Carnillean armour'], partialDelivery: false, fromStartOnly: true,
   } },
   // The climbing boots are kept; the prison and cell keys are quest items.
-  'Troll Stronghold': { revision: 15410562, flow: {
+  'Troll Stronghold': { revision: 15438720, flow: {
     consumes: [], receives: [], unknownItems: ['Prison key', 'Cell key 1', 'Cell key 2'], partialDelivery: false, fromStartOnly: true,
   } },
   // Nothing is brought (the Wilderness visit carries nothing to lose); the scrying orb is a quest item. The reward is the small pouch.

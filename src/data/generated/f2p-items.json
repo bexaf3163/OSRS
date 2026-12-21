@@ -11677,83 +11677,6 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_bar"
   },
   {
-    "id": 2357,
-    "nameEn": "Gold bar",
-    "examine": "It's a bar of gold.",
-    "members": false,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Gold_bar.png",
-    "value": 300,
-    "highAlch": 180,
-    "lowAlch": 120,
-    "buyLocations": [
-      {
-        "shopName": "Drogo's Mining Emporium.",
-        "location": "Dwarven Mines",
-        "owner": "Drogo dwarf",
-        "price": 300,
-        "stock": 0,
-        "members": false
-      },
-      {
-        "shopName": "Durrik's Goods",
-        "location": "Deepfin Mine",
-        "owner": "Durrik",
-        "price": 750,
-        "stock": 10,
-        "members": true
-      }
-    ],
-    "freeSpawns": [
-      "Varrock - west bank basement",
-      "Corsair Cove Dungeon - eastern end",
-      "Corsair Cove Dungeon - northern end",
-      "Civitas illa Fortis - Thieves hideout (1st floor) (members only)"
-    ],
-    "dropSources": [
-      {
-        "monster": "Greater demon#Wilderness Slayer Cave",
-        "combatLevel": null,
-        "rate": "3/41"
-      },
-      {
-        "monster": "Greater Nechryael#Wilderness Slayer Cave",
-        "combatLevel": null,
-        "rate": "7/112"
-      },
-      {
-        "monster": "Greater Nechryael#Regular",
-        "combatLevel": null,
-        "rate": "7/128"
-      },
-      {
-        "monster": "Nechryarch#Greater",
-        "combatLevel": null,
-        "rate": "7/128"
-      },
-      {
-        "monster": "Grotesque Guardians",
-        "combatLevel": null,
-        "rate": "6/142"
-      },
-      {
-        "monster": "Jelly#Wilderness Slayer Cave",
-        "combatLevel": null,
-        "rate": "2/64"
-      },
-      {
-        "monster": "Jelly#Regular",
-        "combatLevel": null,
-        "rate": "2/128"
-      },
-      {
-        "monster": "Greater demon#Regular",
-        "combatLevel": null,
-        "rate": "2/128"
-      }
-    ],
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_bar"
-  },
-  {
     "id": 1654,
     "nameEn": "Gold necklace",
     "examine": "I wonder if this is valuable.",
@@ -19081,6 +19004,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Noose_wand"
   },
   {
+    "id": 9025,
+    "nameEn": "Nuff's certificate",
+    "examine": "A scroll that says she's a healer, that's Fairy Nuff.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Nuff's_certificate.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nuff's_certificate"
+  },
+  {
     "id": 1521,
     "nameEn": "Oak logs",
     "examine": "Logs cut from an oak tree.",
@@ -24632,69 +24564,6 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_arrow"
-  },
-  {
-    "id": 1359,
-    "nameEn": "Rune axe",
-    "examine": "A powerful axe.",
-    "members": false,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Rune_axe.png",
-    "value": 12800,
-    "highAlch": 7680,
-    "lowAlch": 5120,
-    "buyLocations": [
-      {
-        "shopName": "Perry's Chop-chop Shop",
-        "location": "Woodcutting Guild",
-        "owner": "Perry",
-        "price": 40960,
-        "stock": 1,
-        "members": true
-      }
-    ],
-    "dropSources": [
-      {
-        "monster": "Greater Nechryael#Wilderness Slayer Cave",
-        "combatLevel": null,
-        "rate": "7/112"
-      },
-      {
-        "monster": "Greater Nechryael#Regular",
-        "combatLevel": null,
-        "rate": "7/128"
-      },
-      {
-        "monster": "Nechryarch#Greater",
-        "combatLevel": null,
-        "rate": "7/128"
-      },
-      {
-        "monster": "Black dragon#Wilderness Slayer Cave",
-        "combatLevel": null,
-        "rate": "3/128"
-      },
-      {
-        "monster": "Steel dragon#Standard",
-        "combatLevel": null,
-        "rate": "2/128"
-      },
-      {
-        "monster": "Basilisk Knight",
-        "combatLevel": 204,
-        "rate": "2/52"
-      },
-      {
-        "monster": "Basilisk Sentinel",
-        "combatLevel": 358,
-        "rate": "2/52"
-      },
-      {
-        "monster": "Eldric the Ice King",
-        "combatLevel": 350,
-        "rate": "2/56"
-      }
-    ],
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_axe"
   },
   {
     "id": 1359,

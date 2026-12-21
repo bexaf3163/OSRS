@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-130 stages: 102 retained, 27 revised, 0 with a branch, 1 deferred.
+131 stages: 103 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -138,6 +138,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-137 A New Leaf | quest-fight | yes | Gardener of Armadyl (64), Bandit cactus cultivator (57), Fermenter of chaos (53), Sir Loin (52), Goblin meat tenderiser (50) | melee | Gardener of Armadyl, Bandit cactus cultivator, Fermenter of chaos, Sir Loin, Goblin meat tenderiser | Lobster 10 | Retain |
 | S9-138 A Kingdom Divided | quest-fight | yes | Judge of Yama (A Kingdom Divided) (168), Assassin (A Kingdom Divided) (132), Lizardman brute (75), Xamphur (239), Barbarian Warlord (91) | melee | Judge of Yama (A Kingdom Divided), Assassin (A Kingdom Divided), Lizardman brute, Xamphur, Barbarian Warlord | Shark 10 | Retain |
 | S9-139 Legends' Quest | quest-fight | yes | Ranalph Devere (92), Irvig Senay (100), San Tojalon (106), Nezikchened (187) | melee | Ranalph Devere, Irvig Senay, San Tojalon, Nezikchened | Shark 10 | Retain |
+| S9-140 Fairytale II - Cure a Queen | quest-fight | yes | Gorak (145) | melee | Gorak | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3050,7 +3051,7 @@ Quest stage lines: 0.7, 0.8, 1.7, 2.5, 2.8, 3.6, 3.9.
 Assumptions:
 
 - The Judge of Yama prays against Magic and Ranged, so he is fought with melee; his fire waves are dodged.
-- Xamphur is immune to Magic; Protect from Magic greatly reduces his hits by an amount the Wiki does not give, so the estimate counts them unprotected (fightMechanics.json).
+- Xamphur is immune to Magic; Protect from Magic greatly reduces his hits by an amount the Wiki does not give, so the estimate counts the prayer as a full block (fightMechanics.json prayer): unprotected, his casts need more food than one bag holds and the route found no setup.
 - The lizardman brute does not have to die; the estimate kills it.
 
 Alternatives:
@@ -3087,4 +3088,22 @@ Changed:
 Evidence:
 
 - OSRS Wiki Legends' Quest (rev 15385832), Nezikchened (rev 15355335), Ranalph Devere (rev 15366996), Irvig Senay (rev 15215870) and San Tojalon (rev 15276414), read 2026-12-21.
+
+## S9-140 Fairytale II - Cure a Queen
+
+**Retain.** Fairytale II - Cure a Queen: one Gorak on the Gorak plane (fairy ring DIR) for its claw.
+
+Quest stage lines: 1.5.
+
+Assumptions:
+
+- Goraks hit through protection prayers, so the estimate counts every hit unprotected.
+
+Changed:
+
+- 2.249.0: new quest; the Gorak (level 145) is in combatFoes.json.
+
+Evidence:
+
+- OSRS Wiki Fairytale II - Cure a Queen (rev 15372454) and Gorak (rev 15341617), read 2026-12-21.
 

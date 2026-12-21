@@ -649,7 +649,8 @@
     },
     "Xamphur": {
       "url": "https://oldschool.runescape.wiki/w/Xamphur",
-      "facts": ["Xamphur (level 239, 450 Hitpoints) is immune to Magic and casts for up to 18 every five ticks; the Wiki strategy prays Protect from Magic, which greatly reduces his hits by an amount the Wiki does not give (OSRS Wiki Xamphur rev 15402822). shortcut: the estimate counts his hits unprotected, as the most food the fight can take; replace it once the Wiki gives the reduction. His hands and falling hands are dodged and not counted."]
+      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere, as he has no melee attacks" },
+      "facts": ["Xamphur (level 239, 450 Hitpoints) is immune to Magic and casts for up to 18 every five ticks; the Wiki strategy prays Protect from Magic throughout, which greatly reduces his hits, to almost 0 in good gear (OSRS Wiki Xamphur rev 15402822). shortcut: the estimate counts Protect from Magic as a full block, as the Wiki gives no amount for what leaks through; replace it once the Wiki gives the reduction. Unprotected, his casts need more food than one bag holds. His hands and falling hands are dodged and not counted."]
     },
     "Nezikchened": {
       "url": "https://oldschool.runescape.wiki/w/Nezikchened",

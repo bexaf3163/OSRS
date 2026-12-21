@@ -23153,6 +23153,293 @@
         "type": "QUEST_COMPLETED",
         "questName": "Legends' Quest"
       }
+    },
+    "loadouts": [
+      {
+        "id": "jungle",
+        "title": "Mapping the Kharazi Jungle",
+        "take": [
+          {
+            "nameEn": "Machete",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rune axe",
+            "amount": 1,
+            "note": "or any axe"
+          },
+          {
+            "nameEn": "Papyrus",
+            "amount": 3
+          },
+          {
+            "nameEn": "Charcoal",
+            "amount": 1
+          }
+        ],
+        "note": "Sketch the west, middle and east of the jungle, then bring the map to Radimus Erkle."
+      },
+      {
+        "id": "pool",
+        "fromLine": "enterMossyRockAgain",
+        "title": "The Viyeldi caves and the golden bowl",
+        "take": [
+          {
+            "nameEn": "Lockpick",
+            "amount": 1
+          },
+          {
+            "nameEn": "Soul rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mind rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Earth rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Law rune",
+            "amount": 2
+          },
+          {
+            "nameEn": "Opal",
+            "amount": 1
+          },
+          {
+            "nameEn": "Jade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Red topaz",
+            "amount": 1
+          },
+          {
+            "nameEn": "Sapphire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Emerald",
+            "amount": 1
+          },
+          {
+            "nameEn": "Ruby",
+            "amount": 1
+          },
+          {
+            "nameEn": "Diamond",
+            "amount": 1
+          },
+          {
+            "nameEn": "Gold bar",
+            "amount": 2
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1,
+            "note": "or any pickaxe"
+          },
+          {
+            "nameEn": "Machete",
+            "amount": 1
+          }
+        ],
+        "note": "Blessing the golden bowl takes 42 Prayer points."
+      },
+      {
+        "id": "demon",
+        "fromLine": "useBowlOnFireWall",
+        "title": "Fighting Nezikchened",
+        "take": [
+          {
+            "nameEn": "Machete",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rune axe",
+            "amount": 1,
+            "note": "or any axe"
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 10,
+            "note": "or any food"
+          }
+        ],
+        "note": "Bring the binding book, golden bowl and bullroarer. He drains your prayer when the fight starts."
+      },
+      {
+        "id": "source",
+        "fromLine": "addArdrigal",
+        "title": "The source and the skeletons",
+        "take": [
+          {
+            "nameEn": "Ardrigal",
+            "amount": 1
+          },
+          {
+            "nameEn": "Snake weed",
+            "amount": 1
+          },
+          {
+            "nameEn": "Vial of water",
+            "amount": 1
+          },
+          {
+            "nameEn": "Water rune",
+            "amount": 30
+          },
+          {
+            "nameEn": "Cosmic rune",
+            "amount": 3
+          },
+          {
+            "nameEn": "Unpowered orb",
+            "amount": 1
+          },
+          {
+            "nameEn": "Lockpick",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1,
+            "note": "or any pickaxe"
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 10,
+            "note": "or any food"
+          }
+        ],
+        "note": "Charge Water Orb opens the door; Nezikchened returns at the source."
+      },
+      {
+        "id": "totem",
+        "fromLine": "enterJungleToPlant",
+        "title": "The Yommi tree and the final fight",
+        "take": [
+          {
+            "nameEn": "Machete",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rune axe",
+            "amount": 1,
+            "note": "or any axe"
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 10,
+            "note": "or any food"
+          }
+        ],
+        "note": "Bring the Yommi tree seeds, sacred water and bullroarer."
+      }
+    ]
+  },
+  {
+    "id": "S9-140",
+    "stage": 9,
+    "type": "quest",
+    "title": "Fairytale II - Cure a Queen",
+    "qp": 2,
+    "requires": [
+      "S9-02"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fairytale_II_-_Cure_a_Queen",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Fairytale_II_-_Cure_a_Queen/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3077,3258,0",
+    "mapLocation": {
+      "x": 3077,
+      "y": 3258,
+      "plane": 0,
+      "label": "Draynor Village"
+    },
+    "npc": {
+      "nameEn": "Martin the Master Gardener",
+      "location": "Draynor Village",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Martin_the_Master_Gardener"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Dramen staff",
+        "amount": 1,
+        "howToGet": "From Lost City.",
+        "wikiItemId": 772,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dramen_staff.png"
+      },
+      {
+        "nameEn": "Vial of water",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Aemad's Adventuring Supplies in East Ardougne for 2 gp.",
+        "wikiItemId": 227,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Vial_of_water.png"
+      },
+      {
+        "nameEn": "Pestle and mortar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 4 gp.",
+        "wikiItemId": 233,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
+      },
+      {
+        "nameEn": "Nuff's certificate",
+        "amount": 1,
+        "howToGet": "Picked up in Nuff's grotto during the quest.",
+        "wikiItemId": 9025,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Nuff's_certificate.png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: the Gorak hits up to 14 through protection prayers. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png",
+        "heals": 20
+      }
+    ],
+    "foes": [
+      "Gorak"
+    ],
+    "reward": "2 QP, 3,500 Herblore XP, 2,500 Thieving XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Martin the Master Gardener"
+      ],
+      "dialogChoices": [
+        "Quest.",
+        "I suppose I'd better go see what the problem is then.",
+        "Where is the Fairy Queen?",
+        "Where could she have been taken to?",
+        "Yes, okay.",
+        "The fairy rings.",
+        "Why are you carrying that toolbox?"
+      ],
+      "highlightItems": [
+        "Dramen staff",
+        "Vial of water",
+        "Pestle and mortar",
+        "Nuff's certificate"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Fairytale II - Cure a Queen"
+      }
     }
   }
 ]

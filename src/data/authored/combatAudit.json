@@ -4539,7 +4539,7 @@
       "objective": "A Kingdom Divided: the Judge of Yama, two assassins, a lizardman brute while searching the eggs, the spirit mage Xamphur and the Barbarian Warlord, each fought alone.",
       "enemies": [{ "name": "Judge of Yama (A Kingdom Divided)", "level": 168, "maxHit": 12, "table": true },{ "name": "Assassin (A Kingdom Divided)", "level": 132, "maxHit": 12, "table": true },{ "name": "Lizardman brute", "level": 75, "maxHit": 11, "table": true },{ "name": "Xamphur", "level": 239, "maxHit": 18, "table": true },{ "name": "Barbarian Warlord", "level": 91, "maxHit": 10, "table": true }],
       "lines": ["0.7", "0.8", "1.7", "2.5", "2.8", "3.6", "3.9"],
-      "assumptions": ["The Judge of Yama prays against Magic and Ranged, so he is fought with melee; his fire waves are dodged.", "Xamphur is immune to Magic; Protect from Magic greatly reduces his hits by an amount the Wiki does not give, so the estimate counts them unprotected (fightMechanics.json).", "The lizardman brute does not have to die; the estimate kills it."],
+      "assumptions": ["The Judge of Yama prays against Magic and Ranged, so he is fought with melee; his fire waves are dodged.", "Xamphur is immune to Magic; Protect from Magic greatly reduces his hits by an amount the Wiki does not give, so the estimate counts the prayer as a full block (fightMechanics.json prayer): unprotected, his casts need more food than one bag holds and the route found no setup.", "The lizardman brute does not have to die; the estimate kills it."],
       "problems": [],
       "alternatives": ["Ranged against Xamphur, which the Wiki recommends for his high melee defence."],
       "decision": "retain",
@@ -4560,6 +4560,21 @@
       "decision": "retain",
       "changed": ["2.249.0: new quest; the four opponents are in combatFoes.json, Nezikchened's three fights in fightMechanics.json."],
       "evidence": ["OSRS Wiki Legends' Quest (rev 15385832), Nezikchened (rev 15355335), Ranalph Devere (rev 15366996), Irvig Senay (rev 15215870) and San Tojalon (rev 15276414), read 2026-12-21."]
+    },
+    {
+      "stepId": "S9-140",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Fairytale II - Cure a Queen: one Gorak on the Gorak plane (fairy ring DIR) for its claw.",
+      "enemies": [{ "name": "Gorak", "level": 145, "maxHit": 14, "table": true }],
+      "lines": ["1.5"],
+      "assumptions": ["Goraks hit through protection prayers, so the estimate counts every hit unprotected."],
+      "problems": [],
+      "alternatives": [],
+      "decision": "retain",
+      "changed": ["2.249.0: new quest; the Gorak (level 145) is in combatFoes.json."],
+      "evidence": ["OSRS Wiki Fairytale II - Cure a Queen (rev 15372454) and Gorak (rev 15341617), read 2026-12-21."]
     }
   ]
 }

@@ -7723,6 +7723,52 @@
       }
     },
     {
+      "name": "Gorak",
+      "version": "Level 145",
+      "combat": 145,
+      "members": true,
+      "hitpoints": 112,
+      "attackLevel": 130,
+      "strengthLevel": 130,
+      "defenceLevel": 131,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Gorak",
+      "version": "GWD",
+      "combat": 149,
+      "members": true,
+      "hitpoints": 128,
+      "attackLevel": 133,
+      "strengthLevel": 126,
+      "defenceLevel": 135,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

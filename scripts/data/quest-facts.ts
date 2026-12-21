@@ -112,6 +112,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
 // Source wording is retained here so changed/new prerequisite prose requires a source review,
 // rather than an increasingly permissive text heuristic silently asserting eligibility.
 const REVIEWED_CLAUSES = new Set([
+  // Fairytale II: the skills below the note are for the whole quest; its start-only step leads to the fairy rings without them.
+  "'''Note:''' The following skill levels are required to complete the quest. These skills are '''not''' required to unlock access to [[fairy rings]], for which you only need to progress the quest up to a [[#Unlocking fairy rings|certain point]]. However, building fairy rings in the [[player-owned house]] requires full quest completion.",
   // Dream Mentor: the four dream bosses are fought in a row with no prayer, which fightMechanics.json gives them none.
   'The ability to defeat 4 powerful monsters without the use of prayer',
   // Dream Mentor's combat level 85 is read as skills.combat; the planner reaches it through Attack and Strength (meleeTargets).

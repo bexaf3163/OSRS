@@ -26,6 +26,8 @@ ENUM = os.path.join(REPO, 'src', 'main', 'java', 'com', 'questhelper', 'questinf
 # Wiki titles whose Quest Helper entry is named differently (subquests after the freed character).
 SUBQUESTS = {
     'Fairytale I - Growing Pains': 'FAIRYTALE_I__GROWING_PAINS',
+    'Fairytale II - Cure a Queen': 'FAIRYTALE_II__CURE_A_QUEEN',
+    'Knight Waves Training Ground': 'KNIGHT_WAVES_TRAINING_GROUNDS',
     'Desert Treasure I': 'DESERT_TREASURE',
     'Perilous Moons': 'PERILOUS_MOON',
     'Recipe for Disaster/Freeing the Goblin generals': 'RECIPE_FOR_DISASTER_WARTFACE_AND_BENTNOZE',
@@ -45,7 +47,7 @@ def registered(title):
     name = SUBQUESTS.get(title) or re.sub(r'[^A-Z0-9]+', '_', title.upper().replace("'", '').replace('.', '')).strip('_')
     # Subquests (Recipe for Disaster) carry a display name and keywords before their variable.
     # A quest RuneLite does not list yet names its completion value after the variable (A Ruff Situation: 120).
-    line = re.search(r'^\s*%s\(new (\w+)\(\),.*?(QuestVarPlayer|QuestVarbits)\.(\w+),(?: \d+,)? QuestDetails\.Type\.(\w+),' % name,
+    line = re.search(r'^\s*%s\(new (\w+)\(\),.*?(QuestVarPlayer|QuestVarbits)\.(\w+),(?: \d+,)?\s+QuestDetails\.Type\.(\w+),' % name,
                      open(ENUM, encoding='utf-8').read(), re.M)
     if not line:
         sys.exit('%s: no %s in QuestHelperQuest.java' % (title, name))
@@ -61,7 +63,7 @@ def registered(title):
 def lay_out(cls):
     """The quest's main class and package, where the generators read them (as fetch_qh.py does for the route)."""
     hits = [os.path.join(root, f) for root, _, files in os.walk(os.path.join(REPO, 'src', 'main', 'java'))
-            for f in files if f == cls + '.java' and any(d in root.replace('\\', '/') for d in ('/helpers/quests/', '/helpers/miniquests/'))]
+            for f in files if f == cls + '.java' and any(d in root.replace('\\', '/') for d in ('/helpers/quests/', '/helpers/miniquests/', '/helpers/mischelpers/'))]
     if len(hits) != 1:
         sys.exit('class %s found %d time(s)' % (cls, len(hits)))
     pkg = os.path.dirname(hits[0])
