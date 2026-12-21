@@ -23681,5 +23681,127 @@
         "questName": "Vale Totems"
       }
     }
+  },
+  {
+    "id": "S9-145",
+    "stage": 9,
+    "type": "quest",
+    "title": "His Faithful Servants",
+    "qp": 0,
+    "requires": [
+      "S8-01"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/His_Faithful_Servants",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/His_Faithful_Servants/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3565,3292,0",
+    "mapLocation": {
+      "x": 3565,
+      "y": 3292,
+      "plane": 0,
+      "label": "The Barrows, east of Mort'ton"
+    },
+    "npc": {
+      "nameEn": "Strange Old Man",
+      "location": "The Barrows, east of Mort'ton",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Strange_Old_Man"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lumbridge General Store in Lumbridge for 3 gp.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: Verac hits through prayer, so his hits count in full. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Verac the Defiled",
+      "Dharok the Wretched",
+      "Ahrim the Blighted",
+      "Torag the Corrupted",
+      "Karil the Tainted",
+      "Guthan the Infested"
+    ],
+    "reward": "0 QP, 20,000 Prayer XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Strange Old Man"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Spade",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "His Faithful Servants"
+      }
+    }
+  },
+  {
+    "id": "S9-146",
+    "stage": 9,
+    "type": "quest",
+    "title": "Family Pest",
+    "qp": 0,
+    "requires": [
+      "S9-84"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Family_Pest",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Family_Pest/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3279,3404,0",
+    "mapLocation": {
+      "x": 3279,
+      "y": 3404,
+      "plane": 0,
+      "label": "South-east Varrock"
+    },
+    "npc": {
+      "nameEn": "Dimintheis",
+      "location": "South-east Varrock",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Dimintheis"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 500000,
+        "howToGet": "Dimintheis takes exactly 500,000 coins for the gauntlets.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      }
+    ],
+    "reward": "0 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Dimintheis"
+      ],
+      "dialogChoices": [
+        "Have you got any quests for me?",
+        "Oh come on, however menial, I want to help!",
+        "Family Pest",
+        "Yes"
+      ],
+      "highlightItems": [
+        "Coins"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Family Pest"
+      }
+    }
   }
 ]

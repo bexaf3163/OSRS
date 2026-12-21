@@ -18,6 +18,8 @@ export function activityFacts(article: WikiArticle, stepIds: string[], retrieved
   };
 }
 
+const SKILLS = new Set(['attack', 'strength', 'defence', 'ranged', 'prayer', 'magic', 'runecraft', 'construction', 'hitpoints', 'agility', 'herblore', 'thieving', 'crafting', 'fletching', 'slayer', 'hunter', 'mining', 'smithing', 'fishing', 'cooking', 'firemaking', 'woodcutting', 'farming', 'sailing']);
+
 /** The page's ==Rewards== section, for a page with no rewards box. */
 const rewardsSection = (wikitext: string) => /^==\s*Rewards?\s*==\s*$([\s\S]*?)(?=^==[^=]|(?![\s\S]))/m.exec(wikitext)?.[1] ?? '';
 
@@ -29,6 +31,11 @@ function rewardXp(text: string, title: string): Record<string, number> {
     const skill = t['1']?.toLowerCase(), amount = num(t['2']);
     if (!skill || !Number.isFinite(amount) || amount < 0) throw new Error(`${title}: unparsed XP reward`);
     xp[skill] = (xp[skill] ?? 0) + amount;
+  }
+  // A lamp of one named skill is that skill's XP: "A [[dusty lamp]], which awards 20,000 [[Prayer]] experience" (His Faithful Servants).
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\*+(?!.*\{\{SCP\|).*?([\d,]+) \[\[(\w+)\]\] experience/i.exec(line), skill = m?.[2].toLowerCase();
+    if (m && /\blamp\b/i.test(line) && SKILLS.has(skill!)) xp[skill!] = (xp[skill!] ?? 0) + num(m[1]);
   }
   return xp;
 }
@@ -76,12 +83,15 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     const bare = line.replace(/\{\{(?:SCP\|Quest|Questreqstart\|[^{}]*)\}\}/gi, '').replace(/ +/g, ' ');
     const activity = ACTIVITY_CLAUSES[bare.replace(/^\*+\s*/, '').replace(/[.\s]+$/, '').toLowerCase()];
     if (activity) return consumed.add(i), [activity];
-    if (/^\*\s*(?:Partial c|C)omplet(?:ion of|ed) \[\[[^\]]+\]\](?: quest)?\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
+    // Family Pest writes its one requirement without a bullet: "Completion of [[Family Crest]]".
+    if (/^\**\s*(?:Partial c|C)omplet(?:ion of|ed) \[\[[^\]]+\]\](?: quest)?\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     // "Started [[Legends' Quest]]" (Freeing Sir Amik Varze) or "[[The Giant Dwarf]] started" (Ratcatchers), at any depth, is met by the
     // route's step for that quest, a start-only one too.
     if (/^\*+\s*(Started \[\[[^\]]+\]\]|\[\[[^\]]+\]\] started)\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     // Lair of Tarn Razorlor: "The [[Haunted Mine]] quest is required to access [[Tarn's Lair]]."
     if (/^\*+\s*The \[\[[^\]]+\]\] quest is required to access \[\[[^\]]+\]\]\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
+    // His Faithful Servants lists its one prerequisite as a bare link: "*[[Priest in Peril]]".
+    if (/^\*\s*\[\[[^\]|]+\]\]\s*$/.test(bare)) return consumed.add(i), firstLink(bare);
     // Vale Totems writes "Completions of the following quests:".
     if (/^\*\s*(?:Completions? of|Must have completed) the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
     // A Kingdom Divided: "**The above quests all require the following quests to be completed:" heads the prerequisites' own prerequisites.

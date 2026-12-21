@@ -709,6 +709,67 @@
       "url": "https://oldschool.runescape.wiki/w/Tarn",
       "kills": 2,
       "facts": ["Lair of Tarn Razorlor fights Tarn (level 69, 80 Hitpoints) as a mutant, then straight away as a ghost; both forms have the same stats and hit up to 9, the mutant with crush and magic, so the estimate fights him twice (OSRS Wiki Tarn rev 15207953)."]
+    },
+    "Ahrim the Blighted": {
+      "url": "https://oldschool.runescape.wiki/w/Ahrim_the_Blighted",
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere, as he only casts"
+      },
+      "facts": [
+        "His Faithful Servants fights all six Barrows brothers; the Wiki strategy prays Protect from Magic against Ahrim (OSRS Wiki Barrows/Strategies rev 15435889, Ahrim the Blighted rev 15199256)."
+      ]
+    },
+    "Dharok the Wretched": {
+      "url": "https://oldschool.runescape.wiki/w/Dharok_the_Wretched",
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "next to him, as he only fights in melee"
+      },
+      "facts": [
+        "His Faithful Servants fights all six Barrows brothers; the Wiki strategy prays Protect from Melee against Dharok (OSRS Wiki Barrows/Strategies rev 15435889, Dharok the Wretched rev 15412014)."
+      ]
+    },
+    "Guthan the Infested": {
+      "url": "https://oldschool.runescape.wiki/w/Guthan_the_Infested",
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "next to him, as he only fights in melee"
+      },
+      "facts": [
+        "His Faithful Servants fights all six Barrows brothers; the Wiki strategy prays Protect from Melee against Guthan (OSRS Wiki Barrows/Strategies rev 15435889, Guthan the Infested rev 15412012)."
+      ]
+    },
+    "Karil the Tainted": {
+      "url": "https://oldschool.runescape.wiki/w/Karil_the_Tainted",
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "anywhere, as he only shoots"
+      },
+      "facts": [
+        "His Faithful Servants fights all six Barrows brothers; the Wiki strategy prays Protect from Missiles against Karil (OSRS Wiki Barrows/Strategies rev 15435889, Karil the Tainted rev 15317918)."
+      ]
+    },
+    "Torag the Corrupted": {
+      "url": "https://oldschool.runescape.wiki/w/Torag_the_Corrupted",
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "next to him, as he only fights in melee"
+      },
+      "facts": [
+        "His Faithful Servants fights all six Barrows brothers; the Wiki strategy prays Protect from Melee against Torag (OSRS Wiki Barrows/Strategies rev 15435889, Torag the Corrupted rev 15412013)."
+      ]
+    },
+    "Verac the Defiled": {
+      "url": "https://oldschool.runescape.wiki/w/Verac_the_Defiled",
+      "facts": [
+        "His Faithful Servants fights all six Barrows brothers; the Wiki strategy prays Protect from Melee against Verac, but his hits can pass through prayer, so the estimate counts them unprotected (OSRS Wiki Barrows/Strategies rev 15435889, Verac the Defiled rev 15345458)."
+      ]
     }
   }
 }

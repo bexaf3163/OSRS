@@ -193722,6 +193722,1294 @@
      ]
     }
    ]
+  },
+  "S9-145": {
+   "var": [
+    "varbit",
+    14973
+   ],
+   "route": [],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to the Strange Old Man at Barrows east of Burgh de Rott.",
+       "s": "Talk to the Strange Old Man at Barrows east of Burgh de Rott.",
+       "k": "talkToStrangeOldMan",
+       "at": [
+        3564,
+        3294,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1671
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Dig on Verac's Barrow to enter it.",
+       "s": "Dig on Verac's Barrow to enter it.",
+       "k": "enterVerac",
+       "at": [
+        3556,
+        3297,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus, ready to fight them. hey use melee and are weak to magic attacks.",
+       "s": "Search the sarcophagus to fight him (melee, weak to magic)",
+       "k": "searchVeracSarc",
+       "at": [
+        3573,
+        9706,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20772
+        ]
+       }
+      },
+      {
+       "t": "Defeat Verac.",
+       "s": "Defeat Verac.",
+       "k": "killVerac",
+       "hl": {
+        "npc": [
+         1677
+        ]
+       }
+      },
+      {
+       "t": "Dig on Torag's Barrow to enter it.",
+       "s": "Dig on Torag's Barrow to enter it.",
+       "k": "enterTorag",
+       "at": [
+        3553,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus, ready to fight them. hey use melee and are weak to magic attacks.",
+       "s": "Search the sarcophagus to fight him (melee, weak to magic)",
+       "k": "searchToragSarc",
+       "at": [
+        3569,
+        9686,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20721
+        ]
+       }
+      },
+      {
+       "t": "Defeat Torag.",
+       "s": "Defeat Torag.",
+       "k": "killTorag",
+       "hl": {
+        "npc": [
+         1676
+        ]
+       }
+      },
+      {
+       "t": "Dig on Guthan's Barrow to enter it.",
+       "s": "Dig on Guthan's Barrow to enter it.",
+       "k": "enterGuthan",
+       "at": [
+        3578,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Guthan's Sarcophagus, ready to fight them. hey use melee and are weak to magic attacks.",
+       "s": "Search Guthan's sarcophagus to fight him (melee, weak to magic)",
+       "k": "searchGuthanSarc",
+       "at": [
+        3539,
+        9703,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20722
+        ]
+       }
+      },
+      {
+       "t": "Defeat Guthan.",
+       "s": "Defeat Guthan.",
+       "k": "killGuthan",
+       "hl": {
+        "npc": [
+         1674
+        ]
+       }
+      },
+      {
+       "t": "Dig on Karil's Barrow to enter it.",
+       "s": "Dig on Karil's Barrow to enter it.",
+       "k": "enterKaril",
+       "at": [
+        3567,
+        3274,
+        0
+       ]
+      },
+      {
+       "t": "Search Karil's Sarcophagus, ready to fight them. They use ranged and are weak to melee attacks.",
+       "s": "Search Karil's sarcophagus to fight him (ranged, weak to melee)",
+       "k": "searchKarilSarc",
+       "at": [
+        3550,
+        9683,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20771
+        ]
+       }
+      },
+      {
+       "t": "Defeat Karil.",
+       "s": "Defeat Karil.",
+       "k": "killKaril",
+       "hl": {
+        "npc": [
+         1675
+        ]
+       }
+      },
+      {
+       "t": "Dig on Ahrim's Barrow to enter it.",
+       "s": "Dig on Ahrim's Barrow to enter it.",
+       "k": "enterAhrim",
+       "at": [
+        3564,
+        3291,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus, ready to fight them. They use magic and are weak to ranged attacks.",
+       "s": "Search Ahrim's sarcophagus to fight him (magic, weak to ranged)",
+       "k": "searchAhrimSarc",
+       "at": [
+        3555,
+        9699,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20770
+        ]
+       }
+      },
+      {
+       "t": "Defeat Ahrim.",
+       "s": "Defeat Ahrim.",
+       "k": "killAhrim",
+       "hl": {
+        "npc": [
+         1672
+        ]
+       }
+      },
+      {
+       "t": "Dig on Dharok's Barrow to enter it.",
+       "s": "Dig on Dharok's Barrow to enter it.",
+       "k": "enterDharok",
+       "at": [
+        3575,
+        3299,
+        0
+       ]
+      },
+      {
+       "t": "Search Dharok's Sarcophagus, ready to fight them. They use melee and are weak to magic attacks. Be careful as they hit VERY hard at low health.",
+       "s": "Search Dharok's sarcophagus: he hits very hard at low health",
+       "k": "searchDharokSarc",
+       "at": [
+        3555,
+        9714,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20720
+        ]
+       }
+      },
+      {
+       "t": "Defeat Dharok.",
+       "s": "Defeat Dharok.",
+       "k": "killDharok",
+       "hl": {
+        "npc": [
+         1673
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveVerac",
+       "at": [
+        3578,
+        9704,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20672
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveTorag",
+       "at": [
+        3566,
+        9683,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20671
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveGuthan",
+       "at": [
+        3534,
+        9706,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20669
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveKaril",
+       "at": [
+        3546,
+        9686,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20670
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveAhrim",
+       "at": [
+        3559,
+        9703,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20667
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveDharok",
+       "at": [
+        3558,
+        9718,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20668
+        ]
+       }
+      },
+      {
+       "t": "Dig on Dharok's Barrow to enter it.",
+       "s": "Dig on Dharok's Barrow to enter it.",
+       "k": "enterDharok2",
+       "at": [
+        3575,
+        3299,
+        0
+       ]
+      },
+      {
+       "t": "Search Dharok's Sarcophagusto enter it.",
+       "s": "Search Dharok's Sarcophagusto enter it.",
+       "k": "enterDharokSarc",
+       "at": [
+        3555,
+        9714,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20720
+        ]
+       }
+      },
+      {
+       "t": "Dig on Karil's Barrow to enter it.",
+       "s": "Dig on Karil's Barrow to enter it.",
+       "k": "enterKaril2",
+       "at": [
+        3567,
+        3274,
+        0
+       ]
+      },
+      {
+       "t": "Search Karil's Sarcophagus to enter it.",
+       "s": "Search Karil's Sarcophagus to enter it.",
+       "k": "enterKarilSarc",
+       "at": [
+        3550,
+        9683,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20771
+        ]
+       }
+      },
+      {
+       "t": "Dig on Torag's Barrow to enter it.",
+       "s": "Dig on Torag's Barrow to enter it.",
+       "k": "enterTorag2",
+       "at": [
+        3553,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Torag's Sarcophagus to enter it.",
+       "s": "Search Torag's Sarcophagus to enter it.",
+       "k": "enterToragSarc",
+       "at": [
+        3569,
+        9686,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20721
+        ]
+       }
+      },
+      {
+       "t": "Dig on Guthan's Barrow to enter it.",
+       "s": "Dig on Guthan's Barrow to enter it.",
+       "k": "enterGuthan2",
+       "at": [
+        3578,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Guthan's Sarcophagus to enter it.",
+       "s": "Search Guthan's Sarcophagus to enter it.",
+       "k": "enterGuthanSarc",
+       "at": [
+        3539,
+        9703,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20722
+        ]
+       }
+      },
+      {
+       "t": "Dig on Verac's Barrow to enter it.",
+       "s": "Dig on Verac's Barrow to enter it.",
+       "k": "enterVerac2",
+       "at": [
+        3556,
+        3297,
+        0
+       ]
+      },
+      {
+       "t": "Search Verac's Sarcophagus to enter it.",
+       "s": "Search Verac's Sarcophagus to enter it.",
+       "k": "enterVeracSarc",
+       "at": [
+        3573,
+        9706,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20772
+        ]
+       }
+      },
+      {
+       "t": "Dig on Ahrim's Barrow to enter it.",
+       "s": "Dig on Ahrim's Barrow to enter it.",
+       "k": "enterAhrim2",
+       "at": [
+        3564,
+        3291,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus to enter it.",
+       "s": "Search Ahrim's Sarcophagus to enter it.",
+       "k": "enterAhrimSarc",
+       "at": [
+        3555,
+        9699,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20770
+        ]
+       }
+      },
+      {
+       "t": "Open the chest in the middle of the crypt. DO NOT SEARCH IT until you've killed the 6th brother.",
+       "s": "Open the chest; do not search it before the 6th brother dies",
+       "k": "openChest",
+       "at": [
+        3551,
+        9695,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20723
+        ]
+       }
+      },
+      {
+       "t": "Kill the final brother.",
+       "s": "Kill the final brother.",
+       "k": "killFinalBrother",
+       "hl": {
+        "npc": [
+         1672
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the middle of the crypt for the strange icon.",
+       "s": "Search the chest in the middle of the crypt for the strange icon.",
+       "k": "searchChest",
+       "at": [
+        3551,
+        9695,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20723
+        ]
+       }
+      },
+      {
+       "t": "Return to the Strange Old Man with the strange icon.",
+       "s": "Return to the Strange Old Man with the strange icon.",
+       "k": "finishQuest",
+       "at": [
+        3564,
+        3294,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1671
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Dig on Verac's Barrow to enter it.",
+       "s": "Dig on Verac's Barrow to enter it.",
+       "k": "enterVerac",
+       "at": [
+        3556,
+        3297,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus, ready to fight them. hey use melee and are weak to magic attacks.",
+       "s": "Search the sarcophagus to fight him (melee, weak to magic)",
+       "k": "searchVeracSarc",
+       "at": [
+        3573,
+        9706,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20772
+        ]
+       }
+      },
+      {
+       "t": "Defeat Verac.",
+       "s": "Defeat Verac.",
+       "k": "killVerac",
+       "hl": {
+        "npc": [
+         1677
+        ]
+       }
+      },
+      {
+       "t": "Dig on Torag's Barrow to enter it.",
+       "s": "Dig on Torag's Barrow to enter it.",
+       "k": "enterTorag",
+       "at": [
+        3553,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus, ready to fight them. hey use melee and are weak to magic attacks.",
+       "s": "Search the sarcophagus to fight him (melee, weak to magic)",
+       "k": "searchToragSarc",
+       "at": [
+        3569,
+        9686,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20721
+        ]
+       }
+      },
+      {
+       "t": "Defeat Torag.",
+       "s": "Defeat Torag.",
+       "k": "killTorag",
+       "hl": {
+        "npc": [
+         1676
+        ]
+       }
+      },
+      {
+       "t": "Dig on Guthan's Barrow to enter it.",
+       "s": "Dig on Guthan's Barrow to enter it.",
+       "k": "enterGuthan",
+       "at": [
+        3578,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Guthan's Sarcophagus, ready to fight them. hey use melee and are weak to magic attacks.",
+       "s": "Search Guthan's sarcophagus to fight him (melee, weak to magic)",
+       "k": "searchGuthanSarc",
+       "at": [
+        3539,
+        9703,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20722
+        ]
+       }
+      },
+      {
+       "t": "Defeat Guthan.",
+       "s": "Defeat Guthan.",
+       "k": "killGuthan",
+       "hl": {
+        "npc": [
+         1674
+        ]
+       }
+      },
+      {
+       "t": "Dig on Karil's Barrow to enter it.",
+       "s": "Dig on Karil's Barrow to enter it.",
+       "k": "enterKaril",
+       "at": [
+        3567,
+        3274,
+        0
+       ]
+      },
+      {
+       "t": "Search Karil's Sarcophagus, ready to fight them. They use ranged and are weak to melee attacks.",
+       "s": "Search Karil's sarcophagus to fight him (ranged, weak to melee)",
+       "k": "searchKarilSarc",
+       "at": [
+        3550,
+        9683,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20771
+        ]
+       }
+      },
+      {
+       "t": "Defeat Karil.",
+       "s": "Defeat Karil.",
+       "k": "killKaril",
+       "hl": {
+        "npc": [
+         1675
+        ]
+       }
+      },
+      {
+       "t": "Dig on Ahrim's Barrow to enter it.",
+       "s": "Dig on Ahrim's Barrow to enter it.",
+       "k": "enterAhrim",
+       "at": [
+        3564,
+        3291,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus, ready to fight them. They use magic and are weak to ranged attacks.",
+       "s": "Search Ahrim's sarcophagus to fight him (magic, weak to ranged)",
+       "k": "searchAhrimSarc",
+       "at": [
+        3555,
+        9699,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20770
+        ]
+       }
+      },
+      {
+       "t": "Defeat Ahrim.",
+       "s": "Defeat Ahrim.",
+       "k": "killAhrim",
+       "hl": {
+        "npc": [
+         1672
+        ]
+       }
+      },
+      {
+       "t": "Dig on Dharok's Barrow to enter it.",
+       "s": "Dig on Dharok's Barrow to enter it.",
+       "k": "enterDharok",
+       "at": [
+        3575,
+        3299,
+        0
+       ]
+      },
+      {
+       "t": "Search Dharok's Sarcophagus, ready to fight them. They use melee and are weak to magic attacks. Be careful as they hit VERY hard at low health.",
+       "s": "Search Dharok's sarcophagus: he hits very hard at low health",
+       "k": "searchDharokSarc",
+       "at": [
+        3555,
+        9714,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20720
+        ]
+       }
+      },
+      {
+       "t": "Defeat Dharok.",
+       "s": "Defeat Dharok.",
+       "k": "killDharok",
+       "hl": {
+        "npc": [
+         1673
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveVerac",
+       "at": [
+        3578,
+        9704,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20672
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveTorag",
+       "at": [
+        3566,
+        9683,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20671
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveGuthan",
+       "at": [
+        3534,
+        9706,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20669
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveKaril",
+       "at": [
+        3546,
+        9686,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20670
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveAhrim",
+       "at": [
+        3559,
+        9703,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20667
+        ]
+       }
+      },
+      {
+       "t": "Leave the barrow.",
+       "s": "Leave the barrow.",
+       "k": "leaveDharok",
+       "at": [
+        3558,
+        9718,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20668
+        ]
+       }
+      },
+      {
+       "t": "Dig on Dharok's Barrow to enter it.",
+       "s": "Dig on Dharok's Barrow to enter it.",
+       "k": "enterDharok2",
+       "at": [
+        3575,
+        3299,
+        0
+       ]
+      },
+      {
+       "t": "Search Dharok's Sarcophagusto enter it.",
+       "s": "Search Dharok's Sarcophagusto enter it.",
+       "k": "enterDharokSarc",
+       "at": [
+        3555,
+        9714,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20720
+        ]
+       }
+      },
+      {
+       "t": "Dig on Karil's Barrow to enter it.",
+       "s": "Dig on Karil's Barrow to enter it.",
+       "k": "enterKaril2",
+       "at": [
+        3567,
+        3274,
+        0
+       ]
+      },
+      {
+       "t": "Search Karil's Sarcophagus to enter it.",
+       "s": "Search Karil's Sarcophagus to enter it.",
+       "k": "enterKarilSarc",
+       "at": [
+        3550,
+        9683,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20771
+        ]
+       }
+      },
+      {
+       "t": "Dig on Torag's Barrow to enter it.",
+       "s": "Dig on Torag's Barrow to enter it.",
+       "k": "enterTorag2",
+       "at": [
+        3553,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Torag's Sarcophagus to enter it.",
+       "s": "Search Torag's Sarcophagus to enter it.",
+       "k": "enterToragSarc",
+       "at": [
+        3569,
+        9686,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20721
+        ]
+       }
+      },
+      {
+       "t": "Dig on Guthan's Barrow to enter it.",
+       "s": "Dig on Guthan's Barrow to enter it.",
+       "k": "enterGuthan2",
+       "at": [
+        3578,
+        3281,
+        0
+       ]
+      },
+      {
+       "t": "Search Guthan's Sarcophagus to enter it.",
+       "s": "Search Guthan's Sarcophagus to enter it.",
+       "k": "enterGuthanSarc",
+       "at": [
+        3539,
+        9703,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20722
+        ]
+       }
+      },
+      {
+       "t": "Dig on Verac's Barrow to enter it.",
+       "s": "Dig on Verac's Barrow to enter it.",
+       "k": "enterVerac2",
+       "at": [
+        3556,
+        3297,
+        0
+       ]
+      },
+      {
+       "t": "Search Verac's Sarcophagus to enter it.",
+       "s": "Search Verac's Sarcophagus to enter it.",
+       "k": "enterVeracSarc",
+       "at": [
+        3573,
+        9706,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20772
+        ]
+       }
+      },
+      {
+       "t": "Dig on Ahrim's Barrow to enter it.",
+       "s": "Dig on Ahrim's Barrow to enter it.",
+       "k": "enterAhrim2",
+       "at": [
+        3564,
+        3291,
+        0
+       ]
+      },
+      {
+       "t": "Search Ahrim's Sarcophagus to enter it.",
+       "s": "Search Ahrim's Sarcophagus to enter it.",
+       "k": "enterAhrimSarc",
+       "at": [
+        3555,
+        9699,
+        3
+       ],
+       "hl": {
+        "obj": [
+         20770
+        ]
+       }
+      },
+      {
+       "t": "Open the chest in the middle of the crypt. DO NOT SEARCH IT until you've killed the 6th brother.",
+       "s": "Open the chest; do not search it before the 6th brother dies",
+       "k": "openChest",
+       "at": [
+        3551,
+        9695,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20723
+        ]
+       }
+      },
+      {
+       "t": "Kill the final brother.",
+       "s": "Kill the final brother.",
+       "k": "killFinalBrother",
+       "hl": {
+        "npc": [
+         1672
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the middle of the crypt for the strange icon.",
+       "s": "Search the chest in the middle of the crypt for the strange icon.",
+       "k": "searchChest",
+       "at": [
+        3551,
+        9695,
+        0
+       ],
+       "hl": {
+        "obj": [
+         20723
+        ]
+       }
+      },
+      {
+       "t": "Return to the Strange Old Man with the strange icon.",
+       "s": "Return to the Strange Old Man with the strange icon.",
+       "k": "finishQuest",
+       "at": [
+        3564,
+        3294,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1671
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Return to the Strange Old Man.",
+       "s": "Return to the Strange Old Man.",
+       "k": "continueTalkingToFinish",
+       "at": [
+        3564,
+        3294,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1671
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Return to the Strange Old Man.",
+       "s": "Return to the Strange Old Man.",
+       "k": "continueTalkingToFinish",
+       "at": [
+        3564,
+        3294,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1671
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-146": {
+   "var": [
+    "varbit",
+    5347
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Speak to Dimintheis (south-east Varrock). Dialogue: \"Have you got any quests for me?\", \"Oh come on, however menial, I want to help!\"",
+      "Speak to the brothers in any order. Dialogue: \"Family Pest\"",
+      "Return and speak to Dimintheis with 500,000 coins. Dialogue: \"Family Pest\", \"Yes\"",
+      "Congratulations, miniquest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Dimintheis (south-east of Varrock).",
+       "s": "Talk to Dimintheis (south-east of Varrock).",
+       "k": "talkToDimintheis",
+       "at": [
+        3280,
+        3404,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4984
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to Avan (Entrance to the Al Kharid Mine).",
+       "s": "Talk to Avan (Entrance to the Al Kharid Mine).",
+       "k": "talkToAvan",
+       "at": [
+        3294,
+        3282,
+        0
+       ],
+       "hl": {
+        "npc": [
+         387
+        ]
+       }
+      },
+      {
+       "t": "Talk to Caleb (Northeast of Catherby bank).",
+       "s": "Talk to Caleb (Northeast of Catherby bank).",
+       "k": "talkToCaleb",
+       "at": [
+        2819,
+        3453,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5433
+        ]
+       }
+      },
+      {
+       "t": "Go upstairs in the Jolly Boar Inn (Northeast of Varrock) and talk to Johnathon.",
+       "s": "Go upstairs in the Jolly Boar Inn and talk to Johnathon",
+       "k": "goUpstairs",
+       "at": [
+        3286,
+        3494,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11797
+        ]
+       }
+      },
+      {
+       "t": "Talk to Johnathon.",
+       "s": "Talk to Johnathon.",
+       "k": "talkToJohnathon",
+       "at": [
+        3281,
+        3505,
+        1
+       ],
+       "hl": {
+        "npc": [
+         5445
+        ]
+       }
+      },
+      {
+       "t": "Return to Dimintheis and pay him 500k.",
+       "s": "Return to Dimintheis and pay him 500k.",
+       "k": "talkToDimintheis2",
+       "at": [
+        3280,
+        3404,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4984
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Avan (Entrance to the Al Kharid Mine).",
+       "s": "Talk to Avan (Entrance to the Al Kharid Mine).",
+       "k": "talkToAvan",
+       "at": [
+        3294,
+        3282,
+        0
+       ],
+       "hl": {
+        "npc": [
+         387
+        ]
+       }
+      },
+      {
+       "t": "Talk to Caleb (Northeast of Catherby bank).",
+       "s": "Talk to Caleb (Northeast of Catherby bank).",
+       "k": "talkToCaleb",
+       "at": [
+        2819,
+        3453,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5433
+        ]
+       }
+      },
+      {
+       "t": "Go upstairs in the Jolly Boar Inn (Northeast of Varrock) and talk to Johnathon.",
+       "s": "Go upstairs in the Jolly Boar Inn and talk to Johnathon",
+       "k": "goUpstairs",
+       "at": [
+        3286,
+        3494,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11797
+        ]
+       }
+      },
+      {
+       "t": "Talk to Johnathon.",
+       "s": "Talk to Johnathon.",
+       "k": "talkToJohnathon",
+       "at": [
+        3281,
+        3505,
+        1
+       ],
+       "hl": {
+        "npc": [
+         5445
+        ]
+       }
+      },
+      {
+       "t": "Return to Dimintheis and pay him 500k.",
+       "s": "Return to Dimintheis and pay him 500k.",
+       "k": "talkToDimintheis2",
+       "at": [
+        3280,
+        3404,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4984
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

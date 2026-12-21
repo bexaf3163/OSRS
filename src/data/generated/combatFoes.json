@@ -7975,6 +7975,168 @@
       "aggressive": true
     },
     {
+      "name": "Verac the Defiled",
+      "combat": 115,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 100,
+      "strengthLevel": 100,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 227,
+        "slash": 230,
+        "crush": 221,
+        "magic": 0,
+        "ranged": 225
+      },
+      "attackStyle": "stab",
+      "maxHit": 23,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 12.5,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Dharok the Wretched",
+      "combat": 115,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 100,
+      "strengthLevel": 100,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 252,
+        "slash": 250,
+        "crush": 244,
+        "magic": -11,
+        "ranged": 249
+      },
+      "attackStyle": "slash",
+      "maxHit": 29,
+      "speedTicks": 7,
+      "aggressive": true,
+      "xpBonus": 15,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Ahrim the Blighted",
+      "combat": 98,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 100,
+      "magicLevel": 100,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 103,
+        "slash": 85,
+        "crush": 117,
+        "magic": 73,
+        "ranged": 0
+      },
+      "attackStyle": "magic",
+      "maxHit": 20,
+      "speedTicks": 6,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      },
+      "magicBonus": 73
+    },
+    {
+      "name": "Torag the Corrupted",
+      "combat": 115,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 100,
+      "strengthLevel": 100,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 221,
+        "slash": 235,
+        "crush": 222,
+        "magic": 0,
+        "ranged": 221
+      },
+      "attackStyle": "crush",
+      "maxHit": 23,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 12.5,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Karil the Tainted",
+      "combat": 98,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 100,
+      "strengthLevel": 1,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 55,
+      "defence": {
+        "stab": 79,
+        "slash": 71,
+        "crush": 90,
+        "magic": 106,
+        "ranged": 100
+      },
+      "attackStyle": "ranged",
+      "maxHit": 20,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Guthan the Infested",
+      "combat": 115,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 100,
+      "strengthLevel": 100,
+      "defenceLevel": 100,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 259,
+        "slash": 257,
+        "crush": 241,
+        "magic": -11,
+        "ranged": 250
+      },
+      "attackStyle": "crush",
+      "maxHit": 24,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 15,
+      "weakness": {
+        "element": "air",
+        "percent": 50
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

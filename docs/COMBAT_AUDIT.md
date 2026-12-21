@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-133 stages: 105 retained, 27 revised, 0 with a branch, 1 deferred.
+134 stages: 106 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -141,6 +141,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-140 Fairytale II - Cure a Queen | quest-fight | yes | Gorak (145) | melee | Gorak | Shark 10 | Retain |
 | S9-141 Knight Waves Training Ground | quest-fight | yes | Sir Bedivere (110), Sir Pelleas (112), Sir Tristram (115), Sir Palomedes (118), Sir Lucan (120), Sir Gawain (122), Sir Kay (124), Sir Lancelot (127) | melee | Sir Bedivere, Sir Pelleas, Sir Tristram, Sir Palomedes, Sir Lucan, Sir Gawain, Sir Kay, Sir Lancelot | Monkfish 15 | Retain |
 | S9-142 Lair of Tarn Razorlor | quest-fight | yes | Tarn (69) | melee | Tarn | Lobster 10 | Retain |
+| S9-145 His Faithful Servants | quest-fight | yes | Verac the Defiled (115), Dharok the Wretched (115), Ahrim the Blighted (98), Torag the Corrupted (115), Karil the Tainted (98), Guthan the Infested (115) | melee | Verac the Defiled, Dharok the Wretched, Ahrim the Blighted, Torag the Corrupted, Karil the Tainted, Guthan the Infested | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3153,4 +3154,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki Lair of Tarn Razorlor (rev 15422658) and Tarn (rev 15207953), read 2026-12-21.
+
+## S9-145 His Faithful Servants
+
+**Retain.** His Faithful Servants: all six Barrows brothers, then the chest.
+
+Assumptions:
+
+- The Wiki Barrows strategy prays Protect from Magic against Ahrim, Protect from Missiles against Karil and Protect from Melee against the others (fightMechanics.json prayer).
+- Verac can hit through prayer, so his hits count unprotected.
+- The tunnel monsters and the crypt prayer drain are not counted.
+
+Alternatives:
+
+- Magic against the melee brothers, which the Wiki strategy also gives.
+
+Changed:
+
+- 2.251.0: new miniquest; the six brothers are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki His Faithful Servants (rev 15167680), Barrows/Strategies (rev 15435889) and the six brothers (revs 15199256 to 15412014), read 2026-12-21.
 

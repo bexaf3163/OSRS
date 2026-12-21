@@ -4680,6 +4680,68 @@
       "evidence": [
         "OSRS Wiki Lair of Tarn Razorlor (rev 15422658) and Tarn (rev 15207953), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-145",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "His Faithful Servants: all six Barrows brothers, then the chest.",
+      "enemies": [
+        {
+          "name": "Verac the Defiled",
+          "level": 115,
+          "maxHit": 23,
+          "table": true
+        },
+        {
+          "name": "Dharok the Wretched",
+          "level": 115,
+          "maxHit": 29,
+          "table": true
+        },
+        {
+          "name": "Ahrim the Blighted",
+          "level": 98,
+          "maxHit": 20,
+          "table": true
+        },
+        {
+          "name": "Torag the Corrupted",
+          "level": 115,
+          "maxHit": 23,
+          "table": true
+        },
+        {
+          "name": "Karil the Tainted",
+          "level": 98,
+          "maxHit": 20,
+          "table": true
+        },
+        {
+          "name": "Guthan the Infested",
+          "level": 115,
+          "maxHit": 24,
+          "table": true
+        }
+      ],
+      "lines": [],
+      "assumptions": [
+        "The Wiki Barrows strategy prays Protect from Magic against Ahrim, Protect from Missiles against Karil and Protect from Melee against the others (fightMechanics.json prayer).",
+        "Verac can hit through prayer, so his hits count unprotected.",
+        "The tunnel monsters and the crypt prayer drain are not counted."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Magic against the melee brothers, which the Wiki strategy also gives."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.251.0: new miniquest; the six brothers are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki His Faithful Servants (rev 15167680), Barrows/Strategies (rev 15435889) and the six brothers (revs 15199256 to 15412014), read 2026-12-21."
+      ]
     }
   ]
 }
