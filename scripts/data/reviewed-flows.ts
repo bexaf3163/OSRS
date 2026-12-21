@@ -131,7 +131,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Bear fur', count: 1 }], receives: [], unknownItems: ['Soft clay', 'Clay head', 'Fur head', 'Bloody head'], partialDelivery: true, fromStartOnly: true,
   } },
   // Each of the ten drinks is paid for at the bar; the card stays a quest item.
-  "Alfred Grimhand's Barcrawl": { revision: 15438063, flow: {
+  "Alfred Grimhand's Barcrawl": { revision: 15438938, flow: {
     consumes: [{ name: 'Coins', count: 208 }], receives: [], unknownItems: ['Barcrawl card'], partialDelivery: true, fromStartOnly: true,
   } },
   // Thormac lends the cage; the jail key opens Velrak's cell and Velrak's dusty key is kept.
@@ -770,7 +770,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The fur, grain and thread become the stuffed dog Picklenose keeps; the needle stays.
-  'A Ruff Situation': { revision: 15437381, flow: { consumes: [{ name: 'Bear fur', count: 1 }, { name: 'Grain', count: 1 }, { name: 'Thread', count: 1 }],
+  'A Ruff Situation': { revision: 15438923, flow: { consumes: [{ name: 'Bear fur', count: 1 }, { name: 'Grain', count: 1 }, { name: 'Thread', count: 1 }],
     receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Jack poisons the cheese from the vial, kwuarm and eggs, the Apothecary takes the antipoison ingredients, the cat eats the sardines;
   // one of the coins buys the snake charm from Ali.

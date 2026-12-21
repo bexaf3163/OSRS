@@ -7,7 +7,7 @@ import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
 import { nameKey } from '../../items/itemKey';
-import { safetyRulesOf } from '../../prep/safety';
+import { protectionChoice, safetyRulesOf } from '../../prep/safety';
 import { arrowsFor, rangedNeeds } from '../../combat/rangedLoadout';
 import { FIGHT_MECHANICS } from '../../../data/fightMechanics';
 import { stepFood } from '../../player/foodStock';
@@ -140,7 +140,9 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   }
   if (modelled.length !== count || modelled.some(f => f.unmodelled.length)) return [];
   // Protection the fight must be worn with (safety rules) is part of every setup: its slot is taken before any kit is compared.
-  const guards = safetyRulesOf(step).filter(rule => rule.worn).flatMap(rule => gearPieceByName(rule.names[0]) ?? []);
+  const held = new Set([...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0).map(i => nameKey(i.name)));
+  const guards = safetyRulesOf(step).filter(rule => rule.worn)
+    .flatMap(rule => gearPieceByName(protectionChoice(rule.names, n => held.has(nameKey(n)), n => prices.buy(n) !== null)) ?? []);
   const protection = [...guards.filter(piece => !gear.equipment!.some(p => p.slot === piece.slot && safetyRulesOf(step).some(rule => rule.names.includes(p.name)))), ...standIn];
   const base = wearing(gear, protection);
   // A fight done with its own weapon (fightMechanics.json) gains nothing from another one.

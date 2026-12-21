@@ -8414,6 +8414,109 @@
       "magicBonus": 0
     },
     {
+      "name": "Basilisk Youngling",
+      "combat": 57,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 25,
+      "strengthLevel": 40,
+      "defenceLevel": 70,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 20,
+        "crush": 0,
+        "magic": 20,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Monstrous Basilisk (The Fremennik Exiles)",
+      "combat": 135,
+      "members": true,
+      "hitpoints": 170,
+      "attackLevel": 88,
+      "strengthLevel": 98,
+      "defenceLevel": 130,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 35,
+        "slash": 35,
+        "crush": 0,
+        "magic": 35,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 11,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Typhor",
+      "combat": 218,
+      "members": true,
+      "hitpoints": 360,
+      "attackLevel": 186,
+      "strengthLevel": 186,
+      "defenceLevel": 186,
+      "magicLevel": 186,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 30,
+        "slash": 30,
+        "crush": 0,
+        "magic": 30,
+        "ranged": 0
+      },
+      "attackStyle": "magic",
+      "maxHit": 20,
+      "speedTicks": 4,
+      "aggressive": true,
+      "magicBonus": 0
+    },
+    {
+      "name": "The Jormungand",
+      "combat": 363,
+      "members": true,
+      "hitpoints": 600,
+      "attackLevel": 214,
+      "strengthLevel": 214,
+      "defenceLevel": 214,
+      "magicLevel": 214,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 50,
+        "crush": 10,
+        "magic": 50,
+        "ranged": 50
+      },
+      "attackStyle": "magic",
+      "maxHit": 22,
+      "speedTicks": 5,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "earth",
+        "percent": 40
+      },
+      "magicBonus": 0
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

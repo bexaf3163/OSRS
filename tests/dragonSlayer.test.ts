@@ -6,7 +6,7 @@ import { emptyProgress } from '../src/domain/persistence/progress';
 import type { OwnedItem, OwnedState } from '../src/domain/items/checklist';
 import { nameKey } from '../src/domain/items/itemKey';
 import { safetyBlockers, type PrepPlan } from '../src/domain/prep/prepPlan';
-import { safetyRulesOf, SAFETY_RULES } from '../src/domain/prep/safety';
+import { protectionChoice, safetyRulesOf, SAFETY_RULES } from '../src/domain/prep/safety';
 import { stepFightNames } from '../src/domain/combat/fightEstimate';
 import { THREATS } from '../src/data/threats';
 
@@ -108,9 +108,13 @@ describe('Dragon Slayer I: the checks before the quest and before the ship', () 
   });
 
   it('the rule follows the opponent, not a step: any fight whose attack the wiki labels dragonfire, and any dragonfire shield satisfies it', () => {
-    expect(allSteps.filter((s) => safetyRulesOf(s).length).map((s) => s.id)).toEqual(['S5-08']);
+    expect(allSteps.filter((s) => safetyRulesOf(s).length).map((s) => s.id)).toEqual(['S5-08', 'S9-153']);
     // A protection the fight's own mechanics name is worn too (fightMechanics.json attacks: V's shield against Typhor's gaze).
     expect(safetyRulesOf({ foes: ['Typhor'] })).toEqual([expect.objectContaining({ names: ["V's shield", 'Mirror shield'], worn: true })]);
+    // V's shield is made in the quest and never sold, so the setup wears the Mirror shield unless the player already holds V's.
+    const names = ["V's shield", 'Mirror shield'], onSale = (n: string) => n === 'Mirror shield';
+    expect(protectionChoice(names, () => false, onSale)).toBe('Mirror shield');
+    expect(protectionChoice(names, (n) => n === "V's shield", onSale)).toBe("V's shield");
     expect(safetyRulesOf(stepById.get('S5-08')!)[0].detail).toBe("Do not go without it: Elvarg's dragonfire hits up to 70. Duke Horacio in Lumbridge Castle gives it free.");
     const line = (name: string, where: 'MISSING' | 'INVENTORY' | 'EQUIPPED') => ({ name, where }) as never;
     const rules = (id: string) => safetyRulesOf(stepById.get(id)!);

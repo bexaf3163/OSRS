@@ -17,6 +17,12 @@ export const SAFETY_RULES: readonly SafetyRule[] = [{
   detail: (foe, hit) => `Do not go without it: ${foe}'s dragonfire hits up to ${hit}. Duke Horacio in Lumbridge Castle gives it free.`,
 }];
 
+/** The alternative a worn rule is met with: one the player holds, else one on sale, else the first named. A Mirror shield
+ * comes before V's shield, which The Fremennik Exiles itself makes and no market sells. */
+export function protectionChoice(names: readonly string[], held: (name: string) => boolean, onSale: (name: string) => boolean): string {
+  return names.find(held) ?? names.find(onSale) ?? names[0];
+}
+
 /** A safety rule a step's fights call for: the items that satisfy it, what to say when none is with the player, and why (the opponent's hit). */
 export interface StepSafety { names: string[]; label: string; detail: string; worn?: boolean; equipped?: boolean | null }
 
