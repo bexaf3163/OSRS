@@ -213202,6 +213202,284 @@
      ]
     }
    ]
+  },
+  "S9-155": {
+   "var": [
+    "varbit",
+    6067
+   ],
+   "route": [
+    {
+     "title": "Starting out",
+     "steps": [
+      "Talk to Kolodion at the Mage Arena bank located in level 53 Wilderness to receive an enchanted symbol. Dialogue: \"Are there any more challenges available?\", \"Great, I've been waiting for an improvement!\""
+     ]
+    },
+    {
+     "title": "Locating the followers",
+     "steps": [
+      "Use the enchanted symbol in various areas in the Wilderness by process of \"hot & cold\", to find the location a follower spawns in. The location is random and different for each player, and changes occasionally."
+     ]
+    },
+    {
+     "title": "Killing the followers",
+     "steps": [
+      "Bring the appropriate god staff for the first follower you choose to kill and enough runes for at least 50 casts of the respective god spell.",
+      "Go to the location of the follower you choose to kill and use the enchanted symbol to spawn the follower.",
+      "Kill the follower that spawns and pick up the remains it drops.",
+      "Go to Kolodion and give him the remains. This can be done one at a time or all at once.",
+      "At the bank, refill your runes and supplies and switch to the god staff that matches your next follower. Repeat the above for the remaining two followers, going to Kolodion after each kill to give the dropped remains.",
+      "Congratulations, miniquest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Pull the lever in the building north of the Mage Arena. This is IN THE WILDERNESS, so don't bring anything you don't want to lose.",
+       "s": "Pull the lever in the house north of the Mage Arena (Wilderness).",
+       "k": "enterCavern",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kolodion.",
+       "s": "Talk to Kolodion.",
+       "k": "talkToKolodion",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Pull the lever in the building north of the Mage Arena. This is IN THE WILDERNESS, so don't bring anything you don't want to lose.",
+       "s": "Pull the lever in the house north of the Mage Arena (Wilderness).",
+       "k": "enterCavern",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kolodion.",
+       "s": "Talk to Kolodion.",
+       "k": "talkToKolodion",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Use the Enchanted Symbol to locate the desired boss. Only bring food and the symbol for this bit.Make sure to only click to locate the current boss, or the locating functionality won't work.",
+       "s": "Use the Enchanted Symbol to find the follower, bringing only food.",
+       "k": "locateFollowerSara"
+      },
+      {
+       "t": "Return with the hand to Kolodion.",
+       "s": "Return with the hand to Kolodion.",
+       "k": "enterCavernWithHand",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Return with the hand to Kolodion.",
+       "s": "Return with the hand to Kolodion.",
+       "k": "giveKolodionHand",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      },
+      {
+       "t": "Use the Enchanted Symbol to locate the desired boss. Only bring food and the symbol for this bit.Make sure to only click to locate the current boss, or the locating functionality won't work.",
+       "s": "Use the Enchanted Symbol to find the follower, bringing only food.",
+       "k": "locateFollowerGuthix"
+      },
+      {
+       "t": "Return with the roots to Kolodion.",
+       "s": "Return with the roots to Kolodion.",
+       "k": "enterCavernWithRoots",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Return with the roots to Kolodion.",
+       "s": "Return with the roots to Kolodion.",
+       "k": "giveKolodionRoots",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      },
+      {
+       "t": "Use the Enchanted Symbol to locate the desired boss. Only bring food and the symbol for this bit.Make sure to only click to locate the current boss, or the locating functionality won't work.",
+       "s": "Use the Enchanted Symbol to find the follower, bringing only food.",
+       "k": "locateFollowerZammy"
+      },
+      {
+       "t": "Return with the heart to Kolodion.",
+       "s": "Return with the heart to Kolodion.",
+       "k": "enterCavernWithHeart",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Return with the heart to Kolodion.",
+       "s": "Return with the heart to Kolodion.",
+       "k": "giveKolodionHeart",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the building north of the Mage Arena. This is IN THE WILDERNESS, so don't bring anything you don't want to lose.",
+       "s": "Pull the lever in the house north of the Mage Arena (Wilderness).",
+       "k": "enterCavernAfterMinions",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kolodion.",
+       "s": "Talk to Kolodion.",
+       "k": "talkToKolodionAfterMinions",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Pull the lever in the building north of the Mage Arena. This is IN THE WILDERNESS, so don't bring anything you don't want to lose.",
+       "s": "Pull the lever in the house north of the Mage Arena (Wilderness).",
+       "k": "enterCavernAfterMinions",
+       "at": [
+        3090,
+        3956,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5959
+        ]
+       }
+      },
+      {
+       "t": "Use a god cape of your choice on Kolodion to have it imbued.",
+       "s": "Use a god cape of your choice on Kolodion to have it imbued.",
+       "k": "useGodCapeOnKolidion",
+       "at": [
+        2539,
+        4716,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1603
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

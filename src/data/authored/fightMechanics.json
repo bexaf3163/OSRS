@@ -966,6 +966,30 @@
         "Mage Arena I: Kolodion changes into five forms in a row, every one attacks only with Magic up to 20, and only Magic hurts him, so Protect from Magic blocks all of it while Fire Blast (Magic 59, the best the 60 Magic requirement allows) is cast (OSRS Wiki Kolodion rev 15372805, Mage Arena I rev 15397852)."
       ]
     },
+    "Porazdir": {
+      "url": "https://oldschool.runescape.wiki/w/Porazdir",
+      "spell": "Flames of Zamorak",
+      "weapon": { "item": "Zamorak staff", "damageMultiplier": 1 },
+      "trip": true,
+      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere", "cut": 0.5 },
+      "facts": ["Mage Arena II: Porazdir (level 235, 320 Hitpoints, Magic defence -60) is harmed only by Flames of Zamorak (up to 20) cast with the Zamorak staff (OSRS Wiki Mage Arena II rev 15411195, Porazdir rev 15398625).", "He hits up to 43 with Magic and 16 with melee; with Protect from Magic he still hits up to 20 or more, which the estimate counts as half his max hit. His energy ball goes through prayer for up to 30 close by and nothing from 12 tiles, which the estimate does not count."]
+    },
+    "Justiciar Zachariah": {
+      "url": "https://oldschool.runescape.wiki/w/Justiciar_Zachariah",
+      "spell": "Saradomin Strike",
+      "weapon": { "item": "Saradomin staff", "damageMultiplier": 1 },
+      "trip": true,
+      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "out of his melee reach", "cut": 0.5 },
+      "facts": ["Mage Arena II: Justiciar Zachariah (level 348, 320 Hitpoints, Magic defence -60) is harmed only by Saradomin Strike (up to 20) cast with the Saradomin staff (OSRS Wiki Mage Arena II rev 15411195, Justiciar Zachariah rev 15398626).", "He hits up to 26 with Magic and 43 with melee; his blue wave drags a player who stays on its tile into melee reach, so the player steps aside. With Protect from Magic the estimate counts half of his max hit."]
+    },
+    "Derwen": {
+      "url": "https://oldschool.runescape.wiki/w/Derwen",
+      "spell": "Claws of Guthix",
+      "weapon": { "item": "Guthix staff", "damageMultiplier": 1 },
+      "trip": true,
+      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere", "cut": 0.5 },
+      "facts": ["Mage Arena II: Derwen (level 235, 320 Hitpoints, Magic defence -60) is harmed only by Claws of Guthix (up to 20) cast with the Guthix staff (OSRS Wiki Mage Arena II rev 15411195, Derwen rev 15317252).", "He hits up to 43 with Magic and 16 with melee, and with Protect from Magic the estimate counts half of that. His energy balls (20 Hitpoints) heal him 5 every few seconds until destroyed, which the estimate does not count."]
+    },
     "Mithril dragon": {
       "url": "https://oldschool.runescape.wiki/w/Mithril_dragon",
       "prayer": {

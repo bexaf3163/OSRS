@@ -214,7 +214,11 @@ function rollFight(input: FightInput): FightEstimate | null {
     ...input,
     levels: { ...input.levels, ...Object.fromEntries((['attack', 'strength', 'defence'] as const).map((k) => [k, raise(k, boost)])) },
   } : input;
-  const bare: FightInput = mech?.bare ? { ...boosted, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : boosted;
+  // A spell cast in reach (fightMechanics.json spell) goes without the worn pieces that lower the magic attack bonus, as from a safespot.
+  const lowers = (p: GearPiece | null) => (p?.attack.magic ?? 0) < 0;
+  const stripped = !!mech?.spell && (lowers(boosted.neck) || boosted.armour.some(lowers));
+  const caster: FightInput = stripped ? { ...boosted, neck: lowers(boosted.neck) ? null : boosted.neck, armour: boosted.armour.filter((p) => !lowers(p)) } : boosted;
+  const bare: FightInput = mech?.bare ? { ...caster, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : caster;
   const cap = mech?.levelCap;
   const inp: FightInput = cap === undefined ? bare : {
     ...bare,
@@ -225,6 +229,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   if (foe.attackStyle === 'magic') assumed.push(`${foeLabel(foe)} attacks with magic: ${foe.magicBonus === undefined ? 'its magic attack bonus counted as 0' : `magic attack bonus ${foe.magicBonus}`}${inp.levels.magic === undefined ? ', your Magic as 1' : ''}`);
   if (inp.unknownPieces) assumed.push(`${inp.unknownPieces} worn item${inp.unknownPieces > 1 ? 's' : ''} without data counted as no armour`);
   if (inp.currentHp == null) assumed.push('you start at full health');
+  if (stripped) assumed.push('the worn pieces that lower the magic attack bonus are taken off for the casting');
   if (mech) assumed.push(...mech.facts);
   if (mech?.safespot) return fromSafespot(inp, mech.safespot.spell, assumed, mech.prayer);
   // Those that come first are fought with the same weapon, without its bonus against the main opponent.

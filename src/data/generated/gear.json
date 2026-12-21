@@ -6341,6 +6341,96 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Blisterwood_flail.png"
     },
     {
+      "id": 2415,
+      "name": "Saradomin staff",
+      "slot": "weapon",
+      "kind": "quest",
+      "category": "staff",
+      "req": {
+        "magic": 60
+      },
+      "reqFrom": "Saradomin staff",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": -1,
+        "slash": -1,
+        "crush": 6,
+        "magic": 6,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 2,
+        "slash": 3,
+        "crush": 1,
+        "magic": 6,
+        "ranged": 0
+      },
+      "strength": 2,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Saradomin_staff.png"
+    },
+    {
+      "id": 2416,
+      "name": "Guthix staff",
+      "slot": "weapon",
+      "kind": "quest",
+      "category": "staff",
+      "req": {
+        "magic": 60
+      },
+      "reqFrom": "Guthix staff",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": -1,
+        "slash": -1,
+        "crush": 6,
+        "magic": 6,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 2,
+        "slash": 3,
+        "crush": 1,
+        "magic": 6,
+        "ranged": 0
+      },
+      "strength": 2,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Guthix_staff.png"
+    },
+    {
+      "id": 2417,
+      "name": "Zamorak staff",
+      "slot": "weapon",
+      "kind": "quest",
+      "category": "staff",
+      "req": {
+        "magic": 60
+      },
+      "reqFrom": "Zamorak staff",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": -1,
+        "slash": -1,
+        "crush": 6,
+        "magic": 6,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 2,
+        "slash": 3,
+        "crush": 1,
+        "magic": 6,
+        "ranged": 0
+      },
+      "strength": 2,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Zamorak_staff.png"
+    },
+    {
       "id": 4156,
       "name": "Mirror shield",
       "slot": "shield",

@@ -832,4 +832,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The blasts burn runes; the player picks one god's cape at its statue and that god's staff from the Chamber Guardian.
   'Mage Arena I': { revision: 15397852, flow: { consumes: [], receives: [], unknownItems: [],
     uncertainReceipts: ['Saradomin cape', 'Guthix cape', 'Zamorak cape', 'Saradomin staff', 'Guthix staff', 'Zamorak staff'], partialDelivery: false, fromStartOnly: false } },
+  // The runes pay for 100 casts of each god spell in the arena and the followers' casts; two staves cost 80,000 coins each. The symbol and the remains stay in the quest; the imbued cape is the chosen god's.
+  'Mage Arena II': { revision: 15411195, flow: { consumes: [{ name: 'Coins', count: 160000 }, { name: 'Blood rune', count: 960 }, { name: 'Fire rune', count: 1120 }, { name: 'Air rune', count: 1440 }], receives: [],
+    unknownItems: ['Enchanted symbol', "Justiciar's hand", "Demon's heart", "Ent's roots"], uncertainReceipts: ['Imbued saradomin cape', 'Imbued guthix cape', 'Imbued zamorak cape'], partialDelivery: false, fromStartOnly: false } },
 };

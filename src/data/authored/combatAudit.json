@@ -5018,6 +5018,38 @@
       "evidence": [
         "OSRS Wiki Barbarian Training (rev 15422978), Mithril dragon (rev 15437322), Chewed bones (rev 15266247) and Ancient Cavern (rev 15358063), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-155",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "other",
+      "objective": "Mage Arena II: Porazdir, Justiciar Zachariah and Derwen, each with its own god spell and staff.",
+      "enemies": [
+        { "name": "Porazdir", "level": 235, "maxHit": 43, "table": true },
+        { "name": "Justiciar Zachariah", "level": 348, "maxHit": 43, "table": true },
+        { "name": "Derwen", "level": 235, "maxHit": 43, "table": true }
+      ],
+      "lines": [
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.4"
+      ],
+      "assumptions": [
+        "Each follower is harmed only by its god's spell (up to 20; Charge is not counted), cast in its reach with that god's staff and without the armour that lowers the magic attack bonus. With Protect from Magic the estimate counts half of each max hit, as the Wiki says they still hit up to 20 or more; Porazdir's energy ball and Derwen's healing orbs are not counted (fightMechanics.json)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The Wiki recommends Charge at 80 Magic, which raises the god spells to 30 with the god cape worn."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.255.0: new miniquest; fights cast with a combat spell in the foe's reach (fightMechanics.json spell) are in fightEstimate.ts."
+      ],
+      "evidence": [
+        "OSRS Wiki Mage Arena II (rev 15411195), Porazdir (rev 15398625), Justiciar Zachariah (rev 15398626), Derwen (rev 15317252), Saradomin Strike (rev 15434202), Claws of Guthix (rev 15366111) and Flames of Zamorak (rev 15366096), read 2026-12-22."
+      ]
     }
   ]
 }

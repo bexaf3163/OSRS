@@ -13386,6 +13386,26 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Guam_potion_(unf)"
   },
   {
+    "id": 2416,
+    "nameEn": "Guthix staff",
+    "examine": "A magical staff imbued with the power of Guthix.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Guthix_staff.png",
+    "value": 80000,
+    "highAlch": 48000,
+    "buyLocations": [
+      {
+        "shopName": "Mage Arena Staffs.",
+        "location": "Mage Arena",
+        "owner": "Chamber guardian",
+        "price": 80000,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Guthix_staff"
+  },
+  {
     "id": 34027,
     "nameEn": "Hallowfell",
     "examine": "This really fells my hallow.",
@@ -26383,6 +26403,26 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Saradomin_brew"
   },
   {
+    "id": 2415,
+    "nameEn": "Saradomin staff",
+    "examine": "A magical staff imbued with the power of Saradomin.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Saradomin_staff.png",
+    "value": 80000,
+    "highAlch": 48000,
+    "buyLocations": [
+      {
+        "shopName": "Mage Arena Staffs.",
+        "location": "Mage Arena",
+        "owner": "Chamber guardian",
+        "price": 80000,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Saradomin_staff"
+  },
+  {
     "id": 325,
     "nameEn": "Sardine",
     "examine": "Some nicely cooked sardines.",
@@ -33952,6 +33992,26 @@
     "highAlch": 120,
     "lowAlch": 80,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Zamorak_brew"
+  },
+  {
+    "id": 2417,
+    "nameEn": "Zamorak staff",
+    "examine": "A magical staff imbued with the power of Zamorak.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Zamorak_staff.png",
+    "value": 80000,
+    "highAlch": 48000,
+    "buyLocations": [
+      {
+        "shopName": "Mage Arena Staffs.",
+        "location": "Mage Arena",
+        "owner": "Chamber guardian",
+        "price": 80000,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Zamorak_staff"
   },
   {
     "id": 4029,

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-140 stages: 112 retained, 27 revised, 0 with a branch, 1 deferred.
+141 stages: 113 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -148,6 +148,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-152 Mage Arena I | quest-fight | yes | Kolodion (112) | safespot | Kolodion | - | Retain |
 | S9-153 The Fremennik Exiles | quest-fight | yes | Basilisk Youngling (57), Monstrous Basilisk (The Fremennik Exiles) (135), Typhor (218), The Jormungand (363) | melee | Basilisk Youngling, Monstrous Basilisk (The Fremennik Exiles), Typhor, The Jormungand | Shark 10 | Retain |
 | S9-154 Barbarian Training | quest-fight | yes | Mithril dragon (304) | melee | Mithril dragon | Shark 10 | Retain |
+| S9-155 Mage Arena II | quest-fight | yes | Porazdir (235), Justiciar Zachariah (348), Derwen (235) | other | Porazdir, Justiciar Zachariah, Derwen | Shark 15 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3317,4 +3318,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki Barbarian Training (rev 15422978), Mithril dragon (rev 15437322), Chewed bones (rev 15266247) and Ancient Cavern (rev 15358063), read 2026-12-21.
+
+## S9-155 Mage Arena II
+
+**Retain.** Mage Arena II: Porazdir, Justiciar Zachariah and Derwen, each with its own god spell and staff.
+
+Quest stage lines: 2.0, 2.1, 2.2, 2.4.
+
+Assumptions:
+
+- Each follower is harmed only by its god's spell (up to 20; Charge is not counted), cast in its reach with that god's staff and without the armour that lowers the magic attack bonus. With Protect from Magic the estimate counts half of each max hit, as the Wiki says they still hit up to 20 or more; Porazdir's energy ball and Derwen's healing orbs are not counted (fightMechanics.json).
+
+Alternatives:
+
+- The Wiki recommends Charge at 80 Magic, which raises the god spells to 30 with the god cape worn.
+
+Changed:
+
+- 2.255.0: new miniquest; fights cast with a combat spell in the foe's reach (fightMechanics.json spell) are in fightEstimate.ts.
+
+Evidence:
+
+- OSRS Wiki Mage Arena II (rev 15411195), Porazdir (rev 15398625), Justiciar Zachariah (rev 15398626), Derwen (rev 15317252), Saradomin Strike (rev 15434202), Claws of Guthix (rev 15366111) and Flames of Zamorak (rev 15366096), read 2026-12-22.
 

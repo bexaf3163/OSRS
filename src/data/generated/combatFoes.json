@@ -8544,6 +8544,78 @@
       }
     },
     {
+      "name": "Porazdir",
+      "combat": 235,
+      "members": true,
+      "hitpoints": 320,
+      "attackLevel": 250,
+      "strengthLevel": 150,
+      "defenceLevel": 100,
+      "magicLevel": 180,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 200,
+        "slash": 200,
+        "crush": 200,
+        "magic": -60,
+        "ranged": 200
+      },
+      "attackStyle": "magic",
+      "maxHit": 43,
+      "speedTicks": 6,
+      "aggressive": false,
+      "xpBonus": 20,
+      "magicBonus": 80
+    },
+    {
+      "name": "Justiciar Zachariah",
+      "combat": 348,
+      "members": true,
+      "hitpoints": 320,
+      "attackLevel": 500,
+      "strengthLevel": 250,
+      "defenceLevel": 100,
+      "magicLevel": 180,
+      "attackBonus": 200,
+      "defence": {
+        "stab": 200,
+        "slash": 200,
+        "crush": 200,
+        "magic": -60,
+        "ranged": 200
+      },
+      "attackStyle": "magic",
+      "maxHit": 43,
+      "speedTicks": 6,
+      "aggressive": false,
+      "xpBonus": 55,
+      "magicBonus": 80
+    },
+    {
+      "name": "Derwen",
+      "combat": 235,
+      "members": true,
+      "hitpoints": 320,
+      "attackLevel": 250,
+      "strengthLevel": 150,
+      "defenceLevel": 100,
+      "magicLevel": 80,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 200,
+        "slash": 200,
+        "crush": 200,
+        "magic": -60,
+        "ranged": 200
+      },
+      "attackStyle": "magic",
+      "maxHit": 43,
+      "speedTicks": 6,
+      "aggressive": true,
+      "xpBonus": 20,
+      "magicBonus": 180
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

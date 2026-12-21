@@ -88,6 +88,10 @@ const EXTRA: { name: string; kind: string; set?: string }[] = [
   { name: 'Sulphur blades', kind: 'tool' },
   { name: 'Ivandis flail', kind: 'quest' },
   { name: 'Blisterwood flail', kind: 'quest' },
+  // Mage Arena II: each god follower is harmed only by its god's spell, cast with that god's staff.
+  { name: 'Saradomin staff', kind: 'quest' },
+  { name: 'Guthix staff', kind: 'quest' },
+  { name: 'Zamorak staff', kind: 'quest' },
   // The Fremennik Exiles: the shields that turn a basilisk's gaze (fightMechanics.json protections).
   { name: 'Mirror shield', kind: 'quest' },
   { name: "V's shield", kind: 'quest' },

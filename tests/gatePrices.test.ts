@@ -30,6 +30,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven st
   'Large pouch',
   // A Taste of Hope: Veliaf hands the rod back.
   'Rod of Ivandis',
+  // Mage Arena II: the Chamber Guardian in the arena bank hands over the god staves.
+  'Saradomin staff', 'Guthix staff', 'Zamorak staff',
   // The Path of Glouphrie: the dungeon key and the crystal chime are found or made in the quest.
   'Key (Tree Gnome Village Dungeon)', 'Crystal chime',
   // A New Leaf: Dishop Dennis hands out the seeds and the compost.

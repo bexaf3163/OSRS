@@ -24783,5 +24783,139 @@
         "questName": "Barbarian Training"
       }
     }
+  },
+  {
+    "id": "S9-155",
+    "stage": 9,
+    "type": "quest",
+    "title": "Mage Arena II",
+    "qp": 0,
+    "requires": [
+      "S9-152"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mage_Arena_II",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Mage_Arena_II/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2538,4716,0",
+    "mapLocation": {
+      "x": 2538,
+      "y": 4716,
+      "plane": 0,
+      "label": "The Mage Arena bank located in level 53 Wilderness"
+    },
+    "npc": {
+      "nameEn": "Kolodion",
+      "location": "The Mage Arena bank located in level 53 Wilderness",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Kolodion"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 160000,
+        "howToGet": "The two god staves you did not choose in Mage Arena I cost 80,000 coins each from the Chamber Guardian.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Saradomin staff",
+        "amount": 1,
+        "howToGet": "The Chamber Guardian in the Mage Arena bank: free for the god you chose in Mage Arena I, else 80,000 coins. Only Saradomin's spell hurts its follower.",
+        "wikiItemId": 2415,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Saradomin_staff.png"
+      },
+      {
+        "nameEn": "Guthix staff",
+        "amount": 1,
+        "howToGet": "The Chamber Guardian in the Mage Arena bank: free for the god you chose in Mage Arena I, else 80,000 coins. Only Guthix's spell hurts its follower.",
+        "wikiItemId": 2416,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Guthix_staff.png"
+      },
+      {
+        "nameEn": "Zamorak staff",
+        "amount": 1,
+        "howToGet": "The Chamber Guardian in the Mage Arena bank: free for the god you chose in Mage Arena I, else 80,000 coins. Only Zamorak's spell hurts its follower.",
+        "wikiItemId": 2417,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Zamorak_staff.png"
+      },
+      {
+        "nameEn": "Blood rune",
+        "amount": 960,
+        "howToGet": "Buy on the Grand Exchange: 100 casts of each god spell in the arena, then about 60 more of each for its follower.",
+        "wikiItemId": 565,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blood_rune.png"
+      },
+      {
+        "nameEn": "Fire rune",
+        "amount": 1120,
+        "howToGet": "Buy on the Grand Exchange: 100 casts of each god spell in the arena, then about 60 more of each for its follower.",
+        "wikiItemId": 554,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Fire_rune.png"
+      },
+      {
+        "nameEn": "Air rune",
+        "amount": 1440,
+        "howToGet": "Buy on the Grand Exchange: 100 casts of each god spell in the arena, then about 60 more of each for its follower.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange; any slash weapon also cuts the webs to the arena bank.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: Protect from Magic for each follower.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 15,
+        "howToGet": "Buy on the Grand Exchange: the followers still hit up to 20 or more through Protect from Magic. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Porazdir",
+      "Justiciar Zachariah",
+      "Derwen"
+    ],
+    "reward": "0 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Kolodion"
+      ],
+      "dialogChoices": [
+        "Are there any more challenges available?",
+        "Great, I've been waiting for an improvement!"
+      ],
+      "highlightItems": [
+        "Coins",
+        "Saradomin staff",
+        "Guthix staff",
+        "Zamorak staff",
+        "Blood rune",
+        "Fire rune",
+        "Air rune",
+        "Knife",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Mage Arena II"
+      }
+    }
   }
 ]

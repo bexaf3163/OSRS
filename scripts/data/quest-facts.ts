@@ -291,4 +291,6 @@ const REVIEWED_CLAUSES = new Set([
   // upper floor on one ghost path. Both are plain skill requirements.
   'to obtain the [[Ring of visibility]]',
   '(Some players will need this to access the 2nd floor of the [[Edgeville Monastery]])',
+  // Mage Arena II: the step first casts each god spell 100 times in the arena, and its runes are the step's items.
+  'Cast [[Claws of Guthix]], [[Flames of Zamorak]], and [[Saradomin Strike]] each 100 times inside the Mage Arena.',
 ].map(clause => clause.toLowerCase()));
