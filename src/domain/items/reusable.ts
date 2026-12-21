@@ -10,8 +10,9 @@ import { gearJson, styleGearJson as styleJson } from '../../data';
 export const REUSABLE = new Set([
   'bronze axe', 'bronze pickaxe', 'mithril axe', 'small fishing net', 'fly fishing rod', 'harpoon', 'lobster pot',
   'tinderbox', 'spade', 'hammer', 'knife', 'shears', 'chisel', 'secateurs', 'rake', 'seed dibber', 'pestle and mortar', 'needle', 'saw', 'bullseye lantern', 'ghostspeak amulet', 'dramen staff',
-  // Keepsakes and talismans a later stage or quest shows or uses again: the Ring of Charos, the Commorb, the underwater gear.
-  'ring of charos', 'commorb', 'fishbowl helmet', 'diving apparatus', 'elemental talisman', 'mind talisman', 'death talisman',
+  // Keepsakes and talismans a later stage or quest shows or uses again: the Ring of Charos, the Commorb, the underwater gear,
+  // Desert Treasure I's Ring of visibility (Curse of the Empty Lord, Hopespear's Will, The General's Shadow).
+  'ring of charos', 'ring of visibility', 'commorb', 'fishbowl helmet', 'diving apparatus', 'elemental talisman', 'mind talisman', 'death talisman',
   // Ogre bellows inflate toads for Skrach Uglogwee and again for Mourning's End Part I.
   'ogre bellows',
   // Family Crest's ice gloves are worn against Fareed (Desert Treasure I) and again against Flambeed (the Culinaromancer); the greegrees serve
