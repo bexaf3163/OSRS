@@ -497,7 +497,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     receives: [], ensures: ['Commorb'], unknownItems: ["Solus's hat"], uncertainReceipts: ['Lobster'], partialDelivery: false, fromStartOnly: false,
   } },
   // The test rooms allow no items: everything used is found inside and stays there.
-  'Recruitment Drive': { revision: 15430309, flow: {
+  'Recruitment Drive': { revision: 15438749, flow: {
     consumes: [], receives: [], unknownItems: ['Steel warhammer', 'Grain', 'Chicken', 'Fox', 'Vial', 'Cake tin', 'Gypsum', 'Knife', 'Spade', 'Key', 'Bronze key', 'Initiate sallet'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },

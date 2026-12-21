@@ -656,6 +656,46 @@
       "url": "https://oldschool.runescape.wiki/w/Nezikchened",
       "kills": 3,
       "facts": ["Legends' Quest makes you defeat the level 187 Nezikchened three times; he drains your prayer at the start of each fight and slashes for up to 18, casts a fire bolt of up to 20 after the first defeat and throws the dark dagger for a quarter of your Hitpoints in the second (OSRS Wiki Nezikchened rev 15355335). The estimate counts three kills without prayer and none of the specials."]
+    },
+    "Sir Bedivere": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Bedivere",
+      "melee": true,
+      "facts": ["Knight 1 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Strength (OSRS Wiki Sir Bedivere rev 15294815, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
+    },
+    "Sir Pelleas": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Pelleas",
+      "melee": true,
+      "facts": ["Knight 2 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Defence (OSRS Wiki Sir Pelleas rev 15294821, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
+    },
+    "Sir Tristram": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Tristram",
+      "melee": true,
+      "facts": ["Knight 3 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Strength (OSRS Wiki Sir Tristram rev 15294822, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
+    },
+    "Sir Palomedes": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Palomedes",
+      "melee": true,
+      "facts": ["Knight 4 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Attack (OSRS Wiki Sir Palomedes rev 15294819, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
+    },
+    "Sir Lucan": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Lucan",
+      "melee": true,
+      "facts": ["Knight 5 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Defence and Attack (OSRS Wiki Sir Lucan rev 15294818, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
+    },
+    "Sir Gawain": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Gawain",
+      "melee": true,
+      "facts": ["Knight 6 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Attack (OSRS Wiki Sir Gawain rev 15294885, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
+    },
+    "Sir Kay": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Kay",
+      "melee": true,
+      "facts": ["Knight 7 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Defence (OSRS Wiki Sir Kay rev 15294817, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
+    },
+    "Sir Lancelot": {
+      "url": "https://oldschool.runescape.wiki/w/Sir_Lancelot",
+      "melee": true,
+      "facts": ["Knight 8 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; his hits lower your Defence and Strength (OSRS Wiki Sir Lancelot rev 15294814, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
     }
   }
 }

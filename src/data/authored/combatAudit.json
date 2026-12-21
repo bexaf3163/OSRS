@@ -4575,6 +4575,79 @@
       "decision": "retain",
       "changed": ["2.249.0: new quest; the Gorak (level 145) is in combatFoes.json."],
       "evidence": ["OSRS Wiki Fairytale II - Cure a Queen (rev 15372454) and Gorak (rev 15341617), read 2026-12-21."]
+    },
+    {
+      "stepId": "S9-141",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Knight Waves Training Ground: eight knights one after another, melee only.",
+      "enemies": [
+        {
+          "name": "Sir Bedivere",
+          "level": 110,
+          "maxHit": 14,
+          "table": true
+        },
+        {
+          "name": "Sir Pelleas",
+          "level": 112,
+          "maxHit": 15,
+          "table": true
+        },
+        {
+          "name": "Sir Tristram",
+          "level": 115,
+          "maxHit": 15,
+          "table": true
+        },
+        {
+          "name": "Sir Palomedes",
+          "level": 118,
+          "maxHit": 18,
+          "table": true
+        },
+        {
+          "name": "Sir Lucan",
+          "level": 120,
+          "maxHit": 19,
+          "table": true
+        },
+        {
+          "name": "Sir Gawain",
+          "level": 122,
+          "maxHit": 19,
+          "table": true
+        },
+        {
+          "name": "Sir Kay",
+          "level": 124,
+          "maxHit": 22,
+          "table": true
+        },
+        {
+          "name": "Sir Lancelot",
+          "level": 127,
+          "maxHit": 23,
+          "table": true
+        }
+      ],
+      "lines": [],
+      "assumptions": [
+        "Prayer, Ranged and Magic do not work in the training ground, so only melee is estimated (fightMechanics.json melee).",
+        "Each knight lowers a combat stat and disappears if left too long; neither is counted."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Hit and run from behind the dummy, which the Wiki gives as a safe method."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.250.0: new activity; the eight knights are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Knight Waves Training Ground (rev 15385972) and the eight knights (revs 15294814 to 15294885), read 2026-12-21."
+      ]
     }
   ]
 }

@@ -35,6 +35,8 @@ export interface FightMechanics {
   forms?: boolean;
   /** The place allows no weapon, armour or runes (Glarial's Tomb): fought bare-handed, whatever is worn. */
   bare?: boolean;
+  /** Only melee hurts the foe here (Knight Waves Training Ground): a bow has no estimate, so the setup swaps to an owned melee weapon. */
+  melee?: boolean;
   /** It lowers every combat level, Hitpoints included, to this before the fight (the Mourner's potion). */
   levelCap?: number;
   /** The place allows no food (Recruitment Drive's test rooms): the fight must be won on Hitpoints alone. */

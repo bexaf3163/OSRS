@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-131 stages: 103 retained, 27 revised, 0 with a branch, 1 deferred.
+132 stages: 104 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -139,6 +139,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-138 A Kingdom Divided | quest-fight | yes | Judge of Yama (A Kingdom Divided) (168), Assassin (A Kingdom Divided) (132), Lizardman brute (75), Xamphur (239), Barbarian Warlord (91) | melee | Judge of Yama (A Kingdom Divided), Assassin (A Kingdom Divided), Lizardman brute, Xamphur, Barbarian Warlord | Shark 10 | Retain |
 | S9-139 Legends' Quest | quest-fight | yes | Ranalph Devere (92), Irvig Senay (100), San Tojalon (106), Nezikchened (187) | melee | Ranalph Devere, Irvig Senay, San Tojalon, Nezikchened | Shark 10 | Retain |
 | S9-140 Fairytale II - Cure a Queen | quest-fight | yes | Gorak (145) | melee | Gorak | Shark 10 | Retain |
+| S9-141 Knight Waves Training Ground | quest-fight | yes | Sir Bedivere (110), Sir Pelleas (112), Sir Tristram (115), Sir Palomedes (118), Sir Lucan (120), Sir Gawain (122), Sir Kay (124), Sir Lancelot (127) | melee | Sir Bedivere, Sir Pelleas, Sir Tristram, Sir Palomedes, Sir Lucan, Sir Gawain, Sir Kay, Sir Lancelot | Monkfish 15 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3106,4 +3107,25 @@ Changed:
 Evidence:
 
 - OSRS Wiki Fairytale II - Cure a Queen (rev 15372454) and Gorak (rev 15341617), read 2026-12-21.
+
+## S9-141 Knight Waves Training Ground
+
+**Retain.** Knight Waves Training Ground: eight knights one after another, melee only.
+
+Assumptions:
+
+- Prayer, Ranged and Magic do not work in the training ground, so only melee is estimated (fightMechanics.json melee).
+- Each knight lowers a combat stat and disappears if left too long; neither is counted.
+
+Alternatives:
+
+- Hit and run from behind the dummy, which the Wiki gives as a safe method.
+
+Changed:
+
+- 2.250.0: new activity; the eight knights are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Knight Waves Training Ground (rev 15385972) and the eight knights (revs 15294814 to 15294885), read 2026-12-21.
 

@@ -6,16 +6,28 @@ import { REVIEWED_FLOWS } from './reviewed-flows.ts';
 const ACTIVITY_CLAUSES: Record<string, string> = { 'have completed at least one farming contract': 'Farming contracts' };
 
 /** An activity step's facts: its Wiki page has no quest details, so its prerequisites and length band come from the step (Step.activity). */
-export function activityFacts(article: WikiArticle, stepIds: string[], retrievedAt: string, activity: { skills: Record<string, number>; length: string }) {
+export function activityFacts(article: WikiArticle, stepIds: string[], retrievedAt: string, activity: { skills: Record<string, number>; quests?: string[]; length: string }) {
   return {
     id: article.title, stepIds, members: true,
-    requirements: { skills: activity.skills, questPoints: 0, quests: [], manual: [], capabilities: [], unparsed: null,
+    requirements: { skills: activity.skills, questPoints: 0, quests: activity.quests ?? [], manual: [], capabilities: [], unparsed: null,
       text: Object.entries(activity.skills).map(([skill, level]) => `${level} ${skill}`).join(', ') },
-    rewards: { questPoints: 0, xp: {}, coins: 0 },
+    rewards: { questPoints: 0, xp: rewardXp(/^==\s*Rewards\s*==\s*$([\s\S]*?)(?=^==[^=]|(?![\s\S]))/m.exec(article.wikitext)?.[1] ?? '', article.title), coins: 0 },
     resourceFlow: REVIEWED_FLOWS[article.title]?.revision === article.revision ? REVIEWED_FLOWS[article.title].flow : null,
     length: activity.length,
     source: { url: `https://oldschool.runescape.wiki/w/Special:Redirect/revision/${article.revision}`, title: article.title, revision: article.revision, retrievedAt },
   };
+}
+
+/** Reward XP bullets ("*{{SCP|Attack|20,000}} [[Attack]] experience"): a quest rewards box, or an activity's Rewards section. */
+function rewardXp(text: string, title: string): Record<string, number> {
+  const xp: Record<string, number> = {};
+  const lines = text.split(/\r?\n/).filter(line => /^\*+\s*\{\{SCP\|/i.test(line) && /experience|\bXP\b/i.test(line));
+  for (const t of templates(lines.join('\n'), 'SCP')) {
+    const skill = t['1']?.toLowerCase(), amount = num(t['2']);
+    if (!skill || !Number.isFinite(amount) || amount < 0) throw new Error(`${title}: unparsed XP reward`);
+    xp[skill] = (xp[skill] ?? 0) + amount;
+  }
+  return xp;
 }
 
 /** Factual fields only. Guide length is not a measured duration; lamps never become assigned XP. */
@@ -38,12 +50,7 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     else skills[skill] = Math.max(skills[skill] ?? 0, min);
   }
   // SCP also annotates skill requirements inside unlock descriptions (e.g. Sailing 60), not just XP.
-  const xpLines = (reward.rewards ?? '').split(/\r?\n/).filter(line => /^\*+\s*\{\{SCP\|/i.test(line) && /experience|\bXP\b/i.test(line));
-  for (const t of templates(xpLines.join('\n'), 'SCP')) {
-    const skill = t['1']?.toLowerCase(), amount = num(t['2']);
-    if (!skill || !Number.isFinite(amount) || amount < 0) throw new Error(`${article.title}: unparsed XP reward`);
-    xp[skill] = (xp[skill] ?? 0) + amount;
-  }
+  Object.assign(xp, rewardXp(reward.rewards ?? '', article.title));
   // Only a direct reward bullet is immediate cash. Chest access, retrieval fees and later claims are not liquid quest rewards.
   let coins: number | null = 0;
   for (const line of (reward.rewards ?? '').split(/\r?\n/).filter(line => /\bcoins\b/i.test(line))) {

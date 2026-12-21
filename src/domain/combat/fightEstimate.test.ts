@@ -268,4 +268,11 @@ describe('brews', () => {
     expect(tripBrews([fight], 20, 87).get('')).toEqual([3, 2]);
     expect(brewedStats({ attack: 75, strength: 1, defence: 60 })).toEqual({ attack: 66, strength: 1, defence: 60 });
   });
+
+  it('a melee-only fight (Knight Waves) has no estimate with a bow, so the setup fights with a melee weapon', () => {
+    const step = stepById.get('S9-141')!, lv = { attack: 70, strength: 70, defence: 70, hitpoints: 70, ranged: 70 };
+    const bow = { equipment: [{ id: id('Maple shortbow'), name: 'Maple shortbow', slot: 'weapon' }, { id: 884, name: 'Mithril arrow', slot: 'ammo', count: 500 }], inventory: [], coins: 0, bankCoins: 0 } as GearState;
+    expect(estimateStepFights(step, lv, bow)).toEqual([]);
+    expect(estimateStepFights(step, lv, gearOf(['Mithril scimitar']))).toHaveLength(8);
+  });
 });

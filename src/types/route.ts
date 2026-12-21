@@ -214,6 +214,8 @@ export interface Step {
   /** An activity the route models as a step (the first farming contract): its Wiki page has no quest details, so its prerequisites and Wiki length band are authored here. */
   activity?: {
     skills: Record<string, number>;
+    /** Quests the activity needs finished, by Wiki title (Knight Waves: King's Ransom). */
+    quests?: string[];
     /** The Wiki length band of the active part. */
     length: string;
     /** Minutes it waits after its start (a crop growing, from the Wiki); other steps go on meanwhile. */

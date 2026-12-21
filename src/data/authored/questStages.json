@@ -191300,6 +191300,655 @@
      ]
     }
    ]
+  },
+  "S9-141": {
+   "var": [
+    "varbit",
+    3909
+   ],
+   "route": [],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Climb the south west ladder of Camelot.",
+       "s": "Climb the south west ladder of Camelot.",
+       "k": "goToFloor1",
+       "at": [
+        2747,
+        3493,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the roof.",
+       "s": "Climb up to the roof.",
+       "k": "goToFloor2",
+       "at": [
+        2749,
+        3491,
+        1
+       ],
+       "hl": {
+        "obj": [
+         26107
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Squire on the top floor of Camelot.",
+       "s": "Talk to the Squire on the top floor",
+       "k": "talkToSquire",
+       "at": [
+        2750,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4353
+        ]
+       }
+      },
+      {
+       "t": "Enter the room to fight.",
+       "s": "Enter the room to fight.",
+       "k": "enterGrounds",
+       "at": [
+        2751,
+        3508,
+        2
+       ],
+       "hl": {
+        "obj": [
+         25595
+        ]
+       }
+      },
+      {
+       "t": "Kill the eight knights one after another with melee: Prayer, Ranged and Magic do not work in the training ground. A knight left too long disappears and comes back.",
+       "s": "Kill the 8 knights with melee: no Prayer, Ranged or Magic",
+       "k": "killKnights",
+       "at": [
+        2757,
+        3507,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4356
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

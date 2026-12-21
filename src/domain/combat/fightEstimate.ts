@@ -108,6 +108,7 @@ interface Rolls { style: FightStyle; atkMean: number; atkVar: number; secMean: n
 function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, multiplier: number): Rolls | 'cannot' | null {
   const carried = (mech?.carried ?? []).filter((c) => held(inp.carried, c.item));
   const weapon = mech?.ammo ? null : mech?.weapon ? gearPieceByName(mech.weapon.item) : inp.weapon;
+  if (mech?.melee && shootsOnly(weapon)) return null;
   const drain = (key: 'hitpoints' | 'attack' | 'strength' | 'defence') => carried.reduce((n, c) => n + (c.drain[key] ?? 0), 0);
   const restoreTicks = carried.length ? Math.min(...carried.map((c) => c.restoreTicks)) : Infinity;
   const bonus = carried.reduce((n, c) => n + (c.maxHitBonus ?? 0), 0);

@@ -6,7 +6,7 @@
 import type { WikiItemDetail } from '../../src/types/index.ts';
 import type { WikiArticle } from './wiki.ts';
 import { templates } from './wiki.ts';
-import { questFacts } from './quest-facts.ts';
+import { activityFacts, questFacts } from './quest-facts.ts';
 import { walkRoutes, type SurfaceTopology } from '../../src/domain/travel/worldRouting.ts';
 
 type Ref = string | { s: string };
@@ -116,9 +116,12 @@ export interface DraftSources {
 }
 
 export function buildDraft({ qh, article, guide, retrievedAt, items, foes, tradeable }: DraftSources): QuestDraft {
-  const facts = questFacts(article, ['DRAFT'], retrievedAt);
+  // An activity page (Knight Waves Training Ground) has no quest details: its prerequisites go on Step.activity by hand.
+  const activity = !templates(article.wikitext, 'Quest details').length;
+  const facts = activity ? activityFacts(article, ['DRAFT'], retrievedAt, { skills: {}, length: '' }) : questFacts(article, ['DRAFT'], retrievedAt);
   const details = templates(article.wikitext, 'Quest details')[0] ?? {};
   const unknown: string[] = [];
+  if (activity) unknown.push('activity: no quest details; write Step.activity (skills, quests, length) by hand');
   const qhItems = itemConditions([qh.machine.reqs, qh.machine.nodes]);
   const itemsRequired = bullets(details.items).map(({ name, count, note }): DraftItem => {
     const detail = items.get(name.toLowerCase());
