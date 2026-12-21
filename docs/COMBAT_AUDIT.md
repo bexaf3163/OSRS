@@ -3228,7 +3228,7 @@ Evidence:
 
 ## S9-150 The Fremennik Exiles
 
-**Retain.** The Fremennik Exiles: the basilisk youngling, ten monstrous basilisks in the Rellekka market, then Typhor and the Jormungand with no bank between.
+**Retain.** The Fremennik Exiles: the basilisk youngling, ten monstrous basilisks in the Rellekka market, then Typhor and the Jormungand, each its own trip because Typhor is a checkpoint.
 
 Quest stage lines: 0.3, 4.2, 5.2, 5.4, 5.5, 5.6.
 

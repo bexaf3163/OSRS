@@ -908,6 +908,7 @@
     },
     "Typhor": {
       "url": "https://oldschool.runescape.wiki/w/Typhor",
+      "trip": true,
       "prayer": {
         "name": "Protect from Magic",
         "level": 37,
@@ -925,11 +926,12 @@
       ],
       "facts": [
         "The Fremennik Exiles: Typhor (level 218, 360 Hitpoints) uses magic and melee up to 20; the Wiki prays Protect from Magic for the whole fight, which blocks his magic, so the estimate counts every attack as melee up to 20 (OSRS Wiki Typhor rev 15425135, OSRS Wiki The Fremennik Exiles rev 15415518).",
-        "Without V's shield he drains stats and hits 18s; the Jormungand follows with no bank, so both share one bag (OSRS Wiki The Fremennik Exiles rev 15415518)."
+        "Without V's shield he drains stats and hits 18s. Typhor is a checkpoint: after him the player may teleport out and bank, and the Jormungand fight restarts on its own, so each is its own trip (OSRS Wiki The Fremennik Exiles rev 15415518)."
       ]
     },
     "The Jormungand": {
       "url": "https://oldschool.runescape.wiki/w/The_Jormungand",
+      "trip": true,
       "prayer": {
         "name": "Protect from Magic",
         "level": 37,

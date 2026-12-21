@@ -4869,7 +4869,7 @@
       "kind": "quest-fight",
       "mandatory": true,
       "method": "melee",
-      "objective": "The Fremennik Exiles: the basilisk youngling, ten monstrous basilisks in the Rellekka market, then Typhor and the Jormungand with no bank between.",
+      "objective": "The Fremennik Exiles: the basilisk youngling, ten monstrous basilisks in the Rellekka market, then Typhor and the Jormungand, each its own trip because Typhor is a checkpoint.",
       "enemies": [
         {
           "name": "Basilisk Youngling",
