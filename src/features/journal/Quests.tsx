@@ -1,7 +1,7 @@
 // The "Quests" screen: the route quests, the quest points and what they unlock.
 import { useState, type ReactNode } from 'react';
 import type { Progress, Quest } from '../../types';
-import { allQuests, BASE_QP, BASE_QUEST, stepById } from '../../data';
+import { allQuests, BASE_QP, BASE_QUEST, questFactsJson, stepById } from '../../data';
 import { useBridge } from '../../state/bridge';
 import { useDecision } from '../../state/decision';
 import { useStore } from '../../state/store';
@@ -47,6 +47,8 @@ function questRow(q: Quest, p: Progress, qp: number, fact: DependencyFact): Row 
 
 const matches = (f: Filter, s: Status) => f === 'all' || f === s || (f === 'done' && s === 'skipped');
 const questKey = (title: string) => title.trim().toLowerCase().replace(/[’`]/g, "'");
+// The planner ranks catalogue entries; a start-only step shares its quest's title, so the row's own step finds its entry.
+const objectiveOf = new Map(questFactsJson.items.flatMap((q) => q.stepIds.map((id) => [id, q.id] as const)));
 
 export function QuestsPage({ embedded = false, render }: { embedded?: boolean; render?: (list: ReactNode, detail: ReactNode) => ReactNode } = {}) {
   const { progress, mode, steps } = useStore();
@@ -56,7 +58,7 @@ export function QuestsPage({ embedded = false, render }: { embedded?: boolean; r
   // The planner's live rank orders the list; quests it did not rank (done, members) keep the guide's order after them.
   const decision = useDecision();
   const planned = new Map((decision?.candidates ?? []).map((row) => [questKey(row.id), row]));
-  const planOf = (r: Row) => planned.get(questKey(r.quest.title));
+  const planOf = (r: Row) => { const id = objectiveOf.get(r.quest.stepId); return id ? planned.get(questKey(id)) : undefined; };
   // Marked done here but not finished in the game (an optional quest that cannot be finished alone): said, and not in the game's points.
   const gameDone = questsDone ? new Set(questsDone.map(questKey)) : null;
   const notInGame = (r: Row) => r.status === 'done' && gameDone !== null && !gameDone.has(questKey(r.quest.title));
