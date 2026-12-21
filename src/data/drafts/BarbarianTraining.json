@@ -121,6 +121,12 @@
         "inStep": true
       },
       {
+        "nameEn": "Anti-dragon shield",
+        "amount": 1,
+        "howToGet": "Free from Duke Horacio in Lumbridge Castle, or buy on the Grand Exchange: it cuts the mithril dragons' dragonfire to 10.",
+        "wikiItemId": 1540
+      },
+      {
         "nameEn": "Shark",
         "amount": 10,
         "wikiItemId": 385,

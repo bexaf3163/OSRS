@@ -24719,6 +24719,13 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Roe.png"
       },
       {
+        "nameEn": "Anti-dragon shield",
+        "amount": 1,
+        "howToGet": "Free from Duke Horacio in Lumbridge Castle, or buy on the Grand Exchange: it cuts the mithril dragons' dragonfire to 10.",
+        "wikiItemId": 1540,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Anti-dragon_shield.png"
+      },
+      {
         "nameEn": "Shark",
         "amount": 10,
         "howToGet": "Buy on the Grand Exchange: mithril dragons hit up to 28 in melee and 18 with magic. Preparation sizes the amount for your levels and armour.",
