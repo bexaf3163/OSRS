@@ -312,3 +312,19 @@ describe('brews', () => {
     expect(boosted.food.high).toBeLessThan(plain.food.high);
   });
 });
+
+describe('a combat spell cast in reach', () => {
+  // The foe still attacks, so food counts as in melee; the hits are the spell's (Earth Wave on a mithril dragon, weak to earth), and the runes pay for the casts.
+  const dragon = COMBAT_FOES.find((f) => f.name === 'Mithril dragon')!;
+  const mech = FIGHT_MECHANICS as Record<string, (typeof FIGHT_MECHANICS)[string]>;
+  mech['Mithril dragon (spell test)'] = { url: '', facts: [], spell: 'Earth Wave' };
+  const base = { levels: { attack: 75, strength: 75, defence: 75, hitpoints: 80, magic: 75 }, weapon: gearPieceByName('Staff of earth'), neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+  it('rolls the spell against the foe and counts the casts the runes must pay for', () => {
+    const cast = estimateFight({ ...base, foe: { ...dragon, name: 'Mithril dragon (spell test)' } })!;
+    expect(cast.spell).toBe('Earth Wave');
+    expect(cast.maxHit).toBeGreaterThan(19);
+    expect(cast.casts!.high).toBeGreaterThan(cast.casts!.mid);
+    const short = estimateFight({ ...base, foe: { ...dragon, name: 'Mithril dragon (spell test)' }, casts: 3 })!;
+    expect(short.cannot).toMatch(/pay for 3 casts of Earth Wave/);
+  });
+});

@@ -12,7 +12,7 @@ import { attackCounts, attacksToKill, chainDamage, COMBAT_FOES, foeLabel, hitCha
 import { THREATS } from '../../data/threats';
 import { FIGHT_MECHANICS, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
 import { nameKey } from '../items/itemKey';
-import { SPELLS, spellHit, STAFFS } from './magicPlan';
+import { ALL_SPELLS, spellHit, STAFFS } from './magicPlan';
 import { rangedHit } from './rangedAmmo';
 import { arrowsFor } from './rangedLoadout';
 
@@ -48,7 +48,7 @@ export interface FightEstimate {
   unmodelled: readonly string[];
   /** Modelled, and these levels and kit cannot win it (his regeneration outpaces the hits): more levels or kit change it. */
   cannot?: string;
-  /** Fought from a safespot with this spell (fightMechanics.json safespot): the casts it takes. */
+  /** Cast with this spell, from a safespot or in the foe's reach (fightMechanics.json safespot, spell): the casts it takes. */
   spell?: string;
   casts?: Range;
   /** The prayer that blocks every attack while the spell is cast (Kolodion's Protect from Magic). */
@@ -128,7 +128,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
     for (let pass = 0, restored = 0; pass < 6; pass++) {
       const level = (now: number, lost: number) => Math.min(now, Math.max(0, now - lost) + restored);
       const weakened = { ...foe, attackLevel: level(foe.attackLevel, drain('attack')), defenceLevel: level(foe.defenceLevel, drain('defence')) };
-      const hit = playerHit(inp, weapon, style, weakened, mech?.ammo);
+      const hit = playerHit(inp, weapon, style, weakened, mech?.ammo, mech?.spell);
       if (!hit) { settled = null; break; }
       const max = hit.maxHit + bonus;
       let hp = Math.ceil(Math.max(1, foe.hitpoints + (mech?.heals ?? 0) - drain('hitpoints')) / multiplier);
@@ -168,7 +168,14 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
 interface Hit { hitChance: number; maxHit: number; speed: number }
 /** The player's hit: melee with the weapon in the style, or a bow's rapid shots with the worn arrows (rangedAmmo.rangedHit), one style only.
  * A fight's own bow and arrow (fightMechanics.json ammo) replace the worn weapon and arrows. */
-function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle, foe: CombatFoe, ammo?: FightMechanics['ammo']): Hit | null {
+function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle, foe: CombatFoe, ammo?: FightMechanics['ammo'], spell?: string): Hit | null {
+  // A spell cast in the foe's reach (fightMechanics.json spell): the worn magic attack bonus counts, armour that lowers it too, one cast every 5 ticks.
+  if (spell) {
+    const known = ALL_SPELLS.find((s) => s.name === spell);
+    const bonus = [weapon, inp.neck, ...inp.armour].reduce((n, p) => n + (p?.attack.magic ?? 0), 0);
+    const h = known && style === 'accurate' && inp.levels.magic !== undefined ? spellHit(known, inp.levels.magic, bonus, foe) : null;
+    return h ? { hitChance: h.chance, maxHit: h.maxHit, speed: SPELL_TICKS * TICK } : null;
+  }
   const bow = ammo?.bow ?? (shootsOnly(weapon) ? weapon!.name : null);
   if (bow === null) return meleeAs({ attack: inp.levels.attack, strength: inp.levels.strength, defence: inp.levels.defence }, weapon, inp.neck, style, foe);
   const arrow = ammo?.item ?? inp.ammo;
@@ -259,10 +266,15 @@ function rollFight(input: FightInput): FightEstimate | null {
   const unmodelled = [...extra.map(hit => `additional attack: ${hit}`),
     ...(finisher.length ? [`the killing blow needs ${finisher.join(' and ')} in the inventory, and this step does not carry ${finisher.length > 1 ? 'them' : 'it'}`] : []),
     ...(mech?.weapon && !gearPieceByName(mech.weapon.item) ? [`no combat data for ${mech.weapon.item}`] : []),
+    ...(mech?.spell && !ALL_SPELLS.some((s) => s.name === mech.spell) ? [`no spell data for ${mech.spell}`] : []),
+    ...(mech?.spell && inp.levels.magic === undefined ? ['unread Magic level'] : []),
     ...(inp.unknownPieces ? ['worn equipment without verified combat bonuses'] : []),
     ...(foe.attackStyle === 'magic' && inp.levels.magic === undefined ? ['unread Magic level for incoming magic defence'] : []),
     ...(foe.maxHit > 0 && !['stab', 'slash', 'crush', 'melee', 'magic', 'ranged'].includes(foe.attackStyle) ? [`unsupported incoming ${foe.attackStyle} attack model`] : [])];
-  const cannot = parts.includes('cannot') ? `your hits do not outpace ${foeLabel(foe)}'s regeneration with these levels and this weapon` : undefined;
+  // A spell cast in reach takes a cast an attack on the main opponent, which the step's runes pay for.
+  const casts = mech?.spell && best ? spread(best.atkMean, best.atkVar, margin) : undefined;
+  const unpaid = casts && inp.casts !== undefined && casts.high > inp.casts ? `the step's runes pay for ${inp.casts} casts of ${mech!.spell}; up to ${Math.ceil(casts.high)} may be needed` : undefined;
+  const cannot = (parts.includes('cannot') ? `your hits do not outpace ${foeLabel(foe)}'s regeneration with these levels and this weapon` : undefined) ?? unpaid;
   // A prayer that blocks every attack the foe can make at the player's distance: no damage while it is on.
   const prayer = mech?.prayer;
   const blocked = prayer && !prayer.leaves && !prayer.cut;
@@ -273,6 +285,7 @@ function rollFight(input: FightInput): FightEstimate | null {
     foe, style: best?.style ?? 'accurate', seconds: cannot ? NEVER : seconds, damage: cannot ? NEVER : blocked ? NONE : damage, food: cannot ? NEVER : blocked ? NONE : food, foodName: inp.food.name,
     hitChance: best?.chance ?? 0, maxHit: best?.max ?? 0, foeHitChance: best?.foeC ?? 0, worstHit: blocked ? 0 : worstHit,
     assumed: [...new Set(assumed)], extra, unmodelled, ...(cannot ?? unprayed ? { cannot: cannot ?? unprayed } : {}),
+    ...(casts && !cannot ? { spell: mech!.spell, casts } : {}),
     ...(shot.length && !cannot ? { shots: spread(sum('atkMean', shot), sum('atkVar', shot), margin) } : {}),
   };
 }
@@ -286,7 +299,7 @@ const SPELL_TICKS = 5;
 function fromSafespot(inp: FightInput, name: string, assumed: string[], prayer?: FightMechanics['prayer']): FightEstimate {
   if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, which the kit's prayer potions cover`);
   const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
-  const spell = SPELLS.find((s) => s.name === name);
+  const spell = ALL_SPELLS.find((s) => s.name === name);
   const magic = inp.levels.magic;
   const bonus = [inp.weapon, inp.neck, ...inp.armour].reduce((n, p) => n + Math.max(0, p?.attack.magic ?? 0), 0);
   const hit = spell && magic !== undefined ? spellHit(spell, magic, bonus, inp.foe) : null;
@@ -401,7 +414,7 @@ export function estimateStepFights(
   // A safespot spell's casts: the fewest its runes pay for, a rune the staff gives counted as endless (worn, or in the step's
   // kit: it is wielded to cast, and nothing reaches the player on the spot).
   const castsOf = (name: string) => {
-    const spell = SPELLS.find((s) => s.name === name);
+    const spell = ALL_SPELLS.find((s) => s.name === name);
     const paid = Object.entries(spell?.runes ?? {}).filter(([element]) => !(STAFFS[element] && (held(worn, STAFFS[element].name) || held(carried, STAFFS[element].name))))
       .map(([element, qty]) => Math.floor((step.itemsRequired ?? []).filter((item) => nameKey(item.nameEn) === nameKey(`${element} rune`))
         .reduce((n, item) => n + (typeof item.amount === 'number' ? item.amount : 0), 0) / qty));
@@ -416,7 +429,7 @@ export function estimateStepFights(
       foe, levels: { ...(lv as FightInput['levels']), ...(magic !== null ? { magic } : {}), ...(ranged !== null ? { ranged } : {}), ...(prayer !== null ? { prayer } : {}) },
       weapon, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
       armour, unknownPieces, food: f, carried, worn, company,
-      ...(FIGHT_MECHANICS[foe.name]?.safespot ? { casts: castsOf(FIGHT_MECHANICS[foe.name].safespot!.spell) } : {}),
+      ...(FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(FIGHT_MECHANICS[foe.name].safespot?.spell ?? FIGHT_MECHANICS[foe.name].spell!) } : {}),
     })).filter((x): x is FightEstimate => x !== null).sort((a, b) => a.seconds.mid - b.seconds.mid)[0];
     return e ? [e] : [];
   });

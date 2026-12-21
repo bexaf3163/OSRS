@@ -10,10 +10,13 @@ import { gearPieceByName } from './gearAdvisor';
 import type { GearPiece } from '../../types';
 import { hitChance, type CombatFoe } from './combatEstimate';
 
-export interface Spell { id: string; name: string; level: number; xp: number; runes: Record<string, number>; element: string }
+export interface Spell { id: string; name: string; level: number; xp: number; runes: Record<string, number>; element: string; members?: boolean; /** The max hit table, when not the id's last word (god spells). */ tier?: string }
 export interface Staff { name: string; id: number }
 
-export const SPELLS = spellsJson.spells as unknown as Spell[];
+/** Every spell, members combat spells (Wave, Surge, god spells) too: fights cast them by name. */
+export const ALL_SPELLS = spellsJson.spells as unknown as Spell[];
+/** The free spells the training plans with. */
+export const SPELLS = ALL_SPELLS.filter((s) => !s.members);
 /** The elemental combat spells: Strike, Bolt and Blast. */
 export const isCombatSpell = (s: Spell): boolean => /-(strike|bolt|blast)$/.test(s.id);
 export const STAFFS = spellsJson.staffs as Record<string, Staff>;
@@ -23,7 +26,7 @@ const TIERS = (spellsJson as unknown as { maxHit: Record<string, [number, number
  * the level unlocks, spells.json), accuracy from the worn magic attack bonus against its magic level and defence, and its elemental
  * weakness (OSRS Wiki Elemental weakness: that many percent more accuracy, and that share of the base max hit added). Null below the spell. */
 export function spellHit(spell: Spell, level: number, bonus: number, foe: CombatFoe): { maxHit: number; chance: number } | null {
-  const base = [...(TIERS[spell.id.slice(spell.id.lastIndexOf('-') + 1)] ?? [])].reverse().find(([from]) => from <= level)?.[1];
+  const base = [...(TIERS[spell.tier ?? spell.id.slice(spell.id.lastIndexOf('-') + 1)] ?? [])].reverse().find(([from]) => from <= level)?.[1];
   if (!base || level < spell.level) return null;
   const weak = foe.weakness?.element === spell.element ? foe.weakness.percent : 0;
   const roll = Math.floor(Math.max(0, (level + 8) * (bonus + 64)) * (100 + weak) / 100);

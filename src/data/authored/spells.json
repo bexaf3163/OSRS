@@ -3,7 +3,7 @@
   "checked": "2026-11-02",
   "note": "Level, XP and runes come from the wiki spell cards (Infobox Spell). Spells of the same tier hit equally hard, and the choice does not affect accuracy. The Varrock and Lumbridge teleports also come from the wiki's spell cards (Infobox Spell): 35 and 41 XP per cast.",
   "maxHit": {
-    "source": "OSRS Wiki, Wind Strike, Wind Bolt and Wind Blast: Damage (checked 2026-11-02). Every spell of a tier has the base max hit of the highest spell of that tier the Magic level unlocks.",
+    "source": "OSRS Wiki, Wind Strike, Wind Bolt and Wind Blast: Damage (checked 2026-11-02). Every spell of a tier has the base max hit of the highest spell of that tier the Magic level unlocks. Members combat spells: OSRS Wiki Wind Wave, Wind Surge and Saradomin Strike (checked 2026-12-22); a god spell hits up to 20, 30 with Charge and its god cape, which the estimate does not count.",
     "strike": [
       [
         1,
@@ -56,6 +56,48 @@
       [
         59,
         16
+      ]
+    ],
+    "wave": [
+      [
+        62,
+        17
+      ],
+      [
+        65,
+        18
+      ],
+      [
+        70,
+        19
+      ],
+      [
+        75,
+        20
+      ]
+    ],
+    "surge": [
+      [
+        81,
+        21
+      ],
+      [
+        85,
+        22
+      ],
+      [
+        90,
+        23
+      ],
+      [
+        95,
+        24
+      ]
+    ],
+    "god": [
+      [
+        60,
+        20
       ]
     ]
   },
@@ -200,6 +242,150 @@
         "death": 1
       },
       "element": "fire"
+    },
+    {
+      "id": "wind-wave",
+      "name": "Wind Wave",
+      "level": 62,
+      "xp": 36,
+      "runes": {
+        "air": 5,
+        "blood": 1
+      },
+      "element": "air",
+      "members": true
+    },
+    {
+      "id": "water-wave",
+      "name": "Water Wave",
+      "level": 65,
+      "xp": 37.5,
+      "runes": {
+        "water": 7,
+        "air": 5,
+        "blood": 1
+      },
+      "element": "water",
+      "members": true
+    },
+    {
+      "id": "earth-wave",
+      "name": "Earth Wave",
+      "level": 70,
+      "xp": 40,
+      "runes": {
+        "earth": 7,
+        "air": 5,
+        "blood": 1
+      },
+      "element": "earth",
+      "members": true
+    },
+    {
+      "id": "fire-wave",
+      "name": "Fire Wave",
+      "level": 75,
+      "xp": 42.5,
+      "runes": {
+        "fire": 7,
+        "air": 5,
+        "blood": 1
+      },
+      "element": "fire",
+      "members": true
+    },
+    {
+      "id": "wind-surge",
+      "name": "Wind Surge",
+      "level": 81,
+      "xp": 44.5,
+      "runes": {
+        "air": 7,
+        "wrath": 1
+      },
+      "element": "air",
+      "members": true
+    },
+    {
+      "id": "water-surge",
+      "name": "Water Surge",
+      "level": 85,
+      "xp": 46.5,
+      "runes": {
+        "water": 10,
+        "air": 7,
+        "wrath": 1
+      },
+      "element": "water",
+      "members": true
+    },
+    {
+      "id": "earth-surge",
+      "name": "Earth Surge",
+      "level": 90,
+      "xp": 48.2,
+      "runes": {
+        "earth": 10,
+        "air": 7,
+        "wrath": 1
+      },
+      "element": "earth",
+      "members": true
+    },
+    {
+      "id": "fire-surge",
+      "name": "Fire Surge",
+      "level": 95,
+      "xp": 50.5,
+      "runes": {
+        "fire": 10,
+        "air": 7,
+        "wrath": 1
+      },
+      "element": "fire",
+      "members": true
+    },
+    {
+      "id": "saradomin-strike",
+      "name": "Saradomin Strike",
+      "level": 60,
+      "xp": 35,
+      "runes": {
+        "air": 4,
+        "fire": 2,
+        "blood": 2
+      },
+      "element": "god",
+      "members": true,
+      "tier": "god"
+    },
+    {
+      "id": "claws-of-guthix",
+      "name": "Claws of Guthix",
+      "level": 60,
+      "xp": 35,
+      "runes": {
+        "fire": 1,
+        "blood": 2,
+        "air": 4
+      },
+      "element": "god",
+      "members": true,
+      "tier": "god"
+    },
+    {
+      "id": "flames-of-zamorak",
+      "name": "Flames of Zamorak",
+      "level": 60,
+      "xp": 35,
+      "runes": {
+        "fire": 4,
+        "blood": 2,
+        "air": 1
+      },
+      "element": "god",
+      "members": true,
+      "tier": "god"
     },
     {
       "id": "varrock-teleport",

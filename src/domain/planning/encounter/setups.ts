@@ -161,7 +161,9 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   // (Scrambled!, Dream Mentor) trains one skill of either kind, or its melee skills together.
   const safespots = stepFightFoes(step).map(foe => !!FIGHT_MECHANICS[foe.name]?.safespot);
   const spell = safespots.every(Boolean);
-  const melee = (spell ? ['magic'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
+  // A fight cast in the foe's reach (fightMechanics.json spell) changes with Magic, and with Defence against its hits.
+  const reach = stepFightFoes(step).every((foe) => !!FIGHT_MECHANICS[foe.name]?.spell);
+  const melee = (spell ? ['magic'] : reach ? ['magic', 'defence'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
   const single = !spell && safespots.some(Boolean) ? [...melee, 'magic'] : melee;
   const questsDone = new Set(Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id));
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.
