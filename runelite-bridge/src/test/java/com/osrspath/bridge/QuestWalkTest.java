@@ -222,7 +222,8 @@ public class QuestWalkTest
 		System.out.println("route walk: " + off + " places off the surface; with no way in: " + missing.size());
 		// The training steps went to the training engine (2.84.0); the one remaining underground anchor is checked.
 		// Lair of Tarn Razorlor (2.250.0) starts inside the lair, below the Haunted Mine, Hopespear's Will (2.252.0) in the goblin crypt and In Search of Knowledge in the Forthos Dungeon.
-		assertEquals("off-surface places walked", 9, off);
+		// Mage Arena I (2.253.0) starts at Kolodion in the arena cave, reached by the Wilderness lever.
+		assertEquals("off-surface places walked", 10, off);
 		assertEquals("route places underground with no known way in", new TreeSet<String>(), missing);
 	}
 }
