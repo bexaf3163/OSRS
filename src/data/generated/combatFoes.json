@@ -8253,6 +8253,117 @@
       "magicBonus": 110
     },
     {
+      "name": "Snothead (Hopespear's Will)",
+      "combat": 32,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 15,
+      "strengthLevel": 15,
+      "defenceLevel": 15,
+      "magicLevel": 15,
+      "attackBonus": 30,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "slash",
+      "maxHit": 4,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Snailfeet (Hopespear's Will)",
+      "combat": 56,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 30,
+      "strengthLevel": 30,
+      "defenceLevel": 30,
+      "magicLevel": 30,
+      "attackBonus": 32,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "melee",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Mosschin (Hopespear's Will)",
+      "combat": 88,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 50,
+      "strengthLevel": 50,
+      "defenceLevel": 50,
+      "magicLevel": 50,
+      "attackBonus": 34,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "melee",
+      "maxHit": 10,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Redeyes (Hopespear's Will)",
+      "combat": 121,
+      "members": true,
+      "hitpoints": 160,
+      "attackLevel": 70,
+      "strengthLevel": 70,
+      "defenceLevel": 70,
+      "magicLevel": 70,
+      "attackBonus": 36,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "melee",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Strongbones (Hopespear's Will)",
+      "combat": 184,
+      "members": true,
+      "hitpoints": 200,
+      "attackLevel": 90,
+      "strengthLevel": 90,
+      "defenceLevel": 90,
+      "magicLevel": 90,
+      "attackBonus": 38,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 5,
+        "magic": 5,
+        "ranged": 20
+      },
+      "attackStyle": "magic",
+      "maxHit": 18,
+      "speedTicks": 4,
+      "aggressive": true,
+      "magicBonus": 38
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

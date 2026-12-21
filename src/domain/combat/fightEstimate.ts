@@ -196,7 +196,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
   const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit } : input.foe;
   if (foe.hitpoints <= 0) return null;
-  const boost = mech?.boost;
+  const boost = mech?.boost?.item && !held(input.carried, mech.boost.item) ? undefined : mech?.boost;
   // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
   const raise = (k: 'attack' | 'strength' | 'defence', b: NonNullable<typeof boost>) => Math.floor((input.levels[k] + Math.floor((input.levels[k] * b.percent) / 100) + b.flat)
     * (b.prayers ? PRAYERS.filter((p) => p.kind === k && (input.levels.prayer ?? 1) >= p.level).pop()?.mult ?? 1 : 1));

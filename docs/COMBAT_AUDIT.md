@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-135 stages: 107 retained, 27 revised, 0 with a branch, 1 deferred.
+136 stages: 108 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -143,6 +143,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-142 Lair of Tarn Razorlor | quest-fight | yes | Tarn (69) | melee | Tarn | Lobster 10 | Retain |
 | S9-145 His Faithful Servants | quest-fight | yes | Verac the Defiled (115), Dharok the Wretched (115), Ahrim the Blighted (98), Torag the Corrupted (115), Karil the Tainted (98), Guthan the Infested (115) | melee | Verac the Defiled, Dharok the Wretched, Ahrim the Blighted, Torag the Corrupted, Karil the Tainted, Guthan the Infested | Shark 10 | Retain |
 | S9-147 The Final Dawn | quest-fight | yes | Emissary Enforcer (196), Lucius (160), Chimalli (160), Ennius Tullus (306), Augur Metzli (396) | melee | Emissary Enforcer, Lucius, Chimalli, Ennius Tullus, Augur Metzli | Shark 10 | Retain |
+| S9-148 Hopespear's Will | quest-fight | yes | Snothead (Hopespear's Will) (32), Snailfeet (Hopespear's Will) (56), Mosschin (Hopespear's Will) (88), Redeyes (Hopespear's Will) (121), Strongbones (Hopespear's Will) (184) | melee | Snothead (Hopespear's Will), Snailfeet (Hopespear's Will), Mosschin (Hopespear's Will), Redeyes (Hopespear's Will), Strongbones (Hopespear's Will) | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3201,4 +3202,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki The Final Dawn (rev 15437928), The Final Dawn/Quick guide (rev 15319387), Emissary Enforcer (rev 15344483), Lucius (rev 15204548), Chimalli (rev 15204547), Ennius Tullus (rev 15200470) and Augur Metzli (rev 15237755), read 2026-12-21.
+
+## S9-148 Hopespear's Will
+
+**Retain.** Hopespear's Will: refight the five Land of the Goblins high priests bare-handed and bury their bones in Yu'biusk.
+
+Assumptions:
+
+- Each priest is fought without weapons, armour or spells, and each can be its own trip (fightMechanics.json bare, trip).
+- Against Redeyes and Strongbones the estimate counts one carried super combat potion and the 15% boost prayers (fightMechanics.json boost).
+- Strongbones mixes three styles with no Wiki share, so no protection prayer is counted; his skoblins and stat drain are not counted.
+
+Alternatives:
+
+- Piety and Protect from Melee, which the Wiki strategy uses against Strongbones.
+
+Changed:
+
+- 2.252.0: new miniquest; the five priests are in combatFoes.json and fightMechanics.json under their own Hopespear's Will names.
+
+Evidence:
+
+- OSRS Wiki Hopespear's Will (rev 15431271), Snothead (rev 15386977), Snailfeet (rev 15412980), Mosschin (rev 15386979), Redeyes (rev 15386984) and Strongbones (rev 15386980), read 2026-12-21.
 

@@ -221,8 +221,8 @@ public class QuestWalkTest
 		}
 		System.out.println("route walk: " + off + " places off the surface; with no way in: " + missing.size());
 		// The training steps went to the training engine (2.84.0); the one remaining underground anchor is checked.
-		// Lair of Tarn Razorlor (2.250.0) starts inside the lair, below the Haunted Mine.
-		assertEquals("off-surface places walked", 7, off);
+		// Lair of Tarn Razorlor (2.250.0) starts inside the lair, below the Haunted Mine, and Hopespear's Will (2.252.0) in the goblin crypt.
+		assertEquals("off-surface places walked", 8, off);
 		assertEquals("route places underground with no known way in", new TreeSet<String>(), missing);
 	}
 }

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { allSteps } from '../src/data';
 
 // Items a quest itself hands out or the player gathers on the way: the route never buys them.
-const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven stout', "Nuff's certificate", 'Ardrigal', 'Snake weed', 'Volcanic sulphur', 'Dark essence block', 'Seal of Passage', 'Goutweed', "Rat's tail", 'Burnt meat', 'Research package', 'Blurite ore', 'Stake', 'Karamjan rum',
+const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven stout', 'Goblin potion(3)', "Nuff's certificate", 'Ardrigal', 'Snake weed', 'Volcanic sulphur', 'Dark essence block', 'Seal of Passage', 'Goutweed', "Rat's tail", 'Burnt meat', 'Research package', 'Blurite ore', 'Stake', 'Karamjan rum',
   'Maze key', "Glarial's pebble", 'Khazard helmet', 'Khazard armour', 'Hangover cure', 'Picture', 'Red vine worm', 'Excalibur', 'Ecto-token',
   'Druid pouch', 'Silver sickle (b)', 'Dramen staff', 'Rotten tomato', 'Asgarnian ale', 'Raw karambwanji', 'Phoenix feather', 'Dusty key', 'Pet kitten', 'Bucket of slime', 'Nettle tea', 'Ogre bow', 'Ogre bellows', 'Silverlight', 'Ring of Charos', 'Catspeak amulet', 'Ice gloves', 'Boots of lightness', 'Ice arrows', 'Pigeon cage', 'Trowel', 'Specimen brush', 'Ammo mould', 'Animate rock scroll', 'Rotten apple', 'Black dye', 'Chaos core', 'Brown apron', 'Insect repellent', "Beekeeper's hat", 'Magic insect net',
   // The mourner set is kept from Mourning's End Part I.
@@ -12,6 +12,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven st
   'Fishbowl helmet', 'Diving apparatus',
   // Wanted! leaves the Commorb; the dead sea slug lies in the Witchaven dungeon.
   'Commorb', 'Dead sea slug',
+  // Rasolo hands out the ring of visibility during Desert Treasure I.
+  'Ring of visibility',
   // My Arm's Big Adventure: Pollnivneach's kebab seller gives the hot sauce, and the camel trough yields the dung.
   'Red hot sauce', 'Ugthanki dung',
   // Freeing Sir Amik Varze: the vanilla pod grows in the Kharazi Jungle and the dramen branch is cut in the Entrana Dungeon.

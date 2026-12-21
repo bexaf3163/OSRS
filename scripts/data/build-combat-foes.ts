@@ -13,7 +13,8 @@ const OUT = `${root}src/data/generated/combatFoes.json`;
 /** The opponents whose fights are estimated, read from the data that names them so new content inherits them: the route
  * steps' foes and threats, the NPCs of the combat training methods, and the trainers' spots (scripts/data/trainers.defs.json). */
 const TRAINER_FOES = (JSON.parse(readFileSync(`${root}scripts/data/trainers.defs.json`, 'utf8')) as { spots: { foe: string }[] }).spots.map((s) => s.foe);
-const STEPS = JSON.parse(readFileSync(`${root}src/data/authored/steps.json`, 'utf8')) as { foes?: string[]; threats?: string[] }[];
+const STEPS = JSON.parse(readFileSync(`${root}src/data/authored/steps.json`, 'utf8')) as { title: string; foes?: string[]; threats?: string[] }[];
+const QUESTS = new Set(STEPS.map((s) => s.title));
 const METHODS = (JSON.parse(readFileSync(`${root}src/data/authored/trainingMethods.json`, 'utf8')) as { methods: { skill: string | string[]; npcNames?: string[] }[] }).methods;
 const COMBAT = new Set(['attack', 'strength', 'defence', 'ranged', 'magic']);
 /** Opponents a fight's mechanics say come first (fightMechanics.json company): estimated with it, so their numbers are needed too. */
@@ -82,7 +83,9 @@ export interface CombatFoe {
 const foes: CombatFoe[] = [];
 const problems: string[] = [];
 for (const page of PAGES) {
-  const f = fields(await wikitext(page));
+  // A route name "Foe (Quest)" with no page of its own is that foe under the quest's own fight rules (Hopespear's Will refights the Land of the Goblins priests bare-handed).
+  const own = /^(.*) \(([^)]+)\)$/.exec(page);
+  const f = fields(await wikitext(page).catch((e) => (own && QUESTS.has(own[2]) ? wikitext(own[1]) : Promise.reject(e))));
   const versions: string[] = [];
   for (let i = 1; f.has(`version${i}`); i++) versions.push(f.get(`version${i}`)!);
   const at = (key: string, i: number) => f.get(`${key}${i + 1}`) ?? f.get(key);

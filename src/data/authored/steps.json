@@ -23936,5 +23936,123 @@
         "questName": "The Final Dawn"
       }
     }
+  },
+  {
+    "id": "S9-148",
+    "stage": 9,
+    "type": "quest",
+    "title": "Hopespear's Will",
+    "qp": 0,
+    "requires": [
+      "S1-06",
+      "S9-121",
+      "S9-140",
+      "S9-90"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Hopespear's_Will",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Hopespear's_Will/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3742,4387,0",
+    "mapLocation": {
+      "x": 3742,
+      "y": 4387,
+      "plane": 0,
+      "label": "The crypt of the Goblin Temple"
+    },
+    "npc": {
+      "nameEn": "Hopespear",
+      "location": "The crypt of the Goblin Temple",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Hopespear"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Ghostspeak amulet",
+        "amount": 1,
+        "howToGet": "Kept from The Restless Ghost; if lost, Father Urhney in Lumbridge Swamp gives another.",
+        "wikiItemId": 552,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostspeak_amulet.png"
+      },
+      {
+        "nameEn": "Ring of visibility",
+        "amount": 1,
+        "howToGet": "Buy from Rasolo for 0 gp.",
+        "wikiItemId": 4657,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_visibility.png"
+      },
+      {
+        "nameEn": "Toadflax potion (unf)",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange: each makes a 3-dose goblin potion, and every entry into the crypt takes a dose.",
+        "wikiItemId": 3002,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Toadflax_potion_(unf).png"
+      },
+      {
+        "nameEn": "Goblin potion(3)",
+        "amount": 1,
+        "howToGet": "Made as in Land of the Goblins: pharmakos berries from the bush outside the temple on an unfinished toadflax potion.",
+        "wikiItemId": 26583,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Goblin_potion(3).png"
+      },
+      {
+        "nameEn": "Dramen staff",
+        "amount": 1,
+        "howToGet": "Kept from Lost City; cut another from the dramen tree under Entrana.",
+        "wikiItemId": 772,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dramen_staff.png"
+      },
+      {
+        "nameEn": "Super combat potion(4)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: Redeyes and Strongbones lower your Attack, Strength and Defence.",
+        "wikiItemId": 12695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: the Wiki keeps the boost prayers up with 2 to 3 against Strongbones.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: each priest can be its own trip, and preparation sizes the amount for your levels.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Snothead (Hopespear's Will)",
+      "Snailfeet (Hopespear's Will)",
+      "Mosschin (Hopespear's Will)",
+      "Redeyes (Hopespear's Will)",
+      "Strongbones (Hopespear's Will)"
+    ],
+    "reward": "0 QP, 38,750 Prayer XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Hopespear"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Ghostspeak amulet",
+        "Ring of visibility",
+        "Toadflax potion (unf)",
+        "Goblin potion(3)",
+        "Dramen staff",
+        "Super combat potion(4)",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Hopespear's Will"
+      }
+    }
   }
 ]

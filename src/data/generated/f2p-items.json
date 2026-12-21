@@ -11694,6 +11694,46 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Goblin_mail"
   },
   {
+    "id": 26587,
+    "nameEn": "Goblin potion(1)",
+    "examine": "1 dose of Goblin transmogrification potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Goblin_potion(1).png",
+    "value": 50,
+    "highAlch": 30,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Goblin_potion"
+  },
+  {
+    "id": 26585,
+    "nameEn": "Goblin potion(2)",
+    "examine": "2 doses of Goblin transmogrification potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Goblin_potion(2).png",
+    "value": 100,
+    "highAlch": 60,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Goblin_potion"
+  },
+  {
+    "id": 26583,
+    "nameEn": "Goblin potion(3)",
+    "examine": "3 doses of Goblin transmogrification potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Goblin_potion(3).png",
+    "value": 150,
+    "highAlch": 90,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Goblin_potion"
+  },
+  {
+    "id": 26581,
+    "nameEn": "Goblin potion(4)",
+    "examine": "4 doses of Goblin transmogrification potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Goblin_potion(4).png",
+    "value": 200,
+    "highAlch": 120,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Goblin_potion"
+  },
+  {
     "id": 1673,
     "nameEn": "Gold amulet (u)",
     "examine": "It needs a string so I can wear it.",
@@ -23962,6 +24002,25 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_life"
   },
   {
+    "id": 4657,
+    "nameEn": "Ring of visibility",
+    "examine": "A ring that allows you to see things that are normally invisible...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_visibility.png",
+    "value": 350,
+    "highAlch": 210,
+    "buyLocations": [
+      {
+        "shopName": "Rasolo",
+        "location": "",
+        "price": 0,
+        "stock": "∞",
+        "members": false
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_visibility"
+  },
+  {
     "id": 7646,
     "nameEn": "Rod of Ivandis",
     "examine": "A partially charged rod.",
@@ -29439,6 +29498,131 @@
     "highAlch": 135,
     "lowAlch": 90,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Super_attack"
+  },
+  {
+    "id": 12701,
+    "nameEn": "Super combat potion(1)",
+    "examine": "1 dose of super combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(1).png",
+    "value": 40,
+    "highAlch": 24,
+    "lowAlch": 16,
+    "dropSources": [
+      {
+        "monster": "Chaos Elemental",
+        "combatLevel": 305,
+        "rate": "1/5"
+      },
+      {
+        "monster": "Mad Angel",
+        "combatLevel": 270,
+        "rate": "16/150"
+      },
+      {
+        "monster": "Yama",
+        "combatLevel": 1238,
+        "rate": "7.5/95.11"
+      },
+      {
+        "monster": "Araxxor",
+        "combatLevel": 890,
+        "rate": "1/16"
+      },
+      {
+        "monster": "Hydra",
+        "combatLevel": 194,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Colossal Hydra",
+        "combatLevel": 309,
+        "rate": "4/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_combat_potion"
+  },
+  {
+    "id": 12699,
+    "nameEn": "Super combat potion(2)",
+    "examine": "2 doses of super combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(2).png",
+    "value": 90,
+    "highAlch": 54,
+    "lowAlch": 36,
+    "dropSources": [
+      {
+        "monster": "Grotesque Guardians",
+        "combatLevel": null,
+        "rate": "6/142"
+      },
+      {
+        "monster": "Vardorvis",
+        "combatLevel": 572,
+        "rate": "1/5.3"
+      },
+      {
+        "monster": "Duke Sucellus",
+        "combatLevel": 758,
+        "rate": "1/5.4"
+      },
+      {
+        "monster": "Kalphite Queen",
+        "combatLevel": 333,
+        "rate": "1/9"
+      },
+      {
+        "monster": "Spindel",
+        "combatLevel": 302,
+        "rate": "5/54"
+      },
+      {
+        "monster": "Callisto",
+        "combatLevel": 470,
+        "rate": "1/18"
+      },
+      {
+        "monster": "Vet'ion",
+        "combatLevel": 454,
+        "rate": "1/18"
+      },
+      {
+        "monster": "Venenatis",
+        "combatLevel": 464,
+        "rate": "1/18"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_combat_potion"
+  },
+  {
+    "id": 12697,
+    "nameEn": "Super combat potion(3)",
+    "examine": "3 doses of super combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(3).png",
+    "value": 170,
+    "highAlch": 102,
+    "lowAlch": 68,
+    "dropSources": [
+      {
+        "monster": "Mad Angel",
+        "combatLevel": 270,
+        "rate": "8/150"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_combat_potion"
+  },
+  {
+    "id": 12695,
+    "nameEn": "Super combat potion(4)",
+    "examine": "4 doses of super combat potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png",
+    "value": 250,
+    "highAlch": 150,
+    "lowAlch": 100,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_combat_potion"
   },
   {
     "id": 167,

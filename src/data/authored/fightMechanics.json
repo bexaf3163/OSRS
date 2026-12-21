@@ -818,6 +818,65 @@
       "facts": [
         "The Final Dawn: Augur Metzli (600 Hitpoints) casts and shoots, switching after her special every three attacks; praying against each style blocks her attacks, and her specials and enraged quadrant attack are dodged (OSRS Wiki Metzli, Teokan of Ranul rev 15237755, The Final Dawn quick guide rev 15319387)."
       ]
+    },
+    "Snothead (Hopespear's Will)": {
+      "url": "https://oldschool.runescape.wiki/w/Snothead",
+      "bare": true,
+      "trip": true,
+      "facts": [
+        "Hopespear's Will: Snothead (level 32, 50 Hitpoints) slashes up to 4 (OSRS Wiki Snothead rev 15386977).",
+        "Fought without weapons, armour or spells, or the bone is not dropped; you can leave the crypt to restock between priests (OSRS Wiki Hopespear's Will rev 15431271)."
+      ]
+    },
+    "Snailfeet (Hopespear's Will)": {
+      "url": "https://oldschool.runescape.wiki/w/Snailfeet",
+      "bare": true,
+      "trip": true,
+      "facts": [
+        "Hopespear's Will: Snailfeet (level 56, 80 Hitpoints) uses melee and ranged up to 6 (OSRS Wiki Snailfeet rev 15412980).",
+        "Fought without weapons, armour or spells, or the bone is not dropped; you can leave the crypt to restock between priests (OSRS Wiki Hopespear's Will rev 15431271)."
+      ]
+    },
+    "Mosschin (Hopespear's Will)": {
+      "url": "https://oldschool.runescape.wiki/w/Mosschin",
+      "bare": true,
+      "trip": true,
+      "facts": [
+        "Hopespear's Will: Mosschin (level 88, 120 Hitpoints) uses melee and magic up to 8 (OSRS Wiki Mosschin rev 15386979).",
+        "Fought without weapons, armour or spells, or the bone is not dropped; you can leave the crypt to restock between priests (OSRS Wiki Hopespear's Will rev 15431271)."
+      ]
+    },
+    "Redeyes (Hopespear's Will)": {
+      "url": "https://oldschool.runescape.wiki/w/Redeyes",
+      "bare": true,
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "prayers": true,
+        "item": "Super combat potion(4)"
+      },
+      "facts": [
+        "Hopespear's Will: Redeyes (level 121, 160 Hitpoints) uses melee and magic up to 14 and lowers Attack, Strength and Defence (OSRS Wiki Redeyes rev 15386984).",
+        "Fought without weapons, armour or spells, or the bone is not dropped; you can leave the crypt to restock between priests (OSRS Wiki Hopespear's Will rev 15431271).",
+        "The Wiki drinks super combat potions against the drain; the estimate counts one carried potion and the 15% boost prayers kept up with prayer potions (OSRS Wiki Hopespear's Will rev 15431271)."
+      ]
+    },
+    "Strongbones (Hopespear's Will)": {
+      "url": "https://oldschool.runescape.wiki/w/Strongbones",
+      "bare": true,
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "prayers": true,
+        "item": "Super combat potion(4)"
+      },
+      "facts": [
+        "Hopespear's Will: Strongbones (level 184, 200 Hitpoints) uses melee, magic and ranged up to 18, lowers Attack, Strength and Defence by 1 + 5% and summons level 29 skoblins, which are not counted (OSRS Wiki Strongbones rev 15386980).",
+        "Fought without weapons, armour or spells, or the bone is not dropped; you can leave the crypt to restock between priests (OSRS Wiki Hopespear's Will rev 15431271).",
+        "The Wiki prays Piety and Protect from Melee with 2 to 3 prayer potions and drinks super combat potions; the estimate counts one carried potion and the 15% boost prayers, and no protection prayer, because his attacks mix three styles with no Wiki share (OSRS Wiki Hopespear's Will rev 15431271)."
+      ]
     }
   }
 }

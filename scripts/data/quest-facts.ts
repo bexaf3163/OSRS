@@ -62,6 +62,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
   // SCP also annotates skill requirements inside unlock descriptions (e.g. Sailing 60), not just XP.
   // A miniquest with no rewards box (Lair of Tarn Razorlor) lists its XP in the Rewards section.
   Object.assign(xp, rewardXp(reward.rewards ?? rewardsSection(article.wikitext), article.title));
+  // With no rewards anywhere else, an XP table's total row is the reward (Hopespear's Will: "!colspan=2|Total||{{SCP|Prayer|38,750}}").
+  if (!Object.keys(xp).length) for (const m of article.wikitext.matchAll(/^!.*\|Total\|\|\{\{SCP\|(\w+)\|([\d,]+)\}\}/gim)) if (SKILLS.has(m[1].toLowerCase())) xp[m[1].toLowerCase()] = num(m[2]);
   // Only a direct reward bullet is immediate cash. Chest access, retrieval fees and later claims are not liquid quest rewards.
   let coins: number | null = 0;
   for (const line of (reward.rewards ?? '').split(/\r?\n/).filter(line => /\bcoins\b/i.test(line))) {

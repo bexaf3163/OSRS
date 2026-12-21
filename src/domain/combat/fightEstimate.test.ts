@@ -275,4 +275,11 @@ describe('brews', () => {
     expect(estimateStepFights(step, lv, bow)).toEqual([]);
     expect(estimateStepFights(step, lv, gearOf(['Mithril scimitar']))).toHaveLength(8);
   });
+
+  it('a bought boost counts only when the step carries its potion (Hopespear\'s Will)', () => {
+    const base = { foe: COMBAT_FOES.find((f) => f.name === "Strongbones (Hopespear's Will)")!, levels: { attack: 85, strength: 85, defence: 85, hitpoints: 85, prayer: 70 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+    const plain = estimateFight(base)!, boosted = estimateFight({ ...base, carried: ['Super combat potion(4)'] })!;
+    expect(boosted.seconds.mid).toBeLessThan(plain.seconds.mid);
+    expect(boosted.food.high).toBeLessThan(plain.food.high);
+  });
 });

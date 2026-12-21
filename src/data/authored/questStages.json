@@ -205136,6 +205136,350 @@
      ]
     }
    ]
+  },
+  "S9-148": {
+   "var": [
+    "varbit",
+    13619
+   ],
+   "route": [],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Enter the Goblin Cave next to the Fishing Guild. A plain of mud sphere will teleport you inside the cave.",
+       "s": "Enter the Goblin Cave next to the Fishing Guild.",
+       "k": "goToGoblinCave",
+       "at": [
+        2624,
+        3393,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2
+        ]
+       }
+      },
+      {
+       "t": "Drink the goblin potion.",
+       "s": "Drink the goblin potion.",
+       "k": "drinkGoblinPotion"
+      },
+      {
+       "t": "Go down the stairs to the goblin temple. WARNING: If you equip your items too early, you will turn back to human!",
+       "s": "Go down to the goblin temple. Keep your items unequipped.",
+       "k": "goDownStairs",
+       "at": [
+        2581,
+        9853,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43261
+        ]
+       }
+      },
+      {
+       "t": "Enter the door to the crypt. Don't equip your items yet!",
+       "s": "Enter the door to the crypt. Don't equip your items yet!",
+       "k": "openCryptDoor",
+       "at": [
+        3744,
+        4332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43088
+        ]
+       }
+      },
+      {
+       "t": "Equip your ring and ghostspeak item and talk to the ghost in the crypt.",
+       "s": "Equip the ring and ghostspeak item, then talk to the ghost.",
+       "k": "talkToGhost",
+       "at": [
+        3742,
+        4389,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11301
+        ]
+       }
+      },
+      {
+       "t": "Confirm to become a goblin. Your selection doesn't matter.",
+       "s": "Confirm to become a goblin. Your selection doesn't matter.",
+       "k": "confirmGoblin"
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Enter the Goblin Cave next to the Fishing Guild. A plain of mud sphere will teleport you inside the cave.",
+       "s": "Enter the Goblin Cave next to the Fishing Guild.",
+       "k": "goToGoblinCaveAfterStart",
+       "at": [
+        2624,
+        3393,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2
+        ]
+       }
+      },
+      {
+       "t": "Drink the goblin potion.",
+       "s": "Drink the goblin potion.",
+       "k": "drinkGoblinPotion"
+      },
+      {
+       "t": "Go down the stairs to the goblin temple.",
+       "s": "Go down the stairs to the goblin temple.",
+       "k": "goDownStairsAfterStart",
+       "at": [
+        2581,
+        9853,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43261
+        ]
+       }
+      },
+      {
+       "t": "Enter the door to the crypt.",
+       "s": "Enter the door to the crypt.",
+       "k": "openCryptDoorAfterStart",
+       "at": [
+        3744,
+        4332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43088
+        ]
+       }
+      },
+      {
+       "t": "Enter the door to the crypt. Don't equip your items yet!",
+       "s": "Enter the door to the crypt. Don't equip your items yet!",
+       "k": "openCryptDoor",
+       "at": [
+        3744,
+        4332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43088
+        ]
+       }
+      },
+      {
+       "t": "Unequip all weapons and armour (the ring of visibility and ghostspeak amulet can stay on but you MUST unequip Morytania legs). Say Strongbones's name at the north grave.",
+       "s": "Unequip all gear and say Strongbones's name at the north grave.",
+       "k": "sayNameStrongbones",
+       "at": [
+        3742,
+        4393,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43126
+        ]
+       }
+      },
+      {
+       "t": "Unequip all weapons and armour (the ring of visibility and ghostspeak amulet can stay on but you MUST unequip Morytania legs). Say Redeyes's name at the north-east grave.",
+       "s": "Unequip all gear and say Redeyes's name at the north-east grave.",
+       "k": "sayNameRedeyes",
+       "at": [
+        3746,
+        4389,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43125
+        ]
+       }
+      },
+      {
+       "t": "Unequip all weapons and armour (the ring of visibility and ghostspeak amulet can stay on but you MUST unequip Morytania legs). Say Mosschin's name at the north-west grave.",
+       "s": "Unequip all gear and say Mosschin's name at the north-west grave.",
+       "k": "sayNameMosschin",
+       "at": [
+        3738,
+        4389,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43124
+        ]
+       }
+      },
+      {
+       "t": "Unequip all weapons and armour (the ring of visibility and ghostspeak amulet can stay on but you MUST unequip Morytania legs). Say Snailfeet's name at the south-east grave.",
+       "s": "Unequip all gear and say Snailfeet's name at the south-east grave.",
+       "k": "sayNameSnailfeet",
+       "at": [
+        3746,
+        4385,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43123
+        ]
+       }
+      },
+      {
+       "t": "Unequip all weapons and armour (the ring of visibility and ghostspeak amulet can stay on but you MUST unequip Morytania legs). Say Snothead's name at the south-west grave.",
+       "s": "Unequip all gear and say Snothead's name at the south-west grave.",
+       "k": "sayNameSnothead",
+       "at": [
+        3738,
+        4385,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43122
+        ]
+       }
+      },
+      {
+       "t": "Pick up Strongbones's bone from the ground.",
+       "s": "Pick up Strongbones's bone from the ground.",
+       "k": "pickUpStrongbonesBone",
+       "has": "Strongbones' bone"
+      },
+      {
+       "t": "Pick up Redeyes's bone from the ground.",
+       "s": "Pick up Redeyes's bone from the ground.",
+       "k": "pickUpRedeyesBone",
+       "has": "Redeyes' bone"
+      },
+      {
+       "t": "Pick up Mosschin's bone from the ground.",
+       "s": "Pick up Mosschin's bone from the ground.",
+       "k": "pickUpMosschinBone",
+       "has": "Mosschin's bone"
+      },
+      {
+       "t": "Pick up Snailfeet's bone from the ground.",
+       "s": "Pick up Snailfeet's bone from the ground.",
+       "k": "pickUpSnailfeetBone",
+       "has": "Snailfeet's bone"
+      },
+      {
+       "t": "Pick up Snothead's bone from the ground.",
+       "s": "Pick up Snothead's bone from the ground.",
+       "k": "pickUpSnotheadBone",
+       "has": "Snothead's bone"
+      },
+      {
+       "t": "Defeat Strongbones WITHOUT using weapons, armour, or magic. He attacks using all 3 combat styles, lowers your attack, strength and defence. Ignore the level 29 Skoblins he spawns.",
+       "s": "Defeat Strongbones bare-handed. He uses 3 styles and drains stats.",
+       "k": "defeatStrongbones",
+       "hl": {
+        "npc": [
+         11273
+        ]
+       }
+      },
+      {
+       "t": "Defeat Redeyes WITHOUT using weapons, armour, or magic. He attacks using melee and magic, and lowers your attack, strength, and defence.",
+       "s": "Defeat Redeyes bare-handed. He uses melee and magic, drains stats.",
+       "k": "defeatRedeyes",
+       "hl": {
+        "npc": [
+         11272
+        ]
+       }
+      },
+      {
+       "t": "Defeat Mosschin WITHOUT using weapons, armour, or magic. He attacks using melee and magic.",
+       "s": "Defeat Mosschin bare-handed. He uses melee and magic.",
+       "k": "defeatMosschin",
+       "hl": {
+        "npc": [
+         11271
+        ]
+       }
+      },
+      {
+       "t": "Defeat Snailfeet WITHOUT using weapons, armour, or magic. He attacks using melee and range.",
+       "s": "Defeat Snailfeet bare-handed. He uses melee and range.",
+       "k": "defeatSnailfeet",
+       "hl": {
+        "npc": [
+         11270
+        ]
+       }
+      },
+      {
+       "t": "Defeat Snothead WITHOUT using weapons, armour, or magic. He attacks using melee.",
+       "s": "Defeat Snothead bare-handed. He attacks using melee.",
+       "k": "defeatSnothead",
+       "hl": {
+        "npc": [
+         11269
+        ]
+       }
+      },
+      {
+       "t": "Confirm to become a goblin. Your selection doesn't matter.",
+       "s": "Confirm to become a goblin. Your selection doesn't matter.",
+       "k": "confirmGoblin"
+      },
+      {
+       "t": "Take all five bones to Yu'Biusk. You must get there via fairy ring BLQ.",
+       "s": "Take all five bones to Yu'Biusk by fairy ring BLQ.",
+       "k": "goToYubiusk"
+      },
+      {
+       "t": "Bury Strongbones' bone.",
+       "s": "Bury Strongbones' bone.",
+       "k": "buryStrongbones"
+      },
+      {
+       "t": "Bury Redeyes' bone.",
+       "s": "Bury Redeyes' bone.",
+       "k": "buryRedeyes"
+      },
+      {
+       "t": "Bury Mosschin's bone.",
+       "s": "Bury Mosschin's bone.",
+       "k": "buryMosschin"
+      },
+      {
+       "t": "Bury Snailfeet's bone.",
+       "s": "Bury Snailfeet's bone.",
+       "k": "burySnailfeet"
+      },
+      {
+       "t": "Bury Snothead's bone.",
+       "s": "Bury Snothead's bone.",
+       "k": "burySnothead"
+      }
+     ]
+    }
+   ]
   }
  }
 }

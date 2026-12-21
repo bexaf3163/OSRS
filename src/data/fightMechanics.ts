@@ -47,8 +47,8 @@ export interface FightMechanics {
   hurtShare?: number;
   /** Its basic attack is this series of max hits, and a miss ends the series (the Moons of Peril: 4, 8, 20). */
   chain?: number[];
-  /** The fight area's free potion boosts Attack, Strength and Defence by flat + percent% (the moonlight potion); prayers: it also restores prayer, so the best boost prayers stay on. */
-  boost?: { flat: number; percent: number; prayers?: boolean };
+  /** The fight area's free potion boosts Attack, Strength and Defence by flat + percent% (the moonlight potion); prayers: it also restores prayer, so the best boost prayers stay on. With an item it is a bought potion that counts only when the step carries it (Hopespear's Will super combat). */
+  boost?: { flat: number; percent: number; prayers?: boolean; item?: string };
   /** The fight ends after this many of its attacks, hit or miss, and it cannot be killed (Vanstrom Klause in Darkness of Hallowvale). */
   withstand?: number;
   /** The quest kills this many of it one after another (A Soul's Bane's fear reapers, The Fremennik Isles' ice trolls). */
