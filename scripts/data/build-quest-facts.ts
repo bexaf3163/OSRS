@@ -20,8 +20,10 @@ for (const quest of quests) {
   const article = await wikiArticle(page), ids = quest.parts.length ? quest.parts : [step.id];
   const facts = { ...(step.activity ? activityFacts(article, ids, retrievedAt, step.activity) : questFacts(article, ids, retrievedAt)), members: step.membersOnly === true };
   // A step that only starts a quest still needs its requirements (the Legends' Guild admits only players who meet them all), but fights nothing and earns nothing.
-  items.push(/ \(the start only\)$/.test(step.title)
-    ? { ...facts, requirements: { ...facts.requirements, capabilities: [] }, rewards: { questPoints: 0, xp: {}, coins: 0 } } : facts);
+  // It keeps its own title once the whole quest is on the route too, so a quest that names the quest asks for the whole one.
+  const startOnly = / \(the start only\)$/.test(step.title);
+  items.push(startOnly
+    ? { ...facts, ...(steps.some((s) => s.title === facts.id) ? { id: step.title } : {}), requirements: { ...facts.requirements, capabilities: [] }, rewards: { questPoints: 0, xp: {}, coins: 0 } } : facts);
 }
 if (!items.length || new Set(items.map(q => q.id)).size !== quests.length) throw new Error('Incomplete or duplicated quest catalogue');
 writeFileSync(new URL('../../src/data/generated/questFacts.json', import.meta.url), JSON.stringify({ items }, null, 2) + '\n');

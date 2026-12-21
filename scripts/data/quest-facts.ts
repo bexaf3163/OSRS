@@ -70,6 +70,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // route's step for that quest, a start-only one too.
     if (/^\*+\s*(Started \[\[[^\]]+\]\]|\[\[[^\]]+\]\] started)\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     if (/^\*\s*(?:Completion of|Must have completed) the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
+    // A Kingdom Divided: "**The above quests all require the following quests to be completed:" heads the prerequisites' own prerequisites.
+    if (/^\*+\s*The above quests all require the following quests to be completed:?\s*$/i.test(line)) return consumed.add(i), [];
     const head = lines.slice(0, i).reverse().find(l => /^\*(?!\*)/.test(l)) ?? '';
     if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(line) || !/(?:Completion of|completed) the following quests?/i.test(head)) return [];
     consumed.add(i);

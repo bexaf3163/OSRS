@@ -108,7 +108,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: ['Letter', 'Statuette', 'Black mushroom', 'Black mushroom ink', 'Phoenix quill', 'Golem program', 'Display cabinet key', 'Strange implement'], partialDelivery: true, fromStartOnly: true,
   } },
   // The Male Slave keeps the desert shirt and robe; one bar and the feathers become the prototype dart. Spare bars cover failed attempts.
-  'The Tourist Trap': { revision: 15421894, flow: {
+  'The Tourist Trap': { revision: 15438146, flow: {
     consumes: [{ name: 'Desert shirt', count: 1 }, { name: 'Desert robe', count: 1 }, { name: 'Bronze bar', count: 1 }, { name: 'Feather', count: 10 }, { name: 'Shantay pass', count: 1 }], receives: [],
     unknownItems: ['Metal key', 'Slave shirt', 'Slave robe', 'Slave boots', 'Technical plans', 'Prototype dart tip', 'Prototype dart', 'Barrel', 'Ana in a barrel', 'Wrought iron key', 'Bedabin key'],
     uncertainReceipts: ['Bronze bar'], partialDelivery: true, fromStartOnly: true,
@@ -131,7 +131,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Bear fur', count: 1 }], receives: [], unknownItems: ['Soft clay', 'Clay head', 'Fur head', 'Bloody head'], partialDelivery: true, fromStartOnly: true,
   } },
   // Each of the ten drinks is paid for at the bar; the card stays a quest item.
-  "Alfred Grimhand's Barcrawl": { revision: 15366023, flow: {
+  "Alfred Grimhand's Barcrawl": { revision: 15438063, flow: {
     consumes: [{ name: 'Coins', count: 208 }], receives: [], unknownItems: ['Barcrawl card'], partialDelivery: true, fromStartOnly: true,
   } },
   // Thormac lends the cage; the jail key opens Velrak's cell and Velrak's dusty key is kept.
@@ -290,7 +290,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     partialDelivery: true, fromStartOnly: true,
   } },
   // The chisel is kept; the Zealot's key, glowing fungus and crystal are quest items, the lobsters are eaten against Treus Dayth.
-  'Haunted Mine': { revision: 15423529, flow: {
+  'Haunted Mine': { revision: 15438585, flow: {
     consumes: [], receives: [],
     unknownItems: ["Zealot's key", 'Glowing fungus', 'Innocent-looking key', 'Crystal'],
     uncertainReceipts: ['Lobster'],
@@ -345,7 +345,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Lobster', 'Chaos rune', 'Air rune'], partialDelivery: false, fromStartOnly: false,
   } },
   // The repairs, Aurel's crate and the silvthrill rod use up the materials; the tools and the sickle are kept.
-  'In Aid of the Myreque': { revision: 15419156, flow: {
+  'In Aid of the Myreque': { revision: 15438095, flow: {
     consumes: [{ name: 'Plank', count: 11 }, { name: 'Steel nails', count: 44 }, { name: 'Swamp paste', count: 1 }, { name: 'Raw mackerel', count: 10 },
       { name: 'Bronze axe', count: 10 }, { name: 'Tinderbox', count: 4 }, { name: 'Steel bar', count: 2 }, { name: 'Coal', count: 1 }, { name: 'Soft clay', count: 1 },
       { name: 'Rope', count: 1 }, { name: 'Silver bar', count: 1 }, { name: 'Mithril bar', count: 1 }, { name: 'Sapphire', count: 1 }, { name: 'Cosmic rune', count: 1 },
@@ -384,7 +384,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Trout'], partialDelivery: true, fromStartOnly: false,
   } },
   // The silver bar, bronze wire and thread go into the creature and the coins to the gardener; you keep the Ring of Charos (Garden of Tranquillity needs it).
-  'Creature of Fenkenstrain': { revision: 15385731, flow: {
+  'Creature of Fenkenstrain': { revision: 15438383, flow: {
     consumes: [{ name: 'Silver bar', count: 1 }, { name: 'Bronze wire', count: 3 }, { name: 'Thread', count: 5 }, { name: 'Coins', count: 50 }],
     receives: [{ name: 'Ring of Charos', count: 1, when: 'complete' }], unknownItems: ['Marble amulet', 'Obsidian amulet', 'Star amulet', 'Decapitated head', 'Pickled brain', 'Cavern key', 'Tower key', 'Conductor mould', 'Lightning conductor'],
     uncertainReceipts: ['Lobster'], partialDelivery: false, fromStartOnly: false,
@@ -421,7 +421,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Shortbow', 'Cake'], partialDelivery: false, fromStartOnly: false,
   } },
   // The altars turn the dramen staff into the lunar staff; the herbs go into the potion; the thread sews the clothes. Tools, talismans and the lantern stay.
-  'Lunar Diplomacy': { revision: 15432035, flow: {
+  'Lunar Diplomacy': { revision: 15438701, flow: {
     consumes: [{ name: 'Dramen staff', count: 1 }, { name: 'Guam leaf', count: 1 }, { name: 'Marrentill', count: 1 }, { name: 'Thread', count: 2 }],
     receives: [{ name: 'Seal of passage', count: 1, when: 'start' }],
     unknownItems: ['Lunar staff', 'Emerald lens', 'Emerald lantern', 'Suqah tooth', 'Suqah hide', 'Suqah leather', 'Lunar ore', 'Lunar bar', 'Lunar helm', 'Lunar torso', 'Lunar gloves', 'Lunar boots', 'Lunar legs', 'Lunar amulet', 'Lunar ring', 'Lunar cape', 'Special vial', 'Waking sleep vial', 'Seal of passage'],
@@ -502,7 +502,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // The six elemental runes go on the pillars; Golrie's pebble is kept for Roving Elves (Wiki tip); the rope may stay.
-  'Waterfall Quest': { revision: 15357907, flow: {
+  'Waterfall Quest': { revision: 15438234, flow: {
     consumes: [{ name: 'Air rune', count: 6 }, { name: 'Earth rune', count: 6 }, { name: 'Water rune', count: 6 }],
     receives: [{ name: "Glarial's pebble", count: 1, when: 'complete' }],
     unknownItems: ['Book on baxtorian', 'Large key', "Glarial's amulet", "Glarial's urn", 'Key (Waterfall Dungeon)'],
@@ -528,7 +528,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Rope', 'Bronze arrow', 'Chaos rune', 'Air rune', 'Lobster'], partialDelivery: false, fromStartOnly: false,
   } },
   // One lit arrow cuts the guide rope and a rope stays over the pit; everything else is found and used inside the pass.
-  'Underground Pass': { revision: 15432426, flow: {
+  'Underground Pass': { revision: 15438179, flow: {
     consumes: [{ name: 'Bronze arrow', count: 1 }, { name: 'Rope', count: 1 }],
     receives: [], unknownItems: ['Fire arrow', 'Plank', 'Orb of light', 'Railing', 'Unicorn horn', "Paladin's badge", "Witch's cat", 'Amulet of Doomion', 'Amulet of Holthion', 'Amulet of Othainian',
       'Bucket of dwarf brew', "Klank's gauntlets", "Iban's dove", "Zamorak robe", 'Doll of Iban', "Iban's shadow", "Iban's conscience", "Iban's ashes"],
@@ -602,7 +602,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Hammer', 'Tinderbox', "Book o' piracy"], partialDelivery: false, fromStartOnly: false,
   } },
   // Farmer Bea's equipment box gives the repellent, hat, net and snares; stings, feathers and darts are quest items.
-  'The Birds and the Wasps': { revision: 15407112, flow: {
+  'The Birds and the Wasps': { revision: 15437956, flow: {
     consumes: [], receives: [],
     unknownItems: ['Wasp sting', 'Brown feather', 'Wasp dart', 'Killer wasp dart'],
     uncertainReceipts: ['Insect repellent', "Beekeeper's hat", 'Magic insect net', 'Bird snare'], partialDelivery: false, fromStartOnly: false,
@@ -725,7 +725,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // 30 coins are spent on the way; the pickaxe stays and the landing site materials are optional.
-  'The Heart of Darkness': { revision: 15391669, flow: {
+  'The Heart of Darkness': { revision: 15438225, flow: {
     consumes: [{ name: 'Coins', count: 30 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
@@ -795,7 +795,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Fairytale I - Growing Pains': { revision: 15432795, flow: { consumes: [{ name: 'Secateurs', count: 1 }],
     receives: [{ name: 'Magic secateurs', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Harpert takes the coins, the tablet enchants the sickle and the rod becomes the flail. Vertida kills the abomination.
-  'A Taste of Hope': { revision: 15437472, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [],
+  'A Taste of Hope': { revision: 15438484, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [],
     unknownItems: ['Rod of Ivandis'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The crossbow and mith grapple only cross the river and are kept; the key, discs and crystal chime are made or found in the quest.
   'The Path of Glouphrie': { revision: 15374620, flow: { consumes: [], receives: [], unknownItems: ['Key (Tree Gnome Village Dungeon)', 'Crystal chime'],
@@ -803,7 +803,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // Leaves, branches, dew and sticks are gathered on the island and the bronze axe lies there; nothing is bought or kept.
   'A Shell of a Friend': { revision: 15418709, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Two wish-list bones come from a cow and a chicken; the dream runs take nothing, and the earmuffs lie in the asylum.
-  'Rag and Bone Man III': { revision: 15437020, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  'Rag and Bone Man III': { revision: 15438046, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Cyrisus eats from the three sacks; the goutweed and astral rune go into the dream potion. The seal, tools and staff are kept.
   // The goutweed is untradeable and taken from the Troll Stronghold storeroom inside the quest, so it is not an input brought in (like Sir Amik's pod).
   'Dream Mentor': { revision: 15350904, flow: { consumes: [{ name: 'Cabbages(10)', count: 1 }, { name: 'Potatoes(10)', count: 1 }, { name: 'Onions(10)', count: 1 },

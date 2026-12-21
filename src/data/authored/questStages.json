@@ -18636,7 +18636,12 @@
         9896,
         0
        ],
-       "k": "bringDrezelEssence"
+       "k": "bringDrezelEssence",
+       "hl": {
+        "npc": [
+         9636
+        ]
+       }
       }
      ],
      "go": {
@@ -31761,7 +31766,12 @@
       {
        "t": "Bring Auguste the 8 sandbags, 10 silk, a bowl and the red and yellow dye.",
        "s": "Bring Auguste sandbags, silk, a bowl and both dyes.",
-       "k": "talkToAugusteWithDye"
+       "k": "talkToAugusteWithDye",
+       "hl": {
+        "npc": [
+         4715
+        ]
+       }
       }
      ]
     },
@@ -55715,7 +55725,12 @@
       {
        "t": "Talk to the mad skavid in his cave.",
        "s": "Talk to the mad skavid in his cave.",
-       "k": "talkToInsaneSkavid"
+       "k": "talkToInsaneSkavid",
+       "hl": {
+        "npc": [
+         4375
+        ]
+       }
       }
      ]
     },
@@ -80057,7 +80072,8 @@
        ],
        "hl": {
         "npc": [
-         4812
+         4812,
+         4810
         ]
        }
       }
@@ -80112,7 +80128,8 @@
        ],
        "hl": {
         "npc": [
-         4812
+         4812,
+         4810
         ]
        }
       }
@@ -102762,7 +102779,12 @@
       {
        "t": "Bring the lunar equipment to the Oneiromancer in the south-east of Lunar Isle.",
        "s": "Bring the lunar equipment to the Oneiromancer.",
-       "k": "bringItemsToOneiromancer"
+       "k": "bringItemsToOneiromancer",
+       "hl": {
+        "npc": [
+         3835
+        ]
+       }
       }
      ]
     },
@@ -139604,6 +139626,11 @@
        "t": "Add 3 ugthanki dung on My Arm's soil patch.",
        "s": "Add 3 ugthanki dung on My Arm's soil patch.",
        "k": "useUgthankiDung",
+       "hl": {
+        "obj": [
+         18867
+        ]
+       },
        "pre": [
         {
          "item": "Ugthanki dung",
@@ -139619,7 +139646,12 @@
       {
        "t": "Add 7 supercompost on My Arm's soil patch.",
        "s": "Add 7 supercompost on My Arm's soil patch.",
-       "k": "useCompost"
+       "k": "useCompost",
+       "hl": {
+        "obj": [
+         18867
+        ]
+       }
       }
      ],
      "go": {
@@ -148334,7 +148366,12 @@
       {
        "t": "Kill 10 ice trolls in the multicombat cave; honour guards help, and the Neitiznot shield cuts their thrown stones from 6 to 2.",
        "s": "Kill 10 ice trolls in the multicombat cave.",
-       "k": "killTrolls"
+       "k": "killTrolls",
+       "hl": {
+        "npc": [
+         5824
+        ]
+       }
       },
       {
        "t": "Cross the rope bridge. Be prepared to fight the Ice Troll King. Use the Protect from Magic prayer for the fight.",
@@ -148404,7 +148441,12 @@
       {
        "t": "Kill 10 ice trolls in the multicombat cave; honour guards help, and the Neitiznot shield cuts their thrown stones from 6 to 2.",
        "s": "Kill 10 ice trolls in the multicombat cave.",
-       "k": "killTrolls"
+       "k": "killTrolls",
+       "hl": {
+        "npc": [
+         5824
+        ]
+       }
       },
       {
        "t": "Cross the rope bridge. Be prepared to fight the Ice Troll King. Use the Protect from Magic prayer for the fight.",
@@ -148474,7 +148516,12 @@
       {
        "t": "Kill 10 ice trolls in the multicombat cave; honour guards help, and the Neitiznot shield cuts their thrown stones from 6 to 2.",
        "s": "Kill 10 ice trolls in the multicombat cave.",
-       "k": "killTrolls"
+       "k": "killTrolls",
+       "hl": {
+        "npc": [
+         5824
+        ]
+       }
       },
       {
        "t": "Cross the rope bridge. Be prepared to fight the Ice Troll King. Use the Protect from Magic prayer for the fight.",

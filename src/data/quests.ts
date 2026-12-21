@@ -11,13 +11,14 @@ function questName(step: Step): string {
 /**
  * A quest step without points is part of the next quest with points in the same stage if it has no
  * quest of its own (Quick guide) or it is the same quest: S5-01...S5-08 is Dragon Slayer I.
- * Otherwise it is a separate quest without points: the Fairytale II start, the beginning of Recipe for Disaster.
+ * Otherwise it is a separate quest without points: the Fairytale II start, the beginning of Recipe for Disaster, an activity step.
  */
 export function deriveQuests(steps: Step[]): Quest[] {
   const quests = steps.filter((s) => s.type === 'quest');
   const partOf = new Map<string, string>();
   quests.forEach((s, i) => {
-    if (s.qp) return;
+    // An activity (the first farming contract) is an objective of its own, not part of the quest after it.
+    if (s.qp || s.activity) return;
     const owner = quests.slice(i + 1).find((q) => q.stage === s.stage && q.qp);
     if (owner && (!s.quickGuideUrl || questName(s) === questName(owner))) partOf.set(s.id, owner.id);
   });

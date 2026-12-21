@@ -768,6 +768,13 @@ class Interp:
         # super(...) — the first: new ConditionalStep(..., defaultStep)
         if s[0] == 'expr' and s[1][0] == 'call' and s[1][1] is None and s[1][2] == 'super':
             args = [self.ev(a) for a in s[1][3]]
+            if st.kind != 'cond':
+                # super(questHelper, npc, point, text, ...) of a step that only adds dialogue (TellAboutMurder in Secrets of the North).
+                st.typ = cls.get('extends') or st.typ
+                st.wp = next((a for a in args if isinstance(a, WP)), None)
+                st.ids = [a for a in args[1:] if isinstance(a, int) and not isinstance(a, bool)]
+                st.text = next((a for a in args if isinstance(a, str)), None)
+                return
             for a in args[1:]:
                 if isinstance(a, Step):
                     st.default = a
