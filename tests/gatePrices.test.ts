@@ -14,6 +14,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven st
   'Commorb', 'Dead sea slug',
   // Rasolo hands out the ring of visibility during Desert Treasure I.
   'Ring of visibility',
+  // Forthos Dungeon monsters drop the tattered pages for In Search of Knowledge (fundingMethods.json supply method).
+  'Tattered sun page', 'Tattered moon page', 'Tattered temple page',
   // My Arm's Big Adventure: Pollnivneach's kebab seller gives the hot sauce, and the camel trough yields the dung.
   'Red hot sauce', 'Ugthanki dung',
   // Freeing Sir Amik Varze: the vanilla pod grows in the Kharazi Jungle and the dramen branch is cut in the Entrana Dungeon.

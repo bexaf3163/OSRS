@@ -205480,6 +205480,215 @@
      ]
     }
    ]
+  },
+  "S9-149": {
+   "var": [
+    "varbit",
+    8403
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Talk to Brother Aimeri in the southern part of the Forthos Dungeon (by the entrance to Sarachnis).",
+      "Use all 5 pieces of your food on him.",
+      "Talk to Brother Aimeri again, and ask who are you to start the miniquest. Dialogue:",
+      "Protect from Magic and then run west through the long hallway to the room with Undead Druids.",
+      "Search the bookshelves until you have all three tomes:",
+      "Collect 4 of each tattered sun, moon and temple page by killing any monsters in the Forthos Dungeon. Put them in the corresponding tomes.",
+      "Go to the Arceuus Library",
+      "Use the tomes on Logosia",
+      "Congratulations, miniquest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Enter the Forthos Dungeon.",
+       "s": "Enter the Forthos Dungeon.",
+       "k": "enterDungeon",
+       "at": [
+        1702,
+        3574,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34862
+        ]
+       }
+      },
+      {
+       "t": "Cut through the web to the south, and use 5 pieces of food on Aimeri there.",
+       "s": "Cut through the web south and use 5 food on Aimeri.",
+       "k": "useFoodOnAimeri",
+       "at": [
+        1840,
+        9926,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8704
+        ]
+       }
+      },
+      {
+       "t": "Talk to Aimeri again.",
+       "s": "Talk to Aimeri again.",
+       "k": "talkToAimeriAgain",
+       "at": [
+        1840,
+        9926,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8705
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Kill any monsters in the Forthos Dungeon for pages for the tomes. You'll need 4 page for each tome.",
+       "s": "Kill Forthos Dungeon monsters for 4 pages for each tome.",
+       "k": "enterDungeonAgain",
+       "at": [
+        1702,
+        3574,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34862
+        ]
+       }
+      },
+      {
+       "t": "Search the musty bookshelves to the west of Aimeri for the tomes of moon, sun, and temple.",
+       "s": "Search the musty bookshelves west of Aimeri for the three tomes.",
+       "k": "searchBookcasesForTemple",
+       "at": [
+        1796,
+        9935,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34849
+        ]
+       }
+      },
+      {
+       "t": "Search the musty bookshelves to the west of Aimeri for the tomes of moon, sun, and temple.",
+       "s": "Search the musty bookshelves west of Aimeri for the three tomes.",
+       "k": "searchBookcasesForSun",
+       "at": [
+        1805,
+        9935,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34847
+        ]
+       }
+      },
+      {
+       "t": "Search the musty bookshelves to the west of Aimeri for the tomes of moon, sun, and temple.",
+       "s": "Search the musty bookshelves west of Aimeri for the three tomes.",
+       "k": "searchBookcasesForMoon",
+       "at": [
+        1804,
+        9943,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34848
+        ]
+       }
+      },
+      {
+       "t": "Kill any monsters in the Forthos Dungeon for pages for the tomes. You'll need to use 4 pages on each tome.",
+       "s": "Use 4 pages on each tome. Forthos Dungeon monsters drop them.",
+       "k": "getPages"
+      },
+      {
+       "t": "Give the tomes to Logosia in the Arceuus library.",
+       "s": "Give the tomes to Logosia in the Arceuus library.",
+       "k": "useMoonOnLogosia",
+       "at": [
+        1633,
+        3808,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7044
+        ]
+       }
+      },
+      {
+       "t": "Give the tomes to Logosia in the Arceuus library.",
+       "s": "Give the tomes to Logosia in the Arceuus library.",
+       "k": "useSunOnLogosia",
+       "at": [
+        1633,
+        3808,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7044
+        ]
+       }
+      },
+      {
+       "t": "Give the tomes to Logosia in the Arceuus library.",
+       "s": "Give the tomes to Logosia in the Arceuus library.",
+       "k": "useTempleOnLogosia",
+       "at": [
+        1633,
+        3808,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7044
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Logosia in the Arceuus library.",
+       "s": "Talk to Logosia in the Arceuus library.",
+       "k": "talkToLogosia",
+       "at": [
+        1633,
+        3808,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7044
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

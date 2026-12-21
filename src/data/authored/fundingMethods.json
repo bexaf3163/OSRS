@@ -14805,6 +14805,140 @@
       ]
     },
     {
+      "id": "forthos-baby-red-dragons-tattered-pages",
+      "title": "Kill baby red dragons in the Forthos Dungeon for tattered pages",
+      "family": "combat",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "Forthos Dungeon monsters drop a tattered page 1 in 25 kills, always the kind you have fewest of; In Search of Knowledge takes four of each.",
+      "requirements": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": {
+            "id": 23512,
+            "name": "Tattered sun page"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            25
+          ],
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 23510,
+            "name": "Tattered moon page"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            25
+          ],
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 23514,
+            "name": "Tattered temple page"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            25
+          ],
+          "stack": true
+        }
+      ],
+      "rate": {
+        "unit": "kill",
+        "perHour": {
+          "slow": 30,
+          "typical": 45,
+          "fast": 60
+        },
+        "basis": "combat-model",
+        "assumes": "No published kill rate: the combat model times the kills with your gear; the fallback is the walker pace."
+      },
+      "trip": {
+        "bagSlots": 28,
+        "overheadSeconds": 60,
+        "note": "One trip: the Forthos Dungeon ruins south of Hosidius lead down to the Scorched Grotto."
+      },
+      "spot": {
+        "x": 1690,
+        "y": 3570,
+        "plane": 0,
+        "label": "Forthos Dungeon"
+      },
+      "bank": {
+        "x": 1674,
+        "y": 3615,
+        "plane": 0,
+        "label": "Hosidius Kitchen bank"
+      },
+      "saleSeconds": 0,
+      "risk": "medium",
+      "intensity": "moderate",
+      "marketDependence": "The pages cannot be traded; only the food is bought.",
+      "combat": {
+        "foe": "Baby red dragon",
+        "versions": [],
+        "food": [
+          "Trout",
+          "Salmon",
+          "Tuna",
+          "Lobster",
+          "Swordfish"
+        ]
+      },
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Take food and a slash weapon or knife for the webs."
+        },
+        {
+          "kind": "travel",
+          "text": "Enter the Forthos Dungeon from the ruins south of Hosidius and go to the Scorched Grotto in the south-east."
+        },
+        {
+          "kind": "perform",
+          "text": "Kill the baby red dragons in the alcove, away from the adult red dragons, until you have four pages of each kind."
+        },
+        {
+          "kind": "bank",
+          "text": "Leave the dungeon and bank in Hosidius."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Baby_red_dragon",
+          "title": "Baby red dragon",
+          "revision": 15199796,
+          "revisedAt": "2026-04-28",
+          "retrievedAt": "2026-12-21",
+          "used": "combat stats, the Forthos Dungeon spot and the 1/25 tattered page drop, always the page you have fewest of"
+        },
+        {
+          "url": "https://oldschool.runescape.wiki/w/In_Search_of_Knowledge",
+          "title": "In Search of Knowledge",
+          "revision": 15404530,
+          "revisedAt": "2026-11-17",
+          "retrievedAt": "2026-12-21",
+          "used": "12 pages, four of each kind; the alcove of two baby red dragons is safe from the adults"
+        }
+      ],
+      "verifiedAt": "2026-12-21",
+      "confidence": "LOW",
+      "assumptions": [
+        "The kill rate has no published figure; the combat model times the kills with your gear.",
+        "Each page is gathered on its own at 1 in 25, which adds to the 300 kills twelve pages take because a drop is always the kind you have fewest of.",
+        "The adult red dragons nearby and the bones and grubby keys are not counted."
+      ]
+    },
+    {
       "id": "cut-opals-crushed-gem",
       "title": "Cut uncut opals until one crushes",
       "family": "processing",

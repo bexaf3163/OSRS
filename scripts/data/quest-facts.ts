@@ -113,7 +113,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
   if (/\bhealth (?:recovery|regeneration)\b/i.test(requirements)) capabilities.push('regeneration');
   // Review each clause: recognising one skill must not hide another, unsupported prerequisite.
   const unparsed = lines.filter((_, i) => !consumed.has(i)).map(line => line.replace(/^\*+\s*/, '').trim()).filter(Boolean).filter(line => {
-    if (/^none\.?$/i.test(line)) return false;
+    // A recommendation after "None" is no requirement (In Search of Knowledge: "None - but a high [[combat level]] is recommended.").
+    if (/^none\b(?:\s*-\s*but .* recommended)?\.?$/i.test(line)) return false;
     // A bare {{Questreqstart}} (no parameter) marks a line too (The Writing's on the Wall); a footnote is about another quest
     // (The Great Brain Robbery: Cabin Fever's own Crafting level), which that quest's card states itself.
     const structure = line.replace(/\{\{(?:SCP|Questreq|Boostable|Questreqstart)(?:\|[^{}]*)?}}/gi, '')

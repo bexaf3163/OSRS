@@ -30410,6 +30410,114 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tarromin_potion_(unf)"
   },
   {
+    "id": 23510,
+    "nameEn": "Tattered moon page",
+    "examine": "A torn page detailing the religion of Ranul. Now where is the book?",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Tattered_moon_page.png",
+    "value": 1,
+    "dropSources": [
+      {
+        "monster": "Sarachnis",
+        "combatLevel": 318,
+        "rate": "1/5"
+      },
+      {
+        "monster": "Red dragon",
+        "combatLevel": 152,
+        "rate": "1/10"
+      },
+      {
+        "monster": "Undead Druid",
+        "combatLevel": 105,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Baby red dragon",
+        "combatLevel": 48,
+        "rate": "1/25"
+      },
+      {
+        "monster": "Temple Spider",
+        "combatLevel": 75,
+        "rate": "1/30"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Tattered_moon_page"
+  },
+  {
+    "id": 23512,
+    "nameEn": "Tattered sun page",
+    "examine": "A torn page detailing the religion of Ralos. Now where is the book?",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Tattered_sun_page.png",
+    "value": 1,
+    "dropSources": [
+      {
+        "monster": "Sarachnis",
+        "combatLevel": 318,
+        "rate": "1/5"
+      },
+      {
+        "monster": "Red dragon",
+        "combatLevel": 152,
+        "rate": "1/10"
+      },
+      {
+        "monster": "Undead Druid",
+        "combatLevel": 105,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Baby red dragon",
+        "combatLevel": 48,
+        "rate": "1/25"
+      },
+      {
+        "monster": "Temple Spider",
+        "combatLevel": 75,
+        "rate": "1/30"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Tattered_sun_page"
+  },
+  {
+    "id": 23514,
+    "nameEn": "Tattered temple page",
+    "examine": "A torn page detailing the existence of the Forthos Dungeon under Hosidius. Now where is the book?",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Tattered_temple_page.png",
+    "value": 1,
+    "dropSources": [
+      {
+        "monster": "Sarachnis",
+        "combatLevel": 318,
+        "rate": "1/5"
+      },
+      {
+        "monster": "Red dragon",
+        "combatLevel": 152,
+        "rate": "1/10"
+      },
+      {
+        "monster": "Undead Druid",
+        "combatLevel": 105,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Baby red dragon",
+        "combatLevel": 48,
+        "rate": "1/25"
+      },
+      {
+        "monster": "Temple Spider",
+        "combatLevel": 75,
+        "rate": "1/30"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Tattered_temple_page"
+  },
+  {
     "id": 13658,
     "nameEn": "Teleport card",
     "examine": "A card which has magical properties.",

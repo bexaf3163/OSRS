@@ -9252,6 +9252,33 @@
       "xpBonus": -75
     },
     {
+      "name": "Baby red dragon",
+      "version": "1",
+      "combat": 48,
+      "members": true,
+      "hitpoints": 50,
+      "attackLevel": 40,
+      "strengthLevel": 40,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 50,
+        "crush": 50,
+        "magic": 40,
+        "ranged": 30
+      },
+      "attackStyle": "slash",
+      "maxHit": 5,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
       "name": "Banshee",
       "combat": 23,
       "members": true,

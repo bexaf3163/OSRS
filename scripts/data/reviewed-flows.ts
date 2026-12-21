@@ -745,12 +745,12 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Mahogany plank', count: 5 }, { name: 'Bolt of cloth', count: 1 }, { name: 'Cadava berries', count: 1 }, { name: 'Rope', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Eblis takes the coins and supplies for the mirrors; the pot, the troll's cake and Dunstan's boots use the rest; the chest breaks lockpicks;
-  // the desert takes the Shantay passes. The ice gloves, facemask and tinderbox stay.
+  // the desert takes the Shantay passes. The ice gloves, facemask and tinderbox stay, and Rasolo trades the gilded cross for the ring of visibility.
   'Desert Treasure I': { revision: 15436801, flow: {
     consumes: [{ name: 'Coins', count: 650 }, { name: 'Magic logs', count: 12 }, { name: 'Steel bar', count: 6 }, { name: 'Molten glass', count: 6 },
       { name: 'Ashes', count: 1 }, { name: 'Charcoal', count: 1 }, { name: 'Blood rune', count: 1 }, { name: 'Bones', count: 1 }, { name: 'Silver bar', count: 1 },
       { name: 'Garlic powder', count: 1 }, { name: 'Spice', count: 1 }, { name: 'Cake', count: 1 }, { name: 'Climbing boots', count: 1 }, { name: 'Iron bar', count: 1 },
-      { name: 'Lockpick', count: 20 }, { name: 'Shantay pass', count: 10 }], receives: [],
+      { name: 'Lockpick', count: 20 }, { name: 'Shantay pass', count: 10 }], receives: [{ name: 'Ring of visibility', count: 1, when: 'complete' }],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The dwellberries and the ring of life go in the canopic jar; the pickaxe, crossbow, grapple and boots stay.
   'The Curse of Arrav': { revision: 15429622, flow: {

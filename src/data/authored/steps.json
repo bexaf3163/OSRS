@@ -24054,5 +24054,84 @@
         "questName": "Hopespear's Will"
       }
     }
+  },
+  {
+    "id": "S9-149",
+    "stage": 9,
+    "type": "quest",
+    "title": "In Search of Knowledge",
+    "qp": 0,
+    "requires": [],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/In_Search_of_Knowledge",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/In_Search_of_Knowledge/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1840,9926,0",
+    "mapLocation": {
+      "x": 1840,
+      "y": 9926,
+      "plane": 0,
+      "label": "Brother Aimeri"
+    },
+    "npc": {
+      "nameEn": "Brother Aimeri",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Brother_Aimeri"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: it cuts through the webs, as a slash weapon does.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Shrimps",
+        "amount": 5,
+        "howToGet": "Buy on the Grand Exchange: Brother Aimeri takes 5 pieces of fish, meat or vegetables.",
+        "wikiItemId": 315,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shrimps.png"
+      },
+      {
+        "nameEn": "Tattered sun page",
+        "amount": 4,
+        "howToGet": "Dropped 1 in 25 kills by Forthos Dungeon monsters, always the kind you have fewest of.",
+        "wikiItemId": 23512,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tattered_sun_page.png"
+      },
+      {
+        "nameEn": "Tattered moon page",
+        "amount": 4,
+        "howToGet": "Dropped 1 in 25 kills by Forthos Dungeon monsters, always the kind you have fewest of.",
+        "wikiItemId": 23510,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tattered_moon_page.png"
+      },
+      {
+        "nameEn": "Tattered temple page",
+        "amount": 4,
+        "howToGet": "Dropped 1 in 25 kills by Forthos Dungeon monsters, always the kind you have fewest of.",
+        "wikiItemId": 23514,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tattered_temple_page.png"
+      }
+    ],
+    "reward": "0 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Brother Aimeri"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Knife",
+        "Shrimps",
+        "Tattered sun page",
+        "Tattered moon page",
+        "Tattered temple page"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "In Search of Knowledge"
+      }
+    }
   }
 ]
