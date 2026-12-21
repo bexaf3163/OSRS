@@ -28,6 +28,8 @@ SUBQUESTS = {
     'Fairytale I - Growing Pains': 'FAIRYTALE_I__GROWING_PAINS',
     'Fairytale II - Cure a Queen': 'FAIRYTALE_II__CURE_A_QUEEN',
     'Knight Waves Training Ground': 'KNIGHT_WAVES_TRAINING_GROUNDS',
+    'Vale Totems (miniquest)': 'VALE_TOTEMS',
+    'The Enchanted Key': 'ENCHANTED_KEY',
     'Desert Treasure I': 'DESERT_TREASURE',
     'Perilous Moons': 'PERILOUS_MOON',
     'Recipe for Disaster/Freeing the Goblin generals': 'RECIPE_FOR_DISASTER_WARTFACE_AND_BENTNOZE',

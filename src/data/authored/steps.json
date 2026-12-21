@@ -23615,5 +23615,71 @@
         "questName": "Bear Your Soul"
       }
     }
+  },
+  {
+    "id": "S9-144",
+    "stage": 9,
+    "type": "quest",
+    "title": "Vale Totems",
+    "qp": 0,
+    "requires": [
+      "S9-18"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Vale_Totems_(miniquest)",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Vale_Totems_(miniquest)/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1367,3368,0",
+    "mapLocation": {
+      "x": 1367,
+      "y": 3368,
+      "plane": 0,
+      "label": "North-western Auburnvale"
+    },
+    "npc": {
+      "nameEn": "Ranulph",
+      "location": "North-western Auburnvale",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Ranulph"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Oak logs",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1521,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Oak_logs.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Funch's Fine Groceries in Grand Tree for 6 gp.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Oak shortbow (u)",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange, or fletch them from oak logs.",
+        "wikiItemId": 54,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Oak_shortbow_(u).png"
+      }
+    ],
+    "reward": "0 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Ranulph"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Oak logs",
+        "Knife",
+        "Oak shortbow (u)"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Vale Totems"
+      }
+    }
   }
 ]

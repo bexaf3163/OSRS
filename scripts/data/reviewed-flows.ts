@@ -46,7 +46,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Bread', count: 1 }, { name: 'Bucket of wax', count: 1 }, { name: 'Bat bones', count: 1 }], receives: [], unknownItems: ['Black candle'],
     ensures: ['Excalibur'], partialDelivery: false, fromStartOnly: true,
   } },
-  'Nature Spirit': { revision: 15372142, flow: {
+  'Nature Spirit': { revision: 15438775, flow: {
     // The silver sickle is blessed at the grotto; the druid pouch is first obtained here (Wiki Druid pouch). Both are kept.
     consumes: [{ name: 'Silver sickle', count: 1 }], receives: [], unknownItems: [],
     ensures: ['Silver sickle (b)', 'Druid pouch'], partialDelivery: false, fromStartOnly: true,

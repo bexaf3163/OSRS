@@ -82,11 +82,12 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     if (/^\*+\s*(Started \[\[[^\]]+\]\]|\[\[[^\]]+\]\] started)\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     // Lair of Tarn Razorlor: "The [[Haunted Mine]] quest is required to access [[Tarn's Lair]]."
     if (/^\*+\s*The \[\[[^\]]+\]\] quest is required to access \[\[[^\]]+\]\]\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
-    if (/^\*\s*(?:Completion of|Must have completed) the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
+    // Vale Totems writes "Completions of the following quests:".
+    if (/^\*\s*(?:Completions? of|Must have completed) the following quests?:?\s*$/i.test(line)) return consumed.add(i), [];
     // A Kingdom Divided: "**The above quests all require the following quests to be completed:" heads the prerequisites' own prerequisites.
     if (/^\*+\s*The above quests all require the following quests to be completed:?\s*$/i.test(line)) return consumed.add(i), [];
     const head = lines.slice(0, i).reverse().find(l => /^\*(?!\*)/.test(l)) ?? '';
-    if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(line) || !/(?:Completion of|completed) the following quests?/i.test(head)) return [];
+    if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(line) || !/(?:Completions? of|completed) the following quests?/i.test(head)) return [];
     consumed.add(i);
     return /^\*\*(?!\*)/.test(line) ? firstLink(line) : [];
   });
