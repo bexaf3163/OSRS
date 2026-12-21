@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-134 stages: 106 retained, 27 revised, 0 with a branch, 1 deferred.
+135 stages: 107 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -142,6 +142,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-141 Knight Waves Training Ground | quest-fight | yes | Sir Bedivere (110), Sir Pelleas (112), Sir Tristram (115), Sir Palomedes (118), Sir Lucan (120), Sir Gawain (122), Sir Kay (124), Sir Lancelot (127) | melee | Sir Bedivere, Sir Pelleas, Sir Tristram, Sir Palomedes, Sir Lucan, Sir Gawain, Sir Kay, Sir Lancelot | Monkfish 15 | Retain |
 | S9-142 Lair of Tarn Razorlor | quest-fight | yes | Tarn (69) | melee | Tarn | Lobster 10 | Retain |
 | S9-145 His Faithful Servants | quest-fight | yes | Verac the Defiled (115), Dharok the Wretched (115), Ahrim the Blighted (98), Torag the Corrupted (115), Karil the Tainted (98), Guthan the Infested (115) | melee | Verac the Defiled, Dharok the Wretched, Ahrim the Blighted, Torag the Corrupted, Karil the Tainted, Guthan the Infested | Shark 10 | Retain |
+| S9-147 The Final Dawn | quest-fight | yes | Emissary Enforcer (196), Lucius (160), Chimalli (160), Ennius Tullus (306), Augur Metzli (396) | melee | Emissary Enforcer, Lucius, Chimalli, Ennius Tullus, Augur Metzli | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3176,4 +3177,28 @@ Changed:
 Evidence:
 
 - OSRS Wiki His Faithful Servants (rev 15167680), Barrows/Strategies (rev 15435889) and the six brothers (revs 15199256 to 15412014), read 2026-12-21.
+
+## S9-147 The Final Dawn
+
+**Retain.** The Final Dawn: an Emissary Enforcer, Lucius and Chimalli together, Ennius Tullus, then Augur Metzli.
+
+Quest stage lines: 0.11, 3.0, 3.5, 4.3, 4.4, 4.5, 5.20, 6.1.
+
+Assumptions:
+
+- The Wiki strategies pray Protect from Magic against Lucius, Protect from Melee against Ennius Tullus and Protect from Magic against Augur Metzli (fightMechanics.json prayer).
+- Chimalli shoots while Lucius is prayed against, so her hits count unprotected; the Enforcer fight is its own trip.
+- Ennius Tullus heals 120 hitpoints once and takes melee only (fightMechanics.json heals, melee).
+
+Alternatives:
+
+- Ranged or Magic against Augur Metzli, which the Wiki strategy also gives.
+
+Changed:
+
+- 2.252.0: new quest; the five foes are in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki The Final Dawn (rev 15437928), The Final Dawn/Quick guide (rev 15319387), Emissary Enforcer (rev 15344483), Lucius (rev 15204548), Chimalli (rev 15204547), Ennius Tullus (rev 15200470) and Augur Metzli (rev 15237755), read 2026-12-21.
 

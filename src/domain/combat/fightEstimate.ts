@@ -129,7 +129,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
       const hit = playerHit(inp, weapon, style, weakened, mech?.ammo);
       if (!hit) { settled = null; break; }
       const max = hit.maxHit + bonus;
-      let hp = Math.ceil(Math.max(1, foe.hitpoints - drain('hitpoints')) / multiplier);
+      let hp = Math.ceil(Math.max(1, foe.hitpoints + (mech?.heals ?? 0) - drain('hitpoints')) / multiplier);
       if (mech?.regenTicks) {
         // The player's mean damage a tick (a successful 0 counted as 1, as the rolls below) against 1 hit point every regenTicks.
         const perTick = (hit.hitChance * (max * (max + 1) / 2 + 1)) / (max + 1) / (hit.speed / TICK);

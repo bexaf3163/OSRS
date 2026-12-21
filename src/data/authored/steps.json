@@ -23803,5 +23803,138 @@
         "questName": "Family Pest"
       }
     }
+  },
+  {
+    "id": "S9-147",
+    "stage": 9,
+    "type": "quest",
+    "title": "The Final Dawn",
+    "qp": 3,
+    "requires": [
+      "S9-116",
+      "S9-129"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Final_Dawn",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Final_Dawn/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1678,3168,0",
+    "mapLocation": {
+      "x": 1678,
+      "y": 3168,
+      "plane": 0,
+      "label": "The Sunrise Palace"
+    },
+    "npc": {
+      "nameEn": "Servius, Teokan of Ralos",
+      "location": "The Sunrise Palace",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Servius,_Teokan_of_Ralos"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Bones",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 526,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bones.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Found during the quest.",
+        "wikiItemId": 946,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Beer",
+        "amount": 1,
+        "howToGet": "Found during the quest.",
+        "wikiItemId": 1917,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Beer.png"
+      },
+      {
+        "nameEn": "Empty sack",
+        "amount": 1,
+        "howToGet": "Found during the quest.",
+        "wikiItemId": 5418,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Empty_sack.png"
+      },
+      {
+        "nameEn": "Wizard's mind bomb",
+        "amount": 1,
+        "howToGet": "Found during the quest.",
+        "wikiItemId": 1907,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Wizard's_mind_bomb.png"
+      },
+      {
+        "nameEn": "Steamforge brew",
+        "amount": 1,
+        "howToGet": "Found during the quest.",
+        "wikiItemId": 29412,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Steamforge_brew.png"
+      },
+      {
+        "nameEn": "Dwarven stout",
+        "amount": 1,
+        "howToGet": "Found during the quest.",
+        "wikiItemId": 1913,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dwarven_stout.png"
+      },
+      {
+        "nameEn": "Beer glass",
+        "amount": 1,
+        "howToGet": "Found during the quest.",
+        "wikiItemId": 1919,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Beer_glass.png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: the enforcer allows no prayer and Chimalli shoots while you pray against Lucius. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Emissary Enforcer",
+      "Lucius",
+      "Chimalli",
+      "Ennius Tullus",
+      "Augur Metzli"
+    ],
+    "reward": "3 QP, 55,000 Thieving XP, 25,000 Runecraft XP, 25,000 Fletching XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Servius, Teokan of Ralos"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "Yes, let's go."
+      ],
+      "highlightItems": [
+        "Bones",
+        "Knife",
+        "Beer",
+        "Empty sack",
+        "Wizard's mind bomb",
+        "Steamforge brew",
+        "Dwarven stout",
+        "Beer glass",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The Final Dawn"
+      }
+    }
   }
 ]

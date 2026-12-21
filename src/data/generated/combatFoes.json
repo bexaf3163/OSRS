@@ -8137,6 +8137,122 @@
       }
     },
     {
+      "name": "Emissary Enforcer",
+      "combat": 196,
+      "members": true,
+      "hitpoints": 126,
+      "attackLevel": 220,
+      "strengthLevel": 170,
+      "defenceLevel": 100,
+      "magicLevel": 80,
+      "attackBonus": 80,
+      "defence": {
+        "stab": 70,
+        "slash": 80,
+        "crush": 50,
+        "magic": 180,
+        "ranged": 100
+      },
+      "attackStyle": "slash",
+      "maxHit": 18,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Lucius",
+      "combat": 160,
+      "members": true,
+      "hitpoints": 180,
+      "attackLevel": 70,
+      "strengthLevel": 70,
+      "defenceLevel": 70,
+      "magicLevel": 200,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 90,
+        "slash": 120,
+        "crush": 120,
+        "magic": 200,
+        "ranged": 80
+      },
+      "attackStyle": "magic",
+      "maxHit": 24,
+      "speedTicks": 4,
+      "aggressive": true,
+      "magicBonus": 120
+    },
+    {
+      "name": "Chimalli",
+      "combat": 160,
+      "members": true,
+      "hitpoints": 180,
+      "attackLevel": 200,
+      "strengthLevel": 70,
+      "defenceLevel": 70,
+      "magicLevel": 60,
+      "attackBonus": 10,
+      "defence": {
+        "stab": 70,
+        "slash": 80,
+        "crush": 80,
+        "magic": 120,
+        "ranged": 120
+      },
+      "attackStyle": "ranged",
+      "maxHit": 24,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Ennius Tullus",
+      "combat": 306,
+      "members": true,
+      "hitpoints": 380,
+      "attackLevel": 280,
+      "strengthLevel": 210,
+      "defenceLevel": 75,
+      "magicLevel": 75,
+      "attackBonus": 90,
+      "defence": {
+        "stab": 70,
+        "slash": 60,
+        "crush": 50,
+        "magic": 100,
+        "ranged": 80
+      },
+      "attackStyle": "slash",
+      "maxHit": 22,
+      "speedTicks": 3,
+      "aggressive": true
+    },
+    {
+      "name": "Augur Metzli",
+      "combat": 396,
+      "members": true,
+      "hitpoints": 600,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 160,
+      "magicLevel": 180,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 60,
+        "slash": 80,
+        "crush": 70,
+        "magic": 100,
+        "ranged": 20
+      },
+      "attackStyle": "magic",
+      "maxHit": 28,
+      "speedTicks": 3,
+      "aggressive": true,
+      "weakness": {
+        "element": "earth",
+        "percent": 30
+      },
+      "magicBonus": 110
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

@@ -947,6 +947,10 @@ class Interp:
         if name.startswith('puzzleWrapStep'):
             w = Step('leaf')
             w.subs.append(st)
+            # The guide shows the puzzle's answer: the wrapper takes the wrapped step's place and text (The Final Dawn).
+            for attr in ('typ', 'wp', 'ids', 'text'):
+                if getattr(st, attr, None) is not None:
+                    setattr(w, attr, getattr(st, attr))
             for a in flat(args):
                 if isinstance(a, Step):
                     w.subs.append(a)

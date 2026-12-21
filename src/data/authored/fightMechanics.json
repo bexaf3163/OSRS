@@ -770,6 +770,54 @@
       "facts": [
         "His Faithful Servants fights all six Barrows brothers; the Wiki strategy prays Protect from Melee against Verac, but his hits can pass through prayer, so the estimate counts them unprotected (OSRS Wiki Barrows/Strategies rev 15435889, Verac the Defiled rev 15345458)."
       ]
+    },
+    "Emissary Enforcer": {
+      "url": "https://oldschool.runescape.wiki/w/Emissary_Enforcer",
+      "trip": true,
+      "facts": [
+        "The Final Dawn fights the enforcer after the hidden chest, where prayers and teleports do not work, so his slashes count unprotected; stepping away from his attacks is not counted (OSRS Wiki Emissary Enforcer rev 15344483, The Final Dawn quick guide rev 15319387)."
+      ]
+    },
+    "Lucius": {
+      "url": "https://oldschool.runescape.wiki/w/Lucius",
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere, as he only casts"
+      },
+      "facts": [
+        "The Final Dawn fights Lucius and Chimalli together after a bank trip; the Wiki kills Lucius first under Protect from Magic and dodges his special in the golden circles (OSRS Wiki Lucius rev 15204548, The Final Dawn quick guide rev 15319387). shortcut: Chimalli's shots while Lucius dies are not counted; replace them once fights with two attackers are modelled."
+      ]
+    },
+    "Chimalli": {
+      "url": "https://oldschool.runescape.wiki/w/Chimalli",
+      "facts": [
+        "The Final Dawn fights Chimalli beside Lucius; the Wiki alternates Protect from Magic and Missiles, so her arrows count unprotected, and her fire arrows are dodged (OSRS Wiki Chimalli rev 15204547, The Final Dawn quick guide rev 15319387)."
+      ]
+    },
+    "Ennius Tullus": {
+      "url": "https://oldschool.runescape.wiki/w/Ennius_Tullus",
+      "melee": true,
+      "heals": 120,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "next to him, as he only fights in melee"
+      },
+      "facts": [
+        "The Final Dawn: Ennius Tullus can only be hit with melee and fights in melee under Protect from Melee; at 0 he heals 120 and enrages, so the estimate deals 500; his Sunfire attacks are dodged (OSRS Wiki Ennius Tullus rev 15200470, The Final Dawn quick guide rev 15319387)."
+      ]
+    },
+    "Augur Metzli": {
+      "url": "https://oldschool.runescape.wiki/w/Metzli,_Teokan_of_Ranul",
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere, switching to Protect from Missiles when she shoots"
+      },
+      "facts": [
+        "The Final Dawn: Augur Metzli (600 Hitpoints) casts and shoots, switching after her special every three attacks; praying against each style blocks her attacks, and her specials and enraged quadrant attack are dodged (OSRS Wiki Metzli, Teokan of Ranul rev 15237755, The Final Dawn quick guide rev 15319387)."
+      ]
     }
   }
 }

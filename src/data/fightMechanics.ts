@@ -5,6 +5,8 @@ export interface FightMechanics {
   url: string;
   /** It restores 1 hit point every this many ticks. */
   regenTicks?: number;
+  /** Hitpoints the foe heals once in the fight, which the player must also deal (Ennius Tullus heals 120 at 0 and enrages). */
+  heals?: number;
   /** An item in the inventory that weakens it when the fight starts; its levels come back 1 every restoreTicks. */
   carried?: { item: string; drain: { hitpoints?: number; attack?: number; strength?: number; defence?: number }; restoreTicks: number; maxHitBonus?: number }[];
   /** Items the killing blow needs in the inventory. */

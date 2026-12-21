@@ -4742,6 +4742,71 @@
       "evidence": [
         "OSRS Wiki His Faithful Servants (rev 15167680), Barrows/Strategies (rev 15435889) and the six brothers (revs 15199256 to 15412014), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-147",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "The Final Dawn: an Emissary Enforcer, Lucius and Chimalli together, Ennius Tullus, then Augur Metzli.",
+      "enemies": [
+        {
+          "name": "Emissary Enforcer",
+          "level": 196,
+          "maxHit": 18,
+          "table": true
+        },
+        {
+          "name": "Lucius",
+          "level": 160,
+          "maxHit": 24,
+          "table": true
+        },
+        {
+          "name": "Chimalli",
+          "level": 160,
+          "maxHit": 24,
+          "table": true
+        },
+        {
+          "name": "Ennius Tullus",
+          "level": 306,
+          "maxHit": 22,
+          "table": true
+        },
+        {
+          "name": "Augur Metzli",
+          "level": 396,
+          "maxHit": 28,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.11",
+        "3.0",
+        "3.5",
+        "4.3",
+        "4.4",
+        "4.5",
+        "5.20",
+        "6.1"
+      ],
+      "assumptions": [
+        "The Wiki strategies pray Protect from Magic against Lucius, Protect from Melee against Ennius Tullus and Protect from Magic against Augur Metzli (fightMechanics.json prayer).",
+        "Chimalli shoots while Lucius is prayed against, so her hits count unprotected; the Enforcer fight is its own trip.",
+        "Ennius Tullus heals 120 hitpoints once and takes melee only (fightMechanics.json heals, melee)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Ranged or Magic against Augur Metzli, which the Wiki strategy also gives."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.252.0: new quest; the five foes are in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki The Final Dawn (rev 15437928), The Final Dawn/Quick guide (rev 15319387), Emissary Enforcer (rev 15344483), Lucius (rev 15204548), Chimalli (rev 15204547), Ennius Tullus (rev 15200470) and Augur Metzli (rev 15237755), read 2026-12-21."
+      ]
     }
   ]
 }

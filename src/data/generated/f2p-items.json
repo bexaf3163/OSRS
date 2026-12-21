@@ -9061,6 +9061,118 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dwarf_weed_potion_(unf)"
   },
   {
+    "id": 1913,
+    "nameEn": "Dwarven stout",
+    "examine": "A pint of thick dark beer.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dwarven_stout.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Rising Sun Inn",
+        "location": "Falador",
+        "owner": "Kaylee, Emily, Tina",
+        "price": 3,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "The Toad and Chicken",
+        "location": "Burthorpe Games Room",
+        "owner": "Sam, Rachael",
+        "price": 2,
+        "stock": 12,
+        "members": true
+      },
+      {
+        "shopName": "The Lighthouse Store",
+        "location": "Lighthouse",
+        "owner": "Jossik",
+        "price": 2,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "The Deeper Lode",
+        "location": "Lovakengj",
+        "owner": "Fuggy",
+        "price": 2,
+        "stock": 1,
+        "members": true
+      },
+      {
+        "shopName": "King's Axe Inn",
+        "location": "Western Keldagrim",
+        "owner": "Barman",
+        "price": 2,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "The Lost Pickaxe",
+        "location": "Cam Torum",
+        "owner": "Bartender",
+        "price": 2,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "Stick Your Ore Inn",
+        "location": "Mistrock",
+        "owner": "Bartender",
+        "price": 2,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "Deepfin Inn",
+        "location": "Deepfin Point",
+        "owner": "Brikka",
+        "price": 2,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "White Wolf Tunnel (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Rock Golem (monster)#Low level",
+        "combatLevel": null,
+        "rate": "13/78"
+      },
+      {
+        "monster": "Rock Golem (monster)#High level",
+        "combatLevel": null,
+        "rate": "13/128"
+      },
+      {
+        "monster": "Rockslug",
+        "combatLevel": 29,
+        "rate": "13/128"
+      },
+      {
+        "monster": "Giant rockslug",
+        "combatLevel": 86,
+        "rate": "13/128"
+      },
+      {
+        "monster": "Drink troll",
+        "combatLevel": 14,
+        "rate": "1/10"
+      },
+      {
+        "monster": "Dinky the drink troll",
+        "combatLevel": null,
+        "rate": "1/10"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dwarven_stout"
+  },
+  {
     "id": 2126,
     "nameEn": "Dwellberries",
     "examine": "Some rather pretty blue berries.",
@@ -27801,6 +27913,39 @@
     "value": 8,
     "highAlch": 4,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Stake"
+  },
+  {
+    "id": 29412,
+    "nameEn": "Steamforge brew",
+    "examine": "A dwarven delight from Cam Torum.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Steamforge_brew.png",
+    "value": 8,
+    "highAlch": 4,
+    "lowAlch": 3,
+    "buyLocations": [
+      {
+        "shopName": "The Lost Pickaxe",
+        "location": "Cam Torum",
+        "owner": "Bartender",
+        "price": 8,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "Stick Your Ore Inn",
+        "location": "Mistrock",
+        "owner": "Bartender",
+        "price": 8,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Cam Torum - upstairs in house east of Sonalo (members only)",
+      "Aldarin - on the bar of Stick Your Ore Inn in Mistrock (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Steamforge_brew"
   },
   {
     "id": 886,
