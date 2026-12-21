@@ -8517,6 +8517,33 @@
       "magicBonus": 0
     },
     {
+      "name": "Mithril dragon",
+      "combat": 304,
+      "members": true,
+      "hitpoints": 254,
+      "attackLevel": 268,
+      "strengthLevel": 268,
+      "defenceLevel": 268,
+      "magicLevel": 168,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 100,
+        "crush": 70,
+        "magic": 30,
+        "ranged": 90
+      },
+      "attackStyle": "stab",
+      "maxHit": 28,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

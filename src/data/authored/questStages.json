@@ -207942,6 +207942,5266 @@
      ]
     }
    ]
+  },
+  "S9-154": {
+   "var": [
+    "varbit",
+    9613
+   ],
+   "route": [
+    {
+     "title": "=Heavy rod fishing=",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about heavy rod fishing.Dialogue: \"What can I learn about the use of a fishing rod?\"",
+      "Search the barbarian bed to obtain a barbarian rod.",
+      "Catch a leaping fish at one of the nearby fishing spots.",
+      "Dissect the leaping fish with the knife to obtain roe. Keep the roe for later.",
+      "Talk to Otto again and tell him of your success.Dialogue: \"I've fished with a barbarian rod!\""
+     ]
+    },
+    {
+     "title": "=Barehanded fishing=",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about barehanded fishing.Dialogue: \"Please teach me of your cunning with harpoons.\"",
+      "Go to any fishing spot that requires a harpoon.",
+      "Talk to Otto again and tell him of your success.Dialogue: \"I've fished with my hands!\""
+     ]
+    },
+    {
+     "title": "=Lighting fires with a bow=",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about firemaking.Dialogue: \"I'm ready for your firemaking wisdom. Please instruct me.\"",
+      "Use the logs on the bow. See the table for skill requirements.",
+      "Talk to Otto again and tell him of your success.Dialogue: \"I've set fire to logs with a bow!\""
+     ]
+    },
+    {
+     "title": "=Pyre ships=",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about firemaking again.Dialogue: \"I have completed firemaking with a bow. What follows this?\"",
+      "Kill mithril dragons until one of them drops a set of chewed bones (3/128 drop rate).",
+      "Construct a funeral pyre at one of the pyre sites using the logs. Light it on fire."
+     ]
+    },
+    {
+     "title": "=Barehanded planting=",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about farming.Dialogue: \"How can I use my strength in the ways of agriculture?\"",
+      "Go to the farming patch and plant the seed you have.",
+      "Talk to Otto again and tell him of your success.Dialogue: \"I've planted seeds with my fists!\""
+     ]
+    },
+    {
+     "title": "=Pot-smashing=",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about farming again.Dialogue: \"Are there any other fist related farming activities I can learn?\"",
+      "Go to the farming patch and plant the sapling you have.",
+      "Talk to Otto again and tell him of your success.Dialogue: \"I've smashed a pot whilst farming!\""
+     ]
+    },
+    {
+     "title": "Smithing",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about spears.Dialogue: \"Tell me more about the use of spears.\"",
+      "Use one of the bronze bar and logs on the nearby barbarian anvil. Make only one bronze spear.",
+      "Ask Otto about spears again.Dialogue: \"Tell me more about the use of spears.\"",
+      "Ask Otto about hastae. Dialogue: \"What of the one-handed spears of which you spoke?\"",
+      "Use the other bronze bar and logs on the nearby barbarian anvil. Make a bronze hasta.",
+      "Ask Otto about hastae again. Dialogue: \"What of the one-handed spears of which you spoke?\""
+     ]
+    },
+    {
+     "title": "Herblore",
+     "steps": [
+      "Talk to Otto Godblessed and ask him about herblore.Dialogue: \"What was that secret knowledge of herblore we talked of?\"",
+      "Right-click \"Use\" the roe on the attack potion.",
+      "Talk to Otto again and tell him of your success.Dialogue: \"I've made a barbarian potion!\""
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about fishing.",
+       "k": "talkToOttoAboutFishing",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "searchBed",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "catchFish",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about your success.",
+       "s": "Return to Otto and tell him about your success.",
+       "k": "talkToOttoAfterFish",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about pyre ships.",
+       "k": "talkToOttoAboutPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Jump into the whirlpool north of Otto. Be prepared to fight mithril dragons.",
+       "s": "Jump into the whirlpool north of Otto, ready to fight mithril dragons.",
+       "k": "enterWhirlpool",
+       "at": [
+        2513,
+        3509,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Kill mithril dragons until you get some chewed bones.",
+       "s": "Kill mithril dragons until you get some chewed bones.",
+       "k": "killMithrilDragons",
+       "at": [
+        1773,
+        5348,
+        1
+       ],
+       "hl": {
+        "npc": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the south-east. Be ready to fight the mithril dragons!",
+       "s": "Climb the stairs to the south-east, ready for the mithril dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5344,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Pick up the chewed bones.",
+       "s": "Pick up the chewed bones.",
+       "has": "Chewed bones",
+       "k": "pickupChewedBones"
+      },
+      {
+       "t": "Construct a pyre on the lake near Otto.",
+       "s": "Construct a pyre on the lake near Otto.",
+       "k": "useLogOnPyre",
+       "at": [
+        2506,
+        3518,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25286
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto and tell him about the succesful pyre-making.",
+       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "k": "talkToOttoAfterPyre",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about spears.",
+       "k": "talkToOttoAboutSpears",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze spear on the anvil south of Otto.",
+       "s": "Make a bronze spear on the anvil south of Otto.",
+       "k": "makeBronzeSpear",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBronzeSpear",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about hastae.",
+       "k": "talkToOttoAboutHastae",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Make a bronze hasta on the anvil south of Otto.",
+       "s": "Make a bronze hasta on the anvil south of Otto.",
+       "k": "makeBronzeHasta",
+       "at": [
+        2502,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25349
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterMakingHasta",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about firemaking.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about firemaking.",
+       "k": "talkToOttoAboutBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Use a bow on some oak logs to light it.",
+       "s": "Use a bow on some oak logs to light it.",
+       "k": "lightLogWithBow"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterBow",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about advanced farming.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about advanced farming.",
+       "k": "talkToOttoAboutPots",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a sapling in a tree or fruit tree patch.",
+       "s": "Plant a sapling in a tree or fruit tree patch.",
+       "k": "plantSapling"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterSmashingPot",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about farming.",
+       "k": "talkToOttoAboutFarming",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Plant a seed in a patch WITHOUT a dibber. This can fail, so bring multiple and preferably use cheap seeds.",
+       "s": "Plant a seed in a patch without a dibber; it can fail, so bring more.",
+       "k": "plantSeed"
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPlantingSeed",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about barehand fishing.",
+       "s": "Ask Otto in his hut by Baxtorian Falls about barehand fishing.",
+       "k": "talkToOttoAboutBarehanded",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "s": "Fish in a fishing spot which requires a harpoon WITHOUT a harpoon.",
+       "k": "fishHarpoon",
+       "at": [
+        2845,
+        3429,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1519
+        ]
+       }
+      },
+      {
+       "t": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Return to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterHarpoon",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls about herblore.",
+       "k": "talkToOttoAboutHerblore",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      },
+      {
+       "t": "Search the bed in Otto's hut.",
+       "s": "Search the bed in Otto's hut.",
+       "k": "getBarbRodForHerblore",
+       "at": [
+        2500,
+        3490,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25268
+        ]
+       }
+      },
+      {
+       "t": "Fish from one of the fishing spots near Otto's hut.",
+       "s": "Fish from one of the fishing spots near Otto's hut.",
+       "k": "fishForHerblore",
+       "at": [
+        2500,
+        3510,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1542
+        ]
+       }
+      },
+      {
+       "t": "Dissect the fish with a knife until you get some roe.",
+       "s": "Dissect the fish with a knife until you get some roe.",
+       "k": "dissectFish"
+      },
+      {
+       "t": "Use roe on an attack potion (2).",
+       "s": "Use roe on an attack potion (2).",
+       "k": "useRoeOnAttackPotion"
+      },
+      {
+       "t": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "s": "Talk to Otto in his hut north-west of Baxtorian Falls.",
+       "k": "talkToOttoAfterPotion",
+       "at": [
+        2500,
+        3488,
+        0
+       ],
+       "hl": {
+        "npc": [
+         2914
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

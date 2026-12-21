@@ -3704,6 +3704,10 @@
   "Keg of beer": {
    "buy": 610,
    "sell": 521
+  },
+  "Oak sapling": {
+   "buy": 1666,
+   "sell": 1054
   }
  }
 }

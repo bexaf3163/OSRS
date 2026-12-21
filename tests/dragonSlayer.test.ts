@@ -108,7 +108,7 @@ describe('Dragon Slayer I: the checks before the quest and before the ship', () 
   });
 
   it('the rule follows the opponent, not a step: any fight whose attack the wiki labels dragonfire, and any dragonfire shield satisfies it', () => {
-    expect(allSteps.filter((s) => safetyRulesOf(s).length).map((s) => s.id)).toEqual(['S5-08', 'S9-153']);
+    expect(allSteps.filter((s) => safetyRulesOf(s).length).map((s) => s.id)).toEqual(['S5-08', 'S9-153', 'S9-154']);
     // A protection the fight's own mechanics name is worn too (fightMechanics.json attacks: V's shield against Typhor's gaze).
     expect(safetyRulesOf({ foes: ['Typhor'] })).toEqual([expect.objectContaining({ names: ["V's shield", 'Mirror shield'], worn: true })]);
     // V's shield is made in the quest and never sold, so the setup wears the Mirror shield unless the player already holds V's.

@@ -965,6 +965,28 @@
       "facts": [
         "Mage Arena I: Kolodion changes into five forms in a row, every one attacks only with Magic up to 20, and only Magic hurts him, so Protect from Magic blocks all of it while Fire Blast (Magic 59, the best the 60 Magic requirement allows) is cast (OSRS Wiki Kolodion rev 15372805, Mage Arena I rev 15397852)."
       ]
+    },
+    "Mithril dragon": {
+      "url": "https://oldschool.runescape.wiki/w/Mithril_dragon",
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "in melee distance, where 60% of its attacks are melee",
+        "leaves": "magic",
+        "leftMax": 18,
+        "leftShare": 0.4
+      },
+      "attacks": [
+        {
+          "label": "Dragonfire",
+          "maxHit": 10,
+          "protection": "Dragonfire",
+          "unprotected": 50
+        }
+      ],
+      "facts": [
+        "Barbarian Training: in melee distance a mithril dragon picks melee (up to 28) 60% of the time and magic (up to 18) 40%, and one in five of those magic picks breathes dragonfire (50) instead, so Protect from Melee leaves the magic share and the anti-dragon shield the dragonfire, counted like the black dragon's (OSRS Wiki Mithril dragon rev 15437322)."
+      ]
     }
   }
 }

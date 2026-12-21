@@ -6637,6 +6637,23 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cheese"
   },
   {
+    "id": 11338,
+    "nameEn": "Chewed bones",
+    "examine": "The bones of a barbarian warrior, slain by vile dragons.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Chewed_bones.png",
+    "value": 3500,
+    "highAlch": 2100,
+    "dropSources": [
+      {
+        "monster": "Mithril dragon",
+        "combatLevel": 304,
+        "rate": "3/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Chewed_bones"
+  },
+  {
     "id": 10033,
     "nameEn": "Chinchompa",
     "examine": "Handle with care.",
@@ -19582,6 +19599,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Oak_plank"
   },
   {
+    "id": 5370,
+    "nameEn": "Oak sapling",
+    "examine": "This sapling is ready to be replanted in a tree patch.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Oak_sapling.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Oak_sapling"
+  },
+  {
     "id": 843,
     "nameEn": "Oak shortbow",
     "examine": "A shortbow made out of oak, still effective.",
@@ -24290,6 +24318,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rod_of_Ivandis"
+  },
+  {
+    "id": 11324,
+    "nameEn": "Roe",
+    "examine": "Roe, or cheap fishy eggs.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Roe.png",
+    "value": 20,
+    "highAlch": 12,
+    "lowAlch": 8,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Roe"
   },
   {
     "id": 954,

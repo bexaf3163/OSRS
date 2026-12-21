@@ -4985,6 +4985,39 @@
       "evidence": [
         "OSRS Wiki The Fremennik Exiles (rev 15415518), Basilisk Youngling (rev 15438590), Monstrous Basilisk (rev 15200171), Typhor (rev 15425135) and The Jormungand (rev 15215873), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-154",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Barbarian Training: kill mithril dragons in the Ancient Cavern until one drops chewed bones (3 in 128) for the pyre ship lesson.",
+      "enemies": [
+        {
+          "name": "Mithril dragon",
+          "level": 304,
+          "maxHit": 28,
+          "table": true
+        }
+      ],
+      "lines": [
+        "3.1",
+        "7.1"
+      ],
+      "assumptions": [
+        "The kills come from the supply method ancient-cavern-mithril-dragons-chewed-bones, timed by the combat model; Protect from Melee leaves its 40% magic share up to 18, and the anti-dragon shield keeps dragonfire to 10 (fightMechanics.json)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Ranged or Magic with Protect from Missiles or Magic, and a super antifire, which the Wiki also suggests."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.254.0: new miniquest; the mithril dragon is in combatFoes.json and fightMechanics.json."
+      ],
+      "evidence": [
+        "OSRS Wiki Barbarian Training (rev 15422978), Mithril dragon (rev 15437322), Chewed bones (rev 15266247) and Ancient Cavern (rev 15358063), read 2026-12-21."
+      ]
     }
   ]
 }

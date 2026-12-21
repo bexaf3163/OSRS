@@ -15243,6 +15243,120 @@
       "assumptions": [
         "The kill rate has no published figure; the time is mostly the walk through the lair."
       ]
+    },
+    {
+      "id": "ancient-cavern-mithril-dragons-chewed-bones",
+      "title": "Kill mithril dragons in the Ancient Cavern for chewed bones",
+      "family": "combat",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "Mithril dragons drop chewed bones 3 in 128 kills; Barbarian Training burns one on a pyre ship.",
+      "requirements": [],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": {
+            "id": 11338,
+            "name": "Chewed bones"
+          },
+          "qty": 1,
+          "chance": [
+            3,
+            128
+          ],
+          "stack": false
+        }
+      ],
+      "rate": {
+        "unit": "kill",
+        "perHour": {
+          "slow": 10,
+          "typical": 15,
+          "fast": 25
+        },
+        "basis": "combat-model",
+        "assumes": "No published kill rate: the combat model times the kills with your gear; the fallback is the walker pace."
+      },
+      "trip": {
+        "bagSlots": 28,
+        "overheadSeconds": 60,
+        "note": "One trip: a games necklace to the Barbarian Outpost, then the whirlpool north of Otto's Grotto into the Ancient Cavern."
+      },
+      "spot": {
+        "x": 1773,
+        "y": 5348,
+        "plane": 1,
+        "label": "Ancient Cavern"
+      },
+      "bank": {
+        "x": 2537,
+        "y": 3574,
+        "plane": 0,
+        "label": "Barbarian Outpost chest"
+      },
+      "saleSeconds": 0,
+      "risk": "high",
+      "intensity": "high",
+      "marketDependence": "The bones cannot be traded; only the food is bought.",
+      "combat": {
+        "foe": "Mithril dragon",
+        "versions": [],
+        "food": [
+          "Shark",
+          "Monkfish",
+          "Lobster",
+          "Swordfish"
+        ]
+      },
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Take food, an anti-dragon shield and Protect from Melee."
+        },
+        {
+          "kind": "travel",
+          "text": "Jump into the whirlpool north of Otto's Grotto and climb the stairs to the south-east."
+        },
+        {
+          "kind": "perform",
+          "text": "Kill mithril dragons until one drops chewed bones."
+        },
+        {
+          "kind": "bank",
+          "text": "Leave by the stairs and the cavern exit, then bank at the Barbarian Outpost."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Mithril_dragon",
+          "title": "Mithril dragon",
+          "revision": 15437322,
+          "retrievedAt": "2026-12-21",
+          "used": "combat stats, attack shares and the dragonfire protection"
+        },
+        {
+          "url": "https://oldschool.runescape.wiki/w/Chewed_bones",
+          "title": "Chewed bones",
+          "revision": 15266247,
+          "retrievedAt": "2026-12-21",
+          "used": "the 3/128 drop rate from mithril dragons"
+        },
+        {
+          "url": "https://oldschool.runescape.wiki/w/Ancient_Cavern",
+          "title": "Ancient Cavern",
+          "revision": 15358063,
+          "retrievedAt": "2026-12-21",
+          "used": "the whirlpool entrance and the upper floor of mithril dragons"
+        }
+      ],
+      "verifiedAt": "2026-12-21",
+      "confidence": "LOW",
+      "assumptions": [
+        "The kill rate has no published figure; the combat model times the kills with your gear.",
+        "Each page is gathered on its own at 1 in 25, which adds to the 300 kills twelve pages take because a drop is always the kind you have fewest of.",
+        "The adult red dragons nearby and the bones and grubby keys are not counted."
+      ]
     }
   ]
 }

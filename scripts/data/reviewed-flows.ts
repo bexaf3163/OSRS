@@ -822,6 +822,13 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The Sin Seer takes 40 coins for her note; the severed leg is thrown at Bouncer.
   "The General's Shadow": { revision: 15404136, flow: { consumes: [{ name: 'Coins', count: 40 }], receives: [],
     unknownItems: ["Sin Seer's note", 'Severed leg'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Otto's lessons use up a seed, the sapling, logs for the pyre, spear and hasta, the chewed bones, two bars, the potion and
+  // its roe; the bait is spent while fishing, and the spirit's pyre reward is random.
+  'Barbarian Training': { revision: 15422978, flow: { consumes: [{ name: 'Potato seed', count: 1 }, { name: 'Oak sapling', count: 1 },
+    { name: 'Oak logs', count: 1 }, { name: 'Logs', count: 3 }, { name: 'Chewed bones', count: 1 }, { name: 'Bronze bar', count: 2 },
+    { name: 'Attack potion(2)', count: 1 }], receives: [],
+    unknownItems: ['Roe', 'Barbarian rod', 'Bronze spear', 'Bronze hasta', 'Attack mix(2)', 'Leaping trout'],
+    uncertainReceipts: ['Dragon full helm'], partialDelivery: false, fromStartOnly: false } },
   // The blasts burn runes; the player picks one god's cape at its statue and that god's staff from the Chamber Guardian.
   'Mage Arena I': { revision: 15397852, flow: { consumes: [], receives: [], unknownItems: [],
     uncertainReceipts: ['Saradomin cape', 'Guthix cape', 'Zamorak cape', 'Saradomin staff', 'Guthix staff', 'Zamorak staff'], partialDelivery: false, fromStartOnly: false } },

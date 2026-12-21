@@ -24585,5 +24585,196 @@
         "questName": "The Fremennik Exiles"
       }
     }
+  },
+  {
+    "id": "S9-154",
+    "stage": 9,
+    "type": "quest",
+    "title": "Barbarian Training",
+    "qp": 0,
+    "requires": [
+      "S9-63"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Barbarian_Training",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Barbarian_Training/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2504,3488,0",
+    "mapLocation": {
+      "x": 2504,
+      "y": 3488,
+      "plane": 0,
+      "label": "His grotto at the lake atop Baxtorian Falls"
+    },
+    "npc": {
+      "nameEn": "Otto Godblessed",
+      "location": "His grotto at the lake atop Baxtorian Falls",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Otto_Godblessed"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Potato seed",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: a seed planted by hand can fail, so bring spares (a grape seed does not count).",
+        "wikiItemId": 5318,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Potato_seed_1.png"
+      },
+      {
+        "nameEn": "Oak sapling",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, for the tree patch Otto asks you to plant into at 15 Farming.",
+        "wikiItemId": 5370,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Oak_sapling.png"
+      },
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lumbridge General Store in Lumbridge for 3 gp.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Bronze axe",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or 200 coins to clear an occupied patch instead.",
+        "wikiItemId": 1351,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_axe.png"
+      },
+      {
+        "nameEn": "Shortbow",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: Otto teaches lighting logs with a bow.",
+        "wikiItemId": 841,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+      },
+      {
+        "nameEn": "Oak logs",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1521,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Oak_logs.png"
+      },
+      {
+        "nameEn": "Logs",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: one for the pyre ship and two for the spear and hasta.",
+        "wikiItemId": 1511,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Logs.png"
+      },
+      {
+        "nameEn": "Chewed bones",
+        "amount": 1,
+        "howToGet": "Mithril dragons in the Ancient Cavern drop them, 3 in 128 kills.",
+        "wikiItemId": 11338,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Chewed_bones.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 1 gp.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Fishing bait",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange, or from Gerrant's Fishy Business in Port Sarim for 3 gp.",
+        "wikiItemId": 313,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Fishing_bait.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Funch's Fine Groceries in Grand Tree for 6 gp.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Hammer",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 1 gp.",
+        "wikiItemId": 2347,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Hammer.png"
+      },
+      {
+        "nameEn": "Bronze bar",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange: one for the bronze spear and one for the hasta.",
+        "wikiItemId": 2349,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_bar.png"
+      },
+      {
+        "nameEn": "Attack potion(2)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: Otto has you add roe to it.",
+        "wikiItemId": 123,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Attack_potion(2).png"
+      },
+      {
+        "nameEn": "Roe",
+        "amount": 1,
+        "howToGet": "Gut a leaping trout or salmon from the barbarian fishing lesson with a knife.",
+        "wikiItemId": 11324,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Roe.png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: mithril dragons hit up to 28 in melee and 18 with magic. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Mithril dragon"
+    ],
+    "reward": "0 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Otto Godblessed"
+      ],
+      "dialogChoices": [
+        "What can I learn about the use of a fishing rod?",
+        "I've fished with a barbarian rod!",
+        "Please teach me of your cunning with harpoons.",
+        "I've fished with my hands!",
+        "I'm ready for your firemaking wisdom. Please instruct me.",
+        "I've set fire to logs with a bow!",
+        "I have completed firemaking with a bow. What follows this?",
+        "How can I use my strength in the ways of agriculture?",
+        "I've planted seeds with my fists!",
+        "Are there any other fist related farming activities I can learn?",
+        "I've smashed a pot whilst farming!",
+        "Tell me more about the use of spears.",
+        "What of the one-handed spears of which you spoke?",
+        "What was that secret knowledge of herblore we talked of?",
+        "I've made a barbarian potion!"
+      ],
+      "highlightItems": [
+        "Potato seed",
+        "Oak sapling",
+        "Spade",
+        "Bronze axe",
+        "Shortbow",
+        "Oak logs",
+        "Logs",
+        "Chewed bones",
+        "Tinderbox",
+        "Fishing bait",
+        "Knife",
+        "Hammer",
+        "Bronze bar",
+        "Attack potion(2)",
+        "Roe",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Barbarian Training"
+      }
+    }
   }
 ]

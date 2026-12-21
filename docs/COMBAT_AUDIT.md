@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-139 stages: 111 retained, 27 revised, 0 with a branch, 1 deferred.
+140 stages: 112 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -147,6 +147,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-151 The General's Shadow | quest-fight | yes | Bouncer (ghost) (160) | melee | Bouncer (ghost) | Lobster 10 | Retain |
 | S9-152 Mage Arena I | quest-fight | yes | Kolodion (112) | safespot | Kolodion | - | Retain |
 | S9-153 The Fremennik Exiles | quest-fight | yes | Basilisk Youngling (57), Monstrous Basilisk (The Fremennik Exiles) (135), Typhor (218), The Jormungand (363) | melee | Basilisk Youngling, Monstrous Basilisk (The Fremennik Exiles), Typhor, The Jormungand | Shark 10 | Retain |
+| S9-154 Barbarian Training | quest-fight | yes | Mithril dragon (304) | melee | Mithril dragon | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3294,4 +3295,26 @@ Changed:
 Evidence:
 
 - OSRS Wiki The Fremennik Exiles (rev 15415518), Basilisk Youngling (rev 15438590), Monstrous Basilisk (rev 15200171), Typhor (rev 15425135) and The Jormungand (rev 15215873), read 2026-12-21.
+
+## S9-154 Barbarian Training
+
+**Retain.** Barbarian Training: kill mithril dragons in the Ancient Cavern until one drops chewed bones (3 in 128) for the pyre ship lesson.
+
+Quest stage lines: 3.1, 7.1.
+
+Assumptions:
+
+- The kills come from the supply method ancient-cavern-mithril-dragons-chewed-bones, timed by the combat model; Protect from Melee leaves its 40% magic share up to 18, and the anti-dragon shield keeps dragonfire to 10 (fightMechanics.json).
+
+Alternatives:
+
+- Ranged or Magic with Protect from Missiles or Magic, and a super antifire, which the Wiki also suggests.
+
+Changed:
+
+- 2.254.0: new miniquest; the mithril dragon is in combatFoes.json and fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Barbarian Training (rev 15422978), Mithril dragon (rev 15437322), Chewed bones (rev 15266247) and Ancient Cavern (rev 15358063), read 2026-12-21.
 

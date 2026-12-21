@@ -88,6 +88,9 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     if (activity) return consumed.add(i), [activity];
     // Family Pest writes its one requirement without a bullet: "Completion of [[Family Crest]]".
     if (/^\**\s*(?:Partial c|C)omplet(?:ion of|ed) \[\[[^\]]+\]\](?: quest)?\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
+    // Barbarian Training: "Completion of [[Tai Bwo Wannai Trio]] and collection of [[Tamayu]]'s post-quest combat experience
+    // reward (for the Smithing lesson)": the quest is the requirement; its own reward is collected with it.
+    if (/^\*+\s*Completion of \[\[[^\]]+\]\] and collection of \[\[[^\]]+\]\]'s [a-z -]+ reward(?: \([^)]*\))?\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     // "Started [[Legends' Quest]]" (Freeing Sir Amik Varze) or "[[The Giant Dwarf]] started" (Ratcatchers), at any depth, is met by the
     // route's step for that quest, a start-only one too.
     if (/^\*+\s*(Started \[\[[^\]]+\]\]|\[\[[^\]]+\]\] started)\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
