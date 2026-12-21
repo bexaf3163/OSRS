@@ -55,6 +55,10 @@ class Parser:
         j = self.i + k
         return self.t[j] if j < len(self.t) else ('eof', '')
 
+    def varcase_head(self, k=0):
+        return (self.peek(k) == ('id', 'if') and self.peek(k + 1) == ('op', '(') and self.peek(k + 2)[0] == 'id'
+                and self.peek(k + 3) == ('op', '==') and self.peek(k + 4)[0] == 'num' and self.peek(k + 5) == ('op', ')'))
+
     def at(self, text, k=0):
         return self.peek(k)[1] == text and self.peek(k)[0] in ('op', 'id')
 
@@ -294,6 +298,27 @@ class Parser:
             body = self.block()
             self.expect('}')
             return ('block', body)
+        # if (x == 1) {...} else if (x == 2) {...}: one block per value of a plain variable. The interpreter runs every block when the
+        # variable is a varbit the helper reads at runtime (Curse of the Empty Lord's ghost paths), else the matching one.
+        if self.varcase_head():
+            name, cases = self.peek(2)[1], []
+            while True:
+                value = int(self.peek(4)[1])
+                for _ in range(6):
+                    self.next()
+                if not self.at('{'):
+                    break
+                self.next()
+                cases.append((value, self.block()))
+                self.eat('}')
+                if self.at('else') and self.peek(1) == ('id', 'if') and self.varcase_head(1) and self.peek(3)[1] == name:
+                    self.next()
+                    continue
+                break
+            if self.at('else'):
+                self.next()
+                self.skip_statement() if not self.at('{') else (self.next(), self.block(), self.eat('}'))
+            return ('varcase', name, cases)
         if tok == ('id', 'if') and self.peek(1) == ('op', '(') and self.peek(2) in (('id', 'client'), ('id', 'questHelperPlugin')):
             # if (client.getRealSkillLevel(...) >= n) { x = A; } else { x = B; }: the live client picks one definition,
             # which a generator cannot know; the else one asks the least of the player (Royal Trouble: coal, no

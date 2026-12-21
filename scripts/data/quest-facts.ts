@@ -82,7 +82,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
   const listed = lines.flatMap((line, i) => {
     // A partial start (Creature of Fenkenstrain's Restless Ghost) is kept as the whole quest: stricter, and its keepsakes count.
     // The quest icon ({{SCP|Quest}}) and the start marker ({{Questreqstart|..}}) around the link add nothing.
-    const bare = line.replace(/\{\{(?:SCP\|Quest|Questreqstart\|[^{}]*)\}\}/gi, '').replace(/ +/g, ' ');
+    // The General's Shadow: "[[Curse of the Empty Lord]], for full [[ghostly robes]]" names why; the quest is the requirement.
+    const bare = line.replace(/\{\{(?:SCP\|Quest|Questreqstart\|[^{}]*)\}\}/gi, '').replace(/ +/g, ' ').replace(/, for (?:the |full )?\[\[[^\]]+\]\]\s*$/i, '');
     const activity = ACTIVITY_CLAUSES[bare.replace(/^\*+\s*/, '').replace(/[.\s]+$/, '').toLowerCase()];
     if (activity) return consumed.add(i), [activity];
     // Family Pest writes its one requirement without a bullet: "Completion of [[Family Crest]]".
@@ -90,6 +91,9 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // "Started [[Legends' Quest]]" (Freeing Sir Amik Varze) or "[[The Giant Dwarf]] started" (Ratcatchers), at any depth, is met by the
     // route's step for that quest, a start-only one too.
     if (/^\*+\s*(Started \[\[[^\]]+\]\]|\[\[[^\]]+\]\] started)\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
+    // Curse of the Empty Lord: "Started [[Desert Treasure I]] and [[The Restless Ghost]]" names both.
+    const both = /^\*+\s*Started \[\[([^\]|#]+)[^\]]*\]\] and \[\[([^\]|#]+)[^\]]*\]\]\.?\s*$/i.exec(bare);
+    if (both) return consumed.add(i), [both[1], both[2]];
     // Lair of Tarn Razorlor: "The [[Haunted Mine]] quest is required to access [[Tarn's Lair]]."
     if (/^\*+\s*The \[\[[^\]]+\]\] quest is required to access \[\[[^\]]+\]\]\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     // His Faithful Servants lists its one prerequisite as a bare link: "*[[Priest in Peril]]".
@@ -280,4 +284,8 @@ const REVIEWED_CLAUSES = new Set([
   'The ability to kill several high-level monsters',
   // Between a Rock...: the step mines 15 gold ore, so the avatar is level 75 (fightMechanics.json version).
   "The ability to defeat a level 75-125 enemy ''(depends on how much gold you mine)''",
+  // Curse of the Empty Lord: the Thieving level starts Desert Treasure I for the ring of visibility; the Prayer level opens the monastery's
+  // upper floor on one ghost path. Both are plain skill requirements.
+  'to obtain the [[Ring of visibility]]',
+  '(Some players will need this to access the 2nd floor of the [[Edgeville Monastery]])',
 ].map(clause => clause.toLowerCase()));

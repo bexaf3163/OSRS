@@ -1,0 +1,339 @@
+{
+ "title": "The General's Shadow",
+ "cls": "TheGeneralsShadow",
+ "var": [
+  "varbit",
+  3330
+ ],
+ "members": true,
+ "revision": "b7cd9948b4c8ecadaa6856e5b9df5c089f75bc33",
+ "machine": {
+  "stages": {
+   "0": {
+    "s": "talkToKhazard"
+   },
+   "5": "n1",
+   "10": {
+    "s": "talkToKhazardAfterNote"
+   },
+   "15": "n2",
+   "20": {
+    "s": "talkToKhazardAfterScouts"
+   },
+   "25": "n3"
+  },
+  "nodes": {
+   "n1": {
+    "n": "goGetSin",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 3335,
+       "v": 2
+      },
+      {
+       "s": "talkToKhazardAfterNote"
+      }
+     ],
+     [
+      {
+       "o": "item",
+       "nm": "Sin seer's note",
+       "ids": [
+        10856
+       ]
+      },
+      {
+       "s": "talkToKhazardAfterSeer"
+      }
+     ],
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         2680,
+         3460,
+         2740,
+         3490,
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "s": "talkToSeer"
+      }
+     ]
+    ],
+    "d": {
+     "s": "goUpToSeer"
+    }
+   },
+   "n2": {
+    "n": "goTalkToScouts",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r1",
+        "r2",
+        {
+         "o": "vb",
+         "id": 3334,
+         "v": 1
+        }
+       ]
+      },
+      {
+       "s": "talkToKaramjaScout"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r1",
+        "r2"
+       ]
+      },
+      {
+       "s": "talkToShantayScout"
+      }
+     ],
+     [
+      "r1",
+      {
+       "s": "talkToFaladorScout"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToGnomeScout"
+    }
+   },
+   "n3": {
+    "n": "goDefeatBouncer",
+    "c": [
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         1756,
+         4697,
+         1767,
+         4713,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "s": "killBouncer"
+      }
+     ],
+     [
+      {
+       "o": "zone",
+       "z": [
+        [
+         2560,
+         9792,
+         2623,
+         9855,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "s": "enterCrack"
+      }
+     ]
+    ],
+    "d": {
+     "s": "enterCave"
+    }
+   }
+  },
+  "reqs": {
+   "r1": {
+    "o": "vb",
+    "id": 3332,
+    "v": 1
+   },
+   "r2": {
+    "o": "vb",
+    "id": 3333,
+    "v": 1
+   }
+  },
+  "alias": {
+   "goUpToSeer": [
+    "talkToSeer"
+   ]
+  }
+ },
+ "unknown": {},
+ "steps": {
+  "talkToKhazard": {
+   "typ": "NpcStep",
+   "wp": [
+    2718,
+    3628,
+    0
+   ],
+   "ids": [
+    3510
+   ],
+   "text": "Talk to General Khazard south east of Rellekka."
+  },
+  "goUpToSeer": {
+   "typ": "ObjectStep",
+   "wp": [
+    2699,
+    3476,
+    0
+   ],
+   "ids": [
+    25941
+   ],
+   "text": "Talk to the Sin Seer in Seers' Village."
+  },
+  "talkToKhazardAfterNote": {
+   "typ": "NpcStep",
+   "wp": [
+    2718,
+    3628,
+    0
+   ],
+   "ids": [
+    3510
+   ],
+   "text": "Return to General Khazard south east of Rellekka."
+  },
+  "talkToKhazardAfterSeer": {
+   "typ": "NpcStep",
+   "wp": [
+    2718,
+    3628,
+    0
+   ],
+   "ids": [
+    3510
+   ],
+   "text": "Return to General Khazard south east of Rellekka."
+  },
+  "talkToSeer": {
+   "typ": "NpcStep",
+   "wp": [
+    2702,
+    3473,
+    1
+   ],
+   "ids": [
+    3515
+   ],
+   "text": "Talk to the Sin Seer in Seers' Village."
+  },
+  "talkToGnomeScout": {
+   "typ": "NpcStep",
+   "wp": [
+    2458,
+    3358,
+    0
+   ],
+   "ids": [
+    3512
+   ],
+   "text": "Talk to the scout near The Outpost, south of the Tree Gnome Stronghold."
+  },
+  "talkToKaramjaScout": {
+   "typ": "NpcStep",
+   "wp": [
+    2825,
+    3053,
+    0
+   ],
+   "ids": [
+    3511
+   ],
+   "text": "Talk to the scout south east of Tai Bwo Wannai."
+  },
+  "talkToShantayScout": {
+   "typ": "NpcStep",
+   "wp": [
+    3304,
+    3084,
+    0
+   ],
+   "ids": [
+    3514
+   ],
+   "text": "Talk to the scout south of the Shantay Pass."
+  },
+  "talkToFaladorScout": {
+   "typ": "NpcStep",
+   "wp": [
+    3073,
+    3336,
+    0
+   ],
+   "ids": [
+    3513
+   ],
+   "text": "Talk to the scout west of Draynor Manor."
+  },
+  "talkToKhazardAfterScouts": {
+   "typ": "NpcStep",
+   "wp": [
+    2718,
+    3628,
+    0
+   ],
+   "ids": [
+    3510
+   ],
+   "text": "Return to General Khazard south east of Rellekka."
+  },
+  "enterCave": {
+   "typ": "ObjectStep",
+   "wp": [
+    2624,
+    3393,
+    0
+   ],
+   "ids": [
+    2
+   ],
+   "text": "Enter the cave south east of the Fishing Guild. Be prepared to fight Bouncer (level 160)."
+  },
+  "killBouncer": {
+   "typ": "NpcStep",
+   "wp": [
+    8969,
+    2184,
+    0
+   ],
+   "ids": [
+    3509
+   ],
+   "text": "Kill Bouncer. You cannot use prayers."
+  },
+  "enterCrack": {
+   "typ": "ObjectStep",
+   "wp": [
+    2617,
+    9827,
+    0
+   ],
+   "ids": [
+    21800
+   ],
+   "text": "Enter the crack in the north east of the caves."
+  }
+ }
+}

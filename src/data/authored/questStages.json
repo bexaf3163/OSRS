@@ -205689,6 +205689,688 @@
      ]
     }
    ]
+  },
+  "S9-150": {
+   "var": [
+    "varbit",
+    821
+   ],
+   "route": [
+    {
+     "title": "Valdez the Explorer",
+     "steps": [
+      "If he mentions pirates and a shipwreck, Sequence 1 must be followed for the entirety of the quest.",
+      "If he mentions the thief being north-east of there, Sequence 2 must be followed for the entirety of the quest.",
+      "If he mentions the thief being south-east of there, Sequence 3 must be followed for the entirety of the quest."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to the Mysterious Ghost outside Glarial's Tomb.",
+       "s": "Talk to the Mysterious Ghost outside Glarial's Tomb.",
+       "k": "talkToValdez",
+       "at": [
+        2556,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3452
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost Rennard.",
+       "s": "Talk to the Mysterious Ghost Rennard.",
+       "k": "talkToRennard",
+       "at": [
+        2556,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3450
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the Bandit Camp in the desert.",
+       "s": "Talk to the Mysterious Ghost in the Bandit Camp in the desert.",
+       "k": "talkToRennard3",
+       "at": [
+        3163,
+        2981,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3450
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the Bandit Camp in the Wilderness.",
+       "s": "Talk to the Mysterious Ghost in the Bandit Camp in the Wilderness.",
+       "k": "talkToRennard2",
+       "at": [
+        3031,
+        3703,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3450
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost near the shipwrecked ship near the Wilderness Agility Course in 52 Wilderness.",
+       "s": "Talk to the ghost by the shipwreck in 52 Wilderness.",
+       "k": "talkToRennard1",
+       "at": [
+        3019,
+        3946,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3450
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost Kharrim.",
+       "s": "Talk to the Mysterious Ghost Kharrim.",
+       "k": "talkToKharrim",
+       "at": [
+        2556,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3453
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the centre of the Lava Maze.",
+       "s": "Talk to the Mysterious Ghost in the centre of the Lava Maze.",
+       "k": "talkToKharrim3",
+       "at": [
+        3076,
+        3861,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3453
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the Graveyard of Shadows in the Wilderness.",
+       "s": "Talk to the ghost in the Graveyard of Shadows in the Wilderness.",
+       "k": "talkToKharrim2",
+       "at": [
+        3160,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3453
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost at the Chaos Temple in 38 Wilderness.",
+       "s": "Talk to the Mysterious Ghost at the Chaos Temple in 38 Wilderness.",
+       "k": "talkToKharrim1",
+       "at": [
+        2954,
+        3821,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3453
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost Lennissa.",
+       "s": "Talk to the Mysterious Ghost Lennissa.",
+       "k": "talkToLennissa",
+       "at": [
+        2556,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3454
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the west of the Tree Gnome Stronghold.",
+       "s": "Talk to the Mysterious Ghost in the west of the Tree Gnome Stronghold.",
+       "k": "talkToLennissa3",
+       "at": [
+        2396,
+        3476,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3454
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost on the south of the Port Sarim dock.",
+       "s": "Talk to the Mysterious Ghost on the south of the Port Sarim dock.",
+       "k": "talkToLennissa2",
+       "at": [
+        3041,
+        3203,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3454
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the church on Entrana.",
+       "s": "Talk to the Mysterious Ghost in the church on Entrana.",
+       "k": "talkToLennissa1",
+       "at": [
+        2846,
+        3349,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3454
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost Dhalak.",
+       "s": "Talk to the Mysterious Ghost Dhalak.",
+       "k": "talkToDhalak",
+       "at": [
+        2556,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3451
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost upstairs in the Falador Party Room.",
+       "s": "Talk to the Mysterious Ghost upstairs in the Falador Party Room.",
+       "k": "talkToDhalak3",
+       "at": [
+        3052,
+        3378,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3451
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost upstairs in the Edgeville Monastery.",
+       "s": "Talk to the Mysterious Ghost upstairs in the Edgeville Monastery.",
+       "k": "talkToDhalak2",
+       "at": [
+        3052,
+        3497,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3451
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the Wizard's Tower ground floor.",
+       "s": "Talk to the Mysterious Ghost in the Wizard's Tower ground floor.",
+       "k": "talkToDhalak1",
+       "at": [
+        3109,
+        3163,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3451
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost upstairs in the Edgeville Monastery.",
+       "s": "Talk to the Mysterious Ghost upstairs in the Edgeville Monastery.",
+       "k": "goUpstairsMonastery",
+       "at": [
+        3057,
+        3483,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2641
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost upstairs in the Falador Party Room.",
+       "s": "Talk to the Mysterious Ghost upstairs in the Falador Party Room.",
+       "k": "goUpstairsPartyRoom",
+       "at": [
+        3054,
+        3384,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24249
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost Viggora.",
+       "s": "Talk to the Mysterious Ghost Viggora.",
+       "k": "talkToViggora",
+       "at": [
+        2556,
+        3445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3455
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the Edgeville Wilderness Dungeon, near the Earth Warriors.",
+       "s": "Talk to the ghost by the Earth Warriors in the Edgeville Dungeon.",
+       "k": "talkToViggora3",
+       "at": [
+        3121,
+        9995,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3455
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost upstairs in the Slayer Tower, near the Infernal Mages.",
+       "s": "Talk to the ghost upstairs in the Slayer Tower by the Infernal Mages.",
+       "k": "talkToViggora2",
+       "at": [
+        3447,
+        3547,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3455
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost Viggora upstairs in the Rogues' Castle in 54 Wilderness.",
+       "s": "Talk to Viggora upstairs in the Rogues' Castle in 54 Wilderness.",
+       "k": "talkToViggora1",
+       "at": [
+        3295,
+        3934,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3455
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost Viggora upstairs in the Rogues' Castle in 54 Wilderness.",
+       "s": "Talk to Viggora upstairs in the Rogues' Castle in 54 Wilderness.",
+       "k": "goUpstairsRoguesCastle",
+       "at": [
+        3281,
+        3937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         14735
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost upstairs in the Slayer Tower, near the Infernal Mages.",
+       "s": "Talk to the ghost upstairs in the Slayer Tower by the Infernal Mages.",
+       "k": "goUpstairsSlayerTower",
+       "at": [
+        3436,
+        3538,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2114
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Ghost in the Edgeville Wilderness Dungeon, near the Earth Warriors.",
+       "s": "Talk to the ghost by the Earth Warriors in the Edgeville Dungeon.",
+       "k": "goDownIntoEdgevilleDungeon",
+       "at": [
+        3097,
+        3468,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1579
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "S9-151": {
+   "var": [
+    "varbit",
+    3330
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Equip all ghostly robes, the ring of visibility and a Ghostspeak amulet.",
+      "Talk to the ghost of General Khazard, north of the log balance, south-east of Rellekka. (Fairy ring if 48 agility, otherwise is faster) Dialogue: \"Any\", \"I'm a very trustworthy person.\"",
+      "Talk to Sin Seer in Seers' Village. She is upstairs in the spinning wheel house. You need an empty inventory spot and 40 coins. Dialogue: \"Any\", \"Here's the money.\"",
+      "Return to General Khazard.",
+      "Talk to the ghost Scout south of Shantay Pass. (Fairy ring and run east)",
+      "Talk to the ghost Scout south of the Gnome Stronghold entrance. Use a Spirit tree or a Necklace of passage to the Outpost.",
+      "Talk to the ghost Scout in the area between Falador and Draynor Manor. Use an Explorer's ring 2 or better to teleport south of him.",
+      "Talk to the ghost Scout east of Tai Bwo Wannai, south of the hardwood grove. (Fairy ring and run north-east) or Tai bwo wannai teleport and run east.",
+      "Return to General Khazard.",
+      "Prepare for battle against a level 160 Bouncer (You need to have the severed leg in your inventory to enter the wall)",
+      "Enter the Goblin Cave east of the Fishing Guild.",
+      "Run to the north-east area and enter the crack in the southern wall.",
+      "Lower Bouncer's health to 0 and your character will automatically throw the severed leg.",
+      "Congratulations, miniquest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to General Khazard south east of Rellekka.",
+       "s": "Talk to General Khazard south east of Rellekka.",
+       "k": "talkToKhazard",
+       "at": [
+        2718,
+        3628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3510
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to the Sin Seer in Seers' Village.",
+       "s": "Talk to the Sin Seer in Seers' Village.",
+       "k": "goUpToSeer",
+       "at": [
+        2699,
+        3476,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25941
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Sin Seer in Seers' Village.",
+       "s": "Talk to the Sin Seer in Seers' Village.",
+       "k": "talkToSeer",
+       "at": [
+        2702,
+        3473,
+        1
+       ],
+       "hl": {
+        "npc": [
+         3515
+        ]
+       }
+      },
+      {
+       "t": "Return to General Khazard south east of Rellekka.",
+       "s": "Return to General Khazard south east of Rellekka.",
+       "k": "talkToKhazardAfterSeer",
+       "at": [
+        2718,
+        3628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3510
+        ]
+       }
+      },
+      {
+       "t": "Return to General Khazard south east of Rellekka.",
+       "s": "Return to General Khazard south east of Rellekka.",
+       "k": "talkToKhazardAfterNote",
+       "at": [
+        2718,
+        3628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3510
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Return to General Khazard south east of Rellekka.",
+       "s": "Return to General Khazard south east of Rellekka.",
+       "k": "talkToKhazardAfterNote",
+       "at": [
+        2718,
+        3628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3510
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to the scout near The Outpost, south of the Tree Gnome Stronghold.",
+       "s": "Talk to the scout at The Outpost, south of the Gnome Stronghold.",
+       "k": "talkToGnomeScout",
+       "at": [
+        2458,
+        3358,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3512
+        ]
+       }
+      },
+      {
+       "t": "Talk to the scout west of Draynor Manor.",
+       "s": "Talk to the scout west of Draynor Manor.",
+       "k": "talkToFaladorScout",
+       "at": [
+        3073,
+        3336,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3513
+        ]
+       }
+      },
+      {
+       "t": "Talk to the scout south of the Shantay Pass.",
+       "s": "Talk to the scout south of the Shantay Pass.",
+       "k": "talkToShantayScout",
+       "at": [
+        3304,
+        3084,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3514
+        ]
+       }
+      },
+      {
+       "t": "Talk to the scout south east of Tai Bwo Wannai.",
+       "s": "Talk to the scout south east of Tai Bwo Wannai.",
+       "k": "talkToKaramjaScout",
+       "at": [
+        2825,
+        3053,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3511
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Return to General Khazard south east of Rellekka.",
+       "s": "Return to General Khazard south east of Rellekka.",
+       "k": "talkToKhazardAfterScouts",
+       "at": [
+        2718,
+        3628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3510
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Enter the cave south east of the Fishing Guild. Be prepared to fight Bouncer (level 160).",
+       "s": "Enter the cave south-east of the Fishing Guild to fight Bouncer.",
+       "k": "enterCave",
+       "at": [
+        2624,
+        3393,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2
+        ]
+       }
+      },
+      {
+       "t": "Enter the crack in the north east of the caves.",
+       "s": "Enter the crack in the north east of the caves.",
+       "k": "enterCrack",
+       "at": [
+        2617,
+        9827,
+        0
+       ],
+       "hl": {
+        "obj": [
+         21800
+        ]
+       }
+      },
+      {
+       "t": "Kill Bouncer. You cannot use prayers.",
+       "s": "Kill Bouncer. You cannot use prayers.",
+       "k": "killBouncer",
+       "at": [
+        8969,
+        2184,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3509
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

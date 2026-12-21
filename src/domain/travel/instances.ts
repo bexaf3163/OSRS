@@ -9,7 +9,7 @@ import type { Point } from './travel';
  * Friends with My Arm's cave below Weiss (only the quest's hole leads in, and its exit is mined out). The deck of the player's boat is the last
  * (Pandemonium's helm and salvage tiles): the boat sails the sea, so no walk reaches it. Rag and Bone Man III's dream copy of Tutorial Island and
  * its asylum come after: only the Odd Old Man sends you there. Bear Your Soul's Key Master waits in a room off the map that
- * only the cave in Taverley Dungeon leads to.
+ * only the cave in Taverley Dungeon leads to. The General's Shadow fights Bouncer's ghost past a crack in the Goblin Cave.
  */
 const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 1600, x1: 1700, y0: 4800, y1: 4880 },
@@ -22,6 +22,7 @@ const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 1344, x1: 1407, y0: 4608, y1: 4671 },
   { x0: 1344, x1: 1407, y0: 4736, y1: 4863 },
   { x0: 1280, x1: 1343, y0: 1216, y1: 1279 },
+  { x0: 8960, x1: 8991, y0: 2176, y1: 2207 },
 ];
 
 export function isInstancedPoint(p: Pick<Point, 'x' | 'y'> | null | undefined): boolean {

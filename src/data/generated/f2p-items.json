@@ -11559,6 +11559,126 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Gas_mask"
   },
   {
+    "id": 6106,
+    "nameEn": "Ghostly boots",
+    "examine": "They seem to be not quite of this world...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_boots.png",
+    "value": 30,
+    "highAlch": 18,
+    "buyLocations": [
+      {
+        "shopName": "Lost Property shop",
+        "location": "Edgeville",
+        "owner": "Perdu",
+        "price": 13500,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghostly_boots"
+  },
+  {
+    "id": 6111,
+    "nameEn": "Ghostly cloak",
+    "examine": "Made of a strange ghostly material...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_cloak.png",
+    "value": 25,
+    "highAlch": 15,
+    "buyLocations": [
+      {
+        "shopName": "Lost Property shop",
+        "location": "Edgeville",
+        "owner": "Perdu",
+        "price": 15000,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghostly_cloak"
+  },
+  {
+    "id": 6110,
+    "nameEn": "Ghostly gloves",
+    "examine": "They seem to fade in and out of existence...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_gloves.png",
+    "value": 30,
+    "highAlch": 18,
+    "buyLocations": [
+      {
+        "shopName": "Lost Property shop",
+        "location": "Edgeville",
+        "owner": "Perdu",
+        "price": 13500,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghostly_gloves"
+  },
+  {
+    "id": 6109,
+    "nameEn": "Ghostly hood",
+    "examine": "A ghostly hood, fit for a ghostly head.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_hood.png",
+    "value": 30,
+    "highAlch": 18,
+    "buyLocations": [
+      {
+        "shopName": "Lost Property shop",
+        "location": "Edgeville",
+        "owner": "Perdu",
+        "price": 15000,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghostly_hood"
+  },
+  {
+    "id": 6108,
+    "nameEn": "Ghostly robe (bottom)",
+    "examine": "An unearthly set of robe bottoms.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_robe_(bottom).png",
+    "value": 30,
+    "highAlch": 18,
+    "buyLocations": [
+      {
+        "shopName": "Lost Property shop",
+        "location": "Edgeville",
+        "owner": "Perdu",
+        "price": 43000,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghostly_robe_(bottom)"
+  },
+  {
+    "id": 6107,
+    "nameEn": "Ghostly robe (top)",
+    "examine": "A particularly spooky robe top.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_robe_(top).png",
+    "value": 30,
+    "highAlch": 18,
+    "buyLocations": [
+      {
+        "shopName": "Lost Property shop",
+        "location": "Edgeville",
+        "owner": "Perdu",
+        "price": 45000,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ghostly_robe_(top)"
+  },
+  {
     "id": 552,
     "nameEn": "Ghostspeak amulet",
     "examine": "It lets me talk to ghosts.",

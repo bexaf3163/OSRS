@@ -125,6 +125,12 @@ class Unk:
         self.what = what
 
 
+class VarbitOf:
+    """A varbit the helper reads from the live client (int pathID = client.getVarbitValue(...)): its value is only known in game."""
+    def __init__(self, vid):
+        self.vid = vid
+
+
 class Section:
     """A quest section object (The Path of Glouphrie's StartingOff): setup(quest) builds its steps in its own fields."""
     def __init__(self, typ):
@@ -142,6 +148,7 @@ class Step:
         self.entries = []         # [(req, Step)]
         self.lock = None
         self.subs = []
+        self.variants = {}  # (varbit id, value) -> this step as the helper changes it for that value (Curse of the Empty Lord)
         self.owner = None         # the name of the owner variable for steps from a helper class
 
     def __repr__(self):
@@ -186,6 +193,8 @@ class Interp:
         self.this_stack = []
         self.sections = []  # the section objects whose methods run now
         self.depth = 0
+        self.variant = None  # (varbit id, value) while a varcase block runs for that value
+        self.varied = []  # steps with per-value copies, split into conditional nodes after the run
         self.imports = dict(self.main['imports'])
         self.static_imports = dict(self.main['static_imports'])
         self.quest_name = ''
@@ -217,7 +226,20 @@ class Interp:
             self.call_method(self.main, 'loadStep')
             if isinstance(self.ret, Step):
                 self.stages[0] = self.ret
+        # A step changed per value of an in-game varbit becomes a conditional node: one copy per value, the unchanged step by default.
+        for st in self.varied:
+            base = self.clone(st, st.name)
+            st.kind, st.default, st.subs = 'cond', base, []
+            st.entries = [(req('vb', id=vid, v=n), c) for (vid, n), c in st.variants.items()]
         return self.stages
+
+    def clone(self, st, name):
+        c = Step(st.kind, name)
+        c.default, c.entries, c.lock, c.subs, c.owner = st.default, list(st.entries), st.lock, list(st.subs), st.owner
+        for attr in ('typ', 'wp', 'ids', 'text'):
+            if hasattr(st, attr):
+                setattr(c, attr, getattr(st, attr))
+        return c
 
     def call_helper(self, cls, name, args):
         """A method of the quest called from its steps (A New Leaf's dennisStep): its parameters are bound for the call and
@@ -293,6 +315,19 @@ class Interp:
                     self.bind(lhs[2], val)
             elif lhs[0] == 'index':
                 pass
+        elif k == 'varcase':
+            # One block per value of a variable; a varbit read in game runs every block, each on its own copies of the steps it changes.
+            val = self.env.get(s[1])
+            for n, body in s[2]:
+                if isinstance(val, VarbitOf):
+                    self.variant = (val.vid, n)
+                elif val != n:
+                    continue
+                try:
+                    for x in body:
+                        self.stmt(x)
+                finally:
+                    self.variant = None
         elif k == 'expr':
             self.ev(s[1])
         elif k == 'ret':
@@ -784,6 +819,10 @@ class Interp:
 
     def ev_call(self, e):
         obj, name, rawargs = e[1], e[2], e[3]
+        # int pathID = client.getVarbitValue(VarbitID.X): the value is only known in game.
+        if name == 'getVarbitValue' and obj == ('name', 'client') and rawargs:
+            vid = self.ev(rawargs[0])
+            return VarbitOf(vid) if isinstance(vid, int) else Unk('varbit')
         # static logic helpers
         if obj is None:
             if name in ('and', 'or', 'nor', 'nand', 'not'):
@@ -932,6 +971,19 @@ class Interp:
         return r
 
     def step_call(self, st, name, args):
+        # Inside a varcase block for one varbit value the helper's changes go to that value's copy of the step.
+        if self.variant and name in ('setWorldPoint', 'setText', 'addSubSteps', 'addSubStep'):
+            if self.variant not in st.variants:
+                st.variants[self.variant] = self.clone(st, '%s%d' % (st.name, self.variant[1]))
+                if st not in self.varied:
+                    self.varied.append(st)
+            st = st.variants[self.variant]
+            if name == 'setWorldPoint':
+                st.wp = args[0] if len(args) == 1 and isinstance(args[0], WP) else WP(*args[:3]) if len(args) >= 3 else st.wp
+                return st
+            if name == 'setText':
+                st.text = args[0] if args and isinstance(args[0], str) else st.text
+                return st
         if name == 'addStep':
             # fluent: new ConditionalStep(...).addStep(a, x).addStep(b, y)
             self.add_step(st, args)

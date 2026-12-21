@@ -24134,5 +24134,202 @@
         "questName": "In Search of Knowledge"
       }
     }
+  },
+  {
+    "id": "S9-150",
+    "stage": 9,
+    "type": "quest",
+    "title": "Curse of the Empty Lord",
+    "qp": 0,
+    "requires": [
+      "S9-121",
+      "S1-06"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Curse_of_the_Empty_Lord",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Curse_of_the_Empty_Lord/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2554,3445,0",
+    "mapLocation": {
+      "x": 2554,
+      "y": 3445,
+      "plane": 0,
+      "label": "Glarial's Tomb"
+    },
+    "npc": {
+      "nameEn": "Valdez",
+      "location": "Glarial's Tomb",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Valdez"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Ring of visibility",
+        "amount": 1,
+        "howToGet": "Rasolo trades it for the gilded cross in Desert Treasure I.",
+        "wikiItemId": 4657,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_visibility.png"
+      },
+      {
+        "nameEn": "Ghostspeak amulet",
+        "amount": 1,
+        "howToGet": "Kept from The Restless Ghost; if lost, Father Urhney in Lumbridge Swamp gives another.",
+        "wikiItemId": 552,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostspeak_amulet.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: one ghost path cuts a web in the Lava Maze.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      }
+    ],
+    "reward": "0 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Valdez"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Ring of visibility",
+        "Ghostspeak amulet",
+        "Knife"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Curse of the Empty Lord"
+      }
+    }
+  },
+  {
+    "id": "S9-151",
+    "stage": 9,
+    "type": "quest",
+    "title": "The General's Shadow",
+    "qp": 0,
+    "requires": [
+      "S9-150",
+      "S9-121",
+      "S7-02"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_General's_Shadow",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_General's_Shadow/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2716,3631,0",
+    "mapLocation": {
+      "x": 2716,
+      "y": 3631,
+      "plane": 0,
+      "label": "General Khazard"
+    },
+    "npc": {
+      "nameEn": "General Khazard",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/General_Khazard"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Ghostspeak amulet",
+        "amount": 1,
+        "howToGet": "Kept from The Restless Ghost; if lost, Father Urhney in Lumbridge Swamp gives another.",
+        "wikiItemId": 552,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostspeak_amulet.png"
+      },
+      {
+        "nameEn": "Ghostly hood",
+        "amount": 1,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back.",
+        "wikiItemId": 6109,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_hood.png"
+      },
+      {
+        "nameEn": "Ghostly robe (top)",
+        "amount": 1,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back.",
+        "wikiItemId": 6107,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_robe_(top).png"
+      },
+      {
+        "nameEn": "Ghostly robe (bottom)",
+        "amount": 1,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back.",
+        "wikiItemId": 6108,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_robe_(bottom).png"
+      },
+      {
+        "nameEn": "Ghostly gloves",
+        "amount": 1,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back.",
+        "wikiItemId": 6110,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_gloves.png"
+      },
+      {
+        "nameEn": "Ghostly boots",
+        "amount": 1,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back.",
+        "wikiItemId": 6106,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_boots.png"
+      },
+      {
+        "nameEn": "Ghostly cloak",
+        "amount": 1,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back.",
+        "wikiItemId": 6111,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostly_cloak.png"
+      },
+      {
+        "nameEn": "Ring of visibility",
+        "amount": 1,
+        "howToGet": "Rasolo trades it for the gilded cross in Desert Treasure I.",
+        "wikiItemId": 4657,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_visibility.png"
+      },
+      {
+        "nameEn": "Coins",
+        "amount": 40,
+        "howToGet": "For the Sin Seer's note.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: Bouncer's ghost hits up to 15 and Prayer does not work in its cave. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lobster.png",
+        "heals": 12
+      }
+    ],
+    "foes": [
+      "Bouncer (ghost)"
+    ],
+    "reward": "0 QP, 2,000 Slayer XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "General Khazard"
+      ],
+      "dialogChoices": [
+        "Any",
+        "I'm a very trustworthy person.",
+        "Here's the money."
+      ],
+      "highlightItems": [
+        "Ghostspeak amulet",
+        "Ghostly hood",
+        "Ghostly robe (top)",
+        "Ghostly robe (bottom)",
+        "Ghostly gloves",
+        "Ghostly boots",
+        "Ghostly cloak",
+        "Ring of visibility",
+        "Coins"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The General's Shadow"
+      }
+    }
   }
 ]

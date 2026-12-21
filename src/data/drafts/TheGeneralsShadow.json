@@ -1,0 +1,422 @@
+{
+  "quest": "The General's Shadow",
+  "status": "draft",
+  "sources": {
+    "questHelper": "b7cd9948b4c8ecadaa6856e5b9df5c089f75bc33",
+    "wiki": {
+      "title": "The General's Shadow",
+      "revision": 15404136
+    },
+    "quickGuide": {
+      "title": "The General's Shadow/Quick guide",
+      "revision": 15292359
+    }
+  },
+  "step": {
+    "title": "The General's Shadow",
+    "type": "quest",
+    "qp": 0,
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_General's_Shadow",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_General's_Shadow/Quick_guide",
+    "mapLocation": {
+      "x": 2716,
+      "y": 3631,
+      "plane": 0,
+      "label": "Speak to the ghost of General Khazard roaming around the woods south-east of Rellekka."
+    },
+    "npc": {
+      "nameEn": "General Khazard"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Ghostspeak amulet",
+        "amount": 1,
+        "wikiItemId": 552,
+        "howToGet": "Kept from The Restless Ghost; if lost, Father Urhney in Lumbridge Swamp gives another.",
+        "note": "Ghostspeak amulet (Morytania legs will not work)"
+      },
+      {
+        "nameEn": "Ghostly hood",
+        "amount": 1,
+        "wikiItemId": 6109,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back."
+      },
+      {
+        "nameEn": "Ghostly robe (top)",
+        "amount": 1,
+        "wikiItemId": 6107,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back."
+      },
+      {
+        "nameEn": "Ghostly robe (bottom)",
+        "amount": 1,
+        "wikiItemId": 6108,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back."
+      },
+      {
+        "nameEn": "Ghostly gloves",
+        "amount": 1,
+        "wikiItemId": 6110,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back."
+      },
+      {
+        "nameEn": "Ghostly boots",
+        "amount": 1,
+        "wikiItemId": 6106,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back."
+      },
+      {
+        "nameEn": "Ghostly cloak",
+        "amount": 1,
+        "wikiItemId": 6111,
+        "howToGet": "From the Curse of the Empty Lord ghosts; Valdez at Glarial's Tomb gives lost pieces back."
+      },
+      {
+        "nameEn": "Ring of visibility",
+        "amount": 1,
+        "wikiItemId": 4657,
+        "howToGet": "Rasolo trades it for the gilded cross in Desert Treasure I.",
+        "note": "A ring of visibility"
+      },
+      {
+        "nameEn": "Coins",
+        "amount": 40,
+        "wikiItemId": 995,
+        "howToGet": "For the Sin Seer's note."
+      },
+      {
+        "nameEn": "Lobster",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: Bouncer's ghost hits up to 15 and Prayer does not work in its cave. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 379,
+        "heals": 12
+      }
+    ],
+    "foes": [
+      "Bouncer (ghost)"
+    ]
+  },
+  "stages": {
+    "var": [
+      "varbit",
+      3330
+    ],
+    "route": [
+      {
+        "title": "Walkthrough",
+        "steps": [
+          "Equip all ghostly robes, the ring of visibility and a Ghostspeak amulet.",
+          "Talk to the ghost of General Khazard, north of the log balance, south-east of Rellekka. (Fairy ring if 48 agility, otherwise is faster) Dialogue: \"Any\", \"I'm a very trustworthy person.\"",
+          "Talk to Sin Seer in Seers' Village. She is upstairs in the spinning wheel house. You need an empty inventory spot and 40 coins. Dialogue: \"Any\", \"Here's the money.\"",
+          "Return to General Khazard.",
+          "Talk to the ghost Scout south of Shantay Pass. (Fairy ring and run east)",
+          "Talk to the ghost Scout south of the Gnome Stronghold entrance. Use a Spirit tree or a Necklace of passage to the Outpost.",
+          "Talk to the ghost Scout in the area between Falador and Draynor Manor. Use an Explorer's ring 2 or better to teleport south of him.",
+          "Talk to the ghost Scout east of Tai Bwo Wannai, south of the hardwood grove. (Fairy ring and run north-east) or Tai bwo wannai teleport and run east.",
+          "Return to General Khazard.",
+          "Prepare for battle against a level 160 Bouncer (You need to have the severed leg in your inventory to enter the wall)",
+          "Enter the Goblin Cave east of the Fishing Guild.",
+          "Run to the north-east area and enter the crack in the southern wall.",
+          "Lower Bouncer's health to 0 and your character will automatically throw the severed leg.",
+          "Congratulations, miniquest complete!"
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "at": 0,
+        "do": [
+          {
+            "t": "Talk to General Khazard south east of Rellekka.",
+            "s": "Talk to General Khazard south east of Rellekka.",
+            "k": "talkToKhazard",
+            "at": [
+              2718,
+              3628,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3510
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "at": 5,
+        "do": [
+          {
+            "t": "Talk to the Sin Seer in Seers' Village.",
+            "s": "Talk to the Sin Seer in Seers' Village.",
+            "k": "goUpToSeer",
+            "at": [
+              2699,
+              3476,
+              0
+            ],
+            "hl": {
+              "obj": [
+                25941
+              ]
+            }
+          },
+          {
+            "t": "Talk to the Sin Seer in Seers' Village.",
+            "s": "Talk to the Sin Seer in Seers' Village.",
+            "k": "talkToSeer",
+            "at": [
+              2702,
+              3473,
+              1
+            ],
+            "hl": {
+              "npc": [
+                3515
+              ]
+            }
+          },
+          {
+            "t": "Return to General Khazard south east of Rellekka.",
+            "s": "Return to General Khazard south east of Rellekka.",
+            "k": "talkToKhazardAfterSeer",
+            "at": [
+              2718,
+              3628,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3510
+              ]
+            }
+          },
+          {
+            "t": "Return to General Khazard south east of Rellekka.",
+            "s": "Return to General Khazard south east of Rellekka.",
+            "k": "talkToKhazardAfterNote",
+            "at": [
+              2718,
+              3628,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3510
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "at": 10,
+        "do": [
+          {
+            "t": "Return to General Khazard south east of Rellekka.",
+            "s": "Return to General Khazard south east of Rellekka.",
+            "k": "talkToKhazardAfterNote",
+            "at": [
+              2718,
+              3628,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3510
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "at": 15,
+        "do": [
+          {
+            "t": "Talk to the scout near The Outpost, south of the Tree Gnome Stronghold.",
+            "s": "Talk to the scout at The Outpost, south of the Gnome Stronghold.",
+            "k": "talkToGnomeScout",
+            "at": [
+              2458,
+              3358,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3512
+              ]
+            }
+          },
+          {
+            "t": "Talk to the scout west of Draynor Manor.",
+            "s": "Talk to the scout west of Draynor Manor.",
+            "k": "talkToFaladorScout",
+            "at": [
+              3073,
+              3336,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3513
+              ]
+            }
+          },
+          {
+            "t": "Talk to the scout south of the Shantay Pass.",
+            "s": "Talk to the scout south of the Shantay Pass.",
+            "k": "talkToShantayScout",
+            "at": [
+              3304,
+              3084,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3514
+              ]
+            }
+          },
+          {
+            "t": "Talk to the scout south east of Tai Bwo Wannai.",
+            "s": "Talk to the scout south east of Tai Bwo Wannai.",
+            "k": "talkToKaramjaScout",
+            "at": [
+              2825,
+              3053,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3511
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "at": 20,
+        "do": [
+          {
+            "t": "Return to General Khazard south east of Rellekka.",
+            "s": "Return to General Khazard south east of Rellekka.",
+            "k": "talkToKhazardAfterScouts",
+            "at": [
+              2718,
+              3628,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3510
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "at": 25,
+        "do": [
+          {
+            "t": "Enter the cave south east of the Fishing Guild. Be prepared to fight Bouncer (level 160).",
+            "s": "Enter the cave south-east of the Fishing Guild to fight Bouncer.",
+            "k": "enterCave",
+            "at": [
+              2624,
+              3393,
+              0
+            ],
+            "hl": {
+              "obj": [
+                2
+              ]
+            }
+          },
+          {
+            "t": "Enter the crack in the north east of the caves.",
+            "s": "Enter the crack in the north east of the caves.",
+            "k": "enterCrack",
+            "at": [
+              2617,
+              9827,
+              0
+            ],
+            "hl": {
+              "obj": [
+                21800
+              ]
+            }
+          },
+          {
+            "t": "Kill Bouncer. You cannot use prayers.",
+            "s": "Kill Bouncer. You cannot use prayers.",
+            "k": "killBouncer",
+            "at": [
+              8969,
+              2184,
+              0
+            ],
+            "hl": {
+              "npc": [
+                3509
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "facts": {
+    "id": "The General's Shadow",
+    "stepIds": [
+      "DRAFT"
+    ],
+    "members": false,
+    "requirements": {
+      "skills": {},
+      "questPoints": 0,
+      "quests": [
+        "Curse of the Empty Lord",
+        "Desert Treasure I",
+        "Fight Arena"
+      ],
+      "manual": [],
+      "capabilities": [],
+      "unparsed": null,
+      "text": "*[[Curse of the Empty Lord]], for full [[ghostly robes]]\n**Started [[Desert Treasure I]], for the [[ring of visibility]]\n*[[Fight Arena]]"
+    },
+    "rewards": {
+      "questPoints": 0,
+      "xp": {
+        "slayer": 2000
+      },
+      "coins": 0
+    },
+    "resourceFlow": {
+      "consumes": [
+        {
+          "name": "Coins",
+          "count": 40
+        }
+      ],
+      "receives": [],
+      "unknownItems": [
+        "Sin Seer's note",
+        "Severed leg"
+      ],
+      "uncertainReceipts": [],
+      "partialDelivery": false,
+      "fromStartOnly": false
+    },
+    "length": "Medium",
+    "source": {
+      "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15404136",
+      "title": "The General's Shadow",
+      "revision": 15404136,
+      "retrievedAt": "2026-12-21T02:19:45.514Z"
+    }
+  },
+  "unknown": [
+    "fight \"Bouncer (ghost)\": no combat data"
+  ]
+}

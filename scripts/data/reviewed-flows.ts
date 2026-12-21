@@ -815,4 +815,11 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'A New Leaf': { revision: 15427690, flow: { consumes: [{ name: 'Vial of water', count: 1 }], receives: [],
     unknownItems: ['Communication cabbage', 'Prayer to Brassica', 'Perfect cabbage stew', 'Brassican sentience potion', 'Sprout spy', 'Seed of growth'],
     uncertainReceipts: ['Antique lamp'], partialDelivery: false, fromStartOnly: false } },
+  // Valdez gives the robe top at the start; the other five ghosts each give one piece on the way.
+  'Curse of the Empty Lord': { revision: 15365488, flow: { consumes: [], receives: [{ name: 'Ghostly robe (top)', count: 1, when: 'start' },
+    ...['Ghostly gloves', 'Ghostly boots', 'Ghostly robe (bottom)', 'Ghostly hood', 'Ghostly cloak'].map(name => ({ name, count: 1, when: 'complete' as const }))],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The Sin Seer takes 40 coins for her note; the severed leg is thrown at Bouncer.
+  "The General's Shadow": { revision: 15404136, flow: { consumes: [{ name: 'Coins', count: 40 }], receives: [],
+    unknownItems: ["Sin Seer's note", 'Severed leg'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

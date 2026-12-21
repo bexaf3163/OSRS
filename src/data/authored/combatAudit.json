@@ -4863,6 +4863,36 @@
       "evidence": [
         "OSRS Wiki Hopespear's Will (rev 15431271), Snothead (rev 15386977), Snailfeet (rev 15412980), Mosschin (rev 15386979), Redeyes (rev 15386984) and Strongbones (rev 15386980), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-151",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "The General's Shadow: kill Bouncer's ghost in the hidden part of the Goblin Cave; the severed leg distracts it at 0 hitpoints.",
+      "enemies": [
+        {
+          "name": "Bouncer (ghost)",
+          "level": 160,
+          "maxHit": 15,
+          "table": true
+        }
+      ],
+      "lines": [],
+      "assumptions": [
+        "Prayer cannot be used in the cave, so no protection or boost prayer is counted (fightMechanics.json has no prayer for it)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Ranged or Magic from the safespot in the south-east corner, which the Wiki names."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.253.0: new miniquest; Bouncer's ghost is in combatFoes.json."
+      ],
+      "evidence": [
+        "OSRS Wiki The General's Shadow (rev 15404136), The General's Shadow/Quick guide (rev 15292359), Bouncer (ghost) (rev 15396135), read 2026-12-21."
+      ]
     }
   ]
 }

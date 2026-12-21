@@ -1,0 +1,756 @@
+{
+ "title": "Curse of the Empty Lord",
+ "cls": "CurseOfTheEmptyLord",
+ "var": [
+  "varbit",
+  821
+ ],
+ "members": true,
+ "revision": "b7cd9948b4c8ecadaa6856e5b9df5c089f75bc33",
+ "machine": {
+  "stages": {
+   "0": "n1"
+  },
+  "nodes": {
+   "n1": {
+    "n": "questSteps",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 820,
+       "v": 1
+      },
+      "n2"
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 819,
+       "v": 1
+      },
+      "n4"
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 818,
+       "v": 1
+      },
+      "n6"
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 817,
+       "v": 1
+      },
+      "n7"
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 816,
+       "v": 1
+      },
+      "n8"
+     ]
+    ],
+    "d": {
+     "s": "talkToValdez"
+    }
+   },
+   "n2": {
+    "n": "viggoraSteps",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r1",
+        {
+         "o": "zone",
+         "z": [
+          [
+           3086,
+           9821,
+           3829,
+           10001,
+           0,
+           0
+          ]
+         ]
+        }
+       ]
+      },
+      "n3"
+     ],
+     [
+      "r1",
+      {
+       "s": "goDownIntoEdgevilleDungeon"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        {
+         "o": "zone",
+         "z": [
+          [
+           3403,
+           3529,
+           3453,
+           3581,
+           1,
+           1
+          ]
+         ]
+        }
+       ]
+      },
+      "n3"
+     ],
+     [
+      "r2",
+      {
+       "s": "goUpstairsSlayerTower"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r3",
+        {
+         "o": "zone",
+         "z": [
+          [
+           3274,
+           3924,
+           3297,
+           3942,
+           1,
+           1
+          ]
+         ]
+        }
+       ]
+      },
+      "n3"
+     ],
+     [
+      "r3",
+      {
+       "s": "goUpstairsRoguesCastle"
+      }
+     ]
+    ],
+    "d": "n3"
+   },
+   "n3": {
+    "n": "talkToViggora",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 1
+      },
+      {
+       "s": "talkToViggora1"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 2
+      },
+      {
+       "s": "talkToViggora2"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 3
+      },
+      {
+       "s": "talkToViggora3"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToViggora"
+    }
+   },
+   "n4": {
+    "n": "dhalakSteps",
+    "c": [
+     [
+      {
+       "o": "and",
+       "a": [
+        "r1",
+        {
+         "o": "zone",
+         "z": [
+          [
+           3035,
+           3370,
+           3057,
+           3387,
+           1,
+           1
+          ]
+         ]
+        }
+       ]
+      },
+      "n5"
+     ],
+     [
+      "r1",
+      {
+       "s": "goUpstairsPartyRoom"
+      }
+     ],
+     [
+      {
+       "o": "and",
+       "a": [
+        "r2",
+        {
+         "o": "zone",
+         "z": [
+          [
+           3043,
+           3481,
+           3060,
+           3499,
+           1,
+           1
+          ]
+         ]
+        }
+       ]
+      },
+      "n5"
+     ],
+     [
+      "r2",
+      {
+       "s": "goUpstairsMonastery"
+      }
+     ]
+    ],
+    "d": "n5"
+   },
+   "n5": {
+    "n": "talkToDhalak",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 1
+      },
+      {
+       "s": "talkToDhalak1"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 2
+      },
+      {
+       "s": "talkToDhalak2"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 3
+      },
+      {
+       "s": "talkToDhalak3"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToDhalak"
+    }
+   },
+   "n6": {
+    "n": "talkToLennissa",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 1
+      },
+      {
+       "s": "talkToLennissa1"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 2
+      },
+      {
+       "s": "talkToLennissa2"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 3
+      },
+      {
+       "s": "talkToLennissa3"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToLennissa"
+    }
+   },
+   "n7": {
+    "n": "talkToKharrim",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 1
+      },
+      {
+       "s": "talkToKharrim1"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 2
+      },
+      {
+       "s": "talkToKharrim2"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 3
+      },
+      {
+       "s": "talkToKharrim3"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToKharrim"
+    }
+   },
+   "n8": {
+    "n": "talkToRennard",
+    "c": [
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 1
+      },
+      {
+       "s": "talkToRennard1"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 2
+      },
+      {
+       "s": "talkToRennard2"
+      }
+     ],
+     [
+      {
+       "o": "vb",
+       "id": 815,
+       "v": 3
+      },
+      {
+       "s": "talkToRennard3"
+      }
+     ]
+    ],
+    "d": {
+     "s": "talkToRennard"
+    }
+   }
+  },
+  "reqs": {
+   "r1": {
+    "o": "vb",
+    "id": 815,
+    "v": 3
+   },
+   "r2": {
+    "o": "vb",
+    "id": 815,
+    "v": 2
+   },
+   "r3": {
+    "o": "vb",
+    "id": 815,
+    "v": 1
+   }
+  },
+  "alias": {
+   "goUpstairsRoguesCastle": [
+    "talkToViggora1"
+   ],
+   "goUpstairsSlayerTower": [
+    "talkToViggora2"
+   ],
+   "goDownIntoEdgevilleDungeon": [
+    "talkToViggora3"
+   ],
+   "goUpstairsMonastery": [
+    "talkToDhalak2"
+   ],
+   "goUpstairsPartyRoom": [
+    "talkToDhalak3"
+   ]
+  }
+ },
+ "unknown": {},
+ "steps": {
+  "talkToValdez": {
+   "typ": "NpcStep",
+   "wp": [
+    2556,
+    3445,
+    0
+   ],
+   "ids": [
+    3452
+   ],
+   "text": "Talk to the Mysterious Ghost outside Glarial's Tomb."
+  },
+  "talkToViggora": {
+   "typ": "NpcStep",
+   "wp": [
+    2556,
+    3445,
+    0
+   ],
+   "ids": [
+    3455
+   ],
+   "text": "Talk to the Mysterious Ghost Viggora."
+  },
+  "talkToViggora1": {
+   "typ": "NpcStep",
+   "wp": [
+    3295,
+    3934,
+    1
+   ],
+   "ids": [
+    3455
+   ],
+   "text": "Talk to the Mysterious Ghost Viggora upstairs in the Rogues' Castle in 54 Wilderness."
+  },
+  "goUpstairsRoguesCastle": {
+   "typ": "ObjectStep",
+   "wp": [
+    3281,
+    3937,
+    0
+   ],
+   "ids": [
+    14735
+   ],
+   "text": "Talk to the Mysterious Ghost Viggora upstairs in the Rogues' Castle in 54 Wilderness."
+  },
+  "talkToViggora2": {
+   "typ": "NpcStep",
+   "wp": [
+    3447,
+    3547,
+    1
+   ],
+   "ids": [
+    3455
+   ],
+   "text": "Talk to the Mysterious Ghost upstairs in the Slayer Tower, near the Infernal Mages."
+  },
+  "goUpstairsSlayerTower": {
+   "typ": "ObjectStep",
+   "wp": [
+    3436,
+    3538,
+    0
+   ],
+   "ids": [
+    2114
+   ],
+   "text": "Talk to the Mysterious Ghost upstairs in the Slayer Tower, near the Infernal Mages."
+  },
+  "talkToViggora3": {
+   "typ": "NpcStep",
+   "wp": [
+    3121,
+    9995,
+    0
+   ],
+   "ids": [
+    3455
+   ],
+   "text": "Talk to the Mysterious Ghost in the Edgeville Wilderness Dungeon, near the Earth Warriors."
+  },
+  "goDownIntoEdgevilleDungeon": {
+   "typ": "ObjectStep",
+   "wp": [
+    3097,
+    3468,
+    0
+   ],
+   "ids": [
+    1579
+   ],
+   "text": "Talk to the Mysterious Ghost in the Edgeville Wilderness Dungeon, near the Earth Warriors."
+  },
+  "talkToDhalak": {
+   "typ": "NpcStep",
+   "wp": [
+    2556,
+    3445,
+    0
+   ],
+   "ids": [
+    3451
+   ],
+   "text": "Talk to the Mysterious Ghost Dhalak."
+  },
+  "talkToDhalak1": {
+   "typ": "NpcStep",
+   "wp": [
+    3109,
+    3163,
+    0
+   ],
+   "ids": [
+    3451
+   ],
+   "text": "Talk to the Mysterious Ghost in the Wizard's Tower ground floor."
+  },
+  "talkToDhalak2": {
+   "typ": "NpcStep",
+   "wp": [
+    3052,
+    3497,
+    1
+   ],
+   "ids": [
+    3451
+   ],
+   "text": "Talk to the Mysterious Ghost upstairs in the Edgeville Monastery."
+  },
+  "goUpstairsMonastery": {
+   "typ": "ObjectStep",
+   "wp": [
+    3057,
+    3483,
+    0
+   ],
+   "ids": [
+    2641
+   ],
+   "text": "Talk to the Mysterious Ghost upstairs in the Edgeville Monastery."
+  },
+  "talkToDhalak3": {
+   "typ": "NpcStep",
+   "wp": [
+    3052,
+    3378,
+    1
+   ],
+   "ids": [
+    3451
+   ],
+   "text": "Talk to the Mysterious Ghost upstairs in the Falador Party Room."
+  },
+  "goUpstairsPartyRoom": {
+   "typ": "ObjectStep",
+   "wp": [
+    3054,
+    3384,
+    0
+   ],
+   "ids": [
+    24249
+   ],
+   "text": "Talk to the Mysterious Ghost upstairs in the Falador Party Room."
+  },
+  "talkToLennissa": {
+   "typ": "NpcStep",
+   "wp": [
+    2556,
+    3445,
+    0
+   ],
+   "ids": [
+    3454
+   ],
+   "text": "Talk to the Mysterious Ghost Lennissa."
+  },
+  "talkToLennissa1": {
+   "typ": "NpcStep",
+   "wp": [
+    2846,
+    3349,
+    0
+   ],
+   "ids": [
+    3454
+   ],
+   "text": "Talk to the Mysterious Ghost in the church on Entrana."
+  },
+  "talkToLennissa2": {
+   "typ": "NpcStep",
+   "wp": [
+    3041,
+    3203,
+    0
+   ],
+   "ids": [
+    3454
+   ],
+   "text": "Talk to the Mysterious Ghost on the south of the Port Sarim dock."
+  },
+  "talkToLennissa3": {
+   "typ": "NpcStep",
+   "wp": [
+    2396,
+    3476,
+    0
+   ],
+   "ids": [
+    3454
+   ],
+   "text": "Talk to the Mysterious Ghost in the west of the Tree Gnome Stronghold."
+  },
+  "talkToKharrim": {
+   "typ": "NpcStep",
+   "wp": [
+    2556,
+    3445,
+    0
+   ],
+   "ids": [
+    3453
+   ],
+   "text": "Talk to the Mysterious Ghost Kharrim."
+  },
+  "talkToKharrim1": {
+   "typ": "NpcStep",
+   "wp": [
+    2954,
+    3821,
+    0
+   ],
+   "ids": [
+    3453
+   ],
+   "text": "Talk to the Mysterious Ghost at the Chaos Temple in 38 Wilderness."
+  },
+  "talkToKharrim2": {
+   "typ": "NpcStep",
+   "wp": [
+    3160,
+    3670,
+    0
+   ],
+   "ids": [
+    3453
+   ],
+   "text": "Talk to the Mysterious Ghost in the Graveyard of Shadows in the Wilderness."
+  },
+  "talkToKharrim3": {
+   "typ": "NpcStep",
+   "wp": [
+    3076,
+    3861,
+    0
+   ],
+   "ids": [
+    3453
+   ],
+   "text": "Talk to the Mysterious Ghost in the centre of the Lava Maze."
+  },
+  "talkToRennard": {
+   "typ": "NpcStep",
+   "wp": [
+    2556,
+    3445,
+    0
+   ],
+   "ids": [
+    3450
+   ],
+   "text": "Talk to the Mysterious Ghost Rennard."
+  },
+  "talkToRennard1": {
+   "typ": "NpcStep",
+   "wp": [
+    3019,
+    3946,
+    0
+   ],
+   "ids": [
+    3450
+   ],
+   "text": "Talk to the Mysterious Ghost near the shipwrecked ship near the Wilderness Agility Course in 52 Wilderness."
+  },
+  "talkToRennard2": {
+   "typ": "NpcStep",
+   "wp": [
+    3031,
+    3703,
+    0
+   ],
+   "ids": [
+    3450
+   ],
+   "text": "Talk to the Mysterious Ghost in the Bandit Camp in the Wilderness."
+  },
+  "talkToRennard3": {
+   "typ": "NpcStep",
+   "wp": [
+    3163,
+    2981,
+    0
+   ],
+   "ids": [
+    3450
+   ],
+   "text": "Talk to the Mysterious Ghost in the Bandit Camp in the desert."
+  }
+ }
+}
