@@ -123,8 +123,10 @@ export function createTacticalResolver(input: TacticalInput) {
       earn: required => input.earn(step, required, budget, goalId), gather: input.gather,
     });
     let action = prepare(fight);
-    if (!action && safetyBlockers(plan.safety ?? [], plan.lines, fight).length) {
-      action = (fight ? prepare(false) : null) ?? check(step, goalId, 'Verify the mandatory protection for this activity');
+    // A fight's protection waits for its encounter strategy below: putting a shield on now would undo training kit worn before the fight
+    // (The Fremennik Exiles: Equip Mirror shield against Equip Sulphur blades for Sulphur Nagua training, looping).
+    if (!action && !fight && safetyBlockers(plan.safety ?? [], plan.lines, fight).length) {
+      action = check(step, goalId, 'Verify the mandatory protection for this activity');
     }
     if (!action && !snapshot.questPoints.known && (step.minQp ?? 0) > 0) action = check(step, goalId, 'Read your quest points before starting');
     if (!action) {

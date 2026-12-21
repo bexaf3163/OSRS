@@ -279,7 +279,8 @@ describe('brews', () => {
 
   it('a prayer\'s left style hits only its Wiki share of the attacks (Typhor: melee or magic at random)', () => {
     const base = { levels: { attack: 85, strength: 85, defence: 85, hitpoints: 85, prayer: 70 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
-    const typhor = COMBAT_FOES.find((f) => f.name === 'Typhor')!;
+    // Typhor's infobox (OSRS Wiki Typhor rev 15425135); The Fremennik Exiles is held, so the foe is not in combatFoes.json.
+    const typhor = { name: 'Typhor', combat: 218, members: true, hitpoints: 360, attackLevel: 186, strengthLevel: 186, defenceLevel: 186, magicLevel: 186, attackBonus: 0, defence: { stab: 30, slash: 30, crush: 0, magic: 30, ranged: 0 }, attackStyle: 'magic', maxHit: 20, speedTicks: 4, aggressive: true, magicBonus: 0 };
     const mech = FIGHT_MECHANICS.Typhor!;
     (FIGHT_MECHANICS as Record<string, typeof mech>)['Typhor (every attack)'] = { ...mech, prayer: { ...mech.prayer!, leftShare: undefined } };
     const half = estimateFight({ ...base, foe: typhor })!, all = estimateFight({ ...base, foe: { ...typhor, name: 'Typhor (every attack)' } })!;

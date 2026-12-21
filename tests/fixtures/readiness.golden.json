@@ -203,7 +203,6 @@
 ["everything present","S9-147","READY",["item:Bones:OK","item:Shark ×10:OK"]],
 ["everything present","S9-148","READY",["item:Ghostspeak amulet:OK","item:Ring of visibility:OK","item:Toadflax potion (unf) ×2:OK","item:Dramen staff:OK","item:Super combat potion(4) (4 doses):OK","item:Prayer potion(4) ×3 (12 doses):OK","item:Shark ×10:OK"]],
 ["everything present","S9-149","READY",["item:Knife:OK","item:Shrimps ×5:OK","item:Tattered sun page ×4:OK","item:Tattered moon page ×4:OK","item:Tattered temple page ×4:OK"]],
-["everything present","S9-150","READY",["item:Mirror shield:OK","item:Keg of beer ×2:OK","item:Molten glass:OK","item:Astral rune ×100:OK","item:Fishing rod:OK","item:Fremennik shield:OK","item:Ice gloves:OK","item:Hammer:OK","item:Glassblowing pipe:OK","item:Bronze pickaxe:OK","item:Seal of Passage:OK","item:Shark ×10:OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -408,7 +407,6 @@
 ["in the bank","S9-147","MINOR_PREP",["item:Bones:BANK","item:Shark ×10:BANK"]],
 ["in the bank","S9-148","MINOR_PREP",["item:Ghostspeak amulet:BANK","item:Ring of visibility:BANK","item:Toadflax potion (unf) ×2:BANK","item:Dramen staff:BANK","item:Shark ×10:BANK","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×3 (12 doses):UNKNOWN"]],
 ["in the bank","S9-149","MINOR_PREP",["item:Knife:BANK","item:Shrimps ×5:BANK","item:Tattered sun page ×4:BANK","item:Tattered moon page ×4:BANK","item:Tattered temple page ×4:BANK"]],
-["in the bank","S9-150","MINOR_PREP",["item:Mirror shield:BANK","item:Keg of beer ×2:BANK","item:Molten glass:BANK","item:Astral rune ×100:BANK","item:Fishing rod:BANK","item:Fremennik shield:BANK","item:Ice gloves:BANK","item:Hammer:BANK","item:Glassblowing pipe:BANK","item:Bronze pickaxe:BANK","item:Seal of Passage:BANK","item:Shark ×10:BANK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -613,7 +611,6 @@
 ["part","S9-147","MISSING_ITEM",["item:Bones:MISSING","item:Shark ×10:PARTIAL"]],
 ["part","S9-148","MISSING_ITEM",["item:Ghostspeak amulet:MISSING","item:Ring of visibility:MISSING","item:Dramen staff:MISSING","item:Toadflax potion (unf) ×2:PARTIAL","item:Shark ×10:PARTIAL","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×3 (12 doses):UNKNOWN"]],
 ["part","S9-149","MISSING_ITEM",["item:Knife:MISSING","item:Shrimps ×5:PARTIAL","item:Tattered sun page ×4:PARTIAL","item:Tattered moon page ×4:PARTIAL","item:Tattered temple page ×4:PARTIAL"]],
-["part","S9-150","MISSING_ITEM",["item:Mirror shield:MISSING","item:Molten glass:MISSING","item:Fishing rod:MISSING","item:Fremennik shield:MISSING","item:Ice gloves:MISSING","item:Hammer:MISSING","item:Glassblowing pipe:MISSING","item:Bronze pickaxe:MISSING","item:Seal of Passage:MISSING","item:Keg of beer ×2:PARTIAL","item:Astral rune ×100:PARTIAL","item:Shark ×10:PARTIAL"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -818,7 +815,6 @@
 ["nothing","S9-147","MISSING_ITEM",["item:Bones:MISSING","item:Shark ×10:MISSING"]],
 ["nothing","S9-148","MISSING_ITEM",["item:Ghostspeak amulet:MISSING","item:Ring of visibility:MISSING","item:Toadflax potion (unf) ×2:MISSING","item:Dramen staff:MISSING","item:Shark ×10:MISSING","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×3 (12 doses):UNKNOWN"]],
 ["nothing","S9-149","MISSING_ITEM",["item:Knife:MISSING","item:Shrimps ×5:MISSING","item:Tattered sun page ×4:MISSING","item:Tattered moon page ×4:MISSING","item:Tattered temple page ×4:MISSING"]],
-["nothing","S9-150","MISSING_ITEM",["item:Mirror shield:MISSING","item:Keg of beer ×2:MISSING","item:Molten glass:MISSING","item:Astral rune ×100:MISSING","item:Fishing rod:MISSING","item:Fremennik shield:MISSING","item:Ice gloves:MISSING","item:Hammer:MISSING","item:Glassblowing pipe:MISSING","item:Bronze pickaxe:MISSING","item:Seal of Passage:MISSING","item:Shark ×10:MISSING"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1023,7 +1019,6 @@
 ["bank not open","S9-147","UNKNOWN",["item:Bones:UNKNOWN","item:Shark ×10:UNKNOWN"]],
 ["bank not open","S9-148","UNKNOWN",["item:Ghostspeak amulet:UNKNOWN","item:Ring of visibility:UNKNOWN","item:Toadflax potion (unf) ×2:UNKNOWN","item:Dramen staff:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×3 (12 doses):UNKNOWN","item:Shark ×10:UNKNOWN"]],
 ["bank not open","S9-149","UNKNOWN",["item:Knife:UNKNOWN","item:Shrimps ×5:UNKNOWN","item:Tattered sun page ×4:UNKNOWN","item:Tattered moon page ×4:UNKNOWN","item:Tattered temple page ×4:UNKNOWN"]],
-["bank not open","S9-150","UNKNOWN",["item:Mirror shield:UNKNOWN","item:Keg of beer ×2:UNKNOWN","item:Molten glass:UNKNOWN","item:Astral rune ×100:UNKNOWN","item:Fishing rod:UNKNOWN","item:Fremennik shield:UNKNOWN","item:Ice gloves:UNKNOWN","item:Hammer:UNKNOWN","item:Glassblowing pipe:UNKNOWN","item:Bronze pickaxe:UNKNOWN","item:Seal of Passage:UNKNOWN","item:Shark ×10:UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1227,6 +1222,5 @@
 ["no connection","S9-146","UNKNOWN",["coins:500,000 gp:UNKNOWN"]],
 ["no connection","S9-147","UNKNOWN",["item:Bones:UNKNOWN","item:Shark ×10:UNKNOWN"]],
 ["no connection","S9-148","UNKNOWN",["item:Ghostspeak amulet:UNKNOWN","item:Ring of visibility:UNKNOWN","item:Toadflax potion (unf) ×2:UNKNOWN","item:Dramen staff:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×3 (12 doses):UNKNOWN","item:Shark ×10:UNKNOWN"]],
-["no connection","S9-149","UNKNOWN",["item:Knife:UNKNOWN","item:Shrimps ×5:UNKNOWN","item:Tattered sun page ×4:UNKNOWN","item:Tattered moon page ×4:UNKNOWN","item:Tattered temple page ×4:UNKNOWN"]],
-["no connection","S9-150","UNKNOWN",["item:Mirror shield:UNKNOWN","item:Keg of beer ×2:UNKNOWN","item:Molten glass:UNKNOWN","item:Astral rune ×100:UNKNOWN","item:Fishing rod:UNKNOWN","item:Fremennik shield:UNKNOWN","item:Ice gloves:UNKNOWN","item:Hammer:UNKNOWN","item:Glassblowing pipe:UNKNOWN","item:Bronze pickaxe:UNKNOWN","item:Seal of Passage:UNKNOWN","item:Shark ×10:UNKNOWN"]]
+["no connection","S9-149","UNKNOWN",["item:Knife:UNKNOWN","item:Shrimps ×5:UNKNOWN","item:Tattered sun page ×4:UNKNOWN","item:Tattered moon page ×4:UNKNOWN","item:Tattered temple page ×4:UNKNOWN"]]
 ]

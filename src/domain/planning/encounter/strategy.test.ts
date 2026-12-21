@@ -24,6 +24,7 @@ import { toInGameTarget } from '../../guide/inGameTarget';
 import { planningWindow } from '../window';
 import { prerequisiteTraining } from '../training';
 import { chooseEncounter } from './strategy';
+import { encounterSetups } from './setups';
 
 const fight: Step = { id: 'S99-01', title: 'A supported quest encounter', stage: 1, type: 'quest', requires: [],
   foes: ['Black Knight'], doneWhen: 'Observed quest stage', mapLocation: { x: 3030, y: 3500, plane: 0, label: 'Encounter' },
@@ -378,5 +379,15 @@ describe('a fight won only behind a protection prayer', () => {
     const armed = { ...step, itemsRequired: [{ nameEn: 'Rune dagger', amount: 1, howToGet: '' }] } as unknown as Step;
     const time = (s: Step) => estimateStepFights(s, stats, gear)[0].seconds.mid;
     expect(time(armed)).toBeLessThan(time(step));
+  });
+});
+
+describe('a shield the fight must wear', () => {
+  it('swaps a worn two-handed weapon for an owned one-handed one, since both cannot be worn', () => {
+    const dragon: Step = { ...fight, id: 'S99-02', foes: ['Elvarg'] };
+    const input = fixture(70, 50000, ['Rune 2h sword'], ['Bronze scimitar', 'Anti-dragon shield']);
+    const setups = encounterSetups(dragon, input.snapshot, input.prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Rune 2h sword'))).toBe(false);
   });
 });

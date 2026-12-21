@@ -11360,67 +11360,6 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fly_fishing_rod"
   },
   {
-    "id": 3758,
-    "nameEn": "Fremennik shield",
-    "examine": "A shield worn by Fremennik warriors.",
-    "members": true,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Fremennik_shield.png",
-    "value": 5000,
-    "highAlch": 3000,
-    "buyLocations": [
-      {
-        "shopName": "Bardur",
-        "location": "",
-        "price": 0,
-        "stock": 1,
-        "members": false
-      }
-    ],
-    "dropSources": [
-      {
-        "monster": "Dagannoth (Waterbirth Island)#Level 88",
-        "combatLevel": null,
-        "rate": "3/128"
-      },
-      {
-        "monster": "Dagannoth (Waterbirth Island)#Level 90",
-        "combatLevel": null,
-        "rate": "3/128"
-      },
-      {
-        "monster": "Dagannoth Rex",
-        "combatLevel": 303,
-        "rate": "1/128"
-      },
-      {
-        "monster": "Dagannoth Supreme",
-        "combatLevel": 303,
-        "rate": "1/128"
-      },
-      {
-        "monster": "Dagannoth Prime",
-        "combatLevel": 303,
-        "rate": "1/128"
-      },
-      {
-        "monster": "Warrior (Rellekka)",
-        "combatLevel": 48,
-        "rate": "1/128"
-      },
-      {
-        "monster": "Market Guard",
-        "combatLevel": 48,
-        "rate": "1/128"
-      },
-      {
-        "monster": "Lanzig",
-        "combatLevel": 48,
-        "rate": "1/512"
-      }
-    ],
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Fremennik_shield"
-  },
-  {
     "id": 2084,
     "nameEn": "Fruit blast",
     "examine": "A cool refreshing fruit mix.",
@@ -15637,67 +15576,6 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Kebab"
-  },
-  {
-    "id": 3801,
-    "nameEn": "Keg of beer",
-    "examine": "A lot of beer in a barrel.",
-    "members": true,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Keg_of_beer.png",
-    "value": 250,
-    "highAlch": 150,
-    "lowAlch": 100,
-    "buyLocations": [
-      {
-        "shopName": "Rellekka Longhall Bar",
-        "location": "Rellekka",
-        "owner": "Thora the Barkeep",
-        "price": 325,
-        "stock": 20,
-        "members": true
-      },
-      {
-        "shopName": "Rasolo the Wandering Merchant",
-        "location": "South of Baxtorian Falls",
-        "owner": "Rasolo",
-        "price": 500,
-        "stock": 20,
-        "members": true
-      }
-    ],
-    "dropSources": [
-      {
-        "monster": "Black Guard#Level 48",
-        "combatLevel": null,
-        "rate": "4/128"
-      },
-      {
-        "monster": "Dagannoth (Waterbirth Island)#Level 88",
-        "combatLevel": null,
-        "rate": "2/128"
-      },
-      {
-        "monster": "Dagannoth (Waterbirth Island)#Level 90",
-        "combatLevel": null,
-        "rate": "2/128"
-      },
-      {
-        "monster": "Warrior (Rellekka)",
-        "combatLevel": 48,
-        "rate": "4/128"
-      },
-      {
-        "monster": "Black Guard Berserker",
-        "combatLevel": 66,
-        "rate": "4/128"
-      },
-      {
-        "monster": "Market Guard",
-        "combatLevel": 48,
-        "rate": "4/128"
-      }
-    ],
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Keg_of_beer"
   },
   {
     "id": 293,
@@ -20251,15 +20129,6 @@
     "iconUrl": "https://oldschool.runescape.wiki/images/Pet_kitten_(black).png",
     "value": 1,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Kitten"
-  },
-  {
-    "id": 3695,
-    "nameEn": "Pet rock",
-    "examine": "The lowest maintenance pet you will ever have.",
-    "members": true,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Pet_rock.png",
-    "value": 1,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Pet_rock"
   },
   {
     "id": 4621,
