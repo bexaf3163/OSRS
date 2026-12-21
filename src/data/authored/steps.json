@@ -24090,6 +24090,7 @@
         "amount": 5,
         "howToGet": "Buy on the Grand Exchange: Brother Aimeri takes 5 pieces of fish, meat or vegetables.",
         "wikiItemId": 315,
+        "heals": 3,
         "iconUrl": "https://oldschool.runescape.wiki/images/Shrimps.png"
       },
       {
