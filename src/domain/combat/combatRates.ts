@@ -13,7 +13,7 @@ import { matchStrict } from '../travel/locations';
 // guesses: an unknown level,
 // unread worn items, a weapon or bow the data does not know, an opponent without data, or a fight that is not safe - no rate, and the wiki's stays.
 
-import { attacksToKill, combatMargin, combatRecovery, COMBAT_FOES, counterDamage, endlessFoe, estimateCombat, foeVariants, swingDamage, TRAIN_STYLE, unsafe, xpPerKill, type CombatFoe } from './combatEstimate';
+import { attacksToKill, combatMargin, combatRecovery, COMBAT_FOES, counterDamage, endlessFoe, estimateCombat, foeVariants, prayedFoe, swingDamage, TRAIN_STYLE, unsafe, xpPerKill, type CombatFoe } from './combatEstimate';
 import { spotsOf, termsFor, TRAINER_LEVELS } from './spots';
 import { coinsPerMinute, dropValue, guideDropValue, losing, lootSecondsPerKill } from '../market/lootValue';
 import { ARROW_BREAK, goalArrows, methodFoe, rangedKitOf, rangedHit, RANGED_GEAR, trainingRangedStyle } from './rangedAmmo';
@@ -292,13 +292,7 @@ function meleeRateFresh(npc: string, skill: 'attack' | 'strength' | 'defence', s
   // A protection prayer the player can pray turns the opponent into the style it leaves (none: no hits).
   const prayer = levelOf(state, 'prayer') ?? 1;
   const pray = terms.prayer && prayer >= terms.prayer.level ? terms.prayer : null;
-  // shortcut: a ranged style that is left keeps the melee attack roll, the infobox data has no ranged attack level.
-  const shield = (f: CombatFoe): CombatFoe => (pray ? {
-    ...f, attackStyle: pray.leaves ?? f.attackStyle, maxHit: pray.leftMax ?? 0,
-    ...(pray.leaves === 'magic' ? { attackLevel: f.magicLevel, attackBonus: f.magicBonus ?? f.attackBonus } : {}),
-    speedTicks: f.speedTicks / (pray.leftShare ?? 1),
-  } : f);
-  const best = foeVariants(npc, members).filter(atLevels).map(shield).filter((f) => !unsafe(f, terms, levels.hitpoints)).flatMap((foe) => {
+  const best = foeVariants(npc, members).filter(atLevels).map((f) => prayedFoe(f, pray)).filter((f) => !unsafe(f, terms, levels.hitpoints)).flatMap((foe) => {
     const e = estimateCombat({
       foe, levels, goals: [{ skill, exp: to }], weapon: gear.weapon, neck: gear.neck, armour: gear.armour, unknownPieces: gear.unknown, food,
       xp: { [skill]: from }, ...terms,

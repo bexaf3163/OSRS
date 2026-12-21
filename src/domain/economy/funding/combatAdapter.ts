@@ -16,6 +16,7 @@ import type { FundingMethod } from './types';
 import { killPace } from '../../combat/combatRates';
 import { trainingMethods } from '../../training/trainingRouter';
 import type { PlayerState } from '../../player/playerState';
+import { FIGHT_MECHANICS } from '../../../data/fightMechanics';
 
 export interface CombatLive {
   stats: Partial<Record<string, number>> | null;
@@ -68,7 +69,13 @@ function meleePersonalised(m: FundingMethod, live: CombatLive, prices: PriceView
     foes: [probeFoe],
     itemsRequired: [{ nameEn: food.name, amount: 1, heals: food.heals, howToGet: '' }],
   } as unknown as Pick<Step, 'pacing' | 'foes' | 'itemsRequired'>;
-  const ctx: StepEstimateContext = { stats: live.stats, xp: live.xp ?? null, gear: live.gear, strengthDoses: live.strengthDoses, fights: live.fights };
+  // A members method kills members-only monsters, behind the fight's own protection prayer (fightMechanics.json; a prayer that only lessens hits is left out).
+  // shortcut: the prayer's potions are not priced here, only the food; price them like combatRates.meleeRateFresh when a method's prayer cost decides it.
+  const prayer = FIGHT_MECHANICS[probeFoe]?.prayer;
+  const ctx: StepEstimateContext = {
+    stats: live.stats, xp: live.xp ?? null, gear: live.gear, strengthDoses: live.strengthDoses, fights: live.fights, members: m.access === 'members',
+    ...(prayer && !prayer.cut ? { terms: { [probeFoe]: { prayer } } } : {}),
+  };
   // The goal must be large enough for SAMPLE_KILLS kills: ask for it through the first free version's hitpoints.
   const first = estimateStep(step, ctx)[0];
   const hp = first?.foe.hitpoints ?? 0;

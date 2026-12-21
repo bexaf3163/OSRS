@@ -87,6 +87,14 @@ export const DEFAULT_FOOD_SLOTS = 26;
 /** A foe that never dies (the Gemstone Crab): no kills, food or bank trips to model, so its fights need no combat preparation check. */
 export const endlessFoe = (name: string): CombatFoe | undefined => COMBAT_FOES.find((f) => f.name === name && f.endless);
 
+/** The opponent behind a protection prayer the player can pray: the style it leaves (none: no hits), at that style's max hit and share. */
+// shortcut: a ranged style that is left keeps the melee attack roll, the infobox data has no ranged attack level.
+export const prayedFoe = (f: CombatFoe, pray: Protection | null): CombatFoe => (pray ? {
+  ...f, attackStyle: pray.leaves ?? f.attackStyle, maxHit: pray.leftMax ?? 0,
+  ...(pray.leaves === 'magic' ? { attackLevel: f.magicLevel, attackBonus: f.magicBonus ?? f.attackBonus } : {}),
+  speedTicks: f.speedTicks / (pray.leftShare ?? 1),
+} : f);
+
 export function foeVariants(name: string, members = false): CombatFoe[] {
   return COMBAT_FOES.filter((f) => f.name === name && (members || !f.members));
 }
@@ -569,6 +577,8 @@ export interface StepEstimateContext {
   data?: GearData;
   /** What each opponent's fighting spot changes, by the opponent's name (lib/combatRoute/spots.ts spotTerms). */
   terms?: Readonly<Record<string, SpotTerms>> | null;
+  /** Members-only opponents count too (a members method's kills, the mithril dragons of Barbarian Training). */
+  members?: boolean;
 }
 
 /** The recorded fights of one opponent version, as an observation. */
@@ -612,7 +622,8 @@ export function estimateStep(step: Pick<Step, 'pacing' | 'foes' | 'itemsRequired
   }
   const weapon = ctx.assume?.weapon !== undefined && ctx.assume.weapon !== null ? ctx.assume.weapon : equipped.weapon?.piece ?? null;
   const terms = ctx.terms?.[name] ?? {};
-  return foeVariants(name).flatMap((foe) => {
+  const pray = terms.prayer && (st.prayer ?? 1) >= terms.prayer.level ? terms.prayer : null;
+  return foeVariants(name, ctx.members).map((f) => prayedFoe(f, pray)).flatMap((foe) => {
     const e = estimateCombat({
       ...(terms.tripMinutes ? { tripMinutes: terms.tripMinutes } : {}), ...(terms.betweenKills ? { betweenKills: terms.betweenKills } : {}),
       ...(terms.freeHeal ? { freeHeal: true } : {}), ...(terms.specialMaxHit ? { specialMaxHit: terms.specialMaxHit } : {}), ...(terms.groupAggro ? { groupAggro: true } : {}),

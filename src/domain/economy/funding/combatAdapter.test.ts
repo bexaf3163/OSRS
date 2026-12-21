@@ -109,3 +109,17 @@ describe('an opponent without a method in the worn style', () => {
     expect(p?.basis).toMatch(/ranged/);
   });
 });
+
+describe('a members method on a members-only monster', () => {
+  // Barbarian Training's chewed bones: the kills are timed and fed by the combat model, behind Protect from Melee when the player can pray it.
+  const kit = ['Dragon dagger', 'Rune full helm', 'Rune platebody', 'Rune platelegs', 'Anti-dragon shield', 'Amulet of strength'];
+  const gear = { equipment: kit.map((n) => ({ id: id(n), name: n })), inventory: [], coins: 0, bankCoins: 0 };
+  const dragons = methodById('ancient-cavern-mithril-dragons-chewed-bones')!;
+  const prices = fakePrices({ Shark: { buy: 900 }, Monkfish: { buy: 300 }, Lobster: { buy: 150 }, Swordfish: { buy: 250 } });
+  const at = (prayer: number) => combatPersonaliser({ stats: { attack: 75, strength: 78, defence: 72, hitpoints: 76, prayer }, xp: { strength: 1_630_000 }, gear: gear as never, train: 'strength' }, prices)(dragons);
+  it('times the mithril dragons and eats less behind the prayer', () => {
+    const prayed = at(52)!, unprayed = at(1)!;
+    expect(prayed.secondsPerUnit.typical).toBeGreaterThan(0);
+    expect(prayed.extraInputs[0].qty).toBeLessThan(unprayed.extraInputs[0].qty);
+  });
+});
