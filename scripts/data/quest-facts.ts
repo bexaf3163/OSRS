@@ -103,7 +103,7 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // A Kingdom Divided: "**The above quests all require the following quests to be completed:" heads the prerequisites' own prerequisites.
     if (/^\*+\s*The above quests all require the following quests to be completed:?\s*$/i.test(line)) return consumed.add(i), [];
     const head = lines.slice(0, i).reverse().find(l => /^\*(?!\*)/.test(l)) ?? '';
-    if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(line) || !/(?:Completions? of|completed) the following quests?/i.test(head)) return [];
+    if (!/^\*\*+\s*\[\[[^\]]+\]\]\s*$/.test(bare) || !/(?:Completions? of|completed) the following quests?/i.test(head)) return [];
     consumed.add(i);
     return /^\*\*(?!\*)/.test(line) ? firstLink(line) : [];
   });
