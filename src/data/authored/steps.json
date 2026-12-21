@@ -24197,6 +24197,7 @@
         "amount": 1,
         "howToGet": "Askeladden in Rellekka gives one for free.",
         "wikiItemId": 3695,
+        "inStep": true,
         "iconUrl": "https://oldschool.runescape.wiki/images/Pet_rock.png"
       },
       {
