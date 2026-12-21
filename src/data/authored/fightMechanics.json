@@ -650,6 +650,11 @@
     "Xamphur": {
       "url": "https://oldschool.runescape.wiki/w/Xamphur",
       "facts": ["Xamphur (level 239, 450 Hitpoints) is immune to Magic and casts for up to 18 every five ticks; the Wiki strategy prays Protect from Magic, which greatly reduces his hits by an amount the Wiki does not give (OSRS Wiki Xamphur rev 15402822). shortcut: the estimate counts his hits unprotected, as the most food the fight can take; replace it once the Wiki gives the reduction. His hands and falling hands are dodged and not counted."]
+    },
+    "Nezikchened": {
+      "url": "https://oldschool.runescape.wiki/w/Nezikchened",
+      "kills": 3,
+      "facts": ["Legends' Quest makes you defeat the level 187 Nezikchened three times; he drains your prayer at the start of each fight and slashes for up to 18, casts a fire bolt of up to 20 after the first defeat and throws the dark dagger for a quarter of your Hitpoints in the second (OSRS Wiki Nezikchened rev 15355335). The estimate counts three kills without prayer and none of the specials."]
     }
   }
 }

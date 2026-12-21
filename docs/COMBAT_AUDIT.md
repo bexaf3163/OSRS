@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-129 stages: 101 retained, 27 revised, 0 with a branch, 1 deferred.
+130 stages: 102 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -137,6 +137,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-135 Dream Mentor | quest-fight | yes | The Inadequacy (343), The Everlasting (223), The Untouchable (274), The Illusive (108) | melee | The Inadequacy, The Everlasting, The Untouchable, The Illusive | Shark 20 | Retain |
 | S9-137 A New Leaf | quest-fight | yes | Gardener of Armadyl (64), Bandit cactus cultivator (57), Fermenter of chaos (53), Sir Loin (52), Goblin meat tenderiser (50) | melee | Gardener of Armadyl, Bandit cactus cultivator, Fermenter of chaos, Sir Loin, Goblin meat tenderiser | Lobster 10 | Retain |
 | S9-138 A Kingdom Divided | quest-fight | yes | Judge of Yama (A Kingdom Divided) (168), Assassin (A Kingdom Divided) (132), Lizardman brute (75), Xamphur (239), Barbarian Warlord (91) | melee | Judge of Yama (A Kingdom Divided), Assassin (A Kingdom Divided), Lizardman brute, Xamphur, Barbarian Warlord | Shark 10 | Retain |
+| S9-139 Legends' Quest | quest-fight | yes | Ranalph Devere (92), Irvig Senay (100), San Tojalon (106), Nezikchened (187) | melee | Ranalph Devere, Irvig Senay, San Tojalon, Nezikchened | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3063,4 +3064,27 @@ Changed:
 Evidence:
 
 - OSRS Wiki A Kingdom Divided (rev 15380978), Judge of Yama (rev 15358766), Assassin (rev 15200268), Lizardman brute (rev 15406827), Xamphur (rev 15402822) and Barbarian Warlord (rev 15351229), read 2026-12-21.
+
+## S9-139 Legends' Quest
+
+**Retain.** Legends' Quest: the three skeletons Ranalph Devere, Irvig Senay and San Tojalon for crystal pieces, then Nezikchened three times.
+
+Quest stage lines: 2.5, 3.0, 3.3, 3.4, 3.5, 3.6, 4.6.
+
+Assumptions:
+
+- Nezikchened drains prayer at the start of each fight, so the estimate fights him three times without Protect from Melee (fightMechanics.json).
+- His fire bolt and the dark dagger throw are not counted.
+
+Alternatives:
+
+- Protect from Melee in the final battle once the prayer is restored, as the Wiki advises.
+
+Changed:
+
+- 2.249.0: new quest; the four opponents are in combatFoes.json, Nezikchened's three fights in fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki Legends' Quest (rev 15385832), Nezikchened (rev 15355335), Ranalph Devere (rev 15366996), Irvig Senay (rev 15215870) and San Tojalon (rev 15276414), read 2026-12-21.
 

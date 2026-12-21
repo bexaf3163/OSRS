@@ -4545,6 +4545,21 @@
       "decision": "retain",
       "changed": ["2.249.0: new quest; the five opponents are in combatFoes.json, the assassins and Xamphur in fightMechanics.json."],
       "evidence": ["OSRS Wiki A Kingdom Divided (rev 15380978), Judge of Yama (rev 15358766), Assassin (rev 15200268), Lizardman brute (rev 15406827), Xamphur (rev 15402822) and Barbarian Warlord (rev 15351229), read 2026-12-21."]
+    },
+    {
+      "stepId": "S9-139",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Legends' Quest: the three skeletons Ranalph Devere, Irvig Senay and San Tojalon for crystal pieces, then Nezikchened three times.",
+      "enemies": [{ "name": "Ranalph Devere", "level": 92, "maxHit": 13, "table": true },{ "name": "Irvig Senay", "level": 100, "maxHit": 12, "table": true },{ "name": "San Tojalon", "level": 106, "maxHit": 12, "table": true },{ "name": "Nezikchened", "level": 187, "maxHit": 18, "table": true }],
+      "lines": ["2.5", "3.0", "3.3", "3.4", "3.5", "3.6", "4.6"],
+      "assumptions": ["Nezikchened drains prayer at the start of each fight, so the estimate fights him three times without Protect from Melee (fightMechanics.json).", "His fire bolt and the dark dagger throw are not counted."],
+      "problems": [],
+      "alternatives": ["Protect from Melee in the final battle once the prayer is restored, as the Wiki advises."],
+      "decision": "retain",
+      "changed": ["2.249.0: new quest; the four opponents are in combatFoes.json, Nezikchened's three fights in fightMechanics.json."],
+      "evidence": ["OSRS Wiki Legends' Quest (rev 15385832), Nezikchened (rev 15355335), Ranalph Devere (rev 15366996), Irvig Senay (rev 15215870) and San Tojalon (rev 15276414), read 2026-12-21."]
     }
   ]
 }

@@ -185533,6 +185533,4610 @@
      ]
     }
    ]
+  },
+  "S9-139": {
+   "var": [
+    "varp",
+    139
+   ],
+   "route": [
+    {
+     "title": "Radimus Erkle",
+     "steps": [
+      "Talk to a Legends' Guard east of Ardougne Dialogue: \"Can I speak to someone in charge?\", \"Can I go on the quest?\", \"Yes, I'd like to talk to Grand Vizier Erkle.\". Fairy ring .",
+      "Talk to Radimus. (A machete can be obtained from the cupboards next to Radimus Erkle. Papyrus can be obtained on the table next to him.) Dialogue: \"Yes actually, what's involved?\", \"Yes, it sounds great!\""
+     ]
+    },
+    {
+     "title": "Kharazi Jungle",
+     "steps": [
+      "Head to the Kharazi Jungle, south of Shilo Village (fairy ring or gnome glider to Karamja (aka Gandius) then cross the stepping stones towards the south-west). You will need to chop through the jungle bush. (You can get papyrus and charcoal from Shilo village General store, if needed)",
+      "Note: The vanilla pod needed for Recipe for Disaster/Freeing Sir Amik Varze is accessible at this point. It is on the southern coast between the West and Middle sections of the jungle. Finish the mapping before leaving to save yourself a trip. You do not need to have started the subquest in order to pick the vanilla pod.",
+      "Start mapping on either the east or west to save having to backtrack. For each part of the jungle (west, middle, and east), right-click Radimus notes and select the 'complete' option. Make sure you successfully map a section before moving to the next.",
+      "Use the notes on a Jungle forester south of Shilo to obtain the bullroarer. (If they don't want it, read the map first) Dialogue: \"Yes, go ahead make a copy!\"",
+      "Cut your way back into the Kharazi Jungle.",
+      "Swing the bullroarer by a totem pole to summon Gujuo (if it doesn't work, try another totem pole).",
+      "Talk to Gujuo.Dialogue: \"I was hoping to attract the attention of a native.\", \"I want to develop friendly relations with your people.\", \"Can you get your people together?\", \"What can we do instead then?\", \"How do we make the totem pole?\", \"I will release Ungadulu...\"",
+      "Search the Mossy rock at the north-western section of the jungle and crawl inside. (50 Agility required)",
+      "Investigate the Fire Wall.Dialogue: \"How can I extinguish the flames?\", \"Where do I get pure water from?\"",
+      "Leave the cave and use the bullroarer again.Dialogue: \"I need some pure water to douse some magic flames.\", \"Where is the pool of sacred water?\", \"What kind of a vessel?\""
+     ]
+    },
+    {
+     "title": "Sacred pool",
+     "steps": [
+      "Use 2 gold bars on an anvil (barbarian anvils do not work) with a hammer to smith a golden bowl. You can fail this. You no longer need a hammer nor the sketch after this step.",
+      "Use the bullroarer in Kharazi Jungle and have Gujuo enchant the bowl. Dialogue: \"Yes, I'd like you to bless my gold bowl.\"",
+      "Go to the Water Pool (west of the centre of the jungle), use your machete on the nearby reeds, and use the reeds on the pool.",
+      "Enter the cave to the north-west again and search the eastern bookcase to squeeze through the crevice behind it.",
+      "Use your lockpick on the gate, then smash the three boulders (failing to smash a boulder can reduce your Mining level by 1, bring a restore potion if needed).",
+      "Push open the next gate (requires 50 Strength) then walk south-west then north-west until you reach a marked wall, jumping over the jagged walls on the way. (Kill a death wing for the Hard Karamja Diary if needed)",
+      "Search the marked wall. If you fail to do this first, your runes will be consumed and you'll need more.",
+      "Use your runes on the marked wall in order (Soul, Mind, Earth, Law, Law).",
+      "Use the cut gems on the carved rocks (not the ore rocks). Use the map on the right to see which gem goes where.",
+      "Pick up the binding book and read it."
+     ]
+    },
+    {
+     "title": "Fighting Nezikchened",
+     "steps": [
+      "Teleport out to prepare for the fight against Nezikchened, and return to the first room of the cave.",
+      "Refill your bowl with sacred water, if needed. (Leaving the jungle has a chance to evaporate the water.)",
+      "Use the golden bowl (be sure it is filled with sacred water) on the fire surrounding Ungadulu.",
+      "Use the binding book on Ungadulu (careful not to left-click attack him).",
+      "Defeat Nezikchened. (Lvl-187).",
+      "Talk to Ungadulu (careful not to left-click attack). Dialogue: \"I need to collect some Yommi tree seeds for Gujuo.\", \"How do I grow the Yommi tree?\", \"What will you do now?\", \"How do I get out of here?\", \"Ok, thanks...\"",
+      "Exit, then summon and speak with Gujuo. Dialogue: \"Ungadulu is free, he was possessed by a demon and I killed it.\", \"What do I do now?\", \"Ok thanks for your help.\"",
+      "Use your bowl of water on the seeds.",
+      "Cut some more reeds and attempt to refill the bowl.",
+      "Call and talk with Gujuo. Dialogue: \"The water pool has dried up and I need more water.\", \"Where is the source of the spring of pure water?\", \"If I went, could you help me?\", \"Ok thanks for your help.\""
+     ]
+    },
+    {
+     "title": "Restoring the pool",
+     "steps": [
+      "Using the map above, collect the ardrigal (search the large-leaved palm trees) and snake weed (search one of the marshy jungle vines) if extra were not obtained during Jungle Potion. Mix them with a vial of water for a bravery potion.",
+      "Drink the potion now to save space. Prepare to go through the cave again. You do not need the SMELL runes.",
+      "Go through the cave to the chamber with the gem-pools where you found the binding book. Cast the charge orb spell on the north gate.",
+      "Use your rope on the winch and climb down. Drink the bravery potion first if you haven't already",
+      "Do not interact with the blue hat if you wish to choose the \"good\" path.",
+      "Climb over the rocks to reach the bottom. You can again fall and take a lot of damage (40+).",
+      "Kill each of the 3 different skeletons (Lvl-106, Lvl-100, and Lvl-92) to get the 3 crystal pieces.",
+      "Use each crystal piece on the north-east furnace.",
+      "There is 1 searchable mossy rock in the middle of this room. Use the heart on it.",
+      "Run south-east and use the heart on the recess next to the barrier. Walk through the barrier.",
+      "Push one of the boulders to the west and then talk to Echned Zekin. Dialogue: \"Who's asking?\", \"What can I do about that?\", \"I'll do what I must to get the water.\", \"Ok, I'll do it.\"",
+      "For the \"evil\" short path:",
+      "For the \"good\" long path:"
+     ]
+    },
+    {
+     "title": "Yommi tree & the final fight",
+     "steps": [
+      "Skills needed: 45 Herblore (boostable) Use the germinated seeds on the fertile soil patch (8 steps north and 5 steps west of the pool). Note: It is possible to be unsuccessful when planting the seeds. Plant the seeds again until a sapling grows. If more seeds are needed, visit the cave and speak to Ungadulu for more.",
+      "Once planted, the yommi bush will grow leaves. Use the sacred water on it and it will become an adult yommi tree.",
+      "Use your axe on the adult yommi tree. Use your axe on the downed tree twice to make it into a totem.",
+      "Lift it from the ground and you will now have a yommi totem in your inventory.",
+      "If \"evil\" path was chosen:",
+      "If \"good\" path was chosen:",
+      "Use your totem on the pole again.",
+      "Gujuo will appear and give you a gilded totem. If he doesn't show up, swing the bullroarer.",
+      "Collect 5 palm leaves by shaking a Leafy Palm Tree near the Water Pool for the Karamja Hard Diary if needed (you can drop and pick up the same palm leaf several times).",
+      "Collect a vanilla pod south-west of the Water Pool for Recipe for Disaster if needed."
+     ]
+    },
+    {
+     "title": "Finishing up",
+     "steps": [
+      "Talk to Radimus at the Legends Guild (fairy ring ) with the gilded totem AND Radimus notes.",
+      "Talk to Radimus again in the main guild hall and select four skills for training.",
+      "Talk to Radimus one more time.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to one of the guards outside the Legends' Guild.",
+       "s": "Talk to one of the guards outside the Legends' Guild.",
+       "k": "talkToGuard",
+       "at": [
+        2729,
+        3348,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3951
+        ]
+       }
+      },
+      {
+       "t": "Talk to Radimus Erkle inside the Legends' Guild's grounds.",
+       "s": "Talk to Radimus Erkle inside the Legends' Guild's grounds.",
+       "k": "talkToRadimus",
+       "at": [
+        2725,
+        3368,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Travel to the Kharazi Jungle in south Karamja. You'll need to cut through some trees and bushes to enter. Bring everything from the section's item requirements.",
+       "s": "Enter the Kharazi Jungle in south Karamja, cutting through trees.",
+       "k": "enterJungle",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Stand in the west of the Kharazi Jungle and right-click complete the Radimus note.",
+       "s": "Complete the Radimus note in the west of the Kharazi Jungle.",
+       "k": "moveToWest",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Stand in the west of the Kharazi Jungle and right-click complete the Radimus note.",
+       "s": "Complete the Radimus note in the west of the Kharazi Jungle.",
+       "k": "doSketchWest",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Stand in the middle of the Kharazi Jungle and right-click complete the Radimus note.",
+       "s": "Complete the Radimus note in the middle of the Kharazi Jungle.",
+       "k": "moveToMiddle",
+       "at": [
+        2852,
+        2915,
+        0
+       ]
+      },
+      {
+       "t": "Stand in the middle of the Kharazi Jungle and right-click complete the Radimus note.",
+       "s": "Complete the Radimus note in the middle of the Kharazi Jungle.",
+       "k": "doSketchMiddle",
+       "at": [
+        2852,
+        2915,
+        0
+       ]
+      },
+      {
+       "t": "Stand in the east of the Kharazi Jungle and right-click complete the Radimus note.",
+       "s": "Complete the Radimus note in the east of the Kharazi Jungle.",
+       "k": "moveToEast",
+       "at": [
+        2910,
+        2916,
+        0
+       ]
+      },
+      {
+       "t": "Stand in the east of the Kharazi Jungle and right-click complete the Radimus note.",
+       "s": "Complete the Radimus note in the east of the Kharazi Jungle.",
+       "k": "doSketchEast",
+       "at": [
+        2910,
+        2916,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Use the Radimus notes on a Jungle Forester outside the Kharazi Jungle. Whilst in the jungle, consider grabbing a Vanilla Pod from a Vanilla plant in the south west of the Kharazi.",
+       "s": "Show the Radimus notes to a Jungle Forester outside the jungle.",
+       "k": "useNotes",
+       "at": [
+        2867,
+        2942,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3954
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Swing the bullroarer until Gujuo appears.",
+       "s": "Swing the bullroarer until Gujuo appears.",
+       "k": "spinBull"
+      },
+      {
+       "t": "Talk to Gujuo.",
+       "s": "Talk to Gujuo.",
+       "k": "talkToGujuo",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Swing the bullroarer until Gujuo appears.",
+       "s": "Swing the bullroarer until Gujuo appears.",
+       "k": "spinBull"
+      },
+      {
+       "t": "Talk to Gujuo.",
+       "s": "Talk to Gujuo.",
+       "k": "talkToGujuo",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRock",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Right-click investigate the fire wall.",
+       "s": "Right-click investigate the fire wall.",
+       "k": "investigateFireWall",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCave",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAgain"
+      },
+      {
+       "t": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "s": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "k": "talkToGujuoAgain",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRock",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Right-click investigate the fire wall.",
+       "s": "Right-click investigate the fire wall.",
+       "k": "investigateFireWall",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCave",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAgain"
+      },
+      {
+       "t": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "s": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "k": "talkToGujuoAgain",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRock",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Right-click investigate the fire wall.",
+       "s": "Right-click investigate the fire wall.",
+       "k": "investigateFireWall",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCave",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAgain"
+      },
+      {
+       "t": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "s": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "k": "talkToGujuoAgain",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCave",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAgain"
+      },
+      {
+       "t": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "s": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "k": "talkToGujuoAgain",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockAgain",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcase",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Right-click search it. Kill a Deathwing for the Karamja Achievement Diary whilst you're here.",
+       "s": "Follow the cave to the marked wall and right-click search it.",
+       "k": "searchMarkedWall",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Soul Rune on the marked wall.",
+       "s": "Use a Soul Rune on the marked wall.",
+       "k": "useSoul",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Mind Rune on the marked wall.",
+       "s": "Use a Mind Rune on the marked wall.",
+       "k": "useMind",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Earth Rune on the marked wall.",
+       "s": "Use a Earth Rune on the marked wall.",
+       "k": "useEarth",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Law Rune on the marked wall.",
+       "s": "Use a Law Rune on the marked wall.",
+       "k": "useLaw",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use another Law Rune on the marked wall.",
+       "s": "Use another Law Rune on the marked wall.",
+       "k": "useLaw2",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a sapphire on the south-east carved rock. If you have already, search it instead.",
+       "s": "Use a sapphire on the south-east carved rock, or search it if done.",
+       "k": "useSapphire",
+       "at": [
+        2781,
+        9291,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a diamond on the south carved rock. If you have already, search it instead.",
+       "s": "Use a diamond on the south carved rock, or search it if done.",
+       "k": "useDiamond",
+       "at": [
+        2774,
+        9287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a ruby on the south-west carved rock. If you have already, search it instead.",
+       "s": "Use a ruby on the south-west carved rock, or search it if done.",
+       "k": "useRuby",
+       "at": [
+        2767,
+        9289,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a topaz on the east carved rock. If you have already, search it instead.",
+       "s": "Use a topaz on the east carved rock, or search it if done.",
+       "k": "useTopaz",
+       "at": [
+        2772,
+        9295,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a jade on the north-east carved rock. If you have already, search it instead.",
+       "s": "Use a jade on the north-east carved rock, or search it if done.",
+       "k": "useJade",
+       "at": [
+        2771,
+        9303,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "s": "Use an emerald on the west carved rock, or search it if done.",
+       "k": "useEmerald",
+       "at": [
+        2757,
+        9297,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use an opal on the far west carved rock. If you have already, search it instead.",
+       "s": "Use an opal on the far west carved rock, or search it if done.",
+       "k": "useOpal",
+       "at": [
+        2764,
+        9309,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Wait for the binding book to appear.",
+       "s": "Wait for the binding book to appear.",
+       "k": "waitForBook"
+      },
+      {
+       "t": "Pick up the binding book",
+       "s": "Pick up the binding book",
+       "k": "pickUpBook"
+      },
+      {
+       "t": "Travel to an anvil and make a gold bowl.",
+       "s": "Travel to an anvil and make a gold bowl.",
+       "k": "makeBowl"
+      },
+      {
+       "t": "Return to the Kharazi Jungle with your gold bowl, and be prepared for a fight.",
+       "s": "Return to the Kharazi Jungle with your gold bowl, ready for a fight.",
+       "k": "enterJungleWithBowl",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullToBless"
+      },
+      {
+       "t": "Talk to Gujuo to bless the gold bowl.",
+       "s": "Talk to Gujuo to bless the gold bowl.",
+       "k": "talkToGujuoWithBowl",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "s": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "k": "useMacheteOnReeds",
+       "at": [
+        2836,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2944
+        ]
+       }
+      },
+      {
+       "t": "Use the reed on the water pool.",
+       "s": "Use the reed on the water pool.",
+       "k": "useReedOnPool",
+       "at": [
+        2838,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2942
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockWithBowl",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Use the golden bowl on the wall of fire.",
+       "s": "Use the golden bowl on the wall of fire.",
+       "k": "useBowlOnFireWall",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Use the binding book on Ungadulu.",
+       "s": "Use the binding book on Ungadulu.",
+       "k": "useBindingBookOnUngadulu",
+       "at": [
+        2792,
+        9328,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3957
+        ]
+       }
+      },
+      {
+       "t": "Fight Nezikchened.",
+       "s": "Fight Nezikchened.",
+       "k": "fightNezikchenedInFire",
+       "at": [
+        2793,
+        9329,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCave",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAgain"
+      },
+      {
+       "t": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "s": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "k": "talkToGujuoAgain",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockAgain",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcase",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Right-click search it. Kill a Deathwing for the Karamja Achievement Diary whilst you're here.",
+       "s": "Follow the cave to the marked wall and right-click search it.",
+       "k": "searchMarkedWall",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Soul Rune on the marked wall.",
+       "s": "Use a Soul Rune on the marked wall.",
+       "k": "useSoul",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Mind Rune on the marked wall.",
+       "s": "Use a Mind Rune on the marked wall.",
+       "k": "useMind",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Earth Rune on the marked wall.",
+       "s": "Use a Earth Rune on the marked wall.",
+       "k": "useEarth",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Law Rune on the marked wall.",
+       "s": "Use a Law Rune on the marked wall.",
+       "k": "useLaw",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use another Law Rune on the marked wall.",
+       "s": "Use another Law Rune on the marked wall.",
+       "k": "useLaw2",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a sapphire on the south-east carved rock. If you have already, search it instead.",
+       "s": "Use a sapphire on the south-east carved rock, or search it if done.",
+       "k": "useSapphire",
+       "at": [
+        2781,
+        9291,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a diamond on the south carved rock. If you have already, search it instead.",
+       "s": "Use a diamond on the south carved rock, or search it if done.",
+       "k": "useDiamond",
+       "at": [
+        2774,
+        9287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a ruby on the south-west carved rock. If you have already, search it instead.",
+       "s": "Use a ruby on the south-west carved rock, or search it if done.",
+       "k": "useRuby",
+       "at": [
+        2767,
+        9289,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a topaz on the east carved rock. If you have already, search it instead.",
+       "s": "Use a topaz on the east carved rock, or search it if done.",
+       "k": "useTopaz",
+       "at": [
+        2772,
+        9295,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a jade on the north-east carved rock. If you have already, search it instead.",
+       "s": "Use a jade on the north-east carved rock, or search it if done.",
+       "k": "useJade",
+       "at": [
+        2771,
+        9303,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "s": "Use an emerald on the west carved rock, or search it if done.",
+       "k": "useEmerald",
+       "at": [
+        2757,
+        9297,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use an opal on the far west carved rock. If you have already, search it instead.",
+       "s": "Use an opal on the far west carved rock, or search it if done.",
+       "k": "useOpal",
+       "at": [
+        2764,
+        9309,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Wait for the binding book to appear.",
+       "s": "Wait for the binding book to appear.",
+       "k": "waitForBook"
+      },
+      {
+       "t": "Pick up the binding book",
+       "s": "Pick up the binding book",
+       "k": "pickUpBook"
+      },
+      {
+       "t": "Travel to an anvil and make a gold bowl.",
+       "s": "Travel to an anvil and make a gold bowl.",
+       "k": "makeBowl"
+      },
+      {
+       "t": "Return to the Kharazi Jungle with your gold bowl, and be prepared for a fight.",
+       "s": "Return to the Kharazi Jungle with your gold bowl, ready for a fight.",
+       "k": "enterJungleWithBowl",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullToBless"
+      },
+      {
+       "t": "Talk to Gujuo to bless the gold bowl.",
+       "s": "Talk to Gujuo to bless the gold bowl.",
+       "k": "talkToGujuoWithBowl",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "s": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "k": "useMacheteOnReeds",
+       "at": [
+        2836,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2944
+        ]
+       }
+      },
+      {
+       "t": "Use the reed on the water pool.",
+       "s": "Use the reed on the water pool.",
+       "k": "useReedOnPool",
+       "at": [
+        2838,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2942
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockWithBowl",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Use the golden bowl on the wall of fire.",
+       "s": "Use the golden bowl on the wall of fire.",
+       "k": "useBowlOnFireWall",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Use the binding book on Ungadulu.",
+       "s": "Use the binding book on Ungadulu.",
+       "k": "useBindingBookOnUngadulu",
+       "at": [
+        2792,
+        9328,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3957
+        ]
+       }
+      },
+      {
+       "t": "Fight Nezikchened.",
+       "s": "Fight Nezikchened.",
+       "k": "fightNezikchenedInFire",
+       "at": [
+        2793,
+        9329,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCave",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAgain"
+      },
+      {
+       "t": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "s": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "k": "talkToGujuoAgain",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockAgain",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcase",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Right-click search it. Kill a Deathwing for the Karamja Achievement Diary whilst you're here.",
+       "s": "Follow the cave to the marked wall and right-click search it.",
+       "k": "searchMarkedWall",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Soul Rune on the marked wall.",
+       "s": "Use a Soul Rune on the marked wall.",
+       "k": "useSoul",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Mind Rune on the marked wall.",
+       "s": "Use a Mind Rune on the marked wall.",
+       "k": "useMind",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Earth Rune on the marked wall.",
+       "s": "Use a Earth Rune on the marked wall.",
+       "k": "useEarth",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Law Rune on the marked wall.",
+       "s": "Use a Law Rune on the marked wall.",
+       "k": "useLaw",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use another Law Rune on the marked wall.",
+       "s": "Use another Law Rune on the marked wall.",
+       "k": "useLaw2",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a sapphire on the south-east carved rock. If you have already, search it instead.",
+       "s": "Use a sapphire on the south-east carved rock, or search it if done.",
+       "k": "useSapphire",
+       "at": [
+        2781,
+        9291,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a diamond on the south carved rock. If you have already, search it instead.",
+       "s": "Use a diamond on the south carved rock, or search it if done.",
+       "k": "useDiamond",
+       "at": [
+        2774,
+        9287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a ruby on the south-west carved rock. If you have already, search it instead.",
+       "s": "Use a ruby on the south-west carved rock, or search it if done.",
+       "k": "useRuby",
+       "at": [
+        2767,
+        9289,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a topaz on the east carved rock. If you have already, search it instead.",
+       "s": "Use a topaz on the east carved rock, or search it if done.",
+       "k": "useTopaz",
+       "at": [
+        2772,
+        9295,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a jade on the north-east carved rock. If you have already, search it instead.",
+       "s": "Use a jade on the north-east carved rock, or search it if done.",
+       "k": "useJade",
+       "at": [
+        2771,
+        9303,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "s": "Use an emerald on the west carved rock, or search it if done.",
+       "k": "useEmerald",
+       "at": [
+        2757,
+        9297,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use an opal on the far west carved rock. If you have already, search it instead.",
+       "s": "Use an opal on the far west carved rock, or search it if done.",
+       "k": "useOpal",
+       "at": [
+        2764,
+        9309,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Wait for the binding book to appear.",
+       "s": "Wait for the binding book to appear.",
+       "k": "waitForBook"
+      },
+      {
+       "t": "Pick up the binding book",
+       "s": "Pick up the binding book",
+       "k": "pickUpBook"
+      },
+      {
+       "t": "Travel to an anvil and make a gold bowl.",
+       "s": "Travel to an anvil and make a gold bowl.",
+       "k": "makeBowl"
+      },
+      {
+       "t": "Return to the Kharazi Jungle with your gold bowl, and be prepared for a fight.",
+       "s": "Return to the Kharazi Jungle with your gold bowl, ready for a fight.",
+       "k": "enterJungleWithBowl",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullToBless"
+      },
+      {
+       "t": "Talk to Gujuo to bless the gold bowl.",
+       "s": "Talk to Gujuo to bless the gold bowl.",
+       "k": "talkToGujuoWithBowl",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "s": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "k": "useMacheteOnReeds",
+       "at": [
+        2836,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2944
+        ]
+       }
+      },
+      {
+       "t": "Use the reed on the water pool.",
+       "s": "Use the reed on the water pool.",
+       "k": "useReedOnPool",
+       "at": [
+        2838,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2942
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockWithBowl",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Use the golden bowl on the wall of fire.",
+       "s": "Use the golden bowl on the wall of fire.",
+       "k": "useBowlOnFireWall",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Use the binding book on Ungadulu.",
+       "s": "Use the binding book on Ungadulu.",
+       "k": "useBindingBookOnUngadulu",
+       "at": [
+        2792,
+        9328,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3957
+        ]
+       }
+      },
+      {
+       "t": "Fight Nezikchened.",
+       "s": "Fight Nezikchened.",
+       "k": "fightNezikchenedInFire",
+       "at": [
+        2793,
+        9329,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 11,
+     "do": [
+      {
+       "t": "Re-enter the Kharazi Jungle. You'll need to cut through some trees and bushes to enter.",
+       "s": "Re-enter the Kharazi Jungle, cutting through the trees and bushes.",
+       "k": "enterJungleWithRoarer",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCave",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAgain"
+      },
+      {
+       "t": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "s": "Talk to Gujuo about pure water and the vessel needed for it.",
+       "k": "talkToGujuoAgain",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockAgain",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcase",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Right-click search it. Kill a Deathwing for the Karamja Achievement Diary whilst you're here.",
+       "s": "Follow the cave to the marked wall and right-click search it.",
+       "k": "searchMarkedWall",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Soul Rune on the marked wall.",
+       "s": "Use a Soul Rune on the marked wall.",
+       "k": "useSoul",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Mind Rune on the marked wall.",
+       "s": "Use a Mind Rune on the marked wall.",
+       "k": "useMind",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Earth Rune on the marked wall.",
+       "s": "Use a Earth Rune on the marked wall.",
+       "k": "useEarth",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a Law Rune on the marked wall.",
+       "s": "Use a Law Rune on the marked wall.",
+       "k": "useLaw",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use another Law Rune on the marked wall.",
+       "s": "Use another Law Rune on the marked wall.",
+       "k": "useLaw2",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Use a sapphire on the south-east carved rock. If you have already, search it instead.",
+       "s": "Use a sapphire on the south-east carved rock, or search it if done.",
+       "k": "useSapphire",
+       "at": [
+        2781,
+        9291,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a diamond on the south carved rock. If you have already, search it instead.",
+       "s": "Use a diamond on the south carved rock, or search it if done.",
+       "k": "useDiamond",
+       "at": [
+        2774,
+        9287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a ruby on the south-west carved rock. If you have already, search it instead.",
+       "s": "Use a ruby on the south-west carved rock, or search it if done.",
+       "k": "useRuby",
+       "at": [
+        2767,
+        9289,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a topaz on the east carved rock. If you have already, search it instead.",
+       "s": "Use a topaz on the east carved rock, or search it if done.",
+       "k": "useTopaz",
+       "at": [
+        2772,
+        9295,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a jade on the north-east carved rock. If you have already, search it instead.",
+       "s": "Use a jade on the north-east carved rock, or search it if done.",
+       "k": "useJade",
+       "at": [
+        2771,
+        9303,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use a emerald on the west carved rock. If you have already, search it instead.",
+       "s": "Use an emerald on the west carved rock, or search it if done.",
+       "k": "useEmerald",
+       "at": [
+        2757,
+        9297,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Use an opal on the far west carved rock. If you have already, search it instead.",
+       "s": "Use an opal on the far west carved rock, or search it if done.",
+       "k": "useOpal",
+       "at": [
+        2764,
+        9309,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2928
+        ]
+       }
+      },
+      {
+       "t": "Wait for the binding book to appear.",
+       "s": "Wait for the binding book to appear.",
+       "k": "waitForBook"
+      },
+      {
+       "t": "Pick up the binding book",
+       "s": "Pick up the binding book",
+       "k": "pickUpBook"
+      },
+      {
+       "t": "Travel to an anvil and make a gold bowl.",
+       "s": "Travel to an anvil and make a gold bowl.",
+       "k": "makeBowl"
+      },
+      {
+       "t": "Return to the Kharazi Jungle with your gold bowl, and be prepared for a fight.",
+       "s": "Return to the Kharazi Jungle with your gold bowl, ready for a fight.",
+       "k": "enterJungleWithBowl",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullToBless"
+      },
+      {
+       "t": "Talk to Gujuo to bless the gold bowl.",
+       "s": "Talk to Gujuo to bless the gold bowl.",
+       "k": "talkToGujuoWithBowl",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "s": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "k": "useMacheteOnReeds",
+       "at": [
+        2836,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2944
+        ]
+       }
+      },
+      {
+       "t": "Use the reed on the water pool.",
+       "s": "Use the reed on the water pool.",
+       "k": "useReedOnPool",
+       "at": [
+        2838,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2942
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockWithBowl",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Use the golden bowl on the wall of fire.",
+       "s": "Use the golden bowl on the wall of fire.",
+       "k": "useBowlOnFireWall",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Use the binding book on Ungadulu.",
+       "s": "Use the binding book on Ungadulu.",
+       "k": "useBindingBookOnUngadulu",
+       "at": [
+        2792,
+        9328,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3957
+        ]
+       }
+      },
+      {
+       "t": "Fight Nezikchened.",
+       "s": "Fight Nezikchened.",
+       "k": "fightNezikchenedInFire",
+       "at": [
+        2793,
+        9329,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockAfterFight",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Touch the wall of fire to pass it.",
+       "s": "Touch the wall of fire to pass it.",
+       "k": "enterFireAfterFight",
+       "at": [
+        2790,
+        9333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2908
+        ]
+       }
+      },
+      {
+       "t": "Right-click talk to Ungadulu.",
+       "s": "Right-click talk to Ungadulu.",
+       "k": "talkToUngadulu",
+       "at": [
+        2792,
+        9328,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3957
+        ]
+       }
+      },
+      {
+       "t": "Use the blessed bowl of water on the yommi seeds.",
+       "s": "Use the blessed bowl of water on the yommi seeds.",
+       "k": "useBowlOnSeeds"
+      }
+     ]
+    },
+    {
+     "at": 13,
+     "do": [
+      {
+       "t": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "s": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "k": "useMacheteOnReedsAgain",
+       "at": [
+        2836,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2944
+        ]
+       }
+      },
+      {
+       "t": "Leave the cave back to the surface.",
+       "s": "Leave the cave back to the surface.",
+       "k": "leaveCaveWithSeed",
+       "at": [
+        2773,
+        9342,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2903
+        ]
+       }
+      },
+      {
+       "t": "Use the reed on the water pool.",
+       "s": "Use the reed on the water pool.",
+       "k": "useReedOnPool",
+       "at": [
+        2838,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2942
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Return to the Kharazi Jungle with your Bullroarer, and be prepared for some fights.",
+       "s": "Return to the Kharazi Jungle with your Bullroarer, ready for fights.",
+       "k": "enterJungleAfterSeeds",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "spinBullAfterSeeds"
+      },
+      {
+       "t": "Talk to Gujuo about what's happened to the water pool.",
+       "s": "Talk to Gujuo about what's happened to the water pool.",
+       "k": "talkToGujuoAfterSeeds",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Add ardrigal and snake weed to a vial of water to make a bravery potion.",
+       "s": "Add ardrigal and snake weed to a vial of water for a bravery potion.",
+       "k": "addArdrigal"
+      },
+      {
+       "t": "Add snake weed to the ardigal mixture.",
+       "s": "Add snake weed to the ardigal mixture.",
+       "k": "addSnake"
+      },
+      {
+       "t": "Add ardrigal to the snakeweed mixture.",
+       "s": "Add ardrigal to the snakeweed mixture.",
+       "k": "addArdrigalToSnake"
+      },
+      {
+       "t": "Return to the Kharazi Jungle and be prepared for some fights.",
+       "s": "Return to the Kharazi Jungle and be prepared for some fights.",
+       "k": "enterJungleToGoToSource"
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockToSource",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseToSource",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1ToSource",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallToSource",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoor",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the winch. If you've already done so, search it instead.",
+       "s": "Use a rope on the winch. If you've already done so, search it instead.",
+       "k": "useRopeOnWinch",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "Drink the bravery potion, then climb down the winch.",
+       "s": "Drink the bravery potion, then climb down the winch.",
+       "k": "drinkBraveryPotionAndClimbDown",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockForViyeldi",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseToSource",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1ToSource",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallToSource",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoor",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Climb down the winch.",
+       "s": "Climb down the winch.",
+       "k": "climbDownWinch",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "Follow the path down, and kill each of the 3 skeletons (Irvig, San, and Ranalph) for crystal pieces. Use them on the furnace in the north east of the area.",
+       "s": "Kill the 3 skeletons for crystal pieces and use them on the furnace.",
+       "k": "useCrystalsOnFurnace",
+       "at": [
+        2427,
+        4727,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2966
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 17,
+     "do": [
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockForViyeldi",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseToSource",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1ToSource",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallToSource",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoor",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Climb down the winch.",
+       "s": "Climb down the winch.",
+       "k": "climbDownWinch",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "Use the crystal heart on the mossy rock in the centre of the area.",
+       "s": "Use the crystal heart on the mossy rock in the centre of the area.",
+       "k": "useHeartOnRock",
+       "at": [
+        2411,
+        4716,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2965
+        ]
+       }
+      },
+      {
+       "t": "Use the heart on the recess next to the barrier to the south.",
+       "s": "Use the heart on the recess next to the barrier to the south.",
+       "k": "useHeartOnRecess",
+       "at": [
+        2422,
+        4691,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2969
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockForViyeldi",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseToSource",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1ToSource",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallToSource",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoor",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Climb down the winch.",
+       "s": "Climb down the winch.",
+       "k": "climbDownWinch",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "Enter the south room and attempt to push one of the boulders to the west.",
+       "s": "Enter the south room and try to push a boulder to the west.",
+       "k": "pushBoulder",
+       "at": [
+        2393,
+        4679,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3967
+        ]
+       }
+      },
+      {
+       "t": "Talk to Echned Zekin.",
+       "s": "Talk to Echned Zekin.",
+       "k": "talkToEchned",
+       "at": [
+        2385,
+        4681,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3968
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 19,
+     "do": [
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockForViyeldi",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseToSource",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1ToSource",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallToSource",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoor",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Climb down the winch.",
+       "s": "Climb down the winch.",
+       "k": "climbDownWinch",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "Enter the south room and attempt to push one of the boulders to the west.",
+       "s": "Enter the south room and try to push a boulder to the west.",
+       "k": "pushBoulder",
+       "at": [
+        2393,
+        4679,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3967
+        ]
+       }
+      },
+      {
+       "t": "Talk to Echned Zekin.",
+       "s": "Talk to Echned Zekin.",
+       "k": "talkToEchned",
+       "at": [
+        2385,
+        4681,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3968
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockForViyeldi",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseToSource",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Use the dark dagger on Ungadulu for the holy force.",
+       "s": "Use the dark dagger on Ungadulu for the holy force.",
+       "k": "talkToUngaduluForForce",
+       "at": [
+        2792,
+        9328,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3957
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1ToSource",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallToSource",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoor",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Climb down the winch.",
+       "s": "Climb down the winch.",
+       "k": "climbDownWinch",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "To spare Viyeldi, teleport out now and get the holy force instead. Otherwise pick up the wizard hat by the rope and kill Viyeldi with the dark dagger; if he does not appear, ask Ungadulu for the holy force spell.",
+       "s": "Pick up the wizard hat, then kill Viyeldi with the dark dagger.",
+       "k": "pickUpHat",
+       "at": [
+        2379,
+        4712,
+        0
+       ]
+      },
+      {
+       "t": "Kill Viyeldi.",
+       "s": "Kill Viyeldi.",
+       "k": "killViyeldi",
+       "at": [
+        2379,
+        4712,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3963
+        ]
+       }
+      },
+      {
+       "t": "Return to Echned in the south room with the dagger. Be prepared for a fight with Nezikchened again.",
+       "s": "Return to Echned in the south room with the dagger, ready to fight.",
+       "k": "pushBoulderAgain",
+       "at": [
+        2393,
+        4679,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3967
+        ]
+       }
+      },
+      {
+       "t": "Use the glowing dagger on Echned Zekin.",
+       "s": "Use the glowing dagger on Echned Zekin.",
+       "k": "giveDaggerToEchned",
+       "at": [
+        2385,
+        4681,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3968
+        ]
+       }
+      },
+      {
+       "t": "Defeat Nezikchened.",
+       "s": "Defeat Nezikchened.",
+       "k": "fightNezikchenedAtSource",
+       "at": [
+        2385,
+        4681,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      },
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockHolyForce",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseHolyForce",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1HolyForce",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallHolyForce",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoorHolyForce",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Climb down the winch.",
+       "s": "Climb down the winch.",
+       "k": "climbDownWinchHolyForce",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "Return to Echned in the south room with the holy force. Be prepared for a fight with Nezikchened again.",
+       "s": "Bring the holy force to Echned in the south room, ready to fight.",
+       "k": "pushBoulderWithForce",
+       "at": [
+        2393,
+        4679,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3967
+        ]
+       }
+      },
+      {
+       "t": "Cast holy force.",
+       "s": "Cast holy force.",
+       "k": "castForce"
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Search and then enter the Mossy Rocks in the north west of the Kharazi.",
+       "s": "Search and enter the Mossy Rocks in the north-west of the Kharazi.",
+       "k": "enterMossyRockForViyeldi",
+       "at": [
+        2782,
+        2937,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2900
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcase and slide past it.",
+       "s": "Search the bookcase and slide past it.",
+       "k": "enterBookcaseToSource",
+       "at": [
+        2796,
+        9339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2911
+        ]
+       }
+      },
+      {
+       "t": "Right-click search the gate.",
+       "s": "Right-click search the gate.",
+       "k": "enterGate1ToSource",
+       "at": [
+        2810,
+        9332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2912
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Door",
+       "at": [
+        2810,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2922
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder3",
+       "at": [
+        2810,
+        9320,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2921
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder2",
+       "at": [
+        2810,
+        9324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2920
+        ]
+       }
+      },
+      {
+       "t": "Smash through the boulders and enter the gate at the end of the corridor.",
+       "s": "Smash through the boulders and enter the gate at the corridor's end.",
+       "k": "enterGate2Boulder1",
+       "at": [
+        2810,
+        9328,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2919
+        ]
+       }
+      },
+      {
+       "t": "Follow the cave around until you reach a marked wall. Use it.",
+       "s": "Follow the cave around until you reach a marked wall. Use it.",
+       "k": "searchMarkedWallToSource",
+       "at": [
+        2779,
+        9305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2927
+        ]
+       }
+      },
+      {
+       "t": "Cast a charge orb spell on the ancient gate.",
+       "s": "Cast a charge orb spell on the ancient gate.",
+       "k": "useSpellOnDoor",
+       "at": [
+        2763,
+        9314,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2930
+        ]
+       }
+      },
+      {
+       "t": "Climb down the winch.",
+       "s": "Climb down the winch.",
+       "k": "climbDownWinch",
+       "at": [
+        2761,
+        9331,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2934
+        ]
+       }
+      },
+      {
+       "t": "Push one of the boulders in the south room.",
+       "s": "Push one of the boulders in the south room.",
+       "k": "pushBoulderAfterFight",
+       "at": [
+        2393,
+        4679,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3967
+        ]
+       }
+      },
+      {
+       "t": "Use the blessed bowl on the sacred water.",
+       "s": "Use the blessed bowl on the sacred water.",
+       "k": "useBowlOnSacredWater",
+       "hl": {
+        "obj": [
+         2941
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Return to the Kharazi Jungle and be prepared for some fights.",
+       "s": "Return to the Kharazi Jungle and be prepared for some fights.",
+       "k": "enterJungleToPlant",
+       "at": [
+        2791,
+        2917,
+        0
+       ]
+      },
+      {
+       "t": "Return to the surface. Teleporting out will evaporate the water but the pool above ground is restored and can be used.",
+       "s": "Return to the surface. Teleporting out evaporates the water.",
+       "k": "returnToSurface"
+      },
+      {
+       "t": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "s": "Use a machete on the tall reeds next the Kharazi's water pool.",
+       "k": "useMacheteOnReedsEnd",
+       "at": [
+        2836,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2944
+        ]
+       }
+      },
+      {
+       "t": "Use the reed on the water pool.",
+       "s": "Use the reed on the water pool.",
+       "k": "useReedOnPoolEnd",
+       "at": [
+        2838,
+        2916,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2942
+        ]
+       }
+      },
+      {
+       "t": "Plant the seeds in fertile soil.",
+       "s": "Plant the seeds in fertile soil.",
+       "k": "plantSeed",
+       "at": [
+        2779,
+        2917,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2956
+        ]
+       }
+      },
+      {
+       "t": "Use the golden bowl on the sapling.",
+       "s": "Use the golden bowl on the sapling.",
+       "k": "useWaterOnTree",
+       "hl": {
+        "obj": [
+         2946
+        ]
+       }
+      },
+      {
+       "t": "Use your axe on the adult yommi tree.",
+       "s": "Use your axe on the adult yommi tree.",
+       "k": "useAxe",
+       "hl": {
+        "obj": [
+         2948
+        ]
+       }
+      },
+      {
+       "t": "Use your axe on the felled yommi tree.",
+       "s": "Use your axe on the felled yommi tree.",
+       "k": "useAxeAgain",
+       "hl": {
+        "obj": [
+         2950
+        ]
+       }
+      },
+      {
+       "t": "Use your axe once more on the tree.",
+       "s": "Use your axe once more on the tree.",
+       "k": "craftTree",
+       "hl": {
+        "obj": [
+         2952
+        ]
+       }
+      },
+      {
+       "t": "Pick up the totem pole.",
+       "s": "Pick up the totem pole.",
+       "k": "pickUpTotem",
+       "hl": {
+        "obj": [
+         2954
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Put Protect from Melee on, and use the new totem on one of the corrupted totems. If you investigated the totem accidentally, wait for a few seconds before trying again.",
+       "s": "Pray Protect from Melee and use the new totem on a corrupted totem.",
+       "k": "useTotemOnTotem",
+       "at": [
+        2852,
+        2917,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2938
+        ]
+       }
+      },
+      {
+       "t": "Defeat Nezikchened.",
+       "s": "Defeat Nezikchened.",
+       "k": "defeatDemon",
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      },
+      {
+       "t": "Kill San.",
+       "s": "Kill San.",
+       "k": "killSan",
+       "hl": {
+        "npc": [
+         3964
+        ]
+       }
+      },
+      {
+       "t": "Kill Irvig.",
+       "s": "Kill Irvig.",
+       "k": "killIrvig",
+       "hl": {
+        "npc": [
+         3965
+        ]
+       }
+      },
+      {
+       "t": "Kill Ranalph.",
+       "s": "Kill Ranalph.",
+       "k": "killRanalph",
+       "hl": {
+        "npc": [
+         3966
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 31,
+     "do": [
+      {
+       "t": "Put Protect from Melee on, and use the new totem on one of the corrupted totems. If you investigated the totem accidentally, wait for a few seconds before trying again.",
+       "s": "Pray Protect from Melee and use the new totem on a corrupted totem.",
+       "k": "useTotemOnTotem",
+       "at": [
+        2852,
+        2917,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2938
+        ]
+       }
+      },
+      {
+       "t": "Defeat Nezikchened.",
+       "s": "Defeat Nezikchened.",
+       "k": "defeatDemon",
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      },
+      {
+       "t": "Kill San.",
+       "s": "Kill San.",
+       "k": "killSan",
+       "hl": {
+        "npc": [
+         3964
+        ]
+       }
+      },
+      {
+       "t": "Kill Irvig.",
+       "s": "Kill Irvig.",
+       "k": "killIrvig",
+       "hl": {
+        "npc": [
+         3965
+        ]
+       }
+      },
+      {
+       "t": "Kill Ranalph.",
+       "s": "Kill Ranalph.",
+       "k": "killRanalph",
+       "hl": {
+        "npc": [
+         3966
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Put Protect from Melee on, and use the new totem on one of the corrupted totems. If you investigated the totem accidentally, wait for a few seconds before trying again.",
+       "s": "Pray Protect from Melee and use the new totem on a corrupted totem.",
+       "k": "useTotemOnTotem",
+       "at": [
+        2852,
+        2917,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2938
+        ]
+       }
+      },
+      {
+       "t": "Defeat Nezikchened.",
+       "s": "Defeat Nezikchened.",
+       "k": "defeatDemon",
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      },
+      {
+       "t": "Kill San.",
+       "s": "Kill San.",
+       "k": "killSan",
+       "hl": {
+        "npc": [
+         3964
+        ]
+       }
+      },
+      {
+       "t": "Kill Irvig.",
+       "s": "Kill Irvig.",
+       "k": "killIrvig",
+       "hl": {
+        "npc": [
+         3965
+        ]
+       }
+      },
+      {
+       "t": "Kill Ranalph.",
+       "s": "Kill Ranalph.",
+       "k": "killRanalph",
+       "hl": {
+        "npc": [
+         3966
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 33,
+     "do": [
+      {
+       "t": "Put Protect from Melee on, and use the new totem on one of the corrupted totems. If you investigated the totem accidentally, wait for a few seconds before trying again.",
+       "s": "Pray Protect from Melee and use the new totem on a corrupted totem.",
+       "k": "useTotemOnTotem",
+       "at": [
+        2852,
+        2917,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2938
+        ]
+       }
+      },
+      {
+       "t": "Defeat Nezikchened.",
+       "s": "Defeat Nezikchened.",
+       "k": "defeatDemon",
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      },
+      {
+       "t": "Kill San.",
+       "s": "Kill San.",
+       "k": "killSan",
+       "hl": {
+        "npc": [
+         3964
+        ]
+       }
+      },
+      {
+       "t": "Kill Irvig.",
+       "s": "Kill Irvig.",
+       "k": "killIrvig",
+       "hl": {
+        "npc": [
+         3965
+        ]
+       }
+      },
+      {
+       "t": "Kill Ranalph.",
+       "s": "Kill Ranalph.",
+       "k": "killRanalph",
+       "hl": {
+        "npc": [
+         3966
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Put Protect from Melee on, and use the new totem on one of the corrupted totems. If you investigated the totem accidentally, wait for a few seconds before trying again.",
+       "s": "Pray Protect from Melee and use the new totem on a corrupted totem.",
+       "k": "useTotemOnTotem",
+       "at": [
+        2852,
+        2917,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2938
+        ]
+       }
+      },
+      {
+       "t": "Defeat Nezikchened.",
+       "s": "Defeat Nezikchened.",
+       "k": "defeatDemon",
+       "hl": {
+        "npc": [
+         3962
+        ]
+       }
+      },
+      {
+       "t": "Kill San.",
+       "s": "Kill San.",
+       "k": "killSan",
+       "hl": {
+        "npc": [
+         3964
+        ]
+       }
+      },
+      {
+       "t": "Kill Irvig.",
+       "s": "Kill Irvig.",
+       "k": "killIrvig",
+       "hl": {
+        "npc": [
+         3965
+        ]
+       }
+      },
+      {
+       "t": "Kill Ranalph.",
+       "s": "Kill Ranalph.",
+       "k": "killRanalph",
+       "hl": {
+        "npc": [
+         3966
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Use the new totem on one of the corrupted totems.",
+       "s": "Use the new totem on one of the corrupted totems.",
+       "k": "useTotemOnTotemAgain",
+       "at": [
+        2852,
+        2917,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2938
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "summonGujou"
+      },
+      {
+       "t": "Talk to Gujuo for a gilded totem.",
+       "s": "Talk to Gujuo for a gilded totem.",
+       "k": "talkToGujouForTotem",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Return to Radimus Erkle inside the Legends' Guild's grounds.",
+       "s": "Return to Radimus Erkle inside the Legends' Guild's grounds.",
+       "k": "returnToRadimus",
+       "at": [
+        2725,
+        3368,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Swing the Bullroarer until Gujuo appears.",
+       "s": "Swing the Bullroarer until Gujuo appears.",
+       "k": "summonGujou"
+      },
+      {
+       "t": "Talk to Gujuo for a gilded totem.",
+       "s": "Talk to Gujuo for a gilded totem.",
+       "k": "talkToGujouForTotem",
+       "hl": {
+        "npc": [
+         3956
+        ]
+       }
+      },
+      {
+       "t": "Return to Radimus Erkle inside the Legends' Guild's grounds.",
+       "s": "Return to Radimus Erkle inside the Legends' Guild's grounds.",
+       "k": "returnToRadimus",
+       "at": [
+        2725,
+        3368,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "s": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "k": "talkToRadimusInGuild",
+       "at": [
+        2729,
+        3382,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "s": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "k": "talkToRadimusInGuild",
+       "at": [
+        2729,
+        3382,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "s": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "k": "talkToRadimusInGuild",
+       "at": [
+        2729,
+        3382,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "s": "Talk to Radimus Erkle inside the Legends' Guild.",
+       "k": "talkToRadimusInGuild",
+       "at": [
+        2729,
+        3382,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Radimus Erkle inside the Legends' Guild once more.",
+       "s": "Talk to Radimus Erkle inside the Legends' Guild once more.",
+       "k": "talkToRadimusInGuildAgain",
+       "at": [
+        2729,
+        3382,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3953
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

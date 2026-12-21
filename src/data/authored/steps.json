@@ -22851,5 +22851,308 @@
         "questName": "A Kingdom Divided"
       }
     }
+  },
+  {
+    "id": "S9-139",
+    "stage": 9,
+    "type": "quest",
+    "title": "Legends' Quest",
+    "qp": 4,
+    "requires": [
+      "S9-84",
+      "S9-44",
+      "S9-66",
+      "S7-01"
+    ],
+    "optional": true,
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Legends'_Quest",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Legends'_Quest/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2728,3349,0",
+    "mapLocation": {
+      "x": 2728,
+      "y": 3349,
+      "plane": 0,
+      "label": "Legends' Guard"
+    },
+    "npc": {
+      "nameEn": "Legends' Guard",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Legends'_Guard"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Machete",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 975,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Machete.png"
+      },
+      {
+        "nameEn": "Gold bar",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 300 gp.",
+        "wikiItemId": 2357,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Gold_bar.png"
+      },
+      {
+        "nameEn": "Hammer",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 1 gp.",
+        "wikiItemId": 2347,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Hammer.png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Ned's Handmade Rope (100% Wool) in Draynor Village for 16 gp.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Rune axe",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Perry's Chop-chop Shop in Woodcutting Guild for 40960 gp.",
+        "wikiItemId": 1359,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rune_axe.png"
+      },
+      {
+        "nameEn": "Lockpick",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Martin Thwait's Lost and Found in Rogues' Den for 20 gp.",
+        "wikiItemId": 1523,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lockpick.png"
+      },
+      {
+        "nameEn": "Bronze pickaxe",
+        "amount": 1,
+        "howToGet": "Any pickaxe you can use.",
+        "wikiItemId": 1265,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_pickaxe.png"
+      },
+      {
+        "nameEn": "Vial of water",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Aemad's Adventuring Supplies in East Ardougne for 2 gp.",
+        "wikiItemId": 227,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Vial_of_water.png"
+      },
+      {
+        "nameEn": "Ardrigal",
+        "amount": 1,
+        "howToGet": "Pick it in the Kharazi Jungle during the quest.",
+        "wikiItemId": 1528,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ardrigal.png"
+      },
+      {
+        "nameEn": "Snake weed",
+        "amount": 1,
+        "howToGet": "Pick it in the Kharazi Jungle during the quest.",
+        "wikiItemId": 1526,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Snake_weed.png"
+      },
+      {
+        "nameEn": "Sapphire",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Herquin's Gems in Falador for 250 gp.",
+        "wikiItemId": 1607,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Sapphire.png"
+      },
+      {
+        "nameEn": "Emerald",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Herquin's Gems in Falador for 500 gp.",
+        "wikiItemId": 1605,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Emerald.png"
+      },
+      {
+        "nameEn": "Ruby",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Herquin's Gems in Falador for 1000 gp.",
+        "wikiItemId": 1603,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ruby.png"
+      },
+      {
+        "nameEn": "Diamond",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Herquin's Gems in Falador for 2000 gp.",
+        "wikiItemId": 1601,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Diamond.png"
+      },
+      {
+        "nameEn": "Opal",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1609,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Opal.png"
+      },
+      {
+        "nameEn": "Jade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1611,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Jade.png"
+      },
+      {
+        "nameEn": "Red topaz",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1613,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Red_topaz.png"
+      },
+      {
+        "nameEn": "Soul rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Magic Guild Store (Runes and Staves) in Wizards' Guild for 300 gp.",
+        "wikiItemId": 566,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Soul_rune.png"
+      },
+      {
+        "nameEn": "Mind rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock for 3 gp.",
+        "wikiItemId": 558,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mind_rune.png"
+      },
+      {
+        "nameEn": "Law rune",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 563,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Law_rune.png"
+      },
+      {
+        "nameEn": "Earth rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock for 4 gp.",
+        "wikiItemId": 557,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Earth_rune.png"
+      },
+      {
+        "nameEn": "Unpowered orb",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 567,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Unpowered_orb.png"
+      },
+      {
+        "nameEn": "Water rune",
+        "amount": 30,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 555,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Water_rune.png"
+      },
+      {
+        "nameEn": "Cosmic rune",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 564,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Cosmic_rune.png"
+      },
+      {
+        "nameEn": "Charcoal",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Obli's General Store in Shilo Village for 58 gp.",
+        "wikiItemId": 973,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Charcoal.png"
+      },
+      {
+        "nameEn": "Papyrus",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange, or from Ali's Discount Wares in Al Kharid for 10 gp.",
+        "wikiItemId": 970,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Papyrus.png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: Nezikchened hits up to 18 and drains your prayer at the start of each of his three fights. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png",
+        "heals": 20
+      }
+    ],
+    "foes": [
+      "Ranalph Devere",
+      "Irvig Senay",
+      "San Tojalon",
+      "Nezikchened"
+    ],
+    "reward": "4 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Legends' Guard"
+      ],
+      "dialogChoices": [
+        "Can I speak to someone in charge?",
+        "Can I go on the quest?",
+        "Yes, I'd like to talk to Grand Vizier Erkle.",
+        "Yes actually, what's involved?",
+        "Yes, it sounds great!",
+        "Yes, go ahead make a copy!",
+        "I was hoping to attract the attention of a native.",
+        "I want to develop friendly relations with your people.",
+        "Can you get your people together?",
+        "What can we do instead then?",
+        "How do we make the totem pole?",
+        "I will release Ungadulu...",
+        "How can I extinguish the flames?",
+        "Where do I get pure water from?",
+        "I need some pure water to douse some magic flames.",
+        "Where is the pool of sacred water?",
+        "What kind of a vessel?",
+        "Yes, I'd like you to bless my gold bowl.",
+        "I need to collect some Yommi tree seeds for Gujuo.",
+        "How do I grow the Yommi tree?",
+        "What will you do now?",
+        "How do I get out of here?",
+        "Ok, thanks...",
+        "Ungadulu is free, he was possessed by a demon and I killed it.",
+        "What do I do now?",
+        "Ok thanks for your help.",
+        "The water pool has dried up and I need more water.",
+        "Where is the source of the spring of pure water?",
+        "If I went, could you help me?",
+        "Who's asking?",
+        "What can I do about that?",
+        "I'll do what I must to get the water.",
+        "Ok, I'll do it."
+      ],
+      "highlightItems": [
+        "Machete",
+        "gold bar",
+        "Hammer",
+        "Rope",
+        "rune axe",
+        "Lockpick",
+        "Bronze pickaxe",
+        "Vial of water",
+        "Ardrigal",
+        "Snake weed",
+        "Sapphire",
+        "Emerald",
+        "Ruby",
+        "Diamond",
+        "Opal",
+        "Jade",
+        "Red topaz",
+        "Soul rune",
+        "Mind rune",
+        "Law rune",
+        "Earth rune",
+        "Unpowered orb",
+        "Water rune",
+        "Cosmic rune",
+        "Charcoal",
+        "Papyrus"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Legends' Quest"
+      }
+    }
   }
 ]

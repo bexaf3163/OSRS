@@ -1642,6 +1642,25 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Antipoison"
   },
   {
+    "id": 1528,
+    "nameEn": "Ardrigal",
+    "examine": "This herb is Ardrigal.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ardrigal.png",
+    "value": 5,
+    "highAlch": 3,
+    "buyLocations": [
+      {
+        "shopName": "Trufitus",
+        "location": "",
+        "price": 10000000000,
+        "stock": "N/A",
+        "members": false
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ardrigal"
+  },
+  {
     "id": 52,
     "nameEn": "Arrow shaft",
     "examine": "A wooden arrow shaft.",
@@ -8254,17 +8273,6 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Death_talisman"
   },
   {
-    "id": 133,
-    "nameEn": "defence potion",
-    "examine": "3 doses of Defence potion.",
-    "members": true,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Defence_potion(3).png",
-    "value": 120,
-    "highAlch": 72,
-    "lowAlch": 48,
-    "wikiUrl": "https://oldschool.runescape.wiki/w/Defence_potion"
-  },
-  {
     "id": 137,
     "nameEn": "Defence potion(1)",
     "examine": "1 dose of Defence potion.",
@@ -11590,6 +11598,83 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_amulet_(u)"
+  },
+  {
+    "id": 2357,
+    "nameEn": "Gold bar",
+    "examine": "It's a bar of gold.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Gold_bar.png",
+    "value": 300,
+    "highAlch": 180,
+    "lowAlch": 120,
+    "buyLocations": [
+      {
+        "shopName": "Drogo's Mining Emporium.",
+        "location": "Dwarven Mines",
+        "owner": "Drogo dwarf",
+        "price": 300,
+        "stock": 0,
+        "members": false
+      },
+      {
+        "shopName": "Durrik's Goods",
+        "location": "Deepfin Mine",
+        "owner": "Durrik",
+        "price": 750,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Varrock - west bank basement",
+      "Corsair Cove Dungeon - eastern end",
+      "Corsair Cove Dungeon - northern end",
+      "Civitas illa Fortis - Thieves hideout (1st floor) (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Greater demon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "3/41"
+      },
+      {
+        "monster": "Greater Nechryael#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "7/112"
+      },
+      {
+        "monster": "Greater Nechryael#Regular",
+        "combatLevel": null,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Nechryarch#Greater",
+        "combatLevel": null,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Grotesque Guardians",
+        "combatLevel": null,
+        "rate": "6/142"
+      },
+      {
+        "monster": "Jelly#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "2/64"
+      },
+      {
+        "monster": "Jelly#Regular",
+        "combatLevel": null,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Greater demon#Regular",
+        "combatLevel": null,
+        "rate": "2/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Gold_bar"
   },
   {
     "id": 2357,
@@ -24612,6 +24697,69 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_axe"
   },
   {
+    "id": 1359,
+    "nameEn": "Rune axe",
+    "examine": "A powerful axe.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Rune_axe.png",
+    "value": 12800,
+    "highAlch": 7680,
+    "lowAlch": 5120,
+    "buyLocations": [
+      {
+        "shopName": "Perry's Chop-chop Shop",
+        "location": "Woodcutting Guild",
+        "owner": "Perry",
+        "price": 40960,
+        "stock": 1,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Greater Nechryael#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "7/112"
+      },
+      {
+        "monster": "Greater Nechryael#Regular",
+        "combatLevel": null,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Nechryarch#Greater",
+        "combatLevel": null,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Black dragon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Steel dragon#Standard",
+        "combatLevel": null,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Basilisk Knight",
+        "combatLevel": 204,
+        "rate": "2/52"
+      },
+      {
+        "monster": "Basilisk Sentinel",
+        "combatLevel": 358,
+        "rate": "2/52"
+      },
+      {
+        "monster": "Eldric the Ice King",
+        "combatLevel": 350,
+        "rate": "2/56"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_axe"
+  },
+  {
     "id": 1373,
     "nameEn": "Rune battleaxe",
     "examine": "A vicious looking axe.",
@@ -27076,6 +27224,25 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Small_fishing_net"
+  },
+  {
+    "id": 1526,
+    "nameEn": "Snake weed",
+    "examine": "This herb is Snake Weed.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Snake_weed.png",
+    "value": 5,
+    "highAlch": 3,
+    "buyLocations": [
+      {
+        "shopName": "Trufitus",
+        "location": "",
+        "price": 10000000000,
+        "stock": "N/A",
+        "members": false
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Snake_weed"
   },
   {
     "id": 3000,

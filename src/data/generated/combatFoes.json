@@ -7617,6 +7617,112 @@
       "aggressive": true
     },
     {
+      "name": "Ranalph Devere",
+      "combat": 92,
+      "members": true,
+      "hitpoints": 130,
+      "attackLevel": 66,
+      "strengthLevel": 67,
+      "defenceLevel": 66,
+      "magicLevel": 0,
+      "attackBonus": 45,
+      "defence": {
+        "stab": 38,
+        "slash": 40,
+        "crush": 36,
+        "magic": 0,
+        "ranged": 38
+      },
+      "attackStyle": "slash",
+      "maxHit": 13,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "air",
+        "percent": 10
+      }
+    },
+    {
+      "name": "Irvig Senay",
+      "combat": 100,
+      "members": true,
+      "hitpoints": 125,
+      "attackLevel": 76,
+      "strengthLevel": 74,
+      "defenceLevel": 81,
+      "magicLevel": 0,
+      "attackBonus": 29,
+      "defence": {
+        "stab": 27,
+        "slash": 31,
+        "crush": 29,
+        "magic": -1,
+        "ranged": 29
+      },
+      "attackStyle": "slash",
+      "maxHit": 12,
+      "speedTicks": 4,
+      "aggressive": false,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "air",
+        "percent": 15
+      }
+    },
+    {
+      "name": "San Tojalon",
+      "combat": 106,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 86,
+      "strengthLevel": 84,
+      "defenceLevel": 86,
+      "magicLevel": 0,
+      "attackBonus": 16,
+      "defence": {
+        "stab": 18,
+        "slash": 22,
+        "crush": 20,
+        "magic": -1,
+        "ranged": 20
+      },
+      "attackStyle": "stab",
+      "maxHit": 12,
+      "speedTicks": 4,
+      "aggressive": false,
+      "weakness": {
+        "element": "air",
+        "percent": 10
+      }
+    },
+    {
+      "name": "Nezikchened",
+      "combat": 187,
+      "members": true,
+      "hitpoints": 150,
+      "attackLevel": 165,
+      "strengthLevel": 168,
+      "defenceLevel": 167,
+      "magicLevel": 160,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 18,
+      "speedTicks": 5,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 10
+      }
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,
