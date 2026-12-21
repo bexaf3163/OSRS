@@ -637,6 +637,19 @@
       "url": "https://oldschool.runescape.wiki/w/Goblin_meat_tenderiser",
       "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
       "facts": ["One of the five A New Leaf opponents who attack at once with melee, which Protect from Melee negates (OSRS Wiki A New Leaf). The level 50 tenderiser crushes for up to 19, the hardest hitter of the five (OSRS Wiki Goblin meat tenderiser)."]
+    },
+    "Judge of Yama (A Kingdom Divided)": {
+      "url": "https://oldschool.runescape.wiki/w/Judge_of_Yama_(A_Kingdom_Divided)",
+      "facts": ["The level 168 Judge of Yama in A Kingdom Divided prays against Magic and Ranged, so only melee hurts him; he casts for up to 12 and sends fire waves the player runs through the gaps of (OSRS Wiki A Kingdom Divided, Judge of Yama rev 15358766). The estimate counts his magic hits and none of the dodged waves."]
+    },
+    "Assassin (A Kingdom Divided)": {
+      "url": "https://oldschool.runescape.wiki/w/Assassin_(A_Kingdom_Divided)",
+      "kills": 2,
+      "facts": ["A Kingdom Divided has two fights with a level 132 assassin who stabs for up to 12 with a dragon dagger and throws dragon darts, one in the Settlement Ruins and one by the Graveyard of Heroes (OSRS Wiki A Kingdom Divided, Assassin rev 15200268). The estimate counts both kills on one trip of food."]
+    },
+    "Xamphur": {
+      "url": "https://oldschool.runescape.wiki/w/Xamphur",
+      "facts": ["Xamphur (level 239, 450 Hitpoints) is immune to Magic and casts for up to 18 every five ticks; the Wiki strategy prays Protect from Magic, which greatly reduces his hits by an amount the Wiki does not give (OSRS Wiki Xamphur rev 15402822). shortcut: the estimate counts his hits unprotected, as the most food the fight can take; replace it once the Wiki gives the reduction. His hands and falling hands are dodged and not counted."]
     }
   }
 }

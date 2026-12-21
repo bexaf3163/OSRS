@@ -181167,6 +181167,4372 @@
      ]
     }
    ]
+  },
+  "S9-138": {
+   "var": [
+    "varbit",
+    12296
+   ],
+   "route": [
+    {
+     "title": "The Disgraced Councillor's Escape",
+     "steps": [
+      "Go speak to Martin Holt east of the Kourend Castle and start the quest. Dialogue: \"Yes.\"",
+      "Go to the ground floor of the Kourend Castle and speak to Commander Fullore. A short cutscene will occur. Dialogue: \"Let's get going.\"",
+      "Once the cutscene is over, you will be south of a little house that you will need to investigate.",
+      "Go in the house, go up the stairs, and search the drawers in the eastern room. Read the receipt.",
+      "Go down the stairs and talk to Tomas Lawry by the roses Dialogue: .",
+      "Go to the Lovakengj pub north-west of the Kourend Castle and speak to Fuggy. Dialogue: \"Had any councillors stay here recently?\"",
+      "Go to Veos's boat in the south-eastern corner of Port Piscarilius and talk to Cabin Boy Herbert close to the quest and travel marker. Dialogue: \"I'm looking for a councillor.\" A short cutscene will occur.",
+      "After the cutscene you will need to defeat the level 168 demon Judge of Yama. Dodge the fire waves like Galvek by standing away from the fire and running to the boss to melee him. He will have protect from magic & protect from missiles overhead during the entire fight.",
+      "After the boss has been killed a cutscene inside Kourend Castle will occur.",
+      "Go south-west to speak to Commander Fullore outside of the castle after the cutscene. She will be standing just south of the castle, directly north of the Shayzien mine.",
+      "Speak to Martin Holt again a bit east of Kourend Castle entrance where you started the quest.",
+      "Head to the ground floor of the Arceuus Library and Right-click teleport on Archeio.",
+      "Pickpocket Istoria for a Bluish key.",
+      "Search the pink display case in the south-east corner of the room to retrieve Rose's diary.",
+      "Go back and speak to Martin Holt again with Rose's Diary. A note will fall out of the diary.",
+      "Read the note and speak to Martin again."
+     ]
+    },
+    {
+     "title": "Kourend's Last Princess",
+     "steps": [
+      "Go to the Forthos Ruins, north-east of Woodcutting guild.",
+      "Speak to Martin Holt. Dialogue: \"I'll get searching.\"",
+      "Search the Stone Piles around the ruins to find a combination of numbers for the panel. Take note of these (unique to each player).",
+      "Cut the vines to the west, squeeze-through the vines, and use the unique combination for 'ROSE' on the panel on the wall.",
+      "Read the note then show it to Martin Holt. Dialogue: \"Alright. I'll see you soon.\"",
+      "Go to the Settlement Ruins, south-west of Wintertodt.",
+      "Speak with Martin Holt in the north-west building after running past the Ice Spiders, Ice Giants, and Ice Wolves.",
+      "Kill the assassin that spawns.",
+      "Cast fire bolt (or above) on the ice chunks south-west of Martin, search the melted ice chunk and open the panel on the western wall.",
+      "Read the note and speak to Martin.",
+      "Go to The Legless Faun, in southern Piscarilius, on land, speak to Martin and climb the southern pillar.",
+      "Check the panel upstairs. Note the order of each house.",
+      "Go back down the wall and push the statue panels on the statues in the order specified from the panel.",
+      "Check the panel upstairs again.",
+      "After the cutscene, read the note.",
+      "Head to the shack north-east of the farming guild, directly west of fairy ring , and search the bed.",
+      "Read the tatty note, then inspect the crates in the north-western corner and climb down the trap door. Dialogue: \"Climb through it.\""
+     ]
+    },
+    {
+     "title": "The Mysterious Mage",
+     "steps": [
+      "Exit the shack and go south to Molch.",
+      "Go east to the furthest dwelling in Molch and enter the Lizard dwelling.",
+      "Go north and talk to Kaht B'alam. Dialogue: \"Do you think you could help me find a mage?\"",
+      "Exit the temple by jumping in the hole to the west.",
+      "Go south-west into the Kebos Swamp and cross the stone bridge.",
+      "Search the south-eastern Lizardman eggs, and you will be attacked by a level 75 lizardman brute. You do not need to kill it.",
+      "Go back into the temple and give the Lizardman egg to Khat B'alam for the key. Dialogue: \"So, about the key to that door...\"",
+      "Open the door that is located on the north wall of the main corridor, south-west of Khat B'alam. The door is indicated by a keyhole on the wall. Dialogue: \"Yes.\"",
+      "Kill the spirit boss Xamphur.",
+      "Search the northern table in the lab.",
+      "Return to the shack north-east of the farming guild, directly west of fairy ring , and go downstairs by inspecting the crates again.",
+      "After the cut-scene, go and talk with:",
+      "Go to Xeric's Lookout and talk to Commander Fullore (Xeric's talisman - 1. Xeric's Lookout)",
+      "After the cut-scene, speak with Commander Fullore again then talk with all 5 Lords again. They are on different floors of the lookout house, including the basement. Lord Arceuus is just outside (make sure you receive the broken redirector from him)."
+     ]
+    },
+    {
+     "title": "The Council's End",
+     "steps": [
+      "Talk to Commander Fullore at the Lookout and ask about Lady Lovakengj. Dialogue: \"I need some help with Lady Lovakengj.\"",
+      "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+      "Create a sulphur potion (mix a defence potion with volcanic sulphur).",
+      "Speak with Kaal-Mej-San again. They will enchant the sulphur potion into a shielding potion.",
+      "Go to the Doors of Dinh at the Wintertodt Camp and pour the potion onto them.",
+      "Go to the Barbarian camp in the Kourend Woodland (south-east of the Rada's blessing teleport), and go down the ladder to the south.",
+      "A level 91 Barbarian Warlord will attack you. Kill him, and then talk to Phileas Rimor.",
+      "Go to the prison just outside the Shayzien wall, west of the Graveyard of Heroes, and go down the staircase. (Kharedst's memoirs - History and Hearsay (Shayzien), then west down into a dungeon icon on the map)",
+      "Talk to Martin Holt.",
+      "Go to the Graveyard of Heroes in Shayzien and go to the south of the church. Talk to Jorra Dialogue: \"Evil only triumphs when the good do nothing.\" and kill the level 132 assassin that spawns (he attacks with melee and ranged). Speak to Jorra again to receive the declaration.",
+      "Go to the Arceuus church (get the dark essence block beforehand if you don't already have it), climb up either of the two staircases, run all the way east, climb the stairs, and then talk to Mori. Bring her molten glass and dark essence block. She will give you a dark nullifier.",
+      "Go to the Chasm of Fire (north-west of fairy ring ). Try to go inside and complete the dialogue.",
+      "Go to the Hosidius Vinery (fairy ring ) and inspect the eastern Wine barrel (west of the fairy ring). Go inside Dialogue: \"Climb through it.\" and picklock the chest to get a Shayzien journal.",
+      "Go back to Xeric's Lookout and talk to all five of the lords.",
+      "Talk with Commander Fullore. A cutscene will follow.",
+      "Speak with Commander Fullore again.",
+      "Go down the ladder and speak with Lord Hosidius.",
+      "Return to Commander Fullore. There will be another long cutscene. Dialogue: \"Let's do this.\"",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Martin Holt east of Kourend Castle.",
+       "s": "Talk to Martin Holt east of Kourend Castle.",
+       "k": "talkToMartinHolt",
+       "at": [
+        1664,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Martin Holt east of Kourend Castle.",
+       "s": "Talk to Martin Holt east of Kourend Castle.",
+       "k": "talkToMartinHolt",
+       "at": [
+        1664,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to Commander Fullore in Kourend Castle.",
+       "s": "Talk to Commander Fullore in Kourend Castle.",
+       "k": "talkToCommanderFullore",
+       "at": [
+        1614,
+        3668,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Talk to Commander Fullore in Kourend Castle.",
+       "s": "Talk to Commander Fullore in Kourend Castle.",
+       "k": "talkToCommanderFullore",
+       "at": [
+        1614,
+        3668,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to Commander Fullore east of the Kourend Castle.",
+       "s": "Talk to Commander Fullore east of the Kourend Castle.",
+       "k": "talkToCommanderFulloreOutsideHouse",
+       "at": [
+        1676,
+        3674,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Search the Councillor's home east of Kourend castle for clues.",
+       "s": "Search the Councillor's home east of Kourend castle for clues.",
+       "k": "enterHomeForClueSearch",
+       "at": [
+        1676,
+        3680,
+        0
+       ]
+      },
+      {
+       "t": "Search the drawers in the east room for the receipt.",
+       "s": "Search the drawers in the east room for the receipt.",
+       "k": "getReceipt",
+       "at": [
+        1679,
+        3680,
+        1
+       ],
+       "hl": {
+        "obj": [
+         41795
+        ]
+       }
+      },
+      {
+       "t": "Inspect the receipt.",
+       "s": "Inspect the receipt.",
+       "k": "inspectReceipt"
+      },
+      {
+       "t": "Climb up the stairs of the Councillor's home.",
+       "s": "Climb up the stairs of the Councillor's home.",
+       "k": "goUpCouncillorsHomeF1toF2",
+       "at": [
+        1671,
+        3681,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11796
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs of the Councillor's home.",
+       "s": "Climb down the stairs of the Councillor's home.",
+       "k": "goDownCouncillorsHomeF3toF2",
+       "at": [
+        1676,
+        3679,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11793
+        ]
+       }
+      },
+      {
+       "t": "Speak with Tomas Lawry on the ground floor of the Councillor's home.",
+       "s": "Speak with Tomas Lawry on the ground floor of the Councillor's home.",
+       "k": "talkToTomasLawry",
+       "at": [
+        1677,
+        3682,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7904
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs of the Councillor's home.",
+       "s": "Climb down the stairs of the Councillor's home.",
+       "k": "goDownCouncillorsHomeF2toF1",
+       "at": [
+        1671,
+        3681,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11799
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs of the Councillor's home.",
+       "s": "Climb down the stairs of the Councillor's home.",
+       "k": "goDownCouncillorsHomeF3toF2WithReceipt",
+       "at": [
+        1676,
+        3679,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11793
+        ]
+       }
+      },
+      {
+       "t": "Talk to Fuggy in the pub in southeast Lovakengj.",
+       "s": "Talk to Fuggy in the pub in southeast Lovakengj.",
+       "k": "goToLovakengjPub",
+       "at": [
+        1569,
+        3758,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7090
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Search the Councillor's home east of Kourend castle for clues.",
+       "s": "Search the Councillor's home east of Kourend castle for clues.",
+       "k": "enterHomeForClueSearch",
+       "at": [
+        1676,
+        3680,
+        0
+       ]
+      },
+      {
+       "t": "Search the drawers in the east room for the receipt.",
+       "s": "Search the drawers in the east room for the receipt.",
+       "k": "getReceipt",
+       "at": [
+        1679,
+        3680,
+        1
+       ],
+       "hl": {
+        "obj": [
+         41795
+        ]
+       }
+      },
+      {
+       "t": "Inspect the receipt.",
+       "s": "Inspect the receipt.",
+       "k": "inspectReceipt"
+      },
+      {
+       "t": "Climb up the stairs of the Councillor's home.",
+       "s": "Climb up the stairs of the Councillor's home.",
+       "k": "goUpCouncillorsHomeF1toF2",
+       "at": [
+        1671,
+        3681,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11796
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs of the Councillor's home.",
+       "s": "Climb down the stairs of the Councillor's home.",
+       "k": "goDownCouncillorsHomeF3toF2",
+       "at": [
+        1676,
+        3679,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11793
+        ]
+       }
+      },
+      {
+       "t": "Speak with Tomas Lawry on the ground floor of the Councillor's home.",
+       "s": "Speak with Tomas Lawry on the ground floor of the Councillor's home.",
+       "k": "talkToTomasLawry",
+       "at": [
+        1677,
+        3682,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7904
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs of the Councillor's home.",
+       "s": "Climb down the stairs of the Councillor's home.",
+       "k": "goDownCouncillorsHomeF2toF1",
+       "at": [
+        1671,
+        3681,
+        1
+       ],
+       "hl": {
+        "obj": [
+         11799
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs of the Councillor's home.",
+       "s": "Climb down the stairs of the Councillor's home.",
+       "k": "goDownCouncillorsHomeF3toF2WithReceipt",
+       "at": [
+        1676,
+        3679,
+        2
+       ],
+       "hl": {
+        "obj": [
+         11793
+        ]
+       }
+      },
+      {
+       "t": "Talk to Fuggy in the pub in southeast Lovakengj.",
+       "s": "Talk to Fuggy in the pub in southeast Lovakengj.",
+       "k": "goToLovakengjPub",
+       "at": [
+        1569,
+        3758,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7090
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Prepare to fight the Judge of Yama: he prays against magic and ranged, so use melee, and run through the gaps in his fire waves. Talk to Cabin Boy Herbert by Veos's ship in Port Piscarilius to start the fight.",
+       "s": "Talk to Cabin Boy Herbert by Veos's ship in Port Piscarilius.",
+       "k": "talkToCabinBoyHerbert",
+       "at": [
+        1826,
+        3691,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10932
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Prepare to fight the Judge of Yama: he prays against magic and ranged, so use melee, and run through the gaps in his fire waves. Talk to Cabin Boy Herbert by Veos's ship in Port Piscarilius to start the fight.",
+       "s": "Talk to Cabin Boy Herbert by Veos's ship in Port Piscarilius.",
+       "k": "talkToCabinBoyHerbert",
+       "at": [
+        1826,
+        3691,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10932
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Fight the Judge of Yama. This boss uses magic + range prayer so melee is required. Run in the gaps of the fire waves to approach the boss.",
+       "s": "Fight the Judge of Yama: melee him and dodge the fire waves.",
+       "k": "fightJudgeofYama",
+       "hl": {
+        "npc": [
+         10938
+        ]
+       }
+      },
+      {
+       "t": "Prepare to fight the Judge of Yama. This boss uses magic + range prayer so melee is required. Run in the gaps of the fire waves to approach the boss. Enter the Portal near Veos's ship to fight the Judge of Yama.",
+       "s": "Enter the portal by Veos's ship to fight the Judge of Yama.",
+       "k": "enterJudgeOfYamaFightPortal",
+       "at": [
+        1823,
+        3686,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41808
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Commander Fullore in Kourend Castle.",
+       "s": "Talk to Commander Fullore in Kourend Castle.",
+       "k": "talkToCommanderFulloreAfterYama",
+       "at": [
+        1614,
+        3668,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to Commander Fullore in Kourend Castle.",
+       "s": "Talk to Commander Fullore in Kourend Castle.",
+       "k": "talkToCommanderFulloreAfterYama",
+       "at": [
+        1614,
+        3668,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Talk to Commander Fullore just south of the Kourend Castle.",
+       "s": "Talk to Commander Fullore just south of the Kourend Castle.",
+       "k": "talkToCommanderFullore2",
+       "at": [
+        1604,
+        3654,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again east of the Kourend Castle.",
+       "s": "Talk to Martin Holt again east of the Kourend Castle.",
+       "k": "talkToMartinHolt2",
+       "at": [
+        1664,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again east of the Kourend Castle.",
+       "s": "Talk to Martin Holt again east of the Kourend Castle.",
+       "k": "talkToMartinHolt2",
+       "at": [
+        1664,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Have Archeio in the Arceuus library teleport you to the Historical Archives.",
+       "s": "Have Archeio in the Arceuus library teleport you to the archives.",
+       "k": "teleportArcheio",
+       "at": [
+        1625,
+        3808,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7614
+        ]
+       }
+      },
+      {
+       "t": "Pickpocket Istoria in the Arceuus Historical Archives to get the bluish key.",
+       "s": "Pickpocket Istoria in the Historical Archives for the bluish key.",
+       "k": "pickpocketIstoria",
+       "at": [
+        1551,
+        10222,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11113
+        ]
+       }
+      },
+      {
+       "t": "Search the display case in the south east corner of the Arceuus Historical Archives to get Rose's diary.",
+       "s": "Search the south-east display case for Rose's diary.",
+       "k": "openRosesDiaryCase",
+       "at": [
+        1559,
+        10219,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41811
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Have Archeio in the Arceuus library teleport you to the Historical Archives.",
+       "s": "Have Archeio in the Arceuus library teleport you to the archives.",
+       "k": "teleportArcheio",
+       "at": [
+        1625,
+        3808,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7614
+        ]
+       }
+      },
+      {
+       "t": "Pickpocket Istoria in the Arceuus Historical Archives to get the bluish key.",
+       "s": "Pickpocket Istoria in the Historical Archives for the bluish key.",
+       "k": "pickpocketIstoria",
+       "at": [
+        1551,
+        10222,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11113
+        ]
+       }
+      },
+      {
+       "t": "Search the display case in the south east corner of the Arceuus Historical Archives to get Rose's diary.",
+       "s": "Search the south-east display case for Rose's diary.",
+       "k": "openRosesDiaryCase",
+       "at": [
+        1559,
+        10219,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41811
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again east of the Kourend Castle.",
+       "s": "Talk to Martin Holt again east of the Kourend Castle.",
+       "k": "talkToMartinHolt3",
+       "at": [
+        1664,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again east of the Kourend Castle.",
+       "s": "Talk to Martin Holt again east of the Kourend Castle.",
+       "k": "talkToMartinHoltNoDiary",
+       "at": [
+        1664,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Read Rose's note that fell out of the diary.",
+       "s": "Read Rose's note that fell out of the diary.",
+       "k": "readRosesNote"
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again east of the Kourend Castle.",
+       "s": "Talk to Martin Holt again east of the Kourend Castle.",
+       "k": "talkToMartinHolt4",
+       "at": [
+        1664,
+        3670,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10890
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Talk to Martin Holt on the north side of the Forthos Ruins.",
+       "s": "Talk to Martin Holt on the north side of the Forthos Ruins.",
+       "k": "talkToMartinHoltForthosRuins",
+       "at": [
+        1673,
+        3580,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10891
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Chop the vines south of Martin Holt.",
+       "s": "Chop the vines south of Martin Holt.",
+       "k": "chopVines",
+       "at": [
+        1671,
+        3577,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41815
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Solve the wall panel puzzle.",
+       "s": "Solve the wall panel puzzle.",
+       "k": "solvePanelPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Solve the wall panel puzzle.",
+       "s": "Solve the wall panel puzzle.",
+       "k": "solvePanelPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Read Rose's note from the panel on the wall.",
+       "s": "Read Rose's note from the panel on the wall.",
+       "k": "readRosesNote2"
+      }
+     ]
+    },
+    {
+     "at": 52,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again on the north side of the Forthos Ruins.",
+       "s": "Talk to Martin Holt again on the north side of the Forthos Ruins.",
+       "k": "talkToMartinHoltForthosRuins2",
+       "at": [
+        1673,
+        3580,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10891
+        ]
+       }
+      },
+      {
+       "t": "Squeeze through the vines.",
+       "s": "Squeeze through the vines.",
+       "k": "squeezeThroughVines",
+       "at": [
+        1671,
+        3577,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41816
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 54,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again in the Settlement Ruins south west of the Wintertodt camp. Be prepared to fight a level 132 assassin who uses a dragon dagger and dragon darts.",
+       "s": "Talk to Martin Holt in the Settlement Ruins, then fight the assassin.",
+       "k": "talkToMartinHoltSettlementRuins",
+       "at": [
+        1545,
+        3895,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10891
+        ]
+       }
+      },
+      {
+       "t": "Kill the Assassin.",
+       "s": "Kill the Assassin.",
+       "k": "killAssassin",
+       "hl": {
+        "npc": [
+         10940
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 56,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again in the Settlement Ruins south west of the Wintertodt camp. Be prepared to fight a level 132 assassin who uses a dragon dagger and dragon darts.",
+       "s": "Talk to Martin Holt in the Settlement Ruins, then fight the assassin.",
+       "k": "talkToMartinHoltSettlementRuins",
+       "at": [
+        1545,
+        3895,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10891
+        ]
+       }
+      },
+      {
+       "t": "Kill the Assassin.",
+       "s": "Kill the Assassin.",
+       "k": "killAssassin",
+       "hl": {
+        "npc": [
+         10940
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 58,
+     "do": [
+      {
+       "t": "Talk to Martin Holt again in the Settlement Ruins south west of the Wintertodt camp.",
+       "s": "Talk to Martin Holt again in the Settlement Ruins.",
+       "k": "talkToMartinHoltSettlementRuins2",
+       "at": [
+        1545,
+        3895,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10891
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Cast FIRE bolt or stronger on the ice chunks south west of Martin Holt in the Settlement Ruins.",
+       "s": "Cast Fire Bolt or stronger on the ice chunks by Martin Holt.",
+       "k": "castFireSpellOnIce",
+       "at": [
+        1541,
+        3886,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 62,
+     "do": [
+      {
+       "t": "Search the melted ice chunks to get the Cold key.",
+       "s": "Search the melted ice chunks to get the Cold key.",
+       "k": "searchIce",
+       "at": [
+        1541,
+        3886,
+        0
+       ]
+      },
+      {
+       "t": "Open the panel on the wall in the Settlement Ruins.",
+       "s": "Open the panel on the wall in the Settlement Ruins.",
+       "k": "openSettlementRuinsPanel",
+       "at": [
+        1543,
+        3892,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41829
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 64,
+     "do": [
+      {
+       "t": "Read Rose's note from the panel on the wall.",
+       "s": "Read Rose's note from the panel on the wall.",
+       "k": "readRosesNote3"
+      }
+     ]
+    },
+    {
+     "at": 66,
+     "do": [
+      {
+       "t": "Talk to Martin Holt in the Settlement Ruins again.",
+       "s": "Talk to Martin Holt in the Settlement Ruins again.",
+       "k": "talkToMartinHoltSettlementRuins3",
+       "at": [
+        1545,
+        3895,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10891
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 68,
+     "do": [
+      {
+       "t": "Talk to Martin Holt at the Legless Faun pub in the south west corner of Port Piscarilius.",
+       "s": "Talk to Martin Holt at the Legless Faun in Port Piscarilius.",
+       "k": "talkToMartinHoltLeglessFaun",
+       "at": [
+        1775,
+        3681,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10891
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Go back down the wall and push the statue panels in the order shown on the panel upstairs.",
+       "s": "Push the statue panels in the order shown on the panel upstairs.",
+       "k": "solveStatuesPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 72,
+     "do": [
+      {
+       "t": "Go back down the wall and push the statue panels in the order shown on the panel upstairs.",
+       "s": "Push the statue panels in the order shown on the panel upstairs.",
+       "k": "solveStatuesPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 74,
+     "do": [
+      {
+       "t": "Climb up the pillar west of Martin Holt again.",
+       "s": "Climb up the pillar west of Martin Holt again.",
+       "k": "climbUpPillarLeglessFaun",
+       "at": [
+        1772,
+        3680,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41836
+        ]
+       }
+      },
+      {
+       "t": "Check the panel on the wall again.",
+       "s": "Check the panel on the wall again.",
+       "k": "checkLeglessFaunPanel",
+       "at": [
+        1768,
+        3686,
+        1
+       ],
+       "hl": {
+        "obj": [
+         41834
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 76,
+     "do": [
+      {
+       "t": "Read Rose's note from the panel on the wall.",
+       "s": "Read Rose's note from the panel on the wall.",
+       "k": "readRosesNote4"
+      }
+     ]
+    },
+    {
+     "at": 78,
+     "do": [
+      {
+       "t": "Inspect the crates in the north west corner of the shack located north east of the farming guild.",
+       "s": "Inspect the crates in the shack north-east of the Farming Guild.",
+       "k": "inspectCratesInShack",
+       "at": [
+        1281,
+        3763,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41851
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Inspect the crates in the north west corner of the shack located north east of the farming guild.",
+       "s": "Inspect the crates in the shack north-east of the Farming Guild.",
+       "k": "inspectCratesInShack",
+       "at": [
+        1281,
+        3763,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41851
+        ]
+       }
+      },
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "watchCutsceneInShack"
+      }
+     ]
+    },
+    {
+     "at": 82,
+     "do": [
+      {
+       "t": "Inspect the crates in the north west corner of the shack located north east of the farming guild.",
+       "s": "Inspect the crates in the shack north-east of the Farming Guild.",
+       "k": "inspectCratesInShack",
+       "at": [
+        1281,
+        3763,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41851
+        ]
+       }
+      },
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "watchCutsceneInShack"
+      }
+     ]
+    },
+    {
+     "at": 84,
+     "do": [
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleFirstTime",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
+       "s": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
+       "k": "talkToKahtbalam",
+       "at": [
+        1330,
+        10084,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11039
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 86,
+     "do": [
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleFirstTime",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
+       "s": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
+       "k": "talkToKahtbalam",
+       "at": [
+        1330,
+        10084,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11039
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 88,
+     "do": [
+      {
+       "t": "Search the Lizardman eggs found in the Kebos Lowlands until you find a Lizardman egg. You will be attacked by a level 75 lizardman but you do not need to kill it.",
+       "s": "Search the Lizardman eggs in the Kebos Swamp until you get one.",
+       "k": "goToEggArea",
+       "at": [
+        1238,
+        3618,
+        0
+       ]
+      },
+      {
+       "t": "Exit the Lizard Temple by jumping down the hole to the west.",
+       "s": "Exit the Lizard Temple by jumping down the hole to the west.",
+       "k": "exitLizardTemple",
+       "at": [
+        1292,
+        10077,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34422
+        ]
+       }
+      },
+      {
+       "t": "Search the Lizardman eggs found in the Kebos Lowlands until you find a Lizardman egg. You will be attacked by a level 75 lizardman but you do not need to kill it.",
+       "s": "Search the Lizardman eggs in the Kebos Swamp until you get one.",
+       "k": "collectEgg",
+       "hl": {
+        "obj": [
+         41874
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Return to Kaht B'alam with the Lizardman egg.",
+       "s": "Return to Kaht B'alam with the Lizardman egg.",
+       "k": "returntoKahtBalam"
+      },
+      {
+       "t": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
+       "s": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
+       "k": "talkToKahtbalamAgain",
+       "at": [
+        1330,
+        10084,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11039
+        ]
+       }
+      },
+      {
+       "t": "Search the Lizardman eggs found in the Kebos Lowlands until you find a Lizardman egg. You will be attacked by a level 75 lizardman but you do not need to kill it.",
+       "s": "Search the Lizardman eggs in the Kebos Swamp until you get one.",
+       "k": "goToEggArea",
+       "at": [
+        1238,
+        3618,
+        0
+       ]
+      },
+      {
+       "t": "Exit the Lizard Temple by jumping down the hole to the west.",
+       "s": "Exit the Lizard Temple by jumping down the hole to the west.",
+       "k": "exitLizardTemple",
+       "at": [
+        1292,
+        10077,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34422
+        ]
+       }
+      },
+      {
+       "t": "Search the Lizardman eggs found in the Kebos Lowlands until you find a Lizardman egg. You will be attacked by a level 75 lizardman but you do not need to kill it.",
+       "s": "Search the Lizardman eggs in the Kebos Swamp until you get one.",
+       "k": "collectEgg",
+       "hl": {
+        "obj": [
+         41874
+        ]
+       }
+      },
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleWithEgg",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 92,
+     "do": [
+      {
+       "t": "Open and enter the door near Kaht B'alam with the damp key.",
+       "s": "Open and enter the door near Kaht B'alam with the damp key.",
+       "k": "openDoorNearKaht",
+       "at": [
+        1323,
+        10080,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41870
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 94,
+     "do": [
+      {
+       "t": "Enter the door near Kaht B'alam.",
+       "s": "Enter the door near Kaht B'alam.",
+       "k": "openDoorNearKahtNoKey",
+       "at": [
+        1323,
+        10080,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41871
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 96,
+     "do": [
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleToFightXamphur",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      },
+      {
+       "t": "Enter the door near Kaht B'alam.",
+       "s": "Enter the door near Kaht B'alam.",
+       "k": "openDoorNearKahtNoKey",
+       "at": [
+        1323,
+        10080,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41871
+        ]
+       }
+      },
+      {
+       "t": "Open the gate once you are ready to fight.",
+       "s": "Open the gate once you are ready to fight.",
+       "k": "openXamphurGate",
+       "hl": {
+        "obj": [
+         41877
+        ]
+       }
+      },
+      {
+       "t": "Fight Xamphur.",
+       "s": "Fight Xamphur.",
+       "k": "fightXamphur",
+       "hl": {
+        "npc": [
+         10955
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 98,
+     "do": [
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleToFightXamphur",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      },
+      {
+       "t": "Enter the door near Kaht B'alam.",
+       "s": "Enter the door near Kaht B'alam.",
+       "k": "openDoorNearKahtNoKey",
+       "at": [
+        1323,
+        10080,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41871
+        ]
+       }
+      },
+      {
+       "t": "Open the gate once you are ready to fight.",
+       "s": "Open the gate once you are ready to fight.",
+       "k": "openXamphurGate",
+       "hl": {
+        "obj": [
+         41877
+        ]
+       }
+      },
+      {
+       "t": "Fight Xamphur.",
+       "s": "Fight Xamphur.",
+       "k": "fightXamphur",
+       "hl": {
+        "npc": [
+         10955
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleToFightXamphur",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      },
+      {
+       "t": "Enter the door near Kaht B'alam.",
+       "s": "Enter the door near Kaht B'alam.",
+       "k": "openDoorNearKahtNoKey",
+       "at": [
+        1323,
+        10080,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41871
+        ]
+       }
+      },
+      {
+       "t": "Open the gate once you are ready to fight.",
+       "s": "Open the gate once you are ready to fight.",
+       "k": "openXamphurGate",
+       "hl": {
+        "obj": [
+         41877
+        ]
+       }
+      },
+      {
+       "t": "Fight Xamphur.",
+       "s": "Fight Xamphur.",
+       "k": "fightXamphur",
+       "hl": {
+        "npc": [
+         10955
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 102,
+     "do": [
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleToFightXamphur",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      },
+      {
+       "t": "Enter the door near Kaht B'alam.",
+       "s": "Enter the door near Kaht B'alam.",
+       "k": "openDoorNearKahtNoKey",
+       "at": [
+        1323,
+        10080,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41871
+        ]
+       }
+      },
+      {
+       "t": "Watch the cutscene after Xamphur dies.",
+       "s": "Watch the cutscene after Xamphur dies.",
+       "k": "watchCutsceneAfterXamphur"
+      }
+     ]
+    },
+    {
+     "at": 104,
+     "do": [
+      {
+       "t": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "s": "Enter the Lizard Dwelling south east of the Farming guild.",
+       "k": "enterLizardTempleToFightXamphur",
+       "at": [
+        1292,
+        3657,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34402
+        ]
+       }
+      },
+      {
+       "t": "Enter the door near Kaht B'alam.",
+       "s": "Enter the door near Kaht B'alam.",
+       "k": "openDoorNearKahtNoKey",
+       "at": [
+        1323,
+        10080,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41871
+        ]
+       }
+      },
+      {
+       "t": "Search the northern table in the lab.",
+       "s": "Search the northern table in the lab.",
+       "k": "searchTableAfterXamphur",
+       "hl": {
+        "obj": [
+         41880
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 106,
+     "do": [
+      {
+       "t": "Inspect the crates in the north west corner of the shack located north east of the farming guild.",
+       "s": "Inspect the crates in the shack north-east of the Farming Guild.",
+       "k": "inspectCratesInShack2",
+       "at": [
+        1281,
+        3763,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41851
+        ]
+       }
+      },
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "watchCutsceneAfterTalkingToFulloreInBasement"
+      }
+     ]
+    },
+    {
+     "at": 108,
+     "do": [
+      {
+       "t": "Talk to Commander Fullore east of the Farming Guild to watch the burial cutscene.",
+       "s": "Talk to Commander Fullore east of the Farming Guild for the burial.",
+       "k": "talkToFulloreForBurial",
+       "at": [
+        1273,
+        3760,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      },
+      {
+       "t": "Watch the cutscene.",
+       "s": "Watch the cutscene.",
+       "k": "watchCutsceneAfterTalkingToFulloreInBasement"
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Climb up the stairs in the Tower of Magic in Arceuus.",
+       "s": "Climb up the stairs in the Tower of Magic in Arceuus.",
+       "k": "climbTowerOfMagicStairs",
+       "at": [
+        1585,
+        3821,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33575
+        ]
+       }
+      },
+      {
+       "t": "Speak to Lord Arceuus in the Tower of Magic, north west of Arceuus.",
+       "s": "Speak to Lord Arceuus in the Tower of Magic, north west of Arceuus.",
+       "k": "talkToLordArceuus",
+       "hl": {
+        "npc": [
+         8505
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 112,
+     "do": [
+      {
+       "t": "Speak to Lord Hosidius in his home on the south east side of Hosidius.",
+       "s": "Speak to Lord Hosidius in his home on the south east side of Hosidius.",
+       "k": "talkToLordHosidius",
+       "at": [
+        1782,
+        3572,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11033
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 114,
+     "do": [
+      {
+       "t": "Speak to Lady Lovakengj in the Lovakengj Assembly.",
+       "s": "Speak to Lady Lovakengj in the Lovakengj Assembly.",
+       "k": "talkToLadyLova",
+       "at": [
+        1484,
+        3748,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11035
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 116,
+     "do": [
+      {
+       "t": "Climb down the man hole in Port Piscarilius.",
+       "s": "Climb down the man hole in Port Piscarilius.",
+       "k": "climbDownSewerLadyPisc",
+       "at": [
+        1813,
+        3745,
+        0
+       ],
+       "hl": {
+        "obj": [
+         31706
+        ]
+       }
+      },
+      {
+       "t": "Speak to Lady Piscarilius in the sewers under Port Piscarilius.",
+       "s": "Speak to Lady Piscarilius in the sewers under Port Piscarilius.",
+       "k": "talkToLadyPisc",
+       "at": [
+        1764,
+        10158,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7909
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 118,
+     "do": [
+      {
+       "t": "Climb up the ladder in the War Tent in the Shayzien Encampment.",
+       "s": "Climb up the ladder in the War Tent in the Shayzien Encampment.",
+       "k": "climbUpLadderLordShayzien",
+       "at": [
+        1481,
+        3633,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42207
+        ]
+       }
+      },
+      {
+       "t": "Speak to Lord Shayzien upstairs of the War Tent in the Shayzien Encampment.",
+       "s": "Speak to Lord Shayzien upstairs in the War Tent in Shayzien.",
+       "k": "talkToLordShayzien",
+       "at": [
+        1484,
+        3634,
+        1
+       ],
+       "hl": {
+        "npc": [
+         11038
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Speak to Commander Fullore at Xeric's Lookout located south east of Shayzien.",
+       "s": "Speak to Commander Fullore at Xeric's Lookout, south-east of Shayzien.",
+       "k": "talkToFulloreXericsLookout",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 122,
+     "do": [
+      {
+       "t": "Speak to Commander Fullore at Xeric's Lookout located south east of Shayzien.",
+       "s": "Speak to Commander Fullore at Xeric's Lookout, south-east of Shayzien.",
+       "k": "talkToFulloreXericsLookout",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 124,
+     "do": [
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "inspectWineBarrel",
+       "at": [
+        1809,
+        3544,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41928
+        ]
+       }
+      },
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "picklockChestInWineBarrel",
+       "at": [
+        1898,
+        9957,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41931
+        ]
+       }
+      },
+      {
+       "t": "Enter the Chasm of Fire.",
+       "s": "Enter the Chasm of Fire.",
+       "k": "enterChasmOfFire",
+       "at": [
+        1436,
+        3671,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30236
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF0toF1",
+       "at": [
+        1680,
+        3784,
+        0
+       ],
+       "hl": {
+        "obj": [
+         27854
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "talkToMori",
+       "at": [
+        1703,
+        3797,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8502
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF1toF2",
+       "at": [
+        1708,
+        3793,
+        1
+       ],
+       "hl": {
+        "obj": [
+         27853
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra again.",
+       "s": "Speak with Jorra again.",
+       "k": "talkToJoraAgain",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "speakWithJoraAndFightAssassin",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "fightAssassinHelpingLova",
+       "hl": {
+        "npc": [
+         10941
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "goUpStairsShayzienPrison",
+       "at": [
+        1445,
+        9960,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41923
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "climbDownStairsShayzienPrison",
+       "at": [
+        1464,
+        3568,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41922
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "talkToMartinHoltHelpingLadyLova",
+       "at": [
+        1437,
+        9946,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10892
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "goDownLadderInKourendAfterBarbFight",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "talkToPhileasRimor",
+       "hl": {
+        "npc": [
+         7999
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "goDownLadderInKourendWoodland",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "killBarbarianInKourendWoodland",
+       "hl": {
+        "npc": [
+         10989
+        ]
+       }
+      },
+      {
+       "t": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "s": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "k": "useShieldingPotionOnDinhsDoor",
+       "at": [
+        1630,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29322
+        ]
+       }
+      },
+      {
+       "t": "Mix the Defence potion with the Volcanic sulphur.",
+       "s": "Mix the Defence potion with the Volcanic sulphur.",
+       "k": "mixDefencePotionWithSulphur"
+      },
+      {
+       "t": "Talk to Kaal-Mej-San again.",
+       "s": "Talk to Kaal-Mej-San again.",
+       "k": "talkToKaalMejSanWithSulphurPotion",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSanGoDownElevator",
+       "at": [
+        1311,
+        3807,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34359
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSan",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "s": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookout",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookout",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "s": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "k": "talkToShayzienLookout",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "s": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "k": "talkToLovaLookout",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "s": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "k": "talkToPiscLookout",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      },
+      {
+       "t": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "s": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "k": "talkToFulloreAboutLovaXericsLookout",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "s": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookoutTaskFinish",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookoutTaskFinish",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "s": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "k": "talkToShayzienLookoutTaskFinish",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "s": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "k": "talkToLovaLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "s": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "k": "talkToPiscLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 126,
+     "do": [
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "inspectWineBarrel",
+       "at": [
+        1809,
+        3544,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41928
+        ]
+       }
+      },
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "picklockChestInWineBarrel",
+       "at": [
+        1898,
+        9957,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41931
+        ]
+       }
+      },
+      {
+       "t": "Enter the Chasm of Fire.",
+       "s": "Enter the Chasm of Fire.",
+       "k": "enterChasmOfFire",
+       "at": [
+        1436,
+        3671,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30236
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF0toF1",
+       "at": [
+        1680,
+        3784,
+        0
+       ],
+       "hl": {
+        "obj": [
+         27854
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "talkToMori",
+       "at": [
+        1703,
+        3797,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8502
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF1toF2",
+       "at": [
+        1708,
+        3793,
+        1
+       ],
+       "hl": {
+        "obj": [
+         27853
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra again.",
+       "s": "Speak with Jorra again.",
+       "k": "talkToJoraAgain",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "speakWithJoraAndFightAssassin",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "fightAssassinHelpingLova",
+       "hl": {
+        "npc": [
+         10941
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "goUpStairsShayzienPrison",
+       "at": [
+        1445,
+        9960,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41923
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "climbDownStairsShayzienPrison",
+       "at": [
+        1464,
+        3568,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41922
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "talkToMartinHoltHelpingLadyLova",
+       "at": [
+        1437,
+        9946,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10892
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "goDownLadderInKourendAfterBarbFight",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "talkToPhileasRimor",
+       "hl": {
+        "npc": [
+         7999
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "goDownLadderInKourendWoodland",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "killBarbarianInKourendWoodland",
+       "hl": {
+        "npc": [
+         10989
+        ]
+       }
+      },
+      {
+       "t": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "s": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "k": "useShieldingPotionOnDinhsDoor",
+       "at": [
+        1630,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29322
+        ]
+       }
+      },
+      {
+       "t": "Mix the Defence potion with the Volcanic sulphur.",
+       "s": "Mix the Defence potion with the Volcanic sulphur.",
+       "k": "mixDefencePotionWithSulphur"
+      },
+      {
+       "t": "Talk to Kaal-Mej-San again.",
+       "s": "Talk to Kaal-Mej-San again.",
+       "k": "talkToKaalMejSanWithSulphurPotion",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSanGoDownElevator",
+       "at": [
+        1311,
+        3807,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34359
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSan",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "s": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookout",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookout",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "s": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "k": "talkToShayzienLookout",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "s": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "k": "talkToLovaLookout",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "s": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "k": "talkToPiscLookout",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      },
+      {
+       "t": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "s": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "k": "talkToFulloreAboutLovaXericsLookout",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "s": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookoutTaskFinish",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookoutTaskFinish",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "s": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "k": "talkToShayzienLookoutTaskFinish",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "s": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "k": "talkToLovaLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "s": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "k": "talkToPiscLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 128,
+     "do": [
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "inspectWineBarrel",
+       "at": [
+        1809,
+        3544,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41928
+        ]
+       }
+      },
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "picklockChestInWineBarrel",
+       "at": [
+        1898,
+        9957,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41931
+        ]
+       }
+      },
+      {
+       "t": "Enter the Chasm of Fire.",
+       "s": "Enter the Chasm of Fire.",
+       "k": "enterChasmOfFire",
+       "at": [
+        1436,
+        3671,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30236
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF0toF1",
+       "at": [
+        1680,
+        3784,
+        0
+       ],
+       "hl": {
+        "obj": [
+         27854
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "talkToMori",
+       "at": [
+        1703,
+        3797,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8502
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF1toF2",
+       "at": [
+        1708,
+        3793,
+        1
+       ],
+       "hl": {
+        "obj": [
+         27853
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra again.",
+       "s": "Speak with Jorra again.",
+       "k": "talkToJoraAgain",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "speakWithJoraAndFightAssassin",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "fightAssassinHelpingLova",
+       "hl": {
+        "npc": [
+         10941
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "goUpStairsShayzienPrison",
+       "at": [
+        1445,
+        9960,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41923
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "climbDownStairsShayzienPrison",
+       "at": [
+        1464,
+        3568,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41922
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "talkToMartinHoltHelpingLadyLova",
+       "at": [
+        1437,
+        9946,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10892
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "goDownLadderInKourendAfterBarbFight",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "talkToPhileasRimor",
+       "hl": {
+        "npc": [
+         7999
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "goDownLadderInKourendWoodland",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "killBarbarianInKourendWoodland",
+       "hl": {
+        "npc": [
+         10989
+        ]
+       }
+      },
+      {
+       "t": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "s": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "k": "useShieldingPotionOnDinhsDoor",
+       "at": [
+        1630,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29322
+        ]
+       }
+      },
+      {
+       "t": "Mix the Defence potion with the Volcanic sulphur.",
+       "s": "Mix the Defence potion with the Volcanic sulphur.",
+       "k": "mixDefencePotionWithSulphur"
+      },
+      {
+       "t": "Talk to Kaal-Mej-San again.",
+       "s": "Talk to Kaal-Mej-San again.",
+       "k": "talkToKaalMejSanWithSulphurPotion",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSanGoDownElevator",
+       "at": [
+        1311,
+        3807,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34359
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSan",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "s": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookout",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookout",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "s": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "k": "talkToShayzienLookout",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "s": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "k": "talkToLovaLookout",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "s": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "k": "talkToPiscLookout",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      },
+      {
+       "t": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "s": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "k": "talkToFulloreAboutLovaXericsLookout",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "s": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookoutTaskFinish",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookoutTaskFinish",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "s": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "k": "talkToShayzienLookoutTaskFinish",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "s": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "k": "talkToLovaLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "s": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "k": "talkToPiscLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "inspectWineBarrel",
+       "at": [
+        1809,
+        3544,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41928
+        ]
+       }
+      },
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "picklockChestInWineBarrel",
+       "at": [
+        1898,
+        9957,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41931
+        ]
+       }
+      },
+      {
+       "t": "Enter the Chasm of Fire.",
+       "s": "Enter the Chasm of Fire.",
+       "k": "enterChasmOfFire",
+       "at": [
+        1436,
+        3671,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30236
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF0toF1",
+       "at": [
+        1680,
+        3784,
+        0
+       ],
+       "hl": {
+        "obj": [
+         27854
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "talkToMori",
+       "at": [
+        1703,
+        3797,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8502
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF1toF2",
+       "at": [
+        1708,
+        3793,
+        1
+       ],
+       "hl": {
+        "obj": [
+         27853
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra again.",
+       "s": "Speak with Jorra again.",
+       "k": "talkToJoraAgain",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "speakWithJoraAndFightAssassin",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "fightAssassinHelpingLova",
+       "hl": {
+        "npc": [
+         10941
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "goUpStairsShayzienPrison",
+       "at": [
+        1445,
+        9960,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41923
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "climbDownStairsShayzienPrison",
+       "at": [
+        1464,
+        3568,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41922
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "talkToMartinHoltHelpingLadyLova",
+       "at": [
+        1437,
+        9946,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10892
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "goDownLadderInKourendAfterBarbFight",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "talkToPhileasRimor",
+       "hl": {
+        "npc": [
+         7999
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "goDownLadderInKourendWoodland",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "killBarbarianInKourendWoodland",
+       "hl": {
+        "npc": [
+         10989
+        ]
+       }
+      },
+      {
+       "t": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "s": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "k": "useShieldingPotionOnDinhsDoor",
+       "at": [
+        1630,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29322
+        ]
+       }
+      },
+      {
+       "t": "Mix the Defence potion with the Volcanic sulphur.",
+       "s": "Mix the Defence potion with the Volcanic sulphur.",
+       "k": "mixDefencePotionWithSulphur"
+      },
+      {
+       "t": "Talk to Kaal-Mej-San again.",
+       "s": "Talk to Kaal-Mej-San again.",
+       "k": "talkToKaalMejSanWithSulphurPotion",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSanGoDownElevator",
+       "at": [
+        1311,
+        3807,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34359
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSan",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "s": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookout",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookout",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "s": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "k": "talkToShayzienLookout",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "s": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "k": "talkToLovaLookout",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "s": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "k": "talkToPiscLookout",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      },
+      {
+       "t": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "s": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "k": "talkToFulloreAboutLovaXericsLookout",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "s": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookoutTaskFinish",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookoutTaskFinish",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "s": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "k": "talkToShayzienLookoutTaskFinish",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "s": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "k": "talkToLovaLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "s": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "k": "talkToPiscLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 132,
+     "do": [
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "inspectWineBarrel",
+       "at": [
+        1809,
+        3544,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41928
+        ]
+       }
+      },
+      {
+       "t": "Inspect the eastern wine barrel in the Hosidius vinery then enter it. Once inside, picklock the chest to receive a Shayzien journal.",
+       "s": "Enter the east Hosidius vinery wine barrel and picklock the chest.",
+       "k": "picklockChestInWineBarrel",
+       "at": [
+        1898,
+        9957,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41931
+        ]
+       }
+      },
+      {
+       "t": "Enter the Chasm of Fire.",
+       "s": "Enter the Chasm of Fire.",
+       "k": "enterChasmOfFire",
+       "at": [
+        1436,
+        3671,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30236
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF0toF1",
+       "at": [
+        1680,
+        3784,
+        0
+       ],
+       "hl": {
+        "obj": [
+         27854
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "talkToMori",
+       "at": [
+        1703,
+        3797,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8502
+        ]
+       }
+      },
+      {
+       "t": "Talk to Mori on the top floor of the Arceuus church.",
+       "s": "Talk to Mori on the top floor of the Arceuus church.",
+       "k": "climbUpStairsArceuusChurchF1toF2",
+       "at": [
+        1708,
+        3793,
+        1
+       ],
+       "hl": {
+        "obj": [
+         27853
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra again.",
+       "s": "Speak with Jorra again.",
+       "k": "talkToJoraAgain",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "speakWithJoraAndFightAssassin",
+       "at": [
+        1496,
+        3557,
+        0
+       ],
+       "hl": {
+        "npc": [
+         11037
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "fightAssassinHelpingLova",
+       "hl": {
+        "npc": [
+         10941
+        ]
+       }
+      },
+      {
+       "t": "Speak with Jorra south of the Graveyard of Heroes in Shayzien then fight the Assassin (level 132).",
+       "s": "Talk to Jorra by the Graveyard of Heroes, then fight the assassin.",
+       "k": "goUpStairsShayzienPrison",
+       "at": [
+        1445,
+        9960,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41923
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "climbDownStairsShayzienPrison",
+       "at": [
+        1464,
+        3568,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41922
+        ]
+       }
+      },
+      {
+       "t": "Talk to Martin Holt in the Shayzien Prison west of the Graveyard of Heroes.",
+       "s": "Talk to Martin Holt in the Shayzien Prison west of the graveyard.",
+       "k": "talkToMartinHoltHelpingLadyLova",
+       "at": [
+        1437,
+        9946,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10892
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "goDownLadderInKourendAfterBarbFight",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "s": "Talk to Phileas Rimor in the Barbarian Warlords prison.",
+       "k": "talkToPhileasRimor",
+       "hl": {
+        "npc": [
+         7999
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "goDownLadderInKourendWoodland",
+       "at": [
+        1582,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41924
+        ]
+       }
+      },
+      {
+       "t": "Fight and kill the Barbarian Warlord (level 91) in the Kourend Woodlands.",
+       "s": "Fight and kill the Barbarian Warlord (level 91) in Kourend Woodland.",
+       "k": "killBarbarianInKourendWoodland",
+       "hl": {
+        "npc": [
+         10989
+        ]
+       }
+      },
+      {
+       "t": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "s": "Use the Shielding potion on the Doors of Dinh in the Wintertodt camp.",
+       "k": "useShieldingPotionOnDinhsDoor",
+       "at": [
+        1630,
+        3965,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29322
+        ]
+       }
+      },
+      {
+       "t": "Mix the Defence potion with the Volcanic sulphur.",
+       "s": "Mix the Defence potion with the Volcanic sulphur.",
+       "k": "mixDefencePotionWithSulphur"
+      },
+      {
+       "t": "Talk to Kaal-Mej-San again.",
+       "s": "Talk to Kaal-Mej-San again.",
+       "k": "talkToKaalMejSanWithSulphurPotion",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSanGoDownElevator",
+       "at": [
+        1311,
+        3807,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34359
+        ]
+       }
+      },
+      {
+       "t": "Go to Mount Karuulm, go down the elevator, and speak with Kaal-Mej-San.",
+       "s": "Go down the Mount Karuulm elevator and speak with Kaal-Mej-San.",
+       "k": "talkToKaalMejSan",
+       "at": [
+        1306,
+        10205,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8603
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "s": "Talk to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookout",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Talk to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookout",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "s": "Talk to Lord Shayzien upstairs in Xeric's Lookout.",
+       "k": "talkToShayzienLookout",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "s": "Talk to Lady Lovakengj on the second floor of Xeric's Lookout.",
+       "k": "talkToLovaLookout",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "s": "Talk to Lady Piscarilius on the top floor of Xeric's Lookout.",
+       "k": "talkToPiscLookout",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      },
+      {
+       "t": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "s": "Speak to Commander Fullore in Xeric's Lookout about Lady Lovakengj.",
+       "k": "talkToFulloreAboutLovaXericsLookout",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "s": "Report back to Lord Arceuus in Xeric's Lookout.",
+       "k": "talkToArceuusLookoutTaskFinish",
+       "at": [
+        1579,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10962
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Report back to Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusLookoutTaskFinish",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      },
+      {
+       "t": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "s": "Bring Lord Shayzien the Shayzien journal, upstairs in the Lookout.",
+       "k": "talkToShayzienLookoutTaskFinish",
+       "at": [
+        1591,
+        3530,
+        1
+       ],
+       "hl": {
+        "npc": [
+         10965
+        ]
+       }
+      },
+      {
+       "t": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "s": "Bring Lady Lovakengj her declaration, second floor of the Lookout.",
+       "k": "talkToLovaLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        2
+       ],
+       "hl": {
+        "npc": [
+         10973
+        ]
+       }
+      },
+      {
+       "t": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "s": "Report back to Lady Piscarilius on the Lookout's top floor.",
+       "k": "talkToPiscLookoutTaskFinish",
+       "at": [
+        1592,
+        3531,
+        3
+       ],
+       "hl": {
+        "npc": [
+         10975
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 134,
+     "do": [
+      {
+       "t": "Speak to Commander Fullore at Xeric's Lookout.",
+       "s": "Speak to Commander Fullore at Xeric's Lookout.",
+       "k": "talkToFulloreAfterHelpingAll",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 136,
+     "do": [
+      {
+       "t": "Watch cutscene.",
+       "s": "Watch cutscene.",
+       "k": "watchCutsceneAfterHelpingAll"
+      }
+     ]
+    },
+    {
+     "at": 138,
+     "do": [
+      {
+       "t": "Speak to Commander Fullore again at Xeric's Lookout.",
+       "s": "Speak to Commander Fullore again at Xeric's Lookout.",
+       "k": "talkToFulloreAfterHelpingAllAgain",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Speak with Lord Hosidius in the Xeric's Lookout basement.",
+       "s": "Speak with Lord Hosidius in the Xeric's Lookout basement.",
+       "k": "talkToHosidiusXericsLookoutFinal",
+       "at": [
+        1568,
+        9955,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10971
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 142,
+     "do": [
+      {
+       "t": "Speak to Commander Fullore to begin the final cutscene.",
+       "s": "Speak to Commander Fullore to begin the final cutscene.",
+       "k": "talkToFulloreFinalCutscene",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 144,
+     "do": [
+      {
+       "t": "Speak to Commander Fullore to begin the final cutscene.",
+       "s": "Speak to Commander Fullore to begin the final cutscene.",
+       "k": "talkToFulloreFinalCutscene",
+       "at": [
+        1591,
+        3528,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 146,
+     "do": [
+      {
+       "t": "Watch the final cutscene.",
+       "s": "Watch the final cutscene.",
+       "k": "lastCutscene"
+      }
+     ]
+    },
+    {
+     "at": 148,
+     "do": [
+      {
+       "t": "Speak with Commander Fullore in Kourend Castle to finish the quest.",
+       "s": "Speak with Commander Fullore in Kourend Castle to finish the quest.",
+       "k": "talkToFulloreToFinishQuest",
+       "at": [
+        1612,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Speak with Commander Fullore in Kourend Castle to finish the quest.",
+       "s": "Speak with Commander Fullore in Kourend Castle to finish the quest.",
+       "k": "talkToFulloreToFinishQuest",
+       "at": [
+        1612,
+        3669,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10922
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

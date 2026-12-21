@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: Infobox Monster of each article, every version (scripts/data/build-combat-foes.ts)",
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "foes": [
     {
       "name": "Count Draynor",
@@ -7500,6 +7500,119 @@
       },
       "attackStyle": "crush",
       "maxHit": 19,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
+      "name": "Judge of Yama (A Kingdom Divided)",
+      "combat": 168,
+      "members": true,
+      "hitpoints": 260,
+      "attackLevel": 186,
+      "strengthLevel": 112,
+      "defenceLevel": 84,
+      "magicLevel": 84,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 40,
+        "slash": 40,
+        "crush": 40,
+        "magic": 600,
+        "ranged": 600
+      },
+      "attackStyle": "magic",
+      "maxHit": 12,
+      "speedTicks": 4,
+      "aggressive": true,
+      "magicBonus": 0
+    },
+    {
+      "name": "Assassin (A Kingdom Divided)",
+      "combat": 132,
+      "members": true,
+      "hitpoints": 120,
+      "attackLevel": 112,
+      "strengthLevel": 112,
+      "defenceLevel": 92,
+      "magicLevel": 92,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 50,
+        "slash": 50,
+        "crush": 50,
+        "magic": 20,
+        "ranged": 50
+      },
+      "attackStyle": "melee",
+      "maxHit": 12,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Lizardman brute",
+      "version": "Standard",
+      "combat": 75,
+      "members": true,
+      "hitpoints": 60,
+      "attackLevel": 65,
+      "strengthLevel": 65,
+      "defenceLevel": 65,
+      "magicLevel": 1,
+      "attackBonus": 34,
+      "defence": {
+        "stab": -20,
+        "slash": 30,
+        "crush": 10,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 11,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Xamphur",
+      "combat": 239,
+      "members": true,
+      "hitpoints": 450,
+      "attackLevel": 0,
+      "strengthLevel": 0,
+      "defenceLevel": 100,
+      "magicLevel": 140,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 180,
+        "slash": 180,
+        "crush": 180,
+        "magic": 260,
+        "ranged": 30
+      },
+      "attackStyle": "magic",
+      "maxHit": 18,
+      "speedTicks": 5,
+      "aggressive": true,
+      "magicBonus": 20
+    },
+    {
+      "name": "Barbarian Warlord",
+      "combat": 91,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 90,
+      "strengthLevel": 90,
+      "defenceLevel": 50,
+      "magicLevel": 40,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 15,
+        "slash": 20,
+        "crush": 15,
+        "magic": 0,
+        "ranged": 10
+      },
+      "attackStyle": "crush",
+      "maxHit": 10,
       "speedTicks": 6,
       "aggressive": true
     },

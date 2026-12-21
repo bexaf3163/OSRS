@@ -4530,6 +4530,21 @@
       "evidence": [
         "OSRS Wiki A New Leaf (rev 15427690), Gardener of Armadyl (rev 15415902), Bandit cactus cultivator (rev 15415868), Fermenter of chaos (rev 15415893), Sir Loin (rev 15415966) and Goblin meat tenderiser (rev 15415912), read 2026-12-20."
       ]
+    },
+    {
+      "stepId": "S9-138",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "A Kingdom Divided: the Judge of Yama, two assassins, a lizardman brute while searching the eggs, the spirit mage Xamphur and the Barbarian Warlord, each fought alone.",
+      "enemies": [{ "name": "Judge of Yama (A Kingdom Divided)", "level": 168, "maxHit": 12, "table": true },{ "name": "Assassin (A Kingdom Divided)", "level": 132, "maxHit": 12, "table": true },{ "name": "Lizardman brute", "level": 75, "maxHit": 11, "table": true },{ "name": "Xamphur", "level": 239, "maxHit": 18, "table": true },{ "name": "Barbarian Warlord", "level": 91, "maxHit": 10, "table": true }],
+      "lines": ["0.7", "0.8", "1.7", "2.5", "2.8", "3.6", "3.9"],
+      "assumptions": ["The Judge of Yama prays against Magic and Ranged, so he is fought with melee; his fire waves are dodged.", "Xamphur is immune to Magic; Protect from Magic greatly reduces his hits by an amount the Wiki does not give, so the estimate counts them unprotected (fightMechanics.json).", "The lizardman brute does not have to die; the estimate kills it."],
+      "problems": [],
+      "alternatives": ["Ranged against Xamphur, which the Wiki recommends for his high melee defence."],
+      "decision": "retain",
+      "changed": ["2.249.0: new quest; the five opponents are in combatFoes.json, the assassins and Xamphur in fightMechanics.json."],
+      "evidence": ["OSRS Wiki A Kingdom Divided (rev 15380978), Judge of Yama (rev 15358766), Assassin (rev 15200268), Lizardman brute (rev 15406827), Xamphur (rev 15402822) and Barbarian Warlord (rev 15351229), read 2026-12-21."]
     }
   ]
 }

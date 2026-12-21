@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-128 stages: 100 retained, 27 revised, 0 with a branch, 1 deferred.
+129 stages: 101 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -136,6 +136,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-134 Rag and Bone Man III | quest-fight | yes | Ancient Banshee (113), Skeletal Horror (220) | melee | Ancient Banshee, Skeletal Horror | Shark 10 | Retain |
 | S9-135 Dream Mentor | quest-fight | yes | The Inadequacy (343), The Everlasting (223), The Untouchable (274), The Illusive (108) | melee | The Inadequacy, The Everlasting, The Untouchable, The Illusive | Shark 20 | Retain |
 | S9-137 A New Leaf | quest-fight | yes | Gardener of Armadyl (64), Bandit cactus cultivator (57), Fermenter of chaos (53), Sir Loin (52), Goblin meat tenderiser (50) | melee | Gardener of Armadyl, Bandit cactus cultivator, Fermenter of chaos, Sir Loin, Goblin meat tenderiser | Lobster 10 | Retain |
+| S9-138 A Kingdom Divided | quest-fight | yes | Judge of Yama (A Kingdom Divided) (168), Assassin (A Kingdom Divided) (132), Lizardman brute (75), Xamphur (239), Barbarian Warlord (91) | melee | Judge of Yama (A Kingdom Divided), Assassin (A Kingdom Divided), Lizardman brute, Xamphur, Barbarian Warlord | Shark 10 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3038,4 +3039,28 @@ Changed:
 Evidence:
 
 - OSRS Wiki A New Leaf (rev 15427690), Gardener of Armadyl (rev 15415902), Bandit cactus cultivator (rev 15415868), Fermenter of chaos (rev 15415893), Sir Loin (rev 15415966) and Goblin meat tenderiser (rev 15415912), read 2026-12-20.
+
+## S9-138 A Kingdom Divided
+
+**Retain.** A Kingdom Divided: the Judge of Yama, two assassins, a lizardman brute while searching the eggs, the spirit mage Xamphur and the Barbarian Warlord, each fought alone.
+
+Quest stage lines: 0.7, 0.8, 1.7, 2.5, 2.8, 3.6, 3.9.
+
+Assumptions:
+
+- The Judge of Yama prays against Magic and Ranged, so he is fought with melee; his fire waves are dodged.
+- Xamphur is immune to Magic; Protect from Magic greatly reduces his hits by an amount the Wiki does not give, so the estimate counts them unprotected (fightMechanics.json).
+- The lizardman brute does not have to die; the estimate kills it.
+
+Alternatives:
+
+- Ranged against Xamphur, which the Wiki recommends for his high melee defence.
+
+Changed:
+
+- 2.249.0: new quest; the five opponents are in combatFoes.json, the assassins and Xamphur in fightMechanics.json.
+
+Evidence:
+
+- OSRS Wiki A Kingdom Divided (rev 15380978), Judge of Yama (rev 15358766), Assassin (rev 15200268), Lizardman brute (rev 15406827), Xamphur (rev 15402822) and Barbarian Warlord (rev 15351229), read 2026-12-21.
 

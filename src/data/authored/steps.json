@@ -22711,5 +22711,145 @@
         "questName": "A New Leaf"
       }
     }
+  },
+  {
+    "id": "S9-138",
+    "stage": 9,
+    "type": "quest",
+    "title": "A Kingdom Divided",
+    "qp": 2,
+    "requires": [
+      "S9-09",
+      "S9-15",
+      "S9-75",
+      "S9-34",
+      "S9-19"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/A_Kingdom_Divided",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/A_Kingdom_Divided/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1664,3672,0",
+    "mapLocation": {
+      "x": 1664,
+      "y": 3672,
+      "plane": 0,
+      "label": "The entrance to Kourend Castle in Kingstown"
+    },
+    "npc": {
+      "nameEn": "Martin Holt",
+      "location": "The entrance to Kourend Castle in Kingstown",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Martin_Holt"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Air rune",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Fire rune",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 554,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Fire_rune.png"
+      },
+      {
+        "nameEn": "Chaos rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 562,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Chaos_rune.png"
+      },
+      {
+        "nameEn": "Bronze axe",
+        "amount": 1,
+        "howToGet": "Any axe you can use.",
+        "wikiItemId": 1351,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_axe.png"
+      },
+      {
+        "nameEn": "Defence potion(3)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange; a 4-dose potion works too.",
+        "wikiItemId": 133,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Defence_potion(3).png"
+      },
+      {
+        "nameEn": "Volcanic sulphur",
+        "amount": 1,
+        "howToGet": "Mine it in the Lovakengj sulphur mine (Mining 42) wearing a facemask, gas mask or slayer helmet.",
+        "wikiItemId": 13571,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Volcanic_sulphur.png"
+      },
+      {
+        "nameEn": "Molten glass",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1775,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Molten_glass.png"
+      },
+      {
+        "nameEn": "Dark essence block",
+        "amount": 1,
+        "howToGet": "Mine a dense essence block in the Arceuus essence mine with a pickaxe and the chisel there, then imbue it at the Dark Altar.",
+        "wikiItemId": 13446,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dark_essence_block.png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: Xamphur casts for up to 18 and the assassins hit up to 12. Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png",
+        "heals": 20
+      }
+    ],
+    "foes": [
+      "Judge of Yama (A Kingdom Divided)",
+      "Assassin (A Kingdom Divided)",
+      "Lizardman brute",
+      "Xamphur",
+      "Barbarian Warlord"
+    ],
+    "reward": "2 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Martin Holt"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "Let's get going.",
+        "Had any councillors stay here recently?",
+        "I'm looking for a councillor.",
+        "I'll get searching.",
+        "Alright. I'll see you soon.",
+        "Climb through it.",
+        "Do you think you could help me find a mage?",
+        "So, about the key to that door...",
+        "I need some help with Lady Lovakengj.",
+        "Evil only triumphs when the good do nothing.",
+        "Let's do this."
+      ],
+      "highlightItems": [
+        "Air rune",
+        "Fire rune",
+        "Chaos rune",
+        "Bronze axe",
+        "Defence potion(3)",
+        "Volcanic sulphur",
+        "Molten glass",
+        "Dark essence block"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "A Kingdom Divided"
+      }
+    }
   }
 ]
