@@ -33,14 +33,15 @@ export function forecastQuestResources(input: Parameters<typeof forecastProcurem
   const projection = { ...input.projection, resources };
   const steps: Step[] = questPreparationSteps(input.steps, goal, evidence);
   const procurement = forecastProcurement({ ...input, projection, steps });
-  // Reserved quest payments have not been spent in the purchase; this flow has no reviewed payment model.
-  if (!procurement?.purchase || procurement.requiredGp !== -procurement.purchase.gp) return null;
+  // Coins the steps carry are a payment only when the reviewed flow spends them (Demon Slayer's 1, Eagles' Peak's 50); otherwise there is no payment model.
+  const paid = flow.consumes.filter(item => nameKey(item.name) === 'coins').reduce((sum, item) => sum + item.count, 0);
+  if (!procurement?.purchase || procurement.requiredGp !== paid - procurement.purchase.gp) return null;
   const stocked = projectResources(resources, [procurement.purchase]);
   if (!stocked) return null;
   const state = projectedProcurementState(snapshot, { ...projection, resources: stocked });
-  const use = state && consumeMaterialStock(state, flow.consumes);
+  const use = state && consumeMaterialStock(state, flow.consumes.filter(item => nameKey(item.name) !== 'coins'));
   if (!use) return null;
-  const consumption = change(use.map(item => ({ name: item.name, delta: -item.count, ...(partial ? { uncertain: true as const } : {}) })));
+  const consumption = { ...change(use.map(item => ({ name: item.name, delta: -item.count, ...(partial ? { uncertain: true as const } : {}) }))), gp: -paid };
   const reward = { ...change([...flow.receives.filter(item => item.when === 'complete').map(item => ({ name: item.name, delta: item.count })),
     ...(flow.uncertainReceipts ?? []).map(name => ({ name, delta: 0, uncertain: true as const })),
     ...(flow.ensures ?? []).map(name => ({ name, delta: 0, uncertain: true as const, atLeast: 1 }))]), destination: null };

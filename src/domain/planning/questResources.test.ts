@@ -69,6 +69,13 @@ describe('reviewed quest resource flows', () => {
     expect(after.resources?.gp.floor).toBe(1000); // Direct cash belongs to the quest reward model, never duplicated here.
   });
 
+  it('spends the coins a step carries when the reviewed flow pays them (Demon Slayer gives Aris 1 coin)', () => {
+    const input = fixture('Demon Slayer', { Bones: 25, 'Bucket of water': 1, Trout: 5 }, 100);
+    const forecast = forecastQuestResources(input)!;
+    expect(forecast.procurement.requiredGp).toBe(1);
+    expect(projectSuccess(input.projection, effects(forecast)).resources?.gp.floor).toBe(99);
+  });
+
   it('preserves owned escape/puzzle kit without manufacturing extra amulets, spades or assigned lamp XP', () => {
     for (const [id, kit, internal] of [['The Restless Ghost', 'Ghostspeak amulet', "Ghost's skull"],
       ['Ernest the Chicken', 'Spade', 'Oil can']]) {
