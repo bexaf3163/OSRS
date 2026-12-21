@@ -171,8 +171,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
       adapters: {
         prepare: (step, goal, observed, projection) => {
           const frame = tactical.resolve(step, goal.id);
-          // The forecast takes the quest's own remaining steps; the whole route never matched them, so no reviewed flow applied.
-          const forecast = forecastQuestResources({ snapshot: observed, projection, steps: remainingQuestSteps(goal, stepOf, observed.quests[goal.id]), prices, ironman, detail: input.detail, goal });
+          const forecast = forecastQuestResources({ snapshot: observed, projection, steps, prices, ironman, detail: input.detail, goal });
           // Combat and survival are proven by the quest's own fight steps, not by the step in hand: each must be ready now.
           const fights = goal.stepIds.flatMap(id => {
             const step = stepOf.get(id);
