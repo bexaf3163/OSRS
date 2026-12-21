@@ -196,7 +196,8 @@ export function estimateFight(inp: FightInput): FightEstimate | null {
 function rollFight(input: FightInput): FightEstimate | null {
   const mech = FIGHT_MECHANICS[input.foe.name] ?? null;
   // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
-  const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit, speedTicks: input.foe.speedTicks / (mech.prayer.leftShare ?? 1) } : input.foe;
+  const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit, speedTicks: input.foe.speedTicks / (mech.prayer.leftShare ?? 1) }
+    : mech?.prayer?.cut ? { ...input.foe, maxHit: Math.ceil(input.foe.maxHit * mech.prayer.cut) } : input.foe;
   if (foe.hitpoints <= 0) return null;
   const boost = mech?.boost?.item && !held(input.carried, mech.boost.item) ? undefined : mech?.boost;
   // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
@@ -264,7 +265,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   const cannot = parts.includes('cannot') ? `your hits do not outpace ${foeLabel(foe)}'s regeneration with these levels and this weapon` : undefined;
   // A prayer that blocks every attack the foe can make at the player's distance: no damage while it is on.
   const prayer = mech?.prayer;
-  const blocked = prayer && !prayer.leaves;
+  const blocked = prayer && !prayer.leaves && !prayer.cut;
   const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
   if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, which the kit's prayer potions cover`);
   const shot = won.filter((part) => part.style === 'rapid');

@@ -33,6 +33,7 @@ SUBQUESTS = {
     'Desert Treasure I': 'DESERT_TREASURE',
     'Perilous Moons': 'PERILOUS_MOON',
     'Mage Arena I': 'THE_MAGE_ARENA',
+    'Mage Arena II': 'THE_MAGE_ARENA_II',
     'Recipe for Disaster/Freeing the Goblin generals': 'RECIPE_FOR_DISASTER_WARTFACE_AND_BENTNOZE',
     'Recipe for Disaster/Freeing the Mountain Dwarf': 'RECIPE_FOR_DISASTER_DWARF',
     'Recipe for Disaster/Freeing Pirate Pete': 'RECIPE_FOR_DISASTER_PIRATE_PETE',

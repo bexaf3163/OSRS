@@ -32,6 +32,9 @@ export interface FightMechanics {
     leftMax?: number;
     /** The share of its attacks in the style left, when the Wiki gives one (Typhor picks melee or magic at random: 0.5); all of them otherwise. */
     leftShare?: number;
+    /** The share of each hit that still lands through the prayer, when it lessens rather than blocks (Vanstrom Klause's
+     * magic through Protect from Magic in Sins of the Father: 0.5). */
+    cut?: number;
   };
   /** Fought on a trip of its own: the player banks before it, so its food is carried apart from the step's other fights (Desert Treasure I's bosses). */
   trip?: boolean;
