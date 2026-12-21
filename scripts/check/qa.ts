@@ -4,6 +4,7 @@
 // A new rule is the rule(...) function below; we do not duplicate the checks from validate.ts.
 
 import type { Step } from '../../src/types/index.ts';
+import { isInstancedPoint } from '../../src/domain/travel/instances.ts';
 
 export interface QaInput {
   steps: Step[];
@@ -155,7 +156,8 @@ export function qa(input: QaInput): QaIssue[] {
           }) || Object.keys(l.hl).some((k) => !['npc', 'obj', 'on', 'item'].includes(k)) || Object.keys(l.hl).length === 0;
           if (bad) add('stages-hl', `${id}#${st.at}`, `the step highlight "${(l.s ?? '').slice(0, 40)}" is wrong`);
         }
-        if (l.at && badPoint(l.at)) add('stages-point', `${id}#${st.at}`, `the tile ${l.at.join(',')} is off the map`);
+        // A room off the map that the route lists as an instance (instances.ts) is a real tile.
+        if (l.at && badPoint(l.at) && !isInstancedPoint({ x: l.at[0], y: l.at[1] })) add('stages-point', `${id}#${st.at}`, `the tile ${l.at.join(',')} is off the map`);
         if (l.need && !pool.some((it) => it.name === l.need) && !st.do.some((o) => o.has === l.need)) add('stages-need', `${id}#${st.at}`, `the condition "${l.need}" is not among the stage and step items and not in the has of its steps`);
       }
     }

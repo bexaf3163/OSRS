@@ -193255,6 +193255,124 @@
      ]
     }
    ]
+  },
+  "S9-143": {
+   "var": [
+    "varbit",
+    5078
+   ],
+   "route": [
+    {
+     "title": "Walkthrough",
+     "steps": [
+      "Find and read the book Soul Journey in the Arceuus Library. fairy code CIS.",
+      "Talk to Aretha at the Soul Altar (Kourend). Dialogue: \"I've been reading your book...\", \"Yes please.\"",
+      "Go to the Arceuus church east of the library and climb up a staircase to get inside.",
+      "Climb down the inner staircase to the courtyard in the centre.",
+      "Dig anywhere to get the Damaged soul bearer.",
+      "Speak to the Key Master, who is found in Cerberus' Lair within the Taverley Dungeon.",
+      "Receive the Soul bearer.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Go to the Arceuus library and find The Soul journey book in one of the bookcases, then read it. You can ask Biblia for help locating it, or make use of the Runelite Kourend Library plugin.",
+       "s": "Find and read The Soul journey book in the Arceuus library",
+       "k": "findSoulJourneyAndRead",
+       "at": [
+        1632,
+        3808,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "do": [
+      {
+       "t": "Talk to Aretha at the Soul Altar.",
+       "s": "Talk to Aretha at the Soul Altar.",
+       "k": "talkToAretha",
+       "at": [
+        1814,
+        3851,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7042
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Go to the Arceuus church and dig for the Damaged soul bearer.",
+       "s": "Go to the Arceuus church and dig for the Damaged soul bearer.",
+       "k": "arceuusChurchDig",
+       "at": [
+        1699,
+        3794,
+        0
+       ]
+      },
+      {
+       "t": "Go to Taverley Dungeon, or teleport to the Key Master directly.",
+       "s": "Go to Taverley Dungeon, or teleport to the Key Master directly.",
+       "k": "goToTaverleyDungeon",
+       "at": [
+        2884,
+        3397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16680
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave to the Key Master.",
+       "s": "Enter the cave to the Key Master.",
+       "k": "enterCaveToKeyMaster",
+       "at": [
+        2874,
+        9846,
+        0
+       ],
+       "hl": {
+        "obj": [
+         26567
+        ]
+       }
+      },
+      {
+       "t": "Talk to Key Master in the Cerberus' Lair.",
+       "s": "Talk to Key Master in the Cerberus' Lair.",
+       "k": "speakKeyMaster",
+       "at": [
+        1310,
+        1251,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12599
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

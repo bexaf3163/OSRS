@@ -196,6 +196,7 @@
 ["everything present","S9-140","READY",["item:Dramen staff:OK","item:Vial of water:OK","item:Pestle and mortar:OK","item:Shark ×10:OK"]],
 ["everything present","S9-141","READY",["item:Monkfish ×15:OK"]],
 ["everything present","S9-142","READY",["item:Lobster ×10:OK"]],
+["everything present","S9-143","READY",["item:Spade:OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -393,6 +394,7 @@
 ["in the bank","S9-140","MINOR_PREP",["item:Dramen staff:BANK","item:Vial of water:BANK","item:Pestle and mortar:BANK","item:Shark ×10:BANK"]],
 ["in the bank","S9-141","MINOR_PREP",["item:Monkfish ×15:BANK"]],
 ["in the bank","S9-142","MINOR_PREP",["item:Lobster ×10:BANK"]],
+["in the bank","S9-143","MINOR_PREP",["item:Spade:BANK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -590,6 +592,7 @@
 ["part","S9-140","MISSING_ITEM",["item:Dramen staff:MISSING","item:Vial of water:MISSING","item:Pestle and mortar:MISSING","item:Shark ×10:PARTIAL"]],
 ["part","S9-141","MISSING_ITEM",["item:Monkfish ×15:PARTIAL"]],
 ["part","S9-142","MISSING_ITEM",["item:Lobster ×10:PARTIAL"]],
+["part","S9-143","MISSING_ITEM",["item:Spade:MISSING"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -787,6 +790,7 @@
 ["nothing","S9-140","MISSING_ITEM",["item:Dramen staff:MISSING","item:Vial of water:MISSING","item:Pestle and mortar:MISSING","item:Shark ×10:MISSING"]],
 ["nothing","S9-141","MISSING_ITEM",["item:Monkfish ×15:MISSING"]],
 ["nothing","S9-142","MISSING_ITEM",["item:Lobster ×10:MISSING"]],
+["nothing","S9-143","MISSING_ITEM",["item:Spade:MISSING"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -984,6 +988,7 @@
 ["bank not open","S9-140","UNKNOWN",["item:Dramen staff:UNKNOWN","item:Vial of water:UNKNOWN","item:Pestle and mortar:UNKNOWN","item:Shark ×10:UNKNOWN"]],
 ["bank not open","S9-141","UNKNOWN",["item:Monkfish ×15:UNKNOWN"]],
 ["bank not open","S9-142","UNKNOWN",["item:Lobster ×10:UNKNOWN"]],
+["bank not open","S9-143","UNKNOWN",["item:Spade:UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1180,5 +1185,6 @@
 ["no connection","S9-139","UNKNOWN",["item:Machete:UNKNOWN","item:Rune axe:UNKNOWN","item:Charcoal:UNKNOWN","item:Papyrus ×3:UNKNOWN"]],
 ["no connection","S9-140","UNKNOWN",["item:Dramen staff:UNKNOWN","item:Vial of water:UNKNOWN","item:Pestle and mortar:UNKNOWN","item:Shark ×10:UNKNOWN"]],
 ["no connection","S9-141","UNKNOWN",["item:Monkfish ×15:UNKNOWN"]],
-["no connection","S9-142","UNKNOWN",["item:Lobster ×10:UNKNOWN"]]
+["no connection","S9-142","UNKNOWN",["item:Lobster ×10:UNKNOWN"]],
+["no connection","S9-143","UNKNOWN",["item:Spade:UNKNOWN"]]
 ]

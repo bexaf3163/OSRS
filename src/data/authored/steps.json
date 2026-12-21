@@ -23555,5 +23555,65 @@
         "questName": "Lair of Tarn Razorlor"
       }
     }
+  },
+  {
+    "id": "S9-143",
+    "stage": 9,
+    "type": "quest",
+    "title": "Bear Your Soul",
+    "qp": 0,
+    "requires": [],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bear_Your_Soul",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Bear_Your_Soul/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=1815,3856,0",
+    "mapLocation": {
+      "x": 1815,
+      "y": 3856,
+      "plane": 0,
+      "label": "The Arceuus Library"
+    },
+    "npc": {
+      "nameEn": "Aretha",
+      "location": "The Arceuus Library",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Aretha"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lumbridge General Store in Lumbridge for 3 gp.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Dusty key",
+        "amount": 1,
+        "howToGet": "Velrak the explorer gives it after you free him with the jail key.",
+        "wikiItemId": 1590,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dusty_key.png"
+      }
+    ],
+    "reward": "0 QP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Aretha"
+      ],
+      "dialogChoices": [
+        "I've been reading your book...",
+        "Yes please."
+      ],
+      "highlightItems": [
+        "Spade",
+        "Dusty key"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Bear Your Soul"
+      }
+    }
   }
 ]
