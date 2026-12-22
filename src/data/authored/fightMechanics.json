@@ -993,6 +993,7 @@
     "Mithril dragon": {
       "url": "https://oldschool.runescape.wiki/w/Mithril_dragon",
       "spell": "Earth Wave",
+      "trip": true,
       "prayer": {
         "name": "Protect from Missiles",
         "level": 40,
@@ -1010,7 +1011,7 @@
         }
       ],
       "facts": [
-        "Barbarian Training: a mithril dragon picks a physical attack 60% of the time, ranged (up to 18) when the player is out of its melee reach, and magic (up to 18) 40%; one in five of those breathes dragonfire (50) instead. Protect from Missiles leaves the magic share and the anti-dragon shield the dragonfire, counted like the black dragon's (OSRS Wiki Mithril dragon rev 15437322).", "The Wiki strategy recommends Magic (75+) from a distance with Protect from Missiles, and melee only from about 90 combat; it is weak to earth spells (50%), so the fight is cast with Earth Wave and its runes are the step's items (OSRS Wiki Mithril dragon/Strategies rev 15367803)."
+        "Barbarian Training: a mithril dragon picks a physical attack 60% of the time, ranged (up to 18) when the player is out of its melee reach, and magic (up to 18) 40%; one in five of those breathes dragonfire (50) instead. Protect from Missiles leaves the magic share and the anti-dragon shield the dragonfire, counted like the black dragon's (OSRS Wiki Mithril dragon rev 15437322).", "The Wiki strategy recommends Magic (75+) from a distance with Protect from Missiles, and melee only from about 90 combat; it is weak to earth spells (50%), so the fight is cast with Earth Wave and its runes are the step's items (OSRS Wiki Mithril dragon/Strategies rev 15367803). The dragons are a trip of their own into the Ancient Cavern from the Barbarian Outpost bank, apart from Otto's lessons."
       ]
     }
   }
