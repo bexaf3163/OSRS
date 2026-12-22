@@ -1,6 +1,6 @@
 // Route gate: a fresh F2P account played turn by turn through the one planner. Each turn the decided action is applied as the game
 // would answer it (earn coins, buy, equip, withdraw, gather, train to the target, do the quest step and take its rewards), and the next
-// decision is made from the new state. It fails when the planner stops at a check (VERIFY or MANUAL_WAIT) or does not finish the 23 F2P
+// decision is made from the new state. It fails when the planner stops at a check (VERIFY or MANUAL_WAIT) or does not finish the 24 F2P
 // quests. Run: npm run gate:f2p (about ten minutes; not part of npm test).
 // Fixed inputs keep it repeatable: the GE prices of tests/fixtures/gePrices.json, earning at a cowhide rate, straight-line walking. The
 // game is simplified: training reaches its target at once (melee adds its Hitpoints XP), purchases land in the bag, rewards come with
@@ -275,7 +275,7 @@ function play(mode: GameMode) {
   return { open, blocked, unknownTime, log, decisionMs: { p50: at(0.5), p95: at(0.95) } };
 }
 
-it('a fresh account finishes the 23 F2P quests through planned actions, without a check', () => {
+it('a fresh account finishes the 24 F2P quests through planned actions, without a check', () => {
   const run = play('f2p');
   expect(run.blocked ?? null).toBeNull();
   expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);

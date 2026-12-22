@@ -33,7 +33,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:ui
 
-  # A fresh account played turn by turn through the planner over the 23 F2P quests (tests/gates): fails when the plan stops at a check.
+  # A fresh account played turn by turn through the planner over the 24 F2P quests (tests/gates): fails when the plan stops at a check.
   route-gate:
     runs-on: ubuntu-24.04
     # The Members replay (40 minutes in one runner) runs as 5 parts from saved checkpoints (GATE_SEGMENT in tests/gates). The 15-minute

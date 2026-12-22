@@ -18,7 +18,7 @@ export interface GuideData {
   reference: ReferenceData;
 }
 
-export const EXPECTED = { skills: 12, members: 8, f2pQp: 46, baseQp: 1 };
+export const EXPECTED = { skills: 12, members: 8, f2pQp: 47, baseQp: 1 };
 
 export interface Route {
   steps: Step[];

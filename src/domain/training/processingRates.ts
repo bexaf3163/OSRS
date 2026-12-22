@@ -8,7 +8,7 @@ import { processingJson } from '../../data';
 import { bankTrip, tripMinutes } from '../travel/bankTrip';
 import { skillChance } from '../player/skillChance';
 import { coinsPerMinute, coinTimeShare, dropValue, losing } from '../market/lootValue';
-import { coinsOf, heldOf, levelOf, type PlayerState } from '../player/playerState';
+import { coinsOf, heldExact, heldOf, levelOf, type PlayerState } from '../player/playerState';
 import { itemRequirement } from '../player/requirements';
 import { requirementCost } from '../market/needPrice';
 import { isRestrictedItem } from '../market/tradeRestriction';
@@ -341,7 +341,8 @@ export function heldProducts(methodId: string, state: PlayerState, prices: Price
   const materials = new Set(PROCESSING.recipes.filter((r) => skills.has(r.skill)).flatMap((r) => r.inputs.map((i) => i.name)));
   const names = new Set(recipes.flatMap((r) => r.output && !materials.has(r.output.name) ? [r.output.name] : []));
   return [...names].flatMap((name) => {
-    const count = heldOf(state, name).total ?? 0;
+    // By its own name: a held mithril axe also counts as a bronze axe, but does not sell as one.
+    const count = heldExact(state, name).total ?? 0;
     const each = count > 0 ? dropValue(name, prices, restriction) : null;
     return each ? [{ name, count, value: each * count }] : [];
   });

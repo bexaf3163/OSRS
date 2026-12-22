@@ -32,6 +32,12 @@ describe('a processing loop sells what it made to fund the next batch', () => {
     expect(heldProducts('sm-smelting', bars, prices)).toEqual([]);
   });
 
+  it('does not sell a better axe as the bronze axe it can replace', () => {
+    const axe = buildPlayerState({ mode: 'f2p', connected: true, stats: { smithing: 15, hitpoints: 10 }, progress: emptyProgress(), questsDone: [],
+      gear: { equipment: [], inventory: [], coins: 0, bankCoins: 0 }, owned: { bankSeen: true, items: new Map([['mithril axe', { name: 'Mithril axe', carried: 1, noted: 0, bank: 0 }]]) } });
+    expect(heldProducts('sm-bronze-items', axe, prices)).toEqual([]);
+  });
+
   it('earns a shortfall by selling them when they cover it', () => {
     const step = { trainingPhase: JSON.stringify(['cr-gold', 70, []]) } as Step;
     expect(productSaleRate(state(220), step, 30_000, { prices })?.title).toBe('Sell 220 Diamond necklace');
