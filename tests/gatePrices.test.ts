@@ -7,6 +7,8 @@ import { gearData } from '../src/domain/combat/gearAdvisor';
 const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven stout', 'Goblin potion(3)', "Nuff's certificate", 'Ardrigal', 'Snake weed', 'Volcanic sulphur', 'Dark essence block', 'Seal of Passage', 'Goutweed', "Rat's tail", 'Burnt meat', 'Research package', 'Pet rock', 'Fremennik shield', 'Chewed bones', 'Roe', 'Ghostly hood', 'Ghostly robe (top)', 'Ghostly robe (bottom)', 'Ghostly gloves', 'Ghostly boots', 'Ghostly cloak', 'Blurite ore', 'Stake', 'Karamjan rum',
   'Maze key', "Glarial's pebble", 'Khazard helmet', 'Khazard armour', 'Hangover cure', 'Picture', 'Red vine worm', 'Excalibur', 'Ecto-token',
   'Druid pouch', 'Silver sickle (b)', 'Dramen staff', 'Rotten tomato', 'Asgarnian ale', 'Raw karambwanji', 'Phoenix feather', 'Dusty key', 'Pet kitten', 'Bucket of slime', 'Nettle tea', 'Ogre bow', 'Ogre bellows', 'Silverlight', 'Ring of Charos', 'Catspeak amulet', 'Ice gloves', 'Boots of lightness', 'Ice arrows', 'Pigeon cage', 'Trowel', 'Specimen brush', 'Ammo mould', 'Animate rock scroll', 'Rotten apple', 'Black dye', 'Chaos core', 'Brown apron', 'Insect repellent', "Beekeeper's hat", 'Magic insect net',
+  // Monkey Madness II buys the talisman on Ape Atoll with its own coins, and King Narnode replaces the book.
+  'Monkey talisman', 'Translation book',
   // The mourner set is kept from Mourning's End Part I.
   'Gas mask', 'Mourner top', 'Mourner trousers', 'Mourner gloves', 'Mourner boots', 'Mourner cloak',
   // Freeing Pirate Pete leaves the underwater gear for The Great Brain Robbery.

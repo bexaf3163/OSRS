@@ -17040,6 +17040,50 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Leather_vambraces"
   },
   {
+    "id": 2102,
+    "nameEn": "Lemon",
+    "examine": "A fresh lemon.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Lemon.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Barman (Blurberry Bar)",
+        "location": "",
+        "price": 20,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Funch's Fine Groceries",
+        "location": "Grand Tree",
+        "owner": "Heckel Funch",
+        "price": 2,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Grand Tree Groceries",
+        "location": "Grand Tree",
+        "owner": "Hudo",
+        "price": 2,
+        "stock": 10,
+        "members": true
+      },
+      {
+        "shopName": "Faustus' Fruit and Veg",
+        "location": "Aldarin",
+        "owner": "Faustus",
+        "price": 2,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Lemon"
+  },
+  {
     "id": 3211,
     "nameEn": "Limestone",
     "examine": "Some limestone.",
@@ -19187,6 +19231,26 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Molten_glass"
+  },
+  {
+    "id": 4023,
+    "nameEn": "Monkey talisman",
+    "examine": "A magical talisman in the shape of a monkey head.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Monkey_talisman.png",
+    "value": 1000,
+    "highAlch": 600,
+    "buyLocations": [
+      {
+        "shopName": "Tutab's Magical Market",
+        "location": "Ape Atoll",
+        "owner": "Tutab",
+        "price": 1000,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Monkey_talisman"
   },
   {
     "id": 7946,
@@ -32276,6 +32340,16 @@
     "highAlch": 15,
     "lowAlch": 10,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Torstol_potion_(unf)"
+  },
+  {
+    "id": 784,
+    "nameEn": "Translation book",
+    "examine": "A book to translate the ancient gnome language.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Translation_book.png",
+    "value": 2,
+    "highAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Translation_book"
   },
   {
     "id": 333,

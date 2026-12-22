@@ -763,7 +763,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The talismans cost the coins and the rope stays on the tree; the greegrees Zooknock makes are kept.
   'Recipe for Disaster/Freeing King Awowogei': { revision: 15430311, flow: {
-    consumes: [{ name: 'Coins', count: 3000 }, { name: 'Rope', count: 1 }], receives: [],
+    consumes: [{ name: 'Coins', count: 3000 }, { name: 'Rope', count: 1 }], receives: [{ name: 'Ninja monkey greegree', count: 1, when: 'complete' }],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Only food and potions are used up in the six fights; the ice gloves stay.
   'Recipe for Disaster/Defeating the Culinaromancer': { revision: 15430314, flow: {
@@ -839,4 +839,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Sins of the Father': { revision: 15414134, flow: { consumes: [{ name: 'Vyrewatch top', count: 1 }, { name: 'Vyrewatch legs', count: 1 }, { name: 'Vyrewatch shoes', count: 1 },
     { name: 'Ruby', count: 1 }, { name: 'Cosmic rune', count: 1 }, { name: 'Fire rune', count: 5 }, { name: 'Ivandis flail', count: 1 }], receives: [{ name: 'Blisterwood flail', count: 1, when: 'complete' }],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The lemon and grapes make the juice, the log pays the balloon, and the coins buy a talisman for the Kruk greegree and cross Gu'Tanoth.
+  'Monkey Madness II': { revision: 15430632, flow: { consumes: [{ name: 'Lemon', count: 1 }, { name: 'Grapes', count: 1 }, { name: 'Logs', count: 1 }, { name: 'Coins', count: 1020 }],
+    receives: [], unknownItems: ['Royal seed pod', 'Kruk monkey greegree'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  'Balloon transport system': { revision: 15438622, flow: { consumes: [{ name: 'Magic logs', count: 3 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

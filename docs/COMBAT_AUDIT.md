@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-143 stages: 115 retained, 27 revised, 0 with a branch, 1 deferred.
+144 stages: 116 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -151,6 +151,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-155 Mage Arena II | quest-fight | yes | Porazdir (235), Justiciar Zachariah (348), Derwen (235) | other | Porazdir, Justiciar Zachariah, Derwen | Shark 15 | Retain |
 | S9-156 Sins of the Father | quest-fight | yes | Kroy (133), Nail beast (141), Vampyre Juvinate (Sins of the Father) (119), Mutated Bloodveld (123), Damien Leucurte (204), Vanstrom Klause (Sins of the Father) (459) | melee | Kroy, Nail beast, Vampyre Juvinate (Sins of the Father), Mutated Bloodveld, Damien Leucurte, Vanstrom Klause (Sins of the Father) | Shark 20 | Retain |
 | S9-157 Secrets of the North | quest-fight | yes | Evelot (148), Assassin (Secrets of the North) (262), Strange Creature (Secrets of the North) (368) | melee | Evelot, Assassin (Secrets of the North), Strange Creature (Secrets of the North) | Shark 20 | Retain |
+| S9-159 Monkey Madness II | quest-fight | yes | Kruk (Monkey Madness II) (207), Kob (185), Keef (178), Tortured gorilla (142), Demonic gorilla (275), Glough (431) | melee | Kruk (Monkey Madness II), Kob, Keef, Tortured gorilla, Demonic gorilla, Glough | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3388,4 +3389,27 @@ Changed:
 Evidence:
 
 - OSRS Wiki Secrets of the North (rev 15430818), Evelot, Assassin and Phantom Muspah, read 2026-12-22.
+
+## S9-159 Monkey Madness II
+
+**Retain.** Monkey Madness II: Kruk, Kob and Keef, seven tortured gorillas in the Stronghold, two demonic gorillas, then Glough in three rooms.
+
+Quest stage lines: 4.1, 5.4, 6.3, 6.6, 7.7, 8.2, 8.3, 8.6, 8.7, 9.0, 9.2.
+
+Assumptions:
+
+- The Wiki gives Kob's 28 through Protect from Melee and about half for Glough. Keef uses Kob's half. Kruk's melee is assumed to be half of his attacks, and a quarter of the demonic gorillas' hits to land through late prayer swaps.
+- The demonic gorillas pray against the main style half of the time, so a second style shortens the fight. Super combat potion and Piety are used against them and Glough.
+
+Alternatives:
+
+- Kob, Keef and the first two rooms of Glough can be safespotted with Ranged or Magic. Nieve can finish the demonic gorillas while you hide.
+
+Changed:
+
+- 2.260.0: new quest; no new mechanic was needed beside the existing prayer, company and share fields.
+
+Evidence:
+
+- OSRS Wiki Monkey Madness II (rev 15430632), Kruk, Kob, Keef, Tortured gorilla, Demonic gorilla and Glough, read 2026-12-22.
 

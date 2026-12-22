@@ -640,9 +640,116 @@
       "url": "https://oldschool.runescape.wiki/w/Phantom_Muspah",
       "trip": true,
       "phases": { "Ranged": 280, "Melee": 160, "Shielded": 75, "Post-shield": 110 },
-      "ammo": { "item": "Ruby bolts (e)", "bow": "Rune crossbow", "level": 61 },
+      "ammo": { "item": "Ruby bolts (e)", "bow": "Rune crossbow" },
       "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "at a distance, with Protect from Magic for its charged attack", "cut": 0.2 },
       "facts": ["The Strange Creature (level 368, 550 Hitpoints) changes form after 100 damage in its ranged form and 80 in its melee form, as the Phantom Muspah does. At 20% health it raises a prayer shield of 75 (OSRS Wiki Phantom Muspah, Secrets of the North).", "The right protection prayers stop most of its damage. The Wiki gives no share, so the estimate assumes a fifth still lands. Keep your distance from the melee form and run from the spikes. The ruby bolts' own effect is not counted."]
+    },
+    "Kruk (Monkey Madness II)": {
+      "url": "https://oldschool.runescape.wiki/w/Kruk",
+      "trip": true,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "anywhere",
+        "leaves": "slash",
+        "leftMax": 33,
+        "leftShare": 0.5
+      },
+      "facts": [
+        "Kruk (level 207, 210 Hitpoints) hits up to 37 with Ranged and 33 with melee, so the Wiki prays Protect from Missiles (OSRS Wiki Monkey Madness II). It gives no share of the two, so the estimate assumes half of his attacks are melee. Keep your health above 40."
+      ]
+    },
+    "Kob": {
+      "url": "https://oldschool.runescape.wiki/w/Kob",
+      "trip": true,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere, on before you challenge him",
+        "cut": 0.49
+      },
+      "facts": [
+        "Kob (level 185, 200 Hitpoints) hits up to 57, or 28 through Protect from Melee (OSRS Wiki Monkey Madness II). He can also be safespotted from the door with Ranged or Magic."
+      ]
+    },
+    "Keef": {
+      "url": "https://oldschool.runescape.wiki/w/Keef",
+      "trip": true,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere, on before you challenge him",
+        "cut": 0.5
+      },
+      "facts": [
+        "Keef (level 178, 180 Hitpoints) hits up to 47 and still hurts through Protect from Melee (OSRS Wiki Monkey Madness II). The Wiki gives no share, so the estimate uses Kob's half. A tree west of the shortcut is a safespot."
+      ]
+    },
+    "Tortured gorilla": {
+      "url": "https://oldschool.runescape.wiki/w/Tortured_gorilla",
+      "version": "Level 142",
+      "trip": true,
+      "kills": 7,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere"
+      },
+      "facts": [
+        "Seven level 142 tortured gorillas attack the Gnome Stronghold with melee only, so Protect from Melee stops their damage, and Nieve helps you (OSRS Wiki Monkey Madness II). You can restock at the bank between them."
+      ]
+    },
+    "Demonic gorilla": {
+      "url": "https://oldschool.runescape.wiki/w/Demonic_gorilla",
+      "trip": true,
+      "company": [
+        {
+          "foe": "Tortured gorilla",
+          "version": "Level 141"
+        },
+        {
+          "foe": "Tortured gorilla",
+          "version": "Level 141"
+        }
+      ],
+      "kills": 2,
+      "hurtShare": 0.5,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere, swapped to Missiles or Magic as its attack changes",
+        "cut": 0.25
+      },
+      "facts": [
+        "Two level 141 tortured gorillas and two demonic gorillas (level 275, 380 Hitpoints each) are fought in a row. A demonic gorilla prays against the style that hurts it, so bring a second combat style (OSRS Wiki Monkey Madness II). The estimate counts only your main style, half of the fight.",
+        "The right protection prayer stops its hits until it changes style. The Wiki gives no share for the late swaps, so the estimate assumes a quarter still lands. Nieve can also finish them while you hide."
+      ]
+    },
+    "Glough": {
+      "url": "https://oldschool.runescape.wiki/w/Glough",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "next to him; Protect from Magic when he drags you",
+        "cut": 0.5
+      },
+      "facts": [
+        "Glough (level 431, 575 Hitpoints) is fought in three rooms, which he changes at 75% and 50% health. The right protection prayer roughly halves his hits of up to 66 (OSRS Wiki Monkey Madness II).",
+        "The estimate fights him with melee in all three rooms. In the first room you can also shoot him safely from the hallway."
+      ]
     },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",

@@ -3,7 +3,10 @@ import type { WikiArticle } from './wiki.ts';
 import { REVIEWED_FLOWS } from './reviewed-flows.ts';
 
 /** Wiki prerequisite clauses that name an activity the route models as a step of its own: the clause becomes that step's Wiki title. */
-const ACTIVITY_CLAUSES: Record<string, string> = { 'have completed at least one farming contract': 'Farming contracts' };
+const ACTIVITY_CLAUSES: Record<string, string> = {
+  'have completed at least one farming contract': 'Farming contracts',
+  '[[balloon transport system#grand tree|balloon flight route]] to [[gnome stronghold]] must be unlocked to start the quest': 'Balloon transport system',
+};
 
 /** An activity step's facts: its Wiki page has no quest details, so its prerequisites and length band come from the step (Step.activity). */
 export function activityFacts(article: WikiArticle, stepIds: string[], retrievedAt: string, activity: { skills: Record<string, number>; quests?: string[]; length: string }) {
@@ -97,6 +100,8 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
     // Curse of the Empty Lord: "Started [[Desert Treasure I]] and [[The Restless Ghost]]" names both.
     const both = /^\*+\s*Started \[\[([^\]|#]+)[^\]]*\]\] and \[\[([^\]|#]+)[^\]]*\]\]\.?\s*$/i.exec(bare);
     if (both) return consumed.add(i), [both[1], both[2]];
+    // Monkey Madness II: "[[Recipe for Disaster/Freeing_King_Awowogei|Recipe for Disaster]] (Freeing King [[Awowogei]])".
+    if (/^\*+\s*\[\[[^\]]+\]\] \(Freeing [^)]+\)$/i.test(bare)) return consumed.add(i), String(firstLink(bare)).replace(/_/g, ' ');
     // Lair of Tarn Razorlor: "The [[Haunted Mine]] quest is required to access [[Tarn's Lair]]."
     if (/^\*+\s*The \[\[[^\]]+\]\] quest is required to access \[\[[^\]]+\]\]\.?\s*$/i.test(bare)) return consumed.add(i), firstLink(bare);
     // His Faithful Servants lists its one prerequisite as a bare link: "*[[Priest in Peril]]".
@@ -152,6 +157,9 @@ const REVIEWED_CLAUSES = new Set([
   'The ability to defeat 4 powerful monsters without the use of prayer',
   // Dream Mentor's combat level 85 is read as skills.combat; the planner reaches it through Attack and Strength (meleeTargets).
   '[[Combat level|Combat]]',
+  // Monkey Madness II: Firemaking 60 is read as a skill, and the route is its own step.
+  '(for [[Gnome Stronghold]] [[Balloon transport system#Grand Tree|Route]])',
+  'It is beneficial to have a high [[Combat]] and [[Agility]] level.',
   // Ratcatchers: Keldagrim opens once The Giant Dwarf is started, which the next clause requires.
   'Access to [[Keldagrim]]',
   'The ability to defeat a level 84 [[Big Snake]]',

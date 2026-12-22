@@ -25248,6 +25248,305 @@
         "type": "QUEST_COMPLETED",
         "questName": "Secrets of the North"
       }
+    },
+    "requirements": [
+      {
+        "type": "skill",
+        "skill": "ranged",
+        "min": 61,
+        "when": "start",
+        "boostable": false
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Ranged 61 for the rune crossbow: the Strange Creature keeps its distance in most forms."
+      }
+    ]
+  },
+  {
+    "id": "S9-158",
+    "stage": 9,
+    "type": "quest",
+    "title": "Balloon transport system (the Grand Tree route)",
+    "qp": 0,
+    "requires": [
+      "S9-14"
+    ],
+    "membersOnly": true,
+    "activity": {
+      "skills": {
+        "firemaking": 60
+      },
+      "quests": [
+        "Enlightened Journey"
+      ],
+      "length": "Short"
+    },
+    "requirements": [
+      {
+        "type": "skill",
+        "skill": "firemaking",
+        "min": 60,
+        "when": "start",
+        "boostable": true
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Firemaking 60 (boosts work) for the first flight to the Grand Tree."
+      },
+      {
+        "label": "Important",
+        "text": "Bank your weapons and armour first: the monks of Entrana turn them away. Keep your bag under 40 kg for the balloon."
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Balloon_transport_system",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2809,3354,0",
+    "mapLocation": {
+      "x": 2809,
+      "y": 3354,
+      "plane": 0,
+      "label": "Auguste, Entrana"
+    },
+    "npc": {
+      "nameEn": "Auguste",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Auguste"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Magic logs",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: the first flight to the Grand Tree burns 3.",
+        "wikiItemId": 1513,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Magic_logs.png"
+      }
+    ],
+    "reward": "2,000 Firemaking XP and the balloon route Monkey Madness II asks for.",
+    "doneWhen": "The balloon lands at the Grand Tree (the game marks the route open).",
+    "inGame": {
+      "npcNames": [
+        "Auguste"
+      ],
+      "dialogChoices": [],
+      "highlightItems": [
+        "Magic logs"
+      ],
+      "completionTrigger": {
+        "type": "VARBIT_CHANGED",
+        "varbitId": 2870,
+        "targetValue": 1,
+        "atLeast": true
+      }
+    }
+  },
+  {
+    "id": "S9-159",
+    "stage": 9,
+    "type": "quest",
+    "title": "Monkey Madness II",
+    "qp": 4,
+    "requires": [
+      "S9-14",
+      "S9-158",
+      "S9-43",
+      "S9-123",
+      "S9-28",
+      "S9-39"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Monkey_Madness_II",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Monkey_Madness_II/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2466,3495,0",
+    "mapLocation": {
+      "x": 2466,
+      "y": 3495,
+      "plane": 0,
+      "label": "The Grand Tree"
+    },
+    "npc": {
+      "nameEn": "King Narnode Shareen",
+      "location": "The Grand Tree",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/King_Narnode_Shareen"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 1020,
+        "howToGet": "1,000 for a monkey talisman on Ape Atoll and 20 for the bridges to Keef in Gu'Tanoth.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Lemon",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Funch's Fine Groceries in Grand Tree for 2 gp.",
+        "wikiItemId": 2102,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lemon.png"
+      },
+      {
+        "nameEn": "Grapes",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Culinaromancer's Chest in Lumbridge Castle basement for 1 gp.",
+        "wikiItemId": 1987,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Grapes.png"
+      },
+      {
+        "nameEn": "Pestle and mortar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 4 gp.",
+        "wikiItemId": 233,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
+      },
+      {
+        "nameEn": "Logs",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1511,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Logs.png"
+      },
+      {
+        "nameEn": "Bullseye lantern",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange and light it with a tinderbox: the dungeon under Ape Atoll is dark.",
+        "wikiItemId": 4548,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bullseye_lantern.png"
+      },
+      {
+        "nameEn": "Hammer",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 1 gp.",
+        "wikiItemId": 2347,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Hammer.png"
+      },
+      {
+        "nameEn": "Chisel",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Dommik's Crafting Store in Al Kharid for 1 gp.",
+        "wikiItemId": 1755,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Chisel.png"
+      },
+      {
+        "nameEn": "M'speak amulet",
+        "amount": 1,
+        "howToGet": "Kept from Monkey Madness I.",
+        "wikiItemId": 4021,
+        "iconUrl": "https://oldschool.runescape.wiki/images/M'speak_amulet.png"
+      },
+      {
+        "nameEn": "Monkey talisman",
+        "amount": 1,
+        "howToGet": "Buy from Tutab's Magical Market on Ape Atoll for 1,000 gp.",
+        "wikiItemId": 4023,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Monkey_talisman.png",
+        "inStep": true
+      },
+      {
+        "nameEn": "Ninja monkey greegree",
+        "amount": 1,
+        "howToGet": "Kept from freeing King Awowogei. Zooknock makes another from a monkey talisman and monkey archer bones.",
+        "wikiItemId": 4024,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ninja_monkey_greegree_(small).png"
+      },
+      {
+        "nameEn": "Translation book",
+        "amount": 1,
+        "howToGet": "Kept from The Grand Tree. King Narnode gives a new one in the quest.",
+        "wikiItemId": 784,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Translation_book.png",
+        "inStep": true
+      },
+      {
+        "nameEn": "Super combat potion(4)",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange: one for the demonic gorillas and one for Glough.",
+        "wikiItemId": 12695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange: protection prayers in every fight and in the dungeon.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange. Preparation sizes the amount for your levels and armour.",
+        "heals": 20,
+        "anyOf": [
+          "Manta ray"
+        ],
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Kruk (Monkey Madness II)",
+      "Kob",
+      "Keef",
+      "Tortured gorilla",
+      "Demonic gorilla",
+      "Glough"
+    ],
+    "reward": "4 QP, 80,000 Slayer XP, 60,000 Agility XP, 50,000 Thieving XP, 50,000 Hunter XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "King Narnode Shareen"
+      ],
+      "dialogChoices": [
+        "I'll help you look for Glough.",
+        "What's wrong?",
+        "He might be in trouble, I could help.",
+        "Could you translate these notes?",
+        "Who are you?",
+        "Talk about Assistant Le Smith.",
+        "Thanks for the information.",
+        "King Narnode has sent me.",
+        "It's worth a shot.",
+        "I'm here to discuss military strategies.",
+        "Of course, my king.",
+        "Talk about your mission.",
+        "I know about your deal with the monkeys.",
+        "You won't be around to crush anyone when I'm done with you.",
+        "I accept your challenge.",
+        "I offer to spare your life.",
+        "I was going to ask you the same question.",
+        "Why is that?",
+        "Awowogei has already informed me about the battleships.",
+        "Where is the fleet, currently?",
+        "What's going on here?",
+        "Construction platform?",
+        "Can I visit the platform?",
+        "Talk about Monkey Madness II.",
+        "Yes."
+      ],
+      "highlightItems": [
+        "Lemon",
+        "Grapes",
+        "Pestle and mortar",
+        "Logs",
+        "Bullseye lantern",
+        "Hammer",
+        "Chisel",
+        "M'speak amulet",
+        "Monkey talisman",
+        "Ninja monkey greegree",
+        "Translation book",
+        "Super combat potion(4)",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Monkey Madness II"
+      }
     }
   }
 ]

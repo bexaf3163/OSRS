@@ -226829,6 +226829,2438 @@
      ]
     }
    ]
+  },
+  "S9-158": {
+   "var": [
+    "varbit",
+    2870
+   ],
+   "route": [
+    {
+     "title": "The first flight",
+     "steps": [
+      "Take the boat from Port Sarim to Entrana with 3 magic logs.",
+      "Talk to Auguste and choose the Grand Tree.",
+      "Fly the balloon there. The Wiki shows every rope and log."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Auguste on Entrana with 3 magic logs and choose the Grand Tree.",
+       "s": "Talk to Auguste on Entrana and choose the Grand Tree.",
+       "k": "talkToAugusteRoute",
+       "at": [
+        2809,
+        3354,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4715
+        ]
+       }
+      },
+      {
+       "t": "Balloon screen 1: relax 7 times, pull the normal rope, relax 12 times.",
+       "s": "Fly screen 1 of 3 to the Grand Tree.",
+       "k": "flyScreen1",
+       "at": [
+        2809,
+        3354,
+        0
+       ]
+      },
+      {
+       "t": "Balloon screen 2: burn a log, pull the normal rope, burn a log, pull the normal rope, burn a log, relax 2 times, burn a log, pull the normal rope, relax 2 times, drop a sandbag, relax 2 times, pull the red rope, relax, pull the normal rope, relax 2 times.",
+       "s": "Fly screen 2 of 3 to the Grand Tree.",
+       "k": "flyScreen2",
+       "at": [
+        2809,
+        3354,
+        0
+       ]
+      },
+      {
+       "t": "Balloon screen 3: burn a log 3 times, relax 2 times, pull the normal rope, burn a log, relax 5 times, pull the red rope, relax, pull the red rope, pull the normal rope, relax 2 times.",
+       "s": "Fly screen 3 of 3 to the Grand Tree.",
+       "k": "flyScreen3",
+       "at": [
+        2809,
+        3354,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "S9-159": {
+   "var": [
+    "varbit",
+    5027
+   ],
+   "route": [
+    {
+     "title": "Getting Started",
+     "steps": [
+      "Talk to King Narnode Shareen, located in the Gnome Stronghold's Grand tree. Dialogue: \"I'll help you look for Glough.\""
+     ]
+    },
+    {
+     "title": "Chapter I",
+     "steps": [
+      "Go to Glough's house south-east of the Grand Tree and go upstairs, then climb the eastern tree.",
+      "Right click and investigate the tree to receive a handkerchief.",
+      "Talk to Anita in her house north of the Gnome Ball Field (use north-western-most staircase to get into house). Dialogue: \"What's wrong?\", \"He might be in trouble, I could help.\"",
+      "Go to Glough's house again, go up the tree to the , then climb again to reach the . (to reach the you must click the northern branch)",
+      "Investigate the gnome statue and turn it to unlock the cupboard.",
+      "Search the cupboard for book of spyology, the gnome crates for a brush, and fire remains for mysterious note.",
+      "Use pestle and mortar on the lemon",
+      "Use notes on the candles",
+      "Use pestle and mortar on grapes",
+      "Use juice-coated brush on mysterious note.",
+      "Read the scrawled note.",
+      "Talk to King Narnode. Read the translation book he gives you. (You may already have the translation book from a prerequisite quest: The Grand Tree, if this is the case King Narnode will not hand you a second copy.)",
+      "Use translation book on the note, and talk to King Narnode again.",
+      "Talk to Anita again. Dialogue: \"Could you translate these notes?\"",
+      "Read the translated note.",
+      "Talk to the King again.",
+      "Talk to Assistant Lori next to the hot air balloon beside Glough's house. Dialogue: \"Who are you?\"",
+      "Fly to Entrana via balloon and talk to Auguste. Dialogue: \"Talk about Assistant Le Smith.\", \"Thanks for the information.\"",
+      "Return to the Gnome stronghold and talk to King Narnode again."
+     ]
+    },
+    {
+     "title": "Chapter II",
+     "steps": [
+      "Go to Ape Atoll (, one of the two Ape Atoll Teleports or via the gliders used in the first quest).",
+      "Equip your monkey/gorilla greegree and use the agility shortcuts as a monkey to climb the vine down to the village.",
+      "Talk to Garkor located outside Awowogei's house. Dialogue: \"King Narnode has sent me.\", \"It's worth a shot.\"",
+      "Talk to Awowogei. Dialogue: \"I'm here to discuss military strategies.\", \"Of course, my king.\"",
+      "Talk to Garkor again.",
+      "Go all the way to the West side of the island and go up the hill to the Monkey Archers.",
+      "Talk to a Monkey Archer about Kruk.",
+      "Follow the tracks (foot prints) that start at the foot of the hill until you reach a trapdoor (\"Jungle Grass\") at the foot of a palm tree just north-west of the bamboo gate.",
+      "(: If inventory is full, your greegree will be dropped to the floor upon entering the dungeon.) Go down the trapdoor and go south.",
+      "Navigate the maze via the agility path to the east or the tank pathway to the south. You will be able to create a shortcut after the maze, allowing for banking. It is very easy to die here if you are not careful and paying attention to which prayers you need to use. Prayer potions and good food are highly recommended for this.",
+      "It is recommended to consult the map to follow the right route towards the end."
+     ]
+    },
+    {
+     "title": "= On the agility path: =",
+     "steps": [
+      "If you fail an obstacle and receive a message '...this route feels wrong', you have to take the other path instead.",
+      "You will come across areas throughout the agility path that contain Dodgy Ground, such as at the start of the path. The trick here is to only walk on the tiles that do NOT appear cracked, since otherwise you will fall down. These are fairly easily distinguishable as the \"cracked ground\" tiles look as if they have slightly darker cracks in the shape of an \"X\" on each tile, while the safer tiles look smooth and uncracked.",
+      "Throughout this path, as soon as you inevitably fall down, you will want to immediately pray either against melee or ranged, respectively, depending on how far you are through the path. Otherwise you can very easily and quickly die. Quickly make your way to whichever hanging vine is available to you, and click it in order to return to the surface of the maze.",
+      "Head all the way east until you reach a small cave with a chest. Pray melee when you fall down until passing through the metal door 3.",
+      "Enter the small cave and pick the lock on the chest. Search the chest and you will obtain a bronze key.",
+      "Move through the Bronze Door just north-west of this chest. If you must leave and return, you will need to obtain the bronze key again.",
+      "Move north until checkpoint 4, pray ranged when you fall down. Note: The cave below has many dead ends. Check the map to memorize the route towards the rope (checkpoint 3).",
+      "Move west to checkpoint 5.",
+      "Continue reading at the #Combined part section below."
+     ]
+    },
+    {
+     "title": "= On the tank path: =",
+     "steps": [
+      "You will need a slash weapon in order to cut webs, as well as a pickaxe to mine rocks blocking your path. It is not possible to fail slashing a web if that web is on the correct path.",
+      "Pray ranged all the way until checkpoint 5. You will be attacked by both melee and ranged, but due to distance, melee attacks are less frequent.",
+      "There are several spots where you will stand between climbable rocks and a web. These can be treated as safespots if you ever need to take a rest.",
+      "If you run into a rock or a web which you're unable to break or cut through, and you get a game message in chat containing something like '...Maybe find another route.', you will have to try another route.",
+      "Make your way east until you find a crossroads going south or north.",
+      "After meeting up with the alternative route, continue further north and pass through the door matching the key you obtained (see the map for each door's location).",
+      "You will now pass some traps. The traps that are on the 'correct' route for the player (as indicated by their key) can be disarmed by the player, and will shoot darts significantly less. The traps on the wrong route will always fire when passing them.",
+      "Open the door for your key as indicated on the map, and continue west to meet up with the agility route."
+     ]
+    },
+    {
+     "title": "= Combined part =",
+     "steps": [
+      "For this part, pray melee if you fall down, and keep your prayer on after climbing up the rope to protect from the three monkeys walking around above.",
+      "Follow the path that doesn't give a message that this route feels wrong.",
+      "Before you cross the dodgy ground into Kruk's room, investigate the wall that faces the path you did not take (i.e. the western wall if you take the eastern path).",
+      "After unlocking this shortcut, enter the large cave south of the dodgy ground, to encounter Kruk.",
+      "Kill Kruk.",
+      "Pick up Kruk's paw.",
+      "Talk to Zooknock Dialogue: \"Talk about your mission.\" at the end of the Ape Atoll Dungeon from Monkey Madness I, bringing the paw and a monkey talisman. He will give you a Kruk monkey greegree.",
+      "Talk to Awowogei.",
+      "Talk to Garkor."
+     ]
+    },
+    {
+     "title": "='Convincing' the leaders=",
+     "steps": [
+      "Teleport to Trollheim using standard spellbook teleport or stony basalt and enter the Troll Stronghold.",
+      "Go south-west of the entrance into the room with Kob.",
+      "Activate Protect from Melee and talk to Kob. Dialogue: \"I know about your deal with the monkeys.\", \"You won't be around to crush anyone when I'm done with you.\", \"I accept your challenge.\"",
+      "Fight Kob until he gives up.",
+      "Talk to Kob again.",
+      "Make your way to Gu'Tanoth. Use the 71 Agility shortcut, or follow the western path to the end.",
+      "Activate Protect from Melee and talk to Keef.Dialogue: \"I know about your deal with the monkeys.\", \"I offer to spare your life.\", \"I accept your challenge.\" Fight him until he gives up.",
+      "You may now want to bank your heavy armour and weapons and withdraw your graceful outfit and some stamina potions, as there is no more combat involved in the next section.",
+      "Go back to Ape Atoll and talk to Garkor near Awowogei.",
+      "Find Assistant Le Smith and talk to him Dialogue: \"I was going to ask you the same question.\", \"Why is that?\", \"Awowogei has already informed me about the battleships.\", \"Where is the fleet, currently?\", who is found somewhere on the rooftops of Marim. There are four possible locations:",
+      "Talk to Garkor.",
+      "Go to the west side of the island and talk to the monkey guard Dialogue: \"What's going on here?\", \"Construction platform?\", \"Can I visit the platform?\" next to a boat to go to the airship platform."
+     ]
+    },
+    {
+     "title": "=The airship platforms=",
+     "steps": [
+      "Navigate your way through the maze without being caught by the ninja monkeys. You will need to pick up 6 satchels, fill them with explosives, then use them in 6 different locations. Any explosives that have already been placed will remain even if caught.",
+      "Go back to the boat, you can get caught to make it faster.",
+      "Talk to Garkor.",
+      "Enter the trapdoor to the dungeon you fought Kruk in.",
+      "Go north to find monkey bars. Equip your Kruk greegree and use the monkey bars.",
+      "Enter the passage into Glough's laboratory.",
+      "Climb on the stunted demonic gorilla and go down the stairs.",
+      "Fight the three gorillas until they return to their cages. Use Protect from Melee if necessary.",
+      "Use Holding area to dismount the stunted demonic gorilla.",
+      "Search the crates for a chisel and hammer if needed.",
+      "Go upstairs and tamper with the device to the north.",
+      "Use the chisel on the charged onyx, then use the deconstructed onyx on the device.",
+      "Investigate an incubation chamber.",
+      "Talk to Garkor.",
+      "Talk to Awowogei.",
+      "Talk to Garkor again."
+     ]
+    },
+    {
+     "title": "Chapter IV",
+     "steps": [
+      "Talk to King Narnode in the Grand Tree.",
+      "Talk to Nieve. If you ever lose Nieve, she will be at the front doors of the Grand Tree. Dialogue: \"Talk about Monkey Madness II.\", \"Yes.\"",
+      "Walk around the Gnome Stronghold, and kill 4 tortured gorillas until Nieve notifies you to find Garkor. (They will only attack with melee and can be safespotted behind various objects)",
+      "Gear up with 2 attack (combat) styles and go north-west of the Grand Tree to Garkor. (near the swamp toad and king worm swamp and the tortoise enclosure)",
+      "Leave the gnome stronghold and go north-east, past the tortured gorillas, to enter the cave.",
+      "Follow the path to Glough.",
+      "Kill the 2 tortured gorillas and 2 demonic gorillas. It's recommended to kill one tortured gorilla, then the Demonic gorilla that jumps down. Then proceed to kill the other tortured gorilla and demonic gorilla.",
+      "At this point you can safely teleport out and restock. Glough can hit 66 with his melee attack and 40+ with his ranged attack."
+     ]
+    },
+    {
+     "title": "Chapter V",
+     "steps": [
+      "Go to the next room and attack Glough until he moves on to the next room. He can be safespotted in this first room.",
+      "In this second room, lure Glough back to the first room and hug the north wall two squares past the divot to safespot him with ranged/magic (because praying ranged does not protect you) until he moves on to the next room.",
+      "In the final room, kill Glough. It is recommended to use protect from melee if you're close to Glough and protect from magic if you're at a distance. He will try to push/pull you depending on your location. (Can be flinched with a bow with an attack range of ten or more. This requires a 10-minute de-aggro.)",
+      "Talk to Zooknock and ask him to teleport you to the Grand Tree.",
+      "Talk to King Narnode.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to King Narnode Shareen in the Tree Gnome Stronghold.",
+       "s": "Talk to King Narnode Shareen in the Tree Gnome Stronghold.",
+       "k": "talkToNarnode",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Climb up into Glough's house south of the Grand Tree.",
+       "s": "Climb up into Glough's house south of the Grand Tree.",
+       "k": "goUpToGloughHouse",
+       "at": [
+        2476,
+        3463,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16683
+        ]
+       }
+      },
+      {
+       "t": "Climb up to the next floor in Glough's house.",
+       "s": "Climb up to the next floor in Glough's house.",
+       "k": "goUpGloughTree",
+       "at": [
+        2484,
+        3464,
+        1
+       ],
+       "hl": {
+        "obj": [
+         2447
+        ]
+       }
+      },
+      {
+       "t": "Right-click investigate the tree.",
+       "s": "Right-click investigate the tree.",
+       "k": "investigateTree",
+       "at": [
+        2485,
+        3464,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28800
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs of Anita's house in the north-west of the Gnome Stronghold.",
+       "s": "Climb the stairs of Anita's house in the north-west.",
+       "k": "goUpToAnita",
+       "at": [
+        2390,
+        3513,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder of Glough's house.",
+       "s": "Climb down the ladder of Glough's house.",
+       "k": "goDownFromGloughHouse",
+       "at": [
+        2476,
+        3463,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16679
+        ]
+       }
+      },
+      {
+       "t": "Climb down the tree at Glough's house.",
+       "s": "Climb down the tree at Glough's house.",
+       "k": "goDownGloughTree",
+       "at": [
+        2485,
+        3464,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28800
+        ]
+       }
+      },
+      {
+       "t": "Climb down the tree.",
+       "s": "Climb down the tree.",
+       "k": "goDown3rdto2nd",
+       "at": [
+        2484,
+        3464,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28660
+        ]
+       }
+      },
+      {
+       "t": "Talk to Anita.",
+       "s": "Talk to Anita.",
+       "k": "talkToAnita",
+       "at": [
+        2390,
+        3515,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7156
+        ]
+       }
+      },
+      {
+       "t": "Climb up the tree.",
+       "s": "Climb up the tree.",
+       "k": "goUpGloughTreeToThirdFloor",
+       "at": [
+        2484,
+        3465,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28659
+        ]
+       }
+      },
+      {
+       "t": "Go down the stairs of Anita's house.",
+       "s": "Go down the stairs of Anita's house.",
+       "k": "goDownFromAnita",
+       "at": [
+        2389,
+        3513,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16677
+        ]
+       }
+      },
+      {
+       "t": "Investigate the nearby statue and turn it.",
+       "s": "Investigate the nearby statue and turn it.",
+       "k": "investigateStatue",
+       "at": [
+        2487,
+        3463,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28670
+        ]
+       }
+      },
+      {
+       "t": "Search the crates.",
+       "s": "Search the crates.",
+       "k": "searchCrate",
+       "at": [
+        2485,
+        3467,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28666
+        ]
+       }
+      },
+      {
+       "t": "Search the fire remains.",
+       "s": "Search the fire remains.",
+       "k": "searchRemains",
+       "at": [
+        2487,
+        3467,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28663
+        ]
+       }
+      },
+      {
+       "t": "Use a pestle and mortar on a lemon",
+       "s": "Use a pestle and mortar on a lemon",
+       "k": "usePestleOnLemon"
+      },
+      {
+       "t": "Use the notes on the candles.",
+       "s": "Use the notes on the candles.",
+       "k": "useNotesOnCandles",
+       "at": [
+        2486,
+        3463,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28668
+        ]
+       }
+      },
+      {
+       "t": "Use a pestle and mortar on some grapes.",
+       "s": "Use a pestle and mortar on some grapes.",
+       "k": "usePestleOnGrapes"
+      },
+      {
+       "t": "Use the brush on the note.",
+       "s": "Use the brush on the note.",
+       "k": "useBrushOnNote"
+      },
+      {
+       "t": "Read the note.",
+       "s": "Read the note.",
+       "k": "readScrawledNote"
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Use the translation book on the scrawled note.",
+       "s": "Use the translation book on the scrawled note.",
+       "k": "useTranslationOnNote"
+      },
+      {
+       "t": "Talk to King Narnode Shareen in the Grand Tree.",
+       "s": "Talk to King Narnode Shareen in the Grand Tree.",
+       "k": "talkToNarnodeBlank",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder of Glough's house.",
+       "s": "Climb down the ladder of Glough's house.",
+       "k": "goDownFromGloughHouse",
+       "at": [
+        2476,
+        3463,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16679
+        ]
+       }
+      },
+      {
+       "t": "Climb down the tree at Glough's house.",
+       "s": "Climb down the tree at Glough's house.",
+       "k": "goDownGloughTree",
+       "at": [
+        2485,
+        3464,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28800
+        ]
+       }
+      },
+      {
+       "t": "Climb down the tree.",
+       "s": "Climb down the tree.",
+       "k": "goDown3rdto2nd",
+       "at": [
+        2484,
+        3464,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28660
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 7,
+     "do": [
+      {
+       "t": "Climb the stairs of Anita's house in the north-west of the Gnome Stronghold.",
+       "s": "Climb the stairs of Anita's house in the north-west.",
+       "k": "goUpToAnita",
+       "at": [
+        2390,
+        3513,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16675
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder of Glough's house.",
+       "s": "Climb down the ladder of Glough's house.",
+       "k": "goDownFromGloughHouse",
+       "at": [
+        2476,
+        3463,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16679
+        ]
+       }
+      },
+      {
+       "t": "Climb down the tree at Glough's house.",
+       "s": "Climb down the tree at Glough's house.",
+       "k": "goDownGloughTree",
+       "at": [
+        2485,
+        3464,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28800
+        ]
+       }
+      },
+      {
+       "t": "Climb down the tree.",
+       "s": "Climb down the tree.",
+       "k": "goDown3rdto2nd",
+       "at": [
+        2484,
+        3464,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28660
+        ]
+       }
+      },
+      {
+       "t": "Talk to Anita.",
+       "s": "Talk to Anita.",
+       "k": "talkToAnita",
+       "at": [
+        2390,
+        3515,
+        1
+       ],
+       "hl": {
+        "npc": [
+         7156
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to King Narnode Shareen in the Grand Tree.",
+       "s": "Talk to King Narnode Shareen in the Grand Tree.",
+       "k": "talkToNarnodeBlank",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      },
+      {
+       "t": "Go down the stairs of Anita's house.",
+       "s": "Go down the stairs of Anita's house.",
+       "k": "goDownFromAnita",
+       "at": [
+        2389,
+        3513,
+        1
+       ],
+       "hl": {
+        "obj": [
+         16677
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Talk to Auguste on Entrana. You can take the hot air balloon there from south of the Grand Tree with a log, or travel from Port Sarim.",
+       "s": "Talk to Auguste on Entrana; bank weapons and armour first.",
+       "k": "talkToAuguste",
+       "at": [
+        2809,
+        3354,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4715
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Return to King Narnode Shareen.",
+       "s": "Return to King Narnode Shareen.",
+       "k": "talkToNarnodeAfterEntrana",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to Garkor on Ape Atoll.",
+       "s": "Talk to Garkor on Ape Atoll.",
+       "k": "talkToGarkor",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Awowogei.",
+       "s": "Talk to Awowogei.",
+       "k": "talkToAwowogei",
+       "at": [
+        2803,
+        2765,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4771
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Talk to Garkor again.",
+       "s": "Talk to Garkor again.",
+       "k": "talkToGarkorAfterAwow",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to a monkey archer on the west of Ape Atoll. Buy a monkey talisman for 1000 coins now if you need one.",
+       "s": "Talk to a monkey archer in the west of Ape Atoll.",
+       "k": "talkToArcher",
+       "at": [
+        2713,
+        2758,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6813
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "s": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "k": "enterTrapdoor",
+       "at": [
+        2714,
+        2788,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28810
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "s": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "k": "enterTrapdoor",
+       "at": [
+        2714,
+        2788,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28810
+        ]
+       }
+      },
+      {
+       "t": "Cross the dungeon to Kruk by the agility route: holes, vines and ledges. Pray against Melee or Missiles as soon as you fall, and keep your light source lit.",
+       "s": "Cross the dungeon to Kruk; pray at once if you fall.",
+       "k": "doAgilitySection"
+      },
+      {
+       "t": "Pick up your greegree!",
+       "s": "Pick up your greegree!",
+       "k": "pickUpGreegree"
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Enter the dungeon in south Ape Atoll.",
+       "s": "Enter the dungeon in south Ape Atoll",
+       "k": "goDownToZooknock",
+       "at": [
+        2763,
+        2703,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4780
+        ]
+       }
+      },
+      {
+       "t": "Search Kruk's Corpse.",
+       "s": "Search Kruk's Corpse.",
+       "k": "pickUpKrukCorpse",
+       "hl": {
+        "obj": [
+         28811
+        ]
+       }
+      },
+      {
+       "t": "Leave the dungeon up the rope to the west.",
+       "s": "Leave the dungeon up the rope to the west.",
+       "k": "leaveKrukDungeon",
+       "at": [
+        2513,
+        9207,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28775
+        ]
+       }
+      },
+      {
+       "t": "Talk to Zooknock in the north east of the dungeon.",
+       "s": "Talk to Zooknock in the north east of the dungeon.",
+       "k": "talkToZooknock",
+       "at": [
+        2805,
+        9143,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7170
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Talk to Awowogei as Kruk.",
+       "s": "Talk to Awowogei as Kruk.",
+       "k": "talkToAwowAsKruk",
+       "at": [
+        2803,
+        2765,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4771
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Talk to Garkor on Ape Atoll.",
+       "s": "Talk to Garkor on Ape Atoll.",
+       "k": "talkToGarkorAfterKruk",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold, ready to fight Kob.",
+       "s": "Enter the Troll Stronghold, ready to fight Kob.",
+       "k": "enterTrollStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "s": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "k": "talkToKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7106
+        ]
+       }
+      },
+      {
+       "t": "Fight Kob. He can be safespotted from the doorway.",
+       "s": "Fight Kob. He can be safespotted from the doorway.",
+       "k": "fightKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7107
+        ]
+       }
+      },
+      {
+       "t": "Talk to Keef in Gu'Tanoth. Be prepared to fight him and pray Protect from Melee.",
+       "s": "Talk to Keef in Gu'Tanoth with Protect from Melee on.",
+       "k": "talkToKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7104
+        ]
+       }
+      },
+      {
+       "t": "Fight Keef. He can be safespotted.",
+       "s": "Fight Keef. He can be safespotted.",
+       "k": "fightKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7105
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 61,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold, ready to fight Kob.",
+       "s": "Enter the Troll Stronghold, ready to fight Kob.",
+       "k": "enterTrollStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "s": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "k": "talkToKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7106
+        ]
+       }
+      },
+      {
+       "t": "Fight Kob. He can be safespotted from the doorway.",
+       "s": "Fight Kob. He can be safespotted from the doorway.",
+       "k": "fightKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7107
+        ]
+       }
+      },
+      {
+       "t": "Talk to Keef in Gu'Tanoth. Be prepared to fight him and pray Protect from Melee.",
+       "s": "Talk to Keef in Gu'Tanoth with Protect from Melee on.",
+       "k": "talkToKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7104
+        ]
+       }
+      },
+      {
+       "t": "Fight Keef. He can be safespotted.",
+       "s": "Fight Keef. He can be safespotted.",
+       "k": "fightKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7105
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 62,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold, ready to fight Kob.",
+       "s": "Enter the Troll Stronghold, ready to fight Kob.",
+       "k": "enterTrollStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "s": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "k": "talkToKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7106
+        ]
+       }
+      },
+      {
+       "t": "Fight Kob. He can be safespotted from the doorway.",
+       "s": "Fight Kob. He can be safespotted from the doorway.",
+       "k": "fightKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7107
+        ]
+       }
+      },
+      {
+       "t": "Talk to Keef in Gu'Tanoth. Be prepared to fight him and pray Protect from Melee.",
+       "s": "Talk to Keef in Gu'Tanoth with Protect from Melee on.",
+       "k": "talkToKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7104
+        ]
+       }
+      },
+      {
+       "t": "Fight Keef. He can be safespotted.",
+       "s": "Fight Keef. He can be safespotted.",
+       "k": "fightKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7105
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 63,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold, ready to fight Kob.",
+       "s": "Enter the Troll Stronghold, ready to fight Kob.",
+       "k": "enterTrollStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "s": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "k": "talkToKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7106
+        ]
+       }
+      },
+      {
+       "t": "Fight Kob. He can be safespotted from the doorway.",
+       "s": "Fight Kob. He can be safespotted from the doorway.",
+       "k": "fightKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7107
+        ]
+       }
+      },
+      {
+       "t": "Talk to Keef in Gu'Tanoth. Be prepared to fight him and pray Protect from Melee.",
+       "s": "Talk to Keef in Gu'Tanoth with Protect from Melee on.",
+       "k": "talkToKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7104
+        ]
+       }
+      },
+      {
+       "t": "Fight Keef. He can be safespotted.",
+       "s": "Fight Keef. He can be safespotted.",
+       "k": "fightKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7105
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 64,
+     "do": [
+      {
+       "t": "Enter the Troll Stronghold, ready to fight Kob.",
+       "s": "Enter the Troll Stronghold, ready to fight Kob.",
+       "k": "enterTrollStronghold",
+       "at": [
+        2839,
+        3690,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3771
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "s": "Talk to Kob with Protect from Melee on, ready to fight.",
+       "k": "talkToKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7106
+        ]
+       }
+      },
+      {
+       "t": "Fight Kob. He can be safespotted from the doorway.",
+       "s": "Fight Kob. He can be safespotted from the doorway.",
+       "k": "fightKob",
+       "at": [
+        2831,
+        10060,
+        2
+       ],
+       "hl": {
+        "npc": [
+         7107
+        ]
+       }
+      },
+      {
+       "t": "Talk to Keef in Gu'Tanoth. Be prepared to fight him and pray Protect from Melee.",
+       "s": "Talk to Keef in Gu'Tanoth with Protect from Melee on.",
+       "k": "talkToKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7104
+        ]
+       }
+      },
+      {
+       "t": "Fight Keef. He can be safespotted.",
+       "s": "Fight Keef. He can be safespotted.",
+       "k": "fightKeef",
+       "at": [
+        2542,
+        3031,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7105
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to Garkor on Ape Atoll.",
+       "s": "Talk to Garkor on Ape Atoll.",
+       "k": "talkToGarkorAfterKeef",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 66,
+     "do": [
+      {
+       "t": "Search around the various rooftops in Ape Atoll for Assistant Le Smith.",
+       "s": "Search the rooftops of Ape Atoll for Assistant Le Smith.",
+       "k": "findSmith"
+      },
+      {
+       "t": "Talk to Assistant Le Smith.",
+       "s": "Talk to Assistant Le Smith.",
+       "k": "talkToSmith",
+       "hl": {
+        "npc": [
+         6806
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Talk to Garkor.",
+       "s": "Talk to Garkor",
+       "k": "talkToGarkorAfterSmith",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 71,
+     "do": [
+      {
+       "t": "Talk to the monkey guard on the north west of Ape Atoll.",
+       "s": "Talk to the monkey guard on the north west of Ape Atoll.",
+       "k": "talkToMonkeyGuard",
+       "at": [
+        2694,
+        2784,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6811
+        ]
+       }
+      },
+      {
+       "t": "Navigate through the platform, avoiding the monkey guards, to the east side and climb the ladder there.",
+       "s": "Sneak past the guards to the east side and climb the ladder.",
+       "k": "sabotageShips.climbF0ToF1ForSatchels",
+       "at": [
+        2098,
+        5408,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28618
+        ]
+       }
+      },
+      {
+       "t": "Make your way south then west, and go down the ladder there.",
+       "s": "Make your way south then west, and go down the ladder there.",
+       "k": "sabotageShips.climbF1ToF0ForSatchels",
+       "at": [
+        2086,
+        5387,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28619
+        ]
+       }
+      },
+      {
+       "t": "Follow the path around and search the crates there for 6 satchels. There are no monkeys here to avoid.",
+       "s": "Follow the path and take 6 satchels from the crates.",
+       "k": "sabotageShips.pickUp6Satchels",
+       "at": [
+        2097,
+        5405,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28652
+        ]
+       }
+      },
+      {
+       "t": "Navigate through the platform, avoiding the monkey guards, to the north east side and climb the ladder there.",
+       "s": "Sneak to the north-east side and climb the ladder.",
+       "k": "sabotageShips.goFromF0WithSatchelToF1",
+       "at": [
+        2085,
+        5431,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28618
+        ]
+       }
+      },
+      {
+       "t": "Go back and fill up your satchels with gunpowder.",
+       "s": "Go back and fill up your satchels with gunpowder.",
+       "k": "sabotageShips.goF0Reset",
+       "at": [
+        2085,
+        5431,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28618
+        ]
+       }
+      },
+      {
+       "t": "Climb back up the ladder.",
+       "s": "Climb back up the ladder",
+       "k": "sabotageShips.goUpFromSatchelsToF1",
+       "at": [
+        2086,
+        5387,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28618
+        ]
+       }
+      },
+      {
+       "t": "Fill your satchels with gunpowder from the barrel to the north.",
+       "s": "Fill your satchels with gunpowder from the barrel to the north.",
+       "k": "sabotageShips.fillSatchels",
+       "at": [
+        2089,
+        5431,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28653
+        ]
+       }
+      },
+      {
+       "t": "Make your way east then north, and go down the ladder there.",
+       "s": "Make your way east then north, and go down the ladder there.",
+       "k": "sabotageShips.goFromF1WithSatchelToF0",
+       "at": [
+        2098,
+        5408,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28619
+        ]
+       }
+      },
+      {
+       "t": "Go down a floor.",
+       "s": "Go down a floor.",
+       "k": "sabotageShips.goFromF2WithSatchelToF1",
+       "at": [
+        2098,
+        5407,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28619
+        ]
+       }
+      },
+      {
+       "t": "Make your way east then south and go down the ladder there. Avoid the monkey on the way.",
+       "s": "Go east, then south, past the monkey and down the ladder.",
+       "k": "sabotageShips.goDownToGunpowder",
+       "at": [
+        2098,
+        5421,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28619
+        ]
+       }
+      },
+      {
+       "t": "Place a satchel to the south.",
+       "s": "Place a satchel to the south.",
+       "k": "sabotageShips.placeSatchel1",
+       "at": [
+        2098,
+        5413,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28624
+        ]
+       }
+      },
+      {
+       "t": "Place a satchel on the support to the south.",
+       "s": "Place a satchel on the support to the south.",
+       "k": "sabotageShips.placeSatchel2",
+       "at": [
+        2090,
+        5418,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28622
+        ]
+       }
+      },
+      {
+       "t": "Go to the east side and climb the ladder there.",
+       "s": "Go to the east side and climb the ladder there.",
+       "k": "sabotageShips.goUpToSatchel3",
+       "at": [
+        2098,
+        5408,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28618
+        ]
+       }
+      },
+      {
+       "t": "Make your way to the west across the vine, then north then east. Place a satchel here.",
+       "s": "Cross the vine west, go north then east, and place a satchel.",
+       "k": "sabotageShips.placeSatchel3",
+       "at": [
+        2082,
+        5431,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28623
+        ]
+       }
+      },
+      {
+       "t": "Return to the east side where you came from and go up to the 2nd floor.",
+       "s": "Go back to the east side and up to the 2nd floor.",
+       "k": "sabotageShips.goUpToSatchel4",
+       "at": [
+        2098,
+        5407,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28618
+        ]
+       }
+      },
+      {
+       "t": "Place a satchel on the gas cylinder to the south.",
+       "s": "Place a satchel on the gas cylinder to the south.",
+       "k": "sabotageShips.placeSatchel4",
+       "at": [
+        2096,
+        5393,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28626
+        ]
+       }
+      },
+      {
+       "t": "Make your way to the west then north and place a satchel on the gas cylinder there.",
+       "s": "Go west then north and place a satchel on the gas cylinder.",
+       "k": "sabotageShips.placeSatchel5",
+       "at": [
+        2069,
+        5421,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28625
+        ]
+       }
+      },
+      {
+       "t": "Go back to the bottom floor.",
+       "s": "Go back to the bottom floor.",
+       "k": "sabotageShips.goF2ToF1ForSatchel6",
+       "at": [
+        2098,
+        5407,
+        3
+       ],
+       "hl": {
+        "obj": [
+         28619
+        ]
+       }
+      },
+      {
+       "t": "Go back to the bottom floor.",
+       "s": "Go back to the bottom floor.",
+       "k": "sabotageShips.goF1ToF0ForSatchel6",
+       "at": [
+        2098,
+        5408,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28619
+        ]
+       }
+      },
+      {
+       "t": "Place the final satchel in the centre of the platform.",
+       "s": "Place the final satchel in the centre of the platform.",
+       "k": "sabotageShips.placeSatchel6",
+       "at": [
+        2075,
+        5396,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28621
+        ]
+       }
+      },
+      {
+       "t": "Go back up the ladder to the first floor.",
+       "s": "Go back up the ladder to the first floor.",
+       "k": "sabotageShips.goUpFromGunpowder",
+       "at": [
+        2098,
+        5421,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28618
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder to the north west.",
+       "s": "Go down the ladder to the north west.",
+       "k": "sabotageShips.goDownFromSatchel1",
+       "at": [
+        2085,
+        5431,
+        2
+       ],
+       "hl": {
+        "obj": [
+         28619
+        ]
+       }
+      },
+      {
+       "t": "Leave the platform via the boat. DON'T teleport away. You can shortcut here by getting caught.",
+       "s": "Leave by boat. Don't teleport; getting caught is a shortcut.",
+       "k": "sabotageShips.leavePlatform",
+       "at": [
+        2065,
+        5404,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28620
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 75,
+     "do": [
+      {
+       "t": "Return to Garkor on Ape Atoll.",
+       "s": "Return to Garkor on Ape Atoll.",
+       "k": "talkToGarkorAfterSabotage",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "s": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "k": "enterKrukDungeonAgain",
+       "at": [
+        2714,
+        2788,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28810
+        ]
+       }
+      },
+      {
+       "t": "Climb across the monkey bars to the north as Kruk.",
+       "s": "Climb across the monkey bars to the north as Kruk.",
+       "k": "climbMonkeyBarsAsKruk",
+       "at": [
+        2504,
+        9190,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28724
+        ]
+       }
+      },
+      {
+       "t": "Enter the passage to the north.",
+       "s": "Enter the passage to the north.",
+       "k": "enterLabratory",
+       "at": [
+        2510,
+        9213,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28813
+        ]
+       }
+      },
+      {
+       "t": "Climb onto the stunted gorilla.",
+       "s": "Climb onto the stunted gorilla.",
+       "k": "climbOnGorilla",
+       "at": [
+        2213,
+        5464,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7098
+        ]
+       }
+      },
+      {
+       "t": "Fight the tortured gorillas. When you're done, be careful NOT to click out of the cutscene or you'll need to do this again.",
+       "s": "Fight the tortured gorillas; don't click out of the cutscene.",
+       "k": "fightGorillas",
+       "at": [
+        2207,
+        5474,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7095
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "s": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "k": "enterKrukDungeonAgain",
+       "at": [
+        2714,
+        2788,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28810
+        ]
+       }
+      },
+      {
+       "t": "Climb across the monkey bars to the north as Kruk.",
+       "s": "Climb across the monkey bars to the north as Kruk.",
+       "k": "climbMonkeyBarsAsKruk",
+       "at": [
+        2504,
+        9190,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28724
+        ]
+       }
+      },
+      {
+       "t": "Enter the passage to the north.",
+       "s": "Enter the passage to the north.",
+       "k": "enterLabratory",
+       "at": [
+        2510,
+        9213,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28813
+        ]
+       }
+      },
+      {
+       "t": "Search the crates nearby for a chisel and hammer.",
+       "s": "Search the crates nearby for a chisel and hammer.",
+       "k": "getChiselAndHammer",
+       "at": [
+        2209,
+        5468,
+        0
+       ],
+       "hl": {
+        "obj": [
+         27100
+        ]
+       }
+      },
+      {
+       "t": "Dismount the gorilla on a holding area and tamper with the device to the north.",
+       "s": "Dismount on a holding area; tamper with the north device.",
+       "k": "tamperWithDevice",
+       "at": [
+        2208,
+        5489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         23117
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the charged onyx.",
+       "s": "Use a chisel on the charged onyx.",
+       "k": "useChiselOnOnyx"
+      },
+      {
+       "t": "Use the onyx back on the device.",
+       "s": "Use the onyx back on the device.",
+       "k": "useOnyxOnDevice",
+       "at": [
+        2208,
+        5489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         23117
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "s": "Enter the trapdoor under some grass in the north west of Ape Atoll.",
+       "k": "enterKrukDungeonAgain",
+       "at": [
+        2714,
+        2788,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28810
+        ]
+       }
+      },
+      {
+       "t": "Climb across the monkey bars to the north as Kruk.",
+       "s": "Climb across the monkey bars to the north as Kruk.",
+       "k": "climbMonkeyBarsAsKruk",
+       "at": [
+        2504,
+        9190,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28724
+        ]
+       }
+      },
+      {
+       "t": "Enter the passage to the north.",
+       "s": "Enter the passage to the north.",
+       "k": "enterLabratory",
+       "at": [
+        2510,
+        9213,
+        1
+       ],
+       "hl": {
+        "obj": [
+         28813
+        ]
+       }
+      },
+      {
+       "t": "Investigate one of the incubation chambers in the room.",
+       "s": "Investigate one of the incubation chambers in the room.",
+       "k": "investigateIncubationChamber",
+       "at": [
+        2216,
+        5480,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28805
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Return to Garkor.",
+       "s": "Return to Garkor.",
+       "k": "talkToGarkorAfterLab",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to Awowogei.",
+       "s": "Talk to Awowogei.",
+       "k": "talkToAwowAfterLab",
+       "at": [
+        2803,
+        2765,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4771
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Talk to Garkor again.",
+       "s": "Talk to Garkor again.",
+       "k": "talkToGarkorAfterLabAgain",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Talk to Garkor again.",
+       "s": "Talk to Garkor again.",
+       "k": "talkToGarkorAfterLabAgain",
+       "at": [
+        2807,
+        2762,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7158
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 125,
+     "do": [
+      {
+       "t": "Talk to King Narnode Shareen in the Tree Gnome Stronghold. Be prepared for fighting, and bring 2 combat styles.",
+       "s": "Talk to King Narnode, ready to fight with 2 combat styles.",
+       "k": "talkToNarnodeAfterLab",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Talk to Nieve south of the Grand Tree. Be prepared to fight with 2 combat styles.",
+       "s": "Talk to Nieve south of the Grand Tree, ready to fight.",
+       "k": "talkToNieve",
+       "at": [
+        2432,
+        3424,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6797
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Roam around with Nieve killing the gorillas within the Gnome Stronghold. If you lose Nieve, you can get her again from the Grand Tree.",
+       "s": "Kill gorillas with Nieve; find her at the Grand Tree if lost.",
+       "k": "killGorillasInStronghold"
+      }
+     ]
+    },
+    {
+     "at": 145,
+     "do": [
+      {
+       "t": "Enter the breach north west of the Grand Tree with Nieve.",
+       "s": "Enter the breach north west of the Grand Tree with Nieve.",
+       "k": "enterNorthOfTree",
+       "at": [
+        2435,
+        3520,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28807
+        ]
+       }
+      },
+      {
+       "t": "Enter the cavern to the north east.",
+       "s": "Enter the cavern to the north east.",
+       "k": "enterStrongholdCave",
+       "at": [
+        2027,
+        5613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28686
+        ]
+       }
+      },
+      {
+       "t": "Talk to Glough in the north of the cavern. After, defeat the tortured and demonic gorillas.",
+       "s": "Talk to Glough, then defeat the tortured and demonic gorillas.",
+       "k": "killTorturedAndDemonic",
+       "at": [
+        2129,
+        5682,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7150
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Enter the breach north west of the Grand Tree with Nieve.",
+       "s": "Enter the breach north west of the Grand Tree with Nieve.",
+       "k": "enterNorthOfTree",
+       "at": [
+        2435,
+        3520,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28807
+        ]
+       }
+      },
+      {
+       "t": "Enter the cavern to the north east.",
+       "s": "Enter the cavern to the north east.",
+       "k": "enterStrongholdCave",
+       "at": [
+        2027,
+        5613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28686
+        ]
+       }
+      },
+      {
+       "t": "Talk to Glough in the north of the cavern. After, defeat the tortured and demonic gorillas.",
+       "s": "Talk to Glough, then defeat the tortured and demonic gorillas.",
+       "k": "killTorturedAndDemonic",
+       "at": [
+        2129,
+        5682,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7150
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 155,
+     "do": [
+      {
+       "t": "Enter the breach north west of the Grand Tree with Nieve.",
+       "s": "Enter the breach north west of the Grand Tree with Nieve.",
+       "k": "enterNorthOfTree",
+       "at": [
+        2435,
+        3520,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28807
+        ]
+       }
+      },
+      {
+       "t": "Enter the cavern to the north east.",
+       "s": "Enter the cavern to the north east.",
+       "k": "enterStrongholdCave",
+       "at": [
+        2027,
+        5613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28686
+        ]
+       }
+      },
+      {
+       "t": "Talk to Glough in the north of the cavern. After, defeat the tortured and demonic gorillas.",
+       "s": "Talk to Glough, then defeat the tortured and demonic gorillas.",
+       "k": "killTorturedAndDemonic",
+       "at": [
+        2129,
+        5682,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7150
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 165,
+     "do": [
+      {
+       "t": "Enter the breach north west of the Grand Tree.",
+       "s": "Enter the breach north west of the Grand Tree.",
+       "k": "enterNorthOfTreeNoNieve",
+       "at": [
+        2435,
+        3520,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28807
+        ]
+       }
+      },
+      {
+       "t": "Enter the cavern to the north east.",
+       "s": "Enter the cavern to the north east.",
+       "k": "enterStrongholdCave",
+       "at": [
+        2027,
+        5613,
+        0
+       ],
+       "hl": {
+        "obj": [
+         28686
+        ]
+       }
+      },
+      {
+       "t": "Defeat Glough. He has 3 phases, changing rooms each time. You can safe spot the first 2 phases. Protect from Melee if you're next to him, or Protect from Magic if not in the third phase.",
+       "s": "Defeat Glough in 3 rooms; the first 2 can be safespotted.",
+       "k": "fightGlough",
+       "at": [
+        2075,
+        5677,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7101
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Talk to Narnode to finish the madness!",
+       "s": "Talk to Narnode to finish the madness!",
+       "k": "talkToNarnodeToFinish",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      },
+      {
+       "t": "Talk to Zooknock to teleport to the Grand Tree.",
+       "s": "Talk to Zooknock to teleport to the Grand Tree.",
+       "k": "talkToZooknockToFinish",
+       "at": [
+        2027,
+        5610,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7113
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 185,
+     "do": [
+      {
+       "t": "Talk to Narnode to finish the madness!",
+       "s": "Talk to Narnode to finish the madness!",
+       "k": "talkToNarnodeToFinish",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 190,
+     "do": [
+      {
+       "t": "Talk to Narnode to finish the madness!",
+       "s": "Talk to Narnode to finish the madness!",
+       "k": "talkToNarnodeToFinish",
+       "at": [
+        2465,
+        3496,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8019
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

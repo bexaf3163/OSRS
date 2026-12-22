@@ -151,7 +151,9 @@ describe('auto-mark triggers on the route', () => {
   it('VARBIT_CHANGED is used only for verified milestones: the Guildmaster questions, the Lady Lumbridge fixed, Ned agreeing to sail, Fairytale II permission, the Radimus notes, A Ruff Situation done, the first farming contract, Knight Waves done', () => {
     const varbits = triggers.filter(({ t }) => t.type === 'VARBIT_CHANGED' && t.bitMask === undefined);
     expect(triggers.filter(({ t }) => t.bitMask !== undefined).map(({ s }) => s.id)).toEqual(['S5-01']);
-    expect(varbits.map(({ s }) => s.id)).toEqual(['S5-06', 'S5-07', 'S9-03', 'S9-105', 'S9-126', 'S9-136', 'S9-141']);
+    expect(varbits.map(({ s }) => s.id)).toEqual(['S5-06', 'S5-07', 'S9-03', 'S9-105', 'S9-126', 'S9-136', 'S9-141', 'S9-158']);
+    // RuneLite ZEP_MULTI_GNO (varbit 2870) is 1 once the balloon flies to the Grand Tree.
+    expect(varbits[7].t).toEqual({ type: 'VARBIT_CHANGED', varbitId: 2870, targetValue: 1, atLeast: true });
     // RuneLite FARMGUILD_CONTRACT_COUNT (varbit 7964) counts completed farming contracts.
     expect(varbits[5].t).toEqual({ type: 'VARBIT_CHANGED', varbitId: 7964, targetValue: 1, atLeast: true });
     // Quest Helper lists A Ruff Situation without a RuneLite quest: its varbit 15889 reaches 120 when it is done.

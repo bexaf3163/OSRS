@@ -5114,6 +5114,67 @@
       "evidence": [
         "OSRS Wiki Secrets of the North (rev 15430818), Evelot, Assassin and Phantom Muspah, read 2026-12-22."
       ]
+    },
+    {
+      "stepId": "S9-159",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Monkey Madness II: Kruk, Kob and Keef, seven tortured gorillas in the Stronghold, two demonic gorillas, then Glough in three rooms.",
+      "enemies": [
+        {
+          "name": "Kruk (Monkey Madness II)",
+          "level": 207,
+          "maxHit": 33,
+          "table": true
+        },
+        {
+          "name": "Kob",
+          "level": 185,
+          "maxHit": 57,
+          "table": true
+        },
+        {
+          "name": "Keef",
+          "level": 178,
+          "maxHit": 47,
+          "table": true
+        },
+        {
+          "name": "Tortured gorilla",
+          "level": 142,
+          "maxHit": 29,
+          "table": true
+        },
+        {
+          "name": "Demonic gorilla",
+          "level": 275,
+          "maxHit": 31,
+          "table": true
+        },
+        {
+          "name": "Glough",
+          "level": 431,
+          "maxHit": 61,
+          "table": true
+        }
+      ],
+      "lines": ["4.1", "5.4", "6.3", "6.6", "7.7", "8.2", "8.3", "8.6", "8.7", "9.0", "9.2"],
+      "assumptions": [
+        "The Wiki gives Kob's 28 through Protect from Melee and about half for Glough. Keef uses Kob's half. Kruk's melee is assumed to be half of his attacks, and a quarter of the demonic gorillas' hits to land through late prayer swaps.",
+        "The demonic gorillas pray against the main style half of the time, so a second style shortens the fight. Super combat potion and Piety are used against them and Glough."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Kob, Keef and the first two rooms of Glough can be safespotted with Ranged or Magic. Nieve can finish the demonic gorillas while you hide."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.260.0: new quest; no new mechanic was needed beside the existing prayer, company and share fields."
+      ],
+      "evidence": [
+        "OSRS Wiki Monkey Madness II (rev 15430632), Kruk, Kob, Keef, Tortured gorilla, Demonic gorilla and Glough, read 2026-12-22."
+      ]
     }
   ]
 }

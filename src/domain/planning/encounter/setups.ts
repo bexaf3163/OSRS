@@ -115,10 +115,8 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   // A fight planned with Piety trains Prayer to it once Knight Waves has opened it.
   const piety = openPrayer('attack', { prayer: 99, defence: 99 }, questsDone)!;
   const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => Math.max(FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0, FIGHT_MECHANICS[foe.name]?.boost?.prayers === piety.name ? piety.level : 0)));
-  // So is one shot with a bow the player cannot draw yet (the Strange Creature's rune crossbow).
-  const bowLevel = Math.max(0, ...stepFightFoes(step).map((foe) => FIGHT_MECHANICS[foe.name]?.ammo?.level ?? 0));
-  const first = ([['prayer', prayerLevel], ['ranged', bowLevel]] as const).filter(([skill, level]) => level > (observedStats[skill] ?? 1)).map(([skill, level]) => ({ skill, level }));
-  const stats = { ...observedStats, ...Object.fromEntries(first.map((t) => [t.skill, t.level])) };
+  const pray = prayerLevel > (observedStats.prayer ?? 1) ? { skill: 'prayer', level: prayerLevel } : null;
+  const stats = pray ? { ...observedStats, prayer: prayerLevel } : observedStats;
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).
   const count = stepFightCount(step);
   let estimates = estimateStepFights(step, stats, gear, undefined, questsDone);
@@ -164,7 +162,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const observed = forecast(step, stats, base, [], protection.length ? protection.map(piece => piece.name).join(' + ') : 'Current equipment', [], protection,
     members, protection.length ? undefined : estimates, questsDone);
   const current = observed && { ...observed, current: true as const };
-  if (options.currentOnly) return current && !first.length ? [current] : [];
+  if (options.currentOnly) return current && !pray ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
   // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there. A step with both kinds
@@ -285,5 +283,5 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     const ready = forecast(armed, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection, members, undefined, questsDone);
     if (ready) result.push(ready);
   }
-  return first.length ? result.map(({ current: _current, ...setup }) => ({ ...setup, label: `Train ${first.map((t) => `${t.skill === 'prayer' ? 'Prayer' : 'Ranged'} to ${t.level}`).join(' and ')}, then ${setup.label}`, targets: [...first, ...setup.targets] })) : result;
+  return pray ? result.map(({ current: _current, ...setup }) => ({ ...setup, label: `Train Prayer to ${pray.level}, then ${setup.label}`, targets: [pray, ...setup.targets] })) : result;
 }
