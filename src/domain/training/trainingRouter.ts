@@ -553,8 +553,14 @@ function compare(xpLeft?: number, level?: number, coinRate: number | null = null
   };
 }
 
-export const methodsFor = (skill: string, methods: readonly TrainingMethod[] = trainingMethods): TrainingMethod[] =>
-  methods.filter((m) => m.skills.includes(skill));
+// Every stage of a path asks for the same skill of the same list.
+const bySkill = new WeakMap<readonly TrainingMethod[], Map<string, readonly TrainingMethod[]>>();
+export function methodsFor(skill: string, methods: readonly TrainingMethod[] = trainingMethods): readonly TrainingMethod[] {
+  const lists = bySkill.get(methods) ?? new Map<string, readonly TrainingMethod[]>();
+  if (!bySkill.has(methods)) bySkill.set(methods, lists);
+  if (!lists.has(skill)) lists.set(skill, methods.filter((m) => m.skills.includes(skill)));
+  return lists.get(skill)!;
+}
 
 const availableAt = (m: TrainingMethod, level: number, mode: GameMode): boolean =>
   m.kind === 'method' && m.from <= level && (mode === 'members' || !m.members);
@@ -784,7 +790,7 @@ function stageAt(skill: string, lv: number, level: number, state: PlayerState, i
   if (!stageViews.has(raw)) stageViews.set(raw, known);
   const views = lv === level && projected === base ? viewsOf(input.methods ?? trainingMethods)
     : scopedMemo(known, [skill, lv, scopedRateKeyOf(projected, trainingItemScope(skill, true)), input.state.connected ? 1 : 0, input.mode, priceKeyOf(input.prices), input.restriction ?? '-', goalOf(input.state, skill)].join('|'),
-      projected, `${skill} views`, () => viewsOf(personalize(raw, skill, atLevel(projected, skill, lv), input.prices, input.restriction)), 20_000);
+      projected, `${skill} views`, () => viewsOf(personalize(methodsFor(skill, raw), skill, atLevel(projected, skill, lv), input.prices, input.restriction)), 20_000);
   if (cache.size > 20_000) cache.clear();
   const out: PathStage = { views, projected, state, kits: new Map() };
   cache.set(key, out);

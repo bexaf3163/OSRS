@@ -23,6 +23,7 @@ const MEMBERS_ONLY = new Set(bows.filter(o => o.members).flatMap(o => [...o.name
 export const RANGED_WATCH = [...new Set([...bows.flatMap(o => o.names), ...Object.values(STYLE_GEAR.ranged).flatMap(options => options.flatMap(o => o.names))])]
   .filter(n => !MEMBERS_ONLY.has(n));
 const stats = rangedGearJson.items;
+const SLOTS = new Map(stats.map(g => [nameKey(g.name), g.slot]));
 const armourSlots = ['head', 'body', 'legs', 'hands', 'neck', 'feet', 'cape'] as const;
 const starter = (options: readonly StyleOption[]) => options.filter(o => !o.reqs.length && !o.quests.length).flatMap(o => o.names)
   .filter(name => stats.some(g => g.name === name && g.rangedAttack >= 0))
@@ -44,7 +45,7 @@ export function rangedEquipment(worn: Readonly<Record<string, string>>, needs: r
   const equipment = { ...worn };
   for (const n of needs) {
     if (n.type !== 'item' || !n.equip) continue;
-    const declaredSlot = stats.find(g => nameKey(g.name) === nameKey(n.name))?.slot
+    const declaredSlot = SLOTS.get(nameKey(n.name))
       ?? Object.entries(STYLE_GEAR.ranged).find(([, options]) => options.some(o => o.names.includes(n.name)))?.[0];
     // Melee pieces from the Gear advisor take their slot from the gear table.
     const slot = declaredSlot === '2h' ? 'weapon' : declaredSlot ?? gearPieceByName(n.name)?.slot;
