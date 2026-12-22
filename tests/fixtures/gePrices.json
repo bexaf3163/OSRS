@@ -3735,19 +3735,23 @@
   },
   "Snakeskin boots": {
    "buy": 235,
-   "sell": 215
+   "sell": 215,
+   "volume": 552
   },
   "Snakeskin bandana": {
    "buy": 285,
-   "sell": 249
+   "sell": 249,
+   "volume": 353
   },
   "Snakeskin chaps": {
    "buy": 473,
-   "sell": 343
+   "sell": 343,
+   "volume": 61
   },
   "Snakeskin body": {
    "buy": 2800,
-   "sell": 821
+   "sell": 821,
+   "volume": 76
   }
  }
 }

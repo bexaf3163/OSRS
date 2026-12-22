@@ -13,6 +13,7 @@ import { withTrainingMethod } from './methodStep';
 import { scopedMemo, scopedRateKeyOf, type Market } from './methodRates';
 import { endlessFoe } from '../combat/combatEstimate';
 import { requirementCost } from '../market/needPrice';
+import { ABSORB_SHARE, absorbs } from '../market/quotes';
 import { itemRequirement } from '../player/requirements';
 
 export interface TrackedTraining { step: Step; target: number; complete: boolean; advice?: TrainingAdvice | null }
@@ -120,7 +121,11 @@ export function trainingEarners(observed: PlayerState, market: Market = {}, limi
     const level = levelOf(observed, skill);
     if (level === undefined || rows.size > 200) continue;
     for (const m of personalize(trainingMethods, skill, observed, market.prices, market.restriction)) {
-      const net = m.coinsUnknown ? null : m.refillNetPerHour ?? m.marketNetPerHour ?? netCoinsPerHour(m);
+      const full = m.coinsUnknown ? null : m.refillNetPerHour ?? m.marketNetPerHour ?? netCoinsPerHour(m);
+      // A thin market takes only a share of an hour's output, as on the Money page (evaluate.ts): the rest of the hour earns nothing.
+      const price = m.lootName && m.lootPerHour ? market.prices?.sell(m.lootName) : null;
+      const sale = price && absorbs(price, m.lootPerHour! / price.price);
+      const net = full !== null && sale?.plausible === false ? full * ABSORB_SHARE / sale.share! : full;
       if (rows.has(m.id) || !m.skills.includes(skill) || m.kind !== 'method' || m.from > level || (m.members && observed.mode !== 'members') || net === null || net <= 0) continue;
       if (viewMethod(m, observed, market.prices).status === 'LOCKED') continue;
       // Known coins must buy the first batch; stock the plugin does not report counts as none.
