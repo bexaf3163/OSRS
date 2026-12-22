@@ -215,7 +215,7 @@ final class PluginNavigation
 	private WorldPoint throughPortal(WorldPoint base)
 	{
 		Player me = plugin.client.getLocalPlayer();
-		if (base == null || me == null || plugin.client.getGameState() != GameState.LOGGED_IN || Navigation.isInstanced(base.getX(), base.getY()))
+		if (base == null || me == null || plugin.client.getGameState() != GameState.LOGGED_IN)
 		{
 			portalFor = null;
 			setPortal(null);
@@ -230,29 +230,27 @@ final class PluginNavigation
 		}
 		portalFor = base;
 		portalFrom = pos;
-		Portals.Portal p = Navigation.layer(pos.getY()) != Navigation.layer(base.getY()) ? Portals.pick(pos.getX(), pos.getY(), base.getX(), base.getY())
+		// The world's ways do not lead into a story area; its quest may name the entrance.
+		Portals.Portal p = Navigation.isInstanced(base.getX(), base.getY()) ? null : Navigation.layer(pos.getY()) != Navigation.layer(base.getY()) ? Portals.pick(pos.getX(), pos.getY(), base.getX(), base.getY())
 			// Another floor of the same place: the staircase or ladder, not "a floor up" with nothing to climb.
 			: pos.getPlane() != base.getPlane() ? Portals.pickFloor(pos.getX(), pos.getY(), pos.getPlane(), base.getX(), base.getY(), base.getPlane()) : null;
-		if (p == null)
-		{
-			p = questEntrance(pos, base);
-		}
+		p = questEntrance(pos, base, p);
 		setPortal(p);
 		return p == null ? base : new WorldPoint(p.getX(), p.getY(), p.getPlane());
 	}
 
-	/** The quest's own entrance for a player on the surface; a target the player chose keeps the plain message. */
-	private Portals.Portal questEntrance(WorldPoint pos, WorldPoint base)
+	/** The quest's own entrance for a player on the surface; a target the player chose keeps the known way. */
+	private Portals.Portal questEntrance(WorldPoint pos, WorldPoint base, Portals.Portal known)
 	{
 		TargetStages.Stage st = PluginQuests.stageOf(plugin.target);
 		if (st == null || Navigation.layer(pos.getY()) != 0 || Navigation.layer(base.getY()) == 0 || plugin.navTarget != null && !plugin.quests.navSticky
 			|| plugin.client.getTopLevelWorldView().isInstance())
 		{
-			return null;
+			return known;
 		}
 		Integer value = plugin.quests.stageValue(st);
-		return value == null ? null
-			: Portals.entrance(st.getStages(), st.indexFor(value), plugin.quests.stageTracker.cursor(), base.getX(), base.getY(), base.getPlane());
+		return value == null ? known
+			: Portals.entrance(st.getStages(), st.indexFor(value), plugin.quests.stageTracker.cursor(), base.getX(), base.getY(), base.getPlane(), known);
 	}
 
 	/** The target and the player's tile the last way was picked for. */

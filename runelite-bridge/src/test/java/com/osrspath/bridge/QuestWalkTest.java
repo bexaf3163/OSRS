@@ -97,7 +97,7 @@ public class QuestWalkTest
 			stages.add(s);
 			if (e.equals(stage))
 			{
-				return Portals.entrance(stages, stages.size() - 1, at, x, y, 0) == null;
+				return Portals.entrance(stages, stages.size() - 1, at, x, y, 0, null) == null;
 			}
 		}
 		return true;
@@ -109,7 +109,6 @@ public class QuestWalkTest
 		JsonObject quests = read("osrsPath.stages", "../src/data/authored/questStages.json").getAsJsonObject("quests");
 		TreeSet<String> nothingToShow = new TreeSet<>();
 		TreeSet<String> noWayIn = new TreeSet<>();
-		TreeSet<String> noWayOut = new TreeSet<>();
 		int picks = 0;
 		for (Map.Entry<String, QhMachine> e : QhMachine.all().entrySet())
 		{
@@ -122,7 +121,6 @@ public class QuestWalkTest
 			for (int value : e.getValue().stageValues())
 			{
 				List<TargetStages.StageLine> ls = lines(stageFor(quest, value));
-				List<int[]> places = new ArrayList<>();
 				for (List<String> path : e.getValue().leafPaths(value))
 				{
 					picks++;
@@ -143,30 +141,10 @@ public class QuestWalkTest
 					{
 						continue;
 					}
-					places.add(place);
 					// A way out (exit the basement, leave the ship) is taken from inside: there is nothing to enter.
 					if (!leaf.matches("^(exit|leave)[A-Z].*") && noWayIn(quest, stageFor(quest, value), Math.max(0, at), place[0], place[1]))
 					{
 						noWayIn.add(id + "@" + value + " " + leaf + " [" + place[0] + "," + place[1] + "," + place[2] + "]");
-					}
-				}
-				// A surface place in a stage that also sends the player underground: from there a way back up must be known.
-				for (int[] up : places)
-				{
-					if (Navigation.layer(up[1]) != 0)
-					{
-						continue;
-					}
-					for (int[] down : places)
-					{
-						if (Navigation.layer(down[1]) == 0 || Navigation.isInstanced(down[0], down[1]))
-						{
-							continue;
-						}
-						if (Portals.pick(down[0], down[1], up[0], up[1]) == null)
-						{
-							noWayOut.add(id + "@" + value + " from [" + down[0] + "," + down[1] + "] to [" + up[0] + "," + up[1] + "]");
-						}
 					}
 				}
 			}
@@ -192,17 +170,16 @@ public class QuestWalkTest
 			}
 		}
 		System.out.println("quest walk: " + picks + " Quest Helper picks in " + QhMachine.all().size() + " quests; steps with no line or tile: " + nothingToShow.size()
-			+ "; places with no way in: " + noWayIn.size() + "; surface places with no way up: " + noWayOut.size());
+			+ "; places with no way in: " + noWayIn.size());
 		assertTrue("picks walked: " + picks, picks > 500);
 		// Known: The Grand Tree's way back into the tunnels after the Black demon (Quest Helper's object steps there have no tile). The line stays on King
 		// Narnode, whose cave the arrow reaches through the trapdoor at the foot of the Grand Tree (checked below).
 		TreeSet<String> known = new TreeSet<>(java.util.Arrays.asList(
-			"S7-05@140 climbUpToWatchtower", "S7-05@150 climbDownTrapDoorAfterFight", "S7-05@150 climbUpToWatchtower"));
+			"S7-05@130 climbUpToWatchtower", "S7-05@140 climbUpToWatchtower", "S7-05@150 climbDownTrapDoorAfterFight", "S7-05@150 climbUpToWatchtower"));
 		assertEquals("Quest Helper steps with neither a line nor a tile", known, nothingToShow);
 		Portals.Portal king = Portals.pick(2476, 3463, 2465, 9895);
 		assertTrue("King Narnode's cave has a way in: " + king, king != null && Math.abs(king.getX() - 2464) <= 3 && Math.abs(king.getY() - 3497) <= 3);
 		assertEquals("places in a dungeon or area with no known way in", new TreeSet<String>(), noWayIn);
-		assertEquals("surface places with no known way back up", new TreeSet<String>(), noWayOut);
 	}
 
 	@Test

@@ -97,10 +97,17 @@ public class PortalsTest
 		TargetStages.StageStep second = new TargetStages.StageStep();
 		second.setSteps(Arrays.asList(line(1900, 4640), line(2600, 3300)));
 		List<TargetStages.StageStep> stages = Arrays.asList(first, second);
-		Portals.Portal p = Portals.entrance(stages, 1, 0, 1900, 4640, 0);
+		Portals.Portal p = Portals.entrance(stages, 1, 0, 1900, 4640, 0, null);
 		assertEquals(2551, p.getX());
 		assertEquals("Way in", p.label());
-		assertNull(Portals.entrance(stages, 0, 0, 1900, 4640, 0));
+		assertNull(Portals.entrance(stages, 0, 0, 1900, 4640, 0, null));
+		// A known way far from the target loses only to a line that names an entrance, and one beside it to none.
+		Portals.Portal far = new Portals.Portal(3000, 3000, 0, 1860, 4640, 0, 1, "Enter Cave", ""), beside = new Portals.Portal(3000, 3000, 0, 1905, 4640, 0, 1, "Enter Cave", "");
+		first.getSteps().get(0).setT("Talk to Arianwyn.");
+		assertEquals(far, Portals.entrance(stages, 1, 0, 1900, 4640, 0, far));
+		first.getSteps().get(0).setT("Enter the Mourner HQ basement.");
+		assertEquals(2551, Portals.entrance(stages, 1, 0, 1900, 4640, 0, far).getX());
+		assertEquals(beside, Portals.entrance(stages, 1, 0, 1900, 4640, 0, beside));
 	}
 
 	private static TargetStages.StageLine line(int x, int y)

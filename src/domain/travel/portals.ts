@@ -94,11 +94,9 @@ export const fromRow = (r: PortalRow): Portal => ({ x: r[0], y: r[1], plane: r[2
 
 const dist = (ax: number, ay: number, bx: number, by: number) => Math.hypot(ax - bx, ay - by);
 
-/** How far from a way's far end a target may be and still be "this way's area": separate areas lie closer together than dungeons. */
+/** How far from a way's inside end a target, or a player on the way out, may be and still be "this way's area": separate areas lie closer together than dungeons. */
 export const AREA_REACH = 64;
 export const DUNGEON_REACH = 120;
-/** How far a way out may be from a player inside: the same dungeon. */
-export const EXIT_REACH = 250;
 
 /**
  * The way to take from the player's tile toward a target in another layer, or null (same layer, or nothing fits). The same rules as Portals.java
@@ -116,7 +114,7 @@ export function pickPortal(portals: readonly Portal[], px: number, py: number, t
       return d <= (to === 1 ? AREA_REACH : DUNGEON_REACH) ? d + dist(p.x, p.y, px, py) / 1000 : null;
     }
     const near = dist(p.x, p.y, px, py);
-    return near <= EXIT_REACH ? dist(p.toX, p.toY, tx, ty) + near / 10 : null;
+    return near <= (from === 1 ? AREA_REACH : DUNGEON_REACH) ? dist(p.toX, p.toY, tx, ty) + near / 10 : null;
   };
   let best: Portal | null = null;
   let bestScore = Infinity;

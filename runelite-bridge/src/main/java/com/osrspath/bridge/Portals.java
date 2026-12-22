@@ -23,11 +23,14 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 final class Portals
 {
-	/** How far from a way's far end a target may be and still be "this way's area": separate areas lie closer together than dungeons. */
+	/** How far from a way's inside end a target, or a player on the way out, may be and still be "this way's area": separate areas lie closer together than dungeons. */
 	static final int AREA_REACH = 64;
 	static final int DUNGEON_REACH = 120;
-	/** How far a way out may be from a player inside: the same dungeon. */
-	static final int EXIT_REACH = 250;
+	/** A way this close to the target is its own: a quest line does not replace it. */
+	static final int OWN_WAY = 15;
+	/** The words of a quest line that names an entrance. */
+	private static final java.util.regex.Pattern ENTRANCE = java.util.regex.Pattern.compile("\\b(enter|climb down|go down|descend|dig on|trapdoor|dungeon)\\b",
+		java.util.regex.Pattern.CASE_INSENSITIVE);
 	/** How far from the target a staircase or ladder may come out and still be the way up to its floor: the same building. */
 	static final int FLOOR_REACH = 20;
 	/** How far from the player a way down may be: the building the player is in. */
@@ -182,7 +185,7 @@ final class Portals
 				else
 				{
 					double near = Math.hypot(p.getX() - px, p.getY() - py);
-					if (near > EXIT_REACH)
+					if (near > (from == 1 ? AREA_REACH : DUNGEON_REACH))
 					{
 						continue;
 					}
@@ -208,11 +211,15 @@ final class Portals
 	}
 
 	/**
-	 * With no known way in: the quest's last surface line before the current one, which names the entrance (Mourning's End Part II's temple got a
-	 * staircase in Varrock, 2026-12-22). null when no line does.
+	 * The way in for a quest: the known one when it comes out beside the target, else the quest's last surface line when it names an entrance or no way
+	 * is known (Mourning's End Part II's temple got a staircase in Varrock, 2026-12-22). null when there is neither.
 	 */
-	static Portal entrance(List<TargetStages.StageStep> stages, int stage, int cursor, int tx, int ty, int tplane)
+	static Portal entrance(List<TargetStages.StageStep> stages, int stage, int cursor, int tx, int ty, int tplane, Portal known)
 	{
+		if (known != null && Math.hypot(known.getToX() - tx, known.getToY() - ty) <= OWN_WAY)
+		{
+			return known;
+		}
 		for (int s = stage; s >= 0; s--)
 		{
 			List<TargetStages.StageLine> lines = stages.get(s).getSteps();
@@ -221,11 +228,11 @@ final class Portals
 				TargetStages.StageLine l = lines.get(i);
 				if (l.hasPoint() && Navigation.layer(l.getY()) == 0)
 				{
-					return new Portal(l.getX(), l.getY(), l.getPlane(), tx, ty, tplane, 0, "", "");
+					return known != null && !ENTRANCE.matcher(l.getT()).find() ? known : new Portal(l.getX(), l.getY(), l.getPlane(), tx, ty, tplane, 0, "", "");
 				}
 			}
 		}
-		return null;
+		return known;
 	}
 
 	/**
