@@ -15,7 +15,7 @@ import { encounterSetups, type EncounterSetup } from './setups';
 import { safetyBlockers } from '../../prep/prepPlan';
 
 export interface EncounterFrame extends TacticalFrame {
-  encounter: NonNullable<TacticalFrame['encounter']>;
+  encounter: { work: Minutes; reasons: readonly string[]; uncertain: boolean };
 }
 
 /** Cost alternative preparations of this encounter through the SAME engines used for ordinary requirements.
@@ -115,5 +115,5 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   const action: CandidateAction | null = chosen.action ? { ...chosen.action, executionStep: chosen.actual.step,
     reasons: [...chosen.action.reasons, ...reasons] } : null;
   return { ...chosen.actual, action, preparationMinutes: chosen.preparation, encounter: { work: chosen.setup.fight, reasons,
-    uncertain: unknown.length > 0 || chosen.setup.targets.length > 0, targets: chosen.setup.targets } };
+    uncertain: unknown.length > 0 || chosen.setup.targets.length > 0 } };
 }
