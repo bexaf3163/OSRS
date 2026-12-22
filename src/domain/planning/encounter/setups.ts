@@ -162,8 +162,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     .flatMap(rule => gearPieceByName(protectionChoice(rule.names, n => held.has(nameKey(n)), n => prices.buy(n) !== null)) ?? []);
   const protection = [...guards.filter(piece => !gear.equipment!.some(p => p.slot === piece.slot && safetyRulesOf(step).some(rule => rule.names.includes(p.name)))), ...standIn];
   const base = wearing(gear, protection);
-  // A fight done with its own weapon (fightMechanics.json) gains nothing from another one.
-  const taken = new Set([...guards.map(piece => piece.slot), ...(stepFightFoes(step).some(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
+  // Fights all done with their own weapon (fightMechanics.json) gain nothing from another one.
+  const taken = new Set([...guards.map(piece => piece.slot), ...(stepFightFoes(step).every(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
   // A bare-handed fight (fightMechanics.json) gains nothing from any piece.
   const bare = stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.bare);
   const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && taken.has('shield')));

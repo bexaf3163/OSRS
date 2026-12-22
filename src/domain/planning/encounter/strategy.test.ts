@@ -393,6 +393,14 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon' && p.name !== 'Bronze scimitar'))).toBe(true);
   });
 
+  it('offers a weapon when only some of the fights bring their own', () => {
+    // Desert Treasure II: without a weapon to add, the route swapped a shield and a two-handed weapon for 400 turns.
+    const mixed: Step = { ...fight, id: 'S99-04', foes: ['Damien Leucurte', 'Moss giant'] };
+    const input = fixture(90, 50000, ['Rune kiteshield'], ['Bronze scimitar', 'Ivandis flail']);
+    const setups = encounterSetups(mixed, input.snapshot, input.prices, false);
+    expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon'))).toBe(true);
+  });
+
   it("lets a shield join a fight done with its own one-handed weapon, after two-handed training", () => {
     const vampyre: Step = { ...fight, id: 'S99-03', foes: ['Damien Leucurte'] };
     const input = fixture(90, 50000, ['Rune 2h sword'], ['Bronze scimitar', 'Rune kiteshield', 'Ivandis flail']);
