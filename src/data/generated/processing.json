@@ -2656,6 +2656,309 @@
       "source": "https://oldschool.runescape.wiki/w/Amulet_of_fury"
     },
     {
+      "id": "enchant-ring-of-recoil",
+      "skill": "magic",
+      "level": 7,
+      "xp": 17.5,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Sapphire ring",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Water rune",
+          "qty": 1,
+          "stacks": true,
+          "staff": "Staff of water"
+        }
+      ],
+      "output": {
+        "name": "Ring of recoil",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Ring_of_recoil"
+    },
+    {
+      "id": "enchant-games-necklace",
+      "skill": "magic",
+      "level": 7,
+      "xp": 17.5,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Sapphire necklace",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Water rune",
+          "qty": 1,
+          "stacks": true,
+          "staff": "Staff of water"
+        }
+      ],
+      "output": {
+        "name": "Games necklace(8)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Games_necklace"
+    },
+    {
+      "id": "enchant-dodgy-necklace",
+      "skill": "magic",
+      "level": 7,
+      "xp": 17.5,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Opal necklace",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Water rune",
+          "qty": 1,
+          "stacks": true,
+          "staff": "Staff of water"
+        }
+      ],
+      "output": {
+        "name": "Dodgy necklace",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Dodgy_necklace"
+    },
+    {
+      "id": "enchant-ring-of-dueling",
+      "skill": "magic",
+      "level": 27,
+      "xp": 37,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Emerald ring",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Air rune",
+          "qty": 3,
+          "stacks": true,
+          "staff": "Staff of air"
+        }
+      ],
+      "output": {
+        "name": "Ring of dueling(8)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Ring_of_dueling"
+    },
+    {
+      "id": "enchant-necklace-of-passage",
+      "skill": "magic",
+      "level": 27,
+      "xp": 37,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Jade necklace",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Air rune",
+          "qty": 3,
+          "stacks": true,
+          "staff": "Staff of air"
+        }
+      ],
+      "output": {
+        "name": "Necklace of passage(5)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Necklace_of_passage"
+    },
+    {
+      "id": "enchant-bracelet-of-slaughter",
+      "skill": "magic",
+      "level": 49,
+      "xp": 59,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Topaz bracelet",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Fire rune",
+          "qty": 5,
+          "stacks": true,
+          "staff": "Staff of fire"
+        }
+      ],
+      "output": {
+        "name": "Bracelet of slaughter",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Bracelet_of_slaughter"
+    },
+    {
+      "id": "enchant-burning-amulet",
+      "skill": "magic",
+      "level": 49,
+      "xp": 59,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Topaz amulet",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Fire rune",
+          "qty": 5,
+          "stacks": true,
+          "staff": "Staff of fire"
+        }
+      ],
+      "output": {
+        "name": "Burning amulet(5)",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Burning_amulet"
+    },
+    {
+      "id": "enchant-phoenix-necklace",
+      "skill": "magic",
+      "level": 57,
+      "xp": 67,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Diamond necklace",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Earth rune",
+          "qty": 10,
+          "stacks": true,
+          "staff": "Staff of earth"
+        }
+      ],
+      "output": {
+        "name": "Phoenix necklace",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Phoenix_necklace"
+    },
+    {
+      "id": "enchant-skills-necklace",
+      "skill": "magic",
+      "level": 68,
+      "xp": 78,
+      "ticks": 3,
+      "facility": null,
+      "tools": [],
+      "members": true,
+      "inputs": [
+        {
+          "name": "Dragon necklace",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Cosmic rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Earth rune",
+          "qty": 15,
+          "stacks": true,
+          "staff": "Staff of earth"
+        },
+        {
+          "name": "Water rune",
+          "qty": 15,
+          "stacks": true,
+          "staff": "Staff of water"
+        }
+      ],
+      "output": {
+        "name": "Skills necklace",
+        "qty": 1
+      },
+      "source": "https://oldschool.runescape.wiki/w/Skills_necklace"
+    },
+    {
       "id": "alch-gold-necklace",
       "skill": "magic",
       "level": 55,
@@ -5494,6 +5797,17 @@
       "enchant-diamond-amulet",
       "enchant-dragonstone-amulet",
       "enchant-onyx-amulet"
+    ],
+    "ma-jewellery": [
+      "enchant-ring-of-recoil",
+      "enchant-games-necklace",
+      "enchant-dodgy-necklace",
+      "enchant-ring-of-dueling",
+      "enchant-necklace-of-passage",
+      "enchant-bracelet-of-slaughter",
+      "enchant-burning-amulet",
+      "enchant-phoenix-necklace",
+      "enchant-skills-necklace"
     ],
     "ma-bolts": [
       "enchant-opal-bolts",

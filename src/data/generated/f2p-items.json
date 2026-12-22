@@ -3978,6 +3978,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Box_trap"
   },
   {
+    "id": 21183,
+    "nameEn": "Bracelet of slaughter",
+    "examine": "Occasionally prevents slayer kill count being decremented.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Bracelet_of_slaughter.png",
+    "value": 2500,
+    "highAlch": 1500,
+    "lowAlch": 1000,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bracelet_of_slaughter"
+  },
+  {
     "id": 2309,
     "nameEn": "Bread",
     "examine": "Nice crispy bread.",
@@ -5640,6 +5651,17 @@
       "Darkmeyer - Lady Nadezhda Shadum's house (1st floor) (members only)"
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bullseye_lantern"
+  },
+  {
+    "id": 21166,
+    "nameEn": "Burning amulet(5)",
+    "examine": "Useful teleports around the wilderness.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Burning_amulet.png",
+    "value": 1250,
+    "highAlch": 750,
+    "lowAlch": 500,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Burning_amulet"
   },
   {
     "id": 2146,
@@ -8859,6 +8881,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Diving_apparatus"
   },
   {
+    "id": 21143,
+    "nameEn": "Dodgy necklace",
+    "examine": "Lets you get away with it - sometimes.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dodgy_necklace.png",
+    "value": 1050,
+    "highAlch": 630,
+    "lowAlch": 420,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dodgy_necklace"
+  },
+  {
     "id": 1573,
     "nameEn": "Doogle leaves",
     "examine": "A tasty herb, good for seasoning.",
@@ -8949,6 +8982,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_harpoon"
+  },
+  {
+    "id": 1664,
+    "nameEn": "Dragon necklace",
+    "examine": "I wonder if this is valuable.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dragon_necklace.png",
+    "value": 18375,
+    "highAlch": 11025,
+    "lowAlch": 7350,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_necklace"
   },
   {
     "id": 241,
@@ -11478,6 +11522,17 @@
     "highAlch": 18,
     "lowAlch": 12,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fruit_blast"
+  },
+  {
+    "id": 3853,
+    "nameEn": "Games necklace(8)",
+    "examine": "An enchanted necklace.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Games_necklace(8).png",
+    "value": 1050,
+    "highAlch": 630,
+    "lowAlch": 420,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Games_necklace"
   },
   {
     "id": 5325,
@@ -15318,6 +15373,24 @@
     "highAlch": 90,
     "lowAlch": 60,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Jade"
+  },
+  {
+    "id": 21093,
+    "nameEn": "Jade necklace",
+    "examine": "I wonder if this is valuable.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Jade_necklace.png",
+    "value": 1275,
+    "highAlch": 765,
+    "lowAlch": 510,
+    "dropSources": [
+      {
+        "monster": "Elite Black Knight",
+        "combatLevel": 138,
+        "rate": "4/122"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Jade_necklace"
   },
   {
     "id": 247,
@@ -19320,6 +19393,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Necklace_mould"
   },
   {
+    "id": 21146,
+    "nameEn": "Necklace of passage(5)",
+    "examine": "This necklace can really take you places.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Necklace_of_passage.png",
+    "value": 1275,
+    "highAlch": 765,
+    "lowAlch": 510,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Necklace_of_passage"
+  },
+  {
     "id": 1733,
     "nameEn": "Needle",
     "examine": "Used with a thread to make clothes.",
@@ -20139,6 +20223,24 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Opal_bolts_(e)"
   },
   {
+    "id": 21090,
+    "nameEn": "Opal necklace",
+    "examine": "I wonder if this is valuable.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Opal_necklace.png",
+    "value": 1050,
+    "highAlch": 630,
+    "lowAlch": 420,
+    "dropSources": [
+      {
+        "monster": "Elite Black Knight",
+        "combatLevel": 138,
+        "rate": "7/122"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Opal_necklace"
+  },
+  {
     "id": 2108,
     "nameEn": "Orange",
     "examine": "A fresh orange.",
@@ -20518,6 +20620,17 @@
     "iconUrl": "https://oldschool.runescape.wiki/images/Phoenix_feather.png",
     "value": 1,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Phoenix_feather"
+  },
+  {
+    "id": 11090,
+    "nameEn": "Phoenix necklace",
+    "examine": "In case of emergency, wear necklace.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Phoenix_necklace.png",
+    "value": 4050,
+    "highAlch": 2430,
+    "lowAlch": 1620,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Phoenix_necklace"
   },
   {
     "id": 1510,
@@ -24377,6 +24490,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_Charos"
   },
   {
+    "id": 2552,
+    "nameEn": "Ring of dueling(8)",
+    "examine": "An enchanted ring.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_dueling(8).png",
+    "value": 1275,
+    "highAlch": 765,
+    "lowAlch": 510,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_dueling"
+  },
+  {
     "id": 2568,
     "nameEn": "Ring of forging",
     "examine": "An enchanted ring.",
@@ -24414,6 +24538,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_life"
+  },
+  {
+    "id": 2550,
+    "nameEn": "Ring of recoil",
+    "examine": "An enchanted ring.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ring_of_recoil.png",
+    "value": 900,
+    "highAlch": 540,
+    "lowAlch": 360,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_recoil"
   },
   {
     "id": 4657,
@@ -27583,6 +27718,17 @@
     "value": 50,
     "highAlch": 30,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Silverlight"
+  },
+  {
+    "id": 11113,
+    "nameEn": "Skills necklace",
+    "examine": "You will need to recharge the necklace at the Legends Guild.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Skills_necklace_(uncharged).png",
+    "value": 20200,
+    "highAlch": 12120,
+    "lowAlch": 8080,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Skills_necklace"
   },
   {
     "id": 3162,
@@ -31758,6 +31904,17 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Tomato"
   },
   {
+    "id": 21114,
+    "nameEn": "Topaz amulet",
+    "examine": "I wonder if I can get this enchanted.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Topaz_amulet.png",
+    "value": 1250,
+    "highAlch": 750,
+    "lowAlch": 500,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Topaz_amulet"
+  },
+  {
     "id": 9336,
     "nameEn": "Topaz bolts",
     "examine": "Topaz tipped Steel crossbow bolts.",
@@ -31778,6 +31935,17 @@
     "highAlch": 14,
     "lowAlch": 9,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Topaz_bolts_(e)"
+  },
+  {
+    "id": 21123,
+    "nameEn": "Topaz bracelet",
+    "examine": "I wonder if this is valuable.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Topaz_bracelet.png",
+    "value": 1500,
+    "highAlch": 900,
+    "lowAlch": 600,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Topaz_bracelet"
   },
   {
     "id": 269,

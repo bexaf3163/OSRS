@@ -1,5 +1,5 @@
 {
- "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18; herblore potions added 2026-12-19; The Fremennik Exiles keg of beer added 2026-12-21; pizza and gem prices read again 2026-12-22",
+ "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18; herblore potions added 2026-12-19; The Fremennik Exiles keg of beer added 2026-12-21; pizza and gem prices read again 2026-12-22; jewellery enchanting items read 2026-12-22",
  "prices": {
   "Amylase crystal": {
    "buy": 397,
@@ -422,8 +422,8 @@
    "sell": 21
   },
   "Cosmic rune": {
-   "buy": 122,
-   "sell": 119
+   "buy": 117,
+   "sell": 113
   },
   "Cowhide": {
    "buy": 120,
@@ -886,8 +886,8 @@
    "sell": 128
   },
   "Sapphire necklace": {
-   "buy": 358,
-   "sell": 349
+   "buy": 405,
+   "sell": 390
   },
   "Emerald necklace": {
    "buy": 555,
@@ -898,8 +898,8 @@
    "sell": 947
   },
   "Diamond necklace": {
-   "buy": 1917,
-   "sell": 1885
+   "buy": 1851,
+   "sell": 1805
   },
   "Rope": {
    "buy": 77,
@@ -1866,8 +1866,8 @@
    "sell": 1751
   },
   "Dodgy necklace": {
-   "buy": 1422,
-   "sell": 1360
+   "buy": 1146,
+   "sell": 1136
   },
   "Dragon arrowtips": {
    "buy": 2691,
@@ -1958,8 +1958,8 @@
    "sell": 595
   },
   "Emerald ring": {
-   "buy": 540,
-   "sell": 503
+   "buy": 569,
+   "sell": 558
   },
   "Essence impling jar": {
    "buy": 2213,
@@ -2502,16 +2502,16 @@
    "sell": 170
   },
   "Ring of dueling(8)": {
-   "buy": 811,
-   "sell": 785
+   "buy": 768,
+   "sell": 750
   },
   "Ring of forging": {
    "buy": 1000,
    "sell": 994
   },
   "Ring of recoil": {
-   "buy": 709,
-   "sell": 700
+   "buy": 795,
+   "sell": 775
   },
   "Ring of the elements": {
    "buy": 776564,
@@ -2570,8 +2570,8 @@
    "sell": 408
   },
   "Sapphire ring": {
-   "buy": 343,
-   "sell": 339
+   "buy": 391,
+   "sell": 380
   },
   "Saradomin brew(2)": {
    "buy": 2700,
@@ -2598,8 +2598,8 @@
    "sell": 19417
   },
   "Skills necklace": {
-   "buy": 11611,
-   "sell": 11610
+   "buy": 11820,
+   "sell": 11805
   },
   "Skills necklace(6)": {
    "buy": 12260,
@@ -3752,6 +3752,46 @@
    "buy": 2800,
    "sell": 821,
    "volume": 76
+  },
+  "Games necklace(8)": {
+   "buy": 720,
+   "sell": 703
+  },
+  "Opal necklace": {
+   "buy": 727,
+   "sell": 720
+  },
+  "Jade necklace": {
+   "buy": 865,
+   "sell": 755
+  },
+  "Necklace of passage(5)": {
+   "buy": 2002,
+   "sell": 1795
+  },
+  "Topaz bracelet": {
+   "buy": 1405,
+   "sell": 1390
+  },
+  "Bracelet of slaughter": {
+   "buy": 1943,
+   "sell": 1869
+  },
+  "Topaz amulet": {
+   "buy": 1494,
+   "sell": 1405
+  },
+  "Burning amulet(5)": {
+   "buy": 1986,
+   "sell": 1840
+  },
+  "Phoenix necklace": {
+   "buy": 2073,
+   "sell": 2021
+  },
+  "Dragon necklace": {
+   "buy": 11128,
+   "sell": 11000
   }
  }
 }

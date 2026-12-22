@@ -2607,6 +2607,29 @@
       "place": "Grand Exchange"
     },
     {
+      "id": "ma-jewellery",
+      "skill": "magic",
+      "from": 7,
+      "to": null,
+      "name": "Enchant Members jewellery",
+      "members": true,
+      "needs": [
+        {
+          "type": "skill",
+          "skill": "magic",
+          "min": 7
+        }
+      ],
+      "act": "cast|casts",
+      "effort": "medium",
+      "cost": "profit",
+      "risk": "none",
+      "where": "At the Grand Exchange bank: buy the unenchanted ring, necklace or bracelet and the runes, and cast by the bank",
+      "note": "Lvl-1 Enchant (7) makes rings of recoil, games and dodgy necklaces; Lvl-2 (27) rings of dueling and necklaces of passage; Lvl-3 (49) bracelets of slaughter and burning amulets; Lvl-4 (57) phoenix necklaces; Lvl-5 (68) skills necklaces. The model picks by current prices. OSRS Wiki recipe pages, checked 2026-12-22.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training",
+      "place": "Grand Exchange"
+    },
+    {
       "id": "ra-lumb",
       "skill": "ranged",
       "from": 1,

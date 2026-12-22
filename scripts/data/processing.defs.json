@@ -751,6 +751,69 @@
       "members": true
     },
     {
+      "id": "enchant-ring-of-recoil",
+      "page": "Ring of recoil",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-games-necklace",
+      "page": "Games necklace",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-dodgy-necklace",
+      "page": "Dodgy necklace",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-ring-of-dueling",
+      "page": "Ring of dueling",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-necklace-of-passage",
+      "page": "Necklace of passage",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-bracelet-of-slaughter",
+      "page": "Bracelet of slaughter",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-burning-amulet",
+      "page": "Burning amulet",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-phoenix-necklace",
+      "page": "Phoenix necklace",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "enchant-skills-necklace",
+      "page": "Skills necklace",
+      "skill": "magic",
+      "facility": null,
+      "members": true
+    },
+    {
       "id": "alch-gold-necklace",
       "page": "Gold necklace",
       "skill": "magic",
@@ -1703,6 +1766,17 @@
       "enchant-diamond-amulet",
       "enchant-dragonstone-amulet",
       "enchant-onyx-amulet"
+    ],
+    "ma-jewellery": [
+      "enchant-ring-of-recoil",
+      "enchant-games-necklace",
+      "enchant-dodgy-necklace",
+      "enchant-ring-of-dueling",
+      "enchant-necklace-of-passage",
+      "enchant-bracelet-of-slaughter",
+      "enchant-burning-amulet",
+      "enchant-phoenix-necklace",
+      "enchant-skills-necklace"
     ],
     "ma-bolts": [
       "enchant-opal-bolts",
