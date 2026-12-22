@@ -17,8 +17,11 @@ const STEPS = JSON.parse(readFileSync(`${root}src/data/authored/steps.json`, 'ut
 const QUESTS = new Set(STEPS.map((s) => s.title));
 const METHODS = (JSON.parse(readFileSync(`${root}src/data/authored/trainingMethods.json`, 'utf8')) as { methods: { skill: string | string[]; npcNames?: string[] }[] }).methods;
 const COMBAT = new Set(['attack', 'strength', 'defence', 'ranged', 'magic']);
+const MECHANICS = (JSON.parse(readFileSync(`${root}src/data/authored/fightMechanics.json`, 'utf8')) as { foes: Record<string, { url: string; company?: { foe: string }[] }> }).foes;
+/** A foe without a page of its own is a tab of the page its fight rules cite (Mudfoot's Big Adventure's three outlaws). */
+const CITED = (name: string) => decodeURIComponent(MECHANICS[name]?.url.split('/w/')[1] ?? '').replace(/_/g, ' ');
 /** Opponents a fight's mechanics say come first (fightMechanics.json company): estimated with it, so their numbers are needed too. */
-const COMPANY = Object.values((JSON.parse(readFileSync(`${root}src/data/authored/fightMechanics.json`, 'utf8')) as { foes: Record<string, { company?: { foe: string }[] }> }).foes)
+const COMPANY = Object.values(MECHANICS)
   .flatMap((m) => (m.company ?? []).map((c) => c.foe));
 /** The Money engine's combat methods (fundingMethods.json): their kills are timed by the same estimate (abyssal walkers for a pouch). */
 const FUNDING_FOES = (JSON.parse(readFileSync(`${root}src/data/authored/fundingMethods.json`, 'utf8')) as { methods: { combat?: { foe: string } }[] }).methods
@@ -91,7 +94,7 @@ const problems: string[] = [];
 for (const page of PAGES) {
   // A route name "Foe (Quest)" with no page of its own is that foe under the quest's own fight rules (Hopespear's Will refights the Land of the Goblins priests bare-handed).
   const own = /^(.*) \(([^)]+)\)$/.exec(page);
-  const f = fields(await wikitext(page).catch((e) => (own && QUESTS.has(own[2]) ? wikitext(own[1]) : Promise.reject(e))), own?.[2]);
+  const f = fields(await wikitext(page).catch((e) => (own && QUESTS.has(own[2]) ? wikitext(own[1]) : own && CITED(page) ? wikitext(CITED(page)) : Promise.reject(e))), own?.[2]);
   const versions: string[] = [];
   for (let i = 1; f.has(`version${i}`); i++) versions.push(f.get(`version${i}`)!);
   const at = (key: string, i: number) => f.get(`${key}${i + 1}`) ?? f.get(key);

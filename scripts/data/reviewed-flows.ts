@@ -866,4 +866,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The hallowed flail is made from the blisterwood one; every tool and the supplies in Vampyrium come from the quest.
   'The Blood Moon Rises': { revision: 15436903, flow: { consumes: [{ name: 'Blisterwood flail', count: 1 }, { name: 'Mind rune', count: 150 }, { name: 'Air rune', count: 300 }],
     receives: [{ name: 'Hallowed flail', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  "Mudfoot's Big Adventure": { revision: 15420607, flow: { consumes: [], receives: [{ name: 'Shortbow', count: 1, when: 'complete' }, { name: 'Bronze arrow', count: 80, when: 'complete' },
+    { name: 'Staff', count: 1, when: 'complete' }, { name: 'Mind rune', count: 80, when: 'complete' }, { name: 'Air rune', count: 80, when: 'complete' },
+    { name: 'Iron scimitar', count: 1, when: 'complete' }, { name: 'Iron kiteshield', count: 1, when: 'complete' }],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

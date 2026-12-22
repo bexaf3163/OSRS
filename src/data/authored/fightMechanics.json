@@ -1941,6 +1941,32 @@
         "Your hits on him stop at 26 to 28."
       ]
     },
+    "Outlaw (Ranger)": {
+      "url": "https://oldschool.runescape.wiki/w/Outlaw_(Mudfoot's_Big_Adventure)",
+      "facts": [
+        "The first outlaw (level 6, 9 Hitpoints) shoots for up to 2 and is weakest to stab (OSRS Wiki Outlaw (Mudfoot's Big Adventure)). He drops a shortbow and 80 bronze arrows."
+      ]
+    },
+    "Outlaw (Mage)": {
+      "url": "https://oldschool.runescape.wiki/w/Outlaw_(Mudfoot's_Big_Adventure)",
+      "ammo": {
+        "item": "Bronze arrow",
+        "bow": "Shortbow"
+      },
+      "facts": [
+        "The second outlaw (level 6, 9 Hitpoints) casts for up to 2 and is weakest to Ranged (OSRS Wiki Outlaw (Mudfoot's Big Adventure)). The bow of the first outlaw suits him. He drops a staff, 80 mind runes and 80 air runes."
+      ]
+    },
+    "Outlaw (Warrior)": {
+      "url": "https://oldschool.runescape.wiki/w/Outlaw_(Mudfoot's_Big_Adventure)",
+      "ammo": {
+        "item": "Bronze arrow",
+        "bow": "Shortbow"
+      },
+      "facts": [
+        "The last outlaw (level 8, 15 Hitpoints) prays Protect from Melee, so the estimate shoots him with the bow of the first outlaw (OSRS Wiki Mudfoot's Big Adventure). Wind Strike works too."
+      ]
+    },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",

@@ -4,12 +4,13 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-150 stages: 122 retained, 27 revised, 0 with a branch, 1 deferred.
+151 stages: 123 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
 | S1-06 The Restless Ghost | avoid | no | Skeleton (13) | run | - | - | Retain |
 | S1-07 Misthalin Mystery | not-combat | yes | - | none | - | - | Retain |
+| S1-14 Mudfoot's Big Adventure | quest-fight | yes | Outlaw (Ranger) (6), Outlaw (Mage) (6), Outlaw (Warrior) (8) | other | Outlaw (Ranger), Outlaw (Mage), Outlaw (Warrior) | Trout 3 | Retain |
 | S2-03 Witch's Potion | incidental | yes | Rat (1), Giant rat (3) | melee | - | - | Retain |
 | S2-07 The Knight's Sword | avoid | yes | Ice giant (53), Ice warrior (57) | run | - | Trout 10 | Deferred |
 | S2-08 Vampyre Slayer | quest-fight | yes | Count Draynor (34) | melee | Count Draynor | Trout 10 | Revised |
@@ -187,6 +188,28 @@ Quest stage lines: 7.4.
 Evidence:
 
 - Quest stage line 7.4: "no actual combat occurs".
+
+## S1-14 Mudfoot's Big Adventure
+
+**Retain.** Mudfoot's Big Adventure: three outlaws one after another, for an introduction to the combat triangle.
+
+Quest stage lines: 1.0, 1.1, 1.3.
+
+Assumptions:
+
+- The bow and arrows of the first outlaw are used on the other two, as the quest suggests.
+
+Alternatives:
+
+- Wind Strike with the staff and runes of the second outlaw suits the last one best.
+
+Changed:
+
+- 2.264.0: new quest.
+
+Evidence:
+
+- OSRS Wiki Mudfoot's Big Adventure (rev 15420607) and Outlaw (Mudfoot's Big Adventure), read 2026-12-22.
 
 ## S2-03 Witch's Potion
 
@@ -3555,7 +3578,7 @@ Alternatives:
 
 Changed:
 
-- 2.265.0: new quest.
+- 2.264.0: new quest.
 
 Evidence:
 

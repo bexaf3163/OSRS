@@ -51,7 +51,7 @@ def registered(title):
     name = SUBQUESTS.get(title) or re.sub(r'[^A-Z0-9]+', '_', title.upper().replace("'", '').replace('.', '')).strip('_')
     # Subquests (Recipe for Disaster) carry a display name and keywords before their variable.
     # A quest RuneLite does not list yet names its completion value after the variable (A Ruff Situation: 120).
-    line = re.search(r'^\s*%s\(new (\w+)\(\),.*?(QuestVarPlayer|QuestVarbits)\.(\w+),(?: \d+,)?\s+QuestDetails\.Type\.(\w+),' % name,
+    line = re.search(r'^\s*%s\(\s*new (\w+)\(\),.*?(QuestVarPlayer|QuestVarbits)\.(\w+),(?: \d+,)?\s+QuestDetails\.Type\.(\w+),' % name,
                      open(ENUM, encoding='utf-8').read(), re.M)
     if not line:
         sys.exit('%s: no %s in QuestHelperQuest.java' % (title, name))

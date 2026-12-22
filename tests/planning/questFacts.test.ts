@@ -8,8 +8,8 @@ describe('revision-backed quest facts', () => {
   it('preserves executable authored IDs and only actual quest prerequisites in an acyclic graph', () => {
     const items = questFactsJson.items;
     // 191 quests and two activity steps: the first farming contract (A New Leaf needs it) and Knight Waves.
-    expect(items.length).toBe(211);
-    expect(items.filter(q => !q.members).length).toBe(23);
+    expect(items.length).toBe(212);
+    expect(items.filter(q => !q.members).length).toBe(24);
     // Members cards write prerequisites as "Completion of [[A]]" or a list under "Completion of the following quests".
     expect(items.find(q => q.id === 'Nature Spirit')!.requirements.quests).toEqual(['Priest in Peril', 'The Restless Ghost']);
     expect(items.find(q => q.id === 'Monkey Madness I')!.requirements.quests).toEqual(['The Grand Tree', 'Tree Gnome Village']);

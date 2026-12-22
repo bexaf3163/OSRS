@@ -695,6 +695,87 @@
     ]
   },
   {
+    "id": "S1-14",
+    "stage": 1,
+    "type": "quest",
+    "title": "Mudfoot's Big Adventure",
+    "qp": 1,
+    "requires": [],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mudfoot's_Big_Adventure",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Mudfoot's_Big_Adventure/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3219,3239,0",
+    "mapLocation": {
+      "x": 3219,
+      "y": 3239,
+      "plane": 0,
+      "label": "Captain Harlan"
+    },
+    "npc": {
+      "nameEn": "Captain Harlan",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Captain_Harlan"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Shortbow",
+        "amount": 1,
+        "howToGet": "The first outlaw drops it. Any bow works.",
+        "wikiItemId": 841,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+      },
+      {
+        "nameEn": "Bronze arrow",
+        "amount": 80,
+        "howToGet": "The first outlaw drops them with the bow.",
+        "wikiItemId": 882,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png"
+      },
+      {
+        "nameEn": "Trout",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange: Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 333,
+        "heals": 7,
+        "anyOf": [
+          "Salmon",
+          "Tuna",
+          "Lobster",
+          "Swordfish"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Trout.png"
+      }
+    ],
+    "foes": [
+      "Outlaw (Ranger)",
+      "Outlaw (Mage)",
+      "Outlaw (Warrior)"
+    ],
+    "reward": "1 QP, 500 Coins, 4 lamps of 500 XP for any combat skill or Prayer, a shortbow with 80 bronze arrows, a staff with 80 mind and 80 air runes, and an iron scimitar with a kiteshield.",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Captain Harlan"
+      ],
+      "dialogChoices": [
+        "Do you need help with anything?",
+        "Yes.",
+        "So, about those thieves...",
+        "All of those thieves have been dealt with."
+      ],
+      "highlightItems": [
+        "Shortbow",
+        "Bronze arrow",
+        "Trout"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Mudfoot's Big Adventure"
+      }
+    }
+  },
+  {
     "id": "S2-02",
     "stage": 2,
     "type": "quest",
@@ -3300,7 +3381,7 @@
       "floor": "Ground floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Oziach"
     },
-    "reward": "2 QP, 18,650 XP each in Defence and Strength, the right to wear the Rune platebody and the Green d'hide body. All 46 points of F2P quests are collected!",
+    "reward": "2 QP, 18,650 XP each in Defence and Strength, the right to wear the Rune platebody and the Green d'hide body. All 47 points of F2P quests are collected!",
     "doneWhen": "Dragon Slayer I is complete: Oziach has taken Elvarg's head. The Rune platebody (Defence 40, 84,500 gp) is optional.",
     "inGame": {
       "npcNames": [

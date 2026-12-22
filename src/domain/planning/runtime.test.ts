@@ -293,7 +293,7 @@ describe('different characters through the integrated runtime (brief 39 counterf
   it('a quest\'s later fights are proven by a modelled way to win them: Dragon Slayer starts, its fights priced by the fight model', () => {
     // The quest hands over the Maze key (S5-01) and the Anti-dragon shield on the way: they cannot be ready before it starts.
     const quest = questCatalogue.find(q => q.id === 'Dragon Slayer I')!;
-    const stats = { attack: 40, strength: 40, defence: 40, hitpoints: 40, magic: 20 };
+    const stats = { attack: 40, strength: 40, defence: 40, hitpoints: 40, magic: 20, ranged: 20 };
     const base = { ...counted(lumbridge, [], { stats, coins: 100_000 }), questPoints: { known: true, value: quest.requirements.questPoints ?? 0, source: 'game' } } as PlanningSnapshot;
     const equipment = ['Mithril scimitar', 'Mithril full helm', 'Mithril platebody', 'Mithril platelegs'].map(name => {
       const piece = gearPieceByName(name)!;

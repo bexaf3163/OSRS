@@ -13,11 +13,11 @@ describe('quest points', () => {
     expect(questPoints(f2p, emptyProgress(), BASE_QP)).toBe(1);
   });
 
-  it('F2P — 46 points, with membership — 255', () => {
-    expect(maxQpFor('f2p')).toBe(46);
-    expect(maxQpFor('members')).toBe(345);
+  it('F2P — 47 points, with membership — 255', () => {
+    expect(maxQpFor('f2p')).toBe(47);
+    expect(maxQpFor('members')).toBe(346);
     const all = Object.fromEntries(f2p.map((s) => [s.id, 'done' as const]));
-    expect(questPoints(f2p, withSteps(all), BASE_QP)).toBe(46);
+    expect(questPoints(f2p, withSteps(all), BASE_QP)).toBe(47);
   });
 
   it('completed quests add their points, non-quests — nothing', () => {

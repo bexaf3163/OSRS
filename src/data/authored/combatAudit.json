@@ -49,6 +49,52 @@
       ]
     },
     {
+      "stepId": "S1-14",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "other",
+      "objective": "Mudfoot's Big Adventure: three outlaws one after another, for an introduction to the combat triangle.",
+      "enemies": [
+        {
+          "name": "Outlaw (Ranger)",
+          "level": 6,
+          "maxHit": 2,
+          "table": true
+        },
+        {
+          "name": "Outlaw (Mage)",
+          "level": 6,
+          "maxHit": 2,
+          "table": true
+        },
+        {
+          "name": "Outlaw (Warrior)",
+          "level": 8,
+          "maxHit": 2,
+          "table": true
+        }
+      ],
+      "lines": [
+        "1.0",
+        "1.1",
+        "1.3"
+      ],
+      "assumptions": [
+        "The bow and arrows of the first outlaw are used on the other two, as the quest suggests."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Wind Strike with the staff and runes of the second outlaw suits the last one best."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.264.0: new quest."
+      ],
+      "evidence": [
+        "OSRS Wiki Mudfoot's Big Adventure (rev 15420607) and Outlaw (Mudfoot's Big Adventure), read 2026-12-22."
+      ]
+    },
+    {
       "stepId": "S2-03",
       "kind": "incidental",
       "mandatory": true,
@@ -5621,7 +5667,7 @@
       ],
       "decision": "retain",
       "changed": [
-        "2.265.0: new quest."
+        "2.264.0: new quest."
       ],
       "evidence": [
         "OSRS Wiki The Blood Moon Rises (rev 15436903), Lowerniel Drakan, Wyrd, Vyrewatch Sentinel, Hallowed flail and Blisterwood flail, read 2026-12-22."

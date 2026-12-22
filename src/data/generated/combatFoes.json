@@ -3,6 +3,76 @@
   "generatedAt": "2026-12-22",
   "foes": [
     {
+      "name": "Outlaw (Ranger)",
+      "version": "Before confrontation",
+      "combat": 6,
+      "members": false,
+      "hitpoints": 9,
+      "attackLevel": 6,
+      "strengthLevel": 1,
+      "defenceLevel": 3,
+      "magicLevel": 2,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 2,
+        "slash": 6,
+        "crush": 6,
+        "magic": 10,
+        "ranged": 8
+      },
+      "attackStyle": "ranged",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Outlaw (Mage)",
+      "version": "Before confrontation",
+      "combat": 6,
+      "members": false,
+      "hitpoints": 9,
+      "attackLevel": 1,
+      "strengthLevel": 1,
+      "defenceLevel": 3,
+      "magicLevel": 6,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 10,
+        "slash": 10,
+        "crush": 10,
+        "magic": 12,
+        "ranged": 2
+      },
+      "attackStyle": "magic",
+      "maxHit": 2,
+      "speedTicks": 5,
+      "aggressive": true,
+      "magicBonus": 0
+    },
+    {
+      "name": "Outlaw (Warrior)",
+      "version": "Before confrontation",
+      "combat": 8,
+      "members": false,
+      "hitpoints": 15,
+      "attackLevel": 6,
+      "strengthLevel": 6,
+      "defenceLevel": 3,
+      "magicLevel": 2,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 8,
+        "slash": 8,
+        "crush": 6,
+        "magic": -5,
+        "ranged": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 2,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Count Draynor",
       "combat": 34,
       "members": false,

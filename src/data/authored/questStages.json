@@ -2441,6 +2441,379 @@
     }
    ]
   },
+  "S1-14": {
+   "var": [
+    "varbit",
+    16779
+   ],
+   "route": [
+    {
+     "title": "The theft",
+     "steps": [
+      "Talk to Captain Harlan outside the Lumbridge general store. Dialogue: \"Do you need help with anything?\", then \"Yes.\"",
+      "Talk to Mudfoot, the goblin in blue armour, at the house south of the cow field. Put a pet away first, because he follows you.",
+      "Confront the outlaw outside the general store, and ask Captain Harlan: \"So, about those thieves...\""
+     ]
+    },
+    {
+     "title": "The outlaws",
+     "steps": [
+      "Go north to the chicken field on the path to the windmill, talk to Mudfoot and kill the first outlaw. Pick up the shortbow and the arrows.",
+      "Go south to the H.A.M. hideout and kill the outlaw with the staff. Pick up the staff and the runes.",
+      "Go to the Lumbridge graveyard with the bow in your hands. The last outlaw prays against melee, so shoot him or cast Wind Strike.",
+      "Talk to Mudfoot after each fight. If you leave, he waits where the last fight was."
+     ]
+    },
+    {
+     "title": "The bounty",
+     "steps": [
+      "Tell Captain Harlan: \"All of those thieves have been dealt with.\""
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Captain Harlan outside the Lumbridge general store. Dialogue: \"Do you need help with anything?\", then \"Yes.\"",
+       "s": "Talk to Captain Harlan by the Lumbridge general store",
+       "k": "talkToHarlan",
+       "at": [
+        3216,
+        3240,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16821
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to Mudfoot, the goblin in blue armour, at the house south of the cow field. He follows you, so put a pet away first.",
+       "s": "Talk to Mudfoot, the goblin in blue armour",
+       "k": "talkToMudfoot",
+       "at": [
+        3247,
+        3250,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16829
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Talk to Mudfoot, the goblin in blue armour, at the house south of the cow field. He follows you, so put a pet away first.",
+       "s": "Talk to Mudfoot, the goblin in blue armour",
+       "k": "talkToMudfoot",
+       "at": [
+        3247,
+        3250,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16829
+        ]
+       }
+      },
+      {
+       "t": "Confront the outlaw that walks round outside the general store.",
+       "s": "Confront the outlaw that walks round outside the general store.",
+       "k": "confrontRangerOutlaw",
+       "at": [
+        3219,
+        3247,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16835
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Talk to Captain Harlan about the outlaw. Dialogue: \"So, about those thieves...\" He can give you a bronze shortsword and a wooden shield.",
+       "s": "Ask Captain Harlan: \"So, about those thieves...\"",
+       "k": "talkToHarlanAboutTheRangerOutlaw",
+       "at": [
+        3216,
+        3240,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16821
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Mudfoot by the chicken field on the path to the windmill, and kill the outlaw with the bow. Stab hits him best.",
+       "s": "Talk to Mudfoot by the chicken field and kill the outlaw",
+       "k": "fightRangerOutlaw",
+       "at": [
+        3170,
+        3287,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16830
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Pick up the shortbow and the arrows, then talk to Mudfoot.",
+       "s": "Pick up the shortbow and the arrows, then talk to Mudfoot.",
+       "k": "speakAfterRangerOutlaw",
+       "at": [
+        3170,
+        3287,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16830
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to Mudfoot by the chicken field, so he follows you again.",
+       "s": "Talk to Mudfoot by the chicken field, so he follows you again.",
+       "k": "talkToMudfootByWindmill",
+       "at": [
+        3170,
+        3287,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16830
+        ]
+       }
+      },
+      {
+       "t": "Confront the outlaw with the staff by the H.A.M. hideout, west of Lumbridge Castle. Ranged hits him best.",
+       "s": "Kill the outlaw with the staff by the H.A.M. hideout",
+       "k": "fightMageOutlaw",
+       "at": [
+        3171,
+        3241,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16839
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Confront the outlaw with the staff by the H.A.M. hideout, west of Lumbridge Castle. Ranged hits him best.",
+       "s": "Kill the outlaw with the staff by the H.A.M. hideout",
+       "k": "fightMageOutlaw",
+       "at": [
+        3171,
+        3241,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16839
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Pick up the staff and the runes, then talk to Mudfoot.",
+       "s": "Pick up the staff and the runes, then talk to Mudfoot.",
+       "k": "speakAfterMageOutlaw",
+       "at": [
+        3171,
+        3241,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16830
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to Mudfoot by the H.A.M. hideout, so he follows you again.",
+       "s": "Talk to Mudfoot by the H.A.M. hideout, so he follows you again.",
+       "k": "talkToMudfootByHideout",
+       "at": [
+        3174,
+        3240,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16830
+        ]
+       }
+      },
+      {
+       "t": "Confront the last outlaw in the Lumbridge graveyard. He prays against melee, so shoot him with the bow or cast Wind Strike.",
+       "s": "Kill the last outlaw with the bow or Wind Strike",
+       "k": "fightMeleeOutlaw",
+       "at": [
+        3244,
+        3195,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16842
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Confront the last outlaw in the Lumbridge graveyard. He prays against melee, so shoot him with the bow or cast Wind Strike.",
+       "s": "Kill the last outlaw with the bow or Wind Strike",
+       "k": "fightMeleeOutlaw",
+       "at": [
+        3244,
+        3195,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16842
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Pick up the iron scimitar and the shield, then talk to Mudfoot.",
+       "s": "Pick up the iron scimitar and the shield, then talk to Mudfoot.",
+       "k": "speakAfterMeleeOutlaw",
+       "at": [
+        3244,
+        3195,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16830
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Talk to Mudfoot by the Lumbridge graveyard, so he follows you again.",
+       "s": "Talk to Mudfoot by the Lumbridge graveyard, so he follows you again.",
+       "k": "talkToMudfootByGraveyard",
+       "at": [
+        3243,
+        3198,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16830
+        ]
+       }
+      },
+      {
+       "t": "Talk to Captain Harlan. Dialogue: \"All of those thieves have been dealt with.\"",
+       "s": "Tell Captain Harlan the thieves have been dealt with",
+       "k": "finishQuest",
+       "at": [
+        3216,
+        3240,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16821
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Captain Harlan. Dialogue: \"All of those thieves have been dealt with.\"",
+       "s": "Tell Captain Harlan the thieves have been dealt with",
+       "k": "finishQuest",
+       "at": [
+        3216,
+        3240,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16821
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
   "S2-02": {
    "var": [
     "varp",

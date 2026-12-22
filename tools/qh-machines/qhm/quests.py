@@ -2,7 +2,7 @@
 
 QUESTS = {
     'S1-03': ('CooksAssistant', 'varp', 29), 'S1-04': ('SheepShearer', 'varp', 179), 'S1-05': ('XMarksTheSpot', 'varbit', 8063),
-    'S1-06': ('TheRestlessGhost', 'varp', 107), 'S1-07': ('MisthalinMystery', 'varbit', 3468), 'S2-02': ('ImpCatcher', 'varp', 160),
+    'S1-06': ('TheRestlessGhost', 'varp', 107), 'S1-07': ('MisthalinMystery', 'varbit', 3468), 'S1-14': ('MudfootsBigAdventure', 'varbit', 16779), 'S2-02': ('ImpCatcher', 'varp', 160),
     'S2-03': ('WitchsPotion', 'varp', 67), 'S2-05': ('RomeoAndJuliet', 'varp', 144), 'S2-06': ('RuneMysteries', 'varp', 63),
     'S2-07': ('TheKnightsSword', 'varp', 122), 'S2-08': ('VampyreSlayer', 'varp', 178), 'S2-09': ('PiratesTreasure', 'varp', 71),
     'S2-10': ('PrinceAliRescue', 'varp', 273), 'S2-11': ('ErnestTheChicken', 'varp', 32), 'S2-12': ('GoblinDiplomacy', 'varbit', 2378),
