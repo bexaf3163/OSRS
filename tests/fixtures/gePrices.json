@@ -3720,10 +3720,10 @@
   "Oak sapling": {
    "buy": 1666,
    "sell": 1054
+  },
+  "Dragon boots": {
+   "buy": 165348,
+   "sell": 163917
   }
- },
- "Dragon boots": {
-  "buy": 165348,
-  "sell": 163917
  }
 }
