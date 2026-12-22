@@ -4211,20 +4211,6 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Chocolate_dust.png"
       },
       {
-        "nameEn": "Chocolate bar",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Food Store in Port Sarim for 10 gp.",
-        "wikiItemId": 1973,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Chocolate_bar.png"
-      },
-      {
-        "nameEn": "Knife",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Funch's Fine Groceries in Grand Tree for 6 gp.",
-        "wikiItemId": 946,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
-      },
-      {
         "nameEn": "Bucket of milk",
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange, or from Culinaromancer's Chest in Lumbridge Castle basement for 6 gp.",
@@ -4440,20 +4426,6 @@
         "howToGet": "Buy on the Grand Exchange.",
         "wikiItemId": 1552,
         "iconUrl": "https://oldschool.runescape.wiki/images/Seasoned_sardine.png"
-      },
-      {
-        "nameEn": "Raw sardine",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Gerrant's Fishy Business in Port Sarim for 10 gp.",
-        "wikiItemId": 327,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Raw_sardine.png"
-      },
-      {
-        "nameEn": "Doogle leaves",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange.",
-        "wikiItemId": 1573,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Doogle_leaves.png"
       }
     ],
     "reward": "1 QP, 1,525 Cooking XP",
@@ -6642,13 +6614,6 @@
         "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 6 gp.",
         "wikiItemId": 1929,
         "iconUrl": "https://oldschool.runescape.wiki/images/Bucket_of_water.png"
-      },
-      {
-        "nameEn": "Jug of water",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 1 gp.",
-        "wikiItemId": 1937,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Jug_of_water.png"
       }
     ],
     "reward": "1 QP, 1,000 Firemaking XP",

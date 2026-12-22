@@ -908,4 +908,109 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // Gillie gives the amulet and the lamp after the quest.
   'The Ides of Milk': { revision: 15401692, flow: { consumes: [],
     receives: [], unknownItems: ['The groats principles', 'Milk sample'], uncertainReceipts: ['Cowbell amulet', 'Magic lamp'], partialDelivery: false, fromStartOnly: true } },
+  // The brew costs 5 coins; the spells of the fights use the runes. The Khazard armour is kept.
+  'Fight Arena': { revision: 15438624, flow: { consumes: [{ name: 'Coins', count: 5 }, { name: 'Chaos rune', count: 60 }, { name: 'Air rune', count: 180 }],
+    receives: [], unknownItems: ['Khali brew', 'Khazard helmet', 'Khazard armour'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Montai takes the logs; the spells use the runes.
+  'Tree Gnome Village': { revision: 15351851, flow: { consumes: [{ name: 'Logs', count: 6 }, { name: 'Chaos rune', count: 50 }, { name: 'Air rune', count: 150 }],
+    receives: [{ name: 'Gnome amulet', count: 1, when: 'complete' }], unknownItems: ['Orb of protection', 'Orbs of protection'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Only the spells use anything up.
+  'The Grand Tree': { revision: 15343831, flow: { consumes: [{ name: 'Chaos rune', count: 50 }, { name: 'Air rune', count: 150 }],
+    receives: [], unknownItems: ['Bark sample', 'Translation book', 'Lumber order', "Glough's key", 'Daconia rock'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Sanfew takes the four meats after the cauldron.
+  'Druidic Ritual': { revision: 15405943, flow: { consumes: [{ name: 'Raw bear meat', count: 1 }, { name: 'Raw rat meat', count: 1 }, { name: 'Raw beef', count: 1 }, { name: 'Raw chicken', count: 1 }],
+    receives: [], unknownItems: ['Enchanted bear', 'Enchanted rat', 'Enchanted beef', 'Enchanted chicken'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The mouse takes the cheese; the gloves are kept.
+  "Witch's House": { revision: 15386155, flow: { consumes: [{ name: 'Cheese', count: 1 }],
+    receives: [], unknownItems: ['Door key', 'Magnet', 'Ball'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The mask, the mud, the pipe and the hangover cure use the items up; the spade is kept.
+  'Plague City': { revision: 15421949, flow: { consumes: [{ name: 'Dwellberries', count: 1 }, { name: 'Rope', count: 1 }, { name: 'Bucket of water', count: 1 }, { name: 'Chocolate dust', count: 1 }, { name: 'Bucket of milk', count: 1 }, { name: 'Snape grass', count: 1 }],
+    receives: [{ name: 'Ardougne teleport scroll', count: 1, when: 'complete' }], unknownItems: ['Hangover cure', 'Picture', 'Gas mask', 'Warrant'], uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: true } },
+  // Doctor Orbon sells the plague suit for 100 coins.
+  'Sheep Herder': { revision: 15422087, flow: { consumes: [{ name: 'Coins', count: 100 }],
+    receives: [], unknownItems: ['Plague jacket', 'Plague trousers', 'Sheep feed', 'Cattleprod'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Cedric takes the water and the logs.
+  "Monk's Friend": { revision: 15240952, flow: { consumes: [{ name: 'Jug of water', count: 1 }, { name: 'Logs', count: 1 }],
+    receives: [{ name: 'Law rune', count: 8, when: 'complete' }], unknownItems: ["Child's blanket"], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The boys take the coins and the cat takes the milk and the sardine.
+  "Gertrude's Cat": { revision: 15374007, flow: { consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Coins', count: 100 }, { name: 'Seasoned sardine', count: 1 }],
+    receives: [{ name: 'Chocolate cake', count: 1, when: 'complete' }, { name: 'Stew', count: 1, when: 'complete' }], unknownItems: ["Fluffs' kitten", 'Pet kitten'], uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: true } },
+  // Bonzo takes 5 coins and the garlic goes into the pipe; the spade and rod are kept.
+  'Fishing Contest': { revision: 15421950, flow: { consumes: [{ name: 'Coins', count: 5 }, { name: 'Garlic', count: 1 }],
+    receives: [], unknownItems: ['Red vine worm', 'Fishing pass', 'Raw giant carp', 'Fishing trophy'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Trufitus takes the herbs found during the quest.
+  'Jungle Potion': { revision: 15390159, flow: { consumes: [],
+    receives: [], unknownItems: ['Snake weed', 'Ardrigal', 'Sito foil', 'Volencia moss', "Rogue's purse"], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Holgart mends the boat with the swamp paste.
+  'Sea Slug': { revision: 15421953, flow: { consumes: [{ name: 'Swamp paste', count: 1 }],
+    receives: [{ name: 'Oyster pearls', count: 1, when: 'complete' }], unknownItems: ['Unlit torch', 'Lit torch', 'Broken glass', 'Damp sticks', 'Dry sticks'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The professor takes everything. The second reward depends on the star sign.
+  'Observatory Quest': { revision: 15437719, flow: { consumes: [{ name: 'Plank', count: 3 }, { name: 'Bronze bar', count: 1 }, { name: 'Molten glass', count: 1 }],
+    receives: [{ name: 'Uncut sapphire', count: 1, when: 'complete' }], unknownItems: ['Goblin kitchen key', 'Lens mould', 'Observatory lens'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The guide takes the tea, a student the opal, the winches the ropes, and the explosive the vial and charcoal.
+  'The Dig Site': { revision: 15438935, flow: { consumes: [{ name: 'Vial', count: 1 }, { name: 'Cup of tea', count: 1 }, { name: 'Rope', count: 2 }, { name: 'Opal', count: 1 }, { name: 'Charcoal', count: 1 }],
+    receives: [{ name: 'Gold bar', count: 2, when: 'complete' }], unknownItems: ['Specimen brush', 'Specimen jar', 'Panning tray', 'Trowel', 'Invitation letter', 'Arcenia root'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Excalibur is only held and stays yours.
+  'Holy Grail': { revision: 15359857, flow: { consumes: [],
+    receives: [], unknownItems: ['Holy table napkin', 'Magic whistle', 'Magic gold feather', 'Holy grail'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Drezel takes 50 essence of either kind.
+  'Priest in Peril': { revision: 15430313, flow: { consumes: [{ name: 'Rune essence', count: 50, anyOf: ['Pure essence'] }],
+    receives: [{ name: 'Wolfbane', count: 1, when: 'complete' }], unknownItems: ['Golden key', 'Iron key', 'Murky water', 'Blessed water'], uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: true } },
+  // Turael takes the axe and the symbol, Ava the bars, Malcolm the tokens. Ava's device depends on the Ranged level.
+  'Animal Magnetism': { revision: 15395095, flow: { consumes: [{ name: 'Mithril axe', count: 1 }, { name: 'Iron bar', count: 5 }, { name: 'Holy symbol', count: 1 }, { name: 'Hard leather', count: 1 }, { name: 'Ecto-token', count: 20 }],
+    receives: [], unknownItems: ['Polished buttons', 'Undead chicken', 'Selected iron', 'Bar magnet', 'Undead twigs', 'Blessed axe'], uncertainReceipts: ["Ava's attractor", "Ava's accumulator"], partialDelivery: false, fromStartOnly: true } },
+  // The coins buy oil and building materials in town: the exact cost depends on the temple.
+  "Shades of Mort'ton": { revision: 15292280, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Tarromin potion (unf)', count: 2 }, { name: 'Ashes', count: 2 }, { name: 'Logs', count: 1 }],
+    receives: [], unknownItems: ['Serum 207', 'Loar remains', 'Olive oil', 'Sacred oil', 'Pyre logs', 'Timber beam', 'Limestone brick', 'Swamp paste'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The Myreque take the weapons, the boat and bridge the planks and nails, the pouch the fungi.
+  'In Search of the Myreque': { revision: 15399379, flow: { consumes: [{ name: 'Steel longsword', count: 1 }, { name: 'Steel shortsword', count: 2 }, { name: 'Steel mace', count: 1 }, { name: 'Steel warhammer', count: 1 }, { name: 'Steel dagger', count: 1 }, { name: 'Steel nails', count: 225 }, { name: 'Mort myre fungus', count: 6 }, { name: 'Plank', count: 6 }, { name: 'Coins', count: 10 }],
+    receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The cook takes all four; the ashes go into the fruit blast.
+  "Recipe for Disaster/Another Cook's Quest": { revision: 15430323, flow: { consumes: [{ name: 'Eye of newt', count: 1 }, { name: "Greenman's ale", count: 1 }, { name: 'Rotten tomato', count: 1 }, { name: 'Fruit blast', count: 1 }, { name: 'Ashes', count: 1 }],
+    receives: [], unknownItems: ['Dirty blast'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The water cools the black cog.
+  'Clock Tower': { revision: 15411229, flow: { consumes: [{ name: 'Bucket of water', count: 1 }],
+    receives: [], unknownItems: ['Red cog', 'Blue cog', 'White cog', 'Black cog', 'Rat poison'], uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: true } },
+  // A builder takes the beer; the hammer and saw are kept.
+  'Tower of Life': { revision: 15405357, flow: { consumes: [{ name: 'Beer', count: 1 }],
+    receives: [], unknownItems: ["Builder's hat", "Builder's shirt", "Builder's trousers", "Builder's boots"], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // One fire spell, the shielding potion and the lens use the items up; the axe is kept.
+  'A Kingdom Divided': { revision: 15439116, flow: { consumes: [{ name: 'Air rune', count: 3 }, { name: 'Fire rune', count: 4 }, { name: 'Chaos rune', count: 1 }, { name: 'Defence potion(3)', count: 1 }, { name: 'Molten glass', count: 1 }],
+    receives: [{ name: 'Book of the dead', count: 1, when: 'complete' }], unknownItems: ['Volcanic sulphur', 'Dark essence block'], uncertainReceipts: ['Antique lamp'], partialDelivery: false, fromStartOnly: true } },
+  // The magic essence takes the vial; the staff, pestle and mortar are kept.
+  'Fairytale II - Cure a Queen': { revision: 15372454, flow: { consumes: [{ name: 'Vial of water', count: 1 }],
+    receives: [], unknownItems: ["Nuff's certificate", "Queen's secateurs", 'Star flower', 'Gorak claws', 'Gorak claw powder', 'Magic essence'], uncertainReceipts: ['Antique lamp'], partialDelivery: false, fromStartOnly: true } },
+  // Only food is used.
+  'Knight Waves Training Ground': { revision: 15385972, flow: { consumes: [],
+    receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Only food is used.
+  'Lair of Tarn Razorlor': { revision: 15422658, flow: { consumes: [],
+    receives: [], unknownItems: ["Tarn's diary"], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The Key Master repairs the bearer for free.
+  'Bear Your Soul': { revision: 15413323, flow: { consumes: [],
+    receives: [{ name: 'Soul bearer', count: 1, when: 'complete' }], unknownItems: ['Dusty key', 'Damaged soul bearer'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The totem takes the logs and the four bows.
+  'Vale Totems (miniquest)': { revision: 15319442, flow: { consumes: [{ name: 'Oak logs', count: 1 }, { name: 'Oak shortbow (u)', count: 4 }],
+    receives: [], unknownItems: ['Sacraments of Ent Folk'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Only food is used; the spade is kept.
+  'His Faithful Servants': { revision: 15167680, flow: { consumes: [],
+    receives: [], unknownItems: ['Strange icon'], uncertainReceipts: ['Dusty lamp', 'Crypt map'], partialDelivery: false, fromStartOnly: true } },
+  // Dimintheis takes the coins.
+  'Family Pest': { revision: 15237154, flow: { consumes: [{ name: 'Coins', count: 500000 }],
+    receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The dog takes the bones; everything else lies on the way.
+  'The Final Dawn': { revision: 15437928, flow: { consumes: [{ name: 'Bones', count: 1 }],
+    receives: [{ name: 'Arkan blade', count: 1, when: 'complete' }], unknownItems: ['Knife', 'Beer', 'Empty sack', "Wizard's mind bomb", 'Steamforge brew', 'Dwarven stout', 'Beer glass'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The goblin potion takes the toadflax and the fights the other potions; the amulet, ring and staff are kept.
+  "Hopespear's Will": { revision: 15431271, flow: { consumes: [{ name: 'Toadflax potion (unf)', count: 2 }, { name: 'Super combat potion(4)', count: 1 }, { name: 'Prayer potion(4)', count: 3 }],
+    receives: [], unknownItems: ['Goblin potion(3)'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Brother Aimeri takes the food and Logosia the pages.
+  'In Search of Knowledge': { revision: 15404530, flow: { consumes: [{ name: 'Shrimps', count: 5 }, { name: 'Tattered sun page', count: 4 }, { name: 'Tattered moon page', count: 4 }, { name: 'Tattered temple page', count: 4 }],
+    receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // Bardur takes the kegs; V's shield takes the Fremennik shield, the glass and the runes. The tools and mirror shield are kept.
+  'The Fremennik Exiles': { revision: 15415518, flow: { consumes: [{ name: 'Keg of beer', count: 2 }, { name: 'Molten glass', count: 1 }, { name: 'Astral rune', count: 100 }, { name: 'Fremennik shield', count: 1 }],
+    receives: [{ name: "V's shield", count: 1, when: 'complete' }], unknownItems: ['Pet rock', 'Lunar ore', 'Lunar bar', 'Lunar glass', 'V sigil', 'Polishing rock'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
+  // The barman takes the coins and the last fight the bolts and potions.
+  'Secrets of the North': { revision: 15430818, flow: { consumes: [{ name: 'Coins', count: 100 }, { name: 'Ruby bolts (e)', count: 200 }, { name: 'Super combat potion(4)', count: 1 }, { name: 'Prayer potion(4)', count: 4 }],
+    receives: [], unknownItems: ['Ancient map', 'Numbers note', 'Settlements note', 'Jewel shard', 'Icy key'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
 };
