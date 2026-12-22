@@ -226850,7 +226850,7 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Auguste on Entrana with 3 magic logs and choose the Grand Tree.",
+       "t": "Talk to Auguste on Entrana with 3 magic logs and choose the Grand Tree. Then use the balloon buttons in the order given: rope is the normal rope.",
        "s": "Talk to Auguste on Entrana and choose the Grand Tree.",
        "k": "talkToAugusteRoute",
        "at": [
@@ -226865,7 +226865,7 @@
        }
       },
       {
-       "t": "Balloon screen 1: relax 7 times, pull the normal rope, relax 12 times.",
+       "t": "Balloon screen 1: relax x7, rope, relax x12.",
        "s": "Fly screen 1 of 3 to the Grand Tree.",
        "k": "flyScreen1",
        "at": [
@@ -226875,7 +226875,7 @@
        ]
       },
       {
-       "t": "Balloon screen 2: burn a log, pull the normal rope, burn a log, pull the normal rope, burn a log, relax 2 times, burn a log, pull the normal rope, relax 2 times, drop a sandbag, relax 2 times, pull the red rope, relax, pull the normal rope, relax 2 times.",
+       "t": "Balloon screen 2: log, rope, log, rope, log, relax x2, log, rope, relax x2, sandbag, relax x2, red rope, relax, rope, relax x2.",
        "s": "Fly screen 2 of 3 to the Grand Tree.",
        "k": "flyScreen2",
        "at": [
@@ -226885,7 +226885,7 @@
        ]
       },
       {
-       "t": "Balloon screen 3: burn a log 3 times, relax 2 times, pull the normal rope, burn a log, relax 5 times, pull the red rope, relax, pull the red rope, pull the normal rope, relax 2 times.",
+       "t": "Balloon screen 3: log x3, relax x2, rope, log, relax x5, red rope, relax, red rope, rope, relax x2.",
        "s": "Fly screen 3 of 3 to the Grand Tree.",
        "k": "flyScreen3",
        "at": [
