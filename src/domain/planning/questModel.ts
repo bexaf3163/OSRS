@@ -29,8 +29,8 @@ export interface QuestModelAdapters {
   training(skill: string, target: number, projection: Projection): Minutes | null;
   /** One joint stock/budget allocation for the remaining goals, including procurement and bank/GE cycles, excluding training. */
   remainingPreparation(goals: readonly QuestFact[], projection: Projection): Minutes | null;
-  /** One quest's preparation from the current facts alone (not the projection). When present it replaces the joint term per quest. */
-  preparationOf?(goal: QuestFact): Minutes | null;
+  /** One quest's preparation from the current facts, less the fight training the projection's quests did. When present it replaces the joint term per quest. */
+  preparationOf?(goal: QuestFact, projection: Projection): Minutes | null;
   /** A started step still waiting (Step.activity.wait): other work goes first. */
   waiting?(step: Step): boolean;
 }
@@ -198,8 +198,8 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       return [term(step ? adapters.work(step, q, projection) : null, workKey(q, projection, step)),
         term(step ? adapters.travel(step, q, projection) : null, `remaining-travel:${q.id}:branch${branch(projection)}`)];
     });
-    // A per-quest estimate from the current facts is the same in every branch, so a quest whose preparation is unknown cancels between alternatives.
-    if (adapters.preparationOf) for (const q of unfinished) terms.push(term(adapters.preparationOf(q), `preparation:${q.id}`));
+    // An unknown preparation is unknown in every branch, so it cancels between alternatives.
+    if (adapters.preparationOf) for (const q of unfinished) terms.push(term(adapters.preparationOf(q, projection), `preparation:${q.id}`));
     else terms.push(term(adapters.remainingPreparation(unfinished, projection), `joint-preparation:branch${branch(projection)}`));
     // The observed levels split a combat target, so every branch of a turn asks for the same melee targets and reuses their forecasts.
     for (const [skill, target] of Object.entries(viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s)))) {

@@ -6,10 +6,12 @@ import { combatAuditJson } from '../../data';
 import type { PriceView } from '../market/quotes';
 import type { TradeRestriction } from '../market/tradeRestriction';
 import type { Progress } from '../../types';
-import type { CommittedDecision, PlanningSnapshot } from './contracts';
+import type { CommittedDecision, PlanningSnapshot, Projection } from './contracts';
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
-import { questCatalogue, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
+import { questCatalogue, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
+import { branchXp, leftToPrepare } from './branchTraining';
+import { xpForLevel } from '../player/xp';
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost } from './training';
 import { observedProjection } from './decision';
@@ -160,9 +162,19 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   // A fight ahead of the quest's current step that is not ready now: proven by a modelled way to win it, its training and kit unpriced.
   const laterFight = (step: Step, goal: QuestFact) => stepFightNames(step).length > 0
     && remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id])[0]?.id !== step.id && tactical.resolve(step, goal.id).action !== null;
-  const preparationOf = (goal: QuestFact) => {
-    const step = stepOf.get(snapshot.quests[goal.id]?.stepId ?? goal.stepIds[0]);
-    return step ? tactical.resolve(step, goal.id).preparationMinutes : null;
+  const firstFrame = (goal: QuestFact) => { const step = stepOf.get(snapshot.quests[goal.id]?.stepId ?? goal.stepIds[0]); return step ? tactical.resolve(step, goal.id) : null; };
+  // A fight's preparation is priced from the observed levels, so what the branch's own quests train comes off (Slayer before Secrets of the North).
+  const xpOf = (skill: string) => observed.xp[skill] ?? xpForLevel(observed.levels?.[skill] ?? 1), branches = new WeakMap<Projection, Record<string, number>>();
+  const prepared = (frame: ReturnType<typeof tactical.resolve>, projection: Projection): Minutes | null => {
+    if (!frame.encounter?.targets.length) return frame.preparationMinutes;
+    let branch = branches.get(projection);
+    if (!branch) branches.set(projection, branch = branchXp(catalogue.filter(q => projection.completed.has(q.id) && !observed.completed.has(q.id)).flatMap(q => [
+      ...Object.entries(questSkillTargets(q, remainingQuestSteps(q, stepOf, snapshot.quests[q.id]))).map(([skill, level]) => ({ skill, level })), ...(firstFrame(q)?.encounter?.targets ?? [])]), xpOf));
+    return leftToPrepare(frame.preparationMinutes, frame.encounter.targets, train, xpOf, branch);
+  };
+  const preparationOf = (goal: QuestFact, projection: Projection) => {
+    const frame = firstFrame(goal);
+    return frame && prepared(frame, projection);
   };
   return planIntent({
     snapshot, intent: input.intent, previous: input.previous,
@@ -196,7 +208,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           const regenerating = fights.some(fight => remaining.has(fight.id) && modelsRegeneration(fight));
           const proven = (key: string) => (ASSESSED.has(key) && met) || (key === 'regeneration' && met && regenerating) || (ESCAPABLE.has(key) && escaped);
           return {
-            action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
+            action: frame.action, minutes: trainFirst ? sumMinutes([prepared(frame, projection), trainFirst]) : prepared(frame, projection),
             ...(frame.encounter ? { executionStep: frame.step, reasons: frame.encounter.reasons, uncertain: frame.encounter.uncertain } : {}),
             capabilities: Object.fromEntries((goal.requirements.capabilities ?? []).map(key => [key, proven(key) ? 'met' : 'unknown'] as const)),
             // The authored quest flow does not account for tactical kit acquisition, training or stochastic food use.
@@ -225,7 +237,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
         },
         // shortcut: each quest's preparation is resolved from the current facts, so stock two quests share is counted for both; replace with forecastProcurement's joint allocation.
         preparationOf,
-        remainingPreparation: goals => sumMinutes(goals.map(preparationOf)),
+        remainingPreparation: (goals, projection) => sumMinutes(goals.map(goal => preparationOf(goal, projection))),
         waiting: waiting ? step => (input.waits?.[step.id] ?? 0) > 0 : undefined,
       },
     },
