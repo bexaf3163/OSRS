@@ -145,7 +145,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     const owned = [...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0).flatMap(i => gearPieceByName(i.name) ?? []);
     const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
       .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
-    const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || twoHanded) && p.twoHanded)).map(p => wearing(bare, [p])));
+    const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => wearing(bare, [p])));
     const shielded = !shieldWorn && armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded) && !bare.equipment.some(p => p.slot === 'shield')
       ? fastest(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p]))) : undefined;
     const swap = shielded ?? armed;

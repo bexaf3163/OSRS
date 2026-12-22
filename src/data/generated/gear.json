@@ -6837,6 +6837,35 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Sulphur_blades.png"
     },
     {
+      "id": 34027,
+      "name": "Hallowfell",
+      "slot": "weapon",
+      "kind": "tool",
+      "category": "2h sword",
+      "twoHanded": true,
+      "reqFrom": "Hallowfell",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 117,
+        "crush": 25,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 110,
+      "prayer": 4,
+      "speed": 6,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Hallowfell.png"
+    },
+    {
       "id": 22398,
       "name": "Ivandis flail",
       "slot": "weapon",

@@ -410,6 +410,16 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Rune 2h sword'))).toBe(false);
   });
 
+  it('a weapon the app has no data for gives way to a one-handed one too', () => {
+    // The Blood Moon Rises had no time while the player wore Hallowfell: the stand-in was a two-handed weapon.
+    const mixed: Step = { ...fight, id: 'S99-06', foes: ['Vyrewatch', 'Moss giant'] };
+    const input = fixture(90, 50000, [], ['Rune 2h sword', 'Bronze scimitar']);
+    input.snapshot.combat!.gear!.equipment = [{ id: 0, name: 'Unknown blade', slot: 'weapon' }];
+    const setups = encounterSetups(mixed, input.snapshot, input.prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Rune 2h sword'))).toBe(false);
+  });
+
   it("lets a shield join a fight done with its own one-handed weapon, after two-handed training", () => {
     const vampyre: Step = { ...fight, id: 'S99-03', foes: ['Damien Leucurte'] };
     const input = fixture(90, 50000, ['Rune 2h sword'], ['Bronze scimitar', 'Rune kiteshield', 'Ivandis flail']);

@@ -110,6 +110,7 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   { name: 'Ancient staff', kind: 'tool' },
   // A training method's kit, worn while it trains (Sulphur Naguas): fights met while it is wielded must still be estimated.
   { name: 'Sulphur blades', kind: 'tool' },
+  { name: 'Hallowfell', kind: 'tool' },
   { name: 'Ivandis flail', kind: 'quest' },
   { name: 'Blisterwood flail', kind: 'quest' },
   { name: 'Hallowed flail', kind: 'quest' },
