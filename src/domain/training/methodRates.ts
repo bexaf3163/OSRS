@@ -128,16 +128,14 @@ export function rateKeyOf(s: PlayerState): string {
 }
 
 /** What one skill's training reads of the state: these owned items (by name key), these levels and these quests (by name key). */
-export interface ItemScope { id: string; has: (key: string) => boolean; levels: ReadonlySet<string>; quests: ReadonlySet<string>;
+export interface ItemScope { id: string; has: (key: string) => boolean; /** Fights read all worn gear. */ worn?: boolean; levels: ReadonlySet<string>; quests: ReadonlySet<string>;
   /** Levels the scope reads only against thresholds (gear tiers, spot danger, protection prayers): keyed by tier, so a level-up
    * inside a tier keeps the forecast (a Magic level-up no longer recomputes every Crafting forecast). */
   tiers?: ReadonlySet<string>;
-  /** Levels only shop and spawn access rules read, with the levels those rules ask for: a forecast (stepped key) keys them by the highest one reached. */
-  steps?: ReadonlyMap<string, readonly number[]>;
   /** Twice the levels of monsters at the scope's spots: a combat level at or below one is attacked, so these flags key the exact
    * combat level that tiered stats would hide (route gate part 2, 2.206.0: iron mining spot safety). */
   danger?: readonly number[] }
-const TIERS = [1, 5, 10, 20, 30, 37, 40, 43, 50, 60, 70, 75, 80, 85, 90, 99];
+const TIERS = [1, 5, 10, 20, 30, 37, 40, 43, 50, 55, 60, 70, 75, 80, 85, 90, 99];
 const dangerFlags = (s: PlayerState, scope: ItemScope) => {
   if (!scope.danger?.length) return '';
   const combat = combatLevel(Object.fromEntries(Object.keys(s.levels).map((k) => [k, levelOf(s, k)])) as never);
@@ -147,28 +145,26 @@ const tierOf = (level: number) => TIERS.filter((t) => t <= level).at(-1) ?? leve
 const scopedKeys = new WeakMap<PlayerState, Map<string, string>>();
 /** rateKeyOf with only the scope's owned items, levels and quests: states that differ elsewhere (a log chopped or a Woodcutting
  * level while training Crafting, a quest no training reads) share training forecasts. Worn gear is kept by the same scope; coins stay whole. */
-export function scopedRateKeyOf(s: PlayerState, scope: ItemScope, stepped = false): string {
+export function scopedRateKeyOf(s: PlayerState, scope: ItemScope): string {
   let byScope = scopedKeys.get(s);
   if (!byScope) scopedKeys.set(s, byScope = new Map());
-  const slot = stepped ? `${scope.id}+steps` : scope.id;
-  let id = byScope.get(slot);
+  let id = byScope.get(scope.id);
   if (id === undefined) {
     const rest = rateKeyOf({ ...s, levels: picked(s.levels, scope, l => Object.fromEntries(Object.entries(l).filter(([k]) => scope.levels.has(k))
-      .map(([k, v]) => [k, !v.known ? v : scope.tiers?.has(k) ? { ...v, value: tierOf(v.value) }
-        : stepped && scope.steps?.has(k) ? { ...v, value: Math.max(0, ...scope.steps.get(k)!.filter(t => t <= v.value)) } : v]))),
+      .map(([k, v]) => [k, !v.known ? v : scope.tiers?.has(k) ? { ...v, value: tierOf(v.value) } : v]))),
       quests: picked(s.quests, scope, q => (q.known ? { ...q, value: q.value.filter(x => scope.quests.has(nameKey(x))) } : q)),
       owned: s.owned && { ...s.owned, items: NO_ITEMS },
-      // Worn gear by the same scope: a skill that fights keeps all of it (FIGHT_ITEMS), others only their tools (route gate part 2, 2.191.0).
-      equipment: picked(s.equipment, scope, e => Object.fromEntries(Object.entries(e).filter(([, v]) => scope.has(nameKey(v))))),
-      equipmentItems: s.equipmentItems && picked(s.equipmentItems, scope, w => w.filter(i => scope.has(nameKey(i.name)))) });
-    const full =`${slot}|${rest}|${s.owned ? scopedItemsOf(s.owned.items, scope) : '-'}|${dangerFlags(s, scope)}`;
+      // Worn gear by the same scope: a skill that fights keeps all of it (worn), others only their tools (route gate part 2, 2.191.0).
+      equipment: scope.worn ? s.equipment : picked(s.equipment, scope, e => Object.fromEntries(Object.entries(e).filter(([, v]) => scope.has(nameKey(v))))),
+      equipmentItems: scope.worn ? s.equipmentItems : s.equipmentItems && picked(s.equipmentItems, scope, w => w.filter(i => scope.has(nameKey(i.name)))) });
+    const full =`${scope.id}|${rest}|${s.owned ? scopedItemsOf(s.owned.items, scope) : '-'}|${dangerFlags(s, scope)}`;
     id = scopedIds.get(full);
     if (id === undefined) {
       // Ids keep counting after a clear, so a key never takes an id another key's cached result still holds.
       if (scopedIds.size > 200_000) scopedIds.clear();
       scopedIds.set(full, id = `k${nextScopedId++}`);
     }
-    byScope.set(slot, id);
+    byScope.set(scope.id, id);
   }
   return id;
 }

@@ -94,7 +94,7 @@ export function prerequisiteTraining(input: TrainingOptions & {
 // forecast is kept by the skill's item scope instead of the whole state.
 const forecasts = new Map<string, { out: Minutes | null; state?: PlayerState }>();
 function forecastMinutes(skill: string, target: number, xp: number, context: { state: PlayerState; mode: GameMode }, options: TrainingOptions): Minutes | null {
-  const key = [skill, target, xp, scopedRateKeyOf(context.state, trainingItemScope(skill), true), context.state.connected ? 1 : 0, context.mode,
+  const key = [skill, target, xp, scopedRateKeyOf(context.state, trainingItemScope(skill, true)), context.state.connected ? 1 : 0, context.mode,
     priceKeyOf(options.prices), options.restriction ?? '-', options.selection ? JSON.stringify(options.selection) : '-'].join('|');
   return scopedMemo(forecasts, key, context.state, `${skill} to ${target}`, () => {
     const advice = adviseTraining({ skill, target, state: context.state, mode: context.mode, xp, prices: options.prices, restriction: options.restriction });

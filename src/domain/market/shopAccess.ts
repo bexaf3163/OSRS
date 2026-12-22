@@ -151,8 +151,6 @@ const SPAWN_RULES: SpawnRule[] = [
 /** The quests and skills any shop or spawn rule asks for: training forecasts that buy supplies read them. */
 export const ACCESS_RULE_QUESTS = [...Object.values(RULES), ...SPAWN_RULES.map(r => r.rule)].flatMap(r => (r.quest ? [r.quest] : []));
 export const ACCESS_RULE_SKILLS = [...Object.values(RULES), ...SPAWN_RULES.map(r => r.rule)].flatMap(r => (r.skill ? [r.skill.id] : []));
-/** The levels those rules ask for in one skill: a rule reads the level only against them. */
-export const accessRuleLevels = (skill: string): number[] => [...Object.values(RULES), ...SPAWN_RULES.map(r => r.rule)].flatMap(r => (r.skill?.id === skill ? [r.skill.level] : []));
 
 /**
  * Whether the player may pick up an item lying at a named place. open for the free world's towns and dungeons; conditional where a quest under way

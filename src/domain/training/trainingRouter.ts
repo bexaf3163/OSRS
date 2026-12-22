@@ -11,7 +11,7 @@ import { nameKey } from '../items/itemKey';
 
 import type { GameMode, Progress, Step, TrainingGoal } from '../../types';
 import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
-import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS, accessRuleLevels } from '../market/shopAccess';
+import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
 import { reasonFor } from './trainingText';
 import { purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
@@ -29,7 +29,7 @@ import { heldProducts, PROCESSING } from './processingRates';
 import { canWear, gearData, gearPieceByName, levelsOf, type Levels } from '../combat/gearAdvisor';
 import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
-import { methodRate, rateKeyOf, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
+import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
 import { combatUpgrades, meleeUnsafe, rangedGoalNeeds } from '../combat/combatRates';
 import type { PriceView } from '../market/quotes';
 import { coinsPerMinute, coinTimeShare } from '../market/lootValue';
@@ -270,17 +270,17 @@ const MELEE_SKILLS = ['attack', 'strength', 'defence'];
 // What a skill's training can read: the owned items its methods' needs, recipes, gathering tools and products name (for a fight
 // or kit, every gear, food, ammunition, rune and staff), its own, combat and required levels, and the quests any engine checks.
 // A gate run with TRAINING_SCOPE_VERIFY=1 proves it.
-const FIGHT_ITEMS = new Set<string>();
+const MELEE_ITEMS = new Set<string>(), STYLE_ITEMS = new Set<string>();
 const collectNames = (o: unknown): void => {
   if (Array.isArray(o)) o.forEach(collectNames);
   else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {
-    if (k === 'name' || k === 'nameEn') { if (typeof v === 'string') FIGHT_ITEMS.add(nameKey(v)); } else if (k === 'names' && Array.isArray(v)) v.forEach(n => typeof n === 'string' && FIGHT_ITEMS.add(nameKey(n))); else collectNames(v);
+    if (k === 'name' || k === 'nameEn') { if (typeof v === 'string') STYLE_ITEMS.add(nameKey(v)); } else if (k === 'names' && Array.isArray(v)) v.forEach(n => typeof n === 'string' && STYLE_ITEMS.add(nameKey(n))); else collectNames(v);
   }
 };
 // Every quest one skill's training can check (its methods' unlocks, gear, spells, stations, transport, trainers, shop and spawn rules;
 // a Slayer master's tasks for Slayer alone): a quest outside it never changes a forecast.
-const questsRead = (skill: string): Set<string> => {
-  const own = methodsFor(skill), out = new Set<string>([nameKey('Prince Ali Rescue'), ...ACCESS_RULE_QUESTS.map(nameKey),
+const questsRead = (skill: string, all: boolean): Set<string> => {
+  const own = methodsFor(skill), out = new Set<string>([...(all ? [nameKey('Prince Ali Rescue'), ...ACCESS_RULE_QUESTS.map(nameKey)] : []),
     ...own.flatMap(m => (m.kind === 'quest' || m.questGuide ? [nameKey(m.questGuide?.name ?? m.name)] : []))]);
   const walk = (o: unknown): void => {
     if (Array.isArray(o)) o.forEach(walk);
@@ -289,7 +289,7 @@ const questsRead = (skill: string): Set<string> => {
       else walk(v);
     }
   };
-  [own, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, skill === 'slayer' ? slayerJson : null].forEach(walk);
+  [own, skillingJson, ...(all ? [gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skill === 'slayer' ? slayerJson : null] : [])].forEach(walk);
   return out;
 };
 const KIT_ITEM = / rune$|staff|arrows?$|bolts?$|darts?$|knife$|knives$|javelin|thrownaxe|bow$|bow \(u\)$| ore$|^coal$/;
@@ -297,16 +297,20 @@ const itemScopes = new Map<string, ItemScope>();
 const COMBAT_STATS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer'];
 // A style's own fights read these stats exactly, other combat stats by tier (spot danger, worn gear); a skill that does not fight tiers them all, and Defence, Hitpoints, Prayer, Slayer and fighting methods (any style) none.
 const FIGHT_STATS: Record<string, string[]> = { attack: ['strength', 'defence', 'hitpoints'], strength: ['attack', 'defence', 'hitpoints'], ranged: ['defence', 'hitpoints'], magic: ['defence', 'hitpoints'] };
-export function trainingItemScope(skill: string): ItemScope {
-  let scope = itemScopes.get(skill);
+/** With `rates`, only what rates and views of the skill's methods read: a forecast needs no shop, transport or trainer rules. */
+export function trainingItemScope(skill: string, rates = false): ItemScope {
+  const id = rates ? `${skill}:rates` : skill;
+  let scope = itemScopes.get(id);
   if (scope) return scope;
-  if (!FIGHT_ITEMS.size) [gearData.items, FOODS, STYLE_GEAR, STAFFS, RANGED_WATCH.map(name => ({ name }))].forEach(collectNames);
+  if (!STYLE_ITEMS.size) [FOODS, STYLE_GEAR, STAFFS, RANGED_WATCH.map(name => ({ name }))].forEach(collectNames);
+  if (!MELEE_ITEMS.size) for (const x of [...gearData.items, ...FOODS]) MELEE_ITEMS.add(nameKey(x.name));
   const names = new Set<string>(['coins']);
   const add = (...list: (string | undefined)[]) => list.forEach(n => n && names.add(nameKey(n)));
   let fights = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'slayer'].includes(skill);
-  const levels = new Set<string>([skill, 'attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer']); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
+  const levels = new Set<string>([skill, ...(rates ? [] : COMBAT_STATS)]); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
   for (const m of methodsFor(skill)) {
-    if (m.kit || m.npcNames?.length) fights = true;
+    // Pickpocketing names people too, but its rate reads no fight.
+    if (m.kit || m.npcNames?.length && !(rates && skill === 'thieving')) fights = true;
     for (const n of m.needs) {
       if (n.type === 'skill' || n.type === 'tool') levels.add(n.skill);
       if (n.type === 'item') add(n.name, ...n.anyOf ?? []);
@@ -318,6 +322,8 @@ export function trainingItemScope(skill: string): ItemScope {
       if (r) add(...r.inputs.flatMap(i => [i.name, i.staff, ...i.anyOf ?? []]), r.output?.name, ...r.tools ?? [], r.access?.carried, r.access?.equipped,
         ...r.facility === 'fire' ? ['Tinderbox', 'Logs'] : []);
       r?.requires?.forEach(q => levels.add(q.skill));
+      if (r?.foe) fights = true;
+      if (r?.inputs.some(i => i.staff)) COMBAT_STATS.forEach(s => levels.add(s));
       if (r?.facility === 'fire') levels.add('firemaking');
     }
     for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.id]?.tasks ?? []) Object.keys(t.skills).forEach(s => s !== 'combat' && levels.add(s)); // Slayer tasks' levels (slayerRates.ts)
@@ -326,12 +332,14 @@ export function trainingItemScope(skill: string): ItemScope {
       if (r) add(r.tool, ...SKILLING.tools[r.tool]?.tiers.map(t => t.item) ?? [], ...toolFamilyOf(r.tool) ?? [], ...r.products.map(p => p.name));
     }
   }
-  const has = fights ? (k: string) => names.has(k) || FIGHT_ITEMS.has(k) || KIT_ITEM.test(k) : (k: string) => names.has(k);
+  // Melee rates read no runes, arrows or ores, and Magic and Ranged rates no armour that is only owned.
+  const shoots = ['magic', 'ranged'].includes(skill), melee = fights && !(rates && shoots), style = fights && (!rates || shoots);
+  const has = (k: string) => names.has(k) || melee && MELEE_ITEMS.has(k) || style && (STYLE_ITEMS.has(k) || KIT_ITEM.test(k));
+  if (fights) COMBAT_STATS.forEach(s => levels.add(s));
   const own = FIGHT_STATS[skill] ?? (fights ? COMBAT_STATS : []);
-  // Shop and spawn rules read a few more skills, each only against the levels its rules ask for.
-  const steps = new Map(ACCESS_RULE_SKILLS.filter(s => !levels.has(s)).map(s => [s, accessRuleLevels(s)]));
-  for (const s of steps.keys()) levels.add(s);
-  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, steps, quests: questsRead(skill), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
+  // Shop and spawn rules read a few more skills.
+  if (!rates) ACCESS_RULE_SKILLS.forEach(s => levels.add(s));
+  itemScopes.set(id, scope = { id: `scope:${id}`, has, worn: fights, levels, quests: questsRead(skill, !rates || fights), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
   return scope;
 }
 
@@ -752,6 +760,8 @@ function buildPath(skill: string, level: number, target: number, input: AdviceIn
 
 interface PathStage { views: MethodView[]; projected: PlayerState; state: PlayerState; kits: Map<string, { needs: MethodNeed[]; setup: string; after: PlayerState | null }> }
 const stageCache = new WeakMap<readonly TrainingMethod[], Map<string, PathStage>>();
+// Most states of a turn differ in what no method of the skill reads, so the views are kept by the skill's scope.
+const stageViews = new WeakMap<readonly TrainingMethod[], Map<string, { out: MethodView[]; state?: PlayerState }>>();
 /** What a path can pick from where it re-rates. The target decides the pick alone, so paths to other targets reuse the stage. */
 function stageAt(skill: string, lv: number, level: number, state: PlayerState, input: AdviceInput, raw: readonly TrainingMethod[]): PathStage {
   const cache = stageCache.get(raw) ?? new Map<string, PathStage>();
@@ -767,9 +777,13 @@ function stageAt(skill: string, lv: number, level: number, state: PlayerState, i
   // Nothing to buy keeps the worn kit: forecastEquipment's list of worn items is the kit it is given.
   const meleeKit = [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : [];
   if (meleeKit.length) state = projected = forecastEquipment(projected, meleeKit, input.prices!);
-  const methods = lv === level && projected === base ? input.methods ?? trainingMethods : personalize(raw, skill, atLevel(projected, skill, lv), input.prices, input.restriction);
   // Advance only this skill in a copy; other skill/quest entry proofs must still be satisfied.
-  const views = withinGoalPace(goalOf(input.state, skill), methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode)).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));
+  const viewsOf = (methods: readonly TrainingMethod[]): MethodView[] => withinGoalPace(goalOf(input.state, skill), methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode)).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));
+  const known = stageViews.get(raw) ?? new Map<string, { out: MethodView[]; state?: PlayerState }>();
+  if (!stageViews.has(raw)) stageViews.set(raw, known);
+  const views = lv === level && projected === base ? viewsOf(input.methods ?? trainingMethods)
+    : scopedMemo(known, [skill, lv, scopedRateKeyOf(projected, trainingItemScope(skill, true)), input.state.connected ? 1 : 0, input.mode, priceKeyOf(input.prices), input.restriction ?? '-', goalOf(input.state, skill)].join('|'),
+      projected, `${skill} views`, () => viewsOf(personalize(raw, skill, atLevel(projected, skill, lv), input.prices, input.restriction)), 20_000);
   if (cache.size > 20_000) cache.clear();
   const out: PathStage = { views, projected, state, kits: new Map() };
   cache.set(key, out);

@@ -140,9 +140,14 @@ function fingerprintOf(s: PlayerState): string {
   return [s.mode, s.connected ? 1 : 0, s.bankSeen ? 1 : 0, s.owned?.bankSavedAt ?? '-', JSON.stringify(s.player), s.equipmentKnown ? 1 : 0, pos, lv, c(s.coins.bag), c(s.coins.bank), c(s.bagSlots), c(s.weight), s.bagItems.known ? s.bagItems.value.map((b) => `${b.name}:${b.count}`).sort().join(',') : '?', q, eq, eqCounts, man, items, JSON.stringify(s.goals ?? {})].join('|');
 }
 
+// A Slayer master asks for the combat level of one state about 40 times.
+const combatLevels = new WeakMap<PlayerState['levels'], number | undefined>();
 /** The skill's level; undefined means unknown. "combat" is the game's combat level from the known combat skills (a Slayer master's requirement). */
 export function levelOf(s: PlayerState, skill: string): number | undefined {
-  if (skill === 'combat') return combatLevel(Object.fromEntries(Object.entries(s.levels).flatMap(([k, v]) => (v?.known ? [[k, v.value]] : [])))) ?? undefined;
+  if (skill === 'combat') {
+    if (!combatLevels.has(s.levels)) combatLevels.set(s.levels, combatLevel(Object.fromEntries(Object.entries(s.levels).flatMap(([k, v]) => (v?.known ? [[k, v.value]] : [])))) ?? undefined);
+    return combatLevels.get(s.levels);
+  }
   const l = s.levels[skill];
   return l?.known ? l.value : undefined;
 }

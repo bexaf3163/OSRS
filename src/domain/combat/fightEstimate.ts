@@ -203,7 +203,8 @@ export function estimateFight(inp: FightInput): FightEstimate | null {
     mech?.boost?.prayers ? openPrayer('attack', inp.levels, inp.quests)?.name : null,
     mech ? [inp.carried ?? [], inp.worn ?? [], (inp.company ?? []).map(f => [f.name, f.version]), inp.casts ?? null] : null, inp.ammo ?? null, shootsOnly(inp.weapon) ? inp.worn ?? [] : null]);
   if (estimates.has(key)) return estimates.get(key)!;
-  if (estimates.size > 2000) estimates.clear();
+  // One Members turn asks for about 7,000 fights: a 2,000 cap computed half of them again.
+  if (estimates.size > 20_000) estimates.clear();
   const result = rollFight(inp);
   estimates.set(key, result);
   return result;

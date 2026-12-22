@@ -29,13 +29,18 @@ describe('scopedRateKeyOf', () => {
     expect(key({}, { 'Leather': 5 }, ['Dragon Slayer I'])).not.toBe(base);
   });
 
-  it('keys a level only shop and spawn rules read by the rule levels it reaches, in forecasts only', () => {
-    const woodcutting = trainingItemScope('woodcutting');
-    const key = (mining: number, stepped = true) => scopedRateKeyOf(stateOf({ mining }, {}), woodcutting, stepped);
-    expect(woodcutting.steps?.get('mining')).toContain(60);
-    expect(key(20)).toBe(key(59));
-    expect(key(59)).not.toBe(key(60));
-    expect(key(20, false)).not.toBe(key(59, false));
+  it('leaves shop rules, combat levels and other quests out of the forecasts of a skill without fights', () => {
+    const key = (scope: ReturnType<typeof trainingItemScope>, levels: Record<string, number>, quests?: string[]) => scopedRateKeyOf(stateOf(levels, {}, quests), scope);
+    const rates = trainingItemScope('woodcutting', true), whole = trainingItemScope('woodcutting');
+    const base = key(rates, {});
+    expect(key(rates, { mining: 60, attack: 50 }, ['Lost City'])).toBe(base);
+    expect(key(rates, {}, ['Dragon Slayer I'])).not.toBe(base);
+    expect(key(rates, { woodcutting: 21 })).not.toBe(base);
+    expect(key(whole, { mining: 60 })).not.toBe(key(whole, {}));
+    // Runes change no melee rate, but a Magic rate.
+    const runes = (skill: string, n: number) => scopedRateKeyOf(stateOf({}, { 'Fire rune': n }), trainingItemScope(skill, true));
+    expect(runes('attack', 5)).toBe(runes('attack', 6));
+    expect(runes('magic', 5)).not.toBe(runes('magic', 6));
   });
   it('keeps the exact combat level where monsters at a mining spot start or stop attacking', () => {
     const mining = trainingItemScope('mining');
