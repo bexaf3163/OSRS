@@ -8,7 +8,7 @@ import { setTracked } from '../../state/hooks/useTracked';
 import { cashFlow, type SkillCheckpoint } from '../../domain/training/trackedTraining';
 import { coinsOf } from '../../domain/player/playerState';
 import { coinsPerMinute } from '../../domain/market/lootValue';
-import { formatHours } from '../../domain/training/trainingRouter';
+import { formatHours } from '../../domain/training/trainingText';
 import { SkillGlyph } from '../../ui/SectionShell';
 
 const title = (skill: string) => skill[0].toUpperCase() + skill.slice(1);

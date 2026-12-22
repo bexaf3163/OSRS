@@ -13,7 +13,8 @@ import type { GameMode, Progress, Step, TrainingGoal } from '../../types';
 import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
 import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS, accessRuleLevels } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
-import { hoursText, purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
+import { reasonFor } from './trainingText';
+import { purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
 import { toolFamilyOf, toolUse } from '../items/toolTiers';
 import { SKILLING } from './skillingRates';
 import { evaluate, itemRequirement, type ReqState, type Requirement } from '../player/requirements';
@@ -276,13 +277,11 @@ const collectNames = (o: unknown): void => {
     if (k === 'name' || k === 'nameEn') { if (typeof v === 'string') FIGHT_ITEMS.add(nameKey(v)); } else if (k === 'names' && Array.isArray(v)) v.forEach(n => typeof n === 'string' && FIGHT_ITEMS.add(nameKey(n))); else collectNames(v);
   }
 };
-// Every quest a training engine can check (method unlocks, gear, spells, stations, transport, trainers, shop and spawn rules): a
-// quest outside it never changes a forecast.
-let readQuests: Set<string> | undefined;
-const questsRead = (): Set<string> => {
-  if (readQuests) return readQuests;
-  const out = new Set<string>([nameKey('Prince Ali Rescue'), ...ACCESS_RULE_QUESTS.map(nameKey),
-    ...trainingMethods.flatMap(m => (m.kind === 'quest' || m.questGuide ? [nameKey(m.questGuide?.name ?? m.name)] : []))]);
+// Every quest one skill's training can check (its methods' unlocks, gear, spells, stations, transport, trainers, shop and spawn rules;
+// a Slayer master's tasks for Slayer alone): a quest outside it never changes a forecast.
+const questsRead = (skill: string): Set<string> => {
+  const own = methodsFor(skill), out = new Set<string>([nameKey('Prince Ali Rescue'), ...ACCESS_RULE_QUESTS.map(nameKey),
+    ...own.flatMap(m => (m.kind === 'quest' || m.questGuide ? [nameKey(m.questGuide?.name ?? m.name)] : []))]);
   const walk = (o: unknown): void => {
     if (Array.isArray(o)) o.forEach(walk);
     else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {
@@ -290,8 +289,8 @@ const questsRead = (): Set<string> => {
       else walk(v);
     }
   };
-  [methodsJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson].forEach(walk);
-  return (readQuests = out);
+  [own, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, skill === 'slayer' ? slayerJson : null].forEach(walk);
+  return out;
 };
 const KIT_ITEM = / rune$|staff|arrows?$|bolts?$|darts?$|knife$|knives$|javelin|thrownaxe|bow$|bow \(u\)$| ore$|^coal$/;
 const itemScopes = new Map<string, ItemScope>();
@@ -332,7 +331,7 @@ export function trainingItemScope(skill: string): ItemScope {
   // Shop and spawn rules read a few more skills, each only against the levels its rules ask for.
   const steps = new Map(ACCESS_RULE_SKILLS.filter(s => !levels.has(s)).map(s => [s, accessRuleLevels(s)]));
   for (const s of steps.keys()) levels.add(s);
-  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, steps, quests: questsRead(), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
+  itemScopes.set(skill, scope = { id: `scope:${skill}`, has, levels, steps, quests: questsRead(skill), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
   return scope;
 }
 
@@ -545,7 +544,6 @@ function compare(xpLeft?: number, level?: number, coinRate: number | null = null
   };
 }
 
-
 export const methodsFor = (skill: string, methods: readonly TrainingMethod[] = trainingMethods): TrainingMethod[] =>
   methods.filter((m) => m.skills.includes(skill));
 
@@ -710,43 +708,6 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
   });
 }
 
-const fmtK = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));
-
-
-/** "≈ 8k–11k XP per hour", "for you" when it is the model's figure for this player. */
-export const rateText = (m: TrainingMethod) => {
-  const r = m.xph!;
-  return `${fmtK(r[0]) === fmtK(r[1]) ? `≈ ${fmtK(r[0])}` : `≈ ${fmtK(r[0])}–${fmtK(r[1])}`} XP per hour${m.rateSource === 'model' ? ' for you' : ''}`;
-};
-
-
-function reasonFor(v: MethodView, level: number, upgrade: ToolUpgrade | null = null): string {
-  const m = v.method;
-  const parts: string[] = [];
-  if (m.xph) parts.push(rateText(m));
-  parts.push(m.effort === 'afk' ? 'almost no clicks' : m.effort === 'low' ? 'few clicks' : m.effort === 'medium' ? 'steady clicking' : 'needs full attention');
-  if (m.risk !== 'none') parts.push(m.risk === 'high' ? 'risky' : 'small risk');
-  if (m.lootPerHour && m.lootName) parts.push(`${m.lootName} ≈ +${fmtK(Math.round(m.lootPerHour / 100) * 100)} gp per hour`);
-  if (m.spot?.how === 'drop') parts.push('drop when full');
-  if (m.rateWarning) parts.push(m.rateWarning);
-  if (m.costPerHour) parts.push(`${m.costName ?? (m.skills.includes('magic') ? 'runes' : 'arrows')} ≈ ${fmtK(Math.round(m.costPerHour / 100) * 100)} gp per hour`);
-  else if (m.cost === 'cost') parts.push('material costs');
-  else if (m.cost === 'profit') parts.push('can end in profit');
-  // The money comparison of the methods: what an hour nets and what each XP costs or earns, at the market prices the choice used.
-  if (m.xph && typeof m.costPerHour === 'number' && (m.costPerHour > 0 || (m.lootPerHour ?? 0) > 0)) {
-    const net = m.marketNetPerHour ?? (m.lootPerHour ?? 0) - m.costPerHour;
-    const perXp = net / ((m.xph[0] + m.xph[1]) / 2);
-    const k = Math.abs(net) >= 1000 ? `${Math.round(Math.abs(net) / 1000)}k` : String(Math.round(Math.abs(net)));
-    parts.push(`net ≈ ${net < 0 ? '−' : '+'}${k} gp per hour, ${perXp < 0 ? '−' : '+'}${Math.abs(perXp).toFixed(2)} gp per XP`);
-  }
-  if (v.fundingShortfall) parts.push(`earn at least ${v.fundingShortfall.toLocaleString('en-US')} gp for the missing next-trip kit first`);
-  if (v.status === 'PREP') parts.push(`first: ${v.missing.map((x) => x.label).join(', ')}`);
-  if (v.status === 'LOCKED') parts.push(`locked: ${v.missing.map((x) => x.label).join(', ')}`);
-  if (level < m.from) parts.push(`from level ${m.from}`);
-  if (upgrade) parts.push(`${/^[aeiou]/i.test(upgrade.tool) ? 'an' : 'a'} ${upgrade.tool} (≈ ${fmtK(upgrade.price)} gp${upgrade.short !== undefined ? `; you have ${fmtK(upgrade.short)}` : upgrade.afterKit !== undefined ? `; only ${fmtK(upgrade.afterKit)} gp after the kit` : ''}) saves ≈ ${upgrade.coinsSaved !== undefined ? `${fmtK(Math.round(upgrade.coinsSaved))} gp after its price` : hoursText(upgrade.hours)} ${toolUse(upgrade.tool) ? 'until the next tier, the trip to buy it included' : 'on this method'}${upgrade.kitCost === null ? '; check kit stock and prices before buying' : ''}`);
-  return parts.join('; ');
-}
-
 /**
  * The best method on each leg of the path to the goal; useful gear/recipe milestones remain separate review stages. A new unlock replaces the method in hand
  * only when it is clearly better in practice (SWITCH_GAIN): changing method for a sliver costs a trip and a new setup.
@@ -789,6 +750,32 @@ function buildPath(skill: string, level: number, target: number, input: AdviceIn
   return out;
 }
 
+interface PathStage { views: MethodView[]; projected: PlayerState; state: PlayerState; kits: Map<string, { needs: MethodNeed[]; setup: string; after: PlayerState | null }> }
+const stageCache = new WeakMap<readonly TrainingMethod[], Map<string, PathStage>>();
+/** What a path can pick from where it re-rates. The target decides the pick alone, so paths to other targets reuse the stage. */
+function stageAt(skill: string, lv: number, level: number, state: PlayerState, input: AdviceInput, raw: readonly TrainingMethod[]): PathStage {
+  const cache = stageCache.get(raw) ?? new Map<string, PathStage>();
+  if (!stageCache.has(raw)) stageCache.set(raw, cache);
+  const key = [skill, lv, level, rateKeyOf(state), rateKeyOf(input.state), input.state.connected ? 1 : 0, input.mode, input.xp ?? '-', priceKeyOf(input.prices), input.restriction ?? '-', goalOf(input.state, skill)].join('|');
+  const kept = cache.get(key);
+  if (kept) return kept;
+  // Every leg, the first too, carries the tool its stage plans, so all legs are rated by the same model, not some by the wiki guess.
+  const base = withSideLevels(atLevel(state, skill, lv), input.state, skill, xpForLevel(lv) - (input.xp ?? xpForLevel(level)));
+  let projected = withPlannedKit(base, skill, lv);
+  // Melee (and Slayer, whose XP is melee damage) forecasts with the weapon and armour the Gear page would wear or buy at these levels and coins, as Ranged does with its kit.
+  // Asked only where this skill unlocks a piece: between unlocks the kit bought before is carried on (state).
+  // Nothing to buy keeps the worn kit: forecastEquipment's list of worn items is the kit it is given.
+  const meleeKit = [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : [];
+  if (meleeKit.length) state = projected = forecastEquipment(projected, meleeKit, input.prices!);
+  const methods = lv === level && projected === base ? input.methods ?? trainingMethods : personalize(raw, skill, atLevel(projected, skill, lv), input.prices, input.restriction);
+  // Advance only this skill in a copy; other skill/quest entry proofs must still be satisfied.
+  const views = withinGoalPace(goalOf(input.state, skill), methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode)).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));
+  if (cache.size > 20_000) cache.clear();
+  const out: PathStage = { views, projected, state, kits: new Map() };
+  cache.set(key, out);
+  return out;
+}
+
 function pathFresh(skill: string, level: number, target: number, input: AdviceInput, first: TrainingMethod | null, raw: readonly TrainingMethod[]): { legs: PathLeg[]; time: TimeEstimate | null; coins: [number, number] | null; handover?: string } {
   const legs: PathLeg[] = [];
   const milestones = trainingMilestones(skill, raw, input.mode, input.state);
@@ -804,27 +791,15 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
   let handover: string | undefined;
   // Rates, kit and views change only where the path re-rates (every FORECAST_STEP levels and at every unlock milestone), so the
   // candidates are rated there once and reused for the levels between; re-viewing every method at every level was most of a gate turn.
-  let views: MethodView[] = [];
-  let projected = input.state;
-  const needsFor: { id?: string; needs: MethodNeed[] } = { needs: [] };
+  let stage!: PathStage;
   for (let lv = level; lv < target; lv++) {
     // The model's rates are for the level the leg starts at (every FORECAST_STEP levels), not today's carried forward: a method unlocked later is
     // then compared on its own model rate, not on the wiki's guide against today's model rates.
     if (lv === level || lv % FORECAST_STEP === 0 || milestones.has(lv)) {
-      // Every leg, the first too, carries the tool its stage plans, so all legs are rated by the same model, not some by the wiki guess.
-      const base = withSideLevels(atLevel(projectedState, skill, lv), input.state, skill, xpForLevel(lv) - (input.xp ?? xpForLevel(level)));
-      projected = withPlannedKit(base, skill, lv);
-      // Melee (and Slayer, whose XP is melee damage) forecasts with the weapon and armour the Gear page would wear or buy at these levels and coins, as Ranged does with its kit.
-      // Asked only where this skill unlocks a piece: between unlocks the kit bought before is carried on (projectedState).
-      // Nothing to buy keeps the worn kit: forecastEquipment's list of worn items is the kit it is given.
-      const meleeKit = [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : [];
-      if (meleeKit.length) projectedState = projected = forecastEquipment(projected, meleeKit, input.prices!);
-      const methods = lv === level && projected === base ? input.methods ?? trainingMethods : personalize(raw, skill, atLevel(projected, skill, lv), input.prices, input.restriction);
-      // Advance only this skill in a copy; other skill/quest entry proofs must still be satisfied.
-      views = withinGoalPace(goalOf(input.state, skill), methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode)).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));
-      needsFor.id = undefined;
+      stage = stageAt(skill, lv, level, projectedState, input, raw);
+      projectedState = stage.state;
     }
-    const cands = [...views];
+    const cands = [...stage.views];
     // Each level is weighed as the first one is (adviseTraining): the hours from here to the goal, less what the banked drops are worth.
     cands.sort(compare(Math.max(0, xpForLevel(target) - xpForLevel(lv)), lv, coinsPerMinute(input.prices, input.mode), goalOf(input.state, skill)));
     let pick = (lv === level ? cands.find(c => c.method.id === first?.id)?.method : undefined) ?? cands[0]?.method;
@@ -850,9 +825,13 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
       if (net === null) coinsKnown = false;
       else { coins[0] += Math.min(net * xp / rate[1], net * xp / rate[0]); coins[1] += Math.max(net * xp / rate[1], net * xp / rate[0]); }
     }
-    if (needsFor.id !== pick.id) Object.assign(needsFor, { id: pick.id, needs: methodNeeds(pick, projected, input.prices) });
-    const plannedNeeds = needsFor.needs;
-    const setup = JSON.stringify([pick.rateBasis ?? '', plannedNeeds.map(n => n.type === 'item' && n.equip ? { ...n, count: 1 } : n)]);
+    let kit = stage.kits.get(pick.id);
+    if (!kit) {
+      const needs = methodNeeds(pick, stage.projected, input.prices);
+      stage.kits.set(pick.id, kit = { needs, setup: JSON.stringify([pick.rateBasis ?? '', needs.map(n => n.type === 'item' && n.equip ? { ...n, count: 1 } : n)]),
+        after: needs.some(n => n.type === 'item' && n.equip) ? forecastEquipment(stage.projected, needs, input.prices) : null });
+    }
+    const { needs: plannedNeeds, setup } = kit;
     const review = milestones.has(lv);
     const processingActions = pick.consumables && pick.xpa && Number.isFinite(pick.xpa) && pick.xpa > 0 ? xp / pick.xpa : undefined;
     if (last && last.method.id === pick.id && setup === previousSetup && !review) {
@@ -861,7 +840,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
     } else legs.push({ method: pick, fromLevel: lv, toLevel: lv + 1, needs: plannedNeeds, ...(processingActions !== undefined ? { processingActions } : {}),
       ...(leftLoss ? { leftLoss: true as const } : {}) });
     previousSetup = setup;
-    if (plannedNeeds.some(n => n.type === 'item' && n.equip)) projectedState = forecastEquipment(projected, plannedNeeds, input.prices);
+    projectedState = kit.after ?? projectedState;
   }
   const source = sources.size === 1 ? [...sources][0] : 'forecast';
   return { legs, time: timed && legs.length > 0 ? { source, minHours, maxHours } : null,
@@ -989,11 +968,4 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
     stockNeeds: trainingStockNeeds(path, skill, state, xpNow, input.prices),
     followed: followedV ? said(followedV) : null,
   };
-}
-
-/** "about 3–4 h" / "≈ 2 h"; under an hour — in minutes. */
-export function formatHours(t: TimeEstimate): string {
-  const f = (h: number) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : `${h < 10 ? Math.round(h * 10) / 10 : Math.round(h)} h`);
-  if (t.minHours === t.maxHours || f(t.minHours) === f(t.maxHours)) return `${t.source === 'measured' ? '≈' : 'about'} ${f(t.maxHours)}`;
-  return `about ${f(t.minHours)}–${f(t.maxHours)}`;
 }

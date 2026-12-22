@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { adviseTraining, formatHours, ladderFrom, methodsFor, trainingMethods, viewMethod, type AdviceInput } from './trainingRouter';
+import { adviseTraining, ladderFrom, methodsFor, trainingMethods, viewMethod, type AdviceInput } from './trainingRouter';
+import { formatHours } from './trainingText';
 import { buildPlayerState } from '../player/playerState';
 import { preparationNeeds } from './trainingRouter';
 import { emptyProgress } from '../persistence/progress';

@@ -505,6 +505,8 @@ export const openPrayer = (kind: 'attack' | 'strength' | 'defence', lv: { prayer
  */
 const WORTH = { dps: 1.03, defence: 3, hitDrop: 1e-6 };
 
+// Levels, worn gear and foes rarely change between two decisions, coins and the bag do: the gains are kept, not the advice.
+const gainMemo = new Map<string, Map<GearPiece, Gain | null>>();
 export function adviseGear(input: AdvisorInput): GearAdvice {
   const data = input.data ?? gearData;
   const lv = levelsOf(input.levels);
@@ -553,7 +555,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
    * an amulet — damage with the weapon in hand, and for defence — only if the damage does not drop; armor — the sum of defence against
    * stab, slash and crush hits.
    */
-  function gainOf(slot: GearSlot, p: GearPiece, cur: Equipped | undefined): Gain | null {
+  function gainFresh(slot: GearSlot, p: GearPiece, cur: Equipped | undefined): Gain | null {
     if (slot === 'weapon') {
       const ratio = meleeValue(lv, p, neckPiece, foes) / valueNow;
       if (ratio < WORTH.dps) return null;
@@ -577,6 +579,14 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
     const before = relevantDefence(cur?.piece ?? null, defStyle);
     const after = relevantDefence(p, defStyle);
     return after - before < WORTH.defence ? null : { kind: 'defence', before, after, ...basis(slot, p) };
+  }
+  const gainKey = JSON.stringify([lv, SLOTS.map((s) => equipped[s]?.piece?.id ?? null), foes]);
+  const gains = (data === gearData ? gainMemo.get(gainKey) : undefined) ?? new Map<GearPiece, Gain | null>();
+  if (data === gearData && !gainMemo.has(gainKey)) { if (gainMemo.size > 2_000) gainMemo.clear(); gainMemo.set(gainKey, gains); }
+  function gainOf(slot: GearSlot, p: GearPiece, cur: Equipped | undefined): Gain | null {
+    let gain = gains.get(p);
+    if (gain === undefined) gains.set(p, gain = gainFresh(slot, p, cur));
+    return gain;
   }
 
   for (const slot of SLOTS) {
