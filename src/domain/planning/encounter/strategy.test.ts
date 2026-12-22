@@ -422,6 +422,18 @@ describe('a shield the fight must wear', () => {
     expect(staff).toEqual(plans('Rune 2h sword', 'Staff of earth'));
   });
 
+  it('trains Magic to the spell of a fight before it plans the fight', async () => {
+    // Barbarian Training casts Earth Wave (Magic 70): at Magic 47 it had no plan, so the route bought its kit and left.
+    const { allSteps } = await import('../../../data');
+    const training = allSteps.find((s) => s.id === 'S9-154')!;
+    const input = fixture(75, 50000, ['Dragon scimitar'], ['Anti-dragon shield']);
+    input.snapshot.combat!.stats!.magic = 47;
+    input.snapshot.combat!.stats!.prayer = 47;
+    const setups = encounterSetups(training, input.snapshot, input.prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    expect(setups.every((s) => s.targets.some((x) => x.skill === 'magic' && x.level >= 70))).toBe(true);
+  });
+
   it('keeps the worn weapon when another one is only as fast', async () => {
     const { allSteps } = await import('../../../data');
     // Barbarian Training: a bronze pickaxe and an adamant shortsword replaced each other for 742 turns.

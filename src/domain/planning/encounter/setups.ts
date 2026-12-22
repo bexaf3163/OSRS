@@ -5,6 +5,7 @@ import { gearMarketPrices } from '../../combat/gearAdvice';
 import { BREW, RESTORE, boostPotions, brewDose, foodBags, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
+import { ALL_SPELLS } from '../../combat/magicPlan';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
 import { nameKey } from '../../items/itemKey';
 import { protectionChoice, safetyRulesOf } from '../../prep/safety';
@@ -123,8 +124,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // A fight planned with Piety trains Prayer to it once Knight Waves has opened it.
   const piety = openPrayer('attack', { prayer: 99, defence: 99 }, questsDone)!;
   const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => Math.max(FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0, FIGHT_MECHANICS[foe.name]?.boost?.prayers === piety.name ? piety.level : 0)));
-  const pray = prayerLevel > (observedStats.prayer ?? 1) ? { skill: 'prayer', level: prayerLevel } : null;
-  const stats = pray ? { ...observedStats, prayer: prayerLevel } : observedStats;
+  // A spell cast in the foe's reach needs its Magic level the same way: Barbarian Training bought its whole kit at Magic 47 for Earth Wave (70).
+  const magicLevel = Math.max(0, ...stepFightFoes(step).map((foe) => ALL_SPELLS.find((s) => s.name === FIGHT_MECHANICS[foe.name]?.spell)?.level ?? 0));
+  const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic'] ?? 1));
+  const stats = { ...observedStats, ...Object.fromEntries(first.map((t) => [t.skill, t.level])) };
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).
   const count = stepFightCount(step);
   let estimates = estimateStepFights(step, stats, gear, undefined, questsDone);
@@ -176,7 +179,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const observed = forecast(step, stats, base, [], protection.length ? protection.map(piece => piece.name).join(' + ') : 'Current equipment', [], protection,
     members, protection.length ? undefined : estimates, questsDone);
   const current = observed && { ...observed, current: true as const };
-  if (options.currentOnly) return current && !pray ? [current] : [];
+  if (options.currentOnly) return current && !first.length ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
   // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there. A step with both kinds
@@ -297,5 +300,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     const ready = forecast(armed, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection, members, undefined, questsDone);
     if (ready) result.push(ready);
   }
-  return pray ? result.map(({ current: _current, ...setup }) => ({ ...setup, label: `Train Prayer to ${pray.level}, then ${setup.label}`, targets: [pray, ...setup.targets] })) : result;
+  return !first.length ? result : result.map(({ current: _current, ...setup }) => {
+    const before = first.filter((t) => !setup.targets.some((x) => x.skill === t.skill));
+    return { ...setup, label: `${before.map((t) => `Train ${t.skill === 'prayer' ? 'Prayer' : 'Magic'} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
+  });
 }
