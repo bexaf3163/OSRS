@@ -4490,6 +4490,53 @@
       "place": "Grand Exchange"
     },
     {
+      "id": "cr-semi-gems",
+      "skill": "crafting",
+      "from": 1,
+      "to": null,
+      "name": "Cutting opals and jade",
+      "members": true,
+      "needs": [
+        {
+          "type": "item",
+          "name": "Chisel"
+        }
+      ],
+      "act": "gem|gems",
+      "effort": "low",
+      "cost": "profit",
+      "risk": "none",
+      "where": "At the Grand Exchange bank: buy uncut opals (from 1) or uncut jade (from 13) and cut them with a chisel",
+      "note": "A cut can crush the gem: an opal at level 1 comes out half of the time, jade at 13 46% of the time and at 40 62%. The model counts crushed gems as lost and leaves out their small XP. OSRS Wiki Opal and Jade, checked 2026-12-22.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "place": "Grand Exchange"
+    },
+    {
+      "id": "cr-snakeskin",
+      "skill": "crafting",
+      "from": 45,
+      "to": null,
+      "name": "Snakeskin armour (boots to body)",
+      "members": true,
+      "needs": [
+        {
+          "type": "item",
+          "name": "Needle"
+        },
+        {
+          "type": "item",
+          "name": "Thread"
+        }
+      ],
+      "effort": "low",
+      "cost": "cost",
+      "risk": "none",
+      "where": "At the Grand Exchange bank: buy snakeskin and thread, then craft by the bank",
+      "note": "Boots open at 45, the bandana at 48, chaps at 51 and the body at 53. Few pieces sell a day, so sell them in small lots. OSRS Wiki recipe pages, checked 2026-12-22.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Crafting_training",
+      "place": "Grand Exchange"
+    },
+    {
       "id": "sm-cannonball",
       "skill": "smithing",
       "from": 35,
@@ -4548,6 +4595,23 @@
       "risk": "none",
       "where": "A range or fire near a bank",
       "note": "Raw fish bought at the exchange; the model counts burnt fish at this level. OSRS Wiki recipe pages, checked 2026-11-21.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
+      "place": "Grand Exchange"
+    },
+    {
+      "id": "ck-pineapple-pizza",
+      "skill": "cooking",
+      "from": 65,
+      "to": null,
+      "name": "Pineapple pizza",
+      "members": true,
+      "needs": [],
+      "act": "pizza|pizzas",
+      "effort": "low",
+      "cost": "profit",
+      "risk": "none",
+      "where": "At the Grand Exchange bank: buy plain pizzas and pineapple rings and add the rings there; no fire or range",
+      "note": "Adding pineapple to a plain pizza never burns. OSRS Wiki Pineapple pizza, checked 2026-12-22.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Cooking_training",
       "place": "Grand Exchange"
     }

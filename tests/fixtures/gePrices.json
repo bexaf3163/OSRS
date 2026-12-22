@@ -3724,6 +3724,30 @@
   "Dragon boots": {
    "buy": 165348,
    "sell": 163917
+  },
+  "Uncut jade": {
+   "buy": 59,
+   "sell": 56
+  },
+  "Snakeskin": {
+   "buy": 12,
+   "sell": 8
+  },
+  "Snakeskin boots": {
+   "buy": 235,
+   "sell": 215
+  },
+  "Snakeskin bandana": {
+   "buy": 285,
+   "sell": 249
+  },
+  "Snakeskin chaps": {
+   "buy": 473,
+   "sell": 343
+  },
+  "Snakeskin body": {
+   "buy": 2800,
+   "sell": 821
   }
  }
 }

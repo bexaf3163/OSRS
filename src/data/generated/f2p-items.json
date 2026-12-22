@@ -20546,6 +20546,40 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Pineapple_chunks"
   },
   {
+    "id": 2301,
+    "nameEn": "Pineapple pizza",
+    "examine": "A tropicana pizza.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Pineapple_pizza.png",
+    "value": 100,
+    "highAlch": 60,
+    "lowAlch": 40,
+    "dropSources": [
+      {
+        "monster": "Duke Sucellus",
+        "combatLevel": 758,
+        "rate": "1/5.4"
+      },
+      {
+        "monster": "Yama",
+        "combatLevel": 1238,
+        "rate": "7.5/95.11"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pineapple_pizza"
+  },
+  {
+    "id": 2118,
+    "nameEn": "Pineapple ring",
+    "examine": "Exotic fruit.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Pineapple_ring.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Pineapple_ring"
+  },
+  {
     "id": 1013,
     "nameEn": "Pink skirt",
     "examine": "A ladies skirt.",
@@ -27676,6 +27710,80 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Snake_weed"
   },
   {
+    "id": 6289,
+    "nameEn": "Snakeskin",
+    "examine": "Nicely tanned skin from a snake.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Snakeskin.png",
+    "value": 50,
+    "highAlch": 30,
+    "lowAlch": 20,
+    "dropSources": [
+      {
+        "monster": "Zulrah",
+        "combatLevel": 725,
+        "rate": "11/249"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Snakeskin"
+  },
+  {
+    "id": 6326,
+    "nameEn": "Snakeskin bandana",
+    "examine": "Lightweight head protection.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Snakeskin_bandana.png",
+    "value": 300,
+    "highAlch": 180,
+    "lowAlch": 120,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Snakeskin_bandana"
+  },
+  {
+    "id": 6322,
+    "nameEn": "Snakeskin body",
+    "examine": "Made from 100% real snakeskin.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Snakeskin_body.png",
+    "value": 1250,
+    "highAlch": 750,
+    "lowAlch": 500,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Snakeskin_body"
+  },
+  {
+    "id": 6328,
+    "nameEn": "Snakeskin boots",
+    "examine": "Made from snakes.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Snakeskin_boots.png",
+    "value": 250,
+    "highAlch": 150,
+    "lowAlch": 100,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Snakeskin_boots"
+  },
+  {
+    "id": 6324,
+    "nameEn": "Snakeskin chaps",
+    "examine": "Made from 100% real snake.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Snakeskin_chaps.png",
+    "value": 1175,
+    "highAlch": 705,
+    "lowAlch": 470,
+    "dropSources": [
+      {
+        "monster": "Bull shark",
+        "combatLevel": 65,
+        "rate": "5/100"
+      },
+      {
+        "monster": "Tiger shark",
+        "combatLevel": 125,
+        "rate": "5/100"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Snakeskin_chaps"
+  },
+  {
     "id": 3000,
     "nameEn": "Snapdragon",
     "examine": "A powerful herb.",
@@ -31991,6 +32099,57 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Uncut_emerald"
+  },
+  {
+    "id": 1627,
+    "nameEn": "Uncut jade",
+    "examine": "This would be worth more cut.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Uncut_jade.png",
+    "value": 30,
+    "highAlch": 18,
+    "lowAlch": 12,
+    "dropSources": [
+      {
+        "monster": "Gemstone Crab",
+        "combatLevel": 160,
+        "rate": "9/32"
+      },
+      {
+        "monster": "H.A.M. Guard",
+        "combatLevel": 22,
+        "rate": "2/110"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Uncut_jade"
+  },
+  {
+    "id": 1625,
+    "nameEn": "Uncut opal",
+    "examine": "This would be worth more cut.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Uncut_opal.png",
+    "value": 20,
+    "highAlch": 12,
+    "lowAlch": 8,
+    "dropSources": [
+      {
+        "monster": "Skeleton Mage#Level 83",
+        "combatLevel": null,
+        "rate": "10/128"
+      },
+      {
+        "monster": "Gemstone Crab",
+        "combatLevel": 160,
+        "rate": "9/32"
+      },
+      {
+        "monster": "H.A.M. Guard",
+        "combatLevel": 22,
+        "rate": "2/110"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Uncut_opal"
   },
   {
     "id": 1619,

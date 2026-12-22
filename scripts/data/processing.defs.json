@@ -1375,6 +1375,55 @@
       "members": true
     },
     {
+      "id": "opal",
+      "page": "Opal",
+      "skill": "crafting",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "jade",
+      "page": "Jade",
+      "skill": "crafting",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "snakeskin-boots",
+      "page": "Snakeskin boots",
+      "skill": "crafting",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "snakeskin-bandana",
+      "page": "Snakeskin bandana",
+      "skill": "crafting",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "snakeskin-chaps",
+      "page": "Snakeskin chaps",
+      "skill": "crafting",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "snakeskin-body",
+      "page": "Snakeskin body",
+      "skill": "crafting",
+      "facility": null,
+      "members": true
+    },
+    {
+      "id": "pineapple-pizza",
+      "page": "Pineapple pizza",
+      "skill": "cooking",
+      "facility": null,
+      "members": true
+    },
+    {
       "id": "unpowered-orb",
       "page": "Unpowered orb",
       "skill": "crafting",
@@ -1686,6 +1735,19 @@
       "earth-battlestaff",
       "fire-battlestaff",
       "air-battlestaff"
+    ],
+    "cr-semi-gems": [
+      "opal",
+      "jade"
+    ],
+    "cr-snakeskin": [
+      "snakeskin-boots",
+      "snakeskin-bandana",
+      "snakeskin-chaps",
+      "snakeskin-body"
+    ],
+    "ck-pineapple-pizza": [
+      "pineapple-pizza"
     ],
     "cr-glass": [
       "unpowered-orb",

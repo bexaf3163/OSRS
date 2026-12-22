@@ -295,6 +295,9 @@ for (const d of defs.recipes) {
   // Success: a cooking chart's fire-or-range line (low/high of the skilling success formula, burning stops where it reaches 1), or a flat "N% chance".
   const chart = successCharts(text).flatMap((c) => c.lines).find((l) => d.successLabel ? l.label === d.successLabel : /fire or range/i.test(l.label));
   const pct = /(\d+)% chance/.exec(r.output1quantitynote ?? '');
+  // A semi-precious gem may crush: the page's "Cutting chance" is (level-1)*a/98+b out of 256, which skillChance rolls one lower.
+  const cut = /\(\\text\{level\}-1\)\*(\d+)\/98\+(\d+)(?:\\rfloor)?\}\{256\}/.exec(text);
+  if (/Cutting chance/.test(text) && !cut) { fail(d.id, 'cutting chance formula not read'); continue; }
   if (d.forging && !(await wikitext(d.forging.item)).includes(d.forging.evidence)) { fail(d.id, `${d.forging.item} evidence not found`); continue; }
   if (d.skill === 'cooking' && !chart && d.facility !== null) { fail(d.id, 'no fire-or-range line in its skilling success chart'); continue; }
   recipes.push({
@@ -306,7 +309,7 @@ for (const d of defs.recipes) {
     output: { name: plain(r.output1), qty: num(r.output1quantity) || 1 },
     ...(d.wholeBatch ? { wholeBatch: true, multiplierEvery: Number(every![1]), access: { carried, equipped }, station: plain(r.facilities) } : {}),
     ...(d.batch ? { batchSize: d.batch.size, batchWaitTicks: d.batch.waitTicks } : {}),
-    ...(chart ? { success: { low: chart.low, high: chart.high } } : d.forging ? { chance: 1 } : pct ? { chance: Number(pct[1]) / 100 } : {}),
+    ...(chart ? { success: { low: chart.low, high: chart.high } } : cut ? { success: { low: Number(cut[2]) - 1, high: Number(cut[1]) + Number(cut[2]) - 1 } } : d.forging ? { chance: 1 } : pct ? { chance: Number(pct[1]) / 100 } : {}),
     source: `https://oldschool.runescape.wiki/w/${encodeURIComponent(d.page.replace(/ /g, '_'))}`,
   });
 }
