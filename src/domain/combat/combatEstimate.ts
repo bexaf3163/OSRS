@@ -174,31 +174,41 @@ function attacksToKillFresh(hp: number, maxHit: number, landChance: number, zero
 function attackCountsFresh(hp: number, maxHit: number, landChance: number, zeroIsOne: boolean): number[] {
   const chance = progressChance(landChance, maxHit, zeroIsOne);
   if (!(chance > 0)) return [];
-  const q = playerHitDistribution(maxHit, zeroIsOne);
+  // Every hit from 1 up is as likely as the next, so their sum slides along the hit points.
+  const top = Math.max(1, maxHit), each = 1 / (zeroIsOne ? top + 1 : top);
   // left[r] — the chance the opponent has r hit points after the attacks so far.
-  let left = new Array<number>(hp + 1).fill(0);
+  let left = new Float64Array(hp + top + 2), next = new Float64Array(hp + top + 2);
   left[hp] = 1;
   const out = [0];
   for (let n = 1, alive = 1; alive > 1e-5 && n < 5000; n++) {
-    const next = new Array<number>(hp + 1).fill(0);
-    for (let r = 1; r <= hp; r++) {
-      if (!left[r]) continue;
-      next[r] += left[r] * (1 - chance);
-      for (let d = 1; d < q.length; d++) next[Math.max(0, r - d)] += left[r] * chance * q[d];
+    let hits = 0, still = 0;
+    for (let r = hp; r >= 1; r--) {
+      hits += left[r + 1] - left[r + 1 + top];
+      next[r] = left[r] * (1 - chance) + chance * each * (hits + (zeroIsOne ? left[r + 1] : 0));
+      still += next[r];
     }
-    out.push(next[0]);
-    next[0] = 0;
-    left = next;
-    alive = left.reduce((a, b) => a + b, 0);
+    out.push(alive - still);
+    alive = still;
+    [left, next] = [next, left];
   }
   return out;
 }
 
+// The same kill lengths are asked again for every kit that hits alike.
+const swingMemo = new WeakMap<number[], Map<number, { mean: number; variance: number }>>();
 /**
  * The opponent's swings in one fight: it answers a tick after the first attack and then every speedTicks while it lives; the kill lands
  * (n - 1) weapon intervals after the first attack, and a swing due on that tick does not come.
  */
 export function swingsPerFight(counts: number[], weaponTicks: number, foeTicks: number): { mean: number; variance: number } {
+  let byTicks = swingMemo.get(counts);
+  if (!byTicks) swingMemo.set(counts, byTicks = new Map());
+  const key = weaponTicks * 1000 + foeTicks;
+  let out = byTicks.get(key);
+  if (!out) byTicks.set(key, out = swingsPerFightFresh(counts, weaponTicks, foeTicks));
+  return out;
+}
+function swingsPerFightFresh(counts: number[], weaponTicks: number, foeTicks: number): { mean: number; variance: number } {
   let m = 0;
   let s = 0;
   let total = 0;
@@ -639,17 +649,21 @@ export function estimateStep(step: Pick<Step, 'pacing' | 'foes' | 'itemsRequired
 
 // The route planner asks for the same fights thousands of times a turn; both answers depend only on these four numbers.
 // shortcut: callers must not change a returned array or object; the caches are cleared at 50,000 entries.
-const killMemo = new Map<string, { mean: number; variance: number }>();
-const countMemo = new Map<string, number[]>();
-export function attacksToKill(hp: number, maxHit: number, landChance: number, zeroIsOne = true): { mean: number; variance: number } {
-  const key = [hp, maxHit, landChance, zeroIsOne].join('|');
-  let out = killMemo.get(key);
-  if (!out) { if (killMemo.size > 50_000) killMemo.clear(); killMemo.set(key, out = attacksToKillFresh(hp, maxHit, landChance, zeroIsOne)); }
-  return out;
+/** Keyed by numbers: joining the landing chance into a text key took 7% of a route decision. */
+function fightMemo<T>(fresh: (hp: number, maxHit: number, landChance: number, zeroIsOne: boolean) => T) {
+  const memo = new Map<number, Map<number, T>>();
+  let size = 0;
+  return (hp: number, maxHit: number, landChance: number, zeroIsOne = true): T => {
+    const key = (hp * 4096 + maxHit) * (zeroIsOne ? 1 : -1);
+    const hit = memo.get(landChance)?.get(key);
+    if (hit !== undefined) return hit;
+    if (++size > 50_000) { memo.clear(); size = 1; }
+    const out = fresh(hp, maxHit, landChance, zeroIsOne);
+    let row = memo.get(landChance);
+    if (!row) memo.set(landChance, row = new Map());
+    row.set(key, out);
+    return out;
+  };
 }
-export function attackCounts(hp: number, maxHit: number, landChance: number, zeroIsOne = true): number[] {
-  const key = [hp, maxHit, landChance, zeroIsOne].join('|');
-  let out = countMemo.get(key);
-  if (!out) { if (countMemo.size > 50_000) countMemo.clear(); countMemo.set(key, out = attackCountsFresh(hp, maxHit, landChance, zeroIsOne)); }
-  return out;
-}
+export const attacksToKill = fightMemo(attacksToKillFresh);
+export const attackCounts = fightMemo(attackCountsFresh);

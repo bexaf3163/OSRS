@@ -15,7 +15,8 @@ const RATES: Record<string, number[]> = slayerJson.rates;
 /** Below this share of the assignable weight rated, the mean would rest on a minority of the tasks. */
 const RATED_SHARE = 0.5;
 
-const assignable = (t: Task, state: PlayerState) => Object.entries(t.skills).every(([skill, min]) => (levelOf(state, skill) ?? 0) >= (min ?? 0))
+const SKILL_NEEDS = new Map(Object.values(MASTERS).flatMap((m) => m.tasks.map((t) => [t, Object.entries(t.skills)] as const)));
+const assignable = (t: Task, state: PlayerState) => SKILL_NEEDS.get(t)!.every(([skill, min]) => (levelOf(state, skill) ?? 0) >= (min ?? 0))
   && (t.anyQuest ? t.quests.some((q) => questOf(state, q) === 'DONE') : t.quests.every((q) => questOf(state, q) === 'DONE'));
 
 /** Slayer XP an hour from this player's own melee kills of a monster: its hitpoints each kill, a quarter of the melee XP, as Turael's tasks (combatRates.ts). */
