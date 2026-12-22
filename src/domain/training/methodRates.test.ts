@@ -41,6 +41,10 @@ describe('scopedRateKeyOf', () => {
     const runes = (skill: string, n: number) => scopedRateKeyOf(stateOf({}, { 'Fire rune': n }), trainingItemScope(skill, true));
     expect(runes('attack', 5)).toBe(runes('attack', 6));
     expect(runes('magic', 5)).not.toBe(runes('magic', 6));
+    // A fight with a protection prayer buys potions by the Prayer level and the doses held.
+    const melee = (levels: Record<string, number>, items: Record<string, number>) => scopedRateKeyOf(stateOf(levels, items), trainingItemScope('strength', true));
+    expect(melee({ prayer: 44 }, {})).not.toBe(melee({ prayer: 48 }, {}));
+    expect(melee({}, { 'Prayer potion(3)': 1 })).not.toBe(melee({}, {}));
   });
   it('keeps the exact combat level where monsters at a mining spot start or stop attacking', () => {
     const mining = trainingItemScope('mining');

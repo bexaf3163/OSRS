@@ -16,6 +16,7 @@ import { withPlannedKit } from './stages';
 import { reasonFor } from './trainingText';
 import { purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
 import { toolFamilyOf, toolUse } from '../items/toolTiers';
+import { doseNames } from '../items/doseKind';
 import { SKILLING } from './skillingRates';
 import { evaluate, itemRequirement, type ReqState, type Requirement } from '../player/requirements';
 import { coinsOf, heldExact, heldOf, levelOf, questOf, type PlayerState } from '../player/playerState';
@@ -30,7 +31,7 @@ import { canWear, gearData, gearPieceByName, levelsOf, type Levels } from '../co
 import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
 import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
-import { combatUpgrades, meleeUnsafe, rangedGoalNeeds } from '../combat/combatRates';
+import { combatUpgrades, meleeUnsafe, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
 import type { PriceView } from '../market/quotes';
 import { coinsPerMinute, coinTimeShare } from '../market/lootValue';
 import type { TradeRestriction } from '../market/tradeRestriction';
@@ -296,14 +297,14 @@ const KIT_ITEM = / rune$|staff|arrows?$|bolts?$|darts?$|knife$|knives$|javelin|t
 const itemScopes = new Map<string, ItemScope>();
 const COMBAT_STATS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer'];
 // A style's own fights read these stats exactly, other combat stats by tier (spot danger, worn gear); a skill that does not fight tiers them all, and Defence, Hitpoints, Prayer, Slayer and fighting methods (any style) none.
-const FIGHT_STATS: Record<string, string[]> = { attack: ['strength', 'defence', 'hitpoints'], strength: ['attack', 'defence', 'hitpoints'], ranged: ['defence', 'hitpoints'], magic: ['defence', 'hitpoints'] };
+const FIGHT_STATS: Record<string, string[]> = { attack: ['strength', 'defence', 'hitpoints', 'prayer'], strength: ['attack', 'defence', 'hitpoints', 'prayer'], ranged: ['defence', 'hitpoints'], magic: ['defence', 'hitpoints'] };
 /** With `rates`, only what rates and views of the skill's methods read: a forecast needs no shop, transport or trainer rules. */
 export function trainingItemScope(skill: string, rates = false): ItemScope {
   const id = rates ? `${skill}:rates` : skill;
   let scope = itemScopes.get(id);
   if (scope) return scope;
   if (!STYLE_ITEMS.size) [FOODS, STYLE_GEAR, STAFFS, RANGED_WATCH.map(name => ({ name }))].forEach(collectNames);
-  if (!MELEE_ITEMS.size) for (const x of [...gearData.items, ...FOODS]) MELEE_ITEMS.add(nameKey(x.name));
+  if (!MELEE_ITEMS.size) [...[...gearData.items, ...FOODS].map(x => x.name), ...doseNames(PRAYER_POTION)].forEach(n => MELEE_ITEMS.add(nameKey(n)));
   const names = new Set<string>(['coins']);
   const add = (...list: (string | undefined)[]) => list.forEach(n => n && names.add(nameKey(n)));
   let fights = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'slayer'].includes(skill);

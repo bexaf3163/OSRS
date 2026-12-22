@@ -43,7 +43,7 @@ const SPELL_TICKS = 5;
 const MELEE_LEVELS = 3;
 
 const MELEE = new Set(['attack', 'strength', 'defence']);
-const PRAYER_POTION = 'Prayer potion(4)';
+export const PRAYER_POTION = 'Prayer potion(4)';
 
 /** The food one trip needs by the fight model; optional when no fight can bring you to the eating point. */
 function modelFood(recovery: { nextTrip: number; foodOptional: boolean }, name: string): MethodNeed[] {
