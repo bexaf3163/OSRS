@@ -1,5 +1,5 @@
 {
- "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18; herblore potions added 2026-12-19; The Fremennik Exiles keg of beer added 2026-12-21",
+ "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18; herblore potions added 2026-12-19; The Fremennik Exiles keg of beer added 2026-12-21; pizza and gem prices read again 2026-12-22",
  "prices": {
   "Amylase crystal": {
    "buy": 397,
@@ -155,7 +155,7 @@
   },
   "Anchovies": {
    "buy": 31,
-   "sell": 30
+   "sell": 26
   },
   "Anti-dragon shield": {
    "buy": 120,
@@ -1386,8 +1386,8 @@
    "sell": 71
   },
   "Opal": {
-   "buy": 166,
-   "sell": 165
+   "buy": 136,
+   "sell": 125
   },
   "Pestle and mortar": {
    "buy": 2500,
@@ -1574,8 +1574,8 @@
    "sell": 33500
   },
   "Anchovy pizza": {
-   "buy": 609,
-   "sell": 609
+   "buy": 740,
+   "sell": 714
   },
   "Anglerfish": {
    "buy": 1585,
@@ -2346,12 +2346,12 @@
    "sell": 227
   },
   "Pineapple pizza": {
-   "buy": 926,
-   "sell": 840
+   "buy": 859,
+   "sell": 815
   },
   "Pineapple ring": {
-   "buy": 71,
-   "sell": 19
+   "buy": 87,
+   "sell": 87
   },
   "Pineapple seed": {
    "buy": 48,
@@ -2362,8 +2362,8 @@
    "sell": 200
   },
   "Plain pizza": {
-   "buy": 495,
-   "sell": 416
+   "buy": 660,
+   "sell": 600
   },
   "Potato": {
    "buy": 18,
@@ -3326,8 +3326,8 @@
    "sell": 334
   },
   "Jade": {
-   "buy": 267,
-   "sell": 237
+   "buy": 224,
+   "sell": 213
   },
   "Necklace mould": {
    "buy": 929,
@@ -3666,8 +3666,8 @@
    "sell": 1513
   },
   "Uncut opal": {
-   "buy": 44,
-   "sell": 38
+   "buy": 51,
+   "sell": 49
   },
   "Big fishing net": {
    "buy": 311,
@@ -3726,7 +3726,7 @@
    "sell": 163917
   },
   "Uncut jade": {
-   "buy": 59,
+   "buy": 88,
    "sell": 56
   },
   "Snakeskin": {

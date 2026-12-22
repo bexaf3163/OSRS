@@ -59,6 +59,8 @@ export interface ModelRate {
   lootPerHour?: number;
   /** Coins an hour at market prices, without the planning margin: what methods are ranked by (processRates). */
   marketNetPerHour?: number;
+  /** The same with every material bought: what earning coins this way keeps paying once the held stock runs out. */
+  refillNetPerHour?: number;
   /** The coins cannot be judged: the bait has a price, the catch none, so a dropped catch is no proof of a loss (F2P no-loss rule). */
   coinsUnknown?: true;
   /** What is banked: "Big bones", "Willow logs". */

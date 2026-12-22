@@ -185,9 +185,9 @@ function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; 
   const outputQty = (r.output?.qty ?? 0) * (r.multiplierEvery ? 1 + Math.floor(level / r.multiplierEvery) : 1);
   // Recipes are compared at market prices; the planning margin (buy high, sell low) stays in the shown costs and the funding check,
   // or every expensive recipe loses to the cheapest one (sapphire necklaces from Crafting 22 to 99).
-  const priced = (prices: PriceView | null | undefined) => {
+  const priced = (prices: PriceView | null | undefined, refill = false) => {
     const each = inputs.reduce<number | null>((a, i) => {
-      const held = (heldOf(state, i.name).total ?? 0) > 0 ? prices?.sell(i.name)?.price : undefined;
+      const held = !refill && (heldOf(state, i.name).total ?? 0) > 0 ? prices?.sell(i.name)?.price : undefined;
       const p = held ?? supplyPrice(i.name, prices, state.mode);
       return a === null || p === null ? null : a + p * i.qty;
     }, r.fee ?? 0);
@@ -203,12 +203,14 @@ function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; 
   };
   const { costPerHour, lootPerHour } = priced(market.prices);
   const atMarket = priced(market.prices && marketView(market.prices));
+  const refill = inputs.some((i) => (heldOf(state, i.name).total ?? 0) > 0) ? priced(market.prices && marketView(market.prices), true) : atMarket;
   const rate: ModelRate = {
     xph, costPerHour, basis: r.output?.name ?? r.inputs[0].name, xpPerAction: r.xp * success, exactNeeds: true, batchActions: actions,
     needs, consumables: inputs.map(({ name, qty, initialReserve, anyOf }) => ({ name, qty, ...(initialReserve !== undefined ? { initialReserve } : {}), ...(anyOf?.length ? { anyOf: [...anyOf] } : {}) })),
     ...(costPerHour !== null ? { costName: inputs.map((i) => i.name.toLowerCase()).join(', ') } : {}),
     ...(lootPerHour > 0 && r.output ? { lootPerHour, loot: r.output.name } : {}),
     ...(atMarket.costPerHour !== null ? { marketNetPerHour: atMarket.lootPerHour - atMarket.costPerHour } : {}),
+    ...(refill !== atMarket && refill.costPerHour !== null ? { refillNetPerHour: refill.lootPerHour - refill.costPerHour } : {}),
     ...(at.spot ? { spot: at.spot } : {}),
     ...(capped ? { walletCapped: true as const } : {}),
     ...((capped || r.wholeBatch) ? { warning: [

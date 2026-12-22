@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { adviseTraining } from '../src/domain/training/trainingRouter';
+import { trainingEarners } from '../src/domain/training/trackedTraining';
 import { buildPlayerState } from '../src/domain/player/playerState';
 import { emptyProgress } from '../src/domain/persistence/progress';
 import { allLevelSkills } from '../src/data';
@@ -20,4 +21,13 @@ describe('Members training methods from Wiki recipes', () => {
     const offered = [a.best, ...a.others].find((m) => m?.method.id === id);
     expect(offered?.method.xph?.[0]).toBeGreaterThan(0);
   });
+});
+
+it('one held ingredient does not raise what a method earns an hour', () => {
+  const stats = Object.fromEntries(allLevelSkills.map((s) => [s.id, 70]));
+  const pizza = (held: string[]) => trainingEarners(buildPlayerState({
+    mode: 'members', stats, progress: emptyProgress(), gear: { equipment: [], inventory: [], coins: 0, bankCoins: 2_000_000 }, questsDone: questCatalogue.map((q) => q.id),
+    owned: { bankSeen: true, items: new Map(held.map((name) => [name.toLowerCase(), { name, carried: 0, noted: 0, bank: 1 }])) },
+  } as never), { prices } as never, 99).find((r) => r.method.id === 'ck-pineapple-pizza')!.net;
+  expect(pizza(['Plain pizza', 'Pineapple ring'])).toBe(pizza([]));
 });

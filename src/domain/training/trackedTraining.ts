@@ -120,7 +120,7 @@ export function trainingEarners(observed: PlayerState, market: Market = {}, limi
     const level = levelOf(observed, skill);
     if (level === undefined || rows.size > 200) continue;
     for (const m of personalize(trainingMethods, skill, observed, market.prices, market.restriction)) {
-      const net = m.coinsUnknown ? null : m.marketNetPerHour ?? netCoinsPerHour(m);
+      const net = m.coinsUnknown ? null : m.refillNetPerHour ?? m.marketNetPerHour ?? netCoinsPerHour(m);
       if (rows.has(m.id) || !m.skills.includes(skill) || m.kind !== 'method' || m.from > level || (m.members && observed.mode !== 'members') || net === null || net <= 0) continue;
       if (viewMethod(m, observed, market.prices).status === 'LOCKED') continue;
       // Known coins must buy the first batch; stock the plugin does not report counts as none.
