@@ -240,7 +240,9 @@ function rollFight(input: FightInput): FightEstimate | null {
     : mech?.withstand ? mech.withstand * foe.speedTicks * TICK / main.secMean : 1 / (mech?.hurtShare ?? 1);
   // Kills in a row are independent fights: their means and variances both add up.
   const kills = mech?.kills ?? 1;
-  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), main && main !== 'cannot' && (scale !== 1 || kills !== 1)
+  const enraged = mech?.enraged
+    ? [rolls({ ...input.foe, hitpoints: mech.enraged }, inp, { ...mech, attacks: [{ label: 'second phase', maxHit: input.foe.maxHit }] }, mech.weapon?.damageMultiplier ?? 1)] : [];
+  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), ...enraged, main && main !== 'cannot' && (scale !== 1 || kills !== 1)
     ? { ...main, secMean: main.secMean * scale * kills, secVar: mech?.withstand ? 0 : main.secVar * scale ** 2 * kills,
       dmgMean: main.dmgMean * scale * kills, dmgVar: main.dmgVar * scale ** 2 * kills } : main];
   if (parts.some((part) => part === null)) return null;

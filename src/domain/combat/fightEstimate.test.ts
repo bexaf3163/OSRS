@@ -328,3 +328,14 @@ describe('a combat spell cast in reach', () => {
     expect(short.cannot).toMatch(/pay for 3 casts of Earth Wave/);
   });
 });
+
+it('a second phase whose hits never miss and ignore the prayer costs more than the same Hitpoints of the first', () => {
+  const foe = { ...COMBAT_FOES.find((f) => f.name === 'Kolodion')!, maxHit: 24 };
+  const mech = FIGHT_MECHANICS as Record<string, (typeof FIGHT_MECHANICS)[string]>;
+  const prayer = { name: 'Protect from Magic', level: 37, distance: 'anywhere', cut: 0.5 };
+  mech['Enraged test'] = { url: '', facts: [], prayer, enraged: 100 };
+  mech['Longer test'] = { url: '', facts: [], prayer, heals: 100 };
+  const base = { levels: { attack: 85, strength: 85, defence: 85, hitpoints: 85, prayer: 70 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+  const enraged = estimateFight({ ...base, foe: { ...foe, name: 'Enraged test' } })!, longer = estimateFight({ ...base, foe: { ...foe, name: 'Longer test' } })!;
+  expect(enraged.damage.mid).toBeGreaterThan(longer.damage.mid);
+});
