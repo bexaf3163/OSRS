@@ -137,23 +137,28 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const ownWeapon = stepFightFoes(step).some((foe) => { const own = gearPieceByName(FIGHT_MECHANICS[foe.name]?.weapon?.item ?? ''); return !!own && !own.twoHanded; })
     && [...snapshot.player.owned?.items.values() ?? []].some((i) => { const p = (i.carried ?? 0) + (i.bank ?? 0) > 0 ? gearPieceByName(i.name) : null; return p?.slot === 'weapon' && !p.twoHanded; });
   const twoHanded = (shieldWorn || ownWeapon) && gear.equipment.some((p) => p.slot === 'weapon' && gearById.get(p.id)?.twoHanded);
-  if (estimates.length !== count || twoHanded) {
+  // Training leaves its own weapon in the hand. A worn kit that cannot win starts from the best owned one too:
+  // otherwise the plan changed with the weapon worn, and Staff of earth and Sulphur blades replaced each other.
+  const shoots = gear.equipment.some((p) => p.slot === 'weapon' && shootsOnly(gearPieceByName(p.name)));
+  const unready = estimates.length === count && !twoHanded && !shoots && !forecast(step, stats, gear, [], '', [], [], members, estimates, questsDone);
+  if (estimates.length !== count || twoHanded || unready) {
     // A worn weapon that cannot attack here (a bow with no arrows worn) gives way to the owned weapon that fights fastest, with the
     // owned shield a one-handed one frees the slot for, as the player would swap; with none, the fights are modelled bare-handed
     // and the setups below bring a weapon or the bow's arrows.
     const bare = { ...gear, equipment: gear.equipment.filter(p => p.slot !== 'weapon' && p.slot !== 'ammo') };
-    const owned = [...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0).flatMap(i => gearPieceByName(i.name) ?? []);
+    const owned = [...[...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0), ...gear.equipment].flatMap(i => gearPieceByName(i.name) ?? []);
     const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
       .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
     const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => wearing(bare, [p])));
     const shielded = !shieldWorn && armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded) && !bare.equipment.some(p => p.slot === 'shield')
       ? fastest(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p]))) : undefined;
     const swap = shielded ?? armed;
+    const worn = new Set(gear.equipment.map(p => p.name));
     if (swap) ({ kit: gear, fights: estimates } = swap);
     // The stand-in is put on like protection: every setup starts from it, and a kit may swap in a stronger one-handed
     // weapon (Barbarian Training: an adamant shortsword stand-in cannot fight mithril dragons, so no setup was left).
-    standIn = swap ? swap.kit.equipment!.filter(p => p.slot === 'weapon' || p.slot === 'shield').flatMap(p => gearPieceByName(p.name) ?? []) : [];
-    modelled = swap ? estimates : estimateStepFights(step, stats, bare, undefined, questsDone);
+    standIn = swap ? swap.kit.equipment!.filter(p => (p.slot === 'weapon' || p.slot === 'shield') && !worn.has(p.name)).flatMap(p => gearPieceByName(p.name) ?? []) : [];
+    modelled = swap || unready ? estimates : estimateStepFights(step, stats, bare, undefined, questsDone);
   }
   if (modelled.length !== count || modelled.some(f => f.unmodelled.length)) return [];
   // Protection the fight must be worn with (safety rules) is part of every setup: its slot is taken before any kit is compared.

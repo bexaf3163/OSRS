@@ -410,6 +410,18 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Rune 2h sword'))).toBe(false);
   });
 
+  it('plans the same training whichever weapon is in the hand', () => {
+    // While Guthix Sleeps: with Staff of earth worn the plan trained Defence, with Sulphur blades Magic, for 570 turns.
+    const mixed: Step = { ...fight, id: 'S99-07', foes: ['Vyrewatch', 'Moss giant'] };
+    const plans = (worn: string, other: string) => {
+      const input = fixture(20, 0, [worn], [other, 'Bronze scimitar', 'Ivandis flail']);
+      return encounterSetups(mixed, input.snapshot, input.prices, false).map((s) => JSON.stringify([s.targets, s.gear.equipment?.find((p) => p.slot === 'weapon')?.name])).sort();
+    };
+    const staff = plans('Staff of earth', 'Rune 2h sword');
+    expect(staff.length).toBeGreaterThan(0);
+    expect(staff).toEqual(plans('Rune 2h sword', 'Staff of earth'));
+  });
+
   it('a weapon the app has no data for gives way to a one-handed one too', () => {
     // The Blood Moon Rises had no time while the player wore Hallowfell: the stand-in was a two-handed weapon.
     const mixed: Step = { ...fight, id: 'S99-06', foes: ['Vyrewatch', 'Moss giant'] };
