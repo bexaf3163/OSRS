@@ -401,6 +401,15 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon'))).toBe(true);
   });
 
+  it('does not offer the two-handed weapon that such a step would take off again', () => {
+    // While Guthix Sleeps: Staff of earth and Sulphur blades replaced each other for 570 turns.
+    const mixed: Step = { ...fight, id: 'S99-05', foes: ['Vyrewatch', 'Moss giant'] };
+    const input = fixture(90, 50000, ['Bronze scimitar'], ['Rune 2h sword', 'Ivandis flail']);
+    const setups = encounterSetups(mixed, input.snapshot, input.prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Rune 2h sword'))).toBe(false);
+  });
+
   it("lets a shield join a fight done with its own one-handed weapon, after two-handed training", () => {
     const vampyre: Step = { ...fight, id: 'S99-03', foes: ['Damien Leucurte'] };
     const input = fixture(90, 50000, ['Rune 2h sword'], ['Bronze scimitar', 'Rune kiteshield', 'Ivandis flail']);

@@ -166,7 +166,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const taken = new Set([...guards.map(piece => piece.slot), ...(stepFightFoes(step).every(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
   // A bare-handed fight (fightMechanics.json) gains nothing from any piece.
   const bare = stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.bare);
-  const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && taken.has('shield')));
+  const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && (ownWeapon || taken.has('shield'))));
   const observed = forecast(step, stats, base, [], protection.length ? protection.map(piece => piece.name).join(' + ') : 'Current equipment', [], protection,
     members, protection.length ? undefined : estimates, questsDone);
   const current = observed && { ...observed, current: true as const };
