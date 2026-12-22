@@ -11,7 +11,7 @@ import { ARROW_BREAK_RATE, rangedMaximumHit, trainingRangedStyleBonus } from './
 // It never guesses: a bow or arrow without data, or an opponent without a ranged defence — no count.
 
 import { rangedGearJson } from '../../data';
-import { attacksToKill, foeVariants, spread, type CombatFoe, type Range } from './combatEstimate';
+import { attacksToKill, foeVariants, spread, type BoltEffect, type CombatFoe, type Range } from './combatEstimate';
 import { rangedEquipment, rangedNeeds } from './rangedLoadout';
 import type { PriceView } from '../market/quotes';
 import type { PlayerState } from '../player/playerState';
@@ -22,6 +22,9 @@ import { levelForXp, xpForLevel } from '../player/xp';
 
 export interface RangedGearItem { name: string; slot: string; rangedAttack: number; rangedStrength: number; defence: number; speed?: number }
 export const RANGED_GEAR = (rangedGearJson as { items: RangedGearItem[] }).items;
+
+/** What an enchanted bolt does on some shots, without the Kandarin Diary's bonus (OSRS Wiki, Ruby bolts (e)). */
+export const BOLT_EFFECTS: Record<string, BoltEffect> = { 'Ruby bolts (e)': { chance: 0.06, share: 0.2, cap: 100, ownShare: 0.1 } };
 
 export type RangedStyle = 'accurate' | 'rapid' | 'longrange';
 /** The starter guide uses Accurate below 5, then Rapid; explicit player choices still override it. */
@@ -81,7 +84,7 @@ export interface RangedHit {
 export function rangedHit(level: number, bowName: string, arrowName: string, worn: readonly string[], foe: CombatFoe, styleName: RangedStyle = 'rapid'): RangedHit | null {
   const bow = ranged(bowName);
   const arrow = ranged(arrowName);
-  const rdef = foe.defence.ranged;
+  const rdef = /crossbow/i.test(bowName) ? foe.defence.heavy ?? foe.defence.ranged : foe.defence.ranged;
   if (!bow || !arrow || rdef === undefined) return null;
   const notCounted: string[] = [];
   let armour = 0;

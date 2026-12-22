@@ -3046,6 +3046,29 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Black_d'hide_body"
   },
   {
+    "id": 2497,
+    "nameEn": "Black d'hide chaps",
+    "examine": "Made from 100% real dragonhide.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Black_d'hide_chaps.png",
+    "value": 6220,
+    "highAlch": 3732,
+    "lowAlch": 2488,
+    "dropSources": [
+      {
+        "monster": "Hydra",
+        "combatLevel": 194,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Colossal Hydra",
+        "combatLevel": 309,
+        "rate": "3/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Black_d'hide_chaps"
+  },
+  {
     "id": 2509,
     "nameEn": "Black dragon leather",
     "examine": "It's a piece of prepared black dragonhide.",
@@ -9004,6 +9027,59 @@
     "highAlch": 31,
     "lowAlch": 20,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_scale_dust"
+  },
+  {
+    "id": 1615,
+    "nameEn": "Dragonstone",
+    "examine": "This looks valuable.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dragonstone.png",
+    "value": 10000,
+    "highAlch": 6000,
+    "lowAlch": 4000,
+    "dropSources": [
+      {
+        "monster": "Cyclops#Warriors' Guild Basement",
+        "combatLevel": null,
+        "rate": "1/3,200"
+      },
+      {
+        "monster": "Abyssal demon#Standard",
+        "combatLevel": null,
+        "rate": "1/4,096"
+      },
+      {
+        "monster": "Abyssal demon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/2,176"
+      },
+      {
+        "monster": "Black demon#Regular",
+        "combatLevel": null,
+        "rate": "1/8,192"
+      },
+      {
+        "monster": "Black demon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/4,736"
+      },
+      {
+        "monster": "Bronze dragon#Standard",
+        "combatLevel": null,
+        "rate": "1/8,192"
+      },
+      {
+        "monster": "Steel dragon#Standard",
+        "combatLevel": null,
+        "rate": "1/2,048"
+      },
+      {
+        "monster": "Black dragon#Regular",
+        "combatLevel": null,
+        "rate": "1/4,096"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragonstone"
   },
   {
     "id": 1702,
@@ -30494,6 +30570,50 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sunfire_splinters"
+  },
+  {
+    "id": 21987,
+    "nameEn": "Super antifire potion(1)",
+    "examine": "1 dose of super anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_antifire_potion(1).png",
+    "value": 680,
+    "highAlch": 408,
+    "lowAlch": 272,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_antifire_potion"
+  },
+  {
+    "id": 21984,
+    "nameEn": "Super antifire potion(2)",
+    "examine": "2 doses of super anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_antifire_potion(2).png",
+    "value": 720,
+    "highAlch": 432,
+    "lowAlch": 288,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_antifire_potion"
+  },
+  {
+    "id": 21981,
+    "nameEn": "Super antifire potion(3)",
+    "examine": "3 doses of super anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_antifire_potion(3).png",
+    "value": 760,
+    "highAlch": 456,
+    "lowAlch": 304,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_antifire_potion"
+  },
+  {
+    "id": 21978,
+    "nameEn": "Super antifire potion(4)",
+    "examine": "4 doses of super anti-firebreath potion.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Super_antifire_potion(4).png",
+    "value": 800,
+    "highAlch": 480,
+    "lowAlch": 320,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Super_antifire_potion"
   },
   {
     "id": 149,

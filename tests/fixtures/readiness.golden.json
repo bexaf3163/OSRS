@@ -213,6 +213,7 @@
 ["everything present","S9-157","READY",["skill:Ranged 61:OK","item:Lockpick:OK","item:Tinderbox:OK","item:Rune crossbow:OK","item:Ruby bolts (e) ×200:OK","item:Super combat potion(4) (4 doses):OK","item:Prayer potion(4) ×4 (16 doses):OK","item:Shark ×20 (or Manta ray):OK","coins:100 gp:OK"]],
 ["everything present","S9-158","READY",["skill:Firemaking 60:OK","item:Magic logs ×3:OK"]],
 ["everything present","S9-159","READY",["item:Lemon:OK","item:Grapes:OK","item:Pestle and mortar:OK","item:Logs:OK","item:Bullseye lantern:OK","item:Hammer:OK","item:Chisel:OK","item:M'speak amulet:OK","item:Ninja monkey greegree:OK","item:Super combat potion(4) ×2 (8 doses):OK","item:Prayer potion(4) ×4 (16 doses):OK","item:Shark ×20 (or Manta ray):OK","coins:1,020 gp:OK"]],
+["everything present","S9-160","READY",["skill:Ranged 75:OK","item:Bronze pickaxe:OK","item:Oak plank ×8:OK","item:Swamp paste ×10:OK","item:Steel nails ×30:OK","item:Hammer:OK","item:Saw:OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -427,6 +428,7 @@
 ["in the bank","S9-157","MISSING_STATS",["skill:Ranged 61:MISSING","item:Lockpick:BANK","item:Tinderbox:BANK","item:Rune crossbow:BANK","item:Ruby bolts (e) ×200:BANK","item:Shark ×20 (or Manta ray):BANK","coins:100 gp:BANK","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
 ["in the bank","S9-158","MINOR_PREP",["item:Magic logs ×3:BANK","skill:Firemaking 60:UNKNOWN"]],
 ["in the bank","S9-159","MINOR_PREP",["item:Lemon:BANK","item:Grapes:BANK","item:Pestle and mortar:BANK","item:Logs:BANK","item:Bullseye lantern:BANK","item:Hammer:BANK","item:Chisel:BANK","item:M'speak amulet:BANK","item:Ninja monkey greegree:BANK","item:Shark ×20 (or Manta ray):BANK","coins:1,020 gp:BANK","item:Super combat potion(4) ×2 (8 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
+["in the bank","S9-160","MISSING_STATS",["skill:Ranged 75:MISSING","item:Bronze pickaxe:BANK","item:Oak plank ×8:BANK","item:Swamp paste ×10:BANK","item:Steel nails ×30:BANK","item:Hammer:BANK","item:Saw:BANK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -641,6 +643,7 @@
 ["part","S9-157","MISSING_ITEM",["item:Lockpick:MISSING","item:Tinderbox:MISSING","item:Rune crossbow:MISSING","coins:100 gp:MISSING","item:Ruby bolts (e) ×200:PARTIAL","item:Shark ×20 (or Manta ray):PARTIAL","skill:Ranged 61:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
 ["part","S9-158","MISSING_ITEM",["item:Magic logs ×3:PARTIAL","skill:Firemaking 60:UNKNOWN"]],
 ["part","S9-159","MISSING_ITEM",["item:Lemon:MISSING","item:Grapes:MISSING","item:Pestle and mortar:MISSING","item:Logs:MISSING","item:Bullseye lantern:MISSING","item:Hammer:MISSING","item:Chisel:MISSING","item:M'speak amulet:MISSING","item:Ninja monkey greegree:MISSING","coins:1,020 gp:MISSING","item:Shark ×20 (or Manta ray):PARTIAL","item:Super combat potion(4) ×2 (8 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
+["part","S9-160","MISSING_ITEM",["item:Bronze pickaxe:MISSING","item:Hammer:MISSING","item:Saw:MISSING","item:Oak plank ×8:PARTIAL","item:Swamp paste ×10:PARTIAL","item:Steel nails ×30:PARTIAL","skill:Ranged 75:UNKNOWN"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -855,6 +858,7 @@
 ["nothing","S9-157","MISSING_ITEM",["item:Lockpick:MISSING","item:Tinderbox:MISSING","item:Rune crossbow:MISSING","item:Ruby bolts (e) ×200:MISSING","item:Shark ×20 (or Manta ray):MISSING","coins:100 gp:MISSING","skill:Ranged 61:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
 ["nothing","S9-158","MISSING_ITEM",["item:Magic logs ×3:MISSING","skill:Firemaking 60:UNKNOWN"]],
 ["nothing","S9-159","MISSING_ITEM",["item:Lemon:MISSING","item:Grapes:MISSING","item:Pestle and mortar:MISSING","item:Logs:MISSING","item:Bullseye lantern:MISSING","item:Hammer:MISSING","item:Chisel:MISSING","item:M'speak amulet:MISSING","item:Ninja monkey greegree:MISSING","item:Shark ×20 (or Manta ray):MISSING","coins:1,020 gp:MISSING","item:Super combat potion(4) ×2 (8 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
+["nothing","S9-160","MISSING_ITEM",["item:Bronze pickaxe:MISSING","item:Oak plank ×8:MISSING","item:Swamp paste ×10:MISSING","item:Steel nails ×30:MISSING","item:Hammer:MISSING","item:Saw:MISSING","skill:Ranged 75:UNKNOWN"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1069,6 +1073,7 @@
 ["bank not open","S9-157","UNKNOWN",["skill:Ranged 61:UNKNOWN","item:Lockpick:UNKNOWN","item:Tinderbox:UNKNOWN","item:Rune crossbow:UNKNOWN","item:Ruby bolts (e) ×200:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","coins:100 gp:UNKNOWN"]],
 ["bank not open","S9-158","UNKNOWN",["skill:Firemaking 60:UNKNOWN","item:Magic logs ×3:UNKNOWN"]],
 ["bank not open","S9-159","UNKNOWN",["item:Lemon:UNKNOWN","item:Grapes:UNKNOWN","item:Pestle and mortar:UNKNOWN","item:Logs:UNKNOWN","item:Bullseye lantern:UNKNOWN","item:Hammer:UNKNOWN","item:Chisel:UNKNOWN","item:M'speak amulet:UNKNOWN","item:Ninja monkey greegree:UNKNOWN","item:Super combat potion(4) ×2 (8 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","coins:1,020 gp:UNKNOWN"]],
+["bank not open","S9-160","UNKNOWN",["skill:Ranged 75:UNKNOWN","item:Bronze pickaxe:UNKNOWN","item:Oak plank ×8:UNKNOWN","item:Swamp paste ×10:UNKNOWN","item:Steel nails ×30:UNKNOWN","item:Hammer:UNKNOWN","item:Saw:UNKNOWN"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1282,5 +1287,6 @@
 ["no connection","S9-156","UNKNOWN",["item:Bronze axe:UNKNOWN","item:Vyrewatch top:UNKNOWN","item:Vyrewatch legs:UNKNOWN","item:Vyrewatch shoes:UNKNOWN","item:Ivandis flail:UNKNOWN","item:Efaritay's aid:UNKNOWN","item:Ruby:UNKNOWN","item:Knife:UNKNOWN","item:Chisel:UNKNOWN","item:Cosmic rune:UNKNOWN","item:Fire rune ×5:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×3 (12 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN"]],
 ["no connection","S9-157","UNKNOWN",["skill:Ranged 61:UNKNOWN","item:Lockpick:UNKNOWN","item:Tinderbox:UNKNOWN","item:Rune crossbow:UNKNOWN","item:Ruby bolts (e) ×200:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","coins:100 gp:UNKNOWN"]],
 ["no connection","S9-158","UNKNOWN",["skill:Firemaking 60:UNKNOWN","item:Magic logs ×3:UNKNOWN"]],
-["no connection","S9-159","UNKNOWN",["item:Lemon:UNKNOWN","item:Grapes:UNKNOWN","item:Pestle and mortar:UNKNOWN","item:Logs:UNKNOWN","item:Bullseye lantern:UNKNOWN","item:Hammer:UNKNOWN","item:Chisel:UNKNOWN","item:M'speak amulet:UNKNOWN","item:Ninja monkey greegree:UNKNOWN","item:Super combat potion(4) ×2 (8 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","coins:1,020 gp:UNKNOWN"]]
+["no connection","S9-159","UNKNOWN",["item:Lemon:UNKNOWN","item:Grapes:UNKNOWN","item:Pestle and mortar:UNKNOWN","item:Logs:UNKNOWN","item:Bullseye lantern:UNKNOWN","item:Hammer:UNKNOWN","item:Chisel:UNKNOWN","item:M'speak amulet:UNKNOWN","item:Ninja monkey greegree:UNKNOWN","item:Super combat potion(4) ×2 (8 doses):UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","coins:1,020 gp:UNKNOWN"]],
+["no connection","S9-160","UNKNOWN",["skill:Ranged 75:UNKNOWN","item:Bronze pickaxe:UNKNOWN","item:Oak plank ×8:UNKNOWN","item:Swamp paste ×10:UNKNOWN","item:Steel nails ×30:UNKNOWN","item:Hammer:UNKNOWN","item:Saw:UNKNOWN"]]
 ]

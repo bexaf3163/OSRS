@@ -39,8 +39,8 @@ export interface CombatFoe {
   defenceLevel: number;
   magicLevel: number;
   attackBonus: number;
-  /** ranged: the standard ranged defence (arrows); absent when the infobox has none. */
-  defence: { stab: number; slash: number; crush: number; magic: number; ranged?: number };
+  /** ranged: the standard ranged defence (arrows); absent when the infobox has none. heavy: against bolts, where it differs. */
+  defence: { stab: number; slash: number; crush: number; magic: number; ranged?: number; heavy?: number };
   attackStyle: string;
   maxHit: number;
   speedTicks: number;
@@ -52,6 +52,8 @@ export interface CombatFoe {
   magicBonus?: number;
   /** Never dies ("∞" hitpoints, the Gemstone Crab): its fights are rated by damage dealt, not kills (combatRates endlessRate). */
   endless?: true;
+  /** The Hitpoints of its later forms (fightMechanics.json phases): an enchanted bolt takes a share of all that is left. */
+  beyond?: number;
 }
 
 /** Combat XP of one kill in the trained skill: 4 per point of damage, with the opponent's own bonus. */
@@ -89,7 +91,7 @@ export const endlessFoe = (name: string): CombatFoe | undefined => COMBAT_FOES.f
 
 /** The opponent behind a protection prayer the player can pray: the style it leaves (none: no hits), at that style's max hit and share. */
 // shortcut: a ranged style that is left keeps the melee attack roll, the infobox data has no ranged attack level.
-export const prayedFoe = (f: CombatFoe, pray: Protection | null): CombatFoe => (pray ? {
+export const prayedFoe = (f: CombatFoe, pray: Pick<Protection, 'leaves' | 'leftMax' | 'leftShare'> | null): CombatFoe => (pray ? {
   ...f, attackStyle: pray.leaves ?? f.attackStyle, maxHit: pray.leftMax ?? 0,
   ...(pray.leaves === 'magic' ? { attackLevel: f.magicLevel, attackBonus: f.magicBonus ?? f.attackBonus } : {}),
   speedTicks: f.speedTicks / (pray.leftShare ?? 1),
@@ -192,6 +194,46 @@ function attackCountsFresh(hp: number, maxHit: number, landChance: number, zeroI
     [left, next] = [next, left];
   }
   return out;
+}
+
+/** An enchanted bolt's effect: on this share of shots, hit or miss, it takes a share of the Hitpoints left, up to a cap. */
+export interface BoltEffect { chance: number; share: number; cap: number; ownShare: number }
+/** attackCounts for shots with such a bolt; `beyond` is the Hitpoints of the foe's later forms, which the share counts too. */
+export function boltCounts(hp: number, maxHit: number, landChance: number, bolt: BoltEffect, beyond = 0): BoltFight {
+  const key = [hp, maxHit, landChance, bolt.chance, bolt.share, bolt.cap, beyond].join('|');
+  let out = boltMemo.get(key);
+  if (!out) {
+    if (boltMemo.size > 2_000) boltMemo.clear();
+    boltMemo.set(key, out = boltCountsFresh(hp, maxHit, landChance, bolt, beyond));
+  }
+  return out;
+}
+interface BoltFight { counts: number[]; mean: number; variance: number }
+const boltMemo = new Map<string, BoltFight>();
+function boltCountsFresh(hp: number, maxHit: number, landChance: number, bolt: BoltEffect, beyond: number): BoltFight {
+  // The ordinary hits slide along the hit points as in attackCountsFresh.
+  const land = landChance * (1 - bolt.chance), top = Math.max(1, maxHit), each = 1 / (top + 1);
+  let left = new Float64Array(hp + top + 2), next = new Float64Array(hp + top + 2);
+  left[hp] = 1;
+  const counts = [0];
+  let mean = 0, square = 0;
+  for (let n = 1, alive = 1; alive > 1e-5 && n < 5000; n++) {
+    next.fill(0);
+    let hits = 0, still = 0;
+    for (let r = hp; r >= 1; r--) {
+      hits += left[r + 1] - left[r + 1 + top];
+      // The effect moves its share of shots down the hit points; next[r] already has what came from above.
+      const to = r - Math.min(bolt.cap, Math.floor((r + beyond) * bolt.share));
+      if (to > 0) next[to] += left[r] * bolt.chance;
+      next[r] += left[r] * (1 - bolt.chance - land) + land * each * (hits + left[r + 1]);
+      still += next[r];
+    }
+    counts.push(alive - still);
+    mean += n * (alive - still); square += n * n * (alive - still);
+    alive = still;
+    [left, next] = [next, left];
+  }
+  return { counts, mean, variance: Math.max(0, square - mean ** 2) };
 }
 
 // The same kill lengths are asked again for every kit that hits alike.

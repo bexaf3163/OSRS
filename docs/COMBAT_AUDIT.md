@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-144 stages: 116 retained, 27 revised, 0 with a branch, 1 deferred.
+145 stages: 117 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -152,6 +152,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-156 Sins of the Father | quest-fight | yes | Kroy (133), Nail beast (141), Vampyre Juvinate (Sins of the Father) (119), Mutated Bloodveld (123), Damien Leucurte (204), Vanstrom Klause (Sins of the Father) (459) | melee | Kroy, Nail beast, Vampyre Juvinate (Sins of the Father), Mutated Bloodveld, Damien Leucurte, Vanstrom Klause (Sins of the Father) | Shark 20 | Retain |
 | S9-157 Secrets of the North | quest-fight | yes | Evelot (148), Assassin (Secrets of the North) (262), Strange Creature (Secrets of the North) (368) | melee | Evelot, Assassin (Secrets of the North), Strange Creature (Secrets of the North) | Shark 20 | Retain |
 | S9-159 Monkey Madness II | quest-fight | yes | Kruk (Monkey Madness II) (207), Kob (185), Keef (178), Tortured gorilla (142), Demonic gorilla (275), Glough (431) | melee | Kruk (Monkey Madness II), Kob, Keef, Tortured gorilla, Demonic gorilla, Glough | Shark 20 | Retain |
+| S9-160 Dragon Slayer II | quest-fight | yes | Spawn (Dragon Slayer II) (100), Robert the Strong (224), Vorkath (392), Brutal green dragon (Dragon Slayer II) (227), Blue dragon (Dragon Slayer II) (111), Brutal red dragon (Dragon Slayer II) (289), Mithril dragon (Dragon Slayer II) (304), Galvek (608) | other | Spawn (Dragon Slayer II), Robert the Strong, Vorkath, Brutal green dragon (Dragon Slayer II), Blue dragon (Dragon Slayer II), Brutal red dragon (Dragon Slayer II), Mithril dragon (Dragon Slayer II), Galvek | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3412,4 +3413,28 @@ Changed:
 Evidence:
 
 - OSRS Wiki Monkey Madness II (rev 15430632), Kruk, Kob, Keef, Tortured gorilla, Demonic gorilla and Glough, read 2026-12-22.
+
+## S9-160 Dragon Slayer II
+
+**Retain.** Dragon Slayer II: a spawn, Robert the Strong with melee, then Vorkath, four groups of dragons and Galvek with a rune crossbow.
+
+Quest stage lines: 0.4, 4.4, 4.6, 8.1, 8.3, 8.4, 12.5, 12.7, 12.9, 13.0.
+
+Assumptions:
+
+- The anti-dragon shield with an antifire potion stops the dragons' fire, and with a super antifire potion Vorkath's and Galvek's. Special attacks the Wiki says to dodge count as dodged.
+- The Wiki gives no attack shares: a quarter of Vorkath's attacks and 40% of Galvek's are counted as magic past the prayer. Robert the Strong keeps 85% of his hits through Protect from Missiles.
+- The damage of allies is not counted, so the last wave can be shorter than planned.
+
+Alternatives:
+
+- The Wiki also gives melee for Galvek at Attack and Strength 90 or more, and water and earth spells for the dragons.
+
+Changed:
+
+- 2.261.0: new quest; enchanted bolts, bolt defence, the armour of a shot fight and prayers against company joined the fight model.
+
+Evidence:
+
+- OSRS Wiki Dragon Slayer II (rev 15430767), Vorkath, Galvek, Robert the Strong and Ruby bolts (e), read 2026-12-22.
 

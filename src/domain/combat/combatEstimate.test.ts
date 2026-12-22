@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attacksToKill, chainDamage, estimateCombat, foeVariants, hitChance, swingDamage, type CombatFoe, type EstimateInput } from './combatEstimate';
+import { attacksToKill, boltCounts, chainDamage, estimateCombat, foeVariants, hitChance, swingDamage, type CombatFoe, type EstimateInput } from './combatEstimate';
 import { gearById, meleeHit } from './gearAdvisor';
 import type { GearPiece } from '../../types';
 
@@ -260,4 +260,17 @@ it('a chain of hits that ends at the first miss: exact moments of the Moons 4, 8
   expect(chain.mean).toBeCloseTo(mean, 9);
   expect(chain.square).toBeCloseTo(square, 9);
   expect(chainDamage(p, [32])).toEqual(swingDamage(p, 32));
+});
+
+describe('boltCounts (enchanted bolts)', () => {
+  const none = { chance: 0, share: 0.2, cap: 100, ownShare: 0.1 }, ruby = { ...none, chance: 0.06 };
+  it('without the effect it is the ordinary kill length', () => {
+    expect(boltCounts(120, 18, 0.4, none).mean).toBeCloseTo(attacksToKill(120, 18, 0.4).mean, 2);
+  });
+  it('takes a share of all the Hitpoints left, so later forms make each effect stronger', () => {
+    // One shot in 6% of cases takes min(100, 20% of 300) = 60 of the 60 Hitpoints here; no shot lands otherwise.
+    expect(boltCounts(60, 10, 0, ruby, 240).counts[1]).toBeCloseTo(0.06, 10);
+    expect(boltCounts(300, 20, 0.4, ruby, 900).mean).toBeLessThan(boltCounts(300, 20, 0.4, ruby).mean);
+    expect(boltCounts(300, 20, 0.4, ruby).mean).toBeLessThan(attacksToKill(300, 20, 0.4).mean);
+  });
 });

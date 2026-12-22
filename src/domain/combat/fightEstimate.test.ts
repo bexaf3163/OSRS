@@ -272,6 +272,7 @@ describe('the opponents of a step (combat audit, 2.66.0)', () => {
     const forms = stepFightFoes(stepById.get('S9-157')!).filter((f) => f.name.startsWith('Strange Creature'));
     expect(forms.map((f) => f.version)).toEqual(['Ranged', 'Melee', 'Shielded', 'Post-shield']);
     expect(forms.reduce((n, f) => n + f.hitpoints, 0)).toBe(550 + 75);
+    expect(forms.map((f) => f.beyond)).toEqual([345, 185, 110, 0]);
   });
 });
 

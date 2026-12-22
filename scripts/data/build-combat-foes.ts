@@ -117,13 +117,13 @@ for (const page of PAGES) {
     if (missing.length) { problems.push(`${page}${version ? ` (${version})` : ''}: no ${missing.join(', ')}`); continue; }
     const members = /yes/i.test(at('members', i) ?? '');
     // Since the 2024 split the infobox gives dlight/dstandard/dheavy; older articles still have one drange.
-    const ranged = num(at('dstandard', i)) ?? num(at('drange', i));
+    const ranged = num(at('dstandard', i)) ?? num(at('drange', i)), heavy = num(at('dheavy', i));
     const xpBonus = num(at('xpbonus', i));
     const element = plain(at('elementalweaknesstype', i)).toLowerCase(), percent = num(at('elementalweaknesspercent', i));
     const foe: CombatFoe = {
       name: page, ...(version ? { version } : {}), combat: row.combat!, members, hitpoints: row.hitpoints!,
       attackLevel: row.attackLevel!, strengthLevel: row.strengthLevel!, defenceLevel: row.defenceLevel!, magicLevel: row.magicLevel!, attackBonus: row.attackBonus!,
-      defence: { stab: row.stab!, slash: row.slash!, crush: row.crush!, magic: row.magic!, ...(ranged !== null ? { ranged } : {}) },
+      defence: { stab: row.stab!, slash: row.slash!, crush: row.crush!, magic: row.magic!, ...(ranged !== null ? { ranged } : {}), ...(heavy !== null && heavy !== ranged ? { heavy } : {}) },
       // The Icefiend's infobox says "Magical" for a magic attack.
       // A typeless part is a special attack beside the rolled style (the Moons of Peril list "Typeless, slash"); the max hit stays the total.
       attackStyle: (plain(at('attack style', i)).toLowerCase().split(/[,\s]+/).find((s) => s && s !== 'typeless') ?? 'typeless').replace(/^magical$/, 'magic'), maxHit: row.maxHit!, speedTicks: row.speedTicks!,

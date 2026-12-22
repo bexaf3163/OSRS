@@ -5672,6 +5672,63 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Studded_body.png"
     },
     {
+      "id": 2503,
+      "name": "Black d'hide body",
+      "slot": "body",
+      "kind": "leather",
+      "req": {
+        "ranged": 70,
+        "defence": 40
+      },
+      "reqFrom": "Black d'hide body",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -15,
+        "ranged": 30
+      },
+      "defence": {
+        "stab": 30,
+        "slash": 38,
+        "crush": 45,
+        "magic": 45,
+        "ranged": 50
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Black_d'hide_body.png"
+    },
+    {
+      "id": 2497,
+      "name": "Black d'hide chaps",
+      "slot": "legs",
+      "kind": "leather",
+      "req": {
+        "ranged": 70
+      },
+      "reqFrom": "Black d'hide chaps",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -10,
+        "ranged": 17
+      },
+      "defence": {
+        "stab": 18,
+        "slash": 20,
+        "crush": 26,
+        "magic": 23,
+        "ranged": 26
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Black_d'hide_chaps.png"
+    },
+    {
       "id": 1097,
       "name": "Studded chaps",
       "slot": "legs",

@@ -8,12 +8,12 @@ import { stepFood as foodOfStep } from '../player/foodStock';
 import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, gearPieceByName, meleeAs, openPrayer, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step } from '../../types';
-import { attackCounts, attacksToKill, chainDamage, COMBAT_FOES, foeLabel, hitChance, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
+import { attackCounts, attacksToKill, boltCounts, chainDamage, COMBAT_FOES, foeLabel, hitChance, prayedFoe, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
 import { THREATS } from '../../data/threats';
 import { FIGHT_MECHANICS, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
 import { nameKey } from '../items/itemKey';
 import { ALL_SPELLS, spellHit, STAFFS } from './magicPlan';
-import { rangedHit } from './rangedAmmo';
+import { BOLT_EFFECTS, rangedHit } from './rangedAmmo';
 import { arrowsFor } from './rangedLoadout';
 
 const TICK = 0.6;
@@ -122,12 +122,13 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
   const special = mech?.specials?.[0];
   const specialHit = special ? Math.min(special.maxHit, Math.ceil(special.hitpointsShare * inp.levels.hitpoints)) : 0;
   const share = special ? 1 / (special.afterAttacks + 1) : 0;
+  const bolt = BOLT_EFFECTS[mech?.ammo?.item ?? ''];
   let best: Rolls | null = null;
   let outpaced = false;
   for (const style of STYLES) {
     // Drained levels come back 1 every restoreTicks: the fight is rolled at their mean level over its length, to a fixed point. Only the
     // kill's length decides that point; the full hit distribution (attackCounts) is rolled once, at the settled levels.
-    let settled: { weakened: CombatFoe; hit: Hit; max: number; hp: number; a: { mean: number; variance: number } } | null = null;
+    let settled: { weakened: CombatFoe; hit: Hit; max: number; hp: number; a: { mean: number; variance: number; counts?: number[] } } | null = null;
     for (let pass = 0, restored = 0; pass < 6; pass++) {
       const level = (now: number, lost: number) => Math.min(now, Math.max(0, now - lost) + restored);
       const weakened = { ...foe, attackLevel: level(foe.attackLevel, drain('attack')), defenceLevel: level(foe.defenceLevel, drain('defence')) };
@@ -142,7 +143,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
         if (scaled > REGEN_CAP) { outpaced = true; settled = null; break; }
         hp = scaled;
       }
-      const a = attacksToKill(hp, max, hit.hitChance);
+      const a = bolt ? boltCounts(hp, max, hit.hitChance, bolt, foe.beyond) : attacksToKill(hp, max, hit.hitChance);
       if (!Number.isFinite(a.mean)) { settled = null; break; }
       settled = { weakened, hit, max, hp, a };
       const next = Number.isFinite(restoreTicks) ? Math.floor(a.mean * hit.speed / (2 * restoreTicks * TICK)) : 0;
@@ -155,11 +156,11 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
     const plain = mech?.chain ? chainDamage(foeC, mech.chain) : swingDamage(foeC, foe.maxHit);
     const other = others.map((n) => swingDamage(1, n)).sort((x, y) => y.mean - x.mean)[0];
     const swing = other && other.mean > plain.mean ? other : plain;
-    const sw = swingsPerFight(attackCounts(hp, max, hit.hitChance), hit.speed / TICK, foe.speedTicks);
+    const sw = swingsPerFight(a.counts ?? attackCounts(hp, max, hit.hitChance), hit.speed / TICK, foe.speedTicks);
     const perSwing = (1 - share) * swing.mean + share * specialHit;
     const rolled = Math.max(foe.maxHit, ...others);
     const row: Rolls = {
-      style: shootsOnly(weapon) || mech?.ammo ? 'rapid' : style, atkMean: a.mean, atkVar: a.variance, secMean: a.mean * hit.speed, secVar: a.variance * hit.speed ** 2, dmgMean: sw.mean * perSwing,
+      style: shootsOnly(weapon) || mech?.ammo ? 'rapid' : style, atkMean: a.mean, atkVar: a.variance, secMean: a.mean * hit.speed, secVar: a.variance * hit.speed ** 2, dmgMean: sw.mean * perSwing + (bolt ? a.mean * bolt.chance * bolt.ownShare * inp.levels.hitpoints : 0),
       dmgVar: sw.mean * (1 - share) * (swing.square - swing.mean ** 2) + sw.variance * perSwing ** 2,
       chance: hit.hitChance, max, foeC, worst: Math.max(rolled, specialHit), keep: Math.max(2 * rolled, specialHit + foe.maxHit),
     };
@@ -222,7 +223,10 @@ function rollFight(input: FightInput): FightEstimate | null {
   const lowers = (p: GearPiece | null) => (p?.attack.magic ?? 0) < 0;
   const stripped = !!mech?.spell && (lowers(boosted.neck) || boosted.armour.some(lowers));
   const caster: FightInput = stripped ? { ...boosted, neck: lowers(boosted.neck) ? null : boosted.neck, armour: boosted.armour.filter((p) => !lowers(p)) } : boosted;
-  const bare: FightInput = mech?.bare ? { ...caster, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : caster;
+  const hide = (mech?.ammo?.armour ?? []).flatMap((n) => gearPieceByName(n) ?? []), swapped = (p: GearPiece | null | undefined) => hide.some((h) => h.slot === p?.slot);
+  const dressed: FightInput = hide.length ? { ...caster, armour: [...caster.armour.filter((p) => !swapped(p)), ...hide],
+    worn: [...(caster.worn ?? []).filter((n) => !swapped(gearPieceByName(n))), ...hide.map((p) => p.name)] } : caster;
+  const bare: FightInput = mech?.bare ? { ...dressed, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : dressed;
   const cap = mech?.levelCap;
   const inp: FightInput = cap === undefined ? bare : {
     ...bare,
@@ -237,7 +241,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   if (mech) assumed.push(...mech.facts);
   if (mech?.safespot) return fromSafespot(inp, mech.safespot.spell, assumed, mech.prayer);
   // Those that come first are fought with the same weapon, without its bonus against the main opponent.
-  const first = mech?.weapon ? { ...mech, weapon: mech.weapon, carried: undefined, regenTicks: undefined, specials: undefined, attacks: undefined } : null;
+  const first = mech?.weapon || mech?.ammo ? { ...mech, weapon: mech.weapon, carried: undefined, regenTicks: undefined, specials: undefined, attacks: undefined } : null;
   const main = rolls(foe, inp, mech, mech?.weapon?.damageMultiplier ?? 1);
   // Hurt only part of the time, the fight lasts 1/share as long and her hits land all of it; withstood, it lasts that many of its attacks.
   const scale = !main || main === 'cannot' ? 1
@@ -276,7 +280,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   const finisher = (mech?.finisher ?? []).filter((item) => !held(inp.carried, item));
   const unmodelled = [...extra.map(hit => `additional attack: ${hit}`),
     ...(finisher.length ? [`the killing blow needs ${finisher.join(' and ')} in the inventory, and this step does not carry ${finisher.length > 1 ? 'them' : 'it'}`] : []),
-    ...(mech?.weapon && !gearPieceByName(mech.weapon.item) ? [`no combat data for ${mech.weapon.item}`] : []),
+    ...[mech?.weapon?.item ?? [], mech?.ammo?.armour ?? []].flat().filter((n) => !gearPieceByName(n)).map((n) => `no combat data for ${n}`),
     ...(mech?.spell && !ALL_SPELLS.some((s) => s.name === mech.spell) ? [`no spell data for ${mech.spell}`] : []),
     ...(mech?.spell && inp.levels.magic === undefined ? ['unread Magic level'] : []),
     ...(inp.unknownPieces ? ['worn equipment without verified combat bonuses'] : []),
@@ -347,7 +351,8 @@ export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
     const version = FIGHT_MECHANICS[n]?.version;
     const all = COMBAT_FOES.filter((f) => f.name === n && (!version || f.version === version));
     const phases = FIGHT_MECHANICS[n]?.phases;
-    if (phases) return Object.entries(phases).flatMap(([form, hitpoints]) => all.filter((f) => f.version === form).map((f) => ({ ...f, hitpoints })));
+    if (phases) return Object.entries(phases).flatMap(([form, hitpoints], i, forms) => all.filter((f) => f.version === form)
+      .map((f) => ({ ...f, hitpoints, beyond: forms.slice(i + 1).reduce((n, [, left]) => n + left, 0) })));
     const free = all.filter((f) => !f.members);
     // A monster fought in consecutive forms (Witch's experiment) is every version, in order.
     return (free.length ? free : all).slice(0, FIGHT_MECHANICS[n]?.forms ? undefined : 1);
@@ -435,7 +440,7 @@ export function estimateStepFights(
   };
   return foes.flatMap((foe) => {
     const listed = FIGHT_MECHANICS[foe.name]?.company ?? [];
-    const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1));
+    const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1).map((x) => prayedFoe(x, c.prayed ?? null)));
     if (company.length !== listed.length) return []; // No numbers for one that comes first: no estimate, never a smaller fight.
     // A melee weapon the step carries is swapped in when it beats this foe faster (each Moon is weak to another hit type).
     const e = [eq.weapon?.piece ?? null, ...spares].map((weapon) => estimateFight({

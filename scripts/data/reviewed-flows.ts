@@ -843,4 +843,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Monkey Madness II': { revision: 15430632, flow: { consumes: [{ name: 'Lemon', count: 1 }, { name: 'Grapes', count: 1 }, { name: 'Logs', count: 1 }, { name: 'Coins', count: 1020 }],
     receives: [], unknownItems: ['Royal seed pod', 'Kruk monkey greegree'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   'Balloon transport system': { revision: 15438622, flow: { consumes: [{ name: 'Magic logs', count: 3 }], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The boat takes the planks, paste and nails, the locator orb the dragonstone and glass, the dream potion the rune, and the heads 3 Fire Waves.
+  'Dragon Slayer II': { revision: 15430767, flow: { consumes: [{ name: 'Oak plank', count: 8 }, { name: 'Swamp paste', count: 10 }, { name: 'Steel nails', count: 12 }, { name: 'Dragonstone', count: 1 },
+    { name: 'Molten glass', count: 2 }, { name: 'Astral rune', count: 1 }, { name: 'Fire rune', count: 21 }, { name: 'Air rune', count: 15 }, { name: 'Blood rune', count: 3 }],
+    receives: [], unknownItems: ['Goutweed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

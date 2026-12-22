@@ -1510,7 +1510,8 @@
         "slash": 60,
         "crush": 35,
         "magic": 200,
-        "ranged": 120
+        "ranged": 120,
+        "heavy": 200
       },
       "attackStyle": "slash",
       "maxHit": 38,
@@ -1538,7 +1539,8 @@
         "slash": 60,
         "crush": 35,
         "magic": 200,
-        "ranged": 120
+        "ranged": 120,
+        "heavy": 200
       },
       "attackStyle": "crush",
       "maxHit": 38,
@@ -2012,7 +2014,8 @@
         "slash": 70,
         "crush": 70,
         "magic": 60,
-        "ranged": 50
+        "ranged": 50,
+        "heavy": 15
       },
       "attackStyle": "slash",
       "maxHit": 10,
@@ -2914,7 +2917,8 @@
         "slash": 99,
         "crush": 99,
         "magic": 159,
-        "ranged": 103
+        "ranged": 103,
+        "heavy": 149
       },
       "attackStyle": "stab",
       "maxHit": 20,
@@ -2994,7 +2998,8 @@
         "slash": 70,
         "crush": 70,
         "magic": 90,
-        "ranged": 30
+        "ranged": 30,
+        "heavy": 50
       },
       "attackStyle": "stab",
       "maxHit": 10,
@@ -3784,7 +3789,8 @@
         "slash": -10,
         "crush": 50,
         "magic": 35,
-        "ranged": 5
+        "ranged": 5,
+        "heavy": 30
       },
       "attackStyle": "crush",
       "maxHit": 6,
@@ -4113,7 +4119,8 @@
         "slash": 70,
         "crush": 70,
         "magic": 60,
-        "ranged": 50
+        "ranged": 50,
+        "heavy": 10
       },
       "attackStyle": "slash",
       "maxHit": 21,
@@ -4141,7 +4148,8 @@
         "slash": 70,
         "crush": 70,
         "magic": 60,
-        "ranged": 50
+        "ranged": 50,
+        "heavy": 10
       },
       "attackStyle": "slash",
       "maxHit": 22,
@@ -6041,7 +6049,8 @@
         "slash": 50,
         "crush": 50,
         "magic": 40,
-        "ranged": 30
+        "ranged": 30,
+        "heavy": 5
       },
       "attackStyle": "slash",
       "maxHit": 5,
@@ -6068,7 +6077,8 @@
         "slash": 0,
         "crush": 10,
         "magic": 200,
-        "ranged": 40
+        "ranged": 40,
+        "heavy": 200
       },
       "attackStyle": "crush",
       "maxHit": 11,
@@ -6095,7 +6105,8 @@
         "slash": 0,
         "crush": 10,
         "magic": 200,
-        "ranged": 40
+        "ranged": 40,
+        "heavy": 200
       },
       "attackStyle": "crush",
       "maxHit": 13,
@@ -6324,7 +6335,8 @@
         "slash": 110,
         "crush": 130,
         "magic": 125,
-        "ranged": 80
+        "ranged": 80,
+        "heavy": 100
       },
       "attackStyle": "crush",
       "maxHit": 25,
@@ -6834,7 +6846,8 @@
         "slash": 100,
         "crush": 60,
         "magic": 100,
-        "ranged": 100
+        "ranged": 100,
+        "heavy": 60
       },
       "attackStyle": "crush",
       "maxHit": 16,
@@ -7474,7 +7487,8 @@
         "slash": 100,
         "crush": 100,
         "magic": -11,
-        "ranged": 85
+        "ranged": 85,
+        "heavy": 75
       },
       "attackStyle": "crush",
       "maxHit": 9,
@@ -8173,7 +8187,8 @@
         "slash": 120,
         "crush": 120,
         "magic": 200,
-        "ranged": 80
+        "ranged": 80,
+        "heavy": 60
       },
       "attackStyle": "magic",
       "maxHit": 24,
@@ -8240,7 +8255,8 @@
         "slash": 80,
         "crush": 70,
         "magic": 100,
-        "ranged": 20
+        "ranged": 20,
+        "heavy": 10
       },
       "attackStyle": "magic",
       "maxHit": 28,
@@ -8531,7 +8547,8 @@
         "slash": 100,
         "crush": 70,
         "magic": 30,
-        "ranged": 90
+        "ranged": 90,
+        "heavy": 20
       },
       "attackStyle": "stab",
       "maxHit": 28,
@@ -9223,6 +9240,245 @@
       "speedTicks": 6,
       "aggressive": true,
       "xpBonus": 32.5
+    },
+    {
+      "name": "Spawn (Dragon Slayer II)",
+      "combat": 100,
+      "members": true,
+      "hitpoints": 80,
+      "attackLevel": 100,
+      "strengthLevel": 100,
+      "defenceLevel": 60,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 5,
+        "slash": 15,
+        "crush": 15,
+        "magic": 0,
+        "ranged": 5
+      },
+      "attackStyle": "slash",
+      "maxHit": 11,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Robert the Strong",
+      "combat": 224,
+      "members": true,
+      "hitpoints": 280,
+      "attackLevel": 328,
+      "strengthLevel": 0,
+      "defenceLevel": 140,
+      "magicLevel": 128,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 140,
+        "slash": 180,
+        "crush": 60,
+        "magic": 940,
+        "ranged": 860
+      },
+      "attackStyle": "ranged",
+      "maxHit": 34,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5
+    },
+    {
+      "name": "Vorkath",
+      "version": "Post-quest",
+      "combat": 732,
+      "members": true,
+      "hitpoints": 750,
+      "attackLevel": 560,
+      "strengthLevel": 308,
+      "defenceLevel": 214,
+      "magicLevel": 150,
+      "attackBonus": 16,
+      "defence": {
+        "stab": 26,
+        "slash": 108,
+        "crush": 108,
+        "magic": 240,
+        "ranged": 26
+      },
+      "attackStyle": "slash",
+      "maxHit": 30,
+      "speedTicks": 5,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Vorkath",
+      "version": "Dragon Slayer II",
+      "combat": 392,
+      "members": true,
+      "hitpoints": 460,
+      "attackLevel": 560,
+      "strengthLevel": 268,
+      "defenceLevel": 164,
+      "magicLevel": 148,
+      "attackBonus": 14,
+      "defence": {
+        "stab": 66,
+        "slash": 126,
+        "crush": 126,
+        "magic": 204,
+        "ranged": 80
+      },
+      "attackStyle": "slash",
+      "maxHit": 30,
+      "speedTicks": 5,
+      "aggressive": false,
+      "weakness": {
+        "element": "fire",
+        "percent": 40
+      }
+    },
+    {
+      "name": "Brutal green dragon (Dragon Slayer II)",
+      "combat": 227,
+      "members": true,
+      "hitpoints": 175,
+      "attackLevel": 268,
+      "strengthLevel": 168,
+      "defenceLevel": 168,
+      "magicLevel": 168,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 60,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "stab",
+      "maxHit": 18,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Blue dragon (Dragon Slayer II)",
+      "version": "1",
+      "combat": 111,
+      "members": true,
+      "hitpoints": 105,
+      "attackLevel": 95,
+      "strengthLevel": 95,
+      "defenceLevel": 95,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 60,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 10,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Brutal red dragon (Dragon Slayer II)",
+      "combat": 289,
+      "members": true,
+      "hitpoints": 285,
+      "attackLevel": 310,
+      "strengthLevel": 210,
+      "defenceLevel": 198,
+      "magicLevel": 250,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 60,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 22,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Mithril dragon (Dragon Slayer II)",
+      "combat": 304,
+      "members": true,
+      "hitpoints": 254,
+      "attackLevel": 268,
+      "strengthLevel": 268,
+      "defenceLevel": 268,
+      "magicLevel": 168,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 100,
+        "crush": 70,
+        "magic": 30,
+        "ranged": 90,
+        "heavy": 20
+      },
+      "attackStyle": "stab",
+      "maxHit": 28,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Galvek",
+      "version": "Fire",
+      "combat": 608,
+      "members": true,
+      "hitpoints": 1200,
+      "attackLevel": 632,
+      "strengthLevel": 268,
+      "defenceLevel": 188,
+      "magicLevel": 160,
+      "attackBonus": 34,
+      "defence": {
+        "stab": 80,
+        "slash": 140,
+        "crush": 140,
+        "magic": 280,
+        "ranged": 86
+      },
+      "attackStyle": "slash",
+      "maxHit": 28,
+      "speedTicks": 6,
+      "aggressive": true,
+      "xpBonus": 42.5,
+      "weakness": {
+        "element": "water",
+        "percent": 40
+      }
     },
     {
       "name": "Cow",
@@ -10067,6 +10323,321 @@
       "aggressive": true
     },
     {
+      "name": "Red dragon (Dragon Slayer II)",
+      "version": "1",
+      "combat": 152,
+      "members": true,
+      "hitpoints": 140,
+      "attackLevel": 130,
+      "strengthLevel": 130,
+      "defenceLevel": 130,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 60,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 14,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Iron dragon (Dragon Slayer II)",
+      "version": "Standard",
+      "combat": 189,
+      "members": true,
+      "hitpoints": 165,
+      "attackLevel": 165,
+      "strengthLevel": 165,
+      "defenceLevel": 165,
+      "magicLevel": 100,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 30,
+        "ranged": 90,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 17,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Iron dragon (Dragon Slayer II)",
+      "version": "Catacombs of Kourend",
+      "combat": 215,
+      "members": true,
+      "hitpoints": 195,
+      "attackLevel": 185,
+      "strengthLevel": 185,
+      "defenceLevel": 185,
+      "magicLevel": 120,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 30,
+        "ranged": 90,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 19,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Green dragon (Dragon Slayer II)",
+      "version": "Level 79",
+      "combat": 79,
+      "members": true,
+      "hitpoints": 75,
+      "attackLevel": 68,
+      "strengthLevel": 68,
+      "defenceLevel": 68,
+      "magicLevel": 68,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 40,
+        "crush": 40,
+        "magic": 30,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Green dragon (Dragon Slayer II)",
+      "version": "Level 88",
+      "combat": 88,
+      "members": true,
+      "hitpoints": 100,
+      "attackLevel": 68,
+      "strengthLevel": 75,
+      "defenceLevel": 68,
+      "magicLevel": 75,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 40,
+        "crush": 40,
+        "magic": 30,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Black dragon (Dragon Slayer II)",
+      "version": "Level 227",
+      "combat": 227,
+      "members": true,
+      "hitpoints": 190,
+      "attackLevel": 200,
+      "strengthLevel": 200,
+      "defenceLevel": 200,
+      "magicLevel": 100,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 60,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 21,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Black dragon (Dragon Slayer II)",
+      "version": "Level 247",
+      "combat": 247,
+      "members": true,
+      "hitpoints": 250,
+      "attackLevel": 200,
+      "strengthLevel": 215,
+      "defenceLevel": 200,
+      "magicLevel": 150,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 60,
+        "ranged": 50,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 22,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 5,
+      "weakness": {
+        "element": "water",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Steel dragon (Dragon Slayer II)",
+      "version": "Level 246",
+      "combat": 246,
+      "members": true,
+      "hitpoints": 210,
+      "attackLevel": 215,
+      "strengthLevel": 215,
+      "defenceLevel": 215,
+      "magicLevel": 100,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 30,
+        "ranged": 90,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 22,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Steel dragon (Dragon Slayer II)",
+      "version": "Level 274",
+      "combat": 274,
+      "members": true,
+      "hitpoints": 250,
+      "attackLevel": 235,
+      "strengthLevel": 235,
+      "defenceLevel": 235,
+      "magicLevel": 130,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 70,
+        "crush": 70,
+        "magic": 30,
+        "ranged": 90,
+        "heavy": 10
+      },
+      "attackStyle": "slash",
+      "maxHit": 24,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 2.5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Adamant dragon (Dragon Slayer II)",
+      "combat": 338,
+      "members": true,
+      "hitpoints": 295,
+      "attackLevel": 280,
+      "strengthLevel": 280,
+      "defenceLevel": 272,
+      "magicLevel": 186,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 110,
+        "crush": 85,
+        "magic": 30,
+        "ranged": 95,
+        "heavy": 65
+      },
+      "attackStyle": "slash",
+      "maxHit": 29,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 7.5,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
+      "name": "Rune dragon (Dragon Slayer II)",
+      "combat": 380,
+      "members": true,
+      "hitpoints": 330,
+      "attackLevel": 284,
+      "strengthLevel": 284,
+      "defenceLevel": 276,
+      "magicLevel": 196,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 20,
+        "slash": 115,
+        "crush": 90,
+        "magic": 30,
+        "ranged": 95,
+        "heavy": 50
+      },
+      "attackStyle": "slash",
+      "maxHit": 29,
+      "speedTicks": 4,
+      "aggressive": true,
+      "xpBonus": 10,
+      "weakness": {
+        "element": "earth",
+        "percent": 50
+      }
+    },
+    {
       "name": "Black Knight",
       "version": "Hostile, male",
       "combat": 33,
@@ -10104,7 +10675,8 @@
         "slash": 75,
         "crush": 0,
         "magic": 75,
-        "ranged": 75
+        "ranged": 75,
+        "heavy": 0
       },
       "attackStyle": "crush",
       "maxHit": 13,
@@ -10128,7 +10700,8 @@
         "slash": 50,
         "crush": 50,
         "magic": 40,
-        "ranged": 30
+        "ranged": 30,
+        "heavy": 10
       },
       "attackStyle": "slash",
       "maxHit": 5,
@@ -11095,7 +11668,8 @@
         "slash": 20,
         "crush": 20,
         "magic": 0,
-        "ranged": -15
+        "ranged": -15,
+        "heavy": 15
       },
       "attackStyle": "magic",
       "maxHit": 8,
@@ -11329,7 +11903,8 @@
         "slash": 70,
         "crush": 70,
         "magic": 60,
-        "ranged": 50
+        "ranged": 50,
+        "heavy": 10
       },
       "attackStyle": "slash",
       "maxHit": 10,
@@ -11564,7 +12139,8 @@
         "slash": 60,
         "crush": -20,
         "magic": 20,
-        "ranged": 20
+        "ranged": 20,
+        "heavy": -20
       },
       "attackStyle": "slash",
       "maxHit": 11,
@@ -12570,7 +13146,8 @@
         "slash": 50,
         "crush": 50,
         "magic": 50,
-        "ranged": 20
+        "ranged": 20,
+        "heavy": 10
       },
       "attackStyle": "magic",
       "maxHit": 13,
@@ -12625,7 +13202,8 @@
         "slash": 60,
         "crush": 60,
         "magic": 20,
-        "ranged": 100
+        "ranged": 100,
+        "heavy": 0
       },
       "attackStyle": "ranged",
       "maxHit": 15,
@@ -12708,7 +13286,8 @@
         "slash": 100,
         "crush": 10,
         "magic": 100,
-        "ranged": 100
+        "ranged": 100,
+        "heavy": 20
       },
       "attackStyle": "magic",
       "maxHit": 11,
@@ -12789,7 +13368,8 @@
         "slash": 90,
         "crush": 15,
         "magic": 50,
-        "ranged": 50
+        "ranged": 50,
+        "heavy": 30
       },
       "attackStyle": "melee",
       "maxHit": 16,

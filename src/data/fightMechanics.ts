@@ -16,7 +16,7 @@ export interface FightMechanics {
   /** A worn item that strengthens the hits on this foe, counted when the step carries it (Efaritay's aid against vampyres). */
   aid?: { item: string; damage: number; accuracy: number };
   /** Opponents that must be dealt with first (single-way combat). */
-  company?: { foe: string; version?: string }[];
+  company?: { foe: string; version?: string; /** What the prayer against this one leaves of its attacks; {} is nothing (Dragon Slayer II). */ prayed?: { leaves?: 'magic' | 'ranged'; leftMax?: number; leftShare?: number } }[];
   /** A telegraphed attack after every afterAttacks basic ones: a share of the player's Hitpoints level, up to maxHit. */
   specials?: { label: string; afterAttacks: number; hitpointsShare: number; maxHit: number }[];
   /** Other attacks with no known share: always lands, rolls 0..maxHit; unprotected applies without the named protection worn. */
@@ -69,7 +69,7 @@ export interface FightMechanics {
   /** The quest fights this Wiki version of it (Between a Rock's avatar at "Level 75"), not the first one. */
   version?: string;
   /** The fight is shot with this bow and ammunition at the Ranged level, whatever weapon is worn: only that arrow hurts the foe (Temple of Ikov's ice arrows), or melee cannot reach it and the quest supplies the bow (Another Slice of H.A.M.). */
-  ammo?: { item: string; bow: string };
+  ammo?: { item: string; bow: string; /** Worn for this fight in place of the player's own pieces of those slots (dragonhide against Galvek's magic). */ armour?: string[] };
   facts: string[];
 }
 

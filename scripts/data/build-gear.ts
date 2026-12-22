@@ -74,6 +74,8 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   { name: 'Hardleather body', kind: 'leather' },
   { name: 'Leather cowl', kind: 'leather' },
   { name: 'Studded body', kind: 'leather' },
+  { name: "Black d'hide body", kind: 'leather' },
+  { name: "Black d'hide chaps", kind: 'leather' },
   { name: 'Studded chaps', kind: 'leather' },
   { name: "Green d'hide body", kind: 'leather' },
   { name: "Green d'hide chaps", kind: 'leather' },

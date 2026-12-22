@@ -6,6 +6,7 @@ import { REVIEWED_FLOWS } from './reviewed-flows.ts';
 const ACTIVITY_CLAUSES: Record<string, string> = {
   'have completed at least one farming contract': 'Farming contracts',
   '[[balloon transport system#grand tree|balloon flight route]] to [[gnome stronghold]] must be unlocked to start the quest': 'Balloon transport system',
+  'started the [[barbarian_training#pyre_ships|pyre ship]] portion of the [[barbarian training]] [[miniquest]] to gain access to the [[ancient cavern]]': 'Barbarian Training',
 };
 
 /** An activity step's facts: its Wiki page has no quest details, so its prerequisites and length band come from the step (Step.activity). */

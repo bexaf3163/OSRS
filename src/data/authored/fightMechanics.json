@@ -751,6 +751,237 @@
         "The estimate fights him with melee in all three rooms. In the first room you can also shoot him safely from the hallway."
       ]
     },
+    "Spawn (Dragon Slayer II)": {
+      "url": "https://oldschool.runescape.wiki/w/Spawn_(Dragon_Slayer_II)",
+      "trip": true,
+      "facts": [
+        "The spawn (level 100, 80 Hitpoints) claws for up to 11 (OSRS Wiki Spawn (Dragon Slayer II))."
+      ]
+    },
+    "Robert the Strong": {
+      "url": "https://oldschool.runescape.wiki/w/Robert_the_Strong",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "anywhere, on again after his special arrow",
+        "cut": 0.85
+      },
+      "facts": [
+        "Robert the Strong (level 224, 280 Hitpoints) shoots for up to 34, and the Wiki says he still hits in the 20s through Protect from Missiles, so the estimate keeps 85% of his hits (OSRS Wiki Dragon Slayer II). He is weakest to crush.",
+        "About every 25 seconds he says \"See if you can hide from this!\" and fires an arrow for 50 or more. Hide behind a pillar: the estimate counts that arrow as dodged."
+      ]
+    },
+    "Vorkath": {
+      "url": "https://oldschool.runescape.wiki/w/Vorkath",
+      "version": "Dragon Slayer II",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow",
+        "armour": ["Black d'hide body", "Black d'hide chaps"]
+      },
+      "hurtShare": 0.7,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "out of melee reach",
+        "leaves": "magic",
+        "leftMax": 30,
+        "leftShare": 0.25
+      },
+      "attacks": [
+        {
+          "label": "Dragonfire",
+          "maxHit": 0,
+          "protection": "Dragonfire",
+          "unprotected": 72
+        }
+      ],
+      "facts": [
+        "Vorkath (level 392, 460 Hitpoints in the quest) mixes melee, Ranged, Magic and dragonfire in a random order. An anti-dragon shield with a super antifire potion stops his dragonfire (OSRS Wiki Dragon Slayer II, Vorkath).",
+        "Out of his reach, Magic is one of six attacks that Protect from Missiles does not block. The estimate counts a quarter of his attacks as Magic to be safe.",
+        "After every 6 attacks he spits acid, when you walk without stopping, or freezes you and sends a spawn, which you kill with Crumble Undead. The estimate assumes you shoot for 70% of the fight. Move 2 tiles from the fireball he lobs into the air."
+      ]
+    },
+    "Brutal green dragon (Dragon Slayer II)": {
+      "url": "https://oldschool.runescape.wiki/w/Brutal_green_dragon",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow"
+      },
+      "company": [
+        {
+          "foe": "Red dragon (Dragon Slayer II)",
+          "prayed": {}
+        },
+        {
+          "foe": "Iron dragon (Dragon Slayer II)",
+          "version": "Standard",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "at a distance, where the dragons keep fighting the leaders"
+      },
+      "facts": [
+        "A red, an iron and a brutal green dragon each fight two leaders on the shipwrecks. You can shoot them from a distance, and they do not attack you back (OSRS Wiki Dragon Slayer II)."
+      ]
+    },
+    "Blue dragon (Dragon Slayer II)": {
+      "url": "https://oldschool.runescape.wiki/w/Blue_dragon",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow"
+      },
+      "company": [
+        {
+          "foe": "Green dragon (Dragon Slayer II)",
+          "prayed": {}
+        },
+        {
+          "foe": "Green dragon (Dragon Slayer II)",
+          "prayed": {}
+        },
+        {
+          "foe": "Blue dragon (Dragon Slayer II)",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere, with an anti-dragon shield and an antifire potion"
+      },
+      "attacks": [
+        {
+          "label": "Dragonfire",
+          "maxHit": 0,
+          "protection": "Dragonfire",
+          "unprotected": 50
+        }
+      ],
+      "facts": [
+        "Two green and two blue dragons attack Varrock's ship with melee and dragonfire only. Protect from Melee stops the first, and the shield with an antifire potion stops the second (OSRS Wiki Dragon Slayer II, Dragonfire)."
+      ]
+    },
+    "Brutal red dragon (Dragon Slayer II)": {
+      "url": "https://oldschool.runescape.wiki/w/Brutal_red_dragon",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow"
+      },
+      "company": [
+        {
+          "foe": "Black dragon (Dragon Slayer II)",
+          "version": "Level 227",
+          "prayed": {}
+        },
+        {
+          "foe": "Steel dragon (Dragon Slayer II)",
+          "version": "Level 246",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "out of melee reach; Protect from Melee against the black dragon"
+      },
+      "attacks": [
+        {
+          "label": "Dragonfire",
+          "maxHit": 0,
+          "protection": "Dragonfire",
+          "unprotected": 50
+        }
+      ],
+      "facts": [
+        "The first wave is a black, a steel and a brutal red dragon, one at a time. The Wiki says full dragonfire protection and the right prayer avoid their damage (OSRS Wiki Dragon Slayer II).",
+        "Galvek lobs fireballs of up to 115 at you during both waves. Move away from them: the estimate counts them as dodged."
+      ]
+    },
+    "Mithril dragon (Dragon Slayer II)": {
+      "url": "https://oldschool.runescape.wiki/w/Mithril_dragon",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow",
+        "armour": ["Black d'hide body", "Black d'hide chaps"]
+      },
+      "company": [
+        {
+          "foe": "Adamant dragon (Dragon Slayer II)",
+          "prayed": {}
+        },
+        {
+          "foe": "Rune dragon (Dragon Slayer II)",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "out of melee reach",
+        "leaves": "magic",
+        "leftMax": 18,
+        "leftShare": 0.4
+      },
+      "attacks": [
+        {
+          "label": "Dragonfire",
+          "maxHit": 0,
+          "protection": "Dragonfire",
+          "unprotected": 50
+        }
+      ],
+      "facts": [
+        "The second wave is a mithril, an adamant and a rune dragon, one at a time (OSRS Wiki Dragon Slayer II). Protect from Missiles leaves the mithril dragon its magic, 40% of its attacks.",
+        "Stand under the adamant and rune dragons: the Wiki says they back into a corner, cannot attack you, and your allies deal most of the damage. The estimate counts no damage from them and none by the allies. Run to the other side when Galvek lobs a fireball."
+      ]
+    },
+    "Galvek": {
+      "url": "https://oldschool.runescape.wiki/w/Galvek",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow",
+        "armour": ["Black d'hide body", "Black d'hide chaps"]
+      },
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "in his first phase, Protect from Missiles after it",
+        "leaves": "magic",
+        "leftMax": 28,
+        "leftShare": 0.4
+      },
+      "attacks": [
+        {
+          "label": "Dragonfire",
+          "maxHit": 0,
+          "protection": "Dragonfire",
+          "unprotected": 121
+        }
+      ],
+      "facts": [
+        "Galvek (level 608, 1,200 Hitpoints) hits up to 28 with each style and changes phase every 300 Hitpoints. An anti-dragon shield with a super antifire potion stops his dragonfire (OSRS Wiki Galvek).",
+        "Protect from Magic covers his first phase at a distance. After it he picks Ranged or Magic at random, so Protect from Missiles leaves at most half: the estimate counts 40% over the whole fight. His fire traps, tsunami, rock and lobbed fireball count as dodged.",
+        "Ruby bolts take 20% of his remaining Hitpoints, up to 100, on 6% of shots."
+      ],
+      "version": "Fire"
+    },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",

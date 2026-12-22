@@ -25548,5 +25548,632 @@
         "questName": "Monkey Madness II"
       }
     }
+  },
+  {
+    "id": "S9-160",
+    "stage": 9,
+    "type": "quest",
+    "title": "Dragon Slayer II",
+    "qp": 5,
+    "requires": [
+      "S9-135",
+      "S9-76",
+      "S8-05",
+      "S9-33",
+      "S9-102",
+      "S9-07",
+      "S9-154"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_Slayer_II",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Dragon_Slayer_II/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2457,2868,0",
+    "mapLocation": {
+      "x": 2457,
+      "y": 2868,
+      "plane": 0,
+      "label": "Alec Kincade"
+    },
+    "npc": {
+      "nameEn": "Alec Kincade",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Alec_Kincade"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Bronze pickaxe",
+        "amount": 1,
+        "howToGet": "Any pickaxe works.",
+        "wikiItemId": 1265,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_pickaxe.png"
+      },
+      {
+        "nameEn": "Bronze axe",
+        "amount": 1,
+        "howToGet": "Any axe works.",
+        "wikiItemId": 1351,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_axe.png"
+      },
+      {
+        "nameEn": "Oak plank",
+        "amount": 8,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 8778,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Oak_plank.png"
+      },
+      {
+        "nameEn": "Swamp paste",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange, or from Razmire Builders Merchants in Mort'ton for 31 gp.",
+        "wikiItemId": 1941,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Swamp_paste.png"
+      },
+      {
+        "nameEn": "Steel nails",
+        "amount": 30,
+        "howToGet": "Buy on the Grand Exchange: the boat takes 12, and nails can bend.",
+        "wikiItemId": 1539,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Steel_nails.png"
+      },
+      {
+        "nameEn": "Hammer",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 1 gp.",
+        "wikiItemId": 2347,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Hammer.png"
+      },
+      {
+        "nameEn": "Machete",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Little Shop of Horace in Hosidius for 50 gp.",
+        "wikiItemId": 975,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Machete.png"
+      },
+      {
+        "nameEn": "Saw",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Construction supplies in Sawmill for 13 gp.",
+        "wikiItemId": 8794,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Saw.png"
+      },
+      {
+        "nameEn": "Catspeak amulet",
+        "amount": 1,
+        "howToGet": "From Icthlarin's Little Helper; the Sphinx in Sophanem replaces a lost one while a cat follows you.",
+        "wikiItemId": 4677,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Catspeak_amulet.png"
+      },
+      {
+        "nameEn": "Ghostspeak amulet",
+        "amount": 1,
+        "howToGet": "From The Restless Ghost.",
+        "wikiItemId": 552,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ghostspeak_amulet.png"
+      },
+      {
+        "nameEn": "Goutweed",
+        "amount": 1,
+        "howToGet": "Search the goutweed crates in the Troll Stronghold storeroom (from Eadgar's Ruse).",
+        "wikiItemId": 3261,
+        "inStep": true,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Goutweed.png"
+      },
+      {
+        "nameEn": "Dragonstone",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 1615,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Dragonstone.png"
+      },
+      {
+        "nameEn": "Molten glass",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange, or from Fritz the Glassblower for 10000000000 gp.",
+        "wikiItemId": 1775,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Molten_glass.png"
+      },
+      {
+        "nameEn": "Glassblowing pipe",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Dorgesh-Kaan General Supplies in Dorgesh-Kaan for 2 gp.",
+        "wikiItemId": 1785,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Glassblowing_pipe.png"
+      },
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lumbridge General Store in Lumbridge for 3 gp.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Astral rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Baba Yaga's Magic Shop in Lunar Isle for 50 gp.",
+        "wikiItemId": 9075,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Astral_rune.png"
+      },
+      {
+        "nameEn": "Seal of Passage",
+        "amount": 1,
+        "howToGet": "Brundt gives it in Lunar Diplomacy; it lets you stay on Lunar Isle.",
+        "wikiItemId": 9083,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Seal_of_Passage.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 1 gp.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Pestle and mortar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 4 gp.",
+        "wikiItemId": 233,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
+      },
+      {
+        "nameEn": "Fire rune",
+        "amount": 21,
+        "howToGet": "Buy on the Grand Exchange, for 3 casts of Fire Wave on the dragon heads.",
+        "wikiItemId": 554,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Fire_rune.png"
+      },
+      {
+        "nameEn": "Air rune",
+        "amount": 15,
+        "howToGet": "Buy on the Grand Exchange, for 3 casts of Fire Wave on the dragon heads.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Blood rune",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange, for 3 casts of Fire Wave on the dragon heads.",
+        "wikiItemId": 565,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blood_rune.png"
+      },
+      {
+        "nameEn": "Rune crossbow",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the Wiki shoots the dragons, Vorkath and Galvek.",
+        "wikiItemId": 9185,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rune_crossbow.png"
+      },
+      {
+        "nameEn": "Ruby bolts (e)",
+        "amount": 500,
+        "howToGet": "Buy on the Grand Exchange, for the rune crossbow. Pick them up again after the fights.",
+        "wikiItemId": 9242,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ruby_bolts_(e)_1.png"
+      },
+      {
+        "nameEn": "Anti-dragon shield",
+        "amount": 1,
+        "howToGet": "Free from Duke Horacio in Lumbridge Castle, or buy on the Grand Exchange.",
+        "wikiItemId": 1540,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Anti-dragon_shield.png"
+      },
+      {
+        "nameEn": "Antifire potion(4)",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange: with the shield it stops the fire of the dragons on the ships. A dose lasts 6 minutes.",
+        "wikiItemId": 2452,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Antifire_potion(4).png"
+      },
+      {
+        "nameEn": "Super antifire potion(4)",
+        "amount": 3,
+        "howToGet": "Buy on the Grand Exchange, for Vorkath and Galvek. A dose lasts 3 minutes.",
+        "wikiItemId": 21978,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_antifire_potion(4).png"
+      },
+      {
+        "nameEn": "Black d'hide body",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: wear it to shoot Vorkath, the mithril dragon and Galvek. It helps your aim and stops magic better than plate.",
+        "wikiItemId": 2503,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Black_d'hide_body.png"
+      },
+      {
+        "nameEn": "Black d'hide chaps",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, for the same fights.",
+        "wikiItemId": 2497,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Black_d'hide_chaps.png"
+      },
+      {
+        "nameEn": "Insulated boots",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from a Slayer master: they soften the rune dragon's electricity.",
+        "wikiItemId": 7159,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Insulated_boots.png"
+      },
+      {
+        "nameEn": "Super combat potion(4)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: for Robert the Strong.",
+        "wikiItemId": 12695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange: protection prayers in every fight.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange. Preparation sizes the amount for your levels and armour.",
+        "heals": 20,
+        "anyOf": [
+          "Manta ray"
+        ],
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Spawn (Dragon Slayer II)",
+      "Robert the Strong",
+      "Vorkath",
+      "Brutal green dragon (Dragon Slayer II)",
+      "Blue dragon (Dragon Slayer II)",
+      "Brutal red dragon (Dragon Slayer II)",
+      "Mithril dragon (Dragon Slayer II)",
+      "Galvek"
+    ],
+    "reward": "5 QP, 80,000 Smithing XP, 60,000 Mining XP, 50,000 Agility XP, 50,000 Thieving XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Alec Kincade"
+      ],
+      "dialogChoices": [
+        "How can I gain access to the Guild?",
+        "Yes.",
+        "Yes I know it well.",
+        "Ask about the island.",
+        "Let's talk about the investigation.",
+        "Let's do it!",
+        "I'm ready.",
+        "Ask the Sphinx for help with Bob's memories.",
+        "Bob's memories.",
+        ".Yes.",
+        "Ask about Tristan.",
+        "I need your help with a key piece.",
+        "Ask about the dragonkin fortress.",
+        "Yes please.",
+        "Talk about the dragon threat.",
+        "It's a good plan.",
+        "Let's talk about my quest."
+      ],
+      "highlightItems": [
+        "Bronze pickaxe",
+        "Bronze axe",
+        "Oak plank",
+        "Swamp paste",
+        "Steel nails",
+        "Hammer",
+        "Machete",
+        "Saw",
+        "Catspeak amulet",
+        "Ghostspeak amulet",
+        "Goutweed",
+        "Dragonstone",
+        "Molten glass",
+        "Glassblowing pipe",
+        "Spade",
+        "Astral rune",
+        "Seal of Passage",
+        "Tinderbox",
+        "Pestle and mortar",
+        "Fire rune",
+        "Air rune",
+        "Blood rune",
+        "Rune crossbow",
+        "Ruby bolts (e)",
+        "Anti-dragon shield",
+        "Antifire potion(4)",
+        "Insulated boots",
+        "Super combat potion(4)",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Dragon Slayer II"
+      }
+    },
+    "requirements": [
+      {
+        "type": "skill",
+        "skill": "ranged",
+        "min": 75,
+        "when": "start",
+        "boostable": false
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Ranged 75: the Wiki strongly recommends it for Vorkath, the dragon waves and Galvek."
+      }
+    ],
+    "optional": true,
+    "loadouts": [
+      {
+        "id": "crandor",
+        "title": "Crandor, the map and the rowing boat",
+        "take": [
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1,
+            "note": "or any pickaxe"
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Saw",
+            "amount": 1
+          },
+          {
+            "nameEn": "Oak plank",
+            "amount": 8
+          },
+          {
+            "nameEn": "Swamp paste",
+            "amount": 10
+          },
+          {
+            "nameEn": "Steel nails",
+            "amount": 30,
+            "note": "some can bend"
+          }
+        ],
+        "note": "A level 100 spawn attacks on Crandor, so wear your melee kit."
+      },
+      {
+        "id": "potion",
+        "fromLine": "talkToBob",
+        "title": "Bob the Cat and the dream potion",
+        "take": [
+          {
+            "nameEn": "Catspeak amulet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Seal of Passage",
+            "amount": 1,
+            "note": "keeps you on Lunar Isle"
+          },
+          {
+            "nameEn": "Goutweed",
+            "amount": 1,
+            "note": "from the Troll Stronghold storeroom"
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Pestle and mortar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Astral rune",
+            "amount": 1
+          }
+        ],
+        "note": "The Oneiromancer gives the dream vial."
+      },
+      {
+        "id": "dream",
+        "fromLine": "lightBrazier",
+        "title": "The dream: Robert the Strong",
+        "take": [
+          {
+            "nameEn": "Seal of Passage",
+            "amount": 1,
+            "note": "keeps you on Lunar Isle"
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Bring a crush weapon if you have one. Hide behind a pillar from his special arrow."
+      },
+      {
+        "id": "keys",
+        "fromLine": "talkToAmelia",
+        "title": "The Kourend and Morytania key pieces",
+        "take": [
+          {
+            "nameEn": "Ghostspeak amulet",
+            "amount": 1
+          },
+          {
+            "nameEn": "Dragonstone",
+            "amount": 1
+          },
+          {
+            "nameEn": "Molten glass",
+            "amount": 2
+          },
+          {
+            "nameEn": "Glassblowing pipe",
+            "amount": 1
+          },
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          }
+        ],
+        "note": "Pray against Magic in the Shayzien crypts."
+      },
+      {
+        "id": "vorkath",
+        "fromLine": "talkToBrundt",
+        "title": "Vorkath and the Ungael key piece",
+        "take": [
+          {
+            "nameEn": "Rune crossbow",
+            "amount": 1
+          },
+          {
+            "nameEn": "Ruby bolts (e)",
+            "amount": 500
+          },
+          {
+            "nameEn": "Anti-dragon shield",
+            "amount": 1
+          },
+          {
+            "nameEn": "Black d'hide body",
+            "amount": 1
+          },
+          {
+            "nameEn": "Black d'hide chaps",
+            "amount": 1
+          },
+          {
+            "nameEn": "Super antifire potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "He attacks as soon as you enter, so drink your potions first. His fire and the spiders cause venom."
+      },
+      {
+        "id": "maze",
+        "fromLine": "enterKharaziMaze",
+        "title": "The Karamja key piece",
+        "take": [
+          {
+            "nameEn": "Machete",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze axe",
+            "amount": 1,
+            "note": "or any axe"
+          }
+        ],
+        "note": "Both cut the way into the Kharazi Jungle."
+      },
+      {
+        "id": "forge",
+        "fromLine": "enterAncientCavern",
+        "title": "Reforging the key in the Ancient Cavern",
+        "take": [
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Fire rune",
+            "amount": 21
+          },
+          {
+            "nameEn": "Air rune",
+            "amount": 15
+          },
+          {
+            "nameEn": "Blood rune",
+            "amount": 3
+          },
+          {
+            "nameEn": "Anti-dragon shield",
+            "amount": 1
+          },
+          {
+            "nameEn": "Antifire potion(4)",
+            "amount": 1
+          }
+        ],
+        "note": "The runes pay 3 casts of Fire Wave."
+      },
+      {
+        "id": "battle",
+        "fromLine": "takeBoatToUngael",
+        "title": "The assault: dragons and Galvek",
+        "take": [
+          {
+            "nameEn": "Rune crossbow",
+            "amount": 1
+          },
+          {
+            "nameEn": "Ruby bolts (e)",
+            "amount": 500
+          },
+          {
+            "nameEn": "Anti-dragon shield",
+            "amount": 1
+          },
+          {
+            "nameEn": "Black d'hide body",
+            "amount": 1
+          },
+          {
+            "nameEn": "Black d'hide chaps",
+            "amount": 1
+          },
+          {
+            "nameEn": "Insulated boots",
+            "amount": 1
+          },
+          {
+            "nameEn": "Antifire potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Super antifire potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Each part is a checkpoint, so you can leave and restock between them. The fight with Galvek has none."
+      }
+    ]
   }
 ]

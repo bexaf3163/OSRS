@@ -229261,6 +229261,2558 @@
      ]
     }
    ]
+  },
+  "S9-160": {
+   "var": [
+    "varbit",
+    6104
+   ],
+   "route": [
+    {
+     "title": "Starting off",
+     "steps": [
+      "Talk to Alec Kincade outside the Myths' Guild (spirit tree to Feldip Hills) to start the quest. Dialogue: \"How can I gain access to the Guild?\", \"Yes.\"",
+      "Talk to Dallas Jones at the Karamja pub at Musa Point. The fastest way there is amulet of glory to karamja, alternativley to take the boat from Port Sarim.Dialogue: \"Yes I know it well.\"",
+      "Go to Elvarg's Lair under Crandor and talk to Dallas Jones (shortcut via the volcano on Karamja).",
+      "Right-click use your pickaxe on the Northern wall in the room you defeated Elvarg, then enter the tunnel. (Marked on minimap red wall line)",
+      "Investigate the Ancient Mural to the north. A level 100 spawn will attack you. Kill it.",
+      "Investigate the mural again.",
+      "Talk to Dallas Jones."
+     ]
+    },
+    {
+     "title": "The House on the Hill",
+     "steps": [
+      "Head to Fossil Island in the basement of the House on the Hill and talk to Dallas Jones. Dialogue: \"Ask about the island.\"",
+      "Find the missing 24 map pieces and use them on the map in the middle of the room. Note: You can hand your pieces to Dallas to save inventory space - Hand in 8 map pieces within the house before heading outside to save time.",
+      "Talk to Dallas Jones and solve the map puzzle. Dialogue: \"Let's talk about the investigation.\", \"Let's do it!\"",
+      "Talk to Dallas Jones again.",
+      "Talk to Jardric at the museum camp."
+     ]
+    },
+    {
+     "title": "To Lithkren!",
+     "steps": [
+      "Bring 8 oak planks, 10 swamp paste, 12 nails (more may be needed as you may bend them), a hammer, and a saw to the west side of the island (on the coast just south-west of the \"Mushroom Meadow\" Magic Mushtree) and build a rowboat.",
+      "Talk to Dallas Jones and board the boat. Dialogue: \"I'm ready.\"",
+      "Head north-west from the boat to the ruined courtyard, and climb up the western stairs.",
+      "Climb down the trapdoor to the south, down the staircase to the north, and north down another staircase.",
+      "Talk to Dallas Jones.",
+      "Search the skeleton to the east and read Aivas' diary.",
+      "Talk to Dallas Jones again."
+     ]
+    },
+    {
+     "title": "Bob the Cat",
+     "steps": [
+      "Find Bob the Cat with your Catspeak amulet (e) and talk to him. You may choose to world hop at the Catherby archery shop to find him quickly.",
+      "Talk to the Sphinx in Sophanem. Dialogue: \"Ask the Sphinx for help with Bob's memories.\""
+     ]
+    },
+    {
+     "title": "Robert the Strong",
+     "steps": [
+      "Bring your seal of passage and make sure you have 1 free inventory space! Note: You can still use the bank run by 'Bird's-Eye' Jack without the seal; however, it is needed to speak to the Oneiromancer.",
+      "Head to Lunar Isle and talk to the Oneiromancer. Dialogue: \"Bob's memories.\", \".Yes.\"",
+      "Crush the astral rune with a hammer, then grind the astral rune shards with a pestle and mortar.",
+      "Make a dream potion by filling the dream vial with water (sink west of bank in town) and adding your goutweed and ground astral rune.",
+      "Gear up for a fight, light the Ceremonial Brazier (located in the largest building on the island), and use your Dream potion on the flame.",
+      "Talk to Bob and Not Bob, then exit out of the dream to gear up if you are not fully prepared. This also allows you to clear out the tinderbox and fill up with combat supplies.",
+      "Re-enter the dream by talking to Bob outside the brazier, and then head through the barrier and kill Robert the Strong.",
+      "Note: If you leave the dream, you do NOT have to remake the dream potion! Talk to Bob to re-enter the dream."
+     ]
+    },
+    {
+     "title": "The dragon key",
+     "steps": [
+      "Talk to Bob again.",
+      "You now need to collect the four parts of the key to open the door on Lithkren."
+     ]
+    },
+    {
+     "title": "=Karamja key piece=",
+     "steps": [
+      "Head to the south-eastern coast of the Kharazi Jungle and down the staircase into the maze. Turn off Auto Retaliate.",
+      "Navigate to the centre of the maze and take the key piece.",
+      "Once you have taken the Dragon key piece, the plinth can be used to transport you out."
+     ]
+    },
+    {
+     "title": "=Morytania key piece=",
+     "steps": [
+      "Talk to Reldo in the Varrock Castle library. Dialogue: \"Ask about Tristan.\"",
+      "Search the second bookcase from the north on the west side of the central row (see this image).",
+      "Talk to Reldo again. Dialogue: \"Ask about Tristan.\"",
+      "Go to Port Phasmatys and speak to Sarah, west of the bank.",
+      "Bring a dragonstone, 2 molten glass, a glassblowing pipe, and a chisel to Ava in Draynor Manor. Dialogue: \"I need your help with a key piece.\"",
+      "Use your glassblowing pipe on your dragonstone and use the inert locator orb on Ava to get a locator orb.",
+      "Head to Mort Myre Swamp and use the locator to find the buried key piece. Bring food as the locator hurts you every time you use it.",
+      "Dig up the dragon key piece."
+     ]
+    },
+    {
+     "title": "=Ungael key piece=",
+     "steps": [
+      "Ask Brundt the Chieftain in Rellekka about the dragonkin fortress. Dialogue: \"Ask about the dragonkin fortress.\" or Dialogue: \"Ask about the dragonkin fortress.\" if you don't own a Seal of Passage or Dialogue: \"Ask about the dragonkin fortress.\" if you haven't started the Fremennik Exiles quest, whichever refers to the fortress.",
+      "Prepare for a fight with Vorkath. See Vorkath/Strategies for recommended setups.",
+      "Talk to Torfinn on the dock to the north to go to Ungael. Dialogue: \"Yes please.\"",
+      "Kill Vorkath.",
+      "After you kill him, climb over the ice chunks in the north of the crater (if required you can teleport out to restock for a dungeon part, Vorkath will remain dead).",
+      "Walk along the path to the north-west of the island and enter the cave.",
+      "Pull the lever in the south-west section, then run to the room on the east wall before the timer runs out (you must have at least 15% run energy).",
+      "Search the stone chest for a dragon key piece and an ancient key."
+     ]
+    },
+    {
+     "title": "=Kourend key piece=",
+     "steps": [
+      "Enter the crypt whose entrance is found in the southern part of the Graveyard of Heroes. Follow the dirt path south to a small building.",
+      "Head to the bottom of the crypt and inspect the tomb to find the puzzle.",
+      "The solution to the puzzle is different for everyone. Refer to the table below to solve this puzzle.",
+      "Search the tomb to get the Dragon key piece."
+     ]
+    },
+    {
+     "title": "=Reforging the key=",
+     "steps": [
+      "Go to the Ancient Cavern (use a games necklace to teleport to Barbarian Outpost and run south to the whirlpool).",
+      "Descend the stairs and run south to another set of stairs which lead to the mithril dragon area.",
+      "Run west and open the mithril door in the middle of the area (with the three mithril dragons clumped together). You need the ancient key to open this door.",
+      "Cast Fire Wave or Fire Surge on the three dragon heads.",
+      "Leave the room and go east down the staircase, and then go to the south-western area of the caverns, and climb up the rough hewn steps there.",
+      "Use one of the anvils here to forge the dragon key.",
+      "Return to Fossil Island and use the Rowboat to Lithkren (west of Mushroom Meadow Mushtree). Return to the area where Dallas Jones is.",
+      "Use the Dragon key on the ancient doors.",
+      "Enter the doors and head up north and speak to Dallas to start a cutscene.",
+      "After the cutscene, make sure to finish the dialogue with Jardric and Bob."
+     ]
+    },
+    {
+     "title": "A World United",
+     "steps": [
+      "Travel to Varrock and speak with King Roald about the dragon threat. Dialogue: \"Talk about the dragon threat.\"",
+      "Speak with the following rulers \"about the dragon threat\" in any order:",
+      "Return to Varrock and enter the dining room north of the throne room. Dialogue: \"It's a good plan.\"",
+      "Make sure to talk to Bob after exiting the dining room."
+     ]
+    },
+    {
+     "title": "The Assault",
+     "steps": [
+      "Return to Rellekka and take the boat back to Ungael by speaking to Torfinn.",
+      "Hold off the assault on your ship for 4 minutes.",
+      "There is a checkpoint after defending the ship from the assault.",
+      "Put on your dragonfire protection.",
+      "Make your way towards Varrock's grand ship, fighting a red dragon, iron dragon, and brutal green dragon on the way.",
+      "Kill the two green and two blue dragons battling the Varrockian soldiers.",
+      "There is a checkpoint after killing these four dragons. If necessary, teleport out and prepare for the next wave.",
+      "Kill the black, steel then brutal red dragons that arrive on the ship one at a time.",
+      "There is a checkpoint after killing the brutal red dragon. If necessary, teleport out to prepare for the next three dragons.",
+      "Kill the mithril, adamant then rune dragons that arrive on the ship one at a time.",
+      "There is a checkpoint after killing the rune dragon. Teleport out and stock up for the final battle."
+     ]
+    },
+    {
+     "title": "=The Final Battle=",
+     "steps": [
+      "Kill Galvek - he has four phases that have 300 hitpoints each."
+     ]
+    },
+    {
+     "title": "Ending",
+     "steps": [
+      "Return to Alec Kincade outside the Myths' Guild. Dialogue: \"Let's talk about my quest.\"",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Alec Kincade outside the Myths' Guild.",
+       "s": "Talk to Alec Kincade outside the Myths' Guild.",
+       "k": "talkToAlec",
+       "at": [
+        2458,
+        2869,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7950
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Talk to Dallas Jones in the Pub on Musa Point.",
+       "s": "Talk to Dallas Jones in the Pub on Musa Point.",
+       "k": "talkToDallas",
+       "at": [
+        2924,
+        3146,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterVolcano",
+       "at": [
+        2857,
+        3169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11441
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterCrandorWall",
+       "at": [
+        2836,
+        9600,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2606
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "talkToDallasOnCrandor",
+       "at": [
+        2856,
+        9645,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 15,
+     "do": [
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterVolcano",
+       "at": [
+        2857,
+        3169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11441
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterCrandorWall",
+       "at": [
+        2836,
+        9600,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2606
+        ]
+       }
+      },
+      {
+       "t": "Use a pickaxe on the blockage in the north east of Elvarg's Lair.",
+       "s": "Use a pickaxe on the blockage in the north east of Elvarg's Lair.",
+       "k": "usePickaxeOnBlockage",
+       "at": [
+        2860,
+        9648,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29873
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 17,
+     "do": [
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterVolcano",
+       "at": [
+        2857,
+        3169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11441
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterCrandorWall",
+       "at": [
+        2836,
+        9600,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2606
+        ]
+       }
+      },
+      {
+       "t": "Enter the passage in the north east of Elvarg's Lair.",
+       "s": "Enter the passage in the north east of Elvarg's Lair.",
+       "k": "enterBlockage",
+       "at": [
+        2860,
+        9648,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29873
+        ]
+       }
+      },
+      {
+       "t": "Inspect the mural.",
+       "s": "Inspect the mural.",
+       "k": "investigateMural",
+       "at": [
+        2867,
+        9680,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32203
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterVolcano",
+       "at": [
+        2857,
+        3169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11441
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterCrandorWall",
+       "at": [
+        2836,
+        9600,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2606
+        ]
+       }
+      },
+      {
+       "t": "Enter the passage in the north east of Elvarg's Lair.",
+       "s": "Enter the passage in the north east of Elvarg's Lair.",
+       "k": "enterBlockage",
+       "at": [
+        2860,
+        9648,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29873
+        ]
+       }
+      },
+      {
+       "t": "Kill the spawn.",
+       "s": "Kill the spawn.",
+       "k": "killSpawn",
+       "at": [
+        2867,
+        9676,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8056
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterVolcano",
+       "at": [
+        2857,
+        3169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11441
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterCrandorWall",
+       "at": [
+        2836,
+        9600,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2606
+        ]
+       }
+      },
+      {
+       "t": "Enter the passage in the north east of Elvarg's Lair.",
+       "s": "Enter the passage in the north east of Elvarg's Lair.",
+       "k": "enterBlockage",
+       "at": [
+        2860,
+        9648,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29873
+        ]
+       }
+      },
+      {
+       "t": "Investigate the mural again.",
+       "s": "Investigate the mural again.",
+       "k": "investigateMuralAgain",
+       "at": [
+        2867,
+        9680,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32203
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterVolcano",
+       "at": [
+        2857,
+        3169,
+        0
+       ],
+       "hl": {
+        "obj": [
+         11441
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in Elvarg's Lair.",
+       "s": "Talk to Dallas in Elvarg's Lair.",
+       "k": "enterCrandorWall",
+       "at": [
+        2836,
+        9600,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2606
+        ]
+       }
+      },
+      {
+       "t": "Enter the passage in the north east of Elvarg's Lair.",
+       "s": "Enter the passage in the north east of Elvarg's Lair.",
+       "k": "enterBlockage",
+       "at": [
+        2860,
+        9648,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29873
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas about the mural.",
+       "s": "Talk to Dallas about the mural.",
+       "k": "talkToDallasAfterMural",
+       "at": [
+        2867,
+        9680,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Travel to the House on the Hill on Fossil Island. The fastest way here is with the digsite pendant.",
+       "s": "Go to the House on the Hill on Fossil Island.",
+       "k": "enterHouseOnTheHill",
+       "at": [
+        3755,
+        3869,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30681
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor to the basement.",
+       "s": "Go down the trapdoor to the basement.",
+       "k": "enterHouseBasement",
+       "at": [
+        3768,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         30725
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas.",
+       "s": "Talk to Dallas.",
+       "k": "talkToDallasInHouse",
+       "at": [
+        3762,
+        3868,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Travel to the House on the Hill on Fossil Island. The fastest way here is with the digsite pendant.",
+       "s": "Go to the House on the Hill on Fossil Island.",
+       "k": "enterHouseOnTheHill",
+       "at": [
+        3755,
+        3869,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30681
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor to the basement.",
+       "s": "Go down the trapdoor to the basement.",
+       "k": "enterHouseBasement",
+       "at": [
+        3768,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         30725
+        ]
+       }
+      },
+      {
+       "t": "Search the stone chest in the north of the room. Whilst finding map pieces you can talk to Dallas to give him your current pieces.",
+       "s": "Search the stone chest in the north of the room.",
+       "k": "searchNorthChest",
+       "at": [
+        3765,
+        3873,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29911
+        ]
+       }
+      },
+      {
+       "t": "Climb the ladder to go upstairs in the house. Talk to Dallas if you want to give him your current map pieces.",
+       "s": "Climb the ladder to go upstairs in the house.",
+       "k": "goUpstairsForMap",
+       "at": [
+        3768,
+        3867,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30727
+        ]
+       }
+      },
+      {
+       "t": "Search the stone chest in the north of the house's top floor.",
+       "s": "Search the stone chest in the north of the house's top floor.",
+       "k": "searchStoneChestNorth",
+       "at": [
+        3767,
+        3874,
+        1
+       ],
+       "hl": {
+        "obj": [
+         29912
+        ]
+       }
+      },
+      {
+       "t": "Search the fungi north of the stairs.",
+       "s": "Search the fungi north of the stairs.",
+       "k": "searchFungi",
+       "at": [
+        3755,
+        3873,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29913
+        ]
+       }
+      },
+      {
+       "t": "Search the hook briar south of the house.",
+       "s": "Search the hook briar south of the house.",
+       "k": "searchBriar",
+       "at": [
+        3765,
+        3862,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29914
+        ]
+       }
+      },
+      {
+       "t": "Search the mushtree east of the house.",
+       "s": "Search the mushtree east of the house.",
+       "k": "searchMushtree",
+       "at": [
+        3791,
+        3877,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29915
+        ]
+       }
+      },
+      {
+       "t": "Leave the house down the stairs to the west.",
+       "s": "Leave the house down the stairs to the west.",
+       "k": "leaveHouseForMap",
+       "at": [
+        3755,
+        3869,
+        1
+       ],
+       "hl": {
+        "obj": [
+         30682
+        ]
+       }
+      },
+      {
+       "t": "Return to Dallas with the map pieces.",
+       "s": "Return to Dallas with the map pieces.",
+       "k": "enterHouseWithMapPieces",
+       "at": [
+        3755,
+        3869,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30681
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor to the basement.",
+       "s": "Go down the trapdoor to the basement.",
+       "k": "goDownWithMapPieces",
+       "at": [
+        3768,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         30725
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas with the map pieces.",
+       "s": "Talk to Dallas with the map pieces.",
+       "k": "talkToDallasWithMapPieces",
+       "at": [
+        3762,
+        3868,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Travel to the House on the Hill on Fossil Island. The fastest way here is with the digsite pendant.",
+       "s": "Go to the House on the Hill on Fossil Island.",
+       "k": "enterHouseOnTheHill",
+       "at": [
+        3755,
+        3869,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30681
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor to the basement.",
+       "s": "Go down the trapdoor to the basement.",
+       "k": "enterHouseBasement",
+       "at": [
+        3768,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         30725
+        ]
+       }
+      },
+      {
+       "t": "Click on the incomplete map for a puzzle to solve.",
+       "s": "Click on the incomplete map for a puzzle to solve.",
+       "k": "startMapPuzzle",
+       "at": [
+        3764,
+        3869,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29910
+        ]
+       }
+      },
+      {
+       "t": "Solve the map tile puzzle.",
+       "s": "Solve the map tile puzzle.",
+       "k": "solveMap"
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Travel to the House on the Hill on Fossil Island. The fastest way here is with the digsite pendant.",
+       "s": "Go to the House on the Hill on Fossil Island.",
+       "k": "enterHouseOnTheHill",
+       "at": [
+        3755,
+        3869,
+        0
+       ],
+       "hl": {
+        "obj": [
+         30681
+        ]
+       }
+      },
+      {
+       "t": "Go down the trapdoor to the basement.",
+       "s": "Go down the trapdoor to the basement.",
+       "k": "enterHouseBasement",
+       "at": [
+        3768,
+        3867,
+        1
+       ],
+       "hl": {
+        "obj": [
+         30725
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas after solving the map.",
+       "s": "Talk to Dallas after solving the map.",
+       "k": "talkToDallasAfterSolvingMap",
+       "at": [
+        3762,
+        3868,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 55,
+     "do": [
+      {
+       "t": "Talk to Jardric in the museum camp.",
+       "s": "Talk to Jardric in the museum camp.",
+       "k": "talkToJardricInMuseumCamp",
+       "at": [
+        3719,
+        3812,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7497
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Build a rowing boat on the west coast of Fossil Island.",
+       "s": "Build a rowing boat on the west coast of Fossil Island.",
+       "k": "buildRowBoat",
+       "at": [
+        3659,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29916
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 65,
+     "do": [
+      {
+       "t": "Talk to Dallas near the boat.",
+       "s": "Talk to Dallas near the boat.",
+       "k": "talkToDallasAfterBoatRepair",
+       "at": [
+        3663,
+        3849,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3659,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29916
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the west.",
+       "s": "Climb up the stairs to the west.",
+       "k": "climbCourtyardStairs",
+       "at": [
+        3559,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32081
+        ]
+       }
+      },
+      {
+       "t": "Climb down the trapdoor to the south.",
+       "s": "Climb down the trapdoor to the south.",
+       "k": "climbDownLithkrenTrapdoor",
+       "at": [
+        3555,
+        3999,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32084
+        ]
+       }
+      },
+      {
+       "t": "Climb down the staircase to the north.",
+       "s": "Climb down the staircase to the north.",
+       "k": "climbDownLithkrenNorthStairs",
+       "at": [
+        3555,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32080
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas in the far north of the room.",
+       "s": "Talk to Dallas in the far north of the room.",
+       "k": "talkToDallasInLithkren",
+       "at": [
+        3549,
+        10419,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3659,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29916
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the west.",
+       "s": "Climb up the stairs to the west.",
+       "k": "climbCourtyardStairs",
+       "at": [
+        3559,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32081
+        ]
+       }
+      },
+      {
+       "t": "Climb down the trapdoor to the south.",
+       "s": "Climb down the trapdoor to the south.",
+       "k": "climbDownLithkrenTrapdoor",
+       "at": [
+        3555,
+        3999,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32084
+        ]
+       }
+      },
+      {
+       "t": "Climb down the staircase to the north.",
+       "s": "Climb down the staircase to the north.",
+       "k": "climbDownLithkrenNorthStairs",
+       "at": [
+        3555,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32080
+        ]
+       }
+      },
+      {
+       "t": "Search the skeleton east of Dallas.",
+       "s": "Search the skeleton east of Dallas.",
+       "k": "searchSkeleton",
+       "at": [
+        3555,
+        10419,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29871
+        ]
+       }
+      },
+      {
+       "t": "Read Aivas' Diary.",
+       "s": "Read Aivas' Diary.",
+       "k": "readDiary"
+      }
+     ]
+    },
+    {
+     "at": 85,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3659,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29916
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the west.",
+       "s": "Climb up the stairs to the west.",
+       "k": "climbCourtyardStairs",
+       "at": [
+        3559,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32081
+        ]
+       }
+      },
+      {
+       "t": "Climb down the trapdoor to the south.",
+       "s": "Climb down the trapdoor to the south.",
+       "k": "climbDownLithkrenTrapdoor",
+       "at": [
+        3555,
+        3999,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32084
+        ]
+       }
+      },
+      {
+       "t": "Climb down the staircase to the north.",
+       "s": "Climb down the staircase to the north.",
+       "k": "climbDownLithkrenNorthStairs",
+       "at": [
+        3555,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32080
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas again.",
+       "s": "Talk to Dallas again.",
+       "k": "talkToDallasAfterDiary",
+       "at": [
+        3549,
+        10419,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8100
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Use a catspeak amulet (e) to locate Bob the Cat and talk to him. He's often in Catherby Archery Shop or at the Varrock Anvil.",
+       "s": "Find Bob with a catspeak amulet (e) and talk to him.",
+       "k": "talkToBob",
+       "hl": {
+        "npc": [
+         8034
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Talk to the Sphinx in Sophanem.",
+       "s": "Talk to the Sphinx in Sophanem.",
+       "k": "talkToSphinx",
+       "at": [
+        3301,
+        2785,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4209
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to the Oneiromancer in the south east of Lunar Isle.",
+       "s": "Talk to the Oneiromancer in the south east of Lunar Isle.",
+       "k": "talkToOneiromancer",
+       "at": [
+        2151,
+        3867,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3835
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Fill the vial with water.",
+       "s": "Fill the vial with water.",
+       "k": "fillDreamVial",
+       "at": [
+        2091,
+        3922,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16705
+        ]
+       }
+      },
+      {
+       "t": "Add a goutweed to the dream vial.",
+       "s": "Add a goutweed to the dream vial.",
+       "k": "addGoutweed"
+      },
+      {
+       "t": "Use a hammer on an astral rune.",
+       "s": "Use a hammer on an astral rune.",
+       "k": "crushAstralRune"
+      },
+      {
+       "t": "Use a pestle and mortar on the astral rune shards.",
+       "s": "Use a pestle and mortar on the astral rune shards.",
+       "k": "grindAstralShards"
+      },
+      {
+       "t": "Add the ground astral rune to the dream vial.",
+       "s": "Add the ground astral rune to the dream vial.",
+       "k": "addGroundAstral"
+      },
+      {
+       "t": "Equip your combat equipment, food, and light the Brazier in the west of Lunar Isle's town. Be prepared for a fight. You will need melee gear, preferably a crush weapon, to fight.",
+       "s": "Light the brazier in the west of Lunar Isle's town, ready to fight.",
+       "k": "lightBrazier",
+       "at": [
+        2073,
+        3912,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17025
+        ]
+       }
+      },
+      {
+       "t": "Use the dream potion on the brazier.",
+       "s": "Use the dream potion on the brazier.",
+       "k": "usePotionOnFlame",
+       "at": [
+        2073,
+        3912,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17025
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to Bob next to the brazier to enter the dream again.",
+       "s": "Talk to Bob next to the brazier to enter the dream again.",
+       "k": "talkToBobToEnterDreamAgain",
+       "at": [
+        2074,
+        3912,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8111
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bob in the dream.",
+       "s": "Talk to Bob in the dream.",
+       "k": "talkToBobInDream",
+       "at": [
+        1824,
+        5209,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8112
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 111,
+     "do": [
+      {
+       "t": "Talk to Bob next to the brazier to enter the dream again.",
+       "s": "Talk to Bob next to the brazier to enter the dream again.",
+       "k": "talkToBobToEnterDreamAgain",
+       "at": [
+        2074,
+        3912,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8111
+        ]
+       }
+      },
+      {
+       "t": "When you're ready, fight Robert.",
+       "s": "When you're ready, fight Robert.",
+       "k": "killRobertTheStrong",
+       "at": [
+        1824,
+        5224,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8057
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 115,
+     "do": [
+      {
+       "t": "Talk to Bob next to the brazier.",
+       "s": "Talk to Bob next to the brazier.",
+       "k": "talkToBobAfterRobertFight",
+       "at": [
+        2074,
+        3912,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8111
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 125,
+     "do": [
+      {
+       "t": "Talk to Amelia south west of the Shayzien Archery Store.",
+       "s": "Talk to Amelia south west of the Shayzien Archery Store.",
+       "k": "talkToAmelia",
+       "at": [
+        1540,
+        3545,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8180
+        ]
+       }
+      },
+      {
+       "t": "Enter the Crypt west of Amelia.",
+       "s": "Enter the Crypt west of Amelia.",
+       "k": "enterCrypt",
+       "at": [
+        1483,
+        3548,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32403
+        ]
+       }
+      },
+      {
+       "t": "Climb down to the bottom of the crypts.",
+       "s": "Climb down to the bottom of the crypts.",
+       "k": "goDownInCryptF2ToF1",
+       "at": [
+        1524,
+        9967,
+        3
+       ],
+       "hl": {
+        "obj": [
+         32397
+        ]
+       }
+      },
+      {
+       "t": "Climb down to the bottom of the crypts.",
+       "s": "Climb down to the bottom of the crypts.",
+       "k": "goDownInCryptF1ToF0",
+       "at": [
+        1511,
+        9979,
+        2
+       ],
+       "hl": {
+        "obj": [
+         32394
+        ]
+       }
+      },
+      {
+       "t": "Inspect the tomb in the south room.",
+       "s": "Inspect the tomb in the south room.",
+       "k": "searchTombInCrypt",
+       "at": [
+        1504,
+        9939,
+        1
+       ],
+       "hl": {
+        "obj": [
+         29901
+        ]
+       }
+      },
+      {
+       "t": "Solve the crypt puzzle.",
+       "s": "Solve the crypt puzzle.",
+       "k": "solveCryptPuzzle"
+      },
+      {
+       "t": "Inspect the tomb for the key.",
+       "s": "Inspect the tomb for the key.",
+       "k": "searchTombForCryptKey",
+       "at": [
+        1504,
+        9939,
+        1
+       ],
+       "hl": {
+        "obj": [
+         29901
+        ]
+       }
+      },
+      {
+       "t": "Talk to Reldo in the Varrock Castle Library.",
+       "s": "Talk to Reldo in the Varrock Castle Library.",
+       "k": "talkToReldo",
+       "at": [
+        3209,
+        3492,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4243
+        ]
+       }
+      },
+      {
+       "t": "Search the bookcases for the census",
+       "s": "Search the bookcases for the census",
+       "k": "searchBookcase",
+       "at": [
+        3211,
+        3495,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32462
+        ]
+       }
+      },
+      {
+       "t": "Talk to Reldo again.",
+       "s": "Talk to Reldo again.",
+       "k": "talkToReldoAgain",
+       "at": [
+        3209,
+        3492,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4243
+        ]
+       }
+      },
+      {
+       "t": "Talk to Reldo again.",
+       "s": "Talk to Reldo again.",
+       "k": "talkToReldoAgainNoBook",
+       "at": [
+        3209,
+        3492,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4243
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sarah in Port Phasmatys.",
+       "s": "Talk to Sarah in Port Phasmatys.",
+       "k": "talkToSarah",
+       "at": [
+        3674,
+        3469,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8134
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ava in Draynor Manor.",
+       "s": "Talk to Ava in Draynor Manor.",
+       "k": "talkToAva",
+       "at": [
+        3093,
+        3357,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4407
+        ]
+       }
+      },
+      {
+       "t": "Use the glassblowing pipe on a dragonstone.",
+       "s": "Use the glassblowing pipe on a dragonstone.",
+       "k": "usePipeOnDragonstone"
+      },
+      {
+       "t": "Talk to Ava again.",
+       "s": "Talk to Ava again.",
+       "k": "talkToAvaAgain",
+       "at": [
+        3093,
+        3357,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4407
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ava again.",
+       "s": "Talk to Ava again.",
+       "k": "talkToAvaAgainNoOrb",
+       "at": [
+        3093,
+        3357,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4407
+        ]
+       }
+      },
+      {
+       "t": "Use the locator orb in Mort Myre to locate the dig spot. Once you find the spot, dig there.",
+       "s": "Use the locator orb in Mort Myre, then dig at the spot.",
+       "k": "useLocatorInSwamp"
+      },
+      {
+       "t": "Talk to Brundt in Rellekka.",
+       "s": "Talk to Brundt in Rellekka.",
+       "k": "talkToBrundt",
+       "at": [
+        2658,
+        3666,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      },
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael.",
+       "s": "Talk to Torfinn on the Rellekka docks to go to Ungael.",
+       "k": "talkToTorfinn",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8131
+        ]
+       }
+      },
+      {
+       "t": "Defeat Vorkath. This is a hard fight, so if you're unfamiliar with it it's recommended you watch a video and read the sidebar first.",
+       "s": "Defeat Vorkath. Read the fight notes before you enter.",
+       "k": "killVorkath",
+       "at": [
+        2273,
+        4065,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8026
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave on the north west of Ungael.",
+       "s": "Enter the cave on the north west of Ungael.",
+       "k": "enterVorkathCave",
+       "at": [
+        2249,
+        4078,
+        0
+       ],
+       "hl": {
+        "obj": [
+         31999
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the south west corner. Make sure you have run energy before doing so, as you need to run to the east room afterwards.",
+       "s": "Pull the south-west lever, then run to the east room.",
+       "k": "pullLeverInVorkathCave",
+       "at": [
+        2260,
+        10464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32056
+        ]
+       }
+      },
+      {
+       "t": "RUN to the east room.",
+       "s": "RUN to the east room.",
+       "k": "enterEastVorkathRoom",
+       "at": [
+        2290,
+        10465,
+        0
+       ]
+      },
+      {
+       "t": "Search the stone chest in the room for the key piece.",
+       "s": "Search the stone chest in the room for the key piece.",
+       "k": "searchStoneChestForVorkathKey",
+       "at": [
+        2293,
+        10467,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32053
+        ]
+       }
+      },
+      {
+       "t": "Go down the staircase in the south east of the Kharazi Jungle. MAKE SURE TO HAVE AUTO-RETALIATE OFF BEFORE ENTERING.",
+       "s": "Turn auto-retaliate off, then go down the south-east staircase.",
+       "k": "enterKharaziMaze",
+       "at": [
+        2944,
+        2895,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32479
+        ]
+       }
+      },
+      {
+       "t": "Navigate to the middle of the maze, disarming any traps in the way.",
+       "s": "Navigate to the middle of the maze, disarming any traps in the way.",
+       "k": "getToCentreOfMaze",
+       "at": [
+        2848,
+        9248,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Enter the Ancient Caverns through the whirlpool near the Barbarian Outpost.",
+       "s": "Enter the Ancient Cavern by the whirlpool near the Outpost.",
+       "k": "enterAncientCavern",
+       "at": [
+        2512,
+        3508,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25274
+        ]
+       }
+      },
+      {
+       "t": "Go down the stairs.",
+       "s": "Go down the stairs.",
+       "k": "goDownToBrutalGreenDragons",
+       "at": [
+        1770,
+        5366,
+        1
+       ],
+       "hl": {
+        "obj": [
+         25338
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs to the Mithil Dragons.",
+       "s": "Go up the stairs to the Mithil Dragons.",
+       "k": "goUpToMithrilDragons",
+       "at": [
+        1778,
+        5345,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25339
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mithril Door to the west of the area.",
+       "s": "Enter the Mithril Door to the west of the area.",
+       "k": "openMithrilDoor",
+       "at": [
+        1759,
+        5343,
+        1
+       ],
+       "hl": {
+        "obj": [
+         25341
+        ]
+       }
+      },
+      {
+       "t": "Cast fire wave or surge on the 3 dragon heads.",
+       "s": "Cast fire wave or surge on the 3 dragon heads.",
+       "k": "castFireOnHead",
+       "hl": {
+        "npc": [
+         8143
+        ]
+       }
+      },
+      {
+       "t": "Leave the orb room.",
+       "s": "Leave the orb room.",
+       "k": "leaveMithrilRoom",
+       "at": [
+        1555,
+        4875,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32208
+        ]
+       }
+      },
+      {
+       "t": "Go back to the ground floor.",
+       "s": "Go back to the ground floor.",
+       "k": "goDownFromMithDragons",
+       "at": [
+        1778,
+        5345,
+        1
+       ],
+       "hl": {
+        "obj": [
+         25340
+        ]
+       }
+      },
+      {
+       "t": "Climb up the rough steps in the south west corner.",
+       "s": "Climb up the rough steps in the south west corner.",
+       "k": "climbUpSouthWestStairsAncientCavern",
+       "at": [
+        1745,
+        5324,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32212
+        ]
+       }
+      },
+      {
+       "t": "Forge the key on one of the anvils to the south.",
+       "s": "Forge the key on one of the anvils to the south.",
+       "k": "forgeDragonKey",
+       "at": [
+        1748,
+        5288,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32215
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 135,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3659,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29916
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the west.",
+       "s": "Climb up the stairs to the west.",
+       "k": "climbCourtyardStairs",
+       "at": [
+        3559,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32081
+        ]
+       }
+      },
+      {
+       "t": "Climb down the trapdoor to the south.",
+       "s": "Climb down the trapdoor to the south.",
+       "k": "climbDownLithkrenTrapdoor",
+       "at": [
+        3555,
+        3999,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32084
+        ]
+       }
+      },
+      {
+       "t": "Climb down the staircase to the north.",
+       "s": "Climb down the staircase to the north.",
+       "k": "climbDownLithkrenNorthStairs",
+       "at": [
+        3555,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32080
+        ]
+       }
+      },
+      {
+       "t": "Unlock the grandiose door.",
+       "s": "Unlock the grandiose door.",
+       "k": "useKeyOnGrandioseDoors",
+       "at": [
+        3550,
+        10425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29872
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3659,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29916
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the west.",
+       "s": "Climb up the stairs to the west.",
+       "k": "climbCourtyardStairs",
+       "at": [
+        3559,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32081
+        ]
+       }
+      },
+      {
+       "t": "Climb down the trapdoor to the south.",
+       "s": "Climb down the trapdoor to the south.",
+       "k": "climbDownLithkrenTrapdoor",
+       "at": [
+        3555,
+        3999,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32084
+        ]
+       }
+      },
+      {
+       "t": "Climb down the staircase to the north.",
+       "s": "Climb down the staircase to the north.",
+       "k": "climbDownLithkrenNorthStairs",
+       "at": [
+        3555,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32080
+        ]
+       }
+      },
+      {
+       "t": "Unlock the grandiose door.",
+       "s": "Unlock the grandiose door.",
+       "k": "useKeyOnGrandioseDoors",
+       "at": [
+        3550,
+        10425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29872
+        ]
+       }
+      },
+      {
+       "t": "Talk to Dallas Jones to the north.",
+       "s": "Talk to Dallas Jones to the north.",
+       "k": "talkToDallasAfterDoors",
+       "at": [
+        1566,
+        5099,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8102
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Board the boat.",
+       "s": "Board the boat.",
+       "k": "boardBoat",
+       "at": [
+        3659,
+        3849,
+        0
+       ],
+       "hl": {
+        "obj": [
+         29916
+        ]
+       }
+      },
+      {
+       "t": "Climb up the stairs to the west.",
+       "s": "Climb up the stairs to the west.",
+       "k": "climbCourtyardStairs",
+       "at": [
+        3559,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32081
+        ]
+       }
+      },
+      {
+       "t": "Climb down the trapdoor to the south.",
+       "s": "Climb down the trapdoor to the south.",
+       "k": "climbDownLithkrenTrapdoor",
+       "at": [
+        3555,
+        3999,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32084
+        ]
+       }
+      },
+      {
+       "t": "Climb down the staircase to the north.",
+       "s": "Climb down the staircase to the north.",
+       "k": "climbDownLithkrenNorthStairs",
+       "at": [
+        3555,
+        4004,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32080
+        ]
+       }
+      },
+      {
+       "t": "Talk to Bob the Cat again.",
+       "s": "Talk to Bob the Cat again.",
+       "k": "talkToBobAfterRelease",
+       "at": [
+        3548,
+        10480,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8111
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 155,
+     "do": [
+      {
+       "t": "Talk to King Roald in Varrock Castle.",
+       "s": "Talk to King Roald in Varrock Castle.",
+       "k": "talkToRoald",
+       "at": [
+        3222,
+        3473,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5215
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Talk to Brundt in Rellekka.",
+       "s": "Talk to Brundt in Rellekka.",
+       "k": "talkToBrundtAboutThreat",
+       "at": [
+        2658,
+        3666,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9263
+        ]
+       }
+      },
+      {
+       "t": "Go talk to Sir Amik Varze upstairs in Falador Castle.",
+       "s": "Go talk to Sir Amik Varze upstairs in Falador Castle.",
+       "k": "goUpToAmik1",
+       "at": [
+        2955,
+        3339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Go talk to Sir Amik Varze upstairs in Falador Castle.",
+       "s": "Go talk to Sir Amik Varze upstairs in Falador Castle.",
+       "k": "goUpToAmik2",
+       "at": [
+        2961,
+        3339,
+        1
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sir Amik Varze upstairs in Falador Castle.",
+       "s": "Talk to Sir Amik Varze upstairs in Falador Castle.",
+       "k": "talkToAmik",
+       "at": [
+        2962,
+        3338,
+        2
+       ],
+       "hl": {
+        "npc": [
+         4771
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Lathas/Thoros in East Ardougne castle.",
+       "s": "Talk to King Lathas/Thoros in East Ardougne castle.",
+       "k": "goUpToLathasOrThoros",
+       "at": [
+        2572,
+        3296,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15645
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Lathas/Thoros in East Ardougne castle.",
+       "s": "Talk to King Lathas/Thoros in East Ardougne castle.",
+       "k": "talkToLathasOrThoros",
+       "at": [
+        2578,
+        3293,
+        1
+       ],
+       "hl": {
+        "npc": [
+         9005
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 161,
+     "do": [
+      {
+       "t": "Enter the Varrock Castle dining room.",
+       "s": "Enter the Varrock Castle dining room.",
+       "k": "enterVarrockDiningRoom",
+       "at": [
+        3222,
+        3479,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32464
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 165,
+     "do": [
+      {
+       "t": "Talk to Bob in Varrock Castle.",
+       "s": "Talk to Bob in Varrock Castle.",
+       "k": "talkToBobAfterDiningRoom",
+       "at": [
+        3222,
+        3476,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8111
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 170,
+     "do": [
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael. Be prepared for a lot of fighting.",
+       "s": "Talk to Torfinn in Rellekka, ready for a lot of fighting.",
+       "k": "takeBoatToUngael",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10405
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 175,
+     "do": [
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael. Be prepared for a lot of fighting.",
+       "s": "Talk to Torfinn in Rellekka, ready for a lot of fighting.",
+       "k": "takeBoatToUngael",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10405
+        ]
+       }
+      },
+      {
+       "t": "Keep the boat afloat by filling leaks, putting out fires, healing warriors and repairing the masts. This is where the four inventory slots are needed.",
+       "s": "Keep the ship afloat: fill leaks, douse fires, heal, fix masts.",
+       "k": "keepShipAfloat",
+       "hl": {
+        "obj": [
+         32297
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael. Be prepared for a lot of fighting.",
+       "s": "Talk to Torfinn in Rellekka, ready for a lot of fighting.",
+       "k": "takeBoatToUngael",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10405
+        ]
+       }
+      },
+      {
+       "t": "Travel to the main ship, killing dragons along the way.",
+       "s": "Travel to the main ship, killing dragons along the way.",
+       "k": "getToMainShip",
+       "hl": {
+        "npc": [
+         8079
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 185,
+     "do": [
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael. Be prepared for a lot of fighting.",
+       "s": "Talk to Torfinn in Rellekka, ready for a lot of fighting.",
+       "k": "takeBoatToUngael",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10405
+        ]
+       }
+      },
+      {
+       "t": "Kill the blue and green dragons.",
+       "s": "Kill the blue and green dragons.",
+       "k": "kill2Blue2Green",
+       "hl": {
+        "npc": [
+         8083
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 190,
+     "do": [
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael. Be prepared for a lot of fighting.",
+       "s": "Talk to Torfinn in Rellekka, ready for a lot of fighting.",
+       "k": "takeBoatToUngael",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10405
+        ]
+       }
+      },
+      {
+       "t": "Kill the black, steel, and brutal red dragon. Occasionally Galvek will shoot a fireball in the air, move to avoid it.",
+       "s": "Kill the 3 dragons and step away from Galvek's fireballs.",
+       "k": "killBlackSteelBrutalRedDragon",
+       "hl": {
+        "npc": [
+         8084
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 195,
+     "do": [
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael. Be prepared for a lot of fighting.",
+       "s": "Talk to Torfinn in Rellekka, ready for a lot of fighting.",
+       "k": "takeBoatToUngael",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10405
+        ]
+       }
+      },
+      {
+       "t": "Kill the metal dragons.",
+       "s": "Kill the metal dragons.",
+       "k": "killMithAddyAndRuneDragons",
+       "hl": {
+        "npc": [
+         8088
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 200,
+     "do": [
+      {
+       "t": "Talk to Torfinn on the Rellekka docks to go to Ungael. Be prepared for a lot of fighting.",
+       "s": "Talk to Torfinn in Rellekka, ready for a lot of fighting.",
+       "k": "takeBoatToUngael",
+       "at": [
+        2640,
+        3696,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10405
+        ]
+       }
+      },
+      {
+       "t": "Kill Galvek. Read the sidebar for more details.",
+       "s": "Kill Galvek. Read the sidebar for more details.",
+       "k": "killGalvek",
+       "at": [
+        1631,
+        5735,
+        2
+       ],
+       "hl": {
+        "npc": [
+         8095
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 205,
+     "do": [
+      {
+       "t": "Talk to Alec Kincade to become a Myth!",
+       "s": "Talk to Alec Kincade to become a Myth!",
+       "k": "talkToAlecToFinish",
+       "at": [
+        2458,
+        2869,
+        0
+       ],
+       "hl": {
+        "npc": [
+         7950
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }
