@@ -339,3 +339,11 @@ it('a second phase whose hits never miss and ignore the prayer costs more than t
   const enraged = estimateFight({ ...base, foe: { ...foe, name: 'Enraged test' } })!, longer = estimateFight({ ...base, foe: { ...foe, name: 'Longer test' } })!;
   expect(enraged.damage.mid).toBeGreaterThan(longer.damage.mid);
 });
+
+it('Piety joins a prayed fight once Knight Waves is done, at 70 Prayer and Defence', () => {
+  const foe = COMBAT_FOES.find((f) => f.name === 'Kolodion')!;
+  (FIGHT_MECHANICS as Record<string, (typeof FIGHT_MECHANICS)[string]>)['Piety test'] = { url: '', facts: [], boost: { flat: 0, percent: 0, prayers: true } };
+  const at = (prayer: number, quests: string[]) => estimateFight({ foe: { ...foe, name: 'Piety test' }, levels: { attack: 75, strength: 75, defence: 75, hitpoints: 75, prayer }, weapon: gearPieceByName('Dragon scimitar'), neck: null, armour: [], food: { name: 'Shark', heals: 20 }, quests: new Set(quests) })!.seconds.mid;
+  expect(at(70, ['Knight Waves Training Ground'])).toBeLessThan(at(70, []));
+  expect(at(59, ['Knight Waves Training Ground'])).toBe(at(59, []));
+});

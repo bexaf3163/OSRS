@@ -5,7 +5,7 @@
 // estimate: the range holds about 9 outcomes in 10, and no kit guarantees survival.
 
 import { stepFood as foodOfStep } from '../player/foodStock';
-import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, gearPieceByName, meleeAs, PRAYERS, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
+import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, gearPieceByName, meleeAs, openPrayer, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step } from '../../types';
 import { attackCounts, attacksToKill, chainDamage, COMBAT_FOES, foeLabel, hitChance, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
@@ -62,6 +62,8 @@ export interface FightInput {
   levels: { attack: number; strength: number; defence: number; hitpoints: number; magic?: number; ranged?: number; prayer?: number };
   weapon: GearPiece | null;
   neck: GearPiece | null;
+  /** The finished quests, for the prayers they open; absent: only the prayers every player has. */
+  quests?: ReadonlySet<string>;
   armour: GearPiece[];
   unknownPieces?: number;
   food: { name: string; heals: number };
@@ -192,6 +194,7 @@ const pieceKey = (p: GearPiece | null) => p?.id ?? '-';
 export function estimateFight(inp: FightInput): FightEstimate | null {
   const mech = FIGHT_MECHANICS[inp.foe.name];
   const key = JSON.stringify([inp.foe, inp.levels, pieceKey(inp.weapon), pieceKey(inp.neck), inp.armour.map(pieceKey), inp.unknownPieces ?? 0, inp.food, inp.currentHp ?? null,
+    mech?.boost?.prayers ? openPrayer('attack', inp.levels, inp.quests)?.name : null,
     mech ? [inp.carried ?? [], inp.worn ?? [], (inp.company ?? []).map(f => [f.name, f.version]), inp.casts ?? null] : null, inp.ammo ?? null, shootsOnly(inp.weapon) ? inp.worn ?? [] : null]);
   if (estimates.has(key)) return estimates.get(key)!;
   if (estimates.size > 2000) estimates.clear();
@@ -209,7 +212,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   const boost = mech?.boost?.item && !held(input.carried, mech.boost.item) ? undefined : mech?.boost;
   // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
   const raise = (k: 'attack' | 'strength' | 'defence', b: NonNullable<typeof boost>) => Math.floor((input.levels[k] + Math.floor((input.levels[k] * b.percent) / 100) + b.flat)
-    * (b.prayers ? PRAYERS.filter((p) => p.kind === k && (input.levels.prayer ?? 1) >= p.level).pop()?.mult ?? 1 : 1));
+    * (b.prayers ? openPrayer(k, input.levels, input.quests)?.mult ?? 1 : 1));
   const boosted: FightInput = boost ? {
     ...input,
     levels: { ...input.levels, ...Object.fromEntries((['attack', 'strength', 'defence'] as const).map((k) => [k, raise(k, boost)])) },
@@ -397,7 +400,7 @@ export function brewedStats<T extends Partial<Record<string, number>>>(stats: T)
 /** The estimate for each quest fight of the step with the player's worn gear and levels; empty when the game has not given them. */
 export function estimateStepFights(
   step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'itemsRequired' | 'itemsRecommended'>, stats: Partial<Record<string, number>> | null, gear: GearState | null,
-  food?: { name: string; heals: number },
+  food?: { name: string; heals: number }, quests?: ReadonlySet<string>,
 ): FightEstimate[] {
   const foes = stepFightFoes(step);
   if (!foes.length || !stats || !gear?.equipment) return [];
@@ -434,7 +437,7 @@ export function estimateStepFights(
     // A melee weapon the step carries is swapped in when it beats this foe faster (each Moon is weak to another hit type).
     const e = [eq.weapon?.piece ?? null, ...spares].map((weapon) => estimateFight({
       foe, levels: { ...(lv as FightInput['levels']), ...(magic !== null ? { magic } : {}), ...(ranged !== null ? { ranged } : {}), ...(prayer !== null ? { prayer } : {}) },
-      weapon, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
+      weapon, quests, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
       armour, unknownPieces, food: f, carried, worn, company,
       ...(FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(FIGHT_MECHANICS[foe.name].safespot?.spell ?? FIGHT_MECHANICS[foe.name].spell!) } : {}),
     })).filter((x): x is FightEstimate => x !== null).sort((a, b) => a.seconds.mid - b.seconds.mid)[0];

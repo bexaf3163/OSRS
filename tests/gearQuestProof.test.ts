@@ -41,4 +41,10 @@ describe('Gear uses quest completion evidence', () => {
     const proof = gearQuestEvidence(steps, marked(partial.id, 'done'), null);
     expect(proof.questsDone.has('Fairytale II - Cure a Queen')).toBe(false);
   });
+
+  it("names a finished miniquest and Recipe for Disaster's parts as the planner does", () => {
+    const byTitle = (title: string) => steps.find((s) => s.title === title)!;
+    for (const [title, name] of [['Knight Waves Training Ground', 'Knight Waves Training Ground'], ["Recipe for Disaster — Another Cook's Quest", "Recipe for Disaster/Another Cook's Quest"]])
+      expect(gearQuestEvidence(steps, marked(byTitle(title).id, 'done'), null).questsDone.has(name)).toBe(true);
+  });
 });

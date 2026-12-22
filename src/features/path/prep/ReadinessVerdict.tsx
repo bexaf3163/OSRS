@@ -9,6 +9,7 @@ import { useReadinessEngine } from '../../../state/readinessContext';
 import type { CombatReadiness } from '../../../domain/combat/combatReadiness';
 import { GROUP_LABEL, type ReadinessVerdict, type ReasonGroup } from '../../../domain/readiness/readinessVerdict';
 import { useCombatPlan } from '../combat/CombatPlan';
+import { gearQuestEvidence } from '../../../domain/combat/gearAdvice';
 import { assessStepReadiness } from '../../../domain/readiness/stepAssessment';
 
 /** The verdict for a step with what the app knows now; recomputed when the plan, the kit or the bank changes. */
@@ -16,11 +17,11 @@ export function useReadinessVerdict(step: Step): { verdict: ReadinessVerdict; co
   const engine = useReadinessEngine();
   const execution = engine.ctx.steps.find(candidate => candidate.id === step.id) ?? step;
   const plan = engine.plan(execution, { ahead: 0 });
-  const { state, owned, gear, stats } = useBridge();
+  const { state, owned, gear, stats, questsDone } = useBridge();
   const view = useCombatPlan(execution);
   const connected = state === 'online';
-  return useMemo(() => assessStepReadiness({ step: execution, plan, connected, owned, stats, gear, view }),
-    [execution, plan, view, gear, owned, connected, stats]);
+  return useMemo(() => assessStepReadiness({ step: execution, plan, connected, owned, stats, gear, view, quests: gearQuestEvidence(engine.ctx.steps, engine.ctx.progress, questsDone).questsDone }),
+    [execution, plan, view, gear, owned, connected, stats, questsDone, engine.ctx]);
 }
 
 const upperFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);

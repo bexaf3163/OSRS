@@ -474,8 +474,10 @@ export function trainingWeapons(lv: Levels, mode: GameMode, quests?: ReadonlySet
   return data.items.filter((p) => p.slot === 'weapon' && WEAPON_KINDS.has(p.kind) && allowed(p, lv, mode, quests));
 }
 
+/** The Members melee prayers open with this activity and a Defence level (OSRS Wiki Chivalry, Piety). */
+const KNIGHT_WAVES = 'Knight Waves Training Ground';
 /** Attack, strength and defence prayers by prayer level (OSRS Wiki: the level and multiplier of each). */
-export const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength' | 'defence'; mult: number; effect: string }[] = [
+const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength' | 'defence'; mult: number; effect: string; defence?: number; quest?: string }[] = [
   { name: 'Thick Skin', level: 1, kind: 'defence', mult: 1.05, effect: '+5% Defence' },
   { name: 'Rock Skin', level: 10, kind: 'defence', mult: 1.1, effect: '+10% Defence' },
   { name: 'Steel Skin', level: 28, kind: 'defence', mult: 1.15, effect: '+15% Defence' },
@@ -485,7 +487,16 @@ export const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength'
   { name: 'Improved Reflexes', level: 16, kind: 'attack', mult: 1.1, effect: '+10% Attack' },
   { name: 'Ultimate Strength', level: 31, kind: 'strength', mult: 1.15, effect: '+15% Strength' },
   { name: 'Incredible Reflexes', level: 34, kind: 'attack', mult: 1.15, effect: '+15% Attack' },
+  { name: 'Chivalry', level: 60, kind: 'attack', mult: 1.15, effect: '+15% Attack', defence: 65, quest: KNIGHT_WAVES },
+  { name: 'Chivalry', level: 60, kind: 'strength', mult: 1.18, effect: '+18% Strength', defence: 65, quest: KNIGHT_WAVES },
+  { name: 'Chivalry', level: 60, kind: 'defence', mult: 1.2, effect: '+20% Defence', defence: 65, quest: KNIGHT_WAVES },
+  { name: 'Piety', level: 70, kind: 'attack', mult: 1.2, effect: '+20% Attack', defence: 70, quest: KNIGHT_WAVES },
+  { name: 'Piety', level: 70, kind: 'strength', mult: 1.23, effect: '+23% Strength', defence: 70, quest: KNIGHT_WAVES },
+  { name: 'Piety', level: 70, kind: 'defence', mult: 1.25, effect: '+25% Defence', defence: 70, quest: KNIGHT_WAVES },
 ];
+/** The best prayer of a kind the player can use; the Members ones need the finished quests to be known. */
+export const openPrayer = (kind: 'attack' | 'strength' | 'defence', lv: { prayer?: number; defence: number }, quests?: ReadonlySet<string>) =>
+  PRAYERS.filter((p) => p.kind === kind && (lv.prayer ?? 1) >= p.level && lv.defence >= (p.defence ?? 1) && (!p.quest || !!quests?.has(p.quest))).pop();
 
 /**
  * From what benefit we advise: damage per second at least +3% (averaged over the training), defence at least +3, and against an
@@ -702,7 +713,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
   // Prayers: the best unlocked for strength and for attack; how much it adds to a hit with the weapon in hand.
   const prayers: GearAdvice['prayers'] = [];
   for (const kind of ['strength', 'attack'] as const) {
-    const open = PRAYERS.filter((p) => p.kind === kind && (lv.prayer ?? 1) >= p.level).pop();
+    const open = openPrayer(kind, lv, input.questsDone);
     if (!open) continue;
     const boosted = meleeWith(lv, weaponPiece, neckPiece, { [kind]: open.mult }, foes[0]);
     prayers.push({ name: open.name, level: open.level, effect: open.effect, ...(boosted.maxHit > weaponNow.maxHit ? { maxHit: boosted.maxHit } : {}) });

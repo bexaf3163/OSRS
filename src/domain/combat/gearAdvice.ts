@@ -32,9 +32,10 @@ export function gearQuestEvidence(steps: Step[], progress: Progress, liveQuests:
   const done = new Set(liveQuests ?? []);
   for (const step of steps) {
     const trigger = step.inGame?.completionTrigger;
-    if (trigger?.type === 'QUEST_COMPLETED' && trigger.questName && (fact(step.id) ?? isCompleted(progress, step.id))) {
-      done.add(trigger.questName);
-    }
+    if (step.type !== 'quest' || !(fact(step.id) ?? isCompleted(progress, step.id))) continue;
+    // The planner's own quest name too: miniquests have no name in the game, and Recipe for Disaster's parts are written differently there.
+    done.add(step.title.replace(' — ', '/'));
+    if (trigger?.type === 'QUEST_COMPLETED' && trigger.questName) done.add(trigger.questName);
   }
   return { questsDone: done, freeToll: done.has('Prince Ali Rescue') };
 }

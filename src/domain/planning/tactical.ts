@@ -20,6 +20,7 @@ import { assessStepReadiness } from '../readiness/stepAssessment';
 import { combatPlanView } from '../combat/combatPlan';
 import { stepFightNames } from '../combat/fightEstimate';
 import { chooseEncounter } from './encounter/strategy';
+import { completedQuests } from './encounter/setups';
 import type { WorldPoint } from '../player/playerState';
 import { stepAtQuestCursor } from '../quests/questCursor';
 import { PLANNING_WINDOW_SIZE } from './window';
@@ -132,7 +133,7 @@ export function createTacticalResolver(input: TacticalInput) {
     if (!action) {
       const live = snapshot.combat ?? { stats: null, gear: null };
       const view = combatPlanView(execution, { ...live, owned: snapshot.player.owned });
-      const assessment = assessStepReadiness({ step: execution, plan, connected: snapshot.player.connected, owned: snapshot.player.owned, ...live, view });
+      const assessment = assessStepReadiness({ step: execution, plan, connected: snapshot.player.connected, owned: snapshot.player.owned, ...live, view, quests: completedQuests(snapshot) });
       // Quest points and prerequisite quests are the planner's order (preparation.ts), not this step's readiness.
       const order = new Set(readiness.requirements.filter(req => req.kind === 'qp' || req.kind === 'quest').map(req => req.label));
       const ready = !assessment.unassessedFights.length && (['READY', 'READY_CAUTIONS'].includes(assessment.verdict.level)

@@ -17,16 +17,16 @@ import { coherentSkillXp, levelForXp, xpForLevel } from '../player/xp';
 /** One composition of the existing kit, fight and readiness calculators for both UI and planning. */
 export function assessStepReadiness(input: {
   step: Step; plan: PrepPlan; connected: boolean; owned: OwnedState | null; stats: PlayerStats | null;
-  gear: GearState | null; view: CombatPlanView | null;
+  gear: GearState | null; view: CombatPlanView | null; quests?: ReadonlySet<string>;
 }) {
-  const { step, plan, connected, owned, stats, gear, view } = input;
+  const { step, plan, connected, owned, stats, gear, view, quests } = input;
   const food = new Set((step.itemsRequired ?? []).filter(item => typeof item.heals === 'number')
     .flatMap(item => [item.nameEn, ...item.anyOf ?? []]).map(name => name.toLowerCase()));
   const isFood = (name: string) => food.has(name.toLowerCase()) || healsOf(name) !== null;
   const combat = combatReadiness(step, view, gear, owned?.bankSeen === true);
   const weapon = gear?.equipment ? equippedBySlot(gear, gearData).weapon : undefined;
   const worn = weapon ? { weapon: weapon.name, twoHanded: Boolean(weapon.piece?.twoHanded) } : null;
-  const estimates = estimateStepFights(step, stats, gear);
+  const estimates = estimateStepFights(step, stats, gear, undefined, quests);
   const fights = estimates.map(fight => ({ line: fightLine(fight), foodHigh: fight.food.high,
     foodMid: fight.food.mid, foodName: fight.foodName, foe: foeLabel(fight.foe), name: fight.foe.name }));
   const fightNames = stepFightNames(step).map(name => ({ name, known: COMBAT_FOES.some(foe => foe.name === name) }));
@@ -55,8 +55,8 @@ export function trainedCombatStats(stats: PlayerStats, skill: string, level: num
 /** First safe target for ONE skill, with the other melee skills unchanged. Compare these targets using trainingRouter times.
  * An unmodelled encounter never becomes safe by increasing its ordinary damage-roll inputs. */
 export function fightTrainingTarget(step: Step, stats: PlayerStats | null, gear: GearState | null,
-  skill = 'attack', xp: Readonly<Record<string, number>> = {}, members = false): { skill: string; level: number } | null {
-  const level = safeTrainingLevel(step, stats, gear, [skill], xp, members);
+  skill = 'attack', xp: Readonly<Record<string, number>> = {}, members = false, quests?: ReadonlySet<string>): { skill: string; level: number } | null {
+  const level = safeTrainingLevel(step, stats, gear, [skill], xp, members, quests);
   return level === null ? null : { skill, level };
 }
 
@@ -67,7 +67,7 @@ export function evenlyTrainedStats(stats: PlayerStats, skills: readonly string[]
 
 /** First level at which the fight is safe once every listed melee skill below it has reached it; null when it is safe now or never. */
 export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: GearState | null,
-  skills: readonly string[], xp: Readonly<Record<string, number>> = {}, members = false): number | null {
+  skills: readonly string[], xp: Readonly<Record<string, number>> = {}, members = false, quests?: ReadonlySet<string>): number | null {
   const count = stepFightFoes(step).length;
   if (!count || count !== stepFightCount(step) || !stats || !skills.length || skills.some(skill => !FIGHT_SKILLS.includes(skill))
     || ['hitpoints', ...MELEE, ...skills].some(s => !Number.isInteger(stats[s]) || stats[s] < 1 || stats[s] > 99)) return null;
@@ -79,12 +79,12 @@ export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: G
     const room = Math.min(26, BAG_SLOTS - otherSlots);
     const fit = (bags: Iterable<[string, number]>) => [...bags].every(([key, n]) => n <= (key ? 26 : room));
     const safe = (fights: FightEstimate[]) => fights.length === count && fights.every(f => !f.unmodelled.length && !f.cannot && f.worstHit < levels.hitpoints);
-    const fights = estimateStepFights(step, levels, gear);
+    const fights = estimateStepFights(step, levels, gear, undefined, quests);
     if (!safe(fights)) return false;
     if (fit(foodBags(fights))) return true;
     // A members fight whose food does not fit heals with brews and restores instead (encounter setups' forecast).
     const heals = stepFood(step)?.heals;
-    const brewed = members && heals ? estimateStepFights(step, brewedStats(levels), gear) : [];
+    const brewed = members && heals ? estimateStepFights(step, brewedStats(levels), gear, undefined, quests) : [];
     return safe(brewed) && fit([...tripBrews(brewed, heals!, levels.hitpoints)].map(([key, [b, r]]) => [key, b + r]));
   };
   if (fits(stats)) return null;

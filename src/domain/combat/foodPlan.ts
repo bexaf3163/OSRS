@@ -33,6 +33,7 @@ type Live = Omit<StepEstimateContext, 'assume' | 'fights'> & {
   owned: OwnedState | null;
   /** The fights the plugin recorded, on the step they were recorded on. */
   combatLog?: { stepId: string; foes: Fights[] } | null;
+  quests?: ReadonlySet<string>;
 };
 
 const gearByName = new Map(gearData.items.map((p) => [nameKey(p.name), p]));
@@ -73,7 +74,7 @@ export function assumptionsFor(step: Step, steps: Step[], progress: Progress): S
 function fightPick(s: Step, steps: Step[], progress: Progress, live: Live): FoodPick | null {
   const food = (s.itemsRequired ?? []).find((i) => typeof i.heals === 'number');
   if (!food || assumptionsFor(s, steps, progress) !== null) return null;
-  const fights = estimateStepFights(s, live.stats as Partial<Record<string, number>> | null, live.gear ?? null, { name: food.nameEn, heals: food.heals! });
+  const fights = estimateStepFights(s, live.stats as Partial<Record<string, number>> | null, live.gear ?? null, { name: food.nameEn, heals: food.heals! }, live.quests);
   if (!fights.length) return null;
   const need = Math.ceil(fights.reduce((a, f) => a + Math.max(0, f.food.high), 0));
   // One bag at most, beside the step's other items: a fight that needs more is not won by buying more, and the readiness verdict says so.

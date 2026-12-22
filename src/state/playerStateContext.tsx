@@ -7,6 +7,7 @@ import { useBridge } from './bridge';
 import { useStore } from './store';
 import { stepsFor } from '../data';
 import { foodPicks } from '../domain/combat/foodPlan';
+import { gearQuestEvidence } from '../domain/combat/gearAdvice';
 import { usePriceView } from './hooks/usePriceView';
 import { gateAllows } from '../domain/persistence/profiles';
 import { useProfiles } from './profiles';
@@ -114,8 +115,9 @@ export function PlayerStateProvider({ children }: { children: ReactNode }) {
   const food = useMemo(() => {
     return foodPicks(stepsFor(mode), progress, {
       stats: stats as Partial<Record<string, number>> | null, xp: xp as Partial<Record<string, number>> | null, gear, owned, combatLog,
+      quests: gearQuestEvidence(stepsFor(mode), progress, questsDone).questsDone,
     });
-  }, [mode, progress, stats, xp, gear, owned, combatLog]);
+  }, [mode, progress, stats, xp, gear, owned, combatLog, questsDone]);
   useEffect(() => { setFoodPicks(food); }, [food, setFoodPicks]);
 
   const priced = useMemo(() => reprice(ledger, prices), [ledger, prices]);
