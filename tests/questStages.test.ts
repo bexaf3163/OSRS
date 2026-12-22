@@ -19,6 +19,13 @@ describe('quest stages (Quest Helper)', () => {
     }
   });
 
+  it('a quest without a written route lists its game texts on the card', () => {
+    const quest = allSteps.find((s) => s.id === 'S9-59')!;
+    expect(quests['S9-59'].route).toEqual([]);
+    expect(quest.quickSteps?.slice(0, 3)).toEqual(['Go inspect the dwarf.', 'Inspect the dwarf.', 'Talk to Kaylee in the pub in Falador.']);
+    expect(allSteps.filter((s) => s.questStages && !s.quickSteps?.length).map((s) => s.id)).toEqual([]);
+  });
+
   it('plugin limits: stages <= 80, steps per stage <= 280, text <= 500 characters, coordinates within the map', () => {
     for (const [id, q] of Object.entries(quests)) {
       expect(q.stages.length, id).toBeLessThanOrEqual(80);

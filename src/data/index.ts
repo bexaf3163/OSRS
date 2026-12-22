@@ -25,7 +25,9 @@ const stagesByStep = (questStagesJson as unknown as { quests: Record<string, Ste
 
 /** The quest "Walkthrough" from the Quest Helper sections: in order, without the section headings. */
 function routeSteps(q: Step['questStages']): string[] | undefined {
-  const flat = (q?.route ?? []).flatMap((p) => p.steps);
+  const route = (q?.route ?? []).flatMap((p) => p.steps);
+  // Without a written route the card lists the game's own step texts, once each.
+  const flat = route.length ? route : [...new Set((q?.stages ?? []).flatMap((s) => s.do.map((d) => d.t)))];
   return flat.length ? flat : undefined;
 }
 
