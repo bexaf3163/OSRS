@@ -339,6 +339,20 @@ describe('shared batch waits and consumed supplies', () => {
     expect(staff.consumables?.some(n => n.name === 'Fire rune')).toBe(false);
     expect(staff.consumables?.some(n => n.name === 'Staff of fire')).toBe(false);
   });
+
+  it('a spell of two elements plans one staff, the one in hand, and buys the other rune', () => {
+    const recipe = PROCESSING.recipes.find((r) => r.id === 'enchant-skills-necklace')!;
+    const m = { ...method('ma-jewellery'), id: 'one-staff' };
+    const registry: ProcessingRegistry = { ...PROCESSING, recipes: [recipe], methods: { 'one-staff': [recipe.id] } };
+    const market = { prices: prices(Object.fromEntries(recipe.inputs.map((i) => [i.name, 10])), { [recipe.output!.name]: 1_000 }) };
+    for (const [worn, bought] of [['Staff of water', 'Earth rune'], ['Staff of earth', 'Water rune']]) {
+      const state = buildPlayerState({ mode: 'members', stats: { magic: 99 }, progress: emptyProgress(), questsDone: [], owned: null, connected: true,
+        gear: { equipment: [{ id: 0, name: worn, slot: 'weapon' }], inventory: [], coins: 0, bankCoins: 0 } });
+      const needs = processRate(m, 'magic', state, market, registry)!.needs!.flatMap((n) => (n.type === 'item' ? [n] : []));
+      expect(needs.filter((n) => n.equip).map((n) => n.name)).toEqual([worn]);
+      expect(needs.some((n) => n.name === bought)).toBe(true);
+    }
+  });
 });
 
 describe('Runecraft uses an inventory action and the altar journey', () => {

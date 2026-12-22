@@ -103,7 +103,7 @@ function mixableRecipe(r: Recipe, method: TrainingMethod, ids: readonly string[]
 }
 
 function recipeBag(r: Recipe, state: PlayerState, market: Market, method?: TrainingMethod, lit = false) {
-  const substituted = r.inputs.filter((i) => {
+  const staves = r.inputs.filter((i) => {
     if (!i.staff) return false;
     const staff = gearPieceByName(i.staff);
     if (!staff || staff.reqUnverified || (staff.members && state.mode !== 'members') || !canWear(staff, {
@@ -115,6 +115,9 @@ function recipeBag(r: Recipe, state: PlayerState, market: Market, method?: Train
     const held = heldOf(state, i.staff);
     return held.presence === 'PRESENT' || held.equipped > 0 || (heldOf(state, i.name).total ?? 0) <= 0;
   });
+  // One hand holds one staff: the worn one, then a held one, then one to buy. The other rune is bought.
+  const staffRank = (i: { staff?: string }) => { const held = heldOf(state, i.staff!); return held.equipped > 0 ? 0 : held.presence === 'PRESENT' ? 1 : 2; };
+  const substituted = staves.sort((a, b) => staffRank(a) - staffRank(b)).slice(0, 1);
   const inputs = r.inputs.filter((i) => !substituted.includes(i)).map((i) => {
     if (!i.anyOf?.length) return i;
     const names = [i.name, ...i.anyOf];
