@@ -422,6 +422,17 @@ describe('a shield the fight must wear', () => {
     expect(staff).toEqual(plans('Rune 2h sword', 'Staff of earth'));
   });
 
+  it('keeps the worn weapon when another one is only as fast', async () => {
+    const { allSteps } = await import('../../../data');
+    // Barbarian Training: a bronze pickaxe and an adamant shortsword replaced each other for 742 turns.
+    const training = { ...allSteps.find((s) => s.id === 'S9-154')! };
+    for (const [worn, other] of [['Bronze pickaxe', 'Adamant shortsword'], ['Adamant shortsword', 'Bronze pickaxe']]) {
+      const input = fixture(75, 50000, [worn], [other, 'Anti-dragon shield']);
+      const first = encounterSetups(training, input.snapshot, input.prices, false)[0];
+      expect(first.gear.equipment?.find((p) => p.slot === 'weapon')?.name).toBe(worn);
+    }
+  });
+
   it('a weapon the app has no data for gives way to a one-handed one too', () => {
     // The Blood Moon Rises had no time while the player wore Hallowfell: the stand-in was a two-handed weapon.
     const mixed: Step = { ...fight, id: 'S99-06', foes: ['Vyrewatch', 'Moss giant'] };

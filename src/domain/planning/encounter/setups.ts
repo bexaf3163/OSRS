@@ -146,7 +146,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // owned shield a one-handed one frees the slot for, as the player would swap; with none, the fights are modelled bare-handed
     // and the setups below bring a weapon or the bow's arrows.
     const bare = { ...gear, equipment: gear.equipment.filter(p => p.slot !== 'weapon' && p.slot !== 'ammo') };
-    const owned = [...[...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0), ...gear.equipment].flatMap(i => gearPieceByName(i.name) ?? []);
+    // The worn weapon comes first, so it stays in the hand when another one is only as fast.
+    const owned = [...gear.equipment, ...[...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0)].flatMap(i => gearPieceByName(i.name) ?? []);
     const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
       .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
     const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => wearing(bare, [p])));
