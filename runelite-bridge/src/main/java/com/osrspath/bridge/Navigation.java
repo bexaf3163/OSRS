@@ -47,10 +47,11 @@ final class Navigation
 		return false;
 	}
 
-	/** x0, x1, y0, y1 of each instance's template region, as INSTANCES in src/domain/travel/instances.ts (Defender of Varrock's Varrock under attack is the second, Cabin Fever's ships the third, Amoxliatl's arena the fourth, Grim Tales' shrunk-down rooms the fifth, the cave below Weiss the sixth, the player's boat deck the seventh). */
+	/** x0, x1, y0, y1 of each instance's template region, as INSTANCES in src/domain/travel/instances.ts (Defender of Varrock's Varrock under attack is the second, Cabin Fever's ships the third, Amoxliatl's arena the fourth, Grim Tales' shrunk-down rooms the fifth, the cave below Weiss the sixth, the player's boat deck the seventh; the last five are Song of the Elves). */
 	private static final int[][] INSTANCES = {{1600, 1700, 4800, 4880}, {3904, 3967, 4864, 4991}, {1792, 1855, 4800, 4863}, {1344, 1407, 4480, 4543}, {2262, 2286, 5513, 5560},
 		{2699, 2741, 5777, 5816}, {3840, 3903, 6400, 6463},
-		{1344, 1407, 4608, 4671}, {1344, 1407, 4736, 4863}};
+		{1344, 1407, 4608, 4671}, {1344, 1407, 4736, 4863},
+		{2752, 2815, 6080, 6143}, {2880, 2943, 6144, 6207}, {2560, 2687, 6080, 6207}, {2432, 2495, 6080, 6143}, {3008, 3071, 4480, 4543}};
 
 	private Navigation()
 	{
