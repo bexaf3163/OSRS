@@ -5,7 +5,7 @@
 // estimate: the range holds about 9 outcomes in 10, and no kit guarantees survival.
 
 import { stepFood as foodOfStep } from '../player/foodStock';
-import { equippedBySlot, gearData, gearPieceByName, meleeAs, PRAYERS, relevantDefence, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
+import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, gearPieceByName, meleeAs, PRAYERS, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step } from '../../types';
 import { attackCounts, attacksToKill, chainDamage, COMBAT_FOES, foeLabel, hitChance, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
@@ -177,7 +177,7 @@ function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle,
     return h ? { hitChance: h.chance, maxHit: h.maxHit, speed: SPELL_TICKS * TICK } : null;
   }
   const bow = ammo?.bow ?? (shootsOnly(weapon) ? weapon!.name : null);
-  if (bow === null) return meleeAs({ attack: inp.levels.attack, strength: inp.levels.strength, defence: inp.levels.defence }, weapon, inp.neck, style, foe);
+  if (bow === null) return meleeAs({ attack: inp.levels.attack, strength: inp.levels.strength, defence: inp.levels.defence }, weapon, wornBonus([inp.neck, ...inp.armour]), style, foe);
   const arrow = ammo?.item ?? inp.ammo;
   // A bow fires only the arrows its tier takes (rangedLoadout.arrowsFor): others cannot be shot, so there is no estimate.
   if (style !== 'accurate' || inp.levels.ranged === undefined || !arrow || (!ammo && !arrowsFor(bow).includes(arrow))) return null;
@@ -409,8 +409,8 @@ export function estimateStepFights(
   // An unknown weapon has no estimate (unless every fight is bare-handed, where it is banked); a bow shoots with the worn arrows at the Ranged level, both read from the game.
   const allBare = foes.every((f) => FIGHT_MECHANICS[f.name]?.bare);
   if (!allBare && eq.weapon && (!eq.weapon.piece || (shootsOnly(eq.weapon.piece) && (ranged === null || !ammo)))) return [];
-  const armour = (['head', 'body', 'legs', 'shield'] as const).map((s) => eq[s]?.piece).filter((p): p is GearPiece => Boolean(p));
-  const unknownPieces = SLOTS.filter((s) => s !== 'weapon' && eq[s] && !eq[s]!.piece).length;
+  const armour = ARMOUR_SLOTS.map((s) => eq[s]?.piece).filter((p): p is GearPiece => Boolean(p));
+  const unknownPieces = SLOTS.filter((s) => s !== 'weapon' && !EXTRA_SLOTS.includes(s) && eq[s] && !eq[s]!.piece).length;
   const stepFood = foodOfStep(step);
   const f = food ?? (stepFood ? { name: stepFood.nameEn, heals: stepFood.heals! } : { name: 'Trout', heals: 7 });
   const magic = need('magic'), prayer = need('prayer');

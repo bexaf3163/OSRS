@@ -19,8 +19,8 @@ export interface WikiItemDetail {
   wikiUrl: string;
 }
 
-/** The equipment slots the advisor handles: weapon, helm, body, legs, shield, amulet. */
-export type GearSlot = 'weapon' | 'head' | 'body' | 'legs' | 'shield' | 'neck';
+/** The equipment slots the combat model reads. */
+export type GearSlot = 'weapon' | 'head' | 'body' | 'legs' | 'shield' | 'neck' | 'hands' | 'feet' | 'ring' | 'cape';
 
 export interface GearStats { stab: number; slash: number; crush: number; magic: number; ranged: number }
 

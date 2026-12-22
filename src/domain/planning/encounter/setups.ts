@@ -1,6 +1,6 @@
 import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
-import { adviseGear, type GearAction } from '../../combat/gearAdvisor';
+import { adviseGear, GAME_SLOT, type GearAction } from '../../combat/gearAdvisor';
 import { gearMarketPrices } from '../../combat/gearAdvice';
 import { BREW, RESTORE, brewDose, brewedStats, tripBrews, tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
@@ -41,7 +41,7 @@ export function encounterWork(fights: readonly FightEstimate[]): Minutes {
 function wearing(gear: GearState, pieces: readonly GearPiece[]): GearState {
   let equipment = [...gear.equipment!];
   for (const item of pieces) {
-    const slot = item.slot === 'neck' ? 'amulet' : item.slot;
+    const slot = Object.keys(GAME_SLOT).find(game => GAME_SLOT[game] === item.slot)!;
     equipment = equipment.filter(piece => piece.slot !== slot && !(item.twoHanded && piece.slot === 'shield'));
     equipment.push({ id: item.id, name: item.name, slot, count: 1 });
   }
@@ -193,7 +193,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const armed = spares.length ? { ...step, itemsRequired: [...(step.itemsRequired ?? []), ...[...new Map(spares.map((a) => [a.item.id, a.item])).values()].map((p) => ({ nameEn: p.name, wikiItemId: p.id, amount: 1, howToGet: '' }))] } : step;
   // At most cheap/best/owned per slot, plus combined affordable and full kits. Preserve different safety/cost tradeoffs.
   const kits: GearAction[][] = [[]];
-  for (const slot of ['weapon', 'neck', 'body', 'legs', 'head', 'shield']) {
+  for (const slot of ['weapon', 'neck', 'hands', 'feet', 'body', 'legs', 'head', 'shield']) {
     const rows = choices.filter(a => a.slot === slot);
     if (!rows.length) continue;
     const best = [...rows].sort((a, b) => gain(b) - gain(a) || (a.cost ?? Infinity) - (b.cost ?? Infinity))[0];

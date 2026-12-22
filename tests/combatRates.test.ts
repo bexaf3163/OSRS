@@ -42,6 +42,14 @@ describe('one engine for every combat method', () => {
     expect(methodRate(method('me-hill'), 'attack', state({ attack: 20, strength: 20, defence: 1, hitpoints: 7 }, MELEE))).toBeNull();
   });
 
+  it("counts the amulet and the gloves under the game's own slot names", () => {
+    const levels = { attack: 40, strength: 40, defence: 30, hitpoints: 40 };
+    const rate = (extra: [number, string, string][]) => mid(methodRate(method('me-frog'), 'attack', state(levels, [...MELEE, ...extra]))!);
+    const amulet = rate([[1725, 'Amulet of strength', 'amulet']]);
+    expect(amulet).toBeGreaterThan(rate([]));
+    expect(rate([[1725, 'Amulet of strength', 'amulet'], [7462, 'Barrows gloves', 'gloves']])).toBeGreaterThan(amulet);
+  });
+
   it('Ranged: incoming damage changes which trainer is worthwhile; a bracket cannot override the real kit', () => {
     const at = (level: number) => {
       const s = state({ ranged: level, defence: 1, hitpoints: Math.max(10, level) }, BOW);

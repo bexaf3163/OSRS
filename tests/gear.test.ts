@@ -383,8 +383,8 @@ describe('gear.json data', () => {
     for (const i of gearData.items) {
       if (i.slot === 'weapon') expect(i.speed, i.name).toBeGreaterThan(0);
       // Members quest kit (Magic secateurs) and Hunter tools are only a fight's weapon, never advised.
-      // Dragon is the Members tier (2.182.0): advised on Members only, never on a free account.
-      if (i.kind !== 'quest' && i.kind !== 'tool') expect(i.members, i.name).toBe(i.metal === 'dragon');
+      // Dragon, gloves and boots are the Members tier (2.182.0, 2.258.0): advised on Members only, never on a free account.
+      if (i.kind !== 'quest' && i.kind !== 'tool') expect(i.members, i.name).toBe(i.metal === 'dragon' || i.kind === 'gloves' || i.kind === 'boots');
     }
     expect(gearData.items.length).toBeGreaterThanOrEqual(130);
   });
@@ -453,5 +453,17 @@ describe('amulets: Amulet of strength and Amulet of power do not argue (§69)', 
     expect(needs.get('amulet of power')).toBeUndefined();
     expect(needs.get('amulet of strength')).toBeUndefined();
     for (const s of allSteps) expect(JSON.stringify(s.inGame?.completionTrigger ?? {}), s.id).not.toContain('Amulet');
+  });
+});
+
+describe('gloves and boots', () => {
+  const at = (questsDone: string[]) => adviseGear(input({
+    levels: { attack: 70, strength: 70, defence: 70, prayer: 1 }, mode: 'members', questsDone: new Set(questsDone),
+    gear: gear({ equipment: [item('Dragon scimitar', 'weapon')], coins: 200_000 }),
+  })).choices.filter((a) => a.slot === 'hands').map((a) => a.item.name);
+  it('Barrows gloves are advised for their damage, once Recipe for Disaster is done', () => {
+    const start = "Recipe for Disaster/Another Cook's Quest", end = 'Recipe for Disaster/Defeating the Culinaromancer';
+    expect(at([start])).toEqual([]);
+    expect(at([start, end])).toEqual(['Barrows gloves']);
   });
 });

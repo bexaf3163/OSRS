@@ -42,6 +42,10 @@ function SlotGlyph({ slot }: { slot: GearSlot }) {
     body: 'M11 6 5 10 2 18l7 3v11h18V21l7-3-3-8-6-4-7 3Z',
     neck: 'M8 7c0 16 5 20 10 20S28 23 28 7l-7-3h-6Zm7 24 3-4 3 4-3 3Z',
     legs: 'M10 4h16l3 29h-8l-3-19-3 19H7Z',
+    hands: 'M9 3h12v11l5 3v9l-5 7H10l-3-7V9l2-6Zm1 24h11v2H10v-2Z',
+    feet: 'M12 3h11v16l8 5v7H9V22l3-19Z',
+    ring: 'M14 4h8l3 5-3 4a10 10 0 1 1-8 0l-3-4 3-5Zm4 12a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z',
+    cape: 'M11 4h14l6 27-6 2-7-2-7 2-6-2 6-27Z',
     shield: 'M18 3 5 7v10c0 8 6 13 13 17 7-4 13-9 13-17V7Z',
   };
   return <svg className="gear-slot-glyph" viewBox="0 0 36 36" aria-hidden="true"><path d={paths[slot]} fill="currentColor" /></svg>;

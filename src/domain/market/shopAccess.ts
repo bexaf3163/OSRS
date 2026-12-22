@@ -56,6 +56,8 @@ const RULES: Record<string, Rule> = {
   'bartender (the warrens)': { members: true },
   lunderwin: { members: true },
   'multicannon parts for sale': { quest: 'Dwarf Cannon', members: true },
+  // The chest opens with the first part of Recipe for Disaster; the gloves' own quest is their gear requirement.
+  "culinaromancer's chest": { quest: "Recipe for Disaster/Another Cook's Quest", members: true, where: 'in the Lumbridge Castle basement' },
   // Every Slayer master runs it without a requirement; the Wiki lists Konar's at Mount Karuulm (ice coolers, fishing explosives).
   'slayer equipment (shop)': { members: true },
   'karamja general store': KARAMJA_BOAT,

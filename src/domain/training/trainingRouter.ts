@@ -376,8 +376,8 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
     const twoHanded = gearPieceByName(state.equipment.weapon ?? '')?.twoHanded;
     const usable = wearable(state, lv, state.quests.known ? new Set(state.quests.value) : undefined);
     kits.set(budget, pickKit({
-      slots: (['weapon', 'neck', 'head', 'body', 'legs', 'shield'] as const).filter(slot => slot !== 'shield' || !twoHanded)
-        .map(slot => ({ slot, names: usable.get(slot) ?? [], wearOnly: slot === 'weapon' })),
+      slots: (['weapon', 'neck', 'head', 'body', 'legs', 'shield', 'hands', 'feet'] as const).filter(slot => slot !== 'shield' || !twoHanded)
+        .map(slot => ({ slot, names: usable.get(slot) ?? [], wearOnly: ['weapon', 'hands', 'feet'].includes(slot) })),
       rank: name => { const p = gearPieceByName(name)!; return [p.strength, Math.max(p.attack.stab, p.attack.slash, p.attack.crush), p.defence.stab + p.defence.slash + p.defence.crush]; },
       // A worn piece is owned: total counts the bag and bank only, and is 0 rather than unknown once the bank was read.
       owned: name => { const h = heldExact(state, name); return (h.total ?? 0) + h.equipped > 0; },

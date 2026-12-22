@@ -15,7 +15,7 @@
 // data, no levels — no estimate.
 
 import { combatFoesJson } from '../../data';
-import { equippedBySlot, gearData, meleeAs, relevantDefence, shootsOnly, SLOTS, type TrainStyle } from './gearAdvisor';
+import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, meleeAs, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearData, GearPiece, PacingSkill, Step } from '../../types';
 import { effectiveHeal, stepFood } from '../player/foodStock';
@@ -371,6 +371,7 @@ export function estimateCombat(inp: EstimateInput): CombatEstimate | null {
   // The opponent against the worn armour: its attack type is the defence bonus that counts.
   // The Wiki's plain "Melee" names no style, so the weakest melee defence counts.
   const type = (['stab', 'slash', 'crush', 'magic', 'ranged'] as const).find((t) => t === foe.attackStyle) ?? (foe.attackStyle === 'melee' ? null : 'crush');
+  const bonus = wornBonus([inp.neck, ...inp.armour]);
   const defenceBonus = [inp.weapon, inp.neck, ...inp.armour].reduce((sum, p) => sum + relevantDefence(p ?? null, type), 0);
   if (inp.unknownPieces) assumed.push(`${inp.unknownPieces} worn item${inp.unknownPieces > 1 ? 's' : ''} without data counted as no armour`);
 
@@ -403,7 +404,7 @@ export function estimateCombat(inp: EstimateInput): CombatEstimate | null {
       const runs: { kills: number; boost: number }[] = [];
       if (potionSeconds > 0) {
         const rates = Array.from({ length: boost }, (_, i) => {
-          const hit = meleeAs({ attack: lv.attack, strength: lv.strength + i + 1, defence: lv.defence }, inp.weapon, inp.neck, style, foe);
+          const hit = meleeAs({ attack: lv.attack, strength: lv.strength + i + 1, defence: lv.defence }, inp.weapon, bonus, style, foe);
           return 1 / (attacksToKill(foe.hitpoints, hit.maxHit, hit.hitChance).mean * hit.speed); // kills a second at +i+1
         });
         const total = rates.reduce((a, b) => a + b, 0);
@@ -415,7 +416,7 @@ export function estimateCombat(inp: EstimateInput): CombatEstimate | null {
       runs.push({ kills: segmentKills, boost: 0 });
       for (const run of runs) {
         if (run.kills <= 0) continue;
-        const hit = meleeAs({ attack: lv.attack, strength: lv.strength + run.boost, defence: lv.defence }, inp.weapon, inp.neck, style, foe);
+        const hit = meleeAs({ attack: lv.attack, strength: lv.strength + run.boost, defence: lv.defence }, inp.weapon, bonus, style, foe);
         const a = attacksToKill(foe.hitpoints, hit.maxHit, hit.hitChance);
         if (!Number.isFinite(a.mean)) return null;
         const weaponTicks = hit.speed / TICK;
@@ -606,8 +607,8 @@ export function estimateStep(step: Pick<Step, 'pacing' | 'foes' | 'itemsRequired
   if (!food) return [];
   const equipped = equippedBySlot(ctx.gear, ctx.data ?? gearData);
   if (equipped.weapon && (!equipped.weapon.piece || shootsOnly(equipped.weapon.piece))) return []; // Unknown, or a bow: no melee hit.
-  const armour = (['head', 'body', 'legs', 'shield'] as const).map((s) => equipped[s]?.piece).filter((p): p is GearPiece => Boolean(p));
-  const unknownPieces = SLOTS.filter((s) => s !== 'weapon' && equipped[s] && !equipped[s]!.piece).length;
+  const armour = ARMOUR_SLOTS.map((s) => equipped[s]?.piece).filter((p): p is GearPiece => Boolean(p));
+  const unknownPieces = SLOTS.filter((s) => s !== 'weapon' && !EXTRA_SLOTS.includes(s) && equipped[s] && !equipped[s]!.piece).length;
   const xp = ctx.xp ?? null;
   const real = (k: MeleeSkill) => (xp && typeof xp[k] === 'number' ? (xp[k] as number) : undefined);
   const xpOf = (k: MeleeSkill) => {

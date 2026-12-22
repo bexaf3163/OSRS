@@ -23,7 +23,7 @@ import { FOODS } from '../../data/threats';
 import { mergeGoalNeeds } from '../items/consumption';
 import { heldOf, levelOf, questOf, wornItemsOf, type PlayerState } from '../player/playerState';
 import { STYLE_GEAR, usableStyleOption } from './styleGear';
-import { gearPieceByName, meleeAs, shootsOnly, trainingWeapons, type Levels } from './gearAdvisor';
+import { ARMOUR_SLOTS, EXTRA_SLOTS, GAME_SLOT, gearPieceByName, meleeAs, shootsOnly, trainingWeapons, wornBonus, type Levels } from './gearAdvisor';
 import { nameKey } from '../items/itemKey';
 import { supplyPrice } from '../market/itemPrice';
 import { xpForLevel } from '../player/xp';
@@ -143,7 +143,7 @@ function wornMelee(state: PlayerState, skill: 'attack' | 'strength' | 'defence',
   const lv = { attack: levelOf(state, 'attack'), strength: levelOf(state, 'strength'), defence: levelOf(state, 'defence') };
   const gear = worn(state);
   if (lv.attack === undefined || lv.strength === undefined || lv.defence === undefined || !gear) return null;
-  return { hit: meleeAs(lv as Levels, gear.weapon, gear.neck, TRAIN_STYLE[skill], foe), basis: gear.weapon?.name ?? 'unarmed' };
+  return { hit: meleeAs(lv as Levels, gear.weapon, wornBonus([gear.neck, ...gear.armour]), TRAIN_STYLE[skill], foe), basis: gear.weapon?.name ?? 'unarmed' };
 }
 
 /** The damage this player's melee deals an hour on a foe without defence (an endless one): no Slayer task gives more Slayer XP, which is damage dealt. */
@@ -227,13 +227,13 @@ function worn(state: PlayerState): { weapon: GearPiece | null; neck: GearPiece |
   if (held && !weapon) return null;
   const armour: GearPiece[] = [];
   let unknown = 0;
-  for (const slot of ['head', 'body', 'legs', 'shield'] as const) {
-    if (!e[slot]) continue;
-    const p = gearPieceByName(e[slot]);
+  for (const [game, slot] of Object.entries(GAME_SLOT)) {
+    if (!e[game] || !ARMOUR_SLOTS.includes(slot)) continue;
+    const p = gearPieceByName(e[game]);
     if (p) armour.push(p);
-    else unknown++;
+    else if (!EXTRA_SLOTS.includes(slot)) unknown++;
   }
-  return { weapon, neck: e.neck ? gearPieceByName(e.neck) : null, armour, unknown };
+  return { weapon, neck: e.amulet ? gearPieceByName(e.amulet) : null, armour, unknown };
 }
 
 /** The spot's terms for an opponent, from the route's spots. */
@@ -339,8 +339,8 @@ function styleRecovery(m: TrainingMethod, level: number, state: PlayerState, foe
   if (!Number.isFinite(a.mean) || !(perKillXp > 0)) return null;
   const foodNeed = needs.find((n) => n.type === 'item' && FOODS.some((f) => f.name === n.name));
   const food = FOODS.find((f) => f.name === (foodNeed?.type === 'item' ? foodNeed.name : 'Salmon'))!;
-  const pieces = Object.entries(state.equipment).filter(([slot]) => ['weapon', 'head', 'body', 'legs', 'shield', 'feet', 'hands', 'neck', 'cape'].includes(slot));
-  const unknown = pieces.some(([slot, name]) => !gearPieceByName(name) && !(slot === 'weapon' && RANGED_GEAR.some((g) => nameKey(g.name) === nameKey(name) && g.speed)));
+  const pieces = Object.entries(state.equipment).filter(([slot]) => slot in GAME_SLOT);
+  const unknown = pieces.some(([slot, name]) => !EXTRA_SLOTS.includes(GAME_SLOT[slot]) && !gearPieceByName(name) && !(slot === 'weapon' && RANGED_GEAR.some((g) => nameKey(g.name) === nameKey(name) && g.speed)));
   const bonus = pieces.reduce((sum, [, name]) => sum + (gearPieceByName(name)?.defence[foe.attackStyle as 'stab' | 'slash' | 'crush'] ?? 0), 0);
   const incoming = counterDamage(foe, hit.maxHit, hit.chance, hit.speedTicks, defence ?? 1, bonus, zeroIsOne);
   if (!Number.isFinite(incoming.mean) || !Number.isFinite(incoming.variance)) return null;

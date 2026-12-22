@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: item and bonus infoboxes (Bucket infobox_item, infobox_bonuses), shops (storeline, infobox_shop), requirements from the articles",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "items": [
     {
       "id": 1205,
@@ -5013,6 +5013,237 @@
       },
       "strength": 0,
       "iconUrl": "https://oldschool.runescape.wiki/images/Dragon_sq_shield.png"
+    },
+    {
+      "id": 11126,
+      "name": "Combat bracelet",
+      "slot": "hands",
+      "kind": "tool",
+      "reqFrom": "Combat bracelet",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 7,
+        "slash": 7,
+        "crush": 7,
+        "magic": 3,
+        "ranged": 7
+      },
+      "defence": {
+        "stab": 5,
+        "slash": 5,
+        "crush": 5,
+        "magic": 3,
+        "ranged": 5
+      },
+      "strength": 6,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Combat_bracelet_(uncharged).png"
+    },
+    {
+      "id": 7462,
+      "name": "Barrows gloves",
+      "slot": "hands",
+      "kind": "gloves",
+      "req": {
+        "quests": [
+          "Recipe for Disaster/Defeating the Culinaromancer"
+        ]
+      },
+      "reqFrom": "Barrows gloves",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": 12,
+        "slash": 12,
+        "crush": 12,
+        "magic": 6,
+        "ranged": 12
+      },
+      "defence": {
+        "stab": 12,
+        "slash": 12,
+        "crush": 12,
+        "magic": 6,
+        "ranged": 12
+      },
+      "strength": 12,
+      "shops": [
+        {
+          "shop": "Culinaromancer's Chest",
+          "location": "Lumbridge Castle basement",
+          "price": 130000
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Barrows_gloves.png"
+    },
+    {
+      "id": 3105,
+      "name": "Climbing boots",
+      "slot": "feet",
+      "kind": "boots",
+      "req": {
+        "quests": [
+          "Death Plateau"
+        ]
+      },
+      "reqFrom": "Climbing boots",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 2,
+        "crush": 2,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 2,
+      "shops": [
+        {
+          "shop": "Tenzing",
+          "location": "",
+          "price": 12
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Climbing_boots.png"
+    },
+    {
+      "id": 4131,
+      "name": "Rune boots",
+      "slot": "feet",
+      "kind": "boots",
+      "req": {
+        "defence": 40
+      },
+      "reqFrom": "Rune boots",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -3,
+        "ranged": -1
+      },
+      "defence": {
+        "stab": 12,
+        "slash": 13,
+        "crush": 14,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 2,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Rune_boots.png"
+    },
+    {
+      "id": 11840,
+      "name": "Dragon boots",
+      "slot": "feet",
+      "kind": "boots",
+      "req": {
+        "defence": 60
+      },
+      "reqFrom": "Dragon boots",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -3,
+        "ranged": -1
+      },
+      "defence": {
+        "stab": 16,
+        "slash": 17,
+        "crush": 18,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Dragon_boots.png"
+    },
+    {
+      "id": 6737,
+      "name": "Berserker ring",
+      "slot": "ring",
+      "kind": "tool",
+      "reqFrom": "Berserker ring",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 4,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Berserker_ring.png"
+    },
+    {
+      "id": 6568,
+      "name": "Obsidian cape",
+      "slot": "cape",
+      "kind": "tool",
+      "reqFrom": "Obsidian cape",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 9,
+        "slash": 9,
+        "crush": 9,
+        "magic": 9,
+        "ranged": 9
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Obsidian_cape.png"
+    },
+    {
+      "id": 6570,
+      "name": "Fire cape",
+      "slot": "cape",
+      "kind": "tool",
+      "reqFrom": "Fire cape",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": 1,
+        "slash": 1,
+        "crush": 1,
+        "magic": 1,
+        "ranged": 1
+      },
+      "defence": {
+        "stab": 11,
+        "slash": 11,
+        "crush": 11,
+        "magic": 11,
+        "ranged": 11
+      },
+      "strength": 4,
+      "prayer": 2,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Fire_cape.png"
     },
     {
       "id": 1478,

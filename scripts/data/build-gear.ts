@@ -48,7 +48,17 @@ const KINDS: { kind: string; en: string; slot: GearSlot }[] = [
 ];
 
 /** Without a metal: amulets and things from Tutorial Island and the start of the path. */
-const EXTRA: { name: string; kind: string; set?: string }[] = [
+const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements; shops?: GearPiece['shops'] }[] = [
+  // Gloves, boots, ring and cape with melee bonuses. The Wiki states no wear requirement for the 'tool' ones: counted when worn, never advised.
+  { name: 'Combat bracelet', kind: 'tool' },
+  // The article gives the full price and what opens it; the store data has the diary's discount.
+  { name: 'Barrows gloves', kind: 'gloves', req: { quests: ['Recipe for Disaster/Defeating the Culinaromancer'] }, shops: [{ shop: "Culinaromancer's Chest", location: 'Lumbridge Castle basement', price: 130_000 }] },
+  { name: 'Climbing boots', kind: 'boots' },
+  { name: 'Rune boots', kind: 'boots' },
+  { name: 'Dragon boots', kind: 'boots' },
+  { name: 'Berserker ring', kind: 'tool' },
+  { name: 'Obsidian cape', kind: 'tool' },
+  { name: 'Fire cape', kind: 'tool' },
   { name: 'Amulet of accuracy', kind: 'amulet' },
   { name: 'Amulet of defence', kind: 'amulet' },
   { name: 'Amulet of strength', kind: 'amulet' },
@@ -98,7 +108,7 @@ const EXTRA: { name: string; kind: string; set?: string }[] = [
   { name: 'Insect net', kind: 'tool' },
 ];
 
-const SLOT: Record<string, GearSlot> = { weapon: 'weapon', '2h': 'weapon', head: 'head', body: 'body', legs: 'legs', shield: 'shield', neck: 'neck' };
+const SLOT: Record<string, GearSlot> = { weapon: 'weapon', '2h': 'weapon', head: 'head', body: 'body', legs: 'legs', shield: 'shield', neck: 'neck', hands: 'hands', feet: 'feet', ring: 'ring', cape: 'cape' };
 
 // The wiki asks not to hurry: no more than one request per 350 ms, on a 429 — wait and repeat.
 let lastRequest = 0;
@@ -130,7 +140,7 @@ async function pageText(name: string): Promise<string | null> {
   return pages.get(name)!;
 }
 
-const wanted: { name: string; kind: string; metal?: Metal; slot?: GearSlot; set?: string }[] = [
+const wanted: { name: string; kind: string; metal?: Metal; slot?: GearSlot; set?: string; req?: GearRequirements; shops?: GearPiece['shops'] }[] = [
   ...METALS.flatMap((metal) => KINDS.map((k) => ({
     name: `${metal[0].toUpperCase()}${metal.slice(1)} ${k.en}`,
     kind: k.kind, metal, slot: k.slot, set: `${metal[0].toUpperCase()}${metal.slice(1)} equipment`,
@@ -162,7 +172,7 @@ for (const w of wanted) {
   const page = await fetchWikitext(fetchFn, box.pageName);
   const own = page ? requirementsFromText(page.text) : null;
   // Hunter tools have no wield requirement; their articles list unrelated levels (Insect net read as Magic 71).
-  let req: GearRequirements | null = w.kind === 'tool' || own === 'none' ? {} : own;
+  let req: GearRequirements | null = w.req ?? (w.kind === 'tool' || own === 'none' ? {} : own);
   let reqFrom = req ? box.pageName : undefined;
   if (!req && w.set) {
     const set = await pageText(w.set);
@@ -210,7 +220,7 @@ for (const w of wanted) {
     strength: b.strength,
     ...(b.prayer ? { prayer: b.prayer } : {}),
     ...(b.speed !== undefined && slot === 'weapon' ? { speed: b.speed } : {}),
-    ...(stores.length ? { shops: stores.map((s) => ({ shop: s.shopName.replace(/\.$/, ''), location: s.location, price: s.price, ...(s.owner ? { owner: s.owner } : {}) })) } : {}),
+    ...(w.shops ? { shops: w.shops } : stores.length ? { shops: stores.map((s) => ({ shop: s.shopName.replace(/\.$/, ''), location: s.location, price: s.price, ...(s.owner ? { owner: s.owner } : {}) })) } : {}),
     iconUrl: box.iconUrl,
   };
   items.push(item);

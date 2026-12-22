@@ -24,13 +24,17 @@ export { gearData, gearById, gearPieceByName, shootsOnly } from '../items/gearRe
 export { canWear, missingRequirements } from '../items/gearRequirements';
 export type { MissingRequirement } from '../items/gearRequirements';
 
-export const SLOTS: GearSlot[] = ['weapon', 'neck', 'head', 'body', 'legs', 'shield'];
+export const SLOTS: GearSlot[] = ['weapon', 'neck', 'head', 'body', 'legs', 'shield', 'hands', 'feet', 'ring', 'cape'];
 export const SLOT_LABEL: Record<GearSlot, string> = {
-  weapon: 'Weapon', neck: 'Amulet', head: 'Helm', body: 'Body', legs: 'Legs', shield: 'Shield',
+  weapon: 'Weapon', neck: 'Amulet', head: 'Helm', body: 'Body', legs: 'Legs', shield: 'Shield', hands: 'Gloves', feet: 'Boots', ring: 'Ring', cape: 'Cape',
 };
 
-/** The game slots (EquipmentInventorySlot in RuneLite) → the advisor slots. The others (cape, gloves…) are not analysed. */
-const GAME_SLOT: Record<string, GearSlot> = { weapon: 'weapon', amulet: 'neck', head: 'head', body: 'body', legs: 'legs', shield: 'shield' };
+/** Worn for their bonuses beside the armour. An unknown piece here counts as no bonus and does not stop an estimate. */
+export const EXTRA_SLOTS: GearSlot[] = ['hands', 'feet', 'ring', 'cape'];
+/** The slots whose pieces defend, besides the weapon and the amulet. */
+export const ARMOUR_SLOTS: GearSlot[] = ['head', 'body', 'legs', 'shield', ...EXTRA_SLOTS];
+/** The game slots (EquipmentInventorySlot in RuneLite) and the model's own names for them. */
+export const GAME_SLOT: Record<string, GearSlot> = { weapon: 'weapon', amulet: 'neck', head: 'head', body: 'body', legs: 'legs', shield: 'shield', gloves: 'hands', boots: 'feet', ring: 'ring', cape: 'cape' };
 
 /** The weapons we advise buying. Axes and pickaxes are tools: we recognise them as weapons but do not advise them. */
 const WEAPON_KINDS = new Set(['dagger', 'sword', 'scimitar', 'longsword', 'mace', 'warhammer', 'battleaxe', '2h sword']);
@@ -117,6 +121,14 @@ export function meleeHit(
   const hitChance = attRoll > defRoll ? 1 - (defRoll + 2) / (2 * (attRoll + 1)) : attRoll / (2 * (defRoll + 1));
   const perAttack = hitChance * (maxHit / 2 + 1 / (maxHit + 1));
   return { maxHit, hitChance, dps: perAttack / (speedTicks * TICK), style, speed: speedTicks * TICK };
+}
+
+/** The attack and strength bonuses of everything worn beside the weapon, as one piece; null when nothing adds any. */
+export function wornBonus(pieces: readonly (GearPiece | null)[]): GearPiece | null {
+  const adding = pieces.filter((p): p is GearPiece => !!p && (p.strength !== 0 || p.attack.stab !== 0 || p.attack.slash !== 0 || p.attack.crush !== 0));
+  if (adding.length < 2) return adding[0] ?? null;
+  const sum = (k: AttackType) => adding.reduce((n, p) => n + p.attack[k], 0);
+  return { ...adding[0], strength: adding.reduce((n, p) => n + p.strength, 0), attack: { ...adding[0].attack, stab: sum('stab'), slash: sum('slash'), crush: sum('crush') } };
 }
 
 /**
@@ -209,7 +221,7 @@ export function killSeconds(step: Pick<Step, 'foes'>, levels: Partial<Record<str
   if (!foe || !gear?.equipment) return null;
   const equipped = equippedBySlot(gear, data);
   if (equipped.weapon && (!equipped.weapon.piece || shootsOnly(equipped.weapon.piece))) return null;
-  const r = meleeWith(levelsOf(levels), equipped.weapon?.piece ?? null, equipped.neck?.piece ?? null, {}, foe);
+  const r = meleeWith(levelsOf(levels), equipped.weapon?.piece ?? null, wornBonus(SLOTS.filter((s) => s !== 'weapon').map((s) => equipped[s]?.piece ?? null)), {}, foe);
   return r.dps > 0 ? foe.hitpoints / r.dps : null;
 }
 
@@ -493,7 +505,9 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
 
   const weapon = equipped.weapon;
   const weaponPiece = weapon?.piece ?? null;
-  const neckPiece = equipped.neck?.piece ?? null;
+  /** The bonuses worn beside the weapon, with one slot changed. */
+  const beside = (slot?: GearSlot, p: GearPiece | null = null) => wornBonus([...SLOTS.filter((s) => s !== 'weapon' && s !== slot).map((s) => equipped[s]?.piece ?? null), p]);
+  const neckPiece = beside();
   const foes = input.foes?.length ? [...input.foes] : [DEFAULT_FOE];
   const weaponNow = meleeWith(lv, weaponPiece, neckPiece, {}, foes[0]);
   const valueNow = meleeValue(lv, weaponPiece, neckPiece, foes);
@@ -540,13 +554,14 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
         ...(shield ? { shieldLoss: relevantDefence(shield, defStyle), ...basis(slot, p) } : {}),
       };
     }
-    if (slot === 'neck') {
-      const ratio = meleeValue(lv, weaponPiece, p, foes) / valueNow;
-      const defBefore = relevantDefence(neckPiece, defStyle);
+    if (slot === 'neck' || EXTRA_SLOTS.includes(slot)) {
+      const with_ = beside(slot, p);
+      const ratio = meleeValue(lv, weaponPiece, with_, foes) / valueNow;
+      const defBefore = relevantDefence(cur?.piece ?? null, defStyle);
       const defAfter = relevantDefence(p, defStyle);
       if (!(ratio >= WORTH.dps || (ratio >= 0.999 && defAfter - defBefore >= WORTH.defence))) return null;
-      const after = meleeWith(lv, weaponPiece, p, {}, foes[0]);
-      return { kind: 'dps', before: weaponNow, after, ratio, ...kept(weaponPiece, p, after), defenceBefore: defBefore, defenceAfter: defAfter, ...basis(slot, p) };
+      const after = meleeWith(lv, weaponPiece, with_, {}, foes[0]);
+      return { kind: 'dps', before: weaponNow, after, ratio, ...kept(weaponPiece, with_, after), defenceBefore: defBefore, defenceAfter: defAfter, ...basis(slot, p) };
     }
     const before = relevantDefence(cur?.piece ?? null, defStyle);
     const after = relevantDefence(p, defStyle);
@@ -590,7 +605,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
   const reserve = Math.max(0, input.reserve ?? 0);
   // Gear is bought from what is left after the next steps' supplies: a marginal upgrade never takes the money for the food.
   let left = Math.max(0, (total ?? 0) - reserve);
-  const order: GearSlot[] = ['weapon', 'neck', 'body', 'legs', 'head', 'shield'];
+  const order: GearSlot[] = ['weapon', 'neck', 'hands', 'feet', 'body', 'legs', 'head', 'shield', 'ring', 'cape'];
   // First what is already owned: wear it for free.
   const wearBest = new Map<GearSlot, GearAction>();
   for (const a of doable.filter((c) => c.how === 'wear')) {
@@ -628,7 +643,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
     const affordable = total === null || input.reserveUnknown ? [] : buys.filter((b) => b.cost !== null && b.cost <= budget);
     const pick = affordable.length ? choose(affordable) : null;
     if (pick) {
-      (slot === 'weapon' || slot === 'neck' ? actions : armour).push(pick);
+      (slot === 'weapon' || pick.gain.kind === 'dps' ? actions : armour).push(pick);
       left -= pick.cost!;
     }
     const topAffordable = !input.reserveUnknown && top.cost !== null && total !== null && top.cost <= budget;
