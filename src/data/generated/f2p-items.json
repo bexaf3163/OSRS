@@ -9206,6 +9206,24 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_bones"
   },
   {
+    "id": 5698,
+    "nameEn": "Dragon dagger(p++)",
+    "examine": "A powerful dagger.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Dragon_dagger(p%2B%2B).png",
+    "value": 24000,
+    "highAlch": 14400,
+    "lowAlch": 9600,
+    "dropSources": [
+      {
+        "monster": "K'ril Tsutsaroth",
+        "combatLevel": 650,
+        "rate": "2/127"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Dragon_dagger"
+  },
+  {
     "id": 21028,
     "nameEn": "Dragon harpoon",
     "examine": "A very powerful harpoon.",
@@ -18024,6 +18042,24 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_potion"
+  },
+  {
+    "id": 861,
+    "nameEn": "Magic shortbow",
+    "examine": "Short and magical, but still effective.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Magic_shortbow.png",
+    "value": 1600,
+    "highAlch": 960,
+    "lowAlch": 640,
+    "dropSources": [
+      {
+        "monster": "Spiritual ranger",
+        "combatLevel": 158,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Magic_shortbow"
   },
   {
     "id": 72,

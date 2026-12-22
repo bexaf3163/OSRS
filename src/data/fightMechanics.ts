@@ -42,8 +42,12 @@ export interface FightMechanics {
      * magic through Protect from Magic in Sins of the Father: 0.5). */
     cut?: number;
   };
-  /** Fought on a trip of its own: the player banks before it, so its food is carried apart from the step's other fights (Desert Treasure I's bosses). */
-  trip?: boolean;
+  /** Fought on a trip of its own: the player banks before it, so its food is carried apart from the step's other fights (Desert Treasure I's bosses). A name: the fights of that name share the trip. */
+  trip?: boolean | string;
+  /** Bag slots left for food on its trip, when its weapon switches take more than the usual 2. */
+  room?: number;
+  /** Pieces of food the fight leaves for the next ones of its trip (Theatre of Blood bandages). */
+  finds?: number;
   /** Every version of the monster is fought in a row, without a break (one shapeshifting opponent). */
   forms?: boolean;
   /** Its forms share one pool of Hitpoints: how many the player takes off in each, by the Wiki's version (the Strange Creature). */

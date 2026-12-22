@@ -1622,6 +1622,198 @@
         "The assassin is only hurt in the white smoke, and portals, leeches and shockwaves cost shots. The estimate counts 80% of the fight."
       ]
     },
+    "Vyrewatch": {
+      "url": "https://oldschool.runescape.wiki/w/Vyrewatch",
+      "version": "Level 105",
+      "weapon": {
+        "item": "Ivandis flail",
+        "damageMultiplier": 1.2
+      },
+      "facts": [
+        "The quest kills one level 105 vyrewatch (90 Hitpoints, max hit 11) for the crypt key. Only vampyre weapons hurt it, and the Ivandis flail deals 20% more (OSRS Wiki Vyrewatch, Ivandis flail)."
+      ]
+    },
+    "Hespori (A Night at the Theatre)": {
+      "url": "https://oldschool.runescape.wiki/w/Hespori_(A_Night_at_the_Theatre)",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.75,
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere",
+        "leaves": "ranged",
+        "leftMax": 16,
+        "leftShare": 0.5
+      },
+      "facts": [
+        "The Hespori (level 302, 360 Hitpoints) is weakest to slash. It uses Magic for up to 14 and Ranged for up to 16, and Protect from Magic stops the first (OSRS Wiki Hespori). The estimate counts half of its attacks as Ranged.",
+        "Its flowers open 3 times and shield it until they are dead, which takes a quarter of the fight in the estimate. The vines count as escaped."
+      ]
+    },
+    "The Maiden of Sugadinti": {
+      "url": "https://oldschool.runescape.wiki/w/The_Maiden_of_Sugadinti",
+      "phases": {
+        "Entry Mode": 500
+      },
+      "trip": "theatre",
+      "room": 18,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.8,
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere",
+        "cut": 0.25
+      },
+      "facts": [
+        "Alone in Entry Mode it has 500 Hitpoints: the Wiki lists 2,000 for 5 players, who face 4 times the solo number (OSRS Wiki Update:Theatre of Blood: Entry Mode Improvements).",
+        "Protect from Magic stops her normal attacks of up to 18, and her blood puddles are dodged (OSRS Wiki Theatre of Blood/Entry Mode). The estimate assumes a quarter of the damage lands and a fifth of the fight goes to moving.",
+        "Your Hitpoints and Prayer are full again after each boss. The bow, the staff, the runes, the boots, the dagger and the potions leave 18 slots for food in the whole raid."
+      ]
+    },
+    "Pestilent Bloat": {
+      "url": "https://oldschool.runescape.wiki/w/Pestilent_Bloat",
+      "phases": {
+        "Entry": 320
+      },
+      "trip": "theatre",
+      "finds": 10,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.22,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "behind the pillar",
+        "leaves": "ranged",
+        "leftMax": 6,
+        "leftShare": 0.05
+      },
+      "facts": [
+        "Alone in Entry Mode it has 320 Hitpoints: the Wiki lists 1,280 for 5 players, who face 4 times the solo number (OSRS Wiki Update:Theatre of Blood: Entry Mode Improvements).",
+        "It can be hit safely only while it kneels: 4 attacks in about 44 seconds, which is 22% of the fight. Its flies hit every tick for up to 8 in its sight, and Protect from Missiles takes off a quarter (OSRS Wiki Pestilent Bloat). The estimate assumes 1 tick in 20 in its sight.",
+        "The chest behind it holds 10 bandages, which heal like a shark."
+      ]
+    },
+    "Nylocas Vasilias": {
+      "url": "https://oldschool.runescape.wiki/w/Nylocas_Vasilias",
+      "phases": {
+        "Entry": 360
+      },
+      "trip": "theatre",
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.33,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere, swapped to its colour",
+        "cut": 0.25
+      },
+      "facts": [
+        "Alone in Entry Mode it has 360 Hitpoints: the Wiki lists 1,440 for 5 players, who face 4 times the solo number (OSRS Wiki Update:Theatre of Blood: Entry Mode Improvements).",
+        "First come 30 waves of small Nylocas: grey ones take only melee, green ones only Ranged and blue ones only Magic. Alone they have 2 or 3 Hitpoints (OSRS Wiki Theatre of Blood/Entry Mode).",
+        "The boss changes colour every 6 seconds. The estimate counts only your melee hits, a third of the fight, and that longer fight stands for the damage of the waves too."
+      ]
+    },
+    "Sotetseg": {
+      "url": "https://oldschool.runescape.wiki/w/Sotetseg",
+      "phases": {
+        "Entry": 560
+      },
+      "trip": "theatre",
+      "finds": 10,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.75,
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 40,
+        "distance": "anywhere, Protect from Missiles against grey balls",
+        "cut": 0.35
+      },
+      "facts": [
+        "Alone in Entry Mode it has 560 Hitpoints: the Wiki lists 2,240 for 5 players, who face 4 times the solo number (OSRS Wiki Update:Theatre of Blood: Entry Mode Improvements).",
+        "Protect from Magic stops the red balls and Protect from Missiles the grey ones, each up to 22. His melee hits are inaccurate, and every 10 attacks a large ball deals 15 (OSRS Wiki Sotetseg). The estimate assumes 35% of his largest hit per attack.",
+        "He sends you through a maze at two thirds and one third of his Hitpoints. A second chest with 10 bandages stands behind him."
+      ]
+    },
+    "Xarpus": {
+      "url": "https://oldschool.runescape.wiki/w/Xarpus",
+      "phases": {
+        "": 850
+      },
+      "trip": "theatre",
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.6,
+      "attacks": [
+        {
+          "label": "Poison",
+          "maxHit": 3
+        }
+      ],
+      "facts": [
+        "Alone in Entry Mode it has 850 Hitpoints: the Wiki lists 3,400 for 5 players, who face 4 times the solo number (OSRS Wiki Update:Theatre of Blood: Entry Mode Improvements).",
+        "Prayers do not stop his poison of up to 6 (OSRS Wiki Xarpus). Moving 2 tiles at a time avoids most of it. The Wiki gives no share, so the estimate assumes half lands.",
+        "Below 22.5% he hits back hard when you attack in the quarter he looks at, so attack once after each turn. That and the first phase take 40% of the fight in the estimate."
+      ]
+    },
+    "Verzik Vitur": {
+      "url": "https://oldschool.runescape.wiki/w/Verzik_Vitur",
+      "phases": {
+        "Phase 1": 300,
+        "Phase 2": 400,
+        "Phase 3": 600
+      },
+      "trip": "theatre",
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.6,
+      "heals": 100,
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 40,
+        "distance": "anywhere, Protect from Missiles against her bombs",
+        "cut": 0.25
+      },
+      "facts": [
+        "Alone in Entry Mode her 3 phases have 300, 400 and 600 Hitpoints: the Wiki lists 1,200, 1,600 and 2,400 for 5 players, who face 4 times the solo number.",
+        "Pillars stop the hits of up to 60 in phase 1, and the right prayer stops most of the rest (OSRS Wiki Theatre of Blood/Entry Mode). The estimate assumes a quarter of the damage lands and counts 100 healed by her Nylocas.",
+        "Stepping away from bombs, webs and pools takes 40% of the fight in the estimate. If you die, you get 3 more bandages and try again."
+      ]
+    },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",

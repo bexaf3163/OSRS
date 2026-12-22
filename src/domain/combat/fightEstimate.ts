@@ -357,7 +357,7 @@ export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
     const version = FIGHT_MECHANICS[n]?.version;
     const all = COMBAT_FOES.filter((f) => f.name === n && (!version || f.version === version));
     const phases = FIGHT_MECHANICS[n]?.phases;
-    if (phases) return Object.entries(phases).flatMap(([form, hitpoints], i, forms) => all.filter((f) => f.version === form)
+    if (phases) return Object.entries(phases).flatMap(([form, hitpoints], i, forms) => all.filter((f) => (f.version ?? '') === form)
       .map((f) => ({ ...f, hitpoints, beyond: forms.slice(i + 1).reduce((n, [, left]) => n + left, 0) })));
     const free = all.filter((f) => !f.members);
     // A monster fought in consecutive forms (Witch's experiment) is every version, in order.
@@ -376,14 +376,19 @@ export function stepFightCount(step: Pick<Step, 'foes' | 'threats' | 'pacing'>):
 }
 
 /** Food pieces per bag: fights on a trip of their own (`trip`) are packed apart, every other fight of the step shares one bag (''). */
-export function foodBags(fights: readonly FightEstimate[]): Map<string, number> {
-  const bags = new Map<string, number>();
+export function foodBags(fights: readonly FightEstimate[], eats = (f: FightEstimate) => f.food.high, piece = 1): Map<string, number> {
+  const bags = new Map<string, number>(), eaten = new Map<string, number>(); // eaten: what the trip has eaten so far, less what it found
   for (const f of fights) {
-    const key = FIGHT_MECHANICS[f.foe.name]?.trip ? f.foe.name : '';
-    bags.set(key, (bags.get(key) ?? 0) + f.food.high);
+    const { trip, finds = 0 } = FIGHT_MECHANICS[f.foe.name] ?? {}, key = trip === true ? f.foe.name : trip || '', sum = (eaten.get(key) ?? 0) + eats(f);
+    bags.set(key, Math.max(bags.get(key) ?? 0, sum));
+    eaten.set(key, sum - finds * piece);
   }
   return bags;
 }
+
+const ROOMS = new Map(Object.entries(FIGHT_MECHANICS).flatMap(([name, { trip, room }]) => (room ? [[typeof trip === 'string' ? trip : name, room] as const] : [])));
+/** The most food a bag of `foodBags` or `tripBrews` can hold. */
+export const tripRoom = (key: string) => ROOMS.get(key) ?? 26;
 
 /** The most food carried at once. */
 export function tripFood(fights: readonly FightEstimate[]): number {
@@ -398,11 +403,7 @@ export const brewDose = (hitpoints: number): number => Math.floor(hitpoints * 15
  */
 export function tripBrews(fights: readonly FightEstimate[], heals: number, hitpoints: number): Map<string, [number, number]> {
   const dose = brewDose(hitpoints);
-  const need = new Map<string, number>();
-  for (const f of fights) {
-    const key = FIGHT_MECHANICS[f.foe.name]?.trip ? f.foe.name : '';
-    need.set(key, (need.get(key) ?? 0) + f.food.high * heals * USABLE[0]);
-  }
+  const need = foodBags(fights, (f) => f.food.high * heals * USABLE[0], heals * USABLE[0]);
   return new Map([...need].map(([key, hp]) => {
     const doses = Math.ceil(hp / dose);
     return [key, [Math.ceil(doses / 4), Math.ceil(doses / (FIGHT_MECHANICS[key]?.brewsPerRestore ?? 2) / 4)]];

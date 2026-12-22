@@ -248758,6 +248758,700 @@
      ]
     }
    ]
+  },
+  "S9-164": {
+   "var": [
+    "varbit",
+    12276
+   ],
+   "route": [
+    {
+     "title": "The crypts",
+     "steps": [
+      "Talk to the Mysterious Stranger by the entrance to Ver Sinhaza. Dialogue: \"What's all this really about?\", then \"Yes.\"",
+      "Go down the stairs to the north-east and kill a vyrewatch with the flail for the crypt key.",
+      "Open the gate in the south, search the coffin and bring Ranis' head back to the Stranger."
+     ]
+    },
+    {
+     "title": "The spider eggs",
+     "steps": [
+      "Enter the cave south of Port Phasmatys, go north and then east, search the skeleton and read the sticky note.",
+      "Enter the Sisterhood Sanctuary next to the church in Slepe and talk to Daer Krand upstairs in the east wing. Dialogue: \"Got any sulphuric acid?\"",
+      "Use the acid on the egg sac in the cave with Protect from Melee on. Leave at once and cure the venom.",
+      "Bring the eggs to the Stranger. Dialogue: \"I found some of those eggs.\""
+     ]
+    },
+    {
+     "title": "The Hespori",
+     "steps": [
+      "Ask Filliman Tarlock in the Nature Grotto about the hespori.",
+      "Go to the island east of the grotto, jump the stepping stone on its west side and chop the hespori.",
+      "Shoot the 4 flowers first, then slash the Hespori. Protect from Magic, and click away 7 times when vines hold you.",
+      "Chop it for the bark and bring that to the Stranger. Dialogue: \"I found a hespori.\""
+     ]
+    },
+    {
+     "title": "The Theatre of Blood",
+     "steps": [
+      "Read the notice board in Ver Sinhaza, make a party for Entry Mode and enter alone. Your Hitpoints and Prayer refill after each boss.",
+      "You may die as often as you like. You try the same boss again with 3 more bandages, but leaving starts the raid again.",
+      "The Maiden of Sugadinti: Protect from Magic, and move 3 tiles when she throws blood.",
+      "Pestilent Bloat: stay behind the pillar until it kneels, hit it 4 times and run back. Take the 10 bandages from the chest behind it.",
+      "The Nylocas: use the bow on green ones, Fire Strike on blue ones and your melee weapon on grey ones. Kill those that attack you first, and keep the pillars standing.",
+      "Nylocas Vasilias: match your weapon and your prayer to its colour, which changes every 6 seconds.",
+      "Sotetseg: Protect from Magic against red balls and from Missiles against grey ones. Follow the red path when he sends you to the maze. Take 10 more bandages behind him.",
+      "Xarpus: stand on the green pools first, then move 2 tiles after each hit. Below 22.5% attack once after each turn, never while he looks at you."
+     ]
+    },
+    {
+     "title": "Verzik Vitur",
+     "steps": [
+      "Take the Dawnbringer from the skeleton by the last door, and put the insulated boots on.",
+      "Phase 1: use the special attack of the Dawnbringer, and hide behind a pillar before each of her hits.",
+      "Phase 2: Protect from Missiles, step away from each bomb and hit the purple Nylocas with the poisoned dagger. Stop attacking while she summons red ones. Protect from Magic below 35%.",
+      "Phase 3: pray against the green or blue glow and stay out of her reach. Run round her when she shoots webs, stand on the yellow pool, and keep moving when a tornado follows you.",
+      "Talk to the Mysterious Stranger to finish."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to the Mysterious Stranger by the entrance to Ver Sinhaza. Dialogue: \"What's all this really about?\", then \"Yes.\"",
+       "s": "Talk to the Mysterious Stranger in Ver Sinhaza",
+       "k": "speakWithMysteriousStrangerToStart",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10875
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Enter the crypts north-east of the Mysterious Stranger.",
+       "s": "Enter the crypts north-east of the Mysterious Stranger.",
+       "k": "enterVerSinhazaCrypts",
+       "at": [
+        3682,
+        3231,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42523
+        ]
+       }
+      },
+      {
+       "t": "Kill a vyrewatch for the crypt key. Only a flail such as the Ivandis flail hurts it.",
+       "s": "Kill a vyrewatch with the flail for the crypt key",
+       "k": "killVyrewatchForKey",
+       "hl": {
+        "npc": [
+         11173
+        ]
+       }
+      },
+      {
+       "t": "Pick up the crypt key.",
+       "s": "Pick up the crypt key.",
+       "k": "pickupCryptKey"
+      },
+      {
+       "t": "Unlock the crypt gate in the south with the key.",
+       "s": "Unlock the crypt gate in the south with the key.",
+       "k": "unlockTheCryptGate",
+       "hl": {
+        "obj": [
+         42529
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Enter the crypts north-east of the Mysterious Stranger.",
+       "s": "Enter the crypts north-east of the Mysterious Stranger.",
+       "k": "enterVerSinhazaCrypts",
+       "at": [
+        3682,
+        3231,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42523
+        ]
+       }
+      },
+      {
+       "t": "Search the coffin and cut off Ranis' head with the saw.",
+       "s": "Search the coffin and cut off Ranis' head with the saw.",
+       "k": "searchTheCoffinInVerSinhazaCrypts",
+       "hl": {
+        "obj": [
+         42532
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Bring Ranis' head to the Mysterious Stranger.",
+       "s": "Bring Ranis' head to the Mysterious Stranger.",
+       "k": "speakWithMysteriousStrangerWithRanisHead",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10875
+        ]
+       }
+      },
+      {
+       "t": "Leave the crypts.",
+       "s": "Leave the crypts.",
+       "k": "leaveCrypts",
+       "hl": {
+        "obj": [
+         42524
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to the Mysterious Stranger again.",
+       "s": "Talk to the Mysterious Stranger again.",
+       "k": "speakMoreWithMysteriousStranger",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10875
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Enter the spider cave south of Port Phasmatys, north of Darkmeyer.",
+       "s": "Enter the spider cave south of Port Phasmatys, north of Darkmeyer.",
+       "k": "enterSpiderCave",
+       "at": [
+        3658,
+        3409,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42594
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Enter the spider cave south of Port Phasmatys, north of Darkmeyer.",
+       "s": "Enter the spider cave south of Port Phasmatys, north of Darkmeyer.",
+       "k": "enterSpiderCave",
+       "at": [
+        3658,
+        3409,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42594
+        ]
+       }
+      },
+      {
+       "t": "Follow the path north, then east, and search the skeleton by the egg sac.",
+       "s": "Search the skeleton by the egg sac in the north",
+       "k": "searchSpiderCaveSkeleton",
+       "hl": {
+        "obj": [
+         42605
+        ]
+       }
+      },
+      {
+       "t": "Read the sticky note.",
+       "s": "Read the sticky note.",
+       "k": "readStickyNote"
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Enter the Sisterhood Sanctuary next to the church in Slepe.",
+       "s": "Enter the Sisterhood Sanctuary next to the church in Slepe.",
+       "k": "enterSisterhoodSanctuary",
+       "at": [
+        3728,
+        3300,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32637
+        ]
+       }
+      },
+      {
+       "t": "Talk to Daer Krand upstairs in the east wing of the Sisterhood Sanctuary below Slepe. Dialogue: \"Got any sulphuric acid?\"",
+       "s": "Talk to Daer Krand upstairs in the Sisterhood Sanctuary",
+       "k": "speakWithDaerKrand",
+       "at": [
+        3821,
+        9778,
+        2
+       ],
+       "hl": {
+        "npc": [
+         9409
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs in the east wing of the Sanctuary to Daer Krand.",
+       "s": "Climb the stairs in the east wing of the Sanctuary to Daer Krand.",
+       "k": "climbStairsToSisterhoodSanctuaryF1",
+       "at": [
+        3826,
+        9778,
+        1
+       ],
+       "hl": {
+        "obj": [
+         37832
+        ]
+       }
+      },
+      {
+       "t": "Leave the spider cave the way you came in.",
+       "s": "Leave the spider cave the way you came in.",
+       "k": "exitSpiderCave",
+       "hl": {
+        "obj": [
+         42595
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Go back to the spider cave south of Port Phasmatys. A teleport to Slepe leaves the Sanctuary quickly.",
+       "s": "Go back to the spider cave south of Port Phasmatys",
+       "k": "returnToSpiderCave",
+       "at": [
+        3658,
+        3409,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42594
+        ]
+       }
+      },
+      {
+       "t": "Talk to Daer Krand upstairs in the east wing of the Sisterhood Sanctuary below Slepe. Dialogue: \"Got any sulphuric acid?\"",
+       "s": "Talk to Daer Krand upstairs in the Sisterhood Sanctuary",
+       "k": "speakWithDaerKrand",
+       "at": [
+        3821,
+        9778,
+        2
+       ],
+       "hl": {
+        "npc": [
+         9409
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs in the east wing of the Sanctuary to Daer Krand.",
+       "s": "Climb the stairs in the east wing of the Sanctuary to Daer Krand.",
+       "k": "climbStairsToSisterhoodSanctuaryF1",
+       "at": [
+        3826,
+        9778,
+        1
+       ],
+       "hl": {
+        "obj": [
+         37832
+        ]
+       }
+      },
+      {
+       "t": "Leave the spider cave the way you came in.",
+       "s": "Leave the spider cave the way you came in.",
+       "k": "exitSpiderCave",
+       "hl": {
+        "obj": [
+         42595
+        ]
+       }
+      },
+      {
+       "t": "Leave the Sisterhood Sanctuary.",
+       "s": "Leave the Sisterhood Sanctuary.",
+       "k": "exitSisterhoodSanctuary",
+       "at": [
+        3739,
+        9701,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32638
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs of the Sisterhood Sanctuary.",
+       "s": "Climb down the stairs of the Sisterhood Sanctuary.",
+       "k": "climbStairsDownSisterhoodF0",
+       "at": [
+        3826,
+        9778,
+        2
+       ],
+       "hl": {
+        "obj": [
+         37833
+        ]
+       }
+      },
+      {
+       "t": "Use the sulphuric acid on the egg sac. Pray Protect from Melee against the spiders, leave at once and cure the venom.",
+       "s": "Use the sulphuric acid on the egg sac",
+       "k": "useSulphuricAcidOnEggSac",
+       "hl": {
+        "obj": [
+         42601
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Bring the spider eggs to the Mysterious Stranger. Dialogue: \"I found some of those eggs.\"",
+       "s": "Bring the spider eggs to the Mysterious Stranger",
+       "k": "returnToMysteriousStrangerWithEggs",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10876
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Talk to the Mysterious Stranger and watch the memories.",
+       "s": "Talk to the Mysterious Stranger and watch the memories.",
+       "k": "speakWithMysteriousStrangerAndWatchCutscenes",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10876
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Enter the Nature Grotto in Mort Myre Swamp with your ghostspeak amulet on. Fairy ring BIP is close, with Agility 50.",
+       "s": "Enter the Nature Grotto in Mort Myre Swamp",
+       "k": "goToNatureGrotto",
+       "at": [
+        3440,
+        3337,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3516
+        ]
+       }
+      },
+      {
+       "t": "Ask Filliman Tarlock in the grotto about the hespori.",
+       "s": "Ask Filliman Tarlock in the grotto about the hespori.",
+       "k": "speakToNatureSpiritInGrotto",
+       "hl": {
+        "npc": [
+         944
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Go to the island east of the Nature Grotto, west of Castle Drakan, ready to fight. Jump the stepping stone on its west side.",
+       "s": "Go to the island east of the Nature Grotto, ready to fight",
+       "k": "goToHesporiFight",
+       "at": [
+        3499,
+        3355,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42588
+        ]
+       }
+      },
+      {
+       "t": "Chop the hespori to start the fight.",
+       "s": "Chop the hespori to start the fight.",
+       "k": "activateHesporiFight",
+       "at": [
+        3507,
+        3357,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42591
+        ]
+       }
+      },
+      {
+       "t": "Leave the Nature Grotto.",
+       "s": "Leave the Nature Grotto.",
+       "k": "exitNatureGrotto",
+       "at": [
+        3442,
+        9733,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3526
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Go to the island east of the Nature Grotto, west of Castle Drakan, ready to fight. Jump the stepping stone on its west side.",
+       "s": "Go to the island east of the Nature Grotto, ready to fight",
+       "k": "goToHesporiFight",
+       "at": [
+        3499,
+        3355,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42588
+        ]
+       }
+      },
+      {
+       "t": "Chop the hespori to start the fight.",
+       "s": "Chop the hespori to start the fight.",
+       "k": "activateHesporiFight",
+       "at": [
+        3507,
+        3357,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42591
+        ]
+       }
+      },
+      {
+       "t": "Leave the Nature Grotto.",
+       "s": "Leave the Nature Grotto.",
+       "k": "exitNatureGrotto",
+       "at": [
+        3442,
+        9733,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3526
+        ]
+       }
+      },
+      {
+       "t": "Kill the Hespori: destroy the flowers first with the bow, then slash it. Protect from Magic, and click away 7 times when vines hold you.",
+       "s": "Kill the Hespori: flowers first, Protect from Magic",
+       "k": "fightHespori",
+       "hl": {
+        "npc": [
+         11192
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Chop the hespori for its bark.",
+       "s": "Chop the hespori for its bark.",
+       "k": "chopHesporiForBark",
+       "at": [
+        3507,
+        3357,
+        0
+       ],
+       "hl": {
+        "obj": [
+         42592
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Bring the hespori bark to the Mysterious Stranger. Dialogue: \"I found a hespori.\"",
+       "s": "Bring the hespori bark to the Mysterious Stranger",
+       "k": "returnToMysteriousStrangerWithBark",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10876
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Talk to the Mysterious Stranger and watch the memories.",
+       "s": "Talk to the Mysterious Stranger and watch the memories.",
+       "k": "speakWithMysteriousStrangerAndWatchCutscenes2",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10876
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 54,
+     "do": [
+      {
+       "t": "Make a party for Entry Mode at the notice board, and beat the 6 bosses of the Theatre of Blood in one visit. You may die as often as you like.",
+       "s": "Beat the Theatre of Blood in Entry Mode",
+       "k": "completeTob",
+       "hl": {
+        "obj": [
+         32655
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Talk to the Mysterious Stranger and watch the last memories.",
+       "s": "Talk to the Mysterious Stranger and watch the last memories.",
+       "k": "speakWithMysteriousStrangerToFinish",
+       "at": [
+        3673,
+        3223,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10876
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

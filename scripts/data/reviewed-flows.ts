@@ -860,4 +860,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Desert Treasure II - The Fallen Empire': { revision: 15401542, flow: { consumes: [{ name: 'Death rune', count: 368 }, { name: 'Chaos rune', count: 36 }, { name: 'Fire rune', count: 2 },
     { name: 'Air rune', count: 13 }, { name: 'Water rune', count: 4 }, { name: 'Soul rune', count: 12 }, { name: 'Blood rune', count: 682 }],
     receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // Quest Helper lists the kit of the raid as items; the quest itself hands out what it takes.
+  'A Night at the Theatre': { revision: 15424739, flow: { consumes: [{ name: 'Mind rune', count: 150 }, { name: 'Air rune', count: 300 }],
+    receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

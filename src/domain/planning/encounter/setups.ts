@@ -2,7 +2,7 @@ import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
 import { adviseGear, GAME_SLOT, openPrayer, type GearAction } from '../../combat/gearAdvisor';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { BREW, RESTORE, boostPotions, brewDose, tripBrews, tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
+import { BREW, RESTORE, boostPotions, brewDose, foodBags, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
@@ -65,17 +65,17 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const items = (step.itemsRequired ?? []).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
   const inTrip = inFightTrip(step, authoredFood.nameEn);
   const others = items.filter(item => !item.equip && inTrip(item.nameEn)).length;
-  const carried = tripFood(fights);
+  const carried = tripFood(fights), tight = [...foodBags(fights)].some(([key, n]) => n > tripRoom(key));
   // A fight on a trip of its own starts from the bank, so only the shared bag holds the step's other items.
   const shared = Math.ceil(fights.filter((f) => !FIGHT_MECHANICS[f.foe.name]?.trip).reduce((sum, f) => sum + Math.max(0, f.food.high), 0));
   // A members fight whose food cannot fit one trip heals with Saradomin brews and super restores instead, killing slower on one dose's drain.
-  const brewing = members && !!authoredFood.heals && (carried > 26 || shared > 28 - others);
+  const brewing = members && !!authoredFood.heals && (tight || shared > 28 - others);
   const used = brewing ? estimateStepFights(step, stats, gear, undefined, quests, true) : fights;
   if (brewing && (used.length !== fights.length || used.some(f => f.unmodelled.length || f.cannot || f.worstHit >= stats.hitpoints))) return null;
   const bags = brewing ? [...tripBrews(used, authoredFood.heals!, stats.hitpoints)] : [];
   const bag = bags.reduce<[string, [number, number]] | undefined>((m, b) => !m || b[1][0] + b[1][1] > m[1][0] + m[1][1] ? b : m, undefined);
   const sharedBag = bags.find(([key]) => key === '')?.[1] ?? [0, 0];
-  if (bag ? bag[1][0] + bag[1][1] > 26 || sharedBag[0] + sharedBag[1] > 28 - others : carried > 26 || shared > 28 - others) return null;
+  if (bag ? bags.some(([key, [b, r]]) => b + r > tripRoom(key)) || sharedBag[0] + sharedBag[1] > 28 - others : tight || shared > 28 - others) return null;
   const total = (i: 0 | 1) => bags.reduce((n, [, b]) => n + b[i], 0);
   const supply = bag ? [
     { nameEn: BREW, amount: bag[1][0], totalAmount: total(0), heals: 4 * brewDose(stats.hitpoints), howToGet: '', inStep: false },

@@ -217,6 +217,7 @@
 ["everything present","S9-161","READY",["quest:Desert Treasure I:OK","skill:Magic 80:OK","item:Steel full helm:OK","item:Steel platebody:OK","item:Steel platelegs:OK","item:Red dye:OK","item:Purple dye:OK","item:Gas mask:OK","item:Mourner top:OK","item:Mourner trousers:OK","item:Mourner gloves:OK","item:Mourner boots:OK","item:Mourner cloak:OK","item:Silk:OK","item:Tinderbox:OK"]],
 ["everything present","S9-162","READY",["skill:Magic 75:OK","item:Prayer potion(4) ×4 (16 doses):OK","item:Shark ×20 (or Manta ray):OK"]],
 ["everything present","S9-163","READY",["skill:Magic 80:OK","item:Death rune ×368:OK","item:Chaos rune ×36:OK","item:Fire rune ×2:OK","item:Air rune ×13:OK","item:Water rune ×4:OK","item:Soul rune ×12:OK","item:Blood rune ×682:OK","item:Super combat potion(4) (4 doses):OK"]],
+["everything present","S9-164","READY",["quest:Lost City:OK","skill:Attack 60:OK","skill:Ranged 50:OK","item:Ivandis flail (or Blisterwood flail):OK","item:Saw:OK","item:Antipoison(4) (4 doses):OK","item:Shark ×20 (or Manta ray):OK"]],
 ["in the bank","S1-03","READY",[]],
 ["in the bank","S1-04","READY",[]],
 ["in the bank","S1-05","MINOR_PREP",["item:Spade:BANK"]],
@@ -435,6 +436,7 @@
 ["in the bank","S9-161","MINOR_PREP",["item:Steel full helm:BANK","item:Steel platebody:BANK","item:Steel platelegs:BANK","item:Red dye:BANK","item:Purple dye:BANK","item:Gas mask:BANK","item:Mourner top:BANK","item:Mourner trousers:BANK","item:Mourner gloves:BANK","item:Mourner boots:BANK","item:Mourner cloak:BANK","item:Silk:BANK","item:Tinderbox:BANK","skill:Magic 80:UNKNOWN","quest:Desert Treasure I:OK"]],
 ["in the bank","S9-162","MINOR_PREP",["item:Shark ×20 (or Manta ray):BANK","skill:Magic 75:UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
 ["in the bank","S9-163","MINOR_PREP",["item:Death rune ×368:BANK","item:Chaos rune ×36:BANK","item:Fire rune ×2:BANK","item:Air rune ×13:BANK","item:Water rune ×4:BANK","item:Soul rune ×12:BANK","item:Blood rune ×682:BANK","skill:Magic 80:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN"]],
+["in the bank","S9-164","MISSING_STATS",["skill:Attack 60:MISSING","skill:Ranged 50:MISSING","item:Ivandis flail (or Blisterwood flail):BANK","item:Saw:BANK","item:Shark ×20 (or Manta ray):BANK","item:Antipoison(4) (4 doses):UNKNOWN","quest:Lost City:OK"]],
 ["part","S1-03","READY",[]],
 ["part","S1-04","READY",[]],
 ["part","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -653,6 +655,7 @@
 ["part","S9-161","MISSING_ITEM",["item:Steel full helm:MISSING","item:Steel platebody:MISSING","item:Steel platelegs:MISSING","item:Red dye:MISSING","item:Purple dye:MISSING","item:Gas mask:MISSING","item:Mourner top:MISSING","item:Mourner trousers:MISSING","item:Mourner gloves:MISSING","item:Mourner boots:MISSING","item:Mourner cloak:MISSING","item:Silk:MISSING","item:Tinderbox:MISSING","skill:Magic 80:UNKNOWN","quest:Desert Treasure I:OK"]],
 ["part","S9-162","MISSING_ITEM",["item:Shark ×20 (or Manta ray):PARTIAL","skill:Magic 75:UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
 ["part","S9-163","MISSING_ITEM",["item:Death rune ×368:PARTIAL","item:Chaos rune ×36:PARTIAL","item:Fire rune ×2:PARTIAL","item:Air rune ×13:PARTIAL","item:Water rune ×4:PARTIAL","item:Soul rune ×12:PARTIAL","item:Blood rune ×682:PARTIAL","skill:Magic 80:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN"]],
+["part","S9-164","MISSING_STATS",["skill:Attack 60:MISSING","item:Saw:MISSING","item:Shark ×20 (or Manta ray):PARTIAL","skill:Ranged 50:UNKNOWN","item:Ivandis flail (or Blisterwood flail):UNKNOWN","item:Antipoison(4) (4 doses):UNKNOWN","quest:Lost City:OK"]],
 ["nothing","S1-03","READY",[]],
 ["nothing","S1-04","READY",[]],
 ["nothing","S1-05","MISSING_ITEM",["item:Spade:MISSING"]],
@@ -871,6 +874,7 @@
 ["nothing","S9-161","MISSING_ITEM",["item:Steel full helm:MISSING","item:Steel platebody:MISSING","item:Steel platelegs:MISSING","item:Red dye:MISSING","item:Purple dye:MISSING","item:Gas mask:MISSING","item:Mourner top:MISSING","item:Mourner trousers:MISSING","item:Mourner gloves:MISSING","item:Mourner boots:MISSING","item:Mourner cloak:MISSING","item:Silk:MISSING","item:Tinderbox:MISSING","skill:Magic 80:UNKNOWN","quest:Desert Treasure I:OK"]],
 ["nothing","S9-162","MISSING_ITEM",["item:Shark ×20 (or Manta ray):MISSING","skill:Magic 75:UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN"]],
 ["nothing","S9-163","MISSING_ITEM",["item:Death rune ×368:MISSING","item:Chaos rune ×36:MISSING","item:Fire rune ×2:MISSING","item:Air rune ×13:MISSING","item:Water rune ×4:MISSING","item:Soul rune ×12:MISSING","item:Blood rune ×682:MISSING","skill:Magic 80:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN"]],
+["nothing","S9-164","MISSING_STATS",["skill:Attack 60:MISSING","item:Saw:MISSING","item:Shark ×20 (or Manta ray):MISSING","skill:Ranged 50:UNKNOWN","item:Ivandis flail (or Blisterwood flail):UNKNOWN","item:Antipoison(4) (4 doses):UNKNOWN","quest:Lost City:OK"]],
 ["bank not open","S1-03","READY",[]],
 ["bank not open","S1-04","READY",[]],
 ["bank not open","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1089,6 +1093,7 @@
 ["bank not open","S9-161","UNKNOWN",["skill:Magic 80:UNKNOWN","item:Steel full helm:UNKNOWN","item:Steel platebody:UNKNOWN","item:Steel platelegs:UNKNOWN","item:Red dye:UNKNOWN","item:Purple dye:UNKNOWN","item:Gas mask:UNKNOWN","item:Mourner top:UNKNOWN","item:Mourner trousers:UNKNOWN","item:Mourner gloves:UNKNOWN","item:Mourner boots:UNKNOWN","item:Mourner cloak:UNKNOWN","item:Silk:UNKNOWN","item:Tinderbox:UNKNOWN","quest:Desert Treasure I:OK"]],
 ["bank not open","S9-162","UNKNOWN",["skill:Magic 75:UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN"]],
 ["bank not open","S9-163","UNKNOWN",["skill:Magic 80:UNKNOWN","item:Death rune ×368:UNKNOWN","item:Chaos rune ×36:UNKNOWN","item:Fire rune ×2:UNKNOWN","item:Air rune ×13:UNKNOWN","item:Water rune ×4:UNKNOWN","item:Soul rune ×12:UNKNOWN","item:Blood rune ×682:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN"]],
+["bank not open","S9-164","MISSING_STATS",["skill:Attack 60:MISSING","skill:Ranged 50:UNKNOWN","item:Ivandis flail (or Blisterwood flail):UNKNOWN","item:Saw:UNKNOWN","item:Antipoison(4) (4 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","quest:Lost City:OK"]],
 ["no connection","S1-03","READY",[]],
 ["no connection","S1-04","READY",[]],
 ["no connection","S1-05","UNKNOWN",["item:Spade:UNKNOWN"]],
@@ -1306,5 +1311,6 @@
 ["no connection","S9-160","UNKNOWN",["skill:Ranged 75:UNKNOWN","item:Bronze pickaxe:UNKNOWN","item:Oak plank ×8:UNKNOWN","item:Swamp paste ×10:UNKNOWN","item:Steel nails ×30:UNKNOWN","item:Hammer:UNKNOWN","item:Saw:UNKNOWN"]],
 ["no connection","S9-161","UNKNOWN",["skill:Magic 80:UNKNOWN","item:Steel full helm:UNKNOWN","item:Steel platebody:UNKNOWN","item:Steel platelegs:UNKNOWN","item:Red dye:UNKNOWN","item:Purple dye:UNKNOWN","item:Gas mask:UNKNOWN","item:Mourner top:UNKNOWN","item:Mourner trousers:UNKNOWN","item:Mourner gloves:UNKNOWN","item:Mourner boots:UNKNOWN","item:Mourner cloak:UNKNOWN","item:Silk:UNKNOWN","item:Tinderbox:UNKNOWN","quest:Desert Treasure I:OK"]],
 ["no connection","S9-162","UNKNOWN",["skill:Magic 75:UNKNOWN","item:Prayer potion(4) ×4 (16 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN"]],
-["no connection","S9-163","UNKNOWN",["skill:Magic 80:UNKNOWN","item:Death rune ×368:UNKNOWN","item:Chaos rune ×36:UNKNOWN","item:Fire rune ×2:UNKNOWN","item:Air rune ×13:UNKNOWN","item:Water rune ×4:UNKNOWN","item:Soul rune ×12:UNKNOWN","item:Blood rune ×682:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN"]]
+["no connection","S9-163","UNKNOWN",["skill:Magic 80:UNKNOWN","item:Death rune ×368:UNKNOWN","item:Chaos rune ×36:UNKNOWN","item:Fire rune ×2:UNKNOWN","item:Air rune ×13:UNKNOWN","item:Water rune ×4:UNKNOWN","item:Soul rune ×12:UNKNOWN","item:Blood rune ×682:UNKNOWN","item:Super combat potion(4) (4 doses):UNKNOWN"]],
+["no connection","S9-164","UNKNOWN",["skill:Attack 60:UNKNOWN","skill:Ranged 50:UNKNOWN","item:Ivandis flail (or Blisterwood flail):UNKNOWN","item:Saw:UNKNOWN","item:Antipoison(4) (4 doses):UNKNOWN","item:Shark ×20 (or Manta ray):UNKNOWN","quest:Lost City:OK"]]
 ]

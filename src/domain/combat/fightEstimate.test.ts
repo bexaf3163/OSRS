@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { brewedStats, tripBrews, type FightEstimate, estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
+import { tripRoom, foodBags, brewedStats, tripBrews, type FightEstimate, estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import { gearById, gearPieceByName } from './gearAdvisor';
@@ -155,6 +155,14 @@ describe('one quest fight with your kit', () => {
     const iron = estimateStepFights(stepById.get('S4-02')!, lv, gearOf(IRON))[0];
     expect(bare.foe.name).toBe('Brutus');
     expect(iron.damage.mid).toBeLessThan(bare.damage.mid);
+  });
+
+  it('the bandages found in the Theatre of Blood feed its next bosses, in one bag', () => {
+    const lv = { attack: 70, strength: 70, defence: 70, hitpoints: 72, prayer: 70 }, fights = estimateStepFights(stepById.get('S9-164')!, lv, gearOf(IRON));
+    const eaten = fights.slice(2).reduce((sum, f) => sum + f.food.high, 0), bag = foodBags(fights).get('theatre')!;
+    expect(bag).toBeLessThan(eaten);
+    expect(bag).toBeGreaterThanOrEqual(eaten - 20);
+    expect(tripRoom('theatre')).toBe(18);
   });
 
   it('a recommended Strength potion counts once it is in the bag', () => {

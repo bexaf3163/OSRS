@@ -5481,6 +5481,84 @@
       "evidence": [
         "OSRS Wiki Desert Treasure II - The Fallen Empire (rev 15401542), Vardorvis, Duke Sucellus, The Leviathan, The Whisperer and their strategy pages, read 2026-12-22."
       ]
+    },
+    {
+      "stepId": "S9-164",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "other",
+      "objective": "A Night at the Theatre: a vyrewatch, the Hespori, then the six bosses of the Theatre of Blood in Entry Mode.",
+      "enemies": [
+        {
+          "name": "Vyrewatch",
+          "level": 105,
+          "maxHit": 10,
+          "table": true
+        },
+        {
+          "name": "Hespori (A Night at the Theatre)",
+          "level": 302,
+          "maxHit": 8,
+          "table": true
+        },
+        {
+          "name": "The Maiden of Sugadinti",
+          "level": 324,
+          "maxHit": 18,
+          "table": true
+        },
+        {
+          "name": "Pestilent Bloat",
+          "level": 312,
+          "maxHit": 8,
+          "table": true
+        },
+        {
+          "name": "Nylocas Vasilias",
+          "level": 301,
+          "maxHit": 24,
+          "table": true
+        },
+        {
+          "name": "Sotetseg",
+          "level": 336,
+          "maxHit": 20,
+          "table": true
+        },
+        {
+          "name": "Xarpus",
+          "level": 331,
+          "maxHit": 6,
+          "table": true
+        },
+        {
+          "name": "Verzik Vitur",
+          "level": 425,
+          "maxHit": 60,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.1",
+        "3.4",
+        "3.7",
+        "4.1"
+      ],
+      "assumptions": [
+        "The Wiki lists the Hitpoints for 5 players, and one player faces a quarter of them.",
+        "The Wiki gives no shares for late prayer swaps, dodged attacks or waiting. The estimate names its own share for each boss."
+      ],
+      "problems": [],
+      "alternatives": [
+        "A team of up to 5, normal mode, or a salve amulet against the Pestilent Bloat."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.265.0: new quest."
+      ],
+      "evidence": [
+        "OSRS Wiki A Night at the Theatre (rev 15424739), Theatre of Blood/Entry Mode, the pages of the 6 bosses and Update:Theatre of Blood: Entry Mode Improvements, read 2026-12-22."
+      ]
     }
   ]
 }
