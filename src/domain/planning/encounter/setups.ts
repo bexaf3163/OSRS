@@ -125,7 +125,10 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   // A shield the fight must wear (safety rules: V's shield against a gaze) cannot go on beside a worn two-handed weapon, so that weapon
   // gives way to a one-handed stand-in like one that cannot attack (The Fremennik Exiles after Sulphur Nagua training).
   const shieldWorn = safetyRulesOf(step).some((rule) => rule.worn && gearPieceByName(rule.names[0])?.slot === 'shield');
-  const twoHanded = shieldWorn && gear.equipment.some((p) => p.slot === 'weapon' && gearById.get(p.id)?.twoHanded);
+  // So does one beside a fight's own one-handed weapon (Sins of the Father's flails after the same training), or no kit could hold a shield.
+  const ownWeapon = stepFightFoes(step).some((foe) => { const own = gearPieceByName(FIGHT_MECHANICS[foe.name]?.weapon?.item ?? ''); return !!own && !own.twoHanded; })
+    && [...snapshot.player.owned?.items.values() ?? []].some((i) => { const p = (i.carried ?? 0) + (i.bank ?? 0) > 0 ? gearPieceByName(i.name) : null; return p?.slot === 'weapon' && !p.twoHanded; });
+  const twoHanded = (shieldWorn || ownWeapon) && gear.equipment.some((p) => p.slot === 'weapon' && gearById.get(p.id)?.twoHanded);
   if (estimates.length !== count || twoHanded) {
     // A worn weapon that cannot attack here (a bow with no arrows worn) gives way to the owned weapon that fights fastest, with the
     // owned shield a one-handed one frees the slot for, as the player would swap; with none, the fights are modelled bare-handed
@@ -134,7 +137,7 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
     const owned = [...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0).flatMap(i => gearPieceByName(i.name) ?? []);
     const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
       .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
-    const armed = fastest(owned.filter(p => p.slot === 'weapon' && !(shieldWorn && p.twoHanded)).map(p => wearing(bare, [p])));
+    const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || twoHanded) && p.twoHanded)).map(p => wearing(bare, [p])));
     const shielded = !shieldWorn && armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded) && !bare.equipment.some(p => p.slot === 'shield')
       ? fastest(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p]))) : undefined;
     const swap = shielded ?? armed;

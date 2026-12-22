@@ -392,4 +392,11 @@ describe('a shield the fight must wear', () => {
     // The stand-in is only where the kits start: one may swap in a stronger one-handed weapon on sale.
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon' && p.name !== 'Bronze scimitar'))).toBe(true);
   });
+
+  it("lets a shield join a fight done with its own one-handed weapon, after two-handed training", () => {
+    const vampyre: Step = { ...fight, id: 'S99-03', foes: ['Damien Leucurte'] };
+    const input = fixture(90, 50000, ['Rune 2h sword'], ['Bronze scimitar', 'Rune kiteshield', 'Ivandis flail']);
+    const setups = encounterSetups(vampyre, input.snapshot, input.prices, false);
+    expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'shield'))).toBe(true);
+  });
 });

@@ -2163,6 +2163,26 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Barley_malt"
   },
   {
+    "id": 7462,
+    "nameEn": "Barrows gloves",
+    "examine": "A pair of very nice gloves.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Barrows_gloves.png",
+    "value": 100000,
+    "highAlch": 60000,
+    "buyLocations": [
+      {
+        "shopName": "Culinaromancer's Chest",
+        "location": "Lumbridge Castle basement",
+        "owner": "None",
+        "price": 130000,
+        "stock": 60,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Barrows_gloves"
+  },
+  {
     "id": 365,
     "nameEn": "Bass",
     "examine": "Wow, this is a big fish.",
