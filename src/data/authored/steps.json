@@ -1489,8 +1489,8 @@
     "itemsRequired": [
       {
         "nameEn": "Coins",
-        "amount": 90,
-        "howToGet": "30 for the boat there, 30 for the way back, 30 for the rum.",
+        "amount": 60,
+        "howToGet": "30 for the boat there and 30 for the rum. Luthas pays you 30 for the way back.",
         "wikiItemId": 995,
         "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
       },
