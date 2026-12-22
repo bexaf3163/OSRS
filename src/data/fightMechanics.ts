@@ -44,6 +44,8 @@ export interface FightMechanics {
   trip?: boolean;
   /** Every version of the monster is fought in a row, without a break (one shapeshifting opponent). */
   forms?: boolean;
+  /** Its forms share one pool of Hitpoints: how many the player takes off in each, by the Wiki's version (the Strange Creature). */
+  phases?: Record<string, number>;
   /** The place allows no weapon, armour or runes (Glarial's Tomb): fought bare-handed, whatever is worn. */
   bare?: boolean;
   /** Only melee hurts the foe here (Knight Waves Training Ground): a bow has no estimate, so the setup swaps to an owned melee weapon. */
@@ -67,7 +69,7 @@ export interface FightMechanics {
   /** The quest fights this Wiki version of it (Between a Rock's avatar at "Level 75"), not the first one. */
   version?: string;
   /** The fight is shot with this bow and ammunition at the Ranged level, whatever weapon is worn: only that arrow hurts the foe (Temple of Ikov's ice arrows), or melee cannot reach it and the quest supplies the bow (Another Slice of H.A.M.). */
-  ammo?: { item: string; bow: string };
+  ammo?: { item: string; bow: string; /** The Ranged level the bow needs, when the quest does not ask for it. */ level?: number };
   facts: string[];
 }
 

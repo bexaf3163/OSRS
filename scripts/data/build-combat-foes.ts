@@ -38,7 +38,7 @@ const PAGES = [...new Set([...STEPS.flatMap((s) => [...(s.foes ?? []), ...(s.thr
 /** The infobox fields as written: "|hitpoints1 = 10". */
 function fields(text: string, quest?: string): Map<string, string> {
   // A {{Switch infobox}} tab labelled with the route name's quest holds that quest's monster box (Vanstrom Klause, "Vampyre (Sins of the Father)").
-  const tab = quest ? [...text.matchAll(/^\|text\d+[ \t]*=[ \t]*(.*)\n\|item\d+[ \t]*=[ \t]*\n?\{\{Infobox Monster([\s\S]*?)\n\}\}/gm)].find((m) => m[1].includes(`(${quest})`)) : undefined;
+  const tab = quest ? [...text.matchAll(/^\|text\d+[ \t]*=[ \t]*(.*)\n\|item\d+[ \t]*=[ \t]*\n?\{\{Infobox Monster([\s\S]*?)\n\}\}/gm)].find((m) => m[1].includes(`(${quest})`) || [quest, 'Quest'].includes(m[1].trim())) : undefined;
   const box = tab?.[2] ?? /\{\{Infobox Monster([\s\S]*?)\n\}\}/.exec(text)?.[1] ?? '';
   const out = new Map<string, string>();
   // Spaces only, never a line break: an empty field ("|xpbonus = ") must not take the next line as its value.

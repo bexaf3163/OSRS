@@ -25119,5 +25119,135 @@
         "questName": "Sins of the Father"
       }
     }
+  },
+  {
+    "id": "S9-157",
+    "stage": 9,
+    "type": "quest",
+    "title": "Secrets of the North",
+    "qp": 2,
+    "requires": [
+      "S9-120",
+      "S9-151",
+      "S9-121",
+      "S9-130",
+      "S9-27"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Secrets_of_the_North",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Secrets_of_the_North/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2570,3276,0",
+    "mapLocation": {
+      "x": 2570,
+      "y": 3276,
+      "plane": 0,
+      "label": "The south-western corner of East Ardougne"
+    },
+    "npc": {
+      "nameEn": "Guard (Carnillean)",
+      "location": "The south-western corner of East Ardougne",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Guard_(Carnillean)"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 100,
+        "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Lockpick",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Martin Thwait's Lost and Found in Rogues' Den for 20 gp.",
+        "wikiItemId": 1523,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lockpick.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 1 gp.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Rune crossbow",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the Strange Creature keeps its distance in most forms. It needs Ranged 61.",
+        "wikiItemId": 9185,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rune_crossbow.png"
+      },
+      {
+        "nameEn": "Ruby bolts (e)",
+        "amount": 200,
+        "howToGet": "Buy on the Grand Exchange, for the rune crossbow.",
+        "wikiItemId": 9242,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ruby_bolts_(e)_1.png"
+      },
+      {
+        "nameEn": "Super combat potion(4)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: drink it before the assassin, with Piety on.",
+        "wikiItemId": 12695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange: Protect from Missiles against the Strange Creature.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange. Preparation sizes the amount for your levels and armour.",
+        "heals": 20,
+        "anyOf": [
+          "Manta ray"
+        ],
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Evelot",
+      "Assassin (Secrets of the North)",
+      "Strange Creature (Secrets of the North)"
+    ],
+    "reward": "2 QP, 60,000 Agility XP, 50,000 Thieving XP, 40,000 Hunter XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Guard (Carnillean)"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "The window was broken from the outside.",
+        "Ceril was stabbed from behind.",
+        "A hidden room above us was broken into.",
+        "I think that's everything.",
+        "Do you know anyone called Evelot?",
+        "Have you seen anything odd around here recently?",
+        "Why would the killer come here?",
+        "What is this ritual you keep talking about?",
+        "Okay, I'm done asking questions. What now?",
+        "I'll get going."
+      ],
+      "highlightItems": [
+        "Coins",
+        "Lockpick",
+        "Tinderbox",
+        "Rune crossbow",
+        "Ruby bolts (e)",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Secrets of the North"
+      }
+    }
   }
 ]

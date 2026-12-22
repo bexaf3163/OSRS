@@ -18,7 +18,7 @@ const PAGES = [
   "Green d'hide chaps", 'Leather vambraces', "Green d'hide vambraces", 'Leather gloves', 'Leather boots', 'Amulet of accuracy', 'Amulet of power',
   // Quest fights' own bows and ammunition (fightMechanics.json ammo): Temple of Ikov's ice arrows, Zogre Flesh Eaters' brutal arrows,
   // the crossbow and bolts that spawn for Another Slice of H.A.M.
-  'Yew shortbow', 'Ice arrows', 'Ogre bow', 'Bronze brutal', 'Crossbow', 'Bronze bolts',
+  'Yew shortbow', 'Ice arrows', 'Ogre bow', 'Bronze brutal', 'Crossbow', 'Bronze bolts', 'Rune crossbow', 'Ruby bolts (e)',
   // Members shortbows of the kit (build-style-gear reads them from the Bow article) and the arrows they fire.
   'Magic shortbow', 'Rune arrow', 'Amethyst arrow',
 ];

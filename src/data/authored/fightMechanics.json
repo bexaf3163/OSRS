@@ -624,6 +624,26 @@
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere", "cut": 0.5 },
       "facts": ["Vanstrom Klause (level 459, 750 Hitpoints, Defence 180) is only harmed by the Blisterwood flail, which deals 25% more damage to vampyres (OSRS Wiki Blisterwood flail).", "His magic hits up to 24 and Protect from Magic halves it. At 0 Hitpoints he heals 200 for a second phase whose hits ignore prayer and never miss; his special attacks and the lightning are dodged by moving. His magic heals him for a part of its damage, which the estimate does not count (OSRS Wiki Sins of the Father).", "One Super combat potion(4) raises Attack, Strength and Defence by 5 and 15% for the fight (OSRS Wiki Super combat potion).", "Efaritay's aid, a ring worn against vampyres, adds 10% damage and 15% accuracy (OSRS Wiki Efaritay's aid rev 15386851). Piety needs 70 Prayer and Defence after the Knight Waves Training Ground."]
     },
+    "Evelot": {
+      "url": "https://oldschool.runescape.wiki/w/Evelot",
+      "trip": true,
+      "facts": ["Evelot (level 148, 160 Hitpoints, max hit 34) uses only melee. Her special turns protection prayers off every few attacks, so the estimate counts no prayer (OSRS Wiki Evelot, Secrets of the North)."]
+    },
+    "Assassin (Secrets of the North)": {
+      "url": "https://oldschool.runescape.wiki/w/Assassin",
+      "trip": true,
+      "hurtShare": 0.5,
+      "boost": { "flat": 5, "percent": 15, "item": "Super combat potion(4)", "prayers": "Piety" },
+      "facts": ["The assassin (level 262, 400 Hitpoints, max hit 39) attacks with the style you are not praying against, so the estimate counts no prayer. Walk away from his green vials (OSRS Wiki Secrets of the North).", "He is only hurt while he stands in the smoke of his own bombs. The Wiki gives no share of time, so the estimate assumes half of the fight."]
+    },
+    "Strange Creature (Secrets of the North)": {
+      "url": "https://oldschool.runescape.wiki/w/Phantom_Muspah",
+      "trip": true,
+      "phases": { "Ranged": 280, "Melee": 160, "Shielded": 75, "Post-shield": 110 },
+      "ammo": { "item": "Ruby bolts (e)", "bow": "Rune crossbow", "level": 61 },
+      "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "at a distance, with Protect from Magic for its charged attack", "cut": 0.2 },
+      "facts": ["The Strange Creature (level 368, 550 Hitpoints) changes form after 100 damage in its ranged form and 80 in its melee form, as the Phantom Muspah does. At 20% health it raises a prayer shield of 75 (OSRS Wiki Phantom Muspah, Secrets of the North).", "The right protection prayers stop most of its damage. The Wiki gives no share, so the estimate assumes a fifth still lands. Keep your distance from the melee form and run from the spikes. The ruby bolts' own effect is not counted."]
+    },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",

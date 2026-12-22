@@ -5086,6 +5086,34 @@
       "evidence": [
         "OSRS Wiki Sins of the Father (rev 15414134), Vanstrom Klause (rev 15414358), Blisterwood flail (rev 15403674), Kroy (rev 15344384), Nail beast (rev 15199688), Vampyre Juvinate (rev 15392016), Mutated Bloodveld (rev 15436625) and Damien Leucurte (rev 15374322), read 2026-12-21."
       ]
+    },
+    {
+      "stepId": "S9-157",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Secrets of the North: Evelot, the assassin in the salt mine, then the Strange Creature with a crossbow.",
+      "enemies": [
+        { "name": "Evelot", "level": 148, "maxHit": 34, "table": true },
+        { "name": "Assassin (Secrets of the North)", "level": 262, "maxHit": 39, "table": true },
+        { "name": "Strange Creature (Secrets of the North)", "level": 368, "maxHit": 32, "table": true }
+      ],
+      "lines": ["1.0", "1.2", "3.4", "4.0", "4.1"],
+      "assumptions": [
+        "No prayer is counted against Evelot, whose special turns it off, or the assassin, who swaps to the style you do not pray against. He is hurt only in his own smoke, assumed to be half of the fight.",
+        "The Strange Creature's 550 Hitpoints are split between its forms at the Phantom Muspah's 100 and 80 damage. Protection prayers are assumed to let a fifth of its damage through."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Magic hits the creature's melee form more often than a crossbow, which the Wiki also suggests."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.260.0: new quest; forms that share Hitpoints (fightMechanics.json phases) joined fightEstimate.ts for the Strange Creature."
+      ],
+      "evidence": [
+        "OSRS Wiki Secrets of the North (rev 15430818), Evelot, Assassin and Phantom Muspah, read 2026-12-22."
+      ]
     }
   ]
 }

@@ -268,6 +268,13 @@ describe('the opponents of a step (combat audit, 2.66.0)', () => {
     expect(stepFightNames(retiredStep('S4-03')!)).toEqual([]);
     // fightMechanics.json version: Between a Rock's scorpions and its avatar after 15 gold ore.
     expect(stepFightFoes(stepById.get('S9-113')!).map((f) => [f.name, f.combat])).toEqual([['Scorpion', 14], ['Arzinian Avatar of Ranging', 75]]);
+    // Forms that share one pool of Hitpoints split it (the Strange Creature's 550, and its shield of 75).
+    const forms = stepFightFoes(stepById.get('S9-157')!).filter((f) => f.name.startsWith('Strange Creature'));
+    expect(forms.map((f) => f.version)).toEqual(['Ranged', 'Melee', 'Shielded', 'Post-shield']);
+    expect(forms.reduce((n, f) => n + f.hitpoints, 0)).toBe(550 + 75);
+    // His bow is the rune crossbow, which needs Ranged 61.
+    const shot = (ranged: number) => estimateFight({ foe: forms[0], levels: { attack: 80, strength: 80, defence: 80, hitpoints: 80, prayer: 70, ranged }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } })!.cannot;
+    expect([shot(60), shot(61)]).toEqual(['Rune crossbow needs Ranged 61', undefined]);
   });
 });
 

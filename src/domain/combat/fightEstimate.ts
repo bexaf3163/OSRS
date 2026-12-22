@@ -285,7 +285,8 @@ function rollFight(input: FightInput): FightEstimate | null {
   // A spell cast in reach takes a cast an attack on the main opponent, which the step's runes pay for.
   const casts = mech?.spell && best ? spread(best.atkMean, best.atkVar, margin) : undefined;
   const unpaid = casts && inp.casts !== undefined && casts.high > inp.casts ? `the step's runes pay for ${inp.casts} casts of ${mech!.spell}; up to ${Math.ceil(casts.high)} may be needed` : undefined;
-  const cannot = (parts.includes('cannot') ? `your hits do not outpace ${foeLabel(foe)}'s regeneration with these levels and this weapon` : undefined) ?? unpaid;
+  const drawn = mech?.ammo?.level && (inp.levels.ranged ?? 0) < mech.ammo.level ? `${mech.ammo.bow} needs Ranged ${mech.ammo.level}` : undefined;
+  const cannot = drawn ?? (parts.includes('cannot') ? `your hits do not outpace ${foeLabel(foe)}'s regeneration with these levels and this weapon` : undefined) ?? unpaid;
   // A prayer that blocks every attack the foe can make at the player's distance: no damage while it is on.
   const prayer = mech?.prayer;
   const blocked = prayer && !prayer.leaves && !prayer.cut;
@@ -346,6 +347,8 @@ export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
   return stepFightNames(step).flatMap((n) => {
     const version = FIGHT_MECHANICS[n]?.version;
     const all = COMBAT_FOES.filter((f) => f.name === n && (!version || f.version === version));
+    const phases = FIGHT_MECHANICS[n]?.phases;
+    if (phases) return Object.entries(phases).flatMap(([form, hitpoints]) => all.filter((f) => f.version === form).map((f) => ({ ...f, hitpoints })));
     const free = all.filter((f) => !f.members);
     // A monster fought in consecutive forms (Witch's experiment) is every version, in order.
     return (free.length ? free : all).slice(0, FIGHT_MECHANICS[n]?.forms ? undefined : 1);

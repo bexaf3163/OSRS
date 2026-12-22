@@ -25665,6 +25665,55 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_battleaxe"
   },
   {
+    "id": 9185,
+    "nameEn": "Rune crossbow",
+    "examine": "A runite crossbow.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Rune_crossbow.png",
+    "value": 16200,
+    "highAlch": 9720,
+    "lowAlch": 6480,
+    "buyLocations": [
+      {
+        "shopName": "Crossbow Shop (Keldagrim)",
+        "location": "Keldagrim Palace",
+        "owner": "Hirko",
+        "price": 48600,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Crossbow Shop (Dwarven Mine)",
+        "location": "Dwarven Mines",
+        "owner": "Hura",
+        "price": 58320,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Crossbow Shop (White Wolf Mountain)",
+        "location": "White Wolf Mountain",
+        "owner": "Holoy",
+        "price": 58320,
+        "stock": 0,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Kree'arra",
+        "combatLevel": 580,
+        "rate": "8/127"
+      },
+      {
+        "monster": "Crazy archaeologist",
+        "combatLevel": 204,
+        "rate": "5/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rune_crossbow"
+  },
+  {
     "id": 1436,
     "nameEn": "Rune essence",
     "examine": "An unimbued rune.",

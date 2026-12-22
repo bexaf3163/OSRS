@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-142 stages: 114 retained, 27 revised, 0 with a branch, 1 deferred.
+143 stages: 115 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -150,6 +150,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-154 Barbarian Training | quest-fight | yes | Mithril dragon (304) | other | Mithril dragon | Shark 10 | Retain |
 | S9-155 Mage Arena II | quest-fight | yes | Porazdir (235), Justiciar Zachariah (348), Derwen (235) | other | Porazdir, Justiciar Zachariah, Derwen | Shark 15 | Retain |
 | S9-156 Sins of the Father | quest-fight | yes | Kroy (133), Nail beast (141), Vampyre Juvinate (Sins of the Father) (119), Mutated Bloodveld (123), Damien Leucurte (204), Vanstrom Klause (Sins of the Father) (459) | melee | Kroy, Nail beast, Vampyre Juvinate (Sins of the Father), Mutated Bloodveld, Damien Leucurte, Vanstrom Klause (Sins of the Father) | Shark 20 | Retain |
+| S9-157 Secrets of the North | quest-fight | yes | Evelot (148), Assassin (Secrets of the North) (262), Strange Creature (Secrets of the North) (368) | melee | Evelot, Assassin (Secrets of the North), Strange Creature (Secrets of the North) | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3364,4 +3365,27 @@ Changed:
 Evidence:
 
 - OSRS Wiki Sins of the Father (rev 15414134), Vanstrom Klause (rev 15414358), Blisterwood flail (rev 15403674), Kroy (rev 15344384), Nail beast (rev 15199688), Vampyre Juvinate (rev 15392016), Mutated Bloodveld (rev 15436625) and Damien Leucurte (rev 15374322), read 2026-12-21.
+
+## S9-157 Secrets of the North
+
+**Retain.** Secrets of the North: Evelot, the assassin in the salt mine, then the Strange Creature with a crossbow.
+
+Quest stage lines: 1.0, 1.2, 3.4, 4.0, 4.1.
+
+Assumptions:
+
+- No prayer is counted against Evelot, whose special turns it off, or the assassin, who swaps to the style you do not pray against. He is hurt only in his own smoke, assumed to be half of the fight.
+- The Strange Creature's 550 Hitpoints are split between its forms at the Phantom Muspah's 100 and 80 damage. Protection prayers are assumed to let a fifth of its damage through.
+
+Alternatives:
+
+- Magic hits the creature's melee form more often than a crossbow, which the Wiki also suggests.
+
+Changed:
+
+- 2.260.0: new quest; forms that share Hitpoints (fightMechanics.json phases) joined fightEstimate.ts for the Strange Creature.
+
+Evidence:
+
+- OSRS Wiki Secrets of the North (rev 15430818), Evelot, Assassin and Phantom Muspah, read 2026-12-22.
 
