@@ -61,8 +61,9 @@ export function combatLevel(l: Levels): number | null {
 const MELEE_WEIGHT: Readonly<Record<string, number>> = { attack: 0.325, strength: 0.325, defence: 0.25 };
 
 /** Attack, Strength and Defence levels that bring the combat level to `target`, each step buying the level with the least XP per combat point;
- * Hitpoints grows passively by 1.33 XP per 4 melee XP (OSRS Wiki /Hitpoints, as the gate counts it). Null when a level is unknown or 99s are not enough. */
-export function meleeTargets(l: Levels, target: number): Record<string, number> | null {
+ * Hitpoints grows passively by 1.33 XP per 4 melee XP (OSRS Wiki /Hitpoints, as the gate counts it). Null when a level is unknown or 99s are not enough.
+ * A Hitpoints level a quest asks for is reached the same way: nothing trains Hitpoints alone. */
+export function meleeTargets(l: Levels, target: number, hitpoints = 0): Record<string, number> | null {
   const raised: Record<string, number> = {};
   for (const skill of Object.keys(MELEE_WEIGHT)) {
     const level = l[skill];
@@ -73,9 +74,10 @@ export function meleeTargets(l: Levels, target: number): Record<string, number> 
   const cost = (s: string) => xpBetween(raised[s], raised[s] + 1) / MELEE_WEIGHT[s];
   let gained = 0;
   for (;;) {
-    const cb = combatLevel({ ...l, ...raised, hitpoints: levelForXp(hpXp + Math.floor(gained * 1.33 / 4)) });
+    const hp = levelForXp(hpXp + Math.floor(gained * 1.33 / 4));
+    const cb = combatLevel({ ...l, ...raised, hitpoints: hp });
     if (cb === null) return null;
-    if (cb >= target) return raised;
+    if (cb >= target && hp >= hitpoints) return raised;
     const open = Object.keys(raised).filter(s => raised[s] < MAX_LEVEL);
     if (!open.length) return null;
     const pick = open.reduce((a, b) => (cost(b) < cost(a) ? b : a));

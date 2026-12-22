@@ -57,6 +57,10 @@ describe('a combat level target', () => {
   });
   it('gives nothing when 99 melee levels are not enough', () => {
     expect(meleeTargets(levels, 126)).toBeNull();
+    // A Hitpoints level comes from the same melee training: enough of it, and no more than its last level.
+    const fresh = { attack: 1, strength: 1, defence: 1, hitpoints: 10, prayer: 1, ranged: 1, magic: 1 };
+    const got = meleeTargets(fresh, 0, 50)!, xp = Object.values(got).reduce((n, lv) => n + xpForLevel(lv), 0);
+    expect(levelForXp(xpForLevel(10) + Math.floor((xp * 1.33) / 4))).toBe(50);
   });
 });
 

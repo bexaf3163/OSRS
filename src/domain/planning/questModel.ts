@@ -121,12 +121,12 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     return result;
   }
 
-  /** A combat level is reached through the melee levels, so a combat target names those instead (meleeTargets); unreachable keeps it for the check. */
+  /** Combat and Hitpoints levels are reached through the melee levels, so their targets name those instead (meleeTargets); unreachable keeps them for the check. */
   function viaMelee(t: Readonly<Record<string, number>>, levelAt: (skill: string) => number): Record<string, number> {
-    const { combat } = t, rest: Record<string, number> = { ...t };
-    delete rest.combat;
-    const melee = combat === undefined ? null
-      : meleeTargets(Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'prayer', 'ranged', 'magic'].map(s => [s, levelAt(s)])), combat);
+    const { combat, hitpoints } = t, rest: Record<string, number> = { ...t };
+    delete rest.combat; delete rest.hitpoints;
+    const melee = combat === undefined && hitpoints === undefined ? null
+      : meleeTargets(Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'prayer', 'ranged', 'magic'].map(s => [s, levelAt(s)])), combat ?? 0, hitpoints);
     if (!melee) return { ...t };
     for (const [skill, min] of Object.entries(melee)) rest[skill] = Math.max(rest[skill] ?? 0, min);
     return rest;
@@ -144,7 +144,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       hardTargets[requirement.skill] = Math.max(hardTargets[requirement.skill] ?? 0, requirement.min);
     }
     const hardMelee = viaMelee(hardTargets, s => level(projection, s));
-    if (!('combat' in hardMelee)) delete hardTargets.combat;
+    for (const skill of ['combat', 'hitpoints']) if (!(skill in hardMelee)) delete hardTargets[skill];
     Object.assign(hardTargets, hardMelee);
     const unknownSkill = Object.keys(hardTargets).find(skill => levelOf(snapshot.player, skill) === undefined);
     if (unknownSkill) return check(quest, 'VERIFY', `Read your ${unknownSkill} level`, `Observed ${unknownSkill} level`);
