@@ -252,7 +252,7 @@ export function meleeUnsafe(m: TrainingMethod, state: PlayerState): string | nul
 }
 
 /** A rate with the kill it is built from: seconds and pieces of food a kill, in the named food. */
-type KillRate = ModelRate & { secondsPerKill: number; foodPerKill?: number; food?: string };
+type KillRate = ModelRate & { secondsPerKill: number; fightSeconds?: number; foodPerKill?: number; food?: string };
 
 /** One kill of the method's opponent in this style for this player, from the model the Skills page uses (the Money engine times
  * combat methods with it when its own melee estimate cannot use the worn weapon). Null when the model has no answer. */
@@ -261,6 +261,12 @@ export function killPace(m: TrainingMethod, skill: string, state: PlayerState, p
   const r = MELEE.has(skill) ? meleeRate(m.npcNames[0], skill as 'attack' | 'strength' | 'defence', state, prices, m.members)
     : skill === 'ranged' && m.kit === 'f2p-bow' ? rangedRate(m, state, prices) : null;
   return r ? { secondsPerKill: r.secondsPerKill, foodPerKill: r.foodPerKill ?? 0, food: r.food ?? null } : null;
+}
+
+/** Kills of a foe outside a melee method (a Slayer task, a reanimated head) in the worn kit, for the first melee skill still below 99. */
+export function ownMelee(foe: string, state: PlayerState, prices?: PriceView | null): KillRate | null {
+  const style = (['strength', 'attack', 'defence'] as const).find((s) => (levelOf(state, s) ?? 99) < 99);
+  return style ? meleeRate(foe, style, state, prices, true) : null;
 }
 
 /** Melee rates by what they read (opponent, style, mode, the melee levels and the kit worn for the fight), per price view: forecasts ask the same ones again and again. */
@@ -318,7 +324,7 @@ function meleeRateFresh(npc: string, skill: 'attack' | 'strength' | 'defence', s
       ...(potions ? [{ type: 'item' as const, name: PRAYER_POTION, count: Math.ceil(potions), refill: Math.ceil(potions) }] : []),
     ],
     basis: gear.weapon?.name ?? 'unarmed',
-    secondsPerKill: (best.totalMinutes.mid * 60) / best.kills, foodPerKill: best.food.mid / best.kills, food: food.name,
+    secondsPerKill: (best.totalMinutes.mid * 60) / best.kills, fightSeconds: best.secondsPerKill, foodPerKill: best.food.mid / best.kills, food: food.name,
   };
 }
 

@@ -10287,6 +10287,258 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Energy_potion"
   },
   {
+    "id": 13471,
+    "nameEn": "Ensouled chaos druid head",
+    "examine": "The druid's soul is still in here. I could reanimate it with Adept Reanimation.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ensouled_chaos_druid_head.png",
+    "value": 299,
+    "highAlch": 179,
+    "dropSources": [
+      {
+        "monster": "Elder Chaos druid",
+        "combatLevel": 129,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Chaos druid warrior",
+        "combatLevel": 37,
+        "rate": "1/25"
+      },
+      {
+        "monster": "Chaos druid",
+        "combatLevel": 13,
+        "rate": "1/35"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_chaos_druid_head"
+  },
+  {
+    "id": 13501,
+    "nameEn": "Ensouled demon head",
+    "examine": "The creature's soul is still in here. I could reanimate it with Expert Reanimation.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ensouled_demon_head.png",
+    "value": 527,
+    "highAlch": 316,
+    "dropSources": [
+      {
+        "monster": "Black demon#Regular",
+        "combatLevel": null,
+        "rate": "1/35"
+      },
+      {
+        "monster": "Black demon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/35"
+      },
+      {
+        "monster": "Greater demon#Regular",
+        "combatLevel": null,
+        "rate": "1/40"
+      },
+      {
+        "monster": "Greater demon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/40"
+      },
+      {
+        "monster": "Lesser demon#Regular",
+        "combatLevel": null,
+        "rate": "1/50"
+      },
+      {
+        "monster": "Lesser demon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/50"
+      },
+      {
+        "monster": "Skotizo",
+        "combatLevel": 321,
+        "rate": "1/10"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_demon_head"
+  },
+  {
+    "id": 13474,
+    "nameEn": "Ensouled giant head",
+    "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ensouled_giant_head.png",
+    "value": 319,
+    "highAlch": 191,
+    "dropSources": [
+      {
+        "monster": "Ice giant#Regular",
+        "combatLevel": null,
+        "rate": "1/21"
+      },
+      {
+        "monster": "Ice giant#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/21"
+      },
+      {
+        "monster": "Moss giant#Regular",
+        "combatLevel": null,
+        "rate": "1/24"
+      },
+      {
+        "monster": "Bryophyta#Members",
+        "combatLevel": null,
+        "rate": "1/24"
+      },
+      {
+        "monster": "Hill Giant",
+        "combatLevel": 28,
+        "rate": "1/25"
+      },
+      {
+        "monster": "Obor#Members",
+        "combatLevel": null,
+        "rate": "1/25"
+      },
+      {
+        "monster": "Fire giant",
+        "combatLevel": 104,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Moss Giant (Iorwerth Dungeon)",
+        "combatLevel": 84,
+        "rate": "1/24"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_giant_head"
+  },
+  {
+    "id": 13486,
+    "nameEn": "Ensouled horror head",
+    "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ensouled_horror_head.png",
+    "value": 403,
+    "highAlch": 241,
+    "dropSources": [
+      {
+        "monster": "Cave abomination",
+        "combatLevel": 206,
+        "rate": "Always"
+      },
+      {
+        "monster": "Cave horror",
+        "combatLevel": 80,
+        "rate": "1/30"
+      },
+      {
+        "monster": "Jungle horror",
+        "combatLevel": 70,
+        "rate": "1/40"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_horror_head"
+  },
+  {
+    "id": 13477,
+    "nameEn": "Ensouled ogre head",
+    "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ensouled_ogre_head.png",
+    "value": 338,
+    "highAlch": 202,
+    "dropSources": [
+      {
+        "monster": "Ogress Shaman",
+        "combatLevel": 82,
+        "rate": "1/30"
+      },
+      {
+        "monster": "Ogress Warrior",
+        "combatLevel": 82,
+        "rate": "1/30"
+      },
+      {
+        "monster": "Ogre",
+        "combatLevel": 53,
+        "rate": "1/30"
+      },
+      {
+        "monster": "Gorad",
+        "combatLevel": 68,
+        "rate": "1/30"
+      },
+      {
+        "monster": "City guard",
+        "combatLevel": 83,
+        "rate": "1/30"
+      },
+      {
+        "monster": "Enclave guard",
+        "combatLevel": 83,
+        "rate": "1/30"
+      },
+      {
+        "monster": "Ogre chieftain",
+        "combatLevel": 81,
+        "rate": "1/30"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_ogre_head"
+  },
+  {
+    "id": 13483,
+    "nameEn": "Ensouled troll head",
+    "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ensouled_troll_head.png",
+    "value": 384,
+    "highAlch": 230,
+    "dropSources": [
+      {
+        "monster": "Ice troll female#Variant 1",
+        "combatLevel": null,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Ice troll runt#Variant 1",
+        "combatLevel": null,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Ice troll male#Variant 1",
+        "combatLevel": null,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Ice troll runt#Variant 2",
+        "combatLevel": null,
+        "rate": "1/45"
+      },
+      {
+        "monster": "Ice troll male#Variant 2",
+        "combatLevel": null,
+        "rate": "1/45"
+      },
+      {
+        "monster": "Ice troll grunt",
+        "combatLevel": 100,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Ice troll",
+        "combatLevel": 124,
+        "rate": "1/20"
+      },
+      {
+        "monster": "Troll general",
+        "combatLevel": 113,
+        "rate": "1/28"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_troll_head"
+  },
+  {
     "id": 35,
     "nameEn": "Excalibur",
     "examine": "This used to belong to King Arthur.",

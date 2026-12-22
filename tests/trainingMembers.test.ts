@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { adviseTraining } from '../src/domain/training/trainingRouter';
+import { adviseTraining, trainingMethods } from '../src/domain/training/trainingRouter';
+import { processRate } from '../src/domain/training/processingRates';
 import { trainingEarners } from '../src/domain/training/trackedTraining';
 import { buildPlayerState } from '../src/domain/player/playerState';
 import { emptyProgress } from '../src/domain/persistence/progress';
@@ -21,6 +22,23 @@ describe('Members training methods from Wiki recipes', () => {
     const offered = [a.best, ...a.others].find((m) => m?.method.id === id);
     expect(offered?.method.xph?.[0]).toBeGreaterThan(0);
   });
+});
+
+it('ensouled heads are timed by the player own kills, under the wiki limit of 220 an hour', () => {
+  const heads = (level: number, weapon: string) => {
+    const stats = { ...Object.fromEntries(allLevelSkills.map((s) => [s.id, level])), hitpoints: level };
+    const gear = { equipment: [{ id: 0, name: weapon, slot: 'weapon' }], inventory: [], coins: 0, bankCoins: 2_000_000 };
+    const state = buildPlayerState({ mode: 'members', stats, progress: emptyProgress(), gear, questsDone: [], owned: null } as never);
+    return processRate(trainingMethods.find((m) => m.id === 'pr-heads')!, 'prayer', state, { prices } as never)!;
+  };
+  const weak = heads(45, 'Iron scimitar'), strong = heads(80, 'Dragon scimitar');
+  expect(strong.xph[1]).toBeGreaterThan(weak.xph[1]);
+  expect(strong.xph[1]).toBeLessThanOrEqual(220 * strong.xpPerAction!);
+  expect(strong.needs!.some((n) => n.type === 'item' && /^Ensouled .* head$/.test(n.name))).toBe(true);
+  expect(strong.costPerHour).toBeGreaterThan(0);
+  // Unread gear gives no kill time, so a method with a known pace is advised.
+  const unread = buildPlayerState({ mode: 'members', stats: { prayer: 43, magic: 75 }, progress: emptyProgress(), gear: null, questsDone: [], owned: null } as never);
+  expect(adviseTraining({ skill: 'prayer', target: 70, state: unread, mode: 'members', prices } as never).best!.method.xph).not.toBeNull();
 });
 
 it('one held ingredient does not raise what a method earns an hour', () => {

@@ -12491,6 +12491,138 @@
         "element": "fire",
         "percent": 100
       }
+    },
+    {
+      "name": "Reanimated chaos druid",
+      "combat": 0,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 8,
+      "strengthLevel": 8,
+      "defenceLevel": 12,
+      "magicLevel": 10,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Reanimated giant",
+      "combat": 0,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 18,
+      "strengthLevel": 22,
+      "defenceLevel": 26,
+      "magicLevel": 1,
+      "attackBonus": 18,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 6,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
+      "name": "Reanimated ogre",
+      "combat": 0,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 43,
+      "strengthLevel": 43,
+      "defenceLevel": 43,
+      "magicLevel": 1,
+      "attackBonus": 22,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "stab",
+      "maxHit": 8,
+      "speedTicks": 6,
+      "aggressive": true
+    },
+    {
+      "name": "Reanimated troll",
+      "combat": 0,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 40,
+      "strengthLevel": 75,
+      "defenceLevel": 40,
+      "magicLevel": 1,
+      "attackBonus": 20,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 10,
+        "magic": 200,
+        "ranged": 200
+      },
+      "attackStyle": "crush",
+      "maxHit": 11,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Reanimated horror",
+      "combat": 0,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 70,
+      "strengthLevel": 70,
+      "defenceLevel": 55,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "attackStyle": "crush",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Reanimated demon",
+      "combat": 0,
+      "members": true,
+      "hitpoints": 35,
+      "attackLevel": 68,
+      "strengthLevel": 70,
+      "defenceLevel": 71,
+      "magicLevel": 1,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -10,
+        "ranged": 0
+      },
+      "attackStyle": "slash",
+      "maxHit": 8,
+      "speedTicks": 4,
+      "aggressive": true
     }
   ]
 }

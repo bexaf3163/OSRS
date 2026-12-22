@@ -16,6 +16,7 @@ import { supplyPrice } from '../market/itemPrice';
 import { marketView, type PriceView } from '../market/quotes';
 import { matchStrict } from '../travel/locations';
 import { canWear, gearPieceByName } from '../combat/gearAdvisor';
+import { ownMelee } from '../combat/combatRates';
 import type { Market, ModelRate, RateSpot } from './methodRates';
 import type { TrainingMethod, MethodNeed } from './trainingRouter';
 import type { Point } from '../travel/travel';
@@ -42,6 +43,9 @@ interface Recipe {
   wholeBatch?: boolean; multiplierEvery?: number; access?: { carried: string; equipped: string }; station?: string;
   /** Cooked on a range only, never a fire (Plain pizza). */
   range?: boolean;
+  /** Each action raises this foe, which the player then kills (an ensouled head), at most this many an hour (the wiki guide). */
+  foe?: string;
+  mostPerHour?: number;
 }
 /** The processing registry: data/processing.json in the app; a test may pass its own (synthetic content never enters the app's data). */
 export interface ProcessingRegistry { stations: Station[]; recipes: Recipe[]; methods: Record<string, string[]> }
@@ -118,7 +122,10 @@ function recipeBag(r: Recipe, state: PlayerState, market: Market, method?: Train
   // One hand holds one staff: the worn one, then a held one, then one to buy. The other rune is bought.
   const staffRank = (i: { staff?: string }) => { const held = heldOf(state, i.staff!); return held.equipped > 0 ? 0 : held.presence === 'PRESENT' ? 1 : 2; };
   const substituted = staves.sort((a, b) => staffRank(a) - staffRank(b)).slice(0, 1);
-  const inputs = r.inputs.filter((i) => !substituted.includes(i)).map((i) => {
+  const fight = r.foe ? ownMelee(r.foe, state, market.prices) : undefined;
+  // shortcut: the food the melee model names, not the held kind; replace when foods share one healing need here.
+  const meals = fight?.foodPerKill ? [{ name: fight.food!, qty: fight.foodPerKill, stacks: false }] : [];
+  const inputs = [...r.inputs, ...meals].filter((i) => !substituted.includes(i)).map((i: Recipe['inputs'][number]) => {
     if (!i.anyOf?.length) return i;
     const names = [i.name, ...i.anyOf];
     const name = names.find((n) => (heldOf(state, n).total ?? 0) > 0)
@@ -137,7 +144,7 @@ function recipeBag(r: Recipe, state: PlayerState, market: Market, method?: Train
     const n = method?.needs?.find((n) => n.type === 'item' && (n.name === i.name || n.anyOf?.includes(i.name) || i.anyOf?.includes(n.name)));
     return n?.type === 'item' && n.count !== undefined && n.count > 0 ? [actionsForQuantity(i, n.count)] : [];
   });
-  const capacity = Math.min(r.batchSize ?? Infinity, ...planned, perAction > 0 ? Math.floor(free / perAction) : free);
+  const capacity = fight === null ? 0 : Math.min(r.batchSize ?? Infinity, ...planned, perAction > 0 ? Math.floor(free / perAction) : free);
   const needsAt = (actions: number): MethodNeed[] => [
     ...r.tools.map(name => ({ type: 'item' as const, name, count: 1 })),
     ...(lit ? [{ type: 'item' as const, name: 'Tinderbox', count: 1 }, { type: 'item' as const, name: 'Logs', count: 1 }] : []),
@@ -160,7 +167,7 @@ function recipeBag(r: Recipe, state: PlayerState, market: Market, method?: Train
       if (lo > 0) actions = lo;
     }
   }
-  return { actions, inputs, needs: needsAt(actions), capped: actions < capacity };
+  return { actions, inputs, needs: needsAt(actions), capped: actions < capacity, fightSeconds: fight?.fightSeconds ?? 0 };
 }
 
 /** Seconds to light one log for an own fire: 4 ticks an attempt at the normal log's Firemaking chance (data/processing.json fm-logs). */
@@ -171,14 +178,14 @@ function lightSeconds(state: PlayerState): number {
 }
 
 function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; lit?: boolean }, level: number, state: PlayerState, market: Market, coinRate: number | null, products: number, bagOf: (r: Recipe, lit?: boolean) => ReturnType<typeof recipeBag>): Option | null {
-  const { actions, inputs, needs, capped } = bagOf(r, at.lit);
+  const { actions, inputs, needs, capped, fightSeconds } = bagOf(r, at.lit);
   if (actions <= 0) return null;
   const chance = r.success ? skillChance(r.success.low, r.success.high, level) : r.chance ?? 1;
   // A retried action (a log that did not light) is tried again: the failures cost time, and every action ends in a success.
   const tries = r.retry ? 1 / chance : 1;
   const success = r.retry ? 1 : chance;
-  const seconds = (i: 0 | 1) => r.ticks * TICK * tries / (r.wholeBatch ? actions : 1) + (at.trip[i] * 60 + (at.lit ? lightSeconds(state) : 0) + (r.batchWaitTicks ?? 0) * TICK) / actions;
-  const perHour = (i: 0 | 1) => r.perHour ?? 3600 / seconds(i);
+  const seconds = (i: 0 | 1) => fightSeconds + r.ticks * TICK * tries / (r.wholeBatch ? actions : 1) + (at.trip[i] * 60 + (at.lit ? lightSeconds(state) : 0) + (r.batchWaitTicks ?? 0) * TICK) / actions;
+  const perHour = (i: 0 | 1) => r.perHour ?? Math.min(r.mostPerHour ?? Infinity, 3600 / seconds(i));
   const xph: [number, number] = [(r.xp * success * perHour(1)) / (1 + MARGIN), r.xp * success * perHour(0)];
   const done = (perHour(0) + perHour(1)) / 2;
   // Materials at the price to replace them; a material the player already holds costs what selling it would bring, so 62 rubies

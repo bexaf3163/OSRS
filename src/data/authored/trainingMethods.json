@@ -3862,6 +3862,26 @@
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Prayer_training"
     },
     {
+      "id": "pr-heads",
+      "skill": "prayer",
+      "from": 1,
+      "to": 99,
+      "name": "Ensouled heads at the Dark Altar",
+      "members": true,
+      "needs": [
+        { "type": "skill", "skill": "magic", "min": 41 },
+        { "type": "item", "name": "Ensouled giant head", "anyOf": ["Ensouled chaos druid head", "Ensouled ogre head", "Ensouled troll head", "Ensouled horror head", "Ensouled demon head"] }
+      ],
+      "act": "head|heads",
+      "effort": "medium",
+      "cost": "cost",
+      "risk": "low",
+      "where": "The Dark Altar north of Arceuus in Great Kourend",
+      "place": "Dark Altar",
+      "note": "Buy ensouled heads at the exchange. Speak to Tyss beside the Dark Altar for the Arceuus spellbook, which needs no quest. Drop a head near the altar, cast its Reanimation spell on it and kill the monster for the Prayer XP. The wiki guide's most is 220 heads an hour, and you also gain Magic and combat XP. Speak to Tyss again to get your old spellbook back.",
+      "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Prayer_training"
+    },
+    {
       "id": "sm-smelting",
       "skill": "smithing",
       "from": 1,

@@ -26,10 +26,13 @@ const FUNDING_FOES = (JSON.parse(readFileSync(`${root}src/data/authored/fundingM
 /** The monsters of Slayer tasks the Wiki gives no rate, whose kills time the task (slayerRates.ts, build-slayer.ts). */
 const SLAYER_FOES = Object.values((JSON.parse(readFileSync(`${root}src/data/generated/slayer.json`, 'utf8')) as { masters: Record<string, { tasks: { foe?: string }[] }> }).masters)
   .flatMap((m) => m.tasks.flatMap((t) => t.foe ?? []));
+/** Ensouled heads (processing.defs.json) are raised and killed for Prayer XP. */
+const RAISED_FOES = (JSON.parse(readFileSync(`${root}scripts/data/processing.defs.json`, 'utf8')) as { recipes: { reanimate?: { monster: string } }[] }).recipes
+  .flatMap((r) => r.reanimate ? [r.reanimate.monster] : []);
 const PAGES = [...new Set([...STEPS.flatMap((s) => [...(s.foes ?? []), ...(s.threats ?? [])]),
   ...METHODS.filter((m) => [m.skill].flat().some((s) => COMBAT.has(s))).flatMap((m) => m.npcNames ?? []), ...TRAINER_FOES, ...COMPANY,
   // A fight the route walks past (combat audit S3-02), so no step names it as its foe.
-  'Black Knight', ...FUNDING_FOES, ...SLAYER_FOES])];
+  'Black Knight', ...FUNDING_FOES, ...SLAYER_FOES, ...RAISED_FOES])];
 
 
 /** The infobox fields as written: "|hitpoints1 = 10". */
@@ -102,7 +105,8 @@ for (const page of PAGES) {
     // "∞" hitpoints (the Gemstone Crab): it never dies, so its fights are rated by damage dealt, not kills.
     const endless = plain(at('hitpoints', i)) === '∞';
     const row = {
-      combat: num(at('combat', i)), hitpoints: endless ? 0 : num(at('hitpoints', i)), attackLevel: num(at(shoots ? 'range' : 'att', i)), strengthLevel: num(at('str', i)),
+      // A raised monster has no combat level ("N/A").
+      combat: num(at('combat', i)) ?? (at('combat', i)?.trim() === 'N/A' ? 0 : null), hitpoints: endless ? 0 : num(at('hitpoints', i)), attackLevel: num(at(shoots ? 'range' : 'att', i)), strengthLevel: num(at('str', i)),
       defenceLevel: num(at('def', i)), magicLevel: num(at('mage', i)), attackBonus: num(at(shoots ? 'rngbns' : 'attbns', i)),
       stab: num(at('dstab', i)), slash: num(at('dslash', i)), crush: num(at('dcrush', i)), magic: num(at('dmagic', i)),
       maxHit: num(at('max hit', i)) ?? npcMaxHit(at('max hit', i), num(at('str', i)), num(at('strbns', i))),

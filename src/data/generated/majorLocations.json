@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki, the {{Map}} template in the article",
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "locations": {
     "Lumbridge": {
       "x": 3188,
@@ -643,6 +643,14 @@
         "Arceuus essence mine"
       ],
       "page": "Dense essence mine"
+    },
+    "Dark Altar": {
+      "x": 1716,
+      "y": 3883,
+      "plane": 0,
+      "label": "Dark Altar",
+      "kind": "landmark",
+      "page": "Dark Altar"
     },
     "Port Piscarilius": {
       "x": 1803,

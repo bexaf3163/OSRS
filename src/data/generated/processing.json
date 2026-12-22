@@ -181,6 +181,21 @@
       "members": false
     },
     {
+      "kind": "altar",
+      "objectNames": [
+        "Dark Altar"
+      ],
+      "label": "Dark Altar",
+      "place": {
+        "x": 1716,
+        "y": 3883,
+        "plane": 0,
+        "label": "Dark Altar"
+      },
+      "bank": "Arceuus Bank",
+      "members": true
+    },
+    {
       "kind": "fire",
       "objectNames": [
         "Fire"
@@ -2121,6 +2136,264 @@
       "output": null,
       "members": true,
       "source": "https://oldschool.runescape.wiki/w/Dagannoth_bones"
+    },
+    {
+      "id": "raise-chaos-druid",
+      "skill": "prayer",
+      "level": 1,
+      "xp": 584,
+      "ticks": 5,
+      "facility": "altar",
+      "station": "Dark Altar",
+      "tools": [],
+      "inputs": [
+        {
+          "name": "Ensouled chaos druid head",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Body rune",
+          "qty": 4,
+          "stacks": true
+        },
+        {
+          "name": "Nature rune",
+          "qty": 3,
+          "stacks": true
+        },
+        {
+          "name": "Soul rune",
+          "qty": 1,
+          "stacks": true
+        }
+      ],
+      "output": null,
+      "requires": [
+        {
+          "skill": "magic",
+          "level": 41
+        }
+      ],
+      "foe": "Reanimated chaos druid",
+      "mostPerHour": 220,
+      "members": true,
+      "source": "https://oldschool.runescape.wiki/w/Ensouled_chaos_druid_head"
+    },
+    {
+      "id": "raise-giant",
+      "skill": "prayer",
+      "level": 1,
+      "xp": 650,
+      "ticks": 5,
+      "facility": "altar",
+      "station": "Dark Altar",
+      "tools": [],
+      "inputs": [
+        {
+          "name": "Ensouled giant head",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Body rune",
+          "qty": 4,
+          "stacks": true
+        },
+        {
+          "name": "Nature rune",
+          "qty": 3,
+          "stacks": true
+        },
+        {
+          "name": "Soul rune",
+          "qty": 1,
+          "stacks": true
+        }
+      ],
+      "output": null,
+      "requires": [
+        {
+          "skill": "magic",
+          "level": 41
+        }
+      ],
+      "foe": "Reanimated giant",
+      "mostPerHour": 220,
+      "members": true,
+      "source": "https://oldschool.runescape.wiki/w/Ensouled_giant_head"
+    },
+    {
+      "id": "raise-ogre",
+      "skill": "prayer",
+      "level": 1,
+      "xp": 716,
+      "ticks": 5,
+      "facility": "altar",
+      "station": "Dark Altar",
+      "tools": [],
+      "inputs": [
+        {
+          "name": "Ensouled ogre head",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Body rune",
+          "qty": 4,
+          "stacks": true
+        },
+        {
+          "name": "Nature rune",
+          "qty": 3,
+          "stacks": true
+        },
+        {
+          "name": "Soul rune",
+          "qty": 1,
+          "stacks": true
+        }
+      ],
+      "output": null,
+      "requires": [
+        {
+          "skill": "magic",
+          "level": 41
+        }
+      ],
+      "foe": "Reanimated ogre",
+      "mostPerHour": 220,
+      "members": true,
+      "source": "https://oldschool.runescape.wiki/w/Ensouled_ogre_head"
+    },
+    {
+      "id": "raise-troll",
+      "skill": "prayer",
+      "level": 1,
+      "xp": 780,
+      "ticks": 5,
+      "facility": "altar",
+      "station": "Dark Altar",
+      "tools": [],
+      "inputs": [
+        {
+          "name": "Ensouled troll head",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Body rune",
+          "qty": 4,
+          "stacks": true
+        },
+        {
+          "name": "Nature rune",
+          "qty": 3,
+          "stacks": true
+        },
+        {
+          "name": "Soul rune",
+          "qty": 1,
+          "stacks": true
+        }
+      ],
+      "output": null,
+      "requires": [
+        {
+          "skill": "magic",
+          "level": 41
+        }
+      ],
+      "foe": "Reanimated troll",
+      "mostPerHour": 220,
+      "members": true,
+      "source": "https://oldschool.runescape.wiki/w/Ensouled_troll_head"
+    },
+    {
+      "id": "raise-horror",
+      "skill": "prayer",
+      "level": 1,
+      "xp": 832,
+      "ticks": 5,
+      "facility": "altar",
+      "station": "Dark Altar",
+      "tools": [],
+      "inputs": [
+        {
+          "name": "Ensouled horror head",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Body rune",
+          "qty": 4,
+          "stacks": true
+        },
+        {
+          "name": "Nature rune",
+          "qty": 3,
+          "stacks": true
+        },
+        {
+          "name": "Soul rune",
+          "qty": 1,
+          "stacks": true
+        }
+      ],
+      "output": null,
+      "requires": [
+        {
+          "skill": "magic",
+          "level": 41
+        }
+      ],
+      "foe": "Reanimated horror",
+      "mostPerHour": 220,
+      "members": true,
+      "source": "https://oldschool.runescape.wiki/w/Ensouled_horror_head"
+    },
+    {
+      "id": "raise-demon",
+      "skill": "prayer",
+      "level": 1,
+      "xp": 1170,
+      "ticks": 5,
+      "facility": "altar",
+      "station": "Dark Altar",
+      "tools": [],
+      "inputs": [
+        {
+          "name": "Ensouled demon head",
+          "qty": 1,
+          "stacks": false
+        },
+        {
+          "name": "Nature rune",
+          "qty": 3,
+          "stacks": true
+        },
+        {
+          "name": "Blood rune",
+          "qty": 1,
+          "stacks": true
+        },
+        {
+          "name": "Soul rune",
+          "qty": 2,
+          "stacks": true
+        }
+      ],
+      "output": null,
+      "requires": [
+        {
+          "skill": "magic",
+          "level": 72
+        }
+      ],
+      "foe": "Reanimated demon",
+      "mostPerHour": 220,
+      "members": true,
+      "source": "https://oldschool.runescape.wiki/w/Ensouled_demon_head"
     },
     {
       "id": "enchant-sapphire-amulet",
@@ -5893,6 +6166,14 @@
       "libation-dragon-bones",
       "libation-wyvern-bones",
       "libation-dagannoth-bones"
+    ],
+    "pr-heads": [
+      "raise-chaos-druid",
+      "raise-giant",
+      "raise-ogre",
+      "raise-troll",
+      "raise-horror",
+      "raise-demon"
     ]
   }
 }

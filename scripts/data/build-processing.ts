@@ -16,6 +16,8 @@ const OUT = `${root}src/data/generated/processing.json`;
 
 type Kind = 'furnace' | 'anvil' | 'fire' | 'altar';
 interface StationDef { objectName?: string; kind: Kind; page: string; row?: string; location?: string; near?: string; bank?: string;
+  /** An altar in the open, with no ruins to enter (the Dark Altar). */
+  open?: boolean;
   /** A fire the player lights a few tiles from a bank (the Grand Exchange, where its building forbids fires): bankTiles away from it. */
   lit?: boolean; bankTiles?: number;
   /** A range from the page's list of the ranges closest to a bank ("* 22 spaces - [[Al Kharid]] - Range north of bank"): the tiles come from that line. */
@@ -39,6 +41,8 @@ interface RecipeDef { id: string; page: string; skill: string; facility: Kind | 
   wholeBatch?: boolean;
   /** A worn item that makes every action succeed (Ring of forging: iron bars), proven by its page; one charge per action. */
   forging?: { item: string; evidence: string };
+  /** An ensouled head (the page) raised by this spell at the Dark Altar and killed; the guide gives the most an hour. */
+  reanimate?: { spell: string; monster: string; guide: string; evidence: string; perHour: number };
   /** Batch size is an app preparation choice. Work/wait ticks must match the Wiki recipe's timing note and total. */
   batch?: { size: number; workTicks: number; waitTicks: number; workEvidence: string; waitEvidence: string }; successLabel?: string;
   /** An instant action (its recipe has 0 ticks, like cleaning a herb) takes the guide sentence's count per hour as its pace. */
@@ -91,6 +95,11 @@ for (const s of defs.stations) {
   if (s.kind === 'altar') {
     const box = templates(text, 'Infobox Scenery')[0] ?? {};
     const at = mapPoint(box.map ?? '');
+    if (s.open) {
+      if (!at || !s.bank || places[s.bank]?.kind !== 'bank' || chebyshev(at, places[s.bank]) > 500) { fail(s.page, 'altar map or bank is missing'); continue; }
+      stations.push({ kind: s.kind, objectNames, label: s.page, place: { ...at, label: s.page }, bank: s.bank, members: /^yes$/i.test(box.members ?? '') });
+      continue;
+    }
     const outside = templates(text, 'Map').find((m) => /mysterious ruins/i.test(m.caption ?? ''));
     const entry = outside ? mapPoint(`{{Map|x=${outside.x}|y=${outside.y}}}`) : null;
     const portals = templates(await page('Portal (Runecrafting)'), 'Infobox Scenery')[0] ?? {};
@@ -179,6 +188,17 @@ for (const d of defs.recipes) {
       output: { name: plain(mat.output1), qty: num(mat.output1quantity) || 1 }, batchSize: s.batchSize,
       requires: [{ skill: (mat.skill1 ?? '').toLowerCase(), level: num(mat.skill1lvl) }], members: /^yes$/i.test(box.members ?? ''),
       source: `https://oldschool.runescape.wiki/w/${encodeURIComponent(s.page.replace(/ /g, '_'))}` });
+    continue;
+  }
+  if (d.reanimate) {
+    const q = d.reanimate, box = templates(await wikitext(q.spell), 'Infobox Spell')[0] ?? {}, runes = templates(box.cost ?? '', 'RuneReq')[0] ?? {};
+    const prayer = templates(await wikitext(q.monster), 'Prayer info')[0] ?? {}, guided = plain(await page(q.guide)).includes(q.evidence) && q.evidence.includes(`${q.perHour}`);
+    if (!guided || !(num(box.level)! > 0) || !(num(box.speed)! > 0) || !(num(prayer.xp)! > 0) || !Object.keys(runes).length) { fail(d.id, 'spell, Prayer XP or guide evidence incomplete'); continue; }
+    const inputs = [{ name: plain(d.page), qty: 1, stacks: await stacks(d.page) }];
+    for (const [rune, qty] of Object.entries(runes)) inputs.push({ name: `${rune} rune`, qty: num(qty)!, stacks: await stacks(`${rune} rune`) });
+    recipes.push({ id: d.id, skill: d.skill, level: num(prayer.level) ?? 1, xp: num(prayer.xp), ticks: num(box.speed), facility: d.facility, station: 'Dark Altar', tools: [], inputs, output: null,
+      requires: [{ skill: 'magic', level: num(box.level)! }], foe: q.monster, mostPerHour: q.perHour, members: true,
+      source: `https://oldschool.runescape.wiki/w/${encodeURIComponent(d.page.replace(/ /g, '_'))}` });
     continue;
   }
   if (d.alch) {

@@ -93,6 +93,7 @@ const PLACES: [string, Kind, string[], string?][] = [
   ['Locus Oasis', 'landmark', []],
   ['Volcanic Mine', 'landmark', []],
   ['Dense essence mine', 'mine', ['Arceuus essence mine']],
+  ['Dark Altar', 'landmark', []],
   ['Port Piscarilius', 'city', []],
   ['Aldarin', 'city', []],
   ['Civitas illa Fortis', 'city', ['Civitas']],
