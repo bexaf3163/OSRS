@@ -28,7 +28,9 @@ export function preflightItems(step: Step): PreflightItem[] {
       const alt = alternativesOf(i.nameEn, i.anyOf);
       const dose = doseKind(i.nameEn);
       return {
-        nameEn: i.nameEn, id: i.wikiItemId, count: n ?? 1, exact: n !== null, heals: i.heals, ...(alt.length ? { alt } : {}),
+        nameEn: i.nameEn, id: i.wikiItemId, count: n ?? 1, exact: n !== null,
+        // A healing potion (Saradomin brew) is counted in doses, not as pieces of food.
+        heals: dose ? undefined : i.heals, ...(alt.length ? { alt } : {}),
         ...(i.equip ? { equip: true } : {}),
         ...(i.totalAmount !== undefined && n !== null && i.totalAmount > n ? { total: i.totalAmount } : {}),
         ...(dose ? { doses: (n ?? 1) * dose.per } : {}),

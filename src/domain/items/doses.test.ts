@@ -180,6 +180,15 @@ describe('one result on every screen', () => {
     expect(hold).toMatchObject({ required: 4, owned: 4, buy: 0, status: 'SUFFICIENT' });
   });
 
+  it('a potion that heals is counted in doses too, not as pieces of food', () => {
+    // Watchtower bought about 45 Saradomin brews for a need of 12.
+    const steps = [step('A', [item('Saradomin brew(4)', 12, { heals: 16 })])];
+    const o: OwnedState = { bankSeen: true, items: new Map([[nameKey('Saradomin brew(4)'), { name: 'Saradomin brew(4)', carried: 12, noted: 0, bank: 0 }]]) };
+    expect(holdingFor(aggregateShopping(steps).required[0], o)).toMatchObject({ required: 48, owned: 48, buy: 0, status: 'SUFFICIENT' });
+    expect(planOneTrip(steps, emptyProgress(), 'A', state(o)).lines[0]).toMatchObject({ status: 'HAVE', toGet: 0 });
+    expect(evaluatePreflight(preflightItems(steps[0]), o).rows[0]).toMatchObject({ have: 48, state: 'IN_BAG_READY' });
+  });
+
   it('the bank withdrawal names the exact potions, largest first', () => {
     expect(takeFromBank('Strength potion', [
       { size: 4, bag: 0, noted: 0, bank: 2 }, { size: 3, bag: 0, noted: 0, bank: 1 }, { size: 2, bag: 0, noted: 0, bank: 0 }, { size: 1, bag: 0, noted: 0, bank: 5 },

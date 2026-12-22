@@ -126,10 +126,11 @@ function collect(
       if (!carryOver) {
         const alternatives = [...new Map((item.anyOf ?? []).filter(n => nameKey(n) !== name).map(n => [nameKey(n), n])).values()];
         if (acc.perStep.size === 0) {
-          acc.line.heals = item.heals;
+          // Doses are not food pieces: 12 brews held read as 12 of 48 doses, and the plan bought 45.
+          acc.line.heals = dose ? undefined : item.heals;
           acc.line.anyOf = alternatives;
         } else {
-          if (acc.line.heals !== item.heals) acc.line.heals = undefined;
+          if (dose || acc.line.heals !== item.heals) acc.line.heals = undefined;
           const accepted = new Set(alternatives.map(nameKey));
           acc.line.anyOf = (acc.line.anyOf ?? []).filter(n => accepted.has(nameKey(n)));
         }
