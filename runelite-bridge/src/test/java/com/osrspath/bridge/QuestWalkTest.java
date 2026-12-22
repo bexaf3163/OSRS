@@ -82,6 +82,27 @@ public class QuestWalkTest
 		return Navigation.layer(y) != 0 && !Navigation.isInstanced(x, y) && Portals.pick(3222, 3218, x, y) == null;
 	}
 
+	/** As above, and no earlier line of the quest names an entrance either. */
+	private static boolean noWayIn(JsonObject quest, JsonObject stage, int at, int x, int y)
+	{
+		if (!noWayIn(x, y))
+		{
+			return false;
+		}
+		List<TargetStages.StageStep> stages = new ArrayList<>();
+		for (JsonElement e : quest.getAsJsonArray("stages"))
+		{
+			TargetStages.StageStep s = new TargetStages.StageStep();
+			s.setSteps(lines(e.getAsJsonObject()));
+			stages.add(s);
+			if (e.equals(stage))
+			{
+				return Portals.entrance(stages, stages.size() - 1, at, x, y, 0) == null;
+			}
+		}
+		return true;
+	}
+
 	@Test
 	public void everyStepOfEveryQuestHasAPlaceAndAWayThere() throws Exception
 	{
@@ -124,7 +145,7 @@ public class QuestWalkTest
 					}
 					places.add(place);
 					// A way out (exit the basement, leave the ship) is taken from inside: there is nothing to enter.
-					if (!leaf.matches("^(exit|leave)[A-Z].*") && noWayIn(place[0], place[1]))
+					if (!leaf.matches("^(exit|leave)[A-Z].*") && noWayIn(quest, stageFor(quest, value), Math.max(0, at), place[0], place[1]))
 					{
 						noWayIn.add(id + "@" + value + " " + leaf + " [" + place[0] + "," + place[1] + "," + place[2] + "]");
 					}
@@ -159,9 +180,10 @@ public class QuestWalkTest
 			}
 			for (JsonElement st : q.getValue().getAsJsonObject().getAsJsonArray("stages"))
 			{
-				for (TargetStages.StageLine l : lines(st.getAsJsonObject()))
+				List<TargetStages.StageLine> ls = lines(st.getAsJsonObject());
+				for (TargetStages.StageLine l : ls)
 				{
-					if (l.hasPoint() && noWayIn(l.getX(), l.getY()))
+					if (l.hasPoint() && noWayIn(q.getValue().getAsJsonObject(), st.getAsJsonObject(), ls.indexOf(l), l.getX(), l.getY()))
 					{
 						noWayIn.add(q.getKey() + "#" + st.getAsJsonObject().get("at").getAsInt() + " " + (l.getK() == null ? l.getT() : l.getK())
 							+ " [" + l.getX() + "," + l.getY() + "," + l.getPlane() + "]");
@@ -188,6 +210,7 @@ public class QuestWalkTest
 	{
 		Path file = Paths.get(System.getProperty("osrsPath.steps", "../src/data/authored/steps.json"));
 		JsonArray steps = new Gson().fromJson(new String(Files.readAllBytes(file), StandardCharsets.UTF_8), JsonArray.class);
+		JsonObject quests = read("osrsPath.stages", "../src/data/authored/questStages.json").getAsJsonObject("quests");
 		TreeSet<String> missing = new TreeSet<>();
 		int off = 0;
 		for (JsonElement e : steps)
@@ -212,7 +235,9 @@ public class QuestWalkTest
 				if (Navigation.layer(y) != 0)
 				{
 					off++;
-					if (noWayIn(x, y))
+					// A quest whose first line is the entrance itself leads the player in.
+					JsonObject quest = quests.getAsJsonObject(s.get("id").getAsString());
+					if (quest == null ? noWayIn(x, y) : noWayIn(quest, stageFor(quest, 0), 1, x, y))
 					{
 						missing.add(s.get("id").getAsString() + " [" + x + "," + y + "]");
 					}

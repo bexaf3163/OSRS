@@ -233,8 +233,26 @@ final class PluginNavigation
 		Portals.Portal p = Navigation.layer(pos.getY()) != Navigation.layer(base.getY()) ? Portals.pick(pos.getX(), pos.getY(), base.getX(), base.getY())
 			// Another floor of the same place: the staircase or ladder, not "a floor up" with nothing to climb.
 			: pos.getPlane() != base.getPlane() ? Portals.pickFloor(pos.getX(), pos.getY(), pos.getPlane(), base.getX(), base.getY(), base.getPlane()) : null;
+		if (p == null)
+		{
+			p = questEntrance(pos, base);
+		}
 		setPortal(p);
 		return p == null ? base : new WorldPoint(p.getX(), p.getY(), p.getPlane());
+	}
+
+	/** The quest's own entrance for a player on the surface; a target the player chose keeps the plain message. */
+	private Portals.Portal questEntrance(WorldPoint pos, WorldPoint base)
+	{
+		TargetStages.Stage st = PluginQuests.stageOf(plugin.target);
+		if (st == null || Navigation.layer(pos.getY()) != 0 || Navigation.layer(base.getY()) == 0 || plugin.navTarget != null && !plugin.quests.navSticky
+			|| plugin.client.getTopLevelWorldView().isInstance())
+		{
+			return null;
+		}
+		Integer value = plugin.quests.stageValue(st);
+		return value == null ? null
+			: Portals.entrance(st.getStages(), st.indexFor(value), plugin.quests.stageTracker.cursor(), base.getX(), base.getY(), base.getPlane());
 	}
 
 	/** The target and the player's tile the last way was picked for. */

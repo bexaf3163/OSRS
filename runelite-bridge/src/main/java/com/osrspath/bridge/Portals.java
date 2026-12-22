@@ -23,8 +23,9 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 final class Portals
 {
-	/** How far from a way's far end a target may be and still be "this way's area". */
-	static final int AREA_REACH = 400;
+	/** How far from a way's far end a target may be and still be "this way's area": separate areas lie closer together than dungeons. */
+	static final int AREA_REACH = 64;
+	static final int DUNGEON_REACH = 120;
 	/** How far a way out may be from a player inside: the same dungeon. */
 	static final int EXIT_REACH = 250;
 	/** How far from the target a staircase or ladder may come out and still be the way up to its floor: the same building. */
@@ -172,7 +173,7 @@ final class Portals
 				if (to != 0)
 				{
 					double d = Math.hypot(p.getToX() - tx, p.getToY() - ty);
-					if (d > AREA_REACH)
+					if (d > (to == 1 ? AREA_REACH : DUNGEON_REACH))
 					{
 						continue;
 					}
@@ -204,6 +205,27 @@ final class Portals
 	static Portal pick(int px, int py, int tx, int ty)
 	{
 		return pick(all(), px, py, tx, ty);
+	}
+
+	/**
+	 * With no known way in: the quest's last surface line before the current one, which names the entrance (Mourning's End Part II's temple got a
+	 * staircase in Varrock, 2026-12-22). null when no line does.
+	 */
+	static Portal entrance(List<TargetStages.StageStep> stages, int stage, int cursor, int tx, int ty, int tplane)
+	{
+		for (int s = stage; s >= 0; s--)
+		{
+			List<TargetStages.StageLine> lines = stages.get(s).getSteps();
+			for (int i = lines == null ? -1 : s < stage ? lines.size() - 1 : Math.min(cursor, lines.size()) - 1; i >= 0; i--)
+			{
+				TargetStages.StageLine l = lines.get(i);
+				if (l.hasPoint() && Navigation.layer(l.getY()) == 0)
+				{
+					return new Portal(l.getX(), l.getY(), l.getPlane(), tx, ty, tplane, 0, "", "");
+				}
+			}
+		}
+		return null;
 	}
 
 	/**

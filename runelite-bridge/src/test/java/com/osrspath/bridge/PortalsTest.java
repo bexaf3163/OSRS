@@ -87,6 +87,31 @@ public class PortalsTest
 		assertNull(Portals.pick(ways, 0, 0, 100, 6600));
 	}
 
+	/** Mourning's End Part II's temple lies 200 tiles from the nearest known area: its own quest names the entrance. */
+	@Test
+	public void anUnknownAreaIsEnteredWhereTheQuestSays()
+	{
+		assertNull(Portals.pick(3222, 3218, 1900, 4640));
+		TargetStages.StageStep first = new TargetStages.StageStep();
+		first.setSteps(Arrays.asList(line(2551, 3322), line(2032, 4636)));
+		TargetStages.StageStep second = new TargetStages.StageStep();
+		second.setSteps(Arrays.asList(line(1900, 4640), line(2600, 3300)));
+		List<TargetStages.StageStep> stages = Arrays.asList(first, second);
+		Portals.Portal p = Portals.entrance(stages, 1, 0, 1900, 4640, 0);
+		assertEquals(2551, p.getX());
+		assertEquals("Way in", p.label());
+		assertNull(Portals.entrance(stages, 0, 0, 1900, 4640, 0));
+	}
+
+	private static TargetStages.StageLine line(int x, int y)
+	{
+		TargetStages.StageLine l = new TargetStages.StageLine();
+		l.setX(x);
+		l.setY(y);
+		l.setPlane(0);
+		return l;
+	}
+
 	/** "A floor up" with nothing to climb: the staircase that comes out next to the target (Lumbridge Castle's bank floor from the courtyard). */
 	@Test
 	public void aFloorUpIsReachedByTheStairsOfTheTargetsBuilding()
