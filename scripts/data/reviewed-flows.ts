@@ -795,7 +795,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Fairytale I - Growing Pains': { revision: 15432795, flow: { consumes: [{ name: 'Secateurs', count: 1 }],
     receives: [{ name: 'Magic secateurs', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Harpert takes the coins, the tablet enchants the sickle and the rod becomes the flail. Vertida kills the abomination.
-  'A Taste of Hope': { revision: 15438845, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [],
+  'A Taste of Hope': { revision: 15438845, flow: { consumes: [{ name: 'Coins', count: 1000 }, { name: 'Emerald', count: 1 }, { name: 'Enchant emerald or jade', count: 1 }], receives: [{ name: 'Ivandis flail', count: 1, when: 'complete' }],
     unknownItems: ['Rod of Ivandis'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The crossbow and mith grapple only cross the river and are kept; the key, discs and crystal chime are made or found in the quest.
   'The Path of Glouphrie': { revision: 15438957, flow: { consumes: [], receives: [], unknownItems: ['Key (Tree Gnome Village Dungeon)', 'Crystal chime'],
@@ -835,4 +835,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // The runes pay for 100 casts of each god spell in the arena and the followers' casts; two staves cost 80,000 coins each. The symbol and the remains stay in the quest; the imbued cape is the chosen god's.
   'Mage Arena II': { revision: 15411195, flow: { consumes: [{ name: 'Coins', count: 160000 }, { name: 'Blood rune', count: 960 }, { name: 'Fire rune', count: 1120 }, { name: 'Air rune', count: 1440 }], receives: [],
     unknownItems: ['Enchanted symbol', "Justiciar's hand", "Demon's heart", "Ent's roots"], uncertainReceipts: ['Imbued saradomin cape', 'Imbued guthix cape', 'Imbued zamorak cape'], partialDelivery: false, fromStartOnly: false } },
+  // Polmafi turns the Vyrewatch outfit into the noble one, Lvl-3 Enchant makes the ruby sickle and the Blisterwood sickle turns the Ivandis flail into the Blisterwood flail.
+  'Sins of the Father': { revision: 15414134, flow: { consumes: [{ name: 'Vyrewatch top', count: 1 }, { name: 'Vyrewatch legs', count: 1 }, { name: 'Vyrewatch shoes', count: 1 },
+    { name: 'Ruby', count: 1 }, { name: 'Cosmic rune', count: 1 }, { name: 'Fire rune', count: 5 }, { name: 'Ivandis flail', count: 1 }], receives: [{ name: 'Blisterwood flail', count: 1, when: 'complete' }],
+    unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

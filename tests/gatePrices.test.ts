@@ -28,8 +28,8 @@ const QUEST_GIVEN = new Set(['Ghostspeak amulet', 'Steamforge brew', 'Dwarven st
   "M'speak amulet", 'Karamjan monkey greegree', 'Gorilla greegree', 'Ninja monkey greegree', 'Zombie monkey greegree',
   // Devious Minds: the abyssal walkers drop the large pouch (an item-only money method).
   'Large pouch',
-  // A Taste of Hope: Veliaf hands the rod back.
-  'Rod of Ivandis',
+  // A Taste of Hope: Veliaf hands the rod back, and the rod becomes the flail that Sins of the Father turns into the Blisterwood flail.
+  'Rod of Ivandis', 'Ivandis flail',
   // Mage Arena II: the Chamber Guardian in the arena bank hands over the god staves.
   'Saradomin staff', 'Guthix staff', 'Zamorak staff',
   // The Path of Glouphrie: the dungeon key and the crystal chime are found or made in the quest.

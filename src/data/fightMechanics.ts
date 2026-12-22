@@ -12,7 +12,9 @@ export interface FightMechanics {
   /** Items the killing blow needs in the inventory. */
   finisher?: string[];
   /** The weapon the fight must be done with, and what it multiplies the damage dealt by. */
-  weapon?: { item: string; damageMultiplier: number };
+  weapon?: { item: string; damageMultiplier: number; accuracy?: number };
+  /** A worn item that strengthens the hits on this foe, counted when the step carries it (Efaritay's aid against vampyres). */
+  aid?: { item: string; damage: number; accuracy: number };
   /** Opponents that must be dealt with first (single-way combat). */
   company?: { foe: string; version?: string }[];
   /** A telegraphed attack after every afterAttacks basic ones: a share of the player's Hitpoints level, up to maxHit. */

@@ -106,7 +106,7 @@ export interface MeleeResult {
   speed: number;
 }
 
-export interface Prayers { attack?: number; strength?: number }
+export interface Prayers { attack?: number; strength?: number; /** Multiplies the attack roll itself (an item's accuracy bonus). */ accuracy?: number }
 
 /** Damage with one style. All roundings as on the wiki: down, at each step. target — the target's defence. */
 export function meleeHit(
@@ -116,7 +116,7 @@ export function meleeHit(
   const effStr = Math.floor(lv.strength * (prayers.strength ?? 1)) + (style === 'aggressive' ? 3 : 0) + 8;
   const maxHit = Math.floor((effStr * (strengthBonus + 64) + 320) / 640);
   const effAtt = Math.floor(lv.attack * (prayers.attack ?? 1)) + (style === 'accurate' ? 3 : 0) + 8;
-  const attRoll = effAtt * (attackBonus + 64);
+  const attRoll = Math.floor(effAtt * (attackBonus + 64) * (prayers.accuracy ?? 1));
   const defRoll = (target.defenceLevel + 9) * (target.defenceBonus + 64);
   const hitChance = attRoll > defRoll ? 1 - (defRoll + 2) / (2 * (attRoll + 1)) : attRoll / (2 * (defRoll + 1));
   const perAttack = hitChance * (maxHit / 2 + 1 / (maxHit + 1));

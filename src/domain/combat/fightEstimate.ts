@@ -113,6 +113,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
   const carried = (mech?.carried ?? []).filter((c) => held(inp.carried, c.item));
   const weapon = mech?.ammo ? null : mech?.weapon ? gearPieceByName(mech.weapon.item) : inp.weapon;
   if (mech?.melee && shootsOnly(weapon)) return null;
+  const aid = mech?.aid && held(inp.carried, mech.aid.item) ? mech.aid : null;
   const drain = (key: 'hitpoints' | 'attack' | 'strength' | 'defence') => carried.reduce((n, c) => n + (c.drain[key] ?? 0), 0);
   const restoreTicks = carried.length ? Math.min(...carried.map((c) => c.restoreTicks)) : Infinity;
   const bonus = carried.reduce((n, c) => n + (c.maxHitBonus ?? 0), 0);
@@ -130,10 +131,10 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
     for (let pass = 0, restored = 0; pass < 6; pass++) {
       const level = (now: number, lost: number) => Math.min(now, Math.max(0, now - lost) + restored);
       const weakened = { ...foe, attackLevel: level(foe.attackLevel, drain('attack')), defenceLevel: level(foe.defenceLevel, drain('defence')) };
-      const hit = playerHit(inp, weapon, style, weakened, mech?.ammo, mech?.spell);
+      const hit = playerHit(inp, weapon, style, weakened, mech?.ammo, mech?.spell, (mech?.weapon?.accuracy ?? 1) * (aid?.accuracy ?? 1));
       if (!hit) { settled = null; break; }
       const max = hit.maxHit + bonus;
-      let hp = Math.ceil(Math.max(1, foe.hitpoints + (mech?.heals ?? 0) - drain('hitpoints')) / multiplier);
+      let hp = Math.ceil(Math.max(1, foe.hitpoints + (mech?.heals ?? 0) - drain('hitpoints')) / (multiplier * (aid?.damage ?? 1)));
       if (mech?.regenTicks) {
         // The player's mean damage a tick (a successful 0 counted as 1, as the rolls below) against 1 hit point every regenTicks.
         const perTick = (hit.hitChance * (max * (max + 1) / 2 + 1)) / (max + 1) / (hit.speed / TICK);
@@ -170,7 +171,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
 interface Hit { hitChance: number; maxHit: number; speed: number }
 /** The player's hit: melee with the weapon in the style, or a bow's rapid shots with the worn arrows (rangedAmmo.rangedHit), one style only.
  * A fight's own bow and arrow (fightMechanics.json ammo) replace the worn weapon and arrows. */
-function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle, foe: CombatFoe, ammo?: FightMechanics['ammo'], spell?: string): Hit | null {
+function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle, foe: CombatFoe, ammo?: FightMechanics['ammo'], spell?: string, accuracy = 1): Hit | null {
   // A spell cast in the foe's reach (fightMechanics.json spell): the worn magic attack bonus counts, armour that lowers it too, one cast every 5 ticks.
   if (spell) {
     const known = ALL_SPELLS.find((s) => s.name === spell);
@@ -179,7 +180,7 @@ function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle,
     return h ? { hitChance: h.chance, maxHit: h.maxHit, speed: SPELL_TICKS * TICK } : null;
   }
   const bow = ammo?.bow ?? (shootsOnly(weapon) ? weapon!.name : null);
-  if (bow === null) return meleeAs({ attack: inp.levels.attack, strength: inp.levels.strength, defence: inp.levels.defence }, weapon, wornBonus([inp.neck, ...inp.armour]), style, foe);
+  if (bow === null) return meleeAs({ attack: inp.levels.attack, strength: inp.levels.strength, defence: inp.levels.defence }, weapon, wornBonus([inp.neck, ...inp.armour]), style, foe, { accuracy });
   const arrow = ammo?.item ?? inp.ammo;
   // A bow fires only the arrows its tier takes (rangedLoadout.arrowsFor): others cannot be shot, so there is no estimate.
   if (style !== 'accurate' || inp.levels.ranged === undefined || !arrow || (!ammo && !arrowsFor(bow).includes(arrow))) return null;

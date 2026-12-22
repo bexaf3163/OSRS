@@ -213480,6 +213480,2191 @@
      ]
     }
    ]
+  },
+  "S9-156": {
+   "var": [
+    "varbit",
+    7255
+   ],
+   "route": [
+    {
+     "title": "Slepe's Sleeper Plague",
+     "steps": [
+      "Talk to Veliaf Hurtz, outside of the church in Slepe.Dialogue: \"Yes.<!--\", \"I'd better get going. -->\"",
+      "Talk to Hameln the Jester inside the church.Dialogue: \"Do you know how he fell ill?<!--\", \"Bye! -->\"",
+      "Talk to Carl in the pub south-east of the church.Dialogue: \"Where do you get your Bloody Bracers from?\"",
+      "Inspect the barrel south of the pub to follow Carl to his supplier.",
+      "After the cutscene, kill Kroy. Kroy does not have to be killed with the Ivandis flail, and can instead be killed with normal weapons.",
+      "Destroy both lab tables.",
+      "Leave the lab by clicking the southern gate.",
+      "Talk to Veliaf in the Slepe church graveyard.Dialogue: \"Fair enough, so what now?<!--\", \"I'd better get going. -->\"",
+      "Talk to Veliaf Hurtz next to Drezel at Paterdomus.Dialogue: \"I see. So that's why you want to keep him safe, Veliaf?\" (Fairy ring , Salve Graveyard Teleport tablet, Slayer ring)",
+      "Talk to Ivan Strom south of Fenkenstrain's Castle. (Fenkenstrain's Castle Teleport tablet)"
+     ]
+    },
+    {
+     "title": "An Unwelcome Surprise",
+     "steps": [
+      "Talk to Ivan Strom east of Paterdomus (north of fairy ring ) to begin the trek.Dialogue: \"I'm ready.\""
+     ]
+    },
+    {
+     "title": "A Nice and Simple Plan",
+     "steps": [
+      "Head south-east of Burgh de Rott to the boat house and talk to Ivan Strom.",
+      "Board the boat and head to the Icyene graveyard.",
+      "Talk to Veliaf Hurtz.",
+      "After the cutscene, talk to Vanescula Drakan.",
+      "Unlock the mausoleum door north of you.",
+      "Solve the Mausoleum Door's puzzle.",
+      "Talk to everyone in this order:",
+      "Finish the conversation with Vanescula Drakan.",
+      "Use Drakan's medallion to teleport to Ver Sinhaza and ask the Vyrewatch next to the bank to send you to the mines.Dialogue: \"Send me to the mines.\"",
+      "Mine 15 Daeyalt ore and place them in the cart. (If you forgot a pickaxe, talk to any miner for a bronze one.)",
+      "Talk to the Vampyre Juvinate.",
+      "Head south-east to the house with the slashed tapestry and the statue.",
+      "Walk through the tapestry.",
+      "Go down the staircase.",
+      "Talk to Safalaan.Dialogue: \"Shall we get going then?\"",
+      "Kill the Mutated Bloodveld.",
+      "Talk to Safalaan again.",
+      "Search the bookshelf on the western wall inside the room filled with mutated bloodvelds.",
+      "Talk to Safalaan.Dialogue: \"Sure. Here you go.\"",
+      "Head back to Burgh de Rott. (Morytania legs 3 , Mort'ton teleport or Shades of Mort'ton minigame teleport and run south-east to the boat or Drakan's Medallion and run south-west to the boat.)"
+     ]
+    },
+    {
+     "title": "A Vyre-ry Noble Disguise",
+     "steps": [
+      "Take the boat back to the Icyene Graveyard.",
+      "Talk to Veliaf at the eastern part of the graveyard.",
+      "Use your Drakan's medallion to teleport to Ver Sinhaza.",
+      "Exit to the west towards Meiyerditch.",
+      "Go down the trapdoor in the northern room of Old Man Ral's house. (Old Man Ral's house is to the west)",
+      "Talk to Polmafi Ferdygris. Dialogue: \"Here you go.\" (Make sure to upgrade the outfit to Noble)",
+      "Make your way back to Icyene Graveyard by either:",
+      "Talk to Vanescula Drakan.",
+      "Take the boat to Slepe.",
+      "Talk to Veliaf at the graveyard.Dialogue: \"Let's do this.\"",
+      "Kill Damien Leucurte.",
+      "Talk to Veliaf.",
+      "Use your Drakan's Medallion to teleport to Ver Sinhaza and prepare for the next step."
+     ]
+    },
+    {
+     "title": "The Branches of Darkmeyer",
+     "steps": [
+      "Go back to the Icyene Graveyard (Use Morytania legs 3 or Drakan's Medallion and take the boat to the north or Mort'ton teleport and take the boat south-east of Burgh de Rott).",
+      "Talk to Vanescula Drakan.",
+      "Equip the Vyre noble clothing.",
+      "Use your Drakan's medallion to teleport to Ver Sinhaza.",
+      "Talk to the Vyrewatch right next to the bank and ask to be sent to the mines.Dialogue: \"Send me to the mines.\"",
+      "Talk to a Vampyre Juvinate to exit the mine. You do not have to mine daeyalt ore this time.",
+      "Go through the crack north of the mining hole.",
+      "Head to the Arboretum. (The tree icon east of the bank in Darkmeyer.)",
+      "Finish the dialogue with the guard Desmodus Lasiurus.",
+      "Head to the house with a water symbol north-east of the furnace, along the east wall near the crack.",
+      "Talk to Mordan Nikazsi.",
+      "Head to the prison in the northern part of Darkmeyer, north of the Arboretum.",
+      "Talk to Maria Gadderanks.",
+      "Head to the Arboretum and enter it.",
+      "Search the toppled shelves for an old note.",
+      "Read it, and take note of how many gallons the tree requires to be cut.",
+      "Look up the required gallons in the solution table and set the north and south valve to the given values.",
+      "Cut eight blisterwood logs.",
+      "Head back to the Icyene Graveyard.",
+      "Speak to Veliaf/Vanescula.",
+      "Use your Drakan's medallion to teleport to Ver Sinhaza."
+     ]
+    },
+    {
+     "title": "The Final Preparations",
+     "steps": [
+      "Head back to the underground lair under Old Man Ral's house in Meiyerditch.",
+      "Talk to Vertida Sefalatis and give him 7 Blisterwood logs.Dialogue: \"Here you go.\"",
+      "Search the nearby crate for a silver sickle (b).",
+      "Use the ruby on the sickle.",
+      "Enchant the ruby sickle (b).",
+      "Use the blisterwood log on the enchanted ruby sickle (b).",
+      "Use your Ivandis flail on the blisterwood sickle.",
+      "Prepare for the fight with Vanstrom Klause."
+     ]
+    },
+    {
+     "title": "A Bloody Show",
+     "steps": [
+      "Go back to the Icyene Graveyard.",
+      "Talk to Vanescula Drakan.",
+      "Run north-east of the graveyard.",
+      "Talk to Safalaan Hallow.Dialogue: \"I'm ready.\"",
+      "Kill Vanstrom Klause, use Protect from Magic.",
+      "Watch the cutscene.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Veliaf in Slepe.",
+       "s": "Talk to Veliaf in Slepe.",
+       "k": "startQuest",
+       "at": [
+        3729,
+        3318,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to Veliaf in Slepe.",
+       "s": "Talk to Veliaf in Slepe.",
+       "k": "startQuest",
+       "at": [
+        3729,
+        3318,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Go to the church and talk Hameln the Jester about how his friend fell ill.",
+       "s": "Ask Hameln the Jester in the church how his friend fell ill.",
+       "k": "talkToHameln",
+       "at": [
+        3736,
+        3316,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9505
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Go to The Rat & Bat pub south east of the church and speak to Carl.",
+       "s": "Go to The Rat & Bat pub south east of the church and speak to Carl.",
+       "k": "talkToCarl",
+       "at": [
+        3750,
+        3296,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9767
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Inspect the barrel south of the Rat & Bat Pub.",
+       "s": "Inspect the barrel south of the Rat & Bat Pub.",
+       "k": "inspectBarrel",
+       "at": [
+        3749,
+        3291,
+        0
+       ],
+       "hl": {
+        "obj": [
+         39515
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Inspect the barrel south of the Rat & Bat Pub.",
+       "s": "Inspect the barrel south of the Rat & Bat Pub.",
+       "k": "inspectBarrel",
+       "at": [
+        3749,
+        3291,
+        0
+       ],
+       "hl": {
+        "obj": [
+         39515
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Inspect the barrel south of the Rat & Bat Pub.",
+       "s": "Inspect the barrel south of the Rat & Bat Pub.",
+       "k": "inspectBarrel",
+       "at": [
+        3749,
+        3291,
+        0
+       ],
+       "hl": {
+        "obj": [
+         39515
+        ]
+       }
+      },
+      {
+       "t": "Follow Carl, hiding behind objects when he turns around.",
+       "s": "Follow Carl, hiding behind objects when he turns around.",
+       "k": "followCarl",
+       "at": [
+        3714,
+        3328,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9558
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Go down the stairs to fight Kroy.",
+       "s": "Go down the stairs to fight Kroy.",
+       "k": "goDownToKroy",
+       "at": [
+        3728,
+        3301,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32637
+        ]
+       }
+      },
+      {
+       "t": "Kill Kroy. Dodge the potion he sometimes throws to avoid damage and your attack rate being reduced.",
+       "s": "Kill Kroy, and step away from the vials he throws.",
+       "k": "killKroy",
+       "at": [
+        3734,
+        9763,
+        1
+       ],
+       "hl": {
+        "npc": [
+         9560
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Go down the stairs to fight Kroy.",
+       "s": "Go down the stairs to fight Kroy.",
+       "k": "goDownToKroy",
+       "at": [
+        3728,
+        3301,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32637
+        ]
+       }
+      },
+      {
+       "t": "Kill Kroy. Dodge the potion he sometimes throws to avoid damage and your attack rate being reduced.",
+       "s": "Kill Kroy, and step away from the vials he throws.",
+       "k": "killKroy",
+       "at": [
+        3734,
+        9763,
+        1
+       ],
+       "hl": {
+        "npc": [
+         9560
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Go down the stairs to fight Kroy.",
+       "s": "Go down the stairs to fight Kroy.",
+       "k": "goDownToKroy",
+       "at": [
+        3728,
+        3301,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32637
+        ]
+       }
+      },
+      {
+       "t": "Destroy both the Lab tables.",
+       "s": "Destroy both the Lab tables.",
+       "k": "destroyLab",
+       "at": [
+        3730,
+        9760,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39516
+        ]
+       }
+      },
+      {
+       "t": "Destroy both the Lab tables.",
+       "s": "Destroy both the Lab tables.",
+       "k": "destroyLab2",
+       "at": [
+        3725,
+        9760,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39517
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Return to Veliaf in Slepe.",
+       "s": "Return to Veliaf in Slepe.",
+       "k": "talkToVeliafAfterKroy",
+       "at": [
+        3729,
+        3318,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Talk to Veliaf in Paterdomus.",
+       "s": "Talk to Veliaf in Paterdomus.",
+       "k": "enterPater",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf in Paterdomus.",
+       "s": "Talk to Veliaf in Paterdomus.",
+       "k": "talkToVeliafInPater",
+       "at": [
+        3438,
+        9897,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Talk to Veliaf in Paterdomus.",
+       "s": "Talk to Veliaf in Paterdomus.",
+       "k": "enterPater",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf in Paterdomus.",
+       "s": "Talk to Veliaf in Paterdomus.",
+       "k": "talkToVeliafInPater",
+       "at": [
+        3438,
+        9897,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Talk to Veliaf in Paterdomus.",
+       "s": "Talk to Veliaf in Paterdomus.",
+       "k": "enterPater",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf in Paterdomus.",
+       "s": "Talk to Veliaf in Paterdomus.",
+       "k": "talkToVeliafInPater",
+       "at": [
+        3438,
+        9897,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Speak to Ivan Strom south of Fenkenstrain's Castle.",
+       "s": "Speak to Ivan Strom south of Fenkenstrain's Castle.",
+       "k": "talkToIvan",
+       "at": [
+        3548,
+        3516,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9530
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Listen to the meeting.",
+       "s": "Listen to the meeting.",
+       "k": "listenToMeeting",
+       "at": [
+        3548,
+        3516,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9530
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Listen to the meeting.",
+       "s": "Listen to the meeting.",
+       "k": "listenToMeeting",
+       "at": [
+        3548,
+        3516,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9530
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Speak to Ivan Strom outside the east entrance of Paterdomus.",
+       "s": "Speak to Ivan Strom outside the east entrance of Paterdomus.",
+       "k": "talkToIvanAfterMeeting",
+       "at": [
+        3444,
+        3485,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9530
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Speak to Ivan Strom outside the east entrance of Paterdomus.",
+       "s": "Speak to Ivan Strom outside the east entrance of Paterdomus.",
+       "k": "talkToIvanAfterMeeting",
+       "at": [
+        3444,
+        3485,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9530
+        ]
+       }
+      },
+      {
+       "t": "Search the nearby backpack for a knife.",
+       "s": "Search the nearby backpack for a knife.",
+       "k": "searchForKnife",
+       "hl": {
+        "obj": [
+         13872
+        ]
+       }
+      },
+      {
+       "t": "Cut 3 vines from the nearby tree.",
+       "s": "Cut 3 vines from the nearby tree.",
+       "k": "cutVines",
+       "at": [
+        2096,
+        5011,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13847
+        ]
+       }
+      },
+      {
+       "t": "Combine the vines together.",
+       "s": "Combine the vines together.",
+       "k": "combineVines"
+      },
+      {
+       "t": "Use the long vine on the nearby branch.",
+       "s": "Use the long vine on the nearby branch.",
+       "k": "useVineOnBranch",
+       "at": [
+        2093,
+        5015,
+        0
+       ],
+       "hl": {
+        "obj": [
+         38004
+        ]
+       }
+      },
+      {
+       "t": "Swing on the vine.",
+       "s": "Swing on the vine.",
+       "k": "swingOnVine",
+       "at": [
+        2093,
+        5015,
+        0
+       ],
+       "hl": {
+        "obj": [
+         38005
+        ]
+       }
+      },
+      {
+       "t": "Continue the trek.",
+       "s": "Continue the trek.",
+       "k": "leaveSwingArea",
+       "at": [
+        2091,
+        5024,
+        0
+       ],
+       "hl": {
+        "obj": [
+         38008
+        ]
+       }
+      },
+      {
+       "t": "Continue the trek.",
+       "s": "Continue the trek.",
+       "k": "leaveNailBeastArea",
+       "at": [
+        2334,
+        5021,
+        0
+       ],
+       "hl": {
+        "obj": [
+         38009
+        ]
+       }
+      },
+      {
+       "t": "Kill the nail beasts.",
+       "s": "Kill the nail beasts.",
+       "k": "killNailBeasts",
+       "at": [
+        2332,
+        5012,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9612
+        ]
+       }
+      },
+      {
+       "t": "Kill the nearby zombie for an axe.",
+       "s": "Kill the nearby zombie for an axe.",
+       "k": "killZombieForAxe",
+       "at": [
+        2084,
+        5040,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5647
+        ]
+       }
+      },
+      {
+       "t": "Chop the nearby dead trees for 3 logs.",
+       "s": "Chop the nearby dead trees for 3 logs.",
+       "k": "get3LogsForBridge",
+       "hl": {
+        "obj": [
+         1365
+        ]
+       }
+      },
+      {
+       "t": "Repair the bridge.",
+       "s": "Repair the bridge.",
+       "k": "repairBridge1",
+       "at": [
+        2090,
+        5039,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13834
+        ]
+       }
+      },
+      {
+       "t": "Repair the bridge.",
+       "s": "Repair the bridge.",
+       "k": "repairBridge2",
+       "at": [
+        2090,
+        5039,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13835
+        ]
+       }
+      },
+      {
+       "t": "Repair the bridge.",
+       "s": "Repair the bridge.",
+       "k": "repairBridge3",
+       "at": [
+        2090,
+        5039,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13836
+        ]
+       }
+      },
+      {
+       "t": "Cross the bridge.",
+       "s": "Cross the bridge.",
+       "k": "crossBridge",
+       "at": [
+        2090,
+        5039,
+        0
+       ],
+       "hl": {
+        "obj": [
+         13837
+        ]
+       }
+      },
+      {
+       "t": "Continue the trek.",
+       "s": "Continue the trek.",
+       "k": "leaveBridgeArea",
+       "at": [
+        2103,
+        5038,
+        0
+       ],
+       "hl": {
+        "obj": [
+         38010
+        ]
+       }
+      },
+      {
+       "t": "Continue the trek.",
+       "s": "Continue the trek.",
+       "k": "leaveJuvinateArea",
+       "at": [
+        2397,
+        5023,
+        0
+       ],
+       "hl": {
+        "obj": [
+         38011
+        ]
+       }
+      },
+      {
+       "t": "Kill the juvinates with the Ivandis Flail. Try to attack the one near Ivan before it can attack him.",
+       "s": "Kill both juvinates with the Ivandis flail, the one near Ivan first.",
+       "k": "killJuvinates",
+       "at": [
+        2396,
+        5011,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9615
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Finish speaking to Ivan Strom.",
+       "s": "Finish speaking to Ivan Strom.",
+       "k": "talkToIvanAfterTrek",
+       "at": [
+        3486,
+        3241,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9530
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Talk to Veliaf at the boat house in the south of Burgh de Rott.",
+       "s": "Talk to Veliaf at the boat house in the south of Burgh de Rott.",
+       "k": "talkToVeliafInBoatHouse",
+       "at": [
+        3529,
+        3168,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Get into the boat to the Icyene Graveyard.",
+       "s": "Get into the boat to the Icyene Graveyard.",
+       "k": "travelToGraveyard",
+       "at": [
+        3523,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12945
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Finish talking to Veliaf and Safalaan.",
+       "s": "Finish talking to Veliaf and Safalaan.",
+       "k": "talkToVeliafInGraveyard",
+       "at": [
+        3684,
+        3181,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Finish talking to Veliaf and Safalaan.",
+       "s": "Finish talking to Veliaf and Safalaan.",
+       "k": "talkToVeliafInGraveyard",
+       "at": [
+        3684,
+        3181,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Talk with Vanescula Drakan.",
+       "s": "Talk with Vanescula Drakan.",
+       "k": "talkToVanescula",
+       "at": [
+        3705,
+        3188,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Try opening the door to the mausoleum.",
+       "s": "Try opening the door to the mausoleum.",
+       "k": "openPuzzleDoor",
+       "at": [
+        3704,
+        3190,
+        0
+       ],
+       "hl": {
+        "obj": [
+         39519
+        ]
+       }
+      },
+      {
+       "t": "Open the mausoleum's door.",
+       "s": "Open the mausoleum's door.",
+       "k": "doDoorPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 52,
+     "do": [
+      {
+       "t": "Finish the cutscene in the Icyene Graveyard.",
+       "s": "Finish the cutscene in the Icyene Graveyard.",
+       "k": "talkToVanesculaAfterPuzzle",
+       "at": [
+        3705,
+        3188,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 54,
+     "do": [
+      {
+       "t": "Speak to Verdita Sefalatis in the Icyene Graveyard.",
+       "s": "Speak to Verdita Sefalatis in the Icyene Graveyard.",
+       "k": "convinceVertida",
+       "at": [
+        3694,
+        3185,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9547
+        ]
+       }
+      },
+      {
+       "t": "Speak to Kael Forshaw in the Icyene Graveyard. If you already have, open the quest journal to re-sync.",
+       "s": "Speak to Kael Forshaw in the Icyene Graveyard.",
+       "k": "convinceKael",
+       "at": [
+        3685,
+        3184,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9543
+        ]
+       }
+      },
+      {
+       "t": "Speak to Radigad Ponfit in the Icyene Graveyard.",
+       "s": "Speak to Radigad Ponfit in the Icyene Graveyard.",
+       "k": "convinceRadigad",
+       "at": [
+        3689,
+        3188,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9551
+        ]
+       }
+      },
+      {
+       "t": "Speak to Polmafi Ferdygris in the Icyene Graveyard.",
+       "s": "Speak to Polmafi Ferdygris in the Icyene Graveyard.",
+       "k": "convincePolmafi",
+       "at": [
+        3704,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9554
+        ]
+       }
+      },
+      {
+       "t": "Speak to Ivan Strom in the Icyene Graveyard.",
+       "s": "Speak to Ivan Strom in the Icyene Graveyard.",
+       "k": "convinceIvan",
+       "at": [
+        3696,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9530
+        ]
+       }
+      },
+      {
+       "t": "Speak to Veliaf Hurtz in the Icyene Graveyard.",
+       "s": "Speak to Veliaf Hurtz in the Icyene Graveyard.",
+       "k": "convinceVeliaf",
+       "at": [
+        3690,
+        3183,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 56,
+     "do": [
+      {
+       "t": "Speak to Vanescula in the Icyene Graveyard.",
+       "s": "Speak to Vanescula in the Icyene Graveyard.",
+       "k": "talkToVanesculaAfterTeam",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 58,
+     "do": [
+      {
+       "t": "Enter the Meiyerditch lab. The fastest way here is to have a Vyrewatch take you to the mines, mine 15 Daeyalt Ore, then leave.",
+       "s": "Enter the Meiyerditch lab via a Vyrewatch trip to the mines.",
+       "k": "goToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Speak to Safalaan at the Lab.",
+       "s": "Speak to Safalaan at the Lab.",
+       "k": "talkToSafalaanInLab",
+       "at": [
+        3635,
+        9689,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Enter the Meiyerditch lab. The fastest way here is to have a Vyrewatch take you to the mines, mine 15 Daeyalt Ore, then leave.",
+       "s": "Enter the Meiyerditch lab via a Vyrewatch trip to the mines.",
+       "k": "goToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Speak to Safalaan at the Lab.",
+       "s": "Speak to Safalaan at the Lab.",
+       "k": "talkToSafalaanInLab",
+       "at": [
+        3635,
+        9689,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 62,
+     "do": [
+      {
+       "t": "Enter the Meiyerditch lab. The fastest way here is to have a Vyrewatch take you to the mines, mine 15 Daeyalt Ore, then leave.",
+       "s": "Enter the Meiyerditch lab via a Vyrewatch trip to the mines.",
+       "k": "goToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Enter the door to the deeper labs.",
+       "s": "Enter the door to the deeper labs.",
+       "k": "enterDeepLab",
+       "at": [
+        3629,
+        9680,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17911
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Mutated Bloodveld (lvl-123).",
+       "s": "Defeat the Mutated Bloodveld (lvl-123).",
+       "k": "killBloodveld",
+       "at": [
+        3611,
+        9737,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9611
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 64,
+     "do": [
+      {
+       "t": "Enter the Meiyerditch lab. The fastest way here is to have a Vyrewatch take you to the mines, mine 15 Daeyalt Ore, then leave.",
+       "s": "Enter the Meiyerditch lab via a Vyrewatch trip to the mines.",
+       "k": "goToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Finish speaking with Safalaan in the Lab.",
+       "s": "Finish speaking with Safalaan in the Lab.",
+       "k": "talkToSafalaanInDeepLab",
+       "at": [
+        3611,
+        9737,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 66,
+     "do": [
+      {
+       "t": "Enter the Meiyerditch lab. The fastest way here is to have a Vyrewatch take you to the mines, mine 15 Daeyalt Ore, then leave.",
+       "s": "Enter the Meiyerditch lab via a Vyrewatch trip to the mines.",
+       "k": "goToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Search the bookshelf in the room west of Safalaan in the Lab.",
+       "s": "Search the bookshelf in the room west of Safalaan in the Lab.",
+       "k": "searchLabBookcase",
+       "at": [
+        3589,
+        9745,
+        0
+       ],
+       "hl": {
+        "obj": [
+         38017
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 68,
+     "do": [
+      {
+       "t": "Enter the Meiyerditch lab. The fastest way here is to have a Vyrewatch take you to the mines, mine 15 Daeyalt Ore, then leave.",
+       "s": "Enter the Meiyerditch lab via a Vyrewatch trip to the mines.",
+       "k": "goToLab",
+       "at": [
+        3643,
+        3305,
+        0
+       ],
+       "hl": {
+        "obj": [
+         18049
+        ]
+       }
+      },
+      {
+       "t": "Go show Safalaan the Haemalchemy book 2 you found.",
+       "s": "Go show Safalaan the Haemalchemy book 2 you found.",
+       "k": "takeBookToSafalaan",
+       "at": [
+        3611,
+        9737,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Speak to Vanescula in the Icyene Graveyard. Take the boat south of Burgh de Rott to get there.",
+       "s": "Speak to Vanescula in the Icyene Graveyard (boat from Burgh de Rott).",
+       "k": "talkToVanesculaAfterLab",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 72,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
+       "k": "goDownToPolmafi",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Bring a Vyrewatch disguise to Polmafi in the Meiyerditch hideout in Old Man Ral's basement.",
+       "s": "Bring a Vyrewatch disguise to Polmafi in Old Man Ral's basement.",
+       "k": "talkToPolmafi",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9554
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 74,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
+       "k": "goDownToPolmafi",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Bring a Vyrewatch disguise to Polmafi in the Meiyerditch hideout in Old Man Ral's basement.",
+       "s": "Bring a Vyrewatch disguise to Polmafi in Old Man Ral's basement.",
+       "k": "talkToPolmafi",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9554
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 76,
+     "do": [
+      {
+       "t": "Finish speaking to Polmafi in the Meiyerditch hideout.",
+       "s": "Finish speaking to Polmafi in the Meiyerditch hideout.",
+       "k": "talkToPolmafiMore",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9554
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 78,
+     "do": [
+      {
+       "t": "Return to Vanescula in the Icyene Graveyard with the Vyre noble outfit.",
+       "s": "Return to Vanescula in the Icyene Graveyard with the noble outfit.",
+       "k": "bringUnscentedToVanescula",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Talk to Veliaf outside the church in Slepe.",
+       "s": "Talk to Veliaf outside the church in Slepe.",
+       "k": "talkToVeliafForFight",
+       "at": [
+        3729,
+        3318,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 82,
+     "do": [
+      {
+       "t": "Talk to Veliaf outside the church in Slepe.",
+       "s": "Talk to Veliaf outside the church in Slepe.",
+       "k": "talkToVeliafForFight",
+       "at": [
+        3729,
+        3318,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 84,
+     "do": [
+      {
+       "t": "Talk to Veliaf outside the church in Slepe.",
+       "s": "Talk to Veliaf outside the church in Slepe.",
+       "k": "talkToVeliafForFight",
+       "at": [
+        3729,
+        3318,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      },
+      {
+       "t": "Kill Damien Leucurte (lvl-204). He can poison you. Stomp out any of the fires he spawns.",
+       "s": "Kill Damien Leucurte (level 204) and stomp out the fires he spawns.",
+       "k": "killDamien",
+       "at": [
+        3717,
+        3358,
+        1
+       ],
+       "hl": {
+        "npc": [
+         9564
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 86,
+     "do": [
+      {
+       "t": "Talk to Veliaf in Slepe.",
+       "s": "Talk to Veliaf in Slepe.",
+       "k": "talkToVeliafAfterDamien",
+       "at": [
+        3720,
+        3357,
+        1
+       ],
+       "hl": {
+        "npc": [
+         9529
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 88,
+     "do": [
+      {
+       "t": "Return to Vanescula in the Icyene Graveyard with the Vyre noble outfit.",
+       "s": "Return to Vanescula in the Icyene Graveyard with the noble outfit.",
+       "k": "talkToVanesculaAfterDamien",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Go to Darkmeyer. You can take the boat to Meiyerditch, talk to a Vyrewatch to be sent to the mines, get out and you'll be right next to the entrance. If you're wearing the outfit you won't need to mine anything.",
+       "s": "Go to Darkmeyer in your outfit via a Vyrewatch from Meiyerditch.",
+       "k": "enterDarkmeyer",
+       "at": [
+        3627,
+        3329,
+        0
+       ],
+       "hl": {
+        "obj": [
+         39170
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 92,
+     "do": [
+      {
+       "t": "Speak to Desmodus Lasiurus outside the Arboretum in Darkmeyer.",
+       "s": "Speak to Desmodus Lasiurus outside the Arboretum in Darkmeyer.",
+       "k": "talkToDesmodus",
+       "at": [
+        3612,
+        3362,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 94,
+     "do": [
+      {
+       "t": "Speak to Mordan Mikazsi in lower Darkmeyer.",
+       "s": "Speak to Mordan Mikazsi in lower Darkmeyer.",
+       "k": "talkToMordan",
+       "at": [
+        3662,
+        3347,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9589
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 96,
+     "do": [
+      {
+       "t": "Speak to Maria Gadderanks in the jail north of the Arboretum in Darkmeyer.",
+       "s": "Speak to Maria Gadderanks in the jail north of the Arboretum.",
+       "k": "talkToMaria",
+       "at": [
+        3618,
+        3378,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9594
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 98,
+     "do": [
+      {
+       "t": "Speak to Maria Gadderanks in the jail north of the Arboretum in Darkmeyer.",
+       "s": "Speak to Maria Gadderanks in the jail north of the Arboretum.",
+       "k": "talkToMaria",
+       "at": [
+        3618,
+        3378,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9594
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Speak to Desmodus Lasiurus outside the Arboretum in Darkmeyer.",
+       "s": "Speak to Desmodus Lasiurus outside the Arboretum in Darkmeyer.",
+       "k": "talkToDesmodusAgain",
+       "at": [
+        3612,
+        3362,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9588
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 102,
+     "do": [
+      {
+       "t": "Search the shelves in the Arboretum in Darkmeyer. Read the Old Note you get.",
+       "s": "Search the Arboretum shelves in Darkmeyer and read the Old note.",
+       "k": "getNote",
+       "at": [
+        3625,
+        3358,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37999
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 104,
+     "do": [
+      {
+       "t": "Search the shelves in the Arboretum in Darkmeyer. Read the Old Note you get.",
+       "s": "Search the Arboretum shelves in Darkmeyer and read the Old note.",
+       "k": "getNote",
+       "at": [
+        3625,
+        3358,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37999
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 106,
+     "do": [
+      {
+       "t": "Set the valves in the rooms to the values calculated from the note.",
+       "s": "Set the valves in the rooms to the values calculated from the note.",
+       "k": "valveStep"
+      }
+     ]
+    },
+    {
+     "at": 108,
+     "do": [
+      {
+       "t": "Set the valves in the rooms to the values calculated from the note.",
+       "s": "Set the valves in the rooms to the values calculated from the note.",
+       "k": "valveStep"
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Set the valves in the rooms to the values calculated from the note.",
+       "s": "Set the valves in the rooms to the values calculated from the note.",
+       "k": "valveStep"
+      }
+     ]
+    },
+    {
+     "at": 112,
+     "do": [
+      {
+       "t": "Gather 8 logs from the Blisterwood tree.",
+       "s": "Gather 8 logs from the Blisterwood tree.",
+       "k": "cutLogs",
+       "at": [
+        3635,
+        3362,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37989
+        ]
+       }
+      },
+      {
+       "t": "Return to Vanescula in the Icyene Graveyard with the 8 Blisterwood logs.",
+       "s": "Bring the 8 Blisterwood logs to Vanescula in the Icyene Graveyard.",
+       "k": "bringVanesculaLogs",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 114,
+     "do": [
+      {
+       "t": "Gather 8 logs from the Blisterwood tree.",
+       "s": "Gather 8 logs from the Blisterwood tree.",
+       "k": "cutLogs",
+       "at": [
+        3635,
+        3362,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37989
+        ]
+       }
+      },
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
+       "k": "goDownToVerditaWithLogs",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Go speak to Vertida in Old Man Ral's basement with the 8 Blisterwood logs.",
+       "s": "Bring the 8 Blisterwood logs to Vertida in Old Man Ral's basement.",
+       "k": "bringVertidaLogs",
+       "at": [
+        3598,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 116,
+     "do": [
+      {
+       "t": "Speak to Vertida Sefalatis.",
+       "s": "Speak to Vertida Sefalatis.",
+       "k": "talkToVertidaForFlail",
+       "at": [
+        3598,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8220
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 118,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
+       "k": "goDownToMakeFlail",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Search the nearby crate for a silver sickle.",
+       "s": "Search the nearby crate for a silver sickle.",
+       "k": "getSickle",
+       "at": [
+        3597,
+        9615,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32575
+        ]
+       }
+      },
+      {
+       "t": "Use a ruby on the sickle.",
+       "s": "Use a ruby on the sickle.",
+       "k": "addRubyToSickle"
+      },
+      {
+       "t": "Cast enchant ruby on the sickle.",
+       "s": "Cast enchant ruby on the sickle.",
+       "k": "enchantRubySickle"
+      },
+      {
+       "t": "Use a blisterwood log on the enchanted sickle.",
+       "s": "Use a blisterwood log on the enchanted sickle.",
+       "k": "useLogOnSickle"
+      },
+      {
+       "t": "Use the flail on the blisterwood sickle.",
+       "s": "Use the flail on the blisterwood sickle.",
+       "k": "useFlailOnSickle"
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Return to Vanescula in the Icyene Graveyard with the Blisterwood Flail.",
+       "s": "Bring the Blisterwood flail to Vanescula in the Icyene Graveyard.",
+       "k": "talkToVanesculaWithFlail",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 122,
+     "do": [
+      {
+       "t": "Speak to Safalaan north of the Icyene Graveyard.",
+       "s": "Speak to Safalaan north of the Icyene Graveyard.",
+       "k": "talkToSafalaanWithFlail",
+       "at": [
+        3719,
+        3215,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 124,
+     "do": [
+      {
+       "t": "Speak to Vanescula in the Icyene Graveyard.",
+       "s": "Speak to Vanescula in the Icyene Graveyard.",
+       "k": "talkToVanesculaBeforeFight",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 126,
+     "do": [
+      {
+       "t": "Prepare for a challenging fight. Speak to Vanescula to enter the fight.",
+       "s": "Prepare for a hard fight, then speak to Vanescula to start it.",
+       "k": "talkToVanesculaForFight",
+       "at": [
+        3708,
+        3187,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9574
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 128,
+     "do": [
+      {
+       "t": "Prepare for a challenging fight. Speak to Veliaf to enter the fight.",
+       "s": "Prepare for a challenging fight. Speak to Veliaf to enter the fight.",
+       "k": "talkToVeliafForFinalFight",
+       "at": [
+        3707,
+        3188,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Prepare for a challenging fight. Speak to Veliaf to enter the fight.",
+       "s": "Prepare for a challenging fight. Speak to Veliaf to enter the fight.",
+       "k": "talkToVeliafForFinalFight",
+       "at": [
+        3707,
+        3188,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9489
+        ]
+       }
+      },
+      {
+       "t": "Fight Vanstrom Klause. Check the sidebar for more details.",
+       "s": "Fight Vanstrom Klause. Check the sidebar for more details.",
+       "k": "fightVanstrom",
+       "at": [
+        3567,
+        3358,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9569
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 132,
+     "do": [
+      {
+       "t": "Speak to Veliaf in the Icyene graveyard to re-enter the cutscene.",
+       "s": "Speak to Veliaf in the Icyene graveyard to re-enter the cutscene.",
+       "k": "talkToVeliafAfterFight",
+       "at": [
+        3707,
+        3188,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9521
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 134,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
+       "k": "enterBaseToFinish",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Speak to Veliaf in the Myreque Hideout to complete the quest.",
+       "s": "Speak to Veliaf in the Myreque Hideout to complete the quest.",
+       "k": "finishQuest",
+       "at": [
+        3598,
+        9613,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9522
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 136,
+     "do": [
+      {
+       "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
+       "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
+       "k": "enterBaseToFinish",
+       "at": [
+        3605,
+        3215,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32578
+        ]
+       }
+      },
+      {
+       "t": "Speak to Veliaf in the Myreque Hideout to complete the quest.",
+       "s": "Speak to Veliaf in the Myreque Hideout to complete the quest.",
+       "k": "finishQuest",
+       "at": [
+        3598,
+        9613,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9522
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

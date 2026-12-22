@@ -347,3 +347,10 @@ it('Piety joins a prayed fight once Knight Waves is done, at 70 Prayer and Defen
   expect(at(70, ['Knight Waves Training Ground'])).toBeLessThan(at(70, []));
   expect(at(59, ['Knight Waves Training Ground'])).toBe(at(59, []));
 });
+
+it("a worn item that strengthens the hits counts when the step carries it (Efaritay's aid)", () => {
+  const foe = COMBAT_FOES.find((f) => f.name === 'Damien Leucurte')!;
+  const at = (carried: string[]) => estimateFight({ foe, levels: { attack: 80, strength: 80, defence: 80, hitpoints: 80 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 }, carried })!;
+  expect(at(["Efaritay's aid"]).hitChance).toBeGreaterThan(at([]).hitChance);
+  expect(at(["Efaritay's aid"]).seconds.mid).toBeLessThan(at([]).seconds.mid / 1.1);
+});

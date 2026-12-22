@@ -5050,6 +5050,42 @@
       "evidence": [
         "OSRS Wiki Mage Arena II (rev 15411195), Porazdir (rev 15398625), Justiciar Zachariah (rev 15398626), Derwen (rev 15317252), Saradomin Strike (rev 15434202), Claws of Guthix (rev 15366111) and Flames of Zamorak (rev 15366096), read 2026-12-22."
       ]
+    },
+    {
+      "stepId": "S9-156",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "melee",
+      "objective": "Sins of the Father: Kroy, three nail beasts, two juvinates, a mutated bloodveld, Damien Leucurte, then Vanstrom Klause with the Blisterwood flail.",
+      "enemies": [
+        { "name": "Kroy", "level": 133, "maxHit": 15, "table": true },
+        { "name": "Nail beast", "level": 141, "maxHit": 4, "table": true },
+        { "name": "Vampyre Juvinate (Sins of the Father)", "level": 119, "maxHit": 9, "table": true },
+        { "name": "Mutated Bloodveld", "level": 123, "maxHit": 12, "table": true },
+        { "name": "Damien Leucurte", "level": 204, "maxHit": 20, "table": true },
+        { "name": "Vanstrom Klause (Sins of the Father)", "level": 459, "maxHit": 24, "table": true }
+      ],
+      "lines": [
+        "0.4",
+        "2.15",
+        "3.10",
+        "5.7",
+        "6.4"
+      ],
+      "assumptions": [
+        "The juvinates and Damien are fought with the Ivandis flail (+20% damage against vampyres) and Vanstrom with the Blisterwood flail (+25% damage, +5% accuracy); Efaritay's aid adds 10% damage and 15% accuracy against Damien and Vanstrom. Vanstrom is fought with a super combat potion and Piety: Protect from Magic halves his magic, and the 200 Hitpoints of his second phase are fought with hits that never miss and ignore the prayer. His special attacks and the lightning are dodged by moving, and his healing from magic is not counted. The nail beasts are fought as their three versions in a row (fightMechanics.json)."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Kroy and the mutated bloodveld can be safespotted with Ranged or Magic, which the Wiki also suggests."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.258.0: new quest; the Sins of the Father tab of Vanstrom Klause's Switch infobox is read into combatFoes.json. Gloves, boots, Piety, the second phase and Efaritay's aid joined fightEstimate.ts for it."
+      ],
+      "evidence": [
+        "OSRS Wiki Sins of the Father (rev 15414134), Vanstrom Klause (rev 15414358), Blisterwood flail (rev 15403674), Kroy (rev 15344384), Nail beast (rev 15199688), Vampyre Juvinate (rev 15392016), Mutated Bloodveld (rev 15436625) and Damien Leucurte (rev 15374322), read 2026-12-21."
+      ]
     }
   ]
 }
