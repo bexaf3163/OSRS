@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attacksToKill, boltCounts, chainDamage, estimateCombat, foeVariants, hitChance, swingDamage, type CombatFoe, type EstimateInput } from './combatEstimate';
+import { attacksToKill, boltCounts, chainDamage, estimateCombat, foeVariants, hitChance, swingDamage, swingsOfFight, type CombatFoe, type EstimateInput } from './combatEstimate';
 import { gearById, meleeHit } from './gearAdvisor';
 import type { GearPiece } from '../../types';
 
@@ -260,6 +260,19 @@ it('a chain of hits that ends at the first miss: exact moments of the Moons 4, 8
   expect(chain.mean).toBeCloseTo(mean, 9);
   expect(chain.square).toBeCloseTo(square, 9);
   expect(chainDamage(p, [32])).toEqual(swingDamage(p, 32));
+});
+
+describe('swingsOfFight', () => {
+  it('gives a long fight the same swings as counting every kill length', () => {
+    // A bolt without an effect keeps the whole count of kill lengths.
+    const none = { chance: 0, share: 0.2, cap: 100, ownShare: 0.1 };
+    for (const [hp, max, chance, weapon, foe] of [[60, 18, 0.6, 4, 6], [180, 35, 0.3, 6, 5], [255, 9, 0.1, 5, 4], [500, 35, 0.95, 7, 3]]) {
+      const kill = attacksToKill(hp, max, chance), short = swingsOfFight(kill, hp, max, chance, true, weapon, foe);
+      const full = swingsOfFight(boltCounts(hp, max, chance, none), hp, max, chance, true, weapon, foe);
+      expect(short.mean / full.mean).toBeCloseTo(1, 2);
+      expect(short.variance / full.variance).toBeCloseTo(1, 1);
+    }
+  });
 });
 
 describe('boltCounts (enchanted bolts)', () => {

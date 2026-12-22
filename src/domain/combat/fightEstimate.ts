@@ -8,7 +8,7 @@ import { stepFood as foodOfStep } from '../player/foodStock';
 import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, gearPieceByName, meleeAs, openPrayer, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step } from '../../types';
-import { attackCounts, attacksToKill, boltCounts, chainDamage, COMBAT_FOES, foeLabel, hitChance, prayedFoe, spread, swingDamage, swingsPerFight, type CombatFoe, type Range } from './combatEstimate';
+import { attacksToKill, boltCounts, chainDamage, COMBAT_FOES, foeLabel, hitChance, prayedFoe, spread, swingDamage, swingsOfFight, type CombatFoe, type Range } from './combatEstimate';
 import { THREATS } from '../../data/threats';
 import { FIGHT_MECHANICS, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
 import { nameKey } from '../items/itemKey';
@@ -131,7 +131,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
   let outpaced = false;
   for (const style of STYLES) {
     // Drained levels come back 1 every restoreTicks: the fight is rolled at their mean level over its length, to a fixed point. Only the
-    // kill's length decides that point; the full hit distribution (attackCounts) is rolled once, at the settled levels.
+    // kill's length decides that point; the opponent's swings (swingsOfFight) are counted once, at the settled levels.
     let settled: { weakened: CombatFoe; hit: Hit; max: number; hp: number; a: { mean: number; variance: number; counts?: number[] } } | null = null;
     for (let pass = 0, restored = 0; pass < 6; pass++) {
       const level = (now: number, lost: number) => Math.min(now, Math.max(0, now - lost) + restored);
@@ -160,7 +160,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
     const plain = mech?.chain ? chainDamage(foeC, mech.chain) : swingDamage(foeC, foe.maxHit);
     const other = others.map((n) => swingDamage(1, n)).sort((x, y) => y.mean - x.mean)[0];
     const swing = other && other.mean > plain.mean ? other : plain;
-    const sw = swingsPerFight(a.counts ?? attackCounts(hp, max, hit.hitChance), hit.speed / TICK, foe.speedTicks);
+    const sw = swingsOfFight(a, hp, max, hit.hitChance, true, Math.round(hit.speed / TICK), foe.speedTicks);
     const perSwing = (1 - share) * swing.mean + share * specialHit;
     const rolled = Math.max(foe.maxHit, ...others);
     const row: Rolls = {

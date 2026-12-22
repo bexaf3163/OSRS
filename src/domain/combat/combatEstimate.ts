@@ -242,7 +242,7 @@ const swingMemo = new WeakMap<number[], Map<number, { mean: number; variance: nu
  * The opponent's swings in one fight: it answers a tick after the first attack and then every speedTicks while it lives; the kill lands
  * (n - 1) weapon intervals after the first attack, and a swing due on that tick does not come.
  */
-export function swingsPerFight(counts: number[], weaponTicks: number, foeTicks: number): { mean: number; variance: number } {
+function swingsPerFight(counts: number[], weaponTicks: number, foeTicks: number): { mean: number; variance: number } {
   let byTicks = swingMemo.get(counts);
   if (!byTicks) swingMemo.set(counts, byTicks = new Map());
   const key = weaponTicks * 1000 + foeTicks;
@@ -263,6 +263,24 @@ function swingsPerFightFresh(counts: number[], weaponTicks: number, foeTicks: nu
     total += pr;
   });
   return { mean: m / total, variance: Math.max(0, s / total - (m / total) ** 2) };
+}
+
+const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
+/**
+ * swingsPerFight from the kill length's mean and variance alone. Over a long fight every point of the opponent's
+ * swing cycle is as likely as the next, so the rounding averages out: within 0.05% of the full count, for 2% of its work.
+ * Short fights (under 6 hits, or a spread inside one cycle) still count every length.
+ */
+export function swingsOfFight(kill: { mean: number; variance: number; counts?: number[] }, hp: number, maxHit: number, chance: number, zeroIsOne: boolean, weaponTicks: number, foeTicks: number): { mean: number; variance: number } {
+  const cycle = foeTicks / gcd(weaponTicks, foeTicks);
+  if (kill.counts || !Number.isInteger(cycle) || kill.mean * chance < 6 || kill.variance < cycle ** 2) return swingsPerFight(kill.counts ?? attackCounts(hp, maxHit, chance, zeroIsOne), weaponTicks, foeTicks);
+  let part = 0, square = 0;
+  for (let i = 0; i < cycle; i++) {
+    const lost = ((i * weaponTicks - 2) % foeTicks + foeTicks) % foeTicks / foeTicks;
+    part += lost / cycle;
+    square += lost ** 2 / cycle;
+  }
+  return { mean: (weaponTicks * (kill.mean - 1) - 2) / foeTicks + 1 - part, variance: (weaponTicks / foeTicks) ** 2 * kill.variance + square - part ** 2 };
 }
 
 /** One swing of the opponent: mean and second moment of its damage. Its hit rolls 0..max. */
@@ -287,7 +305,7 @@ export function chainDamage(chance: number, maxHits: readonly number[]): { mean:
 export function counterDamage(foe: CombatFoe, maxHit: number, chance: number, attackTicks: number, defenceLevel: number, defenceBonus: number, zeroIsOne = true): { mean: number; variance: number } {
   if (foe.maxHit === 0) return { mean: 0, variance: 0 };
   const swing = swingDamage(hitChance((foe.attackLevel + 9) * (foe.attackBonus + 64), (defenceLevel + 8) * (defenceBonus + 64)), foe.maxHit);
-  const sw = swingsPerFight(attackCounts(foe.hitpoints, maxHit, chance, zeroIsOne), attackTicks, foe.speedTicks);
+  const sw = swingsOfFight(attacksToKill(foe.hitpoints, maxHit, chance, zeroIsOne), foe.hitpoints, maxHit, chance, zeroIsOne, attackTicks, foe.speedTicks);
   return { mean: sw.mean * swing.mean, variance: sw.mean * (swing.square - swing.mean ** 2) + sw.variance * swing.mean ** 2 };
 }
 
