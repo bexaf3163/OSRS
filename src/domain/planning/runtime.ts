@@ -10,7 +10,7 @@ import type { CommittedDecision, PlanningSnapshot, Projection } from './contract
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
 import { questCatalogue, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
-import { branchXp, leftToPrepare } from './branchTraining';
+import { branchXp, leftToPrepare } from './encounter/branchTraining';
 import { xpForLevel } from '../player/xp';
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost } from './training';

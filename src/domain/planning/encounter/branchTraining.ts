@@ -1,6 +1,6 @@
 // The fight training a planning branch no longer needs, because the quests it finishes first trained those skills already.
-import type { Minutes } from './contracts';
-import { sideXp, xpForLevel } from '../player/xp';
+import type { Minutes } from '../contracts';
+import { sideXp, xpForLevel } from '../../player/xp';
 
 type Target = { skill: string; level: number };
 

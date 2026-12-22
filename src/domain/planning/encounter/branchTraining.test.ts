@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { branchXp, leftToPrepare } from './branchTraining';
-import { xpForLevel } from '../player/xp';
+import { xpForLevel } from '../../player/xp';
 
 const minutes = (n: number) => ({ fast: n, typical: n, slow: n, source: 'test' });
 const xpOf = () => xpForLevel(60);
