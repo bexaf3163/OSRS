@@ -157,6 +157,13 @@ describe('one quest fight with your kit', () => {
     expect(iron.damage.mid).toBeLessThan(bare.damage.mid);
   });
 
+  it('a recommended Strength potion counts once it is in the bag', () => {
+    const lv = { attack: 30, strength: 30, defence: 20, hitpoints: 30, magic: 1 }, gear = gearOf(IRON);
+    const [plain] = estimateStepFights(stepById.get('S4-01')!, lv, gear);
+    const [boosted] = estimateStepFights(stepById.get('S4-01')!, lv, { ...gear, inventory: [{ id: 113, name: 'Strength potion(4)', count: 1 }] });
+    expect(boosted.seconds.mid).toBeLessThan(plain.seconds.mid);
+  });
+
   it('a magic attacker (Ithoi) is not soft on iron armour: its accuracy is rolled against magic defence, and that is said', () => {
     const e = estimateStepFights(stepById.get('S4-01')!, { attack: 30, strength: 30, defence: 20, hitpoints: 30, magic: 1 }, gearOf(IRON))[0];
     expect(e.foe.name).toBe('Ithoi the Navigator');

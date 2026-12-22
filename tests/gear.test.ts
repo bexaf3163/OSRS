@@ -285,7 +285,7 @@ describe('gear advice', () => {
 
   it('what to ask the plugin about the bank: no more than three items per slot, all wearable and better than the worn one', () => {
     const names = watchNames(input());
-    expect(names.length).toBeLessThanOrEqual(18);
+    expect(names.length).toBeLessThanOrEqual(21);
     expect(names).toContain('Steel scimitar');
     for (const n of names) expect(canWear(byName(n), { attack: 5, strength: 5, defence: 1 }), n).toBe(true);
   });
@@ -383,8 +383,8 @@ describe('gear.json data', () => {
     for (const i of gearData.items) {
       if (i.slot === 'weapon') expect(i.speed, i.name).toBeGreaterThan(0);
       // Members quest kit (Magic secateurs) and Hunter tools are only a fight's weapon, never advised.
-      // Dragon, gloves and boots are the Members tier (2.182.0, 2.258.0): advised on Members only, never on a free account. So is black dragonhide.
-      if (i.kind !== 'quest' && i.kind !== 'tool') expect(i.members, i.name).toBe(i.metal === 'dragon' || i.kind === 'gloves' || i.kind === 'boots' || i.name.startsWith("Black d'hide"));
+      // Dragon, gloves and boots are the Members tier (2.182.0, 2.258.0), except the leather pair of free worlds. So is black dragonhide.
+      if (i.kind !== 'quest' && i.kind !== 'tool') expect(i.members, i.name).toBe(i.metal === 'dragon' || (['gloves', 'boots'].includes(i.kind) && !i.name.startsWith('Leather')) || i.name.startsWith("Black d'hide"));
     }
     expect(gearData.items.length).toBeGreaterThanOrEqual(130);
   });

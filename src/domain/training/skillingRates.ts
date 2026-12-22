@@ -13,7 +13,7 @@ import { skillingJson } from '../../data';
 import { bankTrip } from '../travel/bankTrip';
 import { cascade, skillChance } from '../player/skillChance';
 import { bankingPays, coinsPerMinute, coinTimeShare, dropValue } from '../market/lootValue';
-import { heldExact, levelOf, type PlayerState } from '../player/playerState';
+import { heldExact, levelOf, questOf, type PlayerState } from '../player/playerState';
 import { toolFamilyOf, toolUse } from '../items/toolTiers';
 import type { Market, ModelRate, RateSpot } from './methodRates';
 import type { TrainingMethod } from './trainingRouter';
@@ -40,6 +40,8 @@ interface SkillSpot {
   halvedRespawn?: boolean;
   /** The skill level the place needs (a guild). */
   level?: number;
+  /** The quests that open the place and its bank. */
+  quests?: string[];
   /** A spot under the ground: its way in (a dungeon entrance of the place data), then the spot. */
   waypoints?: (Point & { label?: string })[];
   /** Aggressive NPCs standing at the spot (their own wiki spawn lines), with their levels. */
@@ -197,6 +199,8 @@ function spotRate(r: Resource, spot: SkillSpot, level: number, state: PlayerStat
   return { rate, score: (1 - saved) / ((xph[0] + xph[1]) / 2), ...(threat ? { danger: hostileText(threat.npc, threat.level) } : {}) };
 }
 
+const opened = (spot: SkillSpot, state: PlayerState) => (spot.quests ?? []).every((q) => questOf(state, q) === 'DONE');
+
 /** The rate of a gathering method for this player, at the best of its spots, or null: not a gathering method, or the level is not known. */
 export function gatherRate(m: TrainingMethod, skill: string, state: PlayerState, market: Market = {}, reg: SkillingRegistry = SKILLING): ModelRate | null {
   const ids = reg.methods[m.id];
@@ -210,7 +214,7 @@ export function gatherRate(m: TrainingMethod, skill: string, state: PlayerState,
     const r = reg.resources.find((x) => x.id === id);
     if (!r || r.skill !== skill) continue;
     for (const spot of reg.spots) {
-      if (spot.resource !== id || (spot.members && state.mode !== 'members') || level < (spot.level ?? 0)) continue;
+      if (spot.resource !== id || (spot.members && state.mode !== 'members') || level < (spot.level ?? 0) || !opened(spot, state)) continue;
       const s = spotRate(r, spot, level, state, market, coinRate, reg, undefined, m.drop);
       if (s && (!best || better(s, best.s, home))) best = { s, r, spot };
     }
@@ -259,7 +263,7 @@ export function gatherPace(product: string, near: Point & { plane?: number }, st
     for (const spot of reg.spots) {
       // A spot under the ground is found from its way in: where a method on the surface says to go.
       const door = spot.waypoints?.[0] ?? spot.place;
-      if (spot.resource !== r.id || (spot.members && state.mode !== 'members') || (door.plane ?? 0) !== (near.plane ?? 0)) continue;
+      if (spot.resource !== r.id || (spot.members && state.mode !== 'members') || !opened(spot, state) || (door.plane ?? 0) !== (near.plane ?? 0)) continue;
       const far = Math.max(Math.abs(door.x - near.x), Math.abs(door.y - near.y));
       if (far <= SAME_PLACE && (!found || far < found.far)) found = { r, spot, far };
     }
@@ -322,7 +326,7 @@ export function alongRate(m: TrainingMethod, gatherSkill: string, processSkill: 
     if (!recipes.some(Boolean)) continue;
     const kinds = new Set(recipes.flatMap((x) => (x ? [x.facility] : [])));
     for (const spot of reg.spots) {
-      if (spot.resource !== id || !usable(spot) || level < (spot.level ?? 0)) continue;
+      if (spot.resource !== id || !usable(spot) || level < (spot.level ?? 0) || !opened(spot, state)) continue;
       const near = preg.stations.filter((s) => kinds.has(s.kind) && usable(s) && s.place.plane === spot.place.plane)
         .map((s) => ({ s, far: Math.max(Math.abs(s.place.x - spot.place.x), Math.abs(s.place.y - spot.place.y)) }))
         .filter((x) => x.far <= ALONG_REACH).sort((a, b) => a.far - b.far)[0];

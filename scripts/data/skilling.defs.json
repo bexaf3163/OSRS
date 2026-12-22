@@ -466,7 +466,11 @@
       "resource": "teak",
       "location": "[[Isle of Souls]]",
       "why": "Normal chopping at the wiki-listed trees. Bank travel from this spot is not modelled; drop logs rather than assuming sale income."
-    }
+    },
+    { "resource": "maple", "location": "[[Corsair Cove Resource Area]]", "bank": "Corsair Cove Bank", "quests": ["Dragon Slayer I", "The Corsair Curse"] },
+    { "resource": "yew", "location": "[[Corsair Cove Resource Area]]", "bank": "Corsair Cove Bank", "quests": ["Dragon Slayer I", "The Corsair Curse"] },
+    { "resource": "cage", "location": "[[Corsair Cove Resource Area]]", "bank": "Corsair Cove Bank", "quests": ["Dragon Slayer I", "The Corsair Curse"] },
+    { "resource": "harpoon", "location": "[[Corsair Cove Resource Area]]", "bank": "Corsair Cove Bank", "quests": ["Dragon Slayer I", "The Corsair Curse"] }
   ],
   "methods": {
     "wc-tree": [
@@ -510,6 +514,7 @@
       "teak"
     ],
     "wc-maple": ["maple"],
+    "wc-maple-f2p": ["maple"],
     "wc-mahogany": ["mahogany"],
     "wc-magic": ["magic"],
     "wc-redwood": ["redwood"]

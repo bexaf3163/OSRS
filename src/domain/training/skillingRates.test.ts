@@ -69,6 +69,12 @@ describe('Members gathering through the shared resource model', () => {
     expect(mid(at('wc-magic', 80)!)).toBeLessThan(mid(at('wc-teak', 80)!));
   });
 
+  it('opens the free maples at Corsair Cove with their quests', () => {
+    const at = (done: string[]) => gatherRate(method('wc-maple-f2p'), 'woodcutting', { ...stateOf({ woodcutting: 60, attack: 40 }, { 'Rune axe': [1, 0] }), quests: { known: true, value: done, source: 'plugin' } } as never);
+    expect(at(['Dragon Slayer I'])).toBeNull();
+    expect(at(['Dragon Slayer I', 'The Corsair Curse'])?.spot).toMatchObject({ label: 'Corsair Cove Resource Area' });
+  });
+
   it('does not estimate a Members method on a free account, even when its resource also has free locations', () => {
     const free = stateOf({ woodcutting: 55 }, { 'Rune axe': [1, 0] });
     expect(gatherRate(method('wc-oak-p2p'), 'woodcutting', free)).toBeNull();

@@ -59,6 +59,13 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   { name: 'Berserker ring', kind: 'tool' },
   { name: 'Obsidian cape', kind: 'tool' },
   { name: 'Fire cape', kind: 'tool' },
+  // Free worlds: anyone can wear these.
+  { name: 'Leather gloves', kind: 'gloves', req: {} },
+  { name: 'Leather boots', kind: 'boots', req: {} },
+  { name: 'Fighting boots', kind: 'tool' },
+  { name: 'Fancy boots', kind: 'tool' },
+  { name: 'Black cape', kind: 'tool' },
+  { name: 'Team-1 cape', kind: 'tool' },
   { name: 'Amulet of accuracy', kind: 'amulet' },
   { name: 'Amulet of defence', kind: 'amulet' },
   { name: 'Amulet of strength', kind: 'amulet' },

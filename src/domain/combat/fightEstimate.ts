@@ -221,7 +221,7 @@ function rollFight(input: FightInput): FightEstimate | null {
     * (b.prayers ? openPrayer(k, input.levels, input.quests)?.mult ?? 1 : 1));
   const boosted: FightInput = boost && !mech?.spell ? {
     ...input,
-    levels: { ...input.levels, ...Object.fromEntries((['attack', 'strength', 'defence'] as const).map((k) => [k, raise(k, boost)])) },
+    levels: { ...input.levels, ...Object.fromEntries((boost.only ? [boost.only] : ['attack', 'strength', 'defence'] as const).map((k) => [k, raise(k, boost)])) },
   } : input;
   // A spell cast in reach (fightMechanics.json spell) goes without the worn pieces that lower the magic attack bonus, as from a safespot.
   const lowers = (p: GearPiece | null) => (p?.attack.magic ?? 0) < 0;
@@ -365,6 +365,10 @@ export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
   });
 }
 
+/** The potions the step recommends that a fight of it can count (fightMechanics.json boost). */
+export const boostPotions = (step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'itemsRecommended'>) =>
+  (step.itemsRecommended ?? []).filter((i) => stepFightFoes(step).some((f) => FIGHT_MECHANICS[f.name]?.boost?.item === i.nameEn));
+
 /** How many fights the step has: one per opponent, or one per form; an opponent without numbers still counts one. */
 export function stepFightCount(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): number {
   const foes = stepFightFoes(step);
@@ -432,7 +436,8 @@ export function estimateStepFights(
   const f = food ?? (stepFood ? { name: stepFood.nameEn, heals: stepFood.heals! } : { name: 'Trout', heals: 7 });
   const magic = need('magic'), prayer = need('prayer');
   // The step's own kit is what the fight is done with: an item it requires is carried there, whatever the bag holds now.
-  const carried = (step.itemsRequired ?? []).flatMap((item) => [item.nameEn, ...(item.anyOf ?? [])]);
+  const carried = (step.itemsRequired ?? []).flatMap((item) => [item.nameEn, ...(item.anyOf ?? [])])
+    .concat(boostPotions(step).map((p) => p.nameEn).filter((name) => gear.inventory?.some((i) => i.name === name)));
   const worn = gear.equipment.map((piece) => piece.name);
   const spares = carried.map((n) => gearPieceByName(n)).filter((p): p is GearPiece => p?.slot === 'weapon' && !shootsOnly(p) && p.id !== eq.weapon?.piece?.id && !(p.twoHanded && eq.shield));
   // A safespot spell's casts: the fewest its runes pay for, a rune the staff gives counted as endless (worn, or in the step's

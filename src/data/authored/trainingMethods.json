@@ -135,6 +135,13 @@
       "place": "Seers' Village"
     },
     {
+      "id": "wc-maple-f2p", "skill": "woodcutting", "from": 45, "to": null, "name": "Maple trees at Corsair Cove", "members": false,
+      "needs": [{ "type": "tool", "skill": "woodcutting" }, { "type": "quest", "quest": "Dragon Slayer I" }, { "type": "quest", "quest": "The Corsair Curse" }], "xpa": 100, "act": "log|logs", "effort": "afk", "cost": "profit", "risk": "none",
+      "where": "The 4 maple trees in the Corsair Cove Resource Area; talk to Haris at its gate",
+      "note": "Slower XP than willows with fewer clicks. These are the only maple trees on free worlds.",
+      "url": "https://oldschool.runescape.wiki/w/Free-to-play_Woodcutting_training", "place": "Corsair Cove Bank", "objectNames": ["Maple tree"]
+    },
+    {
       "id": "wc-maple", "skill": "woodcutting", "from": 45, "to": null, "name": "Maple trees", "members": true,
       "needs": [{ "type": "tool", "skill": "woodcutting" }], "xpa": 100, "act": "log|logs", "effort": "afk", "cost": "profit", "risk": "none",
       "where": "The maple trees north of the Seers' Village bank",

@@ -34,6 +34,7 @@ Updated 2026-11-14. **This file alone holds project rules, architecture, state, 
 - Codex runs no real-game tests; Claude does reachable acceptance and never automates movement, combat, skilling, looting, eating, dialogue, item use or GP spending; earlier limited UI inspection is no permission for bot-like control.
 - External failures never crash the app or corrupt state. Keep actionable unavailable/retry states, operational logs, watchdogs and save recovery.
 - Keep updater digest/size validation, atomic writes, damaged/future-schema quarantine, pre-write external-revision guards, profile protection and backup receipts. No watchers, automatic merges or locks without a reproduced requirement.
+- Every general change also covers F2P (owner, 2026-12-22): gate only what the game restricts, and check F2P before each release.
 - Mode changes never reset progress or real membership. F2P scope stays F2P on a Members account and never leaks Members prerequisites; explicit alternate strategies carry their own. Unsupported mechanics and rates stay explicit.
 - The RuneLite launch (`electron/runelite-launcher.cjs`) keeps `-ea`, at least `-Xmx1024m` and the other JVM arguments; RuneLite's config.json does not override them. Bridge limits remain **64 KiB** generally (`BridgeServer.MAX_BODY`), **384 KiB** for `/prep-plan` (`MAX_SNAPSHOT`): oversized requests are explicit failures, never silently truncated or called "shown in game". Payload changes need boundary, UTF-8 and refusal tests and keep the previous valid target.
 - Work through authorized tasks autonomously. Never force-push, reset or clean away valid work, or merge unrelated branches.
@@ -213,7 +214,6 @@ Rejected after measuring: deferred PathWide scroll, lazy pages, V8 code cache, d
 
 | Batch | Implemented behavior |
 |---|---|
-| 2.80.8–17 | Persistence guards (contract above), RuneLite heap minimum, no power-loss guarantee; quest-entry food, alternative withdrawals, skill proofs, F2P checkpoints, separate acquisition fees, one shared material allocator. |
 | 2.80.18–2.81.10 | Model-driven combat/gathering/processing with staged Optional training and per-recipe batches; Firemaking, Prayer, Runecraft and Superheat adapters; one followed-Skills lifecycle with explicit goals; complete Magic gear comparisons, physical tools, quest-XP alternatives, conservative account scope, carried versus worn capacity. |
 | 2.81.11–13 | Cleanup decisions above; repaired maps, shared optional bank stock, one GE order per item, active-skill shopping precedence, duplicate-step protection. |
 | 2.81.14–17 | F2P Cooking with burn charts, silver tiaras, furnace smelting, Firemaking partial batches, `pr-camdozaal`. |

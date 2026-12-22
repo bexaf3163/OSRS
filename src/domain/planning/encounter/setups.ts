@@ -2,7 +2,7 @@ import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
 import { adviseGear, GAME_SLOT, openPrayer, type GearAction } from '../../combat/gearAdvisor';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { BREW, RESTORE, brewDose, tripBrews, tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
+import { BREW, RESTORE, boostPotions, brewDose, tripBrews, tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
@@ -94,7 +94,7 @@ const COMBAT_XP = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magi
  *  stays (levels, worn and owned gear, finished quests, combat XP); coins and other bag items only move gear affordability. */
 export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: boolean | null): string {
   const owned = snapshot.player.owned, gear = snapshot.combat?.gear;
-  return JSON.stringify([step.id, (step.itemsRequired ?? []).map((i) => [i.nameEn, i.amount]), ironman, snapshot.scope.mode, snapshot.combat?.stats,
+  return JSON.stringify([step.id, (step.itemsRequired ?? []).map((i) => [i.nameEn, i.amount]), boostPotions(step).map((p) => gear?.inventory?.some((i) => i.name === p.nameEn)), ironman, snapshot.scope.mode, snapshot.combat?.stats,
     gear?.equipment, (gear?.inventory ?? []).filter((i) => gearByName.has(nameKey(i.name))), owned && [...owned.items].filter(([key]) => gearByName.has(key)),
     Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id),
     COMBAT_XP.map((s) => (snapshot.xp[s]?.known ? snapshot.xp[s].value : null))]);
@@ -102,8 +102,16 @@ export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: b
 
 export const completedQuests = (snapshot: PlanningSnapshot): ReadonlySet<string> => new Set(Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id));
 
-/** Bounded alternatives INSIDE tactical preparation, not another objective planner. No fabricated kit, prices or monster stats. */
-export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
+/** Bounded alternatives INSIDE tactical preparation, not another objective planner. A potion the step recommends is one more of them. */
+export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean } = {}): EncounterSetup[] {
+  const potions = options.currentOnly ? [] : boostPotions(step), own = setupsFor(step, snapshot, prices, ironman, options);
+  if (!potions.length) return own;
+  const boosted = setupsFor({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman);
+  return [...own, ...boosted.map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${potions.map((p) => p.nameEn).join(' + ')}` }))];
+}
+
+/** No fabricated kit, prices or monster stats. */
+function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
   options: { currentOnly?: boolean } = {}): EncounterSetup[] {
   const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};

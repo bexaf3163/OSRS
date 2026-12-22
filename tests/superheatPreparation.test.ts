@@ -66,7 +66,7 @@ describe('Superheat iron starter preparation', () => {
     expect(projected.itemsRequired).toEqual(expect.arrayContaining([expect.objectContaining({ nameEn: 'Iron ore', amount: 25 }), expect.objectContaining({ nameEn: 'Staff of fire', equip: true })]));
     expect(projected.itemsRequired?.some(n => n.nameEn === 'Fire rune')).toBe(false);
     expect(methodToolNames(step)).toEqual(expect.arrayContaining(SUPERHEAT_WATCH));
-    expect(methodToolNames(step).length).toBeLessThanOrEqual(40);
+    expect(methodToolNames(step).length).toBeLessThanOrEqual(44);
     expect(projected.inGame?.completionTrigger).toEqual(step.inGame?.completionTrigger);
   });
 });

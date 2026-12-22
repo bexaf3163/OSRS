@@ -61,7 +61,7 @@ export interface FightMechanics {
   /** Its basic attack is this series of max hits, and a miss ends the series (the Moons of Peril: 4, 8, 20). */
   chain?: number[];
   /** The fight area's free potion boosts Attack, Strength and Defence by flat + percent% (the moonlight potion); prayers: it also restores prayer, so the best boost prayers stay on; 'Piety': the step carries the prayer potions for it and Prayer is trained to its 70. With an item it is a bought potion that counts only when the step carries it (Hopespear's Will super combat). */
-  boost?: { flat: number; percent: number; prayers?: boolean | 'Piety'; item?: string };
+  boost?: { flat: number; percent: number; prayers?: boolean | 'Piety'; item?: string; /** The potion raises only this skill. */ only?: 'strength' };
   /** The fight ends after this many of its attacks, hit or miss, and it cannot be killed (Vanstrom Klause in Darkness of Hallowvale). */
   withstand?: number;
   /** A second phase of this many Hitpoints whose hits never miss and ignore the prayer (Vanstrom Klause in Sins of the Father). */

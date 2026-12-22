@@ -5246,6 +5246,180 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Fire_cape.png"
     },
     {
+      "id": 1059,
+      "name": "Leather gloves",
+      "slot": "hands",
+      "kind": "gloves",
+      "reqFrom": "Leather gloves",
+      "members": false,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 1,
+        "crush": 2,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 0,
+      "shops": [
+        {
+          "shop": "Thessalia's Fine Clothes",
+          "location": "Varrock",
+          "price": 6,
+          "owner": "Thessalia"
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Leather_gloves.png"
+    },
+    {
+      "id": 1061,
+      "name": "Leather boots",
+      "slot": "feet",
+      "kind": "boots",
+      "reqFrom": "Leather boots",
+      "members": false,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 1,
+        "crush": 1,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 0,
+      "shops": [
+        {
+          "shop": "Thessalia's Fine Clothes",
+          "location": "Varrock",
+          "price": 6,
+          "owner": "Thessalia"
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Leather_boots.png"
+    },
+    {
+      "id": 9006,
+      "name": "Fighting boots",
+      "slot": "feet",
+      "kind": "tool",
+      "reqFrom": "Fighting boots",
+      "members": false,
+      "tradeable": false,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -3,
+        "ranged": -1
+      },
+      "defence": {
+        "stab": 1,
+        "slash": 2,
+        "crush": 3,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Fighting_boots.png"
+    },
+    {
+      "id": 9005,
+      "name": "Fancy boots",
+      "slot": "feet",
+      "kind": "tool",
+      "reqFrom": "Fancy boots",
+      "members": false,
+      "tradeable": false,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -3,
+        "ranged": -1
+      },
+      "defence": {
+        "stab": 1,
+        "slash": 2,
+        "crush": 3,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Fancy_boots.png"
+    },
+    {
+      "id": 1019,
+      "name": "Black cape",
+      "slot": "cape",
+      "kind": "tool",
+      "reqFrom": "Black cape",
+      "members": false,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 1,
+        "crush": 1,
+        "magic": 0,
+        "ranged": 2
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Black_cape.png"
+    },
+    {
+      "id": 4315,
+      "name": "Team-1 cape",
+      "slot": "cape",
+      "kind": "tool",
+      "reqFrom": "Team-1 cape",
+      "members": false,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 1,
+        "crush": 1,
+        "magic": 0,
+        "ranged": 2
+      },
+      "strength": 0,
+      "shops": [
+        {
+          "shop": "William's Wilderness Cape Shop",
+          "location": "Lava Dragon Isle",
+          "price": 50,
+          "owner": "William"
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Team-1_cape.png"
+    },
+    {
       "id": 1478,
       "name": "Amulet of accuracy",
       "slot": "neck",

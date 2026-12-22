@@ -90,6 +90,6 @@ describe('S6-03 spell-dependent supplies', () => {
       expect(view.status).not.toBe('READY');
       expect(view.unchecked.some(n => n.state === 'UNKNOWN')).toBe(true);
     }
-    expect(methodToolNames(base).length).toBeLessThanOrEqual(40);
+    expect(methodToolNames(base).length).toBeLessThanOrEqual(44);
   });
 });
