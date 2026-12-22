@@ -21,7 +21,7 @@ mkdirSync(dir, { recursive: true });
 execFileSync('python', [`${root}tools/qh-machines/qhm/draft.py`, title, `${dir}${slug}.qh.json`], { stdio: 'inherit' });
 const qh = json(`src/data/drafts/${slug}.qh.json`) as QhFacts;
 const article = await wikiArticle(title);
-const guide = await wikiArticle(`${title}/Quick guide`).catch(() => null);
+const guide = await wikiArticle(`${article.title}/Quick guide`).catch(() => null);
 // Item facts: the item database first, the item's own Wiki card for the rest (as npm run build-items reads it).
 const items = new Map((json('src/data/generated/f2p-items.json') as WikiItemDetail[]).map((i) => [i.nameEn.toLowerCase(), i]));
 const fetchFn = (url: string) => fetch(url, { headers: { 'User-Agent': 'osrs-route-money-builder' } });

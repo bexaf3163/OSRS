@@ -25,8 +25,8 @@ final class TargetStages
 	public static class Stage
 	{
 		static final int MAX_STAGES = 80;
-		// Mourning's End Part II keeps 148 Quest Helper steps (the Temple of Light puzzle) under one quest value.
-		static final int MAX_STAGE_STEPS = 160;
+		// Desert Treasure II keeps the 262 steps of its four parts under one quest value, because their order is free.
+		static final int MAX_STAGE_STEPS = 280;
 		static final int MAX_BANKS = 40;
 
 		/**

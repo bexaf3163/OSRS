@@ -108,7 +108,7 @@ for (const page of PAGES) {
     const row = {
       // A raised monster has no combat level ("N/A").
       combat: num(at('combat', i)) ?? (at('combat', i)?.trim() === 'N/A' ? 0 : null), hitpoints: endless ? 0 : num(at('hitpoints', i)), attackLevel: num(at(shoots ? 'range' : 'att', i)), strengthLevel: num(at('str', i)),
-      defenceLevel: num(at('def', i)), magicLevel: num(at('mage', i)), attackBonus: num(at(shoots ? 'rngbns' : 'attbns', i)),
+      defenceLevel: num(at('def', i)), magicLevel: num(at('mage', i)), attackBonus: num(at(shoots ? 'arange' : 'attbns', i)),
       stab: num(at('dstab', i)), slash: num(at('dslash', i)), crush: num(at('dcrush', i)), magic: num(at('dmagic', i)),
       maxHit: num(at('max hit', i)) ?? npcMaxHit(at('max hit', i), num(at('str', i)), num(at('strbns', i))),
       // "Varies" (Tolna's heads) counts as the common 4 ticks, faster than the 5 one head states, so damage is not understated.

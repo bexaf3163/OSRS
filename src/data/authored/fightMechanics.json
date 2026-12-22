@@ -1381,6 +1381,238 @@
         "The Guardians of Armadyl also kill them without you while you hide behind the south-western column, which can take 10 minutes."
       ]
     },
+    "Ancient Guardian (Desert Treasure II)": {
+      "url": "https://oldschool.runescape.wiki/w/Ancient_Guardian_(Desert_Treasure_II)",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "heals": 100,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere"
+      },
+      "facts": [
+        "The Ancient Guardian (level 153) only uses melee, so Protect from Melee stops all its damage. Its shield of 100 Hitpoints breaks first, and the estimate adds them to its 100 (OSRS Wiki Desert Treasure II, Ancient Guardian).",
+        "Every fifth attack drops rocks for 15 to 25 on the shadows, which counts as dodged. A weapon of 4 ticks or faster keeps the shield down."
+      ]
+    },
+    "Vardorvis": {
+      "url": "https://oldschool.runescape.wiki/w/Vardorvis",
+      "version": "Quest",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "heals": 90,
+      "hurtShare": 0.8,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere",
+        "cut": 0.25
+      },
+      "facts": [
+        "Vardorvis (level 572, 500 Hitpoints in the quest) is weakest to slash. Protect from Melee lowers his hits of up to 37 by 75%, and he heals half of the damage he deals (OSRS Wiki Vardorvis). The estimate counts 90 healed in all.",
+        "His axes, spikes, spores and head shots count as dodged, which costs a fifth of the fight. The Wiki gives no number for that."
+      ]
+    },
+    "Kasonde": {
+      "url": "https://oldschool.runescape.wiki/w/Kasonde",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow"
+      },
+      "armour": [
+        "Black d'hide body",
+        "Black d'hide chaps"
+      ],
+      "heals": 60,
+      "hurtShare": 0.8,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "out of his reach",
+        "cut": 0.25
+      },
+      "facts": [
+        "Kasonde (level 231, 240 Hitpoints) shoots when you keep your distance, and Protect from Missiles stops that. He heals during the fight, so he has to be out-damaged (OSRS Wiki Desert Treasure II). The Wiki gives no amount, and the estimate counts 60.",
+        "His potions deal 35 or more and his explosion needs a pillar between you. The estimate assumes a quarter of his damage lands and a fifth of the fight goes to moving."
+      ]
+    },
+    "The Leviathan": {
+      "url": "https://oldschool.runescape.wiki/w/The_Leviathan",
+      "version": "Quest",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow"
+      },
+      "armour": [
+        "Black d'hide body",
+        "Black d'hide chaps"
+      ],
+      "hurtShare": 0.9,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 43,
+        "distance": "anywhere, swapped to the colour of the orb",
+        "cut": 0.18
+      },
+      "facts": [
+        "The Leviathan (level 593, 720 Hitpoints in the quest) is weak to Ranged. The right prayer blocks each orb: Magic for blue, Missiles for green and Melee for orange (OSRS Wiki The Leviathan). The estimate assumes a quarter of its hits of 34, 22 and 16 lands through late swaps, which is 18% of the largest.",
+        "A shadow spell stuns it for 9 seconds, and a shot at its back always hits and slows its attacks. Below 180 Hitpoints every shot hits beside the abyssal pathfinder. These win back most of the time its special attacks cost, so the estimate counts 90% of the fight."
+      ]
+    },
+    "Jhallan": {
+      "url": "https://oldschool.runescape.wiki/w/Jhallan",
+      "trip": true,
+      "withstand": 50,
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere",
+        "cut": 0.4
+      },
+      "facts": [
+        "Jhallan (level 491) cannot be beaten: survive him for 2 minutes, which is 50 of his attacks. Protect from Magic lowers his hits of up to 26 a lot (OSRS Wiki Desert Treasure II). The Wiki gives no number, so the estimate assumes 40% is left."
+      ]
+    },
+    "Duke Sucellus": {
+      "url": "https://oldschool.runescape.wiki/w/Duke_Sucellus",
+      "version": "Awake",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.6,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "next to a pillar",
+        "leaves": "crush",
+        "leftMax": 5
+      },
+      "facts": [
+        "Duke Sucellus (level 758, 485 Hitpoints) is weakest to slash. Hit him after each slam and step behind a pillar: only his icicles reach you, for up to 5 with Protect from Melee (OSRS Wiki Duke Sucellus/Strategies).",
+        "Hiding from his slams, gas and gaze takes 40% of the fight in the estimate. The Wiki gives no number for that."
+      ]
+    },
+    "The Whisperer": {
+      "url": "https://oldschool.runescape.wiki/w/The_Whisperer",
+      "version": "Quest",
+      "trip": true,
+      "spell": "Blood Blitz",
+      "brewsPerRestore": 2,
+      "weapon": {
+        "item": "Ancient staff",
+        "damageMultiplier": 1
+      },
+      "armour": [
+        "Mystic hat",
+        "Mystic robe top",
+        "Mystic robe bottom"
+      ],
+      "boost": {
+        "flat": 0,
+        "percent": 0,
+        "prayers": true
+      },
+      "heals": 100,
+      "hurtShare": 0.8,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 43,
+        "distance": "out of her reach, swapped to the style of her shots",
+        "cut": 0.55
+      },
+      "facts": [
+        "The Whisperer (level 587, 660 Hitpoints in the quest) is weak to Magic, and Blood Blitz heals you. She comes back once with 100 Hitpoints (OSRS Wiki Desert Treasure II).",
+        "Each attack is 3 shots, and the right prayer blocks each one. The estimate assumes a fifth of them still lands, for up to 28, which is 55% of her largest hit per attack.",
+        "A restore after every 2 brew doses keeps Magic at 80 for the spell. Her tentacles count as dodged, and her 3 special attacks need the Shadow Realm and take a fifth of the fight in the estimate."
+      ]
+    },
+    "Mysterious Figure": {
+      "url": "https://oldschool.runescape.wiki/w/Mysterious_Figure",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.5,
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere",
+        "leaves": "ranged",
+        "leftMax": 20,
+        "leftShare": 0.6
+      },
+      "facts": [
+        "The Mysterious Figure (level 271, 450 Hitpoints) uses all 3 styles for up to 20. Protect from Magic stops the strongest, and the estimate counts the other two as 60% of her attacks (OSRS Wiki Desert Treasure II).",
+        "She prays against the style you use, so bring a second one. The estimate counts only your main style, half of the fight. The purple orb after a freeze counts as dodged."
+      ]
+    },
+    "Persten the Deceitful": {
+      "url": "https://oldschool.runescape.wiki/w/Persten_the_Deceitful",
+      "trip": true,
+      "ammo": {
+        "item": "Ruby bolts (e)",
+        "bow": "Rune crossbow"
+      },
+      "armour": [
+        "Black d'hide body",
+        "Black d'hide chaps"
+      ],
+      "hurtShare": 0.8,
+      "company": [
+        {
+          "foe": "The Forsaken Assassin",
+          "prayed": {
+            "leaves": "ranged",
+            "leftShare": 0.25
+          }
+        },
+        {
+          "foe": "Ketla the Unworthy",
+          "prayed": {
+            "leaves": "ranged",
+            "leftMax": 7
+          }
+        },
+        {
+          "foe": "Kasonde the Craven",
+          "prayed": {
+            "leaves": "ranged",
+            "leftShare": 0.25
+          }
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 40,
+        "distance": "at Persten, and Protect from Missiles at the other three",
+        "cut": 0.25
+      },
+      "facts": [
+        "Sliske's 4 wights (200 Hitpoints each) come one after another: The Forsaken Assassin, Ketla the Unworthy, Kasonde the Craven and Persten the Deceitful. Leaving starts all 4 again (OSRS Wiki Desert Treasure II).",
+        "Protect from Missiles stops the first three at a distance, except the hits of up to 7 from Ketla's clones. The estimate assumes a quarter of the others' damage lands.",
+        "The assassin is only hurt in the white smoke, and portals, leeches and shockwaves cost shots. The estimate counts 80% of the fight."
+      ]
+    },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",

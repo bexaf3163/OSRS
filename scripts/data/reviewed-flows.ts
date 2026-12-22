@@ -856,4 +856,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'While Guthix Sleeps': { revision: 15431226, flow: { consumes: [{ name: 'Coins', count: 520 }, { name: 'Logs', count: 1 }, { name: 'Lantern lens', count: 1 }, { name: 'Unpowered orb', count: 1 }, { name: 'Astral rune', count: 4 }, { name: 'Cosmic rune', count: 7 },
     { name: 'Air rune', count: 1000 }, { name: 'Blood rune', count: 200 }, { name: 'Water rune', count: 130 }, { name: 'Earth rune', count: 100 }, { name: 'Nature rune', count: 30 }, { name: 'Law rune', count: 10 }, { name: 'Body rune', count: 10 }],
     receives: [], unknownItems: ['Mort myre fungus', 'Pink dye', 'Snapdragon seed', 'Papyrus', 'Charcoal', 'Restore potion', 'Death rune'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The four totems take the burst runes, and the Leviathan and The Whisperer the rest.
+  'Desert Treasure II - The Fallen Empire': { revision: 15401542, flow: { consumes: [{ name: 'Death rune', count: 368 }, { name: 'Chaos rune', count: 36 }, { name: 'Fire rune', count: 2 },
+    { name: 'Air rune', count: 13 }, { name: 'Water rune', count: 4 }, { name: 'Soul rune', count: 12 }, { name: 'Blood rune', count: 682 }],
+    receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

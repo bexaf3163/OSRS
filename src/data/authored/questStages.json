@@ -244492,6 +244492,4272 @@
      ]
     }
    ]
+  },
+  "S9-163": {
+   "var": [
+    "varbit",
+    14862
+   ],
+   "route": [
+    {
+     "title": "The Ancient Vault",
+     "steps": [
+      "Switch to the Ancient Magicks before you start. The whole quest uses them.",
+      "Try the Vault door north-east of Nardah. Dialogue: \"Yes.\"",
+      "Talk to Asgarnia Smith inside, inspect the plaque and the 4 statues, and talk to him again.",
+      "Talk to Terry Balando in the Exam Centre, south of the Digsite.",
+      "Go down the winch on the east side of the Digsite and talk to Dr Banikan."
+     ]
+    },
+    {
+     "title": "The Ancient Guardian",
+     "steps": [
+      "Take the pickaxe from the crate in the north-east of the cavern, and mine the rocks in the south-east.",
+      "Enter the hole and kill the Ancient Guardian. Protect from Melee stops its damage, and fast hits keep its shield down.",
+      "Talk to Dr Banikan and inspect the golem. Take the uncharged cells from the crate.",
+      "Cast Blood, Shadow, Smoke and Ice Burst on the matching totems, and charge the cells at the altar.",
+      "Drag the charges to the right tiles of the golem, then search it for Vardorvis, Perseriya, Sucellus and Whisperer.",
+      "Ask Dr Banikan about each of the 4 names. The 4 parts that follow can be done in any order."
+     ]
+    },
+    {
+     "title": "The Stranglewood",
+     "steps": [
+      "Talk to Elissa in the north-east of the Digsite. Dialogue: \"I hear you visited Lovakengj recently.\"",
+      "Talk to Barus by the burning man in the south-west of Lovakengj.",
+      "Search the desk in the house south of the Hosidius Estate Agent, read the note and drink the strange potion.",
+      "Take the boat south of Mount Quidamortem, run deeper into the city and talk to Kasonde.",
+      "Defend him for 3 minutes in the cellar: freeze the Strangled, and use the barricades and satchels from the chests.",
+      "Bring him korbal herb from the north-west and argian berries from the south-west, then finish and drink his serum."
+     ]
+    },
+    {
+     "title": "Vardorvis and Kasonde",
+     "steps": [
+      "Go to the ritual site in the west and fight Vardorvis with a slash weapon and Protect from Melee.",
+      "Pray Protect from Missiles for his head shot, step away from the axes and spikes, and click the red spots away.",
+      "Bring the temple key to Kasonde in the main pyramid. He attacks after the talk.",
+      "Shoot him from a distance with Protect from Missiles, and hide behind a pillar from his explosion.",
+      "Take the medallion from the stone chest in his hideout, and put it on Vardorvis' statue in the Vault, in the north-east."
+     ]
+    },
+    {
+     "title": "The Scar",
+     "steps": [
+      "Enter the Temple of the Eye and talk to the Catalytic Guardian. Dialogue: \"Yes.\"",
+      "Kill the monsters by the stepping stones, try the rowboat and talk to Wizard Persten.",
+      "Go through the 3 passages in turn. Each has 3 puzzles and a shipwreck, and leaving The Scar resets the passage.",
+      "In each shipwreck find the key, the tablet, the tinderbox and the gunpowder, then burn the ship.",
+      "Talk to Wizard Persten after each passage."
+     ]
+    },
+    {
+     "title": "The Leviathan",
+     "steps": [
+      "Bank, then board the rowboat and shoot the Leviathan.",
+      "Pray Magic against blue orbs, Missiles against green ones and Melee against orange ones.",
+      "A shadow spell stuns it for 9 seconds. Shoot the wound on its back then, but save the stuns for when its attacks get fast.",
+      "Hide behind a fresh boulder when it stores smoke, and circle close to it when lightning appears.",
+      "Below 180 Hitpoints stand next to the abyssal pathfinder: your shots always hit there.",
+      "Cross to the ship in the north-east, talk to Wizard Persten and search the debris. The medallion belongs on the south-east statue."
+     ]
+    },
+    {
+     "title": "Ghorrock Prison",
+     "steps": [
+      "Enter the cave below Weiss and go on to the prison door in the north-east. You wake up in a cell without your items.",
+      "Find the letter, the knife and the lockpick in the cell, and hand both tools through the wall.",
+      "Talk to the Assassin, then open the chests: 214013 in the altar room, LIES in the north-west and WRATH behind the ruby gate.",
+      "The chest in the room with beds takes UP RIGHT LEFT DOWN RIGHT UP. Jhallan hunts you outside the rooms from then on.",
+      "Take your items back, bring food, and light the firecrackers in the refugee camp.",
+      "Survive Jhallan for 2 minutes: Protect from Magic, run round the pillar and click away when frozen."
+     ]
+    },
+    {
+     "title": "Duke Sucellus",
+     "steps": [
+      "Go down the stairs in the far north-east. Run past the eyes on the walls while they are shut.",
+      "Pick 3 of each mushroom, or 2 with Herblore 80, grind them, and mine 12 salt for 2 poisons.",
+      "Use both poisons on the Duke. Hit him after each slam, then step diagonally behind a pillar.",
+      "Stay behind the pillar when his eye opens, and change pillars when gas comes.",
+      "Take the odd key, open the room to the west and search the chest. The medallion belongs on the south-west statue."
+     ]
+    },
+    {
+     "title": "The Lassar Undercity",
+     "steps": [
+      "Enter the Ruins of Camdozaal and talk to Ramarno. Dialogue: \"Have you seen any archeologists around here?\"",
+      "Get a rope from Prescott, tie it at the sinkhole in the north-west and climb down.",
+      "Activate every teleporter you pass, take the schematic and 2 keys in the Science District, and try the Sunken Cathedral.",
+      "Talk to Ketla and bring her each schematic you find. Dialogue: \"I have a schematic here.\"",
+      "The puddles lead to the Shadow Realm, where your sanity drains. The blackstone fragment takes you out.",
+      "The shadow torches burn tentacles, the shadow blocker keeps souls away, and the revitalising idol restores your sanity.",
+      "Light the 4 braziers in the palace for the last schematic, and touch the remnant in the pub.",
+      "Join the 2 icon segments, use the icon in the drain and inspect the ancient pillar."
+     ]
+    },
+    {
+     "title": "The Whisperer",
+     "steps": [
+      "Bank, then burn the tentacles at the cathedral and disturb the Odd Figure inside.",
+      "Cast Blood Blitz from 5 tiles away. Pray Magic or Missiles to match each of her 3 shots.",
+      "Move 2 tiles and 1 to the side after each attack, so the tentacles miss.",
+      "Use the blackstone fragment when it glows yellow, and then step on the light green seeds, hide behind the strongest pillar or kill one group of souls.",
+      "She comes back once with 100 Hitpoints. Search her entrails for the last medallion."
+     ]
+    },
+    {
+     "title": "The last fights",
+     "steps": [
+      "Take the medallion to the Vault with 2 attack styles. You wake up in a cell.",
+      "Search the bed for the hair clip, guess the door code, and take your items from the chest.",
+      "Inspect the altar and kill the Mysterious Figure. Protect from Magic, and change your style when she prays against it.",
+      "Bank, and enter the Vault for 4 fights in a row.",
+      "The Forsaken Assassin: Protect from Missiles, and lure him into the white smoke.",
+      "Ketla the Unworthy: Protect from Missiles, and stand behind a clone when a skull shows above her.",
+      "Kasonde the Craven: Protect from Missiles from a distance, and run close behind him when he goes to the centre.",
+      "Persten the Deceitful: Protect from Magic, destroy the portals and move off the shadows.",
+      "Talk to Azzanadra to finish."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Attempt to enter the Vault door north-east of Nardah.",
+       "k": "attemptToEnterVaultDoor",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       },
+       "s": "Attempt to enter the Vault door north-east of Nardah."
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Attempt to enter the Vault door north-east of Nardah.",
+       "k": "attemptToEnterVaultDoor2",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       },
+       "s": "Attempt to enter the Vault door north-east of Nardah."
+      },
+      {
+       "t": "Talk to Asgarnia Smith inside the Vault.",
+       "k": "talkToAsgarnia",
+       "at": [
+        3932,
+        9631,
+        1
+       ],
+       "hl": {
+        "npc": [
+         12291
+        ]
+       },
+       "s": "Talk to Asgarnia Smith inside the Vault."
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Attempt to enter the Vault door north-east of Nardah.",
+       "k": "attemptToEnterVaultDoor2",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       },
+       "s": "Attempt to enter the Vault door north-east of Nardah."
+      },
+      {
+       "t": "Inspect the plaque.",
+       "k": "inspectPlaque",
+       "at": [
+        3944,
+        9631,
+        1
+       ],
+       "hl": {
+        "obj": [
+         48798
+        ]
+       },
+       "s": "Inspect the plaque."
+      },
+      {
+       "t": "Inspect the north-east statue.",
+       "k": "inspectStatueNE",
+       "at": [
+        3942,
+        9636,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49499
+        ]
+       },
+       "s": "Inspect the north-east statue."
+      },
+      {
+       "t": "Inspect the north-west statue.",
+       "k": "inspectStatueNW",
+       "at": [
+        3932,
+        9636,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49501
+        ]
+       },
+       "s": "Inspect the north-west statue."
+      },
+      {
+       "t": "Inspect the south-west statue.",
+       "k": "inspectStatueSW",
+       "at": [
+        3932,
+        9626,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49503
+        ]
+       },
+       "s": "Inspect the south-west statue."
+      },
+      {
+       "t": "Inspect the south-east statue.",
+       "k": "inspectStatueSE",
+       "at": [
+        3942,
+        9626,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49505
+        ]
+       },
+       "s": "Inspect the south-east statue."
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Attempt to enter the Vault door north-east of Nardah.",
+       "k": "attemptToEnterVaultDoor2",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       },
+       "s": "Attempt to enter the Vault door north-east of Nardah."
+      },
+      {
+       "t": "Talk to Asgarnia Smith inside the Vault.",
+       "k": "talkToAsgarniaAgain",
+       "at": [
+        3932,
+        9631,
+        1
+       ],
+       "hl": {
+        "npc": [
+         12291
+        ]
+       },
+       "s": "Talk to Asgarnia Smith inside the Vault."
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Terry Balando in the Exam Centre, south of the Digsite.",
+       "k": "talkToBalando",
+       "at": [
+        3359,
+        3334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3639
+        ]
+       },
+       "s": "Talk to Terry Balando in the Exam Centre, south of the Digsite."
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Talk to Dr Banikan.",
+       "k": "talkToBanikan",
+       "at": [
+        3409,
+        9815,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12293
+        ]
+       },
+       "s": "Talk to Dr Banikan."
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Get a pickaxe from the crate in the north-east of the cavern.",
+       "k": "getPickaxe",
+       "at": [
+        3414,
+        9819,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48923
+        ]
+       },
+       "s": "Get a pickaxe from the crate in the north-east of the cavern."
+      },
+      {
+       "t": "Mine the rocks in the south-east of the cavern.",
+       "k": "mineRocks",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Mine the rocks in the south-east of the cavern."
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Enter the hole in the south-east of the cavern, ready for a fight.",
+       "k": "enterDigsiteHole",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Enter the hole in the south-east of the cavern, ready for a fight."
+      },
+      {
+       "t": "Kill the Ancient Guardian. Break its shield with fast melee and pray Protect from Melee. Step off the shadows when rocks fall.",
+       "s": "Kill the Ancient Guardian: melee, Protect from Melee",
+       "k": "killAncientGuardian",
+       "at": [
+        2783,
+        6431,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12337
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Enter the hole in the south-east of the cavern.",
+       "k": "enterDigsiteHoleAgain",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Enter the hole in the south-east of the cavern."
+      },
+      {
+       "t": "Talk to Dr Banikan in the room you defeated the Ancient Guardian.",
+       "k": "talkToBanikanInGolemRoom",
+       "at": [
+        2783,
+        6431,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12293
+        ]
+       },
+       "s": "Talk to Dr Banikan in the room you defeated the Ancient Guardian."
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Enter the hole in the south-east of the cavern.",
+       "k": "enterDigsiteHoleAgain",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Enter the hole in the south-east of the cavern."
+      },
+      {
+       "t": "Inspect the golem to the north.",
+       "k": "inspectGolem",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       },
+       "s": "Inspect the golem to the north."
+      },
+      {
+       "t": "Inspect the altar to the north-west.",
+       "k": "inspectAltar",
+       "at": [
+        2773,
+        6442,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49512
+        ]
+       },
+       "s": "Inspect the altar to the north-west."
+      },
+      {
+       "t": "Cast blood burst or higher on the blood totem.",
+       "k": "castOnBloodStatue",
+       "at": [
+        2775,
+        6445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12343
+        ]
+       },
+       "s": "Cast blood burst or higher on the blood totem."
+      },
+      {
+       "t": "Cast shadow burst or higher on the shadow totem.",
+       "k": "castOnShadowStatue",
+       "at": [
+        2771,
+        6445,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12341
+        ]
+       },
+       "s": "Cast shadow burst or higher on the shadow totem."
+      },
+      {
+       "t": "Cast smoke burst or higher on the smoke totem.",
+       "k": "castOnSmokeStatue",
+       "at": [
+        2771,
+        6439,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12339
+        ]
+       },
+       "s": "Cast smoke burst or higher on the smoke totem."
+      },
+      {
+       "t": "Cast ice burst or higher on the ice totem.",
+       "k": "castOnIceStatue",
+       "at": [
+        2775,
+        6439,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12345
+        ]
+       },
+       "s": "Cast ice burst or higher on the ice totem."
+      },
+      {
+       "t": "Search the crate in the room with the golem.",
+       "k": "searchCrateForCharges",
+       "at": [
+        2780,
+        6440,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48931
+        ]
+       },
+       "s": "Search the crate in the room with the golem."
+      },
+      {
+       "t": "Imbue the cells at the altar.",
+       "k": "imbueAtAltar",
+       "at": [
+        2773,
+        6442,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49512
+        ]
+       },
+       "s": "Imbue the cells at the altar."
+      },
+      {
+       "t": "Inspect the golem again.",
+       "k": "chargeGolem",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       },
+       "s": "Inspect the golem again."
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Enter the hole in the south-east of the cavern.",
+       "k": "enterDigsiteHoleAgain",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Enter the hole in the south-east of the cavern."
+      },
+      {
+       "t": "Inspect the golem again.",
+       "k": "chargeGolem",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       },
+       "s": "Inspect the golem again."
+      },
+      {
+       "t": "Drag the charges to the right tiles.",
+       "k": "solveGolemPuzzle",
+       "s": "Drag the charges to the right tiles."
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Enter the hole in the south-east of the cavern.",
+       "k": "enterDigsiteHoleAgain",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Enter the hole in the south-east of the cavern."
+      },
+      {
+       "t": "Operate the golem, and search for \"Vardorvis\", \"Perseriya\", \"Sucellus\" and \"Whisperer\".",
+       "s": "Operate the golem and search for the 4 names",
+       "k": "operateGolem",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Enter the hole in the south-east of the cavern.",
+       "k": "enterDigsiteHoleAgain",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Enter the hole in the south-east of the cavern."
+      },
+      {
+       "t": "Operate the golem, and search for \"Vardorvis\".",
+       "k": "searchVardorvis",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       },
+       "s": "Operate the golem, and search for \"Vardorvis\"."
+      },
+      {
+       "t": "Ask Dr Banikan about Vardorvis.",
+       "k": "askAboutVardorvis",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12293
+        ]
+       },
+       "s": "Ask Dr Banikan about Vardorvis."
+      },
+      {
+       "t": "Operate the golem, and search for \"Perseriya\".",
+       "k": "searchPerseriya",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       },
+       "s": "Operate the golem, and search for \"Perseriya\"."
+      },
+      {
+       "t": "Ask Dr Banikan about Perseriya.",
+       "k": "askAboutPerseriya",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12293
+        ]
+       },
+       "s": "Ask Dr Banikan about Perseriya."
+      },
+      {
+       "t": "Operate the golem, and search for \"Sucellus\".",
+       "k": "searchSucellus",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       },
+       "s": "Operate the golem, and search for \"Sucellus\"."
+      },
+      {
+       "t": "Ask Dr Banikan about Sucellus.",
+       "k": "askAboutSucellus",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12293
+        ]
+       },
+       "s": "Ask Dr Banikan about Sucellus."
+      },
+      {
+       "t": "Operate the golem, and search for \"Whisperer\".",
+       "k": "searchWhisperer",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       },
+       "s": "Operate the golem, and search for \"Whisperer\"."
+      },
+      {
+       "t": "Ask Dr Banikan about Whisperer.",
+       "k": "askAboutWhisperer",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12293
+        ]
+       },
+       "s": "Ask Dr Banikan about Whisperer."
+      },
+      {
+       "t": "Talk to Banikan about what to do next.",
+       "k": "talkToBanikanAfterGolem",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12293
+        ]
+       },
+       "s": "Talk to Banikan about what to do next."
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Enter the winch on the east side of the Digsite.",
+       "k": "operateWinch",
+       "at": [
+        3384,
+        3418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48918
+        ]
+       },
+       "s": "Enter the winch on the east side of the Digsite."
+      },
+      {
+       "t": "Enter the hole in the south-east of the cavern.",
+       "k": "enterDigsiteHoleAgain",
+       "at": [
+        3411,
+        9811,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49510
+        ]
+       },
+       "s": "Enter the hole in the south-east of the cavern."
+      },
+      {
+       "t": "Operate the golem until Dr Banikan leaves and it names the last search term.",
+       "s": "Operate the golem until Dr Banikan leaves",
+       "k": "operateGolemFrostenhorn",
+       "at": [
+        2783,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49511
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Talk to Elissa in the north-east of the Digsite on the surface.",
+       "k": "talkToElissa",
+       "at": [
+        3378,
+        3428,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5138
+        ]
+       },
+       "s": "Talk to Elissa in the north-east of the Digsite on the surface."
+      },
+      {
+       "t": "Talk to Barus near the burning man in south-west Lovakengj.",
+       "k": "vardorvisSteps.talkToBarus",
+       "at": [
+        1459,
+        3782,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12255
+        ]
+       },
+       "s": "Talk to Barus near the burning man in south-west Lovakengj."
+      },
+      {
+       "t": "Search the desk in the house south of the Hosidius Estate Agent.",
+       "k": "vardorvisSteps.searchDesk",
+       "at": [
+        1781,
+        3619,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49490
+        ]
+       },
+       "s": "Search the desk in the house south of the Hosidius Estate Agent."
+      },
+      {
+       "t": "Read the potion note.",
+       "k": "vardorvisSteps.readPotionNote",
+       "s": "Read the potion note."
+      },
+      {
+       "t": "Drink the strange potion.",
+       "k": "vardorvisSteps.drinkPotion",
+       "s": "Drink the strange potion."
+      },
+      {
+       "t": "Board the boat south of Mount Quidamortem to The Stranglewood. Fairy ring BLS is close.",
+       "s": "Board the boat south of Mount Quidamortem",
+       "k": "vardorvisSteps.boardBoat",
+       "at": [
+        1227,
+        3470,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49491
+        ]
+       }
+      },
+      {
+       "t": "Run deeper into The Stranglewood. The Strangled bind and hurt you, so keep moving.",
+       "s": "Run deeper into The Stranglewood",
+       "k": "vardorvisSteps.runIntoStanglewood",
+       "at": [
+        1194,
+        3394,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Kasonde.",
+       "k": "vardorvisSteps.talkToKasonde",
+       "at": [
+        1191,
+        3404,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12256
+        ]
+       },
+       "s": "Talk to Kasonde."
+      },
+      {
+       "t": "Hide away in the Entry in the north-west of the room.",
+       "k": "vardorvisSteps.enterEntry",
+       "at": [
+        1191,
+        3411,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48722
+        ]
+       },
+       "s": "Hide away in the Entry in the north-west of the room."
+      },
+      {
+       "t": "Keep the Strangled off Kasonde for 3 minutes. Pick the chests for 2 barricades and 4 satchels, and freeze the Strangled with ice spells.",
+       "s": "Defend Kasonde from the Strangled for 3 minutes",
+       "k": "vardorvisSteps.defendKasonde"
+      },
+      {
+       "t": "Talk to Kasonde on the surface.",
+       "k": "vardorvisSteps.talkToKasondeAfterTowerDefense",
+       "at": [
+        1191,
+        3404,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12256
+        ]
+       },
+       "s": "Talk to Kasonde on the surface."
+      },
+      {
+       "t": "Leave the dungeon up the ladder.",
+       "k": "vardorvisSteps.leaveTowerDefenseRoom",
+       "at": [
+        1187,
+        9764,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48732
+        ]
+       },
+       "s": "Leave the dungeon up the ladder."
+      },
+      {
+       "t": "Take the korbal herb from the north-west corner of the area. Freeze the Strangled that follow you, or keep running.",
+       "s": "Take the korbal herb in the north-west corner",
+       "k": "vardorvisSteps.getHerb",
+       "at": [
+        1155,
+        3447,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48738
+        ]
+       }
+      },
+      {
+       "t": "Take the argian berries in the south-west of the area, by the old campfire. The Strangled still attack.",
+       "s": "Take the argian berries in the south-west",
+       "k": "vardorvisSteps.getBerry",
+       "at": [
+        1126,
+        3323,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48736
+        ]
+       }
+      },
+      {
+       "t": "Enter the main pyramid in the north, where Kasonde is. A few Strangled attack inside.",
+       "s": "Enter the main pyramid to Kasonde",
+       "k": "vardorvisSteps.goDownToKasonde",
+       "at": [
+        1174,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48723
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Strangled attacking Kasonde.",
+       "k": "vardorvisSteps.defendKasondeHerb",
+       "at": [
+        1183,
+        9824,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12280
+        ]
+       },
+       "s": "Defeat the Strangled attacking Kasonde."
+      },
+      {
+       "t": "Talk to Kasonde.",
+       "k": "vardorvisSteps.talkToKasondeWithHerbAndBerry",
+       "at": [
+        1183,
+        9824,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12258
+        ]
+       },
+       "s": "Talk to Kasonde."
+      },
+      {
+       "t": "Add the herb to unfinished serum.",
+       "k": "vardorvisSteps.addHerb",
+       "s": "Add the herb to unfinished serum."
+      },
+      {
+       "t": "Add the berries to the serum.",
+       "k": "vardorvisSteps.addBerry",
+       "s": "Add the berries to the serum."
+      },
+      {
+       "t": "Drink the strangler serum.",
+       "k": "vardorvisSteps.drinkStranglewoodPotion",
+       "s": "Drink the strangler serum."
+      },
+      {
+       "t": "Go to the ritual site in the west, ready to fight Vardorvis. You can bank first.",
+       "s": "Go to the ritual site, ready to fight Vardorvis",
+       "k": "vardorvisSteps.goToRitualSite",
+       "at": [
+        1118,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49495
+        ]
+       }
+      },
+      {
+       "t": "Go to the ritual site through the hole north-east of the main pyramid, ready to fight Vardorvis.",
+       "s": "Take the hole north-east of the pyramid to the ritual site",
+       "k": "vardorvisSteps.goToRitualSiteShortcut",
+       "at": [
+        1118,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49495
+        ]
+       }
+      },
+      {
+       "t": "Kill Vardorvis with a slash weapon and Protect from Melee. Pray Protect from Missiles when his head shoots, dodge the axes and spikes, and click the red spots away.",
+       "s": "Kill Vardorvis: slash weapon, Protect from Melee",
+       "k": "vardorvisSteps.fightVardorvis",
+       "at": [
+        1129,
+        3419,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12223
+        ]
+       }
+      },
+      {
+       "t": "Pick up the Temple Key in the Vardorvis arena.",
+       "k": "vardorvisSteps.pickUpTempleKey",
+       "s": "Pick up the Temple Key in the Vardorvis arena."
+      },
+      {
+       "t": "Search the rocks at the ritual site for another temple key.",
+       "k": "vardorvisSteps.getTempleKeyFromRocks",
+       "at": [
+        1118,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49495
+        ]
+       },
+       "s": "Search the rocks at the ritual site for another temple key."
+      },
+      {
+       "t": "Enter the main pyramid with the temple key, ready to fight Kasonde. You can bank first.",
+       "s": "Enter the main pyramid, ready to fight Kasonde",
+       "k": "vardorvisSteps.enterKasondeWithKey",
+       "at": [
+        1174,
+        3428,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48723
+        ]
+       }
+      },
+      {
+       "t": "Give Kasonde the temple key. He attacks after the talk.",
+       "k": "vardorvisSteps.giveKasondeKey",
+       "at": [
+        1183,
+        9824,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12258
+        ]
+       },
+       "s": "Give Kasonde the temple key. He attacks after the talk."
+      },
+      {
+       "t": "Kill Kasonde with a crossbow and Protect from Missiles. Stay out of his reach, off the potion pools, and behind a pillar when he raises his hands.",
+       "s": "Kill Kasonde: crossbow, Protect from Missiles",
+       "k": "vardorvisSteps.kasondeFight",
+       "at": [
+        1183,
+        9824,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12262
+        ]
+       }
+      },
+      {
+       "t": "Talk to Kasonde after the fight.",
+       "k": "vardorvisSteps.talkToKasondeAfterFight",
+       "at": [
+        1183,
+        9824,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12264
+        ]
+       },
+       "s": "Talk to Kasonde after the fight."
+      },
+      {
+       "t": "Search the stone chest in the north-east corner of Kasonde's hideout for Vardorvis' medallion.",
+       "s": "Search the chest in Kasonde's hideout for the medallion",
+       "k": "vardorvisSteps.searchChestForVardorvisMedallion",
+       "at": [
+        1196,
+        3411,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49496
+        ]
+       }
+      },
+      {
+       "t": "Leave the pyramid.",
+       "k": "vardorvisSteps.leavePyramid",
+       "at": [
+        1183,
+        9809,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48730
+        ]
+       },
+       "s": "Leave the pyramid."
+      },
+      {
+       "t": "Take the medallion to the Vault door north-east of Nardah. The Mysterious Figure may attack, so teleport or run on.",
+       "s": "Take the medallion to the Vault north-east of Nardah",
+       "k": "vardorvisSteps.returnToDesertWithVardorvisMedallion",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       }
+      },
+      {
+       "t": "Use the medallion on the north-east statue.",
+       "k": "vardorvisSteps.useVardorvisMedallionOnStatue",
+       "at": [
+        3942,
+        9636,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49499
+        ]
+       },
+       "s": "Use the medallion on the north-east statue."
+      },
+      {
+       "t": "Go to the Temple of the Eye.",
+       "k": "perseriyaSteps.enterWizardBasement",
+       "at": [
+        3104,
+        3162,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2147
+        ]
+       },
+       "s": "Go to the Temple of the Eye."
+      },
+      {
+       "t": "Enter the portal to the Temple of the Eye.",
+       "k": "perseriyaSteps.enterPortalToTempleOfTheEye",
+       "at": [
+        3104,
+        9574,
+        0
+       ],
+       "hl": {
+        "obj": [
+         43765
+        ]
+       },
+       "s": "Enter the portal to the Temple of the Eye."
+      },
+      {
+       "t": "Talk to the Catalytic Guardian to travel into the Rift.",
+       "k": "perseriyaSteps.talkToCatalyticGuardian",
+       "at": [
+        3611,
+        9473,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12383
+        ]
+       },
+       "s": "Talk to the Catalytic Guardian to travel into the Rift."
+      },
+      {
+       "t": "Kill the demons and abyssal creatures by the stepping stones. Protect from Melee stops their damage.",
+       "s": "Kill the demons by the stepping stones",
+       "k": "perseriyaSteps.killDemons",
+       "at": [
+        2021,
+        6433,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12377
+        ]
+       }
+      },
+      {
+       "t": "Hop across the stepping stone.",
+       "k": "perseriyaSteps.hopOverSteppingStone",
+       "at": [
+        2031,
+        6430,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49209
+        ]
+       },
+       "s": "Hop across the stepping stone."
+      },
+      {
+       "t": "Try to board the rowboat.",
+       "k": "perseriyaSteps.boardAbyssBoat",
+       "at": [
+        2065,
+        6436,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49212
+        ]
+       },
+       "s": "Try to board the rowboat."
+      },
+      {
+       "t": "Talk to Wizard Persten in the camp.",
+       "k": "perseriyaSteps.talkToPersten",
+       "at": [
+        2051,
+        6443,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12380
+        ]
+       },
+       "s": "Talk to Wizard Persten in the camp."
+      },
+      {
+       "t": "Enter the north-west passage.",
+       "k": "perseriyaSteps.enterPassage1",
+       "at": [
+        2043,
+        6441,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49526
+        ]
+       },
+       "s": "Enter the north-west passage."
+      },
+      {
+       "t": "Enter the pathfinder room to the east of the entrance.",
+       "k": "perseriyaSteps.enterPathfinderRoom",
+       "at": [
+        2196,
+        6454,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49410
+        ]
+       },
+       "s": "Enter the pathfinder room to the east of the entrance."
+      },
+      {
+       "t": "Move the nearest pathfinder from the north, and stay next to it until the next pathfinder.",
+       "s": "Move the nearest pathfinder from the north",
+       "k": "perseriyaSteps.doPath1",
+       "at": [
+        2197,
+        6444,
+        0
+       ]
+      },
+      {
+       "t": "Move the next pathfinder from the west, and step off when safe to the south pathfinder.",
+       "s": "Move the next pathfinder from the west",
+       "k": "perseriyaSteps.doPath2",
+       "at": [
+        2202,
+        6442,
+        0
+       ]
+      },
+      {
+       "t": "Move the next pathbreaker from the north, and step off when safe to the west pathbreaker.",
+       "s": "Move the next pathbreaker from the north",
+       "k": "perseriyaSteps.doPath3",
+       "at": [
+        2198,
+        6438,
+        0
+       ]
+      },
+      {
+       "t": "Move the next pathbreaker from the west, and step off when safe to the south-west pathbreaker.",
+       "s": "Move the next pathbreaker from the west",
+       "k": "perseriyaSteps.doPath4",
+       "at": [
+        2196,
+        6435,
+        0
+       ]
+      },
+      {
+       "t": "Move the next pathbreaker from the east, and step off when safe to the east pathbreaker.",
+       "s": "Move the next pathbreaker from the east",
+       "k": "perseriyaSteps.doPath5",
+       "at": [
+        2207,
+        6436,
+        0
+       ]
+      },
+      {
+       "t": "Move the next pathbreaker from the south, and step off to destroy the abyssal tether.",
+       "s": "Move the last pathbreaker from the south",
+       "k": "perseriyaSteps.doPath6",
+       "at": [
+        2210,
+        6433,
+        0
+       ]
+      },
+      {
+       "t": "Enter the neural teleporter in the north-east corner.",
+       "k": "perseriyaSteps.enterGreenTeleporter1",
+       "at": [
+        2234,
+        6461,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49415
+        ]
+       },
+       "s": "Enter the neural teleporter in the north-east corner."
+      },
+      {
+       "t": "Enter the catalyst room in the south-west corner of the area.",
+       "k": "perseriyaSteps.enterCatalystRoom",
+       "at": [
+        2190,
+        6412,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49411
+        ]
+       },
+       "s": "Enter the catalyst room in the south-west corner of the area."
+      },
+      {
+       "t": "Use the nerve that matches the catalyst's rune. Join 2 nerves for the rest: fire and air make smoke, 2 minds soul, mind and water blood, water and earth nature.",
+       "s": "Use the nerve that matches the catalyst's rune",
+       "k": "perseriyaSteps.solveCatalystRoom"
+      },
+      {
+       "t": "Enter the blue teleporter to the west of the area.",
+       "k": "perseriyaSteps.enterBlueTeleporter1",
+       "at": [
+        2181,
+        6425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49414
+        ]
+       },
+       "s": "Enter the blue teleporter to the west of the area."
+      },
+      {
+       "t": "Enter the damage growth room to the south.",
+       "k": "perseriyaSteps.enterGrowthRoom",
+       "at": [
+        2225,
+        6421,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49412
+        ]
+       },
+       "s": "Enter the damage growth room to the south."
+      },
+      {
+       "t": "Take a lure from a light leech. Protect from Melee stops it.",
+       "k": "perseriyaSteps.getLureBonus",
+       "s": "Take a lure from a light leech. Protect from Melee stops it."
+      },
+      {
+       "t": "Use the lures on the 4 damaged growths. Protect from Melee stops the leeches.",
+       "s": "Use the lures on the 4 damaged growths",
+       "k": "perseriyaSteps.repairGrowths"
+      },
+      {
+       "t": "Click the lights in the right order, found by trial and error, until all are white.",
+       "s": "Click the lights in the right order",
+       "k": "perseriyaSteps.growthPuzzle"
+      },
+      {
+       "t": "Enter the south-east room via the southern corridor.",
+       "k": "perseriyaSteps.enterBoatRoom1",
+       "at": [
+        2220,
+        6402,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49418
+        ]
+       },
+       "s": "Enter the south-east room via the southern corridor."
+      },
+      {
+       "t": "Head to the south-east room via the blue neural transmitter.",
+       "k": "perseriyaSteps.returnThroughBlueNeuralTeleporter",
+       "at": [
+        2237,
+        6444,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49413
+        ]
+       },
+       "s": "Head to the south-east room via the blue neural transmitter."
+      },
+      {
+       "t": "Search the north-west skeleton for a key.",
+       "k": "perseriyaSteps.searchSkeletonForKey",
+       "at": [
+        2221,
+        6414,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49426
+        ]
+       },
+       "s": "Search the north-west skeleton for a key."
+      },
+      {
+       "t": "Open the chest in the north of the room for a tablet.",
+       "k": "perseriyaSteps.getOldTablet",
+       "at": [
+        2231,
+        6413,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49420
+        ]
+       },
+       "s": "Open the chest in the north of the room for a tablet."
+      },
+      {
+       "t": "Search the south-west skeleton for gunpowder.",
+       "k": "perseriyaSteps.searchSkeletonForGunpowder",
+       "at": [
+        2223,
+        6402,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49427
+        ]
+       },
+       "s": "Search the south-west skeleton for gunpowder."
+      },
+      {
+       "t": "Search the south-eastern crate for a tinderbox.",
+       "k": "perseriyaSteps.getTinderbox",
+       "at": [
+        2236,
+        6402,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49425
+        ]
+       },
+       "s": "Search the south-eastern crate for a tinderbox."
+      },
+      {
+       "t": "Burn the boat.",
+       "k": "perseriyaSteps.burnBoat1",
+       "at": [
+        2235,
+        6409,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49423
+        ]
+       },
+       "s": "Burn the boat."
+      },
+      {
+       "t": "Talk to Wizard Persten.",
+       "k": "perseriyaSteps.talkToPerstenAfterRoom1",
+       "at": [
+        2051,
+        6443,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12380
+        ]
+       },
+       "s": "Talk to Wizard Persten."
+      },
+      {
+       "t": "Enter the passage to the south on the east wall.",
+       "k": "perseriyaSteps.enterSouthEastPassage",
+       "at": [
+        2047,
+        6427,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49527
+        ]
+       },
+       "s": "Enter the passage to the south on the east wall."
+      },
+      {
+       "t": "Enter the Abyssal Axon room to the west.",
+       "k": "perseriyaSteps.enterAxonRoom",
+       "at": [
+        1756,
+        6420,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49410
+        ]
+       },
+       "s": "Enter the Abyssal Axon room to the west."
+      },
+      {
+       "t": "Hit each abyssal axon toward the terminal of its own rune. Move off the lightning.",
+       "s": "Hit the axons toward the terminals of their own rune",
+       "k": "perseriyaSteps.hitWaterAxon",
+       "at": [
+        1743,
+        6421,
+        0
+       ]
+      },
+      {
+       "t": "Hit each abyssal axon toward the terminal of its own rune. Move off the lightning.",
+       "s": "Hit the axons toward the terminals of their own rune",
+       "k": "perseriyaSteps.hitNatureAxon",
+       "at": [
+        1743,
+        6421,
+        0
+       ]
+      },
+      {
+       "t": "Hit each abyssal axon toward the terminal of its own rune. Move off the lightning.",
+       "s": "Hit the axons toward the terminals of their own rune",
+       "k": "perseriyaSteps.hitFireAxon",
+       "at": [
+        1743,
+        6421,
+        0
+       ]
+      },
+      {
+       "t": "Hit each abyssal axon toward the terminal of its own rune. Move off the lightning.",
+       "s": "Hit the axons toward the terminals of their own rune",
+       "k": "perseriyaSteps.hitCosmicAxon",
+       "at": [
+        1743,
+        6421,
+        0
+       ]
+      },
+      {
+       "t": "Enter the blue teleporter in the west, to the nerve endings room.",
+       "k": "perseriyaSteps.enterBlueTeleporter2",
+       "at": [
+        1730,
+        6435,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49414
+        ]
+       },
+       "s": "Enter the blue teleporter in the west, to the nerve endings room."
+      },
+      {
+       "t": "Enter the nerve endings room.",
+       "k": "perseriyaSteps.enterNerveRoom",
+       "at": [
+        1782,
+        6420,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49411
+        ]
+       },
+       "s": "Enter the nerve endings room."
+      },
+      {
+       "t": "Repair the 4 broken nerve endings: fire and water make steam, fire and earth lava, earth and air dust, fire and air smoke. Breathe in the air bubbles.",
+       "s": "Repair the 4 broken nerve endings",
+       "k": "perseriyaSteps.makeMatchingNerves"
+      },
+      {
+       "t": "Enter the green teleporter in the south-west.",
+       "k": "perseriyaSteps.enterGreenTeleporter2",
+       "at": [
+        1741,
+        6403,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49415
+        ]
+       },
+       "s": "Enter the green teleporter in the south-west."
+      },
+      {
+       "t": "Enter the room with a summoning circle in it.",
+       "k": "perseriyaSteps.enterSummoningRoom",
+       "at": [
+        1744,
+        6457,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49412
+        ]
+       },
+       "s": "Enter the room with a summoning circle in it."
+      },
+      {
+       "t": "Return through the blue teleporter.",
+       "k": "perseriyaSteps.returnThroughBlueNeuralTeleporter2",
+       "at": [
+        1789,
+        6418,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49413
+        ]
+       },
+       "s": "Return through the blue teleporter."
+      },
+      {
+       "t": "Kill the lesser demons.",
+       "k": "perseriyaSteps.killLesserDemons",
+       "at": [
+        1744,
+        6448,
+        0
+       ],
+       "s": "Kill the lesser demons."
+      },
+      {
+       "t": "Kill the 4 scarred imps, which give the lesser demons their prayers. Ignore the other monsters.",
+       "s": "Kill the 4 scarred imps",
+       "k": "perseriyaSteps.killImps",
+       "at": [
+        1744,
+        6448,
+        0
+       ]
+      },
+      {
+       "t": "Enter the boat room to the north-east.",
+       "k": "perseriyaSteps.enterBoatRoom2",
+       "at": [
+        1771,
+        6459,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49418
+        ]
+       },
+       "s": "Enter the boat room to the north-east."
+      },
+      {
+       "t": "Search the skeleton in the south-east for a slimy key.",
+       "k": "perseriyaSteps.getSlimyKey",
+       "at": [
+        1789,
+        6449,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49426
+        ]
+       },
+       "s": "Search the skeleton in the south-east for a slimy key."
+      },
+      {
+       "t": "Search the chest for a tablet.",
+       "k": "perseriyaSteps.getDampTablet",
+       "at": [
+        1775,
+        6460,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49420
+        ]
+       },
+       "s": "Search the chest for a tablet."
+      },
+      {
+       "t": "Search the crate in the south-west of the room for a tinderbox.",
+       "k": "perseriyaSteps.getTinderboxRoom2",
+       "at": [
+        1774,
+        6448,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49425
+        ]
+       },
+       "s": "Search the crate in the south-west of the room for a tinderbox."
+      },
+      {
+       "t": "Search the skeleton near the crate for some gunpowder.",
+       "k": "perseriyaSteps.getGunpowderRoom2",
+       "at": [
+        1779,
+        6448,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49427
+        ]
+       },
+       "s": "Search the skeleton near the crate for some gunpowder."
+      },
+      {
+       "t": "Burn the shipwreck.",
+       "k": "perseriyaSteps.burnBoat2",
+       "at": [
+        1787,
+        6455,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49423
+        ]
+       },
+       "s": "Burn the shipwreck."
+      },
+      {
+       "t": "Talk to Wizard Persten.",
+       "k": "perseriyaSteps.talkToPerstenAfterRoom2",
+       "at": [
+        2051,
+        6443,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12380
+        ]
+       },
+       "s": "Talk to Wizard Persten."
+      },
+      {
+       "t": "Enter the passage south of Persten.",
+       "k": "perseriyaSteps.enterMiddlePassage",
+       "at": [
+        2051,
+        6434,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49528
+        ]
+       },
+       "s": "Enter the passage south of Persten."
+      },
+      {
+       "t": "Enter the memory puzzle room to the east.",
+       "k": "perseriyaSteps.enterMemoryPuzzle",
+       "at": [
+        1897,
+        6436,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49410
+        ]
+       },
+       "s": "Enter the memory puzzle room to the east."
+      },
+      {
+       "t": "Touch the stem, then the 4 growths in the order they light up. Stand in an air bubble when your air runs low.",
+       "s": "Touch the 4 growths in the order they light up",
+       "k": "perseriyaSteps.memoryPuzzleSteps"
+      },
+      {
+       "t": "Enter the room with a tree in the south of the area.",
+       "k": "perseriyaSteps.enterTreeRoom",
+       "at": [
+        1902,
+        6411,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49412
+        ]
+       },
+       "s": "Enter the room with a tree in the south of the area."
+      },
+      {
+       "t": "Kill all creatures which come through the portals.",
+       "k": "perseriyaSteps.killTreeMonsters",
+       "at": [
+        1897,
+        6407,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12374
+        ]
+       },
+       "s": "Kill all creatures which come through the portals."
+      },
+      {
+       "t": "Enter the green teleporter in the north of the area.",
+       "k": "perseriyaSteps.enterGreenTeleporter3",
+       "at": [
+        1892,
+        6457,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49416
+        ]
+       },
+       "s": "Enter the green teleporter in the north of the area."
+      },
+      {
+       "t": "Enter the light leech room.",
+       "k": "perseriyaSteps.enterLightLeechRoom",
+       "at": [
+        1862,
+        6421,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49411
+        ]
+       },
+       "s": "Enter the light leech room."
+      },
+      {
+       "t": "Take a lure from a light leech.",
+       "k": "perseriyaSteps.getLure",
+       "at": [
+        1868,
+        6430,
+        0
+       ],
+       "s": "Take a lure from a light leech."
+      },
+      {
+       "t": "Use the lures on the 4 growths. Protect from Melee stops the leeches.",
+       "k": "perseriyaSteps.repairGrowthsRoom3",
+       "s": "Use the lures on the 4 growths. Protect from Melee stops the leeches."
+      },
+      {
+       "t": "Kill crimson sanguisphera for crimson fibre. Protect from Magic stops their damage.",
+       "s": "Kill crimson sanguisphera for crimson fibre",
+       "k": "perseriyaSteps.killCrimson",
+       "at": [
+        1868,
+        6430,
+        0
+       ]
+      },
+      {
+       "t": "Repair the 3 crimson veins with crimson fibre.",
+       "k": "perseriyaSteps.repairCrimsonVeins",
+       "s": "Repair the 3 crimson veins with crimson fibre."
+      },
+      {
+       "t": "Kill radiant sanguisphera for radiant fibre. Protect from Magic stops their damage.",
+       "s": "Kill radiant sanguisphera for radiant fibre",
+       "k": "perseriyaSteps.killRadiant",
+       "at": [
+        1868,
+        6430,
+        0
+       ]
+      },
+      {
+       "t": "Repair the 3 radiant veins with radiant fibre.",
+       "k": "perseriyaSteps.repairRadiantVeins",
+       "s": "Repair the 3 radiant veins with radiant fibre."
+      },
+      {
+       "t": "Enter the boat room in the north-east.",
+       "k": "perseriyaSteps.enterBoatRoom3",
+       "at": [
+        1899,
+        6456,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49418
+        ]
+       },
+       "s": "Enter the boat room in the north-east."
+      },
+      {
+       "t": "Return back through the green portal to the south.",
+       "k": "perseriyaSteps.returnThroughGreenPortal",
+       "at": [
+        1862,
+        6410,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49415
+        ]
+       },
+       "s": "Return back through the green portal to the south."
+      },
+      {
+       "t": "Search the skeleton in the north-west for a slimy key.",
+       "k": "perseriyaSteps.getSlimyKeyRoom3",
+       "at": [
+        1902,
+        6459,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49426
+        ]
+       },
+       "s": "Search the skeleton in the north-west for a slimy key."
+      },
+      {
+       "t": "Search the chest to the south for a tablet.",
+       "k": "perseriyaSteps.getDampTablet2",
+       "at": [
+        1909,
+        6449,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49420
+        ]
+       },
+       "s": "Search the chest to the south for a tablet."
+      },
+      {
+       "t": "Search the north-east crate for a tinderbox.",
+       "k": "perseriyaSteps.getTinderBoxRoom3",
+       "at": [
+        1915,
+        6460,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49425
+        ]
+       },
+       "s": "Search the north-east crate for a tinderbox."
+      },
+      {
+       "t": "Search the skeleton in the south-east corner for gunpowder.",
+       "k": "perseriyaSteps.getGunpowderRoom3",
+       "at": [
+        1912,
+        6446,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49427
+        ]
+       },
+       "s": "Search the skeleton in the south-east corner for gunpowder."
+      },
+      {
+       "t": "Burn the shipwreck.",
+       "k": "perseriyaSteps.burnBoat3",
+       "at": [
+        1914,
+        6455,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49423
+        ]
+       },
+       "s": "Burn the shipwreck."
+      },
+      {
+       "t": "Read the old tablet.",
+       "k": "perseriyaSteps.readOldTablet",
+       "s": "Read the old tablet."
+      },
+      {
+       "t": "Read the old tablet.",
+       "k": "perseriyaSteps.readDampTablet",
+       "s": "Read the old tablet."
+      },
+      {
+       "t": "Read the damp tablet.",
+       "k": "perseriyaSteps.readDampTablet2",
+       "s": "Read the damp tablet."
+      },
+      {
+       "t": "Talk to Wizard Persten.",
+       "k": "perseriyaSteps.talkToPerstenAfterRooms",
+       "at": [
+        2051,
+        6443,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12380
+        ]
+       },
+       "s": "Talk to Wizard Persten."
+      },
+      {
+       "t": "Board the rowboat, ready to fight the Leviathan. You can bank first.",
+       "k": "perseriyaSteps.boardBoatToLeviathan",
+       "at": [
+        2065,
+        6436,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49212
+        ]
+       },
+       "s": "Board the rowboat, ready to fight the Leviathan. You can bank first."
+      },
+      {
+       "t": "Shoot the Leviathan. Pray Magic against blue orbs, Missiles against green and Melee against orange. Stun it with a shadow spell, then shoot it from behind.",
+       "s": "Shoot the Leviathan and match your prayer to its orbs",
+       "k": "perseriyaSteps.killLeviathan",
+       "hl": {
+        "npc": [
+         12214
+        ]
+       }
+      },
+      {
+       "t": "Climb down the handholds in the north-east of the arena.",
+       "k": "perseriyaSteps.climbDownFromLeviathan",
+       "at": [
+        2091,
+        6380,
+        0
+       ],
+       "hl": {
+        "obj": [
+         47594
+        ]
+       },
+       "s": "Climb down the handholds in the north-east of the arena."
+      },
+      {
+       "t": "Cross the stepping stone.",
+       "k": "perseriyaSteps.hopAcrossFromLeviathan",
+       "at": [
+        2096,
+        6382,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49529
+        ]
+       },
+       "s": "Cross the stepping stone."
+      },
+      {
+       "t": "Talk to Wizard Persten by the ship.",
+       "k": "perseriyaSteps.talkToPerstenAtShip",
+       "at": [
+        2098,
+        6374,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12380
+        ]
+       },
+       "s": "Talk to Wizard Persten by the ship."
+      },
+      {
+       "t": "Search the debris next to the ship.",
+       "k": "perseriyaSteps.searchDebris",
+       "at": [
+        2099,
+        6374,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49218
+        ]
+       },
+       "s": "Search the debris next to the ship."
+      },
+      {
+       "t": "Take the medallion to the Vault door north-east of Nardah. The Mysterious Figure may attack, so teleport or run on.",
+       "s": "Take the medallion to the Vault north-east of Nardah",
+       "k": "perseriyaSteps.returnToDesertWithPerseriyasMedallion",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       }
+      },
+      {
+       "t": "Use the medallion on the south-east statue.",
+       "k": "perseriyaSteps.usePerseriyasMedallionOnStatue",
+       "at": [
+        3942,
+        9626,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49505
+        ]
+       },
+       "s": "Use the medallion on the south-east statue."
+      },
+      {
+       "t": "Enter the basalt cave in Weiss.",
+       "k": "sucellusSteps.moveToWeissCave",
+       "at": [
+        2867,
+        3940,
+        0
+       ],
+       "hl": {
+        "obj": [
+         33234
+        ]
+       },
+       "s": "Enter the basalt cave in Weiss."
+      },
+      {
+       "t": "Enter the cave to the south.",
+       "k": "sucellusSteps.enterWeissCave",
+       "at": [
+        2846,
+        10332,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46905
+        ]
+       },
+       "s": "Enter the cave to the south."
+      },
+      {
+       "t": "Enter the heavy door in the north-eastern room.",
+       "k": "sucellusSteps.enterPrison",
+       "at": [
+        2927,
+        10354,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49513
+        ]
+       },
+       "s": "Enter the heavy door in the north-eastern room."
+      },
+      {
+       "t": "Move deeper into the prison.",
+       "k": "sucellusSteps.getKnockedOut",
+       "at": [
+        2912,
+        6348,
+        2
+       ],
+       "s": "Move deeper into the prison."
+      },
+      {
+       "t": "Inspect the wall to the north in the prison cell.",
+       "k": "sucellusSteps.inspectWall",
+       "at": [
+        3040,
+        6370,
+        0
+       ],
+       "s": "Inspect the wall to the north in the prison cell."
+      },
+      {
+       "t": "Search the skeleton in the cell.",
+       "k": "sucellusSteps.searchSkeleton",
+       "at": [
+        3042,
+        6369,
+        0
+       ],
+       "s": "Search the skeleton in the cell."
+      },
+      {
+       "t": "Read the prisoner's letter.",
+       "k": "sucellusSteps.readPrisonersLetter",
+       "s": "Read the prisoner's letter."
+      },
+      {
+       "t": "Search the bucket for a knife.",
+       "k": "sucellusSteps.searchBucket",
+       "at": [
+        3039,
+        6367,
+        0
+       ],
+       "s": "Search the bucket for a knife."
+      },
+      {
+       "t": "Give the knife to the soldier.",
+       "k": "sucellusSteps.giveKnifeToSoldier",
+       "at": [
+        3040,
+        6370,
+        0
+       ],
+       "s": "Give the knife to the soldier."
+      },
+      {
+       "t": "Search the bed.",
+       "k": "sucellusSteps.searchBed",
+       "at": [
+        3041,
+        6367,
+        0
+       ],
+       "s": "Search the bed."
+      },
+      {
+       "t": "Give the lockpick to the soldier.",
+       "k": "sucellusSteps.giveSoldierLockpick",
+       "at": [
+        3040,
+        6370,
+        0
+       ],
+       "s": "Give the lockpick to the soldier."
+      },
+      {
+       "t": "Talk to the Assassin outside the cell.",
+       "k": "sucellusSteps.talkToAssassin",
+       "at": [
+        2920,
+        6375,
+        2
+       ],
+       "hl": {
+        "npc": [
+         12348
+        ]
+       },
+       "s": "Talk to the Assassin outside the cell."
+      },
+      {
+       "t": "Go north from the Assassin to the junction, then east, and pick the lock of the gate there.",
+       "s": "Pick the lock of the gate to the north-east",
+       "k": "sucellusSteps.lockpickGate",
+       "at": [
+        2945,
+        6389,
+        2
+       ],
+       "hl": {
+        "obj": [
+         49120
+        ]
+       }
+      },
+      {
+       "t": "Go south from the gate and round to the large room. Open the chest east of the altar in the south room with the code 214013.",
+       "s": "Open the chest in the south room: code 214013",
+       "k": "sucellusSteps.unlockChest",
+       "at": [
+        2980,
+        6346,
+        2
+       ]
+      },
+      {
+       "t": "Enter the code 214013.",
+       "k": "sucellusSteps.unlockChestStep",
+       "s": "Enter the code 214013."
+      },
+      {
+       "t": "Go to the north-western room, and open the chest closest to its west door with the code LIES.",
+       "s": "Open the chest in the north-west room: code LIES",
+       "k": "sucellusSteps.goToAdminRoom",
+       "at": [
+        2902,
+        6445,
+        2
+       ]
+      },
+      {
+       "t": "Enter the code LIES.",
+       "k": "sucellusSteps.unlockChest2",
+       "s": "Enter the code LIES."
+      },
+      {
+       "t": "Open the south-eastern chest in the room with beds, south of the crevice, with the code UP RIGHT LEFT DOWN RIGHT UP.",
+       "s": "Open the south-eastern chest in the room with beds",
+       "k": "sucellusSteps.openArrowChest",
+       "at": [
+        2968,
+        6414,
+        2
+       ]
+      },
+      {
+       "t": "Enter the crevice in the east. Jhallan now chases you outside the rooms, and Protect from Magic lowers his damage.",
+       "s": "Enter the crevice. Protect from Magic against Jhallan",
+       "k": "sucellusSteps.enterCrevice",
+       "at": [
+        2960,
+        6428,
+        2
+       ],
+       "hl": {
+        "obj": [
+         49517
+        ]
+       }
+      },
+      {
+       "t": "Enter the code UP RIGHT LEFT DOWN RIGHT UP.",
+       "k": "sucellusSteps.openArrowChestStep",
+       "s": "Enter the code UP RIGHT LEFT DOWN RIGHT UP."
+      },
+      {
+       "t": "Open the chest in the cell west of the main room, through the ruby gate, with the code WRATH.",
+       "s": "Open the chest behind the ruby gate: code WRATH",
+       "k": "sucellusSteps.openDiamondChest",
+       "at": [
+        2890,
+        6375,
+        2
+       ]
+      },
+      {
+       "t": "Enter the code WRATH.",
+       "k": "sucellusSteps.openDiamondChestStep",
+       "s": "Enter the code WRATH."
+      },
+      {
+       "t": "Enter the crevice to the south to shortcut back to the main room.",
+       "k": "sucellusSteps.enterCreviceToStart",
+       "at": [
+        2984,
+        6399,
+        2
+       ],
+       "hl": {
+        "obj": [
+         49108
+        ]
+       },
+       "s": "Enter the crevice to the south to shortcut back to the main room."
+      },
+      {
+       "t": "Take your equipment from the chest in the cell next to the Assassin. Talk to him first.",
+       "s": "Take your equipment from the chest in the cell",
+       "k": "sucellusSteps.getGear",
+       "at": [
+        2899,
+        6376,
+        2
+       ],
+       "hl": {
+        "obj": [
+         49115
+        ]
+       }
+      },
+      {
+       "t": "Talk to the assassin.",
+       "k": "sucellusSteps.talkToAssassinWithGear",
+       "at": [
+        2903,
+        6383,
+        2
+       ],
+       "hl": {
+        "npc": [
+         12348
+        ]
+       },
+       "s": "Talk to the assassin."
+      },
+      {
+       "t": "Light the firecrackers in the refugee camp in the south-east, with a bag full of food. You can bank first.",
+       "s": "Light the firecrackers in the refugee camp",
+       "k": "sucellusSteps.goLightFirecrackers",
+       "at": [
+        2972,
+        6367,
+        2
+       ],
+       "hl": {
+        "obj": [
+         49515
+        ]
+       }
+      },
+      {
+       "t": "Light the firecrackers in the refugee camp in the south-east, with a bag full of food. You can bank first.",
+       "s": "Light the firecrackers in the refugee camp",
+       "k": "sucellusSteps.goLightFirecrackersThroughCrevice",
+       "at": [
+        2972,
+        6367,
+        2
+       ],
+       "hl": {
+        "obj": [
+         49515
+        ]
+       }
+      },
+      {
+       "t": "Survive Jhallan for 2 minutes. Pray Protect from Magic, run round the centre pillar, and click away when he freezes you.",
+       "s": "Survive Jhallan for 2 minutes: Protect from Magic",
+       "k": "sucellusSteps.survive3Mins",
+       "at": [
+        2975,
+        6362,
+        2
+       ],
+       "hl": {
+        "npc": [
+         12355
+        ]
+       }
+      },
+      {
+       "t": "Talk to the assassin after the fight.",
+       "k": "sucellusSteps.talkToAssassinAfterJhallanFight",
+       "at": [
+        2978,
+        6371,
+        2
+       ],
+       "hl": {
+        "npc": [
+         12349
+        ]
+       },
+       "s": "Talk to the assassin after the fight."
+      },
+      {
+       "t": "Go down the stairs in the far north-east of the prison, ready to fight Duke Sucellus. You can bank first.",
+       "s": "Go down the stairs, ready to fight Duke Sucellus",
+       "k": "sucellusSteps.enterDukeArena",
+       "at": [
+        2974,
+        6440,
+        2
+       ],
+       "hl": {
+        "obj": [
+         49100
+        ]
+       }
+      },
+      {
+       "t": "Enter the boss arena.",
+       "k": "sucellusSteps.enterDukeBossArea",
+       "at": [
+        3039,
+        6433,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49138
+        ]
+       },
+       "s": "Enter the boss arena."
+      },
+      {
+       "t": "Grind mushrooms and mine salt for 2 poisons, and use them on the Duke. Hit him after each slam, then step behind a pillar, and stay there when his eye opens.",
+       "s": "Poison Duke Sucellus, hit him and hide behind a pillar",
+       "k": "sucellusSteps.defeatDuke",
+       "at": [
+        3039,
+        6454,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12194
+        ]
+       }
+      },
+      {
+       "t": "Pick up the odd key.",
+       "k": "sucellusSteps.pickUpOddKey",
+       "s": "Pick up the odd key."
+      },
+      {
+       "t": "Attempt to enter the Duke's room to retrieve the odd key.",
+       "k": "sucellusSteps.retrieveKeyFromDoor",
+       "at": [
+        3039,
+        6433,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49138
+        ]
+       },
+       "s": "Attempt to enter the Duke's room to retrieve the odd key."
+      },
+      {
+       "t": "Enter the room south-west of the Duke.",
+       "k": "sucellusSteps.enterRoomWestOfDuke",
+       "at": [
+        3023,
+        6425,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49140
+        ]
+       },
+       "s": "Enter the room south-west of the Duke."
+      },
+      {
+       "t": "Talk to the assassin in the room.",
+       "k": "sucellusSteps.talkToAssassinAfterDuke",
+       "at": [
+        3017,
+        6427,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12349
+        ]
+       },
+       "s": "Talk to the assassin in the room."
+      },
+      {
+       "t": "Open the chest in the south-east of the room for sucellus' medallion.",
+       "k": "sucellusSteps.openDukeChest",
+       "at": [
+        3021,
+        6420,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49116
+        ]
+       },
+       "s": "Open the chest in the south-east of the room for sucellus' medallion."
+      },
+      {
+       "t": "Take the medallion to the Vault door north-east of Nardah. The Mysterious Figure may attack, so teleport or run on.",
+       "s": "Take the medallion to the Vault north-east of Nardah",
+       "k": "sucellusSteps.returnToDesertWithSucellusMedallion",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       }
+      },
+      {
+       "t": "Use the medallion on the south-west statue.",
+       "k": "sucellusSteps.useSucellusMedallionOnStatue",
+       "at": [
+        3932,
+        9626,
+        1
+       ],
+       "hl": {
+        "obj": [
+         49503
+        ]
+       },
+       "s": "Use the medallion on the south-west statue."
+      },
+      {
+       "t": "Enter Camdozaal, west of Ice Mountain.",
+       "k": "whispererSteps.enterRuinsOfCamdozaal",
+       "at": [
+        3000,
+        3494,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41357
+        ]
+       },
+       "s": "Enter Camdozaal, west of Ice Mountain."
+      },
+      {
+       "t": "Talk to Ramarno to the north by the sacred forge.",
+       "k": "whispererSteps.talkToRamarno",
+       "at": [
+        2959,
+        5809,
+        0
+       ],
+       "hl": {
+        "npc": [
+         10685
+        ]
+       },
+       "s": "Talk to Ramarno to the north by the sacred forge."
+      },
+      {
+       "t": "Talk to Prescott to the east.",
+       "k": "whispererSteps.talkToPrescott",
+       "at": [
+        2975,
+        5794,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12231
+        ]
+       },
+       "s": "Talk to Prescott to the east."
+      },
+      {
+       "t": "Tie the rope to the rock by the sinkhole, in the north-west mine.",
+       "k": "whispererSteps.attachRope",
+       "at": [
+        2922,
+        5827,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49477
+        ]
+       },
+       "s": "Tie the rope to the rock by the sinkhole, in the north-west mine."
+      },
+      {
+       "t": "Descend into the sinkhole.",
+       "k": "whispererSteps.descendDownRope",
+       "at": [
+        2922,
+        5827,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49477
+        ]
+       },
+       "s": "Descend into the sinkhole."
+      },
+      {
+       "t": "Activate the teleporter to the south-east of the rope. You can travel between all the teleporters you activate.",
+       "s": "Activate the teleporter south-east of the rope",
+       "k": "whispererSteps.activateTeleporter1",
+       "at": [
+        2593,
+        6424,
+        0
+       ]
+      },
+      {
+       "t": "Activate the teleporter further south-east.",
+       "k": "whispererSteps.activateTeleporter2",
+       "at": [
+        2617,
+        6417,
+        0
+       ],
+       "s": "Activate the teleporter further south-east."
+      },
+      {
+       "t": "Activate the teleporter to the south in the Science District.",
+       "k": "whispererSteps.activateTeleporter3",
+       "at": [
+        2611,
+        6379,
+        0
+       ],
+       "s": "Activate the teleporter to the south in the Science District."
+      },
+      {
+       "t": "Enter the north-western building in the Science District, and take the shadow blocker schematic from a barrel.",
+       "s": "Take the shadow blocker schematic in the north-west building",
+       "k": "whispererSteps.takeShadowBlockerSchematic",
+       "at": [
+        2590,
+        6380,
+        0
+       ]
+      },
+      {
+       "t": "Take the shadow key from the north-west room of the Science District.",
+       "k": "whispererSteps.takeGreenShadowKey",
+       "at": [
+        2581,
+        6387,
+        0
+       ],
+       "s": "Take the shadow key from the north-west room of the Science District."
+      },
+      {
+       "t": "Take the shadow key from the building to the south.",
+       "k": "whispererSteps.takePurpleShadowKey",
+       "at": [
+        2593,
+        6352,
+        0
+       ],
+       "s": "Take the shadow key from the building to the south."
+      },
+      {
+       "t": "Activate the teleporter in the far south of the Science District.",
+       "k": "whispererSteps.activateTeleporter4",
+       "at": [
+        2599,
+        6341,
+        0
+       ],
+       "s": "Activate the teleporter in the far south of the Science District."
+      },
+      {
+       "t": "Teleport to the Plaza and run east. Activate the teleporter in the north-west of the residential area.",
+       "s": "Activate the teleporter in the north-west of the residential area",
+       "k": "whispererSteps.activateTeleporter5",
+       "at": [
+        2643,
+        6434,
+        0
+       ]
+      },
+      {
+       "t": "Activate the teleporter in the south of the residential area.",
+       "k": "whispererSteps.activateTeleporter6",
+       "at": [
+        2652,
+        6405,
+        0
+       ],
+       "s": "Activate the teleporter in the south of the residential area."
+      },
+      {
+       "t": "Run south-east to try and enter the Sunken Cathedral.",
+       "k": "whispererSteps.tryToEnterSunkenCathedral",
+       "at": [
+        2656,
+        6386,
+        0
+       ],
+       "s": "Run south-east to try and enter the Sunken Cathedral."
+      },
+      {
+       "t": "Talk to Ketla, next to the Western Residential District teleport.",
+       "k": "whispererSteps.talkToKetla",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Talk to Ketla, next to the Western Residential District teleport."
+      },
+      {
+       "t": "Give the shadow blocker schematic to Ketla.",
+       "k": "whispererSteps.giveKetlaBlockerSchematic",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Give the shadow blocker schematic to Ketla."
+      },
+      {
+       "t": "Take the shadow blocker from the workbench next to Ketla. \"Recall\" on the blackstone fragment brings a placed one back.",
+       "s": "Take the shadow blocker from the workbench next to Ketla",
+       "k": "whispererSteps.claimShadowBlocker",
+       "at": [
+        2645,
+        6440,
+        0
+       ]
+      },
+      {
+       "t": "Use the teleporter to the Western Residential District.",
+       "k": "whispererSteps.useTeleporterToKetla",
+       "at": [
+        2593,
+        6424,
+        0
+       ],
+       "s": "Use the teleporter to the Western Residential District."
+      },
+      {
+       "t": "Enter the building with furnaces in the Science District, and place the shadow blocker next to the locked doors.",
+       "s": "Place the shadow blocker by the locked doors of the furnace building",
+       "k": "whispererSteps.placeBlockerInFurnaceBuilding",
+       "at": [
+        2606,
+        6359,
+        0
+       ]
+      },
+      {
+       "t": "Teleport to the Southern Science District.",
+       "k": "whispererSteps.useTeleporterToScienceDistrict",
+       "at": [
+        2593,
+        6424,
+        0
+       ],
+       "s": "Teleport to the Southern Science District."
+      },
+      {
+       "t": "Right-click the blackstone fragment and choose \"Recall\".",
+       "k": "whispererSteps.recallShadowBlocker",
+       "s": "Right-click the blackstone fragment and choose \"Recall\"."
+      },
+      {
+       "t": "Pick up the shadow blocker.",
+       "k": "whispererSteps.retrieveShadowBlocker",
+       "s": "Pick up the shadow blocker."
+      },
+      {
+       "t": "Enter the puddle outside the furnace building. You slowly lose sanity in the Shadow Realm, and the blackstone fragment takes you out.",
+       "s": "Enter the puddle outside the furnace building",
+       "k": "whispererSteps.enterSciencePuddle",
+       "at": [
+        2598,
+        6365,
+        0
+       ]
+      },
+      {
+       "t": "Unlock the door inside the furnace building. Next to the shadow blocker the lost souls leave you alone.",
+       "s": "Unlock the door inside the furnace building",
+       "k": "whispererSteps.unlockDoor",
+       "at": [
+        2350,
+        6360,
+        0
+       ]
+      },
+      {
+       "t": "Take the basic shadow torch schematic.",
+       "k": "whispererSteps.takeShadowTorchSchematic",
+       "at": [
+        2353,
+        6367,
+        0
+       ],
+       "s": "Take the basic shadow torch schematic."
+      },
+      {
+       "t": "Bring the basic shadow torch schematic to Ketla.",
+       "k": "whispererSteps.bringKetlaTheBasicTorchSchematic",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Bring the basic shadow torch schematic to Ketla."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment3",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Take the shadow torch from the workbench next to Ketla.",
+       "k": "whispererSteps.claimShadowTorch",
+       "at": [
+        2645,
+        6440,
+        0
+       ],
+       "s": "Take the shadow torch from the workbench next to Ketla."
+      },
+      {
+       "t": "Enter the puddle south-east of Ketla.",
+       "k": "whispererSteps.enterResidentialPuddle",
+       "at": [
+        2665,
+        6418,
+        0
+       ],
+       "s": "Enter the puddle south-east of Ketla."
+      },
+      {
+       "t": "Destroy the tentacles outside the building to the east.",
+       "k": "whispererSteps.destroyTentacles",
+       "at": [
+        2417,
+        6413,
+        0
+       ],
+       "s": "Destroy the tentacles outside the building to the east."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment2",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Take the revitalising idol schematic from inside the house.",
+       "k": "whispererSteps.takeRevitalisingIdolSchematic",
+       "at": [
+        2677,
+        6422,
+        0
+       ],
+       "s": "Take the revitalising idol schematic from inside the house."
+      },
+      {
+       "t": "Bring the revitalising idol schematic to Ketla.",
+       "k": "whispererSteps.bringKetlaTheIdolSchematic",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Bring the revitalising idol schematic to Ketla."
+      },
+      {
+       "t": "Take the revitalising idol from the workbench next to Ketla.",
+       "k": "whispererSteps.claimRevitalisingIdol",
+       "at": [
+        2645,
+        6440,
+        0
+       ],
+       "s": "Take the revitalising idol from the workbench next to Ketla."
+      },
+      {
+       "t": "Activate the teleporter in the far east of the residential area, through the building you unlocked for the idol.",
+       "s": "Activate the teleporter in the far east of the residential area",
+       "k": "whispererSteps.activateTeleporter7",
+       "at": [
+        2691,
+        6415,
+        0
+       ]
+      },
+      {
+       "t": "Place the idol by the teleporter.",
+       "k": "whispererSteps.placeIdol",
+       "at": [
+        2689,
+        6415,
+        0
+       ],
+       "s": "Place the idol by the teleporter."
+      },
+      {
+       "t": "Pick up the revitalising idol.",
+       "k": "whispererSteps.pickUpIdol",
+       "s": "Pick up the revitalising idol."
+      },
+      {
+       "t": "Enter the puddle south-east of Ketla.",
+       "k": "whispererSteps.enterResidentialPuddleAgain",
+       "at": [
+        2665,
+        6418,
+        0
+       ],
+       "s": "Enter the puddle south-east of Ketla."
+      },
+      {
+       "t": "Run through the building and north, and touch the idol on the way for sanity. Destroy the tentacles at the door at the end of the path.",
+       "s": "Destroy the tentacles at the end of the northern path",
+       "k": "whispererSteps.destroyTentacles2",
+       "at": [
+        2424,
+        6439,
+        0
+       ]
+      },
+      {
+       "t": "Grab the shadow key in the room you've just unlocked.",
+       "k": "whispererSteps.getBlueShadowKeyRealRealm",
+       "at": [
+        2672,
+        6443,
+        0
+       ],
+       "s": "Grab the shadow key in the room you've just unlocked."
+      },
+      {
+       "t": "Choose \"Recall\" on the blackstone fragment to get your devices.",
+       "k": "whispererSteps.recallDevices",
+       "s": "Choose \"Recall\" on the blackstone fragment to get your devices."
+      },
+      {
+       "t": "Place the shadow blocker at the pub's entrance, in the west of the residential area.",
+       "s": "Place the shadow blocker at the pub's entrance",
+       "k": "whispererSteps.placeShadowBlockerWestResidential",
+       "at": [
+        2641,
+        6428,
+        0
+       ]
+      },
+      {
+       "t": "Enter the puddle south-east of Ketla.",
+       "k": "whispererSteps.enterResidentialWestPuddle",
+       "at": [
+        2665,
+        6418,
+        0
+       ],
+       "s": "Enter the puddle south-east of Ketla."
+      },
+      {
+       "t": "Open the pub's doors.",
+       "k": "whispererSteps.openPubDoor",
+       "at": [
+        2385,
+        6427,
+        0
+       ],
+       "s": "Open the pub's doors."
+      },
+      {
+       "t": "Take the superior torch schematic.",
+       "k": "whispererSteps.takeSuperiorTorchSchematic",
+       "at": [
+        2381,
+        6423,
+        0
+       ],
+       "s": "Take the superior torch schematic."
+      },
+      {
+       "t": "Enter the pub and claim the superior torch schematic.",
+       "k": "whispererSteps.enterPubRealWorld",
+       "at": [
+        2641,
+        6427,
+        0
+       ],
+       "s": "Enter the pub and claim the superior torch schematic."
+      },
+      {
+       "t": "Take the superior torch schematic.",
+       "k": "whispererSteps.takeSuperiorTorchSchematicRealWorld",
+       "at": [
+        2637,
+        6423,
+        0
+       ],
+       "s": "Take the superior torch schematic."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment4",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Bring the superior shadow torch schematic to Ketla.",
+       "k": "whispererSteps.bringKetlaTheSuperiorTorchSchematic",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Bring the superior shadow torch schematic to Ketla."
+      },
+      {
+       "t": "Take the anima portal from the workbench next to Ketla.",
+       "k": "whispererSteps.claimAnimaPortal",
+       "at": [
+        2645,
+        6440,
+        0
+       ],
+       "s": "Take the anima portal from the workbench next to Ketla."
+      },
+      {
+       "t": "Enter the puddle outside the furnace building in the Science District.",
+       "k": "whispererSteps.enterSciencePuddle2",
+       "at": [
+        2598,
+        6365,
+        0
+       ],
+       "s": "Enter the puddle outside the furnace building in the Science District."
+      },
+      {
+       "t": "Go to the north-west of the Science District, burn the tentacles there and take the anima portal schematic.",
+       "s": "Take the anima portal schematic behind the tentacles",
+       "k": "whispererSteps.getAnimaPortalSchematic",
+       "at": [
+        2324,
+        6402,
+        0
+       ]
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment5",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Bring the anima portal schematic to Ketla.",
+       "k": "whispererSteps.bringKetlaTheAnimaPortalSchematic",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Bring the anima portal schematic to Ketla."
+      },
+      {
+       "t": "Take the superior shadow torch from the workbench next to Ketla.",
+       "k": "whispererSteps.claimSuperiorShadowTorch",
+       "at": [
+        2645,
+        6440,
+        0
+       ],
+       "s": "Take the superior shadow torch from the workbench next to Ketla."
+      },
+      {
+       "t": "Enter the puddle on the Plaza.",
+       "k": "whispererSteps.enterPlazaPuddle",
+       "at": [
+        2618,
+        6404,
+        0
+       ],
+       "s": "Enter the puddle on the Plaza."
+      },
+      {
+       "t": "Destroy the tentacles at the building south of the Plaza.",
+       "k": "whispererSteps.destroyTentacles4",
+       "at": [
+        2351,
+        6386,
+        0
+       ],
+       "s": "Destroy the tentacles at the building south of the Plaza."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment6",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Get the shadow key from the house.",
+       "k": "whispererSteps.takeWhiteShadowKey",
+       "at": [
+        2597,
+        6392,
+        0
+       ],
+       "s": "Get the shadow key from the house."
+      },
+      {
+       "t": "Go to the palace in the north-west. Face the marked tile and place the shadow blocker on it.",
+       "s": "Place the shadow blocker on the marked tile in the palace",
+       "k": "whispererSteps.placeBlockerWhiteChest",
+       "at": [
+        2574,
+        6449,
+        0
+       ]
+      },
+      {
+       "t": "Face the marked tile, and place the anima portal on it.",
+       "k": "whispererSteps.placeAnimaWhiteChest",
+       "at": [
+        2576,
+        6447,
+        0
+       ],
+       "s": "Face the marked tile, and place the anima portal on it."
+      },
+      {
+       "t": "Face the marked tile, and place the revitalising idol on it.",
+       "k": "whispererSteps.placeIdolWhiteChest",
+       "at": [
+        2578,
+        6445,
+        0
+       ],
+       "s": "Face the marked tile, and place the revitalising idol on it."
+      },
+      {
+       "t": "Enter the puddle on the Plaza.",
+       "k": "whispererSteps.enterPlazaPuddle2",
+       "at": [
+        2618,
+        6404,
+        0
+       ],
+       "s": "Enter the puddle on the Plaza."
+      },
+      {
+       "t": "Run to the chest in the Shadow Realm and light the 4 braziers near it. The revitalising idol restores your sanity.",
+       "s": "Light the 4 braziers near the chest in the Shadow Realm",
+       "k": "whispererSteps.lightBraziers",
+       "at": [
+        2319,
+        6448,
+        0
+       ]
+      },
+      {
+       "t": "Restore sanity with the revitalizing idol.",
+       "k": "whispererSteps.restoreSanity",
+       "s": "Restore sanity with the revitalizing idol."
+      },
+      {
+       "t": "Open the chest in the palace.",
+       "k": "whispererSteps.openFinalChest",
+       "at": [
+        2316,
+        6450,
+        0
+       ],
+       "s": "Open the chest in the palace."
+      },
+      {
+       "t": "Open the chest in the palace.",
+       "k": "whispererSteps.openFinalChestRealWorld",
+       "at": [
+        2572,
+        6450,
+        0
+       ],
+       "s": "Open the chest in the palace."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment7",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Bring the perfected shadow torch schematic to Ketla.",
+       "k": "whispererSteps.bringKetlaThePerfectSchematic",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Bring the perfected shadow torch schematic to Ketla."
+      },
+      {
+       "t": "Talk to Ketla, next to the Western Residential District teleport.",
+       "k": "whispererSteps.talkToKetlaAfterPerfectGiven",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Talk to Ketla, next to the Western Residential District teleport."
+      },
+      {
+       "t": "Enter the puddle south-east of Ketla.",
+       "k": "whispererSteps.enterPuddleNearPub",
+       "at": [
+        2665,
+        6418,
+        0
+       ],
+       "s": "Enter the puddle south-east of Ketla."
+      },
+      {
+       "t": "Go upstairs in the pub.",
+       "k": "whispererSteps.goUpstairsPub",
+       "at": [
+        2372,
+        6430,
+        0
+       ],
+       "s": "Go upstairs in the pub."
+      },
+      {
+       "t": "Touch the remnant in the north-east room.",
+       "k": "whispererSteps.touchPubRemnant",
+       "at": [
+        2380,
+        6430,
+        1
+       ],
+       "s": "Touch the remnant in the north-east room."
+      },
+      {
+       "t": "Enter the puddle south-east of Ketla once your sanity has returned.",
+       "k": "whispererSteps.enterPuddleNearPub2",
+       "at": [
+        2665,
+        6418,
+        0
+       ],
+       "s": "Enter the puddle south-east of Ketla once your sanity has returned."
+      },
+      {
+       "t": "Burn the tentacles outside the house to the south-west.",
+       "k": "whispererSteps.destroyTentacles5",
+       "at": [
+        2392,
+        6411,
+        0
+       ],
+       "s": "Burn the tentacles outside the house to the south-west."
+      },
+      {
+       "t": "Burn the tentacles outside the house to the west.",
+       "k": "whispererSteps.destroyTentacles6",
+       "at": [
+        2383,
+        6408,
+        0
+       ],
+       "s": "Burn the tentacles outside the house to the west."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment9",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Get the shadow key from the south-west house you can now enter.",
+       "k": "whispererSteps.getRedShadowKey",
+       "at": [
+        2638,
+        6405,
+        0
+       ],
+       "s": "Get the shadow key from the south-west house you can now enter."
+      },
+      {
+       "t": "Place the shadow blocker next to the chest in the square building.",
+       "k": "whispererSteps.placeBlockerInRedRoom",
+       "at": [
+        2649,
+        6406,
+        0
+       ],
+       "s": "Place the shadow blocker next to the chest in the square building."
+      },
+      {
+       "t": "Enter the puddle south-east of Ketla again.",
+       "k": "whispererSteps.enterPuddleNearPub3",
+       "at": [
+        2665,
+        6418,
+        0
+       ],
+       "s": "Enter the puddle south-east of Ketla again."
+      },
+      {
+       "t": "Open the chest in the square building.",
+       "k": "whispererSteps.openRedChest",
+       "at": [
+        2392,
+        6405,
+        0
+       ],
+       "s": "Open the chest in the square building."
+      },
+      {
+       "t": "Open the chest in the square building.",
+       "k": "whispererSteps.openRedChestRealWorld",
+       "at": [
+        2648,
+        6405,
+        0
+       ],
+       "s": "Open the chest in the square building."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment10",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Go to the Southern Science District and enter the puddle there.",
+       "k": "whispererSteps.enterSciencePuddle3",
+       "at": [
+        2598,
+        6365,
+        0
+       ],
+       "s": "Go to the Southern Science District and enter the puddle there."
+      },
+      {
+       "t": "Destroy the tentacles outside the small house to the south.",
+       "k": "whispererSteps.destroyTentacles7",
+       "at": [
+        2349,
+        6343,
+        0
+       ],
+       "s": "Destroy the tentacles outside the small house to the south."
+      },
+      {
+       "t": "Open the chest in the small house to the south.",
+       "k": "whispererSteps.openGreenChest",
+       "at": [
+        2354,
+        6339,
+        0
+       ],
+       "s": "Open the chest in the small house to the south."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment11",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Open the chest in the small house to the south.",
+       "k": "whispererSteps.openGreenChestRealWorld",
+       "at": [
+        2610,
+        6339,
+        0
+       ],
+       "s": "Open the chest in the small house to the south."
+      },
+      {
+       "t": "Use one icon segment on the other.",
+       "k": "whispererSteps.makeIcon",
+       "s": "Use one icon segment on the other."
+      },
+      {
+       "t": "Enter the drain in the middle of the Residential District.",
+       "k": "whispererSteps.enterDrain",
+       "at": [
+        2656,
+        6424,
+        0
+       ],
+       "s": "Enter the drain in the middle of the Residential District."
+      },
+      {
+       "t": "Go through the gate.",
+       "k": "whispererSteps.useIconInDrain",
+       "at": [
+        2784,
+        6287,
+        1
+       ],
+       "s": "Go through the gate."
+      },
+      {
+       "t": "Go down the ladder to the east.",
+       "k": "whispererSteps.goDownDrainLadder",
+       "at": [
+        2806,
+        6303,
+        1
+       ],
+       "s": "Go down the ladder to the east."
+      },
+      {
+       "t": "Inspect the Ancient Pillar.",
+       "k": "whispererSteps.inspectPillar",
+       "at": [
+        2784,
+        6304,
+        0
+       ],
+       "s": "Inspect the Ancient Pillar."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment8",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Talk to yourself.",
+       "k": "whispererSteps.talkToMe",
+       "at": [
+        3232,
+        6308,
+        0
+       ],
+       "s": "Talk to yourself."
+      },
+      {
+       "t": "Talk to Ketla, next to the Western Residential District teleport.",
+       "k": "whispererSteps.talkToKetlaAfterVision",
+       "at": [
+        2648,
+        6442,
+        0
+       ],
+       "s": "Talk to Ketla, next to the Western Residential District teleport."
+      },
+      {
+       "t": "Enter Camdozaal, west of Ice Mountain, ready to fight The Whisperer.",
+       "k": "whispererSteps.enterRuinsOfCamdozaalFight",
+       "at": [
+        3000,
+        3494,
+        0
+       ],
+       "hl": {
+        "obj": [
+         41357
+        ]
+       },
+       "s": "Enter Camdozaal, west of Ice Mountain, ready to fight The Whisperer."
+      },
+      {
+       "t": "Descend into the sinkhole.",
+       "k": "whispererSteps.descendDownRopeFight",
+       "at": [
+        2922,
+        5827,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49477
+        ]
+       },
+       "s": "Descend into the sinkhole."
+      },
+      {
+       "t": "Take the perfected shadow torch from the workbench next to Ketla.",
+       "k": "whispererSteps.claimPerfectShadowTorch",
+       "at": [
+        2645,
+        6440,
+        0
+       ],
+       "s": "Take the perfected shadow torch from the workbench next to Ketla."
+      },
+      {
+       "t": "Enter the puddle south-east of Ketla for the final time.",
+       "k": "whispererSteps.enterPuddleNearPub4",
+       "at": [
+        2665,
+        6418,
+        0
+       ],
+       "s": "Enter the puddle south-east of Ketla for the final time."
+      },
+      {
+       "t": "Destroy the tentacles at the Cathedral to the south.",
+       "k": "whispererSteps.destroyCathedralTentacles",
+       "at": [
+        2400,
+        6393,
+        0
+       ],
+       "s": "Destroy the tentacles at the Cathedral to the south."
+      },
+      {
+       "t": "Activate the blackstone fragment to leave the Shadow Realm.",
+       "k": "whispererSteps.activateBlackstoneFragment12",
+       "s": "Activate the blackstone fragment to leave the Shadow Realm."
+      },
+      {
+       "t": "Enter the Cathedral and disturb the Odd Figure. Pray against her shots, run from the tentacles, and use the blackstone fragment when it glows yellow. Cast Blood Blitz.",
+       "s": "Fight The Whisperer: Blood Blitz, pray against her shots",
+       "k": "whispererSteps.enterTheCathedral",
+       "at": [
+        2656,
+        6370,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12203
+        ]
+       }
+      },
+      {
+       "t": "Search the entrails dropped by the Whisperer.",
+       "k": "whispererSteps.searchEntrails",
+       "at": [
+        2656,
+        6370,
+        0
+       ],
+       "hl": {
+        "obj": [
+         47578
+        ]
+       },
+       "s": "Search the entrails dropped by the Whisperer."
+      }
+     ]
+    },
+    {
+     "at": 86,
+     "do": [
+      {
+       "t": "Take the final medallion to the Vault door north-east of Nardah, ready for a fight with 2 attack styles.",
+       "s": "Take the final medallion to the Vault, ready to fight",
+       "k": "returnToDesertWithFinalMedallion",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 88,
+     "do": [
+      {
+       "t": "Search the bed for a hairclip.",
+       "k": "searchBedForHairClip",
+       "at": [
+        3103,
+        9246,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48777
+        ]
+       },
+       "s": "Search the bed for a hairclip."
+      },
+      {
+       "t": "Guess the code of the cell door. Green numbers are right, and blue ones belong in another place.",
+       "s": "Guess the code of the cell door",
+       "k": "unlockCell",
+       "at": [
+        3107,
+        9248,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48774
+        ]
+       }
+      },
+      {
+       "t": "Retrieve your items from the chest in the north-east room.",
+       "k": "getItemsFromCell",
+       "at": [
+        3115,
+        9263,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48771
+        ]
+       },
+       "s": "Retrieve your items from the chest in the north-east room."
+      },
+      {
+       "t": "Inspect the altar in the north-west room.",
+       "k": "investigateAltar",
+       "at": [
+        3086,
+        9260,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48779
+        ]
+       },
+       "s": "Inspect the altar in the north-west room."
+      }
+     ]
+    },
+    {
+     "at": 92,
+     "do": [
+      {
+       "t": "Return to her through the portal south of the Quarry.",
+       "k": "returnToMysteriousFigure",
+       "at": [
+        3175,
+        2887,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49497
+        ]
+       },
+       "s": "Return to her through the portal south of the Quarry."
+      },
+      {
+       "t": "Kill the Mysterious Figure with Protect from Magic on. Change your attack style when she prays against it, and click away when she freezes you.",
+       "s": "Kill the Mysterious Figure: Protect from Magic, 2 attack styles",
+       "k": "fightMysteriousFigure",
+       "hl": {
+        "npc": [
+         12301
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 94,
+     "do": [
+      {
+       "t": "Retrieve the medallion from the portal south of the Quarry.",
+       "k": "returnToPickUpMedallion",
+       "at": [
+        3175,
+        2887,
+        0
+       ],
+       "hl": {
+        "obj": [
+         49497
+        ]
+       },
+       "s": "Retrieve the medallion from the portal south of the Quarry."
+      },
+      {
+       "t": "Retrieve the medallion from the chest in the north-east room.",
+       "k": "getMedallionFromChest",
+       "at": [
+        3115,
+        9263,
+        0
+       ],
+       "hl": {
+        "obj": [
+         48771
+        ]
+       },
+       "s": "Retrieve the medallion from the chest in the north-east room."
+      },
+      {
+       "t": "Pick up the medallion.",
+       "k": "pickUpMedallion",
+       "s": "Pick up the medallion."
+      },
+      {
+       "t": "Enter the Vault with the final medallion, ready for 4 fights in a row. You can bank first.",
+       "s": "Enter the Vault, ready for 4 fights in a row",
+       "k": "enterAncientVault",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Enter to the Vault door north-east of Nardah, ready to fight.",
+       "k": "enterVaultFinalSteps",
+       "at": [
+        3511,
+        2971,
+        0
+       ],
+       "hl": {
+        "obj": [
+         46743
+        ]
+       },
+       "s": "Enter to the Vault door north-east of Nardah, ready to fight."
+      },
+      {
+       "t": "Go deeper into the Vault down the steps.",
+       "k": "goDownSteps",
+       "at": [
+        3169,
+        6431,
+        1
+       ],
+       "hl": {
+        "obj": [
+         48797
+        ]
+       },
+       "s": "Go deeper into the Vault down the steps."
+      },
+      {
+       "t": "Kill The Forsaken Assassin with Protect from Missiles on. Only the white smoke makes him vulnerable, so lure him into it, and step away from his vials.",
+       "s": "Kill The Forsaken Assassin in the white smoke",
+       "k": "defeatAssassin",
+       "at": [
+        3296,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12328
+        ]
+       }
+      },
+      {
+       "t": "Kill Ketla the Unworthy with Protect from Missiles on. Stand behind a shadow clone when a skull shows above her.",
+       "s": "Kill Ketla the Unworthy: Protect from Missiles",
+       "k": "defeatKetla",
+       "at": [
+        3296,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12329
+        ]
+       }
+      },
+      {
+       "t": "Kill Kasonde the Craven from a distance with Protect from Missiles on. Run close behind him when he goes to the centre, and stay off the pools.",
+       "s": "Kill Kasonde the Craven: Protect from Missiles",
+       "k": "defeatKasonde",
+       "at": [
+        3296,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12331
+        ]
+       }
+      },
+      {
+       "t": "Kill Persten the Deceitful with Protect from Magic on. Destroy her portals, stay away from the leeches, and move off the shadows.",
+       "s": "Kill Persten the Deceitful: Protect from Magic",
+       "k": "defeatPersten",
+       "at": [
+        3296,
+        6444,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12333
+        ]
+       }
+      },
+      {
+       "t": "Talk to Azzanadra.",
+       "k": "talkToAzzanandra",
+       "at": [
+        3298,
+        6441,
+        0
+       ],
+       "hl": {
+        "npc": [
+         12305
+        ]
+       },
+       "s": "Talk to Azzanadra."
+      }
+     ]
+    }
+   ]
   }
  }
 }

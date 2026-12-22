@@ -473,6 +473,9 @@ class Interp:
             return self.make_widget(args)
         if typ in ('NpcCondition', 'NpcRequirement'):
             return self.make_npc(args)
+        if typ == 'NpcInteractingRequirement' and args and isinstance(args[0], int):
+            # shortcut: the foe's presence, not whom it fights; replace if a quest has it present before the fight.
+            return req('or', a=[self.make_npc([a]) for a in args]) if len(args) > 1 else self.make_npc(args)
         if typ == 'ObjectCondition':
             return self.make_obj(args)
         if typ == 'NpcHintArrowRequirement':
@@ -482,6 +485,15 @@ class Interp:
         if typ == 'InInstanceRequirement':
             # shortcut: true; the zone beside it already places the player (plugin positions are instance-mapped). Replace if a quest uses it alone.
             return req('true')
+        if typ == 'TileIsLoadedRequirement' and args and isinstance(args[0], WP):
+            # The player is always 16 tiles or more from the edge of the loaded scene, so a tile this near is loaded.
+            p = args[0]
+            return self.make_zone_req([Zone(p.x - 16, p.x + 16, p.y - 16, p.y + 16, 0, 3)])
+        if typ == 'ItemOnTileConsideringSceneLoadRequirement' and isinstance(args[-1], WP):
+            # On its tile until the player has been within 27 tiles and did not see it.
+            p = args[-1]
+            far = req('zone', z=[Zone(p.x - 27, p.x + 27, p.y - 27, p.y + 27, 0, 3).json()], out=1)
+            return req('or', a=[far, self.make_ground(args)])
         if typ == 'ItemOnTileRequirement':
             return self.make_ground(args)
         if typ == 'SkillRequirement':
@@ -686,7 +698,7 @@ class Interp:
         return req('wt', g=g, c=c, m=strs, ch=1 if (bools and bools[0]) else None, cc=rest[0] if rest else None)
 
     def make_npc(self, args):
-        a = [x for x in args]
+        a = [x for x in args if not isinstance(x, str)]
         if not a or not isinstance(a[0], int):
             return req('?', d='npc')
         z = None
@@ -714,6 +726,8 @@ class Interp:
 
     def make_ground(self, args):
         it = next((a for a in args if isinstance(a, Req) and a.get('ids')), None)
+        if not it and args and isinstance(args[0], int):
+            it = {'ids': [args[0]]}
         wp = next((a for a in args if isinstance(a, WP)), None)
         if not it:
             return req('?', d='ground')
@@ -743,7 +757,7 @@ class Interp:
 
     # ------------------------------------------------------------ steps
     def make_step(self, typ, args, e):
-        if typ == 'ConditionalStep':
+        if typ in ('ConditionalStep', 'ReorderableConditionalStep'):
             st = Step('cond')
             # new ConditionalStep(questHelper, step, [text], reqs...) — the second argument: the default step
             for a in args[1:]:
@@ -761,7 +775,7 @@ class Interp:
                 if isinstance(a, Step):
                     st.subs.append(a)
             # The wrapped step holds the solution: its tile, ids and text, not the "work it out" hint.
-            sol = next((s for s in st.subs if s.kind == 'leaf' and getattr(s, 'wp', None)), None)
+            sol = next((s for s in st.subs if s.kind == 'leaf' and (getattr(s, 'wp', None) or getattr(s, 'text', None))), None)
             if sol:
                 st.wp, st.ids, st.text = sol.wp, sol.ids or st.ids, sol.text or st.text
         return st

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-147 stages: 119 retained, 27 revised, 0 with a branch, 1 deferred.
+148 stages: 120 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -155,6 +155,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-160 Dragon Slayer II | quest-fight | yes | Spawn (Dragon Slayer II) (100), Robert the Strong (224), Vorkath (392), Brutal green dragon (Dragon Slayer II) (227), Blue dragon (Dragon Slayer II) (111), Brutal red dragon (Dragon Slayer II) (289), Mithril dragon (Dragon Slayer II) (304), Galvek (608) | other | Spawn (Dragon Slayer II), Robert the Strong, Vorkath, Brutal green dragon (Dragon Slayer II), Blue dragon (Dragon Slayer II), Brutal red dragon (Dragon Slayer II), Mithril dragon (Dragon Slayer II), Galvek | Shark 20 | Retain |
 | S9-161 Song of the Elves | quest-fight | yes | Mourner (Song of the Elves) (106), Paladin (Song of the Elves) (121), Iorwerth Archer (90), Arianwyn (212), Essyllt (236), Fragment of Seren (494) | other | Mourner (Song of the Elves), Paladin (Song of the Elves), Iorwerth Archer, Arianwyn, Essyllt, Fragment of Seren | Shark 20 | Retain |
 | S9-162 While Guthix Sleeps | quest-fight | yes | Assassin (While Guthix Sleeps) (167), Mercenary axeman (131), Elite Black Knight (138), Surok Magis (265), Balance Elemental (524), Tormented Demon (450) | other | Assassin (While Guthix Sleeps), Mercenary axeman, Elite Black Knight, Surok Magis, Balance Elemental, Tormented Demon | Shark 20 | Retain |
+| S9-163 Desert Treasure II - The Fallen Empire | quest-fight | yes | Ancient Guardian (Desert Treasure II) (153), Vardorvis (572), Kasonde (231), The Leviathan (593), Jhallan (491), Duke Sucellus (758), The Whisperer (587), Mysterious Figure (271), The Forsaken Assassin (252), Ketla the Unworthy (236), Kasonde the Craven (221), Persten the Deceitful (264) | other | Ancient Guardian (Desert Treasure II), Vardorvis, Kasonde, The Leviathan, Jhallan, Duke Sucellus, The Whisperer, Mysterious Figure, Persten the Deceitful | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3486,4 +3487,28 @@ Changed:
 Evidence:
 
 - OSRS Wiki While Guthix Sleeps (rev 15431226), Surok Magis, Balance Elemental, Tormented Demon and Elite Black Knight, read 2026-12-22.
+
+## S9-163 Desert Treasure II - The Fallen Empire
+
+**Retain.** Desert Treasure II: the Ancient Guardian, the four Forgotten bosses, Kasonde, 2 minutes with Jhallan, the Mysterious Figure, then Sliske's four wights in a row.
+
+Quest stage lines: 1.1, 3.0, 3.2, 4.1, 5.2, 9.2, 9.3, 10.0, 10.2, 10.3.
+
+Assumptions:
+
+- The Wiki gives no shares for late prayer swaps or for the time spent dodging. A quarter of the damage is assumed to land, less for the Leviathan and The Whisperer, and 50 to 90% of each fight is spent attacking.
+- Kasonde heals 60 in all and Vardorvis 90, because the Wiki names the healing but gives no total.
+- Jhallan's hits through Protect from Magic are taken as 40%, since the Wiki calls the prayer a great reduction.
+
+Alternatives:
+
+- Arclight deals 49% more damage to Duke Sucellus. Thralls and a second attack style shorten every fight.
+
+Changed:
+
+- 2.264.0: new quest.
+
+Evidence:
+
+- OSRS Wiki Desert Treasure II - The Fallen Empire (rev 15401542), Vardorvis, Duke Sucellus, The Leviathan, The Whisperer and their strategy pages, read 2026-12-22.
 
