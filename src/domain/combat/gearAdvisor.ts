@@ -426,9 +426,19 @@ function shopsOf(p: GearPiece, input: Pick<AdvisorInput, 'freeToll' | 'mode' | '
   return out.sort((a, b) => a.price - b.price);
 }
 
+// One advice asks for every piece of the gear data, so the bag is read once.
+const bags = new WeakMap<object, { ids: Set<number>; names: Set<string> }>();
+function inBag(p: GearPiece, input: AdvisorInput): boolean {
+  const inventory = input.gear?.inventory;
+  if (!inventory) return false;
+  let bag = bags.get(inventory);
+  if (!bag) bags.set(inventory, bag = { ids: new Set(inventory.map((i) => i.id)), names: new Set(inventory.map((i) => nameKey(i.name))) });
+  return bag.ids.has(p.id) || bag.names.has(nameKey(p.name));
+}
+
 /** Where the item already is: in the bag or in the bank (by the plugin's count). Unknown or no — undefined. */
 function ownedWhere(p: GearPiece, input: AdvisorInput): 'bag' | 'bank' | undefined {
-  if (input.gear?.inventory?.some((i) => i.id === p.id || nameKey(i.name) === nameKey(p.name))) return 'bag';
+  if (inBag(p, input)) return 'bag';
   const bank = input.owned?.items.get(nameKey(p.name))?.bank;
   return bank && bank > 0 ? 'bank' : undefined;
 }
@@ -442,7 +452,7 @@ function lexLess(a: number[], b: number[]): boolean {
 /** Where to get the item: bag, bank, shops, exchange — the free first, then the cheap. */
 function sourcesOf(p: GearPiece, input: AdvisorInput): Source[] {
   const out: Source[] = [];
-  if (input.gear?.inventory?.some((i) => i.id === p.id || nameKey(i.name) === nameKey(p.name))) out.push({ kind: 'bag' });
+  if (inBag(p, input)) out.push({ kind: 'bag' });
   const bank = input.owned?.items.get(nameKey(p.name))?.bank;
   if (bank && bank > 0) out.push({ kind: 'bank' });
   const shops = shopsOf(p, input);
