@@ -18,7 +18,7 @@ import type { CommittedDecision, Minutes, PlanningSnapshot } from '../../src/dom
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
 import { bestEarnRate, earnAction, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
 import { herbRun } from '../../src/domain/training/cropRuns';
-import { gearData, gearPieceByName } from '../../src/domain/combat/gearAdvisor';
+import { GAME_SLOT, gearData, gearPieceByName } from '../../src/domain/combat/gearAdvisor';
 import { nameKey } from '../../src/domain/items/itemKey';
 import { combatLevel, levelForXp, sideXp, xpForLevel } from '../../src/domain/player/xp';
 import { isReusable } from '../../src/domain/items/reusable';
@@ -103,7 +103,7 @@ function play(mode: GameMode) {
   const spelling = new Map(NAMES.map(n => [nameKey(n), n]));
   const add = (given: string, n: number) => { const name = spelling.get(nameKey(given)) ?? given; bag.set(name, Math.max(0, (bag.get(name) ?? 0) + n)); };
   // A quest amulet the gear data lacks (the Ghostspeak amulet) is still worn on the neck, never in the weapon slot.
-  const slotOf = (name: string) => { const p = gearPieceByName(name); return p ? (p.slot === 'neck' ? 'amulet' : p.slot) : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
+  const slotOf = (name: string) => { const p = gearPieceByName(name); return p ? Object.keys(GAME_SLOT).find((game) => GAME_SLOT[game] === p.slot)! : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
   // As in the game, a two-handed weapon and a shield take each other off (the Sulphur blades for the Naguas).
   const clash = (a: string, b: string) => {
     const slots = [slotOf(a), slotOf(b)];

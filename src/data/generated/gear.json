@@ -6572,6 +6572,31 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Blisterwood_flail.png"
     },
     {
+      "id": 21140,
+      "name": "Efaritay's aid",
+      "slot": "ring",
+      "kind": "quest",
+      "reqFrom": "Efaritay's aid",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Efaritay's_aid.png"
+    },
+    {
       "id": 2415,
       "name": "Saradomin staff",
       "slot": "weapon",
