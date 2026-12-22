@@ -46,6 +46,13 @@ describe('one quest fight with your kit', () => {
     expect(estimateFight({ ...base, foe: named('Mosschin') })?.food.high).toBe(0);
     expect(estimateFight({ ...base, foe: named('Strongbones') })?.food.high).toBeGreaterThan(0);
   });
+  it('a foe that attacks with "All" styles lands as often as its best one (Tormented Demon)', () => {
+    const demon = COMBAT_FOES.find((f) => f.name === 'Tormented Demon')!, base = { levels: { attack: 80, strength: 80, defence: 80, hitpoints: 80, prayer: 70, magic: 75 }, weapon: gearById.get(id('Mithril scimitar'))!, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+    const chance = (attackStyle: string) => estimateFight({ ...base, foe: { ...demon, attackStyle } })!.foeHitChance;
+    expect(chance('all')).toBe(Math.max(chance('melee'), chance('ranged'), chance('magic')));
+    expect(estimateFight({ ...base, foe: demon })!.unmodelled).toEqual([]);
+  });
+
   it('a foe hurt a sixth of the time takes six times as long, and a withstood one lasts its attacks (Horror from the Deep, Darkness of Hallowvale)', () => {
     const base = { levels: { attack: 80, strength: 75, defence: 76, hitpoints: 76, prayer: 47, magic: 41 }, weapon: gearById.get(id('Mithril scimitar'))!,
       neck: null, armour: IRON.slice(1).map((n) => gearById.get(id(n))!), food: { name: 'Lobster', heals: 12 } };

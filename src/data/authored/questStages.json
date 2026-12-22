@@ -239214,6 +239214,5284 @@
      ]
     }
    ]
+  },
+  "S9-162": {
+   "var": [
+    "varbit",
+    9653
+   ],
+   "route": [
+    {
+     "title": "The Crux Eqal",
+     "steps": [
+      "Speak to Ivy Sophista in Taverley, in the building where the crystal chest is found. Dialogue: \"Yes.\"",
+      "Climb up the ladder to the east and speak with Thaerisk.",
+      "Kill the two assassins that appear. Pray Protect from Missiles. Every few attacks the assassin that attacks you will say and launch an arrow towards you; swap to Protect from Melee after the arrow lands, and then focus back on the assassin.",
+      "Finish the conversation with Thaerisk."
+     ]
+    },
+    {
+     "title": "Monitoring Movario",
+     "steps": [
+      "Head to the Fight Arena just north of Yanille.",
+      "Speak to the Khazard Launderer at the laundry house, two buildings north of the Fight Arena Bar. Charm the launderer with either the ring of Charos(a) or bribe him with 500 coins for information on Movario. Dialogue: \"Would 500 coins change your mind?\"",
+      "Head to Feldip Hills (fairy ring code ), and talk to the Hunting Expert (). Dialogue: \"A creature to help track down a person.\" (Dialogue: \"A creature to help track down a person.\" if you're 99 Hunter)",
+      "Set up a pit trap to the west and bait it.",
+      "Dismantle the trap to receive an unconscious broav, then return to the expert to have her train it.",
+      "With the trained broav, head to the run-down house in the battlefield () where a broken table will be found. Drop the broav (not release) and use the dirty shirt on the broav; once it *squeals*, you will be able to right-click \"Search\" on the broken table.",
+      "Climb-down the trapdoor to Movario's base.",
+      "Run north-west, and search the open chest for a number of runes.",
+      "Climb down the stairs.",
+      "Inspect the old battered door, and pay close attention to the word \"PROHIBITED\"; one of the letters is stylised after a rune, which is the rune you must use to open the door, which is different for every player.",
+      "Upon using the correct rune, open the door. NOTE: You must be above a certain weight. If you're wearing graceful/weight-reducing items, unequip them.",
+      "Once inside, search the bookcases until the chatbox indicates that you hear a click as you pull a lever (or an audible click sound).",
+      "From that initial bookcase, follow the floor wires that illuminate to search the subsequent bookcase, continuing to do so until the chatbox indicates the electric gate deactivating.",
+      "Open the gate which is no longer electrified. Right-click search the spiral staircase to disable the trap, and then climb the spiral staircase.",
+      "Search the desk to obtain Movario's notes (volume 1), and read through it (22 pages) (do not interact with the Treasure pile to the north west as it will deal 20+ damage to you).",
+      "Pick up the waste-paper basket next to the desk, then search it for a ruby key.",
+      "Use the key on the north-western most bookcase in the room, against the west wall.",
+      "Climb the staircase and search the bed, then use the ruby key on the bed chest.",
+      "Search the bed chest to disable the trap, then attempt to open the bed chest. If you don't do this you will get hit for 18+ damage.",
+      "Search the bed chest again, then open it for Movario's notes (volume 2); read through it.",
+      "Head back downstairs and head to the southern side of the room and inspect the painting on the wall, pull the lever and cross over the broken wall.",
+      "Inside, search the drawers to obtain some notes on pressure, and read through it.",
+      "Check the pressure gauge, which displays a number in the unit of \"tickits\"; this value represents how much you weighed upon entering the room with the wires in the beginning.",
+      "Check your weight in the Equipment Stats interface, and take from the pile of weights nearby with 1kg, 2kg, and 5kg being available.",
+      "Pick out the weights as needed to match the pressure gauge's value. If you weigh more than the required tickit, place weights on the statue in the room by the desk. If you weigh less, pick up weights and keep it in the inventory.",
+      "Exit via the eastern door and leave the base (you will be attacked by the Elite Khazard Guards again upon exit)."
+     ]
+    },
+    {
+     "title": "Forming a fellowship",
+     "steps": [
+      "Return to Thaerisk in Taverley with both volumes of Movario's notes.",
+      "Head to McGrubor's Wood (fairy ring code ).",
+      "Head to the building by way of the loose railing to the east to view a cutscene.",
+      "Defeat the mercenaries and speak to Idria.",
+      "Head to White Knights' Castle and speak to Akrisae who is on the ground floor to the east, until you receive a teleorb from him.",
+      "Speak to Akrisae to receive a one-time teleport to Draynor Village. Dialogue: \"Yes.\"",
+      "Use the teleorb on any shady strangers in the vicinity. One can be found just south of Diango's Toy Store.",
+      "After planting the teleorb, return back to White Knights' Castle and speak to Akrisae.",
+      "After the cutscene, finish the conversation with Thaerisk and *MAKE SURE* to obtain the snapdragon seed from him, before accepting his offer to teleport you to Port Sarim. Dialogue: \"Could I have that seed?\", \"Yes.\"",
+      "Head west to Betty's Magic Emporium. Purchase a pink dye from Betty in exchange for 20 coins. Dialogue: \"Could I buy some more pink dye?\", \"Sounds good.\"",
+      "Use the pink dye on the lantern lens for a rose-tinted lens.",
+      "Speak to Betty again. Dialogue: \"Could you help me make some enriched snapdragon?\"",
+      "Stand in the doorway of the shop and use the lens on the counter to enrich the snapdragon seed.",
+      "Take-from the counter to pick up the enriched snapdragon seed.",
+      "Travel back to Falador and climb up the westernmost stairs of the castle all the way to the top.",
+      "Plant the enriched snapdragon seed at the special patch."
+     ]
+    },
+    {
+     "title": "Amassing the masters",
+     "steps": [
+      "Speak to Idria.",
+      "Cast Astral Contact and contact Turael, Mazchna, Cyrisus, and Duradel each; choose the option regarding Lucien. You can also go and visit Turael, Mazchna, and Duradel in person if necessary, though Astral Contact is needed for Cyrisus.",
+      "Return to the White Knights' Castle and harvest the enriched snapdragon.",
+      "Speak to Thaerisk and he'll give you some truth serum.",
+      "Use the enriched snapdragon on the serum to create the super truth serum.",
+      "You will now need to obtain charcoal and papyrus from the drawers just south of the jail cell.",
+      "Enter the jail cell and use the super truth serum on the shady stranger.",
+      "Once you create a suspect sketch, exit the jail cell and give it to Idria.",
+      "Head to the Warriors' Guild and recruit Ghommal, Harrallak Menarous, and Sloane (found north-east on the ) by asking about Lucien.",
+      "Optional: If you do not already have a disguise to enter the Black Knights' Fortress, you can buy a bronze med helm and iron chainbody from the Warrior Guild Armoury on the while here."
+     ]
+    },
+    {
+     "title": "The Dark Squall",
+     "steps": [
+      "Return to Akrisae at the White Knights' Castle in Falador. Watch the ensuing cutscene with Hazelmere, then finish the conversation with Akrisae and accept his offer to teleport you to Black Knights' Fortress. If you didn't accept the teleport, Mind Altar Teleport, combat bracelet teleport to the Edgeville Monastery, and Lassar Teleport are the fastest ways to get there.",
+      "Equip the disguise you brought (bronze med helm and iron chainbody or a black armour set) to enter the Black Knights' Fortress.",
+      "Push the hidden wall directly ahead and climb down the ladder.",
+      "Head south towards the tiled flooring, and inspect the carved tile with an orb symbol on it.",
+      "Cast any charged orb spell on the carved tile, and enter the trapdoor to access the Black Knight Catacombs.",
+      "Head immediately north to the western, broken bridge whilst praying Protect from Missiles, then jump across it.",
+      "Pray Protect from Melee and kill the Elite Black Knight that is accompanied by Elite Dark Warriors until you have a full set of elite black armour.",
+      "Wear the armour, then run to the north-east path and climb up the wall to the second level.",
+      "Head north and around the barricades, then run north-west until you reach two solid doors. Use the western door to unlock a shortcut back to the Black Knight Catacombs' exit.",
+      "Enter the northern door to the Dark Squall's inner base.",
+      "Search the wardrobe north of the entrance for a second set of elite black armour to give to Silif.",
+      "Search the wardrobe to the south of the room for the Dark Squall's robes.",
+      "Search the table with the lobster and restore potion to obtain the two items. If you have an additional three inventory spaces, take the strange teleorb alongside the death and law rune; otherwise, you can take them later.",
+      "Search the key rack in the north wall for a cell key.",
+      "Head back and use the long, eastern path and attempt to open the gate to Silif's cell.",
+      "Use the lobster (any food works) and restore potion on Silif.",
+      "Talk to Silif until you give him the elite black armour. You can equip the Dark Squall's robes now if needed and simply give Silif your set.",
+      "With Silif following you, head back to the Dark Squall's inner base.",
+      "Go to the Map board to the south, few steps east of the entrance and Silif will notice the map boards on the wall. Finish the conversation for a teleorb.",
+      "With the Dark Squall's robes equipped, climb up the ladder at the eastern side of the room. Be prepared for a boss fight. (You can prepare and re-enter the Black Knights' Fortress by wearing the Dark Squall's robes and also prevent enemy aggression).",
+      "Defeat Surok with Magic (He CANNOT BE FOUGHT with other styles). He has 450 Hitpoints and is immune to powered staves, so you cannot use weapons such as the trident of the seas and warped sceptre. Pray Protect from Magic to reduce damage taken. He still does chip damage, so take some food. 10-15 karambwans and 1 prayer pot is enough. Surok follows the same attack pattern as Vorkath, performing 6 regular attacks before using one of the special attacks below for every 7th attack.",
+      "Once defeated, plant the orb on Surok.",
+      "Finish the conversation and return to Akrisae at White Knights' Castle.",
+      "Wear the Dark Squall's robes and enter the jail cell.",
+      "If you didn't do so earlier, take the strange teleorb alongside the death and law rune from the desks downstairs.",
+      "Run to the middle of the room and activate the strange teleorb whilst standing within the magic circle to teleport to Lucien's camp.",
+      "Run along the north-east path until you are across the Chaos Temple, then climb up the ice wall and jump to the ledge. This will not take you into the Wilderness, and your items are safe.",
+      "Walk towards the eastern side of the Chaos Temple's roof to view the cutscene.",
+      "After the cutscene, return to White Knights' Castle."
+     ]
+    },
+    {
+     "title": "Into the Chasm",
+     "steps": [
+      "Talk to Idria.",
+      "Head to the Chasm of Tears and speak to Movario whilst wearing the Dark Squall's robes.",
+      "Use a lit sapphire lantern on a light creature to be transported into the chasm.",
+      "Search the nearby skeletal remains for the following items: a spade, a hammer, and a chisel.",
+      "Use the spade on the pile of rocks to uncover a brazier, then use the chisel on it to obtain a fire orb.",
+      "Head further west and do the same to the lone pile of rocks for an earth orb.",
+      "Head directly south, and use a chisel on the intact brazier there for an air orb.",
+      "Head east, and use a chisel on the intact brazier there for a water orb.",
+      "Head all the way south to reach three skull cavities.",
+      "Examine each recessed block and use the each of the three corresponding orbs on them for the matching elemental block. (The first three recessed blocks are found right next to the cavity entrances)",
+      "Climb up the walls next to the centre skull to find the last recessed block, and use the fourth orb on it for the block.",
+      "Head back down and unequip items from your weapon and shield slots.",
+      "Enter each of the skull nose cavities and crawl to the end, using the correct elemental block on each mechanism by matching the symbols. The specific positions are individual to each player.",
+      "Climb back up to the fourth skull. Use the fire block on the recessed block.",
+      "Inspect the stone cube and enter the cave opening in the skull. Drop the tools you obtained earlier if more space is needed.",
+      "Make your way south to the central chamber where the stone table is found, split into multiple forked paths leading to statues.",
+      "Search the skeleton to receive a silver sickle (b) and six druid pouches.",
+      "There are 13 possible statues, with 8 being found at the end of these paths, differing between players.",
+      "Along the paths, use the druid pouch on the druid spirits to receive herblore ingredients that are used for a statue. These are a one-off reward, so make sure to have plenty of inventory space to pick them all up. If you run out of charges, cast Bloom while standing on the vines to get vine flowers for more charges.",
+      "Examine the statues and use the corresponding ingredients on them, using the table below. The druid spirits should give you the exact amount of ingredients needed. NOTE: If you are using a third-party plugin that hides ground items based on value, you might miss an ingredient!",
+      "Once you receive all eight dolmens, use them on the stone table to open the huge door. You may use them one at a time to free up inventory space."
+     ]
+    },
+    {
+     "title": "Balance Elemental and Lucien's demons",
+     "steps": [
+      "Leave the temple and prepare for the last fight battles ahead. Bank the Dark Squall's robes and bring your best gear.",
+      "Bring:",
+      "Proceed past the huge door until you reach the Mysterious Stone.",
+      "Upon arriving in the room, a small cutscene will happen and the fight with the Balance Elemental will then begin. It can use a magical, stat-lowering attack after every 3-4 attacks, then proceeding to change attack styles based on the player's protection prayer.",
+      "Fight overview:",
+      "If you die while fighting the Balance Elemental, your grave will appear at the top of the chasm at Tears of Guthix.",
+      "Upon defeating it, search the Stone again to view a cutscene.",
+      "Fight the two Tormented Demons alongside the Guardians of Armadyl.",
+      "Upon defeating the demons, speak to Idria and have her teleport you to White Knights' Castle.",
+      "Speak to Idria again to complete the quest.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Ivy Sophista in Taverley south of the witch's house.",
+       "s": "Talk to Ivy Sophista in Taverley south of the witch's house.",
+       "k": "talkToIvy",
+       "at": [
+        2907,
+        3450,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13510
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Go up the ladder next to Ivy.",
+       "s": "Go up the ladder next to Ivy.",
+       "k": "goUpLadderNextToIvy",
+       "at": [
+        2915,
+        3450,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53347
+        ]
+       }
+      },
+      {
+       "t": "Talk to Thaerisk.",
+       "s": "Talk to Thaerisk.",
+       "k": "talkToThaerisk",
+       "at": [
+        2909,
+        3449,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      },
+      {
+       "t": "Kill the 2 assassins with Protect from Missiles on. After one yells \"Now!\" and his glowing arrow lands, switch to Protect from Melee for the other's dagger attack, then switch back.",
+       "s": "Kill the 2 assassins; pray against Missiles, Melee after \"Now!\".",
+       "k": "killAssassins",
+       "at": [
+        2909,
+        3449,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13514
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "do": [
+      {
+       "t": "Go up the ladder next to Ivy.",
+       "s": "Go up the ladder next to Ivy.",
+       "k": "goUpLadderNextToIvy",
+       "at": [
+        2915,
+        3450,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53347
+        ]
+       }
+      },
+      {
+       "t": "Talk to Thaerisk again.",
+       "s": "Talk to Thaerisk again.",
+       "k": "talkToThaeriskAgain",
+       "at": [
+        2909,
+        3449,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Talk to the Khazard Launderer west of the Khazard Fight Arena.",
+       "s": "Talk to the Khazard Launderer west of the Khazard Fight Arena.",
+       "k": "talkToLaunderer",
+       "at": [
+        2564,
+        3172,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13516
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Hunting Expert in her hut in the middle of the Feldip Hills hunting area.",
+       "s": "Talk to the Hunting Expert in the Feldip Hills hunting area.",
+       "k": "talkToHuntingExpert",
+       "at": [
+        2525,
+        2916,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 5,
+     "do": [
+      {
+       "t": "Set up the trap west of the Hunting Expert.",
+       "s": "Set up the trap west of the Hunting Expert.",
+       "k": "setupTrap",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53273
+        ]
+       }
+      },
+      {
+       "t": "Use the mort myre fungus on the trap west of the Hunting Expert.",
+       "s": "Use the mort myre fungus on the trap west of the Hunting Expert.",
+       "k": "useFungusOnTrap",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53274
+        ]
+       }
+      },
+      {
+       "t": "Wait for the broav to fall into the trap.",
+       "s": "Wait for the broav to fall into the trap.",
+       "k": "waitForBroavToGetTrapped",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53275
+        ]
+       }
+      },
+      {
+       "t": "Dismantle the trap to retrieve the broav.",
+       "s": "Dismantle the trap to retrieve the broav.",
+       "k": "retrieveBroav",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53269
+        ]
+       }
+      },
+      {
+       "t": "Bring the unconscious broav to the Feldip Hills hunting expert.",
+       "s": "Bring the unconscious broav to the Feldip Hills hunting expert.",
+       "k": "returnBroavToHuntingExpert",
+       "at": [
+        2525,
+        2916,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1504
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Set up the trap west of the Hunting Expert.",
+       "s": "Set up the trap west of the Hunting Expert.",
+       "k": "setupTrap",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53273
+        ]
+       }
+      },
+      {
+       "t": "Use the mort myre fungus on the trap west of the Hunting Expert.",
+       "s": "Use the mort myre fungus on the trap west of the Hunting Expert.",
+       "k": "useFungusOnTrap",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53274
+        ]
+       }
+      },
+      {
+       "t": "Wait for the broav to fall into the trap.",
+       "s": "Wait for the broav to fall into the trap.",
+       "k": "waitForBroavToGetTrapped",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53275
+        ]
+       }
+      },
+      {
+       "t": "Dismantle the trap to retrieve the broav.",
+       "s": "Dismantle the trap to retrieve the broav.",
+       "k": "retrieveBroav",
+       "at": [
+        2499,
+        2910,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53269
+        ]
+       }
+      },
+      {
+       "t": "Bring the unconscious broav to the Feldip Hills hunting expert.",
+       "s": "Bring the unconscious broav to the Feldip Hills hunting expert.",
+       "k": "returnBroavToHuntingExpert",
+       "at": [
+        2525,
+        2916,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1504
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Khazard Launderer west of the Khazard Fight Arena.",
+       "s": "Talk to the Khazard Launderer west of the Khazard Fight Arena.",
+       "k": "talkToLaunderer",
+       "at": [
+        2564,
+        3172,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13516
+        ]
+       }
+      },
+      {
+       "t": "Go to the broken table in the middle of the Khazard side of the Khazard-Gnome battlefield.",
+       "s": "Go to the broken table on the Khazard side of the battlefield.",
+       "k": "goToBrokenTable",
+       "at": [
+        2519,
+        3248,
+        0
+       ]
+      },
+      {
+       "t": "Drop your broav.",
+       "s": "Drop your broav.",
+       "k": "dropBroav"
+      },
+      {
+       "t": "Use the dirty shirt on your broav.",
+       "s": "Use the dirty shirt on your broav.",
+       "k": "useDirtyShirtOnBroav"
+      }
+     ]
+    },
+    {
+     "at": 8,
+     "do": [
+      {
+       "t": "Search the broken table.",
+       "s": "Search the broken table.",
+       "k": "searchBrokenTable",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53889
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 9,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 11,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Use a mind rune on the old battered door.",
+       "s": "Use a mind rune on the old battered door.",
+       "k": "useMindRuneOnDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ]
+      },
+      {
+       "t": "Use a fire rune on the old battered door.",
+       "s": "Use a fire rune on the old battered door.",
+       "k": "useFireRuneOnDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ]
+      },
+      {
+       "t": "Use a earth rune on the old battered door.",
+       "s": "Use a earth rune on the old battered door.",
+       "k": "useEarthRuneOnDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ]
+      },
+      {
+       "t": "Use a water rune on the old battered door.",
+       "s": "Use a water rune on the old battered door.",
+       "k": "useWaterRuneOnDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ]
+      },
+      {
+       "t": "Use a air rune on the old battered door.",
+       "s": "Use a air rune on the old battered door.",
+       "k": "useAirRuneOnDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 13,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Search the eastern bookcase in the room.",
+       "s": "Search the eastern bookcase in the room.",
+       "k": "searchBookcase7",
+       "at": [
+        4187,
+        4962,
+        0
+       ]
+      },
+      {
+       "t": "Search the northern bookcase in the room.",
+       "s": "Search the northern bookcase in the room.",
+       "k": "searchBookcase6",
+       "at": [
+        4175,
+        4964,
+        0
+       ]
+      },
+      {
+       "t": "Search the most western bookcase on the south end of the west wall of the room.",
+       "s": "Search the most western bookcase at the south end of the wall.",
+       "k": "searchBookcase5",
+       "at": [
+        4169,
+        4961,
+        0
+       ]
+      },
+      {
+       "t": "Search the most western bookcase on the north end of the west wall of the room.",
+       "s": "Search the most western bookcase at the north end of the wall.",
+       "k": "searchBookcase4",
+       "at": [
+        4169,
+        4953,
+        0
+       ]
+      },
+      {
+       "t": "Search the southern bookcase in the west of the room.",
+       "s": "Search the southern bookcase in the west of the room.",
+       "k": "searchBookcase3",
+       "at": [
+        4172,
+        4950,
+        0
+       ]
+      },
+      {
+       "t": "Search the west-facing bookcase in the west of the room.",
+       "s": "Search the west-facing bookcase in the west of the room.",
+       "k": "searchBookcase2",
+       "at": [
+        4174,
+        4957,
+        0
+       ]
+      },
+      {
+       "t": "Search the east-facing bookcase in the east of the room.",
+       "s": "Search the east-facing bookcase in the east of the room.",
+       "k": "searchBookcase1",
+       "at": [
+        4181,
+        4959,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the gate to the staircase.",
+       "s": "Enter the gate to the staircase.",
+       "k": "enterElectricDoor",
+       "at": [
+        4181,
+        4953,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54108
+        ]
+       }
+      },
+      {
+       "t": "Right-click SEARCH the spiral staircase.",
+       "s": "Right-click SEARCH the spiral staircase.",
+       "k": "searchStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Climb up the spiral staircase.",
+       "s": "Climb up the spiral staircase.",
+       "k": "climbStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Search the desk north-west of the staircase.",
+       "s": "Search the desk north-west of the staircase.",
+       "k": "searchDesk",
+       "at": [
+        4178,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53940
+        ]
+       }
+      },
+      {
+       "t": "Pick-up the waste-paper basket west of the desk.",
+       "s": "Pick-up the waste-paper basket west of the desk.",
+       "k": "pickupWasteBasket",
+       "at": [
+        4177,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53938
+        ]
+       }
+      },
+      {
+       "t": "Search the waste-paper basket.",
+       "s": "Search the waste-paper basket.",
+       "k": "searchWasteBasket"
+      },
+      {
+       "t": "Use the ruby key on the most north-west bookcase.",
+       "s": "Use the ruby key on the most north-west bookcase.",
+       "k": "useKeyOnBookcase",
+       "at": [
+        4172,
+        4954,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53939
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the gate to the staircase.",
+       "s": "Enter the gate to the staircase.",
+       "k": "enterElectricDoor",
+       "at": [
+        4181,
+        4953,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54108
+        ]
+       }
+      },
+      {
+       "t": "Right-click SEARCH the spiral staircase.",
+       "s": "Right-click SEARCH the spiral staircase.",
+       "k": "searchStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Climb up the spiral staircase.",
+       "s": "Climb up the spiral staircase.",
+       "k": "climbStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Pick-up the waste-paper basket west of the desk.",
+       "s": "Pick-up the waste-paper basket west of the desk.",
+       "k": "pickupWasteBasket",
+       "at": [
+        4177,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53938
+        ]
+       }
+      },
+      {
+       "t": "Search the waste-paper basket.",
+       "s": "Search the waste-paper basket.",
+       "k": "searchWasteBasket"
+      },
+      {
+       "t": "Go up the stairs that appeared.",
+       "s": "Go up the stairs that appeared.",
+       "k": "climbUpHiddenStaircase",
+       "at": [
+        4173,
+        4956,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53947
+        ]
+       }
+      },
+      {
+       "t": "Go back downstairs.",
+       "s": "Go back downstairs",
+       "k": "goDownToF1MovarioBase",
+       "at": [
+        4173,
+        4956,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53948
+        ]
+       }
+      },
+      {
+       "t": "Search the bed.",
+       "s": "Search the bed.",
+       "k": "searchBed",
+       "at": [
+        4179,
+        4954,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53949
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the gate to the staircase.",
+       "s": "Enter the gate to the staircase.",
+       "k": "enterElectricDoor",
+       "at": [
+        4181,
+        4953,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54108
+        ]
+       }
+      },
+      {
+       "t": "Right-click SEARCH the spiral staircase.",
+       "s": "Right-click SEARCH the spiral staircase.",
+       "k": "searchStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Climb up the spiral staircase.",
+       "s": "Climb up the spiral staircase.",
+       "k": "climbStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Pick-up the waste-paper basket west of the desk.",
+       "s": "Pick-up the waste-paper basket west of the desk.",
+       "k": "pickupWasteBasket",
+       "at": [
+        4177,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53938
+        ]
+       }
+      },
+      {
+       "t": "Search the waste-paper basket.",
+       "s": "Search the waste-paper basket.",
+       "k": "searchWasteBasket"
+      },
+      {
+       "t": "Go up the stairs that appeared.",
+       "s": "Go up the stairs that appeared.",
+       "k": "climbUpHiddenStaircase",
+       "at": [
+        4173,
+        4956,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53947
+        ]
+       }
+      },
+      {
+       "t": "Go back downstairs.",
+       "s": "Go back downstairs",
+       "k": "goDownToF1MovarioBase",
+       "at": [
+        4173,
+        4956,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53948
+        ]
+       }
+      },
+      {
+       "t": "Use the ruby key on the bed chest.",
+       "s": "Use the ruby key on the bed chest.",
+       "k": "useKeyOnChest",
+       "at": [
+        4179,
+        4954,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53950
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 19,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the gate to the staircase.",
+       "s": "Enter the gate to the staircase.",
+       "k": "enterElectricDoor",
+       "at": [
+        4181,
+        4953,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54108
+        ]
+       }
+      },
+      {
+       "t": "Right-click SEARCH the spiral staircase.",
+       "s": "Right-click SEARCH the spiral staircase.",
+       "k": "searchStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Climb up the spiral staircase.",
+       "s": "Climb up the spiral staircase.",
+       "k": "climbStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Pick-up the waste-paper basket west of the desk.",
+       "s": "Pick-up the waste-paper basket west of the desk.",
+       "k": "pickupWasteBasket",
+       "at": [
+        4177,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53938
+        ]
+       }
+      },
+      {
+       "t": "Search the waste-paper basket.",
+       "s": "Search the waste-paper basket.",
+       "k": "searchWasteBasket"
+      },
+      {
+       "t": "Go up the stairs that appeared.",
+       "s": "Go up the stairs that appeared.",
+       "k": "climbUpHiddenStaircase",
+       "at": [
+        4173,
+        4956,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53947
+        ]
+       }
+      },
+      {
+       "t": "Go back downstairs.",
+       "s": "Go back downstairs",
+       "k": "goDownToF1MovarioBase",
+       "at": [
+        4173,
+        4956,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53948
+        ]
+       }
+      },
+      {
+       "t": "RIGHT-CLICK search the bed chest for traps.",
+       "s": "RIGHT-CLICK search the bed chest for traps.",
+       "k": "searchChestForTraps",
+       "at": [
+        4179,
+        4954,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53951
+        ]
+       }
+      },
+      {
+       "t": "Take the second pair of notes from the bed chest.",
+       "s": "Take the second pair of notes from the bed chest.",
+       "k": "getNotesFromChest",
+       "at": [
+        4179,
+        4954,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53952
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the gate to the staircase.",
+       "s": "Enter the gate to the staircase.",
+       "k": "enterElectricDoor",
+       "at": [
+        4181,
+        4953,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54108
+        ]
+       }
+      },
+      {
+       "t": "Right-click SEARCH the spiral staircase.",
+       "s": "Right-click SEARCH the spiral staircase.",
+       "k": "searchStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Climb up the spiral staircase.",
+       "s": "Climb up the spiral staircase.",
+       "k": "climbStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Pick-up the waste-paper basket west of the desk.",
+       "s": "Pick-up the waste-paper basket west of the desk.",
+       "k": "pickupWasteBasket",
+       "at": [
+        4177,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53938
+        ]
+       }
+      },
+      {
+       "t": "Search the waste-paper basket.",
+       "s": "Search the waste-paper basket.",
+       "k": "searchWasteBasket"
+      },
+      {
+       "t": "Go up the stairs that appeared.",
+       "s": "Go up the stairs that appeared.",
+       "k": "climbUpHiddenStaircase",
+       "at": [
+        4173,
+        4956,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53947
+        ]
+       }
+      },
+      {
+       "t": "Take the second pair of notes from the bed chest.",
+       "s": "Take the second pair of notes from the bed chest.",
+       "k": "getNotesFromChest",
+       "at": [
+        4179,
+        4954,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53952
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 21,
+     "do": [
+      {
+       "t": "Enter Movario's base under the broken table in the Khazard Battlefield.",
+       "s": "Enter Movario's base under the broken table.",
+       "k": "enterMovarioBase",
+       "at": [
+        2519,
+        3249,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53279
+        ]
+       }
+      },
+      {
+       "t": "Search the open chest in the far north of the area for some runes.",
+       "s": "Search the open chest in the far north of the area for some runes.",
+       "k": "claimRunes",
+       "at": [
+        4124,
+        4984,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54117
+        ]
+       }
+      },
+      {
+       "t": "Climb down the stairs to the north-west.",
+       "s": "Climb down the stairs to the north-west.",
+       "k": "climbDownMovarioFirstRoom",
+       "at": [
+        4117,
+        4973,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53895
+        ]
+       }
+      },
+      {
+       "t": "Inspect the old battered door.",
+       "s": "Inspect the old battered door.",
+       "k": "inspectDoor",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the old battered door. You must weight over 0kg to enter.",
+       "s": "Enter the old battered door. You must weight over 0kg to enter.",
+       "k": "enterDoorToLibrary",
+       "at": [
+        4210,
+        4974,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54089
+        ]
+       }
+      },
+      {
+       "t": "Enter the gate to the staircase.",
+       "s": "Enter the gate to the staircase.",
+       "k": "enterElectricDoor",
+       "at": [
+        4181,
+        4953,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54108
+        ]
+       }
+      },
+      {
+       "t": "Right-click SEARCH the spiral staircase.",
+       "s": "Right-click SEARCH the spiral staircase.",
+       "k": "searchStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Climb up the spiral staircase.",
+       "s": "Climb up the spiral staircase.",
+       "k": "climbStaircaseInLibrary",
+       "at": [
+        4182,
+        4951,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53924
+        ]
+       }
+      },
+      {
+       "t": "Search the desk north-west of the staircase.",
+       "s": "Search the desk north-west of the staircase.",
+       "k": "searchDesk",
+       "at": [
+        4178,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53940
+        ]
+       }
+      },
+      {
+       "t": "Pick-up the waste-paper basket west of the desk.",
+       "s": "Pick-up the waste-paper basket west of the desk.",
+       "k": "pickupWasteBasket",
+       "at": [
+        4177,
+        4955,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53938
+        ]
+       }
+      },
+      {
+       "t": "Search the waste-paper basket.",
+       "s": "Search the waste-paper basket.",
+       "k": "searchWasteBasket"
+      },
+      {
+       "t": "Use the ruby key on the most north-west bookcase.",
+       "s": "Use the ruby key on the most north-west bookcase.",
+       "k": "useKeyOnBookcase",
+       "at": [
+        4172,
+        4954,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53939
+        ]
+       }
+      },
+      {
+       "t": "Return to Thaerisk upstairs in Taverley with the notes.",
+       "s": "Return to Thaerisk upstairs in Taverley with the notes.",
+       "k": "goUpToThaeriskWithNotes",
+       "at": [
+        2915,
+        3450,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53347
+        ]
+       }
+      },
+      {
+       "t": "Go up the stairs that appeared.",
+       "s": "Go up the stairs that appeared.",
+       "k": "climbUpHiddenStaircase",
+       "at": [
+        4173,
+        4956,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53947
+        ]
+       }
+      },
+      {
+       "t": "Take the second pair of notes from the bed chest.",
+       "s": "Take the second pair of notes from the bed chest.",
+       "k": "getNotesFromChest",
+       "at": [
+        4179,
+        4954,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53952
+        ]
+       }
+      },
+      {
+       "t": "Inspect the painting in the south of the room.",
+       "s": "Inspect the painting in the south of the room.",
+       "k": "inspectPainting",
+       "at": [
+        4179,
+        4948,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53885
+        ]
+       }
+      },
+      {
+       "t": "Go back downstairs.",
+       "s": "Go back downstairs",
+       "k": "goDownFromHiddenRoom",
+       "at": [
+        4173,
+        4956,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53948
+        ]
+       }
+      },
+      {
+       "t": "Compare the pressure gauge with your weight. Too light: carry weights from the pile. Too heavy: put the difference on the statue. Then leave by the east door.",
+       "s": "Match your weight to the pressure gauge, then leave east.",
+       "k": "solveWeightPuzzle"
+      },
+      {
+       "t": "Talk to Thaerisk.",
+       "s": "Talk to Thaerisk.",
+       "k": "talkToThaeriskWithNotes",
+       "at": [
+        2909,
+        3449,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Return to Thaerisk upstairs in Taverley",
+       "s": "Return to Thaerisk upstairs in Taverley",
+       "k": "goUpToThaeriskWithoutNotes",
+       "at": [
+        2915,
+        3450,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53347
+        ]
+       }
+      },
+      {
+       "t": "Talk to Thaerisk.",
+       "s": "Talk to Thaerisk.",
+       "k": "talkToThaeriskWithoutNotes",
+       "at": [
+        2909,
+        3449,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 23,
+     "do": [
+      {
+       "t": "Kill the mercenaries just north of McGrubor's Wood. You can also destroy Movario's notes now.",
+       "s": "Kill the mercenaries just north of McGrubor's Wood.",
+       "k": "killMercenaries",
+       "at": [
+        2657,
+        3501,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13537
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 25,
+     "do": [
+      {
+       "t": "Talk to Idria just north of McGrubor's Wood.",
+       "s": "Talk to Idria just north of McGrubor's Wood.",
+       "k": "talkToIdria",
+       "at": [
+        2657,
+        3501,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13542
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Talk to Akrisae in the White Knights' Castle, on the ground floor on the east side.",
+       "s": "Talk to Akrisae in the White Knights' Castle, ground floor east.",
+       "k": "talkToAkrisae",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13543
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Talk to Akrisae again to teleport to Draynor Village.",
+       "s": "Talk to Akrisae again to teleport to Draynor Village.",
+       "k": "talkToAkrisaeForTeleport",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13543
+        ]
+       }
+      },
+      {
+       "t": "Use the orb on the shady stranger near Draynor Village bank.",
+       "s": "Use the orb on the shady stranger near Draynor Village bank.",
+       "k": "useOrbOnShadyStranger",
+       "at": [
+        3085,
+        3243,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13545
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 31,
+     "do": [
+      {
+       "t": "Return to Akrisae in the White Knights' Castle.",
+       "s": "Return to Akrisae in the White Knights' Castle.",
+       "k": "talkToAkrisaeAfterOrb",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13543
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 35,
+     "do": [
+      {
+       "t": "Get a snapdragon seed from Thaerisk for free.",
+       "s": "Get a snapdragon seed from Thaerisk for free.",
+       "k": "buySnapdragonSeed",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      },
+      {
+       "t": "Talk to Thaerisk to teleport to Port Sarim.",
+       "s": "Talk to Thaerisk to teleport to Port Sarim.",
+       "k": "getSarimTeleport",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      },
+      {
+       "t": "Talk to Betty in Port Sarim's magic shop with a snapdragon seed and lantern lens.",
+       "s": "Take a snapdragon seed and a lantern lens to Betty.",
+       "k": "talkToBetty",
+       "at": [
+        3014,
+        3258,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1788
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Talk to Betty in Port Sarim's magic shop for some pink dye.",
+       "s": "Talk to Betty in Port Sarim's magic shop for some pink dye.",
+       "k": "talkToBettyForDye",
+       "at": [
+        3014,
+        3258,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1788
+        ]
+       }
+      },
+      {
+       "t": "Use the pink dye on a lantern lens.",
+       "s": "Use the pink dye on a lantern lens.",
+       "k": "usePinkDyeOnLanternLens"
+      },
+      {
+       "t": "Stand in Betty's doorway and use the rose-tinted lens on the counter.",
+       "s": "Stand in Betty's doorway and use the rose-tinted lens on the counter.",
+       "k": "standInDoorway",
+       "at": [
+        3016,
+        3259,
+        0
+       ]
+      },
+      {
+       "t": "Stand in Betty's doorway and use the rose-tinted lens on the counter.",
+       "s": "Stand in Betty's doorway and use the rose-tinted lens on the counter.",
+       "k": "useLensOnCounter",
+       "at": [
+        3013,
+        3258,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10812
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 37,
+     "do": [
+      {
+       "t": "Take the seed from Betty's counter.",
+       "s": "Take the seed from Betty's counter.",
+       "k": "searchCounterForSeed",
+       "at": [
+        3013,
+        3258,
+        0
+       ],
+       "hl": {
+        "obj": [
+         10812
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Return to Thaerisk with the enriched snapdragon seed.",
+       "s": "Return to Thaerisk with the enriched snapdragon seed.",
+       "k": "talkToThaeriskWithSeed",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs of the White Knights' Castle to the 1st floor.",
+       "s": "Climb the castle stairs to the 1st floor.",
+       "k": "goFromF0ToF1WhiteKnight",
+       "at": [
+        2955,
+        3339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs of the White Knights' Castle to the 2nd floor.",
+       "s": "Climb the castle stairs to the 2nd floor.",
+       "k": "goFromF1ToF2WhiteKnight",
+       "at": [
+        2961,
+        3339,
+        1
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs of the White Knights' Castle to the 3rd floor.",
+       "s": "Climb the castle stairs to the 3rd floor.",
+       "k": "goFromF2ToF3WhiteKnight",
+       "at": [
+        2957,
+        3338,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Plant the enriched snapdragon seed in the herb patch on the top floor of the west side of the White Knights' Castle.",
+       "s": "Plant the enriched seed in the herb patch on the castle's top floor.",
+       "k": "plantSnapdragon",
+       "at": [
+        2962,
+        3338,
+        3
+       ],
+       "hl": {
+        "obj": [
+         53290
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 39,
+     "do": [
+      {
+       "t": "Return to Idria downstairs near Thaerisk.",
+       "s": "Return to Idria downstairs near Thaerisk.",
+       "k": "talkToIdriaAfterPlanting",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13540
+        ]
+       }
+      },
+      {
+       "t": "Return to Idria downstairs near Thaerisk.",
+       "s": "Return to Idria downstairs near Thaerisk.",
+       "k": "goFromF1ToF0WhiteKnight",
+       "at": [
+        2955,
+        3338,
+        1
+       ],
+       "hl": {
+        "obj": [
+         24074
+        ]
+       }
+      },
+      {
+       "t": "Return to Idria downstairs near Thaerisk.",
+       "s": "Return to Idria downstairs near Thaerisk.",
+       "k": "goFromF2ToF1WhiteKnight",
+       "at": [
+        2960,
+        3339,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24074
+        ]
+       }
+      },
+      {
+       "t": "Return to Idria downstairs near Thaerisk.",
+       "s": "Return to Idria downstairs near Thaerisk.",
+       "k": "goFromF3ToF2WhiteKnight",
+       "at": [
+        2958,
+        3338,
+        3
+       ],
+       "hl": {
+        "obj": [
+         24074
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Activate the lunar spellbook for NPC Contact. Either use the altar on Lunar Isle, your POH altar, or your Magic Cape.",
+       "s": "Switch to the Lunar spellbook for NPC Contact.",
+       "k": "activeLunars",
+       "at": [
+        2158,
+        3864,
+        0
+       ],
+       "hl": {
+        "obj": [
+         34771
+        ]
+       }
+      },
+      {
+       "t": "Use NPC Contact to talk to Duradel, or go talk to him in Shilo Village.",
+       "s": "Contact Duradel, or talk to him in Shilo Village.",
+       "k": "contactDuradel"
+      },
+      {
+       "t": "Use NPC Contact to talk to Mazchna, or go talk to him in Canifis.",
+       "s": "Use NPC Contact to talk to Mazchna, or go talk to him in Canifis.",
+       "k": "contactMazchna"
+      },
+      {
+       "t": "Use NPC Contact to talk to Turael, or go talk to him in Burthorpe.",
+       "s": "Use NPC Contact to talk to Turael, or go talk to him in Burthorpe.",
+       "k": "contactTurael"
+      },
+      {
+       "t": "Use NPC Contact to talk to Cyrisus.",
+       "s": "Use NPC Contact to talk to Cyrisus.",
+       "k": "contactCyrisus"
+      }
+     ]
+    },
+    {
+     "at": 41,
+     "do": [
+      {
+       "t": "Climb the stairs of the White Knights' Castle to the 1st floor.",
+       "s": "Climb the castle stairs to the 1st floor.",
+       "k": "goFromF0ToF1WhiteKnight",
+       "at": [
+        2955,
+        3339,
+        0
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs of the White Knights' Castle to the 2nd floor.",
+       "s": "Climb the castle stairs to the 2nd floor.",
+       "k": "goFromF1ToF2WhiteKnight",
+       "at": [
+        2961,
+        3339,
+        1
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs of the White Knights' Castle to the 3rd floor.",
+       "s": "Climb the castle stairs to the 3rd floor.",
+       "k": "goFromF2ToF3WhiteKnight",
+       "at": [
+        2957,
+        3338,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24072
+        ]
+       }
+      },
+      {
+       "t": "Harvest the enriched snapdragon on the top floor of the White Knights' Castle.",
+       "s": "Harvest the enriched snapdragon on the castle's top floor.",
+       "k": "harvestSnapdragon",
+       "at": [
+        2962,
+        3338,
+        3
+       ],
+       "hl": {
+        "obj": [
+         53292
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Return to Thaerisk with the enriched snapdragon.",
+       "s": "Return to Thaerisk with the enriched snapdragon.",
+       "k": "talkToThaeriskWithSnapdragon",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13511
+        ]
+       }
+      },
+      {
+       "t": "Return to Thaerisk downstairs.",
+       "s": "Return to Thaerisk downstairs.",
+       "k": "goFromF1ToF0WhiteKnightThaerisk",
+       "at": [
+        2955,
+        3338,
+        1
+       ],
+       "hl": {
+        "obj": [
+         24074
+        ]
+       }
+      },
+      {
+       "t": "Return to Thaerisk downstairs.",
+       "s": "Return to Thaerisk downstairs.",
+       "k": "goFromF2ToF1WhiteKnightThaerisk",
+       "at": [
+        2960,
+        3339,
+        2
+       ],
+       "hl": {
+        "obj": [
+         24074
+        ]
+       }
+      },
+      {
+       "t": "Return to Thaerisk downstairs.",
+       "s": "Return to Thaerisk downstairs.",
+       "k": "goFromF3ToF2WhiteKnightThaerisk",
+       "at": [
+        2958,
+        3338,
+        3
+       ],
+       "hl": {
+        "obj": [
+         24074
+        ]
+       }
+      },
+      {
+       "t": "Use the enriched snapdragon on the serum.",
+       "s": "Use the enriched snapdragon on the serum.",
+       "k": "useSnapdragonOnSerum"
+      },
+      {
+       "t": "Search the drawers in the south-east of the room.",
+       "s": "Search the drawers in the south-east of the room.",
+       "k": "searchDrawersForCharcoalAndPapyrus",
+       "at": [
+        2990,
+        3335,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53307
+        ]
+       }
+      },
+      {
+       "t": "Enter the cell just north of Thaerisk.",
+       "s": "Enter the cell just north of Thaerisk.",
+       "k": "enterJailCell",
+       "at": [
+        2988,
+        3343,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53281
+        ]
+       }
+      },
+      {
+       "t": "Use the super truth serum on the shady stranger in the cell near Thaerisk.",
+       "s": "Use the super truth serum on the stranger in the cell.",
+       "k": "useSerumOnSpy",
+       "at": [
+        2989,
+        3344,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13546
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Search the drawers in the south-east of the room.",
+       "s": "Search the drawers in the south-east of the room.",
+       "k": "searchDrawersForCharcoalAndPapyrus",
+       "at": [
+        2990,
+        3335,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53307
+        ]
+       }
+      },
+      {
+       "t": "Talk to the shady stranger.",
+       "s": "Talk to the shady stranger.",
+       "k": "talkToSpy",
+       "at": [
+        2989,
+        3344,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13546
+        ]
+       }
+      },
+      {
+       "t": "Use the sketch on Idria.",
+       "s": "Use the sketch on Idria.",
+       "k": "giveSketchToIdria",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13540
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 430,
+     "do": [
+      {
+       "t": "Use the sketch on Idria.",
+       "s": "Use the sketch on Idria.",
+       "k": "talkToIdriaAfterSketch",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13540
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 440,
+     "do": [
+      {
+       "t": "Talk to Sloane in the middle of the first floor of the Warriors' Guild.",
+       "s": "Go up to Sloane on the Warriors' Guild's first floor.",
+       "k": "goToF1WarriorsGuild",
+       "at": [
+        2839,
+        3537,
+        0
+       ],
+       "hl": {
+        "obj": [
+         16671
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sloane in the middle of the first floor of the Warriors' Guild.",
+       "s": "Go up to Sloane on the Warriors' Guild's first floor.",
+       "k": "talkToSloane",
+       "at": [
+        2856,
+        3552,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13616
+        ]
+       }
+      },
+      {
+       "t": "Talk to Harrallak Menarous in the entrance to the Warriors' Guild.",
+       "s": "Talk to Harrallak Menarous in the entrance to the Warriors' Guild.",
+       "k": "talkToHarrallak",
+       "at": [
+        2868,
+        3546,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13615
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ghommal outside of the entrance to the Warriors' Guild.",
+       "s": "Talk to Ghommal outside of the entrance to the Warriors' Guild.",
+       "k": "talkToGhommal",
+       "at": [
+        2878,
+        3546,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13613
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 450,
+     "do": [
+      {
+       "t": "Return to Akrisae in the White Knights' Castle, on the ground floor on the east side.",
+       "s": "Return to Akrisae in the White Knights' Castle.",
+       "k": "talkToAkrisaeAfterRecruitment",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13543
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 465,
+     "do": [
+      {
+       "t": "Enter the Black Knights' Fortress. Akrisae will give you a one-off teleport there.",
+       "s": "Enter the Black Knights' Fortress; Akrisae teleports you once.",
+       "k": "enterBlackKnightFortress",
+       "at": [
+        3016,
+        3514,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2337
+        ]
+       }
+      },
+      {
+       "t": "Push the wall to enter a secret room.",
+       "s": "Push the wall to enter the secret room",
+       "k": "pushHiddenWall",
+       "at": [
+        3016,
+        3517,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2341
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder.",
+       "s": "Go down the ladder.",
+       "k": "climbDownBlackKnightBasement",
+       "at": [
+        3016,
+        3519,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25843
+        ]
+       }
+      },
+      {
+       "t": "Inspect the tile on the floor on the east side of the room.",
+       "s": "Inspect the tile on the floor on the east side of the room.",
+       "k": "inspectCarvedTile",
+       "at": [
+        1870,
+        4237,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54076
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 470,
+     "do": [
+      {
+       "t": "Enter the Black Knights' Fortress. Akrisae will give you a one-off teleport there.",
+       "s": "Enter the Black Knights' Fortress; Akrisae teleports you once.",
+       "k": "enterBlackKnightFortress",
+       "at": [
+        3016,
+        3514,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2337
+        ]
+       }
+      },
+      {
+       "t": "Push the wall to enter a secret room.",
+       "s": "Push the wall to enter the secret room",
+       "k": "pushHiddenWall",
+       "at": [
+        3016,
+        3517,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2341
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder.",
+       "s": "Go down the ladder.",
+       "k": "climbDownBlackKnightBasement",
+       "at": [
+        3016,
+        3519,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25843
+        ]
+       }
+      },
+      {
+       "t": "Cast one of the charge orb spells on the tile.",
+       "s": "Cast one of the charge orb spells on the tile.",
+       "k": "castChargedOrbOnTile",
+       "at": [
+        1870,
+        4237,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54076
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 480,
+     "do": [
+      {
+       "t": "Enter the Black Knights' Fortress. Akrisae will give you a one-off teleport there.",
+       "s": "Enter the Black Knights' Fortress; Akrisae teleports you once.",
+       "k": "enterBlackKnightFortress",
+       "at": [
+        3016,
+        3514,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2337
+        ]
+       }
+      },
+      {
+       "t": "Enter the Black Knights' Fortress. Be ready to fight Surok. You'll only be able to hurt him with elemental spells from the normal spellbook.",
+       "s": "Enter the Black Knights' Fortress, ready to fight with spells.",
+       "k": "enterBlacKnightFortressToFight",
+       "at": [
+        3016,
+        3514,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2337
+        ]
+       }
+      },
+      {
+       "t": "Push the wall to enter a secret room.",
+       "s": "Push the wall to enter the secret room",
+       "k": "pushHiddenWall",
+       "at": [
+        3016,
+        3517,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2341
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder.",
+       "s": "Go down the ladder.",
+       "k": "climbDownBlackKnightBasement",
+       "at": [
+        3016,
+        3519,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25843
+        ]
+       }
+      },
+      {
+       "t": "Enter the tile trapdoor.",
+       "s": "Enter the tile trapdoor.",
+       "k": "enterCatacombs",
+       "at": [
+        1870,
+        4237,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54076
+        ]
+       }
+      },
+      {
+       "t": "Jump over the west bridge.",
+       "s": "Jump over the west bridge.",
+       "k": "jumpBridge",
+       "at": [
+        4112,
+        4697,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53512
+        ]
+       }
+      },
+      {
+       "t": "Climb up the northern wall in the north-east area.",
+       "s": "Climb up the northern wall in the north-east area.",
+       "k": "climbWallInCatacombs",
+       "at": [
+        4134,
+        4725,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53513
+        ]
+       }
+      },
+      {
+       "t": "Continue through the catacomb until you reach some solid doors in the north-west. Enter the west door.",
+       "s": "Go on through the catacomb and enter the west solid door.",
+       "k": "useWesternSolidDoor",
+       "at": [
+        4096,
+        4791,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53478
+        ]
+       }
+      },
+      {
+       "t": "Enter the solid door shortcut just to the north-east.",
+       "s": "Enter the solid door shortcut just to the north-east.",
+       "k": "enterCatacombShortcut",
+       "at": [
+        4117,
+        4689,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53479
+        ]
+       }
+      },
+      {
+       "t": "Enter the most northern solid door.",
+       "s": "Enter the most northern solid door.",
+       "k": "enterNorthernSolidDoor",
+       "at": [
+        4104,
+        4799,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53365
+        ]
+       }
+      },
+      {
+       "t": "Open Silif's cell door in the north-east of the area.",
+       "s": "Open Silif's cell door in the north-east of the area.",
+       "k": "openSilifsCell",
+       "at": [
+        4132,
+        4791,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53443
+        ]
+       }
+      },
+      {
+       "t": "Use a lobster or other food on Silif.",
+       "s": "Use a lobster or other food on Silif.",
+       "k": "useLobsterOnSilif",
+       "at": [
+        4134,
+        4790,
+        2
+       ],
+       "hl": {
+        "npc": [
+         13524
+        ]
+       }
+      },
+      {
+       "t": "Use a restore potion on Silif.",
+       "s": "Use a restore potion on Silif.",
+       "k": "useRestoreOnSilif",
+       "at": [
+        4134,
+        4790,
+        2
+       ],
+       "hl": {
+        "npc": [
+         13524
+        ]
+       }
+      },
+      {
+       "t": "Use the elite black armour on Silif.",
+       "s": "Use the elite black armour on Silif.",
+       "k": "giveSilifEliteArmour",
+       "at": [
+        4134,
+        4790,
+        2
+       ],
+       "hl": {
+        "npc": [
+         13524
+        ]
+       }
+      },
+      {
+       "t": "Talk to Silif until he follows you.",
+       "s": "Talk to Silif until he follows you.",
+       "k": "talkToSilifToFollow",
+       "at": [
+        4134,
+        4790,
+        2
+       ],
+       "hl": {
+        "npc": [
+         13521
+        ]
+       }
+      },
+      {
+       "t": "Enter the most northern solid door again.",
+       "s": "Enter the most northern solid door again.",
+       "k": "enterNorthernSolidDoorAgain",
+       "at": [
+        4104,
+        4799,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53365
+        ]
+       }
+      },
+      {
+       "t": "Kill elite black knights for their full armour set.",
+       "s": "Kill elite black knights for their full armour set.",
+       "k": "killKnightsForEliteArmour",
+       "at": [
+        4122,
+        4849,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13463
+        ]
+       }
+      },
+      {
+       "t": "Equip either a full set of elite black knight or the squall outfit.",
+       "s": "Equip either a full set of elite black knight or the squall outfit.",
+       "k": "equipSquallOrEliteArmour"
+      },
+      {
+       "t": "Return back through the solid door to the south.",
+       "s": "Return back through the solid door to the south.",
+       "k": "leaveSolidDoor",
+       "at": [
+        4113,
+        4841,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53366
+        ]
+       }
+      },
+      {
+       "t": "Stand near the map just east of the door until Silif talks about it.",
+       "s": "Stand near the map just east of the door until Silif talks about it.",
+       "k": "goNearMap",
+       "at": [
+        4120,
+        4840,
+        1
+       ]
+      },
+      {
+       "t": "Talk to Silif near the map until he gives you a teleorb.",
+       "s": "Talk to Silif near the map until he gives you a teleorb.",
+       "k": "talkToSilifAtMap",
+       "at": [
+        4142,
+        4855,
+        1
+       ],
+       "hl": {
+        "npc": [
+         13521
+        ]
+       }
+      },
+      {
+       "t": "Bank if you haven't already to get ready for the Surok fight (details in the sidebar). Climb up the ladder to the east once you're ready.",
+       "s": "Bank first if you need to, then climb the ladder to the east.",
+       "k": "climbUpCatacombLadder",
+       "at": [
+        4142,
+        4855,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53370
+        ]
+       }
+      },
+      {
+       "t": "Search the north-east table for some lobster and a restore potion. DON'T EAT OR DRINK EITHER.",
+       "s": "Take the lobster and restore potion. Do not eat or drink them.",
+       "k": "searchDeskForLobster",
+       "at": [
+        4124,
+        4851,
+        1
+       ],
+       "hl": {
+        "obj": [
+         54079
+        ]
+       }
+      },
+      {
+       "t": "Search the west desk for a law and death rune.",
+       "s": "Search the west desk for a law and death rune.",
+       "k": "searchDeskForLawAndDeathRune",
+       "at": [
+        4113,
+        4849,
+        1
+       ],
+       "hl": {
+        "obj": [
+         54080
+        ]
+       }
+      },
+      {
+       "t": "Search the key rack just east of the northern wardrobe.",
+       "s": "Search the key rack just east of the northern wardrobe.",
+       "k": "searchKeyRack",
+       "at": [
+        4123,
+        4857,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53430
+        ]
+       }
+      },
+      {
+       "t": "Search the south table for a strange teleorb.",
+       "s": "Search the south table for a strange teleorb.",
+       "k": "searchDeskForTeleorb",
+       "at": [
+        4119,
+        4844,
+        1
+       ],
+       "hl": {
+        "obj": [
+         54077
+        ]
+       }
+      },
+      {
+       "t": "Search the wardrobe to the south.",
+       "s": "Search the wardrobe to the south.",
+       "k": "searchWardrobeForSquallRobes",
+       "at": [
+        4123,
+        4841,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53372
+        ]
+       }
+      },
+      {
+       "t": "Search the wardrobe to the north.",
+       "s": "Search the wardrobe to the north.",
+       "k": "searchWardrobeForEliteArmour",
+       "at": [
+        4119,
+        4857,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53361
+        ]
+       }
+      },
+      {
+       "t": "Defeat Surok. Read the sidebar for more details.",
+       "s": "Defeat Surok. Read the sidebar for more details.",
+       "k": "defeatSurok",
+       "at": [
+        4145,
+        4850,
+        2
+       ],
+       "hl": {
+        "npc": [
+         13482
+        ]
+       }
+      },
+      {
+       "t": "Use the teleorb on Surok Magis.",
+       "s": "Use the teleorb on Surok Magis.",
+       "k": "plantOrbOnSurok",
+       "at": [
+        4145,
+        4850,
+        2
+       ],
+       "hl": {
+        "npc": [
+         13551
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 600,
+     "do": [
+      {
+       "t": "Return to Akrisae in the White Knights' Castle, on the ground floor on the east side.",
+       "s": "Return to Akrisae in the White Knights' Castle.",
+       "k": "talkToAkrisaeAfterSurok",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13543
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 620,
+     "do": [
+      {
+       "t": "Talk to Silif near Akrisae for the dark squall robes.",
+       "s": "Talk to Silif near Akrisae for the dark squall robes.",
+       "k": "talkToSilifForRobes",
+       "at": [
+        2989,
+        3338,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13520
+        ]
+       }
+      },
+      {
+       "t": "Enter the cell near Akrisae.",
+       "s": "Enter the cell near Akrisae.",
+       "k": "enterCellWithRobesOn",
+       "at": [
+        2988,
+        3343,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53281
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 630,
+     "do": [
+      {
+       "t": "Enter the Black Knights' Fortress. Akrisae will give you a one-off teleport there.",
+       "s": "Enter the Black Knights' Fortress; Akrisae teleports you once.",
+       "k": "enterBlackKnightFortress",
+       "at": [
+        3016,
+        3514,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2337
+        ]
+       }
+      },
+      {
+       "t": "Push the wall to enter a secret room.",
+       "s": "Push the wall to enter the secret room",
+       "k": "pushHiddenWall",
+       "at": [
+        3016,
+        3517,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2341
+        ]
+       }
+      },
+      {
+       "t": "Go down the ladder.",
+       "s": "Go down the ladder.",
+       "k": "climbDownBlackKnightBasement",
+       "at": [
+        3016,
+        3519,
+        0
+       ],
+       "hl": {
+        "obj": [
+         25843
+        ]
+       }
+      },
+      {
+       "t": "Enter the tile trapdoor.",
+       "s": "Enter the tile trapdoor.",
+       "k": "enterCatacombs",
+       "at": [
+        1870,
+        4237,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54076
+        ]
+       }
+      },
+      {
+       "t": "Jump over the west bridge.",
+       "s": "Jump over the west bridge.",
+       "k": "jumpBridge",
+       "at": [
+        4112,
+        4697,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53512
+        ]
+       }
+      },
+      {
+       "t": "Climb up the northern wall in the north-east area.",
+       "s": "Climb up the northern wall in the north-east area.",
+       "k": "climbWallInCatacombs",
+       "at": [
+        4134,
+        4725,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53513
+        ]
+       }
+      },
+      {
+       "t": "Continue through the catacomb until you reach some solid doors in the north-west. Enter the west door.",
+       "s": "Go on through the catacomb and enter the west solid door.",
+       "k": "useWesternSolidDoor",
+       "at": [
+        4096,
+        4791,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53478
+        ]
+       }
+      },
+      {
+       "t": "Enter the solid door shortcut just to the north-east.",
+       "s": "Enter the solid door shortcut just to the north-east.",
+       "k": "enterCatacombShortcut",
+       "at": [
+        4117,
+        4689,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53479
+        ]
+       }
+      },
+      {
+       "t": "Enter the most northern solid door.",
+       "s": "Enter the most northern solid door.",
+       "k": "enterNorthernSolidDoor",
+       "at": [
+        4104,
+        4799,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53365
+        ]
+       }
+      },
+      {
+       "t": "Climb back up the ladder to the east.",
+       "s": "Climb back up the ladder to the east.",
+       "k": "goUpToUseTeleorb",
+       "at": [
+        4142,
+        4855,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53370
+        ]
+       }
+      },
+      {
+       "t": "Search the west desk for a law and death rune.",
+       "s": "Search the west desk for a law and death rune.",
+       "k": "takeRunes",
+       "at": [
+        4113,
+        4849,
+        1
+       ],
+       "hl": {
+        "obj": [
+         54080
+        ]
+       }
+      },
+      {
+       "t": "Search the south table for a strange teleorb.",
+       "s": "Search the south table for a strange teleorb.",
+       "k": "takeStrangeTeleorb",
+       "at": [
+        4119,
+        4844,
+        1
+       ],
+       "hl": {
+        "obj": [
+         54077
+        ]
+       }
+      },
+      {
+       "t": "Climb down the ladder to retrieve a strange teleorb and runes.",
+       "s": "Climb down the ladder to retrieve a strange teleorb and runes.",
+       "k": "goDownForOrbAndRunes",
+       "at": [
+        4142,
+        4855,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53371
+        ]
+       }
+      },
+      {
+       "t": "Get a death rune and a law rune.",
+       "s": "Get a death rune and a law rune.",
+       "k": "getRunes",
+       "has": "Law rune"
+      },
+      {
+       "t": "Stand in the middle of the room.",
+       "s": "Stand in the middle of the room.",
+       "k": "standAtTeleportSpot",
+       "at": [
+        4136,
+        4849,
+        2
+       ]
+      },
+      {
+       "t": "Activate the strange teleorb. Make sure your law and death rune are not in a rune pouch.",
+       "s": "Activate the strange teleorb with a law and a death rune in the bag.",
+       "k": "activateStrangeTeleorb"
+      },
+      {
+       "t": "Climb the ice wall in the north-east, next to the chaos temple.",
+       "s": "Climb the ice wall in the north-east, next to the chaos temple.",
+       "k": "climbIceWall",
+       "at": [
+        2942,
+        3822,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53607
+        ]
+       }
+      },
+      {
+       "t": "Jump across the ledge, and watch the following cutscene.",
+       "s": "Jump across the ledge, and watch the following cutscene.",
+       "k": "jumpToLedge",
+       "at": [
+        2943,
+        3822,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53288
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 670,
+     "do": [
+      {
+       "t": "Return to Idria in Falador Castle.",
+       "s": "Return to Idria in Falador Castle.",
+       "k": "talkToIdriaAfterChapel",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13540
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 690,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Talk to Movario in the north-west of the area.",
+       "s": "Talk to Movario in the north-west of the area.",
+       "k": "talkToMovario",
+       "at": [
+        3229,
+        9528,
+        2
+       ],
+       "hl": {
+        "npc": [
+         13567
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 710,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 740,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      },
+      {
+       "t": "Search the remains to the north-east for a spade.",
+       "s": "Search the remains to the north-east for a spade.",
+       "k": "searchRemainsForSpade",
+       "at": [
+        4070,
+        4605,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53810
+        ]
+       }
+      },
+      {
+       "t": "Search the remains in the middle of the area for a hammer and chisel.",
+       "s": "Search the remains in the middle of the area for a hammer and chisel.",
+       "k": "searchRemainsForHammerAndChisel",
+       "at": [
+        4067,
+        4600,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53809
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the south-east brazier.",
+       "s": "Use a chisel on the south-east brazier.",
+       "k": "useChiselOnWaterBrazier",
+       "at": [
+        4073,
+        4588,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53820
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the south-west brazier.",
+       "s": "Use a chisel on the south-west brazier.",
+       "k": "useChiselOnAirBrazier",
+       "at": [
+        4053,
+        4589,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53819
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the north-west brazier.",
+       "s": "Use a chisel on the north-west brazier.",
+       "k": "useChiselOnEarthBrazier",
+       "at": [
+        4056,
+        4602,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53732
+        ]
+       }
+      },
+      {
+       "t": "Use a spade on the rocks in the north-west of the area.",
+       "s": "Use a spade on the rocks in the north-west of the area.",
+       "k": "useSpadeOnEarthRocks",
+       "at": [
+        4056,
+        4602,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53731
+        ]
+       }
+      },
+      {
+       "t": "Use a chisel on the brazier in the north-east of the area.",
+       "s": "Use a chisel on the brazier in the north-east of the area.",
+       "k": "useChiselOnFireBrazier",
+       "at": [
+        4072,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53728
+        ]
+       }
+      },
+      {
+       "t": "Use a spade on the rocks in the north-east of the area.",
+       "s": "Use a spade on the rocks in the north-east of the area.",
+       "k": "useSpadeOnFireRocks",
+       "at": [
+        4072,
+        4604,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53727
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbWallNextToSkullF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbWallNextToSkullF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Use the water orb on the recessed block just to the south, in the skeleton's mouth.",
+       "s": "Use the water orb on the block to the south, in the skeleton's mouth.",
+       "k": "useOrbOnWaterRecessedBlock",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53618
+        ]
+       }
+      },
+      {
+       "t": "Use the earth orb on the recessed block just next to the west cavity to the far south, with the earth symbol next to it.",
+       "s": "Use the earth orb on the block by the west cavity, far south.",
+       "k": "useOrbOnEarthRecessedBlock",
+       "at": [
+        4056,
+        4557,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53616
+        ]
+       }
+      },
+      {
+       "t": "You can drop the spade, chisel and hammer now. Use the fire orb on the recessed block just next to the middle cavity to the far south, with the fire symbol next to it.",
+       "s": "Use the fire orb on the block by the middle cavity, far south.",
+       "k": "useOrbOnFireRecessedBlock",
+       "at": [
+        4062,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53615
+        ]
+       }
+      },
+      {
+       "t": "Use the air orb on the recessed block just next to the east cavity to the far south, with the air symbol next to it.",
+       "s": "Use the air orb on the block by the east cavity, far south.",
+       "k": "useOrbOnAirRecessedBlock",
+       "at": [
+        4068,
+        4557,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53617
+        ]
+       }
+      },
+      {
+       "t": "Climb back down.",
+       "s": "Climb back down.",
+       "k": "climbDownFromSkullF1ToF0",
+       "at": [
+        4061,
+        4555,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53676
+        ]
+       }
+      },
+      {
+       "t": "Climb back down.",
+       "s": "Climb back down.",
+       "k": "climbDownFromSkullF2ToF1",
+       "at": [
+        4060,
+        4553,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53676
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveWaterRecess",
+       "at": [
+        4126,
+        5081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53830
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveEarthRecess",
+       "at": [
+        4143,
+        5103,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53831
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveAirRecess",
+       "at": [
+        4109,
+        5113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53832
+        ]
+       }
+      },
+      {
+       "t": "Enter the eastern cavity.",
+       "s": "Enter the eastern cavity.",
+       "k": "enterEastCavity",
+       "at": [
+        4069,
+        4557,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53634
+        ]
+       }
+      },
+      {
+       "t": "Use the water block on the recess.",
+       "s": "Use the water block on the recess.",
+       "k": "useWaterBlockOnRecess",
+       "at": [
+        4137,
+        5071,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53627
+        ]
+       }
+      },
+      {
+       "t": "Enter the middle cavity.",
+       "s": "Enter the middle cavity.",
+       "k": "enterMiddleCavity",
+       "at": [
+        4063,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53634
+        ]
+       }
+      },
+      {
+       "t": "Use the earth block on the recess.",
+       "s": "Use the earth block on the recess.",
+       "k": "useEarthBlockOnRecess",
+       "at": [
+        4147,
+        5094,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53625
+        ]
+       }
+      },
+      {
+       "t": "Enter the western cavity.",
+       "s": "Enter the western cavity.",
+       "k": "enterWestCavity",
+       "at": [
+        4057,
+        4557,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53634
+        ]
+       }
+      },
+      {
+       "t": "Use the air block on the recess.",
+       "s": "Use the air block on the recess.",
+       "k": "useAirBlockOnRecess",
+       "at": [
+        4113,
+        5098,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53629
+        ]
+       }
+      },
+      {
+       "t": "Use the fire block on the recessed block just to the south, in the skeleton's mouth.",
+       "s": "Use the fire block on the block to the south, in the skeleton's mouth.",
+       "k": "useFireBlockOnRecess",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         54082
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Inspect the stone cube.",
+       "s": "Inspect the stone cube.",
+       "k": "touchCube",
+       "at": [
+        4063,
+        4552,
+        2
+       ],
+       "hl": {
+        "obj": [
+         53693
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 760,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveAirRecess",
+       "at": [
+        4109,
+        5113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53832
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveWaterRecess",
+       "at": [
+        4126,
+        5081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53830
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveEarthRecess",
+       "at": [
+        4143,
+        5103,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53831
+        ]
+       }
+      },
+      {
+       "t": "Enter the skull's mouth to the south.",
+       "s": "Enter the skull's mouth to the south.",
+       "k": "enterSkull",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         54082
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Search the skeleton north of the stone table.",
+       "s": "Search the skeleton north of the stone table.",
+       "k": "getPouch",
+       "at": [
+        4078,
+        4441,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54088
+        ]
+       }
+      },
+      {
+       "t": "Cast bloom near any of the roots for items to fill your druid pouch with.",
+       "s": "Cast bloom near the roots and fill the druid pouch.",
+       "k": "castBloomToFillPouch",
+       "at": [
+        4091,
+        4439,
+        0
+       ]
+      },
+      {
+       "t": "Free the druid spirits with the pouch for ingredients. Use them on the statues, which are named after potions, then put the 8 dolmens on the stone table.",
+       "s": "Give each statue its potion ingredients; put 8 dolmens on the table.",
+       "k": "herblorePuzzle.placeDolmens",
+       "at": [
+        4076,
+        4437,
+        0
+       ],
+       "hl": {
+        "obj": [
+         54083
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 780,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveAirRecess",
+       "at": [
+        4109,
+        5113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53832
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveWaterRecess",
+       "at": [
+        4126,
+        5081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53830
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveEarthRecess",
+       "at": [
+        4143,
+        5103,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53831
+        ]
+       }
+      },
+      {
+       "t": "Enter the skull's mouth to the south.",
+       "s": "Enter the skull's mouth to the south.",
+       "k": "enterSkull",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         54082
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Head through the now open entrance to the south and approach the Stone of Jas, ready to fight.",
+       "s": "Go south to the Stone of Jas, ready to fight.",
+       "k": "approachStoneOfJas",
+       "at": [
+        4139,
+        4383,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53824
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 800,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveAirRecess",
+       "at": [
+        4109,
+        5113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53832
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveWaterRecess",
+       "at": [
+        4126,
+        5081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53830
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveEarthRecess",
+       "at": [
+        4143,
+        5103,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53831
+        ]
+       }
+      },
+      {
+       "t": "Enter the skull's mouth to the south.",
+       "s": "Enter the skull's mouth to the south.",
+       "k": "enterSkull",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         54082
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Fight the Balance Elemental. You need all 3 combat styles to defeat it.",
+       "s": "Fight the Balance Elemental with 3 combat styles.",
+       "k": "fightBalanceElemental",
+       "at": [
+        4139,
+        4383,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13528
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 840,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveAirRecess",
+       "at": [
+        4109,
+        5113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53832
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveWaterRecess",
+       "at": [
+        4126,
+        5081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53830
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveEarthRecess",
+       "at": [
+        4143,
+        5103,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53831
+        ]
+       }
+      },
+      {
+       "t": "Enter the skull's mouth to the south.",
+       "s": "Enter the skull's mouth to the south.",
+       "k": "enterSkull",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         54082
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Touch the Stone of Jas.",
+       "s": "Touch the Stone of Jas.",
+       "k": "touchStone",
+       "at": [
+        4139,
+        4383,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53823
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 860,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveAirRecess",
+       "at": [
+        4109,
+        5113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53832
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveWaterRecess",
+       "at": [
+        4126,
+        5081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53830
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveEarthRecess",
+       "at": [
+        4143,
+        5103,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53831
+        ]
+       }
+      },
+      {
+       "t": "Enter the skull's mouth to the south.",
+       "s": "Enter the skull's mouth to the south.",
+       "k": "enterSkull",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         54082
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Talk to Movario.",
+       "s": "Talk to Movario.",
+       "k": "talkToMovarioAtStone",
+       "at": [
+        4133,
+        4384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13568
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 880,
+     "do": [
+      {
+       "t": "Teleport to the Tears of Guthix using a games necklace, or travel there through the Lumbridge Swamp.",
+       "s": "Teleport to the Tears of Guthix with a games necklace.",
+       "k": "teleportToJuna",
+       "at": [
+        3252,
+        9517,
+        2
+       ],
+       "hl": {
+        "obj": [
+         3193
+        ]
+       }
+      },
+      {
+       "t": "Use a lit sapphire lantern on one of the light creatures to descend into the abyss.",
+       "s": "Use the lit sapphire lantern on a light creature to go down.",
+       "k": "useLitSapphireLanternOnLightCreature",
+       "at": [
+        3228,
+        9525,
+        2
+       ],
+       "hl": {
+        "npc": [
+         5435
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveAirRecess",
+       "at": [
+        4109,
+        5113,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53832
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveWaterRecess",
+       "at": [
+        4126,
+        5081,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53830
+        ]
+       }
+      },
+      {
+       "t": "Return back to the main area.",
+       "s": "Return back to the main area.",
+       "k": "leaveEarthRecess",
+       "at": [
+        4143,
+        5103,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53831
+        ]
+       }
+      },
+      {
+       "t": "Enter the skull's mouth to the south.",
+       "s": "Enter the skull's mouth to the south.",
+       "k": "enterSkull",
+       "at": [
+        4063,
+        4548,
+        2
+       ],
+       "hl": {
+        "obj": [
+         54082
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF1ToF2",
+       "at": [
+        4060,
+        4552,
+        1
+       ],
+       "hl": {
+        "obj": [
+         53624
+        ]
+       }
+      },
+      {
+       "t": "Climb up the walls to the south.",
+       "s": "Climb up the walls to the south.",
+       "k": "climbUpToCubeF0ToF1",
+       "at": [
+        4061,
+        4554,
+        0
+       ],
+       "hl": {
+        "obj": [
+         53623
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Tormented Demons. Your stats are 255 each.",
+       "s": "Defeat the Tormented Demons. Your stats are 255 each.",
+       "k": "fightTormentedDemons",
+       "at": [
+        4139,
+        4383,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13599
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 890,
+     "do": [
+      {
+       "t": "Return to Akrisae in the White Knights' Castle, on the ground floor on the east side, to finish the quest!",
+       "s": "Return to Akrisae in the White Knights' Castle to finish.",
+       "k": "finishQuest",
+       "at": [
+        2989,
+        3342,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13543
+        ]
+       }
+      },
+      {
+       "t": "Talk to Idria to teleport back to Falador Castle.",
+       "s": "Talk to Idria to teleport back to Falador Castle.",
+       "k": "teleportWithIdria",
+       "at": [
+        4133,
+        4381,
+        0
+       ],
+       "hl": {
+        "npc": [
+         13582
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

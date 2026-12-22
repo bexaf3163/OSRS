@@ -37,7 +37,7 @@ const firstChar = (t: string) => t.match(/[\p{L}\p{N}]/u)?.[0];
 
 function badPoint(p: number[]): boolean {
   const [x, y, z] = p;
-  return !Number.isInteger(x) || !Number.isInteger(y) || !Number.isInteger(z) || x < 1000 || x > 4200 || y < 2400 || y > 13000 || z < 0 || z > 3;
+  return !Number.isInteger(x) || !Number.isInteger(y) || !Number.isInteger(z) || x < 1000 || x > 4300 || y < 2400 || y > 13000 || z < 0 || z > 3;
 }
 
 export function qa(input: QaInput): QaIssue[] {

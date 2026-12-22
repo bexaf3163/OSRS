@@ -42,7 +42,8 @@ function fields(text: string, quest?: string): Map<string, string> {
   const box = tab?.[2] ?? /\{\{Infobox Monster([\s\S]*?)\n\}\}/.exec(text)?.[1] ?? '';
   const out = new Map<string, string>();
   // Spaces only, never a line break: an empty field ("|xpbonus = ") must not take the next line as its value.
-  for (const m of box.matchAll(/^\|[ \t]*([a-z0-9 ]+?)[ \t]*=[ \t]*(.*)$/gim)) out.set(m[1].toLowerCase(), m[2].trim());
+  // A listed value ("{{plainlist|\n*31 (auto)") is read as its first row.
+  for (const m of box.replace(/\{\{plainlist\|\s*\*\s*/gi, '').matchAll(/^\|[ \t]*([a-z0-9 ]+?)[ \t]*=[ \t]*(.*)$/gim)) out.set(m[1].toLowerCase(), m[2].trim());
   return out;
 }
 

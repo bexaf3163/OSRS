@@ -1254,6 +1254,133 @@
         "In each round one cast finds the right clone and 2 to 4 clear the healing beams, so the estimate counts 75% of your casts on her. A blood spell on a beam heals you 5 to 6, which the estimate counts as 135 for 27 beams in 9 rounds. It assumes the beams heal her 100 in all."
       ]
     },
+    "Assassin (While Guthix Sleeps)": {
+      "url": "https://oldschool.runescape.wiki/w/Assassin_(While_Guthix_Sleeps)",
+      "version": "1",
+      "trip": true,
+      "kills": 2,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "anywhere, swapped to Melee after the glowing arrow",
+        "cut": 0.25
+      },
+      "facts": [
+        "Two assassins (level 167, 275 Hitpoints, max hit 20) shoot you and Thaerisk. After \"Now!\" a glowing arrow lands, and then the other one stabs for 53 or more unless Protect from Melee is on (OSRS Wiki While Guthix Sleeps).",
+        "The right prayers stop both. The Wiki gives no share for late swaps, so the estimate assumes a quarter still lands."
+      ]
+    },
+    "Mercenary axeman": {
+      "url": "https://oldschool.runescape.wiki/w/Mercenary_axeman",
+      "version": "1",
+      "trip": true,
+      "kills": 2,
+      "company": [
+        {
+          "foe": "Mercenary mage"
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere"
+      },
+      "facts": [
+        "Two axemen (level 131, 110 Hitpoints) and a mage (level 112, 150 Hitpoints) attack north of McGrubor's Wood. Kill the axemen first with Protect from Melee; the mage hits up to 5 and teleports away at low health (OSRS Wiki While Guthix Sleeps)."
+      ]
+    },
+    "Elite Black Knight": {
+      "url": "https://oldschool.runescape.wiki/w/Elite_Black_Knight",
+      "version": "Male",
+      "trip": true,
+      "kills": 3,
+      "hurtShare": 0.5,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere, just past the broken bridge"
+      },
+      "facts": [
+        "Three elite black knights (level 138, 90 Hitpoints) give the armour that hides you. Just past the broken bridge only melee attackers reach you, so Protect from Melee stops all damage (OSRS Wiki While Guthix Sleeps).",
+        "Their flat armour takes 7 from each melee and ranged hit, so the estimate counts half of your damage."
+      ]
+    },
+    "Surok Magis": {
+      "url": "https://oldschool.runescape.wiki/w/Surok_Magis",
+      "trip": true,
+      "spell": "Fire Wave",
+      "brewsPerRestore": 3,
+      "weapon": {
+        "item": "Staff of fire",
+        "damageMultiplier": 1
+      },
+      "armour": [
+        "Mystic hat",
+        "Mystic robe top",
+        "Mystic robe bottom"
+      ],
+      "boost": {
+        "flat": 0,
+        "percent": 0,
+        "prayers": true
+      },
+      "hurtShare": 0.85,
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 37,
+        "distance": "anywhere",
+        "cut": 0.4
+      },
+      "facts": [
+        "Surok Magis (level 265, 450 Hitpoints) prays against melee and Ranged, so only standard combat spells hurt him. Protect from Magic lowers his hits of over 40 a lot (OSRS Wiki While Guthix Sleeps). The Wiki gives no number, so the estimate assumes 40% is left.",
+        "Every 7 to 8 attacks he uses a special for 45 or more. Cast Weaken on the strong warrior or Snare on the agile one, Telekinetic Grab and then Low Level Alchemy on the explosive, and the opposite element on each surge. The estimate counts them as answered and 85% of your casts on him."
+      ]
+    },
+    "Balance Elemental": {
+      "url": "https://oldschool.runescape.wiki/w/Balance_Elemental",
+      "version": "Ranged",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.4,
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 43,
+        "distance": "anywhere, swapped to the style its head shows",
+        "cut": 0.25
+      },
+      "facts": [
+        "The Balance Elemental (level 524, 750 Hitpoints) changes style after every 4 attacks: orange is Ranged, blue is Magic and white is melee. The right prayer stops all damage and the stat drain (OSRS Wiki While Guthix Sleeps). The estimate assumes a quarter still lands through late swaps.",
+        "Below 550 Hitpoints it prays, and one style alone hurts it a third of the time, so the estimate counts 40% of the fight. The Wiki says you need all 3 styles below 200. Crush hurts it most, and behind the Stone of Jas you are safe."
+      ]
+    },
+    "Tormented Demon": {
+      "url": "https://oldschool.runescape.wiki/w/Tormented_Demon",
+      "version": "1",
+      "trip": true,
+      "kills": 2,
+      "hurtShare": 0.5,
+      "boost": {
+        "flat": 175,
+        "percent": 0,
+        "prayers": true
+      },
+      "prayer": {
+        "name": "Protect from Magic",
+        "level": 43,
+        "distance": "anywhere, swapped as the attack changes",
+        "cut": 0.25
+      },
+      "facts": [
+        "The Stone of Jas raises your levels to 255 for the two tormented demons (level 450, 600 Hitpoints), so the estimate adds 175 to your melee levels. Fight them one at a time (OSRS Wiki While Guthix Sleeps).",
+        "After every 150 damage a demon prays against the style that hurt it, so bring a second style (OSRS Wiki Tormented Demon). The estimate counts only your main style, half of the fight, and assumes a quarter of the damage lands through your prayers.",
+        "The Guardians of Armadyl also kill them without you while you hide behind the south-western column, which can take 10 minutes."
+      ]
+    },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",

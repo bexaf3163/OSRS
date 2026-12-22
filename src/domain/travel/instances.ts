@@ -10,7 +10,8 @@ import type { Point } from './travel';
  * (Pandemonium's helm and salvage tiles): the boat sails the sea, so no walk reaches it. Rag and Bone Man III's dream copy of Tutorial Island and
  * its asylum come after: only the Odd Old Man sends you there. Bear Your Soul's Key Master waits in a room off the map that
  * only the cave in Taverley Dungeon leads to. The General's Shadow fights Bouncer's ghost past a crack in the Goblin Cave.
- * Song of the Elves is the last five: Lletya after the attack and burning, the Grand Library, the dwarven camp and the Enchanted Valley.
+ * Song of the Elves comes next: Lletya after the attack and burning, the Grand Library, the dwarven camp and the Enchanted Valley.
+ * While Guthix Sleeps is the last six: Movario's base, the catacombs, the Chasm of Tears, its recesses, the temple and the Stone of Jas.
  */
 const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 1600, x1: 1700, y0: 4800, y1: 4880 },
@@ -29,6 +30,12 @@ const INSTANCES: { x0: number; x1: number; y0: number; y1: number }[] = [
   { x0: 2560, x1: 2687, y0: 6080, y1: 6207 },
   { x0: 2432, x1: 2495, y0: 6080, y1: 6143 },
   { x0: 3008, x1: 3071, y0: 4480, y1: 4543 },
+  { x0: 4096, x1: 4223, y0: 4928, y1: 4991 },
+  { x0: 4096, x1: 4159, y0: 4672, y1: 4863 },
+  { x0: 4032, x1: 4095, y0: 4544, y1: 4607 },
+  { x0: 4096, x1: 4159, y0: 5056, y1: 5119 },
+  { x0: 4032, x1: 4095, y0: 4416, y1: 4479 },
+  { x0: 4096, x1: 4159, y0: 4352, y1: 4415 },
 ];
 
 export function isInstancedPoint(p: Pick<Point, 'x' | 'y'> | null | undefined): boolean {

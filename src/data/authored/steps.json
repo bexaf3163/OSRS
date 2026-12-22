@@ -26857,5 +26857,532 @@
         "note": "Switch to the Ancient Magicks at the altar in the Desert Treasure pyramid first. Heal to full before each fourth special attack."
       }
     ]
+  },
+  {
+    "id": "S9-162",
+    "stage": 9,
+    "type": "quest",
+    "title": "While Guthix Sleeps",
+    "qp": 5,
+    "requires": [
+      "S9-132",
+      "S7-02",
+      "S9-135",
+      "S9-13",
+      "S9-71",
+      "S9-73",
+      "S9-31",
+      "S8-02",
+      "S9-76"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/While_Guthix_Sleeps",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/While_Guthix_Sleeps/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2907,3449,0",
+    "mapLocation": {
+      "x": 2907,
+      "y": 3449,
+      "plane": 0,
+      "label": "Taverley"
+    },
+    "npc": {
+      "nameEn": "Ivy Sophista",
+      "location": "Taverley",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Ivy_Sophista"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Coins",
+        "amount": 520,
+        "howToGet": "500 for the Khazard Launderer and 20 for the pink dye from Betty.",
+        "wikiItemId": 995,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
+      },
+      {
+        "nameEn": "Knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 946,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Knife.png"
+      },
+      {
+        "nameEn": "Logs",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: for the hunting trap.",
+        "wikiItemId": 1511,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Logs.png"
+      },
+      {
+        "nameEn": "Seed dibber",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: Barbarian Training lets you plant without it.",
+        "wikiItemId": 5343,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Seed_dibber.png"
+      },
+      {
+        "nameEn": "Lantern lens",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 4542,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Lantern_lens.png"
+      },
+      {
+        "nameEn": "Astral rune",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange: for 4 casts of NPC Contact.",
+        "wikiItemId": 9075,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Astral_rune.png"
+      },
+      {
+        "nameEn": "Cosmic rune",
+        "amount": 7,
+        "howToGet": "Buy on the Grand Exchange: 4 for NPC Contact and 3 for the charged orb.",
+        "wikiItemId": 564,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Cosmic_rune.png"
+      },
+      {
+        "nameEn": "Unpowered orb",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 567,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Unpowered_orb.png"
+      },
+      {
+        "nameEn": "Bronze med helm",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the guards of the Black Knights' Fortress expect it.",
+        "wikiItemId": 1139,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_med_helm.png"
+      },
+      {
+        "nameEn": "Iron chainbody",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the guards of the Black Knights' Fortress expect it.",
+        "wikiItemId": 1101,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Iron_chainbody.png"
+      },
+      {
+        "nameEn": "Bullseye lantern",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange. Use a cut sapphire on it for the sapphire lantern, or bring the one from Tears of Guthix.",
+        "wikiItemId": 4548,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bullseye_lantern.png"
+      },
+      {
+        "nameEn": "Sapphire",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: for the sapphire lantern.",
+        "wikiItemId": 1607,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Sapphire.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Staff of fire",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: it pays the fire runes against Surok.",
+        "wikiItemId": 1387,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Staff_of_fire.png"
+      },
+      {
+        "nameEn": "Air rune",
+        "amount": 1000,
+        "howToGet": "Buy on the Grand Exchange: 5 for each Fire Wave, 8 for NPC Contact.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Blood rune",
+        "amount": 200,
+        "howToGet": "Buy on the Grand Exchange: 1 for each Fire Wave. Sell what is left.",
+        "wikiItemId": 565,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blood_rune.png"
+      },
+      {
+        "nameEn": "Water rune",
+        "amount": 130,
+        "howToGet": "Buy on the Grand Exchange: 30 for the charged orb and the rest for the spells that counter Surok's specials.",
+        "wikiItemId": 555,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Water_rune.png"
+      },
+      {
+        "nameEn": "Earth rune",
+        "amount": 100,
+        "howToGet": "Buy on the Grand Exchange: for the spells that counter Surok's specials.",
+        "wikiItemId": 557,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Earth_rune.png"
+      },
+      {
+        "nameEn": "Nature rune",
+        "amount": 30,
+        "howToGet": "Buy on the Grand Exchange: for Snare and Low Level Alchemy.",
+        "wikiItemId": 561,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Nature_rune.png"
+      },
+      {
+        "nameEn": "Law rune",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: for Telekinetic Grab.",
+        "wikiItemId": 563,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Law_rune.png"
+      },
+      {
+        "nameEn": "Body rune",
+        "amount": 10,
+        "howToGet": "Buy on the Grand Exchange: for Weaken.",
+        "wikiItemId": 559,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Body_rune.png"
+      },
+      {
+        "nameEn": "Mystic hat",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: for Surok; sell it after the quest.",
+        "wikiItemId": 4089,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_hat.png"
+      },
+      {
+        "nameEn": "Mystic robe top",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: for Surok; sell it after the quest.",
+        "wikiItemId": 4091,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_top.png"
+      },
+      {
+        "nameEn": "Mystic robe bottom",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: for Surok; sell it after the quest.",
+        "wikiItemId": 4093,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_bottom.png"
+      },
+      {
+        "nameEn": "Super combat potion(4)",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: for the Balance Elemental.",
+        "wikiItemId": 12695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange: protection prayers in every fight.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: Preparation sizes the amount for your levels and armour.",
+        "heals": 20,
+        "anyOf": [
+          "Manta ray"
+        ],
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Assassin (While Guthix Sleeps)",
+      "Mercenary axeman",
+      "Elite Black Knight",
+      "Surok Magis",
+      "Balance Elemental",
+      "Tormented Demon"
+    ],
+    "reward": "5 QP, 80,000 Thieving XP, 75,000 Farming XP, 75,000 Herblore XP, 50,000 Hunter XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Ivy Sophista"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "Would 500 coins change your mind?",
+        "A creature to help track down a person.",
+        "Could I have that seed?",
+        "Could I buy some more pink dye?",
+        "Sounds good.",
+        "Could you help me make some enriched snapdragon?"
+      ],
+      "highlightItems": [
+        "Coins",
+        "Knife",
+        "Logs",
+        "Seed dibber",
+        "Lantern lens",
+        "Astral rune",
+        "Cosmic rune",
+        "Unpowered orb",
+        "Bronze med helm",
+        "Iron chainbody",
+        "Bullseye lantern",
+        "Sapphire",
+        "Tinderbox",
+        "Staff of fire",
+        "Air rune",
+        "Blood rune",
+        "Water rune",
+        "Earth rune",
+        "Nature rune",
+        "Law rune",
+        "Body rune",
+        "Mystic hat",
+        "Mystic robe top",
+        "Mystic robe bottom",
+        "Super combat potion(4)",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "While Guthix Sleeps"
+      }
+    },
+    "requirements": [
+      {
+        "type": "skill",
+        "skill": "magic",
+        "min": 75,
+        "when": "start",
+        "boostable": false
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Magic 75 for Fire Wave against Surok Magis, whom only standard spells hurt. Attack and Strength must add up to 130 for the Warriors' Guild."
+      }
+    ],
+    "loadouts": [
+      {
+        "id": "assassins",
+        "title": "The assassins in Taverley",
+        "take": [
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Wear your melee kit before you talk to Thaerisk."
+      },
+      {
+        "id": "movario",
+        "fromLine": "talkToLaunderer",
+        "title": "The broav and Movario's base",
+        "take": [
+          {
+            "nameEn": "Coins",
+            "amount": 500
+          },
+          {
+            "nameEn": "Knife",
+            "amount": 1
+          },
+          {
+            "nameEn": "Logs",
+            "amount": 1
+          }
+        ],
+        "note": "Keep 5 free slots. The runes for the door lie in a chest inside."
+      },
+      {
+        "id": "mercenaries",
+        "fromLine": "killMercenaries",
+        "title": "The mercenaries at McGrubor's Wood",
+        "take": [
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Your weight must be above 0 kg and match the gauge in the base before this trip."
+      },
+      {
+        "id": "fellowship",
+        "fromLine": "talkToAkrisae",
+        "title": "The snapdragon and the fellowship",
+        "take": [
+          {
+            "nameEn": "Lantern lens",
+            "amount": 1
+          },
+          {
+            "nameEn": "Coins",
+            "amount": 20
+          },
+          {
+            "nameEn": "Seed dibber",
+            "amount": 1
+          },
+          {
+            "nameEn": "Air rune",
+            "amount": 8
+          },
+          {
+            "nameEn": "Astral rune",
+            "amount": 4
+          },
+          {
+            "nameEn": "Cosmic rune",
+            "amount": 4
+          }
+        ],
+        "note": "Talk to the masters in person if you do not want to change your spellbook."
+      },
+      {
+        "id": "fortress",
+        "fromLine": "enterBlackKnightFortress",
+        "title": "The Black Knights' Fortress and the catacombs",
+        "take": [
+          {
+            "nameEn": "Bronze med helm",
+            "amount": 1
+          },
+          {
+            "nameEn": "Iron chainbody",
+            "amount": 1
+          },
+          {
+            "nameEn": "Unpowered orb",
+            "amount": 1
+          },
+          {
+            "nameEn": "Water rune",
+            "amount": 30
+          },
+          {
+            "nameEn": "Cosmic rune",
+            "amount": 3
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Cast Charge Water Orb on the tile with the standard spellbook. Keep 9 free slots for the base."
+      },
+      {
+        "id": "surok",
+        "fromLine": "climbUpCatacombLadder",
+        "title": "Surok Magis",
+        "take": [
+          {
+            "nameEn": "Staff of fire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Air rune",
+            "amount": 992
+          },
+          {
+            "nameEn": "Blood rune",
+            "amount": 200
+          },
+          {
+            "nameEn": "Water rune",
+            "amount": 100
+          },
+          {
+            "nameEn": "Earth rune",
+            "amount": 100
+          },
+          {
+            "nameEn": "Nature rune",
+            "amount": 30
+          },
+          {
+            "nameEn": "Law rune",
+            "amount": 10
+          },
+          {
+            "nameEn": "Body rune",
+            "amount": 10
+          },
+          {
+            "nameEn": "Mystic hat",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mystic robe top",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mystic robe bottom",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Wear the Dark Squall's robes on the way in. Keep one free slot for his explosive."
+      },
+      {
+        "id": "chasm",
+        "fromLine": "teleportToJuna",
+        "title": "The Chasm of Tears",
+        "take": [
+          {
+            "nameEn": "Bullseye lantern",
+            "amount": 1
+          },
+          {
+            "nameEn": "Sapphire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          }
+        ],
+        "note": "Light the sapphire lantern. The other tools lie near the braziers."
+      },
+      {
+        "id": "stone",
+        "fromLine": "approachStoneOfJas",
+        "title": "The Stone of Jas",
+        "take": [
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Bring melee, Ranged and Magic weapons for the last part of the fight. Bring the lantern to get back."
+      }
+    ]
   }
 ]

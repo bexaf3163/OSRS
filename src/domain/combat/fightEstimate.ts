@@ -82,6 +82,8 @@ export interface FightInput {
 
 /** Its chance to hit the player: melee against the worn armour's bonus of its type; magic against the player's magic defence. */
 function foeChance(foe: CombatFoe, inp: FightInput, style: TrainStyle, weapon: GearPiece | null): number {
+  // "All" (the Tormented Demon) attacks with every style: the one that lands most often counts.
+  if (foe.attackStyle === 'all') return Math.max(...['melee', 'ranged', 'magic'].map((attackStyle) => foeChance({ ...foe, attackStyle }, inp, style, weapon)));
   const gear = [weapon, inp.neck, ...inp.armour];
   const stance = style === 'defensive' ? 3 : 0;
   const effDef = inp.levels.defence + stance + 8;
@@ -289,7 +291,7 @@ function rollFight(input: FightInput): FightEstimate | null {
     ...(mech?.spell && inp.levels.magic === undefined ? ['unread Magic level'] : []),
     ...(inp.unknownPieces ? ['worn equipment without verified combat bonuses'] : []),
     ...(foe.attackStyle === 'magic' && inp.levels.magic === undefined ? ['unread Magic level for incoming magic defence'] : []),
-    ...(foe.maxHit > 0 && !['stab', 'slash', 'crush', 'melee', 'magic', 'ranged'].includes(foe.attackStyle) ? [`unsupported incoming ${foe.attackStyle} attack model`] : [])];
+    ...(foe.maxHit > 0 && !['stab', 'slash', 'crush', 'melee', 'magic', 'ranged', 'all'].includes(foe.attackStyle) ? [`unsupported incoming ${foe.attackStyle} attack model`] : [])];
   // A spell cast in reach takes a cast an attack on the main opponent, which the step's runes pay for.
   const casts = mech?.spell && best ? spread(best.atkMean, best.atkVar, margin) : undefined;
   const unpaid = casts && inp.casts !== undefined && casts.high > inp.casts ? `the step's runes pay for ${inp.casts} casts of ${mech!.spell}; up to ${Math.ceil(casts.high)} may be needed` : undefined;

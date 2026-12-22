@@ -55,7 +55,11 @@ export function questFacts(article: WikiArticle, stepIds: string[], retrievedAt:
   const requirements = (details.requirements ?? '').replace(/<!--[\s\S]*?-->/g, '');
   const skills: Record<string, number> = {}, xp: Record<string, number> = {};
   let questPoints = 0;
-  for (const t of templates(requirements, 'SCP')) {
+  // While Guthix Sleeps: Attack and Strength must add up to 130 for the Warriors' Guild, or one of them be 99.
+  // shortcut: 65 each, which can ask for more of one than the guild does; replace when a requirement can be a sum.
+  const guild = /^\*+\s*Ability to enter the \[\[Warriors' Guild\]\].*$/gim;
+  if (guild.test(requirements)) for (const skill of ['attack', 'strength']) skills[skill] = 65;
+  for (const t of templates(requirements.replace(guild, ''), 'SCP')) {
     const skill = t['1']?.toLowerCase(), min = num(t['2']);
     // "{{SCP|Quest}} [[Gertrude's Cat]]" is only the quest icon before a quest name.
     if (skill === 'quest' && t['2'] === undefined) continue;
@@ -156,6 +160,9 @@ const REVIEWED_CLAUSES = new Set([
   "'''Note:''' The following skill levels are required to complete the quest. These skills are '''not''' required to unlock access to [[fairy rings]], for which you only need to progress the quest up to a [[#Unlocking fairy rings|certain point]]. However, building fairy rings in the [[player-owned house]] requires full quest completion.",
   // Dream Mentor: the four dream bosses are fought in a row with no prayer, which fightMechanics.json gives them none.
   'The ability to defeat 4 powerful monsters without the use of prayer',
+  // While Guthix Sleeps: Firemaking 49 is read as a skill, and the guild line as Attack and Strength.
+  '(To light the [[Sapphire Lantern]])',
+  "Ability to enter the [[Warriors' Guild]] (the sum of your [[Attack]] and [[Strength]] must be at or above 130; OR , OR )",
   // Dream Mentor's combat level 85 is read as skills.combat; the planner reaches it through Attack and Strength (meleeTargets).
   '[[Combat level|Combat]]',
   // Monkey Madness II: Firemaking 60 is read as a skill, and the route is its own step.

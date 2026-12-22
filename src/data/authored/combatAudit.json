@@ -5310,6 +5310,68 @@
       "evidence": [
         "OSRS Wiki Song of the Elves (rev 15386173), Fragment of Seren, Blood Blitz, Arianwyn and Essyllt, read 2026-12-22."
       ]
+    },
+    {
+      "stepId": "S9-162",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "other",
+      "objective": "While Guthix Sleeps: two assassins, two axemen with a mage, three elite black knights, Surok Magis with Fire Wave, the Balance Elemental, then two tormented demons with levels of 255.",
+      "enemies": [
+        {
+          "name": "Assassin (While Guthix Sleeps)",
+          "level": 167,
+          "maxHit": 20,
+          "table": true
+        },
+        {
+          "name": "Mercenary axeman",
+          "level": 131,
+          "maxHit": 22,
+          "table": true
+        },
+        {
+          "name": "Elite Black Knight",
+          "level": 138,
+          "maxHit": 13,
+          "table": true
+        },
+        {
+          "name": "Surok Magis",
+          "level": 265,
+          "maxHit": 45,
+          "table": true
+        },
+        {
+          "name": "Balance Elemental",
+          "level": 524,
+          "maxHit": 40,
+          "table": true
+        },
+        {
+          "name": "Tormented Demon",
+          "level": 450,
+          "maxHit": 31,
+          "table": true
+        }
+      ],
+      "lines": ["0.2", "1.0", "1.1", "2.3", "4.6", "4.19", "4.20", "6.0", "6.3", "6.4", "6.7"],
+      "assumptions": [
+        "The Wiki gives no shares for late prayer swaps, so a quarter of the damage of the assassins, the Balance Elemental and the demons is assumed to land. For Surok it says \"significantly less\" through Protect from Magic, taken as 40%.",
+        "One style hurts the Balance Elemental for 40% of the fight and the demons for half of it. The flat armour of the elite black knights halves the damage dealt.",
+        "Surok's specials count as answered with the right spells, and 85% of the casts are on him."
+      ],
+      "problems": [],
+      "alternatives": [
+        "The Guardians of Armadyl can kill the tormented demons while you hide. Three combat styles shorten the Balance Elemental."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.263.0: new quest; an opponent that attacks with all styles joined the fight model."
+      ],
+      "evidence": [
+        "OSRS Wiki While Guthix Sleeps (rev 15431226), Surok Magis, Balance Elemental, Tormented Demon and Elite Black Knight, read 2026-12-22."
+      ]
     }
   ]
 }

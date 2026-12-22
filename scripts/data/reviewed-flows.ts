@@ -852,4 +852,8 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     { name: 'Nature rune', count: 1 }, { name: 'Irit leaf', count: 1 }, { name: 'Adamant chainbody', count: 1 }, { name: 'Wine of Zamorak', count: 1 }, { name: 'Cabbage', count: 1 }, { name: 'Black knife', count: 1 },
     { name: 'Cadantine seed', count: 1 }, { name: 'Vial of water', count: 1 }, { name: 'Runite bar', count: 1 }, { name: 'Limestone brick', count: 8 }],
     receives: [], unknownItems: ['Ardougne knight helm', 'Ardougne knight platebody', 'Crystal seed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The launderer and Betty take the coins, the trap the logs, the orb spell its runes and orb, and Surok's fight the rest of the runes.
+  'While Guthix Sleeps': { revision: 15431226, flow: { consumes: [{ name: 'Coins', count: 520 }, { name: 'Logs', count: 1 }, { name: 'Lantern lens', count: 1 }, { name: 'Unpowered orb', count: 1 }, { name: 'Astral rune', count: 4 }, { name: 'Cosmic rune', count: 7 },
+    { name: 'Air rune', count: 1000 }, { name: 'Blood rune', count: 200 }, { name: 'Water rune', count: 130 }, { name: 'Earth rune', count: 100 }, { name: 'Nature rune', count: 30 }, { name: 'Law rune', count: 10 }, { name: 'Body rune', count: 10 }],
+    receives: [], unknownItems: ['Mort myre fungus', 'Pink dye', 'Snapdragon seed', 'Papyrus', 'Charcoal', 'Restore potion', 'Death rune'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

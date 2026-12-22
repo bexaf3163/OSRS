@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-146 stages: 118 retained, 27 revised, 0 with a branch, 1 deferred.
+147 stages: 119 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -154,6 +154,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-159 Monkey Madness II | quest-fight | yes | Kruk (Monkey Madness II) (207), Kob (185), Keef (178), Tortured gorilla (142), Demonic gorilla (275), Glough (431) | melee | Kruk (Monkey Madness II), Kob, Keef, Tortured gorilla, Demonic gorilla, Glough | Shark 20 | Retain |
 | S9-160 Dragon Slayer II | quest-fight | yes | Spawn (Dragon Slayer II) (100), Robert the Strong (224), Vorkath (392), Brutal green dragon (Dragon Slayer II) (227), Blue dragon (Dragon Slayer II) (111), Brutal red dragon (Dragon Slayer II) (289), Mithril dragon (Dragon Slayer II) (304), Galvek (608) | other | Spawn (Dragon Slayer II), Robert the Strong, Vorkath, Brutal green dragon (Dragon Slayer II), Blue dragon (Dragon Slayer II), Brutal red dragon (Dragon Slayer II), Mithril dragon (Dragon Slayer II), Galvek | Shark 20 | Retain |
 | S9-161 Song of the Elves | quest-fight | yes | Mourner (Song of the Elves) (106), Paladin (Song of the Elves) (121), Iorwerth Archer (90), Arianwyn (212), Essyllt (236), Fragment of Seren (494) | other | Mourner (Song of the Elves), Paladin (Song of the Elves), Iorwerth Archer, Arianwyn, Essyllt, Fragment of Seren | Shark 20 | Retain |
+| S9-162 While Guthix Sleeps | quest-fight | yes | Assassin (While Guthix Sleeps) (167), Mercenary axeman (131), Elite Black Knight (138), Surok Magis (265), Balance Elemental (524), Tormented Demon (450) | other | Assassin (While Guthix Sleeps), Mercenary axeman, Elite Black Knight, Surok Magis, Balance Elemental, Tormented Demon | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3461,4 +3462,28 @@ Changed:
 Evidence:
 
 - OSRS Wiki Song of the Elves (rev 15386173), Fragment of Seren, Blood Blitz, Arianwyn and Essyllt, read 2026-12-22.
+
+## S9-162 While Guthix Sleeps
+
+**Retain.** While Guthix Sleeps: two assassins, two axemen with a mage, three elite black knights, Surok Magis with Fire Wave, the Balance Elemental, then two tormented demons with levels of 255.
+
+Quest stage lines: 0.2, 1.0, 1.1, 2.3, 4.6, 4.19, 4.20, 6.0, 6.3, 6.4, 6.7.
+
+Assumptions:
+
+- The Wiki gives no shares for late prayer swaps, so a quarter of the damage of the assassins, the Balance Elemental and the demons is assumed to land. For Surok it says "significantly less" through Protect from Magic, taken as 40%.
+- One style hurts the Balance Elemental for 40% of the fight and the demons for half of it. The flat armour of the elite black knights halves the damage dealt.
+- Surok's specials count as answered with the right spells, and 85% of the casts are on him.
+
+Alternatives:
+
+- The Guardians of Armadyl can kill the tormented demons while you hide. Three combat styles shorten the Balance Elemental.
+
+Changed:
+
+- 2.263.0: new quest; an opponent that attacks with all styles joined the fight model.
+
+Evidence:
+
+- OSRS Wiki While Guthix Sleeps (rev 15431226), Surok Magis, Balance Elemental, Tormented Demon and Elite Black Knight, read 2026-12-22.
 

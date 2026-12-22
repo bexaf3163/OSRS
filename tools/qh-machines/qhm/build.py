@@ -140,6 +140,9 @@ class Emitter:
             d['d'] = {'s': '?'}
         else:
             d['d'] = self.node_ref(st.default)
+        # A default the source writes at run time (While Guthix Sleeps' dolmens): the last step the node names.
+        if d['d'] == {'s': '?'}:
+            d['d'] = next((c for _, c in reversed(d['c']) if c != {'s': '?'}), d['d'])
         if st.lock is not None:
             d['l'] = self.req_ref(st.lock)
         self.nodes[key] = d
