@@ -6913,6 +6913,37 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Blisterwood_flail.png"
     },
     {
+      "id": 33718,
+      "name": "Hallowed flail",
+      "slot": "weapon",
+      "kind": "quest",
+      "category": "flail",
+      "req": {
+        "attack": 50
+      },
+      "reqFrom": "Hallowed flail",
+      "members": true,
+      "tradeable": false,
+      "attack": {
+        "stab": 32,
+        "slash": 68,
+        "crush": 0,
+        "magic": 10,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 2,
+        "crush": 0,
+        "magic": 10,
+        "ranged": 0
+      },
+      "strength": 46,
+      "prayer": 6,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Hallowed_flail.png"
+    },
+    {
       "id": 21140,
       "name": "Efaritay's aid",
       "slot": "ring",

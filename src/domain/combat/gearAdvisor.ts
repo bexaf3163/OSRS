@@ -77,6 +77,7 @@ export type AttackType = 'stab' | 'slash' | 'crush';
 const STYLES: Record<string, { type: AttackType; style: Style }[]> = {
   'stab sword': [{ type: 'stab', style: 'accurate' }, { type: 'stab', style: 'aggressive' }, { type: 'slash', style: 'aggressive' }],
   'slash sword': [{ type: 'slash', style: 'accurate' }, { type: 'slash', style: 'aggressive' }],
+  flail: [{ type: 'slash', style: 'accurate' }, { type: 'slash', style: 'aggressive' }],
   spiked: [{ type: 'crush', style: 'accurate' }, { type: 'crush', style: 'aggressive' }],
   blunt: [{ type: 'crush', style: 'accurate' }, { type: 'crush', style: 'aggressive' }],
   axe: [{ type: 'slash', style: 'accurate' }, { type: 'slash', style: 'aggressive' }, { type: 'crush', style: 'aggressive' }],

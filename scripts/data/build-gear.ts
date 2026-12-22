@@ -112,6 +112,7 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   { name: 'Sulphur blades', kind: 'tool' },
   { name: 'Ivandis flail', kind: 'quest' },
   { name: 'Blisterwood flail', kind: 'quest' },
+  { name: 'Hallowed flail', kind: 'quest' },
   // Sins of the Father: a ring without bonuses of its own (fightMechanics.json aid).
   { name: "Efaritay's aid", kind: 'quest' },
   // Mage Arena II: each god follower is harmed only by its god's spell, cast with that god's staff.

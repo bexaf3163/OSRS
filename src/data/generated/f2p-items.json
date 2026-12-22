@@ -3393,6 +3393,48 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Black_platelegs"
   },
   {
+    "id": 24699,
+    "nameEn": "Blisterwood flail",
+    "examine": "A legendary flail that has been enhanced with blisterwood.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Blisterwood_flail.png",
+    "value": 40000,
+    "buyLocations": [
+      {
+        "shopName": "Vertida Sefalatis",
+        "location": "",
+        "price": 40000,
+        "stock": "∞",
+        "members": false
+      },
+      {
+        "shopName": "Ivan's Supplies",
+        "location": "Meiyerditch",
+        "owner": "Ivan Strom",
+        "price": 40000,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Efaritay's Supplies",
+        "location": "Castle Drakan",
+        "owner": "Efaritay Hallow",
+        "price": 40000,
+        "stock": "∞",
+        "members": true
+      },
+      {
+        "shopName": "Old Man Ral's Supplies",
+        "location": "Meiyerditch",
+        "owner": "Old Man Ral",
+        "price": 40000,
+        "stock": "∞",
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blisterwood_flail"
+  },
+  {
     "id": 565,
     "nameEn": "Blood rune",
     "examine": "Used for high level missile spells.",

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-149 stages: 121 retained, 27 revised, 0 with a branch, 1 deferred.
+150 stages: 122 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -157,6 +157,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-162 While Guthix Sleeps | quest-fight | yes | Assassin (While Guthix Sleeps) (167), Mercenary axeman (131), Elite Black Knight (138), Surok Magis (265), Balance Elemental (524), Tormented Demon (450) | other | Assassin (While Guthix Sleeps), Mercenary axeman, Elite Black Knight, Surok Magis, Balance Elemental, Tormented Demon | Shark 20 | Retain |
 | S9-163 Desert Treasure II - The Fallen Empire | quest-fight | yes | Ancient Guardian (Desert Treasure II) (153), Vardorvis (572), Kasonde (231), The Leviathan (593), Jhallan (491), Duke Sucellus (758), The Whisperer (587), Mysterious Figure (271), The Forsaken Assassin (252), Ketla the Unworthy (236), Kasonde the Craven (221), Persten the Deceitful (264) | other | Ancient Guardian (Desert Treasure II), Vardorvis, Kasonde, The Leviathan, Jhallan, Duke Sucellus, The Whisperer, Mysterious Figure, Persten the Deceitful | Shark 20 | Retain |
 | S9-164 A Night at the Theatre | quest-fight | yes | Vyrewatch (105), Hespori (A Night at the Theatre) (302), The Maiden of Sugadinti (324), Pestilent Bloat (312), Nylocas Vasilias (301), Sotetseg (336), Xarpus (331), Verzik Vitur (425) | other | Vyrewatch, Hespori (A Night at the Theatre), The Maiden of Sugadinti, Pestilent Bloat, Nylocas Vasilias, Sotetseg, Xarpus, Verzik Vitur | Shark 20 | Retain |
+| S9-165 The Blood Moon Rises | quest-fight | yes | Vyrewatch Sentinel (151), The Maiden of Sugadinti (324), Nylocas Vasilias (301), Wyrd (564), Lowerniel Drakan (1063) | other | Vyrewatch Sentinel, The Maiden of Sugadinti, Nylocas Vasilias, Wyrd, Lowerniel Drakan | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3535,4 +3536,28 @@ Changed:
 Evidence:
 
 - OSRS Wiki A Night at the Theatre (rev 15424739), Theatre of Blood/Entry Mode, the pages of the 6 bosses and Update:Theatre of Blood: Entry Mode Improvements, read 2026-12-22.
+
+## S9-165 The Blood Moon Rises
+
+**Retain.** The Blood Moon Rises: vyrewatch Sentinels, the Maiden and the Nylocas Vasilias, the Wyrd, and Lowerniel Drakan 4 times.
+
+Quest stage lines: 0.3, 1.1, 1.2, 2.1, 4.2, 5.0, 5.2, 6.3, 7.1, 8.0.
+
+Assumptions:
+
+- Fights in Vampyrium are not estimated: supplies there are free and a death costs nothing.
+- The Theatre return uses the Entry Mode numbers of A Night at the Theatre, which the Wiki calls harder.
+- The Wiki gives no shares for dodged attacks. The estimate names its own share for each fight.
+
+Alternatives:
+
+- Ranged against the Wyrd keeps you out of his slams, but his magic hits up to 25 through prayer.
+
+Changed:
+
+- 2.265.0: new quest.
+
+Evidence:
+
+- OSRS Wiki The Blood Moon Rises (rev 15436903), Lowerniel Drakan, Wyrd, Vyrewatch Sentinel, Hallowed flail and Blisterwood flail, read 2026-12-22.
 

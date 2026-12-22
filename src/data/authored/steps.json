@@ -28281,5 +28281,318 @@
         "note": "Set autocast to Fire Strike before you enter. Two chests inside hold 10 bandages each."
       }
     ]
+  },
+  {
+    "id": "S9-165",
+    "stage": 9,
+    "type": "quest",
+    "title": "The Blood Moon Rises",
+    "qp": 4,
+    "requires": [
+      "S9-164",
+      "S9-156"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/The_Blood_Moon_Rises",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/The_Blood_Moon_Rises/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3696,3184,0",
+    "mapLocation": {
+      "x": 3696,
+      "y": 3184,
+      "plane": 0,
+      "label": "The Icyene Graveyard"
+    },
+    "npc": {
+      "nameEn": "Sarius Guile",
+      "location": "The Icyene Graveyard",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Sarius_Guile"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Blisterwood flail",
+        "amount": 1,
+        "howToGet": "Made in Sins of the Father; Ivan Strom in Meiyerditch sells a new one for 40,000 coins.",
+        "wikiItemId": 24699,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blisterwood_flail.png"
+      },
+      {
+        "nameEn": "Efaritay's aid",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: worn against vampyres it adds 10% damage and 15% accuracy.",
+        "wikiItemId": 21140,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Efaritay's_aid.png"
+      },
+      {
+        "nameEn": "Magic shortbow",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange for the green Nylocas. Sell it after the quest.",
+        "wikiItemId": 861,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Magic_shortbow.png"
+      },
+      {
+        "nameEn": "Rune arrow",
+        "amount": 200,
+        "howToGet": "Buy on the Grand Exchange for the green Nylocas. Sell what is left.",
+        "wikiItemId": 892,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rune_arrow_1.png"
+      },
+      {
+        "nameEn": "Staff of fire",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: cast Fire Strike at the blue Nylocas.",
+        "wikiItemId": 1387,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Staff_of_fire.png"
+      },
+      {
+        "nameEn": "Mind rune",
+        "amount": 150,
+        "howToGet": "Buy on the Grand Exchange for Fire Strike.",
+        "wikiItemId": 558,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mind_rune.png"
+      },
+      {
+        "nameEn": "Air rune",
+        "amount": 300,
+        "howToGet": "Buy on the Grand Exchange for Fire Strike.",
+        "wikiItemId": 556,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
+      },
+      {
+        "nameEn": "Super combat potion(4)",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange for the melee fights.",
+        "wikiItemId": 12695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange: protection prayers in every fight.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange: Preparation sizes the amount for your levels and armour.",
+        "wikiItemId": 385,
+        "heals": 20,
+        "anyOf": [
+          "Manta ray"
+        ],
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Vyrewatch Sentinel",
+      "The Maiden of Sugadinti",
+      "Nylocas Vasilias",
+      "Wyrd",
+      "Lowerniel Drakan"
+    ],
+    "reward": "4 QP, the hallowed flail, access to Vampyrium, and a tome with 6 rewards of 30,000 XP for any skill above level 70",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Sarius Guile"
+      ],
+      "dialogChoices": [
+        "Icyene Graveyard.",
+        "Yes.",
+        "Are you ready to go to Darkmeyer?",
+        "I'm ready.",
+        "We'd better get back to Darkmeyer.",
+        "We're looking for a friend of ours.",
+        "Both.",
+        "Lead the way.",
+        "Could I have those supplies you found?",
+        "I'll go now."
+      ],
+      "highlightItems": [
+        "Blisterwood flail",
+        "Efaritay's aid",
+        "Magic shortbow",
+        "Rune arrow",
+        "Staff of fire",
+        "Mind rune",
+        "Air rune",
+        "Super combat potion(4)",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "The Blood Moon Rises"
+      }
+    },
+    "requirements": [
+      {
+        "type": "skill",
+        "skill": "attack",
+        "min": 50,
+        "when": "start",
+        "boostable": false
+      },
+      {
+        "type": "skill",
+        "skill": "ranged",
+        "min": 50,
+        "when": "start",
+        "boostable": false
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Attack 50 for the flails and Ranged 50 for the magic shortbow. The Wiki recommends a combat level of 110."
+      }
+    ],
+    "loadouts": [
+      {
+        "id": "courtyard",
+        "title": "The castle courtyard",
+        "take": [
+          {
+            "nameEn": "Blisterwood flail",
+            "amount": 1
+          },
+          {
+            "nameEn": "Efaritay's aid",
+            "amount": 1
+          },
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "The chest in the Myreque Hideout in Meiyerditch has free vyre noble clothing."
+      },
+      {
+        "id": "tomb",
+        "fromLine": "talkToIvanInPaterdomus",
+        "title": "Ivandis' Tomb and Vampyrium",
+        "take": [
+          {
+            "nameEn": "Blisterwood flail",
+            "amount": 1
+          },
+          {
+            "nameEn": "Efaritay's aid",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Ivan Strom gives you a pickaxe. In Vampyrium supplies are free, and all the tools come from the quest."
+      },
+      {
+        "id": "theatre",
+        "fromLine": "getToTob",
+        "title": "The Theatre of Blood",
+        "take": [
+          {
+            "nameEn": "Magic shortbow",
+            "amount": 1
+          },
+          {
+            "nameEn": "Rune arrow",
+            "amount": 200
+          },
+          {
+            "nameEn": "Staff of fire",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mind rune",
+            "amount": 150
+          },
+          {
+            "nameEn": "Air rune",
+            "amount": 300
+          },
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Deaths here are normal deaths, so leave what you cannot lose in the bank."
+      },
+      {
+        "id": "wyrd",
+        "fromLine": "headToBarrowsL",
+        "title": "The Wyrd",
+        "take": [
+          {
+            "nameEn": "Efaritay's aid",
+            "amount": 1
+          },
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Bring the hallowed flail. The bank of Burgh de Rott is close."
+      },
+      {
+        "id": "drakan",
+        "fromLine": "enterBurghDeRottDungeon",
+        "title": "Lowerniel Drakan",
+        "take": [
+          {
+            "nameEn": "Efaritay's aid",
+            "amount": 1
+          },
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 2
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Bring the hallowed flail. For the last fight take the free supplies from the chest next to the door."
+      }
+    ]
   }
 ]

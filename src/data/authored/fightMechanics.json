@@ -1814,6 +1814,133 @@
         "Stepping away from bombs, webs and pools takes 40% of the fight in the estimate. If you die, you get 3 more bandages and try again."
       ]
     },
+    "Vyrewatch Sentinel": {
+      "url": "https://oldschool.runescape.wiki/w/Vyrewatch_Sentinel",
+      "version": "1",
+      "weapon": {
+        "item": "Blisterwood flail",
+        "damageMultiplier": 1.25,
+        "accuracy": 1.05
+      },
+      "aid": {
+        "item": "Efaritay's aid",
+        "damage": 1.1,
+        "accuracy": 1.15
+      },
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "kills": 3,
+      "heals": 30,
+      "company": [
+        {
+          "foe": "Vyrewatch",
+          "version": "Level 105",
+          "prayed": {}
+        },
+        {
+          "foe": "Vyrewatch",
+          "version": "Level 105",
+          "prayed": {}
+        },
+        {
+          "foe": "Vyrewatch",
+          "version": "Level 105",
+          "prayed": {}
+        },
+        {
+          "foe": "Vyrewatch",
+          "version": "Level 105",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere",
+        "leaves": "magic",
+        "leftMax": 17
+      },
+      "facts": [
+        "3 Sentinels (150 Hitpoints) join the vyrewatch in the courtyard, and 2 wait with more vyrewatch below the castle. The estimate counts the first fight, the longer one, with 4 vyrewatch. You can bank before each.",
+        "Protect from Melee stops the vyrewatch. The Sentinels here use blood spells, which heal them (OSRS Wiki The Blood Moon Rises). The Wiki gives no hit for the spells, so the estimate takes their melee hit of 17 and 30 healed by each.",
+        "Only vampyre weapons hurt them, and the Blisterwood flail deals 25% more (OSRS Wiki Blisterwood flail)."
+      ]
+    },
+    "Wyrd": {
+      "url": "https://oldschool.runescape.wiki/w/Wyrd",
+      "phases": {
+        "": 990
+      },
+      "weapon": {
+        "item": "Hallowed flail",
+        "damageMultiplier": 1.25,
+        "accuracy": 1.25
+      },
+      "aid": {
+        "item": "Efaritay's aid",
+        "damage": 1.1,
+        "accuracy": 1.15
+      },
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.7,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere",
+        "cut": 0.35
+      },
+      "facts": [
+        "The Wyrd (level 564) has 1,100 Hitpoints, and the fight ends at 10% of them. The hallowed flail that you make in the quest deals 25% more damage to vampyres (OSRS Wiki Wyrd, Hallowed flail).",
+        "Protect from Melee lowers his hits of up to 30 a lot, and his screeches and slams can be avoided (OSRS Wiki The Blood Moon Rises). The Wiki gives no share, so the estimate assumes 35% of the damage lands and 30% of the fight goes to moving.",
+        "If you die here, you wait outside with all your items."
+      ]
+    },
+    "Lowerniel Drakan": {
+      "url": "https://oldschool.runescape.wiki/w/Lowerniel_Drakan",
+      "phases": {
+        "": 840
+      },
+      "weapon": {
+        "item": "Hallowed flail",
+        "damageMultiplier": 1.25,
+        "accuracy": 1.25
+      },
+      "aid": {
+        "item": "Efaritay's aid",
+        "damage": 1.1,
+        "accuracy": 1.15
+      },
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "hurtShare": 0.6,
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere",
+        "cut": 0.12
+      },
+      "facts": [
+        "You fight Lowerniel Drakan (level 1063) 4 times, for 450, 810, 840 and 3,000 Hitpoints. Only the third fight needs your own food: in Vampyrium supplies are free and unlimited, and a death costs nothing (OSRS Wiki The Blood Moon Rises).",
+        "The estimate is for the third fight. Protect from Melee and a step before each spear strike stop most of his hits of up to 69. The Wiki calls one full inventory of food enough but gives no share, so it assumes 12% lands and 40% of the fight goes to dodging. It leaves out the help of your allies.",
+        "Your hits on him stop at 26 to 28."
+      ]
+    },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",

@@ -863,4 +863,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // Quest Helper lists the kit of the raid as items; the quest itself hands out what it takes.
   'A Night at the Theatre': { revision: 15424739, flow: { consumes: [{ name: 'Mind rune', count: 150 }, { name: 'Air rune', count: 300 }],
     receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The hallowed flail is made from the blisterwood one; every tool and the supplies in Vampyrium come from the quest.
+  'The Blood Moon Rises': { revision: 15436903, flow: { consumes: [{ name: 'Blisterwood flail', count: 1 }, { name: 'Mind rune', count: 150 }, { name: 'Air rune', count: 300 }],
+    receives: [{ name: 'Hallowed flail', count: 1, when: 'complete' }], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };

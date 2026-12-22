@@ -560,7 +560,8 @@ def parse_class(src):
                     order.append(mname)
                     # the parameter names: an id right before ',' or the closing ')' of the header
                     params[mname] = [header[k][1] for k in range(paren + 1, len(header) - 1)
-                                     if header[k][0] == 'id' and header[k + 1] in (('op', ','), ('op', ')'))]
+                                     if header[k][0] == 'id' and header[k + 1] in (('op', ','), ('op', ')'))
+                                     and header[k - 1] not in (('op', '<'), ('op', ','))]  # a type argument is no name
                 continue
             # a nested one: we skip it
             p.i = j

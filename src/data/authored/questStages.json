@@ -249452,6 +249452,5675 @@
      ]
     }
    ]
+  },
+  "S9-165": {
+   "var": [
+    "varbit",
+    15464
+   ],
+   "route": [
+    {
+     "title": "The Night of the Blood Moon",
+     "steps": [
+      "Talk to Sarius Guile in the Icyene Graveyard. Dialogue: \"Yes.\"",
+      "Go to the Myreque Hideout under Old Man Ral's house in Meiyerditch, put the vyre noble clothing from the chest on and inspect the shrine.",
+      "Talk to Ivan Strom. Dialogue: \"Are you ready to go to Darkmeyer?\", then \"I'm ready.\"",
+      "Defend him in the courtyard for a few minutes: kill the Sentinels first with Protect from Melee, and shoot the acidic bloodvelds.",
+      "Talk to him in the hideout, and then at the church in Slepe."
+     ]
+    },
+    {
+     "title": "The Truth Hurtz",
+     "steps": [
+      "Ask Roy in the pub of Slepe. Dialogue: \"We're looking for a friend of ours.\"",
+      "Go through the Sisterhood Sanctuary and up the ladder in Kroy's laboratory to Crombwick Manor, and help Veliaf kill the 5 vyrewatch.",
+      "Talk to Ivan Strom below Paterdomus, read the squire's journal and kill the monks of Zamorak in the temple.",
+      "Upstairs, put the 6 books on the plinths from north to south: Pious Proceedings, The Life of Friar, Scruffy notebook, From Misthalin to Morytania, Sarl's journal, Essiandar's notes."
+     ]
+    },
+    {
+     "title": "Below Castle Drakan",
+     "steps": [
+      "Bank, talk to Ivan Strom in the mausoleum and mine the blockage in Ivandis' Tomb. Dialogue: \"Lead the way.\"",
+      "Kill the 2 Sentinels and the vyrewatch in the processing room with Protect from Magic. Stay 2 tiles from the blood orbs.",
+      "Go up to the castle lobby, pray at the shrine for the teleport and enter the portal.",
+      "In Vampyrium food and potions are free, and a death costs nothing."
+     ]
+    },
+    {
+     "title": "The castle keys",
+     "steps": [
+      "Half moon key: search the throne, pull the busts from the north 3rd, 4th, 1st, 2nd, and search it again.",
+      "Clocks: put the small hand on the western clock for 11 and 9, and the large hand on the eastern clock for 12 and 4. The fireplace gives an emblem.",
+      "Crescent moon key: blow up the wall in the chamber upstairs, use 3 emblems on the doors, and enter right, down, right, left, left at the chest.",
+      "New moon key: build a syringe for the left half of a crest, and mirror the statues in the armoury for the right half.",
+      "Gibbous and gilded keys: free Safalaan, solve the lockbox, enter SPEAR, and put the skull, hourglass and knife on the display case.",
+      "Full moon key: use the gilded book and put the symbols of the houses in alphabetical order.",
+      "Solid key: pour the 4 potions into the basins, and mount the ancient shield with the symbol.",
+      "Make 4 vials that add up to 53 in the laboratory and destroy the stockpile."
+     ]
+    },
+    {
+     "title": "The ruined village",
+     "steps": [
+      "Collect the keys house by house while Drakan chases you. The shed opens with TOOLS and the altar chest with 35158.",
+      "Take the old cog from the smithy, run to the drawbridge and take free supplies from Ivan Strom.",
+      "Fight Drakan until he has lost 450 Hitpoints: Protect from Melee, and step back to the side opposite the red mark."
+     ]
+    },
+    {
+     "title": "Through the woods",
+     "steps": [
+      "Kill the 4 ancient feral vyres, take the axe and chop your way to the north-east.",
+      "Walk past the maxilla beasts with run off, and go through the cave.",
+      "Kill the grey nylocas with melee and the green ones with the spines from the ground.",
+      "Wrangle 3 serpents from behind, make a rope and swing across the water."
+     ]
+    },
+    {
+     "title": "The hallowed flail",
+     "steps": [
+      "Talk to Efaritay and cook the amitire stew for Safalaan.",
+      "Use the diamond, the tablet and the blisterwood logs on the blessed sickle, and smith the hallowed flail.",
+      "Make stakes for Ivan Strom, and talk to Veliaf, Vanescula and Sugadinti.",
+      "Defend the palace with the ballista, heal the aranei and fight Drakan for 810 Hitpoints."
+     ]
+    },
+    {
+     "title": "The Theatre and the Wyrd",
+     "steps": [
+      "Talk to Sugadinti Vitur at the Theatre of Blood. Dialogue: \"I'm ready.\"",
+      "Kill the nylocas with the style of their colour, the Maiden, more nylocas and the Nylocas Vasilias.",
+      "Bank, and enter the ruin north-east of Burgh de Rott. Protect from Melee against the Wyrd, and turn it off when he screeches.",
+      "Follow the blood to the broken fence north of Barrows."
+     ]
+    },
+    {
+     "title": "The fall of Drakan",
+     "steps": [
+      "Bank, and fight Drakan with your allies for 840 Hitpoints.",
+      "Talk to Ivan Strom, Sugadinti and Efaritay, and enter the portal in the Icyene Graveyard.",
+      "Take slimy, chunky and frothy potions and a jar of congealed blood from the chest.",
+      "Drakan has 3,000 Hitpoints now. Below 2,100 cross the blood waves, then pray Protect from Magic against 4 red shots and go back to Melee.",
+      "Below 900 stay off the pools and shadows, and dodge 4 lunges at a time.",
+      "Talk to Efaritay Hallow to finish."
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Sarius Guile in the Icyene Graveyard. The boats in Burgh de Rott, Meiyerditch and Slepe go there.",
+       "s": "Talk to Sarius Guile in the Icyene Graveyard",
+       "k": "startQuest",
+       "at": [
+        3697,
+        3184,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15839
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Go back to Ivan Strom in the mausoleum below Paterdomus, ready for fights.",
+       "s": "Go back to Ivan Strom below Paterdomus",
+       "k": "goDownToIvan",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom in the Myreque Hideout under Old Man Ral's house in Meiyerditch.",
+       "s": "Talk to Ivan Strom in the Myreque Hideout in Meiyerditch",
+       "k": "talkToIvan",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 6,
+     "do": [
+      {
+       "t": "Go back to Ivan Strom in the mausoleum below Paterdomus, ready for fights.",
+       "s": "Go back to Ivan Strom below Paterdomus",
+       "k": "goDownToIvan",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Inspect the makeshift shrine in the Myreque Hideout under Old Man Ral's house. The chest there has vyre noble clothing.",
+       "s": "Inspect the makeshift shrine in the Myreque Hideout",
+       "k": "inspectShrine",
+       "at": [
+        3601,
+        9614,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61177
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Go back to Ivan Strom in the mausoleum below Paterdomus, ready for fights.",
+       "s": "Go back to Ivan Strom below Paterdomus",
+       "k": "goDownToIvan",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom in the Myreque Hideout under Old Man Ral's house in Meiyerditch.",
+       "s": "Talk to Ivan Strom in the Myreque Hideout in Meiyerditch",
+       "k": "talkToIvan",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1
+        ]
+       }
+      },
+      {
+       "t": "Put the vyre noble clothing on and talk to Ivan Strom in the Myreque Hideout, ready for a fight.",
+       "s": "Talk to Ivan Strom in vyre noble clothing, ready to fight",
+       "k": "talkToIvanGoingToDarkmeyer",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9532
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 12,
+     "do": [
+      {
+       "t": "Go back to Ivan Strom in the mausoleum below Paterdomus, ready for fights.",
+       "s": "Go back to Ivan Strom below Paterdomus",
+       "k": "goDownToIvan",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom in the Myreque Hideout to go back to the castle courtyard.",
+       "s": "Talk to Ivan Strom to go back to the courtyard",
+       "k": "talkToIvanToReturnToCastleDrakan",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9532
+        ]
+       }
+      },
+      {
+       "t": "Kill the vyrewatch that attack Ivan Strom, the Sentinels first. Protect from Melee, and shoot the acidic bloodvelds before they reach him. Food heals him.",
+       "s": "Defend Ivan Strom from the vyrewatch for a few minutes",
+       "k": "defendIvanFromVyres"
+      },
+      {
+       "t": "Put the vyre noble clothing on and talk to Ivan Strom in the Myreque Hideout, ready for a fight.",
+       "s": "Talk to Ivan Strom in vyre noble clothing, ready to fight",
+       "k": "talkToIvanGoingToDarkmeyer",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9532
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Go back to Ivan Strom in the mausoleum below Paterdomus, ready for fights.",
+       "s": "Go back to Ivan Strom below Paterdomus",
+       "k": "goDownToIvan",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom in the Myreque Hideout after the escape.",
+       "s": "Talk to Ivan Strom in the Myreque Hideout after the escape.",
+       "k": "talkToIvanAfterEscaping",
+       "at": [
+        3599,
+        9612,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15835
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to Ivan Strom in the graveyard next to the church in Slepe.",
+       "s": "Talk to Ivan Strom in the graveyard next to the church in Slepe.",
+       "k": "talkToIvanOutsideSlepeChurch",
+       "at": [
+        3727,
+        3310,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Talk to Ivan Strom in the graveyard next to the church in Slepe.",
+       "s": "Talk to Ivan Strom in the graveyard next to the church in Slepe.",
+       "k": "talkToIvanOutsideSlepeChurch",
+       "at": [
+        3727,
+        3310,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Ask Roy, the bartender of the pub in Slepe, about Veliaf.",
+       "s": "Ask Roy, the bartender of the pub in Slepe, about Veliaf.",
+       "k": "askRoyAboutVeliaf",
+       "at": [
+        3750,
+        3296,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9768
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Talk to Ivan Strom in the graveyard next to the church in Slepe.",
+       "s": "Talk to Ivan Strom in the graveyard next to the church in Slepe.",
+       "k": "talkToIvanOutsideSlepeChurch",
+       "at": [
+        3727,
+        3310,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Go down the stairs south of the church in Slepe into the Sisterhood Sanctuary.",
+       "s": "Go down the stairs south of the church in Slepe",
+       "k": "lookIntoCommotion",
+       "at": [
+        3727,
+        3301,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32637
+        ]
+       }
+      },
+      {
+       "t": "Go north to Kroy's laboratory and climb the ladder to Crombwick Manor.",
+       "s": "Go north and climb the ladder to Crombwick Manor",
+       "k": "climbUpToCrombwickManor",
+       "at": [
+        3726,
+        9756,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32642
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Go down the stairs south of the church in Slepe into the Sisterhood Sanctuary.",
+       "s": "Go down the stairs south of the church in Slepe",
+       "k": "lookIntoCommotion",
+       "at": [
+        3727,
+        3301,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32637
+        ]
+       }
+      },
+      {
+       "t": "Go north to Kroy's laboratory and climb the ladder to Crombwick Manor.",
+       "s": "Go north and climb the ladder to Crombwick Manor",
+       "k": "climbUpToCrombwickManor",
+       "at": [
+        3726,
+        9756,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32642
+        ]
+       }
+      },
+      {
+       "t": "Help Veliaf Hurtz kill the 5 vyrewatch in Crombwick Manor.",
+       "s": "Help Veliaf Hurtz kill the 5 vyrewatch in Crombwick Manor.",
+       "k": "killVampyresWithVeliaf",
+       "at": [
+        3725,
+        3357,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Go down the stairs south of the church in Slepe into the Sisterhood Sanctuary.",
+       "s": "Go down the stairs south of the church in Slepe",
+       "k": "lookIntoCommotion2",
+       "at": [
+        3727,
+        3301,
+        0
+       ],
+       "hl": {
+        "obj": [
+         32637
+        ]
+       }
+      },
+      {
+       "t": "Go north to Kroy's laboratory and climb the ladder to Crombwick Manor.",
+       "s": "Go north and climb the ladder to Crombwick Manor",
+       "k": "climbUpToCrombwickManor2",
+       "at": [
+        3726,
+        9756,
+        1
+       ],
+       "hl": {
+        "obj": [
+         32642
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in Crombwick Manor.",
+       "s": "Talk to Veliaf Hurtz in Crombwick Manor.",
+       "k": "talkToVeliafInCrombwickManor",
+       "at": [
+        3731,
+        3359,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15885
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Enter the mausoleum of Paterdomus, east of Varrock. Fairy ring CKS is close.",
+       "s": "Enter the mausoleum of Paterdomus",
+       "k": "enterPaterdomus",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom in the mausoleum below Paterdomus.",
+       "s": "Talk to Ivan Strom in the mausoleum below Paterdomus.",
+       "k": "talkToIvanPaterdomus1",
+       "at": [
+        3441,
+        9897,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Enter the mausoleum of Paterdomus, east of Varrock. Fairy ring CKS is close.",
+       "s": "Enter the mausoleum of Paterdomus",
+       "k": "enterPaterdomus",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom in the mausoleum below Paterdomus.",
+       "s": "Talk to Ivan Strom in the mausoleum below Paterdomus.",
+       "k": "talkToIvanPaterdomus1",
+       "at": [
+        3441,
+        9897,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Read the squire's journal that Ivan Strom gave you.",
+       "s": "Read the squire's journal that Ivan Strom gave you.",
+       "k": "readSquiresJournal"
+      }
+     ]
+    },
+    {
+     "at": 30,
+     "do": [
+      {
+       "t": "Enter the mausoleum of Paterdomus, east of Varrock. Fairy ring CKS is close.",
+       "s": "Enter the mausoleum of Paterdomus",
+       "k": "enterPaterdomus",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom again.",
+       "s": "Talk to Ivan Strom again.",
+       "k": "talkToIvanPaterdomus2",
+       "at": [
+        3441,
+        9897,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Enter the mausoleum of Paterdomus, east of Varrock. Fairy ring CKS is close.",
+       "s": "Enter the mausoleum of Paterdomus",
+       "k": "enterPaterdomus",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom again.",
+       "s": "Talk to Ivan Strom again.",
+       "k": "talkToIvanPaterdomus2",
+       "at": [
+        3441,
+        9897,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Go up into the temple and kill the monks of Zamorak on its ground floor.",
+       "s": "Go up into the temple to the monks of Zamorak",
+       "k": "headToPaterdomusTempleF0",
+       "at": [
+        3408,
+        3489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3489
+        ]
+       }
+      },
+      {
+       "t": "Kill the monks of Zamorak on the ground floor. They lower your combat levels.",
+       "s": "Kill the monks of Zamorak on the ground floor",
+       "k": "killMonksOfZamorak"
+      },
+      {
+       "t": "Go west through the mausoleum and climb up into the temple.",
+       "s": "Go west through the mausoleum and climb up into the temple.",
+       "k": "climbUpFromPaterdomusTempleDungeon",
+       "at": [
+        3405,
+        9907,
+        0
+       ],
+       "hl": {
+        "obj": [
+         17385
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 34,
+     "do": [
+      {
+       "t": "Go up into the temple and kill the monks of Zamorak on its ground floor.",
+       "s": "Go up into the temple to the monks of Zamorak",
+       "k": "headToPaterdomusTempleF0",
+       "at": [
+        3408,
+        3489,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3489
+        ]
+       }
+      },
+      {
+       "t": "Kill the monks of Zamorak on the ground floor. They lower your combat levels.",
+       "s": "Kill the monks of Zamorak on the ground floor",
+       "k": "killMonksOfZamorak"
+      }
+     ]
+    },
+    {
+     "at": 36,
+     "do": [
+      {
+       "t": "Climb up to the first floor of the temple.",
+       "s": "Climb up to the first floor of the temple.",
+       "k": "climbUpToPaterdomusTempleF1",
+       "at": [
+        3417,
+        3492,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61189
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom on the first floor of the temple.",
+       "s": "Talk to Ivan Strom on the first floor of the temple.",
+       "k": "talkToIvanInPaterdomusTempleF1",
+       "at": [
+        3417,
+        3487,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 38,
+     "do": [
+      {
+       "t": "Put the 6 books from the bookcases on the plinths, north to south: Pious Proceedings, The Life of Friar, Scruffy notebook, From Misthalin to Morytania, Sarl's journal, Essiandar's notes.",
+       "s": "Put the 6 books on the plinths in the right order",
+       "k": "cFindTheWritingsPW",
+       "hl": {
+        "obj": [
+         61302,
+         61304,
+         61305,
+         61306
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Climb up to the first floor of the temple.",
+       "s": "Climb up to the first floor of the temple.",
+       "k": "climbUpToPaterdomusTempleF1",
+       "at": [
+        3417,
+        3492,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61189
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom for Ivandis' writings.",
+       "s": "Talk to Ivan Strom for Ivandis' writings.",
+       "k": "talkToIvanAfterFindingTheWritings",
+       "at": [
+        3417,
+        3487,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Climb up to the first floor of the temple.",
+       "s": "Climb up to the first floor of the temple.",
+       "k": "climbUpToPaterdomusTempleF1",
+       "at": [
+        3417,
+        3492,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61189
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom for Ivandis' writings.",
+       "s": "Talk to Ivan Strom for Ivandis' writings.",
+       "k": "talkToIvanAfterFindingTheWritings",
+       "at": [
+        3417,
+        3487,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Read Ivandis' writings.",
+       "s": "Read Ivandis' writings.",
+       "k": "readIvandisWritings"
+      }
+     ]
+    },
+    {
+     "at": 44,
+     "do": [
+      {
+       "t": "Climb up to the first floor of the temple.",
+       "s": "Climb up to the first floor of the temple.",
+       "k": "climbUpToPaterdomusTempleF1",
+       "at": [
+        3417,
+        3492,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61189
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom to go back to the mausoleum.",
+       "s": "Talk to Ivan Strom to go back to the mausoleum.",
+       "k": "talkToIvanAfterReadingIvandisWritings",
+       "at": [
+        3417,
+        3487,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Go back to Ivan Strom in the mausoleum below Paterdomus, ready for fights.",
+       "s": "Go back to Ivan Strom below Paterdomus",
+       "k": "goDownToIvan",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom in the mausoleum, ready for a fight in Ivandis' Tomb.",
+       "s": "Talk to Ivan Strom in the mausoleum, ready to fight",
+       "k": "talkToIvanInPaterdomus",
+       "at": [
+        3442,
+        9898,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 48,
+     "do": [
+      {
+       "t": "Go back to Ivan Strom in the mausoleum below Paterdomus, ready for fights.",
+       "s": "Go back to Ivan Strom below Paterdomus",
+       "k": "goDownToIvan",
+       "at": [
+        3422,
+        3485,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3433
+        ]
+       }
+      },
+      {
+       "t": "Tell Ivan Strom to lead the way, ready for a fight with vyrewatch. Dialogue: \"Lead the way.\"",
+       "s": "Tell Ivan Strom to lead the way, ready to fight",
+       "k": "talkToIvanInPaterdomus2",
+       "at": [
+        3442,
+        9898,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Investigate the blockage south-west of Ivandis' coffin.",
+       "s": "Investigate the blockage south-west of Ivandis' coffin.",
+       "k": "investigateHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61193
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 52,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Mine the blockage south-west of Ivandis' coffin.",
+       "s": "Mine the blockage south-west of Ivandis' coffin.",
+       "k": "mineHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61194
+        ]
+       }
+      },
+      {
+       "t": "Ask Ivan Strom for a pickaxe.",
+       "s": "Ask Ivan Strom for a pickaxe.",
+       "k": "getPickaxe",
+       "at": [
+        3505,
+        9861,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 54,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "s": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "k": "headThroughHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61195
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 56,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "s": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "k": "headThroughHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61195
+        ]
+       }
+      },
+      {
+       "t": "Go through the tunnel in the north-east to the processing room.",
+       "s": "Go through the tunnel in the north-east to the processing room.",
+       "k": "enterDaeyaltProcessingRoom",
+       "at": [
+        3117,
+        7472,
+        2
+       ],
+       "hl": {
+        "obj": [
+         61197
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 58,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "s": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "k": "headThroughHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61195
+        ]
+       }
+      },
+      {
+       "t": "Go through the tunnel in the north-east to the processing room.",
+       "s": "Go through the tunnel in the north-east to the processing room.",
+       "k": "enterDaeyaltProcessingRoom",
+       "at": [
+        3117,
+        7472,
+        2
+       ],
+       "hl": {
+        "obj": [
+         61197
+        ]
+       }
+      },
+      {
+       "t": "Kill the vyrewatch, the 2 Sentinels first. Protect from Magic and stay 2 tiles from the blood orbs. Orbs hurt a vyrewatch that you lure into them.",
+       "s": "Kill the vyrewatch, the 2 Sentinels first",
+       "k": "killVampsInDaeyaltRoom"
+      }
+     ]
+    },
+    {
+     "at": 60,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "s": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "k": "headThroughHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61195
+        ]
+       }
+      },
+      {
+       "t": "Go through the tunnel in the north-east to the processing room.",
+       "s": "Go through the tunnel in the north-east to the processing room.",
+       "k": "enterDaeyaltProcessingRoom",
+       "at": [
+        3117,
+        7472,
+        2
+       ],
+       "hl": {
+        "obj": [
+         61197
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom after the fight.",
+       "s": "Talk to Ivan Strom after the fight.",
+       "k": "talkToIvanAfterKillingVamps",
+       "at": [
+        3178,
+        7459,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15864
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 62,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "s": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "k": "headThroughHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61195
+        ]
+       }
+      },
+      {
+       "t": "Go through the tunnel in the north-east to the processing room.",
+       "s": "Go through the tunnel in the north-east to the processing room.",
+       "k": "enterDaeyaltProcessingRoom",
+       "at": [
+        3117,
+        7472,
+        2
+       ],
+       "hl": {
+        "obj": [
+         61197
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom after the fight.",
+       "s": "Talk to Ivan Strom after the fight.",
+       "k": "talkToIvanAfterKillingVamps",
+       "at": [
+        3178,
+        7459,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15864
+        ]
+       }
+      },
+      {
+       "t": "Go north into the cellar of Castle Drakan.",
+       "s": "Go north into the cellar of Castle Drakan.",
+       "k": "enterCastleDrakanCellar",
+       "at": [
+        3182,
+        7470,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61205
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 64,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "s": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "k": "headThroughHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61195
+        ]
+       }
+      },
+      {
+       "t": "Go through the tunnel in the north-east to the processing room.",
+       "s": "Go through the tunnel in the north-east to the processing room.",
+       "k": "enterDaeyaltProcessingRoom",
+       "at": [
+        3117,
+        7472,
+        2
+       ],
+       "hl": {
+        "obj": [
+         61197
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom after the fight.",
+       "s": "Talk to Ivan Strom after the fight.",
+       "k": "talkToIvanAfterKillingVamps",
+       "at": [
+        3178,
+        7459,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15864
+        ]
+       }
+      },
+      {
+       "t": "Go north into the cellar of Castle Drakan.",
+       "s": "Go north into the cellar of Castle Drakan.",
+       "k": "enterCastleDrakanCellar",
+       "at": [
+        3182,
+        7470,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61205
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs in the north-west to the castle lobby.",
+       "s": "Climb the stairs in the north-west to the castle lobby.",
+       "k": "climbUpToCastleDrakanLobby",
+       "at": [
+        3147,
+        7578,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61207
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 66,
+     "do": [
+      {
+       "t": "Go down the trapdoor behind the pub in Canifis.",
+       "s": "Go down the trapdoor behind the pub in Canifis.",
+       "k": "goDownCanifisTrapdoor",
+       "at": [
+        3495,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         5055
+        ]
+       }
+      },
+      {
+       "t": "Enter Ivandis' Tomb.",
+       "s": "Enter Ivandis' Tomb.",
+       "k": "enterIvandisTomb",
+       "at": [
+        3484,
+        9832,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12770
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "s": "Enter the cave south-west of Ivandis' coffin, ready to fight.",
+       "k": "headThroughHole",
+       "at": [
+        3505,
+        9857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61195
+        ]
+       }
+      },
+      {
+       "t": "Go through the tunnel in the north-east to the processing room.",
+       "s": "Go through the tunnel in the north-east to the processing room.",
+       "k": "enterDaeyaltProcessingRoom",
+       "at": [
+        3117,
+        7472,
+        2
+       ],
+       "hl": {
+        "obj": [
+         61197
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom after the fight.",
+       "s": "Talk to Ivan Strom after the fight.",
+       "k": "talkToIvanAfterKillingVamps",
+       "at": [
+        3178,
+        7459,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15864
+        ]
+       }
+      },
+      {
+       "t": "Go north into the cellar of Castle Drakan.",
+       "s": "Go north into the cellar of Castle Drakan.",
+       "k": "enterCastleDrakanCellar",
+       "at": [
+        3182,
+        7470,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61205
+        ]
+       }
+      },
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan. Supplies and deaths are free on the other side.",
+       "s": "Enter the red portal in the lobby of Castle Drakan",
+       "k": "enterPortalInCastleDrakanLobby",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Pray at the shrine in the lobby. Drakan's medallion can then teleport you here.",
+       "s": "Pray at the shrine to unlock the teleport",
+       "k": "prayAtShrine",
+       "at": [
+        3168,
+        7707,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61226
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 68,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan. Supplies and deaths are free on the other side.",
+       "s": "Enter the red portal in the lobby of Castle Drakan",
+       "k": "enterPortalInCastleDrakanLobby",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Pray at the shrine in the lobby. Drakan's medallion can then teleport you here.",
+       "s": "Pray at the shrine to unlock the teleport",
+       "k": "prayAtShrine",
+       "at": [
+        3168,
+        7707,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61226
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan. Supplies and deaths are free on the other side.",
+       "s": "Enter the red portal in the lobby of Castle Drakan",
+       "k": "enterPortalInCastleDrakanLobby",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 72,
+     "do": [
+      {
+       "t": "Search the throne in the room east of the dining room.",
+       "s": "Search the throne in the room east of the dining room.",
+       "k": "castleDrakan.investigateThrone",
+       "at": [
+        2313,
+        7392,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61630
+        ]
+       }
+      },
+      {
+       "t": "Pull the busts east of the throne in this order, counted from the north: 3rd, 4th, 1st, 2nd.",
+       "s": "Pull the busts from the north: 3rd, 4th, 1st, 2nd",
+       "k": "castleDrakan.hmkPullBustsPW"
+      },
+      {
+       "t": "Search the throne again.",
+       "s": "Search the throne again.",
+       "k": "castleDrakan.investigateThroneAgain",
+       "at": [
+        2313,
+        7392,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61630
+        ]
+       }
+      },
+      {
+       "t": "Search the throne for the half moon key.",
+       "s": "Search the throne for the half moon key.",
+       "k": "castleDrakan.getKeyFromThroneRoom",
+       "at": [
+        2313,
+        7392,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61630
+        ]
+       }
+      },
+      {
+       "t": "Search the shelves south of the throne room for a small clock hand.",
+       "s": "Search the shelves south of the throne room for a small clock hand.",
+       "k": "castleDrakan.searchShelvesForSmallClockHand",
+       "at": [
+        2323,
+        7387,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61752
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the storage room, west of the trapped corridor, for a tinderbox.",
+       "s": "Search the crate in the storage room for a tinderbox",
+       "k": "castleDrakan.pickUpTinderbox",
+       "at": [
+        2344,
+        7387,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61691
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs and take the explosive barrel.",
+       "s": "Climb the stairs and take the explosive barrel.",
+       "k": "castleDrakan.pickUpExplosiveBarrel",
+       "at": [
+        2439,
+        7388,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate in the room to the south for a Drakan emblem.",
+       "s": "Search the crate in the room to the south for a Drakan emblem.",
+       "k": "castleDrakan.searchCrateForDrakanEmblem1",
+       "at": [
+        2454,
+        7378,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61751
+        ]
+       }
+      },
+      {
+       "t": "Put the Drakan emblem on the holder by the south door of the hall. Step round the traps.",
+       "s": "Put the Drakan emblem on the holder by the south door",
+       "k": "castleDrakan.placeEmblem1OnReceptacle",
+       "at": [
+        2469,
+        7408,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61638
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the north-west of Vanescula's study for a large clock hand.",
+       "s": "Search the crate in the study for a large clock hand",
+       "k": "castleDrakan.searchCrateInVanesculasStudyForLargeClockHand",
+       "at": [
+        2466,
+        7370,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61751
+        ]
+       }
+      },
+      {
+       "t": "Put the small clock hand on the western clock in the dining room.",
+       "s": "Put the small clock hand on the western clock in the dining room.",
+       "k": "castleDrakan.placeSmallClockHandOnWesternClock",
+       "at": [
+        2344,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61661
+        ]
+       }
+      },
+      {
+       "t": "Open the western clock.",
+       "s": "Open the western clock.",
+       "k": "castleDrakan.clickWesternClock",
+       "at": [
+        2344,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61658
+        ]
+       }
+      },
+      {
+       "t": "Set the big hand of the western clock to 11 and the small one to 9.",
+       "s": "Set the big hand of the western clock to 11 and the small one to 9.",
+       "k": "castleDrakan.solveWesternClockPW"
+      },
+      {
+       "t": "Put the large clock hand on the eastern clock in the dining room.",
+       "s": "Put the large clock hand on the eastern clock in the dining room.",
+       "k": "castleDrakan.placeLargeClockHandOnEasternClock",
+       "at": [
+        2350,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61660
+        ]
+       }
+      },
+      {
+       "t": "Open the eastern clock.",
+       "s": "Open the eastern clock.",
+       "k": "castleDrakan.clickEasternClock",
+       "at": [
+        2350,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61658
+        ]
+       }
+      },
+      {
+       "t": "Set the big hand of the eastern clock to 12 and the small one to 4.",
+       "s": "Set the big hand of the eastern clock to 12 and the small one to 4.",
+       "k": "castleDrakan.solveEasternClockPW"
+      },
+      {
+       "t": "Close the clock.",
+       "s": "Close the clock.",
+       "k": "castleDrakan.closeClock"
+      },
+      {
+       "t": "Search the fireplace between the clocks for a Drakan emblem.",
+       "s": "Search the fireplace between the clocks for a Drakan emblem.",
+       "k": "castleDrakan.getEmblem2FromFireplace",
+       "at": [
+        2347,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61662
+        ]
+       }
+      },
+      {
+       "t": "Put an emblem on the holder in Vanescula's hall upstairs.",
+       "s": "Put an emblem on the holder in Vanescula's hall upstairs.",
+       "k": "castleDrakan.cmkPlaceEmblemInVanesculasHallway",
+       "at": [
+        2469,
+        7408,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61638
+        ]
+       }
+      },
+      {
+       "t": "Put an emblem on the holder by the east door of Vanescula's study.",
+       "s": "Put an emblem on the holder by the study's east door",
+       "k": "castleDrakan.cmkPlaceEmblemInVanesculasStudy",
+       "at": [
+        2476,
+        7367,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61638
+        ]
+       }
+      },
+      {
+       "t": "Use the explosive barrel on the cracked wall in the south-east of Vanescula's chamber.",
+       "s": "Use the explosive barrel on the cracked wall",
+       "k": "castleDrakan.cmkBlowUpWallInVanesculasChamber",
+       "at": [
+        2492,
+        7364,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61613
+        ]
+       }
+      },
+      {
+       "t": "Go through the hole and take the emblem by the north door. Run past the Venator, or kill it.",
+       "s": "Take the emblem in the room with the Venator",
+       "k": "castleDrakan.cmkTakeEmblem3",
+       "at": [
+        2486,
+        7421,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61639
+        ]
+       }
+      },
+      {
+       "t": "Take your emblem back in Vanescula's study.",
+       "s": "Take your emblem back in Vanescula's study.",
+       "k": "castleDrakan.cmkTakeEmblemFromVanesculasStudy",
+       "at": [
+        2476,
+        7367,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61639
+        ]
+       }
+      },
+      {
+       "t": "Take your emblem back in Vanescula's hall.",
+       "s": "Take your emblem back in Vanescula's hall.",
+       "k": "castleDrakan.cmkRetrieveThirdEmblem",
+       "at": [
+        2469,
+        7408,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61634
+        ]
+       }
+      },
+      {
+       "t": "Put an emblem on the holder by the east door of Vanescula's hall.",
+       "s": "Put an emblem on the holder by the east door of Vanescula's hall.",
+       "k": "castleDrakan.cmkPutEmblemInEastDoor",
+       "at": [
+        2476,
+        7410,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61636
+        ]
+       }
+      },
+      {
+       "t": "Put an emblem on the holder by the north door.",
+       "s": "Put an emblem on the holder by the north door.",
+       "k": "castleDrakan.cmkPutEmblemInRanisHallwayNorth",
+       "at": [
+        2486,
+        7404,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61635
+        ]
+       }
+      },
+      {
+       "t": "Take the ornate skull from the table.",
+       "s": "Take the ornate skull from the table.",
+       "k": "castleDrakan.cmkGetSkull",
+       "at": [
+        2471,
+        7384,
+        0
+       ]
+      },
+      {
+       "t": "Take the emblem from the holder by the north door.",
+       "s": "Take the emblem from the holder by the north door.",
+       "k": "castleDrakan.cmkRemoveEmblemRanisNorth",
+       "at": [
+        2486,
+        7404,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61635
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs and put an emblem on the holder by the only door of the trapped corridor.",
+       "s": "Put an emblem on the holder in the trapped corridor",
+       "k": "castleDrakan.cmkPlaceEmblemDownstairs",
+       "at": [
+        2371,
+        7410,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61632
+        ]
+       }
+      },
+      {
+       "t": "Put an emblem on the holder by the west door.",
+       "s": "Put an emblem on the holder by the west door.",
+       "k": "castleDrakan.cmkPutEmblemInWestChapelHallway",
+       "at": [
+        2370,
+        7383,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61631
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the emblem gallery.",
+       "s": "Talk to Veliaf Hurtz in the emblem gallery.",
+       "k": "castleDrakan.cmkTalkToVeliaf",
+       "at": [
+        2379,
+        7367,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      },
+      {
+       "t": "Open the chest on the north wall of the emblem gallery.",
+       "s": "Open the chest on the north wall of the emblem gallery.",
+       "k": "castleDrakan.cmkOpenEmblemGalleryChest",
+       "at": [
+        2379,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61681
+        ]
+       }
+      },
+      {
+       "t": "Enter the code: right, down, right, left, left.",
+       "s": "Enter the code: right, down, right, left, left.",
+       "k": "castleDrakan.cmkArrowChestPuzzleStepPW"
+      },
+      {
+       "t": "Search the chest in the emblem gallery for the crescent moon key.",
+       "s": "Search the chest in the emblem gallery for the crescent moon key.",
+       "k": "castleDrakan.cmkGetTheKeyFromTheChest",
+       "at": [
+        2379,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61681
+        ]
+       }
+      },
+      {
+       "t": "Kill the sanguidae in the laboratory and take the syringe barrel.",
+       "s": "Kill the sanguidae in the laboratory and take the syringe barrel.",
+       "k": "castleDrakan.killBugsAndTakeSyringeBarrel",
+       "at": [
+        2315,
+        7418,
+        0
+       ]
+      },
+      {
+       "t": "Search the crate in the south-east for a venator stomach.",
+       "s": "Search the crate in the south-east for a venator stomach.",
+       "k": "castleDrakan.searchCrateForVenatorStomach",
+       "at": [
+        2315,
+        7408,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61751
+        ]
+       }
+      },
+      {
+       "t": "Take the plug out of the sink in the west.",
+       "s": "Take the plug out of the sink in the west.",
+       "k": "castleDrakan.retrievePlugFromTheSinkToTheWest",
+       "at": [
+        2308,
+        7411,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61719
+        ]
+       }
+      },
+      {
+       "t": "Put the plug into the sink in the larder.",
+       "s": "Put the plug into the sink in the larder.",
+       "k": "castleDrakan.useSinkPlugOnSinkInLarder",
+       "at": [
+        2356,
+        7400,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61722
+        ]
+       }
+      },
+      {
+       "t": "Turn the tap on.",
+       "s": "Turn the tap on.",
+       "k": "castleDrakan.turnSinkTapOn",
+       "at": [
+        2356,
+        7400,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61722
+        ]
+       }
+      },
+      {
+       "t": "Take the pipe from the broken sink.",
+       "s": "Take the pipe from the broken sink.",
+       "k": "castleDrakan.takePipe",
+       "at": [
+        2356,
+        7400,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61722
+        ]
+       }
+      },
+      {
+       "t": "Use the broken pipe on the cabinet for a sharp knife.",
+       "s": "Use the broken pipe on the cabinet for a sharp knife.",
+       "k": "castleDrakan.reachBehindCabinetWithPipe",
+       "at": [
+        2360,
+        7403,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61726
+        ]
+       }
+      },
+      {
+       "t": "Search the crate for a syringe plunger.",
+       "s": "Search the crate for a syringe plunger.",
+       "k": "castleDrakan.searchLarderCrateForSyringePlunger",
+       "at": [
+        2358,
+        7397,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61751
+        ]
+       }
+      },
+      {
+       "t": "Use the sharp knife on the venator corpse in the laboratory.",
+       "s": "Use the sharp knife on the venator corpse in the laboratory.",
+       "k": "castleDrakan.useSharpKnifeOnVenatorCorpse",
+       "at": [
+        2311,
+        7417,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61727
+        ]
+       }
+      },
+      {
+       "t": "Search the venator corpse for tongs.",
+       "s": "Search the venator corpse for tongs.",
+       "k": "castleDrakan.getTongsFromVenatorCorpse",
+       "at": [
+        2311,
+        7417,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61727
+        ]
+       }
+      },
+      {
+       "t": "Use the tongs on the sink for a syringe needle.",
+       "s": "Use the tongs on the sink for a syringe needle.",
+       "k": "castleDrakan.getNeedleFromSink",
+       "at": [
+        2308,
+        7411,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61719
+        ]
+       }
+      },
+      {
+       "t": "Use the syringe parts on each other.",
+       "s": "Use the syringe parts on each other.",
+       "k": "castleDrakan.assembleSyringe"
+      },
+      {
+       "t": "Use the empty syringe on the venator stomach.",
+       "s": "Use the empty syringe on the venator stomach.",
+       "k": "castleDrakan.drawBloodFromVenatorStomach"
+      },
+      {
+       "t": "Use the full syringe on the chest.",
+       "s": "Use the full syringe on the chest.",
+       "k": "castleDrakan.useSyringeOnChest",
+       "at": [
+        2308,
+        7415,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61683
+        ]
+       }
+      },
+      {
+       "t": "Search the chest for the left half of a crest.",
+       "s": "Search the chest for the left half of a crest.",
+       "k": "castleDrakan.getLeftCrestHalfFromKitchenChest",
+       "at": [
+        2308,
+        7415,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61683
+        ]
+       }
+      },
+      {
+       "t": "Kill the Venator. Protect from Missiles at a distance or from Melee up close, and turn the prayer off when it screeches.",
+       "s": "Kill the Venator: prayer off when it screeches",
+       "k": "castleDrakan.killVenator",
+       "at": [
+        2569,
+        7384,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16217
+        ]
+       }
+      },
+      {
+       "t": "Take 1 battleaxe from the weapons rack in the east.",
+       "s": "Take 1 battleaxe from the weapons rack in the east.",
+       "k": "castleDrakan.searchWeaponRackForOneAxe",
+       "at": [
+        2579,
+        7382,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61741
+        ]
+       }
+      },
+      {
+       "t": "Put the battleaxe on the easternmost empty statue.",
+       "s": "Put the battleaxe on the easternmost empty statue.",
+       "k": "castleDrakan.placeBattleAxeOnStatue",
+       "at": [
+        2577,
+        7380,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61743
+        ]
+       }
+      },
+      {
+       "t": "Take a mace from the weapons rack in the east.",
+       "s": "Take a mace from the weapons rack in the east.",
+       "k": "castleDrakan.getMace1",
+       "at": [
+        2579,
+        7382,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61741
+        ]
+       }
+      },
+      {
+       "t": "Take 2 maces from the weapons rack in the east.",
+       "s": "Take 2 maces from the weapons rack in the east.",
+       "k": "castleDrakan.getMace2",
+       "at": [
+        2579,
+        7382,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61741
+        ]
+       }
+      },
+      {
+       "t": "Put a mace on the northern statue of the second pair from the west.",
+       "s": "Put a mace on the northern statue of the second pair from the west.",
+       "k": "castleDrakan.placeMaceOnStatueN",
+       "at": [
+        2569,
+        7386,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61746
+        ]
+       }
+      },
+      {
+       "t": "Put a mace on the southern statue of the second pair from the west.",
+       "s": "Put a mace on the southern statue of the second pair from the west.",
+       "k": "castleDrakan.placeMaceOnStatueS",
+       "at": [
+        2569,
+        7380,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61746
+        ]
+       }
+      },
+      {
+       "t": "Take a sword from the weapons rack in the east.",
+       "s": "Take a sword from the weapons rack in the east.",
+       "k": "castleDrakan.getSword",
+       "at": [
+        2579,
+        7382,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61741
+        ]
+       }
+      },
+      {
+       "t": "Put the sword on the empty statue in the west.",
+       "s": "Put the sword on the empty statue in the west.",
+       "k": "castleDrakan.placeSwordOnStatue",
+       "at": [
+        2565,
+        7386,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61746
+        ]
+       }
+      },
+      {
+       "t": "Search the chest for the right half of a crest.",
+       "s": "Search the chest for the right half of a crest.",
+       "k": "castleDrakan.openWeaponPuzzleChest",
+       "at": [
+        2570,
+        7380,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61685
+        ]
+       }
+      },
+      {
+       "t": "Use one half of the crest on the other.",
+       "s": "Use one half of the crest on the other.",
+       "k": "castleDrakan.combineCrests"
+      },
+      {
+       "t": "Put the full crest on the fireplace in the study, north of the throne room.",
+       "s": "Put the full crest on the fireplace in the study",
+       "k": "castleDrakan.putFullCrestOnFireplaceInStudy",
+       "at": [
+        2358,
+        7386,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61665
+        ]
+       }
+      },
+      {
+       "t": "Search the fireplace in the study for the new moon key.",
+       "s": "Search the fireplace in the study for the new moon key.",
+       "k": "castleDrakan.getNewMoonKeyFromFireplace",
+       "at": [
+        2358,
+        7386,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61665
+        ]
+       }
+      },
+      {
+       "t": "Enter a north door of the basement to free Safalaan and Vanescula.",
+       "s": "Enter a north door of the basement to free Safalaan and Vanescula.",
+       "k": "castleDrakan.ggkEnterBasementNorthRoom",
+       "at": [
+        2570,
+        7369,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61584
+        ]
+       }
+      },
+      {
+       "t": "Take the gibbous moon key from the bench.",
+       "s": "Take the gibbous moon key from the bench.",
+       "k": "castleDrakan.ggkTakeGibbousMoonKey",
+       "at": [
+        2573,
+        7395,
+        0
+       ]
+      },
+      {
+       "t": "Search the eastern crate upstairs, behind the gibbous moon door, for an ornate knife.",
+       "s": "Search the eastern crate upstairs for an ornate knife",
+       "k": "castleDrakan.ggkGetOrnateKnife",
+       "at": [
+        2454,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61751
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever on the west wall and enter the portal.",
+       "s": "Pull the lever on the west wall and enter the portal.",
+       "k": "castleDrakan.ggkPullLeverInOrnateKnifeRoom",
+       "at": [
+        2449,
+        7371,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61776
+        ]
+       }
+      },
+      {
+       "t": "Kill the Venator. Protect from Missiles at a distance or from Melee up close, and turn the prayer off when it screeches.",
+       "s": "Kill the Venator: prayer off when it screeches",
+       "k": "castleDrakan.ggkKillVenator",
+       "at": [
+        2522,
+        7368,
+        0
+       ]
+      },
+      {
+       "t": "Light the fireplace.",
+       "s": "Light the fireplace.",
+       "k": "castleDrakan.ggkpLightFireplace",
+       "at": [
+        2521,
+        7371,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61730
+        ]
+       }
+      },
+      {
+       "t": "Search the chest next to the fireplace.",
+       "s": "Search the chest next to the fireplace.",
+       "k": "castleDrakan.ggkpSearchChest",
+       "at": [
+        2526,
+        7371,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61734
+        ]
+       }
+      },
+      {
+       "t": "Open the small lockbox.",
+       "s": "Open the small lockbox.",
+       "k": "castleDrakan.ggkpTryOpenLockbox"
+      },
+      {
+       "t": "Enter the symbols: the one on the 4 banners, the one on the 2 shields, then the one on the 6 braziers.",
+       "s": "Enter the symbols of the banners, shields and braziers",
+       "k": "castleDrakan.ggkpSolveLockboxPuzzlePW"
+      },
+      {
+       "t": "Use the fancy gem on the mounted venator head.",
+       "s": "Use the fancy gem on the mounted venator head.",
+       "k": "castleDrakan.ggkpPlaceFancyGemInHead",
+       "at": [
+        2531,
+        7367,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61687
+        ]
+       }
+      },
+      {
+       "t": "Open the south-west door.",
+       "s": "Open the south-west door.",
+       "k": "castleDrakan.ggkpEnterSouthWestDoor",
+       "at": [
+        2519,
+        7363,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61625
+        ]
+       }
+      },
+      {
+       "t": "Enter the code SPEAR.",
+       "s": "Enter the code SPEAR.",
+       "k": "castleDrakan.ggkpSolveDoorPuzzlePW"
+      },
+      {
+       "t": "Search the south-western bookcase for a mysterious book.",
+       "s": "Search the south-western bookcase for a mysterious book.",
+       "k": "castleDrakan.ggkpSearchBookcaseForBook",
+       "at": [
+        2549,
+        7381,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61757
+        ]
+       }
+      },
+      {
+       "t": "Open the mysterious book for a fancy gem.",
+       "s": "Open the mysterious book for a fancy gem.",
+       "k": "castleDrakan.ggkpOpenMysteriousBook"
+      },
+      {
+       "t": "Leave the library.",
+       "s": "Leave the library.",
+       "k": "castleDrakan.ggkpLeaveLibrary",
+       "at": [
+        2551,
+        7387,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61577
+        ]
+       }
+      },
+      {
+       "t": "Use the second fancy gem on the mounted venator head.",
+       "s": "Use the second fancy gem on the mounted venator head.",
+       "k": "castleDrakan.ggkpPlaceFancyGemInHead2",
+       "at": [
+        2531,
+        7367,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61687
+        ]
+       }
+      },
+      {
+       "t": "Search the venator head for an ornate hourglass.",
+       "s": "Search the venator head for an ornate hourglass.",
+       "k": "castleDrakan.ggkpSearchVenatorHead",
+       "at": [
+        2531,
+        7367,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61687
+        ]
+       }
+      },
+      {
+       "t": "Use the ornate skull, hourglass and knife on the display case.",
+       "s": "Use the ornate skull, hourglass and knife on the display case.",
+       "k": "castleDrakan.ggkPlaceItemsOnDisplayCase",
+       "at": [
+        2497,
+        7374,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61672
+        ]
+       }
+      },
+      {
+       "t": "Search the display case for the gilded key.",
+       "s": "Search the display case for the gilded key.",
+       "k": "castleDrakan.ggkSearchDisplayCaseForGildedKey",
+       "at": [
+        2497,
+        7374,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61672
+        ]
+       }
+      },
+      {
+       "t": "Kill the Venator. Protect from Missiles at a distance or from Melee up close, and turn the prayer off when it screeches.",
+       "s": "Kill the Venator: prayer off when it screeches",
+       "k": "castleDrakan.fmkKillVenator",
+       "at": [
+        2456,
+        7392,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16213
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom.",
+       "s": "Talk to Ivan Strom.",
+       "k": "castleDrakan.fmkTalkToIvan1",
+       "at": [
+        2455,
+        7388,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Search the northern bookcase for the gilded book.",
+       "s": "Search the northern bookcase for the gilded book.",
+       "k": "castleDrakan.fmkGetGildedBook",
+       "at": [
+        2455,
+        7395,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61756
+        ]
+       }
+      },
+      {
+       "t": "Use the gilded book on the western gilded bookcase.",
+       "s": "Use the gilded book on the western gilded bookcase.",
+       "k": "castleDrakan.fmkUseGildedBookOnWesternGildedBookcase",
+       "at": [
+        2451,
+        7391,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61692
+        ]
+       }
+      },
+      {
+       "t": "Open the gilded bookcase.",
+       "s": "Open the gilded bookcase.",
+       "k": "castleDrakan.fmkClickGildedBookcase",
+       "at": [
+        2451,
+        7391,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61692
+        ]
+       }
+      },
+      {
+       "t": "Put the symbols of the vampyre houses in alphabetical order. The vampyre book in the south-eastern bookcase shows their names.",
+       "s": "Put the symbols of the houses in alphabetical order",
+       "k": "castleDrakan.fmkGildedBookPuzzlePW"
+      },
+      {
+       "t": "Take the full moon key from the table in the secret passage.",
+       "s": "Take the full moon key from the table in the secret passage.",
+       "k": "castleDrakan.fmkTakeFullMoonKey",
+       "at": [
+        2433,
+        7416,
+        0
+       ]
+      },
+      {
+       "t": "Take a cloudy grey potion from the shelves in the north-west.",
+       "s": "Take a cloudy grey potion from the shelves in the north-west.",
+       "k": "castleDrakan.skGetCloudyGreyPotion",
+       "at": [
+        2380,
+        7396,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61706
+        ]
+       }
+      },
+      {
+       "t": "Take a weightless black potion from the shelves.",
+       "s": "Take a weightless black potion from the shelves.",
+       "k": "castleDrakan.skGetWeightlessBlackPotion",
+       "at": [
+        2380,
+        7396,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61706
+        ]
+       }
+      },
+      {
+       "t": "Take a thick red potion from the shelves.",
+       "s": "Take a thick red potion from the shelves.",
+       "k": "castleDrakan.skGetThickRedPotion",
+       "at": [
+        2380,
+        7396,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61706
+        ]
+       }
+      },
+      {
+       "t": "Take a cold bluish-white potion from the shelves.",
+       "s": "Take a cold bluish-white potion from the shelves.",
+       "k": "castleDrakan.skGetColdBluishWhitePotion",
+       "at": [
+        2380,
+        7396,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61706
+        ]
+       }
+      },
+      {
+       "t": "Pour the cloudy grey potion into the south-west basin.",
+       "s": "Pour the cloudy grey potion into the south-west basin.",
+       "k": "castleDrakan.smokeBasin",
+       "at": [
+        2380,
+        7385,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61702
+        ]
+       }
+      },
+      {
+       "t": "Pour the weightless black potion into the north-east basin.",
+       "s": "Pour the weightless black potion into the north-east basin.",
+       "k": "castleDrakan.shadowBasin",
+       "at": [
+        2387,
+        7389,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61703
+        ]
+       }
+      },
+      {
+       "t": "Pour the thick red potion into the north-west basin.",
+       "s": "Pour the thick red potion into the north-west basin.",
+       "k": "castleDrakan.bloodBasin",
+       "at": [
+        2380,
+        7389,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61704
+        ]
+       }
+      },
+      {
+       "t": "Pour the cold bluish-white potion into the south-east basin.",
+       "s": "Pour the cold bluish-white potion into the south-east basin.",
+       "k": "castleDrakan.iceBasin",
+       "at": [
+        2387,
+        7384,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61705
+        ]
+       }
+      },
+      {
+       "t": "Search the altar for an ancient symbol.",
+       "s": "Search the altar for an ancient symbol.",
+       "k": "castleDrakan.skSearchAltarForAncientSymbol",
+       "at": [
+        2382,
+        7393,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61701
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the room to the east, and enter the portal.",
+       "s": "Pull the lever in the room to the east, and enter the portal.",
+       "k": "castleDrakan.skPullLever",
+       "at": [
+        2393,
+        7372,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61778
+        ]
+       }
+      },
+      {
+       "t": "Search the crate by the window for an ancient shield.",
+       "s": "Search the crate by the window for an ancient shield.",
+       "k": "castleDrakan.skGetAncientShield",
+       "at": [
+        2439,
+        7378,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61751
+        ]
+       }
+      },
+      {
+       "t": "Use the ancient symbol on the ancient shield.",
+       "s": "Use the ancient symbol on the ancient shield.",
+       "k": "castleDrakan.skCombineAncientShieldAndAncientSymbol"
+      },
+      {
+       "t": "Use the shield on the empty mount on the south wall.",
+       "s": "Use the shield on the empty mount on the south wall.",
+       "k": "castleDrakan.skUseShieldOnEmptyMount",
+       "at": [
+        2543,
+        7361,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61698
+        ]
+       }
+      },
+      {
+       "t": "Search the mounted shield for the solid key.",
+       "s": "Search the mounted shield for the solid key.",
+       "k": "castleDrakan.skGetSolidKey",
+       "at": [
+        2543,
+        7361,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61698
+        ]
+       }
+      },
+      {
+       "t": "Take 2 vials of water, 3 vials of blood and 3 essence from the shelves. Refine blood with essence twice, blood with water once and essence with water once. Pour all 4 vials into the basin.",
+       "s": "Make 4 vials on the refiner and fill the basin to 53",
+       "k": "castleDrakan.cDestroyingTheStockpileLaboratoryStepPW",
+       "hl": {
+        "obj": [
+         61708,
+         61709,
+         61707
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door and destroy the blood stockpile.",
+       "s": "Go through the north door and destroy the blood stockpile.",
+       "k": "castleDrakan.dtsDestroyBloodStockpile",
+       "at": [
+        2535,
+        7385,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61711
+        ]
+       }
+      },
+      {
+       "t": "Leave through the portal in the lobby on the ground floor.",
+       "s": "Leave through the portal in the lobby on the ground floor.",
+       "k": "castleDrakan.tryToLeave",
+       "at": [
+        2323,
+        7370,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61221
+        ]
+       }
+      },
+      {
+       "t": "Watch the scene.",
+       "s": "Watch the scene.",
+       "k": "castleDrakan.vampyriumCastleDrakanDestroyedBloodStockpile"
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Take 2 vials of water, 3 vials of blood and 3 essence from the shelves. Refine blood with essence twice, blood with water once and essence with water once. Pour all 4 vials into the basin.",
+       "s": "Make 4 vials on the refiner and fill the basin to 53",
+       "k": "castleDrakan.cDestroyingTheStockpileLaboratoryStepPW",
+       "hl": {
+        "obj": [
+         61708,
+         61709,
+         61707
+        ]
+       }
+      },
+      {
+       "t": "Go through the north door and destroy the blood stockpile.",
+       "s": "Go through the north door and destroy the blood stockpile.",
+       "k": "castleDrakan.dtsDestroyBloodStockpile",
+       "at": [
+        2535,
+        7385,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61711
+        ]
+       }
+      },
+      {
+       "t": "Leave through the portal in the lobby on the ground floor.",
+       "s": "Leave through the portal in the lobby on the ground floor.",
+       "k": "castleDrakan.tryToLeave",
+       "at": [
+        2323,
+        7370,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61221
+        ]
+       }
+      },
+      {
+       "t": "Watch the scene.",
+       "s": "Watch the scene.",
+       "k": "castleDrakan.vampyriumCastleDrakanDestroyedBloodStockpile"
+      }
+     ]
+    },
+    {
+     "at": 82,
+     "do": [
+      {
+       "t": "Leave Castle Drakan.",
+       "s": "Leave Castle Drakan.",
+       "k": "leaveCastleDrakan",
+       "at": [
+        2332,
+        7370,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61595
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 84,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Take the crank wheel from the house east of the altar.",
+       "s": "Take the crank wheel from the house east of the altar.",
+       "k": "pickupCrankWheel",
+       "at": [
+        2603,
+        7847,
+        0
+       ]
+      },
+      {
+       "t": "Click the crank base by the house in the north-west until the door opens. Drakan starts to chase you, so run when he gets close.",
+       "s": "Click the crank base by the house until its door opens",
+       "k": "crankWheel1",
+       "at": [
+        2588,
+        7855,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61852
+        ]
+       }
+      },
+      {
+       "t": "Enter the house next to the crank.",
+       "s": "Enter the house next to the crank.",
+       "k": "enterHouseNextToCrankWheel",
+       "at": [
+        2587,
+        7857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61844
+        ]
+       }
+      },
+      {
+       "t": "Search the bookshelf for a dusty book.",
+       "s": "Search the bookshelf for a dusty book.",
+       "k": "searchBookCase",
+       "at": [
+        2585,
+        7861,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61818
+        ]
+       }
+      },
+      {
+       "t": "Read the dusty book for the vitur key.",
+       "s": "Read the dusty book for the vitur key.",
+       "k": "readDustyBook"
+      },
+      {
+       "t": "Leave the house and go to the Vitur manor in the north-east.",
+       "s": "Leave the house and go to the Vitur manor in the north-east.",
+       "k": "leaveBookcaseHouse",
+       "at": [
+        2587,
+        7857,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61844
+        ]
+       }
+      },
+      {
+       "t": "Enter the Vitur manor in the north-east.",
+       "s": "Enter the Vitur manor in the north-east.",
+       "k": "openViturDoorEastOfBookcaseHouse",
+       "at": [
+        2612,
+        7853,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61834
+        ]
+       }
+      },
+      {
+       "t": "Search the shed in the north-eastern room of the manor.",
+       "s": "Search the shed in the north-eastern room of the manor.",
+       "k": "searchShedBoltCutter",
+       "at": [
+        2616,
+        7855,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61858
+        ]
+       }
+      },
+      {
+       "t": "Enter the code TOOLS for the bolt cutters.",
+       "s": "Enter the code TOOLS for the bolt cutters.",
+       "k": "boltCutterShedCombinationLockPW"
+      },
+      {
+       "t": "Leave the manor for the building east of the altar.",
+       "s": "Leave the manor for the building east of the altar.",
+       "k": "leaveBoltCutterHouse",
+       "at": [
+        2612,
+        7852,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61835
+        ]
+       }
+      },
+      {
+       "t": "Enter the building east of the altar.",
+       "s": "Enter the building east of the altar.",
+       "k": "enterToothHalfOfKeyHouse",
+       "at": [
+        2598,
+        7843,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61838
+        ]
+       }
+      },
+      {
+       "t": "Take the tooth half of a key from the table.",
+       "s": "Take the tooth half of a key from the table.",
+       "k": "pickupToothHalfOfKey",
+       "at": [
+        2600,
+        7845,
+        0
+       ]
+      },
+      {
+       "t": "Open the chained door of the house south of the well.",
+       "s": "Open the chained door of the house south of the well.",
+       "k": "openChainedDoor",
+       "at": [
+        2590,
+        7818,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61840
+        ]
+       }
+      },
+      {
+       "t": "Take the loop half of a key from the table.",
+       "s": "Take the loop half of a key from the table.",
+       "k": "pickupLoopHalfOfKey",
+       "at": [
+        2588,
+        7816,
+        0
+       ]
+      },
+      {
+       "t": "Use one half of the key on the other.",
+       "s": "Use one half of the key on the other.",
+       "k": "makeMyrmelKey"
+      },
+      {
+       "t": "Enter the house with the Myrmel door, east of the well.",
+       "s": "Enter the house with the Myrmel door, east of the well.",
+       "k": "enterBucketHouse",
+       "at": [
+        2599,
+        7826,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61825
+        ]
+       }
+      },
+      {
+       "t": "Take the bucket.",
+       "s": "Take the bucket.",
+       "k": "pickupBucket",
+       "at": [
+        2596,
+        7833,
+        0
+       ]
+      },
+      {
+       "t": "Fill the bucket at the well.",
+       "s": "Fill the bucket at the well.",
+       "k": "useBucketOnWell",
+       "at": [
+        2592,
+        7825,
+        0
+       ],
+       "hl": {
+        "obj": [
+         60892
+        ]
+       }
+      },
+      {
+       "t": "Go back to the house with the Myrmel door.",
+       "s": "Go back to the house with the Myrmel door.",
+       "k": "enterBucketHouseAgain",
+       "at": [
+        2599,
+        7826,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61825
+        ]
+       }
+      },
+      {
+       "t": "Use the bucket of water on the northern barrel for the shadum key.",
+       "s": "Use the bucket of water on the northern barrel for the shadum key.",
+       "k": "useBucketOfWaterOnNorthernBarrel",
+       "at": [
+        2592,
+        7833,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61811
+        ]
+       }
+      },
+      {
+       "t": "Enter the Shadum house south-west of the drawbridge.",
+       "s": "Enter the Shadum house south-west of the drawbridge.",
+       "k": "enterShadumDoor",
+       "at": [
+        2614,
+        7814,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61832
+        ]
+       }
+      },
+      {
+       "t": "Take the trapdoor key from the crate.",
+       "s": "Take the trapdoor key from the crate.",
+       "k": "pickupTrapdoorKey",
+       "at": [
+        2619,
+        7812,
+        0
+       ]
+      },
+      {
+       "t": "Enter the bank north-west of the well.",
+       "s": "Enter the bank north-west of the well.",
+       "k": "enterBank",
+       "at": [
+        2580,
+        7835,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61829
+        ]
+       }
+      },
+      {
+       "t": "Click the crank base in the bank until the gate opens.",
+       "s": "Click the crank base in the bank until the gate opens.",
+       "k": "operateBankCrank",
+       "at": [
+        2582,
+        7834,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61853
+        ]
+       }
+      },
+      {
+       "t": "Enter the trapdoor.",
+       "s": "Enter the trapdoor.",
+       "k": "enterTrapdoor",
+       "at": [
+        2579,
+        7830,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61848
+        ]
+       }
+      },
+      {
+       "t": "Enter the altar house.",
+       "s": "Enter the altar house.",
+       "k": "enterAltarHouseThroughDoor",
+       "at": [
+        2581,
+        7842,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61847
+        ]
+       }
+      },
+      {
+       "t": "Search the chest in the western room of the altar house.",
+       "s": "Search the chest in the western room of the altar house.",
+       "k": "searchAltarChest",
+       "at": [
+        2576,
+        7846,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61807
+        ]
+       }
+      },
+      {
+       "t": "Enter the code 35158 for the jovkai key.",
+       "s": "Enter the code 35158 for the jovkai key.",
+       "k": "solveAltarChestLockPW"
+      },
+      {
+       "t": "Leave the altar house for the smithy in the south-west.",
+       "s": "Leave the altar house for the smithy in the south-west.",
+       "k": "leaveAltarThroughDoor",
+       "at": [
+        2581,
+        7842,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61847
+        ]
+       }
+      },
+      {
+       "t": "Enter the smithy in the south-west with the jovkai key.",
+       "s": "Enter the smithy in the south-west with the jovkai key.",
+       "k": "enterSmith",
+       "at": [
+        2580,
+        7812,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61821
+        ]
+       }
+      },
+      {
+       "t": "Take the old cog from the table in the smithy.",
+       "s": "Take the old cog from the table in the smithy.",
+       "k": "pickupOldCog",
+       "at": [
+        2582,
+        7817,
+        0
+       ]
+      },
+      {
+       "t": "Run back to Vanescula by the drawbridge. Drakan chases you as soon as you leave the smithy.",
+       "s": "Run back to Vanescula by the drawbridge",
+       "k": "returnToVanescula",
+       "at": [
+        2633,
+        7830,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15909
+        ]
+       }
+      },
+      {
+       "t": "Ask Ivan Strom by the drawbridge for free supplies. Dialogue: \"Could I have those supplies you found?\"",
+       "s": "Ask Ivan Strom by the drawbridge for free supplies",
+       "k": "talkToIvanForSupplies",
+       "at": [
+        2636,
+        7825,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15856
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vanescula by the drawbridge when you are ready to fight Drakan. Ivan Strom has free supplies.",
+       "s": "Talk to Vanescula by the drawbridge, ready to fight",
+       "k": "returnToVanesculaReadyToLeave",
+       "at": [
+        2633,
+        7830,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15909
+        ]
+       }
+      },
+      {
+       "t": "Pick up the jovkai key where you died.",
+       "s": "Pick up the jovkai key where you died.",
+       "k": "pickupJovkaiKeyFromWhereYouDied"
+      },
+      {
+       "t": "Pick up the crank wheel where you died.",
+       "s": "Pick up the crank wheel where you died.",
+       "k": "pickupCrankWheelFromWhereYouDied"
+      },
+      {
+       "t": "Pick up the vitur key where you died.",
+       "s": "Pick up the vitur key where you died.",
+       "k": "pickupViturKeyFromWhereYouDied"
+      },
+      {
+       "t": "Pick up the bolt cutters where you died.",
+       "s": "Pick up the bolt cutters where you died.",
+       "k": "pickupBoltCuttersFromWhereYouDied"
+      },
+      {
+       "t": "Pick up the old cog where you died.",
+       "s": "Pick up the old cog where you died.",
+       "k": "pickupOldCogFromWhereYouDied"
+      }
+     ]
+    },
+    {
+     "at": 88,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vanescula by the drawbridge when you are ready to fight Drakan. Ivan Strom has free supplies.",
+       "s": "Talk to Vanescula by the drawbridge, ready to fight",
+       "k": "returnToVanesculaReadyToLeave",
+       "at": [
+        2633,
+        7830,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15909
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Kill Lowerniel Drakan with Protect from Melee on. Step at least 1 tile back, to the side opposite the red mark, before each spear strike. You can hurt him after a few dodges. 450 damage ends the fight.",
+       "s": "Fight Drakan: Protect from Melee, dodge the spear",
+       "k": "fightDrakan1",
+       "at": [
+        2711,
+        7847,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16211
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 92,
+     "do": [
+      {
+       "t": "Take free supplies from the tent, then click the trees.",
+       "s": "Take free supplies from the tent, then click the trees.",
+       "k": "resupplyIfNeeded",
+       "at": [
+        2843,
+        7646,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61941
+        ]
+       }
+      },
+      {
+       "t": "Kill Lowerniel Drakan with Protect from Melee on. Step at least 1 tile back, to the side opposite the red mark, before each spear strike. You can hurt him after a few dodges. 450 damage ends the fight.",
+       "s": "Fight Drakan: Protect from Melee, dodge the spear",
+       "k": "fightDrakan1",
+       "at": [
+        2711,
+        7847,
+        0
+       ],
+       "hl": {
+        "npc": [
+         16211
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 94,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyriumFlee2",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Take free supplies from the tent, then click the trees.",
+       "s": "Take free supplies from the tent, then click the trees.",
+       "k": "resupplyIfNeeded2",
+       "at": [
+        2951,
+        7821,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61047
+        ]
+       }
+      },
+      {
+       "t": "Leave through the trees.",
+       "s": "Leave through the trees.",
+       "k": "sotfa6Exit",
+       "at": [
+        3041,
+        7885,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61047
+        ]
+       }
+      },
+      {
+       "t": "Go through the darkwood trees in the west.",
+       "s": "Go through the darkwood trees in the west.",
+       "k": "sotfa1Exit",
+       "at": [
+        2960,
+        7864,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61047
+        ]
+       }
+      },
+      {
+       "t": "Kill the 4 ancient feral vyres. They change places and heal, so go back to the one you were hitting.",
+       "s": "Kill the 4 ancient feral vyres, one at a time",
+       "k": "sotfa1",
+       "at": [
+        2961,
+        7851,
+        0
+       ]
+      },
+      {
+       "t": "Chop your way to the north-east corner, then turn run off.",
+       "s": "Chop your way to the north-east corner, then turn run off.",
+       "k": "tsFinalStep",
+       "at": [
+        2993,
+        7924,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61047
+        ]
+       }
+      },
+      {
+       "t": "Take the axe from the stump.",
+       "s": "Take the axe from the stump.",
+       "k": "takeAxe",
+       "at": [
+        2960,
+        7890,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61961
+        ]
+       }
+      },
+      {
+       "t": "Walk along the path with run off and stay 3 tiles from the maxilla beasts. They hear you and hit for 30 to 50.",
+       "s": "Walk past the maxilla beasts with run off",
+       "k": "sotfa3AvoidAnimals",
+       "hl": {
+        "npc": [
+         16233
+        ]
+       }
+      },
+      {
+       "t": "Go through the cave in the south-east.",
+       "s": "Go through the cave in the south-east.",
+       "k": "sotfa3Exit",
+       "at": [
+        2928,
+        7892,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61992
+        ]
+       }
+      },
+      {
+       "t": "Follow the path north through the cave.",
+       "s": "Follow the path north through the cave.",
+       "k": "sotfa4",
+       "at": [
+        2993,
+        7866,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61995
+        ]
+       }
+      },
+      {
+       "t": "Kill the nylocas: grey ones with melee and green ones with the spines from the ground. They explode for 15 when you leave them.",
+       "s": "Kill the nylocas: grey with melee, green with the spines",
+       "k": "sotfa5",
+       "hl": {
+        "npc": [
+         16236
+        ]
+       }
+      },
+      {
+       "t": "Leave through the trees in the north.",
+       "s": "Leave through the trees in the north.",
+       "k": "sotfa5Exit",
+       "at": [
+        2912,
+        7852,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61047
+        ]
+       }
+      },
+      {
+       "t": "Stand behind each of the 3 blood serpents and wrangle it.",
+       "s": "Stand behind each of the 3 blood serpents and wrangle it.",
+       "k": "sotfa6WrangleSnakes",
+       "hl": {
+        "npc": [
+         16238
+        ]
+       }
+      },
+      {
+       "t": "Use the serpents on each other for a rope.",
+       "s": "Use the serpents on each other for a rope.",
+       "k": "sotfa6CombineSnakes"
+      },
+      {
+       "t": "Use the serpent rope on the long branched tree.",
+       "s": "Use the serpent rope on the long branched tree.",
+       "k": "sotfa6UseRopeOnBranch",
+       "at": [
+        3042,
+        7895,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61951
+        ]
+       }
+      },
+      {
+       "t": "Swing across the water.",
+       "s": "Swing across the water.",
+       "k": "sotfa6SwingAcrossWater",
+       "at": [
+        3040,
+        7894,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61949
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 96,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyriumFlee2",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Leave through the trees.",
+       "s": "Leave through the trees.",
+       "k": "sotfa6Exit",
+       "at": [
+        3041,
+        7885,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61047
+        ]
+       }
+      },
+      {
+       "t": "Take free supplies from the tent, then click the trees.",
+       "s": "Take free supplies from the tent, then click the trees.",
+       "k": "resupplyIfNeeded2",
+       "at": [
+        2951,
+        7821,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61047
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 98,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyriumFlee2",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Mysterious Woman.",
+       "s": "Talk to the Mysterious Woman.",
+       "k": "talkToMysteriousWoman1",
+       "at": [
+        2975,
+        7704,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to Efaritay Hallow in the west room about her son.",
+       "s": "Talk to Efaritay Hallow in the west room about her son.",
+       "k": "startTalkingToEfaritay",
+       "at": [
+        3157,
+        7839,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15941
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 102,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium3",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Leave the palace through the north doors.",
+       "s": "Leave the palace through the north doors.",
+       "k": "leavePalace1",
+       "at": [
+        3167,
+        7860,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62147
+        ]
+       }
+      },
+      {
+       "t": "Pick amitire leaves from the plant east of the entrance.",
+       "s": "Pick amitire leaves from the plant east of the entrance.",
+       "k": "pickFromAmitirePlant",
+       "at": [
+        2982,
+        7679,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62135
+        ]
+       }
+      },
+      {
+       "t": "Go back into the palace.",
+       "s": "Go back into the palace.",
+       "k": "enterPalace1",
+       "at": [
+        2974,
+        7677,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62144
+        ]
+       }
+      },
+      {
+       "t": "Search the shelves next to the sink for a bowl.",
+       "s": "Search the shelves next to the sink for a bowl.",
+       "k": "searchShelvesForBowl",
+       "at": [
+        3159,
+        7824,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62070
+        ]
+       }
+      },
+      {
+       "t": "Fill the bowl at the sink.",
+       "s": "Fill the bowl at the sink.",
+       "k": "fillBowlWithWater",
+       "at": [
+        3157,
+        7825,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62097
+        ]
+       }
+      },
+      {
+       "t": "Take a potato from the cupboard in the west.",
+       "s": "Take a potato from the cupboard in the west.",
+       "k": "getPotatoFromCupboard",
+       "at": [
+        3155,
+        7832,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62072
+        ]
+       }
+      },
+      {
+       "t": "Use the potato on the bowl of water.",
+       "s": "Use the potato on the bowl of water.",
+       "k": "combineStew"
+      },
+      {
+       "t": "Take raw meat from the cupboard.",
+       "s": "Take raw meat from the cupboard.",
+       "k": "getRawMeatFromCupboard",
+       "at": [
+        3155,
+        7832,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62072
+        ]
+       }
+      },
+      {
+       "t": "Cook the raw meat on the range.",
+       "s": "Cook the raw meat on the range.",
+       "k": "cookMeatOnRange",
+       "at": [
+        3160,
+        7826,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39391
+        ]
+       }
+      },
+      {
+       "t": "Use the cooked meat on the incomplete stew.",
+       "s": "Use the cooked meat on the incomplete stew.",
+       "k": "combineStew2"
+      },
+      {
+       "t": "Cook the stew on the range.",
+       "s": "Cook the stew on the range.",
+       "k": "cookStew",
+       "at": [
+        3160,
+        7826,
+        1
+       ],
+       "hl": {
+        "obj": [
+         39391
+        ]
+       }
+      },
+      {
+       "t": "Use the amitire leaves on the stew.",
+       "s": "Use the amitire leaves on the stew.",
+       "k": "combineStew3"
+      },
+      {
+       "t": "Give the amitire stew to Safalaan Hallow.",
+       "s": "Give the amitire stew to Safalaan Hallow.",
+       "k": "giveStewToSafalaan",
+       "hl": {
+        "npc": [
+         15895
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf downstairs.",
+       "s": "Talk to Veliaf downstairs.",
+       "k": "talkToVeliafInDungeon",
+       "at": [
+        3168,
+        7842,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vanescula Drakan.",
+       "s": "Talk to Vanescula Drakan.",
+       "k": "talkToVanescula",
+       "at": [
+        3168,
+        7844,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15910
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf again.",
+       "s": "Talk to Veliaf again.",
+       "k": "talkToVeliafInDungeonAgain",
+       "at": [
+        3168,
+        7842,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs.",
+       "s": "Climb the stairs.",
+       "k": "climbUpstairs",
+       "at": [
+        3164,
+        7823,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62151
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 106,
+     "do": [
+      {
+       "t": "Talk to Safalaan Hallow.",
+       "s": "Talk to Safalaan Hallow.",
+       "k": "talkToSafalaanAfterFeedingHimStew",
+       "at": [
+        3157,
+        7841,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15893
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 108,
+     "do": [
+      {
+       "t": "Talk to Efaritay Hallow for the hallowed marks.",
+       "s": "Talk to Efaritay Hallow for the hallowed marks.",
+       "k": "talkToEfaritayAfterFeedingStewToSafalaan",
+       "at": [
+        3157,
+        7839,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15941
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium3",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Talk to Efaritay Hallow for the hallowed marks.",
+       "s": "Talk to Efaritay Hallow for the hallowed marks.",
+       "k": "talkToEfaritayAfterFeedingStewToSafalaan",
+       "at": [
+        3157,
+        7839,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15941
+        ]
+       }
+      },
+      {
+       "t": "Search the northernmost crate in the east for blisterwood logs.",
+       "s": "Search the northernmost crate in the east for blisterwood logs.",
+       "k": "searchCrateForBlisterwoodLogs",
+       "at": [
+        3177,
+        7843,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62076
+        ]
+       }
+      },
+      {
+       "t": "Search the easternmost crate for a blessed silver sickle.",
+       "s": "Search the easternmost crate for a blessed silver sickle.",
+       "k": "searchCrateForBlessedSilverSickle",
+       "at": [
+        3181,
+        7841,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62077
+        ]
+       }
+      },
+      {
+       "t": "Search the easternmost chest for a diamond.",
+       "s": "Search the easternmost chest for a diamond.",
+       "k": "searchChestForDiamond",
+       "at": [
+        3181,
+        7835,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62074
+        ]
+       }
+      },
+      {
+       "t": "Search the westernmost chest for an enchant diamond tablet.",
+       "s": "Search the westernmost chest for an enchant diamond tablet.",
+       "k": "searchChestForDiamondTablet2",
+       "at": [
+        3175,
+        7836,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62075
+        ]
+       }
+      },
+      {
+       "t": "Take a knife from the workbench in the east room.",
+       "s": "Take a knife from the workbench in the east room.",
+       "k": "searchWorkbenchForKnife",
+       "at": [
+        3176,
+        7841,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62073
+        ]
+       }
+      },
+      {
+       "t": "Take a chisel from the workbench in the east room.",
+       "s": "Take a chisel from the workbench in the east room.",
+       "k": "searchWorkbenchForChisel",
+       "at": [
+        3176,
+        7841,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62073
+        ]
+       }
+      },
+      {
+       "t": "Take a hammer from the workbench in the east room.",
+       "s": "Take a hammer from the workbench in the east room.",
+       "k": "searchWorkbenchForHammer",
+       "at": [
+        3176,
+        7841,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62073
+        ]
+       }
+      },
+      {
+       "t": "Use the blisterwood logs on the enchanted diamond sickle.",
+       "s": "Use the blisterwood logs on the enchanted diamond sickle.",
+       "k": "createEnhancedBlisterwoodSickle"
+      },
+      {
+       "t": "Use the enchant diamond tablet on the diamond sickle.",
+       "s": "Use the enchant diamond tablet on the diamond sickle.",
+       "k": "useEnchantDiamondTabletOnSickle"
+      },
+      {
+       "t": "Use the diamond on the blessed silver sickle.",
+       "s": "Use the diamond on the blessed silver sickle.",
+       "k": "putDiamondInSickle"
+      },
+      {
+       "t": "Smith the hallowed flail at the anvil. The blisterwood flail has to be in your inventory.",
+       "s": "Smith the hallowed flail at the anvil",
+       "k": "createHallowedFlail",
+       "at": [
+        3179,
+        7842,
+        1
+       ],
+       "hl": {
+        "obj": [
+         2097
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf downstairs.",
+       "s": "Talk to Veliaf downstairs.",
+       "k": "talkToVeliafInDungeon",
+       "at": [
+        3168,
+        7842,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vanescula Drakan.",
+       "s": "Talk to Vanescula Drakan.",
+       "k": "talkToVanescula",
+       "at": [
+        3168,
+        7844,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15910
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf again.",
+       "s": "Talk to Veliaf again.",
+       "k": "talkToVeliafInDungeonAgain",
+       "at": [
+        3168,
+        7842,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs.",
+       "s": "Climb the stairs.",
+       "k": "climbUpstairs",
+       "at": [
+        3164,
+        7823,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62151
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 112,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium3",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ivan Strom.",
+       "s": "Talk to Ivan Strom.",
+       "k": "speakToIvanWithHallowedFlail",
+       "at": [
+        3175,
+        7834,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Take a knife from the workbench.",
+       "s": "Take a knife from the workbench.",
+       "k": "ivanSearchWorkbenchForKnife",
+       "at": [
+        3176,
+        7841,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62073
+        ]
+       }
+      },
+      {
+       "t": "Take blisterwood logs from the northernmost crate.",
+       "s": "Take blisterwood logs from the northernmost crate.",
+       "k": "getLogsForStakes",
+       "at": [
+        3177,
+        7843,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62076
+        ]
+       }
+      },
+      {
+       "t": "Use the knife on the logs to make stakes.",
+       "s": "Use the knife on the logs to make stakes.",
+       "k": "fletchStakes"
+      },
+      {
+       "t": "Go back to Ivan Strom with the stakes.",
+       "s": "Go back to Ivan Strom with the stakes.",
+       "k": "returnToIvan",
+       "at": [
+        3175,
+        7834,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      },
+      {
+       "t": "Go downstairs and talk to Veliaf.",
+       "s": "Go downstairs and talk to Veliaf.",
+       "k": "climbDownstairs",
+       "at": [
+        3171,
+        7823,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62152
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf downstairs.",
+       "s": "Talk to Veliaf downstairs.",
+       "k": "talkToVeliafInDungeon",
+       "at": [
+        3168,
+        7842,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      },
+      {
+       "t": "Talk to Vanescula Drakan.",
+       "s": "Talk to Vanescula Drakan.",
+       "k": "talkToVanescula",
+       "at": [
+        3168,
+        7844,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15910
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf again.",
+       "s": "Talk to Veliaf again.",
+       "k": "talkToVeliafInDungeonAgain",
+       "at": [
+        3168,
+        7842,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      },
+      {
+       "t": "Climb the stairs.",
+       "s": "Climb the stairs.",
+       "k": "climbUpstairs",
+       "at": [
+        3164,
+        7823,
+        0
+       ],
+       "hl": {
+        "obj": [
+         62151
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sugadinti Vitur.",
+       "s": "Talk to Sugadinti Vitur.",
+       "k": "talkToSugadintiAfterHelpingAllies",
+       "at": [
+        3168,
+        7828,
+        1
+       ],
+       "hl": {
+        "npc": [
+         15960
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 114,
+     "do": [
+      {
+       "t": "Take free supplies from the table in the kitchen and leave the palace, ready to fight.",
+       "s": "Take free supplies and leave the palace, ready to fight",
+       "k": "leavePalaceForCombat",
+       "at": [
+        3167,
+        7860,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62147
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 116,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium4",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Shoot the portals in the sky with the ballista until the palace holds.",
+       "s": "Shoot the portals in the sky with the ballista until the palace holds.",
+       "k": "attackPortals",
+       "hl": {
+        "npc": [
+         16251
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 118,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium4",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Leave the palace.",
+       "s": "Leave the palace.",
+       "k": "leaveDoors",
+       "at": [
+        3167,
+        7860,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62147
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium4",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Heal fallen aranei and repair the windows and pillars.",
+       "s": "Heal fallen aranei and repair the windows and pillars.",
+       "k": "guardThePalace"
+      },
+      {
+       "t": "Go through the barricade to guard the palace again.",
+       "s": "Go through the barricade to guard the palace again.",
+       "k": "passThroughBarricadeToHelp",
+       "at": [
+        3167,
+        7844,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62163
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 122,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium4",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Kill Lowerniel Drakan with Protect from Melee on. Step at least 1 tile back, to the side opposite the red mark, before each spear strike. He also hits a wide area around him. 810 damage ends the fight.",
+       "s": "Fight Drakan again: 810 damage ends it",
+       "k": "fightDrakan2",
+       "at": [
+        3168,
+        7853,
+        1
+       ],
+       "hl": {
+        "npc": [
+         16210
+        ]
+       }
+      },
+      {
+       "t": "Go through the barricade, ready to fight Drakan.",
+       "s": "Go through the barricade, ready to fight Drakan.",
+       "k": "passThroughBarricadeToFightDrakan",
+       "at": [
+        3167,
+        7844,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62163
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 124,
+     "do": [
+      {
+       "t": "Enter the red portal in the lobby of Castle Drakan.",
+       "s": "Enter the red portal in the lobby of Castle Drakan.",
+       "k": "returnToVampyrium4",
+       "at": [
+        3161,
+        7710,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61216
+        ]
+       }
+      },
+      {
+       "t": "Go through the barricade, ready to fight Drakan.",
+       "s": "Go through the barricade, ready to fight Drakan.",
+       "k": "passThroughBarricadeToFightDrakan",
+       "at": [
+        3167,
+        7844,
+        1
+       ],
+       "hl": {
+        "obj": [
+         62163
+        ]
+       }
+      },
+      {
+       "t": "Watch the scene.",
+       "s": "Watch the scene.",
+       "k": "finishedDrakan2Cutscene"
+      }
+     ]
+    },
+    {
+     "at": 126,
+     "do": [
+      {
+       "t": "Talk to Ivan Strom in the Haunted Woods.",
+       "s": "Talk to Ivan Strom in the Haunted Woods.",
+       "k": "talkToIvanInHauntedWoods",
+       "at": [
+        3606,
+        3416,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 128,
+     "do": [
+      {
+       "t": "Enter the Myreque base in Burgh de Rott.",
+       "s": "Enter the Myreque base in Burgh de Rott.",
+       "k": "goDownToTalkToVeliafAfterLeavingPalace",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base.",
+       "k": "talkToVeliafAfterLeavingPalace",
+       "at": [
+        3493,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Enter the Myreque base in Burgh de Rott.",
+       "s": "Enter the Myreque base in Burgh de Rott.",
+       "k": "goDownToTalkToVeliafAfterLeavingPalace",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sugadinti Vitur in the Myreque base.",
+       "s": "Talk to Sugadinti Vitur in the Myreque base.",
+       "k": "talkToSugadintiInBurghDeRott",
+       "at": [
+        3494,
+        9627,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15960
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 132,
+     "do": [
+      {
+       "t": "Talk to Sugadinti Vitur in front of the Theatre of Blood with melee gear, a bow, Fire Strike and food. Deaths here are normal deaths.",
+       "s": "Talk to Sugadinti Vitur at the Theatre, ready to fight",
+       "k": "getToTob",
+       "at": [
+        3668,
+        3220,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15962
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 136,
+     "do": [
+      {
+       "t": "Talk to Sugadinti Vitur in front of the Theatre of Blood with melee gear, a bow, Fire Strike and food. Deaths here are normal deaths.",
+       "s": "Talk to Sugadinti Vitur at the Theatre, ready to fight",
+       "k": "getToTob",
+       "at": [
+        3668,
+        3220,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15962
+        ]
+       }
+      },
+      {
+       "t": "Kill the nylocas with the attack style of their colour, then the Maiden of Sugadinti, more nylocas and the Nylocas Vasilias.",
+       "s": "Kill the nylocas, the Maiden and the Nylocas Vasilias",
+       "k": "ensureNothingBothersSugadinti"
+      }
+     ]
+    },
+    {
+     "at": 138,
+     "do": [
+      {
+       "t": "Talk to Sugadinti Vitur.",
+       "s": "Talk to Sugadinti Vitur.",
+       "k": "talkToSugadintiAfterFinishingTob",
+       "at": [
+        3667,
+        3218,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15962
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Talk to Veliaf at the ruined building north-east of Burgh de Rott, ready to fight.",
+       "s": "Talk to Veliaf at the ruin north-east of Burgh de Rott",
+       "k": "headToBarrowsL",
+       "at": [
+        3540,
+        3256,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15878
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 142,
+     "do": [
+      {
+       "t": "Enter the ruin north-east of Burgh de Rott, ready to fight.",
+       "s": "Enter the ruin north-east of Burgh de Rott, ready to fight.",
+       "k": "headDownToVanescula",
+       "at": [
+        3543,
+        3257,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61254
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 144,
+     "do": [
+      {
+       "t": "Enter the ruin north-east of Burgh de Rott, ready to fight.",
+       "s": "Enter the ruin north-east of Burgh de Rott, ready to fight.",
+       "k": "headDownToVanescula",
+       "at": [
+        3543,
+        3257,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61254
+        ]
+       }
+      },
+      {
+       "t": "Kill the Wyrd with Protect from Melee on. Turn the prayer off when he screeches after 2 punches, and step to the side of the arm that hit you last before his slam.",
+       "s": "Kill the Wyrd: Protect from Melee, off when he screeches",
+       "k": "fightTheWyrd",
+       "hl": {
+        "npc": [
+         16212
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 146,
+     "do": [
+      {
+       "t": "Enter the ruin north-east of Burgh de Rott, ready to fight.",
+       "s": "Enter the ruin north-east of Burgh de Rott, ready to fight.",
+       "k": "headDownToVanescula",
+       "at": [
+        3543,
+        3257,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61254
+        ]
+       }
+      },
+      {
+       "t": "Follow the blood north and inspect the broken fence north of Barrows.",
+       "s": "Follow the blood north and inspect the broken fence north of Barrows.",
+       "k": "findWyrd",
+       "at": [
+        3562,
+        3323,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61268
+        ]
+       }
+      },
+      {
+       "t": "Kill the Wyrd with Protect from Melee on. Turn the prayer off when he screeches after 2 punches, and step to the side of the arm that hit you last before his slam.",
+       "s": "Kill the Wyrd: Protect from Melee, off when he screeches",
+       "k": "fightTheWyrd",
+       "hl": {
+        "npc": [
+         16212
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 148,
+     "do": [
+      {
+       "t": "Follow the blood north and inspect the broken fence north of Barrows.",
+       "s": "Follow the blood north and inspect the broken fence north of Barrows.",
+       "k": "findWyrd",
+       "at": [
+        3562,
+        3323,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61268
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 150,
+     "do": [
+      {
+       "t": "Enter the Myreque base in Burgh de Rott.",
+       "s": "Enter the Myreque base in Burgh de Rott.",
+       "k": "enterBurghBasement2",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base.",
+       "k": "speakWithVeliafAfterInspectingFence",
+       "at": [
+        3493,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15880
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 152,
+     "do": [
+      {
+       "t": "Enter the Myreque base in Burgh de Rott, ready to fight Drakan.",
+       "s": "Enter the Myreque base in Burgh de Rott, ready to fight Drakan.",
+       "k": "enterBurghDeRottDungeon",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base.",
+       "k": "speakWithVeliafAfterInspectingFence",
+       "at": [
+        3493,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15880
+        ]
+       }
+      },
+      {
+       "t": "Talk to Sugadinti Vitur in the Myreque base, ready to fight Drakan.",
+       "s": "Talk to Sugadinti Vitur in the Myreque base, ready to fight Drakan.",
+       "k": "prepareFightDrakan3",
+       "at": [
+        3494,
+        9627,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15960
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 154,
+     "do": [
+      {
+       "t": "Enter the Myreque base in Burgh de Rott, ready to fight Drakan.",
+       "s": "Enter the Myreque base in Burgh de Rott, ready to fight Drakan.",
+       "k": "enterBurghDeRottDungeon",
+       "at": [
+        3490,
+        3232,
+        0
+       ],
+       "hl": {
+        "obj": [
+         12743
+        ]
+       }
+      },
+      {
+       "t": "Kill Lowerniel Drakan with Protect from Melee on. Step at least 1 tile back, to the side opposite the red mark, before each spear strike. He now swings 3 times. 840 damage ends the fight.",
+       "s": "Fight Drakan a third time: 840 damage ends it",
+       "k": "fightDrakan3",
+       "hl": {
+        "npc": [
+         16209
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz in the Myreque base.",
+       "s": "Talk to Veliaf Hurtz in the Myreque base.",
+       "k": "speakWithVeliafAfterInspectingFence",
+       "at": [
+        3493,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15880
+        ]
+       }
+      },
+      {
+       "t": "Talk to Veliaf Hurtz to go back to the fight.",
+       "s": "Talk to Veliaf Hurtz to go back to the fight.",
+       "k": "talkToVeliafToReturnToDrakan3",
+       "at": [
+        3493,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15880
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 156,
+     "do": [
+      {
+       "t": "Talk to Veliaf Hurtz.",
+       "s": "Talk to Veliaf Hurtz.",
+       "k": "talkToVeliaf",
+       "at": [
+        3493,
+        9628,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15880
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 158,
+     "do": [
+      {
+       "t": "Talk to Ivan Strom inside Castle Drakan.",
+       "s": "Talk to Ivan Strom inside Castle Drakan.",
+       "k": "talkToIvanInsideCastleDrakan",
+       "at": [
+        2845,
+        7387,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15855
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Talk to Sugadinti Vitur inside Castle Drakan.",
+       "s": "Talk to Sugadinti Vitur inside Castle Drakan.",
+       "k": "talkToSugadintiInsideCastleDrakan",
+       "at": [
+        2846,
+        7389,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15960
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 164,
+     "do": [
+      {
+       "t": "Talk to Efaritay Hallow in the Icyene Graveyard.",
+       "s": "Talk to Efaritay Hallow in the Icyene Graveyard.",
+       "k": "talkToEfaritayOnIcyene",
+       "at": [
+        3701,
+        3186,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15942
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 166,
+     "do": [
+      {
+       "t": "Enter the portal in the Icyene Graveyard with your hallowed flail and best armour.",
+       "s": "Enter the portal in the Icyene Graveyard, ready to fight",
+       "k": "enterVampyriumForTheLastTime",
+       "at": [
+        3703,
+        3185,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61215
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 168,
+     "do": [
+      {
+       "t": "Enter the portal in the Icyene Graveyard with your hallowed flail and best armour.",
+       "s": "Enter the portal in the Icyene Graveyard, ready to fight",
+       "k": "enterVampyriumForTheLastTime",
+       "at": [
+        3703,
+        3185,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61215
+        ]
+       }
+      },
+      {
+       "t": "Take slimy, chunky and frothy potions and a jar of congealed blood from the chest, then enter the door.",
+       "s": "Take free supplies from the chest and enter the door",
+       "k": "goToFightDrakan4",
+       "at": [
+        2506,
+        7387,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61628
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 170,
+     "do": [
+      {
+       "t": "Enter the portal in the Icyene Graveyard with your hallowed flail and best armour.",
+       "s": "Enter the portal in the Icyene Graveyard, ready to fight",
+       "k": "enterVampyriumForTheLastTime",
+       "at": [
+        3703,
+        3185,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61215
+        ]
+       }
+      },
+      {
+       "t": "Take slimy, chunky and frothy potions and a jar of congealed blood from the chest, then enter the door.",
+       "s": "Take free supplies from the chest and enter the door",
+       "k": "goToFightDrakan4",
+       "at": [
+        2506,
+        7387,
+        0
+       ],
+       "hl": {
+        "obj": [
+         61628
+        ]
+       }
+      },
+      {
+       "t": "Kill Lowerniel Drakan with the hallowed flail and Protect from Melee. Dodge his spear, cross the blood waves, pray Protect from Magic against his red shots, and stay off the pools and shadows.",
+       "s": "Kill Lowerniel Drakan with the hallowed flail",
+       "k": "fightDrakan4",
+       "hl": {
+        "npc": [
+         16204
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 172,
+     "do": [
+      {
+       "t": "Kill Lowerniel Drakan with the hallowed flail and Protect from Melee. Dodge his spear, cross the blood waves, pray Protect from Magic against his red shots, and stay off the pools and shadows.",
+       "s": "Kill Lowerniel Drakan with the hallowed flail",
+       "k": "fightDrakan4",
+       "hl": {
+        "npc": [
+         16204
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 174,
+     "do": [
+      {
+       "t": "Talk to Efaritay Hallow in the Icyene Graveyard.",
+       "s": "Talk to Efaritay Hallow in the Icyene Graveyard.",
+       "k": "talkToEfaritayAfterKillingDrakan",
+       "at": [
+        3702,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         15941
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 176,
+     "do": [
+      {
+       "t": "Watch the last scene.",
+       "s": "Watch the last scene.",
+       "k": "youHaveFinishedTheQuest"
+      }
+     ]
+    }
+   ]
   }
  }
 }

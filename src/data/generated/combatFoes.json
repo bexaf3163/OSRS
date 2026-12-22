@@ -10876,6 +10876,73 @@
       }
     },
     {
+      "name": "Vyrewatch Sentinel",
+      "version": "1",
+      "combat": 151,
+      "members": true,
+      "hitpoints": 150,
+      "attackLevel": 120,
+      "strengthLevel": 160,
+      "defenceLevel": 180,
+      "magicLevel": 120,
+      "attackBonus": 0,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 100
+      },
+      "attackStyle": "slash",
+      "maxHit": 17,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
+      "name": "Wyrd",
+      "combat": 564,
+      "members": true,
+      "hitpoints": 1100,
+      "attackLevel": 250,
+      "strengthLevel": 250,
+      "defenceLevel": 180,
+      "magicLevel": 250,
+      "attackBonus": 80,
+      "defence": {
+        "stab": 30,
+        "slash": 30,
+        "crush": 30,
+        "magic": 30,
+        "ranged": 150
+      },
+      "attackStyle": "crush",
+      "maxHit": 30,
+      "speedTicks": 5,
+      "aggressive": true
+    },
+    {
+      "name": "Lowerniel Drakan",
+      "combat": 1063,
+      "members": true,
+      "hitpoints": 3000,
+      "attackLevel": 400,
+      "strengthLevel": 320,
+      "defenceLevel": 100,
+      "magicLevel": 320,
+      "attackBonus": 100,
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 150
+      },
+      "attackStyle": "stab",
+      "maxHit": 69,
+      "speedTicks": 4,
+      "aggressive": true
+    },
+    {
       "name": "Cow",
       "version": "1",
       "combat": 2,

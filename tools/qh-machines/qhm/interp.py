@@ -509,7 +509,7 @@ class Interp:
             return req('?', d=typ)
         if typ == 'Requirement' or e[3] == 'anon':
             return req('?', d='anon')
-        if typ in self.classes and typ != self.main['name'] and 'setup' in self.classes[typ]['methods'] \
+        if typ in self.classes and typ != self.main['name'] and {'setup', 'mapSteps'} & set(self.classes[typ]['methods']) \
                 and not str(self.classes[typ].get('extends') or '').endswith('Step'):
             return Section(typ)
         if typ in self.classes and typ != self.main['name']:
@@ -854,6 +854,9 @@ class Interp:
                 else:
                     self.call_method(cls, name)
                 return None
+            if name == 'castleAction':
+                # The step itself; the way to its room is worked out by The Blood Moon Rises' room network.
+                return next((a for a in [self.ev(r) for r in rawargs] if isinstance(a, Step)), None)
             if name in self.current_class()['methods']:
                 return self.call_helper(self.current_class(), name, [self.ev(a) for a in rawargs])
             if name == 'addStep' and self.this_stack:

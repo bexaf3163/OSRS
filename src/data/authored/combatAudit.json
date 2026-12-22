@@ -5559,6 +5559,73 @@
       "evidence": [
         "OSRS Wiki A Night at the Theatre (rev 15424739), Theatre of Blood/Entry Mode, the pages of the 6 bosses and Update:Theatre of Blood: Entry Mode Improvements, read 2026-12-22."
       ]
+    },
+    {
+      "stepId": "S9-165",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "other",
+      "objective": "The Blood Moon Rises: vyrewatch Sentinels, the Maiden and the Nylocas Vasilias, the Wyrd, and Lowerniel Drakan 4 times.",
+      "enemies": [
+        {
+          "name": "Vyrewatch Sentinel",
+          "level": 151,
+          "maxHit": 17,
+          "table": true
+        },
+        {
+          "name": "The Maiden of Sugadinti",
+          "level": 324,
+          "maxHit": 18,
+          "table": true
+        },
+        {
+          "name": "Nylocas Vasilias",
+          "level": 301,
+          "maxHit": 24,
+          "table": true
+        },
+        {
+          "name": "Wyrd",
+          "level": 564,
+          "maxHit": 30,
+          "table": true
+        },
+        {
+          "name": "Lowerniel Drakan",
+          "level": 1063,
+          "maxHit": 69,
+          "table": true
+        }
+      ],
+      "lines": [
+        "0.3",
+        "1.1",
+        "1.2",
+        "2.1",
+        "4.2",
+        "5.0",
+        "5.2",
+        "6.3",
+        "7.1",
+        "8.0"
+      ],
+      "assumptions": [
+        "Fights in Vampyrium are not estimated: supplies there are free and a death costs nothing.",
+        "The Theatre return uses the Entry Mode numbers of A Night at the Theatre, which the Wiki calls harder.",
+        "The Wiki gives no shares for dodged attacks. The estimate names its own share for each fight."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Ranged against the Wyrd keeps you out of his slams, but his magic hits up to 25 through prayer."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.265.0: new quest."
+      ],
+      "evidence": [
+        "OSRS Wiki The Blood Moon Rises (rev 15436903), Lowerniel Drakan, Wyrd, Vyrewatch Sentinel, Hallowed flail and Blisterwood flail, read 2026-12-22."
+      ]
     }
   ]
 }
