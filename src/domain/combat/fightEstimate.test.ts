@@ -324,6 +324,20 @@ describe('a combat spell cast in reach', () => {
   const mech = FIGHT_MECHANICS as Record<string, (typeof FIGHT_MECHANICS)[string]>;
   mech['Mithril dragon (spell test)'] = { url: '', facts: [], spell: 'Earth Wave' };
   const base = { levels: { attack: 75, strength: 75, defence: 75, hitpoints: 80, magic: 75 }, weapon: gearPieceByName('Staff of earth'), neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+  it('Blood Blitz heals its caster, Mystic Might raises its accuracy, and restored brews keep the levels (Fragment of Seren)', () => {
+    const seren = COMBAT_FOES.find((f) => f.name === 'Fragment of Seren')!;
+    const base = { foe: seren, levels: { attack: 80, strength: 80, defence: 80, hitpoints: 85, magic: 85, prayer: 44 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+    const plain = estimateFight(base)!, might = estimateFight({ ...base, levels: { ...base.levels, prayer: 45 } })!;
+    expect(might.hitChance).toBeGreaterThan(plain.hitChance);
+    expect(estimateFight({ ...base, levels: { ...base.levels, magic: 79 } })).toBeNull();
+    // The other opponents of the step are fought on a brew's drain; hers is undone before it counts.
+    const gear = { equipment: [{ id: 0, name: 'Dragon scimitar', slot: 'weapon' }], inventory: [], coins: 0, bankCoins: 0 };
+    const step = stepById.get('S9-161')!, [full, brewed] = [false, true].map((b) => estimateStepFights(step, base.levels, gear as never, base.food, undefined, b));
+    const time = (fights: FightEstimate[], name: string) => fights.find((e) => e.foe.name === name)!.seconds.mid;
+    expect(time(brewed, 'Fragment of Seren')).toBe(time(full, 'Fragment of Seren'));
+    expect(time(brewed, 'Arianwyn')).toBeGreaterThan(time(full, 'Arianwyn'));
+  });
+
   it('rolls the spell against the foe and counts the casts the runes must pay for', () => {
     const cast = estimateFight({ ...base, foe: { ...dragon, name: 'Mithril dragon (spell test)' } })!;
     expect(cast.spell).toBe('Earth Wave');

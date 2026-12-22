@@ -7,6 +7,8 @@ export interface FightMechanics {
   regenTicks?: number;
   /** Hitpoints the foe heals once in the fight, which the player must also deal (Ennius Tullus heals 120 at 0 and enrages). */
   heals?: number;
+  /** Hitpoints the player gets back in the fight beside the spell's own leech (blood spells on the Fragment of Seren's beams). */
+  restores?: number;
   /** An item in the inventory that weakens it when the fight starts; its levels come back 1 every restoreTicks. */
   carried?: { item: string; drain: { hitpoints?: number; attack?: number; strength?: number; defence?: number }; restoreTicks: number; maxHitBonus?: number }[];
   /** Items the killing blow needs in the inventory. */
@@ -69,7 +71,11 @@ export interface FightMechanics {
   /** The quest fights this Wiki version of it (Between a Rock's avatar at "Level 75"), not the first one. */
   version?: string;
   /** The fight is shot with this bow and ammunition at the Ranged level, whatever weapon is worn: only that arrow hurts the foe (Temple of Ikov's ice arrows), or melee cannot reach it and the quest supplies the bow (Another Slice of H.A.M.). */
-  ammo?: { item: string; bow: string; /** Worn for this fight in place of the player's own pieces of those slots (dragonhide against Galvek's magic). */ armour?: string[] };
+  ammo?: { item: string; bow: string };
+  /** Its great blows are healed at once: this many brew doses to one restore dose, then the levels are full again (the Fragment of Seren: 3). */
+  brewsPerRestore?: number;
+  /** Worn for this fight in place of the player's own pieces of those slots (dragonhide against Galvek's magic). */
+  armour?: string[];
   facts: string[];
 }
 

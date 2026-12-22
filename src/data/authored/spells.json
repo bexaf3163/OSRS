@@ -3,7 +3,13 @@
   "checked": "2026-11-02",
   "note": "Level, XP and runes come from the wiki spell cards (Infobox Spell). Spells of the same tier hit equally hard, and the choice does not affect accuracy. The Varrock and Lumbridge teleports also come from the wiki's spell cards (Infobox Spell): 35 and 41 XP per cast.",
   "maxHit": {
-    "source": "OSRS Wiki, Wind Strike, Wind Bolt and Wind Blast: Damage (checked 2026-11-02). Every spell of a tier has the base max hit of the highest spell of that tier the Magic level unlocks. Members combat spells: OSRS Wiki Wind Wave, Wind Surge and Saradomin Strike (checked 2026-12-22); a god spell hits up to 20, 30 with Charge and its god cape, which the estimate does not count.",
+    "source": "OSRS Wiki, Wind Strike, Wind Bolt and Wind Blast: Damage (checked 2026-11-02). Every spell of a tier has the base max hit of the highest spell of that tier the Magic level unlocks. Members combat spells: OSRS Wiki Wind Wave, Wind Surge and Saradomin Strike (checked 2026-12-22); a god spell hits up to 20, 30 with Charge and its god cape, which the estimate does not count. Blood Blitz hits up to 25 and heals a quarter of its damage (OSRS Wiki Blood Blitz, checked 2026-12-22).",
+    "blood-blitz": [
+      [
+        80,
+        25
+      ]
+    ],
     "strike": [
       [
         1,
@@ -386,6 +392,20 @@
       "element": "god",
       "members": true,
       "tier": "god"
+    },
+    {
+      "id": "blood-blitz",
+      "name": "Blood Blitz",
+      "level": 80,
+      "xp": 45,
+      "runes": {
+        "death": 2,
+        "blood": 4
+      },
+      "element": "blood",
+      "members": true,
+      "tier": "blood-blitz",
+      "leech": 0.25
     },
     {
       "id": "varrock-teleport",

@@ -4,7 +4,7 @@ Written by `tests/combatAudit.test.ts` from `src/data/authored/combatAudit.json`
 
 Every stage of the route where the player fights or can be attacked, checked against the route text, the quest stage lines (Quest Helper), the OSRS Wiki infoboxes in combatFoes.json and the danger zones. The rule for a fight the quest cannot go on without: its food is a required item (readiness and the game check it before leaving), the app estimates it with the player's kit where it has the opponent's numbers, and an unread kit or bag is reported as not checked, never as ready.
 
-145 stages: 117 retained, 27 revised, 0 with a branch, 1 deferred.
+146 stages: 118 retained, 27 revised, 0 with a branch, 1 deferred.
 
 | Step | Kind | Mandatory | Opponents | Method | Estimate | Food in the item list | Decision |
 |---|---|---|---|---|---|---|---|
@@ -153,6 +153,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-157 Secrets of the North | quest-fight | yes | Evelot (148), Assassin (Secrets of the North) (262), Strange Creature (Secrets of the North) (368) | melee | Evelot, Assassin (Secrets of the North), Strange Creature (Secrets of the North) | Shark 20 | Retain |
 | S9-159 Monkey Madness II | quest-fight | yes | Kruk (Monkey Madness II) (207), Kob (185), Keef (178), Tortured gorilla (142), Demonic gorilla (275), Glough (431) | melee | Kruk (Monkey Madness II), Kob, Keef, Tortured gorilla, Demonic gorilla, Glough | Shark 20 | Retain |
 | S9-160 Dragon Slayer II | quest-fight | yes | Spawn (Dragon Slayer II) (100), Robert the Strong (224), Vorkath (392), Brutal green dragon (Dragon Slayer II) (227), Blue dragon (Dragon Slayer II) (111), Brutal red dragon (Dragon Slayer II) (289), Mithril dragon (Dragon Slayer II) (304), Galvek (608) | other | Spawn (Dragon Slayer II), Robert the Strong, Vorkath, Brutal green dragon (Dragon Slayer II), Blue dragon (Dragon Slayer II), Brutal red dragon (Dragon Slayer II), Mithril dragon (Dragon Slayer II), Galvek | Shark 20 | Retain |
+| S9-161 Song of the Elves | quest-fight | yes | Mourner (Song of the Elves) (106), Paladin (Song of the Elves) (121), Iorwerth Archer (90), Arianwyn (212), Essyllt (236), Fragment of Seren (494) | other | Mourner (Song of the Elves), Paladin (Song of the Elves), Iorwerth Archer, Arianwyn, Essyllt, Fragment of Seren | Shark 20 | Retain |
 
 ## S1-06 The Restless Ghost
 
@@ -3437,4 +3438,27 @@ Changed:
 Evidence:
 
 - OSRS Wiki Dragon Slayer II (rev 15430767), Vorkath, Galvek, Robert the Strong and Ruby bolts (e), read 2026-12-22.
+
+## S9-161 Song of the Elves
+
+**Retain.** Song of the Elves: 21 mourners, 15 knights and paladins, a warrior and an archer, Arianwyn and Essyllt with melee, then the Fragment of Seren with Blood Blitz.
+
+Quest stage lines: 1.3, 2.1, 2.3, 2.5, 6.3, 7.1, 9.2, 11.6, 12.0, 12.1.
+
+Assumptions:
+
+- Protect from Melee stops the mourners, knights and paladins, as the Wiki says. A quarter of Arianwyn's and Essyllt's damage and half of the archer's is assumed to land around the prayers.
+- The Fragment's fourth special takes 98% of the Hitpoints once a minute. A quarter of the casts goes to her clones and healing beams, and the beams' healing is assumed to be 100 in all.
+
+Alternatives:
+
+- Any Magic from level 75 works against the Fragment, without the healing of a blood spell. The Wiki also lists a phoenix necklace for her last special.
+
+Changed:
+
+- 2.262.0: new quest; Blood Blitz with its healing, magic prayers and brews at 3 doses to 1 restore dose joined the fight model.
+
+Evidence:
+
+- OSRS Wiki Song of the Elves (rev 15386173), Fragment of Seren, Blood Blitz, Arianwyn and Essyllt, read 2026-12-22.
 

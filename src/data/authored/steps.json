@@ -26175,5 +26175,687 @@
         "note": "Each part is a checkpoint, so you can leave and restock between them. The fight with Galvek has none."
       }
     ]
+  },
+  {
+    "id": "S9-161",
+    "stage": 9,
+    "type": "quest",
+    "title": "Song of the Elves",
+    "qp": 4,
+    "requires": [
+      "S9-98",
+      "S9-35",
+      "S7-06",
+      "S9-121"
+    ],
+    "membersOnly": true,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Song_of_the_Elves",
+    "quickGuideUrl": "https://oldschool.runescape.wiki/w/Song_of_the_Elves/Quick_guide",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2569,3333,0",
+    "mapLocation": {
+      "x": 2569,
+      "y": 3333,
+      "plane": 0,
+      "label": "East Ardougne, at his home north of the Flying Horse Inn"
+    },
+    "npc": {
+      "nameEn": "Edmond",
+      "location": "East Ardougne, at his home north of the Flying Horse Inn",
+      "floor": "Ground floor",
+      "wikiUrl": "https://oldschool.runescape.wiki/w/Edmond"
+    },
+    "itemsRequired": [
+      {
+        "nameEn": "Steel full helm",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Helmet Shop in Barbarian Village for 550 gp.",
+        "wikiItemId": 1157,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Steel_full_helm.png"
+      },
+      {
+        "nameEn": "Steel platebody",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Horvik's Armour Shop in Varrock for 2000 gp.",
+        "wikiItemId": 1119,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Steel_platebody.png"
+      },
+      {
+        "nameEn": "Steel platelegs",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Louie's Armoured Legs Bazaar in Al Kharid for 1000 gp.",
+        "wikiItemId": 1069,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Steel_platelegs.png"
+      },
+      {
+        "nameEn": "Red dye",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lletya Seamstress in Lletya for 6 gp.",
+        "wikiItemId": 1763,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Red_dye.png"
+      },
+      {
+        "nameEn": "Purple dye",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lletya Seamstress in Lletya for 6 gp.",
+        "wikiItemId": 1773,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Purple_dye.png"
+      },
+      {
+        "nameEn": "Gas mask",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar gate.",
+        "wikiItemId": 1506,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Gas_mask.png"
+      },
+      {
+        "nameEn": "Mourner top",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar gate.",
+        "wikiItemId": 6065,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_top.png"
+      },
+      {
+        "nameEn": "Mourner trousers",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar gate.",
+        "wikiItemId": 6067,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_trousers.png"
+      },
+      {
+        "nameEn": "Mourner gloves",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar gate.",
+        "wikiItemId": 6068,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_gloves.png"
+      },
+      {
+        "nameEn": "Mourner boots",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar gate.",
+        "wikiItemId": 6069,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_boots.png"
+      },
+      {
+        "nameEn": "Mourner cloak",
+        "amount": 1,
+        "howToGet": "Kept from Mourning's End Part I. A lost set drops from the level 11 mourner west of the Arandar gate.",
+        "wikiItemId": 6070,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mourner_cloak.png"
+      },
+      {
+        "nameEn": "Silk",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Silk trader for 2 gp.",
+        "wikiItemId": 950,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Silk.png"
+      },
+      {
+        "nameEn": "Runite bar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 2363,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Runite_bar.png"
+      },
+      {
+        "nameEn": "Limestone brick",
+        "amount": 8,
+        "howToGet": "Buy on the Grand Exchange, or from Razmire Builders Merchants in Mort'ton for 21 gp.",
+        "wikiItemId": 3420,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Limestone_brick.png"
+      },
+      {
+        "nameEn": "Tinderbox",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Rimmington General Store in Rimmington for 1 gp.",
+        "wikiItemId": 590,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Tinderbox.png"
+      },
+      {
+        "nameEn": "Rope",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Ned's Handmade Rope (100% Wool) in Draynor Village for 16 gp.",
+        "wikiItemId": 954,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rope.png"
+      },
+      {
+        "nameEn": "Nature rune",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Magic Guild Store (Runes and Staves) in Wizards' Guild for 180 gp.",
+        "wikiItemId": 561,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Nature_rune.png"
+      },
+      {
+        "nameEn": "Irit leaf",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the quest takes it in place of flowers.",
+        "wikiItemId": 259,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Irit_leaf.png"
+      },
+      {
+        "nameEn": "Adamant chainbody",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Wayne's Chains! - Chainmail specialist in Falador for 4800 gp.",
+        "wikiItemId": 1111,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Adamant_chainbody.png"
+      },
+      {
+        "nameEn": "Wine of Zamorak",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 245,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Wine_of_Zamorak.png"
+      },
+      {
+        "nameEn": "Cabbage",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Food Store in Port Sarim for 1 gp.",
+        "wikiItemId": 1965,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Cabbage.png"
+      },
+      {
+        "nameEn": "Black knife",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 869,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Black_knife.png"
+      },
+      {
+        "nameEn": "Cadantine seed",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange.",
+        "wikiItemId": 5301,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Cadantine_seed_1.png"
+      },
+      {
+        "nameEn": "Seed dibber",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lyra for 6 gp.",
+        "wikiItemId": 5343,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Seed_dibber.png"
+      },
+      {
+        "nameEn": "Vial of water",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Aemad's Adventuring Supplies in East Ardougne for 2 gp.",
+        "wikiItemId": 227,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Vial_of_water.png"
+      },
+      {
+        "nameEn": "Pestle and mortar",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from The Lighthouse Store in Lighthouse for 4 gp.",
+        "wikiItemId": 233,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Pestle_and_mortar.png"
+      },
+      {
+        "nameEn": "Hammer",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Drogo's Mining Emporium in Dwarven Mines for 1 gp.",
+        "wikiItemId": 2347,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Hammer.png"
+      },
+      {
+        "nameEn": "Saw",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Construction supplies in Sawmill for 13 gp.",
+        "wikiItemId": 8794,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Saw.png"
+      },
+      {
+        "nameEn": "Bronze pickaxe",
+        "amount": 1,
+        "howToGet": "Any pickaxe works.",
+        "wikiItemId": 1265,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_pickaxe.png"
+      },
+      {
+        "nameEn": "Bronze axe",
+        "amount": 1,
+        "howToGet": "Any axe works.",
+        "wikiItemId": 1351,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_axe.png"
+      },
+      {
+        "nameEn": "Spade",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange, or from Lumbridge General Store in Lumbridge for 3 gp.",
+        "wikiItemId": 952,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
+      },
+      {
+        "nameEn": "Ancient staff",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: it casts the Ancient Magicks. Sell it after the quest.",
+        "wikiItemId": 4675,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ancient_staff.png"
+      },
+      {
+        "nameEn": "Death rune",
+        "amount": 500,
+        "howToGet": "Buy on the Grand Exchange: 2 for each Blood Blitz.",
+        "wikiItemId": 560,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Death_rune.png"
+      },
+      {
+        "nameEn": "Blood rune",
+        "amount": 1000,
+        "howToGet": "Buy on the Grand Exchange: 4 for each Blood Blitz. Sell what is left.",
+        "wikiItemId": 565,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Blood_rune.png"
+      },
+      {
+        "nameEn": "Mystic hat",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange for the Fragment of Seren, and sell it after the quest.",
+        "wikiItemId": 4089,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_hat.png"
+      },
+      {
+        "nameEn": "Mystic robe top",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange for the Fragment of Seren, and sell it after the quest.",
+        "wikiItemId": 4091,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_top.png"
+      },
+      {
+        "nameEn": "Mystic robe bottom",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange for the Fragment of Seren, and sell it after the quest.",
+        "wikiItemId": 4093,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_bottom.png"
+      },
+      {
+        "nameEn": "Super combat potion(4)",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange: for Arianwyn and Essyllt.",
+        "wikiItemId": 12695,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
+      },
+      {
+        "nameEn": "Prayer potion(4)",
+        "amount": 4,
+        "howToGet": "Buy on the Grand Exchange: protection prayers in every fight.",
+        "wikiItemId": 2434,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Prayer_potion(4).png"
+      },
+      {
+        "nameEn": "Shark",
+        "amount": 20,
+        "howToGet": "Buy on the Grand Exchange. Preparation sizes the amount for your levels and armour.",
+        "heals": 20,
+        "anyOf": [
+          "Manta ray"
+        ],
+        "wikiItemId": 385,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shark.png"
+      }
+    ],
+    "foes": [
+      "Mourner (Song of the Elves)",
+      "Paladin (Song of the Elves)",
+      "Iorwerth Archer",
+      "Arianwyn",
+      "Essyllt",
+      "Fragment of Seren"
+    ],
+    "reward": "4 QP, 40,000 Agility XP, 40,000 Construction XP, 40,000 Farming XP, 40,000 Herblore XP, 40,000 Hunter XP, 40,000 Mining XP, 40,000 Smithing XP, 40,000 Woodcutting XP",
+    "doneWhen": "The quest is green.",
+    "inGame": {
+      "npcNames": [
+        "Edmond"
+      ],
+      "dialogChoices": [
+        "Yes.",
+        "How do I get this disguise?",
+        "The thick clear liquid.",
+        "Climb through it.",
+        "I am.",
+        "Are you sure you're okay with this Elenva?",
+        "I'm ready.",
+        "We're done here, take him away.",
+        "Go ahead.",
+        "I don't know",
+        "Let's just crack on.",
+        "Now's not the time for stories.",
+        "How do I find Lord Amlodd?",
+        "How do I find Lady Trahaearn?",
+        "I'll be back later.",
+        "I have a seed from Baxtorian that I think needs enchanting.",
+        "Lady Hefin",
+        "Lord Crwys",
+        "I'll get going then.",
+        "That's fair. Anyway, I wanted to ask you about Ysgawyn.",
+        "So what have you been discussing?",
+        "What's Lady Ithell's clue?",
+        "What's Lady Meilyr's clue?",
+        "Baxtorian said you had an idea to help our defence."
+      ],
+      "highlightItems": [
+        "Steel full helm",
+        "Steel platebody",
+        "Steel platelegs",
+        "Red dye",
+        "Purple dye",
+        "Gas mask",
+        "Mourner top",
+        "Mourner trousers",
+        "Mourner gloves",
+        "Mourner boots",
+        "Mourner cloak",
+        "Silk",
+        "Runite bar",
+        "Limestone brick",
+        "Tinderbox",
+        "Rope",
+        "Nature rune",
+        "Irit leaf",
+        "Adamant chainbody",
+        "Wine of Zamorak",
+        "Cabbage",
+        "Black knife",
+        "Cadantine seed",
+        "Seed dibber",
+        "Vial of water",
+        "Pestle and mortar",
+        "Hammer",
+        "Saw",
+        "Bronze pickaxe",
+        "Bronze axe",
+        "Spade",
+        "Staff of fire",
+        "Air rune",
+        "Blood rune",
+        "Mystic robe top",
+        "Mystic robe bottom",
+        "Super combat potion(4)",
+        "Prayer potion(4)",
+        "Shark"
+      ],
+      "completionTrigger": {
+        "type": "QUEST_COMPLETED",
+        "questName": "Song of the Elves"
+      }
+    },
+    "requirements": [
+      {
+        "type": "skill",
+        "skill": "magic",
+        "min": 80,
+        "when": "start",
+        "boostable": false
+      },
+      {
+        "type": "quest",
+        "quest": "Desert Treasure I"
+      }
+    ],
+    "fields": [
+      {
+        "label": "Requirements",
+        "text": "Magic 80 and Desert Treasure I (S9-121) for Blood Blitz: the Fragment of Seren is weak to Magic, and the spell heals you."
+      }
+    ],
+    "loadouts": [
+      {
+        "id": "revolt",
+        "title": "The knight disguise and the revolt",
+        "take": [
+          {
+            "nameEn": "Steel full helm",
+            "amount": 1
+          },
+          {
+            "nameEn": "Steel platebody",
+            "amount": 1
+          },
+          {
+            "nameEn": "Steel platelegs",
+            "amount": 1
+          },
+          {
+            "nameEn": "Red dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Purple dye",
+            "amount": 1
+          },
+          {
+            "nameEn": "Silk",
+            "amount": 1
+          },
+          {
+            "nameEn": "Tinderbox",
+            "amount": 1
+          },
+          {
+            "nameEn": "Gas mask",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner top",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner trousers",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner gloves",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner boots",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mourner cloak",
+            "amount": 1
+          }
+        ],
+        "note": "Wear the mourner outfit in West Ardougne."
+      },
+      {
+        "id": "ardougne",
+        "fromLine": "talkToElenaForFight",
+        "title": "The battles of West and East Ardougne",
+        "take": [
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          }
+        ],
+        "note": "Protect from Melee stops all the damage. You can bank between the two battles."
+      },
+      {
+        "id": "falls",
+        "fromLine": "boardRaft",
+        "title": "Baxtorian Falls",
+        "take": [
+          {
+            "nameEn": "Rope",
+            "amount": 1
+          },
+          {
+            "nameEn": "Nature rune",
+            "amount": 1
+          },
+          {
+            "nameEn": "Irit leaf",
+            "amount": 1
+          },
+          {
+            "nameEn": "Adamant chainbody",
+            "amount": 1
+          },
+          {
+            "nameEn": "Wine of Zamorak",
+            "amount": 1
+          },
+          {
+            "nameEn": "Cabbage",
+            "amount": 1
+          },
+          {
+            "nameEn": "Black knife",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "id": "potion",
+        "fromLine": "plantCadantine",
+        "title": "Lady Trahaearn and the potion",
+        "take": [
+          {
+            "nameEn": "Cadantine seed",
+            "amount": 1
+          },
+          {
+            "nameEn": "Seed dibber",
+            "amount": 1
+          },
+          {
+            "nameEn": "Runite bar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          },
+          {
+            "nameEn": "Bronze pickaxe",
+            "amount": 1
+          },
+          {
+            "nameEn": "Pestle and mortar",
+            "amount": 1
+          },
+          {
+            "nameEn": "Vial of water",
+            "amount": 1
+          }
+        ],
+        "note": "Any pickaxe works."
+      },
+      {
+        "id": "crwys",
+        "fromLine": "crossSteppingStones",
+        "title": "Lady Hefin and Lord Crwys",
+        "take": [
+          {
+            "nameEn": "Bronze axe",
+            "amount": 1,
+            "note": "or any axe"
+          }
+        ]
+      },
+      {
+        "id": "lletya",
+        "fromLine": "enterIorwerthCave",
+        "title": "The orb and the attack on Lletya",
+        "take": [
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "There is no bank between saving the children and Arianwyn. The barricade west of the instance lets you leave before the fight."
+      },
+      {
+        "id": "elders",
+        "fromLine": "talkToBaxAfterLletyaFightForIthellClue",
+        "title": "Lady Ithell and Lady Meilyr",
+        "take": [
+          {
+            "nameEn": "Spade",
+            "amount": 1
+          },
+          {
+            "nameEn": "Limestone brick",
+            "amount": 8
+          },
+          {
+            "nameEn": "Saw",
+            "amount": 1
+          },
+          {
+            "nameEn": "Hammer",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "id": "pass",
+        "fromLine": "enterWellCaveForFight",
+        "title": "The dwarven camp and Essyllt",
+        "take": [
+          {
+            "nameEn": "Super combat potion(4)",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Keep one free slot for the explosive potions. Bank after Essyllt: the last boss needs other gear."
+      },
+      {
+        "id": "seren",
+        "fromLine": "enterWellCaveForFragmentFight",
+        "title": "The Fragment of Seren",
+        "take": [
+          {
+            "nameEn": "Ancient staff",
+            "amount": 1
+          },
+          {
+            "nameEn": "Death rune",
+            "amount": 500
+          },
+          {
+            "nameEn": "Blood rune",
+            "amount": 1000
+          },
+          {
+            "nameEn": "Mystic hat",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mystic robe top",
+            "amount": 1
+          },
+          {
+            "nameEn": "Mystic robe bottom",
+            "amount": 1
+          },
+          {
+            "nameEn": "Prayer potion(4)",
+            "amount": 4
+          },
+          {
+            "nameEn": "Shark",
+            "amount": 20,
+            "note": "or any good food"
+          }
+        ],
+        "note": "Switch to the Ancient Magicks at the altar in the Desert Treasure pyramid first. Heal to full before each fourth special attack."
+      }
+    ]
   }
 ]

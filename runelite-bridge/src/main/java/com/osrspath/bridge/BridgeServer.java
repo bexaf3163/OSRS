@@ -79,7 +79,7 @@ public final class BridgeServer
 	/** The plugin version, the same as the app it ships with in one exe. */
 	static final String PLUGIN_VERSION = "2.261.0";
 	public static final String HEADER = "X-OSRS-Path";
-	static final int MAX_BODY = 64 * 1024;
+	static final int MAX_BODY = 96 * 1024;
 	/** The whole snapshot: the step with the quest stages, shopping and plan in one body. */
 	static final int MAX_SNAPSHOT = 384 * 1024;
 	static final int MAX_STREAMS = 8;

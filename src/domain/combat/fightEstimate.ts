@@ -123,6 +123,8 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
   const specialHit = special ? Math.min(special.maxHit, Math.ceil(special.hitpointsShare * inp.levels.hitpoints)) : 0;
   const share = special ? 1 / (special.afterAttacks + 1) : 0;
   const bolt = BOLT_EFFECTS[mech?.ammo?.item ?? ''];
+  // A magic prayer raises the accuracy of the spell, not the level that opens it.
+  const mystic = mech?.spell && mech.boost?.prayers ? openPrayer('magic', inp.levels, inp.quests)?.mult ?? 1 : 1;
   let best: Rolls | null = null;
   let outpaced = false;
   for (const style of STYLES) {
@@ -132,7 +134,7 @@ function rolls(foe: CombatFoe, inp: FightInput, mech: FightMechanics | null, mul
     for (let pass = 0, restored = 0; pass < 6; pass++) {
       const level = (now: number, lost: number) => Math.min(now, Math.max(0, now - lost) + restored);
       const weakened = { ...foe, attackLevel: level(foe.attackLevel, drain('attack')), defenceLevel: level(foe.defenceLevel, drain('defence')) };
-      const hit = playerHit(inp, weapon, style, weakened, mech?.ammo, mech?.spell, (mech?.weapon?.accuracy ?? 1) * (aid?.accuracy ?? 1));
+      const hit = playerHit(inp, weapon, style, weakened, mech?.ammo, mech?.spell, (mech?.weapon?.accuracy ?? 1) * (aid?.accuracy ?? 1) * mystic);
       if (!hit) { settled = null; break; }
       const max = hit.maxHit + bonus;
       let hp = Math.ceil(Math.max(1, foe.hitpoints + (mech?.heals ?? 0) - drain('hitpoints')) / (multiplier * (aid?.damage ?? 1)));
@@ -177,7 +179,7 @@ function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle,
   if (spell) {
     const known = ALL_SPELLS.find((s) => s.name === spell);
     const bonus = [weapon, inp.neck, ...inp.armour].reduce((n, p) => n + (p?.attack.magic ?? 0), 0);
-    const h = known && style === 'accurate' && inp.levels.magic !== undefined ? spellHit(known, inp.levels.magic, bonus, foe) : null;
+    const h = known && style === 'accurate' && inp.levels.magic !== undefined ? spellHit(known, inp.levels.magic, bonus, foe, accuracy) : null;
     return h ? { hitChance: h.chance, maxHit: h.maxHit, speed: SPELL_TICKS * TICK } : null;
   }
   const bow = ammo?.bow ?? (shootsOnly(weapon) ? weapon!.name : null);
@@ -215,7 +217,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
   const raise = (k: 'attack' | 'strength' | 'defence', b: NonNullable<typeof boost>) => Math.floor((input.levels[k] + Math.floor((input.levels[k] * b.percent) / 100) + b.flat)
     * (b.prayers ? openPrayer(k, input.levels, input.quests)?.mult ?? 1 : 1));
-  const boosted: FightInput = boost ? {
+  const boosted: FightInput = boost && !mech?.spell ? {
     ...input,
     levels: { ...input.levels, ...Object.fromEntries((['attack', 'strength', 'defence'] as const).map((k) => [k, raise(k, boost)])) },
   } : input;
@@ -223,7 +225,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   const lowers = (p: GearPiece | null) => (p?.attack.magic ?? 0) < 0;
   const stripped = !!mech?.spell && (lowers(boosted.neck) || boosted.armour.some(lowers));
   const caster: FightInput = stripped ? { ...boosted, neck: lowers(boosted.neck) ? null : boosted.neck, armour: boosted.armour.filter((p) => !lowers(p)) } : boosted;
-  const hide = (mech?.ammo?.armour ?? []).flatMap((n) => gearPieceByName(n) ?? []), swapped = (p: GearPiece | null | undefined) => hide.some((h) => h.slot === p?.slot);
+  const hide = (mech?.armour ?? []).flatMap((n) => gearPieceByName(n) ?? []), swapped = (p: GearPiece | null | undefined) => hide.some((h) => h.slot === p?.slot);
   const dressed: FightInput = hide.length ? { ...caster, armour: [...caster.armour.filter((p) => !swapped(p)), ...hide],
     worn: [...(caster.worn ?? []).filter((n) => !swapped(gearPieceByName(n))), ...hide.map((p) => p.name)] } : caster;
   const bare: FightInput = mech?.bare ? { ...dressed, weapon: null, armour: [], unknownPieces: 0, ammo: undefined, worn: [] } : dressed;
@@ -248,11 +250,13 @@ function rollFight(input: FightInput): FightEstimate | null {
     : mech?.withstand ? mech.withstand * foe.speedTicks * TICK / main.secMean : 1 / (mech?.hurtShare ?? 1);
   // Kills in a row are independent fights: their means and variances both add up.
   const kills = mech?.kills ?? 1;
+  // A blood spell heals a share of what it deals, however long the fight takes.
+  const leech = (ALL_SPELLS.find((s) => s.name === mech?.spell)?.leech ?? 0) * (foe.hitpoints + (mech?.heals ?? 0)) * kills + (mech?.restores ?? 0);
   const enraged = mech?.enraged
     ? [rolls({ ...input.foe, hitpoints: mech.enraged }, inp, { ...mech, attacks: [{ label: 'second phase', maxHit: input.foe.maxHit }] }, mech.weapon?.damageMultiplier ?? 1)] : [];
-  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), ...enraged, main && main !== 'cannot' && (scale !== 1 || kills !== 1)
+  const parts = [...(inp.company ?? []).map((f) => rolls(f, inp, first, 1)), ...enraged, main && main !== 'cannot' && (scale !== 1 || kills !== 1 || leech)
     ? { ...main, secMean: main.secMean * scale * kills, secVar: mech?.withstand ? 0 : main.secVar * scale ** 2 * kills,
-      dmgMean: main.dmgMean * scale * kills, dmgVar: main.dmgVar * scale ** 2 * kills } : main];
+      dmgMean: Math.max(0, main.dmgMean * scale * kills - leech), dmgVar: main.dmgVar * scale ** 2 * kills } : main];
   if (parts.some((part) => part === null)) return null;
   const won = parts.filter((part): part is Rolls => part !== 'cannot' && part !== null);
   const best = won[won.length - 1] as Rolls | undefined;
@@ -280,7 +284,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   const finisher = (mech?.finisher ?? []).filter((item) => !held(inp.carried, item));
   const unmodelled = [...extra.map(hit => `additional attack: ${hit}`),
     ...(finisher.length ? [`the killing blow needs ${finisher.join(' and ')} in the inventory, and this step does not carry ${finisher.length > 1 ? 'them' : 'it'}`] : []),
-    ...[mech?.weapon?.item ?? [], mech?.ammo?.armour ?? []].flat().filter((n) => !gearPieceByName(n)).map((n) => `no combat data for ${n}`),
+    ...[mech?.weapon?.item ?? [], mech?.armour ?? []].flat().filter((n) => !gearPieceByName(n)).map((n) => `no combat data for ${n}`),
     ...(mech?.spell && !ALL_SPELLS.some((s) => s.name === mech.spell) ? [`no spell data for ${mech.spell}`] : []),
     ...(mech?.spell && inp.levels.magic === undefined ? ['unread Magic level'] : []),
     ...(inp.unknownPieces ? ['worn equipment without verified combat bonuses'] : []),
@@ -395,7 +399,7 @@ export function tripBrews(fights: readonly FightEstimate[], heals: number, hitpo
   }
   return new Map([...need].map(([key, hp]) => {
     const doses = Math.ceil(hp / dose);
-    return [key, [Math.ceil(doses / 4), Math.ceil(doses / 2 / 4)]];
+    return [key, [Math.ceil(doses / 4), Math.ceil(doses / (FIGHT_MECHANICS[key]?.brewsPerRestore ?? 2) / 4)]];
   }));
 }
 
@@ -408,7 +412,7 @@ export function brewedStats<T extends Partial<Record<string, number>>>(stats: T)
 /** The estimate for each quest fight of the step with the player's worn gear and levels; empty when the game has not given them. */
 export function estimateStepFights(
   step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'itemsRequired' | 'itemsRecommended'>, stats: Partial<Record<string, number>> | null, gear: GearState | null,
-  food?: { name: string; heals: number }, quests?: ReadonlySet<string>,
+  food?: { name: string; heals: number }, quests?: ReadonlySet<string>, brewed = false,
 ): FightEstimate[] {
   const foes = stepFightFoes(step);
   if (!foes.length || !stats || !gear?.equipment) return [];
@@ -438,13 +442,14 @@ export function estimateStepFights(
         .reduce((n, item) => n + (typeof item.amount === 'number' ? item.amount : 0), 0) / qty));
     return paid.length ? Math.min(...paid) : undefined;
   };
+  const levels: FightInput['levels'] = { ...(lv as FightInput['levels']), ...(magic !== null ? { magic } : {}), ...(ranged !== null ? { ranged } : {}), ...(prayer !== null ? { prayer } : {}) };
   return foes.flatMap((foe) => {
     const listed = FIGHT_MECHANICS[foe.name]?.company ?? [];
     const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1).map((x) => prayedFoe(x, c.prayed ?? null)));
     if (company.length !== listed.length) return []; // No numbers for one that comes first: no estimate, never a smaller fight.
     // A melee weapon the step carries is swapped in when it beats this foe faster (each Moon is weak to another hit type).
     const e = [eq.weapon?.piece ?? null, ...spares].map((weapon) => estimateFight({
-      foe, levels: { ...(lv as FightInput['levels']), ...(magic !== null ? { magic } : {}), ...(ranged !== null ? { ranged } : {}), ...(prayer !== null ? { prayer } : {}) },
+      foe, levels: brewed && !FIGHT_MECHANICS[foe.name]?.brewsPerRestore ? brewedStats(levels) : levels,
       weapon, quests, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
       armour, unknownPieces, food: f, carried, worn, company,
       ...(FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(FIGHT_MECHANICS[foe.name].safespot?.spell ?? FIGHT_MECHANICS[foe.name].spell!) } : {}),

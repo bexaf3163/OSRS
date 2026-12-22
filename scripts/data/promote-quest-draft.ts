@@ -70,7 +70,8 @@ writeFileSync(`${root}src/data/authored/steps.json`, JSON.stringify(steps, null,
 const stagesFile = read('src/data/authored/questStages.json');
 const next = steps[at + 1]?.id;
 const anchor = next && stagesFile.includes(`\n  "${next}": {`) ? `\n  "${next}": {` : '\n }\n}';
-const entry = JSON.stringify({ var: stages.var, route: stages.route, stages: stages.stages.map((s) => ({ at: s.at, do: s.do.map((line) => ({ ...line, t: plain(line.t) })) })) }, null, 1)
+// A stage that repeats the one before it is dropped: the guide uses the last stage reached, and the plugin takes 80.
+const entry = JSON.stringify({ var: stages.var, route: stages.route, stages: stages.stages.filter((s, i, all) => !i || JSON.stringify(s.do) !== JSON.stringify(all[i - 1].do)).map((s) => ({ at: s.at, do: s.do.map((line) => ({ ...line, t: plain(line.t) })) })) }, null, 1)
   .split('\n').map((line, i) => (i ? `  ${line}` : line)).join('\n');
 const text = anchor === '\n }\n}' ? stagesFile.replace(anchor, `,\n  "${id}": ${entry}${anchor}`) : stagesFile.replace(anchor, `\n  "${id}": ${entry},${anchor}`);
 JSON.parse(text);

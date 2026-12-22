@@ -65,7 +65,7 @@ describe('desktop bridge byte limits and plugin contract', () => {
     }
   });
 
-  it('forwards snapshots above 64 KiB and exactly at 384 KiB, measured in UTF-8', async () => {
+  it('forwards snapshots above 96 KiB and exactly at 384 KiB, measured in UTF-8', async () => {
     for (const size of [bridge.MAX_BODY + 1, bridge.MAX_SNAPSHOT]) {
       const r = await bridge.request({ method: 'POST', path: '/prep-plan', body: bodyOfBytes(size) });
       expect(r).toMatchObject({ ok: true, status: 200, data: { bytes: size } });

@@ -231813,6 +231813,7407 @@
      ]
     }
    ]
+  },
+  "S9-161": {
+   "var": [
+    "varbit",
+    9016
+   ],
+   "route": [
+    {
+     "title": "The escape of Elena",
+     "steps": [
+      "Talk to Edmond, in the garden of the house north of the Flying Horse Inn in East Ardougne.Dialogue: \"Yes.\"",
+      "Talk to King Lathas in Ardougne Castle. (He will not talk to you if you are wearing full mourner gear.)",
+      "Talk to Edmond.Dialogue: \"How do I get this disguise?\"",
+      "Use the red dye on the steel full helm to create an Ardougne knight helm.",
+      "Speak to Alrena who is inside or just outside Edmond's house with purple dye and silk to get the Ardougne knight tabard.Dialogue: \"Yes.\"",
+      "Use the tabard on the steel platebody to create an Ardougne knight platebody.",
+      "Go to Ardougne Castle, wear the 3 steel items (Ardougne knight armour) and go downstairs. (You can have other equipment in the rest of the armour slots.)",
+      "Talk to Elena through the cell door of the most northern cell.",
+      "Go to Elena's house in East Ardougne (the house where you start Biohazard, immediately west of the log balance).",
+      "Search the cabinet and take the thick clear liquid.Dialogue: \"The thick clear liquid.\"",
+      "Return to Ardougne Castle, talk to Elena.Dialogue: \"Yes.\"",
+      "Talk to Edmond."
+     ]
+    },
+    {
+     "title": "Causing an insurrection",
+     "steps": [
+      "Go to the Rehnison household in West Ardougne. It is on the north side of town, just west of the Mourner headquarters.",
+      "Search the bed.Dialogue: \"Climb through it.\"",
+      "Go through the dialogue with Elena and Councillor Halgrive.Dialogue: \"I am.\"",
+      "Equip the mourner gear. (To get a new set go downstairs in the mourner HQ, most top right building in west Ardougne. Kill a level 108 Mourner. You will need a Slayer ring to gain entry via the dark beasts teleport as the mourners won't allow entry without the set)",
+      "West Ardougne tasks:",
+      "Equip the Ardougne knight helm, Ardougne knight platebody, and Ardougne knight platelegs/Steel platelegs. (You can have other equipment in the rest of the armour slots.)",
+      "East Ardougne tasks:"
+     ]
+    },
+    {
+     "title": "Causing an insurrection",
+     "steps": [
+      "Speak with Elena in the Rehnison household basement hideout to start The Battle of West Ardougne.Dialogue: \"Are you sure you're okay with this Elenva?\", \"I'm ready.\"",
+      "Defeat the 10 Mourners at the Mourner headquarters.",
+      "Go through the trapdoor in the north building.",
+      "Defeat the 11 Mourners in the Mourner headquarters basement.",
+      "Speak with Elena to start The Battle of East Ardougne.Dialogue: \"I'm ready.\"",
+      "Defeat the 15 Knights of Ardougne and Paladins in the castle. (some are upstairs)",
+      "Speak to King Lathas.Dialogue: \"We're done here, take him away.\"",
+      "Watch the cutscene to its completion."
+     ]
+    },
+    {
+     "title": "Arianwyn's plan",
+     "steps": [
+      "Speak to Arianwyn after being transported to Lletya.",
+      "Speak to Ysgawyn on the upper middle platform in Lletya.",
+      "Speak to Elena in the south-west corner in Lletya, near the pond.Dialogue: \"Go ahead.\", \"I don't know\"",
+      "Speak to Arianwyn located at the quest icon just north of the bank in Lletya.",
+      "Speak to Arianwyn once the meeting has finished."
+     ]
+    },
+    {
+     "title": "Visiting Baxtorian Falls",
+     "steps": [
+      "Go to the Waterfall Dungeon by boarding the log raft, using rope on the rock to the south, and finally using rope on the dead tree near the waterfall's edge to get to its entrance. [use games necklace to teleport to barbarian outpost for quick access to the waterfalls.]",
+      "Go to the eastern room and search the northernmost crates for the key.",
+      "Go to the western room and past the two doors.",
+      "Talk to Arianwyn Dialogue: \"Let's just crack on.\".",
+      "Read the \"Ode to eternity\" book",
+      "Inspect each pillar and then use the items in order on the pillars, the number of each pillar is different for everyone."
+     ]
+    },
+    {
+     "title": "Preparing to enter Prifddinas",
+     "steps": [
+      "Return to Lletya.",
+      "Talk to Arianwyn.",
+      "Talk to Elena near the pond.Dialogue: \"Now's not the time for stories.\"",
+      "Plant the Cadantine seed in the nearby farming patch. (Note: if you have unlocked Barbarian Farming, you do not need a Seed dibber.)",
+      "Speak with Baxtorian in the central building, north of the bank, and ask how to find Lord Amlodd to get a crystal seed.Dialogue: \"How do I find Lord Amlodd?\", \"How do I find Lady Trahaearn?\", \"I'll be back later.\"",
+      "Ask how to find Lady Trahaearn to receive her clue.Dialogue: \"How do I find Lady Trahaearn?\", \"I'll be back later.\"",
+      "Bring the crystal seed to Eluned, found just south of Lletya Archery Shop, north of the pond.Dialogue: \"I have a seed from Baxtorian that I think needs enchanting.\"",
+      "Travel north of Lletya to the cave entrance of the Underground Pass, accessible from the east side of Tirannwn, and go inside.",
+      "Walk south of the Well of Voyage and inspect the blocked crevice.",
+      "Use a pickaxe to break through the crevice and enter.",
+      "Use the hammer and runite bar to fix the exoskeleton of the Elderly Elf.",
+      "Talk to Lady Tangwen Trahaearn.",
+      "Rub the crystal seed, taking you to the Enchanted Valley.",
+      "Speak to the Mysterious Figure and choose any option to return with Lord Ieuan Amlodd to Lletya.",
+      "Talk to Elena and get the elder cadantine.",
+      "Talk to Arianwyn to get the old crystal.",
+      "Use the pestle and mortar on the crystal to get crystal dust.",
+      "Use the elder cadantine on a vial of water to create the elder cadantine potion (unf).",
+      "Use the crystal dust on the unfinished potion to create the inversion potion.",
+      "Speak to Arianwyn."
+     ]
+    },
+    {
+     "title": "Finding Lord Crwys and Lady Hefin",
+     "steps": [
+      "Return to Lletya, and speak with Arianwyn.",
+      "Speak with Baxtorian. Be sure you ask about how to find BOTH Lord Crwys and Lady Hefin or else the option to chop the tree and jump on the skipping stones will not appear.Dialogue: \"Lady Hefin\", \"Lord Crwys\"",
+      "Exit Lletya and run south past the magic trees and continue until you reach the Poison Waste. Cross stepping stones until you reach Lady Hefin (initially Elf Hermit). Talk to her.",
+      "Go to the western side of Isafdar, south of the Iorwerth Camp, use the Iorwerth camp teleport to get there quickly. Be cautious as Iorwerth elves will attack you now. Pass the log balance and the stick trap south-west of it to get to the clearing. Then chop the dead tree north of the pond, directly west of the stick trap. Lord Crwys will appear, you'll automatically speak with him.",
+      "Return to Lletya and speak with Baxtorian."
+     ]
+    },
+    {
+     "title": "Recovering the orb",
+     "steps": [
+      "Equip yourself with combat gear and go to the Iorwerth Camp.",
+      "Enter the cave on the north side of camp, and slay the two guards within. You can trap the warrior behind the archer and kill them one at a time, taking no damage as long as you use the correct protection prayers.",
+      "Search the chest and receive the orb of light.",
+      "Return to Lletya and speak with Baxtorian.Dialogue: \"I'll get going then.\""
+     ]
+    },
+    {
+     "title": "Tracking down Ysgawyn",
+     "steps": [
+      "Speak with Elena near the pond.Dialogue: \"That's fair. Anyway, I wanted to ask you about Ysgawyn.\"",
+      "Exit out of Lletya's entrance north-west.",
+      "Inspect the mushrooms near the entrance.",
+      "Follow the footsteps, inspecting rocks, mushrooms and lamps along the way. They should lead you to a spot near the whiteberry spawn in the centre of Isafdar.",
+      "Speak with Ysgawyn.Dialogue: \"So what have you been discussing?\""
+     ]
+    },
+    {
+     "title": "The attack on Lletya",
+     "steps": [
+      "Enter the house to the south and search the east table to find Eoin.",
+      "Go up the ladder and search the Cooking Pots by the South Cooking Range to find Iona.",
+      "You will now have to fight Arianwyn."
+     ]
+    },
+    {
+     "title": "Finding Lady Ithell and Lady Meilyr",
+     "steps": [
+      "Talk to Baxtorian to receive a clue scroll.Dialogue: \"What's Lady Ithell's clue?\", \"What's Lady Meilyr's clue?\"",
+      "Search Lletya for the five glowing symbols on the walls:",
+      "Take the limestone bricks, hammer, and saw, and build the statue in the centre of the village. (Make sure to finish the dialogue or you won't be able to continue the next part.)",
+      "Speak with Lady Ithell at her statue on Lletya.",
+      "Bank the hammer/saw and get the rest of your supplies now. (You will still need your spade!)",
+      "Go to the south of Isafdar, near the swamp, and dig there. (see picture)",
+      "Dig two steps north of the STASH unit near Zul-Andra ( and run east, 76 Agility OR Zul-andra teleport OR charter a ship to Port Tyras and run South East).",
+      "Dig outside the south gates of Prifddinas (Iorwerth camp teleport).",
+      "Spin outside the western entry to the Underground Pass with nothing equipped (Teleport Crystal to Lletya).",
+      "Bank now if you did not bring combat gear."
+     ]
+    },
+    {
+     "title": "Sealing the Underground Pass",
+     "steps": [
+      "Enter the Underground Pass from the Isafdar side, and enter the Well of voyage. Proceed south along the winding path (see dungeon map for path) from Iban chamber to stairs, eventually travelling through a cave to dwarf camp at the ground level.",
+      "Speak with Baxtorian.",
+      "Speak with Elena.Dialogue: \"Baxtorian said you had an idea to help our defence.\"",
+      "Fill the seven holes outside of the camp with the Explosive potions.",
+      "Speak with Baxtorian.Dialogue: \"I'm ready.\"",
+      "Defend the Dwarf camp for four minutes.",
+      "Defeat Essyllt."
+     ]
+    },
+    {
+     "title": "Fighting The Fragment",
+     "steps": [
+      "After a cutscene, you will automatically enter the Temple of Light. If you are not equipped for this fight immediately teleport out, you can re-enter the Temple of Light through the Underground Pass, through the same crack that you entered the Dwarven camp with.",
+      "Defeat the Fragment of Seren.",
+      "After defeating the Fragment of Seren, Baxtorian will invite you into Prifddinas.",
+      "Congratulations, quest complete!"
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "at": 0,
+     "do": [
+      {
+       "t": "Talk to Edmond in East Ardougne.",
+       "s": "Talk to Edmond in East Ardougne.",
+       "k": "talkToEdmond",
+       "at": [
+        2566,
+        3337,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6204
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "do": [
+      {
+       "t": "Talk to King Lathas in East Ardougne castle.",
+       "s": "Talk to King Lathas in East Ardougne castle.",
+       "k": "goUpToLathas",
+       "at": [
+        2572,
+        3296,
+        0
+       ],
+       "hl": {
+        "obj": [
+         15645
+        ]
+       }
+      },
+      {
+       "t": "Talk to King Lathas in East Ardougne castle.",
+       "s": "Talk to King Lathas in East Ardougne castle.",
+       "k": "talkToLathas",
+       "at": [
+        2578,
+        3293,
+        1
+       ],
+       "hl": {
+        "npc": [
+         9005
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "do": [
+      {
+       "t": "Return to Edmond in East Ardougne.",
+       "s": "Return to Edmond in East Ardougne.",
+       "k": "talkToEdmondAgain",
+       "at": [
+        2566,
+        3337,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6204
+        ]
+       }
+      },
+      {
+       "t": "Return to Edmond.",
+       "s": "Return to Edmond.",
+       "k": "goDownFromLathas",
+       "at": [
+        2572,
+        3296,
+        1
+       ],
+       "hl": {
+        "obj": [
+         15648
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 10,
+     "do": [
+      {
+       "t": "Talk to Alrena in East Ardougne.",
+       "s": "Talk to Alrena in East Ardougne.",
+       "k": "talkToAlrena",
+       "at": [
+        2574,
+        3334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4249
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 14,
+     "do": [
+      {
+       "t": "Talk to Alrena in East Ardougne.",
+       "s": "Talk to Alrena in East Ardougne.",
+       "k": "talkToAlrenaNoItems",
+       "at": [
+        2574,
+        3334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4249
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 16,
+     "do": [
+      {
+       "t": "Talk to Alrena in East Ardougne.",
+       "s": "Talk to Alrena in East Ardougne.",
+       "k": "talkToAlrenaNoItems",
+       "at": [
+        2574,
+        3334,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4249
+        ]
+       }
+      },
+      {
+       "t": "Add the tabard to a steel platebody.",
+       "s": "Add the tabard to a steel platebody.",
+       "k": "useTabardOnPlatebody"
+      },
+      {
+       "t": "Use red dye on a steel full helm.",
+       "s": "Use red dye on a steel full helm.",
+       "k": "useRedDyeOnSteelFullHelm"
+      },
+      {
+       "t": "Return to Edmond in East Ardougne.",
+       "s": "Return to Edmond in East Ardougne.",
+       "k": "talkToEdmondWithOutfit",
+       "at": [
+        2566,
+        3337,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6204
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 18,
+     "do": [
+      {
+       "t": "Enter the basement of East Ardougne castle.",
+       "s": "Enter the basement of East Ardougne castle.",
+       "k": "goDownstairsCastle",
+       "at": [
+        2570,
+        3296,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35791
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 20,
+     "do": [
+      {
+       "t": "Enter the basement of East Ardougne castle.",
+       "s": "Enter the basement of East Ardougne castle.",
+       "k": "goDownstairsCastle",
+       "at": [
+        2570,
+        3296,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35791
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in the cell.",
+       "s": "Talk to Elena in the cell.",
+       "k": "talkToElenaInCell",
+       "at": [
+        2574,
+        9714,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8792
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 22,
+     "do": [
+      {
+       "t": "Search the cabinet in Elena's house.",
+       "s": "Search the cabinet in Elena's house.",
+       "k": "searchElenaCabinet",
+       "at": [
+        2590,
+        3338,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35796
+        ]
+       }
+      },
+      {
+       "t": "Leave the prison.",
+       "s": "Leave the prison.",
+       "k": "goUpFromCastleBasement",
+       "at": [
+        2565,
+        9711,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35792
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 24,
+     "do": [
+      {
+       "t": "Return to Elena with the clear liquid.",
+       "s": "Return to Elena with the clear liquid.",
+       "k": "goDownstairsCastleAgain",
+       "at": [
+        2570,
+        3296,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35791
+        ]
+       }
+      },
+      {
+       "t": "Return to Elena with the clear liquid.",
+       "s": "Return to Elena with the clear liquid.",
+       "k": "talkToElenaInCellAgain",
+       "at": [
+        2574,
+        9714,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8792
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 26,
+     "do": [
+      {
+       "t": "Return to Edmond in East Ardougne.",
+       "s": "Return to Edmond in East Ardougne.",
+       "k": "talkToEdmondAfterFreeingElena",
+       "at": [
+        2566,
+        3337,
+        0
+       ],
+       "hl": {
+        "npc": [
+         6204
+        ]
+       }
+      },
+      {
+       "t": "Return to Edmond in East Ardougne.",
+       "s": "Return to Edmond in East Ardougne.",
+       "k": "goUpFromCastleBasementAgain",
+       "at": [
+        2565,
+        9711,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35792
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 28,
+     "do": [
+      {
+       "t": "Search the bed in the house west of the Mourner base.",
+       "s": "Search the bed in the house west of the Mourner base.",
+       "k": "searchBed",
+       "at": [
+        2533,
+        3333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37265
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 32,
+     "do": [
+      {
+       "t": "Search the bed in the house west of the Mourner base.",
+       "s": "Search the bed in the house west of the Mourner base.",
+       "k": "searchBed",
+       "at": [
+        2533,
+        3333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37265
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in the hideout.",
+       "s": "Talk to Elena in the hideout.",
+       "k": "talkToElenaInHideout",
+       "at": [
+        2545,
+        9746,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1151
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 40,
+     "do": [
+      {
+       "t": "Use a tinderbox on the grain in the West Ardougne council building.",
+       "s": "Use a tinderbox on the grain in the West Ardougne council building.",
+       "k": "useTinderboxOnGrain",
+       "at": [
+        2517,
+        3315,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37330
+        ]
+       }
+      },
+      {
+       "t": "Talk to the priest in West Ardougne.",
+       "s": "Talk to the priest in West Ardougne.",
+       "k": "talkToPriest",
+       "at": [
+        2527,
+        3287,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1137
+        ]
+       }
+      },
+      {
+       "t": "Use a tinderbox on the grain in the West Ardougne church.",
+       "s": "Use a tinderbox on the grain in the West Ardougne church.",
+       "k": "useTinderboxOnChurchGrain",
+       "at": [
+        2524,
+        3285,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37331
+        ]
+       }
+      },
+      {
+       "t": "Talk to Nurse Sarah in West Ardougne.",
+       "s": "Talk to Nurse Sarah in West Ardougne.",
+       "k": "talkToSarah",
+       "at": [
+        2517,
+        3274,
+        0
+       ],
+       "hl": {
+        "npc": [
+         1152
+        ]
+       }
+      },
+      {
+       "t": "Use a tinderbox on the grain outside the West Ardougne general store.",
+       "s": "Use a tinderbox on the grain outside the West Ardougne general store.",
+       "k": "useTinderboxOnSWGrain",
+       "at": [
+        2469,
+        3287,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37332
+        ]
+       }
+      },
+      {
+       "t": "Talk to Chadwell in the West Ardougne general store.",
+       "s": "Talk to Chadwell in the West Ardougne general store.",
+       "k": "talkToChadwell",
+       "at": [
+        2466,
+        3286,
+        0
+       ],
+       "hl": {
+        "npc": [
+         4527
+        ]
+       }
+      },
+      {
+       "t": "Talk to the silver merchant in the East Ardougne Market",
+       "s": "Talk to the silver merchant in the East Ardougne Market",
+       "k": "talkToSilverMerchant",
+       "at": [
+        2658,
+        3316,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8722
+        ]
+       }
+      },
+      {
+       "t": "Talk to the bakers in the East Ardougne Market.",
+       "s": "Talk to the bakers in the East Ardougne Market.",
+       "k": "talkToBaker2",
+       "at": [
+        2654,
+        3311,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8724
+        ]
+       }
+      },
+      {
+       "t": "Talk to the bakers in the East Ardougne Market",
+       "s": "Talk to the bakers in the East Ardougne Market",
+       "k": "talkToBaker1",
+       "at": [
+        2669,
+        3310,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8725
+        ]
+       }
+      },
+      {
+       "t": "Talk to the gem merchant in the East Ardougne Market.",
+       "s": "Talk to the gem merchant in the East Ardougne Market.",
+       "k": "talkToGemMerchant",
+       "at": [
+        2669,
+        3303,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8723
+        ]
+       }
+      },
+      {
+       "t": "Talk to the fur trader in the East Ardougne Market.",
+       "s": "Talk to the fur trader in the East Ardougne Market.",
+       "k": "talkToFurTrader",
+       "at": [
+        2666,
+        3295,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8727
+        ]
+       }
+      },
+      {
+       "t": "Talk to the spice seller in the East Ardougne Market.",
+       "s": "Talk to the spice seller in the East Ardougne Market.",
+       "k": "talkToSpiceSeller",
+       "at": [
+        2658,
+        3296,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8726
+        ]
+       }
+      },
+      {
+       "t": "Talk to the silk merchant in the East Ardougne Market.",
+       "s": "Talk to the silk merchant in the East Ardougne Market.",
+       "k": "talkToSilkMerchant",
+       "at": [
+        2656,
+        3301,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8728
+        ]
+       }
+      },
+      {
+       "t": "Talk to the town crier in the East Ardougne Market.",
+       "s": "Talk to the town crier in the East Ardougne Market.",
+       "k": "talkToTownCrier",
+       "at": [
+        2666,
+        3312,
+        0
+       ],
+       "hl": {
+        "npc": [
+         279
+        ]
+       }
+      },
+      {
+       "t": "Talk to Zenesha south of the East Ardougne Market.",
+       "s": "Talk to Zenesha south of the East Ardougne Market.",
+       "k": "talkToZenesha",
+       "at": [
+        2652,
+        3295,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8681
+        ]
+       }
+      },
+      {
+       "t": "Talk to the Estate Agent in East Ardougne.",
+       "s": "Talk to the Estate Agent in East Ardougne.",
+       "k": "talkToEstateAgent",
+       "at": [
+        2638,
+        3293,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3097
+        ]
+       }
+      },
+      {
+       "t": "Talk to Probita in East Ardougne.",
+       "s": "Talk to Probita in East Ardougne.",
+       "k": "talkToProbita",
+       "at": [
+        2621,
+        3293,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5906
+        ]
+       }
+      },
+      {
+       "t": "Talk to Aemad in the East Ardougne General Store.",
+       "s": "Talk to Aemad in the East Ardougne General Store.",
+       "k": "talkToAemad",
+       "at": [
+        2613,
+        3292,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8682
+        ]
+       }
+      },
+      {
+       "t": "Talk to the East Ardougne Priest.",
+       "s": "Talk to the East Ardougne Priest.",
+       "k": "talkToPriest2",
+       "at": [
+        2616,
+        3308,
+        0
+       ],
+       "hl": {
+        "npc": [
+         5417
+        ]
+       }
+      },
+      {
+       "t": "Talk to Doctor Orbon in the East Ardougne church.",
+       "s": "Talk to Doctor Orbon in the East Ardougne church.",
+       "k": "talkToOrbon",
+       "at": [
+        2616,
+        3308,
+        0
+       ],
+       "hl": {
+        "npc": [
+         3984
+        ]
+       }
+      },
+      {
+       "t": "Leave the hideout.",
+       "s": "Leave the hideout.",
+       "k": "leaveHideout",
+       "at": [
+        2546,
+        9744,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35799
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 42,
+     "do": [
+      {
+       "t": "Search the bed in the house west of the Mourner base.",
+       "s": "Search the bed in the house west of the Mourner base.",
+       "k": "searchBedAgain",
+       "at": [
+        2533,
+        3333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37265
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in the hideout, ready for a fight.",
+       "s": "Talk to Elena in the hideout, ready for a fight.",
+       "k": "talkToElenaForFight",
+       "at": [
+        2545,
+        9746,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      },
+      {
+       "t": "Kill the 10 mourners.",
+       "s": "Kill the 10 mourners.",
+       "k": "defeat10Mourners",
+       "at": [
+        2549,
+        3314,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8844
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 45,
+     "do": [
+      {
+       "t": "Search the bed in the house west of the Mourner base.",
+       "s": "Search the bed in the house west of the Mourner base.",
+       "k": "searchBedAgain",
+       "at": [
+        2533,
+        3333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37265
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in the hideout, ready for a fight.",
+       "s": "Talk to Elena in the hideout, ready for a fight.",
+       "k": "talkToElenaForFight",
+       "at": [
+        2545,
+        9746,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      },
+      {
+       "t": "Enter the Mourner HQ's basement.",
+       "s": "Enter the Mourner HQ's basement.",
+       "k": "mournerBattleGoDownTrapdoor",
+       "at": [
+        2542,
+        3327,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35815
+        ]
+       }
+      },
+      {
+       "t": "Kill the 11 mourners.",
+       "s": "Kill the 11 mourners.",
+       "k": "defeat11Mourners",
+       "at": [
+        2040,
+        4639,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8844
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 46,
+     "do": [
+      {
+       "t": "Search the bed in the house west of the Mourner base.",
+       "s": "Search the bed in the house west of the Mourner base.",
+       "k": "searchBedAgain",
+       "at": [
+        2533,
+        3333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37265
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in the hideout, ready for a fight.",
+       "s": "Talk to Elena in the hideout, ready for a fight.",
+       "k": "talkToElenaForEastArdyFight",
+       "at": [
+        2545,
+        9746,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      },
+      {
+       "t": "Defeat 15 knights in the courtyard and upstairs.",
+       "s": "Defeat 15 knights in the courtyard and upstairs.",
+       "k": "defeat15Knights",
+       "at": [
+        2585,
+        3297,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8849
+        ]
+       }
+      },
+      {
+       "t": "Defeat 15 knights in the courtyard and upstairs.",
+       "s": "Defeat 15 knights in the courtyard and upstairs.",
+       "k": "defeat15KnightsF1",
+       "at": [
+        2585,
+        3297,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8849
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 50,
+     "do": [
+      {
+       "t": "Search the bed in the house west of the Mourner base.",
+       "s": "Search the bed in the house west of the Mourner base.",
+       "k": "searchBedAgain",
+       "at": [
+        2533,
+        3333,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37265
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena and then go through the cutscene with Lathas.",
+       "s": "Talk to Elena and then go through the cutscene with Lathas.",
+       "k": "talkToLathasAfterFight",
+       "at": [
+        2545,
+        9746,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      },
+      {
+       "t": "Watch the cutscenes.",
+       "s": "Watch the cutscenes.",
+       "k": "watchArdyFightCutscene"
+      }
+     ]
+    },
+    {
+     "at": 56,
+     "do": [
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwyn",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 58,
+     "do": [
+      {
+       "t": "Go up to Ysgawyn in Lletya.",
+       "s": "Go up to Ysgawyn in Lletya.",
+       "k": "goUpToYsgawyn",
+       "at": [
+        2352,
+        3180,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8744
+        ]
+       }
+      },
+      {
+       "t": "Talk to Ysgawyn.",
+       "s": "Talk to Ysgawyn.",
+       "k": "talkToYsgawyn",
+       "at": [
+        2335,
+        3167,
+        1
+       ],
+       "hl": {
+        "npc": [
+         8814
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 59,
+     "do": [
+      {
+       "t": "Talk to Elena in the south west of Lletya.",
+       "s": "Talk to Elena in the south west of Lletya.",
+       "k": "talkToElenaInLletya",
+       "at": [
+        2324,
+        3152,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in the south west of Lletya.",
+       "s": "Talk to Elena in the south west of Lletya.",
+       "k": "goDownToElena",
+       "at": [
+        2352,
+        3180,
+        1
+       ],
+       "hl": {
+        "obj": [
+         8746
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 62,
+     "do": [
+      {
+       "t": "Talk to Arianwyn again.",
+       "s": "Talk to Arianwyn again.",
+       "k": "talkToArianwynAfterElena",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 64,
+     "do": [
+      {
+       "t": "Talk to Arianwyn after the meeting.",
+       "s": "Talk to Arianwyn after the meeting.",
+       "k": "talkToArianwynAfterMeeting",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 66,
+     "do": [
+      {
+       "t": "Board the log raft west of Almera.",
+       "s": "Board the log raft west of Almera",
+       "k": "boardRaft",
+       "at": [
+        2509,
+        3494,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1987
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the rock to the south.",
+       "s": "Use a rope on the rock to the south",
+       "k": "useRopeOnRock",
+       "at": [
+        2512,
+        3468,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1996
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the dead tree.",
+       "s": "Use a rope on the dead tree",
+       "k": "useRopeOnTree",
+       "at": [
+        2512,
+        3465,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2020
+        ]
+       }
+      },
+      {
+       "t": "Enter the falls.",
+       "s": "Enter the falls.",
+       "k": "enterFalls",
+       "at": [
+        2511,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2010
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the east room for a key.",
+       "s": "Search the crate in the east room for a key",
+       "k": "searchCrateForKey",
+       "at": [
+        2589,
+        9888,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1999
+        ]
+       }
+      },
+      {
+       "t": "Go through the doors from the west room.",
+       "s": "Go through the doors from the west room.",
+       "k": "enterBaxThroneRoom",
+       "at": [
+        2566,
+        9901,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2002
+        ]
+       }
+      },
+      {
+       "t": "Talk to Arianwyn.",
+       "s": "Talk to Arianwyn.",
+       "k": "talkToArianwynInBax",
+       "at": [
+        2603,
+        9905,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 68,
+     "do": [
+      {
+       "t": "Board the log raft west of Almera.",
+       "s": "Board the log raft west of Almera",
+       "k": "boardRaft",
+       "at": [
+        2509,
+        3494,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1987
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the rock to the south.",
+       "s": "Use a rope on the rock to the south",
+       "k": "useRopeOnRock",
+       "at": [
+        2512,
+        3468,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1996
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the dead tree.",
+       "s": "Use a rope on the dead tree",
+       "k": "useRopeOnTree",
+       "at": [
+        2512,
+        3465,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2020
+        ]
+       }
+      },
+      {
+       "t": "Enter the falls.",
+       "s": "Enter the falls.",
+       "k": "enterFalls",
+       "at": [
+        2511,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2010
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the east room for a key.",
+       "s": "Search the crate in the east room for a key",
+       "k": "searchCrateForKey",
+       "at": [
+        2589,
+        9888,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1999
+        ]
+       }
+      },
+      {
+       "t": "Go through the doors from the west room.",
+       "s": "Go through the doors from the west room.",
+       "k": "enterBaxThroneRoom",
+       "at": [
+        2566,
+        9901,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2002
+        ]
+       }
+      },
+      {
+       "t": "Solve the pillar puzzle.",
+       "s": "Solve the pillar puzzle.",
+       "k": "pillarPuzzle"
+      }
+     ]
+    },
+    {
+     "at": 70,
+     "do": [
+      {
+       "t": "Board the log raft west of Almera.",
+       "s": "Board the log raft west of Almera",
+       "k": "boardRaft",
+       "at": [
+        2509,
+        3494,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1987
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the rock to the south.",
+       "s": "Use a rope on the rock to the south",
+       "k": "useRopeOnRock",
+       "at": [
+        2512,
+        3468,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1996
+        ]
+       }
+      },
+      {
+       "t": "Use a rope on the dead tree.",
+       "s": "Use a rope on the dead tree",
+       "k": "useRopeOnTree",
+       "at": [
+        2512,
+        3465,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2020
+        ]
+       }
+      },
+      {
+       "t": "Enter the falls.",
+       "s": "Enter the falls.",
+       "k": "enterFalls",
+       "at": [
+        2511,
+        3464,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2010
+        ]
+       }
+      },
+      {
+       "t": "Search the crate in the east room for a key.",
+       "s": "Search the crate in the east room for a key",
+       "k": "searchCrateForKey",
+       "at": [
+        2589,
+        9888,
+        0
+       ],
+       "hl": {
+        "obj": [
+         1999
+        ]
+       }
+      },
+      {
+       "t": "Go through the doors from the west room.",
+       "s": "Go through the doors from the west room.",
+       "k": "enterBaxThroneRoom",
+       "at": [
+        2566,
+        9901,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2002
+        ]
+       }
+      },
+      {
+       "t": "Talk to Baxtorian.",
+       "s": "Talk to Baxtorian.",
+       "k": "talkToBax",
+       "at": [
+        2605,
+        9915,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 72,
+     "do": [
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwynAfterBax",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 74,
+     "do": [
+      {
+       "t": "Talk to Elena in the south west of Lletya.",
+       "s": "Talk to Elena in the south west of Lletya.",
+       "k": "talkToElenaAfterBax",
+       "at": [
+        2324,
+        3152,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 76,
+     "do": [
+      {
+       "t": "Plant a cadantine seed in the Lletya farm patch.",
+       "s": "Plant a cadantine seed in the Lletya farm patch.",
+       "k": "plantCadantine",
+       "at": [
+        2322,
+        3152,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37270
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 78,
+     "do": [
+      {
+       "t": "Talk to Baxtorian in Lletya.",
+       "s": "Talk to Baxtorian in Lletya.",
+       "k": "talkToBaxInLletya",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 80,
+     "do": [
+      {
+       "t": "Talk to Baxtorian in Lletya.",
+       "s": "Talk to Baxtorian in Lletya.",
+       "k": "talkToBaxInLletya",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      },
+      {
+       "t": "Talk to Eluned in Lletya.",
+       "s": "Talk to Eluned in Lletya.",
+       "k": "talkToElunedWithSeed",
+       "at": [
+        2322,
+        3160,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8767
+        ]
+       }
+      },
+      {
+       "t": "Rub the crystal seed to teleport.",
+       "s": "Rub the crystal seed to teleport.",
+       "k": "rubCrystal"
+      },
+      {
+       "t": "Talk to the Mysterious Figure.",
+       "s": "Talk to the Mysterious Figure.",
+       "k": "talkToFigure",
+       "at": [
+        3051,
+        4486,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8897
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 82,
+     "do": [
+      {
+       "t": "Talk to Baxtorian in Lletya about Trahaearn.",
+       "s": "Talk to Baxtorian in Lletya about Trahaearn.",
+       "k": "talkToBaxAfterValley",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      },
+      {
+       "t": "Enter the cave to the Underground Pass from the Elven Lands entrance.",
+       "s": "Enter the cave to the Underground Pass from the Elven Lands entrance.",
+       "k": "enterCaveToWell",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Use a pickaxe on the wall south of the Well of Voyage.",
+       "s": "Use a pickaxe on the wall south of the Well of Voyage.",
+       "k": "usePickaxeOnWall",
+       "at": [
+        2341,
+        9616,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37271
+        ]
+       }
+      },
+      {
+       "t": "Enter the hole in the wall.",
+       "s": "Enter the hole in the wall.",
+       "k": "enterCrevice",
+       "at": [
+        2341,
+        9616,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37271
+        ]
+       }
+      },
+      {
+       "t": "Use a hammer on the elderly elf.",
+       "s": "Use a hammer on the elderly elf.",
+       "k": "useHammerOnExoskeleton",
+       "at": [
+        2334,
+        9574,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8893
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Tangwen Trahararn.",
+       "s": "Talk to Lady Tangwen Trahararn.",
+       "k": "talkToTrahaearn",
+       "at": [
+        2334,
+        9574,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8892
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 84,
+     "do": [
+      {
+       "t": "Return to Elena in the south west of Lletya.",
+       "s": "Return to Elena in the south west of Lletya.",
+       "k": "talkToElenaAfterTra",
+       "at": [
+        2324,
+        3152,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 86,
+     "do": [
+      {
+       "t": "Return to Elena in the south west of Lletya.",
+       "s": "Return to Elena in the south west of Lletya.",
+       "k": "talkToElenaAfterTra",
+       "at": [
+        2324,
+        3152,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      },
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwynAfterTra",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      },
+      {
+       "t": "Use a pestle and mortar on the crystal.",
+       "s": "Use a pestle and mortar on the crystal.",
+       "k": "usePestleOnCrystal"
+      },
+      {
+       "t": "Add the cadantine to a vial of water.",
+       "s": "Add the cadantine to a vial of water.",
+       "k": "useCadantineOnVial"
+      },
+      {
+       "t": "Add the crystal dust to a cadantine potion.",
+       "s": "Add the crystal dust to a cadantine potion.",
+       "k": "useDustOnVial"
+      },
+      {
+       "t": "Bring the potion to Arianwyn.",
+       "s": "Bring the potion to Arianwyn.",
+       "k": "talkToArianwynAfterPotion",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 88,
+     "do": [
+      {
+       "t": "Talk to Arianwyn.",
+       "s": "Talk to Arianwyn.",
+       "k": "talkToArianwynAfterGivingPotion",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 90,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 92,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Touch the seal on the 1st floor.",
+       "s": "Touch the seal on the 1st floor.",
+       "k": "touchSeal",
+       "at": [
+        2623,
+        6135,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35467
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 94,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Open the Seal of Ithell on the 1st floor.",
+       "s": "Open the Seal of Ithell on the 1st floor.",
+       "k": "openSealOfIthell",
+       "at": [
+        2676,
+        6102,
+        1
+       ],
+       "hl": {
+        "obj": [
+         36730
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 95,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Ithell.",
+       "s": "Touch the Seal of Ithell.",
+       "k": "touchIthellSeal",
+       "at": [
+        2676,
+        6102,
+        1
+       ],
+       "hl": {
+        "obj": [
+         36730
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 96,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs down to the ground floor.",
+       "s": "Climb the central stairs down to the ground floor.",
+       "k": "goF1ToF0",
+       "at": [
+        2626,
+        6153,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Collect 7 mirrors and a red crystal from the dispenser in the central room.",
+       "s": "Take 7 mirrors and a red crystal from the central dispenser.",
+       "k": "cadarnPuzzle.collectMirrors",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "cadarnPuzzle.p1Pillar1",
+       "at": [
+        2609,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35287
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light down.",
+       "s": "Mirror on the pillar to the east; light down.",
+       "k": "cadarnPuzzle.p1Pillar2",
+       "at": [
+        2623,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35293
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar near the stairs; light south.",
+       "s": "Mirror on the pillar near the stairs; light south.",
+       "k": "cadarnPuzzle.p1Pillar3",
+       "at": [
+        2623,
+        6158,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36705
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "cadarnPuzzle.p1Pillar4",
+       "at": [
+        2623,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35151
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "cadarnPuzzle.p1Pillar5",
+       "at": [
+        2609,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35145
+        ]
+       }
+      },
+      {
+       "t": "Add the red crystal to the pillar to the south.",
+       "s": "Add the red crystal to the pillar to the south.",
+       "k": "cadarnPuzzle.p1Pillar6",
+       "at": [
+        2609,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35144
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light east.",
+       "s": "Mirror on the pillar to the south; light east.",
+       "k": "cadarnPuzzle.p1Pillar7",
+       "at": [
+        2609,
+        6102,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35143
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light south to the seal.",
+       "s": "Mirror on the pillar to the east; light south to the seal.",
+       "k": "cadarnPuzzle.p1Pillar8",
+       "at": [
+        2623,
+        6102,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35149
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 97,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs down to the ground floor.",
+       "s": "Climb the central stairs down to the ground floor.",
+       "k": "goF1ToF0",
+       "at": [
+        2626,
+        6153,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Cadarn.",
+       "s": "Touch the Seal of Cadarn.",
+       "k": "touchCadarnSeal",
+       "at": [
+        2623,
+        6097,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36725
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 98,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Collect all the items from the dispenser in the central room.",
+       "s": "Collect all the items from the dispenser in the central room.",
+       "k": "crwysLightPuzzle.collectMirrors",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the dispenser in the central room.",
+       "s": "Pull the lever in the dispenser in the central room.",
+       "k": "crwysLightPuzzle.resetPuzzle",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "crwysLightPuzzle.p1Pillar1",
+       "at": [
+        2609,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35286
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "crwysLightPuzzle.p1Pillar2",
+       "at": [
+        2595,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35276
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "crwysLightPuzzle.p1Pillar3",
+       "at": [
+        2595,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35277
+        ]
+       }
+      },
+      {
+       "t": "Add a fractured crystal to the pillar to the west.",
+       "s": "Add a fractured crystal to the pillar to the west.",
+       "k": "crwysLightPuzzle.p1Pillar4",
+       "at": [
+        2581,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35266
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "crwysLightPuzzle.p1Pillar5",
+       "at": [
+        2567,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35257
+        ]
+       }
+      },
+      {
+       "t": "Add a green crystal to the pillar to the north.",
+       "s": "Add a green crystal to the pillar to the north.",
+       "k": "crwysLightPuzzle.p1Pillar6",
+       "at": [
+        2567,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35258
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the north pillar; light down.",
+       "s": "Mirror on the north pillar; light down.",
+       "k": "crwysLightPuzzle.p1Pillar7",
+       "at": [
+        2567,
+        6200,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35259
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "crwysLightPuzzle.talkToAmlodd",
+       "at": [
+        2353,
+        3179,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs down to the 1st floor.",
+       "s": "Climb the north-west stairs down to the 1st floor.",
+       "k": "crwysLightPuzzle.goF2ToF1",
+       "at": [
+        2581,
+        6203,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs down to the ground floor.",
+       "s": "Climb the north-west stairs down to the ground floor.",
+       "k": "crwysLightPuzzle.goF1ToF0",
+       "at": [
+        2581,
+        6203,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar in the north-west; light east.",
+       "s": "Mirror on the pillar in the north-west; light east.",
+       "k": "crwysLightPuzzle.p1Pillar8",
+       "at": [
+        2567,
+        6200,
+        0
+       ],
+       "hl": {
+        "obj": [
+         3361
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light up.",
+       "s": "Mirror on the pillar to the east; light up.",
+       "k": "crwysLightPuzzle.p1Pillar9",
+       "at": [
+        2581,
+        6200,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8806
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs up to the 1st floor.",
+       "s": "Climb the north-west stairs up to the 1st floor.",
+       "k": "crwysLightPuzzle.goF0ToF1",
+       "at": [
+        2581,
+        6203,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Add the cyan crystal to the pillar next to the stairs.",
+       "s": "Add the cyan crystal to the pillar next to the stairs.",
+       "k": "crwysLightPuzzle.p1Pillar10",
+       "at": [
+        2581,
+        6200,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35270
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs up to the 2nd floor.",
+       "s": "Climb the north-west stairs up to the 2nd floor.",
+       "k": "crwysLightPuzzle.goF1ToF2",
+       "at": [
+        2581,
+        6203,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar near the stairs; light south.",
+       "s": "Mirror on the pillar near the stairs; light south.",
+       "k": "crwysLightPuzzle.p1Pillar11",
+       "at": [
+        2581,
+        6200,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35092
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light down.",
+       "s": "Mirror on the pillar to the south; light down.",
+       "k": "crwysLightPuzzle.p1Pillar12",
+       "at": [
+        2581,
+        6186,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35091
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light south.",
+       "s": "Mirror on the pillar to the south; light south.",
+       "k": "crwysLightPuzzle.p1Pillar13",
+       "at": [
+        2581,
+        6186,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35268
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 99,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Crwys.",
+       "s": "Touch the Seal of Crwys.",
+       "k": "touchCrwysSeal",
+       "at": [
+        2576,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         36726
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 100,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Collect all the items from the dispenser in the central room.",
+       "s": "Collect all the items from the dispenser in the central room.",
+       "k": "amloddLightPuzzle.collectMirrors",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Add a fractured crystal to the pillar to the north.",
+       "s": "Add a fractured crystal to the pillar to the north.",
+       "k": "amloddLightPuzzle.p1Pillar1",
+       "at": [
+        2609,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35286
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "amloddLightPuzzle.p1Pillar2",
+       "at": [
+        2595,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35276
+        ]
+       }
+      },
+      {
+       "t": "Add a red crystal to the pillar to the north.",
+       "s": "Add a red crystal to the pillar to the north.",
+       "k": "amloddLightPuzzle.p1Pillar3",
+       "at": [
+        2595,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35277
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "amloddLightPuzzle.p1Pillar4",
+       "at": [
+        2595,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35278
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light north.",
+       "s": "Mirror on the pillar to the east; light north.",
+       "k": "amloddLightPuzzle.p1Pillar5",
+       "at": [
+        2609,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35288
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "amloddLightPuzzle.p1Pillar6",
+       "at": [
+        2609,
+        6186,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35289
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light down.",
+       "s": "Mirror on the pillar to the west; light down.",
+       "k": "amloddLightPuzzle.p1Pillar7",
+       "at": [
+        2595,
+        6186,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35279
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "amloddLightPuzzle.talkToAmlodd",
+       "at": [
+        2353,
+        3179,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs down to the 1st floor.",
+       "s": "Climb the north-west stairs down to the 1st floor.",
+       "k": "amloddLightPuzzle.goF2ToF1NW",
+       "at": [
+        2581,
+        6203,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs down to the ground floor.",
+       "s": "Climb the north-west stairs down to the ground floor.",
+       "k": "amloddLightPuzzle.goF1ToF0NW",
+       "at": [
+        2581,
+        6203,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar under the light; light south.",
+       "s": "Mirror on the pillar under the light; light south.",
+       "k": "amloddLightPuzzle.p1Pillar8",
+       "at": [
+        2595,
+        6186,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36701
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs up to the 1st floor.",
+       "s": "Climb the north-west stairs up to the 1st floor.",
+       "k": "amloddLightPuzzle.goF0ToF1NW",
+       "at": [
+        2581,
+        6203,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar north of the fractured crystal; light east.",
+       "s": "Mirror on the pillar north of the fractured crystal; light east.",
+       "k": "amloddLightPuzzle.p1Pillar9",
+       "at": [
+        2609,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35287
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light down.",
+       "s": "Mirror on the pillar to the east; light down.",
+       "k": "amloddLightPuzzle.p1Pillar10",
+       "at": [
+        2623,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35293
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar near the stairs; light south.",
+       "s": "Mirror on the pillar near the stairs; light south.",
+       "k": "amloddLightPuzzle.p1Pillar11",
+       "at": [
+        2623,
+        6158,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36705
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "amloddLightPuzzle.p1Pillar12",
+       "at": [
+        2623,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35151
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "amloddLightPuzzle.p1Pillar13",
+       "at": [
+        2609,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35145
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "amloddLightPuzzle.p1Pillar14",
+       "at": [
+        2609,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35144
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "amloddLightPuzzle.p1Pillar15",
+       "at": [
+        2595,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35138
+        ]
+       }
+      },
+      {
+       "t": "Add a green crystal to the pillar to the north.",
+       "s": "Add a green crystal to the pillar to the north.",
+       "k": "amloddLightPuzzle.p1Pillar16",
+       "at": [
+        2595,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35139
+        ]
+       }
+      },
+      {
+       "t": "Add a yellow crystal to the pillar to the north.",
+       "s": "Add a yellow crystal to the pillar to the north.",
+       "k": "amloddLightPuzzle.p1Pillar17",
+       "at": [
+        2595,
+        6144,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35140
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "amloddLightPuzzle.p1Pillar18",
+       "at": [
+        2595,
+        6158,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35141
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "amloddLightPuzzle.p1Pillar19",
+       "at": [
+        2595,
+        6172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35142
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light south.",
+       "s": "Mirror on the pillar to the east; light south.",
+       "k": "amloddLightPuzzle.p1Pillar20",
+       "at": [
+        2609,
+        6172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35148
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the dispenser in the central room.",
+       "s": "Pull the lever in the dispenser in the central room.",
+       "k": "amloddLightPuzzle.resetPuzzle",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 101,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs down to the ground floor.",
+       "s": "Climb the central stairs down to the ground floor.",
+       "k": "goF1ToF0",
+       "at": [
+        2626,
+        6153,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Amlodd.",
+       "s": "Touch the Seal of Amlodd.",
+       "k": "touchAmloddSeal",
+       "at": [
+        2614,
+        6158,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36727
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 102,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Collect all the items from the dispenser in the central room.",
+       "s": "Collect all the items from the dispenser in the central room.",
+       "k": "meilyrLightPuzzle.collectMirrors",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "meilyrLightPuzzle.p1Pillar1",
+       "at": [
+        2609,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35287
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light down.",
+       "s": "Mirror on the pillar to the east; light down.",
+       "k": "meilyrLightPuzzle.p1Pillar2",
+       "at": [
+        2623,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35293
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar near the stairs; light south.",
+       "s": "Mirror on the pillar near the stairs; light south.",
+       "k": "meilyrLightPuzzle.p1Pillar3",
+       "at": [
+        2623,
+        6158,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36705
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "meilyrLightPuzzle.p1Pillar4",
+       "at": [
+        2623,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35151
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "meilyrLightPuzzle.p1Pillar5",
+       "at": [
+        2609,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35145
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "meilyrLightPuzzle.p1Pillar6",
+       "at": [
+        2609,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35144
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "meilyrLightPuzzle.p1Pillar7",
+       "at": [
+        2595,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35138
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "meilyrLightPuzzle.p1Pillar8",
+       "at": [
+        2595,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35139
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "meilyrLightPuzzle.talkToAmlodd",
+       "at": [
+        2353,
+        3179,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "meilyrLightPuzzle.f0ToF1Middle",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs down to the ground floor.",
+       "s": "Climb the south-west stairs down to the ground floor.",
+       "k": "meilyrLightPuzzle.f1ToF0SW",
+       "at": [
+        2584,
+        6123,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to the marked pillar. Rotate it to point the light north.",
+       "s": "Add a mirror to the marked pillar. Rotate it to point the light north.",
+       "k": "meilyrLightPuzzle.p1Pillar9",
+       "at": [
+        2581,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35137
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light up.",
+       "s": "Mirror on the pillar to the north; light up.",
+       "k": "meilyrLightPuzzle.p1Pillar10",
+       "at": [
+        2581,
+        6144,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8802
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 1st floor.",
+       "s": "Climb the south-west stairs up to the 1st floor.",
+       "k": "meilyrLightPuzzle.f0ToF1SW",
+       "at": [
+        2584,
+        6137,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs down to the 1st floor.",
+       "s": "Climb the north-west stairs down to the 1st floor.",
+       "k": "meilyrLightPuzzle.f2ToF1NW",
+       "at": [
+        2581,
+        6203,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Add a red crystal to the pillar to the north.",
+       "s": "Add a red crystal to the pillar to the north.",
+       "k": "meilyrLightPuzzle.p1Pillar11",
+       "at": [
+        2581,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35264
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 2nd floor.",
+       "s": "Climb the south-west stairs up to the 2nd floor.",
+       "k": "meilyrLightPuzzle.f1ToF2SW",
+       "at": [
+        2584,
+        6137,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light north.",
+       "s": "Mirror on the pillar to the north; light north.",
+       "k": "meilyrLightPuzzle.p1Pillar12",
+       "at": [
+        2581,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35089
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "meilyrLightPuzzle.f2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs down to the 1st floor.",
+       "s": "Climb the south-west stairs down to the 1st floor.",
+       "k": "meilyrLightPuzzle.f2ToF1SW",
+       "at": [
+        2584,
+        6137,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to a pillar to the east. Rotate it to point the light up.",
+       "s": "Add a mirror to a pillar to the east. Rotate it to point the light up.",
+       "k": "meilyrLightPuzzle.p1Pillar13",
+       "at": [
+        2637,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35303
+        ]
+       }
+      },
+      {
+       "t": "Climb the eastern stairs up to the 2nd floor.",
+       "s": "Climb the eastern stairs up to the 2nd floor.",
+       "k": "meilyrLightPuzzle.f1ToF2E",
+       "at": [
+        2682,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "meilyrLightPuzzle.p1Pillar14",
+       "at": [
+        2637,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35108
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "meilyrLightPuzzle.p1Pillar15",
+       "at": [
+        2637,
+        6158,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35109
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs up to the 2nd floor.",
+       "s": "Climb the north-west stairs up to the 2nd floor.",
+       "k": "meilyrLightPuzzle.f1ToF2NW",
+       "at": [
+        2581,
+        6203,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Climb the eastern stairs down to the 1st floor.",
+       "s": "Climb the eastern stairs down to the 1st floor.",
+       "k": "meilyrLightPuzzle.f2ToF1E",
+       "at": [
+        2682,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb across the books to the south east.",
+       "s": "Climb across the books to the south east.",
+       "k": "meilyrLightPuzzle.climbAcrossBooks",
+       "at": [
+        2598,
+        6173,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35078
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the marked pillar (over the floating books); light north.",
+       "s": "Mirror on the marked pillar (over the floating books); light north.",
+       "k": "meilyrLightPuzzle.p1Pillar16",
+       "at": [
+        2609,
+        6158,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35101
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "meilyrLightPuzzle.p1Pillar17",
+       "at": [
+        2609,
+        6172,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35102
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "meilyrLightPuzzle.p1Pillar18",
+       "at": [
+        2595,
+        6172,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35095
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "meilyrLightPuzzle.p1Pillar19",
+       "at": [
+        2595,
+        6158,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35094
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the dispenser in the central room.",
+       "s": "Pull the lever in the dispenser in the central room.",
+       "k": "meilyrLightPuzzle.resetPuzzle",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 103,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs up to the 2nd floor.",
+       "s": "Climb the north-west stairs up to the 2nd floor.",
+       "k": "goF1ToF2NW",
+       "at": [
+        2581,
+        6203,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Meilyr.",
+       "s": "Touch the Seal of Meilyr.",
+       "k": "touchMeilyrSeal",
+       "at": [
+        2581,
+        6163,
+        2
+       ],
+       "hl": {
+        "obj": [
+         36731
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 104,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Collect all the items from the dispenser in the central room.",
+       "s": "Collect all the items from the dispenser in the central room.",
+       "k": "hefinLightPuzzle.collectMirrors",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "hefinLightPuzzle.p1Pillar1",
+       "at": [
+        2609,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35287
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light down.",
+       "s": "Mirror on the pillar to the east; light down.",
+       "k": "hefinLightPuzzle.p1Pillar2",
+       "at": [
+        2623,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35293
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar near the stairs; light south.",
+       "s": "Mirror on the pillar near the stairs; light south.",
+       "k": "hefinLightPuzzle.p1Pillar3",
+       "at": [
+        2623,
+        6158,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36705
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "hefinLightPuzzle.p1Pillar4",
+       "at": [
+        2623,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35151
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "hefinLightPuzzle.p1Pillar5",
+       "at": [
+        2609,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35145
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "hefinLightPuzzle.p1Pillar6",
+       "at": [
+        2609,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35144
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "hefinLightPuzzle.p1Pillar7",
+       "at": [
+        2595,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35138
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "hefinLightPuzzle.p1Pillar8",
+       "at": [
+        2595,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35139
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south-west; light south.",
+       "s": "Mirror on the pillar to the south-west; light south.",
+       "k": "hefinLightPuzzle.p1Pillar9",
+       "at": [
+        2595,
+        6102,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35273
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "hefinLightPuzzle.p1Pillar10",
+       "at": [
+        2595,
+        6088,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35272
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "hefinLightPuzzle.p1Pillar11",
+       "at": [
+        2567,
+        6088,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35251
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the north pillar; light down.",
+       "s": "Mirror on the north pillar; light down.",
+       "k": "hefinLightPuzzle.p1Pillar12",
+       "at": [
+        2567,
+        6116,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35253
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "hefinLightPuzzle.talkToAmlodd",
+       "at": [
+        2353,
+        3179,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "hefinLightPuzzle.f0ToF1Middle",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs down to the ground floor.",
+       "s": "Climb the south-west stairs down to the ground floor.",
+       "k": "hefinLightPuzzle.f1ToF0SW",
+       "at": [
+        2584,
+        6123,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south-west; light east.",
+       "s": "Mirror on the pillar to the south-west; light east.",
+       "k": "hefinLightPuzzle.p1Pillar13",
+       "at": [
+        2567,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2067
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light up.",
+       "s": "Mirror on the pillar to the east; light up.",
+       "k": "hefinLightPuzzle.p1Pillar14",
+       "at": [
+        2581,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8799
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to the marked pillar. Rotate it to point the light north.",
+       "s": "Add a mirror to the marked pillar. Rotate it to point the light north.",
+       "k": "hefinLightPuzzle.p1Pillar15",
+       "at": [
+        2581,
+        6130,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35137
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "hefinLightPuzzle.p1Pillar16",
+       "at": [
+        2581,
+        6144,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8802
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light up.",
+       "s": "Mirror on the pillar to the west; light up.",
+       "k": "hefinLightPuzzle.p1Pillar17",
+       "at": [
+        2567,
+        6144,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2535
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 1st floor.",
+       "s": "Climb the south-west stairs up to the 1st floor.",
+       "k": "hefinLightPuzzle.f0ToF1SW",
+       "at": [
+        2584,
+        6137,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 2nd floor.",
+       "s": "Climb the south-west stairs up to the 2nd floor.",
+       "k": "hefinLightPuzzle.f1ToF2SW",
+       "at": [
+        2584,
+        6137,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light north.",
+       "s": "Mirror on the pillar to the south; light north.",
+       "k": "hefinLightPuzzle.p1Pillar18",
+       "at": [
+        2581,
+        6116,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35087
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "hefinLightPuzzle.p1Pillar19",
+       "at": [
+        2581,
+        6130,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35088
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north-west; light south.",
+       "s": "Mirror on the pillar to the north-west; light south.",
+       "k": "hefinLightPuzzle.p1Pillar20",
+       "at": [
+        2567,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35084
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the dispenser in the central room.",
+       "s": "Pull the lever in the dispenser in the central room.",
+       "k": "hefinLightPuzzle.resetPuzzle",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 105,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 2nd floor.",
+       "s": "Climb the south-west stairs up to the 2nd floor.",
+       "k": "goF1ToF2SW",
+       "at": [
+        2584,
+        6137,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Hefin.",
+       "s": "Touch the Seal of Hefin.",
+       "k": "touchHefinSeal",
+       "at": [
+        2562,
+        6130,
+        2
+       ],
+       "hl": {
+        "obj": [
+         36728
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 106,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Collect all the items from the dispenser in the central room.",
+       "s": "Collect all the items from the dispenser in the central room.",
+       "k": "trahaearnLightPuzzle.collectMirrors",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south-west; light south.",
+       "s": "Mirror on the pillar to the south-west; light south.",
+       "k": "trahaearnLightPuzzle.p1Pillar1",
+       "at": [
+        2595,
+        6102,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35273
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light west.",
+       "s": "Mirror on the pillar to the south; light west.",
+       "k": "trahaearnLightPuzzle.p1Pillar2",
+       "at": [
+        2595,
+        6088,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35272
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "trahaearnLightPuzzle.p1Pillar3",
+       "at": [
+        2567,
+        6088,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35251
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the north pillar; light down.",
+       "s": "Mirror on the north pillar; light down.",
+       "k": "trahaearnLightPuzzle.p1Pillar4",
+       "at": [
+        2567,
+        6116,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35253
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "trahaearnLightPuzzle.talkToAmlodd",
+       "at": [
+        2353,
+        3179,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f0ToF1Middle",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs down to the ground floor.",
+       "s": "Climb the south-west stairs down to the ground floor.",
+       "k": "trahaearnLightPuzzle.f1ToF0SW",
+       "at": [
+        2584,
+        6123,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south-west; light east.",
+       "s": "Mirror on the pillar to the south-west; light east.",
+       "k": "trahaearnLightPuzzle.p1Pillar5",
+       "at": [
+        2567,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         2067
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light up.",
+       "s": "Mirror on the pillar to the east; light up.",
+       "k": "trahaearnLightPuzzle.p1Pillar6",
+       "at": [
+        2581,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8799
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 1st floor.",
+       "s": "Climb the south-west stairs up to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f0ToF1SW",
+       "at": [
+        2584,
+        6123,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 2nd floor.",
+       "s": "Climb the south-west stairs up to the 2nd floor.",
+       "k": "trahaearnLightPuzzle.f1ToF2SW",
+       "at": [
+        2584,
+        6123,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35389
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light north.",
+       "s": "Mirror on the pillar to the south; light north.",
+       "k": "trahaearnLightPuzzle.p1Pillar7",
+       "at": [
+        2581,
+        6116,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35087
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "trahaearnLightPuzzle.p1Pillar8",
+       "at": [
+        2581,
+        6130,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35088
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-east stairs up to the 2nd floor.",
+       "s": "Climb the south-east stairs up to the 2nd floor.",
+       "k": "trahaearnLightPuzzle.f1ToF2SE",
+       "at": [
+        2674,
+        6108,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the eastern stairs down to the 1st floor.",
+       "s": "Climb the eastern stairs down to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f2ToF1E",
+       "at": [
+        2682,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs down to the 1st floor.",
+       "s": "Climb the south-west stairs down to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f2ToF1SW",
+       "at": [
+        2584,
+        6123,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs down to the 1st floor.",
+       "s": "Climb the north-west stairs down to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f2ToF1NW",
+       "at": [
+        2581,
+        6203,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb across the books to the west.",
+       "s": "Climb across the books to the west.",
+       "k": "trahaearnLightPuzzle.climbBooks",
+       "at": [
+        2648,
+        6101,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35078
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north-west; light south.",
+       "s": "Mirror on the pillar to the north-west; light south.",
+       "k": "trahaearnLightPuzzle.p1Pillar9",
+       "at": [
+        2609,
+        6130,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35099
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light east.",
+       "s": "Mirror on the pillar to the south; light east.",
+       "k": "trahaearnLightPuzzle.p1Pillar10",
+       "at": [
+        2609,
+        6102,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35098
+        ]
+       }
+      },
+      {
+       "t": "Add a blue crystal in the pillar to the east.",
+       "s": "Add a blue crystal in the pillar to the east.",
+       "k": "trahaearnLightPuzzle.p1Pillar11",
+       "at": [
+        2637,
+        6102,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35106
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light south.",
+       "s": "Mirror on the pillar to the east; light south.",
+       "k": "trahaearnLightPuzzle.p1Pillar12",
+       "at": [
+        2651,
+        6102,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35114
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light east.",
+       "s": "Mirror on the pillar to the south; light east.",
+       "k": "trahaearnLightPuzzle.p1Pillar13",
+       "at": [
+        2651,
+        6094,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35113
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light north.",
+       "s": "Mirror on the pillar to the east; light north.",
+       "k": "trahaearnLightPuzzle.p1Pillar14",
+       "at": [
+        2665,
+        6094,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35122
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "trahaearnLightPuzzle.p1Pillar15",
+       "at": [
+        2665,
+        6110,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35123
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "trahaearnLightPuzzle.p1Pillar16",
+       "at": [
+        2651,
+        6110,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35115
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs up to the 1st floor.",
+       "s": "Climb the north-west stairs up to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f0ToF1NW",
+       "at": [
+        2581,
+        6203,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-east stairs down to the 1st floor.",
+       "s": "Climb the south-east stairs down to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f2ToF1SE",
+       "at": [
+        2674,
+        6108,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to the marked pillar. Rotate it to point the light north.",
+       "s": "Add a mirror to the marked pillar. Rotate it to point the light north.",
+       "k": "trahaearnLightPuzzle.p1Pillar17",
+       "at": [
+        2651,
+        6130,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35312
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "trahaearnLightPuzzle.p1Pillar18",
+       "at": [
+        2651,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35313
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light up.",
+       "s": "Mirror on the pillar to the east; light up.",
+       "k": "trahaearnLightPuzzle.p1Pillar19",
+       "at": [
+        2665,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35320
+        ]
+       }
+      },
+      {
+       "t": "Climb the eastern stairs up to the 2nd floor.",
+       "s": "Climb the eastern stairs up to the 2nd floor.",
+       "k": "trahaearnLightPuzzle.f1ToF2E",
+       "at": [
+        2682,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "trahaearnLightPuzzle.f2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light east.",
+       "s": "Mirror on the pillar to the west; light east.",
+       "k": "trahaearnLightPuzzle.p1Pillar20",
+       "at": [
+        2665,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35125
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light north.",
+       "s": "Mirror on the pillar to the east; light north.",
+       "k": "trahaearnLightPuzzle.p1Pillar21",
+       "at": [
+        2679,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35130
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "trahaearnLightPuzzle.p1Pillar22",
+       "at": [
+        2679,
+        6158,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35131
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "trahaearnLightPuzzle.p1Pillar23",
+       "at": [
+        2651,
+        6158,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35118
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the dispenser in the central room.",
+       "s": "Pull the lever in the dispenser in the central room.",
+       "k": "trahaearnLightPuzzle.resetPuzzle",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 107,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the eastern stairs up to the 2nd floor.",
+       "s": "Climb the eastern stairs up to the 2nd floor.",
+       "k": "goF1ToF2E",
+       "at": [
+        2682,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Trahaearn.",
+       "s": "Touch the Seal of Trahaearn.",
+       "k": "touchTrahaearnSeal",
+       "at": [
+        2646,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         36732
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 108,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Collect all the items from the dispenser in the central room.",
+       "s": "Collect all the items from the dispenser in the central room.",
+       "k": "iorwerthLightPuzzle.collectMirrors",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      },
+      {
+       "t": "Add a cyan crystal to a pillar to the north east.",
+       "s": "Add a cyan crystal to a pillar to the north east.",
+       "k": "iorwerthLightPuzzle.p1Pillar1",
+       "at": [
+        2637,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35303
+        ]
+       }
+      },
+      {
+       "t": "Add a blue crystal to a pillar to the north.",
+       "s": "Add a blue crystal to a pillar to the north.",
+       "k": "iorwerthLightPuzzle.p1Pillar2",
+       "at": [
+        2637,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35305
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar in the north-east room; light west.",
+       "s": "Mirror on the pillar in the north-east room; light west.",
+       "k": "iorwerthLightPuzzle.p1Pillar3",
+       "at": [
+        2637,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35306
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light down.",
+       "s": "Mirror on the pillar to the west; light down.",
+       "k": "iorwerthLightPuzzle.p1Pillar4",
+       "at": [
+        2623,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35294
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "iorwerthLightPuzzle.talkToAmlodd",
+       "at": [
+        2353,
+        3179,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f0ToF1Middle",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs up to the 1st floor.",
+       "s": "Climb the south-west stairs up to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f0ToF1SW",
+       "at": [
+        2584,
+        6123,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-east stairs down to the ground floor.",
+       "s": "Climb the north-east stairs down to the ground floor.",
+       "k": "iorwerthLightPuzzle.f1ToF0NE",
+       "at": [
+        2640,
+        6166,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the eastern stairs down to the 1st floor.",
+       "s": "Climb the eastern stairs down to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f2ToF1E",
+       "at": [
+        2682,
+        6144,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-east stairs down to the 1st floor.",
+       "s": "Climb the south-east stairs down to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f2ToF1SE",
+       "at": [
+        2674,
+        6108,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the south-west stairs down to the 1st floor.",
+       "s": "Climb the south-west stairs down to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f2ToF1SW",
+       "at": [
+        2584,
+        6123,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs down to the 1st floor.",
+       "s": "Climb the north-west stairs down to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f2ToF1NW",
+       "at": [
+        2581,
+        6203,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar5",
+       "at": [
+        2623,
+        6172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36707
+        ]
+       }
+      },
+      {
+       "t": "Add the fractured crystal to a pillar to the north.",
+       "s": "Add the fractured crystal to a pillar to the north.",
+       "k": "iorwerthLightPuzzle.p1Pillar6",
+       "at": [
+        2623,
+        6186,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36709
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "iorwerthLightPuzzle.p1Pillar7",
+       "at": [
+        2623,
+        6200,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36711
+        ]
+       }
+      },
+      {
+       "t": "Add a mirror to a pillar to the east. Rotate it to point the light up.",
+       "s": "Add a mirror to a pillar to the east. Rotate it to point the light up.",
+       "k": "iorwerthLightPuzzle.p1Pillar8",
+       "at": [
+        2637,
+        6200,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36713
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light south.",
+       "s": "Mirror on the pillar to the south; light south.",
+       "k": "iorwerthLightPuzzle.p1Pillar9",
+       "at": [
+        2637,
+        6186,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35157
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light east.",
+       "s": "Mirror on the pillar to the south; light east.",
+       "k": "iorwerthLightPuzzle.p1Pillar10",
+       "at": [
+        2637,
+        6172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35156
+        ]
+       }
+      },
+      {
+       "t": "Add a yellow crystal to a pillar to the east.",
+       "s": "Add a yellow crystal to a pillar to the east.",
+       "k": "iorwerthLightPuzzle.p1Pillar11",
+       "at": [
+        2651,
+        6172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35158
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light north.",
+       "s": "Mirror on the pillar to the east; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar12",
+       "at": [
+        2665,
+        6172,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35160
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "iorwerthLightPuzzle.p1Pillar13",
+       "at": [
+        2665,
+        6186,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35161
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar14",
+       "at": [
+        2651,
+        6186,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35159
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light up.",
+       "s": "Mirror on the pillar to the north; light up.",
+       "k": "iorwerthLightPuzzle.p1Pillar15",
+       "at": [
+        2651,
+        6200,
+        0
+       ],
+       "hl": {
+        "obj": [
+         36715
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-west stairs up to the 1st floor.",
+       "s": "Climb the north-west stairs up to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f0ToF1NW",
+       "at": [
+        2581,
+        6203,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-east stairs up to the 1st floor.",
+       "s": "Climb the north-east stairs up to the 1st floor.",
+       "k": "iorwerthLightPuzzle.f0ToF1NE",
+       "at": [
+        2662,
+        6166,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar in the north-east room; light south.",
+       "s": "Mirror on the pillar in the north-east room; light south.",
+       "k": "iorwerthLightPuzzle.p1Pillar16",
+       "at": [
+        2651,
+        6200,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35315
+        ]
+       }
+      },
+      {
+       "t": "Add a magenta crystal to a pillar in the north east room.",
+       "s": "Add a magenta crystal to a pillar in the north east room.",
+       "k": "iorwerthLightPuzzle.p1Pillar17",
+       "at": [
+        2637,
+        6200,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35309
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar in the east room; light north.",
+       "s": "Mirror on the pillar in the east room; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar18",
+       "at": [
+        2651,
+        6130,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35312
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "iorwerthLightPuzzle.p1Pillar19",
+       "at": [
+        2651,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35313
+        ]
+       }
+      },
+      {
+       "t": "Add a red crystal to the pillar to the east.",
+       "s": "Add a red crystal to the pillar to the east.",
+       "k": "iorwerthLightPuzzle.p1Pillar20",
+       "at": [
+        2665,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35320
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light north.",
+       "s": "Mirror on the pillar to the east; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar21",
+       "at": [
+        2679,
+        6144,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35330
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "iorwerthLightPuzzle.p1Pillar22",
+       "at": [
+        2679,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35331
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light north.",
+       "s": "Mirror on the pillar to the west; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar23",
+       "at": [
+        2665,
+        6158,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35322
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light east.",
+       "s": "Mirror on the pillar to the north; light east.",
+       "k": "iorwerthLightPuzzle.p1Pillar24",
+       "at": [
+        2665,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35323
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the east; light north.",
+       "s": "Mirror on the pillar to the east; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar25",
+       "at": [
+        2679,
+        6172,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35332
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light up.",
+       "s": "Mirror on the pillar to the north; light up.",
+       "k": "iorwerthLightPuzzle.p1Pillar26",
+       "at": [
+        2679,
+        6186,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35334
+        ]
+       }
+      },
+      {
+       "t": "Climb the north-east stairs up to the 2nd floor.",
+       "s": "Climb the north-east stairs up to the 2nd floor.",
+       "k": "iorwerthLightPuzzle.f1ToF2NE",
+       "at": [
+        2668,
+        6166,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light north.",
+       "s": "Mirror on the pillar to the north; light north.",
+       "k": "iorwerthLightPuzzle.p1Pillar27",
+       "at": [
+        2679,
+        6186,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35133
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the north; light west.",
+       "s": "Mirror on the pillar to the north; light west.",
+       "k": "iorwerthLightPuzzle.p1Pillar28",
+       "at": [
+        2679,
+        6200,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35134
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "iorwerthLightPuzzle.p1Pillar29",
+       "at": [
+        2665,
+        6200,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35128
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light down.",
+       "s": "Mirror on the pillar to the south; light down.",
+       "k": "iorwerthLightPuzzle.p1Pillar30",
+       "at": [
+        2665,
+        6186,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35127
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the west; light south.",
+       "s": "Mirror on the pillar to the west; light south.",
+       "k": "iorwerthLightPuzzle.p1Pillar31",
+       "at": [
+        2637,
+        6200,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35112
+        ]
+       }
+      },
+      {
+       "t": "Mirror on the pillar to the south; light down.",
+       "s": "Mirror on the pillar to the south; light down.",
+       "k": "iorwerthLightPuzzle.p1Pillar32",
+       "at": [
+        2637,
+        6186,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35111
+        ]
+       }
+      },
+      {
+       "t": "Pull the lever in the dispenser in the central room.",
+       "s": "Pull the lever in the dispenser in the central room.",
+       "k": "iorwerthLightPuzzle.resetPuzzle",
+       "at": [
+        2623,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35076
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 109,
+     "do": [
+      {
+       "t": "Talk to Lord Amlodd in Lletya.",
+       "s": "Talk to Lord Amlodd in Lletya.",
+       "k": "talkToAmlodd",
+       "at": [
+        2352,
+        3182,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8898
+        ]
+       }
+      },
+      {
+       "t": "Climb the central stairs up to the 1st floor.",
+       "s": "Climb the central stairs up to the 1st floor.",
+       "k": "goF0ToF1",
+       "at": [
+        2626,
+        6153,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35387
+        ]
+       }
+      },
+      {
+       "t": "Climb the northern stairs down to the 1st floor.",
+       "s": "Climb the northern stairs down to the 1st floor.",
+       "k": "goF2ToF1",
+       "at": [
+        2634,
+        6166,
+        2
+       ],
+       "hl": {
+        "obj": [
+         35388
+        ]
+       }
+      },
+      {
+       "t": "Touch the Seal of Iorwerth.",
+       "s": "Touch the Seal of Iorwerth.",
+       "k": "touchIorwerthSeal",
+       "at": [
+        2651,
+        6167,
+        1
+       ],
+       "hl": {
+        "obj": [
+         36729
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 110,
+     "do": [
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwynAfterLightPuzzle",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      },
+      {
+       "t": "Leave the library. A quick way to do this is hopping worlds.",
+       "s": "Leave the library. A quick way to do this is hopping worlds.",
+       "k": "leaveLibrary",
+       "at": [
+        2623,
+        6088,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35075
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 112,
+     "do": [
+      {
+       "t": "Talk to Arianwyn in Lletya.",
+       "s": "Talk to Arianwyn in Lletya.",
+       "k": "talkToArianwynAfterLightPuzzle",
+       "at": [
+        2354,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         9014
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 114,
+     "do": [
+      {
+       "t": "Talk to Baxtorian in Lletya.",
+       "s": "Talk to Baxtorian in Lletya.",
+       "k": "talkToBaxInLletya",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 116,
+     "do": [
+      {
+       "t": "Ask Baxtorian about how to find Crwys and Lady Hefin.",
+       "s": "Ask Baxtorian about how to find Crwys and Lady Hefin.",
+       "k": "askBaxtorianHowToFindCrwys",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      },
+      {
+       "t": "Ask Baxtorian about how to find Crwys and Lady Hefin.",
+       "s": "Ask Baxtorian about how to find Crwys and Lady Hefin.",
+       "k": "askBaxtorianHowToFindHefin",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      },
+      {
+       "t": "Hop across the stepping stones in the swamp south of the magic trees near Lletya. Talk to the Elf Hermit on the island you reach.",
+       "s": "Cross the stones south of the magic trees to the Elf Hermit.",
+       "k": "crossSteppingStones",
+       "at": [
+        2276,
+        3094,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8906
+        ]
+       }
+      },
+      {
+       "t": "Make your way to the north west of Isafdar, and chop a tree there. Talk to Crwys when he appears.",
+       "s": "Chop a tree in north-west Isafdar, then talk to Crwys.",
+       "k": "chopTrees",
+       "at": [
+        2176,
+        3211,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8902
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lord Crwys.",
+       "s": "Talk to Lord Crwys.",
+       "k": "talkToCrwys",
+       "at": [
+        2177,
+        3210,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8903
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 120,
+     "do": [
+      {
+       "t": "Return to Baxtorian in Lletya.",
+       "s": "Return to Baxtorian in Lletya.",
+       "k": "talkToBaxAfterHefinAndCrwys",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 124,
+     "do": [
+      {
+       "t": "Enter the cave in the Iorwerth camp.",
+       "s": "Enter the cave in the Iorwerth camp.",
+       "k": "enterIorwerthCave",
+       "at": [
+        2202,
+        3263,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35846
+        ]
+       }
+      },
+      {
+       "t": "Kill the guards.",
+       "s": "Kill the guards.",
+       "k": "kill2IorwerthCaves",
+       "at": [
+        2200,
+        9678,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8923
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 128,
+     "do": [
+      {
+       "t": "Enter the cave in the Iorwerth camp.",
+       "s": "Enter the cave in the Iorwerth camp.",
+       "k": "enterIorwerthCave",
+       "at": [
+        2202,
+        3263,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35846
+        ]
+       }
+      },
+      {
+       "t": "Search the chest for the orb.",
+       "s": "Search the chest for the orb.",
+       "k": "searchChestForOrb",
+       "at": [
+        2200,
+        9681,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35848
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 130,
+     "do": [
+      {
+       "t": "Return to Baxtorian in Lletya.",
+       "s": "Return to Baxtorian in Lletya.",
+       "k": "talkToBaxWithOrb",
+       "at": [
+        2352,
+        3170,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 134,
+     "do": [
+      {
+       "t": "Talk to Elena in the south west of Lletya.",
+       "s": "Talk to Elena in the south west of Lletya.",
+       "k": "talkToElenaAfterOrb",
+       "at": [
+        2324,
+        3152,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 136,
+     "do": [
+      {
+       "t": "Inspect the mushrooms just outside Lletya.",
+       "s": "Inspect the mushrooms just outside Lletya.",
+       "k": "inspectMushrooms",
+       "at": [
+        2302,
+        3195,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37292
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 138,
+     "do": [
+      {
+       "t": "Inspect the rocks to the west.",
+       "s": "Inspect the rocks to the west.",
+       "k": "track1",
+       "at": [
+        2291,
+        3187,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37297
+        ]
+       }
+      },
+      {
+       "t": "Inspect the rocks to the west over the tripwire.",
+       "s": "Inspect the rocks to the west over the tripwire.",
+       "k": "track2",
+       "at": [
+        2277,
+        3184,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37296
+        ]
+       }
+      },
+      {
+       "t": "Inspect the elven lamp to the south over the leaf trap.",
+       "s": "Inspect the elven lamp to the south over the leaf trap.",
+       "k": "track3",
+       "at": [
+        2269,
+        3164,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37301
+        ]
+       }
+      },
+      {
+       "t": "Inspect the mushrooms to the west.",
+       "s": "Inspect the mushrooms to the west.",
+       "k": "track4",
+       "at": [
+        2259,
+        3158,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37299
+        ]
+       }
+      },
+      {
+       "t": "Inspect the rocks to the north west.",
+       "s": "Inspect the rocks to the north west.",
+       "k": "track5",
+       "at": [
+        2244,
+        3170,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37297
+        ]
+       }
+      },
+      {
+       "t": "Climb over the tripwire into the clearing.",
+       "s": "Climb over the tripwire into the clearing.",
+       "k": "track6",
+       "at": [
+        2254,
+        3168,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "at": 140,
+     "do": [
+      {
+       "t": "Talk to Ysgawyn.",
+       "s": "Talk to Ysgawyn.",
+       "k": "talkToYsgawynInClearing",
+       "at": [
+        2256,
+        3168,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8814
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 142,
+     "do": [
+      {
+       "t": "Enter Lletya.",
+       "s": "Enter Lletya.",
+       "k": "enterLletyaForFighting",
+       "at": [
+        2305,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8742
+        ]
+       }
+      },
+      {
+       "t": "Search the table to the south for Eoin.",
+       "s": "Search the table to the south for Eoin.",
+       "k": "searchTableForEoin",
+       "at": [
+        2916,
+        6166,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35873
+        ]
+       }
+      },
+      {
+       "t": "Go upstairs.",
+       "s": "Go upstairs.",
+       "k": "goUpLletyaLadder",
+       "at": [
+        2911,
+        6168,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8744
+        ]
+       }
+      },
+      {
+       "t": "Search the nearby cooking pots.",
+       "s": "Search the nearby cooking pots.",
+       "k": "searchCookingPots",
+       "at": [
+        2915,
+        6164,
+        1
+       ],
+       "hl": {
+        "obj": [
+         35875
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 146,
+     "do": [
+      {
+       "t": "Enter Lletya.",
+       "s": "Enter Lletya.",
+       "k": "enterLletyaForFighting",
+       "at": [
+        2305,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 152,
+     "do": [
+      {
+       "t": "Enter Lletya.",
+       "s": "Enter Lletya.",
+       "k": "enterLletyaForFighting",
+       "at": [
+        2305,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8742
+        ]
+       }
+      },
+      {
+       "t": "Defeat Arianwyn. Protect from Ranged. Move when he shoots orange arrows.",
+       "s": "Defeat Arianwyn; move away from his orange arrows.",
+       "k": "fightArianwyn",
+       "at": [
+        2906,
+        6179,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8865
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 154,
+     "do": [
+      {
+       "t": "Enter Lletya.",
+       "s": "Enter Lletya.",
+       "k": "enterLletyaForFighting",
+       "at": [
+        2305,
+        3193,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8742
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 156,
+     "do": [
+      {
+       "t": "Talk to Baxtorian in Lletya about Ithell and Meilyr.",
+       "s": "Talk to Baxtorian in Lletya about Ithell and Meilyr.",
+       "k": "talkToBaxAfterLletyaFightForIthellClue",
+       "at": [
+        2801,
+        6116,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 160,
+     "do": [
+      {
+       "t": "Talk to Baxtorian in Lletya about Ithell and Meilyr.",
+       "s": "Talk to Baxtorian in Lletya about Ithell and Meilyr.",
+       "k": "talkToBaxAfterLletyaFightForIthellClue",
+       "at": [
+        2801,
+        6116,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      },
+      {
+       "t": "Talk to Baxtorian in Lletya about Ithell and Meilyr.",
+       "s": "Talk to Baxtorian in Lletya about Ithell and Meilyr.",
+       "k": "talkToBaxAfterLletyaFightForMeilyrClue",
+       "at": [
+        2801,
+        6116,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      },
+      {
+       "t": "Touch the symbol on the bank's wall.",
+       "s": "Touch the symbol on the bank's wall.",
+       "k": "checkSymbol1",
+       "at": [
+        2798,
+        6107,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37307
+        ]
+       }
+      },
+      {
+       "t": "Touch the symbol in the building north of Elena.",
+       "s": "Touch the symbol in the building north of Elena.",
+       "k": "checkSymbol2",
+       "at": [
+        2771,
+        6109,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37305
+        ]
+       }
+      },
+      {
+       "t": "Touch the symbol in the General Store.",
+       "s": "Touch the symbol in the General Store.",
+       "k": "checkSymbol3",
+       "at": [
+        2789,
+        6127,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37306
+        ]
+       }
+      },
+      {
+       "t": "Go up to the top floor of Lletya.",
+       "s": "Go up to the top floor of Lletya.",
+       "k": "goToSecondFloorSymbols",
+       "at": [
+        2783,
+        6127,
+        0
+       ],
+       "hl": {
+        "obj": [
+         8744
+        ]
+       }
+      },
+      {
+       "t": "Touch the symbol above the General Store.",
+       "s": "Touch the symbol above the General Store.",
+       "k": "checkSymbol4",
+       "at": [
+        2783,
+        6129,
+        1
+       ],
+       "hl": {
+        "obj": [
+         37304
+        ]
+       }
+      },
+      {
+       "t": "Touch the symbol at the altar.",
+       "s": "Touch the symbol at the altar.",
+       "k": "checkSymbol5",
+       "at": [
+        2800,
+        6118,
+        1
+       ],
+       "hl": {
+        "obj": [
+         37303
+        ]
+       }
+      },
+      {
+       "t": "Make a statue in the middle of Lletya.",
+       "s": "Make a statue in the middle of Lletya.",
+       "k": "buildStatue",
+       "at": [
+        2786,
+        6116,
+        0
+       ],
+       "hl": {
+        "obj": [
+         37309
+        ]
+       }
+      },
+      {
+       "t": "Talk to Lady Kelyn Ithell in Lletya.",
+       "s": "Talk to Lady Kelyn Ithell in Lletya.",
+       "k": "talkToIthell",
+       "at": [
+        2783,
+        6115,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8913
+        ]
+       }
+      },
+      {
+       "t": "Dig at the marked spot near Port Tyras.",
+       "s": "Dig at the marked spot near Port Tyras.",
+       "k": "digNearSwamp",
+       "at": [
+        2225,
+        3133,
+        0
+       ]
+      },
+      {
+       "t": "Dig at the marked spot in Zul-Andra.",
+       "s": "Dig at the marked spot in Zul-Andra.",
+       "k": "digNearSTASH",
+       "at": [
+        2203,
+        3061,
+        0
+       ]
+      },
+      {
+       "t": "Dig outside Prifiddinas's south gate.",
+       "s": "Dig outside Prifiddinas's south gate.",
+       "k": "digOutsidePrif",
+       "at": [
+        2240,
+        3269,
+        0
+       ]
+      },
+      {
+       "t": "Spin outside of the Underground Pass's cave entrance with nothing equipped.",
+       "s": "Spin outside the Underground Pass with nothing equipped.",
+       "k": "spinOutsidePass",
+       "at": [
+        2309,
+        3215,
+        0
+       ]
+      },
+      {
+       "t": "Talk to Lady Meilyr.",
+       "s": "Talk to Lady Meilyr.",
+       "k": "talkToMeilyr",
+       "at": [
+        2311,
+        3215,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8910
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 164,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle.",
+       "s": "Enter the Underground Pass, ready to fight, to the dwarven camp.",
+       "k": "enterWellCaveForFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Talk to Baxtorian in the dwarven camp.",
+       "s": "Talk to Baxtorian in the dwarven camp.",
+       "k": "talkToBaxAtDwarves",
+       "at": [
+        2444,
+        6092,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8809
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 166,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle.",
+       "s": "Enter the Underground Pass, ready to fight, to the dwarven camp.",
+       "k": "enterWellCaveForFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Talk to Elena in the dwarven camp.",
+       "s": "Talk to Elena in the dwarven camp.",
+       "k": "talkToElenaAtDwarves",
+       "at": [
+        2452,
+        6091,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8791
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 167,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle.",
+       "s": "Enter the Underground Pass, ready to fight, to the dwarven camp.",
+       "k": "enterWellCaveForFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Fill the holes around the camp's entrance.",
+       "s": "Fill the holes around the camp's entrance.",
+       "k": "fillHole1",
+       "at": [
+        2457,
+        6109,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35888
+        ]
+       }
+      },
+      {
+       "t": "Fill the holes around the camp's entrance.",
+       "s": "Fill the holes around the camp's entrance.",
+       "k": "fillHole2",
+       "at": [
+        2459,
+        6114,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35888
+        ]
+       }
+      },
+      {
+       "t": "Fill the holes around the camp's entrance.",
+       "s": "Fill the holes around the camp's entrance.",
+       "k": "fillHole3",
+       "at": [
+        2456,
+        6119,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35888
+        ]
+       }
+      },
+      {
+       "t": "Fill the holes around the camp's entrance.",
+       "s": "Fill the holes around the camp's entrance.",
+       "k": "fillHole4",
+       "at": [
+        2452,
+        6122,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35888
+        ]
+       }
+      },
+      {
+       "t": "Fill the holes around the camp's entrance.",
+       "s": "Fill the holes around the camp's entrance.",
+       "k": "fillHole5",
+       "at": [
+        2450,
+        6127,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35888
+        ]
+       }
+      },
+      {
+       "t": "Fill the holes around the camp's entrance.",
+       "s": "Fill the holes around the camp's entrance.",
+       "k": "fillHole6",
+       "at": [
+        2444,
+        6129,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35888
+        ]
+       }
+      },
+      {
+       "t": "Fill the holes around the camp's entrance.",
+       "s": "Fill the holes around the camp's entrance.",
+       "k": "fillHole7",
+       "at": [
+        2439,
+        6126,
+        0
+       ],
+       "hl": {
+        "obj": [
+         35888
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 168,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle.",
+       "s": "Enter the Underground Pass, ready to fight, to the dwarven camp.",
+       "k": "enterWellCaveForFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Talk to Baxtorian in the dwarven camp.",
+       "s": "Talk to Baxtorian in the dwarven camp.",
+       "k": "talkToBaxAfterFillingHoles",
+       "at": [
+        2444,
+        6092,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8809
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 172,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle.",
+       "s": "Enter the Underground Pass, ready to fight, to the dwarven camp.",
+       "k": "enterWellCaveForFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Defend the camp.",
+       "s": "Defend the camp.",
+       "k": "defendDwarfCamp",
+       "hl": {
+        "npc": [
+         8953
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 176,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle.",
+       "s": "Enter the Underground Pass, ready to fight, to the dwarven camp.",
+       "k": "enterWellCaveForFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Defeat Essyllt. Protect from melee. He can drain your stats, so drink super restores when needed.",
+       "s": "Defeat Essyllt; drink super restore when he drains you.",
+       "k": "defeatEssyllt",
+       "at": [
+        2442,
+        6094,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8950
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 180,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle.",
+       "s": "Enter the Underground Pass, ready to fight, to the dwarven camp.",
+       "k": "enterWellCaveForFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 186,
+     "do": [
+      {
+       "t": "Enter the Underground Pass from the Elven Lands entrance, and make your way to the dwarven camp. Make sure you're prepared for battle with magic gear.",
+       "s": "Enter the Underground Pass with your magic gear on.",
+       "k": "enterWellCaveForFragmentFight",
+       "at": [
+        2314,
+        3217,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4006
+        ]
+       }
+      },
+      {
+       "t": "Enter the Well of Voyage.",
+       "s": "Enter the Well of Voyage.",
+       "k": "enterWellOfVoyage",
+       "at": [
+        2342,
+        9623,
+        0
+       ],
+       "hl": {
+        "obj": [
+         4005
+        ]
+       }
+      },
+      {
+       "t": "Leave the well area, and head to the dwarven camp below to the south.",
+       "s": "Leave the well area, and head to the dwarven camp below to the south.",
+       "k": "leaveIbanRoom",
+       "at": [
+        2016,
+        4712,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3333
+        ]
+       }
+      },
+      {
+       "t": "Enter the south cave to go to the lower level of the pass.",
+       "s": "Enter the south cave to go to the lower level of the pass.",
+       "k": "goDownToDwarves",
+       "at": [
+        2150,
+        4545,
+        1
+       ],
+       "hl": {
+        "obj": [
+         3222
+        ]
+       }
+      },
+      {
+       "t": "Defeat the Fragment of Seren with Magic from a distance, with Protect from Missiles on. Heal to full before her fourth special attack.",
+       "s": "Defeat the Fragment of Seren with Magic from a distance.",
+       "k": "defeatFragmentOfSeren",
+       "hl": {
+        "npc": [
+         8917
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "at": 188,
+     "do": [
+      {
+       "t": "Talk to Baxtorian outside of Prifddinas to finish the quest, and unlock Prifddinas!",
+       "s": "Talk to Baxtorian outside Prifddinas to finish the quest.",
+       "k": "talkToBaxToFinish",
+       "at": [
+        2241,
+        3266,
+        0
+       ],
+       "hl": {
+        "npc": [
+         8808
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  }
 }

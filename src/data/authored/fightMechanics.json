@@ -784,9 +784,9 @@
       "trip": true,
       "ammo": {
         "item": "Ruby bolts (e)",
-        "bow": "Rune crossbow",
-        "armour": ["Black d'hide body", "Black d'hide chaps"]
+        "bow": "Rune crossbow"
       },
+      "armour": ["Black d'hide body", "Black d'hide chaps"],
       "hurtShare": 0.7,
       "prayer": {
         "name": "Protect from Missiles",
@@ -917,9 +917,9 @@
       "trip": true,
       "ammo": {
         "item": "Ruby bolts (e)",
-        "bow": "Rune crossbow",
-        "armour": ["Black d'hide body", "Black d'hide chaps"]
+        "bow": "Rune crossbow"
       },
+      "armour": ["Black d'hide body", "Black d'hide chaps"],
       "company": [
         {
           "foe": "Adamant dragon (Dragon Slayer II)",
@@ -956,9 +956,9 @@
       "trip": true,
       "ammo": {
         "item": "Ruby bolts (e)",
-        "bow": "Rune crossbow",
-        "armour": ["Black d'hide body", "Black d'hide chaps"]
+        "bow": "Rune crossbow"
       },
+      "armour": ["Black d'hide body", "Black d'hide chaps"],
       "prayer": {
         "name": "Protect from Magic",
         "level": 37,
@@ -981,6 +981,278 @@
         "Ruby bolts take 20% of his remaining Hitpoints, up to 100, on 6% of shots."
       ],
       "version": "Fire"
+    },
+    "Mourner (Song of the Elves)": {
+      "url": "https://oldschool.runescape.wiki/w/Mourner_(Song_of_the_Elves)",
+      "version": "Level 106",
+      "trip": true,
+      "kills": 6,
+      "company": [
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 24",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 24",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 24",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 24",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 24",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 24",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        },
+        {
+          "foe": "Mourner (Song of the Elves)",
+          "version": "Level 51",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere"
+      },
+      "facts": [
+        "You kill 10 mourners in West Ardougne and 11 under their headquarters: 6 of level 24, 9 of level 51 and 6 of level 106. Protect from Melee stops all their damage (OSRS Wiki Song of the Elves)."
+      ]
+    },
+    "Paladin (Song of the Elves)": {
+      "url": "https://oldschool.runescape.wiki/w/Paladin_(Song_of_the_Elves)",
+      "version": "Level 121",
+      "trip": true,
+      "kills": 2,
+      "company": [
+        {
+          "foe": "Knight of Ardougne (Song of the Elves)",
+          "version": "Level 27",
+          "prayed": {}
+        },
+        {
+          "foe": "Knight of Ardougne (Song of the Elves)",
+          "version": "Level 27",
+          "prayed": {}
+        },
+        {
+          "foe": "Knight of Ardougne (Song of the Elves)",
+          "version": "Level 27",
+          "prayed": {}
+        },
+        {
+          "foe": "Knight of Ardougne (Song of the Elves)",
+          "version": "Level 27",
+          "prayed": {}
+        },
+        {
+          "foe": "Knight of Ardougne (Song of the Elves)",
+          "version": "Level 27",
+          "prayed": {}
+        },
+        {
+          "foe": "Knight of Ardougne (Song of the Elves)",
+          "version": "Level 53",
+          "prayed": {}
+        },
+        {
+          "foe": "Knight of Ardougne (Song of the Elves)",
+          "version": "Level 53",
+          "prayed": {}
+        },
+        {
+          "foe": "Paladin (Song of the Elves)",
+          "version": "Level 49",
+          "prayed": {}
+        },
+        {
+          "foe": "Paladin (Song of the Elves)",
+          "version": "Level 49",
+          "prayed": {}
+        },
+        {
+          "foe": "Paladin (Song of the Elves)",
+          "version": "Level 49",
+          "prayed": {}
+        },
+        {
+          "foe": "Paladin (Song of the Elves)",
+          "version": "Level 49",
+          "prayed": {}
+        },
+        {
+          "foe": "Paladin (Song of the Elves)",
+          "version": "Level 49",
+          "prayed": {}
+        },
+        {
+          "foe": "Paladin (Song of the Elves)",
+          "version": "Level 49",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere"
+      },
+      "facts": [
+        "East Ardougne has 7 knights and 8 paladins, all with melee, so Protect from Melee stops their damage (OSRS Wiki Song of the Elves)."
+      ]
+    },
+    "Iorwerth Archer": {
+      "url": "https://oldschool.runescape.wiki/w/Iorwerth_Archer",
+      "version": "Female",
+      "trip": true,
+      "company": [
+        {
+          "foe": "Iorwerth Warrior",
+          "version": "Iorwerth Camp",
+          "prayed": {}
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "after the warrior is dead",
+        "cut": 0.5
+      },
+      "facts": [
+        "A warrior (level 108) and an archer (level 90) guard the orb. Kill the warrior first with Protect from Melee, then switch to Protect from Missiles (OSRS Wiki Song of the Elves).",
+        "The archer shoots you while you fight the warrior, so the estimate assumes half of the archer's damage lands."
+      ]
+    },
+    "Arianwyn": {
+      "url": "https://oldschool.runescape.wiki/w/Arianwyn",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "anywhere, on again after his purple arrow",
+        "cut": 0.25
+      },
+      "facts": [
+        "Arianwyn (level 212, 300 Hitpoints) hits up to 38 with his bow and 47 with a special. Protect from Missiles stops his green arrows, one step dodges the orange ones, and purple ones turn your prayers off (OSRS Wiki Song of the Elves).",
+        "The Wiki gives no shares, so the estimate assumes a quarter of his damage lands."
+      ]
+    },
+    "Essyllt": {
+      "url": "https://oldschool.runescape.wiki/w/Essyllt",
+      "trip": true,
+      "boost": {
+        "flat": 5,
+        "percent": 15,
+        "item": "Super combat potion(4)",
+        "prayers": "Piety"
+      },
+      "prayer": {
+        "name": "Protect from Melee",
+        "level": 43,
+        "distance": "anywhere, swapped to Missiles after he shoves you",
+        "cut": 0.25
+      },
+      "facts": [
+        "Essyllt (level 236, 320 Hitpoints) mostly uses melee, up to 40. After he shoves you back he shoots, and Protect from Missiles stops that. His potion lowers your combat levels by 5, which super restore undoes (OSRS Wiki Song of the Elves).",
+        "The Wiki gives no shares, so the estimate assumes a quarter of his damage lands."
+      ]
+    },
+    "Fragment of Seren": {
+      "url": "https://oldschool.runescape.wiki/w/Fragment_of_Seren",
+      "trip": true,
+      "spell": "Blood Blitz",
+      "brewsPerRestore": 3,
+      "boost": { "flat": 0, "percent": 0, "prayers": true },
+      "weapon": {
+        "item": "Ancient staff",
+        "damageMultiplier": 1
+      },
+      "armour": [
+        "Mystic hat",
+        "Mystic robe top",
+        "Mystic robe bottom"
+      ],
+      "heals": 100,
+      "restores": 135,
+      "hurtShare": 0.75,
+      "specials": [
+        {
+          "label": "final special attack",
+          "afterAttacks": 13,
+          "hitpointsShare": 0.98,
+          "maxHit": 98
+        }
+      ],
+      "prayer": {
+        "name": "Protect from Missiles",
+        "level": 40,
+        "distance": "out of melee reach",
+        "cut": 0.5
+      },
+      "facts": [
+        "The Fragment of Seren (level 494, 1,000 Hitpoints) is weak to Magic. Protect from Missiles lowers her two shots from 12 each to 3 each, and Blood Blitz heals you for a quarter of its damage. Mystic Might raises its accuracy (OSRS Wiki Song of the Elves, Fragment of Seren, Blood Blitz).",
+        "Every fourth special attack deals up to your maximum Hitpoints less 1 to 5, so heal to full before it. Special attacks come about 15 seconds apart, so the estimate counts one of these a minute.",
+        "In each round one cast finds the right clone and 2 to 4 clear the healing beams, so the estimate counts 75% of your casts on her. A blood spell on a beam heals you 5 to 6, which the estimate counts as 135 for 27 beams in 9 rounds. It assumes the beams heal her 100 in all."
+      ]
     },
     "Warped Terrorbird": {
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",

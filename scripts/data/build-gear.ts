@@ -96,6 +96,11 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   { name: 'Anger sword', kind: 'quest' },
   // Hunter tools wielded in the weapon slot: with their bonuses a fight after training can still be estimated. Never advised for combat.
   { name: 'Noose wand', kind: 'tool' },
+  // Worn for the Fragment of Seren's magic fight alone, never advised.
+  { name: 'Mystic robe top', kind: 'tool' },
+  { name: 'Mystic robe bottom', kind: 'tool' },
+  { name: 'Mystic hat', kind: 'tool' },
+  { name: 'Ancient staff', kind: 'tool' },
   // A training method's kit, worn while it trains (Sulphur Naguas): fights met while it is wielded must still be estimated.
   { name: 'Sulphur blades', kind: 'tool' },
   { name: 'Ivandis flail', kind: 'quest' },

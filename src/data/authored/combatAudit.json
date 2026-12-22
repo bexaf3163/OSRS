@@ -5249,6 +5249,67 @@
       "evidence": [
         "OSRS Wiki Dragon Slayer II (rev 15430767), Vorkath, Galvek, Robert the Strong and Ruby bolts (e), read 2026-12-22."
       ]
+    },
+    {
+      "stepId": "S9-161",
+      "kind": "quest-fight",
+      "mandatory": true,
+      "method": "other",
+      "objective": "Song of the Elves: 21 mourners, 15 knights and paladins, a warrior and an archer, Arianwyn and Essyllt with melee, then the Fragment of Seren with Blood Blitz.",
+      "enemies": [
+        {
+          "name": "Mourner (Song of the Elves)",
+          "level": 106,
+          "maxHit": 10,
+          "table": true
+        },
+        {
+          "name": "Paladin (Song of the Elves)",
+          "level": 121,
+          "maxHit": 14,
+          "table": true
+        },
+        {
+          "name": "Iorwerth Archer",
+          "level": 90,
+          "maxHit": 11,
+          "table": true
+        },
+        {
+          "name": "Arianwyn",
+          "level": 212,
+          "maxHit": 47,
+          "table": true
+        },
+        {
+          "name": "Essyllt",
+          "level": 236,
+          "maxHit": 51,
+          "table": true
+        },
+        {
+          "name": "Fragment of Seren",
+          "level": 494,
+          "maxHit": 79,
+          "table": true
+        }
+      ],
+      "lines": ["1.3", "2.1", "2.3", "2.5", "6.3", "7.1", "9.2", "11.6", "12.0", "12.1"],
+      "assumptions": [
+        "Protect from Melee stops the mourners, knights and paladins, as the Wiki says. A quarter of Arianwyn's and Essyllt's damage and half of the archer's is assumed to land around the prayers.",
+        "The Fragment's fourth special takes 98% of the Hitpoints once a minute. A quarter of the casts goes to her clones and healing beams, and the beams' healing is assumed to be 100 in all."
+      ],
+      "problems": [],
+      "alternatives": [
+        "Any Magic from level 75 works against the Fragment, without the healing of a blood spell. The Wiki also lists a phoenix necklace for her last special."
+      ],
+      "decision": "retain",
+      "changed": [
+        "2.262.0: new quest; Blood Blitz with its healing, magic prayers and brews at 3 doses to 1 restore dose joined the fight model."
+      ],
+      "evidence": [
+        "OSRS Wiki Song of the Elves (rev 15386173), Fragment of Seren, Blood Blitz, Arianwyn and Essyllt, read 2026-12-22."
+      ]
     }
   ]
 }

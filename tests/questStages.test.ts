@@ -81,7 +81,8 @@ describe('quest stages (Quest Helper)', () => {
       expect(g.stage!.kind).toBe(s.questStages!.var[0]);
       expect(g.stage!.id).toBe(s.questStages!.var[1]);
       expect(g.stage!.stages.length, s.id).toBe(s.questStages!.stages.length);
-      expect(JSON.stringify(g).length, s.id).toBeLessThan(48 * 1024);
+      // Song of the Elves needs 60 KB; the plugin reads 96 KB (BridgeServer.MAX_BODY).
+      expect(JSON.stringify(g).length, s.id).toBeLessThan(64 * 1024);
       for (const st of g.stage!.stages) if (st.go !== undefined) expect(g.places[st.go], `${s.id}#${st.at}`).toBeDefined();
     }
   });

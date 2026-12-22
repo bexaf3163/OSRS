@@ -198,6 +198,85 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Adamant_axe"
   },
   {
+    "id": 1111,
+    "nameEn": "Adamant chainbody",
+    "examine": "A series of connected metal rings.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Adamant_chainbody.png",
+    "value": 4800,
+    "highAlch": 2880,
+    "lowAlch": 1920,
+    "buyLocations": [
+      {
+        "shopName": "Wayne's Chains! - Chainmail specialist.",
+        "location": "Falador",
+        "owner": "Wayne",
+        "price": 4800,
+        "stock": 1,
+        "members": false
+      },
+      {
+        "shopName": "Armour store.",
+        "location": "Blast Furnace in Keldagrim",
+        "owner": "Jorzik",
+        "price": 4800,
+        "stock": 0,
+        "members": true
+      },
+      {
+        "shopName": "Quality Armour Shop",
+        "location": "Keldagrim",
+        "owner": "Saro",
+        "price": 6240,
+        "stock": 1,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Spiritual warrior#Zaros",
+        "combatLevel": null,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Lesser demon#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/39"
+      },
+      {
+        "monster": "Mutated Bloodveld",
+        "combatLevel": 123,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Insatiable mutated Bloodveld",
+        "combatLevel": 278,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Spined kraken",
+        "combatLevel": 128,
+        "rate": "2/109"
+      },
+      {
+        "monster": "Waterfiend",
+        "combatLevel": 115,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Duke Sucellus",
+        "combatLevel": 758,
+        "rate": "1/100"
+      },
+      {
+        "monster": "Brutal green dragon",
+        "combatLevel": 227,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Adamant_chainbody"
+  },
+  {
     "id": 1211,
     "nameEn": "Adamant dagger",
     "examine": "Short and deadly.",
@@ -1439,6 +1518,48 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Anchovy_pizza"
+  },
+  {
+    "id": 4675,
+    "nameEn": "Ancient staff",
+    "examine": "A magical staff of ancient origin...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Ancient_staff.png",
+    "value": 100000,
+    "highAlch": 60000,
+    "lowAlch": 40000,
+    "buyLocations": [
+      {
+        "shopName": "Eblis",
+        "location": "",
+        "price": 80000,
+        "stock": 1,
+        "members": false
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Calvar'ion",
+        "combatLevel": 264,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Thermonuclear smoke devil",
+        "combatLevel": 301,
+        "rate": "1/107"
+      },
+      {
+        "monster": "Chaos Fanatic",
+        "combatLevel": 202,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Mummy (Ancient Pyramid)",
+        "combatLevel": 103,
+        "rate": "1/513"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Ancient_staff"
   },
   {
     "id": 13441,
@@ -3125,6 +3246,54 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Black_full_helm"
+  },
+  {
+    "id": 869,
+    "nameEn": "Black knife",
+    "examine": "A finely balanced throwing knife.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Black_knife.png",
+    "value": 19,
+    "highAlch": 11,
+    "lowAlch": 7,
+    "dropSources": [
+      {
+        "monster": "Cyclops#Warriors' Guild Rooftop",
+        "combatLevel": null,
+        "rate": "16/100"
+      },
+      {
+        "monster": "Cyclops#Warriors' Guild Basement",
+        "combatLevel": null,
+        "rate": "4/100"
+      },
+      {
+        "monster": "Ankou#Regular",
+        "combatLevel": null,
+        "rate": "1/100"
+      },
+      {
+        "monster": "Cyclops (God Wars Dungeon)",
+        "combatLevel": 81,
+        "rate": "16/100"
+      },
+      {
+        "monster": "Cyclops (Catacombs of Kourend)",
+        "combatLevel": 56,
+        "rate": "16/100"
+      },
+      {
+        "monster": "Soldier (Burthorpe)",
+        "combatLevel": 48,
+        "rate": "13/128"
+      },
+      {
+        "monster": "Shadow warrior",
+        "combatLevel": 48,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Black_knife"
   },
   {
     "id": 1125,
@@ -5955,6 +6124,59 @@
     "highAlch": 39,
     "lowAlch": 26,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Cadantine_potion_(unf)"
+  },
+  {
+    "id": 5301,
+    "nameEn": "Cadantine seed",
+    "examine": "A cadantine seed - plant in a herb patch.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Cadantine_seed_1.png",
+    "value": 7,
+    "highAlch": 4,
+    "lowAlch": 2,
+    "dropSources": [
+      {
+        "monster": "Moss giant#Regular",
+        "combatLevel": null,
+        "rate": "1/958.2"
+      },
+      {
+        "monster": "Cyclops#Warriors' Guild Rooftop",
+        "combatLevel": null,
+        "rate": "1/26,200"
+      },
+      {
+        "monster": "Cyclops#Warriors' Guild Basement",
+        "combatLevel": null,
+        "rate": "1/8,733.3"
+      },
+      {
+        "monster": "Ice warrior",
+        "combatLevel": 57,
+        "rate": "1/1,863.1"
+      },
+      {
+        "monster": "Hobgoblin#Armed",
+        "combatLevel": null,
+        "rate": "1/2,794.7"
+      },
+      {
+        "monster": "Ankou#Regular",
+        "combatLevel": null,
+        "rate": "1/26,200"
+      },
+      {
+        "monster": "Ankou#Wilderness Slayer Cave",
+        "combatLevel": null,
+        "rate": "1/24,104"
+      },
+      {
+        "monster": "Ice giant#Regular",
+        "combatLevel": null,
+        "rate": "1/4,192"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Cadantine_seed"
   },
   {
     "id": 753,
@@ -17181,6 +17403,58 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Limestone"
   },
   {
+    "id": 3420,
+    "nameEn": "Limestone brick",
+    "examine": "A well carved limestone brick.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Limestone_brick.png",
+    "value": 20,
+    "highAlch": 12,
+    "lowAlch": 8,
+    "buyLocations": [
+      {
+        "shopName": "Razmire Builders Merchants.",
+        "location": "Mort'ton",
+        "owner": "Razmire Keelgan",
+        "price": 21,
+        "stock": 1000,
+        "members": true
+      },
+      {
+        "shopName": "Keldagrim Stonemason",
+        "location": "Keldagrim",
+        "owner": "Stonemason",
+        "price": 26,
+        "stock": 1000,
+        "members": true
+      },
+      {
+        "shopName": "Stonecutter Supplies",
+        "location": "Stonecutter Outpost",
+        "owner": "Metla",
+        "price": 26,
+        "stock": 100,
+        "members": true
+      },
+      {
+        "shopName": "Rasolo the Wandering Merchant",
+        "location": "South of Baxtorian Falls",
+        "owner": "Rasolo",
+        "price": 40,
+        "stock": 2,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Zombie (Tarn's Lair)#Medium level",
+        "combatLevel": null,
+        "rate": "3/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Limestone_brick"
+  },
+  {
     "id": 225,
     "nameEn": "Limpwurt root",
     "examine": "The root of a limpwurt plant.",
@@ -19596,6 +19870,155 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mud_rune"
+  },
+  {
+    "id": 4089,
+    "nameEn": "Mystic hat",
+    "examine": "A magical hat.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_hat.png",
+    "value": 15000,
+    "highAlch": 9000,
+    "lowAlch": 6000,
+    "buyLocations": [
+      {
+        "shopName": "Magic Guild Store (Mystic Robes)",
+        "location": "Wizards' Guild",
+        "owner": "Wizard Sinina",
+        "price": 15000,
+        "stock": 1000,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Great white shark",
+        "combatLevel": 175,
+        "rate": "5/100"
+      },
+      {
+        "monster": "Veiled kraken",
+        "combatLevel": 210,
+        "rate": "3/272"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mystic_hat"
+  },
+  {
+    "id": 4093,
+    "nameEn": "Mystic robe bottom",
+    "examine": "The lower half of a magical robe.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_bottom.png",
+    "value": 80000,
+    "highAlch": 48000,
+    "lowAlch": 32000,
+    "buyLocations": [
+      {
+        "shopName": "Magic Guild Store (Mystic Robes)",
+        "location": "Wizards' Guild",
+        "owner": "Wizard Sinina",
+        "price": 80000,
+        "stock": 1000,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Corporeal Beast",
+        "combatLevel": 785,
+        "rate": "18/512"
+      },
+      {
+        "monster": "Callisto",
+        "combatLevel": 470,
+        "rate": "2/126"
+      },
+      {
+        "monster": "Vet'ion",
+        "combatLevel": 454,
+        "rate": "2/126"
+      },
+      {
+        "monster": "Armoured kraken",
+        "combatLevel": 180,
+        "rate": "1/119"
+      },
+      {
+        "monster": "Kraken",
+        "combatLevel": 291,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Scorpia",
+        "combatLevel": 225,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Hydra",
+        "combatLevel": 194,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Colossal Hydra",
+        "combatLevel": 309,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mystic_robe_bottom"
+  },
+  {
+    "id": 4091,
+    "nameEn": "Mystic robe top",
+    "examine": "The upper half of a magical robe.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_top.png",
+    "value": 120000,
+    "highAlch": 72000,
+    "lowAlch": 48000,
+    "buyLocations": [
+      {
+        "shopName": "Magic Guild Store (Mystic Robes)",
+        "location": "Wizards' Guild",
+        "owner": "Wizard Sinina",
+        "price": 120000,
+        "stock": 1000,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Corporeal Beast",
+        "combatLevel": 785,
+        "rate": "18/512"
+      },
+      {
+        "monster": "Callisto",
+        "combatLevel": 470,
+        "rate": "2/126"
+      },
+      {
+        "monster": "Vet'ion",
+        "combatLevel": 454,
+        "rate": "2/126"
+      },
+      {
+        "monster": "Vampyre kraken",
+        "combatLevel": 211,
+        "rate": "1/120"
+      },
+      {
+        "monster": "Kraken",
+        "combatLevel": 291,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Scorpia",
+        "combatLevel": 225,
+        "rate": "1/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mystic_robe_top"
   },
   {
     "id": 561,
@@ -29645,6 +30068,77 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Steel_dagger"
   },
   {
+    "id": 1157,
+    "nameEn": "Steel full helm",
+    "examine": "A full face helmet.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Steel_full_helm.png",
+    "value": 550,
+    "highAlch": 330,
+    "lowAlch": 220,
+    "buyLocations": [
+      {
+        "shopName": "Helmet Shop.",
+        "location": "Barbarian Village",
+        "owner": "Peksa",
+        "price": 550,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Thurid's Brain Buckets",
+        "location": "Sunset Coast",
+        "owner": "Thurid",
+        "price": 715,
+        "stock": 4,
+        "members": true
+      }
+    ],
+    "dropSources": [
+      {
+        "monster": "Skeleton (Tarn's Lair)#Low level",
+        "combatLevel": null,
+        "rate": "8/128"
+      },
+      {
+        "monster": "Lesser demon#Regular",
+        "combatLevel": null,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Chaos dwarf",
+        "combatLevel": 48,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Donny the lad",
+        "combatLevel": 34,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Speedy Keith",
+        "combatLevel": 34,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Black Heather",
+        "combatLevel": 34,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Skeleton (Tarn's Lair)#High level",
+        "combatLevel": null,
+        "rate": "1/128"
+      },
+      {
+        "monster": "Animated Steel Armour",
+        "combatLevel": 46,
+        "rate": "9/10"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Steel_full_helm"
+  },
+  {
     "id": 1295,
     "nameEn": "Steel longsword",
     "examine": "A razor sharp longsword.",
@@ -30073,6 +30567,88 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Steel_platebody"
+  },
+  {
+    "id": 1069,
+    "nameEn": "Steel platelegs",
+    "examine": "These look pretty heavy.",
+    "members": false,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Steel_platelegs.png",
+    "value": 1000,
+    "highAlch": 600,
+    "lowAlch": 400,
+    "buyLocations": [
+      {
+        "shopName": "Louie's Armoured Legs Bazaar.",
+        "location": "Al Kharid",
+        "owner": "Louie Legs",
+        "price": 1000,
+        "stock": 2,
+        "members": false
+      },
+      {
+        "shopName": "Blair's Armour",
+        "location": "Shayzien",
+        "owner": "Blair",
+        "price": 1000,
+        "stock": 2,
+        "members": true
+      },
+      {
+        "shopName": "Fortis Blacksmith",
+        "location": "Civitas illa Fortis",
+        "owner": "Blacksmith",
+        "price": 1000,
+        "stock": 4,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Wilderness - eastern Ruins"
+    ],
+    "dropSources": [
+      {
+        "monster": "Zombie (Tarn's Lair)#Low level",
+        "combatLevel": null,
+        "rate": "8/128"
+      },
+      {
+        "monster": "Green dragon#Regular",
+        "combatLevel": null,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Terror dog#Level 100",
+        "combatLevel": null,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Terror dog#Level 110",
+        "combatLevel": null,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Gorak#Full",
+        "combatLevel": null,
+        "rate": "4/128"
+      },
+      {
+        "monster": "Animated Steel Armour",
+        "combatLevel": 46,
+        "rate": "Always"
+      },
+      {
+        "monster": "Spiked Turoth",
+        "combatLevel": 244,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Turoth",
+        "combatLevel": 85,
+        "rate": "7/129"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Steel_platelegs"
   },
   {
     "id": 1325,

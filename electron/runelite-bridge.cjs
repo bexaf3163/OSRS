@@ -12,7 +12,7 @@ const PATHS = new Set(['/status', '/active-step', '/clear', '/shopping-plan', '/
 const REQUEST_TIMEOUT_MS = 1500;
 /** The plugin sends a ping every 15 seconds; silence longer than that — the connection is dead. */
 const IDLE_TIMEOUT_MS = 45_000;
-const MAX_BODY = 64 * 1024;
+const MAX_BODY = 96 * 1024;
 // Protocol 6 combines several parts in /prep-plan. Keep this equal to BridgeServer.MAX_SNAPSHOT.
 const MAX_SNAPSHOT = 384 * 1024;
 // Status/events can include the whole known bank, unlike a small command body.

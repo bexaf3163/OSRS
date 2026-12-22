@@ -6525,6 +6525,116 @@
       "iconUrl": "https://oldschool.runescape.wiki/images/Noose_wand.png"
     },
     {
+      "id": 4091,
+      "name": "Mystic robe top",
+      "slot": "body",
+      "kind": "tool",
+      "reqFrom": "Mystic robe top",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 20,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 20,
+        "ranged": 0
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_top.png"
+    },
+    {
+      "id": 4093,
+      "name": "Mystic robe bottom",
+      "slot": "legs",
+      "kind": "tool",
+      "reqFrom": "Mystic robe bottom",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 15,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 15,
+        "ranged": 0
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_robe_bottom.png"
+    },
+    {
+      "id": 4089,
+      "name": "Mystic hat",
+      "slot": "head",
+      "kind": "tool",
+      "reqFrom": "Mystic hat",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 4,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 4,
+        "ranged": 0
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Mystic_hat.png"
+    },
+    {
+      "id": 4675,
+      "name": "Ancient staff",
+      "slot": "weapon",
+      "kind": "tool",
+      "category": "staff",
+      "reqFrom": "Ancient staff",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 10,
+        "slash": -1,
+        "crush": 40,
+        "magic": 15,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 2,
+        "slash": 3,
+        "crush": 1,
+        "magic": 15,
+        "ranged": 0
+      },
+      "strength": 50,
+      "prayer": -1,
+      "speed": 4,
+      "shops": [
+        {
+          "shop": "Eblis",
+          "location": "",
+          "price": 80000
+        }
+      ],
+      "iconUrl": "https://oldschool.runescape.wiki/images/Ancient_staff.png"
+    },
+    {
       "id": 29084,
       "name": "Sulphur blades",
       "slot": "weapon",

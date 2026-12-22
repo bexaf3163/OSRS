@@ -10,7 +10,7 @@ import { gearPieceByName } from './gearAdvisor';
 import type { GearPiece } from '../../types';
 import { hitChance, type CombatFoe } from './combatEstimate';
 
-export interface Spell { id: string; name: string; level: number; xp: number; runes: Record<string, number>; element: string; members?: boolean; /** The max hit table, when not the id's last word (god spells). */ tier?: string }
+export interface Spell { id: string; name: string; level: number; xp: number; runes: Record<string, number>; element: string; members?: boolean; /** The max hit table, when not the id's last word (god spells). */ tier?: string; /** The share of its damage that heals the caster (Blood Blitz). */ leech?: number }
 export interface Staff { name: string; id: number }
 
 /** Every spell, members combat spells (Wave, Surge, god spells) too: fights cast them by name. */
@@ -25,11 +25,11 @@ const TIERS = (spellsJson as unknown as { maxHit: Record<string, [number, number
 /** One cast against an opponent: the max hit of the spell's tier at this Magic level (every spell of a tier hits as hard as the highest one
  * the level unlocks, spells.json), accuracy from the worn magic attack bonus against its magic level and defence, and its elemental
  * weakness (OSRS Wiki Elemental weakness: that many percent more accuracy, and that share of the base max hit added). Null below the spell. */
-export function spellHit(spell: Spell, level: number, bonus: number, foe: CombatFoe): { maxHit: number; chance: number } | null {
+export function spellHit(spell: Spell, level: number, bonus: number, foe: CombatFoe, prayer = 1): { maxHit: number; chance: number } | null {
   const base = [...(TIERS[spell.tier ?? spell.id.slice(spell.id.lastIndexOf('-') + 1)] ?? [])].reverse().find(([from]) => from <= level)?.[1];
   if (!base || level < spell.level) return null;
   const weak = foe.weakness?.element === spell.element ? foe.weakness.percent : 0;
-  const roll = Math.floor(Math.max(0, (level + 8) * (bonus + 64)) * (100 + weak) / 100);
+  const roll = Math.floor(Math.max(0, (Math.floor(level * prayer) + 8) * (bonus + 64)) * (100 + weak) / 100);
   return { maxHit: base + Math.floor((base * weak) / 100), chance: hitChance(roll, (foe.magicLevel + 9) * (foe.defence.magic + 64)) };
 }
 

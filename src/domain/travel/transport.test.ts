@@ -72,7 +72,7 @@ describe('action names match the game', () => {
   });
 
   it('there is no Rub action on the book and no bartender Zambo', () => {
-    expect(allTexts.filter((t) => /\bRub\b|\bZambo\b/.test(t))).toEqual([]);
+    expect(allTexts.filter((t) => /\bRub\b(?! the crystal seed)|\bZambo\b/.test(t))).toEqual([]);
   });
 });
 

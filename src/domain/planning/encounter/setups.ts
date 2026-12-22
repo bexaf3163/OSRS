@@ -2,7 +2,7 @@ import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
 import { adviseGear, GAME_SLOT, openPrayer, type GearAction } from '../../combat/gearAdvisor';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { BREW, RESTORE, brewDose, brewedStats, tripBrews, tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
+import { BREW, RESTORE, brewDose, tripBrews, tripFood, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
@@ -70,7 +70,7 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const shared = Math.ceil(fights.filter((f) => !FIGHT_MECHANICS[f.foe.name]?.trip).reduce((sum, f) => sum + Math.max(0, f.food.high), 0));
   // A members fight whose food cannot fit one trip heals with Saradomin brews and super restores instead, killing slower on one dose's drain.
   const brewing = members && !!authoredFood.heals && (carried > 26 || shared > 28 - others);
-  const used = brewing ? estimateStepFights(step, brewedStats(stats), gear, undefined, quests) : fights;
+  const used = brewing ? estimateStepFights(step, stats, gear, undefined, quests, true) : fights;
   if (brewing && (used.length !== fights.length || used.some(f => f.unmodelled.length || f.cannot || f.worstHit >= stats.hitpoints))) return null;
   const bags = brewing ? [...tripBrews(used, authoredFood.heals!, stats.hitpoints)] : [];
   const bag = bags.reduce<[string, [number, number]] | undefined>((m, b) => !m || b[1][0] + b[1][1] > m[1][0] + m[1][1] ? b : m, undefined);
@@ -166,13 +166,13 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
   // A fight cast from a safespot (fightMechanics.json) changes with Magic alone: nothing reaches the player there. A step with both kinds
-  // (Scrambled!, Dream Mentor) trains one skill of either kind, or its melee skills together.
+  // (Scrambled!, Dream Mentor, Song of the Elves) trains one skill of either kind, or its melee skills together.
   const safespots = stepFightFoes(step).map(foe => !!FIGHT_MECHANICS[foe.name]?.safespot);
   const spell = safespots.every(Boolean);
   // A fight cast in the foe's reach (fightMechanics.json spell) changes with Magic, and with Defence against its hits.
   const reach = stepFightFoes(step).every((foe) => !!FIGHT_MECHANICS[foe.name]?.spell);
   const melee = (spell ? ['magic'] : reach ? ['magic', 'defence'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
-  const single = !spell && safespots.some(Boolean) ? [...melee, 'magic'] : melee;
+  const single = !spell && !reach && stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell) ? [...melee, 'magic'] : melee;
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.
   const geQuotes = gearMarketPrices(prices), foes = stepFightFoes(step), advised = new Map<string, ReturnType<typeof adviseGear>>();
   const advice = (levels: PlayerStats) => {

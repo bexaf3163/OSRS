@@ -25,6 +25,8 @@ export const REUSABLE = new Set([
   'anti-dragon shield', 'rune shortsword', 'rune scimitar', 'adamant scimitar', 'holy symbol',
   // Bows of quest fights (fightMechanics.json ammo) that the gear data does not list.
   'ogre bow', 'yew shortbow',
+  // The outfit kept from Mourning's End Part I, worn in Part II and Song of the Elves.
+  'gas mask', 'mourner top', 'mourner trousers', 'mourner gloves', 'mourner boots', 'mourner cloak',
 ]);
 /** Anything worn (weapons, armour, amulets) is not used up either: the gear data knows every one of them. */
 const WORN = new Set((gearJson as { items: { name: string; slot?: string }[] }).items.filter((p) => p.slot).map((p) => nameKey(p.name)));

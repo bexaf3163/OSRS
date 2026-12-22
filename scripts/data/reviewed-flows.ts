@@ -847,4 +847,9 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Dragon Slayer II': { revision: 15430767, flow: { consumes: [{ name: 'Oak plank', count: 8 }, { name: 'Swamp paste', count: 10 }, { name: 'Steel nails', count: 12 }, { name: 'Dragonstone', count: 1 },
     { name: 'Molten glass', count: 2 }, { name: 'Astral rune', count: 1 }, { name: 'Fire rune', count: 21 }, { name: 'Air rune', count: 15 }, { name: 'Blood rune', count: 3 }],
     receives: [], unknownItems: ['Goutweed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  // The knight disguise takes the steel, dyes and silk, Baxtorian Falls the offerings, the potion the seed and vial, and the statue the bricks.
+  'Song of the Elves': { revision: 15386173, flow: { consumes: [{ name: 'Steel full helm', count: 1 }, { name: 'Steel platebody', count: 1 }, { name: 'Red dye', count: 1 }, { name: 'Purple dye', count: 1 }, { name: 'Silk', count: 1 },
+    { name: 'Nature rune', count: 1 }, { name: 'Irit leaf', count: 1 }, { name: 'Adamant chainbody', count: 1 }, { name: 'Wine of Zamorak', count: 1 }, { name: 'Cabbage', count: 1 }, { name: 'Black knife', count: 1 },
+    { name: 'Cadantine seed', count: 1 }, { name: 'Vial of water', count: 1 }, { name: 'Runite bar', count: 1 }, { name: 'Limestone brick', count: 8 }],
+    receives: [], unknownItems: ['Ardougne knight helm', 'Ardougne knight platebody', 'Crystal seed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
 };
