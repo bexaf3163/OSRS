@@ -162,8 +162,10 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const laterFight = (step: Step, goal: QuestFact) => stepFightNames(step).length > 0
     && remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id])[0]?.id !== step.id && tactical.resolve(step, goal.id).action !== null;
   const preparationOf = (goal: QuestFact) => {
-    const step = stepOf.get(snapshot.quests[goal.id]?.stepId ?? goal.stepIds[0]);
-    return step ? tactical.resolve(step, goal.id).preparationMinutes : null;
+    const id = snapshot.quests[goal.id]?.stepId ?? goal.stepIds[0];
+    // The training of a skill still locked (Herblore before Druidic Ritual) is timed on its own: then only the step's kit counts here.
+    const minutesOf = (step?: Step) => (step ? tactical.resolve(step, goal.id).preparationMinutes : null);
+    return minutesOf(stepOf.get(id)) ?? minutesOf(steps.find(step => step.id === id));
   };
   return planIntent({
     snapshot, intent: input.intent, previous: input.previous,

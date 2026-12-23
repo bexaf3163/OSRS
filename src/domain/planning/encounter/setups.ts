@@ -68,7 +68,9 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const ammo = gear.equipment?.find(p => p.slot === 'ammo')?.name, shots = Math.ceil(fights.reduce((sum, f) => sum + (f.shots?.high ?? 0), 0));
   const listed = Number((step.itemsRequired ?? []).find(item => item.nameEn === ammo)?.amount) || 0;
   const quiver = ammo && shots ? [{ nameEn: ammo, amount: Math.max(shots, listed), equip: true, howToGet: '' }] : [];
-  const items = (step.itemsRequired ?? []).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
+  // The potion in the bag is drunk in this fight, so it is part of the kit and the next fight needs another one.
+  const drunk = boostPotions(step, members).filter(p => gear.inventory?.some(i => i.name === p.nameEn) && !step.itemsRequired?.some(i => i.nameEn === p.nameEn));
+  const items = [...(step.itemsRequired ?? []), ...drunk].filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
   const inTrip = inFightTrip(step, authoredFood.nameEn);
   const others = items.filter(item => !item.equip && inTrip(item.nameEn)).length;
   const prayers = prayerPotions(step, fights, stats.prayer);

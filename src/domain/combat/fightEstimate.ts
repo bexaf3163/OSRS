@@ -308,7 +308,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   const prayer = mech?.prayer;
   const blocked = prayer && !prayer.leaves && !prayer.cut;
   const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
-  if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, which the kit's prayer potions cover`);
+  if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, and the kit brings prayer potions for what your own points do not cover`);
   const shot = won.filter((part) => part.style === 'rapid');
   return {
     foe, style: best?.style ?? 'accurate', seconds: cannot ? NEVER : seconds, damage: cannot ? NEVER : blocked ? NONE : damage, food: cannot ? NEVER : blocked ? NONE : food, foodName: inp.food.name,
@@ -326,7 +326,7 @@ const SPELL_TICKS = 5;
  * bonus; nothing can hit you there, so a piece that lowers that bonus is taken off (the route says so). 'cannot' below the spell's level
  * or when the step's runes pay for fewer casts than the estimate's high end. */
 function fromSafespot(inp: FightInput, name: string, assumed: string[], prayer?: FightMechanics['prayer']): FightEstimate {
-  if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, which the kit's prayer potions cover`);
+  if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, and the kit brings prayer potions for what your own points do not cover`);
   const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
   const spell = ALL_SPELLS.find((s) => s.name === name);
   const magic = inp.levels.magic;

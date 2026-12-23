@@ -446,6 +446,8 @@ describe('a shield the fight must wear', () => {
     const potion = setups('members').filter((s) => s.step.itemsRequired?.some((i) => i.nameEn === 'Super combat potion(4)'));
     expect(least(potion)).toBeLessThan(least(setups('members').filter((s) => !potion.some((p) => p.label === s.label))));
     expect(setups('f2p').some((s) => /potion/.test(s.label))).toBe(false);
+    input.snapshot.combat!.gear!.inventory!.push({ id: 12695, name: 'Super combat potion(4)', count: 1 });
+    expect(setups('members').every((s) => s.step.itemsRequired?.some((i) => i.nameEn === 'Super combat potion(4)'))).toBe(true);
   });
 
   it('skips training that loses even at 4 times the best rate', () => {
