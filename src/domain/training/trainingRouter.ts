@@ -44,7 +44,7 @@ import { mergeGoalNeeds } from '../items/consumption';
 import { isReusable } from '../items/reusable';
 import { heldFood } from '../player/foodStock';
 import { FOODS } from '../../data/threats';
-import { fasterBehindQuests, GOALS, goalOf, losesTo, netCoinsPerHour, onePerMethod, opensLater, practicalRate, rateLow, stays, withEarnFirst, withHourlyCoins, withinGoalPace } from './trainingGoal';
+import { fasterBehindQuests, GOALS, goalOf, losesTo, netCoinsPerHour, opensLater, practicalRate, rateLow, stays, withHourlyCoins, withinGoalPace } from './trainingGoal';
 export type Effort = 'afk' | 'low' | 'medium' | 'high';
 export type MethodCost = 'free' | 'profit' | 'cost';
 export type Risk = 'none' | 'low' | 'high';
@@ -90,9 +90,8 @@ export interface TrainingMethod {
   perHour?: { coins?: number; makes?: { name: string; qty: number }[]; uses?: { name: string; qty: number }[] };
   /** Initial processing batch; subsequent replenishment is not guaranteed. */
   batchActions?: number;
-  /** See ModelRate.walletCapped and earnFirst. */
+  /** See ModelRate.walletCapped. */
   walletCapped?: true;
-  earnFirst?: TrainingMethod;
   /** A method the owner allows at a loss (Scurrius, owner 2026-12-20): the plus-or-zero rule does not set it aside. */
   paid?: true;
   consumables?: ModelRate['consumables'];
@@ -701,7 +700,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
     const hit = cache.get(key);
     if (hit) return hit;
     const r = methodRate(m, skill, state, { prices, restriction });
-    const rated = (r: ModelRate): TrainingMethod => ({
+    const out: TrainingMethod = r ? {
       ...m, xph: [Math.round(r.xph[0]), Math.round(r.xph[1])], rateSource: 'model', trained: skill, rateBasis: r.basis, ...(r.batchActions !== undefined ? { batchActions: r.batchActions } : {}), ...(r.walletCapped ? { walletCapped: r.walletCapped } : {}), ...(r.consumables ? { consumables: r.consumables } : {}), costPerHour: r.costPerHour,
       ...(r.methodName ? { name: r.methodName } : {}),
       ...(r.selectedTool ? { selectedTool: r.selectedTool } : {}),
@@ -722,9 +721,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
       ...(r.warning ? { rateWarning: r.warning } : {}),
       ...(r.upgrades?.length ? { upgrades: r.upgrades } : {}),
       ...(r.spot ? { spot: r.spot, where: r.spot.how === 'bank' && r.spot.bank ? `${r.spot.label} (bank at ${r.spot.bank})` : r.spot.label } : {}),
-      ...(r.earnFirst ? { earnFirst: rated(r.earnFirst) } : {}),
-    });
-    const out = r ? rated(r) : withHourlyCoins(m, prices, state.mode, restriction);
+    } : withHourlyCoins(m, prices, state.mode, restriction);
     if (cache.size > 2000) cache.clear();
     cache.set(key, out);
     return out;
@@ -793,7 +790,7 @@ function stageAt(skill: string, lv: number, level: number, state: PlayerState, i
   const meleeKit = [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : [];
   if (meleeKit.length) state = projected = forecastEquipment(projected, meleeKit, input.prices!);
   // Advance only this skill in a copy; other skill/quest entry proofs must still be satisfied.
-  const viewsOf = (methods: readonly TrainingMethod[]): MethodView[] => withinGoalPace(goalOf(input.state, skill), withEarnFirst(methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode))).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));
+  const viewsOf = (methods: readonly TrainingMethod[]): MethodView[] => withinGoalPace(goalOf(input.state, skill), methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode)).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));
   const known = stageViews.get(raw) ?? new Map<string, { out: MethodView[]; state?: PlayerState }>();
   if (!stageViews.has(raw)) stageViews.set(raw, known);
   const views = lv === level && projected === base ? viewsOf(input.methods ?? trainingMethods)
@@ -828,8 +825,9 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
       stage = stageAt(skill, lv, level, projectedState, input, raw);
       projectedState = stage.state;
     }
+    const cands = [...stage.views];
     // Each level is weighed as the first one is (adviseTraining): the hours from here to the goal, less what the banked drops are worth.
-    const cands = onePerMethod([...stage.views].sort(compare(Math.max(0, xpForLevel(target) - xpForLevel(lv)), lv, coinsPerMinute(input.prices, input.mode), goalOf(input.state, skill))));
+    cands.sort(compare(Math.max(0, xpForLevel(target) - xpForLevel(lv)), lv, coinsPerMinute(input.prices, input.mode), goalOf(input.state, skill)));
     let pick = (lv === level ? cands.find(c => c.method.id === first?.id)?.method : undefined) ?? cands[0]?.method;
     // A method whose rate this state cannot price (a fight kit with no coins) leaves the whole goal untimed; a priced one is a plan.
     if (pick && practicalRate(pick) === null) pick = cands.find(c => practicalRate(c.method) !== null && (c.method.to === null || lv < c.method.to))?.method ?? pick;
@@ -940,7 +938,7 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
   const coinRate = coinsPerMinute(input.prices, input.mode);
   const goal = goalOf(state, skill);
   const cmp = compare(Math.max(0, xpForLevel(target) - xpNow0), level, coinRate, goal);
-  const views = onePerMethod(withinGoalPace(goal, withEarnFirst(methodsFor(skill, methods).filter((m) => recommendedAt(m, level, mode) || (m.id === input0.followed && availableAt(m, level, mode)))).map((m) => viewMethod(m, state, input.prices, input.restriction)), coinRate).sort(cmp));
+  const views = withinGoalPace(goal, methodsFor(skill, methods).filter((m) => recommendedAt(m, level, mode) || (m.id === input0.followed && availableAt(m, level, mode))).map((m) => viewMethod(m, state, input.prices, input.restriction)), coinRate).sort(cmp);
   const top = views.find((v) => !v.method.manualSetup && v.status !== 'LOCKED') ?? null;
   // S04: the method the game already follows stays the pick while it is ready and the new top is not materially faster
   // (the planner's switch threshold), so a level-up never flips the plan for a marginal gain.

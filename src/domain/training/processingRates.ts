@@ -257,7 +257,7 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
     if (!bag) byLit.set(lit, bag = recipeBag(r, state, market, m, lit));
     return bag;
   };
-  let best: Option | null = null, short = false;
+  let best: Option | null = null;
   for (const id of ids) {
     const r = reg.recipes.find((x) => x.id === id);
     if (!r || r.skill !== skill || level < r.level || (r.members && state.mode !== 'members')) continue;
@@ -266,7 +266,6 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
     for (const at of placesFor(r, state, reg)) {
       const o = option(mixed ?? r, at, level, state, market, coinRate, products, bagOf);
       if (!o) continue;
-      short ||= o.fundingRank === 2 || !!o.rate.walletCapped;
       if (mixed) {
         // The XP mechanics match, but a mixture must not inherit one product's sale value or input price.
         o.rate.methodName = m.name;
@@ -300,10 +299,7 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
       if (!best || funding < 0 || (!funding && (loss < 0 || (!loss && byRate)))) best = o;
     }
   }
-  // A recipe whose materials are all at hand comes first; one that needs buying competes with earning for a better one.
-  if (!best || !short || best.rate.consumables?.every((c) => [c.name, ...(c.anyOf ?? [])].some((n) => (heldOf(state, n).total ?? 0) > 0))) return best?.rate ?? null;
-  const rich = processRate(m, skill, { ...state, coins: { bag: { known: true, value: 1e9, source: 'profile' }, bank: { known: true, value: 0, source: 'profile' } } }, market, reg);
-  return rich && rich.xph[0] > best.rate.xph[0] * 1.05 ? { ...best.rate, earnFirst: rich } : best.rate;
+  return best?.rate ?? null;
 }
 
 /** A station further than this from the place another engine names is not that place's station, tiles. */

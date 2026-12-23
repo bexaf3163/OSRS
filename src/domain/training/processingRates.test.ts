@@ -142,13 +142,6 @@ describe('a recipe must be feasible with the player’s current kit and budget',
     expect(processRate(m, 'smithing', state(0, true), { prices: quotes }, reg)?.basis).toBe('Owned input');
   });
 
-  it('names the full bag to earn for first, but not while the materials of the pick are all at hand', () => {
-    const earnFirst = (cash: number, stock = true) => processRate(m, 'smithing', state(cash, stock), { prices: quotes }, reg)?.earnFirst;
-    expect(earnFirst(100)).toMatchObject({ basis: 'Fast product', batchActions: 28 });
-    expect(earnFirst(0)).toBeUndefined();
-    expect(earnFirst(2800)).toBeUndefined();
-  });
-
   it('sizes a faster first batch to the known wallet without assuming future income', () => {
     expect(processRate(m, 'smithing', state(99, true), { prices: quotes }, reg)?.basis).toBe('Owned input');
     const small = processRate(m, 'smithing', state(100, true), { prices: quotes }, reg);
