@@ -21975,7 +21975,7 @@
       {
         "nameEn": "Large pouch",
         "amount": 1,
-        "howToGet": "Kill abyssal walkers in the Abyss after Temple of the Eye: they drop it (1/5) to an owner of the small and medium pouches.",
+        "howToGet": "Kill abyssal walkers in the Abyss: with the small pouch from Enter the Abyss they drop a medium pouch (1/5) and then this one (1/5).",
         "wikiItemId": 5512,
         "iconUrl": "https://oldschool.runescape.wiki/images/Large_pouch.png"
       }

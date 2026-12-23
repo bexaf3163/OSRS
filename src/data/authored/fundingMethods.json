@@ -14762,14 +14762,13 @@
       "access": "members",
       "repeatable": false,
       "supplyOnly": true,
-      "summary": "Abyssal walkers drop the large pouch to a player who owns the small and medium pouches; Devious Minds takes it.",
+      "summary": "Abyssal walkers drop the medium pouch and then the large one to a player who owns the small pouch; Devious Minds takes the large one.",
       "requirements": [
-        { "kind": "quest", "quest": "Enter the Abyss", "state": "complete" },
-        { "kind": "quest", "quest": "Temple of the Eye", "state": "complete" }
+        { "kind": "quest", "quest": "Enter the Abyss", "state": "complete" }
       ],
       "inputs": [],
       "outputs": [
-        { "item": { "id": 5512, "name": "Large pouch" }, "qty": 1, "chance": [1, 5] }
+        { "item": { "id": 5512, "name": "Large pouch" }, "qty": 1, "chance": [1, 10] }
       ],
       "rate": {
         "unit": "kill",
@@ -14786,13 +14785,14 @@
       "marketDependence": "The pouch cannot be traded; only the food is bought.",
       "combat": { "foe": "Abyssal walker", "versions": [], "food": ["Trout", "Salmon", "Tuna", "Lobster", "Swordfish"] },
       "guide": [
-        { "kind": "prepare", "text": "Take food and the small and medium pouches; bring nothing you would hate to lose, because the Abyss skulls you." },
+        { "kind": "prepare", "text": "Take food; keep the small pouch from Enter the Abyss in your bag or bank; bring nothing you would hate to lose, because the Abyss skulls you." },
         { "kind": "travel", "text": "Cross the Wilderness ditch north of Edgeville and ask the Mage of Zamorak to teleport you into the Abyss." },
-        { "kind": "perform", "text": "Kill abyssal walkers until the large pouch drops." },
+        { "kind": "perform", "text": "Kill abyssal walkers until the medium pouch and then the large pouch drop." },
         { "kind": "bank", "text": "Leave the Abyss and bank in Edgeville." }
       ],
       "sources": [
         { "url": "https://oldschool.runescape.wiki/w/Abyssal_walker", "title": "Abyssal walker", "revision": 15414098, "revisedAt": "2026-11-24", "retrievedAt": "2026-12-16", "used": "combat stats and the 1/5 pouch drops (raised from 1/42 on 2026-08-12)" },
+        { "url": "https://oldschool.runescape.wiki/w/Essence_pouch", "title": "Essence pouch", "revision": 15365726, "revisedAt": "2026-10-05", "retrievedAt": "2026-12-24", "used": "the walkers drop the next larger pouch to an owner of the smaller ones, in the bag or bank" },
         { "url": "https://oldschool.runescape.wiki/w/Large_pouch", "title": "Large pouch", "revision": 15395862, "revisedAt": "2026-11-06", "retrievedAt": "2026-12-16", "used": "dropped only to an owner of the smaller pouches; item id 5512" },
         { "url": "https://oldschool.runescape.wiki/w/Abyss", "title": "Abyss", "revision": 15435054, "revisedAt": "2026-12-15", "retrievedAt": "2026-12-16", "used": "entry skulls the player and drains prayer; the outer ring is multicombat" }
       ],
@@ -14800,7 +14800,7 @@
       "confidence": "LOW",
       "assumptions": [
         "The kill rate has no published figure; the combat model times the kills with your gear.",
-        "Temple of the Eye gives the medium pouch, so the walkers drop the large one next.",
+        "Two drops of 1/5 each, the medium pouch and then the large one, are about 10 kills. Temple of the Eye gives the medium pouch, which halves them.",
         "Being skulled in the Abyss and the Wilderness walk are risks the time does not include."
       ]
     },

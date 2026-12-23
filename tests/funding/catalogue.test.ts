@@ -41,6 +41,8 @@ describe('the method catalogue', () => {
     expect(METHODS.some((m) => m.id === id)).toBe(false);
     expect(SUPPLY_METHODS.some((m) => m.id === id)).toBe(true);
     expect(methodById(id)?.supplyOnly).toBe(true);
+    // Enter the Abyss alone opens it: a second quest here left Devious Minds without a time.
+    expect(methodById(id)?.requirements).toEqual([{ kind: 'quest', quest: 'Enter the Abyss', state: 'complete' }]);
   });
 
   it('has the methods the audit promised, with stable ids', () => {
