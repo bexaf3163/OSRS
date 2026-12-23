@@ -415,6 +415,17 @@ describe('a shield the fight must wear', () => {
     expect(worn?.step.itemsRequired?.some((i) => gearPieceByName(i.nameEn)?.slot === 'weapon')).toBe(true);
   });
 
+  it('compares every bought spare weapon with doing without it', () => {
+    // Dragon Slayer II: each setup asked for a Dragon warhammer as the spare, 11 million gp, where one more level was enough.
+    const moons: Step = { ...fight, id: 'S99-10', foes: ['Blood Moon', 'Blue Moon', 'Eclipse Moon'] };
+    const input = fixture(70, 5_000_000, ['Dragon scimitar', 'Rune kiteshield', 'Rune platebody', 'Rune platelegs', 'Rune full helm', 'Amulet of power']);
+    const snapshot = { ...input.snapshot, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const } };
+    const setups = encounterSetups(moons, snapshot, fakePrices({ 'Dragon warhammer': { buy: 11_000_000 }, 'Rune mace': { buy: 9_000_000 }, 'Rune shortsword': { buy: 9_000_000 } }), false).filter((s) => !s.current);
+    const spare = (s: (typeof setups)[number]) => s.step.itemsRequired?.some((i) => !i.equip && gearPieceByName(i.nameEn)?.slot === 'weapon');
+    expect(setups.some(spare)).toBe(true);
+    expect(setups.some((s) => !spare(s))).toBe(true);
+  });
+
   it('asks for no stand-in weapon that the kit replaces', () => {
     // Knight Waves: the Rune 2h sword stand-in and the Rune kiteshield of the kit took each other off.
     const giants: Step = { ...fight, id: 'S99-08', foes: ['Moss giant'] };

@@ -136,7 +136,7 @@ function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceV
 
 /** No fabricated kit, prices or monster stats. */
 function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
-  options: { currentOnly?: boolean; noBow?: boolean } = {}): EncounterSetup[] {
+  options: { currentOnly?: boolean; noBow?: boolean; ownSpares?: boolean } = {}): EncounterSetup[] {
   const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};
   const kit = snapshot.combat?.gear, emptied = !!options.noBow && !!kit && !!bowIn(kit);
@@ -241,7 +241,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const weak = foes.filter((f) => spread(f) >= 50 && !FIGHT_MECHANICS[f.name]?.weapon);
   const spares = new Set(weak.map(weakest)).size < 2 ? [] : weak.flatMap((foe) => adviseGear({ levels: stats, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes: [foe], questsDone })
     .choices.filter((a) => a.slot === 'weapon').flatMap((a) => { const c = eligible(a); return c && (c.how === 'wear' || c.cost !== null) ? [c] : []; })
-    // shortcut: spare costs are not in the setup comparison, so a spare is an owned weapon or the cheapest upgrade; replace when spares join the kit's costs.
+    // A bought spare can cost millions (a Dragon warhammer for Dragon Slayer II), so its setups compete with the ones without it (below).
+    .filter((a) => a.how === 'wear' || !options.ownSpares)
     .sort((a, b) => Number(b.how === 'wear') - Number(a.how === 'wear') || (a.cost ?? 0) - (b.cost ?? 0) || gain(b) - gain(a)).slice(0, 1));
   const armed = spares.length ? { ...step, itemsRequired: [...(step.itemsRequired ?? []), ...[...new Map(spares.map((a) => [a.item.id, a.item])).values()].map((p) => ({ nameEn: p.name, wikiItemId: p.id, amount: 1, howToGet: '' }))] } : step;
   // At most cheap/best/owned per slot, plus combined affordable and full kits. Preserve different safety/cost tradeoffs.
@@ -331,6 +332,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     const ready = forecast(armed, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection, members, undefined, questsDone);
     if (ready) result.push(ready);
   }
+  if (spares.some((a) => a.how !== 'wear')) result.push(...setupsFor(step, snapshot, prices, ironman, { ...options, ownSpares: true }).filter((s) => !s.current));
   return !first.length ? result : result.map(({ current: _current, ...setup }) => {
     const before = first.filter((t) => !setup.targets.some((x) => x.skill === t.skill));
     return { ...setup, label: `${before.map((t) => `Train ${t.skill === 'prayer' ? 'Prayer' : 'Magic'} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
