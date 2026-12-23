@@ -229,7 +229,14 @@ function simulate(p: SimInput): SimResult {
       const mid = Math.ceil((lo + hi) / 2);
       if (cashFor(mid) <= cash) lo = mid; else hi = mid - 1;
     }
-    const u = lo;
+    let u = lo;
+    // The batch that reaches the target is no larger than it needs: with 200,000 coins a 10,000 target bought 1,000 jug packs.
+    const reaches = (n: number) => cash - start + pending - cashFor(n) + p.coinsPerUnit * n
+      + p.outputs.reduce((sum, o, k) => sum + Math.max(0, o.perUnit * n - reserve[k]) * o.netEach, 0) >= p.target;
+    if (!p.sellEveryTrip && u > p.minUnits && reaches(u)) {
+      for (lo = p.minUnits, hi = u; lo < hi;) { const mid = Math.floor((lo + hi) / 2); if (reaches(mid)) hi = mid; else lo = mid + 1; }
+      u = hi;
+    }
     if (u < Math.min(p.minUnits, p.unitsPerTrip)) {
       if (pending > 0) { sell(); continue; }
       return { ok: false, seconds, trips, units, peakOut, reason: MONEY_RUNS_OUT };

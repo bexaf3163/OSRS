@@ -36,7 +36,7 @@ describe('economics worked by hand: smelting steel bars', () => {
       observed: new Map([[steel.id, { units: 400, activeSeconds: 1200, unitsPerHour: 1200 }]]) });
     const e = evaluate(steel, context);
     expect(e.unitsPerHour!.typical).toBeCloseTo(3600 / (3 + 10 / 9 + 98.4 / 36), 6);
-    expect(e.minutes!.typical).toBeCloseTo((4.8 + 10 + 9 * 3 + 98.4) / 60, 6);
+    expect(e.minutes!.typical).toBeCloseTo((4.8 + 10 + 4 * 3 + 98.4) / 60, 6);
     expect(e.perUnit.net).toBe(153);
     expect(e.netPerHour!.typical).toBeCloseTo(e.unitsPerHour!.typical * 153, 6);
     expect(evaluate(steel, { ...context, reach: () => null }).minutes).toBeNull();
@@ -70,13 +70,19 @@ describe('economics worked by hand: smelting steel bars', () => {
     expect(e.netPerHour!.typical).toBeGreaterThan(e.netPerHour!.slow);
   });
 
-  it('a 500 coin target is met in one trip and one sale: about 2.76 minutes at the typical pace', () => {
-    // 9 bars cost 3,231 and sell for 4,608 net: 1,377 clear after one trip. 16 tiles to the furnace (4.8 s) + 10 s + 9 x 5.806 s + 98.4 s.
+  it('a 500 coin target is met in one short trip and one sale: about 2.27 minutes at the typical pace', () => {
+    // 4 of the 9 bars a trip holds clear 612 at 153 each. 16 tiles to the furnace (4.8 s) + 10 s + 4 x 5.806 s + 98.4 s.
     const e = evaluate(steel, ctxOf({ prices: steelPrices(), snap: fakeSnap(smither), cash: 5000, target: 500 }));
     expect(e.minutes).not.toBeNull();
-    expect(e.minutes!.typical).toBeCloseTo((4.8 + 10 + 9 * (3600 / 620) + 98.4) / 60, 1);
+    expect(e.minutes!.typical).toBeCloseTo((4.8 + 10 + 4 * (3600 / 620) + 98.4) / 60, 1);
     expect(e.minutes!.fast).toBeLessThan(e.minutes!.typical);
     expect(e.minutes!.typical).toBeLessThan(e.minutes!.slow);
+  });
+
+  it('more coins never make the same target slower', () => {
+    const at = (cash: number) => evaluate(steel, ctxOf({ prices: steelPrices(), snap: fakeSnap(smither), cash, target: 500 })).minutes!.typical;
+    expect(at(500_000)).toBeLessThanOrEqual(at(5000));
+    expect(at(5000)).toBeLessThanOrEqual(at(1500));
   });
 
   it('an attractive hourly profit does not make an unaffordable first batch eligible', () => {
@@ -329,7 +335,7 @@ describe('the market limits the pace', () => {
 
   it('reapplies replenishment pacing after owned stock runs out', () => {
     const prices = fakePrices({ 'Pastry dough': { buy: 186, volume: 6039, limit: 13000 }, 'Pie dish': { buy: 5, volume: 4665, limit: 500 }, 'Pie shell': { sell: 313, volume: 11069 } });
-    const run = (count: number) => evaluate(pie, ctxOf({ prices, snap: fakeSnap({ position: { x: 3165, y: 3490, plane: 0 }, items: { 'Pastry dough': count, 'Pie dish': count } }), cash: 100_000, target: 5000 }));
+    const run = (count: number) => evaluate(pie, ctxOf({ prices, snap: fakeSnap({ position: { x: 3165, y: 3490, plane: 0 }, items: { 'Pastry dough': count, 'Pie dish': count } }), cash: 100_000, target: 8000 }));
     const exhausted = run(14);
     const stocked = run(28);
     expect(exhausted.minutes).not.toBeNull();
@@ -340,8 +346,8 @@ describe('the market limits the pace', () => {
   it('still applies a missing input limit when another input is owned', () => {
     const table = { 'Pastry dough': { buy: 186, volume: 6039, limit: 500 }, 'Pie dish': { buy: 5, volume: 4665, limit: 500 }, 'Pie shell': { sell: 313, volume: 11069 } };
     const snap = fakeSnap({ position: { x: 3165, y: 3490, plane: 0 }, items: { 'Pie dish': 14 } });
-    const missing = evaluate(pie, ctxOf({ prices: fakePrices(table), snap, cash: 100_000, target: 500 }));
-    const allOwned = evaluate(pie, ctxOf({ prices: fakePrices(table), snap: fakeSnap({ position: { x: 3165, y: 3490, plane: 0 }, items: { 'Pie dish': 14, 'Pastry dough': 14 } }), cash: 100_000, target: 500 }));
+    const missing = evaluate(pie, ctxOf({ prices: fakePrices(table), snap, cash: 100_000, target: 1500 }));
+    const allOwned = evaluate(pie, ctxOf({ prices: fakePrices(table), snap: fakeSnap({ position: { x: 3165, y: 3490, plane: 0 }, items: { 'Pie dish': 14, 'Pastry dough': 14 } }), cash: 100_000, target: 1500 }));
     expect(missing.minutes!.typical).toBeGreaterThan(allOwned.minutes!.typical + 5);
   });
 
