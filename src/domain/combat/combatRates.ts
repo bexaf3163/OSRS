@@ -113,7 +113,7 @@ export function combatUpgrades(m: TrainingMethod, skill: string, state: PlayerSt
 export function combatRate(m: TrainingMethod, skill: string, state: PlayerState, market: Market = {}): ModelRate | null {
   if (m.kind !== 'method' || !m.skills.includes(skill) || (m.members && state.mode !== 'members') || !m.npcNames?.length || state.equipmentKnown !== true) return null;
   const endless = endlessFoe(m.npcNames[0]);
-  if (endless) return endlessRate(m, skill, state, market.prices, endless);
+  if (endless && skill !== 'ranged') return endlessRate(m, skill, state, market.prices, endless);
   if (MELEE.has(skill) && m.skills.includes(skill)) return withLoot(meleeRate(m.npcNames[0], skill as 'attack' | 'strength' | 'defence', state, market.prices, m.members), m.npcNames[0], market, state);
   // Slayer XP is the HP of each monster killed on task: a quarter of the melee XP of the same kills, in the best style.
   if (skill === 'slayer') {
@@ -125,7 +125,7 @@ export function combatRate(m: TrainingMethod, skill: string, state: PlayerState,
   const coinRate = coinsPerMinute(market.prices, state.mode);
   if (skill === 'ranged' && m.kit === 'f2p-bow') {
     const foe = methodFoe(m)?.name ?? m.npcNames[0];
-    const shoot = (arrow?: string) => withLoot(rangedRate(m, state, market.prices, arrow), foe, market, state);
+    const shoot = (arrow?: string) => endless ? endlessRate(m, skill, state, market.prices, endless, arrow) : withLoot(rangedRate(m, state, market.prices, arrow), foe, market, state);
     const [bow, arrow] = rangedNeeds(state, market.prices).filter((n) => n.type === 'item').map((n) => n.name);
     const fired = bow ? arrowsFor(bow) : [], at = arrow ? fired.indexOf(arrow) : -1;
     return keepCoins(shoot(), at < 0 ? [] : fired.slice(at + 1).map((a) => () => shoot(a)), coinRate);
@@ -163,7 +163,7 @@ export function meleeDamagePerHour(state: PlayerState): number | null {
  * A foe that never dies (the Gemstone Crab): XP is the damage dealt, 4 a point plus the foe's XP modifier, at this player's own damage per
  * second with the worn melee kit or the Ranged kit; no kills, food or bank trips. Broken arrows are the cost.
  */
-function endlessRate(m: TrainingMethod, skill: string, state: PlayerState, prices: PriceView | null | undefined, foe: CombatFoe): ModelRate | null {
+function endlessRate(m: TrainingMethod, skill: string, state: PlayerState, prices: PriceView | null | undefined, foe: CombatFoe, ammo?: string): ModelRate | null {
   const perHour = (dps: number) => dps * 3600 * 4 * (1 + (foe.xpBonus ?? 0) / 100);
   if (MELEE.has(skill)) {
     const melee = wornMelee(state, skill as 'attack' | 'strength' | 'defence', foe);
@@ -174,14 +174,14 @@ function endlessRate(m: TrainingMethod, skill: string, state: PlayerState, price
   const level = levelOf(state, 'ranged');
   if (skill !== 'ranged' || m.kit !== 'f2p-bow' || level === undefined) return null;
   const kit = rangedNeeds(state, prices).filter((n) => n.type === 'item');
-  const [bow, arrow] = [kit[0]?.name, kit[1]?.name];
+  const [bow, arrow] = [kit[0]?.name, ammo ?? kit[1]?.name];
   if (!bow || !arrow) return null;
   const armour = Object.entries(rangedEquipment(state.equipment, kit)).filter(([slot]) => slot !== 'weapon' && slot !== 'ammo').map(([, name]) => name);
   const hit = rangedHit(level, bow, arrow, armour, foe, trainingRangedStyle(level));
   if (!hit) return null;
   const shots = 3600 / (hit.speedTicks * TICK), price = supplyPrice(arrow, prices, state.mode);
   const xph = perHour(swingDamage(hit.chance, hit.maxHit).mean * shots / 3600);
-  return { xph: [xph * 0.9, xph], costPerHour: price === null ? null : shots * ARROW_BREAK * price, costName: 'arrows', basis: `${bow}, ${arrow}` };
+  return { xph: [xph * 0.9, xph], costPerHour: price === null ? null : shots * ARROW_BREAK * price, costName: 'arrows', basis: `${bow}, ${arrow}`, ...(ammo ? { ammo } : {}) };
 }
 
 /**
