@@ -17,12 +17,13 @@ describe('pickKit', () => {
     rank: (name) => [name.startsWith('Dragon') ? 2 : 1], owned: () => false, price: (name) => prices[name] ?? null, budget,
   });
 
-  it('earns the shortfall for a cheap piece but buys a dear one only from coins in hand', () => {
+  it('earns the shortfall for a cheap piece, and buys a dear one only with a small share of the coins in hand', () => {
     expect(kit(22)).toEqual([{ slot: 'shield', name: 'Rune kiteshield', buy: true }]);
-    expect(kit(100_000_000)).toEqual([{ slot: 'shield', name: 'Dragon kiteshield', buy: true }]);
+    expect(kit(100_000_000)).toEqual([{ slot: 'shield', name: 'Rune kiteshield', buy: true }]);
     // In F2P 32,000 gp is over an hour of cowhides: there it is bought from coins in hand too.
     expect(kit(22, 'f2p')).toEqual([]);
-    expect(kit(40_000, 'f2p')).toEqual([{ slot: 'shield', name: 'Rune kiteshield', buy: true }]);
+    expect(kit(40_000, 'f2p')).toEqual([]);
+    expect(kit(80_000, 'f2p')).toEqual([{ slot: 'shield', name: 'Rune kiteshield', buy: true }]);
   });
 
   it('the Gear page saves up for the same pieces', () => {
@@ -33,7 +34,7 @@ describe('pickKit', () => {
       return [...a.armour, ...a.goals].filter((g) => g.slot === 'shield').map((g) => g.item.name);
     };
     expect(shield(0)).toEqual(['Rune kiteshield']);
-    expect(shield(100_000_000)).toEqual(['Dragon kiteshield']);
+    expect(shield(100_000_000)).toEqual(['Rune kiteshield']);
   });
 
   it('never advises a shield beside a two-handed weapon', () => {

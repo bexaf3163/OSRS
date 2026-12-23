@@ -19,7 +19,7 @@ import type { GearState, NavTargetPayload } from '../../services/runeliteBridge'
 import { gearData, gearById, gearByName, ownedOthers, shootsOnly } from '../items/gearRegistry';
 import { canWear, missingRequirements, REQ_SKILLS } from '../items/gearRequirements';
 import type { MissingRequirement } from '../items/gearRequirements';
-import { EARN_CAP, WEAPON_CAP } from './kitPick';
+import { EARN_CAP, WEAPON_CAP, withinMeans } from './kitPick';
 export { gearData, gearById, gearPieceByName, shootsOnly } from '../items/gearRegistry';
 export { canWear, missingRequirements } from '../items/gearRequirements';
 export type { MissingRequirement } from '../items/gearRequirements';
@@ -381,6 +381,8 @@ export interface AdvisorInput {
   reserve?: number;
   reserveUnknown?: boolean;
   data?: GearData;
+  /** Offer all that the coins cover: a fight plan weighs the coins itself against the training they save. */
+  allCoins?: boolean;
 }
 
 /** The gate between Lumbridge and Al Kharid: 10 coins, free after Prince Ali Rescue (OSRS Wiki, Al Kharid). */
@@ -692,7 +694,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
     // A two-handed weapon, bought now or saved for, takes the shield slot.
     if (slot === 'shield' && [...actions, ...goals].some((a) => a.slot === 'weapon' && a.item.twoHanded)) continue;
     // Saved up for only up to the caps of the plans (kitPick): a dearer piece waits until the coins cover it.
-    const buys = doable.filter((c) => c.slot === slot && c.how === 'buy' && (!worn || better(c, worn)) && (c.cost ?? 0) <= Math.max(slot === 'weapon' ? WEAPON_CAP : EARN_CAP[input.mode], total === null ? 0 : left));
+    const buys = doable.filter((c) => c.slot === slot && c.how === 'buy' && (!worn || better(c, worn)) && ((input.allCoins && (c.cost ?? 0) <= left) || withinMeans(c.cost ?? 0, total === null ? 0 : left, slot === 'weapon' ? WEAPON_CAP : EARN_CAP[input.mode])));
     if (!buys.length) continue;
     const top = choose(buys);
     // "Missing" — from the money to the purchase in this slot: a cheap sword now does not make the goal more expensive.

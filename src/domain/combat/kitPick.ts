@@ -41,6 +41,10 @@ const above = (a: readonly number[], b: readonly number[]): boolean => {
 export const EARN_CAP: Record<GameMode, number> = { f2p: 14_000, members: 230_000 };
 /** A weapon raises the damage of every hit, where armour only saves food: a Rune scimitar (15,000 gp) stays a goal in F2P. */
 export const WEAPON_CAP = 1_000_000;
+/** What gear costs beyond its cap, weighed by the share of the player's coins that it takes: 2 of 3 million gp hurt, 2 of 50 do not. */
+export const strain = (price: number, coins: number, cap: number): number => (coins > 0 ? Math.max(0, price - cap) * (price / coins) : 0);
+/** Bought up to the cap even if the coins must be earned; dearer gear only from coins at hand, and only while its strain stays under the cap. */
+export const withinMeans = (price: number, coins: number, cap: number): boolean => price <= cap || (price <= coins && strain(price, coins, cap) <= cap);
 
 export function pickKit(input: KitInput): { slot: string; name: string; buy: boolean }[] {
   const out: { slot: string; name: string; buy: boolean }[] = [];
@@ -49,7 +53,7 @@ export function pickKit(input: KitInput): { slot: string; name: string; buy: boo
     const buys = s.wearOnly || input.budget === null ? [] : s.names
       .filter(name => !input.owned(name) && (!owned || above(input.rank(name), input.rank(owned))))
       // Price and rank once per piece: the price reads the player's holdings, which the sort would otherwise repeat per comparison.
-      .flatMap(name => { const price = input.price(name); return price !== null && price <= Math.max(input.budget!, EARN_CAP[input.mode]) ? [{ name, price, rank: input.rank(name) }] : []; })
+      .flatMap(name => { const price = input.price(name); return price !== null && withinMeans(price, input.budget!, EARN_CAP[input.mode]) ? [{ name, price, rank: input.rank(name) }] : []; })
       .sort((a, b) => (above(b.rank, a.rank) ? 1 : above(a.rank, b.rank) ? -1 : a.price - b.price));
     if (buys.length) {
       out.push({ slot: s.slot, name: buys[0].name, buy: true });

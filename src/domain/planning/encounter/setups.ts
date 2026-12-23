@@ -223,7 +223,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const geQuotes = gearMarketPrices(prices), foes = stepFightFoes(step), advised = new Map<string, ReturnType<typeof adviseGear>>();
   const advice = (levels: PlayerStats) => {
     const key = JSON.stringify(levels);
-    if (!advised.has(key)) advised.set(key, adviseGear({ levels, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }));
+    if (!advised.has(key)) advised.set(key, adviseGear({ allCoins: true, levels, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }));
     return advised.get(key)!;
   };
   const picked = advice(stats);

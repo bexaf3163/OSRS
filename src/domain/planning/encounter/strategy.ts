@@ -14,7 +14,7 @@ import type { TrainingCandidate } from '../training';
 import { encounterSetups, type EncounterSetup } from './setups';
 import { safetyBlockers } from '../../prep/prepPlan';
 import { coinsPerMinute } from '../../market/lootValue';
-import { EARN_CAP } from '../../combat/kitPick';
+import { EARN_CAP, strain } from '../../combat/kitPick';
 
 export interface EncounterFrame extends TacticalFrame {
   encounter: { work: Minutes; reasons: readonly string[]; uncertain: boolean };
@@ -92,7 +92,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     return { setup, action, actual, preparation, total, gp: required,
       // Coins at hand were earned too, past the half hour that a kit may cost and by the share of them it takes:
       // 13.5 of 14.7 million gp to save 6 minutes lose to 3,000 gp, but a rich player buys instead of training.
-      coinTime: rate && coins ? Math.max(0, spent - EARN_CAP[snapshot.scope.mode]) / rate * (spent / coins) : 0, unmeasuredXp, unknown: parts.filter(part => !part).length,
+      coinTime: rate ? strain(spent, coins, EARN_CAP[snapshot.scope.mode]) / rate : 0, unmeasuredXp, unknown: parts.filter(part => !part).length,
       known: setup.fight.typical + parts.reduce((sum, part) => sum + (part?.typical ?? 0), 0) };
   }
   const baseline = encounterSetups(step, snapshot, input.prices, input.ironman, { currentOnly: true });
