@@ -170,8 +170,12 @@ function play(mode: GameMode, start?: Start) {
       quests: Object.fromEntries(Object.entries(quests).map(([id, q]) => [id, { ...q, source: 'game' }])) } as unknown as PlanningSnapshot;
     // A herb run pays when its herbs have grown (the gate's clock) and the coins buy its seeds.
     const herbs = () => (mode === 'members' && routeMinutes >= herbReadyAt ? herbRun(stats.farming, new Set(done), prices) : null);
-    const earn: RuntimePlanInput['earn'] = (step, gp, _budget, goalId) => earnAction(snapshot, step, goalId, gp,
-      richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, gp, { prices })), herbRunRate(herbs(), gp, coins)));
+    // Only the missing coins are earned, as in the app (decisionContext.tsx).
+    const earn: RuntimePlanInput['earn'] = (step, gp, budget, goalId) => {
+      const short = Math.max(0, gp - (budget.liquid.amount ?? 0));
+      return earnAction(snapshot, step, goalId, short,
+        richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)));
+    };
     const started = performance.now();
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
       detail: id => itemById.get(id), ironman: false, earn, walk, gather: mode === 'members' ? gatherFor(stats, done, coins) : undefined, waits: waits() });
