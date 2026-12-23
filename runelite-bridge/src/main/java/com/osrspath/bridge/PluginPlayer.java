@@ -587,6 +587,12 @@ final class PluginPlayer
 		return new ArrayList<>(out.values());
 	}
 
+	/** RuneLite loads its item data after the start; without it a missing item proves nothing. */
+	boolean gearDataReady()
+	{
+		return plugin.itemManager.getItemStats(ItemID.BRONZE_DAGGER) != null;
+	}
+
 	private String wearableName(int id)
 	{
 		String known = wearableNames.get(id);

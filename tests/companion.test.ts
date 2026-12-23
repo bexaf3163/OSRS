@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { Progress, Step, StepItemRequirement } from '../src/types';
-import { parseAmount, parseOwned, type OwnedState } from '../src/domain/items/checklist';
+import { ownedTotal, parseAmount, parseOwned, type OwnedState } from '../src/domain/items/checklist';
 import { evaluatePreflight } from '../src/domain/readiness/preflight';
 import { preflightItems } from '../src/domain/prep/stepItems';
 import { nameKey } from '../src/domain/items/itemKey';
@@ -25,6 +25,16 @@ const owned = (bankSeen: boolean, rows: { name: string; carried?: number; noted?
 
 const progress = (extra: Partial<Progress> = {}): Progress =>
   ({ version: 3, steps: {}, levels: {}, notes: {}, updatedAt: '', ...extra });
+
+describe('gear that the plugin did not list', () => {
+  const read = (extra: object, bankSeen = true) => ownedTotal(parseOwned({ type: 'OWNED', bankSeen, items: [], ...extra }), 'Amethyst arrow');
+  it('is not owned when the plugin listed all owned gear, and unknown otherwise', () => {
+    expect(read({ wearables: true })).toBe(0);
+    expect(read({ wearables: false })).toBeNull();
+    expect(read({})).toBeNull();
+    expect(ownedTotal(parseOwned({ type: 'OWNED', bankSeen: true, wearables: true, items: [] }), 'Rope')).toBeNull();
+  });
+});
 
 describe('the quantity from the route', () => {
   it('numbers, "23 (…)", "20+", "1,000" and non-numbers', () => {

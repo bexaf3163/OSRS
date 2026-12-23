@@ -5,7 +5,7 @@ import { nameKey } from '../items/itemKey';
 import { usableAt, toolFamilyOf } from '../items/toolTiers';
 import { effectiveHeal, foodCarry, heldFood, allocateFoodStock } from '../player/foodStock';
 import { FOODS } from '../../data/threats';
-import type { OwnedItem, OwnedState } from '../items/checklist';
+import { ownedRow, type OwnedItem, type OwnedState } from '../items/checklist';
 import { allocateMaterialStock } from '../player/materialStock';
 import { doseKind, doseName } from '../items/doseKind';
 import { countWorn, type WornItem } from '../items/equipmentCount';
@@ -180,7 +180,7 @@ export function evaluatePreflight(items: PreflightItem[], owned: OwnedState, lev
       ? [1, 2, 3, 4].map((d) => ({ o: owned.items.get(nameKey(doseName(dose.base, d))), w: d }))
       : [...new Set([item.nameEn, ...(item.alt ?? [])].map(nameKey))]
         .filter((n) => usableAt(n, (skill) => levels?.[skill] ?? null, members))
-        .map((n) => ({ o: owned.items.get(n), w: 1 }));
+        .map((n) => ({ o: ownedRow(owned, n), w: 1 }));
     const need = item.doses ?? item.count;
     const legacy = Boolean(toolFamilyOf(item.nameEn)) && all.some(({ o }) => o?.legacyToolCount);
     const count = (where: 'carried' | 'bank') => legacy ? Math.max(0, ...all.map(({ o }) => o?.[where] ?? 0)) : all.reduce((s, { o, w }) => s + (o?.[where] ?? 0) * w, 0);

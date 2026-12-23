@@ -6,7 +6,7 @@
 
 import type { GameMode, PlayerStats, Progress, TrainingGoal } from '../../types';
 import type { GearState } from '../../services/runeliteBridge';
-import type { OwnedState } from '../items/checklist';
+import { ownedRow, type OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { toolFamilyOf, toolUse, usableAt } from '../items/toolTiers';
 import { countWorn, type WornItem } from '../items/equipmentCount';
@@ -261,7 +261,7 @@ function wornCount(s: Pick<PlayerState, 'equipment' | 'equipmentItems'>, nameEn:
 
 /** Physical named stock, without generic tool substitution. Allocation must not spend one Rune pickaxe through several tier names. */
 export function heldExact(s: Pick<PlayerState, 'owned' | 'equipment' | 'equipmentItems' | 'manual' | 'bankSeen'>, nameEn: string, manualKey?: string): Held {
-  const o = s.owned?.items.get(nameKey(nameEn));
+  const o = ownedRow(s.owned, nameKey(nameEn));
   const equipped = wornCount(s, nameEn).count;
   const manual = manualKey ? s.manual[manualKey] : undefined;
   // A global bank observation does not prove every tracked row's quantity. A new/unreported row remains unknown.

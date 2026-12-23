@@ -486,7 +486,7 @@ public class BridgeServerTest
 			for (int i = 0; i < 512; i++) rows.add(Map.of("name", "A bounded test inventory item " + i, "carried", 1, "noted", 0, "bank", 0));
 			long started = System.nanoTime();
 			java.util.concurrent.Future<?> sends = producer.submit(() -> {
-				for (int i = 0; i < 256; i++) server.owned(true, (long) i, rows);
+				for (int i = 0; i < 256; i++) server.owned(true, (long) i, false, rows);
 			});
 			try { sends.get(4, TimeUnit.SECONDS); }
 			catch (java.util.concurrent.TimeoutException e) { throw new AssertionError("A stalled SSE reader blocked the broadcast caller", e); }

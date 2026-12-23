@@ -19,6 +19,9 @@ const OTHERS = [
 export const gearById = new Map([...OTHERS.filter(piece => piece.id), ...gearData.items].map(piece => [piece.id, piece]));
 export const gearByName = new Map([...OTHERS, ...gearData.items].map(piece => [nameKey(piece.name), piece]));
 export const gearPieceByName = (name: string): GearPiece | null => gearByName.get(nameKey(name)) ?? null;
+const AMMO = new Set(wornGearJson.ammo.map(nameKey));
+/** Whether the game can wear the item, by its nameKey: gear and ammunition. */
+export const isWearable = (key: string): boolean => gearByName.has(key) || AMMO.has(key);
 const ownedCache = new WeakMap<object, GearPiece[]>();
 /** The owned pieces of that list whose wear requirements the Wiki states. */
 export function ownedOthers(owned: { items: ReadonlyMap<string, { carried?: number; bank?: number | null }> } | null | undefined): GearPiece[] {

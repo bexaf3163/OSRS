@@ -157,7 +157,7 @@ function play(mode: GameMode, start?: Start) {
     if (done.length >= stopAt) break;
     if (writeParts) snaps.push({ t: Date.now(), done: done.length, cp: JSON.stringify({ turn, done: done.length, xp, bag: [...bag], bank: [...bank], worn, quiver, coins, position, quests, timers: waits(), herbIn: Math.max(0, herbReadyAt - routeMinutes) }) });
     // As the plugin reports it: worn items count as carried.
-    const owned = { bankSeen: true, items: new Map(NAMES.map(n => [n.toLowerCase(), { name: n, carried: (bag.get(n) ?? 0) + (worn.includes(n) ? isAmmo(n) ? quiver : 1 : 0), bank: bank.get(n) ?? 0, noted: 0 }])) };
+    const owned = { bankSeen: true, wearables: true as const, items: new Map(NAMES.map(n => [n.toLowerCase(), { name: n, carried: (bag.get(n) ?? 0) + (worn.includes(n) ? isAmmo(n) ? quiver : 1 : 0), bank: bank.get(n) ?? 0, noted: 0 }])) };
     const equipment = worn.map(n => ({ id: gearPieceByName(n)?.id ?? 1, name: n, slot: slotOf(n), count: isAmmo(n) ? quiver : 1 }));
     const gear = { equipment, inventory: [...bag].filter(([, c]) => c > 0).map(([name, count]) => ({ id: 1, name, count })), coins, bankCoins: 0 };
     const player = buildPlayerState({ mode, connected: true, player: 'Gate', stats, progress: emptyProgress(), questsDone: done, owned, gear, position });

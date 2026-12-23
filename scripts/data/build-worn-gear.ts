@@ -31,6 +31,8 @@ for (let offset = 0; ; offset += 1000) {
 }
 
 const known = new Set((JSON.parse(readFileSync(`${root}src/data/generated/gear.json`, 'utf8')) as GearData).items.map((p) => p.name));
+// Ammunition stays with the Ranged data (rangedGear.json): here only its names, for "the plugin lists all owned gear".
+const ammo = [...new Set(rows.filter((r) => String(r.equipment_slot).toLowerCase() === 'ammo' && r.item_name && !NOT_WORN.test(r.page_name_sub)).map((r) => String(r.item_name)))].sort();
 const wanted = new Map<string, Record<string, any>>();
 for (const r of rows) {
   const slot = SLOTS[String(r.equipment_slot).toLowerCase()], name = r.item_name;
@@ -57,6 +59,6 @@ for (const [name, r] of [...wanted].sort(([a], [b]) => (a < b ? -1 : 1))) {
   items.push([Number(r.item_id[0]), name, r.slot, flag(r.is_members_only), flag(r.tradeable), attack, defence, n(r, 'strength_bonus'), n(r, 'prayer_bonus'), req === 'none' ? {} : req,
     ...(r.slot === 'weapon' ? [n(r, 'weapon_attack_speed'), String(r.combat_style ?? '').toLowerCase(), /2h/i.test(r.equipment_slot) ? 1 : 0] : [])]);
 }
-const head = JSON.stringify({ source: 'OSRS Wiki: Bucket infobox_bonuses and infobox_item, wear requirements from the articles', generatedAt: new Date().toISOString().slice(0, 10), columns: ['id', 'name', 'slot', 'members', 'tradeable', 'attack', 'defence', 'strength', 'prayer', 'req', 'speed', 'category', 'twoHanded'], plain }, null, 1).replace(/\n\}$/, '');
+const head = JSON.stringify({ source: 'OSRS Wiki: Bucket infobox_bonuses and infobox_item, wear requirements from the articles', generatedAt: new Date().toISOString().slice(0, 10), columns: ['id', 'name', 'slot', 'members', 'tradeable', 'attack', 'defence', 'strength', 'prayer', 'req', 'speed', 'category', 'twoHanded'], ammo, plain }, null, 1).replace(/\n\}$/, '');
 writeFileSync(`${root}src/data/generated/wornGear.json`, `${head},\n "items": [\n${items.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n ]\n}\n`);
 console.log(`${items.length} items with bonuses, ${Object.values(plain).flat().length} without, ${items.filter((r) => r[9] === null).length} without a stated requirement`);

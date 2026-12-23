@@ -1,6 +1,6 @@
 // Declared, interchangeable non-food supplies share physical stock across preparation lines.
 // Healing equivalents, equipment and tool tiers keep their existing specialised accounting.
-import type { OwnedItem } from '../items/checklist';
+import { ownedRow, type OwnedItem } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { doseKind } from '../items/doses';
 import type { HeldUnits } from './heldUnits';
@@ -77,7 +77,7 @@ function allocateStock(state: StockState, lines: readonly Demand[], reservations
   if (!lines.some(eligible)) return new Map();
   const names = new Set(lines.filter(eligible).flatMap(line => [line.nameEn, ...(line.anyOf ?? [])]).map(nameKey));
   const items = new Map<string, OwnedItem>([...names].flatMap(key => {
-    const value = state.owned?.items.get(key);
+    const value = ownedRow(state.owned, key);
     return value ? [[key, { ...value }] as [string, OwnedItem]] : [];
   }));
   const pool = { ...state, manual: { ...state.manual }, owned: state.owned ? { ...state.owned, items } : null };
