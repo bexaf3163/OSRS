@@ -775,6 +775,14 @@
       "kind": "landmark",
       "page": "Otto's Grotto"
     },
+    "Nature Grotto": {
+      "x": 3441,
+      "y": 3337,
+      "plane": 0,
+      "label": "Nature Grotto",
+      "kind": "landmark",
+      "page": "Nature Grotto"
+    },
     "Wintertodt Camp": {
       "x": 1630,
       "y": 3938,

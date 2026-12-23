@@ -109,6 +109,7 @@ const PLACES: [string, Kind, string[], string?][] = [
   ['Fire Altar', 'landmark', []],
   ['Body Altar', 'landmark', []],
   ["Otto's Grotto", 'landmark', []],
+  ['Nature Grotto', 'landmark', []],
   ['Wintertodt Camp', 'landmark', []],
   ["Giants' Foundry", 'landmark', []],
   ['Tithe Farm', 'landmark', []],

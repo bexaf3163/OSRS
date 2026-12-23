@@ -60,6 +60,18 @@
         }
       ]
     },
+    "Silver sickle (b)": {
+      "makeAt": "Nature Grotto",
+      "manualSeconds": 30,
+      "note": "Use a silver sickle on the altar in the Nature Grotto, after Nature Spirit (OSRS Wiki, https://oldschool.runescape.wiki/w/Silver_sickle_(b)). The 30 seconds are an estimate of the way in and out.",
+      "from": [
+        {
+          "nameEn": "Silver sickle",
+          "count": 1,
+          "how": "Buy it on the Grand Exchange, or craft it from a silver bar and a sickle mould (Crafting 18)."
+        }
+      ]
+    },
     "Nettle tea": {
       "makeAt": "A range or fire",
       "manualSeconds": 30,

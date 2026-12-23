@@ -119,13 +119,14 @@ function freeGiver(name: string, here: WorldPoint | undefined): SourceOption | n
  * Quest items the player lost and gets again from a person or place (reclaims.json), once the quest is far enough.
  * Before, the plan sent them to the exchange, which does not sell quest items.
  */
-interface Reclaim { item: string; from: string; x?: number; y?: number; plane?: number; quest: string; state: string; coins?: number; note?: string; url: string }
+interface Reclaim { item: string; from: string; x?: number; y?: number; plane?: number; quest: string; state: string; coins?: number; seconds?: number; note?: string; url: string }
 function reclaims(name: string, here: WorldPoint | undefined, s: PlayerState): SourceOption[] {
   return (reclaimsJson.items as Reclaim[]).filter((r) => nameKey(r.item) === nameKey(name)).flatMap((r): SourceOption[] => {
     const done = questOf(s, r.quest) === 'DONE', note = r.note ? { note: r.note } : {};
     // Made again on a trip without a known time: the instruction only.
     if (r.x === undefined) return done ? [{ kind: 'drop', label: r.from, ...note }] : [];
     const point = { x: r.x, y: r.y!, plane: r.plane!, label: r.from }, at = { point, ...(here ? { distance: dist(point, here) } : {}), ...note };
+    if (r.seconds) return done ? [{ kind: 'make', label: r.from, price: 0, make: { seconds: r.seconds, yield: 1 }, ...at }] : [];
     if (r.coins) return done ? [{ kind: 'shop', label: r.from, price: r.coins, access: 'open', ...at }] : [];
     return [{ kind: 'free', label: `Free: ${r.from}`, price: 0, giver: true, questAccess: { quest: r.quest, state: r.state as 'started' | 'completed' }, ...at }];
   });

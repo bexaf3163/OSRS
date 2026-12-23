@@ -75,7 +75,7 @@ describe('quest items a player lost', () => {
     expect(source('Ghostspeak amulet', 'The Restless Ghost')).toMatchObject({ kind: 'free', price: 0, point: { x: 3148, y: 3176 }, questAccess: { quest: 'The Restless Ghost' } });
     expect(source('Excalibur', "Merlin's Crystal")).toMatchObject({ kind: 'shop', price: 500, point: { x: 2924, y: 3404 } });
     expect(source('Excalibur')).toBeNull(); // Nobody sells it before the quest.
-    expect(source('Dramen staff', 'Lost City')).toMatchObject({ kind: 'drop', label: expect.stringContaining('Dramen tree') });
+    expect(source('Dramen staff', 'Lost City')).toMatchObject({ kind: 'make', label: expect.stringContaining('Dramen tree'), point: { x: 3047 }, make: { seconds: 300 } });
     expect(source("M'speak amulet", 'Monkey Madness I', 'Monkey Madness II')).toMatchObject({ kind: 'free', point: { plane: 1 } });
     expect(source("M'speak amulet", 'Monkey Madness I')).toMatchObject({ kind: 'drop' });
   });

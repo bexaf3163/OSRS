@@ -53,7 +53,9 @@ export function preparationTime(
       const missing = Math.max(1, line.count - held), make = source?.make;
       const own = line.action?.kind === 'GATHER' ? (make ? madeTime(make, missing) : gather?.(line.name, missing)) ?? null : null;
       if (!own) return null;
-      gathered.push(own);
+      // A made item also costs the walk to where it is made.
+      if (make && source?.point) stops.push({ at: source.point, service: { component: 'prepare', time: own } });
+      else gathered.push(own);
       continue;
     }
     stops.push({ at: { x: free.x, y: free.y, plane: free.plane }, service: { component: 'prepare', time: SERVICE } });

@@ -116,5 +116,8 @@ describe('a made item in the preparation trip', () => {
   it('takes its recipe time, where no gathering engine has one (the Hangover cure)', () => {
     const made = line({ key: 'cure', name: 'Hangover cure', action: { kind: 'GATHER', acquisition: { kind: 'make', label: 'Make', make: { seconds: 120, yield: 1 } } } });
     expect(preparationTime(frame([made], 'GATHER'), origin, () => minute)).toMatchObject({ typical: 2 });
+    const placed = line({ key: 'staff', name: 'Dramen staff', action: { kind: 'GATHER', acquisition: { kind: 'make', label: 'Make', point: { x: 3047, y: 3235, plane: 0, label: 'Port Sarim' }, make: { seconds: 120, yield: 1 } } } });
+    const total = (l: typeof made) => preparationTime(frame([l], 'GATHER'), origin, () => minute)!.typical;
+    expect(total(placed) - total(made)).toBeCloseTo(1); // The walk to the place.
   });
 });
