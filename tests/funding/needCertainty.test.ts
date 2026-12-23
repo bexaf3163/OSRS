@@ -14,6 +14,14 @@ describe('funding scope certainty', () => {
     expect(need.objective.lines.some(l => l.name === 'Salmon')).toBe(false);
     expect(need.objective.cost).toBe(0);
   });
+  it('counts what a later bank trip needs, as it is bought before the step starts', () => {
+    const prices = market();
+    const s = scenario(prices, { bagCoins: 5000 });
+    const line = s.need.minimum.lines[0];
+    const need = (trip?: true) => buildNeed({ step: s.step, prep: { ...s.prep, lines: s.prep.lines.map((l) => (l.name === line.name && l.timing === 'NOW' ? { ...l, timing: 'LATER' as const, trip } : l)) }, prices, owned: s.state.owned, manual: {} }).minimum;
+    expect(need().lines.some((l) => l.name === line.name)).toBe(false);
+    expect(need(true).cost).toBe(s.need.minimum.cost);
+  });
   it('cannot say the trip is funded when other required ownership is still unknown', () => {
     const prices = market();
     const s = scenario(prices, { bagCoins: 5000 });

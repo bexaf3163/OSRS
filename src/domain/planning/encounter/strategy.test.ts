@@ -458,6 +458,19 @@ describe('a shield the fight must wear', () => {
     expect(seen).toEqual(['22', '24']);
   });
 
+  it('offers the kit the coins buy beside the supplies of the fight', async () => {
+    // The Fremennik Isles: every earning trip opened dearer gear and another trip, as the coins for brews went to gear.
+    const { readFileSync } = await import('node:fs'), { allSteps } = await import('../../../data');
+    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+    const isles = allSteps.find((s) => s.title === 'The Fremennik Isles' && s.foes?.length)!;
+    const input = fixture(60, 197_000);
+    Object.assign(input.snapshot.combat!.stats!, { attack: 50, defence: 65, prayer: 45 });
+    const snapshot = { ...input.snapshot, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const } };
+    const cost = (s: EncounterSetup) => (s.step.itemsRequired ?? []).reduce((n, i) => n + Number(i.amount) * (prices.buy(i.nameEn)?.price ?? 0), 0);
+    const kits = encounterSetups(isles, snapshot, prices, false).filter((s) => !s.current && s.kit.length > 2);
+    expect(kits.some((s) => cost(s) <= 200_000)).toBe(true);
+  });
+
   it('compares every bought spare weapon with doing without it', () => {
     // Dragon Slayer II: each setup asked for a Dragon warhammer as the spare, 11 million gp, where one more level was enough.
     const moons: Step = { ...fight, id: 'S99-10', foes: ['Blood Moon', 'Blue Moon', 'Eclipse Moon'] };

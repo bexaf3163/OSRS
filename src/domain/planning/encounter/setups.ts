@@ -246,9 +246,9 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const single = !spell && !reach && stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell) ? [...melee, 'magic'] : melee;
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.
   const geQuotes = gearMarketPrices(prices), foes = stepFightFoes(step), advised = new Map<string, ReturnType<typeof adviseGear>>();
-  const advice = (levels: PlayerStats) => {
-    const key = JSON.stringify(levels);
-    if (!advised.has(key)) advised.set(key, adviseGear({ allCoins: true, levels, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }));
+  const advice = (levels: PlayerStats, reserve = 0) => {
+    const key = JSON.stringify([levels, reserve]);
+    if (!advised.has(key)) advised.set(key, adviseGear({ allCoins: true, reserve, levels, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }));
     return advised.get(key)!;
   };
   const picked = advice(stats);
@@ -293,6 +293,13 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const keyOf = (kit: readonly GearAction[]) => kit.map(a => a.item.id).sort().join(',');
   // A copy of a bundle is left out: only the bundles, the last two kits, are trained for.
   if (neck && !gear.equipment!.some((p) => p.name === neck.item.name)) kits.push(...[[], ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))));
+  // The coins also pay for the food and potions of the fight: the kit they buy beside those is offered too. Without it every
+  // earning trip opened dearer gear and another trip (The Fremennik Isles: 161,000, then 308,000, then 576,000 gp).
+  const supplied = current ? null : forecast(armed, stats, wearing(base, bundles[0].map(a => a.item)), bundles[0], '', [], protection, members, undefined, questsDone);
+  const reserve = (supplied?.step.itemsRequired ?? []).filter(i => !i.equip)
+    .reduce((n, i) => n + Math.max(0, Number(i.amount) - (heldOf(snapshot.player, i.nameEn).total ?? 0)) * (prices.buy(i.nameEn)?.price ?? 0), 0);
+  const coins = coinsOf(snapshot.player).total ?? 0, spent = bundles[0].reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0);
+  if (reserve < coins && reserve + spent > coins) { const rest = advice(stats, reserve); kits.push(allowed([...rest.actions, ...rest.armour])); }
   kits.push(...bundles);
   const xp = Object.fromEntries(Object.entries(snapshot.xp).flatMap(([id, x]) => x.known ? [[id, x.value]] : []));
   const names = (kit: readonly GearAction[]) => kit.map(a => a.item.name).join(' + ');

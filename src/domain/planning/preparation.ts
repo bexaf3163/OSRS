@@ -1,7 +1,7 @@
 import { levelOf, withYou } from '../player/playerState';
 import { meleeTargets } from '../player/xp';
 import type { Step } from '../../types';
-import type { PrepLine, PrepPlan } from '../prep/prepPlan';
+import { boughtFirst, type PrepLine, type PrepPlan } from '../prep/prepPlan';
 import type { StepReadiness } from '../readiness/readiness';
 import type { Budget } from '../economy/funding/budget';
 import { purchaseCost, purchaseFees } from '../items/purchaseCost';
@@ -89,8 +89,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
   if (blocked) return action('MANUAL_WAIT', blocked.label, blocked.label, `${blocked.label} resolved`);
   if (plan.slots.over > 0) return action('WITHDRAW', 'bag-space', `Bank extras to free ${plan.slots.over} inventory slots`, 'Required free inventory slots observed');
 
-  // A later bank trip's missing item is got before the step starts, as the game has no shopping stop mid-quest; it stays in the bank until that trip.
-  const required = plan.lines.filter(line => (line.timing === 'NOW' || (line.trip && line.where === 'MISSING')) && (line.priority === 'CRITICAL' || line.priority === 'IMPORTANT'));
+  const required = plan.lines.filter(line => boughtFirst(line) && (line.priority === 'CRITICAL' || line.priority === 'IMPORTANT'));
   for (const line of required) {
     const count = input.minimum?.get(line.key) ?? line.count;
     if (!Number.isFinite(count) || count < 0) return action('VERIFY', line.key, `Check the requirement for ${line.name}`, 'Valid required quantity');

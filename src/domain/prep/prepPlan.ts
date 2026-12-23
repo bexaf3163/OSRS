@@ -117,6 +117,9 @@ export interface PrepLine {
   stock?: number;
 }
 
+/** Got before the step starts: what it needs now, and a later bank trip's missing item, as the game has no shopping stop mid-quest. */
+export const boughtFirst = (line: PrepLine) => line.timing === 'NOW' || (!!line.trip && line.where === 'MISSING');
+
 export interface PrepScore {
   /** Done out of what can be checked; null means there is nothing to check with yet (no data from the game). */
   percent: number | null;

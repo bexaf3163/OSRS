@@ -10,7 +10,7 @@
 
 import type { Step } from '../../../types';
 import type { OwnedState } from '../../items/checklist';
-import type { PrepLine, PrepPlan } from '../../prep/prepPlan';
+import { boughtFirst, type PrepLine, type PrepPlan } from '../../prep/prepPlan';
 import { healsOf } from '../../combat/combatEstimate';
 import { allocateFoodStock } from '../../player/foodStock';
 import { aggregateShopping, holdingFor } from '../../prep/shopping';
@@ -68,7 +68,7 @@ function shortLines(lines: readonly PrepLine[], prices: PriceView): NeedLine[] {
 
 export function buildNeed(i: NeedInput): FundingNeed {
   const { prep, step, prices } = i;
-  const now = shortLines(prep.lines.filter((l) => l.timing === 'NOW'), prices);
+  const now = shortLines(prep.lines.filter(boughtFirst), prices);
   const soon = shortLines(prep.lines.filter((l) => l.timing === 'SOON'), prices);
   const recommended = [...now, ...soon.filter((s) => !now.some((n) => n.key === s.key))];
 
