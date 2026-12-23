@@ -106,10 +106,17 @@ describe('one engine for every combat method', () => {
     expect(armoured.warning).toMatch(/^Take off .*Iron platebody.* while casting/);
   });
 
-  it('never guesses: unread worn items, an unknown level or a weapon the data does not know give no rate', () => {
+  it('never guesses: unread worn items or an unknown level give no rate, and a weapon the data does not know counts as fists', () => {
     expect(methodRate(method('me-frog'), 'attack', state({ attack: 20, strength: 20, defence: 1, hitpoints: 20 }, MELEE, false))).toBeNull();
     expect(methodRate(method('me-frog'), 'attack', state({ strength: 20, defence: 1, hitpoints: 20 }, MELEE))).toBeNull();
-    expect(methodRate(method('me-frog'), 'attack', state({ attack: 20, strength: 20, defence: 1, hitpoints: 20 }, [[999999, 'Mystery blade', 'weapon']]))).toBeNull();
+    expect(methodRate(method('me-frog'), 'attack', state({ attack: 20, strength: 20, defence: 1, hitpoints: 20 }, [[999999, 'Mystery blade', 'weapon']]))?.basis).toBe('unarmed');
+  });
+
+  it('a worn whip trains Attack, and gives way to an owned scimitar for Strength, which it has no style for', () => {
+    const owned = { bankSeen: true, items: new Map([['rune scimitar', { name: 'Rune scimitar', carried: 0, noted: 0, bank: 1 }]]) };
+    const s = { ...state({ attack: 70, strength: 70, defence: 70, hitpoints: 70 }, [[4151, 'Abyssal whip', 'weapon']]), owned, mode: 'members' as const };
+    expect(methodRate(method('me-frog'), 'attack', s)?.basis).toBe('Abyssal whip');
+    expect(methodRate(method('me-frog'), 'strength', s)?.basis).toBe('Rune scimitar');
   });
 });
 

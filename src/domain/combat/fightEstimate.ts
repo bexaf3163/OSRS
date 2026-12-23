@@ -17,8 +17,8 @@ import { BOLT_EFFECTS, rangedHit } from './rangedAmmo';
 import { arrowsFor } from './rangedLoadout';
 
 const TICK = 0.6;
-const STYLES: TrainStyle[] = ['accurate', 'aggressive', 'defensive'];
-const STYLE_WORD: Record<FightStyle, string> = { accurate: 'Accurate', aggressive: 'Aggressive', defensive: 'Defensive', rapid: 'Rapid' };
+const STYLES: TrainStyle[] = ['accurate', 'aggressive', 'controlled', 'defensive'];
+const STYLE_WORD: Record<FightStyle, string> = { accurate: 'Accurate', aggressive: 'Aggressive', controlled: 'Controlled', defensive: 'Defensive', rapid: 'Rapid' };
 /** A melee style, or a bow's rapid shots. */
 type FightStyle = TrainStyle | 'rapid';
 /** Overheal and eating early waste part of each piece (as the training estimate). */

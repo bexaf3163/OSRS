@@ -35,7 +35,7 @@ export function spellHit(spell: Spell, level: number, bonus: number, foe: Combat
 
 export const SUPERHEAT_WATCH = ['Nature rune', 'Fire rune', 'Iron ore', STAFFS.fire.name];
 export const STRIKE_WATCH = [...new Set(['Mind rune', 'Air rune', 'Water rune', 'Earth rune', 'Fire rune', ...Object.values(STAFFS).map(s => s.name), 'Trout', 'Salmon', 'Tuna', 'Lobster', 'Swordfish',
-  ...Object.values(STYLE_GEAR.magic).flatMap(options => options.flatMap(option => option.names.filter(name => gearPieceByName(name) !== null))),
+  ...Object.values(STYLE_GEAR.magic).flatMap(options => options.flatMap(option => option.names.filter(name => (gearPieceByName(name)?.kind ?? 'worn') !== 'worn'))),
 ])];
 
 /** Free, verified F2P clothing candidates; the combat model checks their actual food/XP trade-off. */

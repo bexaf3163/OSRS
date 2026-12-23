@@ -176,7 +176,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // The worn weapon comes first, so it stays in the hand when another one is only as fast.
     const owned = [...gear.equipment, ...[...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0)].flatMap(i => gearPieceByName(i.name) ?? [])
       // Owned is not wearable: at Attack 20 the plan said to equip a Rune scimitar (40) from the bag.
-      .filter(p => canWear(p, levelsOf(stats), questsDone) && !(options.noBow && shootsOnly(p)));
+      .filter(p => (!p.reqUnverified || gear!.equipment!.some(w => w.name === p.name)) && canWear(p, levelsOf(stats), questsDone) && !(options.noBow && shootsOnly(p)));
     ownBow ??= owned.find(p => shootsOnly(p))?.name;
     const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
       .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];

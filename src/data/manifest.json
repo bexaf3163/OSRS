@@ -20,6 +20,7 @@
     "transportNet.json": "npm run build-transport-net",
     "weights.json": "npm run build-weights",
     "wikiRevisions.json": "npm run wiki-watch",
+    "wornGear.json": "npm run build-worn-gear",
     "worldRouting.json": "npm run build-world-routing"
   }
 }

@@ -35,6 +35,7 @@ import net.runelite.api.events.WidgetLoaded;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.RuneLite;
+import net.runelite.client.game.ItemStats;
 import net.runelite.client.util.Text;
 
 /** Levels; Bag, bank and exchange: a section of {@link OsrsPathBridgePlugin}, which owns the injected services and the state the sections share. */
@@ -57,6 +58,8 @@ final class PluginPlayer
 	static final long BANK_SAVE_GAP_MS = 3_000;
 
 	private final Map<Integer, String> itemNames = new HashMap<>();
+	/** Display names of wearable items by ID, "" for the others. */
+	private final Map<Integer, String> wearableNames = new HashMap<>();
 
 	private Set<Integer> wantedIds = Collections.emptySet();
 
@@ -533,68 +536,95 @@ final class PluginPlayer
 	List<Map<String, Object>> ownedReport()
 	{
 		Map<String, Map<String, Object>> out = new LinkedHashMap<>();
+		ItemCounts stored = plugin.bank == null ? null : ItemCounts.sum(plugin.bank, plugin.exchange);
 		if (plugin.target != null && plugin.target.getChecklist() != null)
 		{
 			for (TargetGuide.ChecklistItem i : plugin.target.getChecklist())
 			{
-				report(out, i.getName(), i.getId());
+				report(out, stored, i.getName(), i.getId());
 			}
 		}
 		if (plugin.target != null && plugin.target.getWatchItems() != null)
 		{
 			for (String name : plugin.target.getWatchItems())
 			{
-				report(out, name, null);
+				report(out, stored, name, null);
 			}
 		}
 		if (plugin.plan != null)
 		{
 			for (ShoppingPlan.Item i : plugin.plan.getItems())
 			{
-				report(out, i.getName(), i.getId());
+				report(out, stored, i.getName(), i.getId());
 			}
 			// Every Shopping row, owned or not: what is counted must not depend on the count (a row found in the bank flickered in 2.72.2).
 			for (String name : plugin.plan.counted())
 			{
-				report(out, name, null);
+				report(out, stored, name, null);
 			}
 		}
 		for (String name : plugin.snapshot.decisionWatch)
 		{
-			report(out, name, null);
+			report(out, stored, name, null);
 		}
 		GearHint h = plugin.gearHint;
 		if (h != null)
 		{
 			for (String name : h.watched())
 			{
-				report(out, name, null);
+				report(out, stored, name, null);
+			}
+		}
+		// The app knows the bonuses of all gear, so an owned Abyssal whip counts without being asked for by name.
+		for (int id : ItemCounts.sum(plugin.carried, stored).idCounts().keySet())
+		{
+			String name = wearableName(id);
+			if (!name.isEmpty())
+			{
+				report(out, stored, name, null);
 			}
 		}
 		return new ArrayList<>(out.values());
+	}
+
+	private String wearableName(int id)
+	{
+		String known = wearableNames.get(id);
+		if (known != null)
+		{
+			return known;
+		}
+		ItemStats stats = plugin.itemManager.getItemStats(id);
+		String name = stats != null && stats.isEquipable() ? plugin.itemManager.getItemComposition(id).getName() : "";
+		// RuneLite loads its item data after the start, so an item without data is asked about again.
+		if (stats != null)
+		{
+			wearableNames.put(id, name);
+		}
+		return name;
 	}
 
 	/**
 	 * One item's counts for the app. A potion brings its other sizes along: the app counts doses of every size (doses.ts), and a size it was not told
 	 * about would read as "not counted" rather than "none".
 	 */
-	private void report(Map<String, Map<String, Object>> out, String name, Integer id)
+	private void report(Map<String, Map<String, Object>> out, ItemCounts stored, String name, Integer id)
 	{
-		reportOne(out, name, id);
+		reportOne(out, stored, name, id);
 		for (String size : ItemCounts.doseNames(name))
 		{
-			reportOne(out, size, null);
+			reportOne(out, stored, size, null);
 		}
 	}
 
-	private void reportOne(Map<String, Map<String, Object>> out, String name, Integer id)
+	private void reportOne(Map<String, Map<String, Object>> out, ItemCounts stored, String name, Integer id)
 	{
 		String key = ActiveTarget.nameKey(name);
 		if (out.containsKey(key))
 		{
 			return;
 		}
-		out.put(key, ItemCounts.report(name, id, plugin.carried, plugin.noted, plugin.bank == null ? null : ItemCounts.sum(plugin.bank, plugin.exchange)));
+		out.put(key, ItemCounts.report(name, id, plugin.carried, plugin.noted, stored));
 	}
 
 	public void onChatMessage(ChatMessage e)

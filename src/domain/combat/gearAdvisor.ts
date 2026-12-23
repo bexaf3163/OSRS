@@ -16,7 +16,7 @@ import { matchStrict } from '../travel/locations';
 import { shopAccess } from '../market/shopAccess';
 import { SAVE_GP } from '../market/shopConstants';
 import type { GearState, NavTargetPayload } from '../../services/runeliteBridge';
-import { gearData, gearById, gearByName, shootsOnly } from '../items/gearRegistry';
+import { gearData, gearById, gearByName, ownedOthers, shootsOnly } from '../items/gearRegistry';
 import { canWear, missingRequirements, REQ_SKILLS } from '../items/gearRequirements';
 import type { MissingRequirement } from '../items/gearRequirements';
 import { EARN_CAP, WEAPON_CAP } from './kitPick';
@@ -65,14 +65,14 @@ const UNARMED_SPEED = 4;
 /** Over how many Strength levels an item's benefit is averaged (the current and the following). */
 export const WINDOW = 10;
 
-export type Style = 'accurate' | 'aggressive';
+export type Style = 'accurate' | 'aggressive' | 'controlled';
 /** The style a training phase is fought in: Defensive (+3 Defence) trains Defence and adds nothing to the hit. */
 export type TrainStyle = Style | 'defensive';
 export type AttackType = 'stab' | 'slash' | 'crush';
 
 /**
  * The Accurate and Aggressive styles of the weapon categories (OSRS Wiki, Weapon types / {{CombatStyles}}) and the hit type
- * of each. Controlled and Defensive are no better for damage — we do not count them.
+ * of each. Defensive is no better for damage, and Controlled counts only where one of the two is missing (a whip, a spear).
  */
 const STYLES: Record<string, { type: AttackType; style: Style }[]> = {
   'stab sword': [{ type: 'stab', style: 'accurate' }, { type: 'stab', style: 'aggressive' }, { type: 'slash', style: 'aggressive' }],
@@ -84,6 +84,20 @@ const STYLES: Record<string, { type: AttackType; style: Style }[]> = {
   '2h sword': [{ type: 'slash', style: 'accurate' }, { type: 'slash', style: 'aggressive' }, { type: 'crush', style: 'aggressive' }],
   pickaxe: [{ type: 'stab', style: 'accurate' }, { type: 'stab', style: 'aggressive' }, { type: 'crush', style: 'aggressive' }],
   unarmed: [{ type: 'crush', style: 'accurate' }, { type: 'crush', style: 'aggressive' }],
+  whip: [{ type: 'slash', style: 'accurate' }, { type: 'slash', style: 'controlled' }],
+  spear: [{ type: 'stab', style: 'controlled' }, { type: 'slash', style: 'controlled' }, { type: 'crush', style: 'controlled' }],
+  polearm: [{ type: 'slash', style: 'aggressive' }, { type: 'stab', style: 'controlled' }],
+  claw: [{ type: 'slash', style: 'accurate' }, { type: 'slash', style: 'aggressive' }],
+  scythe: [{ type: 'slash', style: 'accurate' }, { type: 'slash', style: 'aggressive' }, { type: 'crush', style: 'aggressive' }],
+  partisan: [{ type: 'stab', style: 'accurate' }, { type: 'stab', style: 'aggressive' }, { type: 'crush', style: 'aggressive' }],
+  'multi-melee': [{ type: 'stab', style: 'accurate' }, { type: 'slash', style: 'aggressive' }, { type: 'crush', style: 'aggressive' }],
+  banner: [{ type: 'stab', style: 'accurate' }, { type: 'slash', style: 'aggressive' }],
+  'bladed staff': [{ type: 'stab', style: 'accurate' }, { type: 'slash', style: 'aggressive' }],
+  staff: [{ type: 'crush', style: 'accurate' }, { type: 'crush', style: 'aggressive' }],
+  polestaff: [{ type: 'crush', style: 'accurate' }, { type: 'crush', style: 'aggressive' }],
+  'extending chain mace': [{ type: 'crush', style: 'accurate' }, { type: 'crush', style: 'aggressive' }],
+  bludgeon: [{ type: 'crush', style: 'aggressive' }],
+  bulwark: [{ type: 'crush', style: 'accurate' }],
 };
 /** The weapon category by the item kind (the same place on the wiki). */
 const CATEGORY: Record<string, string> = {
@@ -93,6 +107,9 @@ const CATEGORY: Record<string, string> = {
 /** The weapon's style set: by its kind, else the Wiki's own set for quest kit (Silverlight swings like a slash sword), else fists. */
 const stylesOf = (weapon: GearPiece | null) =>
   STYLES[weapon ? CATEGORY[weapon.kind] ?? (weapon.category && weapon.category in STYLES ? weapon.category : 'unarmed') : 'unarmed'];
+/** Whether a weapon has the style that gives this melee skill all its XP: a whip has none for Strength. */
+export const trainsWith = (weapon: GearPiece | null, skill: string): boolean =>
+  stylesOf(weapon).some((s) => s.style === (skill === 'strength' ? 'aggressive' : 'accurate'));
 
 export interface MeleeResult {
   maxHit: number;
@@ -153,7 +170,7 @@ export function meleeWith(lv: Levels, weapon: GearPiece | null, neck: GearPiece 
  * Damage in one fixed style (the one that trains the phase's skill) with the weapon's best hit type for it: the training
  * estimate needs the style the player is told to use, not the strongest one. Defensive fights with the Accurate hit type.
  */
-export function meleeAs(lv: Levels, weapon: GearPiece | null, neck: GearPiece | null, style: TrainStyle, foe: Pick<Foe, 'defenceLevel' | 'defence'>, prayers: Prayers = {}): MeleeResult {
+export function meleeAs(lv: Levels, weapon: GearPiece | null, neck: GearPiece | null, style: TrainStyle, foe: Pick<Foe, 'defenceLevel' | 'defence'>, prayers: Prayers = {}): MeleeResult | null {
   const styles = stylesOf(weapon);
   const strength = (weapon?.strength ?? 0) + (neck?.strength ?? 0);
   const speed = weapon?.speed ?? UNARMED_SPEED;
@@ -163,7 +180,7 @@ export function meleeAs(lv: Levels, weapon: GearPiece | null, neck: GearPiece | 
     const r = meleeHit(lv, attack, strength, speed, style, prayers, { defenceLevel: foe.defenceLevel, defenceBonus: foe.defence[type] });
     if (!best || r.dps > best.dps) best = { ...r, type };
   }
-  return best!;
+  return best;
 }
 
 /**
@@ -484,6 +501,10 @@ function allowed(p: GearPiece, lv: Levels, mode: GameMode, quests?: ReadonlySet<
 export function trainingWeapons(lv: Levels, mode: GameMode, quests?: ReadonlySet<string>, data: GearData = gearData): GearPiece[] {
   return data.items.filter((p) => p.slot === 'weapon' && WEAPON_KINDS.has(p.kind) && allowed(p, lv, mode, quests));
 }
+/** Owned gear that the app never advises buying (an Abyssal whip): what this account can wear, and hit with. */
+export function ownedExtras(owned: OwnedState | null | undefined, lv: Levels, mode: GameMode, quests?: ReadonlySet<string>): GearPiece[] {
+  return ownedOthers(owned).filter((p) => allowed(p, lv, mode, quests) && (p.slot !== 'weapon' || !shootsOnly(p)));
+}
 
 /** The Members melee prayers open with this activity and a Defence level (OSRS Wiki Chivalry, Piety). */
 const KNIGHT_WAVES = 'Knight Waves Training Ground';
@@ -539,7 +560,8 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
   const weaponNow = meleeWith(lv, weaponPiece, neckPiece, {}, foes[0]);
   const valueNow = meleeValue(lv, weaponPiece, neckPiece, foes);
   const candidates: GearAction[] = [];
-  const weapons = new Set(trainingWeapons(lv, input.mode, input.questsDone, data));
+  const extras = data === gearData ? ownedExtras(input.owned, lv, input.mode, input.questsDone).filter((p) => ownedWhere(p, input)) : [];
+  const weapons = new Set([...trainingWeapons(lv, input.mode, input.questsDone, data), ...extras]);
   const incoming = foeAttack(foes[0]);
   const defStyle = incoming && incoming.style !== 'magic' && incoming.style !== 'ranged' ? incoming.style : null;
   /** The worn defence bonus of the opponent's style, with some slots changed (null takes the slot off). */
@@ -560,7 +582,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
 
   const route = (p: GearPiece) => input.routeNeeds?.get(nameKey(p.name));
   /** When the best style changes with the new kit, the same kit on the style that is best now: what the player sees without switching. */
-  const kept = (w: GearPiece | null, n: GearPiece | null, after: MeleeResult) => (after.style !== weaponNow.style ? { kept: meleeAs(lv, w, n, weaponNow.style, foes[0]) } : {});
+  const kept = (w: GearPiece | null, n: GearPiece | null, after: MeleeResult) => (after.style !== weaponNow.style ? { kept: meleeAs(lv, w, n, weaponNow.style, foes[0]) ?? undefined } : {});
 
   // Weapon: the best damage per second at your levels. A weapon in hand unknown to the app cannot be compared —
   // then the damage "now" is counted without it, and the advice text speaks only about the new weapon (gainText).
@@ -605,7 +627,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
 
   for (const slot of SLOTS) {
     const cur = equipped[slot];
-    for (const p of data.items) {
+    for (const p of [...data.items, ...extras]) {
       if (p.slot !== slot || (slot === 'weapon' ? !weapons.has(p) : !allowed(p, lv, input.mode, input.questsDone))) continue;
       if (cur && p.id === cur.id) continue;
       const gain = gainOf(slot, p, cur);

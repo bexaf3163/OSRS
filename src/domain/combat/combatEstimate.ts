@@ -15,7 +15,7 @@
 // data, no levels — no estimate.
 
 import { combatFoesJson } from '../../data';
-import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, meleeAs, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
+import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, meleeAs, relevantDefence, shootsOnly, SLOTS, trainsWith, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearData, GearPiece, PacingSkill, Step } from '../../types';
 import { effectiveHeal, stepFood } from '../player/foodStock';
@@ -460,6 +460,7 @@ export function estimateCombat(inp: EstimateInput): CombatEstimate | null {
   let damageVar = 0;
 
   for (const goal of inp.goals) {
+    if (!trainsWith(inp.weapon, goal.skill)) return null;
     const style = TRAIN_STYLE[goal.skill];
     const fromLevel = levelForXp(xp[goal.skill]);
     const phase: Phase = { skill: goal.skill, style, fromLevel, toLevel: fromLevel, kills: 0, seconds: 0, damage: 0 };
@@ -474,7 +475,7 @@ export function estimateCombat(inp: EstimateInput): CombatEstimate | null {
       const runs: { kills: number; boost: number }[] = [];
       if (potionSeconds > 0) {
         const rates = Array.from({ length: boost }, (_, i) => {
-          const hit = meleeAs({ attack: lv.attack, strength: lv.strength + i + 1, defence: lv.defence }, inp.weapon, bonus, style, foe);
+          const hit = meleeAs({ attack: lv.attack, strength: lv.strength + i + 1, defence: lv.defence }, inp.weapon, bonus, style, foe)!;
           return 1 / (attacksToKill(foe.hitpoints, hit.maxHit, hit.hitChance).mean * hit.speed); // kills a second at +i+1
         });
         const total = rates.reduce((a, b) => a + b, 0);
@@ -486,7 +487,7 @@ export function estimateCombat(inp: EstimateInput): CombatEstimate | null {
       runs.push({ kills: segmentKills, boost: 0 });
       for (const run of runs) {
         if (run.kills <= 0) continue;
-        const hit = meleeAs({ attack: lv.attack, strength: lv.strength + run.boost, defence: lv.defence }, inp.weapon, bonus, style, foe);
+        const hit = meleeAs({ attack: lv.attack, strength: lv.strength + run.boost, defence: lv.defence }, inp.weapon, bonus, style, foe)!;
         const a = attacksToKill(foe.hitpoints, hit.maxHit, hit.hitChance);
         if (!Number.isFinite(a.mean)) return null;
         const weaponTicks = hit.speed / TICK;

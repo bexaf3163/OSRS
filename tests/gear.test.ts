@@ -226,11 +226,30 @@ describe('gear advice', () => {
   });
 
   it('an unfamiliar weapon in hand: we advise, but do not invent how much better', () => {
-    const a = adviseGear(input({ gear: gear({ equipment: [{ id: 999999, name: 'Excalibur', slot: 'weapon' }] }) }));
-    expect(a.weaponUnknown).toBe('Excalibur');
+    const a = adviseGear(input({ gear: gear({ equipment: [{ id: 999999, name: 'Mystery blade', slot: 'weapon' }] }) }));
+    expect(a.weaponUnknown).toBe('Mystery blade');
     const w = a.actions.find((x) => x.slot === 'weapon')!;
-    expect(w.currentName).toBe('Excalibur');
-    expect(gainText(w)).toContain('compare with Excalibur');
+    expect(w.currentName).toBe('Mystery blade');
+    expect(gainText(w)).toContain('compare with Mystery blade');
+  });
+
+  it('gear the app never advises buying counts once it is owned: levels and worlds still apply', () => {
+    const best = (attack: number, mode: 'f2p' | 'members', bank: Record<string, number>) => adviseGear(input({
+      levels: { attack, strength: 70, defence: 70, prayer: 1 }, mode, gear: gear({ equipment: [item('Rune scimitar', 'weapon')], coins: 0, bankCoins: 0 }), owned: owned(bank),
+    })).actions.find((x) => x.slot === 'weapon');
+    expect(best(70, 'members', { 'Abyssal whip': 1 })).toMatchObject({ item: { name: 'Abyssal whip' }, cost: 0 });
+    expect(best(70, 'members', {})?.item.name).not.toBe('Abyssal whip');
+    expect(best(60, 'members', { 'Abyssal whip': 1 })?.item.name).not.toBe('Abyssal whip');
+    expect(best(70, 'f2p', { 'Abyssal whip': 1 })?.item.name).not.toBe('Abyssal whip');
+  });
+
+  it('a trimmed platebody protects like the plain one, so no plain one is advised', () => {
+    const body = (name: string) => adviseGear(input({
+      levels: { attack: 40, strength: 40, defence: 40, prayer: 1 }, questsDone: new Set(['Dragon Slayer I']),
+      gear: gear({ equipment: [item('Rune scimitar', 'weapon'), { id: 0, name, slot: 'body' }], coins: 1_000_000 }),
+    })).armour.find((x) => x.slot === 'body')?.item.name;
+    expect(body('Rune platebody (t)')).toBeUndefined();
+    expect(body('Iron platebody')).toBeDefined();
   });
 
   it('warhammers need strength (from the wiki articles), not attack', () => {

@@ -41,6 +41,7 @@
     "build-threats": "node scripts/data/build-threats.ts",
     "build-combat-foes": "node scripts/data/build-combat-foes.ts",
     "build-ranged-gear": "node scripts/data/build-ranged-gear.ts",
+    "build-worn-gear": "node scripts/data/build-worn-gear.ts",
     "build-style-gear": "node scripts/data/build-style-gear.ts",
     "check-links": "node scripts/check/check-links.ts",
     "bridge:jar": "node scripts/release/build-bridge-jar.ts",

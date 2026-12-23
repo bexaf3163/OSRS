@@ -23,7 +23,7 @@ import { FOODS } from '../../data/threats';
 import { mergeGoalNeeds } from '../items/consumption';
 import { heldOf, levelOf, questOf, wornItemsOf, type PlayerState } from '../player/playerState';
 import { STYLE_GEAR, usableStyleOption } from './styleGear';
-import { ARMOUR_SLOTS, EXTRA_SLOTS, GAME_SLOT, gearPieceByName, levelsOf, meleeAs, meleeValue, shootsOnly, trainingWeapons, wornBonus, type Levels } from './gearAdvisor';
+import { ARMOUR_SLOTS, EXTRA_SLOTS, GAME_SLOT, gearPieceByName, levelsOf, meleeAs, meleeValue, shootsOnly, ownedExtras, trainingWeapons, trainsWith, wornBonus, type Levels } from './gearAdvisor';
 import { nameKey } from '../items/itemKey';
 import { supplyPrice } from '../market/itemPrice';
 import { xpForLevel } from '../player/xp';
@@ -141,9 +141,9 @@ export function combatRate(m: TrainingMethod, skill: string, state: PlayerState,
 /** This player's melee hit on a foe in the style that trains a skill, with the worn weapon and amulet; null when a level or the weapon is unknown. */
 function wornMelee(state: PlayerState, skill: 'attack' | 'strength' | 'defence', foe: CombatFoe) {
   const lv = { attack: levelOf(state, 'attack'), strength: levelOf(state, 'strength'), defence: levelOf(state, 'defence') };
-  const gear = worn(state);
-  if (lv.attack === undefined || lv.strength === undefined || lv.defence === undefined || !gear) return null;
-  return { hit: meleeAs(lv as Levels, gear.weapon, wornBonus([gear.neck, ...gear.armour]), TRAIN_STYLE[skill], foe), basis: gear.weapon?.name ?? 'unarmed' };
+  if (lv.attack === undefined || lv.strength === undefined || lv.defence === undefined) return null;
+  const gear = worn(state, skill);
+  return { hit: meleeAs(lv as Levels, gear.weapon, wornBonus([gear.neck, ...gear.armour]), TRAIN_STYLE[skill], foe)!, basis: gear.weapon?.name ?? 'unarmed' };
 }
 
 /** The damage this player's melee deals an hour on a foe without defence (an endless one): no Slayer task gives more Slayer XP, which is damage dealt. */
@@ -211,19 +211,19 @@ function withLoot(r: (ModelRate & { secondsPerKill: number }) | null, foe: strin
 }
 
 /** A bow has no melee hit, so a bow user trains melee with the owned melee weapon that deals the most damage per second; none owned: fists. */
-function meleeStandIn(state: PlayerState): GearPiece | null {
+function meleeStandIn(state: PlayerState, skill: string): GearPiece | null {
   const levels = Object.fromEntries(Object.entries(state.levels).flatMap(([k, v]) => v.known ? [[k, v.value]] : []));
   const owned = (p: GearPiece) => { const i = state.owned?.items.get(nameKey(p.name)); return (i?.carried ?? 0) + (i?.bank ?? 0) > 0; };
-  return trainingWeapons(levels as unknown as Levels, state.mode, state.quests.known ? new Set(state.quests.value) : undefined)
-    .filter(owned).map((p) => ({ p, dps: meleeValue(levelsOf(levels), p, null) })).sort((a, b) => b.dps - a.dps)[0]?.p ?? null;
+  const lv = levels as unknown as Levels, quests = state.quests.known ? new Set(state.quests.value) : undefined;
+  return [...trainingWeapons(lv, state.mode, quests).filter(owned), ...ownedExtras(state.owned, lv, state.mode, quests).filter((p) => p.slot === 'weapon' && trainsWith(p, skill))]
+    .map((p) => ({ p, dps: meleeValue(levelsOf(levels), p, null) })).sort((a, b) => b.dps - a.dps)[0]?.p ?? null;
 }
 
-/** The worn items as gear pieces by slot; null when a worn weapon is unknown to the gear data (the model does not guess its hit). */
-function worn(state: PlayerState): { weapon: GearPiece | null; neck: GearPiece | null; armour: GearPiece[]; unknown: number } | null {
+/** The worn items as gear pieces by slot. A weapon that cannot train the skill, or that the gear data does not know, gives way to an owned one. */
+function worn(state: PlayerState, skill: string): { weapon: GearPiece | null; neck: GearPiece | null; armour: GearPiece[]; unknown: number } {
   const e = state.equipment;
   const held = e.weapon ? gearPieceByName(e.weapon) : null;
-  if (e.weapon && !held) return null; // Unknown: no melee hit.
-  const weapon = held && shootsOnly(held) ? meleeStandIn(state) : held;
+  const weapon = e.weapon && (!held || shootsOnly(held) || !trainsWith(held, skill)) ? meleeStandIn(state, skill) : held;
   const armour: GearPiece[] = [];
   let unknown = 0;
   for (const [game, slot] of Object.entries(GAME_SLOT)) {
@@ -271,7 +271,7 @@ export function ownMelee(foe: string, state: PlayerState, prices?: PriceView | n
 /** Melee rates by what they read (opponent, style, mode, the melee levels and the kit worn for the fight), per price view: forecasts ask the same ones again and again. */
 const meleeRates = new WeakMap<object, Map<string, KillRate | null>>();
 export function meleeRate(npc: string, skill: 'attack' | 'strength' | 'defence', state: PlayerState, prices?: PriceView | null, members = false): KillRate | null {
-  const gear = worn(state);
+  const gear = worn(state, skill);
   const byPrices = meleeRates.get(prices ?? meleeRates) ?? new Map<string, KillRate | null>();
   meleeRates.set(prices ?? meleeRates, byPrices);
   const kit = gear && [gear.weapon?.name, gear.neck?.name, ...gear.armour.map((p) => p.name), gear.unknown].join(',');

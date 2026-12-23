@@ -27,7 +27,7 @@ import { rangedEquipment, rangedNeeds, RANGED_WATCH, withArrow } from '../combat
 import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../combat/magicPlan';
 import { STYLE_GEAR } from '../combat/styleGear';
 import { heldProducts, PROCESSING } from './processingRates';
-import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, type Levels } from '../combat/gearAdvisor';
+import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, ownedExtras, trainsWith, type Levels } from '../combat/gearAdvisor';
 import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
 import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
@@ -71,6 +71,8 @@ export interface TrainingMethod {
   to: number | null;
   name: string;
   members: boolean;
+  /** The skill this copy was rated for (personalize): its kit needs a weapon that trains it. */
+  trained?: string;
   needs: MethodNeed[];
   kit?: 'f2p-bow' | 'superheat-iron' | 'strike-spell';
   /** Visible manual alternative; never an automatic default until this setup is modelled/verified. */
@@ -369,7 +371,7 @@ function wearable(state: PlayerState, lv: Levels, quests: Set<string> | undefine
  * then attack, then total defence. Weapons are only worn here; buying one is the shared upgrade evaluator's job.
  * Unknown levels or worn gear leave the authored needs.
  */
-const meleeKits = new WeakMap<object, WeakMap<PlayerState, Map<number | null, ReturnType<typeof pickKit>>>>();
+const meleeKits = new WeakMap<object, WeakMap<PlayerState, Map<string, ReturnType<typeof pickKit>>>>();
 function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | null): MethodNeed[] {
   if (!m.npcNames?.length || !state.equipmentItems || !MELEE_SKILLS.every(skill => levelOf(state, skill) !== undefined)) return m.needs;
   // The method's own supplies at full price come first, as the bow's arrows and food do: unknown stock never frees coins.
@@ -377,16 +379,17 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
   const cash = coinsOf(state).total;
   // pickKit reads the budget only up to EARN_CAP, so the melee methods of one state share a kit: building it per method was a fifth of an F2P gate turn.
   const budget = cash === null || supplies === null || !prices ? null : Math.max(EARN_CAP[state.mode], cash - supplies);
-  const byState = meleeKits.get(prices ?? meleeKits) ?? new WeakMap<PlayerState, Map<number | null, ReturnType<typeof pickKit>>>();
+  const byState = meleeKits.get(prices ?? meleeKits) ?? new WeakMap<PlayerState, Map<string, ReturnType<typeof pickKit>>>();
   meleeKits.set(prices ?? meleeKits, byState);
-  const kits = byState.get(state) ?? new Map<number | null, ReturnType<typeof pickKit>>();
+  const kits = byState.get(state) ?? new Map<string, ReturnType<typeof pickKit>>(), kitKey = `${budget} ${m.trained}`;
   byState.set(state, kits);
-  if (!kits.has(budget)) {
+  if (!kits.has(kitKey)) {
     const lv = levelsOf(Object.fromEntries(Object.entries(state.levels).flatMap(([skill, value]) => value.known ? [[skill, value.value]] : [])));
-    const usable = wearable(state, lv, state.quests.known ? new Set(state.quests.value) : undefined);
+    const quests = state.quests.known ? new Set(state.quests.value) : undefined, usable = wearable(state, lv, quests);
+    const extras = ownedExtras(state.owned, lv, state.mode, quests).filter(p => p.slot !== 'weapon' || !MELEE_SKILLS.includes(m.trained ?? '') || trainsWith(p, m.trained!));
     const kitOf = (slots: readonly string[]) => pickKit({
       mode: state.mode,
-      slots: slots.map(slot => ({ slot, names: usable.get(slot) ?? [], wearOnly: ['weapon', 'hands', 'feet'].includes(slot) })),
+      slots: slots.map(slot => ({ slot, names: [...usable.get(slot) ?? [], ...extras.flatMap(p => p.slot === slot ? [p.name] : [])], wearOnly: ['weapon', 'hands', 'feet'].includes(slot) })),
       rank: name => { const p = gearPieceByName(name)!; return [p.slot === 'weapon' ? meleeValue(lv, p, null) : 0, p.strength, Math.max(p.attack.stab, p.attack.slash, p.attack.crush), p.defence.stab + p.defence.slash + p.defence.crush]; },
       // A worn piece is owned: total counts the bag and bank only, and is 0 rather than unknown once the bank was read.
       owned: name => { const h = heldExact(state, name); return (h.total ?? 0) + h.equipped > 0; },
@@ -395,9 +398,9 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
       budget,
     });
     const weapon = kitOf(['weapon']), hand = weapon[0]?.name ?? state.equipment.weapon ?? '';
-    kits.set(budget, [...weapon, ...kitOf(['neck', 'head', 'body', 'legs', ...(gearPieceByName(hand)?.twoHanded ? [] : ['shield']), 'hands', 'feet'])]);
+    kits.set(kitKey, [...weapon, ...kitOf(['neck', 'head', 'body', 'legs', ...(gearPieceByName(hand)?.twoHanded ? [] : ['shield']), 'hands', 'feet'])]);
   }
-  const kit = kits.get(budget)!;
+  const kit = kits.get(kitKey)!;
   return [
     ...m.needs.filter(n => n.type !== 'item' || !n.equip || !gearPieceByName(n.name)),
     ...kit.map(k => ({ type: 'item' as const, name: k.name, count: 1, equip: true })),
@@ -698,7 +701,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
     if (hit) return hit;
     const r = methodRate(m, skill, state, { prices, restriction });
     const out: TrainingMethod = r ? {
-      ...m, xph: [Math.round(r.xph[0]), Math.round(r.xph[1])], rateSource: 'model', rateBasis: r.basis, ...(r.batchActions !== undefined ? { batchActions: r.batchActions } : {}), ...(r.walletCapped ? { walletCapped: r.walletCapped } : {}), ...(r.consumables ? { consumables: r.consumables } : {}), costPerHour: r.costPerHour,
+      ...m, xph: [Math.round(r.xph[0]), Math.round(r.xph[1])], rateSource: 'model', trained: skill, rateBasis: r.basis, ...(r.batchActions !== undefined ? { batchActions: r.batchActions } : {}), ...(r.walletCapped ? { walletCapped: r.walletCapped } : {}), ...(r.consumables ? { consumables: r.consumables } : {}), costPerHour: r.costPerHour,
       ...(r.methodName ? { name: r.methodName } : {}),
       ...(r.selectedTool ? { selectedTool: r.selectedTool } : {}),
       ...(r.ammo ? { ammo: r.ammo } : {}),

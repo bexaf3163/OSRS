@@ -20,6 +20,13 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/check/wiki-watch.ts --report wiki-watch.md
+      # The gear data cites no pages: it is rebuilt, and the items that changed join the report.
+      - run: |
+          node scripts/data/build-worn-gear.ts
+          changed=$(git diff -U0 -- src/data/generated/wornGear.json | grep '^+  \[' | cut -d'"' -f2 | head -50 || true)
+          if [ -n "$changed" ]; then
+            printf '\n## Gear that changed (npm run build-worn-gear)\n\n%s\n' "$(echo "$changed" | sed 's/^/- /')" >> wiki-watch.md
+          fi
       - name: Open or update the issue
         env:
           GH_TOKEN: ${{ github.token }}
