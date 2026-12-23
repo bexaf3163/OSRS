@@ -10,7 +10,7 @@ import { nameKey } from '../items/itemKey';
 //    Supported action-XP and remaining-work calculations use the shared models, not a second UI formula.
 
 import type { GameMode, Progress, Step, TrainingGoal } from '../../types';
-import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
+import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, wornGearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
 import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
 import { reasonFor } from './trainingText';
@@ -265,7 +265,7 @@ export function methodNeeds(m: TrainingMethod, state: PlayerState, prices?: Pric
   // Stage 6 is F2P-only. Do not demand a weaker F2P bow from Members using an unmodelled weapon.
   if (m.kit === 'f2p-bow' && state.mode !== 'f2p') return m.needs.filter(n => n.type !== 'item' || !RANGED_WATCH.includes(n.name));
   if (m.kit === 'f2p-bow' && m.kind === 'method') return [...m.needs.filter(n => n.type !== 'item' || !RANGED_WATCH.includes(n.name)), ...withArrow(rangedNeeds(state, prices), m.ammo)];
-  return m.kind === 'method' && m.skills.some(skill => MELEE_SKILLS.includes(skill)) ? meleeNeeds(m, state, prices) : m.needs;
+  return m.kind === 'method' && m.skills.some(skill => MELEE_SKILLS.includes(skill) || skill === 'slayer') ? meleeNeeds(m, state, prices) : m.needs;
 }
 
 const MELEE_SKILLS = ['attack', 'strength', 'defence'];
@@ -292,7 +292,7 @@ const questsRead = (skill: string, all: boolean): Set<string> => {
       else walk(v);
     }
   };
-  [own, skillingJson, ...(all ? [gearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skill === 'slayer' ? slayerJson : null] : [])].forEach(walk);
+  [own, skillingJson, ...(all ? [gearJson, wornGearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skill === 'slayer' ? slayerJson : null] : [])].forEach(walk);
   return out;
 };
 const KIT_ITEM = / rune$|staff|arrows?$|bolts?$|darts?$|knife$|knives$|javelin|thrownaxe|bow$|bow \(u\)$| ore$|^coal$/;
@@ -337,7 +337,7 @@ export function trainingItemScope(skill: string, rates = false): ItemScope {
   }
   // Melee rates read no runes, arrows or ores, and Magic and Ranged rates no armour that is only owned.
   const shoots = ['magic', 'ranged'].includes(skill), melee = fights && !(rates && shoots), style = fights && (!rates || shoots);
-  const has = (k: string) => names.has(k) || melee && MELEE_ITEMS.has(k) || style && (STYLE_ITEMS.has(k) || KIT_ITEM.test(k));
+  const has = (k: string) => names.has(k) || melee && (MELEE_ITEMS.has(k) || gearPieceByName(k) !== null) || style && (STYLE_ITEMS.has(k) || KIT_ITEM.test(k));
   if (fights) COMBAT_STATS.forEach(s => levels.add(s));
   const own = FIGHT_STATS[skill] ?? (fights ? COMBAT_STATS : []);
   // Shop and spawn rules read a few more skills.
@@ -373,7 +373,7 @@ function wearable(state: PlayerState, lv: Levels, quests: Set<string> | undefine
  */
 const meleeKits = new WeakMap<object, WeakMap<PlayerState, Map<string, ReturnType<typeof pickKit>>>>();
 function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | null): MethodNeed[] {
-  if (!m.npcNames?.length || !state.equipmentItems || !MELEE_SKILLS.every(skill => levelOf(state, skill) !== undefined)) return m.needs;
+  if (!m.npcNames?.length && !m.skills.includes('slayer') || !state.equipmentItems || !MELEE_SKILLS.every(skill => levelOf(state, skill) !== undefined)) return m.needs;
   // The method's own supplies at full price come first, as the bow's arrows and food do: unknown stock never frees coins.
   const supplies = m.needs.reduce<number | null>((sum, n) => { if (sum === null || n.type !== 'item' || n.equip) return sum; const p = prices?.buy(n.name)?.price; return p == null ? null : sum + p * (n.count ?? 1); }, 0);
   const cash = coinsOf(state).total;

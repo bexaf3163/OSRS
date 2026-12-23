@@ -146,10 +146,16 @@ function wornMelee(state: PlayerState, skill: 'attack' | 'strength' | 'defence',
   return { hit: meleeAs(lv as Levels, gear.weapon, wornBonus([gear.neck, ...gear.armour]), TRAIN_STYLE[skill], foe)!, basis: gear.weapon?.name ?? 'unarmed' };
 }
 
+/** Kills count whichever style deals them: the first of these skills that the weapon in hand can train (Attack with a whip). */
+function killStyle<T extends 'attack' | 'strength' | 'defence'>(state: PlayerState, skills: readonly T[]): T | undefined {
+  const held = state.equipment.weapon ? gearPieceByName(state.equipment.weapon) : null;
+  return skills.find((s) => !held || shootsOnly(held) || trainsWith(held, s)) ?? skills[0];
+}
+
 /** The damage this player's melee deals an hour on a foe without defence (an endless one): no Slayer task gives more Slayer XP, which is damage dealt. */
 export function meleeDamagePerHour(state: PlayerState): number | null {
   const foe = COMBAT_FOES.find((f) => f.endless);
-  const melee = foe && wornMelee(state, 'strength', foe);
+  const melee = foe && wornMelee(state, killStyle(state, ['strength', 'attack'])!, foe);
   return melee ? melee.hit.dps * 3600 : null;
 }
 
@@ -262,9 +268,9 @@ export function killPace(m: TrainingMethod, skill: string, state: PlayerState, p
   return r ? { secondsPerKill: r.secondsPerKill, foodPerKill: r.foodPerKill ?? 0, food: r.food ?? null } : null;
 }
 
-/** Kills of a foe outside a melee method (a Slayer task, a reanimated head) in the worn kit, for the first melee skill still below 99. */
+/** Kills of a foe outside a melee method (a Slayer task, a reanimated head) in the worn kit, for a melee skill still below 99. */
 export function ownMelee(foe: string, state: PlayerState, prices?: PriceView | null): KillRate | null {
-  const style = (['strength', 'attack', 'defence'] as const).find((s) => (levelOf(state, s) ?? 99) < 99);
+  const style = killStyle(state, (['strength', 'attack', 'defence'] as const).filter((s) => (levelOf(state, s) ?? 99) < 99));
   return style ? meleeRate(foe, style, state, prices, true) : null;
 }
 
