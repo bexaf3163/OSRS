@@ -405,6 +405,16 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon'))).toBe(true);
   });
 
+  it('offers the worn kit with a spare weapon, not only a changed kit with one', () => {
+    // Perilous Moons: the Amulet of power and the Amulet of strength each looked better while the other was worn.
+    const moons: Step = { ...fight, id: 'S99-09', foes: ['Blood Moon', 'Blue Moon', 'Eclipse Moon'] };
+    const input = fixture(90, 5_000_000, ['Dragon scimitar', 'Rune kiteshield', 'Rune platebody', 'Rune platelegs', 'Rune full helm', 'Amulet of power'], ['Rune mace', 'Rune shortsword']);
+    const snapshot = { ...input.snapshot, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const } };
+    const worn = encounterSetups(moons, snapshot, input.prices, false).find((s) => !s.current && s.label === 'Current equipment');
+    expect(worn?.kit).toEqual([]);
+    expect(worn?.step.itemsRequired?.some((i) => gearPieceByName(i.nameEn)?.slot === 'weapon')).toBe(true);
+  });
+
   it('asks for no stand-in weapon that the kit replaces', () => {
     // Knight Waves: the Rune 2h sword stand-in and the Rune kiteshield of the kit took each other off.
     const giants: Step = { ...fight, id: 'S99-08', foes: ['Moss giant'] };

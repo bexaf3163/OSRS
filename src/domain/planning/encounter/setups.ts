@@ -266,7 +266,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     if (seen.has(key)) continue;
     seen.add(key);
     const worn = wearing(base, kit.map(a => a.item)), label = kit.length ? names(kit) : 'Current equipment';
-    if (kit.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members, undefined, questsDone); if (ready) result.push(ready); }
+    // The worn kit with the spare weapon counts too: without it two amulets took turns for Perilous Moons.
+    if (kit.length || spares.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members, undefined, questsDone); if (ready) result.push(ready); }
     // Training on every individual armour permutation is redundant. Compare current kit and both advisor bundles.
     if (kit.length && !kits.slice(-2).includes(kit)) continue;
     for (const skill of single) {
