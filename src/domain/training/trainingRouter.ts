@@ -142,12 +142,14 @@ interface Raw {
   where: string; place?: string; objectNames?: string[]; npcNames?: string[]; note?: string; url: string; kind?: 'method' | 'quest'; xpTotal?: number; questGuide?: TrainingMethod['questGuide'];
   drop?: boolean; perHour?: TrainingMethod['perHour'];
 }
-
+// The weapon's own level: Strength was trained with Hallowfell (75 Attack) at 65 Attack.
+const wieldNeeds = ({ needs = [] }: Raw): MethodNeed[] => needs.flatMap((n) => (n.type !== 'item' || !n.equip || n.anyOf ? [] : Object.entries(gearPieceByName(n.name)?.req ?? {}).flatMap(([skill, min]) =>
+  (typeof min === 'number' && !needs.some((o) => o.type === 'skill' && o.skill === skill && o.min >= min) ? [{ type: 'skill' as const, skill, min }] : []))));
 export const trainingMethods: TrainingMethod[] = (methodsJson as unknown as { methods: Raw[] }).methods.map((m) => ({
   id: m.id,
   skills: Array.isArray(m.skill) ? m.skill : [m.skill],
   from: m.from, to: m.to ?? null, name: m.name, members: m.members,
-  needs: m.needs ?? [], xph: m.xph ?? null, xpa: m.xpa ?? null, act: m.act ?? null,
+  needs: [...m.needs ?? [], ...wieldNeeds(m)], xph: m.xph ?? null, xpa: m.xpa ?? null, act: m.act ?? null,
   effort: m.effort, cost: m.cost, risk: m.risk, where: m.where, ...(m.drop ? { drop: true } : {}), ...(m.place ? { place: m.place } : {}), ...(m.note ? { note: m.note } : {}), url: m.url,
   kind: m.kind ?? 'method', xpTotal: m.xpTotal ?? null,
   ...(m.questGuide ? { questGuide: m.questGuide } : {}),

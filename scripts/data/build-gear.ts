@@ -104,13 +104,13 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   // Hunter tools wielded in the weapon slot: with their bonuses a fight after training can still be estimated. Never advised for combat.
   { name: 'Noose wand', kind: 'tool' },
   // Worn for the Fragment of Seren's magic fight alone, never advised.
-  { name: 'Mystic robe top', kind: 'tool' },
-  { name: 'Mystic robe bottom', kind: 'tool' },
-  { name: 'Mystic hat', kind: 'tool' },
-  { name: 'Ancient staff', kind: 'tool' },
+  { name: 'Mystic robe top', kind: 'tool', req: { magic: 40, defence: 20 } },
+  { name: 'Mystic robe bottom', kind: 'tool', req: { magic: 40, defence: 20 } },
+  { name: 'Mystic hat', kind: 'tool', req: { magic: 40, defence: 20 } },
+  { name: 'Ancient staff', kind: 'tool', req: { attack: 50, magic: 50, quests: ['Desert Treasure I'] } },
   // A training method's kit, worn while it trains (Sulphur Naguas): fights met while it is wielded must still be estimated.
-  { name: 'Sulphur blades', kind: 'tool' },
-  { name: 'Hallowfell', kind: 'tool' },
+  { name: 'Sulphur blades', kind: 'tool', req: { attack: 55 } },
+  { name: 'Hallowfell', kind: 'tool', req: { attack: 75 } },
   { name: 'Ivandis flail', kind: 'quest' },
   { name: 'Blisterwood flail', kind: 'quest' },
   { name: 'Hallowed flail', kind: 'quest' },

@@ -61,3 +61,13 @@ it('a thin market caps what a method earns an hour at the share it can take', ()
   const net = (volume: number) => trainingEarners(state, { prices: at(volume) } as never, 99).find((r) => r.method.id === 'cr-snakeskin')!.net;
   expect(net(76)).toBeLessThan(net(1_000_000) / 5);
 });
+
+it('a method that trains with a weapon needs the levels to wield it', async () => {
+  const { trainingMethods } = await import('../src/domain/training/trainingRouter');
+  const { gearPieceByName } = await import('../src/domain/combat/gearAdvisor');
+  // OSRS Wiki Hallowfell: 75 Attack. Strength was trained with it at 65 Attack.
+  expect(trainingMethods.find((m) => m.id === 'me-monkey')!.needs).toContainEqual({ type: 'skill', skill: 'attack', min: 75 });
+  const open = trainingMethods.flatMap((m) => m.needs.flatMap((n) => (n.type === 'item' && n.equip && !n.anyOf ? Object.entries(gearPieceByName(n.name)?.req ?? {}) : [])
+    .filter(([skill, min]) => typeof min === 'number' && !m.needs.some((o) => o.type === 'skill' && o.skill === skill && o.min >= min)).map(() => m.id)));
+  expect(open).toEqual([]);
+});

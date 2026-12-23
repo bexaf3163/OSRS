@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: item and bonus infoboxes (Bucket infobox_item, infobox_bonuses), shops (storeline, infobox_shop), requirements from the articles",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "items": [
     {
       "id": 1205,
@@ -6703,6 +6703,10 @@
       "name": "Mystic robe top",
       "slot": "body",
       "kind": "tool",
+      "req": {
+        "magic": 40,
+        "defence": 20
+      },
       "reqFrom": "Mystic robe top",
       "members": true,
       "tradeable": true,
@@ -6728,6 +6732,10 @@
       "name": "Mystic robe bottom",
       "slot": "legs",
       "kind": "tool",
+      "req": {
+        "magic": 40,
+        "defence": 20
+      },
       "reqFrom": "Mystic robe bottom",
       "members": true,
       "tradeable": true,
@@ -6753,6 +6761,10 @@
       "name": "Mystic hat",
       "slot": "head",
       "kind": "tool",
+      "req": {
+        "magic": 40,
+        "defence": 20
+      },
       "reqFrom": "Mystic hat",
       "members": true,
       "tradeable": true,
@@ -6779,6 +6791,13 @@
       "slot": "weapon",
       "kind": "tool",
       "category": "staff",
+      "req": {
+        "attack": 50,
+        "magic": 50,
+        "quests": [
+          "Desert Treasure I"
+        ]
+      },
       "reqFrom": "Ancient staff",
       "members": true,
       "tradeable": true,
@@ -6815,6 +6834,9 @@
       "kind": "tool",
       "category": "slash sword",
       "twoHanded": true,
+      "req": {
+        "attack": 55
+      },
       "reqFrom": "Sulphur blades",
       "members": true,
       "tradeable": true,
@@ -6843,6 +6865,9 @@
       "kind": "tool",
       "category": "2h sword",
       "twoHanded": true,
+      "req": {
+        "attack": 75
+      },
       "reqFrom": "Hallowfell",
       "members": true,
       "tradeable": true,
