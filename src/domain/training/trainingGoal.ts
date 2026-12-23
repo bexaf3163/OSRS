@@ -56,9 +56,10 @@ export function withHourlyCoins(m: TrainingMethod, prices: PriceView | null | un
 export const losesTo = (loser: TrainingMethod, other: TrainingMethod, coinRate: number | null): boolean => {
   // A free method without a rate (Camdozaal) is no plan to swap a paid one for (owner: a method must make sense).
   if (loser.paid || loser.coinsUnknown || other.coinsUnknown) return false;
-  // A first batch cut to a few coins costs little an hour without breaking even (fiendish ashes at 73 gp against the gilded altar).
-  if (other.walletCapped) return false;
   const a = loser.marketNetPerHour ?? netCoinsPerHour(loser), b = other.marketNetPerHour ?? netCoinsPerHour(other);
+  // A first batch cut to a few coins costs little an hour without breaking even (fiendish ashes at 73 gp against the gilded altar).
+  // One that earns does so at any size: with 1,845 gp the plan made potions at a loss while cleaning herbs paid.
+  if (other.walletCapped && (b ?? -1) < 0) return false;
   return a !== null && b !== null && losing(a, coinRate) && !losing(b, coinRate) && practicalRate(other) !== null;
 };
 

@@ -293,7 +293,9 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
       const byRate = best !== null && (o.score < best.score * 0.98 || (o.score <= best.score * 1.02 && far(o) < far(best)));
       // Plus-or-zero (owner, 2026-11-23) holds between recipes too: one that loses coins yields to one that does not.
       const loses = (x: Option) => x.rate.marketNetPerHour !== undefined && losing(x.rate.marketNetPerHour, coinRate);
-      const loss = best && !o.rate.walletCapped && !best.rate.walletCapped ? Number(loses(o)) - Number(loses(best)) : 0;
+      // A batch cut to the coins at hand proves no small loss, but a gain at any size (losesTo).
+      const proven = (x: Option) => !x.rate.walletCapped || loses(x) || (x.rate.marketNetPerHour ?? -1) >= 0;
+      const loss = best && proven(o) && proven(best) ? Number(loses(o)) - Number(loses(best)) : 0;
       if (!best || funding < 0 || (!funding && (loss < 0 || (!loss && byRate)))) best = o;
     }
   }

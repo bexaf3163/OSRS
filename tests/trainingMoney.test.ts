@@ -65,6 +65,9 @@ describe('what the money allows', () => {
     const board = prices({}, { Cowhide: 100 });
     expect(advice([paid, cheap], state(), board).best?.method.id).toBe('cheap');
     expect(advice([paid, { ...cheap, walletCapped: true }], state(), board).best?.method.id).toBe('paid');
+    // One that earns coins does so at any size, so a losing method never replaces it (Herblore 67 with 1,845 gp).
+    const earns = { ...cheap, costPerHour: 100, lootPerHour: 5000, walletCapped: true as const };
+    expect(advice([paid, earns], state(), board).best?.method.id).toBe('cheap');
   });
   it('zero cash keeps an executable new-skill method ahead of an unpriced batch', () => {
     const supplied = method('future-supplied', { xph: [1000, 1000], needs: [] });
