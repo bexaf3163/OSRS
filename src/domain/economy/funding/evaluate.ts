@@ -92,6 +92,8 @@ export interface MethodEvaluation {
   cautions: string[];
   /** Every requirement and how this player meets it, in the catalogue's order, then the coins to start. */
   checks: RequirementCheck[];
+  /** A required level, quest or quest point count is not read, so the player may not be able to do this at all. */
+  unread: boolean;
   confidence: Confidence;
   confidenceReasons: string[];
   unitsPerHour: Range3 | null;
@@ -299,10 +301,11 @@ export function evaluate(method: FundingMethod, ctx: EvalContext): MethodEvaluat
   let faresPerTrip = 0;
   let tool: ToolPlan | null = null;
   const tools: ToolPlan[] = [];
+  let unread = false;
   for (const r of m.requirements) {
     if (r.kind === 'level') {
       const lv = snap.level(r.skill);
-      if (lv === undefined) { cautions.push(`Your ${r.skill} level is not known`); cap('MEDIUM', `${r.skill} level unknown`); checks.push({ text: `${r.skill} ${r.level}: your level is not known`, status: 'unknown' }); }
+      if (lv === undefined) { unread ||= r.level > 1; cautions.push(`Your ${r.skill} level is not known`); cap('MEDIUM', `${r.skill} level unknown`); checks.push({ text: `${r.skill} ${r.level}: your level is not known`, status: 'unknown' }); }
       else if (lv < r.level) { blockers.push({ kind: 'level', text: `Needs ${r.skill} ${r.level} (you have ${lv})`, fixable: true, levels: { skill: r.skill, missing: r.level - lv } }); checks.push({ text: `Needs ${r.skill} ${r.level} (you have ${lv})`, status: 'missing' }); }
       else checks.push({ text: `${r.skill} ${r.level} (you have ${lv})`, status: 'ok' });
     } else if (r.kind === 'quest') {
@@ -310,10 +313,10 @@ export function evaluate(method: FundingMethod, ctx: EvalContext): MethodEvaluat
       const q = r.state === 'started' ? started === true ? 'DONE' : started === false ? 'NOT_DONE' : 'UNKNOWN' : snap.quest(r.quest);
       const what = `${r.quest}${r.state === 'started' ? ' started' : ''}`;
       if (q === 'NOT_DONE') { blockers.push({ kind: 'quest', text: `Needs ${what}`, fixable: true }); checks.push({ text: `Needs ${what}`, status: 'missing' }); }
-      else if (q === 'UNKNOWN') { cautions.push(`${r.quest} could not be checked`); cap('MEDIUM', `${r.quest} unknown`); checks.push({ text: `${what}: could not be checked`, status: 'unknown' }); }
+      else if (q === 'UNKNOWN') { unread = true; cautions.push(`${r.quest} could not be checked`); cap('MEDIUM', `${r.quest} unknown`); checks.push({ text: `${what}: could not be checked`, status: 'unknown' }); }
       else checks.push({ text: what, status: 'ok' });
     } else if (r.kind === 'qp') {
-      if (snap.questPoints === null) { cautions.push('Quest points are not known'); cap('MEDIUM', 'quest points unknown'); checks.push({ text: `${r.points} quest points: not known`, status: 'unknown' }); }
+      if (snap.questPoints === null) { unread = true; cautions.push('Quest points are not known'); cap('MEDIUM', 'quest points unknown'); checks.push({ text: `${r.points} quest points: not known`, status: 'unknown' }); }
       else if (snap.questPoints < r.points) { blockers.push({ kind: 'qp', text: `Needs ${r.points} quest points (you have ${snap.questPoints})`, fixable: true }); checks.push({ text: `Needs ${r.points} quest points (you have ${snap.questPoints})`, status: 'missing' }); }
       else checks.push({ text: `${r.points} quest points (you have ${snap.questPoints})`, status: 'ok' });
     } else if (r.kind === 'item' && r.role === 'tool') {
@@ -590,6 +593,7 @@ export function evaluate(method: FundingMethod, ctx: EvalContext): MethodEvaluat
     method: m,
     eligible: blockers.length === 0,
     blockers, cautions, checks,
+    unread,
     confidence,
     confidenceReasons: reasons,
     unitsPerHour, netPerHour,

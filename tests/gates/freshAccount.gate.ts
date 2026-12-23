@@ -137,7 +137,10 @@ function play(mode: GameMode, start?: Start) {
   // As in the app, a Members account earns with the best method the Money ranking allows at its levels and quests, or the richest training method that pays.
   const rates = new Map<string, EarnRate | null>();
   const supplyOf = (levels: Record<string, number>, done: string[]) => {
-    const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices, snap: fakeSnap({ levels: { ...levels, combat: combatLevel(levels) ?? 3 }, members: true, quests: Object.fromEntries(done.map(id => [id, 'DONE'])) }) });
+    const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices, snap: fakeSnap({ levels: { ...levels, combat: combatLevel(levels) ?? 3 }, members: true, 
+      // As the plugin reports them: a quest not done is known to be open, so its methods stay locked.
+      questPoints: questCatalogue.filter(q => done.includes(q.id)).reduce((n, q) => n + (q.rewards.questPoints ?? 0), 0),
+      quests: Object.fromEntries(questCatalogue.map(q => [q.id, done.includes(q.id) ? 'DONE' : 'NOT_DONE'])) }) });
     return supply;
   };
   const ranked = (levels: Record<string, number>, done: string[], cash: number, player: PlayerState, short: number) => {

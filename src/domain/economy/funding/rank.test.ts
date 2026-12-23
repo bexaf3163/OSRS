@@ -13,5 +13,8 @@ describe('comparable funding time without stacked uncertainty multipliers', () =
     expect(score(fast)).toBe(2);
     expect(rankMethods([slow, fast]).best?.method.id).toBe('fast');
     expect(rankMethods([{ ...fast, minutes: null }]).best).toBeNull();
+    // A slower method the player can surely do goes before a faster one whose level or quest is not read.
+    expect(rankMethods([{ ...fast, unread: true }, slow]).best?.method.id).toBe('slow');
+    expect(rankMethods([{ ...fast, unread: true }]).best?.method.id).toBe('fast');
   });
 });

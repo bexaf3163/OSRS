@@ -42,7 +42,9 @@ export function rankMethods(evals: readonly MethodEvaluation[], prefs: RankPrefs
   const list = withTime
     .filter((e) => !needsAttention.includes(e))
     .sort((a, b) =>
-      score(a) - score(b)
+      // Yew trees (Woodcutting 60) were advised to a player whose Woodcutting level was not read: what surely works goes first.
+      Number(a.unread) - Number(b.unread)
+      || score(a) - score(b)
       || a.upfront.firstTrip - b.upfront.firstTrip
       || Number(Boolean(b.synergy)) - Number(Boolean(a.synergy))
       || CONFIDENCE_RANK[b.confidence] - CONFIDENCE_RANK[a.confidence]
@@ -51,7 +53,7 @@ export function rankMethods(evals: readonly MethodEvaluation[], prefs: RankPrefs
   let best = list[0] ?? null;
   let kept = false;
   const active = prefs.activeId ? list.find((e) => e.method.id === prefs.activeId) : undefined;
-  if (best && active && active !== best && score(active) <= score(best) * KEEP_MARGIN) {
+  if (best && active && active !== best && active.unread === best.unread && score(active) <= score(best) * KEEP_MARGIN) {
     best = active;
     kept = true;
   }
