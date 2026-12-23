@@ -211,14 +211,19 @@ export function estimateFight(inp: FightInput): FightEstimate | null {
   return result;
 }
 
+/** The boost a fight has with this carried potion: a stronger one replaces the fight area's own (the moonlight potion), whose prayers stay on. */
+function boostOf(mech: FightMechanics | null, potion = ''): FightMechanics['boost'] {
+  const own = mech?.boost && (!mech.boost.item || mech.boost.item === potion) ? mech.boost : undefined, carried = POTIONS[potion];
+  return own && carried && own.percent && own.percent < carried.percent ? { ...carried, prayers: own.prayers } : own ?? carried;
+}
+
 function rollFight(input: FightInput): FightEstimate | null {
   const mech = FIGHT_MECHANICS[input.foe.name] ?? null;
   // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
   const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit, speedTicks: input.foe.speedTicks / (mech.prayer.leftShare ?? 1) }
     : mech?.prayer?.cut ? { ...input.foe, maxHit: Math.ceil(input.foe.maxHit * mech.prayer.cut) } : input.foe;
   if (foe.hitpoints <= 0) return null;
-  const potion = Object.keys(POTIONS).find((name) => held(input.carried, name));
-  const boost = mech?.boost && (!mech.boost.item || mech.boost.item === potion) ? mech.boost : POTIONS[potion ?? ''];
+  const boost = boostOf(mech, Object.keys(POTIONS).find((name) => held(input.carried, name)));
   // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
   const raise = (k: 'attack' | 'strength' | 'defence', b: NonNullable<typeof boost>) => Math.floor((input.levels[k] + Math.floor((input.levels[k] * b.percent) / 100) + b.flat)
     * (b.prayers ? openPrayer(k, input.levels, input.quests)?.mult ?? 1 : 1));
@@ -372,8 +377,9 @@ export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
 export function boostPotions(step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'itemsRequired' | 'itemsRecommended'>, buys: boolean): StepItemRequirement[] {
   const listed = (step.itemsRecommended ?? []).filter((i) => i.nameEn in POTIONS);
   if (listed.length || !buys || step.itemsRequired?.some((i) => i.nameEn in POTIONS)) return listed;
-  const helped = stepFightFoes(step).some(({ name }) => { const m = FIGHT_MECHANICS[name]; return !m?.boost && !m?.spell && !m?.safespot; });
-  return helped ? [{ nameEn: 'Super combat potion(4)', amount: 1, howToGet: '' }] : [];
+  const best = 'Super combat potion(4)';
+  const helped = stepFightFoes(step).some(({ name }) => { const m = FIGHT_MECHANICS[name] ?? null; return !m?.spell && !m?.safespot && boostOf(m, best) !== boostOf(m); });
+  return helped ? [{ nameEn: best, amount: 1, howToGet: '' }] : [];
 }
 
 /** How many fights the step has: one per opponent, or one per form; an opponent without numbers still counts one. */

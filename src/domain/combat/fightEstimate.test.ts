@@ -346,6 +346,11 @@ describe('potions of any fight', () => {
     expect(estimateFight({ ...base, carried: ['Super combat potion(4)'] })!.seconds.mid).toBeLessThan(estimateFight(base)!.seconds.mid);
   });
 
+  it('replace a weaker free one, whose prayers stay on (Perilous Moons)', () => {
+    const base = { foe: COMBAT_FOES.find((f) => f.name === 'Blue Moon')!, levels: { attack: 60, strength: 60, defence: 60, hitpoints: 60, prayer: 45 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+    expect(estimateFight({ ...base, carried: ['Super combat potion(4)'] })!.seconds.mid).toBeLessThan(estimateFight(base)!.seconds.mid);
+  });
+
   it('keep a protection prayer on for the length of the fight', () => {
     // 600 seconds drain 200 points; 50 are the player's own, and a dose restores 7 + 50/4 = 19, so 8 doses.
     const fights = [{ foe: { name: 'Ranis Drakan' }, seconds: { low: 0, mid: 0, high: 600 } }] as unknown as FightEstimate[];
