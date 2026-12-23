@@ -77,7 +77,7 @@ describe('quest items a player lost', () => {
     expect(source('Excalibur')).toBeNull(); // Nobody sells it before the quest.
     expect(source('Dramen staff', 'Lost City')).toMatchObject({ kind: 'make', label: expect.stringContaining('Dramen tree'), point: { x: 3047 }, make: { seconds: 300 } });
     expect(source("M'speak amulet", 'Monkey Madness I', 'Monkey Madness II')).toMatchObject({ kind: 'free', point: { plane: 1 } });
-    expect(source("M'speak amulet", 'Monkey Madness I')).toMatchObject({ kind: 'drop' });
+    expect(source("M'speak amulet", 'Monkey Madness I')).toMatchObject({ kind: 'make', point: { x: 2484 } });
   });
   it('name a quest of the route and the Wiki page behind them', () => {
     const quests = new Set(questCatalogue.map((q) => q.id));

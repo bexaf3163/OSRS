@@ -232,7 +232,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
   const rank = (o: SourceOption): number =>
     o.kind === 'bag' || o.kind === 'bank' ? 0
       // A gift whose quest is still ahead comes after what works now (Zooknock's amulet before Monkey Madness II).
-      : o.questAccess?.state === 'completed' && questOf(s, o.questAccess.quest) !== 'DONE' ? 3.2
+      : o.questAccess?.state === 'completed' && questOf(s, o.questAccess.quest) !== 'DONE' ? 3.6
       : o.access !== undefined && o.access !== 'open' ? 2.6
       : o.kind === 'drop' ? 3 : o.kind === 'make' ? 3.5 : !o.point ? 2.75
         : o.kind === 'free' ? (o.giver || (input.need <= 1 && (o.distance === undefined || o.distance <= FREE_NEAR)) ? 1 : 2.5) : 2;
