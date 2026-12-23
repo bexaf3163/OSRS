@@ -251,6 +251,14 @@ function play(mode: GameMode, start?: Start) {
         // The method choice counts these coins as time saved (coinTimeShare), so the account gets them.
         const [used] = personalize(trainingMethods.filter(x => a.id.endsWith(`:${x.id}`)), m[1], player, prices);
         coins += Math.max(0, Math.round((used ? netCoinsPerHour(used) ?? 0 : 0) * (a.time?.typical ?? 0) / 60));
+        // Training uses up its materials; the hourly coins count their cost, so what was paid for them comes back once.
+        for (const c of used?.consumables ?? []) for (const n of [c.name, ...(c.anyOf ?? [])]) {
+          const name = spelling.get(nameKey(n)) ?? n, inBag = bag.get(name) ?? 0, inBank = bank.get(name) ?? 0;
+          const spent = Math.min(inBag + inBank, Math.ceil(gain / (used.xpa || Infinity) * c.qty));
+          coins += Math.round(spent * (prices.buy(name)?.price ?? 0));
+          bag.set(name, Math.max(0, inBag - spent));
+          bank.set(name, inBank - Math.max(0, spent - inBag));
+        }
         }
         const e = /then earn ([\d,]+) gp/.exec(a.title);
         if (e) coins += Number(e[1].replace(/,/g, ''));
