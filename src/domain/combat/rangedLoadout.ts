@@ -136,6 +136,7 @@ function computeRangedNeeds(state: PlayerState, prices?: PriceView | null): Meth
   }
   // Armour through the one kit rule of every style: Ranged attack first, then total defence (studded beats hardleather at +8).
   const armour: MethodNeed[] = pickKit({
+    mode: state.mode,
     slots: armourSlots.map(slot => {
       const allowed = (STYLE_GEAR.ranged[slot] ?? []).filter(o => usableStyleOption(o, s => levelOf(state, s), q => questOf(state, q) === 'DONE', state.mode));
       return { slot, names: allowed.flatMap(o => o.names), wearOnly: ['feet', 'cape'].includes(slot), starter: ['neck', 'cape'].includes(slot) ? null : starter(allowed) };

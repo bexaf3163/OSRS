@@ -2,6 +2,8 @@
 // is bought. What the coins do not cover is the funding shortfall the plan sends the player to earn. Styles differ only in their
 // candidates and how a piece ranks (Ranged: Ranged attack; melee: strength, attack).
 
+import type { GameMode } from '../../types';
+
 export interface KitSlot {
   slot: string;
   /** Pieces usable now (levels, quests, mode), by name. */
@@ -13,6 +15,7 @@ export interface KitSlot {
 }
 
 export interface KitInput {
+  mode: GameMode;
   slots: readonly KitSlot[];
   /** Higher is better, compared element by element (offence first, then defence). */
   rank: (name: string) => readonly number[];
@@ -30,10 +33,14 @@ const above = (a: readonly number[], b: readonly number[]): boolean => {
 
 /** The piece chosen for each slot, in slot order; a slot with nothing to wear is left out. */
 /**
- * The plan earns the shortfall only for a piece up to this price; a dearer one (a 58M dragon kiteshield) is bought only from coins in
- * hand. shortcut: a fixed cap, replace with earn time against the training time the piece saves once a kit's rate gain is modelled.
+ * The plan earns the shortfall only for a piece that takes at most half an hour to earn with the simplest method
+ * (cowhides 27,300 gp an hour, goat horns 460,800); a dearer one is bought only from coins in hand. With one limit of
+ * 1,000,000 gp for both modes, a level 40 F2P player collected hides for 6.7 hours for rune armour to train one hour in.
+ * shortcut: fixed coins at the prices of 2026-12, replace with coinsPerMinute once the Gear page passes a price view.
  */
-export const EARN_CAP = 1_000_000;
+export const EARN_CAP: Record<GameMode, number> = { f2p: 14_000, members: 230_000 };
+/** A weapon raises the damage of every hit, where armour only saves food: a Rune scimitar (15,000 gp) stays a goal in F2P. */
+export const WEAPON_CAP = 1_000_000;
 
 export function pickKit(input: KitInput): { slot: string; name: string; buy: boolean }[] {
   const out: { slot: string; name: string; buy: boolean }[] = [];
@@ -42,7 +49,7 @@ export function pickKit(input: KitInput): { slot: string; name: string; buy: boo
     const buys = s.wearOnly || input.budget === null ? [] : s.names
       .filter(name => !input.owned(name) && (!owned || above(input.rank(name), input.rank(owned))))
       // Price and rank once per piece: the price reads the player's holdings, which the sort would otherwise repeat per comparison.
-      .flatMap(name => { const price = input.price(name); return price !== null && price <= Math.max(input.budget!, EARN_CAP) ? [{ name, price, rank: input.rank(name) }] : []; })
+      .flatMap(name => { const price = input.price(name); return price !== null && price <= Math.max(input.budget!, EARN_CAP[input.mode]) ? [{ name, price, rank: input.rank(name) }] : []; })
       .sort((a, b) => (above(b.rank, a.rank) ? 1 : above(a.rank, b.rank) ? -1 : a.price - b.price));
     if (buys.length) {
       out.push({ slot: s.slot, name: buys[0].name, buy: true });

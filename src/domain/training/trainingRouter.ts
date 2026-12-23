@@ -376,7 +376,7 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
   const supplies = m.needs.reduce<number | null>((sum, n) => { if (sum === null || n.type !== 'item' || n.equip) return sum; const p = prices?.buy(n.name)?.price; return p == null ? null : sum + p * (n.count ?? 1); }, 0);
   const cash = coinsOf(state).total;
   // pickKit reads the budget only up to EARN_CAP, so the melee methods of one state share a kit: building it per method was a fifth of an F2P gate turn.
-  const budget = cash === null || supplies === null || !prices ? null : Math.max(EARN_CAP, cash - supplies);
+  const budget = cash === null || supplies === null || !prices ? null : Math.max(EARN_CAP[state.mode], cash - supplies);
   const byState = meleeKits.get(prices ?? meleeKits) ?? new WeakMap<PlayerState, Map<number | null, ReturnType<typeof pickKit>>>();
   meleeKits.set(prices ?? meleeKits, byState);
   const kits = byState.get(state) ?? new Map<number | null, ReturnType<typeof pickKit>>();
@@ -385,6 +385,7 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
     const lv = levelsOf(Object.fromEntries(Object.entries(state.levels).flatMap(([skill, value]) => value.known ? [[skill, value.value]] : [])));
     const usable = wearable(state, lv, state.quests.known ? new Set(state.quests.value) : undefined);
     const kitOf = (slots: readonly string[]) => pickKit({
+      mode: state.mode,
       slots: slots.map(slot => ({ slot, names: usable.get(slot) ?? [], wearOnly: ['weapon', 'hands', 'feet'].includes(slot) })),
       rank: name => { const p = gearPieceByName(name)!; return [p.slot === 'weapon' ? meleeValue(lv, p, null) : 0, p.strength, Math.max(p.attack.stab, p.attack.slash, p.attack.crush), p.defence.stab + p.defence.slash + p.defence.crush]; },
       // A worn piece is owned: total counts the bag and bank only, and is 0 rather than unknown once the bank was read.
