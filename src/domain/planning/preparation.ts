@@ -1,4 +1,4 @@
-import { levelOf } from '../player/playerState';
+import { levelOf, withYou } from '../player/playerState';
 import { meleeTargets } from '../player/xp';
 import type { Step } from '../../types';
 import type { PrepLine, PrepPlan } from '../prep/prepPlan';
@@ -95,11 +95,11 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     const count = input.minimum?.get(line.key) ?? line.count;
     if (!Number.isFinite(count) || count < 0) return action('VERIFY', line.key, `Check the requirement for ${line.name}`, 'Valid required quantity');
     if (count === 0) continue; // A routine supply recommendation cannot become a hard prerequisite.
-    const bag = line.have.bag, equipped = line.have.equipped;
+    const bag = line.have.bag, equipped = line.have.equipped, held = withYou(line.have);
     if (line.equip && equipped >= count) continue;
-    if (!line.equip && bag !== null && bag + equipped >= count) continue;
+    if (!line.equip && bag !== null && held >= count) continue;
     // A stack (arrows) joins the worn one: the bag tops the quiver up.
-    if (line.equip && bag !== null && bag > 0 && bag + equipped >= count) return action('EQUIP', line.key, `Equip ${line.name}`, `${line.name} worn`, line);
+    if (line.equip && bag !== null && held >= count) return action('EQUIP', line.key, `Equip ${line.name}`, `${line.name} worn`, line);
     // A noted item is not usable stock. A bank visit/withdrawal never means that it has already happened.
     if (line.where === 'BANK' || line.unnote || (line.have.bank !== null && line.have.bank > 0)) {
       return action('WITHDRAW', line.key, `Withdraw ${line.name}`, `${line.name} usable in inventory${line.equip ? ', then equip it' : ''}`, line);
@@ -108,7 +108,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     if (line.action?.kind === 'GATHER') {
       if (!freePickup(line.action.acquisition, snapshot.quests, goalId)) {
         // No usable free pickup: gathering it yourself is a real action when a method yields it, with its own time.
-        const time = line.action.acquisition?.make ? madeTime(line.action.acquisition.make, Math.max(1, line.count - (bag ?? 0) - equipped)) : input.gather?.(line.name, Math.max(1, line.count - (bag ?? 0) - equipped)) ?? null;
+        const time = line.action.acquisition?.make ? madeTime(line.action.acquisition.make, Math.max(1, line.count - held)) : input.gather?.(line.name, Math.max(1, line.count - held)) ?? null;
         if (time) return { ...action('GATHER', line.key, `Gather ${line.name}`, `${line.name} acquired`, line), time };
         return action('VERIFY', `source:${line.key}`, `Check how to gather ${line.name}`, 'Acquisition access, method, kit and protection verified', line);
       }
@@ -119,7 +119,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
       return action('VERIFY', `trade:${line.key}`, input.ironman === true ? `Choose a self-supply source for ${line.name}` : 'Check whether this account can trade',
         input.ironman === true ? 'Accessible non-exchange acquisition method verified' : 'Observed account trading mode', line);
     }
-    const price = buyCost(line, count, bag + equipped);
+    const price = buyCost(line, count, held);
     const cash = input.budget.spendable;
     const fee = line.action.purchase?.fee;
     const reservedFee = fee ? Math.min(fee.coins, input.budget.reserve,
@@ -128,7 +128,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
       if (!input.budget.liquid.complete) return action('VERIFY', 'bank-coins', 'Check your bank balance before earning more', 'Spendable liquid GP verified');
       // One earning trip pays for every purchase still ahead in this preparation, not one piece at a time.
       const ahead = required.slice(required.indexOf(line) + 1).reduce((sum, l) => (l.action?.kind === 'BUY' || l.action?.kind === 'EARN') && l.where !== 'BANK' && l.have.bag !== null
-        ? sum + (buyCost(l, input.minimum?.get(l.key) ?? l.count, l.have.bag + l.have.equipped) ?? 0) : sum, 0);
+        ? sum + (buyCost(l, input.minimum?.get(l.key) ?? l.count, withYou(l.have)) ?? 0) : sum, 0);
       return input.earn(price + ahead + input.budget.reserve - reservedFee) ?? action('VERIFY', 'funding', 'Check a feasible funding method', 'Funding method and working capital verified');
     }
     if (price === null || cash === null) {
@@ -139,7 +139,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     // A single piece to wear is bought and put on in one step, not a second "Equip" step for the same piece.
     const wear = line.equip && count === 1;
     const buy = action('BUY', line.key, `Get ${wear ? 'and equip ' : ''}${line.name}`, `${line.name} ${wear ? 'observed worn' : 'acquired in usable form'}`, line);
-    buy.gpCost = price === null ? null : { amount: price, pieces: piecesToBuy(line, count, bag + equipped), confidence: line.marketPrice?.state === 'current' ? 'MEDIUM' : 'LOW', source: line.action.purchase?.source ?? 'Shared acquisition quote' };
+    buy.gpCost = price === null ? null : { amount: price, pieces: piecesToBuy(line, count, held), confidence: line.marketPrice?.state === 'current' ? 'MEDIUM' : 'LOW', source: line.action.purchase?.source ?? 'Shared acquisition quote' };
     return buy;
   }
   for (const rule of input.encounter ? [] : plan.safety ?? []) if (rule.worn && rule.equipped !== true) {

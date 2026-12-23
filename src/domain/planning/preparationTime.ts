@@ -4,7 +4,7 @@
 import type { TacticalFrame } from './tactical';
 import type { Minutes, PlanningSnapshot } from './contracts';
 import { freePickup, madeTime } from './preparation';
-import type { WorldPoint } from '../player/playerState';
+import { withYou, type WorldPoint } from '../player/playerState';
 import { costTrip, type TripStop } from './trip';
 import { noTime, sumMinutes } from './cost';
 import { BANKS, dist } from '../travel/travel';
@@ -34,9 +34,9 @@ export function preparationTime(
     if (line.timing !== 'NOW' || (line.priority !== 'CRITICAL' && line.priority !== 'IMPORTANT')) continue;
     // An ingredient (prepPlan recipeLines) is the other way to the item it makes, which is priced as its own line.
     if (line.key.startsWith('recipe:')) continue;
-    const { bag, equipped, bank } = line.have;
-    if (bag !== null && bag + equipped >= line.count) continue;
-    if (bank !== null && (bag ?? 0) + equipped + bank >= line.count) { banked = true; continue; }
+    const { bag, bank } = line.have, held = withYou(line.have);
+    if (bag !== null && held >= line.count) continue;
+    if (bank !== null && held + bank >= line.count) { banked = true; continue; }
     // A purchase short of coins keeps its shop or exchange; the earning itself is the frame's EARN action below.
     const shop = line.action?.kind === 'BUY' || line.action?.kind === 'EARN' ? line.action.nav ?? line.action.acquisition?.point : undefined;
     if (shop) {
@@ -48,9 +48,9 @@ export function preparationTime(
     // A closed source, or one whose quest gate the observed quests do not meet (preparation.freePickup), stays UNKNOWN here.
     const source = line.action?.kind === 'GATHER' ? line.action.acquisition : undefined;
     const free = freePickup(source, quests, frame.action?.goalId) ? source!.point : undefined;
-    if (!free || line.count - (bag ?? 0) - equipped - (bank ?? 0) > 1) {
+    if (!free || line.count - held - (bank ?? 0) > 1) {
       // Gathering it yourself (the Money engine's supply mode) carries its own walk and banking; a made item takes its recipe time.
-      const missing = Math.max(1, line.count - (bag ?? 0) - equipped), make = source?.make;
+      const missing = Math.max(1, line.count - held), make = source?.make;
       const own = line.action?.kind === 'GATHER' ? (make ? madeTime(make, missing) : gather?.(line.name, missing)) ?? null : null;
       if (!own) return null;
       gathered.push(own);

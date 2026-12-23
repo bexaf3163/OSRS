@@ -1,6 +1,6 @@
 import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
-import { adviseGear, GAME_SLOT, openPrayer, type GearAction } from '../../combat/gearAdvisor';
+import { adviseGear, canWear, GAME_SLOT, levelsOf, openPrayer, type GearAction } from '../../combat/gearAdvisor';
 import { gearMarketPrices } from '../../combat/gearAdvice';
 import { BREW, RESTORE, boostPotions, brewDose, foodBags, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
@@ -10,6 +10,7 @@ import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/g
 import { nameKey } from '../../items/itemKey';
 import { protectionChoice, safetyRulesOf } from '../../prep/safety';
 import { arrowsFor, rangedNeeds } from '../../combat/rangedLoadout';
+import { heldOf } from '../../player/playerState';
 import { FIGHT_MECHANICS } from '../../../data/fightMechanics';
 import { stepFood } from '../../player/foodStock';
 import { inFightTrip } from '../../quests/loadoutPhase';
@@ -111,13 +112,28 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   return [...own, ...boosted.map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${potions.map((p) => p.nameEn).join(' + ')}` }))];
 }
 
+const bowIn = (gear: GearState) => gear.equipment?.find((p) => p.slot === 'weapon' && shootsOnly(gearPieceByName(p.name)))?.name;
+/** The strongest arrows a bow fires that the player owns. */
+const ownArrows = (bow: string, player: PlanningSnapshot['player']) => arrowsFor(bow).find((a) => (heldOf(player, a).total ?? 0) > 0);
+/**
+ * A worn bow shoots the arrows owned when none of its own are worn. Before, an archer with 300 mithril arrows in the bag
+ * was planned as a melee fighter with the first weapon a quest gave (a bronze pickaxe at Attack 1).
+ */
+function withOwnArrows(gear: GearState, player: PlanningSnapshot['player']): GearState {
+  const bow = bowIn(gear);
+  if (!bow || gear.equipment!.some((p) => p.slot === 'ammo' && arrowsFor(bow).includes(p.name))) return gear;
+  const name = ownArrows(bow, player);
+  return name ? { ...gear, equipment: [...gear.equipment!.filter((p) => p.slot !== 'ammo'), { id: 0, name, slot: 'ammo', count: heldOf(player, name).total ?? 0 }] } : gear;
+}
+
 /** No fabricated kit, prices or monster stats. */
 function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
   options: { currentOnly?: boolean } = {}): EncounterSetup[] {
   const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};
-  let gear = snapshot.combat?.gear;
+  let gear = snapshot.combat?.gear && withOwnArrows(snapshot.combat.gear, snapshot.player);
   if (!snapshot.player.connected || !observedStats || !gear?.equipment || !stepFightNames(step).length) return [];
+  let ownBow = bowIn(gear);
   // A foe that needs a protection prayer (fightMechanics.json) is lost below its Prayer level with any kit, so every setup
   // trains Prayer to it first (The Heart of Darkness: Protect from Melee at 43).
   const questsDone = completedQuests(snapshot);
@@ -150,10 +166,14 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // and the setups below bring a weapon or the bow's arrows.
     const bare = { ...gear, equipment: gear.equipment.filter(p => p.slot !== 'weapon' && p.slot !== 'ammo') };
     // The worn weapon comes first, so it stays in the hand when another one is only as fast.
-    const owned = [...gear.equipment, ...[...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0)].flatMap(i => gearPieceByName(i.name) ?? []);
+    const owned = [...gear.equipment, ...[...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0)].flatMap(i => gearPieceByName(i.name) ?? [])
+      // Owned is not wearable: at Attack 20 the plan said to equip a Rune scimitar (40) from the bag.
+      .filter(p => canWear(p, levelsOf(stats), questsDone));
+    ownBow ??= owned.find(p => shootsOnly(p))?.name;
     const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
       .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
-    const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => wearing(bare, [p])));
+    // An owned bow counts with the arrows owned.
+    const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => withOwnArrows(wearing(bare, [p]), snapshot.player)));
     const shielded = !shieldWorn && armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded) && !bare.equipment.some(p => p.slot === 'shield')
       ? fastest(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p]))) : undefined;
     const swap = shielded ?? armed;
@@ -249,16 +269,17 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     }
   }
   // A bow user's own upgrade, compared like a kit: the bow the Ranged level unlocks (rangedLoadout) and the strongest arrows each bow
-  // fires. Bounded: the current bow or that one, with the current arrows or the strongest; training is compared above.
-  if (bow && !taken.has('weapon')) {
+  // fires. Bounded: the current bow or that one, with the current arrows, the strongest or the
+  // strongest owned; training is compared above. A bow without arrows is compared too, beside the melee stand-in.
+  if ((bow || ownBow) && !taken.has('weapon')) {
     const held = base.equipment!.find(p => p.slot === 'weapon')!.name, quiver = base.equipment!.find(p => p.slot === 'ammo')?.name;
     const unlocked = rangedNeeds(snapshot.player, prices).flatMap(n => n.type === 'item' && shootsOnly(gearPieceByName(n.name)) ? [n.name] : [])[0] ?? held;
-    for (const name of new Set([held, unlocked])) for (const arrow of new Set([quiver, arrowsFor(name)[0]])) {
+    for (const name of new Set([bow ? held : ownBow!, unlocked])) for (const arrow of new Set([quiver, arrowsFor(name)[0], ownArrows(name, snapshot.player)])) {
       const piece = gearPieceByName(name);
       if (!piece || !arrow || (name === held && arrow === quiver) || !arrowsFor(name).includes(arrow)) continue;
       const worn = wearing(base, [piece]);
       const shooting = { ...worn, equipment: [...worn.equipment!.filter(p => p.slot !== 'ammo'), { id: 0, name: arrow, slot: 'ammo', count: 0 }] };
-      const ready = forecast(armed, stats, shooting, [], `${name} + ${arrow}`, [], name === held ? protection : [...protection, piece], members, undefined, questsDone);
+      const ready = forecast(armed, stats, shooting, [], `${name} + ${arrow}`, [], name === held ? protection : [...protection.filter(p => p.slot !== 'weapon'), piece], members, undefined, questsDone);
       if (ready) result.push(ready);
     }
   }

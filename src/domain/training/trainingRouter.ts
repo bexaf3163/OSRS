@@ -19,7 +19,7 @@ import { toolFamilyOf, toolUse } from '../items/toolTiers';
 import { doseNames } from '../items/doseKind';
 import { SKILLING } from './skillingRates';
 import { evaluate, itemRequirement, type ReqState, type Requirement } from '../player/requirements';
-import { coinsOf, heldExact, heldOf, levelOf, questOf, type PlayerState } from '../player/playerState';
+import { coinsOf, heldExact, heldOf, levelOf, questOf, withYou, type PlayerState } from '../player/playerState';
 import { isClosed } from '../quests/next-step';
 import { xpForLevel } from '../player/xp';
 import { atLevel, withSideLevels } from './levelCopies';
@@ -734,7 +734,7 @@ function forecastEquipment(state: PlayerState, needs: readonly MethodNeed[], pri
   // What is not already held is bought at its price; an untracked stock counts as none, so coins are never invented.
   const cost = equipmentNeeds.reduce<number | null>((sum, n) => {
     const held = heldExact(state, n.name);
-    const missing = Math.max(0, (n.count ?? 1) - ((held.total ?? 0) + held.equipped));
+    const missing = Math.max(0, (n.count ?? 1) - ((held.total ?? 0) - (held.bag ?? 0) + withYou(held)));
     const price = missing ? prices?.buy(n.name)?.price : 0;
     return sum === null || price == null ? null : sum + price * missing;
   }, 0);

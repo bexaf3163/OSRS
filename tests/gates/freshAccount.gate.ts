@@ -8,7 +8,7 @@
 // the gate fails when they rise above UNKNOWN_TIME_DEBT; lower it as it shrinks, never raise it.
 import { expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { allSteps, itemById, stepsFor } from '../../src/data';
+import { allSteps, itemById, rangedGearJson, stepsFor } from '../../src/data';
 import { FOODS } from '../../src/data/threats';
 import { buildPlayerState, type PlayerState } from '../../src/domain/player/playerState';
 import { toolFamilyOf } from '../../src/domain/items/toolTiers';
@@ -80,7 +80,7 @@ const withinBudget = (mode: GameMode, ms: { p50: number; p95: number }) => {
 // its time evenly (rerun it when quest steps change).
 const CHECKPOINTS = 'tests/fixtures/membersGateCheckpoints.json';
 interface Checkpoint {
-  turn: number; done: number; xp: Record<string, number>; bag: [string, number][]; bank: [string, number][]; worn: string[]; coins: number;
+  turn: number; done: number; xp: Record<string, number>; bag: [string, number][]; bank: [string, number][]; worn: string[]; quiver?: number; coins: number;
   position: { x: number; y: number; plane: number }; quests: Record<string, { state: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'; stepId?: string }>;
   /** Minutes left on each started step that waits (the farming contract's crop). */
   timers?: Record<string, number>;
@@ -88,13 +88,18 @@ interface Checkpoint {
   herbIn?: number;
 }
 
+/** An account that did not start fresh: levels (1, Hitpoints 10 where absent), coins and gear. */
+interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][] }
+
 // One fresh account played through the route of a mode; it stops at the first check and returns what is left.
-function play(mode: GameMode) {
+function play(mode: GameMode, start?: Start) {
   const steps = stepsFor(mode), NAMES = namesOf(steps), SKILLS: readonly string[] = mode === 'members' ? SKILL_NAMES : F2P_SKILLS;
   const [part, parts] = mode === 'members' && process.env.GATE_SEGMENT ? process.env.GATE_SEGMENT.split('/').map(Number) : [1, 1];
   const saved: Checkpoint[] = parts > 1 ? JSON.parse(readFileSync(CHECKPOINTS, 'utf8')) : [];
   if (saved.length !== parts - 1) throw new Error(`${CHECKPOINTS} has ${saved.length} checkpoints, GATE_SEGMENT needs ${parts - 1}`);
-  const from = saved[part - 2], stopAt = part < parts ? saved[part - 1].done : Infinity;
+  const from: Checkpoint | undefined = start ? { turn: 0, done: 0, bank: [], position: { x: 3222, y: 3218, plane: 0 }, quests: {}, ...start,
+    xp: Object.fromEntries(SKILLS.map(s => [s, xpForLevel(start.levels[s] ?? (s === 'hitpoints' ? 10 : 1))])) } : saved[part - 2],
+    stopAt = part < parts ? saved[part - 1].done : Infinity;
   const writeParts = mode === 'members' && parts === 1 ? Number(process.env.GATE_CHECKPOINTS) || 0 : 0, snaps: { t: number; done: number; cp: string }[] = [];
   let blocked: string | undefined;
   const xp: Record<string, number> = from ? { ...from.xp } : Object.fromEntries(SKILLS.map(s => [s, s === 'hitpoints' ? xpForLevel(10) : 0]));
@@ -102,16 +107,20 @@ function play(mode: GameMode) {
   // Items are kept under the route's spelling, as the planner matches names without case ("Seal of passage" from a flow).
   const spelling = new Map(NAMES.map(n => [nameKey(n), n]));
   const add = (given: string, n: number) => { const name = spelling.get(nameKey(given)) ?? given; bag.set(name, Math.max(0, (bag.get(name) ?? 0) + n)); };
-  // A quest amulet the gear data lacks (the Ghostspeak amulet) is still worn on the neck, never in the weapon slot.
-  const slotOf = (name: string) => { const p = gearPieceByName(name); return p ? Object.keys(GAME_SLOT).find((game) => GAME_SLOT[game] === p.slot)! : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
+  // Arrows go into the quiver as one stack; in the weapon slot they took the bow off, and an archer swapped the two for ever.
+  const isAmmo = (name: string) => /\b(arrow|bolts)\b/i.test(name);
+  let quiver = from?.quiver ?? 1;
+  // A quest amulet the gear data lacks (the Ghostspeak amulet) is still worn on the neck, never in the weapon slot; vambraces have a slot in the ranged data only.
+  const slotOf = (name: string) => { const slot = gearPieceByName(name)?.slot ?? rangedGearJson.items.find((g) => nameKey(g.name) === nameKey(name))?.slot; return slot && slot !== 'ammo' ? Object.keys(GAME_SLOT).find((game) => GAME_SLOT[game] === slot)! : isAmmo(name) ? 'ammo' : /amulet|necklace/i.test(name) ? 'amulet' : 'weapon'; };
   // As in the game, a two-handed weapon and a shield take each other off (the Sulphur blades for the Naguas).
   const clash = (a: string, b: string) => {
     const slots = [slotOf(a), slotOf(b)];
     return slots[0] === slots[1] || (slots.includes('weapon') && slots.includes('shield') && [a, b].some(n => gearPieceByName(n)?.twoHanded));
   };
   const equip = (name: string) => {
-    add(name, -1);
-    for (let i = worn.length - 1; i >= 0; i--) if (clash(worn[i], name)) { add(worn[i], 1); worn.splice(i, 1); }
+    for (let i = worn.length - 1; i >= 0; i--) if (clash(worn[i], name)) { add(worn[i], isAmmo(worn[i]) ? quiver : 1); worn.splice(i, 1); }
+    const count = isAmmo(name) ? quiver = Math.max(1, bag.get(name) ?? 0) : 1;
+    add(name, -count);
     worn.push(name);
   };
   let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0, routeMinutes = 0;
@@ -146,9 +155,10 @@ function play(mode: GameMode) {
     const stats = Object.fromEntries(SKILLS.map(s => [s, Math.max(1, levelForXp(xp[s]))]));
     const done = Object.entries(quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id);
     if (done.length >= stopAt) break;
-    if (writeParts) snaps.push({ t: Date.now(), done: done.length, cp: JSON.stringify({ turn, done: done.length, xp, bag: [...bag], bank: [...bank], worn, coins, position, quests, timers: waits(), herbIn: Math.max(0, herbReadyAt - routeMinutes) }) });
-    const owned = { bankSeen: true, items: new Map(NAMES.map(n => [n.toLowerCase(), { name: n, carried: bag.get(n) ?? 0, bank: bank.get(n) ?? 0, noted: 0 }])) };
-    const equipment = worn.map(n => ({ id: gearPieceByName(n)?.id ?? 1, name: n, slot: slotOf(n), count: 1 }));
+    if (writeParts) snaps.push({ t: Date.now(), done: done.length, cp: JSON.stringify({ turn, done: done.length, xp, bag: [...bag], bank: [...bank], worn, quiver, coins, position, quests, timers: waits(), herbIn: Math.max(0, herbReadyAt - routeMinutes) }) });
+    // As the plugin reports it: worn items count as carried.
+    const owned = { bankSeen: true, items: new Map(NAMES.map(n => [n.toLowerCase(), { name: n, carried: (bag.get(n) ?? 0) + (worn.includes(n) ? isAmmo(n) ? quiver : 1 : 0), bank: bank.get(n) ?? 0, noted: 0 }])) };
+    const equipment = worn.map(n => ({ id: gearPieceByName(n)?.id ?? 1, name: n, slot: slotOf(n), count: isAmmo(n) ? quiver : 1 }));
     const gear = { equipment, inventory: [...bag].filter(([, c]) => c > 0).map(([name, count]) => ({ id: 1, name, count })), coins, bankCoins: 0 };
     const player = buildPlayerState({ mode, connected: true, player: 'Gate', stats, progress: emptyProgress(), questsDone: done, owned, gear, position });
     const qp = questCatalogue.filter(q => done.includes(q.id)).reduce((s, q) => s + (q.rewards.questPoints ?? 0), 0);
@@ -271,7 +281,7 @@ function play(mode: GameMode) {
   const earned = [...new Set(log.filter(l => l.includes(' | EARN | ')).map(l => l.split(' | ')[2].replace(/^Earn [\d,]+ gp: /, '')))];
   console.log(`Route gate (${mode}) earned with: ${earned.join(', ') || 'nothing'}.`);
   // GATE_LOG=<file> keeps the whole turn log for diagnosis.
-  if (process.env.GATE_LOG) writeFileSync(`${process.env.GATE_LOG}.${mode}.txt`, log.join('\n'));
+  if (process.env.GATE_LOG) writeFileSync(`${process.env.GATE_LOG}.${mode}${start ? `-${start.name}` : ''}.txt`, log.join('\n'));
   return { open, blocked, unknownTime, log, decisionMs: { p50: at(0.5), p95: at(0.95) } };
 }
 
@@ -281,6 +291,20 @@ it('a fresh account finishes the 24 F2P quests through planned actions, without 
   expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
   expect(run.unknownTime, 'turns with an unknown remaining time (known debt)').toBeLessThanOrEqual(UNKNOWN_TIME_DEBT);
   withinBudget('f2p', run.decisionMs);
+}, 1_800_000);
+
+// Accounts that trained or bought something first. Each of these once met a loop, an unknown time or no plan at all (2.268.0).
+const F2P_STARTS: Start[] = [
+  { name: 'archer', levels: { ranged: 50, hitpoints: 40, defence: 30 }, coins: 3000, worn: ['Maple shortbow'], bag: [['Mithril arrow', 300]] },
+  { name: 'mage', levels: { magic: 55, hitpoints: 35, defence: 20 }, coins: 8000, worn: ['Staff of fire'], bag: [['Mind rune', 500], ['Air rune', 1500]] },
+  { name: 'skiller', levels: { mining: 60, smithing: 50, woodcutting: 60, fishing: 60, cooking: 60, crafting: 50, firemaking: 50, runecraft: 30 }, coins: 50_000, worn: [], bag: [] },
+  { name: 'borrower', levels: { attack: 20, strength: 20, defence: 20, hitpoints: 20, ranged: 20 }, coins: 1000, worn: ['Bronze pickaxe'], bag: [['Rune scimitar', 1], ['Rune kiteshield', 1], ['Iron arrow', 200]] },
+];
+it.each(F2P_STARTS)('the F2P $name finishes the 24 quests too', (start) => {
+  const run = play('f2p', start);
+  expect(run.blocked ?? null).toBeNull();
+  expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
+  expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
 }, 1_800_000);
 
 it('a fresh Members account finishes every quest through planned actions, without a check', () => {

@@ -215,7 +215,7 @@ export function heldOf(
 export function ownedCountOf(s: PlayerState): (nameEn: string) => number | null {
   return (nameEn) => {
     const h = heldExact(s, nameEn);
-    if (h.source === 'game' && h.total !== null) return h.total + h.equipped;
+    if (h.source === 'game' && h.total !== null) return h.total - (h.bag ?? 0) + withYou(h);
     return h.equipped > 0 ? h.equipped : null;
   };
 }
@@ -285,11 +285,17 @@ export function heldExact(s: Pick<PlayerState, 'owned' | 'equipment' | 'equipmen
 
 export type QuestPresence = 'DONE' | 'NOT_DONE' | 'UNKNOWN';
 
+/**
+ * Pieces in the bag and worn. The game reports worn items inside the bag count (rebuildCarried in the plugin), so adding
+ * them again read 100 worn arrows as 200, and a plan short of 52 said to equip arrows that were not there.
+ */
+export const withYou = (h: { bag: number | null; equipped: number }): number => Math.max(h.bag ?? 0, h.equipped);
+
 /** Physical interchangeable equipment. Positive stock is a lower bound; unread alternatives cannot prove a shortage. */
 export function heldEquipment(s: PlayerState, names: readonly string[]): Held {
   const parts = [...new Set(names.map(nameKey))].map(n => heldExact(s, n));
   const bagKnown = parts.some(p => p.bag !== null || p.equipped > 0);
-  const bag = bagKnown ? parts.reduce((n, p) => n + Math.max(p.bag ?? 0, p.equipped), 0) : null;
+  const bag = bagKnown ? parts.reduce((n, p) => n + withYou(p), 0) : null;
   const noted = parts.reduce((n, p) => n + p.noted, 0);
   const bankKnown = parts.every(p => p.bank !== null);
   const bankBound = parts.reduce((n, p) => n + (p.bank ?? 0), 0);

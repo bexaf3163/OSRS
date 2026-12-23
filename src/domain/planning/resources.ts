@@ -1,5 +1,5 @@
 import { nameKey } from '../items/itemKey';
-import { currentBankView, heldExact, wornItemsOf } from '../player/playerState';
+import { currentBankView, heldExact, withYou, wornItemsOf } from '../player/playerState';
 import { countWorn } from '../items/equipmentCount';
 import type { PlayerState } from '../player/playerState';
 import { levelForXp } from '../player/xp';
@@ -80,7 +80,7 @@ export function observedResources(snapshot: PlanningSnapshot): ConditionalResour
   const items = Object.fromEntries([...names].flatMap(name => {
     if (nameKey(name) === 'coins') return []; // Cash has one pool, never an additional item balance.
     const held = heldExact(player, name);
-    const floor = (held.total ?? ((held.bag ?? 0) + held.noted + (held.bank ?? 0))) + held.equipped;
+    const floor = (held.total ?? ((held.bag ?? 0) + held.noted + (held.bank ?? 0))) - (held.bag ?? 0) + withYou(held);
     return validCount(floor) ? [[nameKey(name), { floor, complete: held.bank !== null }]] : [];
   }));
   const cash = liquidOf(player);

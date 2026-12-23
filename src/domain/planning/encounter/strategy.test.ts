@@ -66,8 +66,12 @@ describe('complete encounter strategy comparison', () => {
     const short = createTacticalResolver(fixture(30, 5000, ['Maple shortbow'], [], { ranged: 50, arrows: 5 })).resolve(fight, 'test');
     expect(short.action).toMatchObject({ kind: 'BUY', title: 'Get Mithril arrow' });
     // Bought: the bag's arrows go into the quiver with the worn ones, nothing more is bought.
-    const bought = createTacticalResolver(fixture(30, 5000, ['Maple shortbow'], [], { ranged: 50, arrows: 5, carried: Number(quiver?.amount) - 5 })).resolve(fight, 'test');
+    const bought = createTacticalResolver(fixture(30, 5000, ['Maple shortbow'], [], { ranged: 50, arrows: 5, carried: Number(quiver?.amount) })).resolve(fight, 'test');
     expect(bought.action).toMatchObject({ kind: 'EQUIP', title: 'Equip Mithril arrow' });
+    // The game reports worn arrows as carried too: counted twice, the plan said to equip arrows that were not there.
+    const most = Number(quiver?.amount) - 1;
+    const worn = createTacticalResolver(fixture(30, 5000, ['Maple shortbow'], [], { ranged: 50, arrows: most, carried: most })).resolve(fight, 'test');
+    expect(worn.action).toMatchObject({ kind: 'BUY', title: 'Get Mithril arrow', gpCost: { pieces: 1 } });
   });
   it('offers a bow user the bow the Ranged level unlocks, with arrows it fires, when the worn bow is not safe', () => {
     const result = createTacticalResolver(fixture(1, 5000, ['Shortbow'], [], { ranged: 20, arrows: 500, arrow: 'Bronze arrow' })).resolve(fight, 'test');
@@ -443,6 +447,25 @@ describe('a shield the fight must wear', () => {
     const setups = encounterSetups(mentor, input.snapshot, input.prices, false);
     expect(setups.length).toBeGreaterThan(0);
     expect(setups.every((s) => s.targets.some((x) => x.skill === 'magic' && x.level >= 59))).toBe(true);
+  });
+
+  it('shoots a worn or owned bow with the arrows in the bag', () => {
+    // An archer with 300 mithril arrows in the bag was planned as a melee fighter with a bronze pickaxe, at Attack 1.
+    for (const [worn, bank] of [[['Maple shortbow'], ['Bronze pickaxe']], [['Bronze pickaxe'], ['Maple shortbow']]]) {
+      const input = fixture(1, 0, worn, bank, { ranged: 50, arrows: 0, carried: 300 });
+      input.snapshot.combat!.gear!.equipment = input.snapshot.combat!.gear!.equipment!.filter((p) => p.slot !== 'ammo');
+      Object.assign(input.snapshot.combat!.stats!, { hitpoints: 40, defence: 30 });
+      const free = encounterSetups(fight, input.snapshot, input.prices, false).filter((s) => !s.targets.length);
+      expect(free.some((s) => s.gear.equipment?.some((p) => p.name === 'Maple shortbow') && s.gear.equipment.some((p) => p.name === 'Mithril arrow'))).toBe(true);
+    }
+  });
+
+  it('never plans an owned weapon above the player\'s level as the one to start from', () => {
+    // At Attack 20 the plan said to equip a Rune scimitar (Attack 40) from the bag.
+    const input = fixture(20, 0, ['Bronze pickaxe'], ['Rune scimitar', 'Rune kiteshield', 'Steel scimitar']);
+    const setups = encounterSetups(fight, input.snapshot, input.prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    for (const s of setups.filter((x) => !x.targets.length)) expect(s.gear.equipment?.map((p) => p.name)).not.toEqual(expect.arrayContaining(['Rune scimitar']));
   });
 
   it('keeps the worn weapon when another one is only as fast', async () => {
