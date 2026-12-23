@@ -122,8 +122,8 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
     const onStatus = (s: Awaited<ReturnType<typeof checkStatus>>, resync: boolean, seq: number, ticket: StatusTicket) => {
       if (!alive || !freshness.accepts(ticket)) return;
       if (!s.online) {
-        // A request timeout cannot override a live event delivered while it waited.
-        if (!freshness.unchanged(ticket)) return;
+        // A request timeout cannot override a live event delivered while it waited: the plugin is there, so ask again.
+        if (!freshness.unchanged(ticket)) { refresh(resync); return; }
         setState('offline'); forget(); return;
       }
       const previous = liveIdentity.current;
