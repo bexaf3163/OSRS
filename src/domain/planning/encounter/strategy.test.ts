@@ -460,6 +460,19 @@ describe('a shield the fight must wear', () => {
     }
   });
 
+  it('plans a fight that no bow can win without the bow', async () => {
+    // Perilous Moons: with a bow and arrows in hand the search trained Ranged only and found no plan.
+    const { allSteps } = await import('../../../data');
+    const moons = allSteps.find((s) => s.title === 'Perilous Moons')!;
+    const { readFileSync } = await import('node:fs');
+    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+    const input = fixture(1, 20_000, ['Maple shortbow'], [], { ranged: 60, arrows: 400 });
+    Object.assign(input.snapshot.combat!.stats!, { hitpoints: 50, defence: 40 });
+    const setups = encounterSetups(moons, { ...input.snapshot, scope: { ...input.snapshot.scope, mode: 'members' } }, prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    expect(setups.some((s) => s.targets.some((x) => x.skill === 'ranged'))).toBe(false);
+  });
+
   it('never plans an owned weapon above the player\'s level as the one to start from', () => {
     // At Attack 20 the plan said to equip a Rune scimitar (Attack 40) from the bag.
     const input = fixture(20, 0, ['Bronze pickaxe'], ['Rune scimitar', 'Rune kiteshield', 'Steel scimitar']);

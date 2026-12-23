@@ -113,19 +113,18 @@ function stylePersonalised(foe: string, live: CombatLive, prices: PriceView): Pe
   // timed with the bow too. One kit per style is enough: the model reads the worn bow, arrows and armour, not the method's spot.
   const own = trainingMethods.filter((m) => m.kind === 'method' && m.npcNames?.includes(foe));
   const kits = [...new Map(trainingMethods.filter((m) => m.kind === 'method' && m.kit && m.npcNames?.length).map((m) => [m.kit, { ...m, npcNames: [foe] }])).values()];
-  for (const method of [...own, ...kits]) {
-    for (const skill of method.skills) {
-      const pace = killPace(method, skill, live.state, prices);
-      if (!pace) continue;
-      const s = pace.secondsPerKill, margin = MARGIN.formula;
-      const food = pace.food && pace.foodPerKill >= 0.005 ? cheapestFood([pace.food], prices) ?? { name: pace.food, heals: healsOf(pace.food) ?? 0, price: null } : null;
-      return {
-        secondsPerUnit: { fast: s * (1 - margin), typical: s, slow: s * (1 + margin) },
-        extraInputs: food ? [{ item: { id: 0, name: food.name }, qty: pace.foodPerKill, note: `${food.name} for the fight` }] : [],
-        confidence: 'MEDIUM', basis: `the combat model (${skill})`,
-        notes: [`Kill time and food from the ${skill} model with your worn gear and levels, as on the Skills page.`],
-      };
-    }
-  }
-  return null;
+  // The fastest style: a bow user without a melee weapon also has a time with fists.
+  const [best] = [...own, ...kits].flatMap((method) => method.skills.flatMap((skill) => {
+    const pace = killPace(method, skill, live.state!, prices);
+    return pace ? [{ skill, pace }] : [];
+  })).sort((a, b) => a.pace.secondsPerKill - b.pace.secondsPerKill);
+  if (!best) return null;
+  const { skill, pace } = best, s = pace.secondsPerKill, margin = MARGIN.formula;
+  const food = pace.food && pace.foodPerKill >= 0.005 ? cheapestFood([pace.food], prices) ?? { name: pace.food, heals: healsOf(pace.food) ?? 0, price: null } : null;
+  return {
+    secondsPerUnit: { fast: s * (1 - margin), typical: s, slow: s * (1 + margin) },
+    extraInputs: food ? [{ item: { id: 0, name: food.name }, qty: pace.foodPerKill, note: `${food.name} for the fight` }] : [],
+    confidence: 'MEDIUM', basis: `the combat model (${skill})`,
+    notes: [`Kill time and food from the ${skill} model with your worn gear and levels, as on the Skills page.`],
+  };
 }

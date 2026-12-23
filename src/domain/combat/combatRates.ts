@@ -23,7 +23,7 @@ import { FOODS } from '../../data/threats';
 import { mergeGoalNeeds } from '../items/consumption';
 import { heldOf, levelOf, questOf, wornItemsOf, type PlayerState } from '../player/playerState';
 import { STYLE_GEAR, usableStyleOption } from './styleGear';
-import { ARMOUR_SLOTS, EXTRA_SLOTS, GAME_SLOT, gearPieceByName, meleeAs, shootsOnly, trainingWeapons, wornBonus, type Levels } from './gearAdvisor';
+import { ARMOUR_SLOTS, EXTRA_SLOTS, GAME_SLOT, gearPieceByName, levelsOf, meleeAs, meleeValue, shootsOnly, trainingWeapons, wornBonus, type Levels } from './gearAdvisor';
 import { nameKey } from '../items/itemKey';
 import { supplyPrice } from '../market/itemPrice';
 import { xpForLevel } from '../player/xp';
@@ -210,12 +210,12 @@ function withLoot(r: (ModelRate & { secondsPerKill: number }) | null, foe: strin
     lootPerHour: (3600 / (secondsPerKill + extra)) * each, loot: spot!.guide ? 'Drops' : spot!.sell };
 }
 
-/** A bow has no melee hit, so a bow user trains melee with the owned melee weapon of most strength their levels wield; none owned: no rate. */
+/** A bow has no melee hit, so a bow user trains melee with the owned melee weapon that deals the most damage per second; none owned: fists. */
 function meleeStandIn(state: PlayerState): GearPiece | null {
   const levels = Object.fromEntries(Object.entries(state.levels).flatMap(([k, v]) => v.known ? [[k, v.value]] : []));
   const owned = (p: GearPiece) => { const i = state.owned?.items.get(nameKey(p.name)); return (i?.carried ?? 0) + (i?.bank ?? 0) > 0; };
   return trainingWeapons(levels as unknown as Levels, state.mode, state.quests.known ? new Set(state.quests.value) : undefined)
-    .filter(owned).sort((a, b) => b.strength - a.strength)[0] ?? null;
+    .filter(owned).map((p) => ({ p, dps: meleeValue(levelsOf(levels), p, null) })).sort((a, b) => b.dps - a.dps)[0]?.p ?? null;
 }
 
 /** The worn items as gear pieces by slot; null when a worn weapon is unknown to the gear data (the model does not guess its hit). */
@@ -224,7 +224,6 @@ function worn(state: PlayerState): { weapon: GearPiece | null; neck: GearPiece |
   const held = e.weapon ? gearPieceByName(e.weapon) : null;
   if (e.weapon && !held) return null; // Unknown: no melee hit.
   const weapon = held && shootsOnly(held) ? meleeStandIn(state) : held;
-  if (held && !weapon) return null;
   const armour: GearPiece[] = [];
   let unknown = 0;
   for (const [game, slot] of Object.entries(GAME_SLOT)) {

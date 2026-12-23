@@ -106,9 +106,9 @@ export const completedQuests = (snapshot: PlanningSnapshot): ReadonlySet<string>
 
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. A potion the step recommends is one more of them. */
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean } = {}): EncounterSetup[] {
-  const potions = options.currentOnly ? [] : boostPotions(step), own = setupsFor(step, snapshot, prices, ironman, options);
+  const potions = options.currentOnly ? [] : boostPotions(step), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
   if (!potions.length) return own;
-  const boosted = setupsFor({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman);
+  const boosted = withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman);
   return [...own, ...boosted.map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${potions.map((p) => p.nameEn).join(' + ')}` }))];
 }
 
@@ -126,12 +126,20 @@ function withOwnArrows(gear: GearState, player: PlanningSnapshot['player']): Gea
   return name ? { ...gear, equipment: [...gear.equipment!.filter((p) => p.slot !== 'ammo'), { id: 0, name, slot: 'ammo', count: heldOf(player, name).total ?? 0 }] } : gear;
 }
 
+/** A bow cannot win some fights at any Ranged level (Knight Waves, Perilous Moons): then the search runs again as if no bow were owned. */
+function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean } = {}): EncounterSetup[] {
+  const found = setupsFor(step, snapshot, prices, ironman, options);
+  const owns = [...snapshot.player.owned?.items.values() ?? []].some((i) => (i.carried ?? 0) + (i.bank ?? 0) > 0 && shootsOnly(gearPieceByName(i.name)));
+  return found.length || options.currentOnly || !(owns || snapshot.combat?.gear && bowIn(snapshot.combat.gear)) ? found : setupsFor(step, snapshot, prices, ironman, { noBow: true });
+}
+
 /** No fabricated kit, prices or monster stats. */
 function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
-  options: { currentOnly?: boolean } = {}): EncounterSetup[] {
+  options: { currentOnly?: boolean; noBow?: boolean } = {}): EncounterSetup[] {
   const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};
-  let gear = snapshot.combat?.gear && withOwnArrows(snapshot.combat.gear, snapshot.player);
+  const kit = snapshot.combat?.gear, emptied = !!options.noBow && !!kit && !!bowIn(kit);
+  let gear = kit && withOwnArrows(emptied ? { ...kit, equipment: kit.equipment!.filter((p) => p.slot !== 'weapon' && p.slot !== 'ammo') } : kit, snapshot.player);
   if (!snapshot.player.connected || !observedStats || !gear?.equipment || !stepFightNames(step).length) return [];
   let ownBow = bowIn(gear);
   // A foe that needs a protection prayer (fightMechanics.json) is lost below its Prayer level with any kit, so every setup
@@ -168,7 +176,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // The worn weapon comes first, so it stays in the hand when another one is only as fast.
     const owned = [...gear.equipment, ...[...snapshot.player.owned?.items.values() ?? []].filter(i => (i.carried ?? 0) + (i.bank ?? 0) > 0)].flatMap(i => gearPieceByName(i.name) ?? [])
       // Owned is not wearable: at Attack 20 the plan said to equip a Rune scimitar (40) from the bag.
-      .filter(p => canWear(p, levelsOf(stats), questsDone));
+      .filter(p => canWear(p, levelsOf(stats), questsDone) && !(options.noBow && shootsOnly(p)));
     ownBow ??= owned.find(p => shootsOnly(p))?.name;
     const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
       .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
@@ -198,7 +206,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && (ownWeapon || taken.has('shield'))));
   const observed = forecast(step, stats, base, [], protection.length ? protection.map(piece => piece.name).join(' + ') : 'Current equipment', [], protection,
     members, protection.length ? undefined : estimates, questsDone);
-  const current = observed && { ...observed, current: true as const };
+  const current = observed && !emptied && { ...observed, current: true as const };
   if (options.currentOnly) return current && !first.length ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
