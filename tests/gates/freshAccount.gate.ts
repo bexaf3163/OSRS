@@ -134,10 +134,10 @@ function play(mode: GameMode, start?: Start) {
   const quests: Checkpoint['quests'] = { ...Object.fromEntries(questCatalogue.filter(q => mode === 'members' || !q.members)
     .map(q => [q.id, { state: 'NOT_STARTED' as const }])), ...(from ? structuredClone(from.quests) : {}) };
   const log: string[] = [], decisionMs: number[] = [];
-  // As in the app, a Members account earns with the best method the Money ranking allows at its levels and quests, or the richest training method that pays.
+  // As in the app, an account earns with the best method the Money ranking allows at its levels and quests, or the richest training method that pays.
   const rates = new Map<string, EarnRate | null>();
   const supplyOf = (levels: Record<string, number>, done: string[]) => {
-    const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices, snap: fakeSnap({ levels: { ...levels, combat: combatLevel(levels) ?? 3 }, members: true, 
+    const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices, snap: fakeSnap({ levels: { ...levels, combat: combatLevel(levels) ?? 3 }, members: mode === 'members', 
       // As the plugin reports them: a quest not done is known to be open, so its methods stay locked.
       questPoints: questCatalogue.filter(q => done.includes(q.id)).reduce((n, q) => n + (q.rewards.questPoints ?? 0), 0),
       quests: Object.fromEntries(questCatalogue.map(q => [q.id, done.includes(q.id) ? 'DONE' : 'NOT_DONE'])) }) });
@@ -177,12 +177,12 @@ function play(mode: GameMode, start?: Start) {
     const earn: RuntimePlanInput['earn'] = (step, gp, budget, goalId) => {
       const short = Math.max(0, gp - (budget.liquid.amount ?? 0));
       return earnAction(snapshot, step, goalId, short,
-        richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player, short) : rate, productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)), undefined,
-        mode === 'members' ? (cash) => ranked(stats, done, cash, { ...player, coins: { bag: { known: true, value: cash, source: 'game' }, bank: { known: true, value: 0, source: 'game' } } }, short) : undefined);
+        richerEarn(richerEarn(ranked(stats, done, coins, player, short), productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)), undefined,
+        (cash) => ranked(stats, done, cash, { ...player, coins: { bag: { known: true, value: cash, source: 'game' }, bank: { known: true, value: 0, source: 'game' } } }, short));
     };
     const started = performance.now();
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
-      detail: id => itemById.get(id), ironman: false, earn, walk, gather: mode === 'members' ? gatherFor(stats, done, coins) : undefined, waits: waits() });
+      detail: id => itemById.get(id), ironman: false, earn, walk, gather: gatherFor(stats, done, coins), waits: waits() });
     decisionMs.push(performance.now() - started);
     if (!d) break;
     previous = d;
