@@ -426,6 +426,18 @@ describe('a shield the fight must wear', () => {
     expect(worn?.step.itemsRequired?.some((i) => gearPieceByName(i.nameEn)?.slot === 'weapon')).toBe(true);
   });
 
+  it('offers the Amulet of power for its defence, also when the Amulet of strength hits harder', async () => {
+    // Once the Dragon mace was worn, the amulet left the kit that needed it, and the plan trained for hours.
+    const { allSteps } = await import('../../../data');
+    const exiles = allSteps.find((s) => s.title === 'The Fremennik Exiles')!;
+    const input = fixture(81, 6_000_000, ['Dragon mace', 'Amulet of strength', 'Dragon chainbody', 'Dragon platelegs', 'Dragon boots', 'Dragon full helm', 'Imbued Saradomin cape']);
+    const quests = Object.fromEntries(['Dragon Slayer I', 'Monkey Madness I', 'Lost City'].map((q) => [q, { state: 'COMPLETED' }])) as never;
+    const snapshot = { ...input.snapshot, quests, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
+      combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, defence: 78, hitpoints: 79, prayer: 60 } as never } };
+    const kits = encounterSetups(exiles, snapshot, fakePrices({ 'Amulet of power': { buy: 2_000 }, 'Dragon platebody': { buy: 2_170_000 } }), false).filter((s) => !s.targets.length).map((s) => s.label);
+    expect(kits).toContain('Dragon platebody + Amulet of power');
+  });
+
   it('compares every bought spare weapon with doing without it', () => {
     // Dragon Slayer II: each setup asked for a Dragon warhammer as the spare, 11 million gp, where one more level was enough.
     const moons: Step = { ...fight, id: 'S99-10', foes: ['Blood Moon', 'Blue Moon', 'Eclipse Moon'] };

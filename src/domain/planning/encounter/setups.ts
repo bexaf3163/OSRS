@@ -1,6 +1,7 @@
 import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
 import { adviseGear, canWear, GAME_SLOT, levelsOf, openPrayer, type GearAction } from '../../combat/gearAdvisor';
+import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
 import { BREW, RESTORE, boostPotions, brewDose, foodBags, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
@@ -10,7 +11,7 @@ import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/g
 import { nameKey } from '../../items/itemKey';
 import { protectionChoice, safetyRulesOf } from '../../prep/safety';
 import { arrowsFor, rangedNeeds } from '../../combat/rangedLoadout';
-import { heldOf } from '../../player/playerState';
+import { coinsOf, heldOf } from '../../player/playerState';
 import { FIGHT_MECHANICS } from '../../../data/fightMechanics';
 import { stepFood } from '../../player/foodStock';
 import { inFightTrip } from '../../quests/loadoutPhase';
@@ -257,13 +258,24 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   }
   const allowed = (rows: GearAction[]) => free(rows).flatMap(a => { const c = eligible(a); return c ? [c] : []; });
   const fullKit = (a: typeof picked) => allowed([...a.actions, ...a.armour, ...a.goals].filter((row, i, all) => !all.slice(i + 1).some(b => b.slot === row.slot)));
-  kits.push(allowed([...picked.actions, ...picked.armour]), fullKit(picked));
+  const bundles = [allowed([...picked.actions, ...picked.armour]), fullKit(picked)];
+  // The adviser ranks an amulet by damage alone, so the best all-round one is a kit of its own: with a Dragon mace in hand
+  // the Amulet of power left the kit that needed its defence, and the plan trained for 5 hours instead.
+  const allRound = ({ attack, defence, strength }: GearPiece) => strength + Math.max(attack.stab, attack.slash, attack.crush) + Math.min(defence.stab, defence.slash, defence.crush);
+  const neck = current ? undefined : allowed(adviseGear({ allCoins: true, levels: stats, gear: { ...gear, equipment: gear.equipment!.filter((p) => p.slot !== 'amulet' && p.slot !== 'neck') },
+    owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }).choices.filter((a) => a.slot === 'neck'))
+    .filter((a) => a.how === 'wear' || (a.cost !== null && withinMeans(a.cost, coinsOf(snapshot.player).total ?? 0, EARN_CAP[snapshot.scope.mode])))
+    .sort((a, b) => allRound(b.item) - allRound(a.item) || (a.cost ?? 0) - (b.cost ?? 0))[0];
+  const keyOf = (kit: readonly GearAction[]) => kit.map(a => a.item.id).sort().join(',');
+  // A copy of a bundle is left out: only the bundles, the last two kits, are trained for.
+  if (neck && !gear.equipment!.some((p) => p.name === neck.item.name)) kits.push(...[[], ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))));
+  kits.push(...bundles);
   const xp = Object.fromEntries(Object.entries(snapshot.xp).flatMap(([id, x]) => x.known ? [[id, x.value]] : []));
   const names = (kit: readonly GearAction[]) => kit.map(a => a.item.name).join(' + ');
   const seen = new Set<string>(), result: EncounterSetup[] = current ? [current] : [];
   for (const kit of kits) {
     if (kit.some(a => a.source.kind === 'ge' && ironman !== false)) continue;
-    const key = kit.map(a => a.item.id).sort().join(',');
+    const key = keyOf(kit);
     if (seen.has(key)) continue;
     seen.add(key);
     const worn = wearing(base, kit.map(a => a.item)), label = kit.length ? names(kit) : 'Current equipment';
