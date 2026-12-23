@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { liquidOf } from '../economy/funding/snapshot';
-import { bestEarnRate, earnAction, gatherTime, herbRunRate, levelledEarnRates, richerEarn, trainingEarnRate } from './earn';
+import { bestEarnRate, earnAction, earnTarget, gatherTime, herbRunRate, levelledEarnRates, richerEarn, trainingEarnRate } from './earn';
 import type { HerbRun } from '../training/cropRuns';
 import { emptyProgress } from '../persistence/progress';
 import { ctxOf, fakePrices, fakeSnap } from '../../../tests/funding/helpers';
@@ -66,6 +66,14 @@ describe('the best dependable earning rate', () => {
     expect(rate?.netPerHour.slow).toBeGreaterThan(0);
     expect(METHODS.some(m => m.id === rate!.methodId)).toBe(true);
   });
+});
+
+it('a large sum is earned by the steady pace, a small one by the start-up time too', async () => {
+  const { market } = await import('../../../tests/funding/market');
+  const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices: market(), snap: fakeSnap({ levels: { attack: 40, strength: 40, defence: 40, hitpoints: 40 } }) });
+  const pace = (gp: number) => bestEarnRate(supply, 1_000_000, earnTarget(gp))!.netPerHour.typical;
+  expect(earnTarget(5_000)).toBeLessThan(earnTarget(800_000));
+  expect(pace(800_000)).toBeGreaterThanOrEqual(pace(5_000));
 });
 
 describe('start money for a better method', () => {

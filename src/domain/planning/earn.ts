@@ -93,9 +93,12 @@ function earnTime(requiredGp: number, rate: EarnRate | null): Minutes | null {
   return { fast: minutes(Math.max(...rates)), typical: minutes(rate.netPerHour.typical), slow: minutes(Math.min(...rates)), source: `${rate.title}: net coins an hour from the Money ranking` };
 }
 
+/** The sum methods are compared for: start-up time decides a small one, the steady pace a large one. */
+export const earnTarget = (requiredGp: number) => (requiredGp > 100_000 ? 300_000 : BROWSE_TARGET);
+
 /** The character's best dependable earning method, ranked as the Money section ranks it (rankMethods over the earn mode). */
-export function bestEarnRate(base: Omit<EvalContext, 'cash' | 'mode' | 'target' | 'needItems'>, cash: number | null): EarnRate | null {
-  const best = rankMethods(METHODS.map(m => evaluate(m, { ...base, cash, mode: 'earn', target: BROWSE_TARGET })), {}).best;
+export function bestEarnRate(base: Omit<EvalContext, 'cash' | 'mode' | 'target' | 'needItems'>, cash: number | null, target = BROWSE_TARGET): EarnRate | null {
+  const best = rankMethods(METHODS.map(m => evaluate(m, { ...base, cash, mode: 'earn', target })), {}).best;
   return best?.netPerHour ? { methodId: best.method.id, title: best.method.title, netPerHour: best.netPerHour } : null;
 }
 

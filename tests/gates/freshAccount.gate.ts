@@ -16,7 +16,7 @@ import { emptyProgress } from '../../src/domain/persistence/progress';
 import { questCatalogue } from '../../src/domain/planning/catalogue';
 import type { CommittedDecision, Minutes, PlanningSnapshot } from '../../src/domain/planning/contracts';
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
-import { bestEarnRate, earnAction, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
+import { bestEarnRate, earnAction, earnTarget, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
 import { herbRun } from '../../src/domain/training/cropRuns';
 import { netCoinsPerHour } from '../../src/domain/training/trainingGoal';
 import { personalize, trainingMethods } from '../../src/domain/training/trainingRouter';
@@ -140,9 +140,9 @@ function play(mode: GameMode, start?: Start) {
     const { cash: _c, mode: _m, target: _t, needItems: _n, ...supply } = ctxOf({ prices, snap: fakeSnap({ levels: { ...levels, combat: combatLevel(levels) ?? 3 }, members: true, quests: Object.fromEntries(done.map(id => [id, 'DONE'])) }) });
     return supply;
   };
-  const ranked = (levels: Record<string, number>, done: string[], cash: number, player: PlayerState) => {
-    const key = `${JSON.stringify(levels)}|${done.join(',')}|${Math.floor(cash / 1000)}`;
-    if (!rates.has(key)) rates.set(key, richerEarn(bestEarnRate(supplyOf(levels, done), cash), trainingEarnRate(player, { prices })));
+  const ranked = (levels: Record<string, number>, done: string[], cash: number, player: PlayerState, short: number) => {
+    const key = `${JSON.stringify(levels)}|${done.join(',')}|${Math.floor(cash / 1000)}|${earnTarget(short)}`;
+    if (!rates.has(key)) rates.set(key, richerEarn(bestEarnRate(supplyOf(levels, done), cash, earnTarget(short)), trainingEarnRate(player, { prices })));
     return rates.get(key) ?? rate;
   };
   // As in the app (decisionContext.tsx), an item no shop or exchange sells is gathered by the Money engine's supply mode (the large pouch).
@@ -174,8 +174,8 @@ function play(mode: GameMode, start?: Start) {
     const earn: RuntimePlanInput['earn'] = (step, gp, budget, goalId) => {
       const short = Math.max(0, gp - (budget.liquid.amount ?? 0));
       return earnAction(snapshot, step, goalId, short,
-        richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)), undefined,
-        mode === 'members' ? (cash) => ranked(stats, done, cash, { ...player, coins: { bag: { known: true, value: cash, source: 'game' }, bank: { known: true, value: 0, source: 'game' } } }) : undefined);
+        richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player, short) : rate, productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)), undefined,
+        mode === 'members' ? (cash) => ranked(stats, done, cash, { ...player, coins: { bag: { known: true, value: cash, source: 'game' }, bank: { known: true, value: 0, source: 'game' } } }, short) : undefined);
     };
     const started = performance.now();
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
