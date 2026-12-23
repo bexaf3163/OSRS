@@ -280,9 +280,9 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // fires. Bounded: the current bow or that one, with the current arrows, the strongest or the
   // strongest owned; training is compared above. A bow without arrows is compared too, beside the melee stand-in.
   if ((bow || ownBow) && !taken.has('weapon')) {
-    const held = base.equipment!.find(p => p.slot === 'weapon')!.name, quiver = base.equipment!.find(p => p.slot === 'ammo')?.name;
-    const unlocked = rangedNeeds(snapshot.player, prices).flatMap(n => n.type === 'item' && shootsOnly(gearPieceByName(n.name)) ? [n.name] : [])[0] ?? held;
-    for (const name of new Set([bow ? held : ownBow!, unlocked])) for (const arrow of new Set([quiver, arrowsFor(name)[0], ownArrows(name, snapshot.player)])) {
+    const held = base.equipment!.find(p => p.slot === 'weapon')?.name, quiver = base.equipment!.find(p => p.slot === 'ammo')?.name;
+    const unlocked = rangedNeeds(snapshot.player, prices).flatMap(n => n.type === 'item' && shootsOnly(gearPieceByName(n.name)) ? [n.name] : [])[0] ?? held ?? ownBow!;
+    for (const name of new Set([(bow ? held : ownBow)!, unlocked])) for (const arrow of new Set([quiver, arrowsFor(name)[0], ownArrows(name, snapshot.player)])) {
       const piece = gearPieceByName(name);
       if (!piece || !arrow || (name === held && arrow === quiver) || !arrowsFor(name).includes(arrow)) continue;
       const worn = wearing(base, [piece]);

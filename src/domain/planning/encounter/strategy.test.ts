@@ -460,6 +460,12 @@ describe('a shield the fight must wear', () => {
     }
   });
 
+  it('plans with empty hands and only a bow in the bag', () => {
+    // 2.269.0 crashed here: no weapon worn, no arrows and no melee weapon owned.
+    const setups = encounterSetups(fight, fixture(20, 5000, [], ['Willow shortbow'], { ranged: 30, arrows: 0 }).snapshot, fixture().prices, false);
+    expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Willow shortbow'))).toBe(true);
+  });
+
   it('plans a fight that no bow can win without the bow', async () => {
     // Perilous Moons: with a bow and arrows in hand the search trained Ranged only and found no plan.
     const { allSteps } = await import('../../../data');
