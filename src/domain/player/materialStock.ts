@@ -4,10 +4,10 @@ import { ownedRow, type OwnedItem } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { doseKind } from '../items/doses';
 import type { HeldUnits } from './heldUnits';
-import { heldExact, type Held, type PlayerState } from './playerState';
+import { heldExact, wearableNames, type Held, type PlayerState } from './playerState';
 import { toolFamilyOf } from '../items/toolTiers';
 
-type StockState = Pick<PlayerState, 'owned' | 'equipment' | 'equipmentItems' | 'manual' | 'bankSeen'>;
+type StockState = Pick<PlayerState, 'owned' | 'equipment' | 'equipmentItems' | 'manual' | 'bankSeen'> & Partial<Pick<PlayerState, 'levels'>>;
 interface Demand { key: string; manualKey?: string; nameEn: string; count: number; anyOf?: readonly string[]; heals?: number; equip?: boolean; reservedCount?: number }
 export interface MaterialHolding extends HeldUnits {
   parts: { name: string; held: Held }[];
@@ -21,7 +21,7 @@ const material = (line: Demand) => Boolean(line.anyOf?.length && !line.heals && 
 function holding(state: StockState, line: Demand, reserved: ReadonlyMap<string, number>): MaterialHolding {
   const primary = nameKey(line.nameEn);
   const names = new Map<string, string>();
-  for (const name of [line.nameEn, ...(line.anyOf ?? [])]) if (!names.has(nameKey(name))) names.set(nameKey(name), name);
+  for (const name of wearableNames(state, [line.nameEn, ...(line.anyOf ?? [])])) if (!names.has(nameKey(name))) names.set(nameKey(name), name);
   const parts = [...names.values()].map(name => {
     const h = heldExact(state, name, nameKey(name) === primary ? line.manualKey ?? line.key : undefined);
     const reserve = reserved.get(nameKey(name)) ?? 0;

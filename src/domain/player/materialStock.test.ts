@@ -120,6 +120,12 @@ describe('interchangeable physical materials', () => {
     expect(bankWithdrawalsOf(banked.prep)).toEqual([expect.objectContaining({ itemName: 'C', quantity: 10 })]);
   });
 
+  it('counts a better bow only at a level that can draw it', () => {
+    const bow = (ranged: number) => allocateMaterialStock({ ...state({ Shortbow: { bank: 0 }, 'Magic shortbow': { bank: 1 } }), levels: { ranged: { known: true, value: ranged, source: 'game' } } },
+      [demand('Shortbow', 1, ['Magic shortbow'])]).get('Shortbow')!.total;
+    expect([bow(50), bow(40)]).toEqual([1, 0]);
+  });
+
   it('deduplicates repeated alternative names and names only the required physical withdrawals', () => {
     const stock = allocateMaterialStock(state({ A: { carried: 2, bank: 0 }, B: { bank: 20 } }), [demand('A', 6, ['B', 'b', 'A'])]).get('A')!;
     expect(stock.total).toBe(22);

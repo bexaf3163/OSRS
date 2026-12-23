@@ -8,6 +8,8 @@ import type { GameMode, PlayerStats, Progress, TrainingGoal } from '../../types'
 import type { GearState } from '../../services/runeliteBridge';
 import { ownedRow, type OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
+import { gearByName } from '../items/gearRegistry';
+import { REQ_SKILLS } from '../items/gearRequirements';
 import { toolFamilyOf, toolUse, usableAt } from '../items/toolTiers';
 import { countWorn, type WornItem } from '../items/equipmentCount';
 import { combatLevel } from './xp';
@@ -291,9 +293,17 @@ export type QuestPresence = 'DONE' | 'NOT_DONE' | 'UNKNOWN';
  */
 export const withYou = (h: { bag: number | null; equipped: number }): number => Math.max(h.bag ?? 0, h.equipped);
 
+/** The named item and the alternatives that the known levels can wear: at Ranged 40 a Magic shortbow is no bow for the step. */
+export function wearableNames(s: Partial<Pick<PlayerState, 'levels'>>, names: readonly string[]): string[] {
+  return names.filter((name, i) => {
+    const req = i > 0 ? gearByName.get(nameKey(name))?.req : undefined;
+    return !req || REQ_SKILLS.every((skill) => { const lv = s.levels?.[skill]; return !lv?.known || lv.value >= (req[skill] ?? 1); });
+  });
+}
+
 /** Physical interchangeable equipment. Positive stock is a lower bound; unread alternatives cannot prove a shortage. */
 export function heldEquipment(s: PlayerState, names: readonly string[]): Held {
-  const parts = [...new Set(names.map(nameKey))].map(n => heldExact(s, n));
+  const parts = [...new Set(wearableNames(s, names).map(nameKey))].map(n => heldExact(s, n));
   const bagKnown = parts.some(p => p.bag !== null || p.equipped > 0);
   const bag = bagKnown ? parts.reduce((n, p) => n + withYou(p), 0) : null;
   const noted = parts.reduce((n, p) => n + p.noted, 0);

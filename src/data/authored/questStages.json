@@ -25747,7 +25747,11 @@
           "Willow shortbow",
           "Willow longbow",
           "Oak shortbow",
-          "Oak longbow"
+          "Oak longbow",
+          "Yew shortbow",
+          "Yew longbow",
+          "Magic shortbow",
+          "Magic longbow"
          ],
          "t": "The Jungle Demon is a ranged fight: its ranged defence is +0"
         },
@@ -25757,7 +25761,9 @@
          "n": 100,
          "alt": [
           "Adamant arrow",
-          "Steel arrow"
+          "Steel arrow",
+          "Rune arrow",
+          "Amethyst arrow"
          ]
         }
        ],

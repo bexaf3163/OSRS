@@ -6328,7 +6328,11 @@
           "Willow shortbow",
           "Willow longbow",
           "Oak shortbow",
-          "Oak longbow"
+          "Oak longbow",
+          "Yew shortbow",
+          "Yew longbow",
+          "Magic shortbow",
+          "Magic longbow"
         ]
       },
       {
@@ -6340,7 +6344,9 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Mithril_arrow_1.png",
         "anyOf": [
           "Adamant arrow",
-          "Steel arrow"
+          "Steel arrow",
+          "Rune arrow",
+          "Amethyst arrow"
         ]
       }
     ],
@@ -12927,14 +12933,34 @@
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange: any bow fires the lit arrow at the guide rope (Ranged 25 is required).",
         "wikiItemId": 841,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png",
+        "anyOf": [
+          "Longbow",
+          "Oak shortbow",
+          "Oak longbow",
+          "Willow shortbow",
+          "Willow longbow",
+          "Maple shortbow",
+          "Maple longbow",
+          "Yew shortbow",
+          "Yew longbow",
+          "Magic shortbow",
+          "Magic longbow"
+        ]
       },
       {
         "nameEn": "Bronze arrow",
         "amount": 5,
         "howToGet": "Buy on the Grand Exchange: arrows with metal tips; one lit arrow cuts the guide rope, the rest are spares.",
         "wikiItemId": 882,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png",
+        "anyOf": [
+          "Iron arrow",
+          "Steel arrow",
+          "Mithril arrow",
+          "Adamant arrow",
+          "Rune arrow"
+        ]
       },
       {
         "nameEn": "Spade",
@@ -13256,14 +13282,34 @@
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange: a lit arrow cuts the guide rope again in the Underground Pass.",
         "wikiItemId": 841,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png",
+        "anyOf": [
+          "Longbow",
+          "Oak shortbow",
+          "Oak longbow",
+          "Willow shortbow",
+          "Willow longbow",
+          "Maple shortbow",
+          "Maple longbow",
+          "Yew shortbow",
+          "Yew longbow",
+          "Magic shortbow",
+          "Magic longbow"
+        ]
       },
       {
         "nameEn": "Bronze arrow",
         "amount": 5,
         "howToGet": "Buy on the Grand Exchange: metal-tipped arrows for the lit arrow.",
         "wikiItemId": 882,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png",
+        "anyOf": [
+          "Iron arrow",
+          "Steel arrow",
+          "Mithril arrow",
+          "Adamant arrow",
+          "Rune arrow"
+        ]
       },
       {
         "nameEn": "Rope",
@@ -18748,14 +18794,34 @@
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange; a shortbow lies east of the cave entrance.",
         "wikiItemId": 841,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png",
+        "anyOf": [
+          "Longbow",
+          "Oak shortbow",
+          "Oak longbow",
+          "Willow shortbow",
+          "Willow longbow",
+          "Maple shortbow",
+          "Maple longbow",
+          "Yew shortbow",
+          "Yew longbow",
+          "Magic shortbow",
+          "Magic longbow"
+        ]
       },
       {
         "nameEn": "Bronze arrow",
         "amount": 10,
         "howToGet": "Buy on the Grand Exchange; bronze arrows lie south of the cave entrance.",
         "wikiItemId": 882,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png",
+        "anyOf": [
+          "Iron arrow",
+          "Steel arrow",
+          "Mithril arrow",
+          "Adamant arrow",
+          "Rune arrow"
+        ]
       },
       {
         "nameEn": "Waterskin(4)",
@@ -19481,14 +19547,34 @@
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange: the second combat style, because the knight prays against your style every four attacks.",
         "wikiItemId": 841,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png",
+        "anyOf": [
+          "Longbow",
+          "Oak shortbow",
+          "Oak longbow",
+          "Willow shortbow",
+          "Willow longbow",
+          "Maple shortbow",
+          "Maple longbow",
+          "Yew shortbow",
+          "Yew longbow",
+          "Magic shortbow",
+          "Magic longbow"
+        ]
       },
       {
         "nameEn": "Bronze arrow",
         "amount": 50,
         "howToGet": "Buy on the Grand Exchange: arrows for the shortbow.",
         "wikiItemId": 882,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_arrow_1.png",
+        "anyOf": [
+          "Iron arrow",
+          "Steel arrow",
+          "Mithril arrow",
+          "Adamant arrow",
+          "Rune arrow"
+        ]
       },
       {
         "nameEn": "Lobster",
@@ -24691,7 +24777,20 @@
         "amount": 1,
         "howToGet": "Buy on the Grand Exchange: Otto teaches lighting logs with a bow.",
         "wikiItemId": 841,
-        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png"
+        "iconUrl": "https://oldschool.runescape.wiki/images/Shortbow.png",
+        "anyOf": [
+          "Longbow",
+          "Oak shortbow",
+          "Oak longbow",
+          "Willow shortbow",
+          "Willow longbow",
+          "Maple shortbow",
+          "Maple longbow",
+          "Yew shortbow",
+          "Yew longbow",
+          "Magic shortbow",
+          "Magic longbow"
+        ]
       },
       {
         "nameEn": "Oak logs",
