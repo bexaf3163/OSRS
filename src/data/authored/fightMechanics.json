@@ -1,5 +1,9 @@
 {
   "note": "What a plain damage roll does not cover in a fight, as the OSRS Wiki states it. One entry per opponent, every fact with its article; fightEstimate.ts applies them, and an opponent whose extra attacks have no entry here stays unmodelled. Checked against the Wiki on 2026-11-10.",
+  "potions": {
+    "Super combat potion(4)": { "url": "https://oldschool.runescape.wiki/w/Super_combat_potion", "flat": 5, "percent": 15 },
+    "Strength potion(4)": { "url": "https://oldschool.runescape.wiki/w/Strength_potion", "flat": 3, "percent": 10, "only": "strength" }
+  },
   "protections": {
     "Basilisk gaze": [
       "V's shield",
@@ -10,7 +14,6 @@
   "foes": {
     "Count Draynor": {
       "url": "https://oldschool.runescape.wiki/w/Count_Draynor",
-      "boost": { "flat": 3, "percent": 10, "item": "Strength potion(4)", "only": "strength" },
       "regenTicks": 5,
       "carried": [{ "item": "Garlic", "drain": { "hitpoints": 10, "attack": 10, "strength": 10, "defence": 40 }, "restoreTicks": 5, "maxHitBonus": 1 }],
       "finisher": ["Stake", "Hammer"],
@@ -231,7 +234,6 @@
     },
     "Brutus": {
       "url": "https://oldschool.runescape.wiki/w/Brutus/Strategies",
-      "boost": { "flat": 3, "percent": 10, "item": "Strength potion(4)", "only": "strength" },
       "specials": [{ "label": "charge or slam", "afterAttacks": 4, "hitpointsShare": 0.4, "maxHit": 19 }],
       "facts": [
         "After four to five basic attacks he uses a charge or a slam; they alternate.",
@@ -250,12 +252,10 @@
     },
     "Ithoi the Navigator": {
       "url": "https://oldschool.runescape.wiki/w/Ithoi_the_Navigator",
-      "boost": { "flat": 3, "percent": 10, "item": "Strength potion(4)", "only": "strength" },
       "facts": ["A Strength potion adds 3 + 10% Strength (OSRS Wiki Strength potion). It fades 1 level a minute, so drink again."]
     },
     "Elvarg": {
       "url": "https://oldschool.runescape.wiki/w/Elvarg",
-      "boost": { "flat": 3, "percent": 10, "item": "Strength potion(4)", "only": "strength" },
       "attacks": [{ "label": "Dragonfire", "maxHit": 10, "protection": "Dragonfire", "unprotected": 70 }],
       "facts": [
         "A Strength potion adds 3 + 10% Strength (OSRS Wiki Strength potion). It fades 1 level a minute, so drink again.",
@@ -600,9 +600,9 @@
       "url": "https://oldschool.runescape.wiki/w/Ranis_Drakan",
       "weapon": { "item": "Ivandis flail", "damageMultiplier": 1.2 },
       "trip": true,
-      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "out of his reach, as he never moves in his first two phases", "leaves": "magic", "leftMax": 10 },
-      "company": [{ "foe": "Vyrewatch", "version": "Level 87" }, { "foe": "Vyrewatch", "version": "Level 87" }, { "foe": "Vyrewatch", "version": "Level 87" }, { "foe": "Vyrewatch", "version": "Level 87" }],
-      "facts": ["Ranis Drakan (level 233, 400 Hitpoints) is only harmed by the Ivandis flail, which deals 20% more damage to vampyres (OSRS Wiki Ivandis flail).", "His melee and magic hits go up to 20 through protection prayers, which halve them. He never moves in his first two phases, so a player out of his reach takes only magic, at up to 10 with Protect from Magic (OSRS Wiki A Taste of Hope).", "At 65% and 25% of his health he summons two level 87 vyrewatch, fought with the same flail. His blood bombs and charged explosion are dodged by moving. You can bank in Ver Sinhaza before Kael starts the fight. Blood Barrage heals him by half the damage it deals, which the estimate does not count (OSRS Wiki Ranis Drakan)."]
+      "prayer": { "name": "Protect from Magic, or Protect from Melee against the vyrewatch,", "level": 43, "distance": "out of his reach, as he never moves in his first two phases", "leaves": "magic", "leftMax": 10 },
+      "company": [{ "foe": "Vyrewatch", "version": "Level 87", "prayed": {} }, { "foe": "Vyrewatch", "version": "Level 87", "prayed": {} }, { "foe": "Vyrewatch", "version": "Level 87", "prayed": {} }, { "foe": "Vyrewatch", "version": "Level 87", "prayed": {} }],
+      "facts": ["Ranis Drakan (level 233, 400 Hitpoints) is only harmed by the Ivandis flail, which deals 20% more damage to vampyres (OSRS Wiki Ivandis flail).", "His melee and magic hits go up to 20 through protection prayers, which halve them. He never moves in his first two phases, so a player out of his reach takes only magic, at up to 10 with Protect from Magic (OSRS Wiki A Taste of Hope).", "At 65% and 25% of his health he summons two level 87 vyrewatch, fought with the same flail; they only use melee, which Protect from Melee stops. His blood bombs and charged explosion are dodged by moving. You can bank in Ver Sinhaza before Kael starts the fight. Blood Barrage heals him by half the damage it deals, which the estimate does not count (OSRS Wiki Ranis Drakan)."]
     },
     "Vampyre Juvinate (Sins of the Father)": {
       "url": "https://oldschool.runescape.wiki/w/Vampyre_Juvinate",

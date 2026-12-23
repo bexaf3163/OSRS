@@ -11,7 +11,7 @@ import { sumMinutes } from '../cost';
 import { levelOf } from '../../player/playerState';
 import { xpForLevel } from '../../player/xp';
 import type { TrainingCandidate } from '../training';
-import { encounterSetups, type EncounterSetup } from './setups';
+import { encounterSetups, evaluateSetups, type EncounterSetup } from './setups';
 import { safetyBlockers } from '../../prep/prepPlan';
 import { coinsPerMinute } from '../../market/lootValue';
 import { EARN_CAP, strain } from '../../combat/kitPick';
@@ -63,7 +63,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     const earning = gap && budget.liquid.complete ? input.earn(setup.step, required!, budget, goalId) : null;
     if (gap && budget.liquid.complete && !earning) return null;
     let action = earning ?? supplies.action;
-    let active: TacticalFrame | null = null, from = origin, unmeasuredXp = 0;
+    let active: TacticalFrame | null = null, from = origin, unmeasuredXp = 0, train = 0;
     const parts: (Minutes | null)[] = [];
     for (const target of setup.targets) {
       const candidate = trainingCandidate(target.skill, target.level);
@@ -80,6 +80,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
         parts.push(spot ? preparationTime(active, origin, walk, input.gather, spot, snapshot.quests) : null);
       } else parts.push(spot ? walk(from, spot) : null);
       parts.push(candidate.remaining);
+      train += candidate.remaining?.typical ?? 0;
       if (!candidate.remaining) unmeasuredXp += xpForLevel(target.level) - xpForLevel(levelOf(snapshot.player, target.skill) ?? 1);
       from = spot;
     }
@@ -89,7 +90,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     const total = sumMinutes([preparation, setup.fight]);
     const actual = active ?? supplies;
     const coins = budget.liquid.amount ?? 0, spent = Math.min(required ?? 0, coins);
-    return { setup, action, actual, preparation, total, gp: required,
+    return { setup, action, actual, preparation, total, train, gp: required,
       // Coins at hand were earned too, past the half hour that a kit may cost and by the share of them it takes:
       // 13.5 of 14.7 million gp to save 6 minutes lose to 3,000 gp, but a rich player buys instead of training.
       coinTime: rate ? strain(spent, coins, EARN_CAP[snapshot.scope.mode]) / rate : 0, unmeasuredXp, unknown: parts.filter(part => !part).length,
@@ -99,14 +100,14 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   // Already safe and supplied: do not spend money or start training just for a marginal faster kill.
   const current = baseline[0];
   const ready = current && evaluate(current);
-  const rows = ready && !ready.action ? [ready] : encounterSetups(step, snapshot, input.prices, input.ironman).flatMap(setup => {
-    const row = setup.current ? ready : evaluate(setup);
-    return row ? [row] : [];
-  });
+  const needsCheck = (kind?: string) => kind === 'VERIFY' || kind === 'MANUAL_WAIT';
+  const rows = ready && !ready.action ? [ready] : evaluateSetups(encounterSetups(step, snapshot, input.prices, input.ironman), snapshot,
+    setup => setup.current ? ready || null : evaluate(setup),
+    row => row.total && !needsCheck(row.action?.kind) ? { train: row.train, total: row.total.typical + row.coinTime } : null);
   // Complete rows compare by total time. An incomplete row never wins by what it leaves out: an unknown part is not zero
   // minutes. Something the player can do now comes before a check, then the smallest unmeasured training (its XP is known),
   // then fewer unknown parts, then known minutes.
-  const check = (row: typeof rows[number]) => Number(row.action?.kind === 'VERIFY' || row.action?.kind === 'MANUAL_WAIT');
+  const check = (row: typeof rows[number]) => Number(needsCheck(row.action?.kind));
   rows.sort((a, b) => Number(!a.total) - Number(!b.total) || check(a) - check(b) || a.unmeasuredXp - b.unmeasuredXp || a.unknown - b.unknown
     || (a.total?.typical ?? a.known) + a.coinTime - (b.total?.typical ?? b.known) - b.coinTime
     || (a.gp ?? Infinity) - (b.gp ?? Infinity) || a.setup.label.localeCompare(b.setup.label));

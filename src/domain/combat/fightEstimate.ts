@@ -7,14 +7,15 @@
 import { stepFood as foodOfStep } from '../player/foodStock';
 import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, gearPieceByName, meleeAs, openPrayer, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
-import type { GearPiece, Step } from '../../types';
+import type { GearPiece, Step, StepItemRequirement } from '../../types';
 import { attacksToKill, boltCounts, chainDamage, COMBAT_FOES, foeLabel, hitChance, prayedFoe, spread, swingDamage, swingsOfFight, type CombatFoe, type Range } from './combatEstimate';
 import { THREATS } from '../../data/threats';
-import { FIGHT_MECHANICS, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
+import { FIGHT_MECHANICS, POTIONS, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
 import { nameKey } from '../items/itemKey';
 import { ALL_SPELLS, spellHit, STAFFS } from './magicPlan';
 import { BOLT_EFFECTS, rangedHit } from './rangedAmmo';
 import { arrowsFor } from './rangedLoadout';
+import { PRAYER_POTION } from './combatRates';
 
 const TICK = 0.6;
 const STYLES: TrainStyle[] = ['accurate', 'aggressive', 'controlled', 'defensive'];
@@ -201,7 +202,7 @@ export function estimateFight(inp: FightInput): FightEstimate | null {
   const mech = FIGHT_MECHANICS[inp.foe.name];
   const key = JSON.stringify([inp.foe, inp.levels, pieceKey(inp.weapon), pieceKey(inp.neck), inp.armour.map(pieceKey), inp.unknownPieces ?? 0, inp.food, inp.currentHp ?? null,
     mech?.boost?.prayers ? openPrayer('attack', inp.levels, inp.quests)?.name : null,
-    mech ? [inp.carried ?? [], inp.worn ?? [], (inp.company ?? []).map(f => [f.name, f.version]), inp.casts ?? null] : null, inp.ammo ?? null, shootsOnly(inp.weapon) ? inp.worn ?? [] : null]);
+    Object.keys(POTIONS).find((name) => held(inp.carried, name)) ?? null, mech ? [inp.carried ?? [], inp.worn ?? [], (inp.company ?? []).map(f => [f.name, f.version]), inp.casts ?? null] : null, inp.ammo ?? null, shootsOnly(inp.weapon) ? inp.worn ?? [] : null]);
   if (estimates.has(key)) return estimates.get(key)!;
   // One Members turn asks for about 7,000 fights: a 2,000 cap computed half of them again.
   if (estimates.size > 20_000) estimates.clear();
@@ -216,7 +217,8 @@ function rollFight(input: FightInput): FightEstimate | null {
   const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit, speedTicks: input.foe.speedTicks / (mech.prayer.leftShare ?? 1) }
     : mech?.prayer?.cut ? { ...input.foe, maxHit: Math.ceil(input.foe.maxHit * mech.prayer.cut) } : input.foe;
   if (foe.hitpoints <= 0) return null;
-  const boost = mech?.boost?.item && !held(input.carried, mech.boost.item) ? undefined : mech?.boost;
+  const potion = Object.keys(POTIONS).find((name) => held(input.carried, name));
+  const boost = mech?.boost && (!mech.boost.item || mech.boost.item === potion) ? mech.boost : POTIONS[potion ?? ''];
   // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
   const raise = (k: 'attack' | 'strength' | 'defence', b: NonNullable<typeof boost>) => Math.floor((input.levels[k] + Math.floor((input.levels[k] * b.percent) / 100) + b.flat)
     * (b.prayers ? openPrayer(k, input.levels, input.quests)?.mult ?? 1 : 1));
@@ -366,9 +368,13 @@ export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): 
   });
 }
 
-/** The potions the step recommends that a fight of it can count (fightMechanics.json boost). */
-export const boostPotions = (step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'itemsRecommended'>) =>
-  (step.itemsRecommended ?? []).filter((i) => stepFightFoes(step).some((f) => FIGHT_MECHANICS[f.name]?.boost?.item === i.nameEn));
+/** The potion a setup of the step can add: the one it recommends, else (`buys`) one off the Grand Exchange for a melee fight. */
+export function boostPotions(step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'itemsRequired' | 'itemsRecommended'>, buys: boolean): StepItemRequirement[] {
+  const listed = (step.itemsRecommended ?? []).filter((i) => i.nameEn in POTIONS);
+  if (listed.length || !buys || step.itemsRequired?.some((i) => i.nameEn in POTIONS)) return listed;
+  const helped = stepFightFoes(step).some(({ name }) => { const m = FIGHT_MECHANICS[name]; return !m?.boost && !m?.spell && !m?.safespot; });
+  return helped ? [{ nameEn: 'Super combat potion(4)', amount: 1, howToGet: '' }] : [];
+}
 
 /** How many fights the step has: one per opponent, or one per form; an opponent without numbers still counts one. */
 export function stepFightCount(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): number {
@@ -396,18 +402,28 @@ export function tripFood(fights: readonly FightEstimate[]): number {
   return Math.ceil(Math.max(0, ...foodBags(fights).values()));
 }
 
+/**
+ * Prayer potions a bag needs for the protection prayers of its fights: 1 point every 3 seconds past the player's own points
+ * (OSRS Wiki Prayer), and a dose restores 7 + a quarter of the level (OSRS Wiki Prayer potion). A step that lists them brings its own.
+ */
+export function prayerPotions(step: Pick<Step, 'itemsRequired'>, fights: readonly FightEstimate[], level = 1): (key: string) => number {
+  if (step.itemsRequired?.some((i) => i.nameEn === PRAYER_POTION)) return () => 0;
+  const points = foodBags(fights, (f) => (FIGHT_MECHANICS[f.foe.name]?.prayer ? f.seconds.high / 3 : 0), 0);
+  return (key) => Math.ceil(Math.max(0, (points.get(key) ?? 0) - level) / (7 + Math.floor(level / 4)) / 4);
+}
+
 export const BREW = 'Saradomin brew(4)', RESTORE = 'Super restore(4)';
 export const brewDose = (hitpoints: number): number => Math.floor(hitpoints * 15 / 100) + 2;
 /**
  * The same bags healed with Saradomin brews instead of food `heals` a piece: a dose heals ⌊Hitpoints × 15/100⌋ + 2, four a potion, and a super
- * restore dose undoes two brew doses' drain (OSRS Wiki Saradomin brew). Per bag: [brews, restores].
+ * restore dose undoes two brew doses' drain (OSRS Wiki Saradomin brew). The restores also keep the protection prayer on (`prayers`). Per bag: [brews, restores].
  */
-export function tripBrews(fights: readonly FightEstimate[], heals: number, hitpoints: number): Map<string, [number, number]> {
+export function tripBrews(fights: readonly FightEstimate[], heals: number, hitpoints: number, prayers: (key: string) => number): Map<string, [number, number]> {
   const dose = brewDose(hitpoints);
   const need = foodBags(fights, (f) => f.food.high * heals * USABLE[0], heals * USABLE[0]);
   return new Map([...need].map(([key, hp]) => {
     const doses = Math.ceil(hp / dose);
-    return [key, [Math.ceil(doses / 4), Math.ceil(doses / (FIGHT_MECHANICS[key]?.brewsPerRestore ?? 2) / 4)]];
+    return [key, [Math.ceil(doses / 4), Math.max(prayers(key), Math.ceil(doses / (FIGHT_MECHANICS[key]?.brewsPerRestore ?? 2) / 4))]];
   }));
 }
 
@@ -439,7 +455,7 @@ export function estimateStepFights(
   const magic = need('magic'), prayer = need('prayer');
   // The step's own kit is what the fight is done with: an item it requires is carried there, whatever the bag holds now.
   const carried = (step.itemsRequired ?? []).flatMap((item) => [item.nameEn, ...(item.anyOf ?? [])])
-    .concat(boostPotions(step).map((p) => p.nameEn).filter((name) => gear.inventory?.some((i) => i.name === name)));
+    .concat(Object.keys(POTIONS).filter((name) => gear.inventory?.some((i) => i.name === name)));
   const worn = gear.equipment.map((piece) => piece.name);
   const spares = carried.map((n) => gearPieceByName(n)).filter((p): p is GearPiece => p?.slot === 'weapon' && !shootsOnly(p) && p.id !== eq.weapon?.piece?.id && !(p.twoHanded && eq.shield));
   // A safespot spell's casts: the fewest its runes pay for, a rune the staff gives counted as endless (worn, or in the step's

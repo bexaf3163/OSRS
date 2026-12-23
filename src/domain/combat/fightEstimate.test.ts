@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { tripRoom, foodBags, brewedStats, tripBrews, type FightEstimate, estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
+import { tripRoom, foodBags, brewedStats, tripBrews, prayerPotions, type FightEstimate, estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import { gearById, gearPieceByName } from './gearAdvisor';
@@ -302,7 +302,7 @@ describe('brews', () => {
   it('heal a bag with brews and one super restore dose for two brew doses, at one dose of drain', () => {
     // 10 pieces of 20-heal food at 85% use is 170 Hitpoints; a dose heals ⌊87 × 15/100⌋ + 2 = 15, so 12 doses: 3 brews and 6 restore doses.
     const fight = { foe: { name: 'Goblin' }, food: { low: 0, mid: 0, high: 10 } } as unknown as FightEstimate;
-    expect(tripBrews([fight], 20, 87).get('')).toEqual([3, 2]);
+    expect(tripBrews([fight], 20, 87, () => 0).get('')).toEqual([3, 2]);
     expect(brewedStats({ attack: 75, strength: 1, defence: 60 })).toEqual({ attack: 66, strength: 1, defence: 60 });
   });
 
@@ -337,6 +337,20 @@ describe('brews', () => {
     const plain = estimateFight(base)!, boosted = estimateFight({ ...base, carried: ['Super combat potion(4)'] })!;
     expect(boosted.seconds.mid).toBeLessThan(plain.seconds.mid);
     expect(boosted.food.high).toBeLessThan(plain.food.high);
+  });
+});
+
+describe('potions of any fight', () => {
+  it('count once they are carried, also where the fight has no facts of its own', () => {
+    const base = { foe: COMBAT_FOES.find((f) => f.name === 'Moss giant')!, levels: { attack: 40, strength: 40, defence: 40, hitpoints: 40 }, weapon: null, neck: null, armour: [], food: { name: 'Shark', heals: 20 } };
+    expect(estimateFight({ ...base, carried: ['Super combat potion(4)'] })!.seconds.mid).toBeLessThan(estimateFight(base)!.seconds.mid);
+  });
+
+  it('keep a protection prayer on for the length of the fight', () => {
+    // 600 seconds drain 200 points; 50 are the player's own, and a dose restores 7 + 50/4 = 19, so 8 doses.
+    const fights = [{ foe: { name: 'Ranis Drakan' }, seconds: { low: 0, mid: 0, high: 600 } }] as unknown as FightEstimate[];
+    expect(prayerPotions({}, fights, 50)('Ranis Drakan')).toBe(2);
+    expect(prayerPotions({ itemsRequired: [{ nameEn: 'Prayer potion(4)', amount: 3, howToGet: '' }] }, fights, 50)('Ranis Drakan')).toBe(0);
   });
 });
 

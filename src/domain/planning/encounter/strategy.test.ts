@@ -24,7 +24,7 @@ import { toInGameTarget } from '../../guide/inGameTarget';
 import { planningWindow } from '../window';
 import { prerequisiteTraining } from '../training';
 import { chooseEncounter } from './strategy';
-import { encounterSetups } from './setups';
+import { encounterSetups, evaluateSetups, type EncounterSetup } from './setups';
 
 const fight: Step = { id: 'S99-01', title: 'A supported quest encounter', stage: 1, type: 'quest', requires: [],
   foes: ['Black Knight'], doneWhen: 'Observed quest stage', mapLocation: { x: 3030, y: 3500, plane: 0, label: 'Encounter' },
@@ -436,6 +436,24 @@ describe('a shield the fight must wear', () => {
       combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, defence: 78, hitpoints: 79, prayer: 60 } as never } };
     const kits = encounterSetups(exiles, snapshot, fakePrices({ 'Amulet of power': { buy: 2_000 }, 'Dragon platebody': { buy: 2_170_000 } }), false).filter((s) => !s.targets.length).map((s) => s.label);
     expect(kits).toContain('Dragon platebody + Amulet of power');
+  });
+
+  it('offers a Super combat potion for a members fight that still needs training', () => {
+    const input = fixture(60, 50_000, ['Rune scimitar', 'Rune platebody', 'Rune platelegs'], []);
+    const hard: Step = { ...fight, id: 'S99-11', foes: ['Ranis Drakan'] };
+    const setups = (mode: 'members' | 'f2p') => encounterSetups(hard, { ...input.snapshot, scope: { ...input.snapshot.scope, mode }, player: { ...input.snapshot.player, mode } }, input.prices, false);
+    const least = (rows: ReturnType<typeof setups>) => Math.min(...rows.map((s) => Math.max(...s.targets.map((t) => t.level))));
+    const potion = setups('members').filter((s) => s.step.itemsRequired?.some((i) => i.nameEn === 'Super combat potion(4)'));
+    expect(least(potion)).toBeLessThan(least(setups('members').filter((s) => !potion.some((p) => p.label === s.label))));
+    expect(setups('f2p').some((s) => /potion/.test(s.label))).toBe(false);
+  });
+
+  it('skips training that loses even at 4 times the best rate', () => {
+    const { snapshot } = fixture(20, 5_000, [], []);
+    const row = (level: number) => ({ label: `${level}`, targets: [{ skill: 'strength', level }] }) as unknown as EncounterSetup;
+    const seen: string[] = [];
+    evaluateSetups([row(76), row(22), row(24)], snapshot, (s) => { seen.push(s.label); return Number(s.label); }, (n) => ({ train: n, total: n }));
+    expect(seen).toEqual(['22', '24']);
   });
 
   it('compares every bought spare weapon with doing without it', () => {

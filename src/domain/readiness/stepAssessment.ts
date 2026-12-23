@@ -8,7 +8,7 @@ import type { CombatPlanView } from '../combat/combatPlan';
 import { ownedFood } from '../combat/combatPlan';
 import { combatReadiness } from '../combat/combatReadiness';
 import { COMBAT_FOES, foeLabel, healsOf } from '../combat/combatEstimate';
-import { foodBags, tripBrews, tripRoom, estimateStepFights, type FightEstimate, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
+import { foodBags, prayerPotions, tripBrews, tripRoom, estimateStepFights, type FightEstimate, fightLine, stepFightCount, stepFightFoes, stepFightNames } from '../combat/fightEstimate';
 import { BAG_SLOTS } from '../prep/prepPlan';
 import { equippedBySlot, gearData } from '../combat/gearAdvisor';
 import { readinessVerdict } from './readinessVerdict';
@@ -81,11 +81,12 @@ export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: G
     const safe = (fights: FightEstimate[]) => fights.length === count && fights.every(f => !f.unmodelled.length && !f.cannot && f.worstHit < levels.hitpoints);
     const fights = estimateStepFights(step, levels, gear, undefined, quests);
     if (!safe(fights)) return false;
-    if (fit(foodBags(fights))) return true;
+    const prayers = prayerPotions(step, fights, levels.prayer);
+    if (fit([...foodBags(fights)].map(([key, n]) => [key, n + prayers(key)]))) return true;
     // A members fight whose food does not fit heals with brews and restores instead (encounter setups' forecast).
     const heals = stepFood(step)?.heals;
     const brewed = members && heals ? estimateStepFights(step, levels, gear, undefined, quests, true) : [];
-    return safe(brewed) && fit([...tripBrews(brewed, heals!, levels.hitpoints)].map(([key, [b, r]]) => [key, b + r]));
+    return safe(brewed) && fit([...tripBrews(brewed, heals!, levels.hitpoints, prayerPotions(step, brewed, levels.prayer))].map(([key, [b, r]]) => [key, b + r]));
   };
   if (fits(stats)) return null;
   if (!fits(evenlyTrainedStats(stats, skills, 99, xp))) return null;

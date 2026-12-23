@@ -9,7 +9,7 @@ import type { Progress } from '../../types';
 import type { CommittedDecision, PlanningSnapshot } from './contracts';
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
-import { questCatalogue, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
+import { questCatalogue, questExecutionSteps, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost } from './training';
 import { observedProjection } from './decision';
@@ -21,7 +21,7 @@ import { withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
 import type { WorldPoint } from '../player/playerState';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
-import { encounterSetups, laterFightKey } from './encounter/setups';
+import { encounterSetups, evaluateSetups, laterFightKey } from './encounter/setups';
 
 export interface RuntimePlanInput {
   snapshot: PlanningSnapshot;
@@ -106,7 +106,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const window = input.previous && current ? planningWindow({ snapshot, decision: input.previous, current, catalogue, steps }) : [];
   const walk = withTeleports(input.walk ?? (() => null), input.teleports ?? null);
   const origin = snapshot.player.position.known ? snapshot.player.position.value : null;
-  const stepOf = new Map(steps.map(step => [step.id, step]));
+  // The steps as the quest model plans them, one object each: another copy of a step prepares its fight again.
+  const stepOf = new Map(questExecutionSteps(steps, catalogue, snapshot.quests).map(step => [step.id, step]));
   const options = { prices, restriction: input.restriction };
   // Training time to a level from the shared training cost, measured from the observed state (train-then-earn, S61).
   const trainingCost = createTrainingCost(snapshot, options), observed = observedProjection(snapshot);
@@ -136,9 +137,9 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     toWinMemo.set(prices, memo);
     const key = laterFightKey(step, after, ironman);
     if (memo.has(key)) return memo.get(key)!;
-    const times = encounterSetups(step, after, prices, ironman)
-      .map(setup => sumMinutes(setup.targets.map(target => train(target.skill, target.level))))
-      .filter((time): time is Minutes => time !== null);
+    const times = evaluateSetups(encounterSetups(step, after, prices, ironman), snapshot,
+      setup => sumMinutes(setup.targets.map(target => train(target.skill, target.level))),
+      time => ({ train: time.typical, total: time.typical }));
     const best = times.length ? times.reduce((a, time) => (time.typical < a.typical ? time : a)) : null;
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
     if (memo.size >= 2000) memo.clear();
@@ -156,7 +157,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   // preparation here would eagerly scan every unopened quest on each STATS event, before any candidate can use it.
   const encounterOf = (step: Step, goal: QuestFact) => snapshot.quests[goal.id]?.state !== 'UNKNOWN'
     && snapshot.quests[goal.id] && stepFightNames(step).length && snapshot.combat?.stats && snapshot.combat.gear?.equipment
-    ? tactical.resolve(step, goal.id).encounter : undefined;
+    ? tactical.resolve(stepOf.get(step.id)!, goal.id).encounter : undefined;
   // A fight ahead of the quest's current step that is not ready now: proven by a modelled way to win it, its training and kit unpriced.
   const laterFight = (step: Step, goal: QuestFact) => stepFightNames(step).length > 0
     && remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id])[0]?.id !== step.id && tactical.resolve(step, goal.id).action !== null;
@@ -170,12 +171,12 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
       catalogue, steps,
       adapters: {
         prepare: (step, goal, observed, projection) => {
-          const frame = tactical.resolve(step, goal.id);
+          const frame = tactical.resolve(stepOf.get(step.id)!, goal.id);
           const forecast = forecastQuestResources({ snapshot: observed, projection, steps, prices, ironman, detail: input.detail, goal });
           // Combat and survival are proven by the quest's own fight steps, not by the step in hand: each must be ready now.
           const fights = goal.stepIds.flatMap(id => {
-            const step = stepOf.get(id);
-            return step && (step.foes?.length || step.threats?.length) ? [step] : [];
+            const fight = stepOf.get(id);
+            return fight && (fight.foes?.length || fight.threats?.length) ? [fight] : [];
           });
           const remaining = new Set(remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id]).map(step => step.id));
           // No encounter metadata is not proof of safe combat. A validated cursor may retire an earlier known encounter.

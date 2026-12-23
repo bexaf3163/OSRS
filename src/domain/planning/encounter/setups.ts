@@ -1,9 +1,10 @@
 import type { GearPiece, PlayerStats, Step } from '../../../types';
 import type { GearState } from '../../../services/runeliteBridge';
 import { adviseGear, canWear, GAME_SLOT, levelsOf, openPrayer, type GearAction } from '../../combat/gearAdvisor';
+import { PRAYER_POTION } from '../../combat/combatRates';
 import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { BREW, RESTORE, boostPotions, brewDose, foodBags, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
+import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { ALL_SPELLS } from '../../combat/magicPlan';
@@ -11,8 +12,9 @@ import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/g
 import { nameKey } from '../../items/itemKey';
 import { protectionChoice, safetyRulesOf } from '../../prep/safety';
 import { arrowsFor, rangedNeeds } from '../../combat/rangedLoadout';
-import { coinsOf, heldOf } from '../../player/playerState';
-import { FIGHT_MECHANICS } from '../../../data/fightMechanics';
+import { coinsOf, heldOf, levelOf } from '../../player/playerState';
+import { xpForLevel } from '../../player/xp';
+import { FIGHT_MECHANICS, POTIONS } from '../../../data/fightMechanics';
 import { stepFood } from '../../player/foodStock';
 import { inFightTrip } from '../../quests/loadoutPhase';
 import { evenlyTrainedStats, fightTrainingTarget, safeTrainingLevel, trainedCombatStats } from '../../readiness/stepAssessment';
@@ -69,28 +71,31 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const items = (step.itemsRequired ?? []).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
   const inTrip = inFightTrip(step, authoredFood.nameEn);
   const others = items.filter(item => !item.equip && inTrip(item.nameEn)).length;
-  const carried = tripFood(fights), tight = [...foodBags(fights)].some(([key, n]) => n > tripRoom(key));
+  const prayers = prayerPotions(step, fights, stats.prayer);
+  const carried = tripFood(fights), tight = [...foodBags(fights)].some(([key, n]) => n + prayers(key) > tripRoom(key));
   // A fight on a trip of its own starts from the bank, so only the shared bag holds the step's other items.
   const shared = Math.ceil(fights.filter((f) => !FIGHT_MECHANICS[f.foe.name]?.trip).reduce((sum, f) => sum + Math.max(0, f.food.high), 0));
   // A members fight whose food cannot fit one trip heals with Saradomin brews and super restores instead, killing slower on one dose's drain.
-  const brewing = members && !!authoredFood.heals && (tight || shared > 28 - others);
+  const brewing = members && !!authoredFood.heals && (tight || shared + prayers('') > 28 - others);
   const used = brewing ? estimateStepFights(step, stats, gear, undefined, quests, true) : fights;
   if (brewing && (used.length !== fights.length || used.some(f => f.unmodelled.length || f.cannot || f.worstHit >= stats.hitpoints))) return null;
-  const bags = brewing ? [...tripBrews(used, authoredFood.heals!, stats.hitpoints)] : [];
+  const bags = brewing ? [...tripBrews(used, authoredFood.heals!, stats.hitpoints, prayerPotions(step, used, stats.prayer))] : [];
   const bag = bags.reduce<[string, [number, number]] | undefined>((m, b) => !m || b[1][0] + b[1][1] > m[1][0] + m[1][1] ? b : m, undefined);
   const sharedBag = bags.find(([key]) => key === '')?.[1] ?? [0, 0];
-  if (bag ? bags.some(([key, [b, r]]) => b + r > tripRoom(key)) || sharedBag[0] + sharedBag[1] > 28 - others : tight || shared > 28 - others) return null;
+  if (bag ? bags.some(([key, [b, r]]) => b + r > tripRoom(key)) || sharedBag[0] + sharedBag[1] > 28 - others : tight || shared + prayers('') > 28 - others) return null;
   const total = (i: 0 | 1) => bags.reduce((n, [, b]) => n + b[i], 0);
   const supply = bag ? [
     { nameEn: BREW, amount: bag[1][0], totalAmount: total(0), heals: 4 * brewDose(stats.hitpoints), howToGet: '', inStep: false },
     { nameEn: RESTORE, amount: bag[1][1], totalAmount: total(1), howToGet: '', inStep: false },
   ] : food ? [{ ...authoredFood, amount: carried, totalAmount: food, inStep: false }] : [];
+  const potions = bag ? [] : [...foodBags(fights).keys()].map(prayers);
+  if (potions.some(Boolean)) supply.push({ nameEn: PRAYER_POTION, amount: Math.max(...potions), totalAmount: potions.reduce((n, p) => n + p, 0), howToGet: '', inStep: false });
   const authored = (piece: GearPiece) => (step.itemsRequired ?? []).find(item => item.nameEn === piece.name)?.howToGet ?? '';
   const requirements = [ ...worn.map(piece => ({ nameEn: piece.name, wikiItemId: piece.id, amount: 1, equip: true, howToGet: authored(piece) })),
     ...quiver, ...items, ...supply ];
   // Eating delay is the existing combatEstimate model's 3 ticks per piece. Do not count food as free fight time.
   return { label, stats, gear, kit, targets, fight: encounterWork(used),
-    step: { ...step, itemsRequired: requirements, itemsRecommended: (step.itemsRecommended ?? []).filter(item => !item.heals) } };
+    step: { ...step, itemsRequired: requirements, itemsRecommended: (step.itemsRecommended ?? []).filter(item => !item.heals && !requirements.some(r => r.nameEn === item.nameEn)) } };
 }
 
 const COMBAT_XP = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer'];
@@ -98,7 +103,7 @@ const COMBAT_XP = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magi
  *  stays (levels, worn and owned gear, finished quests, combat XP); coins and other bag items only move gear affordability. */
 export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: boolean | null): string {
   const owned = snapshot.player.owned, gear = snapshot.combat?.gear;
-  return JSON.stringify([step.id, (step.itemsRequired ?? []).map((i) => [i.nameEn, i.amount]), boostPotions(step).map((p) => gear?.inventory?.some((i) => i.name === p.nameEn)), ironman, snapshot.scope.mode, snapshot.combat?.stats,
+  return JSON.stringify([step.id, (step.itemsRequired ?? []).map((i) => [i.nameEn, i.amount]), Object.keys(POTIONS).map((p) => gear?.inventory?.some((i) => i.name === p)), ironman, snapshot.scope.mode, snapshot.combat?.stats,
     gear?.equipment, (gear?.inventory ?? []).filter((i) => gearByName.has(nameKey(i.name))), owned && [...owned.items].filter(([key]) => gearByName.has(key)),
     Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id),
     COMBAT_XP.map((s) => (snapshot.xp[s]?.known ? snapshot.xp[s].value : null))]);
@@ -106,9 +111,26 @@ export function laterFightKey(step: Step, snapshot: PlanningSnapshot, ironman: b
 
 export const completedQuests = (snapshot: PlanningSnapshot): ReadonlySet<string> => new Set(Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id));
 
+/**
+ * Evaluates the setups from the least training up and skips one that loses to a timed row even at 4 times the best XP rate timed so far:
+ * Strength alone to 76 was half of an F2P decision and never the answer. `cost` is null for a row without a full time.
+ */
+export function evaluateSetups<T>(setups: readonly EncounterSetup[], snapshot: PlanningSnapshot, evaluate: (setup: EncounterSetup) => T | null, cost: (row: T) => { train: number; total: number } | null): T[] {
+  const have = (skill: string) => (snapshot.xp[skill]?.known ? snapshot.xp[skill].value : xpForLevel(levelOf(snapshot.player, skill) ?? 1));
+  const work = setups.map((setup) => ({ setup, xp: setup.targets.reduce((n, t) => n + Math.max(0, xpForLevel(t.level) - have(t.skill)), 0) }));
+  let pace = 0, best = Infinity;
+  return work.sort((a, b) => a.xp - b.xp).flatMap(({ setup, xp }) => {
+    if (xp * pace / 4 > best) return [];
+    const row = evaluate(setup), timed = row && cost(row);
+    if (timed) best = Math.min(best, timed.total);
+    if (timed && xp) pace = Math.min(pace || Infinity, timed.train / xp);
+    return row ? [row] : [];
+  });
+}
+
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. A potion the step recommends is one more of them. */
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean } = {}): EncounterSetup[] {
-  const potions = options.currentOnly ? [] : boostPotions(step), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
+  const potions = options.currentOnly ? [] : boostPotions(step, snapshot.scope.mode === 'members' && ironman === false), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
   if (!potions.length) return own;
   const boosted = withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman);
   return [...own, ...boosted.map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${potions.map((p) => p.nameEn).join(' + ')}` }))];

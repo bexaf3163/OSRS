@@ -83,7 +83,9 @@ export interface FightMechanics {
   facts: string[];
 }
 
-const data = mechanicsJson as unknown as { protections: Record<string, string[]>; foes: Record<string, FightMechanics> };
+const data = mechanicsJson as unknown as { potions: Record<string, NonNullable<FightMechanics['boost']>>; protections: Record<string, string[]>; foes: Record<string, FightMechanics> };
 export const FIGHT_MECHANICS: Readonly<Record<string, FightMechanics>> = data.foes;
+/** Potions that raise the melee levels of any fight once they are carried. */
+export const POTIONS = data.potions;
 /** Worn items that count as a protection, by the hazard's name as the Wiki labels the attack. */
 export const PROTECTIONS: Readonly<Record<string, readonly string[]>> = data.protections;
