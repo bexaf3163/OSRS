@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { itemById } from '../../data';
+import { itemById, reclaimsJson } from '../../data';
+import { questCatalogue } from '../planning/catalogue';
 import { buildPlayerState } from '../player/playerState';
 import { planSources } from './sourceRouter';
 import { matchStrict } from '../travel/locations';
@@ -64,5 +65,22 @@ describe('untradeable items taken from an object', () => {
   it('sends the player to search the bed in Otto\'s Grotto for a Barbarian rod, for free', () => {
     const plan = planSources({ name: 'Barbarian rod', need: 1, shortage: true }, player());
     expect(plan.primary).toMatchObject({ kind: 'free', price: 0, point: { x: matchStrict("Otto's Grotto")!.x } });
+  });
+});
+
+describe('quest items a player lost', () => {
+  const after = (...questsDone: string[]) => ({ ...player(), quests: { known: true as const, value: questsDone, source: 'game' as const } });
+  const source = (name: string, ...done: string[]) => planSources({ name, need: 1, shortage: true }, after(...done)).primary;
+  it('come from the person who replaces them, not from the exchange', () => {
+    expect(source('Ghostspeak amulet', 'The Restless Ghost')).toMatchObject({ kind: 'free', price: 0, point: { x: 3148, y: 3176 }, questAccess: { quest: 'The Restless Ghost' } });
+    expect(source('Excalibur', "Merlin's Crystal")).toMatchObject({ kind: 'shop', price: 500, point: { x: 2924, y: 3404 } });
+    expect(source('Excalibur')).toBeNull(); // Nobody sells it before the quest.
+    expect(source('Dramen staff', 'Lost City')).toMatchObject({ kind: 'drop', label: expect.stringContaining('Dramen tree') });
+    expect(source("M'speak amulet", 'Monkey Madness I', 'Monkey Madness II')).toMatchObject({ kind: 'free', point: { plane: 1 } });
+    expect(source("M'speak amulet", 'Monkey Madness I')).toMatchObject({ kind: 'drop' });
+  });
+  it('name a quest of the route and the Wiki page behind them', () => {
+    const quests = new Set(questCatalogue.map((q) => q.id));
+    for (const r of reclaimsJson.items) expect([r.item, quests.has(r.quest), /^https:\/\/oldschool\.runescape\.wiki\/w\//.test(r.url)]).toEqual([r.item, true, true]);
   });
 });

@@ -111,6 +111,7 @@ export { default as portalsJson } from './generated/portals.json';
 export { default as processingJson } from './generated/processing.json';
 export { default as questMachinesJson } from './generated/questMachines.json';
 export { default as rangedGearJson } from './generated/rangedGear.json';
+export { default as reclaimsJson } from './authored/reclaims.json';
 export { default as recipesJson } from './authored/recipes.json';
 export { default as skillingJson } from './generated/skilling.json';
 export { default as slayerJson } from './generated/slayer.json';

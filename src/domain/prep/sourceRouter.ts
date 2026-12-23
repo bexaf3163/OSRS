@@ -6,10 +6,10 @@
 import type { WikiItemDetail } from '../../types';
 import { matchStrict } from '../travel/locations';
 import { nearestBankTo } from '../travel/stepPlaces';
-import { heldOf, levelOf, type PlayerState, type WorldPoint } from '../player/playerState';
+import { heldOf, levelOf, questOf, type PlayerState, type WorldPoint } from '../player/playerState';
 import { SHOP_TOWN, accessSuffix, shopAccess, shopKey, spawnAccess, type AccessState } from '../market/shopAccess';
 import { nameKey } from '../items/itemKey';
-import { fundingMethodsJson, recipesJson, stepsJson } from '../../data';
+import { fundingMethodsJson, reclaimsJson, recipesJson, stepsJson } from '../../data';
 import { purchaseCost, type PurchaseFee } from '../items/purchaseCost';
 import { SAVE_GP } from '../market/shopConstants';
 import { NOT_SOLD_PRICE } from '../market/itemPrice';
@@ -115,6 +115,22 @@ function freeGiver(name: string, here: WorldPoint | undefined): SourceOption | n
   };
 }
 
+/**
+ * Quest items the player lost and gets again from a person or place (reclaims.json), once the quest is far enough.
+ * Before, the plan sent them to the exchange, which does not sell quest items.
+ */
+interface Reclaim { item: string; from: string; x?: number; y?: number; plane?: number; quest: string; state: string; coins?: number; note?: string; url: string }
+function reclaims(name: string, here: WorldPoint | undefined, s: PlayerState): SourceOption[] {
+  return (reclaimsJson.items as Reclaim[]).filter((r) => nameKey(r.item) === nameKey(name)).flatMap((r): SourceOption[] => {
+    const done = questOf(s, r.quest) === 'DONE', note = r.note ? { note: r.note } : {};
+    // Made again on a trip without a known time: the instruction only.
+    if (r.x === undefined) return done ? [{ kind: 'drop', label: r.from, ...note }] : [];
+    const point = { x: r.x, y: r.y!, plane: r.plane!, label: r.from }, at = { point, ...(here ? { distance: dist(point, here) } : {}), ...note };
+    if (r.coins) return done ? [{ kind: 'shop', label: r.from, price: r.coins, access: 'open', ...at }] : [];
+    return [{ kind: 'free', label: `Free: ${r.from}`, price: 0, giver: true, questAccess: { quest: r.quest, state: r.state as 'started' | 'completed' }, ...at }];
+  });
+}
+
 export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
   const here = s.position.known ? s.position.value : undefined;
   const held = heldOf(s, input.name, input.manualKey);
@@ -159,7 +175,9 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
   if (giver) out.push(giver);
   const search = FREE_SEARCHES[nameKey(input.name)], sp = search ? matchStrict(search.place) : null;
   if (search && sp) out.push({ kind: 'free', label: `Free: ${search.note}`, price: 0, point: { x: sp.x, y: sp.y, plane: sp.plane, label: sp.label }, ...(here ? { distance: dist(sp, here) } : {}) });
-  const shops: SourceOption[] = [];
+  const again = reclaims(input.name, here, s);
+  out.push(...again.filter((o) => o.kind !== 'shop'));
+  const shops: SourceOption[] = again.filter((o) => o.kind === 'shop');
   for (const b of d?.buyLocations ?? []) {
     if (b.members && s.mode === 'f2p') continue;
     if (typeof b.stock === 'number' && b.stock === 0) continue;
@@ -211,7 +229,10 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
   // "Free nearby" is no farther than FREE_NEAR tiles; farther, the free one goes on a par with the shop and the exchange. A spawn gives one
   // piece per visit: for more, its respawn waits are unmeasured time, and a purchase (known time) goes first.
   const rank = (o: SourceOption): number =>
-    o.kind === 'bag' || o.kind === 'bank' ? 0 : o.access !== undefined && o.access !== 'open' ? 2.6
+    o.kind === 'bag' || o.kind === 'bank' ? 0
+      // A gift whose quest is still ahead comes after what works now (Zooknock's amulet before Monkey Madness II).
+      : o.questAccess?.state === 'completed' && questOf(s, o.questAccess.quest) !== 'DONE' ? 3.2
+      : o.access !== undefined && o.access !== 'open' ? 2.6
       : o.kind === 'drop' ? 3 : o.kind === 'make' ? 3.5 : !o.point ? 2.75
         : o.kind === 'free' ? (o.giver || (input.need <= 1 && (o.distance === undefined || o.distance <= FREE_NEAR)) ? 1 : 2.5) : 2;
   const ordered = out
