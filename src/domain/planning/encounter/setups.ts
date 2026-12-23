@@ -59,7 +59,8 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   if (!fights.length || fights.length !== stepFightCount(step) || fights.some(f => f.unmodelled.length || f.cannot || f.worstHit >= stats.hitpoints)) return null;
   const food = Math.ceil(fights.reduce((sum, f) => sum + f.food.high, 0));
   const authoredFood = stepFood(step) ?? { nameEn: 'Trout', heals: 7, amount: 0, howToGet: '' };
-  const worn = [...protection, ...kit.map(a => a.item)];
+  // A stand-in that the kit replaces is not asked for: a two-handed one and the kit's shield took each other off.
+  const worn = [...protection.filter(p => gear.equipment!.some(w => w.name === p.name)), ...kit.map(a => a.item)];
   // A bow fight shoots an arrow each attack: the quiver holds them all, like the food the fight eats.
   const ammo = gear.equipment?.find(p => p.slot === 'ammo')?.name, shots = Math.ceil(fights.reduce((sum, f) => sum + (f.shots?.high ?? 0), 0));
   const listed = Number((step.itemsRequired ?? []).find(item => item.nameEn === ammo)?.amount) || 0;

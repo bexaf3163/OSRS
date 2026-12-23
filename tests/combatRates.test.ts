@@ -120,6 +120,12 @@ describe('one engine for every combat method', () => {
     expect(methodRate(method('me-frog'), 'strength', s)?.basis).toBe('Rune scimitar');
   });
 
+  it('a worn greegree, which cannot attack, gives way to an owned weapon', () => {
+    const owned = { bankSeen: true, items: new Map([['rune scimitar', { name: 'Rune scimitar', carried: 0, noted: 0, bank: 1 }]]) };
+    const s = { ...state({ attack: 70, strength: 70, defence: 70, hitpoints: 70 }, [[4031, 'Karamjan monkey greegree', 'weapon']]), owned, mode: 'members' as const };
+    expect(methodRate(method('me-frog'), 'attack', s)?.basis).toBe('Rune scimitar');
+  });
+
   it('a Slayer plan asks for the best owned weapon that its time counts, and a new whip renews the plan', () => {
     const owned = (...names: string[]) => ({ bankSeen: true, items: new Map(names.map((name) => [nameKey(name), { name, carried: 0, noted: 0, bank: 1 }])) });
     const s = (...names: string[]) => ({ ...state({ attack: 79, strength: 83, defence: 79, hitpoints: 82, slayer: 69 }, []), owned: owned(...names), bankSeen: true, mode: 'members' as const });

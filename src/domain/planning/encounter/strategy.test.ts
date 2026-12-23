@@ -405,6 +405,15 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon'))).toBe(true);
   });
 
+  it('asks for no stand-in weapon that the kit replaces', () => {
+    // Knight Waves: the Rune 2h sword stand-in and the Rune kiteshield of the kit took each other off.
+    const giants: Step = { ...fight, id: 'S99-08', foes: ['Moss giant'] };
+    const input = fixture(60, 500_000, ['Shortbow'], ['Rune 2h sword']);
+    const kits = encounterSetups(giants, input.snapshot, input.prices, false).map((s) => (s.step.itemsRequired ?? []).filter((i) => i.equip).map((i) => gearPieceByName(i.nameEn)!));
+    expect(kits.length).toBeGreaterThan(0);
+    expect(kits.some((kit) => kit.some((p) => p.twoHanded) && kit.some((p) => p.slot === 'shield'))).toBe(false);
+  });
+
   it('does not offer the two-handed weapon that such a step would take off again', () => {
     // While Guthix Sleeps: Staff of earth and Sulphur blades replaced each other for 570 turns.
     const mixed: Step = { ...fight, id: 'S99-05', foes: ['Vyrewatch', 'Moss giant'] };

@@ -33,6 +33,6 @@ export function ownedOthers(owned: { items: ReadonlyMap<string, { carried?: numb
   }));
   return out;
 }
-/** A weapon without a melee hit (a bow, a trident): a melee estimate never uses it. */
+/** A weapon without a melee hit (a bow, a trident, a greegree, whose Wiki speed is -1): a melee estimate never uses it. */
 export const shootsOnly = (piece: GearPiece | null | undefined): boolean =>
-  Boolean(piece) && (piece!.attack.ranged > Math.max(0, piece!.attack.stab, piece!.attack.slash, piece!.attack.crush) || Boolean(piece!.category?.startsWith('powered')));
+  Boolean(piece) && (piece!.attack.ranged > Math.max(0, piece!.attack.stab, piece!.attack.slash, piece!.attack.crush) || Boolean(piece!.category?.startsWith('powered')) || (piece!.speed ?? 1) <= 0);
