@@ -87,6 +87,17 @@ describe('complete encounter strategy comparison', () => {
     expect(result.encounter?.reasons.join(' ')).toContain('Train attack to 26');
     expect(result.preparationMinutes?.typical).toBeLessThan(10);
   });
+  it('counts the coins at hand that a costly kit uses as time, by the share of them it takes', () => {
+    // While Guthix Sleeps: 13.5 million gp of gear saved 6 minutes. The cowhide price is what a minute of earning is worth.
+    const rune = Object.fromEntries(['Rune scimitar', 'Rune chainbody', 'Rune platelegs', 'Rune full helm', 'Rune kiteshield', 'Amulet of power'].map((name) => [name, { buy: 5_000_000 }]));
+    const pick = (coins: number, cowhide: object) => createTacticalResolver({ ...fixture(40, coins), prices: fakePrices({ Trout: { buy: 10 }, ...rune, ...cowhide }) })
+      .resolve({ ...fight, foes: ['Greater demon'] }, 'test').encounter?.reasons[0];
+    const hides = { Cowhide: { sell: 150 } };
+    expect(pick(40_000_000, {})).toContain('Rune scimitar');
+    expect(pick(40_000_000, hides)).toContain('Train attack');
+    expect(pick(2_000_000_000, hides)).toContain('Rune scimitar');
+  });
+
   it('trains with almost no GP when no supported funding method can finance a useful upgrade', () => {
     const result = createTacticalResolver(fixture(20, 0)).resolve(fight, 'test');
     expect(result.action).toMatchObject({ kind: 'TRAIN', id: expect.stringContaining(':TRAIN:attack:') });

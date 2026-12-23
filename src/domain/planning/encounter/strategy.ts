@@ -13,6 +13,8 @@ import { xpForLevel } from '../../player/xp';
 import type { TrainingCandidate } from '../training';
 import { encounterSetups, type EncounterSetup } from './setups';
 import { safetyBlockers } from '../../prep/prepPlan';
+import { coinsPerMinute } from '../../market/lootValue';
+import { EARN_CAP } from '../../combat/kitPick';
 
 export interface EncounterFrame extends TacticalFrame {
   encounter: { work: Minutes; reasons: readonly string[]; uncertain: boolean };
@@ -46,6 +48,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
       train: () => null, gather: input.gather, earn: required => input.earn(execution, required, frame.budget, goalId) });
     return { ...frame, action };
   }
+  const rate = coinsPerMinute(input.prices, snapshot.scope.mode);
   function evaluate(setup: EncounterSetup) {
     // Raising only the planned skills enables their later purchase; the copied state still owns/wears ONLY real items.
     const future = setup.targets.length ? { ...snapshot, player: { ...snapshot.player, levels: { ...snapshot.player.levels,
@@ -85,7 +88,11 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     const preparation = sumMinutes(parts);
     const total = sumMinutes([preparation, setup.fight]);
     const actual = active ?? supplies;
-    return { setup, action, actual, preparation, total, gp: required, unmeasuredXp, unknown: parts.filter(part => !part).length,
+    const coins = budget.liquid.amount ?? 0, spent = Math.min(required ?? 0, coins);
+    return { setup, action, actual, preparation, total, gp: required,
+      // Coins at hand were earned too, past the half hour that a kit may cost and by the share of them it takes:
+      // 13.5 of 14.7 million gp to save 6 minutes lose to 3,000 gp, but a rich player buys instead of training.
+      coinTime: rate && coins ? Math.max(0, spent - EARN_CAP[snapshot.scope.mode]) / rate * (spent / coins) : 0, unmeasuredXp, unknown: parts.filter(part => !part).length,
       known: setup.fight.typical + parts.reduce((sum, part) => sum + (part?.typical ?? 0), 0) };
   }
   const baseline = encounterSetups(step, snapshot, input.prices, input.ironman, { currentOnly: true });
@@ -101,13 +108,13 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   // then fewer unknown parts, then known minutes.
   const check = (row: typeof rows[number]) => Number(row.action?.kind === 'VERIFY' || row.action?.kind === 'MANUAL_WAIT');
   rows.sort((a, b) => Number(!a.total) - Number(!b.total) || check(a) - check(b) || a.unmeasuredXp - b.unmeasuredXp || a.unknown - b.unknown
-    || (a.total?.typical ?? a.known) - (b.total?.typical ?? b.known)
+    || (a.total?.typical ?? a.known) + a.coinTime - (b.total?.typical ?? b.known) - b.coinTime
     || (a.gp ?? Infinity) - (b.gp ?? Infinity) || a.setup.label.localeCompare(b.setup.label));
   const chosen = rows[0];
   if (!chosen) return null;
   const describe = (row: typeof chosen) => `${row.setup.label}: ${row.preparation ? `${row.preparation.fast.toFixed(1)}–${row.preparation.slow.toFixed(1)} min preparation/travel` : 'preparation/travel time unknown'} + ${row.setup.fight.fast.toFixed(1)}–${row.setup.fight.slow.toFixed(1)} min combat${row.gp === null ? '; cost unknown' : `; ${row.gp} gp required including reserves`}`;
   const unknown = rows.filter(r => !r.total);
-  const reasons = [`Combat strategy: ${chosen.setup.label}. ${chosen.total ? 'Lowest estimated complete time among costed safe alternatives.' : 'Time comparison incomplete; verify the unpriced parts.'}`,
+  const reasons = [`Combat strategy: ${chosen.setup.label}. ${chosen.total ? 'Lowest estimated complete time among costed safe alternatives, counting the coins they use.' : 'Time comparison incomplete; verify the unpriced parts.'}`,
     ...(!current ? ['Current equipment: the conservative food estimate does not fit the encounter inventory.'] : []),
     describe(chosen), ...rows.filter(r => r !== chosen).slice(0, 3).map(describe),
     ...(chosen.setup.targets.length ? ['Training pace and later kit changes are phased forecasts; each phase is checked again against observed levels and possessions.'] : []),
