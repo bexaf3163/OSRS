@@ -52,6 +52,13 @@ export function withHourlyCoins(m: TrainingMethod, prices: PriceView | null | un
   return { ...m, costPerHour: Math.round(cost), lootPerHour: Math.round(loot), marketNetPerHour: Math.round(loot - cost), ...(costName ? { costName } : {}) };
 }
 
+/** Each method with the version it must earn for first, and after the sort the better of the two. */
+export const withEarnFirst = (methods: readonly TrainingMethod[]): TrainingMethod[] => methods.flatMap((m) => (m.earnFirst ? [m, m.earnFirst] : [m]));
+export const onePerMethod = <V extends { method: TrainingMethod }>(sorted: V[]): V[] => {
+  const seen = new Set<string>();
+  return sorted.filter((v) => !seen.has(v.method.id) && seen.add(v.method.id));
+};
+
 /** A known loss of coins against a known break-even or gain, both weighed against the coin rate; without prices nothing is judged. */
 export const losesTo = (loser: TrainingMethod, other: TrainingMethod, coinRate: number | null): boolean => {
   // A free method without a rate (Camdozaal) is no plan to swap a paid one for (owner: a method must make sense).

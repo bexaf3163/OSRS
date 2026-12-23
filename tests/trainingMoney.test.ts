@@ -59,6 +59,14 @@ describe('what the money allows', () => {
       expect(advice(order, state(), board).best?.method.id).toBe('costly');
     }
   });
+  it('weighs one method in two versions, the batch at hand and the one to earn for, and lists it once', () => {
+    const full = method('smelt', { ...rich, id: 'smelt', name: 'Full bag', xph: [100000, 100000], needs: [{ type: 'item', name: 'Test ore', count: 10 }] });
+    const small = method('smelt', { name: 'Small batch', xph: [10000, 10000], costPerHour: 0, lootPerHour: 0, earnFirst: full });
+    const at = (cowhide: number) => advice([small], state(), prices({ 'Test ore': 100 }, { Cowhide: cowhide }));
+    expect(at(100).best?.method.name).toBe('Full bag');
+    expect(at(100).others).toEqual([]);
+    expect(advice([small], state(), prices({ 'Test ore': 100 }, {})).best?.method.name).toBe('Small batch');
+  });
   it('a first batch cut to the coins at hand is no proof of breaking even', () => {
     const paid = method('paid', { xph: [100000, 100000], cost: 'cost', costPerHour: 300000, lootPerHour: 0 });
     const cheap = method('cheap', { xph: [5000, 5000], cost: 'cost', costPerHour: 100, lootPerHour: 0 });

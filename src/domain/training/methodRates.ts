@@ -45,6 +45,8 @@ export interface ModelRate {
   batchActions?: number;
   /** The first batch is cut to the coins at hand, so its small hourly cost is no proof of breaking even (losesTo). */
   walletCapped?: true;
+  /** The faster recipe or fuller bag that the coins at hand do not buy: the router weighs it with the time to earn the gap. */
+  earnFirst?: ModelRate;
   /** Expected inputs per XP action; initialReserve covers an unread partly used first unit. Tools/staff are excluded. */
   consumables?: (Consumption & { name: string; anyOf?: string[] })[];
   /** What the cost is spent on, when it is not arrows (Ranged) or runes (Magic): "feathers". */
