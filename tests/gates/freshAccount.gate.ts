@@ -18,6 +18,8 @@ import type { CommittedDecision, Minutes, PlanningSnapshot } from '../../src/dom
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
 import { bestEarnRate, earnAction, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
 import { herbRun } from '../../src/domain/training/cropRuns';
+import { netCoinsPerHour } from '../../src/domain/training/trainingGoal';
+import { personalize, trainingMethods } from '../../src/domain/training/trainingRouter';
 import { GAME_SLOT, gearData, gearPieceByName } from '../../src/domain/combat/gearAdvisor';
 import { nameKey } from '../../src/domain/items/itemKey';
 import { combatLevel, levelForXp, sideXp, xpForLevel } from '../../src/domain/player/xp';
@@ -246,6 +248,9 @@ function play(mode: GameMode, start?: Start) {
           const gain = Math.max(0, xpForLevel(Number(m[2])) - xp[m[1]]);
           xp[m[1]] += gain;
           for (const [skill, side] of Object.entries(sideXp(m[1], gain))) xp[skill] = (xp[skill] ?? 0) + Math.floor(side);
+        // The method choice counts these coins as time saved (coinTimeShare), so the account gets them.
+        const [used] = personalize(trainingMethods.filter(x => a.id.endsWith(`:${x.id}`)), m[1], player, prices);
+        coins += Math.max(0, Math.round((used ? netCoinsPerHour(used) ?? 0 : 0) * (a.time?.typical ?? 0) / 60));
         }
         const e = /then earn ([\d,]+) gp/.exec(a.title);
         if (e) coins += Number(e[1].replace(/,/g, ''));
@@ -277,7 +282,7 @@ function play(mode: GameMode, start?: Start) {
   // The app runs the same decision on every game update, so this is also its delay for this route.
   const ms = decisionMs.sort((a, b) => a - b), at = (q: number) => Math.round(ms[Math.floor(q * (ms.length - 1))] ?? 0);
   console.log(`Route gate (${mode}) decision time: p50 ${at(0.5)} ms, p95 ${at(0.95)} ms, max ${at(1)} ms`);
-  console.log(`Route gate (${mode}) planned action time: ${(routeMinutes / 60).toFixed(1)} h`);
+  console.log(`Route gate (${mode}) planned action time: ${(routeMinutes / 60).toFixed(1)} h, ${coins} gp left`);
   const earned = [...new Set(log.filter(l => l.includes(' | EARN | ')).map(l => l.split(' | ')[2].replace(/^Earn [\d,]+ gp: /, '')))];
   console.log(`Route gate (${mode}) earned with: ${earned.join(', ') || 'nothing'}.`);
   // GATE_LOG=<file> keeps the whole turn log for diagnosis.
