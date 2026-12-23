@@ -68,3 +68,12 @@ describe('what unfinished prerequisites leave held', () => {
     expect(prerequisiteKeepsakes(quest, () => true)).toEqual([]);
   });
 });
+
+it('a later quest that needs the Anti-dragon shield comes after Dragon Slayer I, which lets it be worn', async () => {
+  const { questPrerequisites } = await import('../../src/domain/planning/catalogue');
+  const { allSteps } = await import('../../src/data');
+  const { nameKey } = await import('../../src/domain/items/itemKey');
+  const later = allSteps.filter((s) => s.id !== 'S5-08' && s.itemsRequired?.some((i) => i.nameEn === 'Anti-dragon shield'));
+  expect(later.map((s) => s.title)).toContain('Barbarian Training');
+  expect(later.filter((s) => !questPrerequisites(s.title).has(nameKey('Dragon Slayer I'))).map((s) => s.title)).toEqual([]);
+});

@@ -39,7 +39,11 @@ export interface QuestFact {
   length: string | null;
   source: { url: string; revision: number; retrievedAt: string };
 }
-export const questCatalogue = questFactsJson.items as unknown as readonly QuestFact[];
+// Quests the plan needs first though the Wiki card does not list them. The mithril dragons need the Anti-dragon shield, which is worn
+// only once Dragon Slayer I has started (https://oldschool.runescape.wiki/w/Anti-dragon_shield); without it the quest had no time.
+const GEAR_QUESTS: Record<string, readonly string[]> = { 'Barbarian Training': ['Dragon Slayer I'] };
+export const questCatalogue: readonly QuestFact[] = (questFactsJson.items as unknown as readonly QuestFact[]).map(q => (GEAR_QUESTS[q.id]
+  ? { ...q, requirements: { ...q.requirements, quests: [...q.requirements.quests, ...GEAR_QUESTS[q.id]] } } : q));
 
 const prerequisitesOf = new Map<string, ReadonlySet<string>>();
 /** Every prerequisite of a quest, however deep, by name key: the quests finished before it is reached. */
