@@ -7,12 +7,14 @@ import { coinsPerMinute, coinTimeShare, ZERO_SHARE } from '../src/domain/market/
 import { buildPlayerState } from '../src/domain/player/playerState';
 import { emptyProgress } from '../src/domain/persistence/progress';
 import { fakePrices } from './funding/helpers';
+import { nameKey } from '../src/domain/items/itemKey';
 import { questCatalogue } from '../src/domain/planning/catalogue';
 import { SKILL_NAMES } from '../src/domain/training/skillTrack';
 import { methodPoint } from '../src/domain/training/methodStep';
 import { levelForXp, xpForLevel } from '../src/domain/player/xp';
 
-const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+const table = JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices;
+const prices = fakePrices(table);
 const net = (m: PathLeg['method']) => m.marketNetPerHour
   ?? (m.costPerHour === null || (m.costPerHour === undefined && m.cost === 'cost') ? null : (m.lootPerHour ?? 0) - (m.costPerHour ?? 0));
 // The plus-or-zero rule (owner, 2026-11-23): a loss under ZERO_SHARE of the coin rate is break-even.
@@ -66,6 +68,23 @@ describe('Members training plans from 1 to 99 never slow down from one leg to th
     expect(advice.time).not.toBeNull();
     expect(slowerLegs(advice.path)).toEqual([]);
     expect(unusableLegs(advice.path, 'members')).toEqual([]);
+  });
+});
+
+// With few coins the first batch is cut to the wallet: Crafting, Smithing and Herblore plans lost coins while an earning method was open.
+describe('a small wallet does not make a plan lose coins while an earning method is open', () => {
+  const stock = new Map(Object.keys(table).map((name) => [nameKey(name), { name, carried: 0, noted: 0, bank: 0 }]));
+  const cases = (['f2p', 'members'] as const).flatMap((mode) => (mode === 'f2p' ? SKILLS : (SKILL_NAMES as readonly string[]).filter((s) => s !== 'hitpoints')).map((skill) => [mode, skill] as const));
+  it.each(cases)('%s %s', (mode, skill) => {
+    const lost: string[] = [];
+    for (const level of [10, 20, 30, 40, 50, 60, 70, 80, 90]) for (const coins of [500, 2000, 10_000]) {
+      const state = buildPlayerState({ mode, connected: true, player: 'P', progress: emptyProgress(), questsDone: questCatalogue.filter((q) => mode === 'members' || !q.members).map((q) => q.id),
+        stats: Object.fromEntries((SKILL_NAMES as readonly string[]).map((s) => [s, level])), owned: { bankSeen: true, items: stock }, gear: { equipment: [], inventory: [], coins, bankCoins: 0 } } as never);
+      const { best, others } = adviseTraining({ skill, target: Math.min(99, level + 9), state, mode, prices } as never);
+      const earner = others.find((v) => v.status !== 'LOCKED' && v.method.xph && !v.method.coinsUnknown && (net(v.method) ?? -1) >= 0);
+      if (best && earner && !best.method.paid && losing(best.method, mode)) lost.push(`${level} with ${coins} gp: ${best.method.name}, not ${earner.method.name}`);
+    }
+    expect(lost).toEqual([]);
   });
 });
 
