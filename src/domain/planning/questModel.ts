@@ -19,6 +19,8 @@ export interface QuestModelAdapters {
     executionStep?: Step;
     reasons?: readonly string[];
     uncertain?: boolean;
+    /** See ObjectiveEvaluation.ahead. */
+    ahead?: number;
   };
   /** Remaining quest work and actual route cost are separate, each included once. Unknown remains null. */
   work(step: Step, goal: QuestFact, projection: Projection): Minutes | null;
@@ -182,7 +184,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       cost: { prepare, travel, work,
         banking: noTime(), exchange: noTime(), switching: noTime() }, effects,
       ...(comparisonCost ? { comparisonCost } : {}),
-      confidence: prepare && travel && work && !prepared.uncertain ? 'MEDIUM' : 'LOW', hardBlocked: false };
+      confidence: prepare && travel && work && !prepared.uncertain ? 'MEDIUM' : 'LOW', hardBlocked: false, ahead: prepared.ahead };
   }
 
   function remainingExpression(projection: Projection): CostExpression | null {

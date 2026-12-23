@@ -139,6 +139,8 @@ export interface ObjectiveEvaluation {
   /** Actual game/partner/safety blocker; it is never subject to preference hysteresis. */
   hardBlocked: boolean;
   comparisonCost?: CostExpression;
+  /** Minutes of training for a later fight of this goal, which `cost` leaves out: other quests wait for it too. */
+  ahead?: number;
 }
 export interface PlannerModel {
   objectiveIds: readonly string[];

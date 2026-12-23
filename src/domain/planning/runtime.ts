@@ -196,6 +196,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           const regenerating = fights.some(fight => remaining.has(fight.id) && modelsRegeneration(fight));
           const proven = (key: string) => (ASSESSED.has(key) && met) || (key === 'regeneration' && met && regenerating) || (ESCAPABLE.has(key) && escaped);
           return {
+            ahead: Math.max(0, ...fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => trainingToWin(fight)?.typical ?? 0)),
             action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
             ...(frame.encounter ? { executionStep: frame.step, reasons: frame.encounter.reasons, uncertain: frame.encounter.uncertain } : {}),
             capabilities: Object.fromEntries((goal.requirements.capabilities ?? []).map(key => [key, proven(key) ? 'met' : 'unknown'] as const)),

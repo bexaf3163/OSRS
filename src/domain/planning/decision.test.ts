@@ -38,6 +38,18 @@ describe('canonical decision and source isolation', () => {
     expect(decide(snapshot(), model)?.alternatives[0]).toMatchObject({ id: 'slow', comparisonReason: expect.stringContaining('minutes') });
   });
 
+  it('lets a long goal go first only when it saves more than 5% of its own time, later fight training included', () => {
+    // Song of the Elves (86 h) went before dozens of 1 h quests to save 1.6 h of 290.
+    const first = (saves: number, own: number, ahead = 0) => {
+      const short = (done: ReadonlySet<string>) => 1000 - (done.has('long') ? saves : 0);
+      const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: (id, p) => (id === 'long' ? { ...evaluation(id, own), ahead } : evaluation(id, short(p.completed))),
+        remaining: (p) => minutes((p.completed.has('long') ? 0 : own) + (p.completed.has('short') ? 0 : short(p.completed))) };
+      return decide(snapshot(), model)?.objectiveId;
+    };
+    expect([first(100, 5000), first(400, 5000)]).toEqual(['short', 'long']);
+    expect([first(20, 1000), first(20, 1000, 2000)]).toEqual(['long', 'short']);
+  });
+
   it('prefers a ready early Members quest within the margin of the fastest route', () => {
     const model: PlannerModel = { objectiveIds: ['fast', 'A Taste of Hope'], evaluate: id => evaluation(id, id === 'fast' ? 2 : 20), remaining: () => minutes(0) };
     expect(decide(snapshot(), model)?.objectiveId).toBe('A Taste of Hope');

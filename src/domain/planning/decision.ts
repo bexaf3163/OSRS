@@ -120,6 +120,16 @@ function compareOwn(a: ObjectiveEvaluation, b: ObjectiveEvaluation): number {
   return ua - ub || ka - kb;
 }
 
+/**
+ * Every quest behind a long goal waits for it, so it goes first only when that saves the whole route more than this share of its own time:
+ * Song of the Elves (86 h) went before dozens of quests of about 1 h to save 1.6 h.
+ */
+const DELAY_SHARE = 0.05;
+function compareRows(a: Estimate & { value: ObjectiveEvaluation }, b: Estimate & { value: ObjectiveEvaluation }): number {
+  const score = (row: typeof a) => row.estimate!.typical + DELAY_SHARE * (ownCost(row.value)[1] + (row.value.ahead ?? 0));
+  return a.estimate && b.estimate ? score(a) - score(b) : compareEstimates(a, b);
+}
+
 /** Two quest horizons; a bounded shortlist avoids a graph search on every observation. */
 /** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped; Monkey Madness I for the dragon scimitar, owner 2026-12-20), and the extra route time they may cost. */
 const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons', 'Monkey Madness I'], EARLY_MARGIN = 0.1;
@@ -146,7 +156,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   });
   // Beam search (brief 08): the second horizon re-estimates the whole remaining route once per pair, so only the best few
   // executable objectives, the running one and an owner lock look one quest further; the rest keep their one-step estimate.
-  const beam = new Set(scored.filter(row => row.after).sort((a, b) => compareEstimates(a, b) || compareOwn(a.value, b.value)).slice(0, BEAM).map(row => row.value.objectiveId));
+  const beam = new Set(scored.filter(row => row.after).sort((a, b) => compareRows(a, b) || compareOwn(a.value, b.value)).slice(0, BEAM).map(row => row.value.objectiveId));
   for (const id of [options.previous?.objectiveId, options.lockedObjectiveId]) if (id) beam.add(id);
   for (const row of scored) {
     const { value, after, cost, costExpression } = row;
@@ -169,7 +179,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   if (constrained && !scored.length) return null;
   // Reliable executable work outranks an unrelated unknown/partner check. Explicit locks can still request a check.
   const priority = (v: ObjectiveEvaluation) => v.activeAction.kind === 'MANUAL_WAIT' ? 2 : v.activeAction.kind === 'VERIFY' ? 1 : 0;
-  scored.sort((a, b) => priority(a.value) - priority(b.value) || compareEstimates(a, b)
+  scored.sort((a, b) => priority(a.value) - priority(b.value) || compareRows(a, b)
     || compareOwn(a.value, b.value) || compareId(a.value.objectiveId, b.value.objectiveId));
   // Owner 2026-12-16: the first Members hours reach the early quests before Grandmaster and heavy Master boss quests. A ready early quest,
   // or one it needs, with a known time wins while the whole route stays within EARLY_MARGIN of the fastest choice.
@@ -199,6 +209,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
     && !(row.estimate && estimate) && !comparableKnown(row.expression, chosen.expression) && (row.expression?.known.fast ?? 0) < bound);
   const ordered = [chosen, ...scored.filter(row => row !== chosen)];
   const total = (row: typeof chosen) => row.estimate ? Math.round(row.estimate.typical) : null;
+  const least = Math.min(...scored.filter(row => !priority(row.value)).map(row => total(row) ?? Infinity));
   const candidates = ordered.map((row, index): CandidateRow => {
     const parts = Object.entries(row.value.cost) as [string, Minutes | null][];
     const unknown = parts.filter(([, m]) => !validMinutes(m)).map(([key]) => key);
@@ -210,10 +221,12 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
         : row === incumbent && row !== scored[0] ? 'Chosen: current objective kept; nothing else is clearly faster'
         : row === preferred ? 'Chosen: an early Members quest, or one it needs, within ' + Math.round(EARLY_MARGIN * 100) + '% of the fastest route'
         : priority(row.value) > 0 ? `Chosen: no objective is ready to do yet. First: ${row.value.activeAction.title}`
-        : total(row) !== null ? `Chosen: lowest known total time (about ${total(row)} min to finish the open quests)`
+        : total(row) !== null ? total(row)! > least ? `Chosen: about ${total(row)} min to finish the open quests; a longer goal first would save only ${total(row)! - least} min`
+          : `Chosen: lowest known total time (about ${total(row)} min to finish the open quests)`
         : comparableUnmeasured ? `Chosen: lowest known time (about ${Math.round(row.expression!.known.typical)} min); unmeasured quests are assumed to cost the same either way`
         : `Chosen with no full time comparison: fewest unknown parts (${row.expression?.unresolved.length ?? 'all'}), then the lowest known minimum (about ${knownMinutes} min)`)
       : priority(row.value) > priority(chosen.value) ? `${row.value.activeAction.kind === 'MANUAL_WAIT' ? 'Blocked' : 'Needs a check first'}: ${row.value.activeAction.title}`
+      : total(row) !== null && total(chosen) !== null && total(row)! < total(chosen)! ? `Saves only ${total(chosen)! - total(row)!} min in total, but takes about ${knownMinutes} min before the other quests`
       : total(row) !== null && total(chosen) !== null ? `Slower: about ${total(row)} min in total, against ${total(chosen)} min`
       : comparableKnown(row.expression, chosen.expression) && Math.round(row.expression!.known.typical) === Math.round(chosen.expression!.known.typical)
         ? `Same known total as the choice (about ${Math.round(row.expression!.known.typical)} min); ranked lower by its own time (${unknown.length ? `unknown ${unknownWords}` : `${knownMinutes} min`})`
