@@ -124,8 +124,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // A fight planned with Piety trains Prayer to it once Knight Waves has opened it.
   const piety = openPrayer('attack', { prayer: 99, defence: 99 }, questsDone)!;
   const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => Math.max(FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0, FIGHT_MECHANICS[foe.name]?.boost?.prayers === piety.name ? piety.level : 0)));
-  // A spell cast in the foe's reach needs its Magic level the same way: Barbarian Training bought its whole kit at Magic 47 for Earth Wave (70).
-  const magicLevel = Math.max(0, ...stepFightFoes(step).map((foe) => ALL_SPELLS.find((s) => s.name === FIGHT_MECHANICS[foe.name]?.spell)?.level ?? 0));
+  // The spell of a fight needs its Magic level the same way: Barbarian Training bought its whole kit at Magic 47 for Earth Wave (70).
+  const magicLevel = Math.max(0, ...stepFightFoes(step).map((foe) => ALL_SPELLS.find((s) => s.name === (FIGHT_MECHANICS[foe.name]?.spell ?? FIGHT_MECHANICS[foe.name]?.safespot?.spell))?.level ?? 0));
   const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic'] ?? 1));
   const stats = { ...observedStats, ...Object.fromEntries(first.map((t) => [t.skill, t.level])) };
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).

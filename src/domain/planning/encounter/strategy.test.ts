@@ -331,7 +331,7 @@ describe('a safespot spell fight', () => {
       owned: { bankSeen: true, items: new Map() }, gear, position: { x: 3222, y: 3218, plane: 0 } } as never);
     const snapshot = { scope: { characterId: 'Test', mode: 'members', gameSessionId: 't', snapshotRevision: 1 }, player, combat: { stats, gear }, quests: {}, xp: {} } as unknown as PlanningSnapshot;
     const setups = encounterSetups(allSteps.find((s) => s.id === 'S7-03')!, snapshot, prices, false, {});
-    expect(setups[0]).toMatchObject({ label: 'Train magic to 35', targets: [{ skill: 'magic', level: 35 }] });
+    expect(setups[0]).toMatchObject({ label: 'Train Magic to 35, then Current equipment', targets: [{ skill: 'magic', level: 35 }] });
   });
 });
 
@@ -432,6 +432,17 @@ describe('a shield the fight must wear', () => {
     const setups = encounterSetups(training, input.snapshot, input.prices, false);
     expect(setups.length).toBeGreaterThan(0);
     expect(setups.every((s) => s.targets.some((x) => x.skill === 'magic' && x.level >= 70))).toBe(true);
+  });
+
+  it('trains Magic to a spell cast from a safe spot too', async () => {
+    // Dream Mentor mixes melee fights with Fire Blast (Magic 59) from a safe spot: below 59 no training plan covered both.
+    const { allSteps } = await import('../../../data');
+    const mentor = allSteps.find((s) => s.id === 'S9-135')!;
+    const input = fixture(80, 50_000_000, ['Dragon scimitar', 'Rune kiteshield', 'Rune platebody', 'Rune platelegs', 'Rune full helm'], []);
+    input.snapshot.combat!.stats!.magic = 50;
+    const setups = encounterSetups(mentor, input.snapshot, input.prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    expect(setups.every((s) => s.targets.some((x) => x.skill === 'magic' && x.level >= 59))).toBe(true);
   });
 
   it('keeps the worn weapon when another one is only as fast', async () => {

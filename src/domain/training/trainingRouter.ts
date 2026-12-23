@@ -27,7 +27,7 @@ import { rangedEquipment, rangedNeeds, RANGED_WATCH, withArrow } from '../combat
 import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../combat/magicPlan';
 import { STYLE_GEAR } from '../combat/styleGear';
 import { heldProducts, PROCESSING } from './processingRates';
-import { canWear, gearData, gearPieceByName, levelsOf, type Levels } from '../combat/gearAdvisor';
+import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, type Levels } from '../combat/gearAdvisor';
 import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
 import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
@@ -364,8 +364,9 @@ function wearable(state: PlayerState, lv: Levels, quests: Set<string> | undefine
 
 /**
  * The melee kit of a trainer through the one kit rule of every style (pickKit): per slot the best owned piece is worn and, with
- * known coins and prices, a better amulet or armour piece is bought after the method's own supplies. Pieces rank by melee
- * strength, then attack, then total defence. Weapons are only worn here; buying one is the shared upgrade evaluator's job.
+ * known coins and prices, a better amulet or armour piece is bought after the method's own supplies. Weapons rank by damage
+ * per second, as on the Gear page (by strength alone a slow Rune 2h sword beat a scimitar), then pieces by melee strength,
+ * then attack, then total defence. Weapons are only worn here; buying one is the shared upgrade evaluator's job.
  * Unknown levels or worn gear leave the authored needs.
  */
 const meleeKits = new WeakMap<object, WeakMap<PlayerState, Map<number | null, ReturnType<typeof pickKit>>>>();
@@ -382,18 +383,18 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
   byState.set(state, kits);
   if (!kits.has(budget)) {
     const lv = levelsOf(Object.fromEntries(Object.entries(state.levels).flatMap(([skill, value]) => value.known ? [[skill, value.value]] : [])));
-    const twoHanded = gearPieceByName(state.equipment.weapon ?? '')?.twoHanded;
     const usable = wearable(state, lv, state.quests.known ? new Set(state.quests.value) : undefined);
-    kits.set(budget, pickKit({
-      slots: (['weapon', 'neck', 'head', 'body', 'legs', 'shield', 'hands', 'feet'] as const).filter(slot => slot !== 'shield' || !twoHanded)
-        .map(slot => ({ slot, names: usable.get(slot) ?? [], wearOnly: ['weapon', 'hands', 'feet'].includes(slot) })),
-      rank: name => { const p = gearPieceByName(name)!; return [p.strength, Math.max(p.attack.stab, p.attack.slash, p.attack.crush), p.defence.stab + p.defence.slash + p.defence.crush]; },
+    const kitOf = (slots: readonly string[]) => pickKit({
+      slots: slots.map(slot => ({ slot, names: usable.get(slot) ?? [], wearOnly: ['weapon', 'hands', 'feet'].includes(slot) })),
+      rank: name => { const p = gearPieceByName(name)!; return [p.slot === 'weapon' ? meleeValue(lv, p, null) : 0, p.strength, Math.max(p.attack.stab, p.attack.slash, p.attack.crush), p.defence.stab + p.defence.slash + p.defence.crush]; },
       // A worn piece is owned: total counts the bag and bank only, and is 0 rather than unknown once the bank was read.
       owned: name => { const h = heldExact(state, name); return (h.total ?? 0) + h.equipped > 0; },
       // Once the bank was opened, a piece it did not report is not owned, as the Gear advisor reads it.
       price: name => (state.owned?.bankSeen && heldOf(state, name).presence !== 'PRESENT' ? prices?.buy(name)?.price ?? null : null),
       budget,
-    }));
+    });
+    const weapon = kitOf(['weapon']), hand = weapon[0]?.name ?? state.equipment.weapon ?? '';
+    kits.set(budget, [...weapon, ...kitOf(['neck', 'head', 'body', 'legs', ...(gearPieceByName(hand)?.twoHanded ? [] : ['shield']), 'hands', 'feet'])]);
   }
   const kit = kits.get(budget)!;
   return [
