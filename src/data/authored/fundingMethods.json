@@ -14939,6 +14939,130 @@
       ]
     },
     {
+      "id": "waterbirth-dagannoth-fremennik-shield",
+      "title": "Kill Waterbirth dagannoth for a Fremennik shield",
+      "family": "combat",
+      "access": "members",
+      "repeatable": false,
+      "supplyOnly": true,
+      "summary": "Level 90 dagannoth in the entrance hall of the Waterbirth Island Dungeon drop a Fremennik shield 3 in 128 kills; The Fremennik Exiles makes it into V's shield.",
+      "requirements": [
+        {
+          "kind": "quest",
+          "quest": "The Fremennik Trials",
+          "state": "complete"
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": {
+            "id": 3758,
+            "name": "Fremennik shield"
+          },
+          "qty": 1,
+          "chance": [
+            3,
+            128
+          ]
+        }
+      ],
+      "rate": {
+        "unit": "kill",
+        "perHour": {
+          "slow": 30,
+          "typical": 45,
+          "fast": 60
+        },
+        "basis": "combat-model",
+        "assumes": "No published kill rate: the combat model times the kills with your gear; the fallback is the walker pace."
+      },
+      "trip": {
+        "bagSlots": 28,
+        "overheadSeconds": 180,
+        "note": "The free boat with Jarvald both ways and the walk to the dungeon; the 3 minutes are an estimate."
+      },
+      "spot": {
+        "x": 2620,
+        "y": 3686,
+        "plane": 0,
+        "label": "Jarvald in Rellekka"
+      },
+      "bank": {
+        "x": 2725,
+        "y": 3492,
+        "plane": 0,
+        "label": "Seers' Village Bank"
+      },
+      "saleSeconds": 0,
+      "risk": "medium",
+      "intensity": "moderate",
+      "marketDependence": "The shield cannot be traded; only the food is bought.",
+      "combat": {
+        "foe": "Dagannoth (Waterbirth Island)",
+        "versions": [
+          "Level 90"
+        ],
+        "food": [
+          "Trout",
+          "Salmon",
+          "Tuna",
+          "Lobster",
+          "Swordfish"
+        ]
+      },
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Take food and your combat gear. Protect from Melee (Prayer 43) helps: the dagannoth are aggressive."
+        },
+        {
+          "kind": "travel",
+          "text": "Sail to Waterbirth Island with Jarvald at the Rellekka docks and enter the dungeon."
+        },
+        {
+          "kind": "perform",
+          "text": "Kill the level 90 dagannoth in the entrance hall until a Fremennik shield drops."
+        },
+        {
+          "kind": "bank",
+          "text": "Sail back and bank in Seers' Village."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Dagannoth_(Waterbirth_Island)",
+          "title": "Dagannoth (Waterbirth Island)",
+          "revision": 15406482,
+          "revisedAt": "2026-11-18",
+          "retrievedAt": "2026-12-23",
+          "used": "combat stats, the entrance hall spawns and the 3/128 Fremennik shield drop of level 90"
+        },
+        {
+          "url": "https://oldschool.runescape.wiki/w/Waterbirth_Island_Dungeon",
+          "title": "Waterbirth Island Dungeon",
+          "revision": 15369952,
+          "revisedAt": "2026-10-10",
+          "retrievedAt": "2026-12-23",
+          "used": "the entrance hall needs no doors, and Protect from Melee is recommended"
+        },
+        {
+          "url": "https://oldschool.runescape.wiki/w/Jarvald",
+          "title": "Jarvald",
+          "revision": 15360643,
+          "revisedAt": "2026-10-02",
+          "retrievedAt": "2026-12-23",
+          "used": "the boat is free after The Fremennik Trials"
+        }
+      ],
+      "verifiedAt": "2026-12-23",
+      "confidence": "LOW",
+      "assumptions": [
+        "The kill rate has no published figure; the combat model times the kills with your gear.",
+        "The estimate counts all melee damage, as if no protection prayer were used."
+      ]
+    },
+    {
       "id": "rellekka-market-guards-fremennik-shield",
       "title": "Kill Rellekka market guards for a Fremennik shield",
       "family": "combat",

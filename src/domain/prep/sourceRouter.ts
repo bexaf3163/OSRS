@@ -27,8 +27,8 @@ export interface Recipe {
 }
 export const RECIPES = (recipesJson as { recipes: Record<string, Recipe> }).recipes;
 /** Items an item-only money method yields (fundingMethods.json supplyOnly: the abyssal walkers' large pouch), which no drop table names. */
-const SUPPLY_ONLY = new Map((fundingMethodsJson as unknown as { methods: { supplyOnly?: boolean; title: string; outputs: { item: { name: string } }[] }[] }).methods
-  .filter((m) => m.supplyOnly).flatMap((m) => m.outputs.map((o) => [o.item.name, m.title] as const)));
+const SUPPLY_ONLY = (fundingMethodsJson as unknown as { methods: { supplyOnly?: boolean; title: string; outputs: { item: { name: string } }[] }[] }).methods
+  .filter((m) => m.supplyOnly).flatMap((m) => m.outputs.map((o) => ({ name: o.item.name, title: m.title })));
 
 export interface SourceOption {
   kind: SourceKind;
@@ -216,7 +216,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
     const top = d.dropSources[0];
     // The wiki names some drop tables with an anchor ("Scurrius#non-MVP"): the monster is the part before it.
     out.push({ kind: 'drop', label: `Dropped by ${top.monster.replace(/#.*/, '')}`, note: top.rate });
-  } else if (SUPPLY_ONLY.has(input.name)) out.push({ kind: 'drop', label: SUPPLY_ONLY.get(input.name)! });
+  } else out.push(...SUPPLY_ONLY.filter((o) => o.name === input.name).map((o): SourceOption => ({ kind: 'drop', label: o.title })));
   // Made last of all: its ingredients are their own lines (prepPlan), its time is the recipe's.
   const recipe = RECIPES[input.name];
   if (recipe) {

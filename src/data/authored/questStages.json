@@ -207599,7 +207599,7 @@
        }
       },
       {
-       "t": "Get a Fremennik shield: Rellekka market guards drop one 1 in 128 kills, or Bardur in the Waterbirth Island Dungeon sells one for 150,000 coins.",
+       "t": "Get a Fremennik shield: level 90 dagannoth in the Waterbirth Island Dungeon drop one 3 in 128 kills, Rellekka market guards 1 in 128, or Bardur deep in that dungeon sells one for 150,000 coins.",
        "s": "Get a Fremennik shield from the Rellekka market guards.",
        "k": "getFremennikShield"
       },

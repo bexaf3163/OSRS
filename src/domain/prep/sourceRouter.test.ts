@@ -68,6 +68,11 @@ describe('untradeable items taken from an object', () => {
   });
 });
 
+it('an item with two drop sources names both', () => {
+  const plan = planSources({ name: 'Fremennik shield', need: 1, shortage: true }, player());
+  expect([plan.primary, ...plan.alternatives].map((o) => o?.label)).toEqual([expect.stringContaining('dagannoth'), expect.stringContaining('market guards')]);
+});
+
 describe('quest items a player lost', () => {
   const after = (...questsDone: string[]) => ({ ...player(), quests: { known: true as const, value: questsDone, source: 'game' as const } });
   const source = (name: string, ...done: string[]) => planSources({ name, need: 1, shortage: true }, after(...done)).primary;
