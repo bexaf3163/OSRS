@@ -16,16 +16,18 @@ async function fundingScenarios(browser: Browser) {
   const worn = new Set(equipment.map((e) => e.name));
   const asked = [...new Set(all.slice(from, from + 8).flatMap((x) => (x.itemsRequired ?? []).flatMap((i) => [i.nameEn, ...(i.anyOf ?? [])])))];
   const owned = asked.map((name) => ({ name, carried: worn.has(name) ? 1 : 0, noted: 0, bank: 0 }));
+  // The plugin reports every skill: an unread level lets a method pass that the player may not be able to do.
+  const stats = { ...Object.fromEntries(['ranged', 'prayer', 'magic', 'cooking', 'woodcutting', 'fishing', 'firemaking', 'crafting', 'smithing', 'mining', 'runecraft'].map((s) => [s, 1])), attack: 30, strength: 21, defence: 1, hitpoints: 24 };
   for (const width of [1440]) {
     const { page, errors } = await open(browser, width, {
       progress: progressBefore('S2-10', { gameMode: 'f2p' }),
       status: {
         protocol: 8, inGame: true, player: 'Funding Test', activeStepId: 'S2-10', questPoints: 30, totalLevel: 150,
-        stats: { attack: 30, strength: 21, defence: 1, hitpoints: 24 }, pos: { x: 3093, y: 3495, plane: 0 }, ...gear,
+        stats, pos: { x: 3093, y: 3495, plane: 0 }, ...gear,
       },
       events: [
         { type: 'OWNED', bankSeen: true, items: owned }, { type: 'GEAR', gear }, { type: 'QUESTS', done: [] },
-        { type: 'STATS', stats: { attack: 30, strength: 21, defence: 1, hitpoints: 24 } }, { type: 'XP', xp: { attack: 13363, strength: 2000, defence: 0, hitpoints: 3500 } },
+        { type: 'STATS', stats }, { type: 'XP', xp: { attack: 13363, strength: 2000, defence: 0, hitpoints: 3500 } },
       ],
       market: true,
     }, '#/step/S2-10');
