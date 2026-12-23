@@ -126,7 +126,7 @@ function compareOwn(a: ObjectiveEvaluation, b: ObjectiveEvaluation): number {
  */
 const DELAY_SHARE = 0.05;
 function compareRows(a: Estimate & { value: ObjectiveEvaluation }, b: Estimate & { value: ObjectiveEvaluation }): number {
-  const score = (row: typeof a) => row.estimate!.typical + DELAY_SHARE * (ownCost(row.value)[1] + (row.value.ahead ?? 0));
+  const score = (row: typeof a) => row.estimate!.typical + DELAY_SHARE * (ownCost(row.value)[1] + (row.value.ahead?.() ?? 0));
   return a.estimate && b.estimate ? score(a) - score(b) : compareEstimates(a, b);
 }
 

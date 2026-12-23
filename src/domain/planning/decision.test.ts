@@ -42,7 +42,7 @@ describe('canonical decision and source isolation', () => {
     // Song of the Elves (86 h) went before dozens of 1 h quests to save 1.6 h of 290.
     const first = (saves: number, own: number, ahead = 0) => {
       const short = (done: ReadonlySet<string>) => 1000 - (done.has('long') ? saves : 0);
-      const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: (id, p) => (id === 'long' ? { ...evaluation(id, own), ahead } : evaluation(id, short(p.completed))),
+      const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: (id, p) => (id === 'long' ? { ...evaluation(id, own), ahead: () => ahead } : evaluation(id, short(p.completed))),
         remaining: (p) => minutes((p.completed.has('long') ? 0 : own) + (p.completed.has('short') ? 0 : short(p.completed))) };
       return decide(snapshot(), model)?.objectiveId;
     };
