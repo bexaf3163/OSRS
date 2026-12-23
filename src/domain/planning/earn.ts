@@ -25,10 +25,28 @@ export interface LevelledRate extends EarnRate { skill: string; level: number }
 /** Training time to a level, from the shared training cost the quest planner uses. */
 export interface TrainFirst { levelled: readonly LevelledRate[]; train: (skill: string, level: number) => Minutes | null }
 
+/** The best rate with these coins in hand: a better method often needs a first batch of materials. */
+export type RateAt = (cash: number) => EarnRate | null;
+const SEEDS = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000, 100_000];
+/** Shorter earning is not worth a second method. */
+const SEED_WORTH_MINUTES = 10;
+
+/** Earns the start money of a better method first when both parts together are faster than the method open now for the whole sum. */
+function seedThenEarn(snapshot: PlanningSnapshot, requiredGp: number, now: CandidateAction | null, rate: EarnRate | null, rateAt?: RateAt): CandidateAction | null {
+  const cash = liquidOf(snapshot.player).amount;
+  if (!now?.time || !rateAt || cash === null || now.time.typical < SEED_WORTH_MINUTES) return now;
+  const best = SEEDS.filter((seed) => seed > cash && seed < cash + requiredGp).flatMap((seed) => {
+    const next = rateAt(seed), time = sumMinutes([earnTime(seed - cash, rate), earnTime(cash + requiredGp - seed, next)]);
+    return next && next.methodId !== rate?.methodId && time ? [{ seed, next, time }] : [];
+  }).sort((a, b) => a.time.typical - b.time.typical)[0];
+  if (!best || best.time.typical >= now.time.typical) return now;
+  return { ...now, time: best.time, reasons: [...now.reasons, `Once you have ${best.seed.toLocaleString('en-US')} gp, switch to a faster method: ${best.next.title}`] };
+}
+
 /** Coins for a shortfall: earn now with the best open method, or train a skill first when the method it unlocks gets the
  * coins sooner in total wall-clock time (S61). */
-export function earnAction(snapshot: PlanningSnapshot, step: Step, goalId: string, requiredGp: number, rate: EarnRate | null, first?: TrainFirst): CandidateAction | null {
-  const now = earnNow(snapshot, step, goalId, requiredGp, rate);
+export function earnAction(snapshot: PlanningSnapshot, step: Step, goalId: string, requiredGp: number, rate: EarnRate | null, first?: TrainFirst, rateAt?: RateAt): CandidateAction | null {
+  const now = seedThenEarn(snapshot, requiredGp, earnNow(snapshot, step, goalId, requiredGp, rate), rate, rateAt);
   const trained = first ? trainThenEarn(snapshot, step, goalId, requiredGp, first) : null;
   return trained && (!now?.time || trained.time!.typical < now.time.typical) ? trained : now;
 }

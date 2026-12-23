@@ -90,7 +90,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
   // redone only on a material change (step, levels, mode, restriction, a price fetch, thousands of coins).
   // The bank arriving, a finished quest and a change of worn gear change the rates too.
   const material = `${rateStep?.id ?? '-'}|${levelsKey}|${heldState.mode}|${trade.state}|${prices.at}|${cash === null ? '-' : Math.round(cash / 1000)}|${heldState.owned?.bankSeen}|${heldState.quests.known ? heldState.quests.value.length : -1}|${Object.values(heldState.equipment).join(',')}`;
-  const { rate, levelled, gather } = useMemo(() => {
+  const { rate, rateAt, levelled, gather } = useMemo(() => {
     let supply: SupplyBase | null | undefined;
     const base = () => (supply === undefined ? (supply = baseFor(rateStep, snapshotFor(rateStep?.id ?? null, position), prices)) : supply);
     const known = new Map<string, Minutes | null>();
@@ -101,9 +101,15 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     };
     let best: EarnRate | null | undefined;
     const rate = () => { if (best === undefined) { const b = base(); best = richerEarn(b ? bestEarnRate(b, cash) : null, trainingEarnRate(heldState, { prices, restriction: trade.state })); } return best; };
+    const seeded = new Map<number, EarnRate | null>();
+    const rateAt = (coins: number) => {
+      const b = base(), at = { ...heldState, coins: { bag: { known: true as const, value: coins, source: 'game' as const }, bank: { known: true as const, value: 0, source: 'game' as const } } };
+      if (!seeded.has(coins)) seeded.set(coins, richerEarn(b ? bestEarnRate(b, coins) : null, trainingEarnRate(at, { prices, restriction: trade.state })));
+      return seeded.get(coins)!;
+    };
     let unlocks: LevelledRate[] | undefined;
     const levelled = () => (unlocks ??= base() ? levelledEarnRates(base()!, cash) : []);
-    return { rate, levelled, gather: gatherOne };
+    return { rate, rateAt, levelled, gather: gatherOne };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [material]);
   const value = useMemo((): DecisionValue & { missed: readonly Leg[] } => {
@@ -125,14 +131,14 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
       earn: (step, gp, budget, goalId, train) => budget.liquid.amount === null || !budget.liquid.complete ? null
         : earnAction(snapshot, step, goalId, Math.max(0, gp - budget.liquid.amount),
           richerEarn(richerEarn(rate(), productSaleRate(snapshot.player, step, Math.max(0, gp - budget.liquid.amount), { prices, restriction: trade.state })),
-            herbRunRate(ripe, Math.max(0, gp - budget.liquid.amount), budget.liquid.amount)), train ? { levelled: levelled(), train } : undefined),
+            herbRunRate(ripe, Math.max(0, gp - budget.liquid.amount), budget.liquid.amount)), train ? { levelled: levelled(), train } : undefined, rateAt),
     });
     const current = decisionStep(decision, steps);
     return {
       decision, missed: [...missed.values()],
       window: decision && current ? planningWindow({ snapshot, decision, current, catalogue: questCatalogue, steps }) : [],
     };
-  }, [snapshot, routes, rate, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
+  }, [snapshot, routes, rate, rateAt, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
   useEffect(() => { if (value.decision) previous.current = value.decision; }, [value.decision]);
   // Published upward only when its steps change: a new array of the same steps must not recompute readiness.
   const { setWindow } = useContext(PlanWindowCtx);

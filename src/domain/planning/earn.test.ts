@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { liquidOf } from '../economy/funding/snapshot';
 import { bestEarnRate, earnAction, gatherTime, herbRunRate, levelledEarnRates, richerEarn, trainingEarnRate } from './earn';
 import type { HerbRun } from '../training/cropRuns';
 import { emptyProgress } from '../persistence/progress';
@@ -64,6 +65,26 @@ describe('the best dependable earning rate', () => {
     const rate = bestEarnRate(base({ attack: 40, strength: 40, defence: 40, hitpoints: 40 }), 5_000);
     expect(rate?.netPerHour.slow).toBeGreaterThan(0);
     expect(METHODS.some(m => m.id === rate!.methodId)).toBe(true);
+  });
+});
+
+describe('start money for a better method', () => {
+  const better = { methodId: 'better', title: 'Better method', netPerHour: { fast: 600_000, typical: 600_000, slow: 600_000 } };
+  const cash = liquidOf(snapshot.player).amount!;
+  const at = (seed: number) => (coins: number) => (coins >= seed ? better : rate);
+  const plain = (gp: number) => earnAction(snapshot, step, 'g', gp, rate)!;
+
+  it('is earned first when both parts together are faster, and the plan says so', () => {
+    const seed = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000, 100_000].find((n) => n > cash)!;
+    const action = earnAction(snapshot, step, 'g', 300_000, rate, undefined, at(seed))!;
+    expect(action.time!.typical).toBeCloseTo(earnAction(snapshot, step, 'g', seed - cash, rate)!.time!.typical + (300_000 + cash - seed) / 600_000 * 60, 5);
+    expect(action.title).toBe(plain(300_000).title);
+    expect(action.reasons.join(' ')).toMatch(/switch to a faster method: Better method/);
+  });
+
+  it('changes nothing for a short trip or without a better method', () => {
+    expect(earnAction(snapshot, step, 'g', 1_500, rate, undefined, at(0))).toEqual(plain(1_500));
+    expect(earnAction(snapshot, step, 'g', 300_000, rate, undefined, () => rate)).toEqual(plain(300_000));
   });
 });
 

@@ -174,7 +174,8 @@ function play(mode: GameMode, start?: Start) {
     const earn: RuntimePlanInput['earn'] = (step, gp, budget, goalId) => {
       const short = Math.max(0, gp - (budget.liquid.amount ?? 0));
       return earnAction(snapshot, step, goalId, short,
-        richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)));
+        richerEarn(richerEarn(mode === 'members' ? ranked(stats, done, coins, player) : rate, productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)), undefined,
+        mode === 'members' ? (cash) => ranked(stats, done, cash, { ...player, coins: { bag: { known: true, value: cash, source: 'game' }, bank: { known: true, value: 0, source: 'game' } } }) : undefined);
     };
     const started = performance.now();
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
