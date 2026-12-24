@@ -1,657 +1,983 @@
 {
- "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18; herblore potions added 2026-12-19; The Fremennik Exiles keg of beer added 2026-12-21; pizza and gem prices read again 2026-12-22; jewellery enchanting items read 2026-12-22; ensouled heads added 2026-12-22; rune crossbow added 2026-12-22; lemon added 2026-12-22; antifire potions and black dragonhide chaps added 2026-12-22; mystic robes, ancient staff and black knife added 2026-12-22",
+ "source": "OSRS Wiki real-time prices API /latest (high = buy, low = sell), dragon gear added 2026-11-24, F2P route items and gear, read 2026-11-10; Members route items added 2026-11-14 and 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-15; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-16; Members route items added 2026-11-17; Members route items added 2026-11-17; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-18; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-19; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-20; Members route items added 2026-11-21; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; bolt enchanting items added 2026-11-22; Members combat and activity items added 2026-11-24; King's Ransom granite, Land of the Goblins purple dye and slimy eel added 2026-12-03; brew supplies added 2026-12-18; herblore potions added 2026-12-19; The Fremennik Exiles keg of beer added 2026-12-21; pizza and gem prices read again 2026-12-22; jewellery enchanting items read 2026-12-22; ensouled heads added 2026-12-22; rune crossbow added 2026-12-22; lemon added 2026-12-22; antifire potions and black dragonhide chaps added 2026-12-22; mystic robes, ancient staff and black knife added 2026-12-22; buy limits and volumes (24 h average per hour) added 2026-12-24",
  "prices": {
   "Amylase crystal": {
    "buy": 397,
-   "sell": 391
+   "sell": 391,
+   "volume": 63648,
+   "limit": 11000
   },
   "Saradomin brew(4)": {
    "buy": 5700,
-   "sell": 5624
+   "sell": 5624,
+   "volume": 36187,
+   "limit": 2000
   },
   "Super restore(4)": {
    "buy": 8500,
-   "sell": 8497
+   "sell": 8497,
+   "volume": 34685,
+   "limit": 2000
   },
   "Chinchompa": {
    "buy": 895,
-   "sell": 853
+   "sell": 853,
+   "volume": 12226,
+   "limit": 7000
   },
   "Hallowfell": {
    "buy": 1690928,
-   "sell": 1626281
+   "sell": 1626281,
+   "volume": 39,
+   "limit": 100
   },
   "Lava rune": {
    "buy": 40,
-   "sell": 37
+   "sell": 37,
+   "volume": 393819,
+   "limit": 18000
   },
   "Long kebbit spike": {
    "buy": 50,
-   "sell": 46
+   "sell": 46,
+   "volume": 28,
+   "limit": 10000
   },
   "Ring of pursuit": {
    "buy": 1390,
-   "sell": 1390
+   "sell": 1390,
+   "volume": 771,
+   "limit": 100
   },
   "Sulphur blades": {
    "buy": 48505,
-   "sell": 41753
+   "sell": 41753,
+   "volume": 42,
+   "limit": 15
   },
   "Teak plank": {
    "buy": 870,
-   "sell": 854
+   "sell": 854,
+   "volume": 76792,
+   "limit": 13000
   },
   "Adamant 2h sword": {
    "buy": 3670,
-   "sell": 3519
+   "sell": 3519,
+   "volume": 575,
+   "limit": 125
   },
   "Adamant arrow": {
    "buy": 20,
-   "sell": 20
+   "sell": 20,
+   "volume": 308098,
+   "limit": 11000
   },
   "Adamant axe": {
    "buy": 517,
-   "sell": 510
+   "sell": 510,
+   "volume": 220,
+   "limit": 40
   },
   "Adamant battleaxe": {
    "buy": 2474,
-   "sell": 2417
+   "sell": 2417,
+   "volume": 559,
+   "limit": 125
   },
   "Adamant chainbody": {
    "buy": 2623,
-   "sell": 2611
+   "sell": 2611,
+   "volume": 283,
+   "limit": 125
   },
   "Adamant dagger": {
    "buy": 325,
-   "sell": 321
+   "sell": 321,
+   "volume": 144,
+   "limit": 125
   },
   "Adamant full helm": {
    "buy": 1876,
-   "sell": 1786
+   "sell": 1786,
+   "volume": 602,
+   "limit": 125
   },
   "Adamant kiteshield": {
    "buy": 3060,
-   "sell": 2811
+   "sell": 2811,
+   "volume": 384,
+   "limit": 125
   },
   "Adamant longsword": {
    "buy": 1800,
-   "sell": 1601
+   "sell": 1601,
+   "volume": 473,
+   "limit": 125
   },
   "Adamant mace": {
    "buy": 528,
-   "sell": 512
+   "sell": 512,
+   "volume": 99,
+   "limit": 125
   },
   "Adamant med helm": {
    "buy": 1205,
-   "sell": 939
+   "sell": 939,
+   "volume": 110,
+   "limit": 125
   },
   "Adamant pickaxe": {
    "buy": 1508,
-   "sell": 1450
+   "sell": 1450,
+   "volume": 88,
+   "limit": 40
   },
   "Adamant platebody": {
    "buy": 9314,
-   "sell": 9307
+   "sell": 9307,
+   "volume": 20346,
+   "limit": 125
   },
   "Adamant platelegs": {
    "buy": 3411,
-   "sell": 3364
+   "sell": 3364,
+   "volume": 899,
+   "limit": 125
   },
   "Adamant plateskirt": {
    "buy": 3525,
-   "sell": 3521
+   "sell": 3521,
+   "volume": 65,
+   "limit": 125
   },
   "Adamant scimitar": {
    "buy": 1533,
-   "sell": 1400
+   "sell": 1400,
+   "volume": 245,
+   "limit": 125
   },
   "Adamant sq shield": {
    "buy": 2079,
-   "sell": 1900
+   "sell": 1900,
+   "volume": 67,
+   "limit": 125
   },
   "Adamant shortsword": {
    "buy": 910,
-   "sell": 875
+   "sell": 875,
+   "volume": 116,
+   "limit": 125
   },
   "Adamant warhammer": {
    "buy": 2500,
-   "sell": 2403
+   "sell": 2403,
+   "volume": 255,
+   "limit": 125
   },
   "Adamantite bar": {
    "buy": 1750,
-   "sell": 1748
+   "sell": 1748,
+   "volume": 218430,
+   "limit": 10000
   },
   "Adamantite ore": {
    "buy": 528,
-   "sell": 504
+   "sell": 504,
+   "volume": 220765,
+   "limit": 4500
   },
   "Air rune": {
    "buy": 6,
-   "sell": 5
+   "sell": 5,
+   "volume": 4906532,
+   "limit": 50000
   },
   "Air talisman": {
    "buy": 146,
-   "sell": 140
+   "sell": 140,
+   "volume": 918,
+   "limit": 11000
   },
   "Amulet of accuracy": {
    "buy": 2639,
-   "sell": 2626
+   "sell": 2626,
+   "volume": 22,
+   "limit": 5
   },
   "Amulet of defence": {
    "buy": 1256,
-   "sell": 1000
+   "sell": 1000,
+   "volume": 822,
+   "limit": 125
   },
   "Amulet of magic": {
    "buy": 603,
-   "sell": 560
+   "sell": 560,
+   "volume": 484,
+   "limit": 125
   },
   "Amulet of power": {
    "buy": 2186,
-   "sell": 2100
+   "sell": 2100,
+   "volume": 2846,
+   "limit": 125
   },
   "Amulet of strength": {
    "buy": 1400,
-   "sell": 1350
+   "sell": 1350,
+   "volume": 3219,
+   "limit": 125
   },
   "Anchovies": {
    "buy": 31,
-   "sell": 26
+   "sell": 26,
+   "volume": 2440,
+   "limit": 15000
   },
   "Anti-dragon shield": {
    "buy": 120,
-   "sell": 49
+   "sell": 49,
+   "volume": 470,
+   "limit": 125
   },
   "Antipoison(4)": {
    "buy": 634,
-   "sell": 605
+   "sell": 605,
+   "volume": 1123,
+   "limit": 2000
   },
   "Ashes": {
    "buy": 38,
-   "sell": 37
+   "sell": 37,
+   "volume": 2282,
+   "limit": 13000
   },
   "Attack potion(4)": {
    "buy": 10,
-   "sell": 7
+   "sell": 7,
+   "volume": 783,
+   "limit": 2000
   },
   "Ball of wool": {
    "buy": 57,
-   "sell": 53
+   "sell": 53,
+   "volume": 11938,
+   "limit": 13000
   },
   "Beer": {
    "buy": 73,
-   "sell": 60
+   "sell": 60,
+   "volume": 11858,
+   "limit": 2000
   },
   "Big bones": {
    "buy": 300,
-   "sell": 289
+   "sell": 289,
+   "volume": 21899,
+   "limit": 3000
   },
   "Black 2h sword": {
    "buy": 930,
-   "sell": 923
+   "sell": 923,
+   "volume": 20,
+   "limit": 125
   },
   "Black axe": {
    "buy": 1064,
-   "sell": 1000
+   "sell": 1000,
+   "volume": 68,
+   "limit": 40
   },
   "Black battleaxe": {
    "buy": 340,
-   "sell": 357
+   "sell": 357,
+   "volume": 37,
+   "limit": 125
   },
   "Black bead": {
    "buy": 1195,
-   "sell": 1145
+   "sell": 1145,
+   "volume": 50,
+   "limit": 11000
   },
   "Black chainbody": {
    "buy": 3560,
-   "sell": 3203
+   "sell": 3203,
+   "volume": 8,
+   "limit": 125
   },
   "Black dagger": {
    "buy": 376,
-   "sell": 362
+   "sell": 362,
+   "volume": 53,
+   "limit": 125
   },
   "Black full helm": {
    "buy": 362,
-   "sell": 334
+   "sell": 334,
+   "volume": 98,
+   "limit": 125
   },
   "Black kiteshield": {
    "buy": 1066,
-   "sell": 1021
+   "sell": 1021,
+   "volume": 23,
+   "limit": 125
   },
   "Black longsword": {
    "buy": 305,
-   "sell": 297
+   "sell": 297,
+   "volume": 40,
+   "limit": 125
   },
   "Black mace": {
    "buy": 844,
-   "sell": 811
+   "sell": 811,
+   "volume": 5,
+   "limit": 125
   },
   "Black med helm": {
    "buy": 457,
-   "sell": 450
+   "sell": 450,
+   "volume": 4,
+   "limit": 125
   },
   "Black pickaxe": {
    "buy": 2547,
-   "sell": 2407
+   "sell": 2407,
+   "volume": 61,
+   "limit": 4
   },
   "Black platebody": {
    "buy": 2886,
-   "sell": 2250
+   "sell": 2250,
+   "volume": 87,
+   "limit": 125
   },
   "Black platelegs": {
    "buy": 968,
-   "sell": 900
+   "sell": 900,
+   "volume": 75,
+   "limit": 125
   },
   "Black plateskirt": {
    "buy": 4000,
-   "sell": 3035
+   "sell": 3035,
+   "volume": 3,
+   "limit": 125
   },
   "Black robe": {
    "buy": 1140,
-   "sell": 501
+   "sell": 501,
+   "volume": 50,
+   "limit": 125
   },
   "Black scimitar": {
    "buy": 2218,
-   "sell": 2111
+   "sell": 2111,
+   "volume": 33,
+   "limit": 125
   },
   "Black sq shield": {
    "buy": 429,
-   "sell": 428
+   "sell": 428,
+   "volume": 40,
+   "limit": 125
   },
   "Black shortsword": {
    "buy": 417,
-   "sell": 415
+   "sell": 415,
+   "volume": 47,
+   "limit": 125
   },
   "Black warhammer": {
    "buy": 477,
-   "sell": 401
+   "sell": 401,
+   "volume": 9,
+   "limit": 125
   },
   "Blue dye": {
    "buy": 540,
-   "sell": 369
+   "sell": 369,
+   "volume": 128,
+   "limit": 150
   },
   "Blue wizard hat": {
    "buy": 300,
-   "sell": 285
+   "sell": 285,
+   "volume": 131,
+   "limit": 125
   },
   "Blue wizard robe": {
    "buy": 1023,
-   "sell": 1015
+   "sell": 1015,
+   "volume": 113,
+   "limit": 125
   },
   "Body rune": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 793687,
+   "limit": 18000
   },
   "Bones": {
    "buy": 47,
-   "sell": 45
+   "sell": 45,
+   "volume": 12243,
+   "limit": 3000
   },
   "Bread": {
    "buy": 77,
-   "sell": 76
+   "sell": 76,
+   "volume": 1364,
+   "limit": 6000
   },
   "Bronze 2h sword": {
    "buy": 1202,
-   "sell": 250
+   "sell": 250,
+   "volume": 46,
+   "limit": 125
   },
   "Bronze arrow": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 174164,
+   "limit": 7000
   },
   "Bronze axe": {
    "buy": 88,
-   "sell": 78
+   "sell": 78,
+   "volume": 759,
+   "limit": 40
   },
   "Bronze bar": {
    "buy": 58,
-   "sell": 54
+   "sell": 54,
+   "volume": 42867,
+   "limit": 10000
   },
   "Bronze battleaxe": {
    "buy": 84,
-   "sell": 82
+   "sell": 82,
+   "volume": 73,
+   "limit": 125
   },
   "Bronze chainbody": {
    "buy": 39,
-   "sell": 13
+   "sell": 13,
+   "volume": 237,
+   "limit": 125
   },
   "Bronze dagger": {
    "buy": 103,
-   "sell": 101
+   "sell": 101,
+   "volume": 883,
+   "limit": 125
   },
   "Bronze full helm": {
    "buy": 107,
-   "sell": 100
+   "sell": 100,
+   "volume": 369,
+   "limit": 125
   },
   "Bronze kiteshield": {
    "buy": 6208,
-   "sell": 274
+   "sell": 274,
+   "volume": 84,
+   "limit": 125
   },
   "Bronze longsword": {
    "buy": 114,
-   "sell": 90
+   "sell": 90,
+   "volume": 155,
+   "limit": 125
   },
   "Bronze mace": {
    "buy": 113,
-   "sell": 7
+   "sell": 7,
+   "volume": 110,
+   "limit": 125
   },
   "Bronze med helm": {
    "buy": 120,
-   "sell": 89
+   "sell": 89,
+   "volume": 515,
+   "limit": 125
   },
   "Bronze pickaxe": {
    "buy": 110,
-   "sell": 106
+   "sell": 106,
+   "volume": 108,
+   "limit": 40
   },
   "Bronze platebody": {
    "buy": 28,
-   "sell": 6
+   "sell": 6,
+   "volume": 517,
+   "limit": 125
   },
   "Bronze platelegs": {
    "buy": 134,
-   "sell": 65
+   "sell": 65,
+   "volume": 29,
+   "limit": 125
   },
   "Bronze plateskirt": {
    "buy": 173,
-   "sell": 153
+   "sell": 153,
+   "volume": 29,
+   "limit": 125
   },
   "Bronze scimitar": {
    "buy": 94,
-   "sell": 85
+   "sell": 85,
+   "volume": 162,
+   "limit": 125
   },
   "Bronze sq shield": {
    "buy": 911,
-   "sell": 76
+   "sell": 76,
+   "volume": 75,
+   "limit": 125
   },
   "Bronze shortsword": {
    "buy": 112,
-   "sell": 111
+   "sell": 111,
+   "volume": 159,
+   "limit": 125
   },
   "Bronze warhammer": {
    "buy": 67,
-   "sell": 58
+   "sell": 58,
+   "volume": 312,
+   "limit": 125
   },
   "Bucket": {
    "buy": 8,
-   "sell": 7
+   "sell": 7,
+   "volume": 648134,
+   "limit": 13000
   },
   "Bucket of milk": {
    "buy": 29,
-   "sell": 28
+   "sell": 28,
+   "volume": 19745,
+   "limit": 13000
   },
   "Bucket of water": {
    "buy": 32,
-   "sell": 30
+   "sell": 30,
+   "volume": 1212,
+   "limit": 13000
   },
   "Cabbage": {
    "buy": 33,
-   "sell": 32
+   "sell": 32,
+   "volume": 13681,
+   "limit": 6000
   },
   "Cadava berries": {
    "buy": 72,
-   "sell": 70
+   "sell": 70,
+   "volume": 540,
+   "limit": 600
   },
   "Chaos rune": {
    "buy": 91,
-   "sell": 89
+   "sell": 89,
+   "volume": 2287834,
+   "limit": 18000
   },
   "Chisel": {
    "buy": 101,
-   "sell": 100
+   "sell": 100,
+   "volume": 204,
+   "limit": 40
   },
   "Clay": {
    "buy": 58,
-   "sell": 55
+   "sell": 55,
+   "volume": 2584,
+   "limit": 13000
   },
   "Coal": {
    "buy": 135,
-   "sell": 130
+   "sell": 130,
+   "volume": 1463702,
+   "limit": 13000
   },
   "Coif": {
    "buy": 44,
-   "sell": 30
+   "sell": 30,
+   "volume": 992,
+   "limit": 125
   },
   "Cooked chicken": {
    "buy": 39,
-   "sell": 38
+   "sell": 38,
+   "volume": 1853,
+   "limit": 6000
   },
   "Cooked meat": {
    "buy": 49,
-   "sell": 45
+   "sell": 45,
+   "volume": 718,
+   "limit": 6000
   },
   "Copper ore": {
    "buy": 22,
-   "sell": 21
+   "sell": 21,
+   "volume": 39764,
+   "limit": 13000
   },
   "Cosmic rune": {
    "buy": 117,
-   "sell": 113
+   "sell": 113,
+   "volume": 539178,
+   "limit": 18000
   },
   "Cowhide": {
    "buy": 120,
-   "sell": 107
+   "sell": 107,
+   "volume": 17958,
+   "limit": 13000
   },
   "Death rune": {
    "buy": 198,
-   "sell": 195
+   "sell": 195,
+   "volume": 2141934,
+   "limit": 25000
   },
   "Death talisman": {
    "buy": 2500,
-   "sell": 1070
+   "sell": 1070,
+   "volume": 29,
+   "limit": 11000
   },
   "Elemental talisman": {
    "buy": 3511,
-   "sell": 3500
+   "sell": 3500,
+   "volume": 19,
+   "limit": 40
   },
   "Earth rune": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 1909737,
+   "limit": 50000
   },
   "Egg": {
    "buy": 22,
-   "sell": 21
+   "sell": 21,
+   "volume": 16514,
+   "limit": 13000
   },
   "Energy potion(4)": {
    "buy": 131,
-   "sell": 116
+   "sell": 116,
+   "volume": 4745,
+   "limit": 2000
   },
   "Eye of newt": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 50887,
+   "limit": 13000
   },
   "Feather": {
    "buy": 3,
-   "sell": 2
+   "sell": 2,
+   "volume": 3092841,
+   "limit": 30000
   },
   "Fire rune": {
    "buy": 6,
-   "sell": 5
+   "sell": 5,
+   "volume": 4093037,
+   "limit": 50000
   },
   "Fishing bait": {
    "buy": 6,
-   "sell": 4
+   "sell": 4,
+   "volume": 134974,
+   "limit": 8000
   },
   "Fishing rod": {
    "buy": 119,
-   "sell": 105
+   "sell": 105,
+   "volume": 42,
+   "limit": 40
   },
   "Fly fishing rod": {
    "buy": 325,
-   "sell": 137
+   "sell": 137,
+   "volume": 53,
+   "limit": 40
   },
   "Fruit blast": {
    "buy": 2500,
-   "sell": 1500
+   "sell": 1500,
+   "volume": 20,
+   "limit": 2000
   },
   "Garlic": {
    "buy": 19,
-   "sell": 16
+   "sell": 16,
+   "volume": 1503,
+   "limit": 11000
   },
   "Goblin mail": {
    "buy": 350,
-   "sell": 300
+   "sell": 300,
+   "volume": 153,
+   "limit": 15
   },
   "Gold bar": {
    "buy": 72,
-   "sell": 71
+   "sell": 71,
+   "volume": 666900,
+   "limit": 10000
   },
   "Gold ore": {
    "buy": 114,
-   "sell": 113
+   "sell": 113,
+   "volume": 630976,
+   "limit": 30000
   },
   "Green d'hide body": {
    "buy": 4206,
-   "sell": 4168
+   "sell": 4168,
+   "volume": 4101,
+   "limit": 125
   },
   "Green d'hide vambraces": {
    "buy": 1450,
-   "sell": 1296
+   "sell": 1296,
+   "volume": 335,
+   "limit": 125
   },
   "Greenman's ale": {
    "buy": 225,
-   "sell": 251
+   "sell": 251,
+   "volume": 27,
+   "limit": 2000
   },
   "Hammer": {
    "buy": 79,
-   "sell": 64
+   "sell": 64,
+   "volume": 527,
+   "limit": 40
   },
   "Hard leather": {
    "buy": 140,
-   "sell": 135
+   "sell": 135,
+   "volume": 1705,
+   "limit": 13000
   },
   "Hardleather body": {
    "buy": 16,
-   "sell": 11
+   "sell": 11,
+   "volume": 1320,
+   "limit": 125
   },
   "Harpoon": {
    "buy": 495,
-   "sell": 328
+   "sell": 328,
+   "volume": 63,
+   "limit": 40
   },
   "Holy symbol": {
    "buy": 416,
-   "sell": 376
+   "sell": 376,
+   "volume": 178,
+   "limit": 125
   },
   "Iron 2h sword": {
    "buy": 62,
-   "sell": 50
+   "sell": 50,
+   "volume": 70,
+   "limit": 125
   },
   "Iron arrow": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 160113,
+   "limit": 7000
   },
   "Iron axe": {
    "buy": 125,
-   "sell": 123
+   "sell": 123,
+   "volume": 214,
+   "limit": 40
   },
   "Iron bar": {
    "buy": 168,
-   "sell": 160
+   "sell": 160,
+   "volume": 40370,
+   "limit": 10000
   },
   "Iron battleaxe": {
    "buy": 133,
-   "sell": 55
+   "sell": 55,
+   "volume": 63,
+   "limit": 125
   },
   "Iron chainbody": {
    "buy": 115,
-   "sell": 60
+   "sell": 60,
+   "volume": 186,
+   "limit": 125
   },
   "Iron dagger": {
    "buy": 150,
-   "sell": 30
+   "sell": 30,
+   "volume": 256,
+   "limit": 125
   },
   "Iron full helm": {
    "buy": 73,
-   "sell": 70
+   "sell": 70,
+   "volume": 186,
+   "limit": 125
   },
   "Iron kiteshield": {
    "buy": 66,
-   "sell": 65
+   "sell": 65,
+   "volume": 184,
+   "limit": 125
   },
   "Iron longsword": {
    "buy": 121,
-   "sell": 115
+   "sell": 115,
+   "volume": 55,
+   "limit": 125
   },
   "Iron mace": {
    "buy": 115,
-   "sell": 117
+   "sell": 117,
+   "volume": 84,
+   "limit": 125
   },
   "Iron med helm": {
    "buy": 69,
-   "sell": 34
+   "sell": 34,
+   "volume": 119,
+   "limit": 125
   },
   "Iron ore": {
    "buy": 47,
-   "sell": 44
+   "sell": 44,
+   "volume": 338319,
+   "limit": 13000
   },
   "Iron pickaxe": {
    "buy": 219,
-   "sell": 210
+   "sell": 210,
+   "volume": 60,
+   "limit": 40
   },
   "Iron platebody": {
    "buy": 75,
-   "sell": 91
+   "sell": 91,
+   "volume": 2010,
+   "limit": 125
   },
   "Iron platelegs": {
    "buy": 64,
-   "sell": 58
+   "sell": 58,
+   "volume": 135,
+   "limit": 125
   },
   "Iron plateskirt": {
    "buy": 120,
-   "sell": 68
+   "sell": 68,
+   "volume": 64,
+   "limit": 125
   },
   "Iron scimitar": {
    "buy": 145,
-   "sell": 185
+   "sell": 185,
+   "volume": 140,
+   "limit": 125
   },
   "Iron sq shield": {
    "buy": 145,
-   "sell": 115
+   "sell": 115,
+   "volume": 10,
+   "limit": 125
   },
   "Iron shortsword": {
    "buy": 145,
-   "sell": 80
+   "sell": 80,
+   "volume": 182,
+   "limit": 125
   },
   "Iron warhammer": {
    "buy": 42,
-   "sell": 40
+   "sell": 40,
+   "volume": 396,
+   "limit": 125
   },
   "Jug": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 49966,
+   "limit": 13000
   },
   "Knife": {
    "buy": 101,
-   "sell": 38
+   "sell": 38,
+   "volume": 375,
+   "limit": 40
   },
   "Law rune": {
    "buy": 120,
-   "sell": 117
+   "sell": 117,
+   "volume": 871442,
+   "limit": 18000
   },
   "Leather": {
    "buy": 173,
-   "sell": 164
+   "sell": 164,
+   "volume": 21848,
+   "limit": 13000
   },
   "Leather body": {
    "buy": 20,
-   "sell": 17
+   "sell": 17,
+   "volume": 906,
+   "limit": 125
   },
   "Leather chaps": {
    "buy": 16,
-   "sell": 12
+   "sell": 12,
+   "volume": 1516,
+   "limit": 125
   },
   "Lobster": {
    "buy": 86,
-   "sell": 82
+   "sell": 82,
+   "volume": 29549,
+   "limit": 6000
   },
   "Lobster pot": {
    "buy": 169,
-   "sell": 166
+   "sell": 166,
+   "volume": 41,
+   "limit": 40
   },
   "Lockpick": {
    "buy": 127,
-   "sell": 100
+   "sell": 100,
+   "volume": 1745,
+   "limit": 250
   },
   "Logs": {
    "buy": 19,
-   "sell": 18
+   "sell": 18,
+   "volume": 50645,
+   "limit": 15000
   },
   "Lumbridge teleport": {
    "buy": 568,
@@ -659,2339 +985,3502 @@
   },
   "Magic staff": {
    "buy": 85,
-   "sell": 62
+   "sell": 62,
+   "volume": 24,
+   "limit": 125
   },
   "Maple logs": {
    "buy": 7,
-   "sell": 6
+   "sell": 6,
+   "volume": 420795,
+   "limit": 15000
   },
   "Maple shortbow": {
    "buy": 120,
-   "sell": 114
+   "sell": 114,
+   "volume": 2761,
+   "limit": 18000
   },
   "Mind rune": {
    "buy": 3,
-   "sell": 2
+   "sell": 2,
+   "volume": 1501429,
+   "limit": 18000
   },
   "Mithril 2h sword": {
    "buy": 1380,
-   "sell": 1029
+   "sell": 1029,
+   "volume": 155,
+   "limit": 125
   },
   "Mithril arrow": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 300633,
+   "limit": 7000
   },
   "Mithril axe": {
    "buy": 200,
-   "sell": 173
+   "sell": 173,
+   "volume": 171,
+   "limit": 40
   },
   "Mithril bar": {
    "buy": 860,
-   "sell": 848
+   "sell": 848,
+   "volume": 98124,
+   "limit": 10000
   },
   "Mithril battleaxe": {
    "buy": 1007,
-   "sell": 900
+   "sell": 900,
+   "volume": 290,
+   "limit": 125
   },
   "Mithril chainbody": {
    "buy": 865,
-   "sell": 928
+   "sell": 928,
+   "volume": 292,
+   "limit": 125
   },
   "Mithril dagger": {
    "buy": 200,
-   "sell": 138
+   "sell": 138,
+   "volume": 187,
+   "limit": 125
   },
   "Mithril full helm": {
    "buy": 602,
-   "sell": 563
+   "sell": 563,
+   "volume": 269,
+   "limit": 125
   },
   "Mithril kiteshield": {
    "buy": 1130,
-   "sell": 1039
+   "sell": 1039,
+   "volume": 311,
+   "limit": 125
   },
   "Mithril longsword": {
    "buy": 448,
-   "sell": 500
+   "sell": 500,
+   "volume": 393,
+   "limit": 125
   },
   "Mithril mace": {
    "buy": 95,
-   "sell": 84
+   "sell": 84,
+   "volume": 88,
+   "limit": 125
   },
   "Mithril med helm": {
    "buy": 146,
-   "sell": 149
+   "sell": 149,
+   "volume": 101,
+   "limit": 125
   },
   "Mithril ore": {
    "buy": 108,
-   "sell": 107
+   "sell": 107,
+   "volume": 189324,
+   "limit": 13000
   },
   "Mithril pickaxe": {
    "buy": 453,
-   "sell": 441
+   "sell": 441,
+   "volume": 643,
+   "limit": 40
   },
   "Mithril platebody": {
    "buy": 2472,
-   "sell": 2470
+   "sell": 2470,
+   "volume": 4935,
+   "limit": 125
   },
   "Mithril platelegs": {
    "buy": 1250,
-   "sell": 1241
+   "sell": 1241,
+   "volume": 482,
+   "limit": 125
   },
   "Mithril plateskirt": {
    "buy": 1244,
-   "sell": 1241
+   "sell": 1241,
+   "volume": 513,
+   "limit": 125
   },
   "Mithril scimitar": {
    "buy": 371,
-   "sell": 362
+   "sell": 362,
+   "volume": 540,
+   "limit": 125
   },
   "Mithril sq shield": {
    "buy": 604,
-   "sell": 665
+   "sell": 665,
+   "volume": 87,
+   "limit": 125
   },
   "Mithril shortsword": {
    "buy": 199,
-   "sell": 195
+   "sell": 195,
+   "volume": 51,
+   "limit": 125
   },
   "Mithril warhammer": {
    "buy": 856,
-   "sell": 809
+   "sell": 809,
+   "volume": 814,
+   "limit": 125
   },
   "Nature rune": {
    "buy": 169,
-   "sell": 164
+   "sell": 164,
+   "volume": 1796821,
+   "limit": 18000
   },
   "Needle": {
    "buy": 91,
-   "sell": 90
+   "sell": 90,
+   "volume": 339,
+   "limit": 40
   },
   "Oak logs": {
    "buy": 29,
-   "sell": 28
+   "sell": 28,
+   "volume": 80700,
+   "limit": 15000
   },
   "Oak shortbow": {
    "buy": 26,
-   "sell": 24
+   "sell": 24,
+   "volume": 836,
+   "limit": 18000
   },
   "Old school bond": {
    "buy": 10500000,
-   "sell": 10000000
+   "sell": 10000000,
+   "volume": 508,
+   "limit": 100
   },
   "Onion": {
    "buy": 29,
-   "sell": 28
+   "sell": 28,
+   "volume": 7630,
+   "limit": 13000
   },
   "Orange dye": {
    "buy": 840,
-   "sell": 1080
+   "sell": 1080,
+   "volume": 45,
+   "limit": 150
   },
   "Pink skirt": {
    "buy": 151,
-   "sell": 1
+   "sell": 1,
+   "volume": 100,
+   "limit": 150
   },
   "Plank": {
    "buy": 94,
-   "sell": 92
+   "sell": 92,
+   "volume": 19322,
+   "limit": 13000
   },
   "Polished buttons": {
    "buy": 1020,
-   "sell": 779
+   "sell": 779,
+   "volume": 25,
+   "limit": 15
   },
   "Pot": {
    "buy": 15,
-   "sell": 14
+   "sell": 14,
+   "volume": 2883,
+   "limit": 13000
   },
   "Pot of flour": {
    "buy": 99,
-   "sell": 98
+   "sell": 98,
+   "volume": 4823,
+   "limit": 13000
   },
   "Prayer potion(4)": {
    "buy": 8153,
-   "sell": 8001
+   "sell": 8001,
+   "volume": 50048,
+   "limit": 2000
   },
   "Raw anchovies": {
    "buy": 17,
-   "sell": 15
+   "sell": 15,
+   "volume": 3106,
+   "limit": 13000
   },
   "Raw lobster": {
    "buy": 124,
-   "sell": 117
+   "sell": 117,
+   "volume": 23065,
+   "limit": 15000
   },
   "Raw salmon": {
    "buy": 29,
-   "sell": 28
+   "sell": 28,
+   "volume": 12017,
+   "limit": 15000
   },
   "Raw shrimps": {
    "buy": 26,
-   "sell": 25
+   "sell": 25,
+   "volume": 3438,
+   "limit": 15000
   },
   "Raw swordfish": {
    "buy": 191,
-   "sell": 188
+   "sell": 188,
+   "volume": 32788,
+   "limit": 15000
   },
   "Raw trout": {
    "buy": 40,
-   "sell": 37
+   "sell": 37,
+   "volume": 12001,
+   "limit": 15000
   },
   "Raw tuna": {
    "buy": 32,
-   "sell": 31
+   "sell": 31,
+   "volume": 19867,
+   "limit": 15000
   },
   "Red bead": {
    "buy": 1426,
-   "sell": 1002
+   "sell": 1002,
+   "volume": 49,
+   "limit": 11000
   },
   "Red dye": {
    "buy": 603,
-   "sell": 568
+   "sell": 568,
+   "volume": 98,
+   "limit": 150
   },
   "Redberries": {
    "buy": 97,
-   "sell": 92
+   "sell": 92,
+   "volume": 359,
+   "limit": 13000
   },
   "Redberry pie": {
    "buy": 120,
-   "sell": 120
+   "sell": 120,
+   "volume": 120,
+   "limit": 15
   },
   "Ring mould": {
    "buy": 281,
-   "sell": 250
+   "sell": 250,
+   "volume": 53,
+   "limit": 40
   },
   "Tiara mould": {
    "buy": 3500,
-   "sell": 15
+   "sell": 15,
+   "volume": 8,
+   "limit": 40
   },
   "Glassblowing pipe": {
    "buy": 184,
-   "sell": 169
+   "sell": 169,
+   "volume": 22,
+   "limit": 40
   },
   "Amulet mould": {
    "buy": 482,
-   "sell": 405
+   "sell": 405,
+   "volume": 32,
+   "limit": 40
   },
   "Emerald amulet": {
    "buy": 697,
-   "sell": 674
+   "sell": 674,
+   "volume": 691,
+   "limit": 10000
   },
   "Ruby amulet": {
    "buy": 1103,
-   "sell": 1066
+   "sell": 1066,
+   "volume": 5520,
+   "limit": 10000
   },
   "Diamond amulet": {
    "buy": 2018,
-   "sell": 1964
+   "sell": 1964,
+   "volume": 4098,
+   "limit": 10000
   },
   "Gold necklace": {
    "buy": 132,
-   "sell": 128
+   "sell": 128,
+   "volume": 153046,
+   "limit": 18000
   },
   "Sapphire necklace": {
    "buy": 405,
-   "sell": 390
+   "sell": 390,
+   "volume": 116281,
+   "limit": 18000
   },
   "Emerald necklace": {
    "buy": 555,
-   "sell": 540
+   "sell": 540,
+   "volume": 86911,
+   "limit": 18000
   },
   "Ruby necklace": {
    "buy": 980,
-   "sell": 947
+   "sell": 947,
+   "volume": 107216,
+   "limit": 18000
   },
   "Diamond necklace": {
    "buy": 1851,
-   "sell": 1805
+   "sell": 1805,
+   "volume": 34938,
+   "limit": 18000
   },
   "Rope": {
    "buy": 77,
-   "sell": 75
+   "sell": 75,
+   "volume": 1483,
+   "limit": 250
   },
   "Rune 2h sword": {
    "buy": 37750,
-   "sell": 37747
+   "sell": 37747,
+   "volume": 3519,
+   "limit": 70
   },
   "Rune arrow": {
    "buy": 38,
-   "sell": 35
+   "sell": 35,
+   "volume": 643465,
+   "limit": 11000
   },
   "Rune axe": {
    "buy": 7390,
-   "sell": 7132
+   "sell": 7132,
+   "volume": 738,
+   "limit": 40
   },
   "Rune battleaxe": {
    "buy": 24874,
-   "sell": 24641
+   "sell": 24641,
+   "volume": 1036,
+   "limit": 70
   },
   "Rune chainbody": {
    "buy": 29804,
-   "sell": 29405
+   "sell": 29405,
+   "volume": 1881,
+   "limit": 70
   },
   "Rune dagger": {
    "buy": 4539,
-   "sell": 4403
+   "sell": 4403,
+   "volume": 815,
+   "limit": 70
   },
   "Rune essence": {
    "buy": 12,
-   "sell": 11
+   "sell": 11,
+   "volume": 51048,
+   "limit": 20000
   },
   "Rune full helm": {
    "buy": 20466,
-   "sell": 20466
+   "sell": 20466,
+   "volume": 4587,
+   "limit": 70
   },
   "Rune kiteshield": {
    "buy": 32693,
-   "sell": 31650
+   "sell": 31650,
+   "volume": 6939,
+   "limit": 70
   },
   "Rune longsword": {
    "buy": 18680,
-   "sell": 18501
+   "sell": 18501,
+   "volume": 1777,
+   "limit": 70
   },
   "Rune mace": {
    "buy": 8157,
-   "sell": 7979
+   "sell": 7979,
+   "volume": 1131,
+   "limit": 70
   },
   "Rune med helm": {
    "buy": 10979,
-   "sell": 10979
+   "sell": 10979,
+   "volume": 1795,
+   "limit": 70
   },
   "Rune pickaxe": {
    "buy": 19009,
-   "sell": 18557
+   "sell": 18557,
+   "volume": 2403,
+   "limit": 40
   },
   "Rune platebody": {
    "buy": 38358,
-   "sell": 38358
+   "sell": 38358,
+   "volume": 5605,
+   "limit": 70
   },
   "Rune platelegs": {
    "buy": 37619,
-   "sell": 37603
+   "sell": 37603,
+   "volume": 4464,
+   "limit": 70
   },
   "Rune plateskirt": {
    "buy": 37779,
-   "sell": 37790
+   "sell": 37790,
+   "volume": 1121,
+   "limit": 70
   },
   "Rune scimitar": {
    "buy": 14907,
-   "sell": 14650
+   "sell": 14650,
+   "volume": 1165,
+   "limit": 70
   },
   "Rune sq shield": {
    "buy": 22524,
-   "sell": 22576
+   "sell": 22576,
+   "volume": 821,
+   "limit": 70
   },
   "Rune shortsword": {
    "buy": 12200,
-   "sell": 12160
+   "sell": 12160,
+   "volume": 838,
+   "limit": 70
   },
   "Rune warhammer": {
    "buy": 24348,
-   "sell": 23900
+   "sell": 23900,
+   "volume": 4167,
+   "limit": 70
   },
   "Runite bar": {
    "buy": 12040,
-   "sell": 12030
+   "sell": 12030,
+   "volume": 71321,
+   "limit": 10000
   },
   "Runite ore": {
    "buy": 10260,
-   "sell": 10088
+   "sell": 10088,
+   "volume": 83621,
+   "limit": 4500
   },
   "Salmon": {
    "buy": 28,
-   "sell": 24
+   "sell": 24,
+   "volume": 6384,
+   "limit": 6000
   },
   "Secateurs": {
    "buy": 120,
-   "sell": 1
+   "sell": 1,
+   "volume": 37,
+   "limit": 40
   },
   "Shears": {
    "buy": 104,
-   "sell": 97
+   "sell": 97,
+   "volume": 29,
+   "limit": 40
   },
   "Shortbow": {
    "buy": 53,
-   "sell": 50
+   "sell": 50,
+   "volume": 113,
+   "limit": 18000
   },
   "Shrimps": {
    "buy": 13,
-   "sell": 7
+   "sell": 7,
+   "volume": 2112,
+   "limit": 6000
   },
   "Silk": {
    "buy": 14,
-   "sell": 12
+   "sell": 12,
+   "volume": 640,
+   "limit": 18000
   },
   "Silver bar": {
    "buy": 94,
-   "sell": 86
+   "sell": 86,
+   "volume": 10519,
+   "limit": 10000
   },
   "Silver ore": {
    "buy": 46,
-   "sell": 45
+   "sell": 45,
+   "volume": 226692,
+   "limit": 13000
   },
   "Silver sickle": {
    "buy": 69,
-   "sell": 40
+   "sell": 40,
+   "volume": 40,
+   "limit": 15
   },
   "Small fishing net": {
    "buy": 300,
-   "sell": 102
+   "sell": 102,
+   "volume": 127,
+   "limit": 40
   },
   "Soft clay": {
    "buy": 86,
-   "sell": 84
+   "sell": 84,
+   "volume": 44310,
+   "limit": 13000
   },
   "Spade": {
    "buy": 177,
-   "sell": 173
+   "sell": 173,
+   "volume": 718,
+   "limit": 40
   },
   "Staff": {
    "buy": 82,
-   "sell": 81
+   "sell": 81,
+   "volume": 71,
+   "limit": 125
   },
   "Staff of air": {
    "buy": 865,
-   "sell": 757
+   "sell": 757,
+   "volume": 116,
+   "limit": 125
   },
   "Staff of earth": {
    "buy": 680,
-   "sell": 622
+   "sell": 622,
+   "volume": 38,
+   "limit": 125
   },
   "Staff of fire": {
    "buy": 775,
-   "sell": 680
+   "sell": 680,
+   "volume": 79,
+   "limit": 125
   },
   "Staff of water": {
    "buy": 567,
-   "sell": 524
+   "sell": 524,
+   "volume": 64,
+   "limit": 125
   },
   "Steel 2h sword": {
    "buy": 275,
-   "sell": 325
+   "sell": 325,
+   "volume": 230,
+   "limit": 125
   },
   "Steel arrow": {
    "buy": 9,
-   "sell": 7
+   "sell": 7,
+   "volume": 107428,
+   "limit": 7000
   },
   "Steel axe": {
    "buy": 180,
-   "sell": 176
+   "sell": 176,
+   "volume": 246,
+   "limit": 40
   },
   "Steel bar": {
    "buy": 507,
-   "sell": 500
+   "sell": 500,
+   "volume": 254839,
+   "limit": 10000
   },
   "Steel battleaxe": {
    "buy": 121,
-   "sell": 175
+   "sell": 175,
+   "volume": 238,
+   "limit": 125
   },
   "Steel chainbody": {
    "buy": 153,
-   "sell": 132
+   "sell": 132,
+   "volume": 134,
+   "limit": 125
   },
   "Steel dagger": {
    "buy": 34,
-   "sell": 32
+   "sell": 32,
+   "volume": 199,
+   "limit": 125
   },
   "Steel full helm": {
    "buy": 175,
-   "sell": 111
+   "sell": 111,
+   "volume": 211,
+   "limit": 125
   },
   "Steel kiteshield": {
    "buy": 201,
-   "sell": 122
+   "sell": 122,
+   "volume": 264,
+   "limit": 125
   },
   "Steel longsword": {
    "buy": 249,
-   "sell": 120
+   "sell": 120,
+   "volume": 134,
+   "limit": 125
   },
   "Steel mace": {
    "buy": 40,
-   "sell": 20
+   "sell": 20,
+   "volume": 97,
+   "limit": 125
   },
   "Steel med helm": {
    "buy": 25,
-   "sell": 10
+   "sell": 10,
+   "volume": 128,
+   "limit": 125
   },
   "Steel nails": {
    "buy": 26,
-   "sell": 25
+   "sell": 25,
+   "volume": 86635,
+   "limit": 13000
   },
   "Steel pickaxe": {
    "buy": 144,
-   "sell": 100
+   "sell": 100,
+   "volume": 54,
+   "limit": 40
   },
   "Steel platebody": {
    "buy": 875,
-   "sell": 725
+   "sell": 725,
+   "volume": 3658,
+   "limit": 125
   },
   "Steel platelegs": {
    "buy": 269,
-   "sell": 281
+   "sell": 281,
+   "volume": 260,
+   "limit": 125
   },
   "Steel plateskirt": {
    "buy": 571,
-   "sell": 300
+   "sell": 300,
+   "volume": 79,
+   "limit": 125
   },
   "Steel scimitar": {
    "buy": 67,
-   "sell": 64
+   "sell": 64,
+   "volume": 263,
+   "limit": 125
   },
   "Steel sq shield": {
    "buy": 99,
-   "sell": 65
+   "sell": 65,
+   "volume": 93,
+   "limit": 125
   },
   "Steel shortsword": {
    "buy": 56,
-   "sell": 52
+   "sell": 52,
+   "volume": 60,
+   "limit": 125
   },
   "Steel warhammer": {
    "buy": 96,
-   "sell": 133
+   "sell": 133,
+   "volume": 406,
+   "limit": 125
   },
   "Dragon dagger(p++)": {
    "buy": 16453,
-   "sell": 16000
+   "sell": 16000,
+   "volume": 209,
+   "limit": 70
   },
   "Strength potion(4)": {
    "buy": 123,
-   "sell": 98
+   "sell": 98,
+   "volume": 5499,
+   "limit": 2000
   },
   "Swordfish": {
    "buy": 200,
-   "sell": 188
+   "sell": 188,
+   "volume": 39856,
+   "limit": 6000
   },
   "Teleport card": {
    "buy": 222,
-   "sell": 212
+   "sell": 212,
+   "volume": 63,
+   "limit": 500
   },
   "Thread": {
    "buy": 7,
-   "sell": 6
+   "sell": 6,
+   "volume": 94033,
+   "limit": 18000
   },
   "Tin ore": {
    "buy": 15,
-   "sell": 14
+   "sell": 14,
+   "volume": 57825,
+   "limit": 13000
   },
   "Tinderbox": {
    "buy": 108,
-   "sell": 105
+   "sell": 105,
+   "volume": 427,
+   "limit": 40
   },
   "Trout": {
    "buy": 19,
-   "sell": 18
+   "sell": 18,
+   "volume": 5433,
+   "limit": 6000
   },
   "Tuna": {
    "buy": 33,
-   "sell": 27
+   "sell": 27,
+   "volume": 18293,
+   "limit": 6000
   },
   "Uncut diamond": {
    "buy": 2297,
-   "sell": 2297
+   "sell": 2297,
+   "volume": 68275,
+   "limit": 10000
   },
   "Uncut emerald": {
    "buy": 270,
-   "sell": 264
+   "sell": 264,
+   "volume": 66218,
+   "limit": 10000
   },
   "Uncut ruby": {
    "buy": 824,
-   "sell": 803
+   "sell": 803,
+   "volume": 93846,
+   "limit": 10000
   },
   "Uncut sapphire": {
    "buy": 164,
-   "sell": 160
+   "sell": 160,
+   "volume": 63012,
+   "limit": 10000
   },
   "Unfired bowl": {
    "buy": 131,
-   "sell": 15
+   "sell": 15,
+   "volume": 18,
+   "limit": 10000
   },
   "Water rune": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 2997164,
+   "limit": 50000
   },
   "White apron": {
    "buy": 500,
-   "sell": 111
+   "sell": 111,
+   "volume": 39,
+   "limit": 150
   },
   "White bead": {
    "buy": 1250,
-   "sell": 1165
+   "sell": 1165,
+   "volume": 50,
+   "limit": 11000
   },
   "Willow logs": {
    "buy": 22,
-   "sell": 20
+   "sell": 20,
+   "volume": 55896,
+   "limit": 15000
   },
   "Willow shortbow": {
    "buy": 110,
-   "sell": 90
+   "sell": 90,
+   "volume": 709,
+   "limit": 18000
   },
   "Wizard hat": {
    "buy": 255,
-   "sell": 231
+   "sell": 231,
+   "volume": 126,
+   "limit": 125
   },
   "Wizard's mind bomb": {
    "buy": 99,
-   "sell": 50
+   "sell": 50,
+   "volume": 387,
+   "limit": 2000
   },
   "Wooden shield": {
    "buy": 177,
-   "sell": 169
+   "sell": 169,
+   "volume": 218,
+   "limit": 125
   },
   "Yellow bead": {
    "buy": 1136,
-   "sell": 981
+   "sell": 981,
+   "volume": 52,
+   "limit": 11000
   },
   "Yellow dye": {
    "buy": 375,
-   "sell": 362
+   "sell": 362,
+   "volume": 236,
+   "limit": 150
   },
   "Yew logs": {
    "buy": 89,
-   "sell": 91
+   "sell": 91,
+   "volume": 290785,
+   "limit": 12000
   },
   "Yew shortbow": {
    "buy": 321,
-   "sell": 303
+   "sell": 303,
+   "volume": 4456,
+   "limit": 18000
   },
   "Cake": {
    "buy": 77,
-   "sell": 65
+   "sell": 65,
+   "volume": 3352,
+   "limit": 6000
   },
   "Maple longbow": {
    "buy": 273,
-   "sell": 265
+   "sell": 265,
+   "volume": 14323,
+   "limit": 18000
   },
   "Monkfish": {
    "buy": 129,
-   "sell": 126
+   "sell": 126,
+   "volume": 30927,
+   "limit": 13000
   },
   "Oak longbow": {
    "buy": 36,
-   "sell": 34
+   "sell": 34,
+   "volume": 1811,
+   "limit": 18000
   },
   "Raw bear meat": {
    "buy": 138,
-   "sell": 119
+   "sell": 119,
+   "volume": 289,
+   "limit": 13000
   },
   "Raw beef": {
    "buy": 34,
-   "sell": 33
+   "sell": 33,
+   "volume": 2136,
+   "limit": 13000
   },
   "Raw chicken": {
    "buy": 33,
-   "sell": 30
+   "sell": 30,
+   "volume": 9459,
+   "limit": 13000
   },
   "Raw rat meat": {
    "buy": 48,
-   "sell": 43
+   "sell": 43,
+   "volume": 1702,
+   "limit": 13000
   },
   "Shark": {
    "buy": 739,
-   "sell": 727
+   "sell": 727,
+   "volume": 106862,
+   "limit": 10000
   },
   "Willow longbow": {
    "buy": 100,
-   "sell": 95
+   "sell": 95,
+   "volume": 5067,
+   "limit": 18000
   },
   "Wooden cat": {
    "buy": 4000,
-   "sell": 3772
+   "sell": 3772,
+   "volume": 78,
+   "limit": 15
   },
   "Machete": {
    "buy": 1000,
-   "sell": 695
+   "sell": 695,
+   "volume": 12,
+   "limit": 15
   },
   "Split log": {
    "buy": 1325,
-   "sell": 700
+   "sell": 700,
+   "volume": 98,
+   "limit": 11000
   },
   "Neitiznot shield": {
    "buy": 2801,
-   "sell": 2668
+   "sell": 2668,
+   "volume": 14,
+   "limit": 70
   },
   "Yak-hide armour (top)": {
    "buy": 2000,
-   "sell": 1000
+   "sell": 1000,
+   "volume": 13,
+   "limit": 70
   },
   "Yak-hide armour (legs)": {
    "buy": 462,
-   "sell": 200
+   "sell": 200,
+   "volume": 22,
+   "limit": 70
   },
   "Pot of cream": {
    "buy": 40,
-   "sell": 27
+   "sell": 27,
+   "volume": 444,
+   "limit": 13000
   },
   "Pot of cornflour": {
    "buy": 1700,
-   "sell": 1000
+   "sell": 1000,
+   "volume": 12,
+   "limit": 15
   },
   "Cheese": {
    "buy": 54,
-   "sell": 53
+   "sell": 53,
+   "volume": 14498,
+   "limit": 13000
   },
   "Leather gloves": {
    "buy": 10,
-   "sell": 8
+   "sell": 8,
+   "volume": 1500,
+   "limit": 125
   },
   "Dwellberries": {
    "buy": 41,
-   "sell": 37
+   "sell": 37,
+   "volume": 64,
+   "limit": 13000
   },
   "Chocolate dust": {
    "buy": 64,
-   "sell": 60
+   "sell": 60,
+   "volume": 10514,
+   "limit": 13000
   },
   "Chocolate bar": {
    "buy": 39,
-   "sell": 38
+   "sell": 38,
+   "volume": 13138,
+   "limit": 13000
   },
   "Snape grass": {
    "buy": 910,
-   "sell": 901
+   "sell": 901,
+   "volume": 85177,
+   "limit": 13000
   },
   "Jug of water": {
    "buy": 19,
-   "sell": 18
+   "sell": 18,
+   "volume": 238019,
+   "limit": 13000
   },
   "Seasoned sardine": {
    "buy": 503,
-   "sell": 7
+   "sell": 7,
+   "volume": 6,
+   "limit": 15
   },
   "Raw sardine": {
    "buy": 22,
-   "sell": 21
+   "sell": 21,
+   "volume": 2337,
+   "limit": 15000
   },
   "Doogle leaves": {
    "buy": 158,
-   "sell": 143
+   "sell": 143,
+   "volume": 31,
+   "limit": 15
   },
   "Swamp paste": {
    "buy": 24,
-   "sell": 20
+   "sell": 20,
+   "volume": 128062,
+   "limit": 13000
   },
   "plank": {
    "buy": 94,
-   "sell": 91
+   "sell": 91,
+   "volume": 19322,
+   "limit": 13000
   },
   "Molten glass": {
    "buy": 83,
-   "sell": 82
+   "sell": 82,
+   "volume": 100914,
+   "limit": 13000
   },
   "Bat bones": {
    "buy": 330,
-   "sell": 267
+   "sell": 267,
+   "volume": 34,
+   "limit": 3000
   },
   "Bucket of wax": {
    "buy": 1106,
-   "sell": 1000
+   "sell": 1000,
+   "volume": 42,
+   "limit": 15
   },
   "Charcoal": {
    "buy": 169,
-   "sell": 152
+   "sell": 152,
+   "volume": 2426,
+   "limit": 13000
   },
   "Cup of tea": {
    "buy": 80,
-   "sell": 71
+   "sell": 71,
+   "volume": 1368,
+   "limit": 2000
   },
   "Opal": {
    "buy": 136,
-   "sell": 125
+   "sell": 125,
+   "volume": 4164,
+   "limit": 13000
   },
   "Pestle and mortar": {
    "buy": 2500,
-   "sell": 370
+   "sell": 370,
+   "volume": 87,
+   "limit": 40
   },
   "Vial": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 599754,
+   "limit": 13000
   },
   "Antipoison(3)": {
    "buy": 488,
-   "sell": 481
+   "sell": 481,
+   "volume": 136,
+   "limit": 2000
   },
   "Attack potion(3)": {
    "buy": 6,
-   "sell": 6
+   "sell": 6,
+   "volume": 2532,
+   "limit": 2000
   },
   "Cadantine potion (unf)": {
    "buy": 2192,
-   "sell": 2188
+   "sell": 2188,
+   "volume": 19515,
+   "limit": 10000
   },
   "Crushed nest": {
    "buy": 3476,
-   "sell": 3389
+   "sell": 3389,
+   "volume": 26410,
+   "limit": 11000
   },
   "Defence potion(3)": {
    "buy": 229,
-   "sell": 215
+   "sell": 215,
+   "volume": 51,
+   "limit": 2000
   },
   "Guam potion (unf)": {
    "buy": 510,
-   "sell": 434
+   "sell": 434,
+   "volume": 4214,
+   "limit": 10000
   },
   "Irit potion (unf)": {
    "buy": 1499,
-   "sell": 1432
+   "sell": 1432,
+   "volume": 12477,
+   "limit": 10000
   },
   "Jangerberries": {
    "buy": 510,
-   "sell": 477
+   "sell": 477,
+   "volume": 1275,
+   "limit": 13000
   },
   "Kwuarm potion (unf)": {
    "buy": 2339,
-   "sell": 2254
+   "sell": 2254,
+   "volume": 22022,
+   "limit": 10000
   },
   "Limpwurt root": {
    "buy": 148,
-   "sell": 140
+   "sell": 140,
+   "volume": 54201,
+   "limit": 13000
   },
   "Marrentill potion (unf)": {
    "buy": 192,
-   "sell": 192
+   "sell": 192,
+   "volume": 265,
+   "limit": 10000
   },
   "Prayer potion(3)": {
    "buy": 5828,
-   "sell": 5820
+   "sell": 5820,
+   "volume": 13139,
+   "limit": 2000
   },
   "Ranarr potion (unf)": {
    "buy": 5221,
-   "sell": 5201
+   "sell": 5201,
+   "volume": 35617,
+   "limit": 10000
   },
   "Red spiders' eggs": {
    "buy": 137,
-   "sell": 131
+   "sell": 131,
+   "volume": 64873,
+   "limit": 13000
   },
   "Saradomin brew(3)": {
    "buy": 4150,
-   "sell": 4134
+   "sell": 4134,
+   "volume": 6633,
+   "limit": 2000
   },
   "Snapdragon potion (unf)": {
    "buy": 6769,
-   "sell": 6766
+   "sell": 6766,
+   "volume": 29458,
+   "limit": 10000
   },
   "Strength potion(3)": {
    "buy": 80,
-   "sell": 79
+   "sell": 79,
+   "volume": 1470,
+   "limit": 2000
   },
   "Super attack(3)": {
    "buy": 1094,
-   "sell": 990
+   "sell": 990,
+   "volume": 7543,
+   "limit": 2000
   },
   "Super defence(3)": {
    "buy": 2219,
-   "sell": 2206
+   "sell": 2206,
+   "volume": 9093,
+   "limit": 2000
   },
   "Super restore(3)": {
    "buy": 6370,
-   "sell": 6228
+   "sell": 6228,
+   "volume": 11328,
+   "limit": 2000
   },
   "Super strength(3)": {
    "buy": 2040,
-   "sell": 2030
+   "sell": 2030,
+   "volume": 10137,
+   "limit": 2000
   },
   "Tarromin potion (unf)": {
    "buy": 364,
-   "sell": 340
+   "sell": 340,
+   "volume": 3356,
+   "limit": 10000
   },
   "Toadflax potion (unf)": {
    "buy": 2042,
-   "sell": 2022
+   "sell": 2022,
+   "volume": 42223,
+   "limit": 10000
   },
   "Torstol potion (unf)": {
    "buy": 3824,
-   "sell": 3800
+   "sell": 3800,
+   "volume": 5457,
+   "limit": 10000
   },
   "Unicorn horn dust": {
    "buy": 2422,
-   "sell": 2202
+   "sell": 2202,
+   "volume": 3516,
+   "limit": 13000
   },
   "White berries": {
    "buy": 792,
-   "sell": 792
+   "sell": 792,
+   "volume": 29892,
+   "limit": 13000
   },
   "Zamorak brew(3)": {
    "buy": 430,
-   "sell": 410
+   "sell": 410,
+   "volume": 283,
+   "limit": 2000
   },
   "Bronze wire": {
    "buy": 323,
-   "sell": 275
+   "sell": 275,
+   "volume": 93,
+   "limit": 15
   },
   "Mort myre fungus": {
    "buy": 125,
-   "sell": 119
+   "sell": 119,
+   "volume": 23802,
+   "limit": 13000
   },
   "Acorn": {
    "buy": 92,
-   "sell": 83
+   "sell": 83,
+   "volume": 1361,
+   "limit": 200
   },
   "Adamant bolts": {
    "buy": 129,
-   "sell": 121
+   "sell": 121,
+   "volume": 82928,
+   "limit": 11000
   },
   "Adamant spear": {
    "buy": 733,
-   "sell": 728
+   "sell": 728,
+   "volume": 117,
+   "limit": 125
   },
   "Adamant spear(p)": {
    "buy": 900,
-   "sell": 722
+   "sell": 722,
+   "volume": 83,
+   "limit": 125
   },
   "Aether catalyst": {
    "buy": 357,
-   "sell": 340
+   "sell": 340,
+   "volume": 173533,
+   "limit": 25000
   },
   "Aether rune": {
    "buy": 782,
-   "sell": 775
+   "sell": 775,
+   "volume": 193016,
+   "limit": 25000
   },
   "Air battlestaff": {
    "buy": 8770,
-   "sell": 8701
+   "sell": 8701,
+   "volume": 28804,
+   "limit": 18000
   },
   "Air orb": {
    "buy": 1372,
-   "sell": 1371
+   "sell": 1371,
+   "volume": 48605,
+   "limit": 11000
   },
   "Amethyst": {
    "buy": 2645,
-   "sell": 2632
+   "sell": 2632,
+   "volume": 26949,
+   "limit": 13000
   },
   "Amethyst arrowtips": {
    "buy": 181,
-   "sell": 180
+   "sell": 180,
+   "volume": 171213,
+   "limit": 10000
   },
   "Amulet of chemistry": {
    "buy": 1411,
-   "sell": 1384
+   "sell": 1384,
+   "volume": 4042,
+   "limit": 15000
   },
   "Amulet of glory": {
    "buy": 11381,
-   "sell": 11150
+   "sell": 11150,
+   "volume": 2527,
+   "limit": 10000
   },
   "Amulet of glory(4)": {
    "buy": 11617,
-   "sell": 11125
+   "sell": 11125,
+   "volume": 287,
+   "limit": 10000
   },
   "Amulet of glory(6)": {
    "buy": 10025,
-   "sell": 9814
+   "sell": 9814,
+   "volume": 3205,
+   "limit": 10000
   },
   "Amulet of the Damned (full)": {
    "buy": 35310,
-   "sell": 33500
+   "sell": 33500,
+   "volume": 65,
+   "limit": 8
   },
   "Anchovy pizza": {
    "buy": 740,
-   "sell": 714
+   "sell": 714,
+   "volume": 4546,
+   "limit": 10000
   },
   "Anglerfish": {
    "buy": 1585,
-   "sell": 1550
+   "sell": 1550,
+   "volume": 88186,
+   "limit": 10000
   },
   "Apple pie": {
    "buy": 80,
-   "sell": 72
+   "sell": 72,
+   "volume": 1909,
+   "limit": 10000
   },
   "Araxyte venom sac": {
    "buy": 995,
-   "sell": 980
+   "sell": 980,
+   "volume": 12419,
+   "limit": 11000
   },
   "Ardougne teleport (tablet)": {
    "buy": 476,
-   "sell": 472
+   "sell": 472,
+   "volume": 3995,
+   "limit": 10000
   },
   "Arrow shaft": {
    "buy": 1,
-   "sell": 1
+   "sell": 1,
+   "volume": 690996,
+   "limit": 7000
   },
   "Ascension bolts": {
    "buy": 59,
-   "sell": 57
+   "sell": 57,
+   "volume": 347530,
+   "limit": 11000
   },
   "Ascension shards": {
    "buy": 543,
-   "sell": 528
+   "sell": 528,
+   "volume": 127441,
+   "limit": 30000
   },
   "Asgarnian seed": {
    "buy": 8,
-   "sell": 6
+   "sell": 6,
+   "volume": 8653,
+   "limit": 2000
   },
   "Assorted flowers": {
    "buy": 678,
-   "sell": 369
+   "sell": 369,
+   "volume": 11,
+   "limit": 150
   },
   "Astral rune": {
    "buy": 136,
-   "sell": 135
+   "sell": 135,
+   "volume": 1070212,
+   "limit": 25000
   },
   "Avantoe": {
    "buy": 1666,
-   "sell": 1651
+   "sell": 1651,
+   "volume": 30884,
+   "limit": 13000
   },
   "Avantoe potion (unf)": {
    "buy": 1828,
-   "sell": 1808
+   "sell": 1808,
+   "volume": 17027,
+   "limit": 10000
   },
   "Avantoe seed": {
    "buy": 230,
-   "sell": 210
+   "sell": 210,
+   "volume": 1029,
+   "limit": 200
   },
   "Bale of flax": {
    "buy": 124,
-   "sell": 122
+   "sell": 122,
+   "volume": 6270,
+   "limit": 13000
   },
   "Banana": {
    "buy": 55,
-   "sell": 54
+   "sell": 54,
+   "volume": 8417,
+   "limit": 13000
   },
   "Bananas(5)": {
    "buy": 911,
-   "sell": 666
+   "sell": 666,
+   "volume": 604,
+   "limit": 600
   },
   "Barley seed": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 35805,
+   "limit": 2000
   },
   "Basalt": {
    "buy": 733,
-   "sell": 725
+   "sell": 725,
+   "volume": 4670,
+   "limit": 10000
   },
   "Basket": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 5129,
+   "limit": 10000
   },
   "Battlestaff": {
    "buy": 8008,
-   "sell": 8000
+   "sell": 8000,
+   "volume": 78461,
+   "limit": 11000
   },
   "Bear fur": {
    "buy": 200,
-   "sell": 121
+   "sell": 121,
+   "volume": 839,
+   "limit": 18000
   },
   "Beer glass": {
    "buy": 25,
-   "sell": 21
+   "sell": 21,
+   "volume": 1783,
+   "limit": 10000
   },
   "Belladonna seed": {
    "buy": 231,
-   "sell": 159
+   "sell": 159,
+   "volume": 351,
+   "limit": 200
   },
   "Binding necklace": {
    "buy": 541,
-   "sell": 527
+   "sell": 527,
+   "volume": 2407,
+   "limit": 10000
   },
   "Bird nest (empty)": {
    "buy": 3250,
-   "sell": 3242
+   "sell": 3242,
+   "volume": 19035,
+   "limit": 11000
   },
   "Black dragon leather": {
    "buy": 3974,
-   "sell": 3940
+   "sell": 3940,
+   "volume": 22633,
+   "limit": 11000
   },
   "Black dragonhide": {
    "buy": 3412,
-   "sell": 3326
+   "sell": 3326,
+   "volume": 21937,
+   "limit": 11000
   },
   "Black flowers": {
    "buy": 40000,
-   "sell": 23994
+   "sell": 23994,
+   "volume": 1,
+   "limit": 150
   },
   "Blighted ancient ice sack": {
    "buy": 463,
-   "sell": 448
+   "sell": 448,
+   "volume": 164357,
+   "limit": 15000
   },
   "Blighted anglerfish": {
    "buy": 58,
-   "sell": 57
+   "sell": 57,
+   "volume": 79357,
+   "limit": 10000
   },
   "Blighted manta ray": {
    "buy": 87,
-   "sell": 79
+   "sell": 79,
+   "volume": 74763,
+   "limit": 10000
   },
   "Blighted super restore(4)": {
    "buy": 3673,
-   "sell": 3572
+   "sell": 3572,
+   "volume": 27892,
+   "limit": 2000
   },
   "Blood rune": {
    "buy": 339,
-   "sell": 338
+   "sell": 338,
+   "volume": 2634267,
+   "limit": 25000
   },
   "Blue dragon leather": {
    "buy": 2140,
-   "sell": 2107
+   "sell": 2107,
+   "volume": 24801,
+   "limit": 13000
   },
   "Blue dragonhide": {
    "buy": 1731,
-   "sell": 1683
+   "sell": 1683,
+   "volume": 24674,
+   "limit": 13000
   },
   "Blue flowers": {
    "buy": 158,
-   "sell": 155
+   "sell": 155,
+   "volume": 85,
+   "limit": 150
   },
   "Body talisman": {
    "buy": 1401,
-   "sell": 1400
+   "sell": 1400,
+   "volume": 265,
+   "limit": 11000
   },
   "Bolt of canvas": {
    "buy": 1764,
-   "sell": 1578
+   "sell": 1578,
+   "volume": 805,
+   "limit": 13000
   },
   "Bone fragments": {
    "buy": 677,
-   "sell": 650
+   "sell": 650,
+   "volume": 340,
+   "limit": 500
   },
   "Bones to peaches (tablet)": {
    "buy": 891,
-   "sell": 836
+   "sell": 836,
+   "volume": 3627,
+   "limit": 10000
   },
   "Bow string": {
    "buy": 135,
-   "sell": 127
+   "sell": 127,
+   "volume": 159791,
+   "limit": 13000
   },
   "Bracelet of ethereum (uncharged)": {
    "buy": 43442,
-   "sell": 42405
+   "sell": 42405,
+   "volume": 9402,
+   "limit": 10000
   },
   "Bryophyta's essence": {
    "buy": 4700000,
-   "sell": 4525001
+   "sell": 4525001,
+   "volume": 1,
+   "limit": 100
   },
   "Bullseye lantern": {
    "buy": 1586,
-   "sell": 1501
+   "sell": 1501,
+   "volume": 37,
+   "limit": 10000
   },
   "Bullseye lantern (empty)": {
    "buy": 480,
-   "sell": 600
+   "sell": 600,
+   "volume": 21,
+   "limit": 10000
   },
   "Cactus seed": {
    "buy": 77,
-   "sell": 40
+   "sell": 40,
+   "volume": 633,
+   "limit": 200
   },
   "Cactus spine": {
    "buy": 1327,
-   "sell": 1301
+   "sell": 1301,
+   "volume": 13160,
+   "limit": 11000
   },
   "Cadantine": {
    "buy": 1880,
-   "sell": 1866
+   "sell": 1866,
+   "volume": 12998,
+   "limit": 11000
   },
   "Cadantine seed": {
    "buy": 1779,
-   "sell": 1613
+   "sell": 1613,
+   "volume": 654,
+   "limit": 200
   },
   "Calquat tree seed": {
    "buy": 289,
-   "sell": 288
+   "sell": 288,
+   "volume": 1352,
+   "limit": 200
   },
   "Camelot teleport (tablet)": {
    "buy": 430,
-   "sell": 421
+   "sell": 421,
+   "volume": 5767,
+   "limit": 15000
   },
   "Casket": {
    "buy": 727,
-   "sell": 900
+   "sell": 900,
+   "volume": 158,
+   "limit": 50
   },
   "Celastrus bark": {
    "buy": 7705,
-   "sell": 7700
+   "sell": 7700,
+   "volume": 1286,
+   "limit": 12000
   },
   "Celastrus sapling": {
    "buy": 23047,
-   "sell": 22000
+   "sell": 22000,
+   "volume": 247,
+   "limit": 100
   },
   "Celastrus seed": {
    "buy": 23530,
-   "sell": 20000
+   "sell": 20000,
+   "volume": 237,
+   "limit": 200
   },
   "Chocolate cake": {
    "buy": 182,
-   "sell": 160
+   "sell": 160,
+   "volume": 1167,
+   "limit": 6000
   },
   "Chromium ingot": {
    "buy": 39030,
-   "sell": 38000
+   "sell": 38000,
+   "volume": 25,
+   "limit": 8
   },
   "Clockwork": {
    "buy": 834,
-   "sell": 758
+   "sell": 758,
+   "volume": 1165,
+   "limit": 11000
   },
   "Cooked moonlight antelope": {
    "buy": 1865,
-   "sell": 1830
+   "sell": 1830,
+   "volume": 4468,
+   "limit": 6000
   },
   "Cooking apple": {
    "buy": 38,
-   "sell": 37
+   "sell": 37,
+   "volume": 4845,
+   "limit": 13000
   },
   "Cotton boll": {
    "buy": 860,
-   "sell": 800
+   "sell": 800,
+   "volume": 296
   },
   "Cotton seed": {
    "buy": 1267,
-   "sell": 915
+   "sell": 915,
+   "volume": 461,
+   "limit": 2000
   },
   "Crystal key": {
    "buy": 17905,
-   "sell": 17800
+   "sell": 17800,
+   "volume": 1066,
+   "limit": 11000
   },
   "Dark crab": {
    "buy": 1054,
-   "sell": 1005
+   "sell": 1005,
+   "volume": 22974,
+   "limit": 10000
   },
   "Dark fishing bait": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 38030,
+   "limit": 8000
   },
   "Dark kebbit fur": {
    "buy": 126,
-   "sell": 61
+   "sell": 61,
+   "volume": 651,
+   "limit": 10000
   },
   "Diamond": {
    "buy": 1587,
-   "sell": 1570
+   "sell": 1570,
+   "volume": 75469,
+   "limit": 11000
   },
   "Diamond ascension bolts": {
    "buy": 265,
-   "sell": 265
+   "sell": 265,
+   "volume": 126507,
+   "limit": 11000
   },
   "Diamond bolt tips": {
    "buy": 173,
-   "sell": 168
+   "sell": 168,
+   "volume": 179889,
+   "limit": 11000
   },
   "Diamond bolts": {
    "buy": 307,
-   "sell": 301
+   "sell": 301,
+   "volume": 26677,
+   "limit": 11000
   },
   "Diamond bracelet": {
    "buy": 1849,
-   "sell": 1831
+   "sell": 1831,
+   "volume": 8347,
+   "limit": 10000
   },
   "Diamond ring": {
    "buy": 1795,
-   "sell": 1751
+   "sell": 1751,
+   "volume": 2869,
+   "limit": 10000
   },
   "Dodgy necklace": {
    "buy": 1146,
-   "sell": 1136
+   "sell": 1136,
+   "volume": 5223,
+   "limit": 10000
   },
   "Dragon arrowtips": {
    "buy": 2691,
-   "sell": 2651
+   "sell": 2651,
+   "volume": 106542,
+   "limit": 10000
   },
   "Dragon bones": {
    "buy": 3919,
-   "sell": 3886
+   "sell": 3886,
+   "volume": 101034,
+   "limit": 7500
   },
   "Dragon dagger": {
    "buy": 17116,
-   "sell": 16900
+   "sell": 16900,
+   "volume": 1774,
+   "limit": 70
   },
   "Dragon dart tip": {
    "buy": 1342,
-   "sell": 1340
+   "sell": 1340,
+   "volume": 105289,
+   "limit": 11000
   },
   "Dragon harpoon": {
    "buy": 1798244,
-   "sell": 1738354
+   "sell": 1738354,
+   "volume": 23,
+   "limit": 5
   },
   "Dragon impling jar": {
    "buy": 390000,
-   "sell": 380750
+   "sell": 380750,
+   "volume": 187,
+   "limit": 18000
   },
   "Dragon longsword": {
    "buy": 58944,
-   "sell": 58702
+   "sell": 58702,
+   "volume": 1570,
+   "limit": 70
   },
   "Dragon mace": {
    "buy": 29193,
-   "sell": 29150
+   "sell": 29150,
+   "volume": 359,
+   "limit": 70
   },
   "Dragonfruit tree seed": {
    "buy": 123191,
-   "sell": 122524
+   "sell": 122524,
+   "volume": 296,
+   "limit": 200
   },
   "Dragonstone": {
    "buy": 10700,
-   "sell": 10610
+   "sell": 10610,
+   "volume": 10831,
+   "limit": 11000
   },
   "Dragonstone ring": {
    "buy": 11167,
-   "sell": 11091
+   "sell": 11091,
+   "volume": 439,
+   "limit": 10000
   },
   "Drift net": {
    "buy": 1950,
-   "sell": 1905
+   "sell": 1905,
+   "volume": 1796,
+   "limit": 600
   },
   "Dwarf weed": {
    "buy": 1245,
-   "sell": 1238
+   "sell": 1238,
+   "volume": 18443,
+   "limit": 11000
   },
   "Dwarf weed potion (unf)": {
    "buy": 1533,
-   "sell": 1527
+   "sell": 1527,
+   "volume": 18615,
+   "limit": 10000
   },
   "Dwarf weed seed": {
    "buy": 373,
-   "sell": 360
+   "sell": 360,
+   "volume": 696,
+   "limit": 200
   },
   "Dynamite": {
    "buy": 100,
-   "sell": 91
+   "sell": 91,
+   "volume": 68770,
+   "limit": 13000
   },
   "Earth orb": {
    "buy": 721,
-   "sell": 707
+   "sell": 707,
+   "volume": 42997,
+   "limit": 11000
   },
   "Eclectic impling jar": {
    "buy": 4841,
-   "sell": 4685
+   "sell": 4685,
+   "volume": 11261,
+   "limit": 18000
   },
   "Efaritay's aid": {
    "buy": 1719,
-   "sell": 1654
+   "sell": 1654,
+   "volume": 836,
+   "limit": 15000
   },
   "Efh salt": {
    "buy": 100,
-   "sell": 88
+   "sell": 88,
+   "volume": 10125,
+   "limit": 10000
   },
   "Emerald": {
    "buy": 291,
-   "sell": 281
+   "sell": 281,
+   "volume": 116161,
+   "limit": 13000
   },
   "Emerald bracelet": {
    "buy": 630,
-   "sell": 595
+   "sell": 595,
+   "volume": 1521,
+   "limit": 10000
   },
   "Emerald ring": {
    "buy": 569,
-   "sell": 558
+   "sell": 558,
+   "volume": 26682,
+   "limit": 10000
   },
   "Essence impling jar": {
    "buy": 2213,
-   "sell": 2009
+   "sell": 2009,
+   "volume": 236,
+   "limit": 18000
   },
   "Falador teleport (tablet)": {
    "buy": 693,
-   "sell": 648
+   "sell": 648,
+   "volume": 6692,
+   "limit": 15000
   },
   "Fiendish ashes": {
    "buy": 42,
-   "sell": 40
+   "sell": 40,
+   "volume": 105,
+   "limit": 3000
   },
   "Fine cloth": {
    "buy": 6800,
-   "sell": 6725
+   "sell": 6725,
+   "volume": 217,
+   "limit": 11000
   },
   "Fine fish offcuts": {
    "buy": 276,
-   "sell": 265
+   "sell": 265,
+   "volume": 15388,
+   "limit": 8000
   },
   "Fire orb": {
    "buy": 1177,
-   "sell": 1175
+   "sell": 1175,
+   "volume": 5741,
+   "limit": 11000
   },
   "Fire talisman": {
    "buy": 1867,
-   "sell": 1781
+   "sell": 1781,
+   "volume": 359,
+   "limit": 11000
   },
   "Fish food": {
    "buy": 428,
-   "sell": 170
+   "sell": 170,
+   "volume": 12,
+   "limit": 15
   },
   "Fish offcuts": {
    "buy": 10,
-   "sell": 8
+   "sell": 8,
+   "volume": 33992,
+   "limit": 8000
   },
   "Fish pie": {
    "buy": 300,
-   "sell": 280
+   "sell": 280,
+   "volume": 44,
+   "limit": 10000
   },
   "Flamtaer bracelet": {
    "buy": 1850,
-   "sell": 656
+   "sell": 656,
+   "volume": 51,
+   "limit": 10000
   },
   "Flamtaer hammer": {
    "buy": 6200,
-   "sell": 5000
+   "sell": 5000,
+   "volume": 57,
+   "limit": 40
   },
   "Flax": {
    "buy": 2,
-   "sell": 1
+   "sell": 1,
+   "volume": 260675,
+   "limit": 13000
   },
   "Fox fur": {
    "buy": 3550,
-   "sell": 3374
+   "sell": 3374,
+   "volume": 2103
   },
   "Garden pie": {
    "buy": 35,
-   "sell": 22
+   "sell": 22,
+   "volume": 429,
+   "limit": 10000
   },
   "Gloves of silence": {
    "buy": 2000,
-   "sell": 1300
+   "sell": 1300,
+   "volume": 29,
+   "limit": 8000
   },
   "Goat horn": {
    "buy": 37,
-   "sell": 34
+   "sell": 34,
+   "volume": 2349,
+   "limit": 13000
   },
   "Goat horn dust": {
    "buy": 99,
-   "sell": 103
+   "sell": 103,
+   "volume": 2281,
+   "limit": 13000
   },
   "Gold bracelet": {
    "buy": 210,
-   "sell": 193
+   "sell": 193,
+   "volume": 9451,
+   "limit": 18000
   },
   "Gold locks": {
    "buy": 18500,
-   "sell": 18172
+   "sell": 18172,
+   "volume": 28,
+   "limit": 8
   },
   "Gold ring": {
    "buy": 117,
-   "sell": 116
+   "sell": 116,
+   "volume": 42374,
+   "limit": 18000
   },
   "Grain": {
    "buy": 9,
-   "sell": 8
+   "sell": 8,
+   "volume": 2171,
+   "limit": 13000
   },
   "Green dragon leather": {
    "buy": 1714,
-   "sell": 1667
+   "sell": 1667,
+   "volume": 21282,
+   "limit": 13000
   },
   "Green dragonhide": {
    "buy": 1399,
-   "sell": 1350
+   "sell": 1350,
+   "volume": 22710,
+   "limit": 13000
   },
   "Grimy avantoe": {
    "buy": 1485,
-   "sell": 1485
+   "sell": 1485,
+   "volume": 14998,
+   "limit": 13000
   },
   "Grimy cadantine": {
    "buy": 1689,
-   "sell": 1647
+   "sell": 1647,
+   "volume": 14206,
+   "limit": 11000
   },
   "Grimy dwarf weed": {
    "buy": 1140,
-   "sell": 1080
+   "sell": 1080,
+   "volume": 15264,
+   "limit": 11000
   },
   "Grimy guam leaf": {
    "buy": 280,
-   "sell": 256
+   "sell": 256,
+   "volume": 6666,
+   "limit": 13000
   },
   "Grimy harralander": {
    "buy": 158,
-   "sell": 155
+   "sell": 155,
+   "volume": 21035,
+   "limit": 13000
   },
   "Grimy irit leaf": {
    "buy": 1194,
-   "sell": 1121
+   "sell": 1121,
+   "volume": 16894,
+   "limit": 13000
   },
   "Grimy kwuarm": {
    "buy": 1897,
-   "sell": 1897
+   "sell": 1897,
+   "volume": 15974,
+   "limit": 13000
   },
   "Grimy lantadyme": {
    "buy": 950,
-   "sell": 920
+   "sell": 920,
+   "volume": 15071,
+   "limit": 11000
   },
   "Grimy marrentill": {
    "buy": 117,
-   "sell": 110
+   "sell": 110,
+   "volume": 4449,
+   "limit": 13000
   },
   "Grimy ranarr weed": {
    "buy": 4705,
-   "sell": 4629
+   "sell": 4629,
+   "volume": 28214,
+   "limit": 11000
   },
   "Grimy snapdragon": {
    "buy": 6235,
-   "sell": 6175
+   "sell": 6175,
+   "volume": 15105,
+   "limit": 11000
   },
   "Grimy tarromin": {
    "buy": 114,
-   "sell": 110
+   "sell": 110,
+   "volume": 19771,
+   "limit": 13000
   },
   "Grimy toadflax": {
    "buy": 1604,
-   "sell": 1580
+   "sell": 1580,
+   "volume": 21669,
+   "limit": 13000
   },
   "Grimy torstol": {
    "buy": 3373,
-   "sell": 3315
+   "sell": 3315,
+   "volume": 13791,
+   "limit": 11000
   },
   "Grubby key": {
    "buy": 35200,
-   "sell": 34702
+   "sell": 34702,
+   "volume": 206,
+   "limit": 11000
   },
   "Guam leaf": {
    "buy": 356,
-   "sell": 348
+   "sell": 348,
+   "volume": 4505,
+   "limit": 13000
   },
   "Hammerstone seed": {
    "buy": 11,
-   "sell": 7
+   "sell": 7,
+   "volume": 33234,
+   "limit": 2000
   },
   "Harralander": {
    "buy": 228,
-   "sell": 227
+   "sell": 227,
+   "volume": 21443,
+   "limit": 13000
   },
   "Harralander potion (unf)": {
    "buy": 460,
-   "sell": 458
+   "sell": 458,
+   "volume": 10029,
+   "limit": 10000
   },
   "Headless arrow": {
    "buy": 12,
-   "sell": 11
+   "sell": 11,
+   "volume": 508932,
+   "limit": 11000
   },
   "Hemp": {
    "buy": 910,
-   "sell": 831
+   "sell": 831,
+   "volume": 1036,
+   "limit": 13000
   },
   "Hemp seed": {
    "buy": 827,
-   "sell": 705
+   "sell": 705,
+   "volume": 281,
+   "limit": 2000
   },
   "Hemp yarn": {
    "buy": 951,
-   "sell": 825
+   "sell": 825,
+   "volume": 101,
+   "limit": 13000
   },
   "Impling jar": {
    "buy": 241,
-   "sell": 229
+   "sell": 229,
+   "volume": 22110,
+   "limit": 13000
   },
   "Irit leaf": {
    "buy": 1207,
-   "sell": 1187
+   "sell": 1187,
+   "volume": 9445,
+   "limit": 13000
   },
   "Irit seed": {
    "buy": 110,
-   "sell": 95
+   "sell": 95,
+   "volume": 1786,
+   "limit": 600
   },
   "Jade amulet": {
    "buy": 1015,
-   "sell": 970
+   "sell": 970,
+   "volume": 908,
+   "limit": 10000
   },
   "Jerboa tail": {
    "buy": 128,
-   "sell": 126
+   "sell": 126,
+   "volume": 1911,
+   "limit": 18000
   },
   "Jug of wine": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 173043,
+   "limit": 6000
   },
   "Jute fibre": {
    "buy": 783,
-   "sell": 747
+   "sell": 747,
+   "volume": 3903,
+   "limit": 13000
   },
   "Jute seed": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 14658,
+   "limit": 2000
   },
   "Kebab": {
    "buy": 70,
-   "sell": 68
+   "sell": 68,
+   "volume": 4740,
+   "limit": 6000
   },
   "Krandorian seed": {
    "buy": 15,
-   "sell": 11
+   "sell": 11,
+   "volume": 1217,
+   "limit": 2000
   },
   "Kwuarm": {
    "buy": 2023,
-   "sell": 2004
+   "sell": 2004,
+   "volume": 13404,
+   "limit": 13000
   },
   "Kwuarm seed": {
    "buy": 788,
-   "sell": 722
+   "sell": 722,
+   "volume": 1561,
+   "limit": 200
   },
   "Lantadyme": {
    "buy": 1084,
-   "sell": 1036
+   "sell": 1036,
+   "volume": 18585,
+   "limit": 11000
   },
   "Lantadyme potion (unf)": {
    "buy": 1273,
-   "sell": 1240
+   "sell": 1240,
+   "volume": 9160,
+   "limit": 10000
   },
   "Lantadyme seed": {
    "buy": 100,
-   "sell": 92
+   "sell": 92,
+   "volume": 827,
+   "limit": 200
   },
   "Lava scale shard": {
    "buy": 100,
-   "sell": 93
+   "sell": 93,
+   "volume": 20738,
+   "limit": 11000
   },
   "Limestone": {
    "buy": 500,
-   "sell": 412
+   "sell": 412,
+   "volume": 113,
+   "limit": 13000
   },
   "Limestone brick": {
    "buy": 520,
-   "sell": 500
+   "sell": 500,
+   "volume": 674,
+   "limit": 10000
   },
   "Limpwurt seed": {
    "buy": 19,
-   "sell": 16
+   "sell": 16,
+   "volume": 2962,
+   "limit": 600
   },
   "Loop half of key": {
    "buy": 7985,
-   "sell": 7694
+   "sell": 7694,
+   "volume": 633,
+   "limit": 11000
   },
   "Magic longbow": {
    "buy": 1088,
-   "sell": 1066
+   "sell": 1066,
+   "volume": 98744,
+   "limit": 18000
   },
   "Magic longbow (u)": {
    "buy": 658,
-   "sell": 645
+   "sell": 645,
+   "volume": 78028,
+   "limit": 10000
   },
   "Magic seed": {
    "buy": 63500,
-   "sell": 61225
+   "sell": 61225,
+   "volume": 950,
+   "limit": 200
   },
   "Mahogany logs": {
    "buy": 58,
-   "sell": 54
+   "sell": 54,
+   "volume": 284866,
+   "limit": 11000
   },
   "Mahogany plank": {
    "buy": 1870,
-   "sell": 1861
+   "sell": 1861,
+   "volume": 307769,
+   "limit": 13000
   },
   "Mahogany seed": {
    "buy": 111,
-   "sell": 106
+   "sell": 106,
+   "volume": 573,
+   "limit": 200
   },
   "Maple longbow (u)": {
    "buy": 74,
-   "sell": 68
+   "sell": 68,
+   "volume": 97071,
+   "limit": 10000
   },
   "Maple seed": {
    "buy": 2400,
-   "sell": 2416
+   "sell": 2416,
+   "volume": 886,
+   "limit": 200
   },
   "Marlin": {
    "buy": 3750,
-   "sell": 3655
+   "sell": 3655,
+   "volume": 13314,
+   "limit": 10000
   },
   "Marlin scales": {
    "buy": 1170,
-   "sell": 1140
+   "sell": 1140,
+   "volume": 16052,
+   "limit": 11000
   },
   "Marrentill": {
    "buy": 224,
-   "sell": 171
+   "sell": 171,
+   "volume": 4978,
+   "limit": 13000
   },
   "Meat pie": {
    "buy": 26,
-   "sell": 25
+   "sell": 25,
+   "volume": 532,
+   "limit": 10000
   },
   "Mind talisman": {
    "buy": 1215,
-   "sell": 1001
+   "sell": 1001,
+   "volume": 345,
+   "limit": 11000
   },
   "Mixed flowers": {
    "buy": 150,
-   "sell": 125
+   "sell": 125,
+   "volume": 20,
+   "limit": 150
   },
   "Mole claw": {
    "buy": 4788,
-   "sell": 4200
+   "sell": 4200,
+   "volume": 1252,
+   "limit": 50
   },
   "Mole skin": {
    "buy": 3926,
-   "sell": 3575
+   "sell": 3575,
+   "volume": 2585,
+   "limit": 50
   },
   "Monk's robe": {
    "buy": 123,
-   "sell": 111
+   "sell": 111,
+   "volume": 295,
+   "limit": 125
   },
   "Monk's robe top": {
    "buy": 511,
-   "sell": 390
+   "sell": 390,
+   "volume": 325,
+   "limit": 125
   },
   "Monkey bones": {
    "buy": 260,
-   "sell": 186
+   "sell": 186,
+   "volume": 90,
+   "limit": 3000
   },
   "Muddy key": {
    "buy": 8400,
-   "sell": 6912
+   "sell": 6912,
+   "volume": 12,
+   "limit": 11000
   },
   "Oak plank": {
    "buy": 520,
-   "sell": 507
+   "sell": 507,
+   "volume": 124939,
+   "limit": 13000
   },
   "Olive oil(4)": {
    "buy": 43,
-   "sell": 21
+   "sell": 21,
+   "volume": 3645,
+   "limit": 10000
   },
   "Onyx bolt tips": {
    "buy": 8445,
-   "sell": 8439
+   "sell": 8439,
+   "volume": 30843,
+   "limit": 11000
   },
   "Orange flowers": {
    "buy": 310,
-   "sell": 498
+   "sell": 498,
+   "volume": 49,
+   "limit": 150
   },
   "Palm tree seed": {
    "buy": 12405,
-   "sell": 12325
+   "sell": 12325,
+   "volume": 714,
+   "limit": 200
   },
   "Papaya tree seed": {
    "buy": 1033,
-   "sell": 1005
+   "sell": 1005,
+   "volume": 766,
+   "limit": 200
   },
   "Pastry dough": {
    "buy": 131,
-   "sell": 130
+   "sell": 130,
+   "volume": 3469,
+   "limit": 13000
   },
   "Pie dish": {
    "buy": 22,
-   "sell": 20
+   "sell": 20,
+   "volume": 2730,
+   "limit": 500
   },
   "Pie shell": {
    "buy": 257,
-   "sell": 227
+   "sell": 227,
+   "volume": 3204,
+   "limit": 13000
   },
   "Pineapple pizza": {
    "buy": 859,
-   "sell": 815
+   "sell": 815,
+   "volume": 1386,
+   "limit": 10000
   },
   "Pineapple ring": {
    "buy": 87,
-   "sell": 87
+   "sell": 87,
+   "volume": 370,
+   "limit": 13000
   },
   "Pineapple seed": {
    "buy": 48,
-   "sell": 82
+   "sell": 82,
+   "volume": 464,
+   "limit": 200
   },
   "Pizza base": {
    "buy": 180,
-   "sell": 200
+   "sell": 200,
+   "volume": 1225,
+   "limit": 11000
   },
   "Plain pizza": {
    "buy": 660,
-   "sell": 600
+   "sell": 600,
+   "volume": 489,
+   "limit": 10000
   },
   "Potato": {
    "buy": 18,
-   "sell": 16
+   "sell": 16,
+   "volume": 4830,
+   "limit": 13000
   },
   "Potato cactus": {
    "buy": 47,
-   "sell": 45
+   "sell": 45,
+   "volume": 13607,
+   "limit": 11000
   },
   "Pure essence": {
    "buy": 2,
-   "sell": 1
+   "sell": 1,
+   "volume": 3062306,
+   "limit": 30000
   },
   "Purple flowers": {
    "buy": 100,
-   "sell": 50
+   "sell": 50,
+   "volume": 48,
+   "limit": 150
   },
   "Ranarr seed": {
    "buy": 22506,
-   "sell": 22136
+   "sell": 22136,
+   "volume": 6599,
+   "limit": 200
   },
   "Ranarr weed": {
    "buy": 4861,
-   "sell": 4828
+   "sell": 4828,
+   "volume": 22384,
+   "limit": 11000
   },
   "Ranging potion(2)": {
    "buy": 1225,
-   "sell": 1039
+   "sell": 1039,
+   "volume": 330,
+   "limit": 2000
   },
   "Raw admiral pie": {
    "buy": 1410,
-   "sell": 1307
+   "sell": 1307,
+   "volume": 211,
+   "limit": 13000
   },
   "Raw anglerfish": {
    "buy": 1295,
-   "sell": 1268
+   "sell": 1268,
+   "volume": 69660,
+   "limit": 15000
   },
   "Raw bass": {
    "buy": 9,
-   "sell": 8
+   "sell": 8,
+   "volume": 35074,
+   "limit": 15000
   },
   "Raw chompy": {
    "buy": 1048,
-   "sell": 1021
+   "sell": 1021,
+   "volume": 81,
+   "limit": 13000
   },
   "Raw dark crab": {
    "buy": 695,
-   "sell": 675
+   "sell": 675,
+   "volume": 5326,
+   "limit": 15000
   },
   "Raw herring": {
    "buy": 105,
-   "sell": 99
+   "sell": 99,
+   "volume": 2664,
+   "limit": 15000
   },
   "Raw manta ray": {
    "buy": 743,
-   "sell": 735
+   "sell": 735,
+   "volume": 11997,
+   "limit": 15000
   },
   "Raw marlin": {
    "buy": 3450,
-   "sell": 3450
+   "sell": 3450,
+   "volume": 15751,
+   "limit": 15000
   },
   "Raw moonlight antelope": {
    "buy": 1211,
-   "sell": 1176
+   "sell": 1176,
+   "volume": 7662,
+   "limit": 13000
   },
   "Raw pike": {
    "buy": 66,
-   "sell": 63
+   "sell": 63,
+   "volume": 1103,
+   "limit": 15000
   },
   "Raw pyre fox": {
    "buy": 851,
-   "sell": 815
+   "sell": 815,
+   "volume": 5007,
+   "limit": 13000
   },
   "Raw rabbit": {
    "buy": 619,
-   "sell": 69
+   "sell": 69,
+   "volume": 52,
+   "limit": 13000
   },
   "Raw sea turtle": {
    "buy": 455,
-   "sell": 451
+   "sell": 451,
+   "volume": 11693,
+   "limit": 15000
   },
   "Raw shark": {
    "buy": 501,
-   "sell": 502
+   "sell": 502,
+   "volume": 109416,
+   "limit": 15000
   },
   "Raw summer pie": {
    "buy": 1940,
-   "sell": 1900
+   "sell": 1900,
+   "volume": 3459,
+   "limit": 13000
   },
   "Raw sunlight antelope": {
    "buy": 1275,
-   "sell": 1240
+   "sell": 1240,
+   "volume": 2639,
+   "limit": 13000
   },
   "Raw wild pie": {
    "buy": 4057,
-   "sell": 3526
+   "sell": 3526,
+   "volume": 29,
+   "limit": 13000
   },
   "Raw yellowfin": {
    "buy": 556,
-   "sell": 544
+   "sell": 544,
+   "volume": 5310,
+   "limit": 15000
   },
   "Red dragon leather": {
    "buy": 2687,
-   "sell": 2603
+   "sell": 2603,
+   "volume": 39650,
+   "limit": 11000
   },
   "Red dragonhide": {
    "buy": 2116,
-   "sell": 2100
+   "sell": 2100,
+   "volume": 38506,
+   "limit": 11000
   },
   "Red flowers": {
    "buy": 140,
-   "sell": 137
+   "sell": 137,
+   "volume": 23,
+   "limit": 150
   },
   "Red topaz": {
    "buy": 911,
-   "sell": 877
+   "sell": 877,
+   "volume": 1937,
+   "limit": 11000
   },
   "Redwood logs": {
    "buy": 718,
-   "sell": 691
+   "sell": 691,
+   "volume": 85113,
+   "limit": 12000
   },
   "Redwood pyre logs": {
    "buy": 4600,
-   "sell": 4418
+   "sell": 4418,
+   "volume": 1136,
+   "limit": 11000
   },
   "Redwood tree seed": {
    "buy": 11128,
-   "sell": 10815
+   "sell": 10815,
+   "volume": 49,
+   "limit": 200
   },
   "Restore potion(4)": {
    "buy": 58,
-   "sell": 57
+   "sell": 57,
+   "volume": 780,
+   "limit": 2000
   },
   "Revenant ether": {
    "buy": 175,
-   "sell": 170
+   "sell": 170,
+   "volume": 1971318,
+   "limit": 30000
   },
   "Ring of dueling(8)": {
    "buy": 768,
-   "sell": 750
+   "sell": 750,
+   "volume": 6837,
+   "limit": 15000
   },
   "Ring of forging": {
    "buy": 1000,
-   "sell": 994
+   "sell": 994,
+   "volume": 180,
+   "limit": 10000
   },
   "Ring of recoil": {
    "buy": 795,
-   "sell": 775
+   "sell": 775,
+   "volume": 19277,
+   "limit": 15000
   },
   "Ring of the elements": {
    "buy": 776564,
-   "sell": 732166
+   "sell": 732166,
+   "volume": 7
   },
   "Ring of wealth": {
    "buy": 11008,
-   "sell": 11000
+   "sell": 11000,
+   "volume": 3146,
+   "limit": 10000
   },
   "Ruby": {
    "buy": 695,
-   "sell": 670
+   "sell": 670,
+   "volume": 141000,
+   "limit": 13000
   },
   "Ruby bolt tips": {
    "buy": 86,
-   "sell": 86
+   "sell": 86,
+   "volume": 62953,
+   "limit": 11000
   },
   "Ruby bracelet": {
    "buy": 1069,
-   "sell": 1024
+   "sell": 1024,
+   "volume": 6305,
+   "limit": 10000
   },
   "Ruby ring": {
    "buy": 946,
-   "sell": 909
+   "sell": 909,
+   "volume": 9146,
+   "limit": 10000
   },
   "Rune boots": {
    "buy": 6816,
-   "sell": 6600
+   "sell": 6600,
+   "volume": 172,
+   "limit": 70
   },
   "Runescroll of bloodbark": {
    "buy": 205,
-   "sell": 201
+   "sell": 201,
+   "volume": 29,
+   "limit": 50
   },
   "Runescroll of swampbark": {
    "buy": 4700,
-   "sell": 248
+   "sell": 248,
+   "volume": 17,
+   "limit": 50
   },
   "Sacred oil(4)": {
    "buy": 2950,
-   "sell": 2900
+   "sell": 2900,
+   "volume": 1549,
+   "limit": 2000
   },
   "Salve graveyard teleport (tablet)": {
    "buy": 5699,
-   "sell": 5155
+   "sell": 5155,
+   "volume": 467,
+   "limit": 10000
   },
   "Sandworms": {
    "buy": 106,
-   "sell": 105
+   "sell": 105,
+   "volume": 100944,
+   "limit": 8000
   },
   "Sapphire": {
    "buy": 147,
-   "sell": 141
+   "sell": 141,
+   "volume": 124628,
+   "limit": 13000
   },
   "Sapphire bracelet": {
    "buy": 522,
-   "sell": 408
+   "sell": 408,
+   "volume": 1049,
+   "limit": 10000
   },
   "Sapphire ring": {
    "buy": 391,
-   "sell": 380
+   "sell": 380,
+   "volume": 16624,
+   "limit": 10000
   },
   "Saradomin brew(2)": {
    "buy": 2700,
-   "sell": 2650
+   "sell": 2650,
+   "volume": 107,
+   "limit": 2000
   },
   "Seaweed": {
    "buy": 7,
-   "sell": 6
+   "sell": 6,
+   "volume": 13589,
+   "limit": 13000
   },
   "Secateurs attachment": {
    "buy": 105,
-   "sell": 94
+   "sell": 94,
+   "volume": 2920,
+   "limit": 10000
   },
   "Shaman mask": {
    "buy": 38183,
-   "sell": 30001
+   "sell": 30001,
+   "volume": 5,
+   "limit": 125
   },
   "Shark lure": {
    "buy": 170,
-   "sell": 174
+   "sell": 174,
+   "volume": 62700,
+   "limit": 10000
   },
   "Sinister key": {
    "buy": 20700,
-   "sell": 19417
+   "sell": 19417,
+   "volume": 30,
+   "limit": 11000
   },
   "Skills necklace": {
    "buy": 11820,
-   "sell": 11805
+   "sell": 11805,
+   "volume": 653,
+   "limit": 10000
   },
   "Skills necklace(6)": {
    "buy": 12260,
-   "sell": 12257
+   "sell": 12257,
+   "volume": 703,
+   "limit": 10000
   },
   "Snapdragon": {
    "buy": 6500,
-   "sell": 6498
+   "sell": 6498,
+   "volume": 14491,
+   "limit": 11000
   },
   "Snapdragon seed": {
    "buy": 35660,
-   "sell": 35146
+   "sell": 35146,
+   "volume": 4028,
+   "limit": 200
   },
   "Snape grass seed": {
    "buy": 7665,
-   "sell": 7450
+   "sell": 7450,
+   "volume": 5290,
+   "limit": 200
   },
   "Soaked page": {
    "buy": 2426,
-   "sell": 2396
+   "sell": 2396,
+   "volume": 4613,
+   "limit": 11000
   },
   "Soul rune": {
    "buy": 296,
-   "sell": 292
+   "sell": 292,
+   "volume": 1160372,
+   "limit": 25000
   },
   "Spinach roll": {
    "buy": 227,
-   "sell": 221
+   "sell": 221,
+   "volume": 83,
+   "limit": 50
   },
   "Stamina potion(1)": {
    "buy": 693,
-   "sell": 660
+   "sell": 660,
+   "volume": 587,
+   "limit": 2000
   },
   "Stamina potion(4)": {
    "buy": 2026,
-   "sell": 1989
+   "sell": 1989,
+   "volume": 13236,
+   "limit": 2000
   },
   "Steel cannonball": {
    "buy": 238,
-   "sell": 235
+   "sell": 235,
+   "volume": 1216987,
+   "limit": 11000
   },
   "Strawberry": {
    "buy": 49,
-   "sell": 36
+   "sell": 36,
+   "volume": 4657,
+   "limit": 11000
   },
   "Strawberry seed": {
    "buy": 14,
-   "sell": 3
+   "sell": 3,
+   "volume": 3158,
+   "limit": 600
   },
   "Sunfire splinters": {
    "buy": 321,
-   "sell": 314
+   "sell": 314,
+   "volume": 1129426,
+   "limit": 30000
   },
   "Sunlight antelope antler": {
    "buy": 1221,
-   "sell": 1091
+   "sell": 1091,
+   "volume": 116
   },
   "Sunlight antelope fur": {
    "buy": 1999,
-   "sell": 1967
+   "sell": 1967,
+   "volume": 1368
   },
   "Sunlight antler bolts": {
    "buy": 130,
-   "sell": 132
+   "sell": 132,
+   "volume": 19907,
+   "limit": 11000
   },
   "Super attack(2)": {
    "buy": 524,
-   "sell": 506
+   "sell": 506,
+   "volume": 11,
+   "limit": 2000
   },
   "Super attack(4)": {
    "buy": 1498,
-   "sell": 1486
+   "sell": 1486,
+   "volume": 14617,
+   "limit": 2000
   },
   "Super combat potion(4)": {
    "buy": 11860,
-   "sell": 11860
+   "sell": 11860,
+   "volume": 18183,
+   "limit": 2000
   },
   "Super defence(2)": {
    "buy": 1182,
-   "sell": 1133
+   "sell": 1133,
+   "volume": 176,
+   "limit": 2000
   },
   "Super defence(4)": {
    "buy": 3190,
-   "sell": 3180
+   "sell": 3180,
+   "volume": 14664,
+   "limit": 2000
   },
   "Super restore(2)": {
    "buy": 4124,
-   "sell": 4005
+   "sell": 4005,
+   "volume": 124,
+   "limit": 2000
   },
   "Super strength(2)": {
    "buy": 1214,
-   "sell": 1214
+   "sell": 1214,
+   "volume": 54,
+   "limit": 2000
   },
   "Super strength(4)": {
    "buy": 2934,
-   "sell": 2900
+   "sell": 2900,
+   "volume": 16759,
+   "limit": 2000
   },
   "Supercompost": {
    "buy": 15,
-   "sell": 7
+   "sell": 7,
+   "volume": 52550,
+   "limit": 2000
   },
   "Swamp tar": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 262228,
+   "limit": 13000
   },
   "Sweetcorn seed": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 3805,
+   "limit": 600
   },
   "Tarromin": {
    "buy": 213,
-   "sell": 200
+   "sell": 200,
+   "volume": 37826,
+   "limit": 13000
   },
   "Teak seed": {
    "buy": 73,
-   "sell": 71
+   "sell": 71,
+   "volume": 287,
+   "limit": 200
   },
   "Team-6 cape": {
    "buy": 105,
-   "sell": 79
+   "sell": 79,
+   "volume": 16,
+   "limit": 150
   },
   "Teleport to house (tablet)": {
    "buy": 496,
-   "sell": 492
+   "sell": 492,
+   "volume": 47476,
+   "limit": 15000
   },
   "Timber beam": {
    "buy": 348,
-   "sell": 218
+   "sell": 218,
+   "volume": 57,
+   "limit": 13000
   },
   "Toadflax": {
    "buy": 1700,
-   "sell": 1693
+   "sell": 1693,
+   "volume": 31779,
+   "limit": 13000
   },
   "Toadflax seed": {
    "buy": 820,
-   "sell": 779
+   "sell": 779,
+   "volume": 2770,
+   "limit": 600
   },
   "Tomato": {
    "buy": 23,
-   "sell": 22
+   "sell": 22,
+   "volume": 6064,
+   "limit": 13000
   },
   "Tomatoes(5)": {
    "buy": 495,
-   "sell": 410
+   "sell": 410,
+   "volume": 445,
+   "limit": 600
   },
   "Tome of Water (empty)": {
    "buy": 400000,
-   "sell": 380000
+   "sell": 380000,
+   "volume": 21,
+   "limit": 15
   },
   "Tooth half of key": {
    "buy": 8594,
-   "sell": 8510
+   "sell": 8510,
+   "volume": 608,
+   "limit": 11000
   },
   "Topaz ring": {
    "buy": 1725,
-   "sell": 1349
+   "sell": 1349,
+   "volume": 35,
+   "limit": 10000
   },
   "Torstol": {
    "buy": 3479,
-   "sell": 3417
+   "sell": 3417,
+   "volume": 18608,
+   "limit": 11000
   },
   "Torstol seed": {
    "buy": 13169,
-   "sell": 13000
+   "sell": 13000,
+   "volume": 1937,
+   "limit": 200
   },
   "Toy cat": {
    "buy": 2491,
-   "sell": 2469
+   "sell": 2469,
+   "volume": 175,
+   "limit": 150
   },
   "Ultracompost": {
    "buy": 552,
-   "sell": 550
+   "sell": 550,
+   "volume": 20177,
+   "limit": 2000
   },
   "Unblessed symbol": {
    "buy": 57,
-   "sell": 7
+   "sell": 7,
+   "volume": 42,
+   "limit": 10000
   },
   "Uncooked apple pie": {
    "buy": 346,
-   "sell": 304
+   "sell": 304,
+   "volume": 994,
+   "limit": 13000
   },
   "Uncooked berry pie": {
    "buy": 421,
-   "sell": 421
+   "sell": 421,
+   "volume": 178,
+   "limit": 13000
   },
   "Uncooked meat pie": {
    "buy": 415,
-   "sell": 213
+   "sell": 213,
+   "volume": 25,
+   "limit": 13000
   },
   "Uncut dragonstone": {
    "buy": 13668,
-   "sell": 13650
+   "sell": 13650,
+   "volume": 7095,
+   "limit": 10000
   },
   "Unpowered orb": {
    "buy": 67,
-   "sell": 59
+   "sell": 59,
+   "volume": 38900,
+   "limit": 10000
   },
   "Urium remains": {
    "buy": 8522,
-   "sell": 8421
+   "sell": 8421,
+   "volume": 2231,
+   "limit": 7500
   },
   "Varrock teleport (tablet)": {
    "buy": 722,
-   "sell": 718
+   "sell": 718,
+   "volume": 14400,
+   "limit": 15000
   },
   "Vial of water": {
    "buy": 7,
-   "sell": 6
+   "sell": 6,
+   "volume": 293777,
+   "limit": 13000
   },
   "Vyrewatch top": {
    "buy": 2200,
-   "sell": 547
+   "sell": 547,
+   "volume": 3,
+   "limit": 150
   },
   "Vyrewatch legs": {
    "buy": 2460,
-   "sell": 500
+   "sell": 500,
+   "volume": 6,
+   "limit": 150
   },
   "Vyrewatch shoes": {
    "buy": 2695,
-   "sell": 318
+   "sell": 318,
+   "volume": 2,
+   "limit": 150
   },
   "Vile ashes": {
    "buy": 110,
-   "sell": 90
+   "sell": 90,
+   "volume": 16394,
+   "limit": 3000
   },
   "Volcanic ash": {
    "buy": 147,
-   "sell": 150
+   "sell": 150,
+   "volume": 34805,
+   "limit": 13000
   },
   "Watchtower teleport (tablet)": {
    "buy": 484,
-   "sell": 378
+   "sell": 378,
+   "volume": 293,
+   "limit": 10000
   },
   "Water orb": {
    "buy": 745,
-   "sell": 710
+   "sell": 710,
+   "volume": 18224,
+   "limit": 11000
   },
   "Water talisman": {
    "buy": 326,
-   "sell": 325
+   "sell": 325,
+   "volume": 1206,
+   "limit": 11000
   },
   "Watermelon": {
    "buy": 17,
-   "sell": 16
+   "sell": 16,
+   "volume": 20851,
+   "limit": 11000
   },
   "Watermelon seed": {
    "buy": 45,
-   "sell": 40
+   "sell": 40,
+   "volume": 5616,
+   "limit": 200
   },
   "White flowers": {
    "buy": 159437,
-   "sell": 125720
+   "sell": 125720,
+   "volume": 3,
+   "limit": 150
   },
   "Wildblood seed": {
    "buy": 71,
-   "sell": 53
+   "sell": 53,
+   "volume": 3113,
+   "limit": 2000
   },
   "Willow bird house": {
    "buy": 586,
-   "sell": 200
+   "sell": 200,
+   "volume": 57,
+   "limit": 250
   },
   "Willow seed": {
    "buy": 45,
-   "sell": 35
+   "sell": 35,
+   "volume": 790,
+   "limit": 200
   },
   "Wine of Zamorak": {
    "buy": 992,
-   "sell": 990
+   "sell": 990,
+   "volume": 27872,
+   "limit": 11000
   },
   "Woad leaf": {
    "buy": 120,
-   "sell": 100
+   "sell": 100,
+   "volume": 1769,
+   "limit": 11000
   },
   "Yanillian hops": {
    "buy": 604,
-   "sell": 587
+   "sell": 587,
+   "volume": 3074,
+   "limit": 11000
   },
   "Yanillian seed": {
    "buy": 10,
-   "sell": 5
+   "sell": 5,
+   "volume": 7815,
+   "limit": 2000
   },
   "Yellow fin": {
    "buy": 170,
-   "sell": 140
+   "sell": 140,
+   "volume": 13121,
+   "limit": 11000
   },
   "Yellow flowers": {
    "buy": 2000,
-   "sell": 189
+   "sell": 189,
+   "volume": 16,
+   "limit": 150
   },
   "Yew leaves": {
    "buy": 388,
-   "sell": 375
+   "sell": 375,
+   "volume": 2361,
+   "limit": 7500
   },
   "Yew longbow": {
    "buy": 548,
-   "sell": 543
+   "sell": 543,
+   "volume": 50239,
+   "limit": 18000
   },
   "Yew longbow (u)": {
    "buy": 120,
-   "sell": 114
+   "sell": 114,
+   "volume": 84870,
+   "limit": 10000
   },
   "Yew seed": {
    "buy": 9985,
-   "sell": 9810
+   "sell": 9810,
+   "volume": 1542,
+   "limit": 200
   },
   "Bowl": {
    "buy": 16,
-   "sell": 15
+   "sell": 15,
+   "volume": 1025,
+   "limit": 13000
   },
   "Bucket of sand": {
    "buy": 8,
-   "sell": 7
+   "sell": 7,
+   "volume": 123382,
+   "limit": 13000
   },
   "Candle": {
    "buy": 267,
-   "sell": 232
+   "sell": 232,
+   "volume": 45,
+   "limit": 40
   },
   "Empty sack": {
    "buy": 2,
-   "sell": 2
+   "sell": 2,
+   "volume": 197228,
+   "limit": 10000
   },
   "Lantern lens": {
    "buy": 15,
-   "sell": 6
+   "sell": 6,
+   "volume": 27208,
+   "limit": 10000
   },
   "Papyrus": {
    "buy": 61,
-   "sell": 32
+   "sell": 32,
+   "volume": 146,
+   "limit": 13000
   },
   "Potatoes(10)": {
    "buy": 1500,
-   "sell": 1108
+   "sell": 1108,
+   "volume": 74,
+   "limit": 600
   },
   "Cabbages(10)": {
    "buy": 1042,
-   "sell": 972
+   "sell": 972,
+   "volume": 70,
+   "limit": 600
   },
   "Onions(10)": {
    "buy": 875,
-   "sell": 129
+   "sell": 129,
+   "volume": 127,
+   "limit": 600
   },
   "Stew": {
    "buy": 237,
-   "sell": 196
+   "sell": 196,
+   "volume": 1186,
+   "limit": 10000
   },
   "Willow branch": {
    "buy": 1114,
-   "sell": 738
+   "sell": 738,
+   "volume": 172,
+   "limit": 11000
   },
   "Wolf bones": {
    "buy": 499,
-   "sell": 16
+   "sell": 16,
+   "volume": 95,
+   "limit": 13000
   },
   "Karambwan vessel": {
    "buy": 300,
-   "sell": 1
+   "sell": 1,
+   "volume": 3,
+   "limit": 15
   },
   "Noose wand": {
    "buy": 60,
-   "sell": 40
+   "sell": 40,
+   "volume": 101,
+   "limit": 40
   },
   "Insect net": {
    "buy": 20,
-   "sell": 4
+   "sell": 4,
+   "volume": 60,
+   "limit": 125
   },
   "Bird snare": {
    "buy": 14,
-   "sell": 4
+   "sell": 4,
+   "volume": 1070,
+   "limit": 250
   },
   "Saw": {
    "buy": 223,
-   "sell": 100
+   "sell": 100,
+   "volume": 71,
+   "limit": 40
   },
   "Bronze dart": {
    "buy": 30,
-   "sell": 28
+   "sell": 28,
+   "volume": 14004,
+   "limit": 7000
   },
   "Grapes": {
    "buy": 57,
-   "sell": 56
+   "sell": 56,
+   "volume": 296717,
+   "limit": 20000
   },
   "Sapphire amulet": {
    "buy": 524,
-   "sell": 489
+   "sell": 489,
+   "volume": 1412,
+   "limit": 10000
   },
   "Earth talisman": {
    "buy": 623,
-   "sell": 615
+   "sell": 615,
+   "volume": 3069,
+   "limit": 11000
   },
   "Shantay pass": {
    "buy": 35,
@@ -2999,31 +4488,45 @@
   },
   "Waterskin(4)": {
    "buy": 249,
-   "sell": 126
+   "sell": 126,
+   "volume": 683,
+   "limit": 2000
   },
   "Desert shirt": {
    "buy": 343,
-   "sell": 250
+   "sell": 250,
+   "volume": 28,
+   "limit": 150
   },
   "Desert robe": {
    "buy": 343,
-   "sell": 350
+   "sell": 350,
+   "volume": 24,
+   "limit": 150
   },
   "Desert boots": {
    "buy": 343,
-   "sell": 350
+   "sell": 350,
+   "volume": 47,
+   "limit": 150
   },
   "Iron nails": {
    "buy": 6,
-   "sell": 2
+   "sell": 2,
+   "volume": 22857,
+   "limit": 13000
   },
   "Bag of salt": {
    "buy": 34,
-   "sell": 33
+   "sell": 33,
+   "volume": 1883,
+   "limit": 8000
   },
   "Bucket of sap": {
    "buy": 149,
-   "sell": 129
+   "sell": 129,
+   "volume": 23,
+   "limit": 15
   },
   "Linen": {
    "buy": 12,
@@ -3031,835 +4534,1245 @@
   },
   "Climbing boots": {
    "buy": 629,
-   "sell": 575
+   "sell": 575,
+   "volume": 544,
+   "limit": 200
   },
   "Vodka": {
    "buy": 150,
-   "sell": 148
+   "sell": 148,
+   "volume": 1721,
+   "limit": 13000
   },
   "Pineapple chunks": {
    "buy": 285,
-   "sell": 310
+   "sell": 310,
+   "volume": 11,
+   "limit": 13000
   },
   "Asgarnian ale": {
    "buy": 340,
-   "sell": 117
+   "sell": 117,
+   "volume": 144,
+   "limit": 2000
   },
   "Adamantite nails": {
    "buy": 115,
-   "sell": 114
+   "sell": 114,
+   "volume": 38591,
+   "limit": 13000
   },
   "Bronze nails": {
    "buy": 6,
-   "sell": 6
+   "sell": 6,
+   "volume": 25105,
+   "limit": 13000
   },
   "Ham boots": {
    "buy": 3948,
-   "sell": 2002
+   "sell": 2002,
+   "volume": 33,
+   "limit": 15
   },
   "Ham cloak": {
    "buy": 2225,
-   "sell": 800
+   "sell": 800,
+   "volume": 22,
+   "limit": 15
   },
   "Ham gloves": {
    "buy": 1901,
-   "sell": 1600
+   "sell": 1600,
+   "volume": 25,
+   "limit": 15
   },
   "Ham hood": {
    "buy": 1,
-   "sell": 20
+   "sell": 20,
+   "volume": 21,
+   "limit": 15
   },
   "Ham logo": {
    "buy": 814,
-   "sell": 1
+   "sell": 1,
+   "volume": 23,
+   "limit": 15
   },
   "Ham robe": {
    "buy": 309,
-   "sell": 201
+   "sell": 201,
+   "volume": 22,
+   "limit": 15
   },
   "Ham shirt": {
    "buy": 42,
-   "sell": 10
+   "sell": 10,
+   "volume": 22,
+   "limit": 15
   },
   "Mithril nails": {
    "buy": 65,
-   "sell": 59
+   "sell": 59,
+   "volume": 125683,
+   "limit": 13000
   },
   "Rune nails": {
    "buy": 774,
-   "sell": 761
+   "sell": 761,
+   "volume": 12634,
+   "limit": 13000
   },
   "Wool": {
    "buy": 28,
-   "sell": 25
+   "sell": 25,
+   "volume": 5759,
+   "limit": 13000
   },
   "Granite (5kg)": {
    "buy": 847,
-   "sell": 657
+   "sell": 657,
+   "volume": 20,
+   "limit": 100
   },
   "Sandstone (10kg)": {
    "buy": 2919,
-   "sell": 1400
+   "sell": 1400,
+   "volume": 7,
+   "limit": 100
   },
   "Sandstone (2kg)": {
    "buy": 147,
-   "sell": 140
+   "sell": 140,
+   "volume": 2,
+   "limit": 100
   },
   "Fake beard": {
    "buy": 200,
-   "sell": 7
+   "sell": 7,
+   "volume": 2,
+   "limit": 15
   },
   "Kharidian headpiece": {
    "buy": 94,
-   "sell": 102
+   "sell": 102,
+   "volume": 2,
+   "limit": 15
   },
   "Mud rune": {
    "buy": 115,
-   "sell": 112
+   "sell": 112,
+   "volume": 69664,
+   "limit": 18000
   },
   "Bolt of cloth": {
    "buy": 451,
-   "sell": 422
+   "sell": 422,
+   "volume": 982,
+   "limit": 13000
   },
   "Box trap": {
    "buy": 59,
-   "sell": 58
+   "sell": 58,
+   "volume": 1935,
+   "limit": 250
   },
   "Chaos talisman": {
    "buy": 103,
-   "sell": 91
+   "sell": 91,
+   "volume": 78,
+   "limit": 11000
   },
   "Air tiara": {
    "buy": 30,
-   "sell": 19
+   "sell": 19,
+   "volume": 103,
+   "limit": 40
   },
   "Body tiara": {
    "buy": 40,
-   "sell": 10
+   "sell": 10,
+   "volume": 44,
+   "limit": 40
   },
   "Earth tiara": {
    "buy": 5,
-   "sell": 4
+   "sell": 4,
+   "volume": 434,
+   "limit": 40
   },
   "Fire tiara": {
    "buy": 40,
-   "sell": 38
+   "sell": 38,
+   "volume": 151,
+   "limit": 40
   },
   "Raw mackerel": {
    "buy": 9,
-   "sell": 8
+   "sell": 8,
+   "volume": 1010,
+   "limit": 15000
   },
   "Bowl of water": {
    "buy": 20,
-   "sell": 7
+   "sell": 7,
+   "volume": 178,
+   "limit": 13000
   },
   "Orange": {
    "buy": 149,
-   "sell": 140
+   "sell": 140,
+   "volume": 2683,
+   "limit": 13000
   },
   "Raw cod": {
    "buy": 50,
-   "sell": 26
+   "sell": 26,
+   "volume": 513,
+   "limit": 15000
   },
   "Spice": {
    "buy": 82,
-   "sell": 45
+   "sell": 45,
+   "volume": 2234,
+   "limit": 11000
   },
   "Empty fishbowl": {
    "buy": 72,
-   "sell": 60
+   "sell": 60,
+   "volume": 1808,
+   "limit": 100
   },
   "Iron spit": {
    "buy": 106,
-   "sell": 30
+   "sell": 30,
+   "volume": 83,
+   "limit": 11000
   },
   "Ogre arrow": {
    "buy": 152,
-   "sell": 136
+   "sell": 136,
+   "volume": 8826,
+   "limit": 7000
   },
   "Agility potion(4)": {
    "buy": 235,
-   "sell": 101
+   "sell": 101,
+   "volume": 180,
+   "limit": 2000
   },
   "Iron spear": {
    "buy": 995,
-   "sell": 125
+   "sell": 125,
+   "volume": 8,
+   "limit": 125
   },
   "Jogre bones": {
    "buy": 870,
-   "sell": 820
+   "sell": 820,
+   "volume": 13,
+   "limit": 3000
   },
   "Raw karambwan": {
    "buy": 205,
-   "sell": 196
+   "sell": 196,
+   "volume": 77988,
+   "limit": 13000
   },
   "Sliced banana": {
    "buy": 450,
-   "sell": 74
+   "sell": 74,
+   "volume": 9,
+   "limit": 15
   },
   "Black cape": {
    "buy": 416,
-   "sell": 250
+   "sell": 250,
+   "volume": 61,
+   "limit": 150
   },
   "Agility potion(1)": {
    "buy": 87,
-   "sell": 61
+   "sell": 61,
+   "volume": 10,
+   "limit": 2000
   },
   "Agility potion(2)": {
    "buy": 107,
-   "sell": 16
+   "sell": 16,
+   "volume": 0,
+   "limit": 2000
   },
   "Agility potion(3)": {
    "buy": 50,
-   "sell": 34
+   "sell": 34,
+   "volume": 41,
+   "limit": 2000
   },
   "Antipoison(1)": {
    "buy": 87,
-   "sell": 81
+   "sell": 81,
+   "volume": 44,
+   "limit": 2000
   },
   "Antipoison(2)": {
    "buy": 979,
-   "sell": 497
+   "sell": 497,
+   "volume": 10,
+   "limit": 2000
   },
   "Attack potion(1)": {
    "buy": 4,
-   "sell": 3
+   "sell": 3,
+   "volume": 1,
+   "limit": 2000
   },
   "Attack potion(2)": {
    "buy": 10,
-   "sell": 4
+   "sell": 4,
+   "volume": 7,
+   "limit": 2000
   },
   "Energy potion(1)": {
    "buy": 21,
-   "sell": 17
+   "sell": 17,
+   "volume": 164,
+   "limit": 2000
   },
   "Energy potion(2)": {
    "buy": 55,
-   "sell": 26
+   "sell": 26,
+   "volume": 17,
+   "limit": 2000
   },
   "Energy potion(3)": {
    "buy": 53,
-   "sell": 45
+   "sell": 45,
+   "volume": 2918,
+   "limit": 2000
   },
   "Prayer potion(1)": {
    "buy": 1915,
-   "sell": 1915
+   "sell": 1915,
+   "volume": 155,
+   "limit": 2000
   },
   "Prayer potion(2)": {
    "buy": 3819,
-   "sell": 3801
+   "sell": 3801,
+   "volume": 429,
+   "limit": 2000
   },
   "Strength potion(1)": {
    "buy": 21,
-   "sell": 14
+   "sell": 14,
+   "volume": 60,
+   "limit": 2000
   },
   "Strength potion(2)": {
    "buy": 47,
-   "sell": 46
+   "sell": 46,
+   "volume": 23,
+   "limit": 2000
   },
   "Cake tin": {
    "buy": 68,
-   "sell": 1
+   "sell": 1,
+   "volume": 57,
+   "limit": 40
   },
   "Cabbage seed": {
    "buy": 10,
-   "sell": 5
+   "sell": 5,
+   "volume": 6353,
+   "limit": 600
   },
   "Filled plant pot": {
    "buy": 5,
-   "sell": 3
+   "sell": 3,
+   "volume": 10113,
+   "limit": 2000
   },
   "Gardening trowel": {
    "buy": 199,
-   "sell": 180
+   "sell": 180,
+   "volume": 40,
+   "limit": 40
   },
   "Marigold seed": {
    "buy": 10,
-   "sell": 5
+   "sell": 5,
+   "volume": 1985,
+   "limit": 600
   },
   "Onion seed": {
    "buy": 2,
-   "sell": 1
+   "sell": 1,
+   "volume": 10157,
+   "limit": 600
   },
   "Plant cure": {
    "buy": 218,
-   "sell": 134
+   "sell": 134,
+   "volume": 613,
+   "limit": 2000
   },
   "Rake": {
    "buy": 195,
-   "sell": 5
+   "sell": 5,
+   "volume": 96,
+   "limit": 40
   },
   "Seed dibber": {
    "buy": 235,
-   "sell": 235
+   "sell": 235,
+   "volume": 252,
+   "limit": 40
   },
   "Watering can": {
    "buy": 189,
-   "sell": 150
+   "sell": 150,
+   "volume": 150,
+   "limit": 40
   },
   "Cooked rabbit": {
    "buy": 261,
-   "sell": 69
+   "sell": 69,
+   "volume": 82,
+   "limit": 6000
   },
   "Green dye": {
    "buy": 693,
-   "sell": 530
+   "sell": 530,
+   "volume": 23,
+   "limit": 150
   },
   "Magic logs": {
    "buy": 641,
-   "sell": 619
+   "sell": 619,
+   "volume": 190884,
+   "limit": 12000
   },
   "Toad crunchies": {
    "buy": 3744,
-   "sell": 2588
+   "sell": 2588,
+   "volume": 14,
+   "limit": 6000
   },
   "Potato seed": {
    "buy": 3,
-   "sell": 2
+   "sell": 2,
+   "volume": 15518,
+   "limit": 600
   },
   "Bronze brutal": {
    "buy": 131,
-   "sell": 2
+   "sell": 2,
+   "volume": 87,
+   "limit": 11000
   },
   "Bass": {
    "buy": 38,
-   "sell": 36
+   "sell": 36,
+   "volume": 5891,
+   "limit": 6000
   },
   "Cup of hot water": {
    "buy": 338,
-   "sell": 334
+   "sell": 334,
+   "volume": 411,
+   "limit": 13000
   },
   "Jade": {
    "buy": 224,
-   "sell": 213
+   "sell": 213,
+   "volume": 1991,
+   "limit": 13000
   },
   "Necklace mould": {
    "buy": 929,
-   "sell": 451
+   "sell": 451,
+   "volume": 65,
+   "limit": 40
   },
   "Leather boots": {
    "buy": 60,
-   "sell": 55
+   "sell": 55,
+   "volume": 513,
+   "limit": 125
   },
   "Leather cowl": {
    "buy": 59,
-   "sell": 20
+   "sell": 20,
+   "volume": 352,
+   "limit": 125
   },
   "Leather vambraces": {
    "buy": 33,
-   "sell": 17
+   "sell": 17,
+   "volume": 313,
+   "limit": 125
   },
   "Gold amulet (u)": {
    "buy": 121,
-   "sell": 112
+   "sell": 112,
+   "volume": 14999,
+   "limit": 18000
   },
   "Tiara": {
    "buy": 99,
-   "sell": 90
+   "sell": 90,
+   "volume": 5243,
+   "limit": 10000
   },
   "Sapphire amulet (u)": {
    "buy": 343,
-   "sell": 345
+   "sell": 345,
+   "volume": 731,
+   "limit": 10000
   },
   "Emerald amulet (u)": {
    "buy": 594,
-   "sell": 533
+   "sell": 533,
+   "volume": 1910,
+   "limit": 10000
   },
   "Ruby amulet (u)": {
    "buy": 1009,
-   "sell": 951
+   "sell": 951,
+   "volume": 4412,
+   "limit": 10000
   },
   "Diamond amulet (u)": {
    "buy": 1904,
-   "sell": 1897
+   "sell": 1897,
+   "volume": 6031,
+   "limit": 10000
   },
   "Shortbow (u)": {
    "buy": 8,
-   "sell": 5
+   "sell": 5,
+   "volume": 301,
+   "limit": 10000
   },
   "Longbow (u)": {
    "buy": 6,
-   "sell": 3
+   "sell": 3,
+   "volume": 906,
+   "limit": 10000
   },
   "Oak shortbow (u)": {
    "buy": 6,
-   "sell": 5
+   "sell": 5,
+   "volume": 769,
+   "limit": 10000
   },
   "Oak longbow (u)": {
    "buy": 15,
-   "sell": 12
+   "sell": 12,
+   "volume": 3539,
+   "limit": 10000
   },
   "Willow shortbow (u)": {
    "buy": 28,
-   "sell": 8
+   "sell": 8,
+   "volume": 2063,
+   "limit": 10000
   },
   "Willow longbow (u)": {
    "buy": 50,
-   "sell": 36
+   "sell": 36,
+   "volume": 12470,
+   "limit": 10000
   },
   "Maple shortbow (u)": {
    "buy": 62,
-   "sell": 59
+   "sell": 59,
+   "volume": 7808,
+   "limit": 10000
   },
   "Yew shortbow (u)": {
    "buy": 154,
-   "sell": 123
+   "sell": 123,
+   "volume": 12751,
+   "limit": 10000
   },
   "Magic shortbow (u)": {
    "buy": 563,
-   "sell": 537
+   "sell": 537,
+   "volume": 4302,
+   "limit": 10000
   },
   "Sardine": {
    "buy": 11,
-   "sell": 10
+   "sell": 10,
+   "volume": 2070,
+   "limit": 6000
   },
   "Herring": {
    "buy": 16,
-   "sell": 15
+   "sell": 15,
+   "volume": 614,
+   "limit": 6000
   },
   "Pike": {
    "buy": 27,
-   "sell": 26
+   "sell": 26,
+   "volume": 2395,
+   "limit": 6000
   },
   "Blue d'hide body": {
    "buy": 5016,
-   "sell": 5011
+   "sell": 5011,
+   "volume": 5582,
+   "limit": 125
   },
   "Red d'hide body": {
    "buy": 5835,
-   "sell": 5830
+   "sell": 5830,
+   "volume": 7451,
+   "limit": 70
   },
   "Black d'hide body": {
    "buy": 7456,
-   "sell": 7250
+   "sell": 7250,
+   "volume": 7963,
+   "limit": 70
   },
   "Water battlestaff": {
    "buy": 8765,
-   "sell": 8651
+   "sell": 8651,
+   "volume": 11919,
+   "limit": 18000
   },
   "Earth battlestaff": {
    "buy": 8750,
-   "sell": 8715
+   "sell": 8715,
+   "volume": 26784,
+   "limit": 18000
   },
   "Fire battlestaff": {
    "buy": 8850,
-   "sell": 8730
+   "sell": 8730,
+   "volume": 5432,
+   "limit": 18000
   },
   "Cooked karambwan": {
    "buy": 306,
-   "sell": 296
+   "sell": 296,
+   "volume": 84346,
+   "limit": 10000
   },
   "Raw monkfish": {
    "buy": 104,
-   "sell": 96
+   "sell": 96,
+   "volume": 44895,
+   "limit": 13000
   },
   "Opal bolts": {
    "buy": 15,
-   "sell": 3
+   "sell": 3,
+   "volume": 1592,
+   "limit": 11000
   },
   "Opal bolts (e)": {
    "buy": 55,
-   "sell": 11
+   "sell": 11,
+   "volume": 1639,
+   "limit": 11000
   },
   "Sapphire bolts": {
    "buy": 42,
-   "sell": 30
+   "sell": 30,
+   "volume": 5940,
+   "limit": 11000
   },
   "Sapphire bolts (e)": {
    "buy": 5,
-   "sell": 9
+   "sell": 9,
+   "volume": 8902,
+   "limit": 11000
   },
   "Pearl bolts": {
    "buy": 37,
-   "sell": 31
+   "sell": 31,
+   "volume": 3799,
+   "limit": 11000
   },
   "Pearl bolts (e)": {
    "buy": 8,
-   "sell": 6
+   "sell": 6,
+   "volume": 2695,
+   "limit": 11000
   },
   "Emerald bolts": {
    "buy": 98,
-   "sell": 84
+   "sell": 84,
+   "volume": 11697,
+   "limit": 11000
   },
   "Emerald bolts (e)": {
    "buy": 13,
-   "sell": 11
+   "sell": 11,
+   "volume": 14014,
+   "limit": 11000
   },
   "Topaz bolts": {
    "buy": 195,
-   "sell": 166
+   "sell": 166,
+   "volume": 3402,
+   "limit": 11000
   },
   "Topaz bolts (e)": {
    "buy": 3,
-   "sell": 2
+   "sell": 2,
+   "volume": 4262,
+   "limit": 11000
   },
   "Ruby bolts": {
    "buy": 220,
-   "sell": 195
+   "sell": 195,
+   "volume": 50632,
+   "limit": 11000
   },
   "Ruby bolts (e)": {
    "buy": 207,
-   "sell": 196
+   "sell": 196,
+   "volume": 90267,
+   "limit": 11000
   },
   "Diamond bolts (e)": {
    "buy": 117,
-   "sell": 110
+   "sell": 110,
+   "volume": 98048,
+   "limit": 11000
   },
   "Dragonstone bolts": {
    "buy": 392,
-   "sell": 383
+   "sell": 383,
+   "volume": 73802,
+   "limit": 11000
   },
   "Dragonstone bolts (e)": {
    "buy": 324,
-   "sell": 315
+   "sell": 315,
+   "volume": 147498,
+   "limit": 11000
   },
   "Onyx bolts": {
    "buy": 8507,
-   "sell": 8351
+   "sell": 8351,
+   "volume": 19812,
+   "limit": 11000
   },
   "Onyx bolts (e)": {
    "buy": 8510,
-   "sell": 8507
+   "sell": 8507,
+   "volume": 31221,
+   "limit": 11000
   },
   "Dragonstone amulet": {
    "buy": 12018,
-   "sell": 11750
+   "sell": 11750,
+   "volume": 82,
+   "limit": 10000
   },
   "Onyx amulet": {
    "buy": 2050000,
-   "sell": 1750000
+   "sell": 1750000,
+   "volume": 0,
+   "limit": 10000
   },
   "Amulet of fury": {
    "buy": 2047016,
-   "sell": 1990166
+   "sell": 1990166,
+   "volume": 115,
+   "limit": 8
   },
   "Babydragon bones": {
    "buy": 1000,
-   "sell": 921
+   "sell": 921,
+   "volume": 2615,
+   "limit": 3000
   },
   "Wyvern bones": {
    "buy": 3782,
-   "sell": 3684
+   "sell": 3684,
+   "volume": 2133,
+   "limit": 7500
   },
   "Dagannoth bones": {
    "buy": 12400,
-   "sell": 12341
+   "sell": 12341,
+   "volume": 4344,
+   "limit": 7500
   },
   "Magic shortbow": {
    "buy": 731,
-   "sell": 707
+   "sell": 707,
+   "volume": 7702,
+   "limit": 18000
   },
   "Amethyst arrow": {
    "buy": 136,
-   "sell": 131
+   "sell": 131,
+   "volume": 365800,
+   "limit": 11000
   },
   "Dragon scimitar": {
    "buy": 59266,
-   "sell": 59250
+   "sell": 59250,
+   "volume": 283,
+   "limit": 70
   },
   "Dragon warhammer": {
    "buy": 11338816,
-   "sell": 10984934
+   "sell": 10984934,
+   "volume": 43,
+   "limit": 8
   },
   "Dragon battleaxe": {
    "buy": 119500,
-   "sell": 119400
+   "sell": 119400,
+   "volume": 177,
+   "limit": 70
   },
   "Dragon 2h sword": {
    "buy": 134750,
-   "sell": 130030
+   "sell": 130030,
+   "volume": 31,
+   "limit": 8
   },
   "Dragon axe": {
    "buy": 65000,
-   "sell": 58000
+   "sell": 58000,
+   "volume": 64,
+   "limit": 40
   },
   "Dragon pickaxe": {
    "buy": 619505,
-   "sell": 603397
+   "sell": 603397,
+   "volume": 71,
+   "limit": 40
   },
   "Dragon full helm": {
    "buy": 40130006,
-   "sell": 38609672
+   "sell": 38609672,
+   "volume": 2,
+   "limit": 8
   },
   "Dragon med helm": {
    "buy": 58772,
-   "sell": 58550
+   "sell": 58550,
+   "volume": 784,
+   "limit": 8
   },
   "Dragon platebody": {
    "buy": 2170000,
-   "sell": 2125536
+   "sell": 2125536,
+   "volume": 8,
+   "limit": 70
   },
   "Dragon chainbody": {
    "buy": 181000,
-   "sell": 166100
+   "sell": 166100,
+   "volume": 36,
+   "limit": 70
   },
   "Dragon platelegs": {
    "buy": 161142,
-   "sell": 160900
+   "sell": 160900,
+   "volume": 1630,
+   "limit": 70
   },
   "Dragon plateskirt": {
    "buy": 165220,
-   "sell": 161023
+   "sell": 161023,
+   "volume": 999,
+   "limit": 70
   },
   "Dragon kiteshield": {
    "buy": 58498000,
-   "sell": 55334576
+   "sell": 55334576,
+   "volume": 0,
+   "limit": 70
   },
   "Dragon sq shield": {
    "buy": 309316,
-   "sell": 299007
+   "sell": 299007,
+   "volume": 19,
+   "limit": 70
   },
   "Granite (500g)": {
    "buy": 686,
-   "sell": 90
+   "sell": 90,
+   "volume": 4,
+   "limit": 100
   },
   "Purple dye": {
    "buy": 469,
-   "sell": 250
+   "sell": 250,
+   "volume": 29,
+   "limit": 150
   },
   "Raw slimy eel": {
    "buy": 37,
-   "sell": 12
+   "sell": 12,
+   "volume": 391,
+   "limit": 13000
   },
   "Mist rune": {
    "buy": 76,
-   "sell": 74
+   "sell": 74,
+   "volume": 102652,
+   "limit": 18000
   },
   "Airtight pot": {
    "buy": 1900,
-   "sell": 1201
+   "sell": 1201,
+   "volume": 3,
+   "limit": 15
   },
   "Mirror shield": {
    "buy": 5363,
-   "sell": 5098
+   "sell": 5098,
+   "volume": 11,
+   "limit": 40
   },
   "Facemask": {
    "buy": 2500,
-   "sell": 420
+   "sell": 420,
+   "volume": 14,
+   "limit": 70
   },
   "Garlic powder": {
    "buy": 22,
-   "sell": 20
+   "sell": 20,
+   "volume": 13,
+   "limit": 15
   },
   "Ring of life": {
    "buy": 1785,
-   "sell": 1714
+   "sell": 1714,
+   "volume": 502,
+   "limit": 10000
   },
   "Crossbow": {
    "buy": 206,
-   "sell": 50
+   "sell": 50,
+   "volume": 16,
+   "limit": 125
   },
   "Mith grapple": {
    "buy": 1449,
-   "sell": 1143
+   "sell": 1143,
+   "volume": 91,
+   "limit": 11000
   },
   "Insulated boots": {
    "buy": 741,
-   "sell": 500
+   "sell": 500,
+   "volume": 15,
+   "limit": 70
   },
   "Weeds": {
    "buy": 214,
-   "sell": 213
+   "sell": 213,
+   "volume": 1181,
+   "limit": 600
   },
   "Barley malt": {
    "buy": 1275,
-   "sell": 1228
+   "sell": 1228,
+   "volume": 123,
+   "limit": 11000
   },
   "Ale yeast": {
    "buy": 4352,
-   "sell": 1513
+   "sell": 1513,
+   "volume": 4,
+   "limit": 11000
   },
   "Uncut opal": {
    "buy": 51,
-   "sell": 49
+   "sell": 49,
+   "volume": 7378,
+   "limit": 10000
   },
   "Big fishing net": {
    "buy": 311,
-   "sell": 10
+   "sell": 10,
+   "volume": 47,
+   "limit": 40
   },
   "Enchant emerald or jade": {
    "buy": 952,
-   "sell": 595
+   "sell": 595,
+   "volume": 2,
+   "limit": 10000
   },
   "Bronze crossbow": {
    "buy": 611,
-   "sell": 241
+   "sell": 241,
+   "volume": 26,
+   "limit": 125
   },
   "Dragon scale dust": {
    "buy": 66,
-   "sell": 61
+   "sell": 61,
+   "volume": 4341,
+   "limit": 13000
   },
   "Restore potion(3)": {
    "buy": 34,
-   "sell": 20
+   "sell": 20,
+   "volume": 360,
+   "limit": 2000
   },
   "Combat potion(3)": {
    "buy": 106,
-   "sell": 77
+   "sell": 77,
+   "volume": 1091,
+   "limit": 2000
   },
   "Superantipoison(3)": {
    "buy": 1299,
-   "sell": 1266
+   "sell": 1266,
+   "volume": 136,
+   "limit": 2000
   },
   "Super energy(3)": {
    "buy": 2280,
-   "sell": 1920
+   "sell": 1920,
+   "volume": 4831,
+   "limit": 2000
   },
   "Antifire potion(3)": {
    "buy": 712,
-   "sell": 750
+   "sell": 750,
+   "volume": 1061,
+   "limit": 2000
   },
   "Ranging potion(3)": {
    "buy": 1631,
-   "sell": 1582
+   "sell": 1582,
+   "volume": 5054,
+   "limit": 2000
   },
   "Magic potion(3)": {
    "buy": 71,
-   "sell": 56
+   "sell": 56,
+   "volume": 1988,
+   "limit": 2000
   },
   "Keg of beer": {
    "buy": 610,
-   "sell": 521
+   "sell": 521,
+   "volume": 790,
+   "limit": 2000
   },
   "Oak sapling": {
    "buy": 1666,
-   "sell": 1054
+   "sell": 1054,
+   "volume": 319,
+   "limit": 200
   },
   "Dragon boots": {
    "buy": 165348,
-   "sell": 163917
+   "sell": 163917,
+   "volume": 267,
+   "limit": 70
   },
   "Uncut jade": {
    "buy": 88,
-   "sell": 56
+   "sell": 56,
+   "volume": 3575,
+   "limit": 10000
   },
   "Snakeskin": {
    "buy": 12,
-   "sell": 8
+   "sell": 8,
+   "volume": 12298,
+   "limit": 13000
   },
   "Snakeskin boots": {
    "buy": 235,
    "sell": 215,
-   "volume": 552
+   "volume": 552,
+   "limit": 125
   },
   "Snakeskin bandana": {
    "buy": 285,
    "sell": 249,
-   "volume": 353
+   "volume": 353,
+   "limit": 125
   },
   "Snakeskin chaps": {
    "buy": 473,
    "sell": 343,
-   "volume": 61
+   "volume": 61,
+   "limit": 125
   },
   "Snakeskin body": {
    "buy": 2800,
    "sell": 821,
-   "volume": 76
+   "volume": 76,
+   "limit": 125
   },
   "Games necklace(8)": {
    "buy": 720,
-   "sell": 703
+   "sell": 703,
+   "volume": 1922,
+   "limit": 10000
   },
   "Opal necklace": {
    "buy": 727,
-   "sell": 720
+   "sell": 720,
+   "volume": 1044,
+   "limit": 10000
   },
   "Jade necklace": {
    "buy": 865,
-   "sell": 755
+   "sell": 755,
+   "volume": 314,
+   "limit": 10000
   },
   "Necklace of passage(5)": {
    "buy": 2002,
-   "sell": 1795
+   "sell": 1795,
+   "volume": 678,
+   "limit": 10000
   },
   "Topaz bracelet": {
    "buy": 1405,
-   "sell": 1390
+   "sell": 1390,
+   "volume": 880,
+   "limit": 10000
   },
   "Bracelet of slaughter": {
    "buy": 1943,
-   "sell": 1869
+   "sell": 1869,
+   "volume": 1839,
+   "limit": 15000
   },
   "Topaz amulet": {
    "buy": 1494,
-   "sell": 1405
+   "sell": 1405,
+   "volume": 823,
+   "limit": 10000
   },
   "Burning amulet(5)": {
    "buy": 1986,
-   "sell": 1840
+   "sell": 1840,
+   "volume": 1398,
+   "limit": 10000
   },
   "Phoenix necklace": {
    "buy": 2073,
-   "sell": 2021
+   "sell": 2021,
+   "volume": 7418,
+   "limit": 10000
   },
   "Dragon necklace": {
    "buy": 11128,
-   "sell": 11000
+   "sell": 11000,
+   "volume": 365,
+   "limit": 10000
   },
   "Ensouled chaos druid head": {
    "buy": 358,
-   "sell": 350
+   "sell": 350,
+   "volume": 274,
+   "limit": 3000
   },
   "Ensouled giant head": {
    "buy": 521,
-   "sell": 430
+   "sell": 430,
+   "volume": 449,
+   "limit": 3000
   },
   "Ensouled ogre head": {
    "buy": 632,
-   "sell": 533
+   "sell": 533,
+   "volume": 8,
+   "limit": 3000
   },
   "Ensouled troll head": {
    "buy": 1225,
-   "sell": 1206
+   "sell": 1206,
+   "volume": 219,
+   "limit": 7500
   },
   "Ensouled horror head": {
    "buy": 1577,
-   "sell": 1483
+   "sell": 1483,
+   "volume": 81,
+   "limit": 7500
   },
   "Ensouled demon head": {
    "buy": 3046,
-   "sell": 2840
+   "sell": 2840,
+   "volume": 623,
+   "limit": 7500
   },
   "Rune crossbow": {
    "buy": 9926,
-   "sell": 8834
+   "sell": 8834,
+   "volume": 449,
+   "limit": 70
   },
   "Lemon": {
    "buy": 134,
-   "sell": 129
+   "sell": 129,
+   "volume": 336,
+   "limit": 13000
   },
   "Antifire potion(4)": {
    "buy": 750,
-   "sell": 735
+   "sell": 735,
+   "volume": 4781,
+   "limit": 2000
   },
   "Super antifire potion(4)": {
    "buy": 20200,
-   "sell": 19493
+   "sell": 19493,
+   "volume": 1685,
+   "limit": 2000
   },
   "Black d'hide chaps": {
    "buy": 3044,
-   "sell": 2830
+   "sell": 2830,
+   "volume": 1223,
+   "limit": 70
   },
   "Mystic hat": {
    "buy": 9251,
-   "sell": 8513
+   "sell": 8513,
+   "volume": 101,
+   "limit": 125
   },
   "Mystic robe top": {
    "buy": 71436,
-   "sell": 71200
+   "sell": 71200,
+   "volume": 423,
+   "limit": 125
   },
   "Mystic robe bottom": {
    "buy": 47180,
-   "sell": 47009
+   "sell": 47009,
+   "volume": 427,
+   "limit": 125
   },
   "Ancient staff": {
    "buy": 61308,
-   "sell": 59500
+   "sell": 59500,
+   "volume": 219,
+   "limit": 70
   },
   "Black knife": {
    "buy": 39,
-   "sell": 35
+   "sell": 35,
+   "volume": 2991,
+   "limit": 7000
   }
  }
 }
