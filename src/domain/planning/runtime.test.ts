@@ -9,7 +9,7 @@ import { METHODS } from '../economy/funding/methods';
 import { tradeRestriction } from '../market/tradeRestriction';
 import { questCatalogue } from './catalogue';
 import type { PlanningSnapshot } from './contracts';
-import { questWork, runtimeDecision, trainedTogether, afterOwnLevels, type RuntimePlanInput } from './runtime';
+import { questWork, runtimeDecision, trainedTogether, withKitCoins, afterOwnLevels, type RuntimePlanInput } from './runtime';
 import { observedProjection } from './decision';
 import { levelForXp, xpForLevel } from '../player/xp';
 import { bestEarnRate, earnAction, type EarnRate } from './earn';
@@ -505,6 +505,12 @@ it('times melee levels as the plan trains them: the lowest skill first, 10 level
   });
   expect(calls).toEqual(['defence 10 at 24/10/5', 'strength 20 at 24/10/10', 'defence 20 at 24/20/10', 'strength 25 at 24/20/20', 'defence 25 at 24/25/20', 'attack 25 at 24/25/25']);
   expect(time!.typical).toBe(6);
+});
+
+it('counts the coins missing for the kit in the time to win a fight', () => {
+  const way = (minutes: number, gp: number) => ({ time: { fast: minutes, typical: minutes, slow: minutes, source: 'fixture' }, targets: [], gp });
+  const ways = [way(30, 800_000), way(200, 0)], shown = (cash: number, rate: number | null = 7_500) => withKitCoins(ways, cash, rate, 1);
+  expect([shown(50_000), shown(800_000), shown(0, 1_000), shown(0, null)]).toEqual([130, 30, 200, 30]);
 });
 
 it('counts the melee levels that a quest\'s own Slayer training gives before its fights are timed', () => {

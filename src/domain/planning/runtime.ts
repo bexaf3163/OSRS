@@ -21,9 +21,10 @@ import { noTime, sumMinutes } from './cost';
 import { preparationTime } from './preparationTime';
 import { withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
-import type { WorldPoint } from '../player/playerState';
+import { coinsOf, type WorldPoint } from '../player/playerState';
+import { earnTarget } from './earn';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
-import { encounterSetups, evaluateSetups, laterFightKey } from './encounter/setups';
+import { encounterSetups, evaluateSetups, laterFightKey, type EncounterSetup } from './encounter/setups';
 
 export interface RuntimePlanInput {
   snapshot: PlanningSnapshot;
@@ -117,8 +118,13 @@ export function afterOwnLevels(from: Projection, required: readonly (readonly [s
   return { projection, stats: Object.fromEntries(Object.keys(stats).map(skill => [skill, reached(skill)])) };
 }
 
-/** `time` ranks the setups and goals, `shown` is what the player reads (ObjectiveEvaluation.ahead). */
-type ToWin = { time: Minutes; shown: Minutes; wasted: number } | null;
+type WayToWin = { time: Minutes; targets: EncounterSetup['targets']; gp: number };
+/** Minutes of the shortest way to win, the coins missing for its kit included: 867,000 gp made The Fremennik Exiles 5.7 h, not 3.9. */
+export const withKitCoins = (ways: readonly WayToWin[], cash: number, rate: number | null, share: number): number =>
+  Math.min(...ways.map(way => way.time.typical * share + (rate ? Math.max(0, way.gp - cash) / rate : 0)));
+
+/** `time` ranks the setups and goals, `shownToWin` is what the player reads (ObjectiveEvaluation.ahead). */
+type ToWin = { time: Minutes; share: number; wasted: number; ways: WayToWin[] } | null;
 const toWinMemo = new WeakMap<PriceView, Map<string, ToWin>>();
 const shareMemo = new WeakMap<PriceView, Map<string, number>>();
 
@@ -176,14 +182,16 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
       // shortcut: Strength is timed with today's Attack here; attackFirst made the Members route 10 h longer (494 h), retry with a better goal order.
       setup => {
         const time = sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, trained)));
-        return time && { time, targets: setup.targets };
+        return time && { time, targets: setup.targets, gp: setup.kit.reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0) };
       },
       ({ time }) => ({ train: time.typical, total: time.typical }));
     const row = times.length ? times.reduce((a, b) => (b.time.typical < a.time.typical ? b : a)) : null;
     // Slayer trained for other quests gives melee XP: Secrets of the North trained melee for 24 h that Slayer 74 gives for free.
     const later = row && slayerNeeded > (observed.levels?.slayer ?? 1) ? afterOwnLevels(observed, [...required, ['slayer', slayerNeeded]], stats ?? {}).projection : null;
     const cheaper = later && sumMinutes(row!.targets.map(target => trainingCost(target.skill, target.level, later)));
-    const best = row && { time: row.time, shown: trainedTogether(row.targets, trained, trainingCost) ?? row.time, wasted: cheaper ? Math.max(0, row.time.typical - cheaper.typical) : 0 };
+    // Trained together, the levels take less than one by one; the quickest way's share counts for every way.
+    const together = row && trainedTogether(row.targets, trained, trainingCost);
+    const best = row && { time: row.time, share: together && row.time.typical ? together.typical / row.time.typical : 1, wasted: cheaper ? Math.max(0, row.time.typical - cheaper.typical) : 0, ways: times };
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
     if (memo.size >= 2000) memo.clear();
     memo.set(key, best);
@@ -199,6 +207,16 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
       memo.set(key, alone?.typical && together ? Math.min(1, together.typical / alone.typical) : 1);
     }
     return memo.get(key)!;
+  };
+  // The pace of the player's own earning method: the cowhide baseline (455 gp a minute) showed Dragon Slayer I 1 h too long.
+  const cash = coinsOf(snapshot.player).total ?? 0, paces = new Map<number, number | null>();
+  const shownToWin = (win: NonNullable<ToWin>, step: Step, goal: QuestFact) => {
+    const short = Math.max(...win.ways.map(way => way.gp)) - cash, sum = earnTarget(short);
+    if (short > 0 && !paces.has(sum)) {
+      const time = input.earn(step, cash + short, tactical.resolve(step, goal.id).budget, goal.id)?.time;
+      paces.set(sum, time ? short / time.typical : null);
+    }
+    return withKitCoins(win.ways, cash, paces.get(sum) ?? null, win.share);
   };
   const tactical = createTacticalResolver({
     trainShare,
@@ -249,7 +267,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
             const win = trainingToWin(fight, goal);
             trainFirst = win?.time ?? null;
             wasted = win?.wasted ?? 0;
-            together = win ? win.time.typical - win.shown.typical : 0;
+            together = win ? win.time.typical - shownToWin(win, fight, goal) : 0;
             return trainFirst !== null;
           });
           const dangers = [...remaining].filter(id => DANGER.has(id));
@@ -258,8 +276,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           const proven = (key: string) => (ASSESSED.has(key) && met) || (key === 'regeneration' && met && regenerating) || (ESCAPABLE.has(key) && escaped);
           return {
             ahead: () => {
-              const later = fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => trainingToWin(fight, goal));
-              return { order: Math.max(0, ...later.map(t => t?.time.typical ?? 0)), shown: Math.max(0, ...later.map(t => t?.shown.typical ?? 0)) };
+              const later = fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => ({ fight, win: trainingToWin(fight, goal) }));
+              return { order: Math.max(0, ...later.map(t => t.win?.time.typical ?? 0)), shown: Math.max(0, ...later.map(t => t.win ? shownToWin(t.win, t.fight, goal) : 0)) };
             },
             together, wasted, fightTraining: (trainFirst as Minutes | null)?.typical, action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
             ...(frame.encounter ? { executionStep: frame.step, reasons: frame.encounter.reasons, uncertain: frame.encounter.uncertain } : {}),
