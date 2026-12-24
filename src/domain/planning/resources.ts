@@ -78,7 +78,7 @@ export function projectedTrainingState(snapshot: PlanningSnapshot, projection: P
   // The rate caches keep their texts by item map, so branches with the same stock share one.
   const text = [...items].map(([key, item]) => `${key}:${item.carried}`).join(';');
   const shared = stocks.get(text) ?? items;
-  if (stocks.size > 2_000) stocks.clear();
+  if (stocks.size > 50) stocks.clear(); // 0.8 MB each with its cached texts: 2,000 ran the full route out of memory
   stocks.set(text, shared);
   const keep = (name: string) => !lost.has(nameKey(name));
   const state: PlayerState = { ...stock, coins,
