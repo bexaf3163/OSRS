@@ -173,11 +173,14 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     if (missingSkills.length && !prepared.action) return check(quest, 'VERIFY', `Prepare ${missingSkills.map(([skill, target]) => `${skill} ${target}`).join(', ')}`, 'A supported prerequisite training action is available');
     // Preparation may start while a capability is unverified, but its time is then unknown (the fight may need training), never cheap.
     const work = adapters.work(step, quest, projection), travel = adapters.travel(step, quest, projection), prepare = unchecked ? null : sumMinutes([prepared.minutes, ...training]);
+    // The action is one step of the work left: with all of it on each step, the 8 steps of Dragon Slayer I took 3 h instead of 40 min.
+    const left = quest.stepIds.length - Math.max(0, quest.stepIds.indexOf(step.id));
+    const stepWork = work && { ...work, fast: work.fast / left, typical: work.typical / left, slow: work.slow / left };
     const action = prepared.action ?? {
       id: `${quest.id}:QUEST:${step.id}`, kind: 'QUEST' as const, goalId: quest.id, title: step.title, stepId: step.id,
       ...(prepared.executionStep ? { executionStep: prepared.executionStep } : {}),
       feasibility: 'READY' as const, prerequisites: [], completionEvidence: [{ source: 'RuneLite quest state', snapshotRevision: snapshot.scope.snapshotRevision,
-        predicate: `Quest ${quest.id} completed in game` }], expectedEffects: effectsOf(quest), time: work,
+        predicate: `Quest ${quest.id} completed in game` }], expectedEffects: effectsOf(quest), time: stepWork,
       gpCost: null, sourceIds: [quest.source.url], reasons: [`Advance ${quest.id} toward the F2P quest objective`, ...prepared.reasons ?? []],
       ...(step.mapLocation ? { destination: { x: step.mapLocation.x, y: step.mapLocation.y, plane: step.mapLocation.plane } } : {}),
     };

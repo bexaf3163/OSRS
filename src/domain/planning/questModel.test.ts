@@ -205,6 +205,17 @@ describe('source-aware quest model', () => {
     expect(observed.player.levels.mining).toEqual({ known: true, value: 1, source: 'profile' });
   });
 
+  it('gives one step its share of the work left, not all of it', () => {
+    // The 8 steps of Dragon Slayer I added up to 3 h instead of 40 min.
+    const observed = snapshot(), quest = { ...goal('multi'), stepIds: ['one', 'two', 'three', 'four'] }, shared = adapters();
+    observed.quests = { multi: { state: 'NOT_STARTED', source: 'game' } };
+    shared.work = () => ({ ...noTime(), fast: 20, typical: 40, slow: 80 });
+    const steps = quest.stepIds.map(id => ({ ...allSteps[0], id, title: id }));
+    const row = createQuestModel(observed, [quest], steps, shared).evaluate('multi', observedProjection(observed))!;
+    expect(row.cost.work!.typical).toBe(40);
+    expect(row.activeAction.time!.typical).toBe(10);
+  });
+
   it('times Strength and Defence with the Attack level of the same goal, which is trained first', () => {
     // Dream Mentor (combat 85) was timed at 80 hours instead of 32: Sulphur blades need 55 Attack, and the account had 40.
     const observed = snapshot(), quest = goal('a', { attack: 60, strength: 60, mining: 10 }), shared = adapters(), attack: Record<string, number | undefined> = {};
