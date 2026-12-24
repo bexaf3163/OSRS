@@ -565,6 +565,11 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.targets.some((x) => x.skill === 'ranged'))).toBe(false);
   });
 
+  it('times the skills of a fight as trained together, when the planner knows their share', () => {
+    const minutes = (trainShare?: () => number) => createTacticalResolver({ ...fixture(1, 0), trainShare }).resolve(fight, 'test').preparationMinutes!.typical;
+    expect(minutes(() => 0.5)).toBeLessThan(minutes() * 0.8);
+  });
+
   it('compares melee when a worn bow has to train first', () => {
     // Perilous Moons got 66 h of Defence and Ranged to 71 while a bow was worn; melee to 60 takes 23 h.
     const setups = encounterSetups(fight, fixture(1, 5000, ['Shortbow'], [], { ranged: 1, arrows: 500, arrow: 'Bronze arrow' }).snapshot, fixture().prices, false);

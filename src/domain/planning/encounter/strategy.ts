@@ -65,6 +65,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     let action = earning ?? supplies.action;
     let active: TacticalFrame | null = null, from = origin, unmeasuredXp = 0, train = 0;
     const parts: (Minutes | null)[] = [];
+    const share = setup.targets.length > 1 ? input.trainShare?.(setup.targets) ?? 1 : 1;
     for (const target of setup.targets) {
       const candidate = trainingCandidate(target.skill, target.level);
       // Magic is only trained for a safespot spell fight (setups.ts): nothing reaches the player there, so the
@@ -79,8 +80,9 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
         action = active.action ?? { ...candidate.action, feasibility: 'READY' as const };
         parts.push(spot ? preparationTime(active, origin, walk, input.gather, spot, snapshot.quests) : null);
       } else parts.push(spot ? walk(from, spot) : null);
-      parts.push(candidate.remaining);
-      train += candidate.remaining?.typical ?? 0;
+      const work = candidate.remaining && { ...candidate.remaining, fast: candidate.remaining.fast * share, typical: candidate.remaining.typical * share, slow: candidate.remaining.slow * share };
+      parts.push(work);
+      train += work?.typical ?? 0;
       if (!candidate.remaining) unmeasuredXp += xpForLevel(target.level) - xpForLevel(levelOf(snapshot.player, target.skill) ?? 1);
       from = spot;
     }
@@ -123,5 +125,5 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   const action: CandidateAction | null = chosen.action ? { ...chosen.action, executionStep: chosen.actual.step,
     reasons: [...chosen.action.reasons, ...reasons] } : null;
   return { ...chosen.actual, action, preparationMinutes: chosen.preparation, encounter: { work: chosen.setup.fight, reasons,
-    uncertain: unknown.length > 0 || chosen.setup.targets.length > 0, targets: chosen.setup.targets, train: chosen.train } };
+    uncertain: unknown.length > 0 || chosen.setup.targets.length > 0 } };
 }

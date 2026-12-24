@@ -28,8 +28,7 @@ import { prerequisiteKeepsakes } from './catalogue';
 import { nameKey } from '../items/itemKey';
 
 export interface TacticalFrame {
-  /** `train` is the training of `targets` in minutes, every skill timed alone. */
-  encounter?: { work: Minutes; reasons: readonly string[]; uncertain: boolean; targets: readonly { skill: string; level: number }[]; train: number };
+  encounter?: { work: Minutes; reasons: readonly string[]; uncertain: boolean };
   step: Step;
   plan: PrepPlan;
   readiness: StepReadiness;
@@ -51,6 +50,8 @@ export interface TacticalInput {
   earn(step: Step, requiredLiquidGp: number, budget: Budget, goalId: string, train?: (skill: string, level: number) => Minutes | null): CandidateAction | null;
   /** Minutes to gather pieces of an item yourself; absent or null keeps that gathering UNKNOWN. */
   gather?: (name: string, count: number, goalId?: string) => Minutes | null;
+  /** The part of their separate training times that a fight's skills take when they are trained together; absent means all of it. */
+  trainShare?: (targets: readonly { skill: string; level: number }[]) => number;
   /** A shared route/trip estimate, when available. An unresolved setup never defaults to zero minutes. */
   preparationTime?(frame: Omit<TacticalFrame, 'preparationMinutes'>): Minutes | null;
 }
