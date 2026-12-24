@@ -602,6 +602,23 @@ describe('a shield the fight must wear', () => {
     expect([setups.every((s) => s.targets.length > 0), trains('ranged'), trains('attack')]).toEqual([true, true, true]);
   });
 
+  it('puts one piece in every slot of a kit', async () => {
+    // Below Ice Mountain: the owned bow stands in for the scimitar and drops the worn shield, so the kit held the shield
+    // in the bag and the worn one, and the plan equipped an Iron and a Steel kiteshield in turns for good.
+    const { readFileSync } = await import('node:fs');
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find((s) => s.title === 'Below Ice Mountain')!;
+    const input = fixture(6, 2_680, ['Iron full helm', 'Steel platelegs', 'Steel chainbody', 'Iron scimitar', 'Steel kiteshield']);
+    const stats = { ...input.snapshot.combat!.stats!, attack: 21, strength: 8, hitpoints: 14, ranged: 12, prayer: 13 };
+    const held = (name: string, carried = 1): [string, OwnedItem] => [name.toLowerCase(), { name, carried, bank: 0, noted: 0 }];
+    const gear = { ...input.snapshot.combat!.gear!, inventory: [{ name: 'Iron kiteshield', id: gearPieceByName('Iron kiteshield')!.id, count: 1 }, { name: 'Oak shortbow', id: 843, count: 1 }, { name: 'Steel arrow', id: 886, count: 80 }] };
+    const owned = { bankSeen: true, items: new Map([...input.snapshot.player.owned!.items, ...gear.equipment!.map((p) => held(p.name)), held('Iron kiteshield'), held('Oak shortbow'), held('Steel arrow', 80)]) };
+    const player = buildPlayerState({ progress: input.progress, mode: 'f2p', stats, gear, owned, questsDone: [], connected: true });
+    const setups = encounterSetups(step, { ...input.snapshot, player, combat: { ...input.snapshot.combat!, stats, gear } }, fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices), false);
+    expect(setups.length).toBeGreaterThan(0);
+    for (const s of setups) expect(new Set(s.kit.map((a) => a.slot)).size, s.label).toBe(s.kit.length);
+  });
+
   it('brings enough runes for a spell fight at a low Magic level', async () => {
     // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.
     const { stepById } = await import('../../../data');

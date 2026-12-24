@@ -293,8 +293,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     for (const a of new Set([cheap, best, ...(owned ? [owned] : [])])) kits.push([a]);
   }
   const allowed = (rows: GearAction[]) => free(rows).flatMap(a => { const c = eligible(a); return c ? [c] : []; });
-  const fullKit = (a: typeof picked) => allowed([...a.actions, ...a.armour, ...a.goals].filter((row, i, all) => !all.slice(i + 1).some(b => b.slot === row.slot)));
-  const bundles = [allowed([...picked.actions, ...picked.armour]), fullKit(picked)];
+  // One piece per slot, the later list first: a kit with an Iron and a Steel kiteshield had them equipped in turns for good.
+  const kitOf = (...lists: (readonly GearAction[])[]) => allowed(lists.flat().filter((row, i, all) => !all.slice(i + 1).some(b => b.slot === row.slot)));
+  const fullKit = (a: typeof picked) => kitOf(a.actions, a.armour, a.goals);
+  const bundles = [kitOf(picked.actions, picked.armour), fullKit(picked)];
   // The adviser ranks an amulet by damage alone, so the best all-round one is a kit of its own: with a Dragon mace in hand
   // the Amulet of power left the kit that needed its defence, and the plan trained for 5 hours instead.
   const allRound = ({ attack, defence, strength }: GearPiece) => strength + Math.max(attack.stab, attack.slash, attack.crush) + Math.min(defence.stab, defence.slash, defence.crush);
@@ -311,7 +313,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const reserve = (supplied?.step.itemsRequired ?? []).filter(i => !i.equip)
     .reduce((n, i) => n + Math.max(0, Number(i.amount) - (heldOf(snapshot.player, i.nameEn).total ?? 0)) * (prices.buy(i.nameEn)?.price ?? 0), 0);
   const coins = coinsOf(snapshot.player).total ?? 0, spent = bundles[0].reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0);
-  if (reserve < coins && reserve + spent > coins) { const rest = advice(stats, reserve); kits.push(allowed([...rest.actions, ...rest.armour])); }
+  if (reserve < coins && reserve + spent > coins) { const rest = advice(stats, reserve); kits.push(kitOf(rest.actions, rest.armour)); }
   const oneHanded = bundles[1].filter(a => !a.item.twoHanded);
   if (!bundles.some((b) => keyOf(b) === keyOf(oneHanded))) kits.push(oneHanded);
   kits.push(...bundles);
