@@ -43,12 +43,18 @@ export function projectedProcurementState(snapshot: PlanningSnapshot, projection
   return state;
 }
 
-/** Training-cost input: conditional stock/cash/stats with only the original observed worn kit. Never executable readiness. */
+/**
+ * Training-cost input: conditional stock/cash/stats with only the original observed worn kit. Never executable readiness.
+ * Coins of a branch are unknown once a quest without a modelled cost is done: today's coins count then, as nothing says they were spent.
+ * With 0 coins, Slayer to 74 took 106 h after any other quest and 86 h now, so the longest goal went first.
+ */
 export function projectedTrainingState(snapshot: PlanningSnapshot, projection: Projection): PlayerState | null {
   const cached = trainingCache.get(projection);
   if (cached?.snapshot === snapshot) return cached.state;
-  const stock = projectedProcurementState(snapshot, projection);
+  const stock = projectedProcurementState(snapshot, projection), cash = liquidOf(snapshot.player);
   if (!stock) return null;
+  const coins = projection.resources!.gp.complete || cash.amount === null ? stock.coins
+    : { bag: { known: true as const, value: Math.max(cash.amount, projection.resources!.gp.floor), source: 'profile' as const }, bank: { known: true as const, value: 0, source: 'profile' as const } };
   const worn = wornItemsOf(snapshot.player);
   const items = new Map(stock.owned?.items);
   const lost = new Set<string>();
@@ -65,7 +71,7 @@ export function projectedTrainingState(snapshot: PlanningSnapshot, projection: P
     items.set(key, { ...row, carried: row.carried - amount });
   }
   const keep = (name: string) => !lost.has(nameKey(name));
-  const state: PlayerState = { ...stock,
+  const state: PlayerState = { ...stock, coins,
     equipment: lost.size ? Object.fromEntries(Object.entries(snapshot.player.equipment).filter(([, name]) => keep(name))) : snapshot.player.equipment,
     equipmentItems: lost.size ? snapshot.player.equipmentItems?.filter(item => keep(item.name)) : snapshot.player.equipmentItems,
     equipmentKnown: snapshot.player.equipmentKnown, owned: { bankSeen: true, items } };
