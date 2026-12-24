@@ -7,9 +7,13 @@ import type { PriceView } from '../market/quotes';
 import { itemPrice, type ItemPrice } from '../market/itemPrice';
 import { gearData } from './gearAdvisor';
 
+// Every fight search and training forecast asks for the list again, and it changes only with the prices.
+const quotesOf = new WeakMap<PriceView, ReadonlyMap<number, ItemPrice>>();
 /** Keep quote certainty with each canonical gear ID; database planning values are not acquisition quotes. */
 export function gearMarketPrices(board: PriceView): ReadonlyMap<number, ItemPrice> {
-  return new Map(gearData.items.filter(i => i.tradeable).map(i => [i.id, itemPrice(board, i.name, i.id, 1)]));
+  let quotes = quotesOf.get(board);
+  if (!quotes) quotesOf.set(board, quotes = new Map(gearData.items.filter(i => i.tradeable).map(i => [i.id, itemPrice(board, i.name, i.id, 1)])));
+  return quotes;
 }
 
 /** Who to compare weapons against: a step with opponents uses its own; otherwise the nearest unfinished combat step; otherwise nobody (a cow). */

@@ -359,17 +359,24 @@ export function modelsRegeneration(step: Pick<Step, 'foes' | 'threats' | 'pacing
   return stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.regenTicks !== undefined);
 }
 
+// The monsters of a name never change, and walking the whole list for every fight was 2% of an F2P plan.
+const foesOf = new Map<string, CombatFoe[]>();
+function namedFoes(n: string): CombatFoe[] {
+  const version = FIGHT_MECHANICS[n]?.version;
+  const all = COMBAT_FOES.filter((f) => f.name === n && (!version || f.version === version));
+  const phases = FIGHT_MECHANICS[n]?.phases;
+  if (phases) return Object.entries(phases).flatMap(([form, hitpoints], i, forms) => all.filter((f) => (f.version ?? '') === form)
+    .map((f) => ({ ...f, hitpoints, beyond: forms.slice(i + 1).reduce((n, [, left]) => n + left, 0) })));
+  const free = all.filter((f) => !f.members);
+  // A monster fought in consecutive forms (Witch's experiment) is every version, in order.
+  return (free.length ? free : all).slice(0, FIGHT_MECHANICS[n]?.forms ? undefined : 1);
+}
+
 /** The quest fights of a step the table knows: the free version where there is one, else the members one (a members quest: Temple Guardian, Ghast). */
 export function stepFightFoes(step: Pick<Step, 'foes' | 'threats' | 'pacing'>): CombatFoe[] {
   return stepFightNames(step).flatMap((n) => {
-    const version = FIGHT_MECHANICS[n]?.version;
-    const all = COMBAT_FOES.filter((f) => f.name === n && (!version || f.version === version));
-    const phases = FIGHT_MECHANICS[n]?.phases;
-    if (phases) return Object.entries(phases).flatMap(([form, hitpoints], i, forms) => all.filter((f) => (f.version ?? '') === form)
-      .map((f) => ({ ...f, hitpoints, beyond: forms.slice(i + 1).reduce((n, [, left]) => n + left, 0) })));
-    const free = all.filter((f) => !f.members);
-    // A monster fought in consecutive forms (Witch's experiment) is every version, in order.
-    return (free.length ? free : all).slice(0, FIGHT_MECHANICS[n]?.forms ? undefined : 1);
+    if (!foesOf.has(n)) foesOf.set(n, namedFoes(n));
+    return foesOf.get(n)!;
   });
 }
 
