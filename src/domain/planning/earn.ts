@@ -6,6 +6,8 @@ import { METHODS, SUPPLY_METHODS } from '../economy/funding/methods';
 import type { FundingMethod } from '../economy/funding/types';
 import type { Minutes } from './contracts';
 import { sumMinutes } from './cost';
+import { questPrerequisites } from './catalogue';
+import { nameKey } from '../items/itemKey';
 import { rankMethods } from '../economy/funding/rank';
 import { BROWSE_TARGET } from '../economy/funding/browse';
 import type { CandidateAction, PlanningSnapshot } from './contracts';
@@ -141,7 +143,10 @@ function gatherOne(base: SupplyBase, name: string, count: number, cash: number |
 }
 
 // shortcut: each item is its own trip, so two items from one spot are counted twice; replace with a joint supply plan.
-export function gatherTime(base: SupplyBase, items: ReadonlyMap<string, number>, cash: number | null, train?: TrainFirst['train'], methods: readonly FundingMethod[] = SUPPLY_METHODS): Minutes | null {
+export function gatherTime(facts: SupplyBase, items: ReadonlyMap<string, number>, cash: number | null, train?: TrainFirst['train'], goalId = '', methods: readonly FundingMethod[] = SUPPLY_METHODS): Minutes | null {
+  // The goal's own prerequisites are done by then: without Enter the Abyss the pouch of Devious Minds left every total unknown.
+  const before = questPrerequisites(goalId);
+  const base = { ...facts, snap: { ...facts.snap, quest: (name: string) => (before.has(nameKey(name)) ? 'DONE' as const : facts.snap.quest(name)) } };
   return items.size ? sumMinutes([...items].map(([name, count]) => gatherOne(base, name, count, cash, methods, train))) : null;
 }
 

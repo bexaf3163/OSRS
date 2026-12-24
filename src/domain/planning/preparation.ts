@@ -29,7 +29,7 @@ export interface PreparationInput {
   train: (skill: string, target: number) => CandidateAction | null;
   earn: (requiredGp: number) => CandidateAction | null;
   /** Minutes to gather these pieces yourself (the Money engine's supply mode); null when no method yields them. */
-  gather?: (name: string, count: number) => Minutes | null;
+  gather?: (name: string, count: number, goalId?: string) => Minutes | null;
   /** The step's fights are prepared by the encounter strategy, which puts the protection on after any training: not asked for here. */
   encounter?: boolean;
 }
@@ -107,7 +107,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     if (line.action?.kind === 'GATHER') {
       if (!freePickup(line.action.acquisition, snapshot.quests, goalId)) {
         // No usable free pickup: gathering it yourself is a real action when a method yields it, with its own time.
-        const time = line.action.acquisition?.make ? madeTime(line.action.acquisition.make, Math.max(1, line.count - held)) : input.gather?.(line.name, Math.max(1, line.count - held)) ?? null;
+        const time = line.action.acquisition?.make ? madeTime(line.action.acquisition.make, Math.max(1, line.count - held)) : input.gather?.(line.name, Math.max(1, line.count - held), goalId) ?? null;
         if (time) return { ...action('GATHER', line.key, `Gather ${line.name}`, `${line.name} acquired`, line), time };
         return action('VERIFY', `source:${line.key}`, `Check how to gather ${line.name}`, 'Acquisition access, method, kit and protection verified', line);
       }

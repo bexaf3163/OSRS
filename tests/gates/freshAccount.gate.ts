@@ -150,9 +150,9 @@ function play(mode: GameMode, start?: Start) {
   };
   // As in the app (decisionContext.tsx), an item no shop or exchange sells is gathered by the Money engine's supply mode (the large pouch).
   const gathered = new Map<string, Minutes | null>();
-  const gatherFor = (levels: Record<string, number>, done: string[], cash: number) => (name: string, count: number, train: (skill: string, level: number) => Minutes | null) => {
-    const key = `${name}:${count}|${JSON.stringify(levels)}|${done.join(',')}|${Math.floor(cash / 1000)}`;
-    if (!gathered.has(key)) gathered.set(key, gatherTime(supplyOf(levels, done), new Map([[name, count]]), cash, train));
+  const gatherFor = (levels: Record<string, number>, done: string[], cash: number) => (name: string, count: number, goalId: string | undefined, train: (skill: string, level: number) => Minutes | null) => {
+    const key = `${name}:${count}:${goalId}|${JSON.stringify(levels)}|${done.join(',')}|${Math.floor(cash / 1000)}`;
+    if (!gathered.has(key)) gathered.set(key, gatherTime(supplyOf(levels, done), new Map([[name, count]]), cash, train, goalId));
     return gathered.get(key)!;
   };
   // GATE_MAX_TURNS cuts a run short for profiling; the run then fails its quest count.

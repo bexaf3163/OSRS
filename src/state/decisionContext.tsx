@@ -94,9 +94,9 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     let supply: SupplyBase | null | undefined;
     const base = () => (supply === undefined ? (supply = baseFor(rateStep, snapshotFor(rateStep?.id ?? null, position), prices)) : supply);
     const known = new Map<string, Minutes | null>();
-    const gatherOne = (name: string, count: number, train: (skill: string, level: number) => Minutes | null) => {
-      const key = `${name}:${count}`;
-      if (!known.has(key)) { const b = base(); known.set(key, b ? gatherTime(b, new Map([[name, count]]), cash, train) : null); }
+    const gatherOne = (name: string, count: number, goalId: string | undefined, train: (skill: string, level: number) => Minutes | null) => {
+      const key = `${name}:${count}:${goalId}`;
+      if (!known.has(key)) { const b = base(); known.set(key, b ? gatherTime(b, new Map([[name, count]]), cash, train, goalId) : null); }
       return known.get(key) ?? null;
     };
     const rates = new Map<string, EarnRate | null>();

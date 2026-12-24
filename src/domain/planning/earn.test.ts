@@ -51,6 +51,13 @@ describe('gathering quest items yourself (Money engine supply mode)', () => {
     expect(gatherTime(base(all), new Map(), 5_000)).toBeNull();
   });
 
+  it('times an item behind a prerequisite quest of its goal, not behind another quest', () => {
+    const { cash: _cash, mode: _mode, target: _target, needItems: _need, ...locked } = ctxOf({ prices, snap: fakeSnap({ levels: all, bankSeen: true, members: true, quests: { 'Enter the Abyss': 'NOT_DONE' } }) });
+    const pouch = (goalId?: string) => gatherTime(locked, new Map([['Large pouch', 1]]), 5_000, undefined, goalId);
+    expect(pouch('Devious Minds')!.typical).toBeGreaterThan(0);
+    expect([pouch(), pouch('Dragon Slayer I')]).toEqual([null, null]);
+  });
+
   it('counts the training or the coins to start first when that alone blocks the gather', () => {
     const gloves = new Map([['Ice gloves', 1]]), train = () => ({ fast: 60, typical: 90, slow: 120, source: 'Training' });
     expect(gatherTime(base({ ...all, mining: 40 }, true), gloves, 5_000)).toBeNull();

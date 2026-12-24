@@ -50,7 +50,7 @@ export interface TacticalInput {
   /** The runtime adds the shared training time, so a skill unlock can be weighed against earning now (S61). */
   earn(step: Step, requiredLiquidGp: number, budget: Budget, goalId: string, train?: (skill: string, level: number) => Minutes | null): CandidateAction | null;
   /** Minutes to gather pieces of an item yourself; absent or null keeps that gathering UNKNOWN. */
-  gather?: (name: string, count: number) => Minutes | null;
+  gather?: (name: string, count: number, goalId?: string) => Minutes | null;
   /** A shared route/trip estimate, when available. An unresolved setup never defaults to zero minutes. */
   preparationTime?(frame: Omit<TacticalFrame, 'preparationMinutes'>): Minutes | null;
 }

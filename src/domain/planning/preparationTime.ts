@@ -19,7 +19,7 @@ export const SERVICE: Minutes = {
 export function preparationTime(
   frame: Omit<TacticalFrame, 'preparationMinutes'>, origin: WorldPoint | null,
   walk: (from: WorldPoint | null, to: WorldPoint) => Minutes | null,
-  gather?: (name: string, count: number) => Minutes | null,
+  gather?: (name: string, count: number, goalId?: string) => Minutes | null,
   finish?: WorldPoint, quests: PlanningSnapshot['quests'] = {},
 ): Minutes | null {
   const kind = frame.action?.kind;
@@ -51,7 +51,7 @@ export function preparationTime(
     if (!free || line.count - held - (bank ?? 0) > 1) {
       // Gathering it yourself (the Money engine's supply mode) carries its own walk and banking; a made item takes its recipe time.
       const missing = Math.max(1, line.count - held), make = source?.make;
-      const own = line.action?.kind === 'GATHER' ? (make ? madeTime(make, missing) : gather?.(line.name, missing)) ?? null : null;
+      const own = line.action?.kind === 'GATHER' ? (make ? madeTime(make, missing) : gather?.(line.name, missing, frame.action?.goalId)) ?? null : null;
       if (!own) return null;
       // A made item also costs the walk to where it is made.
       if (make && source?.point) stops.push({ at: source.point, service: { component: 'prepare', time: own } });

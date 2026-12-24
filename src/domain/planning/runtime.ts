@@ -43,7 +43,7 @@ export interface RuntimePlanInput {
   /** What the character can teleport with now (levels, carried runes or tablets); absent means walking only. */
   teleports?: TeleportInput | null;
   /** Minutes to gather pieces of an item yourself (gatherTime over the Money engine); absent keeps gathering UNKNOWN. */
-  gather?: (name: string, count: number, train: (skill: string, level: number) => Minutes | null) => Minutes | null;
+  gather?: (name: string, count: number, goalId: string | undefined, train: (skill: string, level: number) => Minutes | null) => Minutes | null;
   /** Minutes left on each started step that waits (0 or less: ready to finish); absent means the caller tracks no timers. */
   waits?: Readonly<Record<string, number>>;
 }
@@ -145,7 +145,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   // Training time to a level from the shared training cost, measured from the observed state (train-then-earn, S61).
   const trainingCost = createTrainingCost(snapshot, options), observed = observedProjection(snapshot);
   const train = (skill: string, level: number) => trainingCost(skill, level, observed);
-  const gather = input.gather && ((name: string, count: number) => input.gather!(name, count, train));
+  const gather = input.gather && ((name: string, count: number, goalId?: string) => input.gather!(name, count, goalId, train));
   // A fight the encounter engine can win: now, with the current levels and gear, or after some training and kit.
   const winnings = new Map<string, boolean>();
   const winnable = (step: Step, currentOnly = false): boolean => {
