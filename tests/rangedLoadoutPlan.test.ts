@@ -78,6 +78,9 @@ describe('one complete, level-appropriate F2P ranged kit', () => {
     const poor = rangedNeeds(state(30, 1, 0), priced).filter(n => n.type === 'item');
     expect(poor[0].name).toBe('Maple shortbow'); // A real preparation/funding need, not hidden forever by keeping the beginner bow.
     expect(poor[1].name).toBe('Bronze arrow');
+    // Unread stock (every look-ahead) takes the same arrows, not the strongest kind the player cannot pay for.
+    const unread = (cash: number) => rangedNeeds(state(30, 1, cash, {}, [], false), priced).filter(n => n.type === 'item')[1].name;
+    expect([unread(0), unread(10000)]).toEqual(['Bronze arrow', 'Mithril arrow']);
   });
   it('keeps a compatible worn stack when a tiny price saving would not justify changing it', () => {
     const st = state(24, 1, 10000, { 'Bronze arrow': 1000 });
