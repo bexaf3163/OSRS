@@ -59,6 +59,14 @@ describe('conditional resource accounting', () => {
     expect(projectResources(start, [change(0, [{ name: 'Bucket', delta: -5, uncertain: true }])])).toBeNull();
   });
 
+  it('times training with the coins held now when a quest without a modelled cost is done first', () => {
+    // Slayer to 74 took 86 h now and 106 h after any other quest, so a quest of 100 h went before dozens of half an hour.
+    const observed = snapshot(), start = observedProjection(observed);
+    const after = projectSuccess(start, [{ kind: 'resources-unknown', source: 'fixture', afterSuccessOnly: true }]);
+    expect(after.resources!.gp).toEqual({ floor: 0, complete: false });
+    expect(projectedTrainingState(observed, after)!.coins.bag).toMatchObject({ value: start.resources!.gp.floor });
+  });
+
   it('costs training from conditional stock and cash without counting worn stock twice or equipping future purchases', () => {
     const observed = snapshot(), start = observedProjection(observed);
     const acquired = projectSuccess(start, [effect(change(-40, [{ name: 'Amulet of accuracy', delta: 1 }]))]);
