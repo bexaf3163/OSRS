@@ -152,11 +152,16 @@ function withOwnArrows(gear: GearState, player: PlanningSnapshot['player']): Gea
   return name ? { ...gear, equipment: [...gear.equipment!.filter((p) => p.slot !== 'ammo'), { id: 0, name, slot: 'ammo', count: heldOf(player, name).total ?? 0 }] } : gear;
 }
 
-/** A bow cannot win some fights at any Ranged level (Knight Waves, Perilous Moons): then the search runs again as if no bow were owned. */
+/**
+ * A bow cannot win some fights at any Ranged level (Knight Waves, Perilous Moons), then the search runs again as if no bow were owned.
+ * It also does when every bow setup trains first: with a bow in hand Perilous Moons got 66 h (Defence and Ranged 71), melee took 23 h.
+ */
 function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean } = {}): EncounterSetup[] {
   const found = setupsFor(step, snapshot, prices, ironman, options);
+  const shoots = !!snapshot.combat?.gear && !!bowIn(snapshot.combat.gear);
   const owns = [...snapshot.player.owned?.items.values() ?? []].some((i) => (i.carried ?? 0) + (i.bank ?? 0) > 0 && shootsOnly(gearPieceByName(i.name)));
-  return found.length || options.currentOnly || !(owns || snapshot.combat?.gear && bowIn(snapshot.combat.gear)) ? found : setupsFor(step, snapshot, prices, ironman, { noBow: true });
+  const again = !options.currentOnly && (found.length ? shoots && found.every((s) => s.targets.length) : shoots || owns);
+  return again ? [...found, ...setupsFor(step, snapshot, prices, ironman, { noBow: true })] : found;
 }
 
 /** No fabricated kit, prices or monster stats. */

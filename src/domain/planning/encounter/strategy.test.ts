@@ -565,6 +565,13 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.targets.some((x) => x.skill === 'ranged'))).toBe(false);
   });
 
+  it('compares melee when a worn bow has to train first', () => {
+    // Perilous Moons got 66 h of Defence and Ranged to 71 while a bow was worn; melee to 60 takes 23 h.
+    const setups = encounterSetups(fight, fixture(1, 5000, ['Shortbow'], [], { ranged: 1, arrows: 500, arrow: 'Bronze arrow' }).snapshot, fixture().prices, false);
+    const trains = (skill: string) => setups.some((s) => s.targets.some((t) => t.skill === skill));
+    expect([setups.every((s) => s.targets.length > 0), trains('ranged'), trains('strength')]).toEqual([true, true, true]);
+  });
+
   it('never plans an owned weapon above the player\'s level as the one to start from', () => {
     // At Attack 20 the plan said to equip a Rune scimitar (Attack 40) from the bag.
     const input = fixture(20, 0, ['Bronze pickaxe'], ['Rune scimitar', 'Rune kiteshield', 'Steel scimitar']);
