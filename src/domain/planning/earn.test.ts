@@ -93,7 +93,8 @@ describe('start money for a better method', () => {
     const seed = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000, 100_000].find((n) => n > cash)!;
     const action = earnAction(snapshot, step, 'g', 300_000, rate, undefined, at(seed))!;
     expect(action.time!.typical).toBeCloseTo(earnAction(snapshot, step, 'g', seed - cash, rate)!.time!.typical + (300_000 + cash - seed) / 600_000 * 60, 5);
-    expect(action.title).toBe(plain(300_000).title);
+    // Perilous Moons said only Kill Giant frogs for 752,050 gp, though the frogs were just the start money.
+    expect(action.title).toBe(`${plain(300_000).title} up to ${seed.toLocaleString('en-US')} gp, then Better method`);
     expect(action.reasons.join(' ')).toMatch(/switch to a faster method: Better method/);
   });
 

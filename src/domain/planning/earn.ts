@@ -42,7 +42,7 @@ function seedThenEarn(snapshot: PlanningSnapshot, requiredGp: number, now: Candi
     return next && next.methodId !== rate?.methodId && time ? [{ seed, next, time }] : [];
   }).sort((a, b) => a.time.typical - b.time.typical)[0];
   if (!best || best.time.typical >= now.time.typical) return now;
-  return { ...now, time: best.time, reasons: [...now.reasons, `Once you have ${best.seed.toLocaleString('en-US')} gp, switch to a faster method: ${best.next.title}`] };
+  return { ...now, title: `${now.title} up to ${best.seed.toLocaleString('en-US')} gp, then ${best.next.title}`, time: best.time, reasons: [...now.reasons, `Once you have ${best.seed.toLocaleString('en-US')} gp, switch to a faster method: ${best.next.title}`] };
 }
 
 /** Coins for a shortfall: earn now with the best open method, or train a skill first when the method it unlocks gets the
