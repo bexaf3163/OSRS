@@ -67,6 +67,14 @@ describe('conditional resource accounting', () => {
     expect(projectedTrainingState(observed, after)!.coins.bag).toMatchObject({ value: start.resources!.gp.floor });
   });
 
+  it('times training the same before and after a quest: missing stock is unknown, never proven empty', () => {
+    // Herblore 64 to 70 took 1.5 h now and 11 h after any other quest, so Song of the Elves (36 h) went first.
+    const observed = snapshot(), start = observedProjection(observed);
+    const after = projectSuccess(start, [{ kind: 'resources-unknown', source: 'fixture', afterSuccessOnly: true }]);
+    for (const branch of [start, after]) expect([...projectedTrainingState(observed, branch)!.owned!.items.values()].filter(row => row.bank !== undefined)).toEqual([]);
+    expect(projectedTrainingState(observed, start)!.coins).toEqual(projectedTrainingState(observed, after)!.coins);
+  });
+
   it('costs training from conditional stock and cash without counting worn stock twice or equipping future purchases', () => {
     const observed = snapshot(), start = observedProjection(observed);
     const acquired = projectSuccess(start, [effect(change(-40, [{ name: 'Amulet of accuracy', delta: 1 }]))]);

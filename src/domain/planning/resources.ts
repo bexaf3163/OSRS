@@ -56,7 +56,8 @@ export function projectedTrainingState(snapshot: PlanningSnapshot, projection: P
   const coins = projection.resources!.gp.complete || cash.amount === null ? stock.coins
     : { bag: { known: true as const, value: Math.max(cash.amount, projection.resources!.gp.floor), source: 'profile' as const }, bank: { known: true as const, value: 0, source: 'profile' as const } };
   const worn = wornItemsOf(snapshot.player);
-  const items = new Map(stock.owned?.items);
+  // No stock counts as proven empty: a player with 77 gp got 1.5 h for Herblore 64 to 70 by a method nobody could fund, and it took 11 h.
+  const items = new Map([...stock.owned?.items ?? []].map(([key, { bank: _bank, ...item }]) => [key, item]));
   const lost = new Set<string>();
   for (const key of new Set(worn?.map(item => nameKey(item.name)) ?? [])) {
     const amount = countWorn(worn, name => nameKey(name) === key).count;
