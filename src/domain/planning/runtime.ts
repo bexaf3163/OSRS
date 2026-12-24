@@ -12,7 +12,7 @@ import { planIntent } from './planner';
 import { questCatalogue, questExecutionSteps, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost, sideEffects } from './training';
-import { xpForLevel } from '../player/xp';
+import { levelForXp, xpForLevel } from '../player/xp';
 import { observedProjection, projectSuccess } from './decision';
 import { viaMelee } from './questModel';
 import { forecastQuestResources } from './questResources';
@@ -105,6 +105,18 @@ export function trainedTogether(targets: readonly { skill: string; level: number
   }
 }
 
+/**
+ * The projection and combat stats once a quest's own levels are trained. Slayer gives melee XP too: without it Monkey Madness II
+ * (Slayer 69) was timed at 57 h, took 36, and came after Secrets of the North.
+ */
+export function afterOwnLevels(from: Projection, required: readonly (readonly [string, number])[], stats: Readonly<Record<string, number | undefined>>) {
+  const projection = projectSuccess(from, required.flatMap(([skill, level]) => [
+    ...sideEffects(skill, Math.max(0, xpForLevel(level) - (from.xp[skill] ?? xpForLevel(stats[skill] ?? 1)))),
+    { kind: 'skill-floor' as const, skill, level, afterSuccessOnly: true as const }]));
+  const reached = (skill: string) => Math.max(stats[skill] ?? 1, projection.levels?.[skill] ?? 1, levelForXp(projection.xp[skill] ?? 0));
+  return { projection, stats: Object.fromEntries(Object.keys(stats).map(skill => [skill, reached(skill)])) };
+}
+
 /** `time` ranks the setups and goals, `shown` is what the player reads (ObjectiveEvaluation.ahead). */
 type ToWin = { time: Minutes; shown: Minutes } | null;
 const toWinMemo = new WeakMap<PriceView, Map<string, ToWin>>();
@@ -151,8 +163,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const trainingToWinFresh = (step: Step, goal: QuestFact): ToWin => {
     const stats = snapshot.combat?.stats;
     const required = stats ? Object.entries(viaMelee(questSkillTargets(goal, [step]), s => stats[s] ?? 1)).filter(([skill, min]) => (stats[skill] ?? 0) < min) : [];
-    const trained = required.length ? projectSuccess(observed, required.map(([skill, level]) => ({ kind: 'skill-floor' as const, skill, level, afterSuccessOnly: true as const }))) : observed;
-    const after = required.length && stats ? { ...snapshot, combat: { ...snapshot.combat!, stats: { ...stats, ...Object.fromEntries(required) } } } : snapshot;
+    const own = afterOwnLevels(observed, required, stats ?? {}), trained = own.projection;
+    const after = required.length && stats ? { ...snapshot, combat: { ...snapshot.combat!, stats: { ...stats, ...own.stats } } } : snapshot;
     // Only a time, never an action: reused across decisions while the fight state stays (laterFightKey).
     const memo = toWinMemo.get(prices) ?? new Map<string, ToWin>();
     toWinMemo.set(prices, memo);

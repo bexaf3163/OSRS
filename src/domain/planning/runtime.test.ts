@@ -9,8 +9,9 @@ import { METHODS } from '../economy/funding/methods';
 import { tradeRestriction } from '../market/tradeRestriction';
 import { questCatalogue } from './catalogue';
 import type { PlanningSnapshot } from './contracts';
-import { questWork, runtimeDecision, trainedTogether, type RuntimePlanInput } from './runtime';
+import { questWork, runtimeDecision, trainedTogether, afterOwnLevels, type RuntimePlanInput } from './runtime';
 import { observedProjection } from './decision';
+import { levelForXp, xpForLevel } from '../player/xp';
 import { bestEarnRate, earnAction, type EarnRate } from './earn';
 import { gearPieceByName } from '../combat/gearAdvisor';
 
@@ -504,4 +505,15 @@ it('times melee levels as the plan trains them: the lowest skill first, 10 level
   });
   expect(calls).toEqual(['defence 10 at 24/10/5', 'strength 20 at 24/10/10', 'defence 20 at 24/20/10', 'strength 25 at 24/20/20', 'defence 25 at 24/25/20', 'attack 25 at 24/25/25']);
   expect(time!.typical).toBe(6);
+});
+
+it('counts the melee levels that a quest\'s own Slayer training gives before its fights are timed', () => {
+  const stats = { attack: 74, strength: 67, defence: 68, hitpoints: 71, slayer: 64 };
+  const xp = Object.fromEntries(Object.entries(stats).map(([skill, level]) => [skill, xpForLevel(level)]));
+  const from = { completed: new Set<string>(), xp, levels: { ...stats }, unlocks: new Set<string>() } as unknown as Parameters<typeof afterOwnLevels>[0];
+  const after = afterOwnLevels(from, [['slayer', 69]], stats).stats;
+  const gained = xpForLevel(69) - xpForLevel(64);
+  expect(after).toMatchObject({ slayer: 69, strength: levelForXp(xpForLevel(67) + Math.floor(gained * 4 / 3)), attack: levelForXp(xpForLevel(74) + Math.floor(gained * 4 / 3)) });
+  expect(after.strength).toBeGreaterThan(70);
+  expect(afterOwnLevels(from, [['magic', 80]], stats).stats).toEqual(stats);
 });
