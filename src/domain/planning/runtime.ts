@@ -6,12 +6,13 @@ import { combatAuditJson } from '../../data';
 import type { PriceView } from '../market/quotes';
 import type { TradeRestriction } from '../market/tradeRestriction';
 import type { Progress } from '../../types';
-import type { CommittedDecision, PlanningSnapshot } from './contracts';
+import type { CommittedDecision, PlanningSnapshot, Projection } from './contracts';
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
 import { questCatalogue, questExecutionSteps, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
 import { createTacticalResolver, type TacticalInput } from './tactical';
-import { createTrainingCost } from './training';
+import { createTrainingCost, sideEffects } from './training';
+import { xpForLevel } from '../player/xp';
 import { observedProjection, projectSuccess } from './decision';
 import { viaMelee } from './questModel';
 import { forecastQuestResources } from './questResources';
@@ -88,6 +89,22 @@ export function questWork(step: Step, goal: QuestFact): Minutes | null {
 }
 
 /** Training to win each fight, by its fight state (laterFightKey), across decisions. */
+/**
+ * Time for the melee levels as the plan trains them, the lowest skill 10 levels at a time: one by one, Defence to 45 was timed with
+ * 10 Strength, and Dragon Slayer I got 26 hours of training instead of 7.
+ */
+export function trainedTogether(targets: readonly { skill: string; level: number }[], from: Projection, cost: ReturnType<typeof createTrainingCost>): Minutes | null {
+  const at: Record<string, number> = Object.fromEntries(targets.map(t => [t.skill, from.levels?.[t.skill] ?? 1])), parts: (Minutes | null)[] = [];
+  for (let state = from; ;) {
+    const open = targets.filter(t => at[t.skill] < t.level).sort((a, b) => at[a.skill] - at[b.skill])[0];
+    if (!open) return sumMinutes(parts);
+    const { skill } = open, level = ['attack', 'strength', 'defence'].includes(skill) ? Math.min(open.level, Math.floor(at[skill] / 10) * 10 + 10) : open.level;
+    parts.push(cost(skill, level, state));
+    state = projectSuccess(state, [{ kind: 'skill-floor', skill, level, afterSuccessOnly: true }, ...sideEffects(skill, xpForLevel(level) - xpForLevel(at[skill]))]);
+    at[skill] = level;
+  }
+}
+
 const toWinMemo = new WeakMap<PriceView, Map<string, Minutes | null>>();
 
 export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | null {
@@ -141,9 +158,13 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     if (memo.has(key)) return memo.get(key)!;
     const times = evaluateSetups(encounterSetups(step, after, prices, ironman), snapshot,
       // shortcut: Strength is timed with today's Attack here; attackFirst made the Members route 10 h longer (494 h), retry with a better goal order.
-      setup => sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, trained))),
-      time => ({ train: time.typical, total: time.typical }));
-    const best = times.length ? times.reduce((a, time) => (time.typical < a.typical ? time : a)) : null;
+      setup => {
+        const time = sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, trained)));
+        return time && { time, targets: setup.targets };
+      },
+      ({ time }) => ({ train: time.typical, total: time.typical }));
+    const row = times.length ? times.reduce((a, b) => (b.time.typical < a.time.typical ? b : a)) : null;
+    const best = row && (trainedTogether(row.targets, trained, trainingCost) ?? row.time);
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
     if (memo.size >= 2000) memo.clear();
     memo.set(key, best);

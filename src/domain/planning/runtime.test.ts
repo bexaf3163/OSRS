@@ -9,7 +9,8 @@ import { METHODS } from '../economy/funding/methods';
 import { tradeRestriction } from '../market/tradeRestriction';
 import { questCatalogue } from './catalogue';
 import type { PlanningSnapshot } from './contracts';
-import { questWork, runtimeDecision, type RuntimePlanInput } from './runtime';
+import { questWork, runtimeDecision, trainedTogether, type RuntimePlanInput } from './runtime';
+import { observedProjection } from './decision';
 import { bestEarnRate, earnAction, type EarnRate } from './earn';
 import { gearPieceByName } from '../combat/gearAdvisor';
 
@@ -495,4 +496,12 @@ describe('different characters through the integrated runtime (brief 39 counterf
   }, 60_000);
 });
 
-
+it('times melee levels as the plan trains them: the lowest skill first, 10 levels at a time', () => {
+  const calls: string[] = [], start = observedProjection({ scope: { characterId: 'c', mode: 'f2p', gameSessionId: 's', snapshotRevision: 1 }, player: buildPlayerState({ mode: 'f2p', progress: emptyProgress(), stats: { attack: 24, strength: 10, defence: 5, hitpoints: 20 } as never, gear: null, owned: null, questsDone: null }), xp: {}, quests: {}, questPoints: { known: false }, manual: {} } as unknown as PlanningSnapshot);
+  const time = trainedTogether([{ skill: 'attack', level: 25 }, { skill: 'strength', level: 25 }, { skill: 'defence', level: 25 }], start, (skill, level, from) => {
+    calls.push(`${skill} ${level} at ${from.levels?.attack}/${from.levels?.strength}/${from.levels?.defence}`);
+    return { fast: 1, typical: 1, slow: 1, source: 'fixture' };
+  });
+  expect(calls).toEqual(['defence 10 at 24/10/5', 'strength 20 at 24/10/10', 'defence 20 at 24/20/10', 'strength 25 at 24/20/20', 'defence 25 at 24/25/20', 'attack 25 at 24/25/25']);
+  expect(time!.typical).toBe(6);
+});

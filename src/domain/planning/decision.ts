@@ -208,13 +208,16 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   const unranked = scored.filter(row => row !== chosen && priority(row.value) === priority(chosen.value)
     && !(row.estimate && estimate) && !comparableKnown(row.expression, chosen.expression) && (row.expression?.known.fast ?? 0) < bound);
   const ordered = [chosen, ...scored.filter(row => row !== chosen)];
-  const total = (row: typeof chosen) => row.estimate ? Math.round(row.estimate.typical) : null;
+  // Every order still has the training for the later fights to do; fights share it, so only the longest one is added.
+  const later = Math.max(0, ...scored.map(row => (row.estimate && row.value.ahead?.()) || 0));
+  const total = (row: typeof chosen) => row.estimate ? Math.round(row.estimate.typical + later) : null;
   const least = Math.min(...scored.filter(row => !priority(row.value)).map(row => total(row) ?? Infinity));
   const candidates = ordered.map((row, index): CandidateRow => {
     const parts = Object.entries(row.value.cost) as [string, Minutes | null][];
     const unknown = parts.filter(([, m]) => !validMinutes(m)).map(([key]) => key);
     const unknownWords = unknown.map(key => PART_WORDS[key] ?? key).join(', ');
-    const knownMinutes = Math.round(parts.reduce((n, [, m]) => n + (validMinutes(m) ? m.typical : 0), 0));
+    // With the training for its later fights: Dragon Slayer I was shown as 40 minutes and took 11 hours.
+    const knownMinutes = Math.round(parts.reduce((n, [, m]) => n + (validMinutes(m) ? m.typical : 0), row.value.ahead?.() ?? 0));
     const xp = Object.fromEntries(row.value.effects.flatMap(e => e.kind === 'xp' ? [[e.skill, e.amount]] : []));
     const verdict = row === chosen
       ? (options.lockedObjectiveId && row.value.objectiveId === options.lockedObjectiveId ? 'Chosen: your selected goal'

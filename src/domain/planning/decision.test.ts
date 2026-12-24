@@ -50,6 +50,14 @@ describe('canonical decision and source isolation', () => {
     expect([first(20, 1000), first(20, 1000, 2000)]).toEqual(['long', 'short']);
   });
 
+  it('shows the training for later fights in the time of the quest and of all open quests', () => {
+    // Dragon Slayer I was shown as 40 minutes and took 11 hours.
+    const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: id => (id === 'long' ? { ...evaluation(id, 40), ahead: () => 600 } : evaluation(id, 20)), remaining: () => minutes(100) };
+    const rows = decide(snapshot(), model)!.candidates!;
+    expect(rows.find(row => row.id === 'long')!.minutes).toBe(640);
+    expect(rows.find(row => row.id === 'short')).toMatchObject({ minutes: 20, verdict: expect.stringMatching(/about 7\d\d min to finish the open quests/) });
+  });
+
   it('prefers a ready early Members quest within the margin of the fastest route', () => {
     const model: PlannerModel = { objectiveIds: ['fast', 'A Taste of Hope'], evaluate: id => evaluation(id, id === 'fast' ? 2 : 20), remaining: () => minutes(0) };
     expect(decide(snapshot(), model)?.objectiveId).toBe('A Taste of Hope');
