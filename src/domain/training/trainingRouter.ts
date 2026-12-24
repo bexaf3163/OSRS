@@ -30,7 +30,7 @@ import { heldProducts, PROCESSING } from './processingRates';
 import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, ownedExtras, trainsWith, type Levels } from '../combat/gearAdvisor';
 import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
-import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
+import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, TIERS, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
 import { combatUpgrades, meleeUnsafe, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
 import type { PriceView } from '../market/quotes';
 import { coinsPerMinute, coinTimeShare } from '../market/lootValue';
@@ -304,20 +304,20 @@ const COMBAT_STATS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'm
 const FIGHT_STATS: Record<string, string[]> = { attack: ['strength', 'defence', 'hitpoints', 'prayer'], strength: ['attack', 'defence', 'hitpoints', 'prayer'], ranged: ['defence', 'hitpoints'], magic: ['defence', 'hitpoints'] };
 /** With `rates`, only what rates and views of the skill's methods read: a forecast needs no shop, transport or trainer rules. */
 export function trainingItemScope(skill: string, rates = false): ItemScope {
-  const id = rates ? `${skill}:rates` : skill;
-  let scope = itemScopes.get(id);
-  if (scope) return scope;
+  const id = rates ? `${skill}:rates` : skill; let scope = itemScopes.get(id); if (scope) return scope;
   if (!STYLE_ITEMS.size) [FOODS, STYLE_GEAR, STAFFS, RANGED_WATCH.map(name => ({ name }))].forEach(collectNames);
   if (!MELEE_ITEMS.size) [...[...gearData.items, ...FOODS].map(x => x.name), ...doseNames(PRAYER_POTION)].forEach(n => MELEE_ITEMS.add(nameKey(n)));
   const names = new Set<string>(['coins']);
   const add = (...list: (string | undefined)[]) => list.forEach(n => n && names.add(nameKey(n)));
   let fights = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'slayer'].includes(skill);
-  const levels = new Set<string>([skill, ...(rates ? [] : COMBAT_STATS)]); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
+  // Forecasts read a method's own requirement only as reached or not: a Smithing level renewed every Magic forecast for Superheat Item.
+  const minimums = new Map<string, number[]>(), reach = (s: string, level: number) => (rates ? minimums.set(s, [...minimums.get(s) ?? [], level]) : exact.add(s));
+  const exact = new Set<string>([skill, ...(rates ? [] : COMBAT_STATS)]); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
   for (const m of methodsFor(skill)) {
     // Pickpocketing names people too, but its rate reads no fight.
     if (m.kit || m.npcNames?.length && !(rates && skill === 'thieving')) fights = true;
     for (const n of m.needs) {
-      if (n.type === 'skill' || n.type === 'tool') levels.add(n.skill);
+      if (n.type === 'skill') reach(n.skill, n.min); else if (n.type === 'tool') exact.add(n.skill);
       if (n.type === 'item') add(n.name, ...n.anyOf ?? []);
       if (n.type === 'tool') add(...tools[n.skill].map(t => t.tier), ...toolFamilyOf(n.skill === 'woodcutting' ? 'axe' : 'pickaxe') ?? []);
     }
@@ -326,12 +326,12 @@ export function trainingItemScope(skill: string, rates = false): ItemScope {
       // A fire is lit with a held tinderbox, logs and the Firemaking level for them; an input may be a staff, and a station may need a carried or worn item.
       if (r) add(...r.inputs.flatMap(i => [i.name, i.staff, ...i.anyOf ?? []]), r.output?.name, ...r.tools ?? [], r.access?.carried, r.access?.equipped,
         ...r.facility === 'fire' ? ['Tinderbox', 'Logs'] : []);
-      r?.requires?.forEach(q => levels.add(q.skill));
+      r?.requires?.forEach(q => reach(q.skill, q.level));
       if (r?.foe) fights = true;
-      if (r?.inputs.some(i => i.staff)) COMBAT_STATS.forEach(s => levels.add(s));
-      if (r?.facility === 'fire') levels.add('firemaking');
+      if (r?.inputs.some(i => i.staff)) COMBAT_STATS.forEach(s => exact.add(s));
+      if (r?.facility === 'fire') exact.add('firemaking');
     }
-    for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.id]?.tasks ?? []) Object.keys(t.skills).forEach(s => s !== 'combat' && levels.add(s)); // Slayer tasks' levels (slayerRates.ts)
+    for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.id]?.tasks ?? []) Object.entries(t.skills).forEach(([s, level]) => s !== 'combat' && reach(s, level as number)); // Slayer tasks' levels (slayerRates.ts)
     for (const id of SKILLING.methods[m.id] ?? []) {
       const r = SKILLING.resources.find(x => x.id === id);
       if (r) add(r.tool, ...SKILLING.tools[r.tool]?.tiers.map(t => t.item) ?? [], ...toolFamilyOf(r.tool) ?? [], ...r.products.map(p => p.name));
@@ -340,11 +340,11 @@ export function trainingItemScope(skill: string, rates = false): ItemScope {
   // Melee rates read no runes, arrows or ores, and Magic and Ranged rates no armour that is only owned.
   const shoots = ['magic', 'ranged'].includes(skill), melee = fights && !(rates && shoots), style = fights && (!rates || shoots);
   const has = (k: string) => names.has(k) || melee && (MELEE_ITEMS.has(k) || gearPieceByName(k) !== null) || style && (STYLE_ITEMS.has(k) || KIT_ITEM.test(k));
-  if (fights) COMBAT_STATS.forEach(s => levels.add(s));
+  if (fights) COMBAT_STATS.forEach(s => exact.add(s));
   const own = FIGHT_STATS[skill] ?? (fights ? COMBAT_STATS : []);
   // Shop and spawn rules read a few more skills.
-  if (!rates) ACCESS_RULE_SKILLS.forEach(s => levels.add(s));
-  itemScopes.set(id, scope = { id: `scope:${id}`, has, worn: fights, levels, quests: questsRead(skill, !rates || fights), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Set(COMBAT_STATS.filter((s) => s !== skill && !own.includes(s))) });
+  if (!rates) ACCESS_RULE_SKILLS.forEach(s => exact.add(s));
+  itemScopes.set(id, scope = { id: `scope:${id}`, has, worn: fights, levels: new Set([...exact, ...minimums.keys()]), quests: questsRead(skill, !rates || fights), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Map([...exact, ...minimums.keys()].filter((s) => s !== skill && !own.includes(s) && (COMBAT_STATS.includes(s) || !exact.has(s))).map((s) => [s, [...(COMBAT_STATS.includes(s) ? TIERS : []), ...minimums.get(s) ?? []]])) });
   return scope;
 }
 

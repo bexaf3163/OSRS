@@ -60,12 +60,14 @@ const RANGED_BY_KEY = new Map<string, (typeof RANGED_GEAR)[number]>();
 for (const i of RANGED_GEAR) if (!RANGED_BY_KEY.has(nameKey(i.name))) RANGED_BY_KEY.set(nameKey(i.name), i); // first match wins, like find()
 const ranged = (name: string) => RANGED_BY_KEY.get(nameKey(name));
 
+const gearBonus = new Map<string, number | null>();
 /** A worn item's ranged attack bonus: the ranged table, else the melee gear's own ranged column; null when neither knows it. */
 function rangedAttackOf(name: string): number | null {
   const r = ranged(name);
   if (r) return r.rangedAttack;
-  const g = gearData.items.find((i) => nameKey(i.name) === nameKey(name));
-  return g ? g.attack.ranged : null;
+  let bonus = gearBonus.get(name);
+  if (bonus === undefined) gearBonus.set(name, bonus = gearData.items.find((i) => nameKey(i.name) === nameKey(name))?.attack.ranged ?? null);
+  return bonus;
 }
 
 export interface RangedHit {

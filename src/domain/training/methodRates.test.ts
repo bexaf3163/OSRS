@@ -37,6 +37,11 @@ describe('scopedRateKeyOf', () => {
     expect(key(rates, {}, ['Dragon Slayer I'])).not.toBe(base);
     expect(key(rates, { woodcutting: 21 })).not.toBe(base);
     expect(key(whole, { mining: 60 })).not.toBe(key(whole, {}));
+    // Superheat Item needs Smithing 15: only reaching it changes a Magic forecast.
+    const magic = (smithing: number) => key(trainingItemScope('magic', true), { smithing });
+    expect(magic(14)).toBe(magic(2));
+    expect(magic(15)).not.toBe(magic(14));
+    expect(magic(60)).toBe(magic(15));
     // Runes change no melee rate, but a Magic rate.
     const runes = (skill: string, n: number) => scopedRateKeyOf(stateOf({}, { 'Fire rune': n }), trainingItemScope(skill, true));
     expect(runes('attack', 5)).toBe(runes('attack', 6));

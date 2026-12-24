@@ -131,17 +131,17 @@ export function rateKeyOf(s: PlayerState): string {
 export interface ItemScope { id: string; has: (key: string) => boolean; /** Fights read all worn gear. */ worn?: boolean; levels: ReadonlySet<string>; quests: ReadonlySet<string>;
   /** Levels the scope reads only against thresholds (gear tiers, spot danger, protection prayers): keyed by tier, so a level-up
    * inside a tier keeps the forecast (a Magic level-up no longer recomputes every Crafting forecast). */
-  tiers?: ReadonlySet<string>;
+  tiers?: ReadonlyMap<string, readonly number[]>;
   /** Twice the levels of monsters at the scope's spots: a combat level at or below one is attacked, so these flags key the exact
    * combat level that tiered stats would hide (route gate part 2, 2.206.0: iron mining spot safety). */
   danger?: readonly number[] }
-const TIERS = [1, 5, 10, 20, 30, 37, 40, 43, 50, 55, 60, 70, 75, 80, 85, 90, 99];
+export const TIERS = [1, 5, 10, 20, 30, 37, 40, 43, 50, 55, 60, 70, 75, 80, 85, 90, 99];
 const dangerFlags = (s: PlayerState, scope: ItemScope) => {
   if (!scope.danger?.length) return '';
   const combat = combatLevel(Object.fromEntries(Object.keys(s.levels).map((k) => [k, levelOf(s, k)])) as never);
   return scope.danger.map((t) => (combat !== null && combat <= t ? 1 : 0)).join('');
 };
-const tierOf = (level: number) => TIERS.filter((t) => t <= level).at(-1) ?? level;
+const tierOf = (level: number, tiers: readonly number[]) => Math.max(0, ...tiers.filter((t) => t <= level));
 const scopedKeys = new WeakMap<PlayerState, Map<string, string>>();
 /** rateKeyOf with only the scope's owned items, levels and quests: states that differ elsewhere (a log chopped or a Woodcutting
  * level while training Crafting, a quest no training reads) share training forecasts. Worn gear is kept by the same scope; coins stay whole. */
@@ -151,7 +151,7 @@ export function scopedRateKeyOf(s: PlayerState, scope: ItemScope): string {
   let id = byScope.get(scope.id);
   if (id === undefined) {
     const rest = rateKeyOf({ ...s, levels: picked(s.levels, scope, l => Object.fromEntries(Object.entries(l).filter(([k]) => scope.levels.has(k))
-      .map(([k, v]) => [k, !v.known ? v : scope.tiers?.has(k) ? { ...v, value: tierOf(v.value) } : v]))),
+      .map(([k, v]) => [k, !v.known ? v : scope.tiers?.has(k) ? { ...v, value: tierOf(v.value, scope.tiers.get(k)!) } : v]))),
       quests: picked(s.quests, scope, q => (q.known ? { ...q, value: q.value.filter(x => scope.quests.has(nameKey(x))) } : q)),
       owned: s.owned && { ...s.owned, items: NO_ITEMS },
       // Worn gear by the same scope: a skill that fights keeps all of it (worn), others only their tools (route gate part 2, 2.191.0).

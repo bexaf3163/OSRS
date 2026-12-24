@@ -74,6 +74,9 @@ describe('conditional resource accounting', () => {
     const observed = snapshot(), start = observedProjection(observed);
     const after = projectSuccess(start, [{ kind: 'resources-unknown', source: 'fixture', afterSuccessOnly: true }]);
     for (const branch of [start, after]) expect([...projectedTrainingState(observed, branch)!.owned!.items.values()].filter(row => row.bank !== undefined)).toEqual([]);
+    // Another branch with the same stock shares its item map, so the rate caches read it once.
+    const items = (branch: typeof start) => projectedTrainingState(observed, branch)!.owned!.items;
+    expect(items(projectSuccess(start, []))).toBe(items(start));
     expect(projectedTrainingState(observed, start)!.coins).toEqual(projectedTrainingState(observed, after)!.coins);
   });
 

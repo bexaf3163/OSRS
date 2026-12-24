@@ -10,6 +10,7 @@ import { acceptsDecision } from './scope';
 const validCount = (value: number) => Number.isSafeInteger(value) && value >= 0;
 const validQuantity = (value: ResourceQuantity) => validCount(value.floor) && typeof value.complete === 'boolean';
 const unread = (): ResourceQuantity => ({ floor: 0, complete: false });
+const stocks = new Map<string, NonNullable<PlayerState['owned']>['items']>();
 const calculatorCache = new WeakMap<Projection, { snapshot: PlanningSnapshot; state: PlayerState }>();
 const trainingCache = new WeakMap<Projection, { snapshot: PlanningSnapshot; state: PlayerState | null }>();
 let calculatorRevision = 0;
@@ -74,11 +75,16 @@ export function projectedTrainingState(snapshot: PlanningSnapshot, projection: P
     }
     items.set(key, { ...row, carried: row.carried - amount });
   }
+  // The rate caches keep their texts by item map, so branches with the same stock share one.
+  const text = [...items].map(([key, item]) => `${key}:${item.carried}`).join(';');
+  const shared = stocks.get(text) ?? items;
+  if (stocks.size > 2_000) stocks.clear();
+  stocks.set(text, shared);
   const keep = (name: string) => !lost.has(nameKey(name));
   const state: PlayerState = { ...stock, coins,
     equipment: lost.size ? Object.fromEntries(Object.entries(snapshot.player.equipment).filter(([, name]) => keep(name))) : snapshot.player.equipment,
     equipmentItems: lost.size ? snapshot.player.equipmentItems?.filter(item => keep(item.name)) : snapshot.player.equipmentItems,
-    equipmentKnown: snapshot.player.equipmentKnown, owned: { bankSeen: true, items } };
+    equipmentKnown: snapshot.player.equipmentKnown, owned: { bankSeen: true, items: shared } };
   trainingCache.set(projection, { snapshot, state });
   return state;
 }
