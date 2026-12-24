@@ -189,7 +189,12 @@ function play(mode: GameMode, start?: Start) {
     const a = d.activeAction;
     if (!d.estimatedRemaining) unknownTime++;
     // Route clock: the typical minutes of every planned action so far (from this part's start when GATE_SEGMENT is set).
-    routeMinutes += a.time?.typical ?? 0;
+    // The app plans again at every level, so fight training goes at most 5 levels a turn, in its share of the time.
+    const trained = a.kind === 'TRAIN' ? /TRAIN:([a-z]+):(\d+)/.exec(a.id) ?? /Train ([a-z]+) to (\d+)/.exec(a.title) : null;
+    const gainTo = (level: number) => Math.max(0, xpForLevel(level) - xp[trained![1]]), target = Number(trained?.[2]);
+    const reached = trained && ['attack', 'strength', 'defence', 'ranged'].includes(trained[1]) ? Math.min(target, Math.floor(levelForXp(xp[trained[1]]) / 5) * 5 + 5) : target;
+    const minutes = (a.time?.typical ?? 0) * (trained && gainTo(target) ? gainTo(reached) / gainTo(target) : 1);
+    routeMinutes += minutes;
     log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms | h ${(routeMinutes / 60).toFixed(1)}${d.estimatedRemaining ? '' : ' | time unknown'}`);
     // CI shows only the console, so an untimed turn names itself and its unknown parts there.
     if (!d.estimatedRemaining) console.log(`Untimed turn ${log.at(-1)} | ${JSON.stringify(d.candidates?.[0]?.unknown ?? [])} ${JSON.stringify(d.candidates?.[0]?.laterUnknown?.slice(0, 3) ?? [])}`);
@@ -251,15 +256,14 @@ function play(mode: GameMode, start?: Start) {
         break;
       }
       case 'TRAIN': {
-        const m = /TRAIN:([a-z]+):(\d+)/.exec(a.id) ?? /Train ([a-z]+) to (\d+)/.exec(a.title);
-        if (m) {
-          const gain = Math.max(0, xpForLevel(Number(m[2])) - xp[m[1]]);
-          xp[m[1]] += gain;
-          for (const [skill, side] of Object.entries(sideXp(m[1], gain))) xp[skill] = (xp[skill] ?? 0) + Math.floor(side);
+        if (trained) {
+          const gain = gainTo(reached);
+          xp[trained[1]] += gain;
+          for (const [skill, side] of Object.entries(sideXp(trained[1], gain))) xp[skill] = (xp[skill] ?? 0) + Math.floor(side);
         // The method choice counts these coins as time saved (coinTimeShare), so the account gets them.
-        const [used] = personalize(trainingMethods.filter(x => a.id.endsWith(`:${x.id}`)), m[1], player, prices);
+        const [used] = personalize(trainingMethods.filter(x => a.id.endsWith(`:${x.id}`)), trained[1], player, prices);
         // Not the rate that prices materials at hand as owned: they last for one batch, and are paid back below.
-        coins += Math.max(0, Math.round((used ? used.refillNetPerHour ?? netCoinsPerHour(used) ?? 0 : 0) * (a.time?.typical ?? 0) / 60));
+        coins += Math.max(0, Math.round((used ? used.refillNetPerHour ?? netCoinsPerHour(used) ?? 0 : 0) * minutes / 60));
         // Training uses up its materials; the hourly coins count their cost, so what was paid for them comes back once.
         for (const c of used?.consumables ?? []) for (const n of [c.name, ...(c.anyOf ?? [])]) {
           const name = spelling.get(nameKey(n)) ?? n, inBag = bag.get(name) ?? 0, inBank = bank.get(name) ?? 0;
