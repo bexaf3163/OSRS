@@ -164,9 +164,11 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
     // The second horizon handles cross-quest reward ordering; terminal remaining() owns joint accounting.
     const nextFrontier = options.lockedObjectiveId && !after.completed.has(options.lockedObjectiveId)
       ? new Set(model.prerequisitesFor?.(options.lockedObjectiveId, after) ?? [options.lockedObjectiveId]) : null;
-    const next = ids.filter(id => id !== value.objectiveId && !after.completed.has(id) && (!nextFrontier || nextFrontier.has(id))).map(id => model.evaluate(id, after))
+    const open = ids.filter(id => id !== value.objectiveId && !after.completed.has(id) && (!nextFrontier || nextFrontier.has(id))).map(id => model.evaluate(id, after))
       .filter((v): v is ObjectiveEvaluation => !!v && usable(snapshot, v) && v.activeAction.kind !== 'VERIFY' && v.activeAction.kind !== 'MANUAL_WAIT')
-      .sort((x, y) => (totalCost(x.cost)?.typical ?? Infinity) - (totalCost(y.cost)?.typical ?? Infinity) || compareId(x.objectiveId, y.objectiveId)).slice(0, 6);
+      .sort((x, y) => (totalCost(x.cost)?.typical ?? Infinity) - (totalCost(y.cost)?.typical ?? Infinity) || compareId(x.objectiveId, y.objectiveId));
+    // The compared goals see each other: a short quest before a long one saves the same (Dream Mentor's 23 h went before 20 quests of an hour).
+    const next = open.filter((v, i) => i < 6 || beam.has(v.objectiveId));
     const horizons = next.flatMap(second => {
       const future = projectSuccess(after, second.effects);
       if (future.invalidResources) return [];

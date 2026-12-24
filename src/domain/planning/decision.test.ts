@@ -78,6 +78,14 @@ describe('canonical decision and source isolation', () => {
     expect([first(0), first(90)]).toEqual(['fight', 'slayer']);
   });
 
+  it('puts a short goal before a long one that saves the same afterwards', () => {
+    // Dream Mentor makes later training cheaper, but no short quest was compared with doing it next.
+    const small = ['a', 'b', 'c', 'd', 'e', 'f', 'g'], cost: Record<string, number> = { long: 100, short: 40 };
+    const model: PlannerModel = { objectiveIds: ['long', 'short', ...small], evaluate: id => evaluation(id, cost[id] ?? 10),
+      remaining: p => minutes(1000 - (p.completed.has('long') ? 400 : 0) - (p.completed.has('short') ? 100 : 0)) };
+    expect(decide(snapshot(), model)?.objectiveId).toBe('short');
+  });
+
   it('compares the second goal without its fight training, which the remaining time leaves out', () => {
     // Secrets of the North opens a quest without fight training, so it looked cheaper than Monkey Madness II.
     const total = (fightTraining?: number) => decide(snapshot(), { objectiveIds: ['a', 'b'], evaluate: id => (id === 'a' ? evaluation(id, 10) : { ...evaluation(id, 100), fightTraining }),
