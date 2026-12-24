@@ -27,11 +27,11 @@ import { rangedEquipment, rangedNeeds, RANGED_WATCH, withArrow } from '../combat
 import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../combat/magicPlan';
 import { STYLE_GEAR } from '../combat/styleGear';
 import { heldProducts, PROCESSING } from './processingRates';
-import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, ownedExtras, trainsWith, type Levels } from '../combat/gearAdvisor';
+import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, ownedExtras, shootsOnly, trainsWith, type Levels } from '../combat/gearAdvisor';
 import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
 import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, TIERS, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
-import { combatUpgrades, meleeUnsafe, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
+import { combatUpgrades, meleeUnsafe, needsRate, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
 import type { PriceView } from '../market/quotes';
 import { coinsPerMinute, coinTimeShare } from '../market/lootValue';
 import type { TradeRestriction } from '../market/tradeRestriction';
@@ -358,7 +358,7 @@ function wearable(state: PlayerState, lv: Levels, quests: Set<string> | undefine
   if (!out) {
     byLevels.set(key, out = new Map());
     for (const p of gearData.items) {
-      if ((state.mode !== 'members' && p.members) || p.reqUnverified || !canWear(p, lv, quests)) continue;
+      if ((state.mode !== 'members' && p.members) || p.reqUnverified || shootsOnly(p) || !canWear(p, lv, quests)) continue;
       const names = out.get(p.slot);
       if (names) names.push(p.name); else out.set(p.slot, [p.name]);
     }
@@ -498,8 +498,10 @@ function compare(xpLeft?: number, level?: number, coinRate: number | null = null
     if (uncheckedEntry(a) !== uncheckedEntry(b)) return Number(uncheckedEntry(a)) - Number(uncheckedEntry(b));
     // A player with no cash can finish a usable batch instead of assuming an unpriced processing recipe is funded.
     // A funded purchase still competes by time; ordinary tool/spot investment keeps its existing setup comparison.
-    if (a.fundingReady && b.needsFundingCheck) return -1;
-    if (b.fundingReady && a.needsFundingCheck) return 1;
+    // A plan cannot use a fight without a rate: with a bow in hand Brutus came before Giant frogs, and Ranged had no plan.
+    const unrated = (v: MethodView) => Number(v.method.rateSource !== 'model' && needsRate(v.method));
+    if (a.status !== 'LOCKED' && b.status !== 'LOCKED' && unrated(a) !== unrated(b)) return unrated(a) - unrated(b);
+    if (a.fundingReady && b.needsFundingCheck) return -1; else if (b.fundingReady && a.needsFundingCheck) return 1;
     // A method the level has outgrown (cows at Attack 45, seagulls at Ranged 60) does not beat a ready method made for this level just because the
     // newer one's supplies are unread or it is riskier. Where speed ranks, known speeds still decide; an outgrown method with
     // its supplies at hand still beats a new one that needs buying first.
@@ -517,8 +519,7 @@ function compare(xpLeft?: number, level?: number, coinRate: number | null = null
     const rank = (v: MethodView) => (banked(v) ? 0 : STATUS_RANK[v.status]) + (v.status === 'READY' && v.unchecked.length ? 1 : 0)
       + (v.unchecked.some(n => n.kind === 'skill' || n.kind === 'quest') ? 2 : 0);
     const s = rank(a) - rank(b);
-    const ra = rateLow(a.method);
-    const rb = rateLow(b.method);
+    const ra = rateLow(a.method), rb = rateLow(b.method);
     // Without comparable rates, retain the authored bracket as a preference, never as an availability ban.
     const suggested = (m: TrainingMethod) => level === undefined || ((m.suggestedFrom ?? m.from) <= level && (m.to === null || level < m.to));
     const byBracket = Number(suggested(b.method)) - Number(suggested(a.method));
@@ -529,8 +530,7 @@ function compare(xpLeft?: number, level?: number, coinRate: number | null = null
     // No plan trains at a loss while a free or earning method is open (owner, 2026-11-23, Members too); among losing ones the balance below decides.
     if (losesTo(a.method, b.method, coinRate)) return 1;
     if (losesTo(b.method, a.method, coinRate)) return -1;
-    const pa = practicalRate(a.method);
-    const pb = practicalRate(b.method);
+    const pa = practicalRate(a.method), pb = practicalRate(b.method);
     if (pa && pb && xpLeft && xpLeft > 0) {
       // The hours to the goal, less what the banked drops are worth in hours (lootValue.ts: the same rule as the fight plans).
       const hours = (v: MethodView, p: number) => xpLeft / p + setupHours(v) + (coinRate ? (v.fundingShortfall ?? 0) / (coinRate * 60) : 0);

@@ -9,6 +9,7 @@ import { buildPlayerState } from '../src/domain/player/playerState';
 import { emptyProgress } from '../src/domain/persistence/progress';
 import { trainingMethods } from '../src/domain/training/trainingRouter';
 import type { PriceView } from '../src/domain/market/quotes';
+import { gearPieceByName } from '../src/domain/combat/gearAdvisor';
 
 const method = (id: string) => trainingMethods.find((m) => m.id === id)!;
 const quote = (price: number) => ({ price, basis: 'side' as const, confidence: 'HIGH' as const, ageMinutes: 0, volumePerHour: null, notes: [] });
@@ -126,6 +127,21 @@ describe('Slayer', () => {
       gear: { equipment: [], inventory: [], coins, bankCoins: coins }, owned: { bankSeen: true, items: new Map() } }) } as never).time!.maxHours;
     // Unknown coins buy nothing; 0 gp are earned first.
     for (const coins of [0, 50_000_000]) expect(hours(coins)).toBeLessThan(hours(null) * 0.8);
+  });
+
+  it('a plan trains at a fight with a known rate, and never with a bow in melee', async () => {
+    const { adviseTraining } = await import('../src/domain/training/trainingRouter');
+    const { fakePrices } = await import('./funding/helpers');
+    const { readFileSync } = await import('node:fs');
+    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+    const best = (skill: string, stats: Record<string, number>, worn: string[], bag: [string, number][]) => adviseTraining({ skill, target: 21, mode: 'f2p', prices, state: buildPlayerState({ mode: 'f2p', connected: true,
+      stats: { attack: 3, strength: 3, defence: 3, hitpoints: 13, ranged: 1, magic: 1, prayer: 1, ...stats }, progress: emptyProgress(), questsDone: ['The Ides of Milk'],
+      gear: { equipment: worn.map((name) => ({ id: gearPieceByName(name)?.id ?? 1, name, slot: gearPieceByName(name)?.slot ?? 'ammo', count: 100 })), inventory: bag.map(([name, count]) => ({ id: 1, name, count })), coins: 696, bankCoins: 0 },
+      owned: { bankSeen: true, items: new Map([...worn.map((name): [string, number] => [name, 100]), ...bag].map(([name, carried]) => [name.toLowerCase(), { name, carried, bank: 0, noted: 0 }])) } }) } as never).best!;
+    // Brutus has no rate for this kit; chosen before Giant frogs, he left Ranged without a plan and two kits replaced each other.
+    expect(best('ranged', { ranged: 15 }, ['Leather boots', 'Leather vambraces', 'Leather chaps', 'Leather cowl', 'Amulet of accuracy', 'Steel arrow', 'Oak shortbow', 'Iron platebody'], [['Bronze arrow', 100], ['Leather body', 1]]).method.rateSource).toBe('model');
+    // The Corsair Curse: a Shortbow was the only weapon this account could use, so the plan put it on to train Attack.
+    expect(best('attack', { hitpoints: 10 }, ['Iron full helm'], [['Shortbow', 1], ['Rune scimitar', 1]]).missing.map((n) => n.label)).not.toContain('Shortbow');
   });
 
   it('a melee plan keeps its weapon when it buys armour, and counts the gear it earns for', async () => {

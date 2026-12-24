@@ -245,6 +245,10 @@ function worn(state: PlayerState, skill: string): { weapon: GearPiece | null; ne
 const termsOf = (foe: string) => termsFor()[foe] ?? {};
 const atLevels = (f: CombatFoe) => !TRAINER_LEVELS[f.name] || TRAINER_LEVELS[f.name].includes(f.combat);
 
+/** A training fight that a plan uses only with the model's own rate for this player; without one it is sent to a manual check. */
+export const needsRate = (m: Pick<TrainingMethod, 'npcNames' | 'kit' | 'skills'>): boolean => !!m.npcNames?.length && !endlessFoe(m.npcNames[0])
+  && (['f2p-bow', 'strike-spell'].includes(m.kit ?? '') || ['attack', 'strength', 'defence'].some((skill) => m.skills.includes(skill)));
+
 /** Why a melee method's opponent is no safe training at this Hitpoints level (the same unsafe rule the melee rate filters with), or null:
  * safe, not a melee method, or not known. An unsafe opponent has no rate, which must not read as an unrated but available method. */
 export function meleeUnsafe(m: TrainingMethod, state: PlayerState): string | null {

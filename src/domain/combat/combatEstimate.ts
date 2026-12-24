@@ -87,7 +87,8 @@ export const DEFAULT_FOOD_SLOTS = 26;
 
 /** The versions of an opponent the training can be done on, members-only ones left out (the route is free to play). */
 /** A foe that never dies (the Gemstone Crab): no kills, food or bank trips to model, so its fights need no combat preparation check. */
-export const endlessFoe = (name: string): CombatFoe | undefined => COMBAT_FOES.find((f) => f.name === name && f.endless);
+const ENDLESS = new Map(COMBAT_FOES.filter((f) => f.endless).map((f) => [f.name, f]));
+export const endlessFoe = (name: string): CombatFoe | undefined => ENDLESS.get(name);
 
 /** The opponent behind a protection prayer the player can pray: the style it leaves (none: no hits), at that style's max hit and share. */
 // shortcut: a ranged style that is left keeps the melee attack roll, the infobox data has no ranged attack level.
