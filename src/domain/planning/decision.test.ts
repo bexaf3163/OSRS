@@ -64,6 +64,26 @@ describe('canonical decision and source isolation', () => {
     expect(decide(snapshot(), { ...model, evaluate: id => evaluation(id, id === 'fast' ? 2 : 20, id === 'fast' ? 'QUEST' : 'VERIFY') })?.objectiveId).toBe('fast');
   });
 
+  it('starts with the shortest early Members quest', () => {
+    // Perilous Moons (45 h) went before 5 short quests that A Taste of Hope needs.
+    const model: PlannerModel = { objectiveIds: ['Perilous Moons', 'Forgettable Tale...'], evaluate: id => evaluation(id, id === 'Perilous Moons' ? 100 : 20),
+      remaining: p => minutes(p.completed.has('Perilous Moons') ? 1000 : 1100) };
+    expect(decide(snapshot(), model)?.objectiveId).toBe('Forgettable Tale...');
+  });
+
+  it('puts a goal later when Slayer for other goals gives its fight training for free', () => {
+    const first = (wasted: number) => decide(snapshot(), { objectiveIds: ['fight', 'slayer'], evaluate: id => (id === 'fight' ? { ...evaluation(id, 100), wasted } : evaluation(id, 120)),
+      remaining: p => minutes((p.completed.has('fight') ? 0 : 100) + (p.completed.has('slayer') ? 0 : 120)) })?.objectiveId;
+    expect([first(0), first(90)]).toEqual(['fight', 'slayer']);
+  });
+
+  it('compares the second goal without its fight training, which the remaining time leaves out', () => {
+    // Secrets of the North opens a quest without fight training, so it looked cheaper than Monkey Madness II.
+    const total = (fightTraining?: number) => decide(snapshot(), { objectiveIds: ['a', 'b'], evaluate: id => (id === 'a' ? evaluation(id, 10) : { ...evaluation(id, 100), fightTraining }),
+      remaining: p => minutes(p.completed.size === 2 ? 0 : 500) })!.estimatedRemaining!.typical;
+    expect(total() - total(60)).toBe(60);
+  });
+
   it('never drops a feasible objective silently because its time is unknown', () => {
     const model: PlannerModel = {
       objectiveIds: ['known', 'mystery'],

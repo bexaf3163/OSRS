@@ -126,7 +126,7 @@ function compareOwn(a: ObjectiveEvaluation, b: ObjectiveEvaluation): number {
  */
 const DELAY_SHARE = 0.05;
 function compareRows(a: Estimate & { value: ObjectiveEvaluation }, b: Estimate & { value: ObjectiveEvaluation }): number {
-  const score = (row: typeof a) => row.estimate!.typical + DELAY_SHARE * (ownCost(row.value)[1] + (row.value.ahead?.().order ?? 0));
+  const score = (row: typeof a) => row.estimate!.typical + DELAY_SHARE * (ownCost(row.value)[1] + (row.value.ahead?.().order ?? 0)) + (row.value.wasted ?? 0);
   return a.estimate && b.estimate ? score(a) - score(b) : compareEstimates(a, b);
 }
 
@@ -170,7 +170,8 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
     const horizons = next.flatMap(second => {
       const future = projectSuccess(after, second.effects);
       if (future.invalidResources) return [];
-      const rest = model.remaining(future), secondCost = totalCost(second.cost);
+      const rest = model.remaining(future), full = totalCost(second.cost), training = second.fightTraining ?? 0;
+      const secondCost = full && { ...full, fast: Math.max(0, full.fast - training), typical: Math.max(0, full.typical - training), slow: Math.max(0, full.slow - training) };
       return [{ followingObjectiveId: second.objectiveId, estimate: sumMinutes([cost, secondCost, rest]), expression: sumExpressions([costExpression,
         second.comparisonCost ?? exactCost(secondCost), model.remainingExpression?.(future) ?? exactCost(rest)]) }];
     }).filter(h => h.estimate || h.expression).sort(compareEstimates);
@@ -185,8 +186,10 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   // or one it needs, with a known time wins while the whole route stays within EARLY_MARGIN of the fastest choice.
   const early = new Set(EARLY_GOALS.filter(id => ids.includes(id)).flatMap(id => model.prerequisitesFor?.(id, projection) ?? [id]));
   const fastest = scored[0]?.estimate;
-  const preferred = fastest && !priority(scored[0].value) && !early.has(scored[0].value.objectiveId) ? scored.find(row => early.has(row.value.objectiveId)
-    && !priority(row.value) && row.estimate && row.estimate.typical <= fastest.typical * (1 + EARLY_MARGIN)) : undefined;
+  // The shortest of them first: Perilous Moons (45 h) went before 5 short quests that A Taste of Hope needs.
+  const own = (row: typeof scored[number]) => ownCost(row.value)[1] + (row.value.ahead?.().order ?? 0);
+  const preferred = fastest && !priority(scored[0].value) ? scored.filter(row => early.has(row.value.objectiveId)
+    && !priority(row.value) && row.estimate && row.estimate.typical <= fastest.typical * (1 + EARLY_MARGIN)).sort((a, b) => own(a) - own(b))[0] : undefined;
   let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? preferred ?? scored[0];
   if (!chosen) return null;
   const previous = options.previous;

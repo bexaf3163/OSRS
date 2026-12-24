@@ -111,14 +111,14 @@ export function trainedTogether(targets: readonly { skill: string; level: number
  */
 export function afterOwnLevels(from: Projection, required: readonly (readonly [string, number])[], stats: Readonly<Record<string, number | undefined>>) {
   const projection = projectSuccess(from, required.flatMap(([skill, level]) => [
-    ...sideEffects(skill, Math.max(0, xpForLevel(level) - (from.xp[skill] ?? xpForLevel(stats[skill] ?? 1)))),
+    ...sideEffects(skill, Math.max(0, xpForLevel(level) - (from.xp[skill] ?? xpForLevel(from.levels?.[skill] ?? stats[skill] ?? 1)))),
     { kind: 'skill-floor' as const, skill, level, afterSuccessOnly: true as const }]));
   const reached = (skill: string) => Math.max(stats[skill] ?? 1, projection.levels?.[skill] ?? 1, levelForXp(projection.xp[skill] ?? 0));
   return { projection, stats: Object.fromEntries(Object.keys(stats).map(skill => [skill, reached(skill)])) };
 }
 
 /** `time` ranks the setups and goals, `shown` is what the player reads (ObjectiveEvaluation.ahead). */
-type ToWin = { time: Minutes; shown: Minutes } | null;
+type ToWin = { time: Minutes; shown: Minutes; wasted: number } | null;
 const toWinMemo = new WeakMap<PriceView, Map<string, ToWin>>();
 
 export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | null {
@@ -156,6 +156,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   // The quest's own skill requirements (Prayer 43 in Monkey Madness I) are trained and timed by the quest model first.
   // Every projected quest asks for its fights again; the answer reads only the observed snapshot, so once per fight a decision.
   const toWin = new Map<string, ToWin>();
+  const slayerNeeded = Math.max(0, ...catalogue.filter(q => snapshot.quests[q.id]?.state !== 'COMPLETED').map(q => q.requirements.skills.slayer ?? 0));
   const trainingToWin = (step: Step, goal: QuestFact): ToWin => {
     if (!toWin.has(step.id)) toWin.set(step.id, trainingToWinFresh(step, goal));
     return toWin.get(step.id)!;
@@ -168,7 +169,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     // Only a time, never an action: reused across decisions while the fight state stays (laterFightKey).
     const memo = toWinMemo.get(prices) ?? new Map<string, ToWin>();
     toWinMemo.set(prices, memo);
-    const key = laterFightKey(step, after, ironman);
+    const key = `${slayerNeeded}|${laterFightKey(step, after, ironman)}`;
     if (memo.has(key)) return memo.get(key)!;
     const times = evaluateSetups(encounterSetups(step, after, prices, ironman), snapshot,
       // shortcut: Strength is timed with today's Attack here; attackFirst made the Members route 10 h longer (494 h), retry with a better goal order.
@@ -178,7 +179,10 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
       },
       ({ time }) => ({ train: time.typical, total: time.typical }));
     const row = times.length ? times.reduce((a, b) => (b.time.typical < a.time.typical ? b : a)) : null;
-    const best = row && { time: row.time, shown: trainedTogether(row.targets, trained, trainingCost) ?? row.time };
+    // Slayer trained for other quests gives melee XP: Secrets of the North trained melee for 24 h that Slayer 74 gives for free.
+    const later = row && slayerNeeded > (observed.levels?.slayer ?? 1) ? afterOwnLevels(observed, [...required, ['slayer', slayerNeeded]], stats ?? {}).projection : null;
+    const cheaper = later && sumMinutes(row!.targets.map(target => trainingCost(target.skill, target.level, later)));
+    const best = row && { time: row.time, shown: trainedTogether(row.targets, trained, trainingCost) ?? row.time, wasted: cheaper ? Math.max(0, row.time.typical - cheaper.typical) : 0 };
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
     if (memo.size >= 2000) memo.clear();
     memo.set(key, best);
@@ -220,7 +224,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           });
           const remaining = new Set(remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id]).map(step => step.id));
           // No encounter metadata is not proof of safe combat. A validated cursor may retire an earlier known encounter.
-          let trainFirst: Minutes | null = null;
+          let trainFirst: Minutes | null = null, wasted = 0;
           const met = fights.length > 0 && fights.filter(fight => remaining.has(fight.id)).every(fight => {
             const frame = tactical.resolve(fight, goal.id);
             // A later fight is prepared when it is reached, with kit the quest hands over on the way (a maze key, a shield):
@@ -229,7 +233,9 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
             // not, the cheapest training to a winning setup joins the preparation and is priced with it.
             if (frame.action === null || frame.encounter || laterFight(fight, goal)) return frame.action === null || !!frame.encounter || winnable(fight);
             if (winnable(fight, true)) return true;
-            trainFirst = trainingToWin(fight, goal)?.time ?? null;
+            const win = trainingToWin(fight, goal);
+            trainFirst = win?.time ?? null;
+            wasted = win?.wasted ?? 0;
             return trainFirst !== null;
           });
           const dangers = [...remaining].filter(id => DANGER.has(id));
@@ -241,7 +247,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
               const later = fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => trainingToWin(fight, goal));
               return { order: Math.max(0, ...later.map(t => t?.time.typical ?? 0)), shown: Math.max(0, ...later.map(t => t?.shown.typical ?? 0)) };
             },
-            action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
+            wasted, fightTraining: (trainFirst as Minutes | null)?.typical, action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
             ...(frame.encounter ? { executionStep: frame.step, reasons: frame.encounter.reasons, uncertain: frame.encounter.uncertain } : {}),
             capabilities: Object.fromEntries((goal.requirements.capabilities ?? []).map(key => [key, proven(key) ? 'met' : 'unknown'] as const)),
             // The authored quest flow does not account for tactical kit acquisition, training or stochastic food use.
