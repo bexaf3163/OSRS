@@ -58,7 +58,7 @@ export function viaMelee(t: Readonly<Record<string, number>>, levelAt: (skill: s
 }
 
 /** Attack is trained first and opens better weapons (Sulphur blades), so Strength and Defence of the same goal are timed with it raised. */
-export function attackFirst(projection: Projection, targets: Readonly<Record<string, number>>, now: number): (skill: string) => Projection {
+function attackFirst(projection: Projection, targets: Readonly<Record<string, number>>, now: number): (skill: string) => Projection {
   const raised = (targets.attack ?? 0) > now ? projectSuccess(projection, [{ kind: 'skill-floor', skill: 'attack', level: targets.attack, afterSuccessOnly: true }]) : projection;
   return skill => (skill === 'strength' || skill === 'defence' ? raised : projection);
 }

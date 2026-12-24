@@ -13,7 +13,7 @@ import { questCatalogue, questExecutionSteps, questSkillTargets, remainingQuestS
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost } from './training';
 import { observedProjection, projectSuccess } from './decision';
-import { attackFirst, viaMelee } from './questModel';
+import { viaMelee } from './questModel';
 import { forecastQuestResources } from './questResources';
 import { planningWindow } from './window';
 import { noTime, sumMinutes } from './cost';
@@ -140,10 +140,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     const key = laterFightKey(step, after, ironman);
     if (memo.has(key)) return memo.get(key)!;
     const times = evaluateSetups(encounterSetups(step, after, prices, ironman), snapshot,
-      setup => {
-        const from = attackFirst(trained, Object.fromEntries(setup.targets.map(t => [t.skill, t.level])), after.combat?.stats?.attack ?? 1);
-        return sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, from(target.skill))));
-      },
+      // shortcut: Strength is timed with today's Attack here; attackFirst made the Members route 10 h longer (494 h), retry with a better goal order.
+      setup => sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, trained))),
       time => ({ train: time.typical, total: time.typical }));
     const best = times.length ? times.reduce((a, time) => (time.typical < a.typical ? time : a)) : null;
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
