@@ -745,12 +745,13 @@ function forecastEquipment(state: PlayerState, needs: readonly MethodNeed[], pri
     return sum === null || price == null ? null : sum + price * missing;
   }, 0);
   const cash = coinsOf(state).total;
-  const equipmentItems = equipmentNeeds.flatMap(n => n.type === 'item' ? [{ name: n.name,
-    count: Math.max(n.count ?? 1, state.equipmentItems?.find(i => nameKey(i.name) === nameKey(n.name))?.count ?? 0) }] : []);
-  return { ...state, equipment: rangedEquipment(state.equipment, equipmentNeeds), equipmentItems,
-    coins: cash !== null && cost !== null ? {
-      bag: { known: true, value: Math.max(0, cash - cost), source: 'profile' }, bank: { known: true, value: 0, source: 'profile' },
-    } : { bag: { known: false }, bank: { known: false } },
+  const equipment = rangedEquipment(state.equipment, equipmentNeeds);
+  // What no purchase replaces stays worn: buying Rune armour at Defence 40 took the scimitar out of the forecast's hand.
+  const equipmentItems = [...new Set([...equipmentNeeds.map(n => n.name), ...Object.values(equipment)])].map(name => ({ name, count: Math.max(
+    equipmentNeeds.find(n => n.name === name)?.count ?? 1, state.equipmentItems?.find(i => nameKey(i.name) === nameKey(name))?.count ?? 0) }));
+  return { ...state, equipment, equipmentItems,
+    coins: cash !== null && cost !== null
+      ? { bag: { known: true, value: Math.max(0, cash - cost), source: 'profile' }, bank: { known: true, value: 0, source: 'profile' } } : { bag: { known: false }, bank: { known: false } },
   };
 }
 

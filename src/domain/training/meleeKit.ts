@@ -13,7 +13,7 @@ export const meleeUnlocks = (skill: string): Set<number> => {
   return out;
 };
 
-/** What the gear advisor (the Gear page) would wear or buy with this state's levels and coins, as equip needs; unpriced buys are left out. */
+/** What the gear advisor (the Gear page) would wear, buy or save for with this state's levels and coins, as equip needs; unpriced buys are left out. */
 // The Attack, Strength, Defence and Slayer plans of one turn ask for the same kit from equal levels in different state
 // copies; the gear advisor behind it was a fourteenth of a Members gate turn (profile, 2.179.0).
 const kits = new WeakMap<PriceView, Map<string, ReturnType<typeof plannedMeleeKitFresh>>>();
@@ -39,5 +39,6 @@ function plannedMeleeKitFresh(state: PlayerState, prices: PriceView): { type: 'i
   const gear = { equipment, inventory: [], coins: bag, bankCoins: bank } as unknown as AdvisorInput['gear'];
   const advice = adviseGear({ levels, gear, owned: state.owned, mode: state.mode, geQuotes: gearMarketPrices(prices),
     ...(state.quests.known ? { questsDone: new Set(state.quests.value) } : {}) });
-  return [...advice.actions, ...advice.armour].filter((a) => a.cost !== null).map((a) => ({ type: 'item' as const, name: a.item.name, count: 1, equip: true }));
+  // The plan earns the coins for its goals, so a player with 0 gp trains in them too; unknown coins buy nothing.
+  return [...advice.actions, ...advice.armour, ...(bag === null && bank === null ? [] : advice.goals)].filter((a) => a.cost !== null).map((a) => ({ type: 'item' as const, name: a.item.name, count: 1, equip: true }));
 }

@@ -56,6 +56,7 @@ describe('one complete, level-appropriate F2P ranged kit', () => {
     expect(equipment.legs).toBe('Studded chaps');
     expect(equipment.shield).toBeUndefined();
     expect(equipment['2h']).toBeUndefined();
+    expect(rangedEquipment({ weapon: 'Rune scimitar', shield: 'Iron kiteshield' }, [{ type: 'item', name: 'Rune platebody', equip: true }]).shield).toBe('Iron kiteshield');
   });
   it('invalidates cached forecasts when only budget or quest unlocks change', () => {
     const method = trainingMethods.find(m => m.id === 'ra-lumb')!;

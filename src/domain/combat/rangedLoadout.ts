@@ -51,7 +51,7 @@ export function rangedEquipment(worn: Readonly<Record<string, string>>, needs: r
     const slot = declaredSlot === '2h' ? 'weapon' : declaredSlot ?? gearPieceByName(n.name)?.slot;
     if (slot) equipment[slot] = n.name;
   }
-  delete equipment.shield;
+  if (gearPieceByName(equipment.weapon ?? '')?.twoHanded) delete equipment.shield;
   return equipment;
 }
 

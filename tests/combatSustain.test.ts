@@ -121,10 +121,27 @@ describe('Slayer', () => {
     const { fakePrices } = await import('./funding/helpers');
     const { readFileSync } = await import('node:fs');
     const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
-    const hours = (bankCoins: number) => adviseTraining({ skill: 'slayer', target: 99, mode: 'members', prices, state: buildPlayerState({ mode: 'members', connected: true,
+    const hours = (coins: number | null) => adviseTraining({ skill: 'slayer', target: 99, mode: 'members', prices, state: buildPlayerState({ mode: 'members', connected: true,
       stats: { attack: 60, strength: 60, defence: 60, hitpoints: 60, ranged: 60, magic: 60, prayer: 60, slayer: 1 }, progress: emptyProgress(), questsDone: questCatalogue.map((q) => q.id),
-      gear: { equipment: [], inventory: [], coins: 0, bankCoins }, owned: { bankSeen: true, items: new Map() } }) } as never).time!.maxHours;
-    expect(hours(50_000_000)).toBeLessThan(hours(0) * 0.8);
+      gear: { equipment: [], inventory: [], coins, bankCoins: coins }, owned: { bankSeen: true, items: new Map() } }) } as never).time!.maxHours;
+    // Unknown coins buy nothing; 0 gp are earned first.
+    for (const coins of [0, 50_000_000]) expect(hours(coins)).toBeLessThan(hours(null) * 0.8);
+  });
+
+  it('a melee plan keeps its weapon when it buys armour, and counts the gear it earns for', async () => {
+    const { adviseTraining } = await import('../src/domain/training/trainingRouter');
+    const { fakePrices } = await import('./funding/helpers');
+    const { readFileSync } = await import('node:fs');
+    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+    const path = (weapon: string, coins: number) => adviseTraining({ skill: 'defence', target: 60, mode: 'f2p', prices, state: buildPlayerState({ mode: 'f2p', connected: true,
+      stats: { attack: 50, strength: 50, defence: 30, hitpoints: 50, ranged: 1, magic: 1, prayer: 1 }, progress: emptyProgress(), questsDone: [],
+      gear: { equipment: [{ id: 1, name: weapon, slot: 'weapon' }], inventory: [], coins, bankCoins: 0 },
+      owned: { bankSeen: true, items: new Map([['iron scimitar', { name: 'Iron scimitar', carried: 0, bank: 1, noted: 0 }]]) } }) } as never).path;
+    // Rune armour at Defence 40 took the scimitar out of the forecast's hand.
+    for (const legs of [path('Rune scimitar', 100_000), path('Bronze scimitar', 0)]) {
+      expect(legs.at(-1)!.fromLevel).toBeGreaterThanOrEqual(40);
+      for (const leg of legs) expect(leg.needs!.map((n) => n.type === 'item' && n.name)).toContain('Rune scimitar');
+    }
   });
 });
 
