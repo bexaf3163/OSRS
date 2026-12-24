@@ -61,10 +61,12 @@ describe('conditional resource accounting', () => {
 
   it('times training with the coins held now when a quest without a modelled cost is done first', () => {
     // Slayer to 74 took 86 h now and 106 h after any other quest, so a quest of 100 h went before dozens of half an hour.
-    const observed = snapshot(), start = observedProjection(observed);
+    const observed = snapshot();
+    observed.player.coins = { bag: { known: true, value: 80_000, source: 'game' }, bank: { known: true, value: 0, source: 'game' } };
+    const start = observedProjection(observed);
     const after = projectSuccess(start, [{ kind: 'resources-unknown', source: 'fixture', afterSuccessOnly: true }]);
     expect(after.resources!.gp).toEqual({ floor: 0, complete: false });
-    expect(projectedTrainingState(observed, after)!.coins.bag).toMatchObject({ value: start.resources!.gp.floor });
+    expect(projectedTrainingState(observed, after)!.coins.bag).toMatchObject({ value: 10_000 }); // 80,000 by powers of ten;
   });
 
   it('times training the same before and after a quest: missing stock is unknown, never proven empty', () => {
@@ -79,7 +81,8 @@ describe('conditional resource accounting', () => {
     const observed = snapshot(), start = observedProjection(observed);
     const acquired = projectSuccess(start, [effect(change(-40, [{ name: 'Amulet of accuracy', delta: 1 }]))]);
     const cost = projectedTrainingState(observed, acquired)!;
-    expect(cost.coins.bag).toMatchObject({ value: 60 });
+    expect(acquired.resources!.gp.floor).toBe(60);
+    expect(cost.coins.bag).toMatchObject({ value: 0 }); // less than 1,000 counts as 0
     expect(cost.owned?.items.get('bronze shortsword')?.carried).toBe(0);
     expect(cost.equipment).toBe(observed.player.equipment);
     expect(cost.equipmentItems).toBe(observed.player.equipmentItems);

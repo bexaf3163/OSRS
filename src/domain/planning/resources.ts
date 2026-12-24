@@ -53,8 +53,11 @@ export function projectedTrainingState(snapshot: PlanningSnapshot, projection: P
   if (cached?.snapshot === snapshot) return cached.state;
   const stock = projectedProcurementState(snapshot, projection), cash = liquidOf(snapshot.player);
   if (!stock) return null;
-  const coins = projection.resources!.gp.complete || cash.amount === null ? stock.coins
-    : { bag: { known: true as const, value: Math.max(cash.amount, projection.resources!.gp.floor), source: 'profile' as const }, bank: { known: true as const, value: 0, source: 'profile' as const } };
+  const { gp } = projection.resources!, held = gp.complete ? gp.floor : Math.max(cash.amount ?? 0, gp.floor);
+  // shortcut: coins count by powers of ten, less than 1,000 as 0. With the exact sum each purchase renewed every forecast and early Members
+  // plans took 1.7 times as long; use finer steps once forecasts are reused by what they read.
+  const value = held < 1000 ? 0 : 10 ** Math.floor(Math.log10(held)), read = stock.coins.bank.known || cash.amount !== null;
+  const coins: PlayerState['coins'] = { bag: { known: true, value, source: 'profile' }, bank: read ? { known: true, value: 0, source: 'profile' } : stock.coins.bank };
   const worn = wornItemsOf(snapshot.player);
   // No stock counts as proven empty: a player with 77 gp got 1.5 h for Herblore 64 to 70 by a method nobody could fund, and it took 11 h.
   const items = new Map([...stock.owned?.items ?? []].map(([key, { bank: _bank, ...item }]) => [key, item]));
