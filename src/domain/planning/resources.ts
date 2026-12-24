@@ -10,6 +10,8 @@ import { acceptsDecision } from './scope';
 const validCount = (value: number) => Number.isSafeInteger(value) && value >= 0;
 const validQuantity = (value: ResourceQuantity) => validCount(value.floor) && typeof value.complete === 'boolean';
 const unread = (): ResourceQuantity => ({ floor: 0, complete: false });
+// Branches that only add levels or quests keep their resources, so they share one map; nobody changes it.
+const itemMaps = new WeakMap<ConditionalResources, NonNullable<PlayerState['owned']>['items']>();
 const stocks = new Map<string, NonNullable<PlayerState['owned']>['items']>();
 const calculatorCache = new WeakMap<Projection, { snapshot: PlanningSnapshot; state: PlayerState }>();
 const trainingCache = new WeakMap<Projection, { snapshot: PlanningSnapshot; state: PlayerState | null }>();
@@ -21,10 +23,14 @@ export function projectedProcurementState(snapshot: PlanningSnapshot, projection
   const cached = calculatorCache.get(projection);
   if (cached?.snapshot === snapshot) return cached.state;
   const { resources } = projection;
-  if (!validQuantity(resources.gp) || Object.values(resources.items).some(quantity => !validQuantity(quantity))) return null;
-  const items = new Map(Object.entries(resources.items).map(([name, quantity]) => [nameKey(name), {
-    name, carried: quantity.floor, noted: 0, ...(quantity.complete ? { bank: 0 } : {}),
-  }]));
+  let items = itemMaps.get(resources);
+  if (!items) {
+    if (!validQuantity(resources.gp) || Object.values(resources.items).some(quantity => !validQuantity(quantity))) return null;
+    items = new Map(Object.entries(resources.items).map(([name, quantity]) => [nameKey(name), {
+      name, carried: quantity.floor, noted: 0, ...(quantity.complete ? { bank: 0 } : {}),
+    }]));
+    itemMaps.set(resources, items);
+  }
   const levels = { ...snapshot.player.levels };
   for (const [skill, floor] of Object.entries(projection.levels ?? {})) {
     if (Number.isInteger(floor) && floor >= 1 && floor <= 99) levels[skill] = { known: true, value: floor, source: 'profile' };
@@ -44,6 +50,37 @@ export function projectedProcurementState(snapshot: PlanningSnapshot, projection
   return state;
 }
 
+const stockCache = new WeakMap<ConditionalResources, { snapshot: PlanningSnapshot; lost: ReadonlySet<string>; shared: NonNullable<PlayerState['owned']>['items'] }>();
+/** The unworn items of a branch and the worn ones it lost; branches that only add levels keep their resources, so they share one. */
+function trainingStock(snapshot: PlanningSnapshot, resources: ConditionalResources, stock: PlayerState) {
+  const cached = stockCache.get(resources);
+  if (cached?.snapshot === snapshot) return cached;
+  const worn = wornItemsOf(snapshot.player);
+  // No stock counts as proven empty: a player with 77 gp got 1.5 h for Herblore 64 to 70 by a method nobody could fund, and it took 11 h.
+  const items = new Map([...stock.owned?.items ?? []].map(([key, { bank: _bank, ...item }]) => [key, item]));
+  const lost = new Set<string>();
+  for (const key of new Set(worn?.map(item => nameKey(item.name)) ?? [])) {
+    const amount = countWorn(worn, name => nameKey(name) === key).count;
+    const row = items.get(key);
+    // The branch no longer proves this worn kit survived (a quest may hand it in): train without it, never resurrect it
+    // or equip a future purchase.
+    if (!row || row.carried < amount || (resources.worn?.[key] ?? 0) < amount) {
+      lost.add(key);
+      if (row) items.set(key, { ...row, carried: Math.max(0, row.carried - amount) });
+      continue;
+    }
+    items.set(key, { ...row, carried: row.carried - amount });
+  }
+  // The rate caches keep their texts by item map, so branches with the same stock share one.
+  const text = [...items].map(([key, item]) => `${key}:${item.carried}`).join(';');
+  const shared = stocks.get(text) ?? items;
+  if (stocks.size > 50) stocks.clear(); // 0.8 MB each with its cached texts: 2,000 ran the full route out of memory
+  stocks.set(text, shared);
+  const out = { snapshot, lost, shared };
+  stockCache.set(resources, out);
+  return out;
+}
+
 /**
  * Training-cost input: conditional stock/cash/stats with only the original observed worn kit. Never executable readiness.
  * Coins of a branch are unknown once a quest without a modelled cost is done: today's coins count then, as nothing says they were spent.
@@ -59,27 +96,7 @@ export function projectedTrainingState(snapshot: PlanningSnapshot, projection: P
   // plans took 1.7 times as long; use finer steps once forecasts are reused by what they read.
   const value = held < 1000 ? 0 : 10 ** Math.floor(Math.log10(held)), read = stock.coins.bank.known || cash.amount !== null;
   const coins: PlayerState['coins'] = { bag: { known: true, value, source: 'profile' }, bank: read ? { known: true, value: 0, source: 'profile' } : stock.coins.bank };
-  const worn = wornItemsOf(snapshot.player);
-  // No stock counts as proven empty: a player with 77 gp got 1.5 h for Herblore 64 to 70 by a method nobody could fund, and it took 11 h.
-  const items = new Map([...stock.owned?.items ?? []].map(([key, { bank: _bank, ...item }]) => [key, item]));
-  const lost = new Set<string>();
-  for (const key of new Set(worn?.map(item => nameKey(item.name)) ?? [])) {
-    const amount = countWorn(worn, name => nameKey(name) === key).count;
-    const row = items.get(key);
-    // The branch no longer proves this worn kit survived (a quest may hand it in): train without it, never resurrect it
-    // or equip a future purchase.
-    if (!row || row.carried < amount || (projection.resources?.worn?.[key] ?? 0) < amount) {
-      lost.add(key);
-      if (row) items.set(key, { ...row, carried: Math.max(0, row.carried - amount) });
-      continue;
-    }
-    items.set(key, { ...row, carried: row.carried - amount });
-  }
-  // The rate caches keep their texts by item map, so branches with the same stock share one.
-  const text = [...items].map(([key, item]) => `${key}:${item.carried}`).join(';');
-  const shared = stocks.get(text) ?? items;
-  if (stocks.size > 50) stocks.clear(); // 0.8 MB each with its cached texts: 2,000 ran the full route out of memory
-  stocks.set(text, shared);
+  const { lost, shared } = trainingStock(snapshot, projection.resources!, stock);
   const keep = (name: string) => !lost.has(nameKey(name));
   const state: PlayerState = { ...stock, coins,
     equipment: lost.size ? Object.fromEntries(Object.entries(snapshot.player.equipment).filter(([, name]) => keep(name))) : snapshot.player.equipment,

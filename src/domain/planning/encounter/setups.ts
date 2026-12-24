@@ -187,7 +187,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const count = stepFightCount(step);
   let estimates = estimateStepFights(step, stats, gear, undefined, questsDone);
   let modelled = estimates;
-  let rivals: string[] = [];
+  let rivals: string[] = [], shields: GearPiece[] = [];
   let standIn: GearPiece[] = [];
   // A shield the fight must wear (safety rules: V's shield against a gaze) cannot go on beside a worn two-handed weapon, so that weapon
   // gives way to a one-handed stand-in like one that cannot attack (The Fremennik Exiles after Sulphur Nagua training).
@@ -219,6 +219,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     const weaponOf = (kit: GearState) => kit.equipment!.find((p) => p.slot === 'weapon')!.name;
     if (!options.weapon) rivals = [...new Set(others.filter((o) => encounterWork(o.fights).typical <= encounterWork(armed.fights).typical * 1.1).map((o) => weaponOf(o.kit)))]
       .filter((name) => name !== weaponOf(armed.kit) && !shootsOnly(gearPieceByName(name))).slice(0, 2);
+    shields = owned.filter((p) => p.slot === 'shield');
     const swap = shielded ?? armed;
     const worn = new Set(gear.equipment.map(p => p.name));
     if (swap) ({ kit: gear, fights: estimates } = swap);
@@ -390,6 +391,12 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     const before = first.filter((t) => !setup.targets.some((x) => x.skill === t.skill));
     return { ...setup, label: `${before.map((t) => `Train ${t.skill === 'prayer' ? 'Prayer' : 'Magic'} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
   });
+  // Nearly every other weapon loses even in the best gear, and its full search was 5% of an F2P plan.
+  const couldWin = (weapon: string) => {
+    const piece = gearPieceByName(weapon)!, rest = bundles[1].filter((a) => a.slot !== 'weapon' && !(piece.twoHanded && a.slot === 'shield')).map((a) => a.item);
+    return [[], ...(piece.twoHanded ? [] : shields.map((p) => [p]))]
+      .some((shield) => forecast(armed, stats, wearing(base, [piece, ...shield, ...rest]), [], '', [], protection, members, undefined, questsDone));
+  };
   // Unless owned gear already wins, the other owned weapons are tried as they are: Monkey Madness II trained 14 h for Sulphur blades, and an Arkan blade won at once.
-  return setups.every((s) => s.targets.length || s.kit.some((a) => a.how !== 'wear')) ? [...setups, ...rivals.flatMap((weapon) => setupsFor(step, snapshot, prices, ironman, { ...options, weapon }))] : setups;
+  return setups.every((s) => s.targets.length || s.kit.some((a) => a.how !== 'wear')) ? [...setups, ...rivals.filter(couldWin).flatMap((weapon) => setupsFor(step, snapshot, prices, ironman, { ...options, weapon }))] : setups;
 }

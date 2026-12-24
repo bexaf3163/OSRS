@@ -140,6 +140,9 @@ describe('conditional resource accounting', () => {
     const handedIn = projectSuccess(start, [unknown(['Bronze shortsword'])]);
     expect(handedIn.resources?.worn?.['bronze shortsword']).toBeUndefined();
     trainsWithoutSword(projectedTrainingState(observed, handedIn));
+    // A second unmodelled quest shares the stock of the first, unless it names what was kept.
+    expect(projectSuccess(after, [unknown()]).resources).toBe(after.resources);
+    expect(projectSuccess(after, [unknown(['Bronze shortsword'])]).resources?.items['bronze shortsword'].floor).toBe(0);
   });
   it('keeps exact named stock, worn quantities and money separate from observed state', () => {
     const observed = snapshot(), start = observedProjection(observed);

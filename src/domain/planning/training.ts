@@ -97,7 +97,7 @@ function forecastMinutes(skill: string, target: number, xp: number, context: { s
   const key = [skill, target, xp, scopedRateKeyOf(context.state, trainingItemScope(skill, true)), context.state.connected ? 1 : 0, context.mode,
     priceKeyOf(options.prices), options.restriction ?? '-', options.selection ? JSON.stringify(options.selection) : '-'].join('|');
   return scopedMemo(forecasts, key, context.state, `${skill} to ${target}`, () => {
-    const advice = adviseTraining({ skill, target, state: context.state, mode: context.mode, xp, prices: options.prices, restriction: options.restriction });
+    const advice = adviseTraining({ skill, target, state: context.state, mode: context.mode, xp, prices: options.prices, restriction: options.restriction, timeOnly: true });
     const time = advice.time;
     if (!time || !advice.path.length || advice.path[advice.path.length - 1].toLevel !== target) return null;
     const estimate = { fast: time.minHours * 60, typical: (time.minHours + time.maxHours) * 30, slow: time.maxHours * 60,

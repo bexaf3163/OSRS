@@ -49,15 +49,19 @@ export const withinMeans = (price: number, coins: number, cap: number): boolean 
 export function pickKit(input: KitInput): { slot: string; name: string; buy: boolean }[] {
   const out: { slot: string; name: string; buy: boolean }[] = [];
   for (const s of input.slots) {
-    const owned = s.names.filter(input.owned).sort((a, b) => (above(input.rank(b), input.rank(a)) ? 1 : -1))[0];
-    const buys = s.wearOnly || input.budget === null ? [] : s.names
-      .filter(name => !input.owned(name) && (!owned || above(input.rank(name), input.rank(owned))))
-      // Price and rank once per piece: the price reads the player's holdings, which the sort would otherwise repeat per comparison.
-      .flatMap(name => { const price = input.price(name); return price !== null && withinMeans(price, input.budget!, EARN_CAP[input.mode]) ? [{ name, price, rank: input.rank(name) }] : []; })
-      .sort((a, b) => (above(b.rank, a.rank) ? 1 : above(a.rank, b.rank) ? -1 : a.price - b.price));
+    // Every piece is ranked, priced and looked up once: the sort and the filter repeated that for a tenth of a training forecast.
+    const held = new Set(s.names.filter(input.owned));
+    const owned = [...held].map(name => ({ name, rank: input.rank(name) })).sort((a, b) => (above(b.rank, a.rank) ? 1 : -1))[0];
+    const buys = s.wearOnly || input.budget === null ? [] : s.names.flatMap(name => {
+      if (held.has(name)) return [];
+      const rank = input.rank(name);
+      if (owned && !above(rank, owned.rank)) return [];
+      const price = input.price(name);
+      return price !== null && withinMeans(price, input.budget!, EARN_CAP[input.mode]) ? [{ name, price, rank }] : [];
+    }).sort((a, b) => (above(b.rank, a.rank) ? 1 : above(a.rank, b.rank) ? -1 : a.price - b.price));
     if (buys.length) {
       out.push({ slot: s.slot, name: buys[0].name, buy: true });
-    } else if (owned) out.push({ slot: s.slot, name: owned, buy: false });
+    } else if (owned) out.push({ slot: s.slot, name: owned.name, buy: false });
     else if (s.starter) out.push({ slot: s.slot, name: s.starter, buy: false });
   }
   return out;

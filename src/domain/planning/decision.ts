@@ -27,6 +27,8 @@ export function observedProjection(snapshot: PlanningSnapshot): Projection {
   return { scope: { ...snapshot.scope }, completed: new Set(Object.entries(snapshot.quests).filter(([, q]) => q.state === 'COMPLETED').map(([id]) => id)),
     xp, levels, xpBounds, unlocks: new Set(), resources: observedResources(snapshot) };
 }
+/** Resources after an effect with unknown costs: only what surely stays is left. */
+const spent = new WeakSet<object>();
 /** Hypothetical balances belong only to search. No effect writes observed PlayerState or executable money/ownership evidence. */
 export function projectSuccess(before: Projection, effects: readonly ExpectedEffect[]): Projection {
   if (before.invalidResources) return before;
@@ -67,11 +69,14 @@ export function projectSuccess(before: Projection, effects: readonly ExpectedEff
       // item: those stay a lower bound unless the objective names them (it may hand them in). Worn stacks (arrows, darts),
       // tools and every other item can be spent and retire.
       // shortcut: a stack of exactly one counts as a piece; replace with stackability from the item data if one is ever planned.
-      const named = new Set((effect.items ?? []).map(nameKey));
+      const named = new Set((effect.items ?? []).map(nameKey)), held = resources;
+      // A second such effect takes nothing more unless it names a kept item; the same object lets the caches share its stock.
+      if (spent.has(held) && ![...named].some(key => held.items[key]?.floor || held.worn?.[key])) continue;
       const worn = Object.fromEntries(Object.entries(resources.worn ?? {}).filter(([key, count]) => count === 1 && !named.has(key)));
       const kept = (name: string, floor: number) => Math.max(worn[name] ?? 0, !named.has(name) && (QUEST_KEPT.has(name) || isWornGear(name)) ? floor : 0);
       resources = { items: Object.fromEntries(Object.entries(resources.items).map(([name, q]) => [name, { floor: kept(name, q.floor), complete: false }])),
         gp: { floor: 0, complete: false }, position: null, worn };
+      spent.add(resources);
     } else resources = undefined;
   }
   return { ...before, completed, xp, levels, xpBounds, unlocks, ...(resources ? { resources } : {}),

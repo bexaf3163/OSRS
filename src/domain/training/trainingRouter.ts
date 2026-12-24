@@ -668,6 +668,7 @@ export interface AdviceInput {
   /** The goal is the first method change (the Skills goal without a planner need): the forecast stops there, and the
    * advice's target, XP, time and supplies run to it; `next` names the method that takes over. */
   untilChange?: boolean;
+  timeOnly?: boolean; // stops after the path: a forecast reads no upgrades or shopping
   methods?: readonly TrainingMethod[];
   /** The method the game follows now (a followed training plan): shown with this player's figures beside the pick. */
   followed?: string | null;
@@ -927,8 +928,7 @@ export function trainingStockNeeds(path: readonly PathLeg[], skill: string, stat
 }
 
 export function adviseTraining(input0: AdviceInput): TrainingAdvice {
-  const { skill, state, mode } = input0;
-  let target = input0.target;
+  const { skill, state, mode } = input0; let target = input0.target;
   const methods = personalize(input0.methods ?? trainingMethods, skill, state, input0.prices, input0.restriction);
   const input = { ...input0, methods };
   const level = levelOf(state, skill) ?? null;
@@ -955,7 +955,7 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
   const best = pickV;
   const quests = methodsFor(skill, methods).filter((m) => m.kind === 'quest' && m.from <= level && (m.to === null || level < m.to) && (mode === 'members' || !m.members));
   const forecast = buildPath(skill, level, target, input, best?.method ?? null, input0.methods ?? trainingMethods);
-  const path = forecast.legs;
+  const path = forecast.legs; if (input0.timeOnly) return { ...empty, path, time: forecast.time };
   if (forecast.handover) target = path[path.length - 1].toLevel;
 
   const xpNow = input.xp ?? xpForLevel(level);

@@ -499,9 +499,17 @@ function allowed(p: GearPiece, lv: Levels, mode: GameMode, quests?: ReadonlySet<
   return (!p.members || mode === 'members') && !p.reqUnverified && p.kind !== 'quest' && p.kind !== 'tool' && canWear(p, lv, quests); // A quest hands its own kit out.
 }
 
+const slotItems = new WeakMap<GearData, Map<GearSlot, GearPiece[]>>();
+/** The items of one slot in list order; walking the whole list for every slot was a third of the advice's time. */
+function itemsIn(data: GearData, slot: GearSlot): GearPiece[] {
+  let bySlot = slotItems.get(data);
+  if (!bySlot) slotItems.set(data, bySlot = new Map(SLOTS.map((s) => [s, data.items.filter((p) => p.slot === s)])));
+  return bySlot.get(slot)!;
+}
+
 /** Verified melee weapons this account can use; shared by Gear and training upgrade comparisons. */
 export function trainingWeapons(lv: Levels, mode: GameMode, quests?: ReadonlySet<string>, data: GearData = gearData): GearPiece[] {
-  return data.items.filter((p) => p.slot === 'weapon' && WEAPON_KINDS.has(p.kind) && allowed(p, lv, mode, quests));
+  return itemsIn(data, 'weapon').filter((p) => WEAPON_KINDS.has(p.kind) && allowed(p, lv, mode, quests));
 }
 /** Owned gear that the app never advises buying (an Abyssal whip): what this account can wear, and hit with. */
 export function ownedExtras(owned: OwnedState | null | undefined, lv: Levels, mode: GameMode, quests?: ReadonlySet<string>): GearPiece[] {
@@ -629,7 +637,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
 
   for (const slot of SLOTS) {
     const cur = equipped[slot];
-    for (const p of [...data.items, ...extras]) {
+    for (const p of [...itemsIn(data, slot), ...extras]) {
       if (p.slot !== slot || (slot === 'weapon' ? !weapons.has(p) : !allowed(p, lv, input.mode, input.questsDone))) continue;
       if (cur && p.id === cur.id) continue;
       const gain = gainOf(slot, p, cur);
@@ -732,8 +740,8 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
     const open = candidates.filter((c) => c.slot === slot);
     let pick: LockedItem | null = null;
     let pickRank: number[] = [];
-    for (const p of data.items) {
-      if (p.slot !== slot || p.reqUnverified || (p.members && input.mode !== 'members')) continue;
+    for (const p of itemsIn(data, slot)) {
+      if (p.reqUnverified || (p.members && input.mode !== 'members')) continue;
       if (slot === 'weapon' && !WEAPON_KINDS.has(p.kind)) continue;
       if (cur && p.id === cur.id) continue;
       const missing = missingRequirements(p, lv, input.questsDone);
