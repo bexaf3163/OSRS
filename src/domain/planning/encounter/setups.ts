@@ -166,7 +166,7 @@ function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceV
 
 /** No fabricated kit, prices or monster stats. */
 function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
-  options: { currentOnly?: boolean; noBow?: boolean; ownSpares?: boolean } = {}): EncounterSetup[] {
+  options: { currentOnly?: boolean; noBow?: boolean; ownSpares?: boolean; weapon?: string } = {}): EncounterSetup[] {
   const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};
   const kit = snapshot.combat?.gear, emptied = !!options.noBow && !!kit && !!bowIn(kit);
@@ -187,6 +187,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const count = stepFightCount(step);
   let estimates = estimateStepFights(step, stats, gear, undefined, questsDone);
   let modelled = estimates;
+  let rivals: string[] = [];
   let standIn: GearPiece[] = [];
   // A shield the fight must wear (safety rules: V's shield against a gaze) cannot go on beside a worn two-handed weapon, so that weapon
   // gives way to a one-handed stand-in like one that cannot attack (The Fremennik Exiles after Sulphur Nagua training).
@@ -209,12 +210,15 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
       // Owned is not wearable: at Attack 20 the plan said to equip a Rune scimitar (40) from the bag.
       .filter(p => (!p.reqUnverified || gear!.equipment!.some(w => w.name === p.name)) && canWear(p, levelsOf(stats), questsDone) && !(options.noBow && shootsOnly(p)));
     ownBow ??= owned.find(p => shootsOnly(p))?.name;
-    const fastest = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
-      .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical)[0];
+    const ranked = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
+      .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical);
     // An owned bow counts with the arrows owned.
-    const armed = fastest(owned.filter(p => p.slot === 'weapon' && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => withOwnArrows(wearing(bare, [p]), snapshot.player)));
-    const shielded = !shieldWorn && armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded) && !bare.equipment.some(p => p.slot === 'shield')
-      ? fastest(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p]))) : undefined;
+    const [armed, ...others] = ranked(owned.filter(p => p.slot === 'weapon' && (!options.weapon || p.name === options.weapon) && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => withOwnArrows(wearing(bare, [p]), snapshot.player)));
+    const shielded = !shieldWorn && armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded)
+      ? ranked(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p])))[0] : undefined;
+    const weaponOf = (kit: GearState) => kit.equipment!.find((p) => p.slot === 'weapon')!.name;
+    if (!options.weapon) rivals = [...new Set(others.filter((o) => encounterWork(o.fights).typical <= encounterWork(armed.fights).typical * 1.1).map((o) => weaponOf(o.kit)))]
+      .filter((name) => name !== weaponOf(armed.kit) && !shootsOnly(gearPieceByName(name))).slice(0, 2);
     const swap = shielded ?? armed;
     const worn = new Set(gear.equipment.map(p => p.name));
     if (swap) ({ kit: gear, fights: estimates } = swap);
@@ -237,7 +241,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && (ownWeapon || taken.has('shield'))));
   const observed = forecast(step, stats, base, [], protection.length ? protection.map(piece => piece.name).join(' + ') : 'Current equipment', [], protection,
     members, protection.length ? undefined : estimates, questsDone);
-  const current = observed && !emptied && { ...observed, current: true as const };
+  // Another weapon's setup is not the worn kit: taken for it, the plan put the worn weapon back on.
+  const current = observed && !emptied && (options.weapon ? observed : { ...observed, current: true as const });
   if (options.currentOnly) return current && !first.length ? [current] : [];
   // The skills that change the fight: melee ones, or Ranged and Defence for a bow user (a bow has no melee hit).
   const bow = shootsOnly(gearPieceByName(base.equipment?.find(p => p.slot === 'weapon')?.name ?? ''));
@@ -319,7 +324,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     if (kit.length || spares.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members, undefined, questsDone); if (ready) result.push(ready); }
     // Training on every individual armour permutation is redundant. Compare current kit and both advisor bundles.
     if (kit.length && !kits.slice(-2).includes(kit)) continue;
-    for (const skill of single) {
+    for (const skill of options.weapon ? [] : single) {
       const target = fightTrainingTarget(step, stats, worn, skill, xp, members, questsDone);
       if (!target) continue;
       const trained = trainedCombatStats(stats, skill, target.level, xp);
@@ -344,7 +349,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   }
   // One skill alone can need an absurd level. The ordinary alternative raises the melee skills together, lowest first, in the
   // worn kit and in the kit those levels unlock (the advisor asked again at each searched level).
-  if (!current && melee.length > 1) {
+  if (!current && !options.weapon && melee.length > 1) {
     const even = (level: number, worn: GearState, kit: readonly GearAction[]) => {
       const targets = melee.filter(skill => stats[skill] < level).sort((a, b) => stats[a] - stats[b]).map(skill => ({ skill, level }));
       return targets.length > 1 ? forecast(armed, evenlyTrainedStats(stats, melee, level, xp), worn, kit,
@@ -367,7 +372,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     for (const row of [plainRow, found]) if (row) result.push(row);
   }
   // Relevant wearable unlocks: train only the skill the existing advisor says is missing, then re-evaluate that kit.
-  for (const lock of picked.locked) {
+  for (const lock of options.weapon ? [] : picked.locked) {
     if (lock.missing.length !== 1 || lock.missing[0].kind !== 'skill') continue;
     const missing = lock.missing[0];
     if (!melee.includes(missing.skill)) continue;
@@ -381,8 +386,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     if (ready) result.push(ready);
   }
   if (spares.some((a) => a.how !== 'wear')) result.push(...setupsFor(step, snapshot, prices, ironman, { ...options, ownSpares: true }).filter((s) => !s.current));
-  return !first.length ? result : result.map(({ current: _current, ...setup }) => {
+  const setups = !first.length ? result : result.map(({ current: _current, ...setup }) => {
     const before = first.filter((t) => !setup.targets.some((x) => x.skill === t.skill));
     return { ...setup, label: `${before.map((t) => `Train ${t.skill === 'prayer' ? 'Prayer' : 'Magic'} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
   });
+  // Unless owned gear already wins, the other owned weapons are tried as they are: Monkey Madness II trained 14 h for Sulphur blades, and an Arkan blade won at once.
+  return setups.every((s) => s.targets.length || s.kit.some((a) => a.how !== 'wear')) ? [...setups, ...rivals.flatMap((weapon) => setupsFor(step, snapshot, prices, ironman, { ...options, weapon }))] : setups;
 }

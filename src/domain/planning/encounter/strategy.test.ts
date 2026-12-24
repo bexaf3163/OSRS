@@ -570,6 +570,13 @@ describe('a shield the fight must wear', () => {
     expect(minutes(() => 0.5)).toBeLessThan(minutes() * 0.8);
   });
 
+  it('tries another owned weapon before it trains for the fastest one', () => {
+    // Monkey Madness II trained 14 h for Sulphur blades, while an owned Arkan blade and a shield won at once.
+    const input = fixture(40, 0, ['Rune 2h sword'], ['Rune sword', 'Rune longsword', 'Rune kiteshield']);
+    const setups = encounterSetups({ ...fight, foes: ['Greater demon'] }, input.snapshot, input.prices, false);
+    expect(setups.some((s) => !s.targets.length && s.gear.equipment?.some((p) => p.name === 'Rune longsword'))).toBe(true);
+  });
+
   it('compares melee when a worn bow has to train first', () => {
     // Perilous Moons got 66 h of Defence and Ranged to 71 while a bow was worn; melee to 60 takes 23 h.
     const setups = encounterSetups(fight, fixture(1, 5000, ['Shortbow'], [], { ranged: 1, arrows: 500, arrow: 'Bronze arrow' }).snapshot, fixture().prices, false);
