@@ -7,6 +7,7 @@ import { meleeTargets, xpForLevel } from '../player/xp';
 import { levelOf } from '../player/playerState';
 import { prerequisiteFrontier, questGraph } from './questGraph';
 import { acceptsDecision } from './scope';
+import { projectSuccess } from './decision';
 import { questManualProof } from '../quests/questCursor';
 
 export interface QuestModelAdapters {
@@ -43,6 +44,23 @@ function effectsOf(quest: QuestFact): ExpectedEffect[] {
     ...Object.entries(quest.rewards.xp).map(([skill, amount]) => ({ kind: 'xp' as const, skill, amount, afterSuccessOnly: true as const })),
     ...(coins != null && Number.isSafeInteger(coins) && coins > 0 ? [{ kind: 'resources' as const, afterSuccessOnly: true as const,
       change: { items: [], gp: coins, source: quest.source.url } }] : [])];
+}
+
+/** Combat and Hitpoints levels are reached through the melee levels, so their targets name those instead (meleeTargets); unreachable keeps them for the check. */
+export function viaMelee(t: Readonly<Record<string, number>>, levelAt: (skill: string) => number): Record<string, number> {
+  const { combat, hitpoints } = t, rest: Record<string, number> = { ...t };
+  delete rest.combat; delete rest.hitpoints;
+  const melee = combat === undefined && hitpoints === undefined ? null
+    : meleeTargets(Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'prayer', 'ranged', 'magic'].map(s => [s, levelAt(s)])), combat ?? 0, hitpoints);
+  if (!melee) return { ...t };
+  for (const [skill, min] of Object.entries(melee)) rest[skill] = Math.max(rest[skill] ?? 0, min);
+  return rest;
+}
+
+/** Attack is trained first and opens better weapons (Sulphur blades), so Strength and Defence of the same goal are timed with it raised. */
+export function attackFirst(projection: Projection, targets: Readonly<Record<string, number>>, now: number): (skill: string) => Projection {
+  const raised = (targets.attack ?? 0) > now ? projectSuccess(projection, [{ kind: 'skill-floor', skill: 'attack', level: targets.attack, afterSuccessOnly: true }]) : projection;
+  return skill => (skill === 'strength' || skill === 'defence' ? raised : projection);
 }
 
 /** Generate quest and prerequisite candidates from facts; authored array positions never rank objectives. */
@@ -123,17 +141,6 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     return result;
   }
 
-  /** Combat and Hitpoints levels are reached through the melee levels, so their targets name those instead (meleeTargets); unreachable keeps them for the check. */
-  function viaMelee(t: Readonly<Record<string, number>>, levelAt: (skill: string) => number): Record<string, number> {
-    const { combat, hitpoints } = t, rest: Record<string, number> = { ...t };
-    delete rest.combat; delete rest.hitpoints;
-    const melee = combat === undefined && hitpoints === undefined ? null
-      : meleeTargets(Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'prayer', 'ranged', 'magic'].map(s => [s, levelAt(s)])), combat ?? 0, hitpoints);
-    if (!melee) return { ...t };
-    for (const [skill, min] of Object.entries(melee)) rest[skill] = Math.max(rest[skill] ?? 0, min);
-    return rest;
-  }
-
   function evaluateStep(quest: QuestFact, step: Step, projection: Projection): ObjectiveEvaluation {
     const questSteps = remainingQuestSteps(quest, byStep, snapshot.quests[quest.id]);
     const targets = viaMelee(questSkillTargets(quest, questSteps), s => level(projection, s));
@@ -150,10 +157,11 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     Object.assign(hardTargets, hardMelee);
     const unknownSkill = Object.keys(hardTargets).find(skill => levelOf(snapshot.player, skill) === undefined);
     if (unknownSkill) return check(quest, 'VERIFY', `Read your ${unknownSkill} level`, `Observed ${unknownSkill} level`);
+    const from = attackFirst(projection, targets, level(projection, 'attack'));
     const training = Object.entries(targets).map(([skill, target]) => {
       const current = projection.xp[skill];
       const met = level(projection, skill) >= target || (current !== undefined && current >= xpForLevel(target));
-      return met ? noTime() : adapters.training(skill, target, projection);
+      return met ? noTime() : adapters.training(skill, target, from(skill));
     });
     const prepared = adapters.prepare(step, quest, snapshot, projection);
     const unchecked = quest.requirements.capabilities?.find(key => prepared.capabilities[key] !== 'met');
@@ -204,9 +212,10 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     if (adapters.preparationOf) for (const q of unfinished) terms.push(term(adapters.preparationOf(q), `preparation:${q.id}`));
     else terms.push(term(adapters.remainingPreparation(unfinished, projection), `joint-preparation:branch${branch(projection)}`));
     // The observed levels split a combat target, so every branch of a turn asks for the same melee targets and reuses their forecasts.
-    for (const [skill, target] of Object.entries(viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s)))) {
+    const targets = viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s)), from = attackFirst(projection, targets, level(projection, 'attack'));
+    for (const [skill, target] of Object.entries(targets)) {
       const xp = projection.xp[skill];
-      const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, projection);
+      const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, from(skill));
       terms.push(term(time, `training:${skill}:${target}:branch${branch(projection)}`));
     }
     const expression = sumExpressions(terms);

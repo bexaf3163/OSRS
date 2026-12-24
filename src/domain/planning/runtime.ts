@@ -9,10 +9,11 @@ import type { Progress } from '../../types';
 import type { CommittedDecision, PlanningSnapshot } from './contracts';
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
-import { questCatalogue, questExecutionSteps, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
+import { questCatalogue, questExecutionSteps, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost } from './training';
-import { observedProjection } from './decision';
+import { observedProjection, projectSuccess } from './decision';
+import { attackFirst, viaMelee } from './questModel';
 import { forecastQuestResources } from './questResources';
 import { planningWindow } from './window';
 import { noTime, sumMinutes } from './cost';
@@ -124,13 +125,14 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   // The quest's own skill requirements (Prayer 43 in Monkey Madness I) are trained and timed by the quest model first.
   // Every projected quest asks for its fights again; the answer reads only the observed snapshot, so once per fight a decision.
   const toWin = new Map<string, Minutes | null>();
-  const trainingToWin = (step: Step): Minutes | null => {
-    if (!toWin.has(step.id)) toWin.set(step.id, trainingToWinFresh(step));
+  const trainingToWin = (step: Step, goal: QuestFact): Minutes | null => {
+    if (!toWin.has(step.id)) toWin.set(step.id, trainingToWinFresh(step, goal));
     return toWin.get(step.id)!;
   };
-  const trainingToWinFresh = (step: Step): Minutes | null => {
+  const trainingToWinFresh = (step: Step, goal: QuestFact): Minutes | null => {
     const stats = snapshot.combat?.stats;
-    const required = (step.requirements ?? []).flatMap(r => (r.type === 'skill' && stats && (stats[r.skill] ?? 0) < r.min ? [[r.skill, r.min] as const] : []));
+    const required = stats ? Object.entries(viaMelee(questSkillTargets(goal, [step]), s => stats[s] ?? 1)).filter(([skill, min]) => (stats[skill] ?? 0) < min) : [];
+    const trained = required.length ? projectSuccess(observed, required.map(([skill, level]) => ({ kind: 'skill-floor' as const, skill, level, afterSuccessOnly: true as const }))) : observed;
     const after = required.length && stats ? { ...snapshot, combat: { ...snapshot.combat!, stats: { ...stats, ...Object.fromEntries(required) } } } : snapshot;
     // Only a time, never an action: reused across decisions while the fight state stays (laterFightKey).
     const memo = toWinMemo.get(prices) ?? new Map<string, Minutes | null>();
@@ -138,7 +140,10 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     const key = laterFightKey(step, after, ironman);
     if (memo.has(key)) return memo.get(key)!;
     const times = evaluateSetups(encounterSetups(step, after, prices, ironman), snapshot,
-      setup => sumMinutes(setup.targets.map(target => train(target.skill, target.level))),
+      setup => {
+        const from = attackFirst(trained, Object.fromEntries(setup.targets.map(t => [t.skill, t.level])), after.combat?.stats?.attack ?? 1);
+        return sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, from(target.skill))));
+      },
       time => ({ train: time.typical, total: time.typical }));
     const best = times.length ? times.reduce((a, time) => (time.typical < a.typical ? time : a)) : null;
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
@@ -191,7 +196,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
             // not, the cheapest training to a winning setup joins the preparation and is priced with it.
             if (frame.action === null || frame.encounter || laterFight(fight, goal)) return frame.action === null || !!frame.encounter || winnable(fight);
             if (winnable(fight, true)) return true;
-            trainFirst = trainingToWin(fight);
+            trainFirst = trainingToWin(fight, goal);
             return trainFirst !== null;
           });
           const dangers = [...remaining].filter(id => DANGER.has(id));
@@ -199,7 +204,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           const regenerating = fights.some(fight => remaining.has(fight.id) && modelsRegeneration(fight));
           const proven = (key: string) => (ASSESSED.has(key) && met) || (key === 'regeneration' && met && regenerating) || (ESCAPABLE.has(key) && escaped);
           return {
-            ahead: () => Math.max(0, ...fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => trainingToWin(fight)?.typical ?? 0)),
+            ahead: () => Math.max(0, ...fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => trainingToWin(fight, goal)?.typical ?? 0)),
             action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
             ...(frame.encounter ? { executionStep: frame.step, reasons: frame.encounter.reasons, uncertain: frame.encounter.uncertain } : {}),
             capabilities: Object.fromEntries((goal.requirements.capabilities ?? []).map(key => [key, proven(key) ? 'met' : 'unknown'] as const)),

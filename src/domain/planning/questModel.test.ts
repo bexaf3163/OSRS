@@ -205,6 +205,22 @@ describe('source-aware quest model', () => {
     expect(observed.player.levels.mining).toEqual({ known: true, value: 1, source: 'profile' });
   });
 
+  it('times Strength and Defence with the Attack level of the same goal, which is trained first', () => {
+    // Dream Mentor (combat 85) was timed at 80 hours instead of 32: Sulphur blades need 55 Attack, and the account had 40.
+    const observed = snapshot(), quest = goal('a', { attack: 60, strength: 60, mining: 10 }), shared = adapters(), attack: Record<string, number | undefined> = {};
+    observed.player.levels = { ...observed.player.levels, ...Object.fromEntries(['attack', 'strength'].map(s => [s, { known: true as const, value: 40, source: 'profile' as const }])) };
+    observed.quests = { a: { state: 'NOT_STARTED', source: 'game' } };
+    shared.training = (skill, _level, projection) => { attack[skill] = projection.levels?.attack; return { ...noTime(), typical: 10, slow: 10 }; };
+    const model = createQuestModel(observed, [quest], [{ ...allSteps[0], id: 'a' }], shared), projection = observedProjection(observed);
+    for (const run of [() => model.evaluate('a', projection), () => model.remaining(projection)]) {
+      for (const skill of Object.keys(attack)) delete attack[skill];
+      run();
+      expect(attack.strength).toBe(60);
+      expect(attack.attack ?? 40).toBe(40);
+      expect(attack.mining ?? 40).toBe(40);
+    }
+  });
+
   it('includes one joint remaining procurement estimate and refuses to call unknown procurement free', () => {
     const observed = snapshot(), quests = [goal('a'), goal('b')], shared = adapters();
     const steps = quests.map(q => ({ ...allSteps[0], id: q.id }));
