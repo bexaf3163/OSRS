@@ -42,7 +42,7 @@ describe('canonical decision and source isolation', () => {
     // Song of the Elves (86 h) went before dozens of 1 h quests to save 1.6 h of 290.
     const first = (saves: number, own: number, ahead = 0) => {
       const short = (done: ReadonlySet<string>) => 1000 - (done.has('long') ? saves : 0);
-      const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: (id, p) => (id === 'long' ? { ...evaluation(id, own), ahead: () => ahead } : evaluation(id, short(p.completed))),
+      const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: (id, p) => (id === 'long' ? { ...evaluation(id, own), ahead: () => ({ order: ahead, shown: 0 }) } : evaluation(id, short(p.completed))),
         remaining: (p) => minutes((p.completed.has('long') ? 0 : own) + (p.completed.has('short') ? 0 : short(p.completed))) };
       return decide(snapshot(), model)?.objectiveId;
     };
@@ -52,7 +52,7 @@ describe('canonical decision and source isolation', () => {
 
   it('shows the training for later fights in the time of the quest and of all open quests', () => {
     // Dragon Slayer I was shown as 40 minutes and took 11 hours.
-    const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: id => (id === 'long' ? { ...evaluation(id, 40), ahead: () => 600 } : evaluation(id, 20)), remaining: () => minutes(100) };
+    const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: id => (id === 'long' ? { ...evaluation(id, 40), ahead: () => ({ order: 0, shown: 600 }) } : evaluation(id, 20)), remaining: () => minutes(100) };
     const rows = decide(snapshot(), model)!.candidates!;
     expect(rows.find(row => row.id === 'long')!.minutes).toBe(640);
     expect(rows.find(row => row.id === 'short')).toMatchObject({ minutes: 20, verdict: expect.stringMatching(/about 7\d\d min to finish the open quests/) });

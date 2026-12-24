@@ -21,7 +21,7 @@ export interface QuestModelAdapters {
     reasons?: readonly string[];
     uncertain?: boolean;
     /** See ObjectiveEvaluation.ahead. */
-    ahead?: () => number;
+    ahead?: ObjectiveEvaluation['ahead'];
   };
   /** Remaining quest work and actual route cost are separate, each included once. Unknown remains null. */
   work(step: Step, goal: QuestFact, projection: Projection): Minutes | null;

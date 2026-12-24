@@ -140,8 +140,9 @@ export interface ObjectiveEvaluation {
   hardBlocked: boolean;
   comparisonCost?: CostExpression;
   /** Minutes of training for a later fight of this goal, which `cost` leaves out: other quests wait for it too.
-   *  A function, because only goals that are compared need it. */
-  ahead?: () => number;
+   *  `order` ranks the goals and `shown` is the closer time for the player: ranking by it made the Members route 10 h longer (494 h).
+   * A function, because only goals that are compared need it. */
+  ahead?: () => { order: number; shown: number };
 }
 export interface PlannerModel {
   objectiveIds: readonly string[];
