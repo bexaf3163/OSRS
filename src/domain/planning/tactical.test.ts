@@ -68,6 +68,16 @@ describe('reused tactical preparation through observed state transitions', () =>
     expect(frame.readiness.stepId).toBe(frame.step.id);
     expect(frame.step.id).not.toBe(quest.id);
   });
+  it('keeps the shopping of the quest in its time while a skill is trained for it', () => {
+    // The Curse of Arrav was shown an hour too short while Ranged was trained.
+    const minutes = (typical: number) => ({ fast: typical, typical, slow: typical, source: 'fixture' });
+    const quest: Step = { ...step('S1-01', [item('Bucket')]), requirements: [{ type: 'skill', skill: 'mining', min: 15, when: 'start' }] };
+    const input = { ...fixture({ 'Bronze pickaxe': [1, 0] }), preparationTime: (frame: { step: Step }) => minutes(frame.step.id === quest.id ? 20 : 5) };
+    const frame = createTacticalResolver(input).resolve(quest, 'quest');
+    expect(frame.step.id).not.toBe(quest.id);
+    const training = createTacticalResolver({ ...input, preparationTime: f => (f.step.id === quest.id ? null : minutes(5)) }).resolve(quest, 'quest');
+    expect(frame.preparationMinutes!.typical).toBe(training.preparationMinutes!.typical + 20);
+  });
   it('reserves only the committed three-action window and does not force carrying future payments now', () => {
     const current = step('S1-01');
     const pay = (id: string, amount: number) => step(id, [item('Coins', amount)]);

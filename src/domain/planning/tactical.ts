@@ -163,7 +163,9 @@ export function createTacticalResolver(input: TacticalInput) {
     const child = nested as TacticalFrame | null;
     const base = child ? { step: child.step, plan: child.plan, readiness: child.readiness, budget: child.budget, action }
       : { step: execution, plan, readiness, budget, action };
-    const frame: TacticalFrame = { ...base, preparationMinutes: child ? child.preparationMinutes
+    // Training for the step does not replace its own shopping: The Curse of Arrav was shown an hour too short while Ranged was trained.
+    const own = child && input.preparationTime?.({ step: execution, plan, readiness, budget, action: null });
+    const frame: TacticalFrame = { ...base, preparationMinutes: child ? own && child.preparationMinutes ? sumMinutes([child.preparationMinutes, own]) : child.preparationMinutes
       : action ? input.preparationTime?.(base) ?? null : noTime() };
     const byGoal = frames.get(step) ?? new Map<string, TacticalFrame>();
     byGoal.set(goalId, frame);
