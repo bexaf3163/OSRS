@@ -44,7 +44,8 @@ export interface QuestModelAdapters {
 function effectsOf(quest: QuestFact): ExpectedEffect[] {
   const coins = quest.rewards.coins;
   return [{ kind: 'quest', questId: quest.id, afterSuccessOnly: true },
-    ...Object.entries(quest.rewards.xp).map(([skill, amount]) => ({ kind: 'xp' as const, skill, amount, afterSuccessOnly: true as const })),
+    // Horror from the Deep gives 4,662.5 XP: projections take whole XP only, so such rewards counted as nothing.
+    ...Object.entries(quest.rewards.xp).map(([skill, amount]) => ({ kind: 'xp' as const, skill, amount: Math.floor(amount), afterSuccessOnly: true as const })),
     ...(coins != null && Number.isSafeInteger(coins) && coins > 0 ? [{ kind: 'resources' as const, afterSuccessOnly: true as const,
       change: { items: [], gp: coins, source: quest.source.url } }] : [])];
 }

@@ -145,6 +145,15 @@ describe('source-aware quest model', () => {
     expect(observed.player.coins.bag.known).toBe(false);
     expect(start.resources?.gp.floor).toBe(0);
   });
+  it('counts a reward with half an XP as whole XP', () => {
+    const observed = snapshot(), quest = goal('half');
+    quest.rewards.xp = { mining: 4662.5 };
+    observed.quests = { half: { state: 'NOT_STARTED', source: 'game' } };
+    const start = { ...observedProjection(observed), xp: { mining: 0 } };
+    const result = createQuestModel(observed, [quest], [{ ...allSteps[0], id: quest.id }], adapters()).evaluate(quest.id, start)!;
+    expect(projectSuccess(start, result.effects).xp.mining).toBe(4662);
+  });
+
   it('compares quest XP savings without inventing durations for identical, source-backed unmeasured work', () => {
     const observed = snapshot(), trainingQuest = goal('a-mining', { mining: 10 }), reward = goal('z-reward');
     reward.rewards.xp = { mining: 1300 };
