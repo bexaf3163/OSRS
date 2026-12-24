@@ -744,8 +744,7 @@ function forecastEquipment(state: PlayerState, needs: readonly MethodNeed[], pri
     const price = missing ? prices?.buy(n.name)?.price : 0;
     return sum === null || price == null ? null : sum + price * missing;
   }, 0);
-  const cash = coinsOf(state).total;
-  const equipment = rangedEquipment(state.equipment, equipmentNeeds);
+  const cash = coinsOf(state).total, equipment = rangedEquipment(state.equipment, equipmentNeeds);
   // What no purchase replaces stays worn: buying Rune armour at Defence 40 took the scimitar out of the forecast's hand.
   const equipmentItems = [...new Set([...equipmentNeeds.map(n => n.name), ...Object.values(equipment)])].map(name => ({ name, count: Math.max(
     equipmentNeeds.find(n => n.name === name)?.count ?? 1, state.equipmentItems?.find(i => nameKey(i.name) === nameKey(name))?.count ?? 0) }));
