@@ -496,6 +496,26 @@ export function estimateStepFights(
   });
 }
 
+/**
+ * The step with the runes its spells need at this Magic level: like arrows, they are bought, not trained for.
+ * Below Magic 9 the 50 runes of Melzar's Maze fell short of 56 casts, and an account with only that quest left had no plan.
+ */
+export function withRunes(step: Step, stats: Parameters<typeof estimateStepFights>[1]): Step {
+  if (!stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell)) return step;
+  const need = new Map<string, number>();
+  // Without gear, so that any kit of the search has enough.
+  for (const { spell, casts } of estimateStepFights(step, stats, { equipment: [], inventory: [], coins: null, bankCoins: null })) {
+    for (const [element, qty] of Object.entries(casts ? ALL_SPELLS.find((s) => s.name === spell)?.runes ?? {} : {})) {
+      const key = nameKey(`${element} rune`);
+      need.set(key, Math.max(need.get(key) ?? 0, Math.ceil(casts!.high) * qty));
+    }
+  }
+  return { ...step, itemsRequired: step.itemsRequired?.map((item) => {
+    const least = need.get(nameKey(item.nameEn)) ?? 0;
+    return typeof item.amount === 'number' && item.amount < least ? { ...item, amount: least } : item;
+  }) };
+}
+
 const sec = (s: number) => (s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60)} min`);
 
 /** "Count Draynor: about 40 s on Aggressive; you take about 5 damage (up to 12); bring 2 Trout or more." */

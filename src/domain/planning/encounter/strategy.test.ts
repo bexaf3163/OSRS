@@ -588,6 +588,29 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => !s.targets.length && s.gear.equipment?.some((p) => p.name === 'Rune longsword'))).toBe(true);
   });
 
+  it('compares melee when the bow to train with is owned, not worn', async () => {
+    // Below Ice Mountain: with the bow on melee won, with the scimitar on the bow won, and the two kits replaced each other for good.
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find((s) => s.title === 'Below Ice Mountain')!;
+    const input = fixture(6, 70_000, ['Iron scimitar'], ['Iron scimitar']);
+    const stats = { ...input.snapshot.combat!.stats!, strength: 13, defence: 9, hitpoints: 15, ranged: 9 };
+    const held = (name: string, carried: number): [string, OwnedItem] => [name.toLowerCase(), { name, carried, bank: 0, noted: 0 }];
+    const owned = { bankSeen: true, items: new Map([...input.snapshot.player.owned!.items, held('Oak shortbow', 1), held('Bronze arrow', 500)]) };
+    const player = buildPlayerState({ progress: input.progress, mode: 'f2p', stats, gear: input.snapshot.combat!.gear!, owned, questsDone: [], connected: true });
+    const setups = encounterSetups(step, { ...input.snapshot, player, combat: { ...input.snapshot.combat!, stats } }, input.prices, false);
+    const trains = (skill: string) => setups.some((s) => s.targets.some((t) => t.skill === skill));
+    expect([setups.every((s) => s.targets.length > 0), trains('ranged'), trains('attack')]).toEqual([true, true, true]);
+  });
+
+  it('brings enough runes for a spell fight at a low Magic level', async () => {
+    // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.
+    const { stepById } = await import('../../../data');
+    const input = fixture(4, 0, ['Staff of air']);
+    const setups = encounterSetups(stepById.get('S5-03')!, input.snapshot, input.prices, false);
+    expect(setups.length).toBeGreaterThan(0);
+    for (const s of setups) expect(Number(s.step.itemsRequired!.find((i) => i.nameEn === 'Mind rune')!.amount)).toBeGreaterThanOrEqual(56);
+  });
+
   it('compares melee when a worn bow has to train first', () => {
     // Perilous Moons got 66 h of Defence and Ranged to 71 while a bow was worn; melee to 60 takes 23 h.
     const setups = encounterSetups(fight, fixture(1, 5000, ['Shortbow'], [], { ranged: 1, arrows: 500, arrow: 'Bronze arrow' }).snapshot, fixture().prices, false);

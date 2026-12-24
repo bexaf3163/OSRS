@@ -4,7 +4,7 @@ import { adviseGear, canWear, GAME_SLOT, levelsOf, openPrayer, type GearAction }
 import { PRAYER_POTION } from '../../combat/combatRates';
 import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes } from '../../combat/fightEstimate';
+import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withRunes } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { ALL_SPELLS } from '../../combat/magicPlan';
@@ -160,7 +160,8 @@ function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceV
   const found = setupsFor(step, snapshot, prices, ironman, options);
   const shoots = !!snapshot.combat?.gear && !!bowIn(snapshot.combat.gear);
   const owns = [...snapshot.player.owned?.items.values() ?? []].some((i) => (i.carried ?? 0) + (i.bank ?? 0) > 0 && shootsOnly(gearPieceByName(i.name)));
-  const again = !options.currentOnly && (found.length ? shoots && found.every((s) => s.targets.length) : shoots || owns);
+  // An owned bow counts like a worn one: with only the worn one compared, the leather and the steel kit replaced each other (Below Ice Mountain).
+  const again = !options.currentOnly && (found.length ? found.every((s) => s.targets.length) && (shoots || found.some((s) => bowIn(s.gear))) : shoots || owns);
   return again ? [...found, ...setupsFor(step, snapshot, prices, ironman, { noBow: true })] : found;
 }
 
@@ -183,6 +184,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const magicLevel = Math.max(0, ...stepFightFoes(step).map((foe) => ALL_SPELLS.find((s) => s.name === (FIGHT_MECHANICS[foe.name]?.spell ?? FIGHT_MECHANICS[foe.name]?.safespot?.spell))?.level ?? 0));
   const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic'] ?? 1));
   const stats = { ...observedStats, ...Object.fromEntries(first.map((t) => [t.skill, t.level])) };
+  step = withRunes(step, stats);
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).
   const count = stepFightCount(step);
   let estimates = estimateStepFights(step, stats, gear, undefined, questsDone);
