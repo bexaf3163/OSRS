@@ -143,6 +143,8 @@ export interface ObjectiveEvaluation {
    *  `order` ranks the goals and `shown` is the closer time for the player: ranking by it made the Members route 10 h longer (494 h).
    * A function, because only goals that are compared need it. */
   ahead?: () => { order: number; shown: number };
+  /** Minutes the shown time drops when this fight's skills are trained together: Strength 1 and Attack 20 to 45 alone took 25 h, not 8. */
+  together?: () => number;
   /** Minutes of fight training that the Slayer other open goals need gives for free: the goal is better after it. */
   wasted?: number;
   /** The part of cost.prepare that trains for its fight. PlannerModel.remaining leaves it out, so a second goal is compared without it. */

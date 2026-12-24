@@ -24,6 +24,7 @@ export interface QuestModelAdapters {
     ahead?: ObjectiveEvaluation['ahead'];
     wasted?: ObjectiveEvaluation['wasted'];
     fightTraining?: ObjectiveEvaluation['fightTraining'];
+    together?: ObjectiveEvaluation['together'];
   };
   /** Remaining quest work and actual route cost are separate, each included once. Unknown remains null. */
   work(step: Step, goal: QuestFact, projection: Projection): Minutes | null;
@@ -197,7 +198,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       cost: { prepare, travel, work,
         banking: noTime(), exchange: noTime(), switching: noTime() }, effects,
       ...(comparisonCost ? { comparisonCost } : {}),
-      confidence: prepare && travel && work && !prepared.uncertain ? 'MEDIUM' : 'LOW', hardBlocked: false, ahead: prepared.ahead, wasted: prepared.wasted, fightTraining: prepared.fightTraining };
+      confidence: prepare && travel && work && !prepared.uncertain ? 'MEDIUM' : 'LOW', hardBlocked: false, ahead: prepared.ahead, wasted: prepared.wasted, fightTraining: prepared.fightTraining, together: prepared.together };
   }
 
   function remainingExpression(projection: Projection): CostExpression | null {

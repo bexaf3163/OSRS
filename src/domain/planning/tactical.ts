@@ -28,7 +28,8 @@ import { prerequisiteKeepsakes } from './catalogue';
 import { nameKey } from '../items/itemKey';
 
 export interface TacticalFrame {
-  encounter?: { work: Minutes; reasons: readonly string[]; uncertain: boolean };
+  /** `train` is the training of `targets` in minutes, every skill timed alone. */
+  encounter?: { work: Minutes; reasons: readonly string[]; uncertain: boolean; targets: readonly { skill: string; level: number }[]; train: number };
   step: Step;
   plan: PrepPlan;
   readiness: StepReadiness;

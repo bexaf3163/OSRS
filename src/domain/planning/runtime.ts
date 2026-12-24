@@ -10,7 +10,7 @@ import type { CommittedDecision, PlanningSnapshot, Projection } from './contract
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
 import { questCatalogue, questExecutionSteps, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
-import { createTacticalResolver, type TacticalInput } from './tactical';
+import { createTacticalResolver, type TacticalFrame, type TacticalInput } from './tactical';
 import { createTrainingCost, sideEffects } from './training';
 import { levelForXp, xpForLevel } from '../player/xp';
 import { observedProjection, projectSuccess } from './decision';
@@ -120,6 +120,7 @@ export function afterOwnLevels(from: Projection, required: readonly (readonly [s
 /** `time` ranks the setups and goals, `shown` is what the player reads (ObjectiveEvaluation.ahead). */
 type ToWin = { time: Minutes; shown: Minutes; wasted: number } | null;
 const toWinMemo = new WeakMap<PriceView, Map<string, ToWin>>();
+const togetherMemo = new WeakMap<PriceView, Map<string, number>>();
 
 export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | null {
   // A quest whose step is waiting gives way to other work; when nothing else can be done, waiting for it is the plan.
@@ -188,6 +189,15 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     memo.set(key, best);
     return best;
   };
+  // Minutes a fight's training drops when its skills are trained together.
+  const savedTogether = ({ targets, train }: NonNullable<TacticalFrame['encounter']>): number => {
+    const memo = togetherMemo.get(prices) ?? new Map<string, number>();
+    togetherMemo.set(prices, memo);
+    // shortcut: the share is kept by levels, not gear (F2P decisions took 40% longer); add the weapon if a better one shifts it.
+    const key = JSON.stringify([snapshot.scope.mode, targets, ...['attack', 'strength', 'defence'].map((skill) => observed.levels?.[skill])]);
+    if (!memo.has(key)) memo.set(key, Math.min(1, (trainedTogether(targets, observed, trainingCost)?.typical ?? train) / (train || 1)));
+    return train * (1 - memo.get(key)!);
+  };
   const tactical = createTacticalResolver({
     snapshot, progress: input.progress, prices, window,
     restriction: input.restriction, ironman, walk,
@@ -224,7 +234,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           });
           const remaining = new Set(remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id]).map(step => step.id));
           // No encounter metadata is not proof of safe combat. A validated cursor may retire an earlier known encounter.
-          let trainFirst: Minutes | null = null, wasted = 0;
+          let trainFirst: Minutes | null = null, wasted = 0, together = 0, saved: number | undefined;
           const met = fights.length > 0 && fights.filter(fight => remaining.has(fight.id)).every(fight => {
             const frame = tactical.resolve(fight, goal.id);
             // A later fight is prepared when it is reached, with kit the quest hands over on the way (a maze key, a shield):
@@ -236,6 +246,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
             const win = trainingToWin(fight, goal);
             trainFirst = win?.time ?? null;
             wasted = win?.wasted ?? 0;
+            together = win ? win.time.typical - win.shown.typical : 0;
             return trainFirst !== null;
           });
           const dangers = [...remaining].filter(id => DANGER.has(id));
@@ -247,7 +258,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
               const later = fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => trainingToWin(fight, goal));
               return { order: Math.max(0, ...later.map(t => t?.time.typical ?? 0)), shown: Math.max(0, ...later.map(t => t?.shown.typical ?? 0)) };
             },
-            wasted, fightTraining: (trainFirst as Minutes | null)?.typical, action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
+            together: () => saved ??= frame.encounter?.targets.length ? savedTogether(frame.encounter) : together,
+          wasted, fightTraining: (trainFirst as Minutes | null)?.typical, action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
             ...(frame.encounter ? { executionStep: frame.step, reasons: frame.encounter.reasons, uncertain: frame.encounter.uncertain } : {}),
             capabilities: Object.fromEntries((goal.requirements.capabilities ?? []).map(key => [key, proven(key) ? 'met' : 'unknown'] as const)),
             // The authored quest flow does not account for tactical kit acquisition, training or stochastic food use.
