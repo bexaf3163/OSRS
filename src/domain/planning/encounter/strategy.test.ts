@@ -570,6 +570,17 @@ describe('a shield the fight must wear', () => {
     expect(minutes(() => 0.5)).toBeLessThan(minutes() * 0.8);
   });
 
+  it('keeps the shield when the two-handed weapon it would buy wins only at a higher level', async () => {
+    // Perilous Moons was planned at 66 with a Dragon 2h sword (35 h) and won at 61 with a scimitar and a shield (12 h).
+    const { readFileSync } = await import('node:fs');
+    const input = fixture(60, 900_000, ['Rune scimitar', 'Rune kiteshield']);
+    const snapshot = { ...input.snapshot, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const } };
+    const setups = encounterSetups({ ...fight, foes: ['Demonic gorilla'] }, snapshot, fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices), false);
+    const level = (rows: EncounterSetup[]) => Math.min(...rows.map((s) => Math.max(...s.targets.map((t) => t.level))));
+    const twoHanded = (s: EncounterSetup) => s.kit.some((a) => a.item.twoHanded);
+    expect(level(setups.filter((s) => !twoHanded(s)))).toBeLessThan(level(setups.filter(twoHanded)));
+  });
+
   it('tries another owned weapon before it trains for the fastest one', () => {
     // Monkey Madness II trained 14 h for Sulphur blades, while an owned Arkan blade and a shield won at once.
     const input = fixture(40, 0, ['Rune 2h sword'], ['Rune sword', 'Rune longsword', 'Rune kiteshield']);
