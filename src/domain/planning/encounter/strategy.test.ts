@@ -645,6 +645,20 @@ describe('a shield the fight must wear', () => {
     const shields = encounterSetups(step, input.snapshot, input.prices, false).map(s => s.gear.equipment!.find(p => p.slot === 'shield')?.name);
     expect(new Set(shields)).toEqual(new Set(['Black kiteshield']));
   }, 20_000);
+  it('offers the same owned shield whichever one is worn, when a bow stands in for the worn weapon', async () => {
+    // A Kingdom Divided: the bow took off the worn shield, and the adviser found only the other one, 25 swaps in a row.
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find(s => s.id === 'S9-138')!, armour = ['Amulet of strength', 'Dragon med helm', 'Dragon boots', 'Dragon chainbody', 'Dragon platelegs', 'Leather gloves', 'Rune scimitar'];
+    const shields = (worn: string, other: string) => {
+      const input = fixture(65, 12_200, [...armour, worn], ['Rune shortsword', 'Amulet of power', other], { ranged: 62, arrows: 901, arrow: 'Amethyst arrow' });
+      for (const [name, carried] of [['Magic shortbow', 1], ['Amethyst arrow', 901]] as const) input.snapshot.player.owned!.items.set(name.toLowerCase(), { name, carried, bank: 0, noted: 0 });
+      const quests = Object.fromEntries(['Dragon Slayer I', 'Lost City', 'Legends\' Quest'].map(q => [q, { state: 'COMPLETED' }])) as never;
+      const snapshot = { ...input.snapshot, quests, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
+        combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 55, strength: 67, defence: 65, hitpoints: 65, prayer: 51, magic: 75 } as never } };
+      return new Set(encounterSetups(step, snapshot, input.prices, false).flatMap(s => s.kit.filter(a => a.slot === 'shield' && a.how === 'wear').map(a => a.item.name)));
+    };
+    expect([shields('Rune kiteshield', 'Dragon sq shield'), shields('Dragon sq shield', 'Rune kiteshield')].map(s => [...s])).toEqual([['Dragon sq shield'], ['Dragon sq shield']]);
+  }, 20_000);
   it('brings enough runes for a spell fight at a low Magic level', async () => {
     // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.
     const { stepById } = await import('../../../data');

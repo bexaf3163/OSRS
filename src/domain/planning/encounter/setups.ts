@@ -172,6 +172,9 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const { stats: observedStats } = snapshot.combat ?? {};
   const kit = snapshot.combat?.gear, emptied = !!options.noBow && !!kit && !!bowIn(kit);
   let gear = kit && withOwnArrows(emptied ? { ...kit, equipment: kit.equipment!.filter((p) => p.slot !== 'weapon' && p.slot !== 'ammo') } : kit, snapshot.player);
+  // A worn weapon or shield that a stand-in takes off is still at hand: with a bow as stand-in the adviser offered only the shield not worn,
+  // so a Rune kiteshield and a Dragon sq shield were equipped in turns for good.
+  if (gear?.equipment) gear = { ...gear, inventory: [...gear.inventory ?? [], ...kit!.equipment!.filter(p => p.slot === 'weapon' || p.slot === 'shield')] };
   if (!snapshot.player.connected || !observedStats || !gear?.equipment || !stepFightNames(step).length) return [];
   let ownBow = bowIn(gear);
   // A foe that needs a protection prayer (fightMechanics.json) is lost below its Prayer level with any kit, so every setup
