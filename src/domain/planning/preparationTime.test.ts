@@ -34,6 +34,13 @@ describe('the complete preparation trip', () => {
     expect(preparationTime(frame([]), null, () => minute)).toBeNull();
     expect(preparationTime(frame([line({ action: { kind: 'BUY', nav: origin } })]), origin, () => null)).toBeNull();
   });
+  it('counts what a later bag still misses, as the plan gets it before the start', () => {
+    // Desert Treasure I showed 84 min and took 158: its Ice gloves and two shops are for later bags.
+    const later = (over: object) => preparationTime(frame([line({ timing: 'LATER', trip: 2, priority: 'IMPORTANT', where: 'MISSING', action: { kind: 'GATHER' }, ...over })]),
+      origin, () => minute, () => ({ ...minute, typical: 36, slow: 36 }));
+    expect(later({})?.typical).toBe(36);
+    expect(later({ where: 'BANK' })?.typical).toBe(0);
+  });
   it('prices the bought item, not the ingredients that are the other way to make it', () => {
     const buy = line({ key: 'dye', name: 'Orange dye', action: { kind: 'BUY', nav: { x: 3210, y: 3240, plane: 0 } } });
     const ingredient = line({ key: 'recipe:dye:Red dye', name: 'Red dye', priority: 'IMPORTANT', action: { kind: 'GATHER' } });

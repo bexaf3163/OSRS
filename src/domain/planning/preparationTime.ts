@@ -4,6 +4,7 @@
 import type { TacticalFrame } from './tactical';
 import type { Minutes, PlanningSnapshot } from './contracts';
 import { freePickup, madeTime } from './preparation';
+import { boughtFirst } from '../prep/prepPlan';
 import { withYou, type WorldPoint } from '../player/playerState';
 import { costTrip, type TripStop } from './trip';
 import { noTime, sumMinutes } from './cost';
@@ -31,7 +32,8 @@ export function preparationTime(
   let banked = false;
   const gathered: Minutes[] = [];
   for (const line of frame.plan.lines) {
-    if (line.timing !== 'NOW' || (line.priority !== 'CRITICAL' && line.priority !== 'IMPORTANT')) continue;
+    // Items of a later bag are got before the start too: Desert Treasure I left out 74 min for Ice gloves and 2 shops.
+    if (!boughtFirst(line) || (line.priority !== 'CRITICAL' && line.priority !== 'IMPORTANT')) continue;
     // An ingredient (prepPlan recipeLines) is the other way to the item it makes, which is priced as its own line.
     if (line.key.startsWith('recipe:')) continue;
     const { bag, bank } = line.have, held = withYou(line.have);
