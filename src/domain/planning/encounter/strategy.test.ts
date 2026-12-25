@@ -632,6 +632,17 @@ describe('a shield the fight must wear', () => {
     for (const s of setups) expect(new Set(s.kit.map((a) => a.slot)).size, s.label).toBe(s.kit.length);
   });
 
+  it('starts from the owned shield that saves the most damage, whichever one is worn', async () => {
+    const { allSteps } = await import('../../../data');
+    // Below Ice Mountain: with the Black kiteshield on, the setups started from the Steel one and asked to equip it.
+    const step = allSteps.find(s => s.id === 'S3-04')!, armour = ['Steel scimitar', 'Amulet of strength', 'Black platelegs', 'Black platebody', 'Black full helm'];
+    const shields = (worn: string, other: string) => {
+      const input = fixture(12, 1466, [...armour, worn], ['Iron mace', other]);
+      input.snapshot.combat!.stats!.defence = 10;
+      return encounterSetups(step, input.snapshot, input.prices, false).map(s => s.gear.equipment!.find(p => p.slot === 'shield')?.name);
+    };
+    expect(new Set([...shields('Black kiteshield', 'Steel kiteshield'), ...shields('Steel kiteshield', 'Black kiteshield')])).toEqual(new Set(['Black kiteshield']));
+  }, 20_000);
   it('brings enough runes for a spell fight at a low Magic level', async () => {
     // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.
     const { stepById } = await import('../../../data');
