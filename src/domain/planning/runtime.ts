@@ -24,6 +24,7 @@ import type { Minutes } from './contracts';
 import { coinsOf, type WorldPoint } from '../player/playerState';
 import { earnTarget } from './earn';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
+import { gearPieceByName } from '../combat/gearAdvisor';
 import { encounterSetups, evaluateSetups, laterFightKey, type EncounterSetup } from './encounter/setups';
 
 export interface RuntimePlanInput {
@@ -197,11 +198,12 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     memo.set(key, best);
     return best;
   };
+  // Weapons shift the share, armour does not: a full gear key made F2P decisions 40% longer.
+  const weapons = [...snapshot.player.owned?.items.values() ?? []].filter(i => i.carried + (i.bank ?? 0) > 0 && gearPieceByName(i.name)?.slot === 'weapon').map(i => i.name).sort();
   const trainShare = (targets: readonly { skill: string; level: number }[]): number => {
     const memo = shareMemo.get(prices) ?? new Map<string, number>();
     shareMemo.set(prices, memo);
-    // shortcut: kept by levels, not gear (F2P decisions took 40% longer); add the weapon if a better one shifts it.
-    const key = JSON.stringify([snapshot.scope.mode, targets, ...['attack', 'strength', 'defence'].map((skill) => observed.levels?.[skill])]);
+    const key = JSON.stringify([snapshot.scope.mode, targets, weapons, ...['attack', 'strength', 'defence'].map((skill) => observed.levels?.[skill])]);
     if (!memo.has(key)) {
       const alone = sumMinutes(targets.map((target) => trainingCost(target.skill, target.level, observed))), together = trainedTogether(targets, observed, trainingCost);
       memo.set(key, alone?.typical && together ? Math.min(1, together.typical / alone.typical) : 1);
