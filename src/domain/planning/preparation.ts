@@ -101,7 +101,9 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     if (line.equip && bag !== null && held >= count) return action('EQUIP', line.key, `Equip ${line.name}`, `${line.name} worn`, line);
     // A noted item is not usable stock. A bank visit/withdrawal never means that it has already happened.
     if (line.where === 'BANK' || line.unnote || (line.have.bank !== null && line.have.bank > 0)) {
-      return action('WITHDRAW', line.key, `Withdraw ${line.name}`, `${line.name} usable in inventory${line.equip ? ', then equip it' : ''}`, line);
+      // The items the bank really holds: Swordfish there read "Withdraw Trout", a step that could never be done.
+      const names = [...line.itemTake ?? [], ...line.foodTake ?? []].map(take => take.name).join(', ') || line.name;
+      return action('WITHDRAW', line.key, `Withdraw ${names}`, `${names} usable in inventory${line.equip ? ', then equip it' : ''}`, line);
     }
     if (line.where === 'UNKNOWN' || bag === null) return action('VERIFY', line.key, `Check your bank for ${line.name}`, `${line.name} ownership verified`, line);
     if (line.action?.kind === 'GATHER') {

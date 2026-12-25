@@ -103,7 +103,7 @@ interface Checkpoint {
 }
 
 /** An account that did not start fresh: levels (1, Hitpoints 10 where absent), coins and gear. */
-interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][] }
+interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][] }
 
 // One fresh account played through the route of a mode; it stops at the first check and returns what is left.
 function play(mode: GameMode, start?: Start) {
@@ -254,7 +254,7 @@ function play(mode: GameMode, start?: Start) {
         if (a.title.startsWith('Get and equip ')) equip(name);
         break;
       }
-      case 'WITHDRAW': { const name = subject ?? nameFrom(a.id.split(':').slice(2).join(':')); add(name, bank.get(name) ?? 0); bank.set(name, 0); break; }
+      case 'WITHDRAW': { for (const name of (subject ?? nameFrom(a.id.split(':').slice(2).join(':'))).split(', ')) { add(name, bank.get(name) ?? 0); bank.set(name, 0); } break; }
       case 'EQUIP': {
         equip(a.title.replace(/^Equip /, '').replace(/ before the fight$/, ''));
         break;
@@ -337,6 +337,8 @@ const F2P_STARTS: Start[] = [
   { name: 'mage', levels: { magic: 55, hitpoints: 35, defence: 20 }, coins: 8000, worn: ['Staff of fire'], bag: [['Mind rune', 500], ['Air rune', 1500]] },
   { name: 'skiller', levels: { mining: 60, smithing: 50, woodcutting: 60, fishing: 60, cooking: 60, crafting: 50, firemaking: 50, runecraft: 30 }, coins: 50_000, worn: [], bag: [] },
   { name: 'borrower', levels: { attack: 20, strength: 20, defence: 20, hitpoints: 20, ranged: 20 }, coins: 1000, worn: ['Bronze pickaxe'], bag: [['Rune scimitar', 1], ['Rune kiteshield', 1], ['Iron arrow', 200]] },
+  // Swordfish in the bank read "Withdraw Trout" for good (2.293.0).
+  { name: 'banker', levels: { attack: 14, strength: 30, defence: 22, hitpoints: 29 }, coins: 300, worn: [], bag: [], bank: [['Swordfish', 6], ['Steel scimitar', 1], ['Mind rune', 200], ['Spade', 1]] },
 ];
 it.each(F2P_STARTS)('the F2P $name finishes the 24 quests too', (start) => {
   const run = play('f2p', start);
