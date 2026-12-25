@@ -119,10 +119,10 @@ export function afterOwnLevels(from: Projection, required: readonly (readonly [s
   return { projection, stats: Object.fromEntries(Object.keys(stats).map(skill => [skill, reached(skill)])) };
 }
 
-type WayToWin = { time: Minutes; targets: EncounterSetup['targets']; gp: number };
+type WayToWin = { time: Minutes; targets: EncounterSetup['targets']; gp: number; share?: number };
 /** Minutes of the shortest way to win, the coins missing for its kit included: 867,000 gp made The Fremennik Exiles 5.7 h, not 3.9. */
 export const withKitCoins = (ways: readonly WayToWin[], cash: number, rate: number | null, share: number): number =>
-  Math.min(...ways.map(way => way.time.typical * share + (rate ? Math.max(0, way.gp - cash) / rate : 0)));
+  Math.min(...ways.map(way => way.time.typical * (way.share ?? share) + (rate ? Math.max(0, way.gp - cash) / rate : 0)));
 
 /** `time` ranks the setups and goals, `shownToWin` is what the player reads (ObjectiveEvaluation.ahead). */
 type ToWin = { time: Minutes; share: number; wasted: number; ways: WayToWin[] } | null;
@@ -179,20 +179,24 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     toWinMemo.set(prices, memo);
     const key = `${slayerNeeded}|${laterFightKey(step, after, ironman)}`;
     if (memo.has(key)) return memo.get(key)!;
-    const times = evaluateSetups(encounterSetups(step, after, prices, ironman), snapshot,
+    const times = evaluateSetups(encounterSetups(step, after, prices, ironman, { uneven: true }), snapshot,
       // shortcut: Strength is timed with today's Attack here; attackFirst made the Members route 10 h longer (494 h), retry with a better goal order.
       setup => {
         const time = sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, trained)));
-        return time && { time, targets: setup.targets, gp: setup.kit.reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0) };
+        return time && { time, uneven: setup.uneven, targets: setup.targets, gp: setup.kit.reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0) };
       },
       ({ time }) => ({ train: time.typical, total: time.typical }));
-    const row = times.length ? times.reduce((a, b) => (b.time.typical < a.time.typical ? b : a)) : null;
+    const even = times.filter(way => !way.uneven), row = even.length ? even.reduce((a, b) => (b.time.typical < a.time.typical ? b : a)) : null;
     // Slayer trained for other quests gives melee XP: Secrets of the North trained melee for 24 h that Slayer 74 gives for free.
     const later = row && slayerNeeded > (observed.levels?.slayer ?? 1) ? afterOwnLevels(observed, [...required, ['slayer', slayerNeeded]], stats ?? {}).projection : null;
     const cheaper = later && sumMinutes(row!.targets.map(target => trainingCost(target.skill, target.level, later)));
     // Trained together, the levels take less than one by one; the quickest way's share counts for every way.
-    const together = row && trainedTogether(row.targets, trained, trainingCost);
-    const best = row && { time: row.time, share: together && row.time.typical ? together.typical / row.time.typical : 1, wasted: cheaper ? Math.max(0, row.time.typical - cheaper.typical) : 0, ways: times };
+    const shareOf = (way: { time: Minutes; targets: EncounterSetup['targets'] }) => {
+      const together = trainedTogether(way.targets, trained, trainingCost);
+      return together && way.time.typical ? together.typical / way.time.typical : 1;
+    };
+    const best = row && { time: row.time, share: shareOf(row), wasted: cheaper ? Math.max(0, row.time.typical - cheaper.typical) : 0,
+      ways: times.map(way => way.uneven ? { ...way, share: shareOf(way) } : way) };
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
     if (memo.size >= 2000) memo.clear();
     memo.set(key, best);

@@ -4,6 +4,7 @@ import { gearData, gearPieceByName } from '../../combat/gearAdvisor';
 import { buildPlayerState } from '../../player/playerState';
 import { emptyProgress } from '../../persistence/progress';
 import { nameKey } from '../../items/itemKey';
+import { gearByName } from '../../items/gearRegistry';
 import { fakePrices } from '../../../../tests/funding/helpers';
 import type { OwnedItem } from '../../items/checklist';
 import type { PlanningSnapshot } from '../contracts';
@@ -674,6 +675,21 @@ describe('a shield the fight must wear', () => {
     const worn = encounterSetups(step, snapshot, prices, false).map(s => s.gear.equipment!.filter(p => p.slot === 'weapon' || p.slot === 'shield').map(p => p.name).join('+'));
     expect(new Set(worn)).toEqual(new Set(['Sulphur blades']));
   }, 20_000);
+  it('counts the spare weapon that a trained level opens, and uneven levels only when asked', async () => {
+    // Perilous Moons was timed for 61 or more in all three skills: the second weapon of Attack 60 was left out.
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find(s => s.id === 'S9-129')!, input = fixture(55, 0, ['Rune platelegs', 'Rune platebody', 'Rune full helm', 'Rune kiteshield', 'Amulet of strength', 'Rune scimitar'], ['Dragon dagger']);
+    const quests = Object.fromEntries(['Lost City', 'Dragon Slayer I', 'Monkey Madness I', 'Heroes\' Quest', 'Legends\' Quest'].map(q => [q, { state: 'COMPLETED' }])) as never;
+    const snapshot = { ...input.snapshot, quests, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
+      combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 55, strength: 55, defence: 55, hitpoints: 56, prayer: 50, slayer: 48 } as never } };
+    const prices = fakePrices({ 'Dragon scimitar': { buy: 59_000 }, 'Dragon mace': { buy: 30_000 }, 'Dragon boots': { buy: 58_000 }, 'Dragon chainbody': { buy: 181_000 }, 'Dragon platelegs': { buy: 161_000 }, 'Dragon med helm': { buy: 59_000 }, 'Rune boots': { buy: 6_816 },
+      'Saradomin brew(4)': { buy: 5_000 }, 'Super restore(4)': { buy: 7_000 }, 'Super combat potion(4)': { buy: 11_000 } });
+    const ways = (uneven: boolean) => encounterSetups(step, snapshot, prices, false, uneven ? { uneven } : {}).filter(s => s.targets.length > 1);
+    const levels = (s: ReturnType<typeof ways>[number]) => ['attack', 'strength', 'defence'].map(k => s.targets.find(t => t.skill === k)?.level ?? 55).join('/');
+    const spare = ways(false).filter(s => levels(s) === '60/60/60').map(s => s.step.itemsRequired!.filter(i => gearByName.get(nameKey(i.nameEn))?.slot === 'weapon').map(i => i.nameEn).join('+'));
+    expect(spare).toContain('Dragon scimitar+Dragon mace+Dragon dagger');
+    expect([ways(false).some(s => s.uneven), new Set(ways(true).filter(s => s.uneven).map(levels))]).toEqual([false, new Set(['61/61/60', '61/60/60'])]);
+  }, 30_000);
   it('brings enough runes for a spell fight at a low Magic level', async () => {
     // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.
     const { stepById } = await import('../../../data');

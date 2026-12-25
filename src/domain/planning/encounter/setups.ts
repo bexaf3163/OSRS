@@ -32,6 +32,8 @@ export interface EncounterSetup {
   fight: Minutes;
   /** The observed kit and levels as they are. */
   current?: true;
+  /** Skills to different levels, for the shown time only: as real plans they made F2P accounts slower. */
+  uneven?: true;
 }
 
 /** The same fight/eating accounting for observed and hypothetical setups; no second DPS formula. */
@@ -131,7 +133,9 @@ export function evaluateSetups<T>(setups: readonly EncounterSetup[], snapshot: P
 }
 
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. A potion the step recommends is one more of them. */
-export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean } = {}): EncounterSetup[] {
+const UNEVEN = [['defence'], ['strength', 'defence']];
+
+export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean; uneven?: boolean } = {}): EncounterSetup[] {
   const potions = options.currentOnly ? [] : boostPotions(step, snapshot.scope.mode === 'members' && ironman === false), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
   if (!potions.length) return own;
   const boosted = withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman);
@@ -156,7 +160,7 @@ function withOwnArrows(gear: GearState, player: PlanningSnapshot['player']): Gea
  * A bow cannot win some fights at any Ranged level (Knight Waves, Perilous Moons), then the search runs again as if no bow were owned.
  * It also does when every bow setup trains first: with a bow in hand Perilous Moons got 66 h (Defence and Ranged 71), melee took 23 h.
  */
-function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean } = {}): EncounterSetup[] {
+function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean; uneven?: boolean } = {}): EncounterSetup[] {
   const found = setupsFor(step, snapshot, prices, ironman, options);
   const shoots = !!snapshot.combat?.gear && !!bowIn(snapshot.combat.gear);
   const owns = [...snapshot.player.owned?.items.values() ?? []].some((i) => (i.carried ?? 0) + (i.bank ?? 0) > 0 && shootsOnly(gearPieceByName(i.name)));
@@ -167,7 +171,7 @@ function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceV
 
 /** No fabricated kit, prices or monster stats. */
 function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
-  options: { currentOnly?: boolean; noBow?: boolean; ownSpares?: boolean; weapon?: string } = {}): EncounterSetup[] {
+  options: { currentOnly?: boolean; uneven?: boolean; noBow?: boolean; ownSpares?: boolean; weapon?: string } = {}): EncounterSetup[] {
   const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};
   const kit = snapshot.combat?.gear, emptied = !!options.noBow && !!kit && !!bowIn(kit);
@@ -281,12 +285,22 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const spread = (f: (typeof foes)[number]) => Math.max(f.defence.stab, f.defence.slash, f.defence.crush) - Math.min(f.defence.stab, f.defence.slash, f.defence.crush);
   const weakest = (f: (typeof foes)[number]) => (['stab', 'slash', 'crush'] as const).reduce((a, k) => (f.defence[k] < f.defence[a] ? k : a));
   const weak = foes.filter((f) => spread(f) >= 50 && !FIGHT_MECHANICS[f.name]?.weapon);
-  const spares = new Set(weak.map(weakest)).size < 2 ? [] : weak.flatMap((foe) => adviseGear({ levels: stats, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes: [foe], questsDone })
+  // Asked again at each trained level: Perilous Moons was timed for 61 in all three, as the mace of Attack 60 was left out.
+  const spareSets = new Map<string, GearAction[]>();
+  const sparesAt = (levels: PlayerStats): GearAction[] => {
+    const key = JSON.stringify(levels);
+    if (!spareSets.has(key)) spareSets.set(key, new Set(weak.map(weakest)).size < 2 ? [] : weak.flatMap((foe) => adviseGear({ levels, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes: [foe], questsDone })
     .choices.filter((a) => a.slot === 'weapon').flatMap((a) => { const c = eligible(a); return c && (c.how === 'wear' || c.cost !== null) ? [c] : []; })
     // A bought spare can cost millions (a Dragon warhammer for Dragon Slayer II), so its setups compete with the ones without it (below).
     .filter((a) => a.how === 'wear' || !options.ownSpares)
-    .sort((a, b) => Number(b.how === 'wear') - Number(a.how === 'wear') || (a.cost ?? 0) - (b.cost ?? 0) || gain(b) - gain(a)).slice(0, 1));
-  const armed = spares.length ? { ...step, itemsRequired: [...(step.itemsRequired ?? []), ...[...new Map(spares.map((a) => [a.item.id, a.item])).values()].map((p) => ({ nameEn: p.name, wikiItemId: p.id, amount: 1, howToGet: '' }))] } : step;
+    .sort((a, b) => Number(b.how === 'wear') - Number(a.how === 'wear') || (a.cost ?? 0) - (b.cost ?? 0) || gain(b) - gain(a)).slice(0, 1)));
+    return spareSets.get(key)!;
+  };
+  const armedAt = (levels: PlayerStats): Step => {
+    const spares = sparesAt(levels);
+    return spares.length ? { ...step, itemsRequired: [...(step.itemsRequired ?? []), ...[...new Map(spares.map((a) => [a.item.id, a.item])).values()].map((p) => ({ nameEn: p.name, wikiItemId: p.id, amount: 1, howToGet: '' }))] } : step;
+  };
+  const armed = armedAt(stats), spares = sparesAt(stats);
   // At most cheap/best/owned per slot, plus combined affordable and full kits. Preserve different safety/cost tradeoffs.
   const kits: GearAction[][] = [[]];
   for (const slot of ['weapon', 'neck', 'hands', 'feet', 'body', 'legs', 'head', 'shield']) {
@@ -347,7 +361,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
       const target = fightTrainingTarget(step, stats, worn, skill, xp, members, questsDone);
       if (!target) continue;
       const trained = trainedCombatStats(stats, skill, target.level, xp);
-      const ready = forecast(armed, trained, worn, kit, `Train ${skill} to ${target.level}${kit.length ? `, then ${label}` : ''}`, [target], protection, members, undefined, questsDone);
+      const ready = forecast(armedAt(trained), trained, worn, kit, `Train ${skill} to ${target.level}${kit.length ? `, then ${label}` : ''}`, [target], protection, members, undefined, questsDone);
       if (ready) result.push(ready);
     }
   }
@@ -369,21 +383,24 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // One skill alone can need an absurd level. The ordinary alternative raises the melee skills together, lowest first, in the
   // worn kit and in the kit those levels unlock (the advisor asked again at each searched level).
   if (!current && !options.weapon && melee.length > 1) {
-    const even = (level: number, worn: GearState, kit: readonly GearAction[]) => {
-      const targets = melee.filter(skill => stats[skill] < level).sort((a, b) => stats[a] - stats[b]).map(skill => ({ skill, level }));
-      return targets.length > (kit.length ? 0 : 1) ? forecast(armed, evenlyTrainedStats(stats, melee, level, xp), worn, kit,
+    type Less = { skills: readonly string[]; level: number };
+    const goalOf = (skill: string, level: number, less?: Less) => (less?.skills.includes(skill) ? less.level : level);
+    const raised = (level: number, less?: Less) => melee.reduce((to, skill) => evenlyTrainedStats(to, [skill], goalOf(skill, level, less), xp), stats);
+    const even = (level: number, worn: GearState, kit: readonly GearAction[], less?: Less) => {
+      const targets = melee.map(skill => ({ skill, level: goalOf(skill, level, less) })).filter(t => stats[t.skill] < t.level).sort((a, b) => stats[a.skill] - stats[b.skill]);
+      return targets.length > (kit.length ? 0 : 1) ? forecast(armedAt(raised(level, less)), raised(level, less), worn, kit,
         `Train ${targets.map(t => t.skill).join(', ')} to ${level}${kit.length ? `, then ${names(kit)}` : ''}`, targets, protection, members, undefined, questsDone) : null;
     };
     const plain = safeTrainingLevel(step, stats, base, melee, xp, members, questsDone);
     // A safe level can still overflow the bag with food (quest items, a spare weapon): then the worn kit's level bounds nothing,
     // and a higher level wins in a stronger kit or the worn one (Perilous Moons in rune and dragon: safe at 85, food fits at 86).
     const plainRow = plain ? even(plain, base, []) : null;
-    const unlocked = (level: number) => {
-      const kit = fullKit(advice(evenlyTrainedStats(stats, melee, level, xp)));
+    const unlocked = (level: number, less?: Less) => {
+      const kit = fullKit(advice(raised(level, less)));
       if (kit.some(a => a.source.kind === 'ge' && ironman !== false)) return null;
       // Its two-handed weapon can lose where the worn weapon and a shield win: Perilous Moons was planned at 66 (35 h) and won at 61.
       const shielded = fit(kit.filter(a => !a.item.twoHanded));
-      return kit.length ? even(level, wearing(base, kit.map(a => a.item)), kit) ?? (shielded.length < kit.length ? even(level, wearing(base, shielded.map(a => a.item)), shielded) : null) : plainRow ? null : even(level, base, []);
+      return kit.length ? even(level, wearing(base, kit.map(a => a.item)), kit, less) ?? (shielded.length < kit.length ? even(level, wearing(base, shielded.map(a => a.item)), shielded, less) : null) : plainRow ? null : even(level, base, [], less);
     };
     let low = Math.min(...melee.map(skill => stats[skill])) + 1, high = plainRow ? plain! : 99, found = unlocked(high);
     while (found && low < high) {
@@ -391,6 +408,15 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
       if (row) { high = mid; found = row; } else low = mid + 1;
     }
     for (const row of [plainRow, found]) if (row) result.push(row);
+    // The real plan stops a skill earlier: Perilous Moons was timed for 61 in all three and won at 60/57/57.
+    if (options.uneven && found) for (const skills of UNEVEN.filter(set => set.every(skill => melee.includes(skill)))) {
+      let from = Math.min(...skills.map(skill => stats[skill]!)), to = low, least: EncounterSetup | null = null;
+      while (from < to) {
+        const mid = Math.floor((from + to) / 2), row = unlocked(low, { skills, level: mid });
+        if (row) { to = mid; least = row; } else from = mid + 1;
+      }
+      if (least) result.push({ ...least, uneven: true });
+    }
   }
   // Relevant wearable unlocks: train only the skill the existing advisor says is missing, then re-evaluate that kit.
   for (const lock of options.weapon ? [] : picked.locked) {
@@ -403,10 +429,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     const upgraded = found && eligible(found);
     if (!upgraded || (ironman !== false && upgraded.source.kind === 'ge')) continue;
     if (!free([upgraded]).length) continue;
-    const ready = forecast(armed, raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection, members, undefined, questsDone);
+    const ready = forecast(armedAt(raised), raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection, members, undefined, questsDone);
     if (ready) result.push(ready);
   }
-  if (spares.some((a) => a.how !== 'wear')) result.push(...setupsFor(step, snapshot, prices, ironman, { ...options, ownSpares: true }).filter((s) => !s.current));
+  if ([...spareSets.values()].flat().some((a) => a.how !== 'wear')) result.push(...setupsFor(step, snapshot, prices, ironman, { ...options, ownSpares: true }).filter((s) => !s.current));
   const setups = !first.length ? result : result.map(({ current: _current, ...setup }) => {
     const before = first.filter((t) => !setup.targets.some((x) => x.skill === t.skill));
     return { ...setup, label: `${before.map((t) => `Train ${t.skill === 'prayer' ? 'Prayer' : 'Magic'} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
