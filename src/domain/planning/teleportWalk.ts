@@ -1,6 +1,6 @@
 // Walking legs with the teleports this character can really cast now (reachTiles: the level, the runes or a tablet in the bag,
 // the Chronicle's charges). A leg is the faster known of walking there and teleporting, then walking from the landing; both
-// walks come from the shared route costs, so a missing route stays UNKNOWN rather than a straight line.
+// walks come from the shared route costs, so a leg stays UNKNOWN until the worker answers.
 import type { Minutes } from './contracts';
 import type { WorldPoint } from '../player/playerState';
 import { reachTiles } from '../travel/travel';

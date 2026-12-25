@@ -301,7 +301,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
             slow: Math.max(0, band.slow - encounter.work.typical), source: `${band.source}; unmeasured non-combat remainder after the prepared fight` };
           return sumMinutes([rest, encounter.work]);
         },
-        // Walking comes only from the trip worker's routes; without an observed start or a route it stays UNKNOWN.
+        // Walking comes only from the trip worker's routes; without an observed start or an answer it stays UNKNOWN.
         travel: (step, _goal, projection) => {
           if (encounterOf(step, _goal)) return noTime(); // Complete preparation trip already ends at the fight.
           const from = projection.resources?.position ?? origin;

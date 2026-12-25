@@ -169,7 +169,7 @@ function useWaits(started: Readonly<Record<string, string>> | undefined, steps: 
 }
 
 /** Asks the shared route worker once per snapshot for each walking leg the planner could not cost. A reply for an older
- * snapshot is refused, and a leg without a route stays UNKNOWN rather than a straight line. */
+ * snapshot is refused, and a leg stays UNKNOWN until the worker answers. */
 function useLegRoutes(snapshot: PlanningSnapshot | null, missed: readonly Leg[], setRoutes: (update: (prev: readonly RouteBatch[]) => readonly RouteBatch[]) => void) {
   const latest = useRef<DecisionStamp | null>(null);
   const asked = useRef({ revision: -1, legs: new Set<string>() });
