@@ -210,6 +210,12 @@ export function heldOf(
   };
 }
 
+/** The best usable tier of a tool that lies in the bank: a Mithril axe there read "Take Bronze axe" everywhere. */
+export function bankedTool(s: Parameters<typeof heldOf>[0], nameEn: string): string | undefined {
+  return toolFamilyOf(nameEn)?.filter(n => usableAt(n, skill => levelValue(s, skill), membersOf(s)))
+    .reverse().find(n => { const held = heldExact(s, n); return (held.bank ?? 0) + held.noted > 0; });
+}
+
 /**
  * A count the game confirms the player has at least (bag, notes, bank, worn) for dependency proofs; null when the game confirms nothing.
  * A lower bound is enough for "owns N"; manual marks do not count.

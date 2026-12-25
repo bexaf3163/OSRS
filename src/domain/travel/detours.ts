@@ -7,6 +7,7 @@
 
 import { recipesJson } from '../../data';
 import type { PrepLine, PrepPlan } from '../prep/prepPlan';
+import { takenNames } from '../player/materialStock';
 import { OPPORTUNISTIC_MAX_DETOUR_TILES, OPPORTUNISTIC_MAX_EXCHANGE_TILES, TILES_PER_SECOND, bankOnRoute, dist, EXCHANGE, reachTiles, type Point } from './travel';
 import { emitDecision, type DetourDecision } from './decisionLog';
 
@@ -153,7 +154,8 @@ export function procurementDetour(i: {
     const kinds = [...new Set(g.items.map((c) => c.kind))];
     const actionType: DetourAction = kinds.length === 1 ? ACTION[kinds[0]] : 'GET';
     const place = exchange ? 'the Grand Exchange' : g.stop.label;
-    const list = `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}`;
+    const shown = g.items.flatMap(c => c.kind === 'TAKE' ? takenNames(c.line) : [c.line.name]);
+    const list = `${shown.slice(0, 3).join(', ')}${shown.length > 3 ? ` and ${shown.length - 3} more` : ''}`;
     const tail = `(+${round10(extra)} tiles${reach.via ? `, by ${reach.via}` : ''}, saves ~${timeText(savedSec)})`;
     const text = actionType === 'WITHDRAW' ? `Bank: Withdraw ${list} at ${place} ${tail}` : `Detour: ${kinds.length === 1 ? VERB[kinds[0]] : 'Get'} ${list} at ${place} ${tail}`;
     // A step by the exchange puts it first when it is close; a blocker next; otherwise the cheapest extra walk, then the most items.

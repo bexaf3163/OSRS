@@ -40,6 +40,14 @@ describe('bank snapshot: what the bank holds is withdrawn, not bought', () => {
     expect([...plan.now, ...plan.soon].filter((l) => l.name === 'Orange dye' && l.action?.kind === 'BUY')).toHaveLength(0);
   });
 
+  it('names the tool tier the bank holds, in the plan and in the plugin list', () => {
+    // A Mithril axe in the bank read "Withdraw Bronze axe", and the plugin asked for a Bronze axe that was not there.
+    const plan = planFor('S2-07', { 'Bronze pickaxe': { bank: 0 }, 'Mithril pickaxe': { bank: 1 }, 'Iron pickaxe': { bank: 1 } });
+    const line = plan.lines.find((l) => l.name === 'Bronze pickaxe')!;
+    expect(line).toMatchObject({ where: 'BANK', itemTake: [{ name: 'Mithril pickaxe', count: 1 }], action: { kind: 'TAKE', nav: { itemName: 'Mithril pickaxe' } } });
+    expect(bankWithdrawalsOf(plan).map((w) => w.itemName)).toContain('Mithril pickaxe');
+  });
+
   it('the stop on the way is the bank that costs the least walk, worded "Bank: Withdraw", with no exchange or crafting stop for it', () => {
     const plan = planFor('S2-12', heldInBank);
     const to = goblinVillage();

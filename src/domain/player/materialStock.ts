@@ -109,6 +109,13 @@ function allocateStock(state: StockState, lines: readonly Demand[], reservations
   return result;
 }
 
+type Named = { name: string };
+/** The items a bank visit really takes out for this line: its food, tool tier or potion size, else the item it names. */
+export const takenNames = (line: { name: string; itemTake?: Named[]; foodTake?: Named[]; potions?: Named[] }): string[] => {
+  const names = [...line.itemTake ?? [], ...line.foodTake ?? [], ...line.potions ?? []].map(take => take.name);
+  return names.length ? [...new Set(names)] : [line.name];
+};
+
 /** Exact physical withdrawals after the usable bag has been spent; notes must be unnoted. */
 export function materialTake(held: MaterialHolding, count: number): MaterialTake[] {
   const physical = held.parts.reduce((sum, part) => sum + (part.held.bag ?? 0) + part.held.noted + (part.held.bank ?? 0), 0);

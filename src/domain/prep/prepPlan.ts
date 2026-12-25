@@ -18,7 +18,7 @@ import type { NavTargetPayload, QuestInstruction } from '../../services/runelite
 import { upgradeNav, type UpgradeRecommendation } from '../training/gearUpgradeRouter';
 import { aggregateShopping, type ShoppingLine } from './shopping';
 import { plural } from '../text/format';
-import { heldOf, wornItemsOf, type PlayerState, type WorldPoint } from '../player/playerState';
+import { bankedTool, heldOf, wornItemsOf, type PlayerState, type WorldPoint } from '../player/playerState';
 import { countWorn } from '../items/equipmentCount';
 import { carryOf, displayName, doseKind, shortText, takeFromBank } from '../items/doses';
 import { heldUnits } from '../player/heldUnits';
@@ -379,7 +379,8 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
         selectedSupply.set(key, item.count);
         return count > 0 ? [{ ...item, count }] : [];
       }) : [];
-      const itemTake = t.material && !inStep ? materialTake(t.material, cumulativeSupply += g.need).flatMap(item => {
+      const tool = !inStep && g.bank > 0 ? bankedTool(state, t.line.nameEn) : undefined;
+      const itemTake = tool ? [{ name: tool, count: g.bank, noted: g.noted > 0 }] : t.material && !inStep ? materialTake(t.material, cumulativeSupply += g.need).flatMap(item => {
         const key = `${nameKey(item.name)}:${item.noted}`;
         const count = item.count - (selectedSupply.get(key) ?? 0);
         selectedSupply.set(key, item.count);

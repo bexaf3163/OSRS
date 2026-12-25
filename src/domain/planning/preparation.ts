@@ -1,6 +1,7 @@
 import { levelOf, withYou } from '../player/playerState';
 import { meleeTargets } from '../player/xp';
 import type { Step } from '../../types';
+import { takenNames } from '../player/materialStock';
 import { boughtFirst, type PrepLine, type PrepPlan } from '../prep/prepPlan';
 import type { StepReadiness } from '../readiness/readiness';
 import type { Budget } from '../economy/funding/budget';
@@ -102,7 +103,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     // A noted item is not usable stock. A bank visit/withdrawal never means that it has already happened.
     if (line.where === 'BANK' || line.unnote || (line.have.bank !== null && line.have.bank > 0)) {
       // The items the bank really holds: Swordfish there read "Withdraw Trout", a step that could never be done.
-      const names = [...line.itemTake ?? [], ...line.foodTake ?? []].map(take => take.name).join(', ') || line.name;
+      const names = takenNames(line).join(', ');
       return action('WITHDRAW', line.key, `Withdraw ${names}`, `${names} usable in inventory${line.equip ? ', then equip it' : ''}`, line);
     }
     if (line.where === 'UNKNOWN' || bag === null) return action('VERIFY', line.key, `Check your bank for ${line.name}`, `${line.name} ownership verified`, line);
