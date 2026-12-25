@@ -50,6 +50,14 @@ describe('canonical decision and source isolation', () => {
     expect([first(20, 1000), first(20, 1000, 2000)]).toEqual(['long', 'short']);
   });
 
+  it('asks only the chosen goal for its closest time, which is slow to work out', () => {
+    const asked: string[] = [];
+    const model: PlannerModel = { objectiveIds: ['long', 'short'], remaining: () => minutes(100), evaluate: id => ({ ...evaluation(id, id === 'long' ? 40 : 20),
+      ahead: chosen => { if (chosen) asked.push(id); return { order: 0, shown: 0 }; }, together: chosen => { if (chosen) asked.push(id); return chosen ? 5 : 0; } }) };
+    const decision = decide(snapshot(), model)!;
+    expect(new Set(asked)).toEqual(new Set([decision.objectiveId]));
+    expect(decision.candidates!.map(row => row.minutes).sort()).toEqual([15, 40]);
+  });
   it('shows the training for later fights in the time of the quest and of all open quests', () => {
     // Dragon Slayer I was shown as 40 minutes and took 11 hours.
     const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: id => (id === 'long' ? { ...evaluation(id, 40), ahead: () => ({ order: 0, shown: 600 }), together: () => 30 } : evaluation(id, 20)), remaining: () => minutes(100) };
