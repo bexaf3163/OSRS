@@ -663,6 +663,17 @@ describe('a shield the fight must wear', () => {
     };
     expect([shields('Rune kiteshield', 'Dragon sq shield'), shields('Dragon sq shield', 'Rune kiteshield')].map(s => [...s])).toEqual([['Dragon sq shield'], ['Dragon sq shield']]);
   }, 20_000);
+  it('plans a kit without a shield beside the two-handed weapon in hand', async () => {
+    // Secrets of the North: every kit held a Rune kiteshield beside the worn Sulphur blades, so no level had a plan.
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find(s => s.id === 'S9-157')!, input = fixture(75, 1_088_500, ['Sulphur blades', 'Barrows gloves']);
+    const quests = Object.fromEntries(['Dragon Slayer I', 'Lost City', 'Legends\' Quest', 'Heroes\' Quest', 'Perilous Moons', 'King\'s Ransom'].map(q => [q, { state: 'COMPLETED' }])) as never;
+    const snapshot = { ...input.snapshot, quests, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
+      combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 75, strength: 71, defence: 65, hitpoints: 71, prayer: 53, magic: 75, ranged: 62 } as never } };
+    const prices = fakePrices({ 'Rune kiteshield': { buy: 32_000 }, 'Dragon chainbody': { buy: 181_000 }, 'Dragon platelegs': { buy: 161_000 }, 'Dragon med helm': { buy: 59_000 }, 'Amulet of power': { buy: 2_200 } });
+    const worn = encounterSetups(step, snapshot, prices, false).map(s => s.gear.equipment!.filter(p => p.slot === 'weapon' || p.slot === 'shield').map(p => p.name).join('+'));
+    expect(new Set(worn)).toEqual(new Set(['Sulphur blades']));
+  }, 20_000);
   it('brings enough runes for a spell fight at a low Magic level', async () => {
     // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.
     const { stepById } = await import('../../../data');

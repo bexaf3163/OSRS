@@ -299,7 +299,11 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   }
   const allowed = (rows: GearAction[]) => free(rows).flatMap(a => { const c = eligible(a); return c ? [c] : []; });
   // One piece per slot, the later list first: a kit with an Iron and a Steel kiteshield had them equipped in turns for good.
-  const kitOf = (...lists: (readonly GearAction[])[]) => allowed(lists.flat().filter((row, i, all) => !all.slice(i + 1).some(b => b.slot === row.slot)));
+  // Beside a two-handed weapon in hand a kit has no shield: with Sulphur blades worn every kit held a Rune kiteshield, so
+  // Secrets of the North had no plan at any level.
+  const bothHands = base.equipment!.some(p => p.slot === 'weapon' && gearById.get(p.id)?.twoHanded);
+  const fit = (kit: GearAction[]) => bothHands && !kit.some(a => a.slot === 'weapon') ? kit.filter(a => a.slot !== 'shield') : kit;
+  const kitOf = (...lists: (readonly GearAction[])[]) => fit(allowed(lists.flat().filter((row, i, all) => !all.slice(i + 1).some(b => b.slot === row.slot))));
   const fullKit = (a: typeof picked) => kitOf(a.actions, a.armour, a.goals);
   const bundles = [kitOf(picked.actions, picked.armour), fullKit(picked)];
   // The adviser ranks an amulet by damage alone, so the best all-round one is a kit of its own: with a Dragon mace in hand
@@ -322,7 +326,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     .reduce((n, i) => n + Math.max(0, Number(i.amount) - (heldOf(snapshot.player, i.nameEn).total ?? 0)) * (prices.buy(i.nameEn)?.price ?? 0), 0);
   const coins = coinsOf(snapshot.player).total ?? 0, spent = bundles[0].reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0);
   if (reserve < coins && reserve + spent > coins) { const rest = advice(stats, reserve); kits.push(kitOf(rest.actions, rest.armour)); }
-  const oneHanded = bundles[1].filter(a => !a.item.twoHanded);
+  const oneHanded = fit(bundles[1].filter(a => !a.item.twoHanded));
   if (!bundles.some((b) => keyOf(b) === keyOf(oneHanded))) kits.push(oneHanded);
   kits.push(...bundles);
   const xp = Object.fromEntries(Object.entries(snapshot.xp).flatMap(([id, x]) => x.known ? [[id, x.value]] : []));
@@ -378,7 +382,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
       const kit = fullKit(advice(evenlyTrainedStats(stats, melee, level, xp)));
       if (kit.some(a => a.source.kind === 'ge' && ironman !== false)) return null;
       // Its two-handed weapon can lose where the worn weapon and a shield win: Perilous Moons was planned at 66 (35 h) and won at 61.
-      const shielded = kit.filter(a => !a.item.twoHanded);
+      const shielded = fit(kit.filter(a => !a.item.twoHanded));
       return kit.length ? even(level, wearing(base, kit.map(a => a.item)), kit) ?? (shielded.length < kit.length ? even(level, wearing(base, shielded.map(a => a.item)), shielded) : null) : plainRow ? null : even(level, base, []);
     };
     let low = Math.min(...melee.map(skill => stats[skill])) + 1, high = plainRow ? plain! : 99, found = unlocked(high);
