@@ -20,6 +20,7 @@ import { inFightTrip } from '../../quests/loadoutPhase';
 import { evenlyTrainedStats, fightTrainingTarget, safeTrainingLevel, trainedCombatStats } from '../../readiness/stepAssessment';
 import type { PriceView } from '../../market/quotes';
 import type { PlanningSnapshot, Minutes } from '../contracts';
+import { SWITCH_THRESHOLD } from '../cost';
 
 export interface EncounterSetup {
   label: string;
@@ -212,15 +213,17 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
       // Owned is not wearable: at Attack 20 the plan said to equip a Rune scimitar (40) from the bag.
       .filter(p => (!p.reqUnverified || gear!.equipment!.some(w => w.name === p.name)) && canWear(p, levelsOf(stats), questsDone) && !(options.noBow && shootsOnly(p)));
     ownBow ??= owned.find(p => shootsOnly(p))?.name;
-    const ranked = (kits: GearState[], by = (fights: FightEstimate[]) => encounterWork(fights).typical) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
-      .filter(s => s.fights.length === count).sort((a, b) => by(a.fights) - by(b.fights));
+    const ranked = (kits: GearState[], by: (fights: FightEstimate[], kit: GearState) => number = fights => encounterWork(fights).typical) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
+      .filter(s => s.fights.length === count).sort((a, b) => by(a.fights, a.kit) - by(b.fights, b.kit));
     // An owned bow counts with the arrows owned.
     const [armed, ...others] = ranked(owned.filter(p => p.slot === 'weapon' && (!options.weapon || p.name === options.weapon) && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => withOwnArrows(wearing(bare, [p]), snapshot.player)));
     // Shields by the damage taken: a better one can make the slower Defensive style the safest, so by time a Steel kiteshield
-    // beat the Black one that the kit asks for, and the two were equipped in turns for good.
+    // beat the Black one that the kit asks for, and the two were equipped in turns for good. The worn one stays unless another
+    // is clearly better.
+    const onArm = gear.equipment.find(p => p.slot === 'shield')?.name;
     const shielded = !shieldWorn && armed?.kit.equipment?.some(p => p.slot === 'weapon' && !gearById.get(p.id)?.twoHanded)
       ? ranked(owned.filter(p => p.slot === 'shield').map(p => wearing(armed.kit, [p])),
-        fights => fights.reduce((n, f) => n + f.damage.mid, 0))[0] : undefined;
+        (fights, kit) => fights.reduce((n, f) => n + f.damage.mid, 0) * (kit.equipment!.some(p => p.name === onArm) ? 1 - SWITCH_THRESHOLD : 1))[0] : undefined;
     const weaponOf = (kit: GearState) => kit.equipment!.find((p) => p.slot === 'weapon')!.name;
     if (!options.weapon) rivals = [...new Set(others.filter((o) => encounterWork(o.fights).typical <= encounterWork(armed.fights).typical * 1.1).map((o) => weaponOf(o.kit)))]
       .filter((name) => name !== weaponOf(armed.kit) && !shootsOnly(gearPieceByName(name))).slice(0, 2);
