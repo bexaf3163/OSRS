@@ -148,8 +148,16 @@ describe('a recipe must be feasible with the player’s current kit and budget',
     expect(small?.basis).toBe('Fast product');
     expect(small?.batchActions).toBe(1);
     expect(small?.needs).toContainEqual({ type: 'item', name: 'Expensive input', count: 1 });
-    expect(small?.warning).toContain('replenishment is not assumed');
+    expect(small?.warning).toContain('its profit buys');
     expect(processRate(m, 'smithing', state(2800, true), { prices: quotes }, reg)?.needs).toContainEqual({ type: 'item', name: 'Expensive input', count: 28 });
+  });
+
+  it('counts the larger batches that a profit buys within the first hour, and none without a profit', () => {
+    // Magic 75 to 80 with 723 gp was timed at one bracelet a trip, 12 h, though it earns 4.6M gp on the way.
+    const only = { ...reg, methods: { [m.id]: ['future-fast'] } }, unsold = { ...only, recipes: reg.recipes.map((r) => ({ ...r, output: null })) };
+    const pace = (coins: number, registry: typeof only) => processRate(m, 'smithing', state(coins, true), { prices: quotes }, registry)!.xph[1];
+    expect(pace(100, only) / pace(2800, only)).toBeGreaterThan(0.95);
+    expect(pace(100, unsold) / pace(2800, unsold)).toBeLessThan(0.5);
   });
 
   it('prefers a confirmed owned batch to a faster recipe whose starting capital is unread', () => {

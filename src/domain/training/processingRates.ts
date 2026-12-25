@@ -167,7 +167,7 @@ function recipeBag(r: Recipe, state: PlayerState, market: Market, method?: Train
       if (lo > 0) actions = lo;
     }
   }
-  return { actions, inputs, needs: needsAt(actions), capped: actions < capacity, fightSeconds: fight?.fightSeconds ?? 0 };
+  return { actions, capacity, inputs, needs: needsAt(actions), capped: actions < capacity, fightSeconds: fight?.fightSeconds ?? 0 };
 }
 
 /** Seconds to light one log for an own fire: 4 ticks an attempt at the normal log's Firemaking chance (data/processing.json fm-logs). */
@@ -178,16 +178,13 @@ function lightSeconds(state: PlayerState): number {
 }
 
 function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; lit?: boolean }, level: number, state: PlayerState, market: Market, coinRate: number | null, products: number, bagOf: (r: Recipe, lit?: boolean) => ReturnType<typeof recipeBag>): Option | null {
-  const { actions, inputs, needs, capped, fightSeconds } = bagOf(r, at.lit);
+  const { actions, capacity, inputs, needs, capped, fightSeconds } = bagOf(r, at.lit);
   if (actions <= 0) return null;
   const chance = r.success ? skillChance(r.success.low, r.success.high, level) : r.chance ?? 1;
   // A retried action (a log that did not light) is tried again: the failures cost time, and every action ends in a success.
   const tries = r.retry ? 1 / chance : 1;
   const success = r.retry ? 1 : chance;
-  const seconds = (i: 0 | 1) => fightSeconds + r.ticks * TICK * tries / (r.wholeBatch ? actions : 1) + (at.trip[i] * 60 + (at.lit ? lightSeconds(state) : 0) + (r.batchWaitTicks ?? 0) * TICK) / actions;
-  const perHour = (i: 0 | 1) => r.perHour ?? Math.min(r.mostPerHour ?? Infinity, 3600 / seconds(i));
-  const xph: [number, number] = [(r.xp * success * perHour(1)) / (1 + MARGIN), r.xp * success * perHour(0)];
-  const done = (perHour(0) + perHour(1)) / 2;
+  const seconds = (i: 0 | 1, n: number) => fightSeconds + r.ticks * TICK * tries / (r.wholeBatch ? n : 1) + (at.trip[i] * 60 + (at.lit ? lightSeconds(state) : 0) + (r.batchWaitTicks ?? 0) * TICK) / n;
   // Materials at the price to replace them; a material the player already holds costs what selling it would bring, so 62 rubies
   // in the bank are not priced as rubies to buy and the pick does not send the player to buy sapphires instead.
   // shortcut: held stock is priced at its sale value for the whole rate, even past the held quantity; re-picked when it runs out.
@@ -195,7 +192,7 @@ function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; 
   const outputQty = (r.output?.qty ?? 0) * (r.multiplierEvery ? 1 + Math.floor(level / r.multiplierEvery) : 1);
   // Recipes are compared at market prices; the planning margin (buy high, sell low) stays in the shown costs and the funding check,
   // or every expensive recipe loses to the cheapest one (sapphire necklaces from Crafting 22 to 99).
-  const priced = (prices: PriceView | null | undefined, refill = false) => {
+  const priced = (prices: PriceView | null | undefined, done: number, refill = false) => {
     const each = inputs.reduce<number | null>((a, i) => {
       const held = !refill && (heldOf(state, i.name).total ?? 0) > 0 ? prices?.sell(i.name)?.price : undefined;
       const p = held ?? supplyPrice(i.name, prices, state.mode);
@@ -211,9 +208,21 @@ function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; 
     const lootPerHour = costPerHour === null || !r.output ? 0 : value! * outputQty * success * done;
     return { costPerHour, lootPerHour };
   };
-  const { costPerHour, lootPerHour } = priced(market.prices);
-  const atMarket = priced(market.prices && marketView(market.prices));
-  const refill = inputs.some((i) => (heldOf(state, i.name).total ?? 0) > 0) ? priced(market.prices && marketView(market.prices), true) : atMarket;
+  const view = market.prices && marketView(market.prices);
+  // A first batch cut to the coins at hand buys a larger next one when it earns: Magic 75 to 80 with 723 gp was timed at one
+  // bracelet a trip, 12 h, though it earns 4.6M gp on the way.
+  const each = capped ? priced(view, 1, true) : null, grows = each?.costPerHour ? each.lootPerHour / each.costPerHour : 1;
+  const firstHour = (i: 0 | 1): number => {
+    let made = 0, time = 0;
+    for (let n = actions; time < 3600; n = Math.min(capacity, n * grows)) { made += Math.floor(n); time += Math.floor(n) * seconds(i, Math.floor(n)); }
+    return made * 3600 / time;
+  };
+  const perHour = (i: 0 | 1) => r.perHour ?? Math.min(r.mostPerHour ?? Infinity, grows > 1 ? firstHour(i) : 3600 / seconds(i, actions));
+  const xph: [number, number] = [(r.xp * success * perHour(1)) / (1 + MARGIN), r.xp * success * perHour(0)];
+  const done = (perHour(0) + perHour(1)) / 2;
+  const { costPerHour, lootPerHour } = priced(market.prices, done);
+  const atMarket = priced(view, done);
+  const refill = inputs.some((i) => (heldOf(state, i.name).total ?? 0) > 0) ? priced(view, done, true) : atMarket;
   const rate: ModelRate = {
     xph, costPerHour, basis: r.output?.name ?? r.inputs[0].name, xpPerAction: r.xp * success, exactNeeds: true, batchActions: actions,
     needs, consumables: inputs.map(({ name, qty, initialReserve, anyOf }) => ({ name, qty, ...(initialReserve !== undefined ? { initialReserve } : {}), ...(anyOf?.length ? { anyOf: [...anyOf] } : {}) })),
@@ -224,7 +233,7 @@ function option(r: Recipe, at: { spot: RateSpot | null; trip: [number, number]; 
     ...(at.spot ? { spot: at.spot } : {}),
     ...(capped ? { walletCapped: true as const } : {}),
     ...((capped || r.wholeBatch) ? { warning: [
-      ...(capped ? [`First batch: ${actions} actions. Recheck supplies before refilling; replenishment is not assumed.`] : []),
+      ...(capped ? [`First batch: ${actions} actions. ${grows > 1 ? 'The pace counts the larger batches that its profit buys.' : 'Recheck supplies before refilling; replenishment is not assumed.'}`] : []),
       ...(r.wholeBatch ? ['Walking and banking estimate; no teleports or essence pouches.'] : []),
     ].join(' ') } : {}),
   };
