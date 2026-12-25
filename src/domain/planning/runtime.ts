@@ -219,7 +219,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     return withKitCoins(win.ways, cash, paces.get(sum) ?? null, win.share);
   };
   const tactical = createTacticalResolver({
-    trainShare,
+    trainShare, lastAction: input.previous?.activeAction,
     snapshot, progress: input.progress, prices, window,
     restriction: input.restriction, ironman, walk,
     earn: (step, gp, budget, goalId) => input.earn(step, gp, budget, goalId, train),

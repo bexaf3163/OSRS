@@ -1,5 +1,8 @@
 import type { ActionCost, CostExpression, Minutes } from './contracts';
 
+/** Share by which another goal or way to win must be faster to replace the current one. */
+export const SWITCH_THRESHOLD = .12;
+
 export function validMinutes(value: Minutes | null): value is Minutes {
   return value !== null && [value.fast, value.typical, value.slow].every(n => Number.isFinite(n) && n >= 0)
     && value.fast <= value.typical && value.typical <= value.slow && value.source.trim().length > 0;

@@ -41,6 +41,8 @@ export interface TacticalInput {
   snapshot: PlanningSnapshot;
   progress: Progress;
   prices: PriceView;
+  /** The action of the plan before this one. */
+  lastAction?: CandidateAction;
   /** Current committed action and at most two successors. Never an authored global route slice. */
   window: readonly Step[];
   restriction?: TradeRestriction['state'];

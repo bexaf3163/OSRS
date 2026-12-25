@@ -7,7 +7,7 @@ import { buildSnapshot } from '../../economy/funding/snapshot';
 import { buildBudget } from '../../economy/funding/budget';
 import { resolvePreparation } from '../preparation';
 import { preparationTime } from '../preparationTime';
-import { sumMinutes } from '../cost';
+import { sumMinutes, SWITCH_THRESHOLD } from '../cost';
 import { levelOf } from '../../player/playerState';
 import { xpForLevel } from '../../player/xp';
 import type { TrainingCandidate } from '../training';
@@ -113,16 +113,21 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   rows.sort((a, b) => Number(!a.total) - Number(!b.total) || check(a) - check(b) || a.unmeasuredXp - b.unmeasuredXp || a.unknown - b.unknown
     || (a.total?.typical ?? a.known) + a.coinTime - (b.total?.typical ?? b.known) - b.coinTime
     || (a.gp ?? Infinity) - (b.gp ?? Infinity) || a.setup.label.localeCompare(b.setup.label));
-  const chosen = rows[0];
+  // Without memory of the last plan a bow and a melee plan each looked faster in the other's body armour, so the two were
+  // equipped in turns for good. As for goals (decision.ts), another way must be clearly faster.
+  const trains = (row: typeof rows[number]) => row.setup.targets.map(t => t.skill).join(' ');
+  const time = (row: typeof rows[number]) => row.total!.typical + row.coinTime;
+  const last = input.lastAction?.goalId === goalId ? rows.find(row => row.total && !check(row) && trains(row) === input.lastAction!.trains) : undefined;
+  const chosen = last && time(rows[0]) >= time(last) * (1 - SWITCH_THRESHOLD) ? last : rows[0];
   if (!chosen) return null;
   const describe = (row: typeof chosen) => `${row.setup.label}: ${row.preparation ? `${row.preparation.fast.toFixed(1)}–${row.preparation.slow.toFixed(1)} min preparation/travel` : 'preparation/travel time unknown'} + ${row.setup.fight.fast.toFixed(1)}–${row.setup.fight.slow.toFixed(1)} min combat${row.gp === null ? '; cost unknown' : `; ${row.gp} gp required including reserves`}`;
   const unknown = rows.filter(r => !r.total);
-  const reasons = [`Combat strategy: ${chosen.setup.label}. ${chosen.total ? 'Lowest estimated complete time among costed safe alternatives, counting the coins they use.' : 'Time comparison incomplete; verify the unpriced parts.'}`,
+  const reasons = [`Combat strategy: ${chosen.setup.label}. ${chosen !== rows[0] ? 'Kept from the last plan, as no other way is clearly faster.' : chosen.total ? 'Lowest estimated complete time among costed safe alternatives, counting the coins they use.' : 'Time comparison incomplete; verify the unpriced parts.'}`,
     ...(!current ? ['Current equipment: the conservative food estimate does not fit the encounter inventory.'] : []),
     describe(chosen), ...rows.filter(r => r !== chosen).slice(0, 3).map(describe),
     ...(chosen.setup.targets.length ? ['Training pace and later kit changes are phased forecasts; each phase is checked again against observed levels and possessions.'] : []),
     ...(unknown.length && chosen.total ? [`Not fully compared: ${unknown.slice(0, 3).map(r => r.setup.label).join('; ')}; missing travel, supply or earning time.`] : [])];
-  const action: CandidateAction | null = chosen.action ? { ...chosen.action, executionStep: chosen.actual.step,
+  const action: CandidateAction | null = chosen.action ? { ...chosen.action, trains: trains(chosen), executionStep: chosen.actual.step,
     reasons: [...chosen.action.reasons, ...reasons] } : null;
   return { ...chosen.actual, action, preparationMinutes: chosen.preparation, encounter: { work: chosen.setup.fight, reasons,
     uncertain: unknown.length > 0 || chosen.setup.targets.length > 0 } };

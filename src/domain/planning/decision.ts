@@ -1,5 +1,5 @@
 import type { CandidateRow, CommittedDecision,CostExpression, ExpectedEffect, Minutes, ObjectiveEvaluation, PlannerModel, PlanningSnapshot, Projection } from './contracts';
-import { comparableKnown, exactCost, noTime, sumExpressions, sumMinutes, totalCost, validActionCost, validExpression, validMinutes } from './cost';
+import { comparableKnown, exactCost, noTime, sumExpressions, sumMinutes, SWITCH_THRESHOLD, totalCost, validActionCost, validExpression, validMinutes } from './cost';
 import { coherentSkillXp, levelForXp, xpForLevel } from '../player/xp';
 import { observedResources, projectResources } from './resources';
 import { nameKey } from '../items/itemKey';
@@ -201,7 +201,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   if (!chosen) return null;
   const previous = options.previous;
   const incumbent = previous && sameSession(snapshot.scope, previous) ? scored.find(row => row.value.objectiveId === previous.objectiveId) : null;
-  const threshold = Math.min(.5, Math.max(0, options.switchThreshold ?? .12));
+  const threshold = Math.min(.5, Math.max(0, options.switchThreshold ?? SWITCH_THRESHOLD));
   const begun = incumbent && snapshot.quests[incumbent.value.objectiveId]?.state === 'IN_PROGRESS';
   const sharedUnknowns = incumbent && comparableKnown(incumbent.expression, chosen.expression);
   const incumbentMinutes = incumbent?.estimate ?? (sharedUnknowns ? incumbent.expression!.known : null);

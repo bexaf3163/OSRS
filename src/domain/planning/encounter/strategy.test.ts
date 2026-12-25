@@ -310,6 +310,19 @@ describe('complete encounter strategy comparison', () => {
       if (other) expect(xp(other[1], Number(other[2])), line).toBeGreaterThanOrEqual(xp(first, Number(level)));
     }
   });
+  it('keeps the way to win of the last plan until another one is clearly faster', () => {
+    // The Ides of Milk: a bow and a melee plan each looked faster in the other's body armour, 133 swaps in a row.
+    const input = fixture(20, 0), resolver = createTacticalResolver(input);
+    const trained = (attack: number, last?: string) => {
+      const minutes: Record<string, number> = { attack, strength: 100, defence: 1_000 };
+      return chooseEncounter({ ...input, ...(last ? { lastAction: { goalId: 'test', trains: last } as TacticalInput['lastAction'] } : {}) }, fight, 'test',
+        step => resolver.resolve(step, 'test'), (skill, target) => {
+          const candidate = prerequisiteTraining({ snapshot: input.snapshot, goalId: 'test', skill, target, prices: input.prices }), n = minutes[skill];
+          return candidate && { ...candidate, remaining: { fast: n, typical: n, slow: n, source: 'fixture' } };
+        }, 0)!.action!.trains;
+    };
+    expect([trained(95), trained(95, 'strength'), trained(80, 'strength'), trained(95, 'attack')]).toEqual(['attack', 'strength', 'attack', 'attack']);
+  });
   it('offers a weak character even training instead of one skill to an absurd level', () => {
     const weak = fixture(5, 0);
     const result = createTacticalResolver(weak).resolve(fight, 'test');
