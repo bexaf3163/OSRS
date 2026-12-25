@@ -52,7 +52,7 @@ describe('canonical decision and source isolation', () => {
 
   it('shows the training for later fights in the time of the quest and of all open quests', () => {
     // Dragon Slayer I was shown as 40 minutes and took 11 hours.
-    const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: id => (id === 'long' ? { ...evaluation(id, 40), ahead: () => ({ order: 0, shown: 600 }), together: 30 } : evaluation(id, 20)), remaining: () => minutes(100) };
+    const model: PlannerModel = { objectiveIds: ['long', 'short'], evaluate: id => (id === 'long' ? { ...evaluation(id, 40), ahead: () => ({ order: 0, shown: 600 }), together: () => 30 } : evaluation(id, 20)), remaining: () => minutes(100) };
     // Its own fight's skills take 30 min less when they are trained together.
     const rows = decide(snapshot(), model)!.candidates!;
     expect(rows.find(row => row.id === 'long')!.minutes).toBe(610);

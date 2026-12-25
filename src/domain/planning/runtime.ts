@@ -6,7 +6,7 @@ import { combatAuditJson } from '../../data';
 import type { PriceView } from '../market/quotes';
 import type { TradeRestriction } from '../market/tradeRestriction';
 import type { Progress } from '../../types';
-import type { CommittedDecision, PlanningSnapshot, Projection } from './contracts';
+import type { CommittedDecision, ObjectiveEvaluation, PlanningSnapshot, Projection } from './contracts';
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
 import { questCatalogue, questExecutionSteps, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
@@ -165,11 +165,14 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   // Every projected quest asks for its fights again; the answer reads only the observed snapshot, so once per fight a decision.
   const toWin = new Map<string, ToWin>();
   const slayerNeeded = Math.max(0, ...catalogue.filter(q => snapshot.quests[q.id]?.state !== 'COMPLETED').map(q => q.requirements.skills.slayer ?? 0));
-  const trainingToWin = (step: Step, goal: QuestFact): ToWin => {
-    if (!toWin.has(step.id)) toWin.set(step.id, trainingToWinFresh(step, goal));
-    return toWin.get(step.id)!;
+  // `finer` has only the ways with uneven levels or just a new weapon. Only the chosen goal's shown time asks for it: for every goal it
+  // made F2P decisions 20% longer.
+  const trainingToWin = (step: Step, goal: QuestFact, finer = false): ToWin => {
+    const key = `${step.id}|${finer}`;
+    if (!toWin.has(key)) toWin.set(key, trainingToWinFresh(step, goal, finer));
+    return toWin.get(key)!;
   };
-  const trainingToWinFresh = (step: Step, goal: QuestFact): ToWin => {
+  const trainingToWinFresh = (step: Step, goal: QuestFact, finer: boolean): ToWin => {
     const stats = snapshot.combat?.stats;
     const required = stats ? Object.entries(viaMelee(questSkillTargets(goal, [step]), s => stats[s] ?? 1)).filter(([skill, min]) => (stats[skill] ?? 0) < min) : [];
     const own = afterOwnLevels(observed, required, stats ?? {}), trained = own.projection;
@@ -177,26 +180,35 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     // Only a time, never an action: reused across decisions while the fight state stays (laterFightKey).
     const memo = toWinMemo.get(prices) ?? new Map<string, ToWin>();
     toWinMemo.set(prices, memo);
-    const key = `${slayerNeeded}|${laterFightKey(step, after, ironman)}`;
+    const key = `${finer}|${slayerNeeded}|${laterFightKey(step, after, ironman)}`;
     if (memo.has(key)) return memo.get(key)!;
-    const times = evaluateSetups(encounterSetups(step, after, prices, ironman, { uneven: true }), snapshot,
+    const times = evaluateSetups(encounterSetups(step, after, prices, ironman, { uneven: finer }), snapshot,
       // shortcut: Strength is timed with today's Attack here; attackFirst made the Members route 10 h longer (494 h), retry with a better goal order.
       setup => {
         const time = sumMinutes(setup.targets.map(target => trainingCost(target.skill, target.level, trained)));
-        return time && { time, uneven: setup.uneven, targets: setup.targets, gp: setup.kit.reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0) };
+        return time && { time, targets: setup.targets, gp: setup.kit.reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0) };
       },
       ({ time }) => ({ train: time.typical, total: time.typical }));
-    const even = times.filter(way => !way.uneven), row = even.length ? even.reduce((a, b) => (b.time.typical < a.time.typical ? b : a)) : null;
-    // Slayer trained for other quests gives melee XP: Secrets of the North trained melee for 24 h that Slayer 74 gives for free.
-    const later = row && slayerNeeded > (observed.levels?.slayer ?? 1) ? afterOwnLevels(observed, [...required, ['slayer', slayerNeeded]], stats ?? {}).projection : null;
-    const cheaper = later && sumMinutes(row!.targets.map(target => trainingCost(target.skill, target.level, later)));
-    // Trained together, the levels take less than one by one; the quickest way's share counts for every way.
     const shareOf = (way: { time: Minutes; targets: EncounterSetup['targets'] }) => {
       const together = trainedTogether(way.targets, trained, trainingCost);
       return together && way.time.typical ? together.typical / way.time.typical : 1;
     };
-    const best = row && { time: row.time, share: shareOf(row), wasted: cheaper ? Math.max(0, row.time.typical - cheaper.typical) : 0,
-      ways: times.map(way => way.uneven ? { ...way, share: shareOf(way) } : way) };
+    if (finer) {
+      // The share follows the levels, not the kit. It is the slow part, so only the 2 sets of levels with the least training get it.
+      const levelsOf = (way: typeof times[number]) => JSON.stringify(way.targets);
+      const quickest = [...new Set([...times].sort((a, b) => a.time.typical - b.time.typical).map(levelsOf))].slice(0, 2);
+      const shares = new Map(quickest.map(levels => [levels, shareOf(times.find(way => levelsOf(way) === levels)!)]));
+      const ways = times.flatMap(way => shares.has(levelsOf(way)) ? [{ ...way, share: shares.get(levelsOf(way)) }] : []);
+      const all = ways.length ? { time: ways[0].time, share: 1, wasted: 0, ways } : null;
+      memo.set(key, all);
+      return all;
+    }
+    const row = times.length ? times.reduce((a, b) => (b.time.typical < a.time.typical ? b : a)) : null;
+    // Slayer trained for other quests gives melee XP: Secrets of the North trained melee for 24 h that Slayer 74 gives for free.
+    const later = row && slayerNeeded > (observed.levels?.slayer ?? 1) ? afterOwnLevels(observed, [...required, ['slayer', slayerNeeded]], stats ?? {}).projection : null;
+    const cheaper = later && sumMinutes(row!.targets.map(target => trainingCost(target.skill, target.level, later)));
+    // Trained together, the levels take less than one by one; the quickest way's share counts for every way.
+    const best = row && { time: row.time, share: shareOf(row), wasted: cheaper ? Math.max(0, row.time.typical - cheaper.typical) : 0, ways: times };
     // shortcut: clearing at 2,000 keys only loses reuse over a whole route; replace with an LRU if it shows in a profile.
     if (memo.size >= 2000) memo.clear();
     memo.set(key, best);
@@ -261,19 +273,24 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           });
           const remaining = new Set(remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id]).map(step => step.id));
           // No encounter metadata is not proof of safe combat. A validated cursor may retire an earlier known encounter.
-          let trainFirst: Minutes | null = null, wasted = 0, together = 0;
+          let trainFirst: Minutes | null = null, wasted = 0, together: ObjectiveEvaluation['together'];
+          const shownFor = (fight: Step, finer: boolean) => { const win = trainingToWin(fight, goal, finer); return win ? shownToWin(win, fight, goal) : Infinity; };
+          const shownBest = (fight: Step, chosen?: boolean) => Math.min(shownFor(fight, false), chosen ? shownFor(fight, true) : Infinity);
           const met = fights.length > 0 && fights.filter(fight => remaining.has(fight.id)).every(fight => {
             const frame = tactical.resolve(fight, goal.id);
             // A later fight is prepared when it is reached, with kit the quest hands over on the way (a maze key, a shield):
             // a modelled, safe way to win it is the proof now. The current one, still buying its kit, is proven when the current
             // levels and gear already win it: the purchases are then the whole preparation, and they are priced. When they do
             // not, the cheapest training to a winning setup joins the preparation and is priced with it.
+            // The plan chosen now trains evenly and buys its whole kit; the shown time takes the shorter way of trainingToWin here too.
+            const planned = frame.encounter && frame.action?.trains && frame.preparationMinutes?.typical;
+            if (planned) together = chosen => chosen ? Math.max(0, planned - shownFor(fight, true)) : 0;
             if (frame.action === null || frame.encounter || laterFight(fight, goal)) return frame.action === null || !!frame.encounter || winnable(fight);
             if (winnable(fight, true)) return true;
             const win = trainingToWin(fight, goal);
             trainFirst = win?.time ?? null;
             wasted = win?.wasted ?? 0;
-            together = win ? win.time.typical - shownToWin(win, fight, goal) : 0;
+            together = chosen => win ? win.time.typical - shownBest(fight, chosen) : 0;
             return trainFirst !== null;
           });
           const dangers = [...remaining].filter(id => DANGER.has(id));
@@ -281,9 +298,9 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           const regenerating = fights.some(fight => remaining.has(fight.id) && modelsRegeneration(fight));
           const proven = (key: string) => (ASSESSED.has(key) && met) || (key === 'regeneration' && met && regenerating) || (ESCAPABLE.has(key) && escaped);
           return {
-            ahead: () => {
-              const later = fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal)).map(fight => ({ fight, win: trainingToWin(fight, goal) }));
-              return { order: Math.max(0, ...later.map(t => t.win?.time.typical ?? 0)), shown: Math.max(0, ...later.map(t => t.win ? shownToWin(t.win, t.fight, goal) : 0)) };
+            ahead: chosen => {
+              const later = fights.filter(fight => remaining.has(fight.id) && laterFight(fight, goal));
+              return { order: Math.max(0, ...later.map(fight => trainingToWin(fight, goal)?.time.typical ?? 0)), shown: Math.max(0, ...later.map(fight => shownBest(fight, chosen)).filter(Number.isFinite)) };
             },
             together, wasted, fightTraining: (trainFirst as Minutes | null)?.typical, action: frame.action, minutes: trainFirst ? sumMinutes([frame.preparationMinutes, trainFirst]) : frame.preparationMinutes,
             ...(frame.encounter ? { executionStep: frame.step, reasons: frame.encounter.reasons, uncertain: frame.encounter.uncertain } : {}),

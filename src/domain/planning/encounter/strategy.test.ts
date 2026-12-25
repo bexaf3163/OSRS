@@ -688,7 +688,11 @@ describe('a shield the fight must wear', () => {
     const levels = (s: ReturnType<typeof ways>[number]) => ['attack', 'strength', 'defence'].map(k => s.targets.find(t => t.skill === k)?.level ?? 55).join('/');
     const spare = ways(false).filter(s => levels(s) === '60/60/60').map(s => s.step.itemsRequired!.filter(i => gearByName.get(nameKey(i.nameEn))?.slot === 'weapon').map(i => i.nameEn).join('+'));
     expect(spare).toContain('Dragon scimitar+Dragon mace+Dragon dagger');
-    expect([ways(false).some(s => s.uneven), new Set(ways(true).filter(s => s.uneven).map(levels))]).toEqual([false, new Set(['61/61/60', '61/60/60'])]);
+    const weaponOnly = ways(true).filter(s => s.kit.every(a => a.slot === 'weapon')).map(levels);
+    expect(ways(true).map(levels)).toContain('61/60/60');
+    // In the worn rune armour, without 488,000 gp of dragon pieces.
+    expect(weaponOnly).toContain('63/63/55');
+    expect(ways(false).map(levels)).not.toContain('61/60/60');
   }, 30_000);
   it('brings enough runes for a spell fight at a low Magic level', async () => {
     // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.

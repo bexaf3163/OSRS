@@ -143,10 +143,10 @@ export interface ObjectiveEvaluation {
   comparisonCost?: CostExpression;
   /** Minutes of training for a later fight of this goal, which `cost` leaves out: other quests wait for it too.
    *  `order` ranks the goals and `shown` is the closer time for the player: ranking by it made the Members route 10 h longer (494 h).
-   * A function, because only goals that are compared need it. */
-  ahead?: () => { order: number; shown: number };
+   * A function, because only goals that are compared need it; `chosen` asks for the closest time. */
+  ahead?: (chosen?: boolean) => { order: number; shown: number };
   /** Minutes the shown time drops because the training to win this fight is done together, less the coins its kit takes: Strength 1 and Attack 20 to 45 alone took 25 h, not 8. */
-  together?: number;
+  together?: (chosen?: boolean) => number;
   /** Minutes of fight training that the Slayer other open goals need gives for free: the goal is better after it. */
   wasted?: number;
   /** The part of cost.prepare that trains for its fight. PlannerModel.remaining leaves it out, so a second goal is compared without it. */

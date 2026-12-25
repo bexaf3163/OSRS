@@ -32,8 +32,6 @@ export interface EncounterSetup {
   fight: Minutes;
   /** The observed kit and levels as they are. */
   current?: true;
-  /** Skills to different levels, for the shown time only: as real plans they made F2P accounts slower. */
-  uneven?: true;
 }
 
 /** The same fight/eating accounting for observed and hypothetical setups; no second DPS formula. */
@@ -323,7 +321,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // The adviser ranks an amulet by damage alone, so the best all-round one is a kit of its own: with a Dragon mace in hand
   // the Amulet of power left the kit that needed its defence, and the plan trained for 5 hours instead.
   const allRound = ({ attack, defence, strength }: GearPiece) => strength + Math.max(attack.stab, attack.slash, attack.crush) + Math.min(defence.stab, defence.slash, defence.crush);
-  const neck = current ? undefined : allowed(adviseGear({ allCoins: true, levels: stats, gear: { ...gear, equipment: gear.equipment!.filter((p) => p.slot !== 'amulet' && p.slot !== 'neck') },
+  const neck = current || options.uneven ? undefined : allowed(adviseGear({ allCoins: true, levels: stats, gear: { ...gear, equipment: gear.equipment!.filter((p) => p.slot !== 'amulet' && p.slot !== 'neck') },
     owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }).choices.filter((a) => a.slot === 'neck'))
     .filter((a) => a.how === 'wear' || (a.cost !== null && withinMeans(a.cost, coinsOf(snapshot.player).total ?? 0, EARN_CAP[snapshot.scope.mode])))
     .sort((a, b) => allRound(b.item) - allRound(a.item) || (a.cost ?? 0) - (b.cost ?? 0))[0];
@@ -335,7 +333,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   kits.push(...necks);
   // The coins also pay for the food and potions of the fight: the kit they buy beside those is offered too. Without it every
   // earning trip opened dearer gear and another trip (The Fremennik Isles: 161,000, then 308,000, then 576,000 gp).
-  const supplied = current ? null : forecast(armed, stats, wearing(base, bundles[0].map(a => a.item)), bundles[0], '', [], protection, members, undefined, questsDone);
+  const supplied = current || options.uneven ? null : forecast(armed, stats, wearing(base, bundles[0].map(a => a.item)), bundles[0], '', [], protection, members, undefined, questsDone);
   const reserve = (supplied?.step.itemsRequired ?? []).filter(i => !i.equip)
     .reduce((n, i) => n + Math.max(0, Number(i.amount) - (heldOf(snapshot.player, i.nameEn).total ?? 0)) * (prices.buy(i.nameEn)?.price ?? 0), 0);
   const coins = coinsOf(snapshot.player).total ?? 0, spent = bundles[0].reduce((n, a) => n + (a.how === 'buy' ? a.cost ?? 0 : 0), 0);
@@ -346,7 +344,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const xp = Object.fromEntries(Object.entries(snapshot.xp).flatMap(([id, x]) => x.known ? [[id, x.value]] : []));
   const names = (kit: readonly GearAction[]) => kit.map(a => a.item.name).join(' + ');
   const seen = new Set<string>(), result: EncounterSetup[] = current ? [current] : [];
-  for (const kit of kits) {
+  for (const kit of options.uneven ? [] : kits) {
     if (kit.some(a => a.source.kind === 'ge' && ironman !== false)) continue;
     const key = keyOf(kit);
     if (seen.has(key)) continue;
@@ -368,7 +366,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // A bow user's own upgrade, compared like a kit: the bow the Ranged level unlocks (rangedLoadout) and the strongest arrows each bow
   // fires. Bounded: the current bow or that one, with the current arrows, the strongest or the
   // strongest owned; training is compared above. A bow without arrows is compared too, beside the melee stand-in.
-  if ((bow || ownBow) && !taken.has('weapon')) {
+  if ((bow || ownBow) && !taken.has('weapon') && !options.uneven) {
     const held = base.equipment!.find(p => p.slot === 'weapon')?.name, quiver = base.equipment!.find(p => p.slot === 'ammo')?.name;
     const unlocked = rangedNeeds(snapshot.player, prices).flatMap(n => n.type === 'item' && shootsOnly(gearPieceByName(n.name)) ? [n.name] : [])[0] ?? held ?? ownBow!;
     for (const name of new Set([(bow ? held : ownBow)!, unlocked])) for (const arrow of new Set([quiver, arrowsFor(name)[0], ownArrows(name, snapshot.player)])) {
@@ -395,31 +393,44 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // A safe level can still overflow the bag with food (quest items, a spare weapon): then the worn kit's level bounds nothing,
     // and a higher level wins in a stronger kit or the worn one (Perilous Moons in rune and dragon: safe at 85, food fits at 86).
     const plainRow = plain ? even(plain, base, []) : null;
-    const unlocked = (level: number, less?: Less) => {
-      const kit = fullKit(advice(raised(level, less)));
+    const unlocked = (level: number, less?: Less, weaponOnly = false) => {
+      const kit = fullKit(advice(raised(level, less))).filter(a => !weaponOnly || a.slot === 'weapon');
       if (kit.some(a => a.source.kind === 'ge' && ironman !== false)) return null;
       // Its two-handed weapon can lose where the worn weapon and a shield win: Perilous Moons was planned at 66 (35 h) and won at 61.
       const shielded = fit(kit.filter(a => !a.item.twoHanded));
-      return kit.length ? even(level, wearing(base, kit.map(a => a.item)), kit, less) ?? (shielded.length < kit.length ? even(level, wearing(base, shielded.map(a => a.item)), shielded, less) : null) : plainRow ? null : even(level, base, [], less);
+      return kit.length ? even(level, wearing(base, kit.map(a => a.item)), kit, less) ?? (shielded.length < kit.length ? even(level, wearing(base, shielded.map(a => a.item)), shielded, less) : null)
+        : plainRow || weaponOnly ? null : even(level, base, [], less);
     };
-    let low = Math.min(...melee.map(skill => stats[skill])) + 1, high = plainRow ? plain! : 99, found = unlocked(high);
-    while (found && low < high) {
-      const mid = Math.floor((low + high) / 2), row = unlocked(mid);
-      if (row) { high = mid; found = row; } else low = mid + 1;
-    }
-    for (const row of [plainRow, found]) if (row) result.push(row);
-    // The real plan stops a skill earlier: Perilous Moons was timed for 61 in all three and won at 60/57/57.
-    if (options.uneven && found) for (const skills of UNEVEN.filter(set => set.every(skill => melee.includes(skill)))) {
-      let from = Math.min(...skills.map(skill => stats[skill]!)), to = low, least: EncounterSetup | null = null;
+    /** The lowest level from `from` below `to` that wins, or null. */
+    const lowest = (from: number, to: number, at: (level: number) => EncounterSetup | null) => {
+      let best: { level: number; row: EncounterSetup } | null = null;
       while (from < to) {
-        const mid = Math.floor((from + to) / 2), row = unlocked(low, { skills, level: mid });
-        if (row) { to = mid; least = row; } else from = mid + 1;
+        const level = Math.floor((from + to) / 2), row = at(level);
+        if (row) { to = level; best = { level, row }; } else from = level + 1;
       }
-      if (least) result.push({ ...least, uneven: true });
+      return best;
+    };
+    const start = Math.min(...melee.map(skill => stats[skill])) + 1, high = plainRow ? plain! : 99;
+    const search = (weaponOnly = false) => {
+      const row = unlocked(high, undefined, weaponOnly);
+      return row && (lowest(start, high, level => unlocked(level, undefined, weaponOnly)) ?? { level: high, row });
+    };
+    const found = search();
+    if (!options.uneven) for (const row of [plainRow, found?.row]) if (row) result.push(row);
+    // The real plan stops a skill earlier and buys less: Perilous Moons was timed for 61 in all three with 628,000 gp of dragon
+    // armour, and won at 60/57/57 in the worn rune armour with a new weapon.
+    // With `uneven` only these ways are returned, for the shown time: as real plans they made F2P accounts slower.
+    if (options.uneven) for (const weaponOnly of [false, true]) {
+      const top = weaponOnly ? search(true) : found;
+      if (top && weaponOnly) result.push(top.row);
+      if (top) for (const skills of UNEVEN.filter(set => set.every(skill => melee.includes(skill)))) {
+        const less = lowest(Math.min(...skills.map(skill => stats[skill]!)), top.level, level => unlocked(top.level, { skills, level }, weaponOnly));
+        if (less) result.push(less.row);
+      }
     }
   }
   // Relevant wearable unlocks: train only the skill the existing advisor says is missing, then re-evaluate that kit.
-  for (const lock of options.weapon ? [] : picked.locked) {
+  for (const lock of options.weapon || options.uneven ? [] : picked.locked) {
     if (lock.missing.length !== 1 || lock.missing[0].kind !== 'skill') continue;
     const missing = lock.missing[0];
     if (!melee.includes(missing.skill)) continue;
@@ -438,5 +449,5 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     return { ...setup, label: `${before.map((t) => `Train ${t.skill === 'prayer' ? 'Prayer' : 'Magic'} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
   });
   // Unless owned gear already wins, the other owned weapons are tried as they are: Monkey Madness II trained 14 h for Sulphur blades, and an Arkan blade won at once.
-  return setups.every((s) => s.targets.length || s.kit.some((a) => a.how !== 'wear')) ? [...setups, ...rivals.flatMap((weapon) => setupsFor(step, snapshot, prices, ironman, { ...options, weapon }))] : setups;
+  return !options.uneven && setups.every((s) => s.targets.length || s.kit.some((a) => a.how !== 'wear')) ? [...setups, ...rivals.flatMap((weapon) => setupsFor(step, snapshot, prices, ironman, { ...options, weapon }))] : setups;
 }
