@@ -12,7 +12,7 @@ import { foodBags, prayerPotions, tripBrews, tripRoom, estimateStepFights, type 
 import { BAG_SLOTS } from '../prep/prepPlan';
 import { equippedBySlot, gearData } from '../combat/gearAdvisor';
 import { readinessVerdict } from './readinessVerdict';
-import { coherentSkillXp, levelForXp, xpForLevel } from '../player/xp';
+import { coherentSkillXp, levelForXp, sideXp, xpForLevel } from '../player/xp';
 
 /** One composition of the existing kit, fight and readiness calculators for both UI and planning. */
 export function assessStepReadiness(input: {
@@ -48,7 +48,8 @@ const FIGHT_SKILLS = [...MELEE, 'ranged', 'magic'];
 export function trainedCombatStats(stats: PlayerStats, skill: string, level: number, xp: Readonly<Record<string, number>> = {}): PlayerStats {
   const start = coherentSkillXp(xp[skill], stats[skill]) ? xp[skill] : xpForLevel(Math.min(99, stats[skill] + 1)) - 1;
   const hpStart = coherentSkillXp(xp.hitpoints, stats.hitpoints) ? xp.hitpoints : xpForLevel(stats.hitpoints);
-  const hpXp = Math.floor(Math.max(0, xpForLevel(level) - start) * 1.33 / 4);
+  // Magic from enchanting gives no Hitpoints: While Guthix Sleeps asked for Magic 84, then 87, then 89, 30 h in all.
+  const hpXp = Math.floor(sideXp(skill, xpForLevel(level) - start).hitpoints ?? 0);
   return { ...stats, [skill]: level, hitpoints: Math.max(stats.hitpoints, levelForXp(Math.min(200_000_000, hpStart + hpXp))) };
 }
 

@@ -204,6 +204,10 @@ describe('complete encounter strategy comparison', () => {
     expect(slow.encounter?.reasons.join(' ')).toContain('Mithril scimitar');
     expect(fast.preparationMinutes!.typical).toBeLessThan(slow.preparationMinutes!.typical);
   });
+  it('expects no Hitpoints from Magic training, which enchanting and alchemy give', () => {
+    const stats = { attack: 65, strength: 65, defence: 65, hitpoints: 66, magic: 78, ranged: 1, prayer: 70 };
+    expect([trainedCombatStats(stats, 'magic', 84), trainedCombatStats(stats, 'attack', 75)].map(s => s.hitpoints)).toEqual([66, 69]);
+  });
   it('uses only the selected skill and its damage-earned HP; a one-level-short forecast is not certified', () => {
     const input = fixture(20, 0), stats = input.snapshot.combat!.stats!, gear = input.snapshot.combat!.gear!;
     const xp = { attack: xpForLevel(20), hitpoints: xpForLevel(20) };
