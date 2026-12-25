@@ -156,7 +156,8 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
     const costExpression = value.comparisonCost ?? exactCost(cost);
     const futureExpression = model.remainingExpression?.(executable ? after : projection) ?? exactCost(future);
     const followingObjectiveId: string | undefined = undefined;
-    return [{ value, estimate: sumMinutes([cost, future]), expression: sumExpressions([costExpression, futureExpression]), followingObjectiveId,
+    const oneStep = sumMinutes([cost, future]);
+    return [{ value, oneStep, estimate: oneStep, expression: sumExpressions([costExpression, futureExpression]), followingObjectiveId,
       after: executable ? after : null, cost, costExpression }];
   });
   // Beam search (brief 08): the second horizon re-estimates the whole remaining route once per pair, so only the best few
@@ -192,11 +193,13 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   // Owner 2026-12-16: the first Members hours reach the early quests before Grandmaster and heavy Master boss quests. A ready early quest,
   // or one it needs, with a known time wins while the whole route stays within EARLY_MARGIN of the fastest choice.
   const early = new Set(EARLY_GOALS.filter(id => ids.includes(id)).flatMap(id => model.prerequisitesFor?.(id, projection) ?? [id]));
-  const fastest = scored[0]?.estimate;
+  // One-step estimates for all: the beam's look one quest further is about 10% lower, so Nature Spirit (24 min) missed the
+  // margin that Perilous Moons (41 h) passed.
+  const fastest = Math.min(...scored.map(row => !priority(row.value) && row.oneStep?.typical || Infinity));
   // The shortest of them first: Perilous Moons (45 h) went before 5 short quests that A Taste of Hope needs.
   const own = (row: typeof scored[number]) => ownCost(row.value)[1] + (row.value.ahead?.().order ?? 0);
-  const preferred = fastest && !priority(scored[0].value) ? scored.filter(row => early.has(row.value.objectiveId)
-    && !priority(row.value) && row.estimate && row.estimate.typical <= fastest.typical * (1 + EARLY_MARGIN)).sort((a, b) => own(a) - own(b))[0] : undefined;
+  const preferred = scored.length && !priority(scored[0].value) ? scored.filter(row => early.has(row.value.objectiveId)
+    && !priority(row.value) && row.oneStep && row.oneStep.typical <= fastest * (1 + EARLY_MARGIN)).sort((a, b) => own(a) - own(b))[0] : undefined;
   let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? preferred ?? scored[0];
   if (!chosen) return null;
   const previous = options.previous;

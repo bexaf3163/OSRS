@@ -60,7 +60,7 @@ describe('canonical decision and source isolation', () => {
   });
 
   it('prefers a ready early Members quest within the margin of the fastest route', () => {
-    const model: PlannerModel = { objectiveIds: ['fast', 'A Taste of Hope'], evaluate: id => evaluation(id, id === 'fast' ? 2 : 20), remaining: () => minutes(0) };
+    const model: PlannerModel = { objectiveIds: ['fast', 'A Taste of Hope'], evaluate: id => evaluation(id, id === 'fast' ? 2 : 20), remaining: p => minutes((p.completed.has('fast') ? 0 : 2) + (p.completed.has('A Taste of Hope') ? 0 : 20)) };
     expect(decide(snapshot(), model)?.objectiveId).toBe('A Taste of Hope');
     expect(decide(snapshot(), { ...model, evaluate: id => evaluation(id, id === 'fast' ? 2 : 20, id === 'fast' ? 'QUEST' : 'VERIFY') })?.objectiveId).toBe('fast');
   });
@@ -72,6 +72,14 @@ describe('canonical decision and source isolation', () => {
     expect(decide(snapshot(), model)?.objectiveId).toBe('Forgettable Tale...');
   });
 
+  it('measures early quests by the same estimate, also those that the look-ahead leaves out', () => {
+    // Only the 4 best goals get the lower two-quest estimate: with it Perilous Moons (41 h) went before Nature Spirit (24 min).
+    const own: Record<string, number> = { a: 10, b: 10, c: 10, 'Perilous Moons': 100, 'Forgettable Tale...': 20 };
+    const saves: Record<string, number> = { a: 40, b: 40, c: 40, 'Perilous Moons': 30 };
+    const model: PlannerModel = { objectiveIds: Object.keys(own), evaluate: id => evaluation(id, own[id]),
+      remaining: p => minutes(1000 + Object.keys(own).reduce((n, id) => n + (p.completed.has(id) ? -(saves[id] ?? 0) : own[id]), 0) - (p.completed.size > 1 ? 200 : 0)) };
+    expect(decide(snapshot(), model)?.objectiveId).toBe('Forgettable Tale...');
+  });
   it('puts a goal later when Slayer for other goals gives its fight training for free', () => {
     const first = (wasted: number) => decide(snapshot(), { objectiveIds: ['fight', 'slayer'], evaluate: id => (id === 'fight' ? { ...evaluation(id, 100), wasted } : evaluation(id, 120)),
       remaining: p => minutes((p.completed.has('fight') ? 0 : 100) + (p.completed.has('slayer') ? 0 : 120)) })?.objectiveId;
