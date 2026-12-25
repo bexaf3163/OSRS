@@ -104,15 +104,16 @@ function computeRangedNeeds(state: PlayerState, prices?: PriceView | null): Meth
     const equipped = countWorn(wornItemsOf(state), n => nameKey(n) === nameKey(name)).count;
     return { name, held, equipped };
   });
-  // Reuse an adequate worn/owned stack. An unread stack is chosen like an absent one, and its step reads the bank first:
-  // the strongest unread arrow gave a player with 0 gp and 71 Bronze arrows the rate of Amethyst arrows.
+  // Reuse an adequate worn/owned stack. Unread compatible stock must settle before an absent stack can justify a purchase.
+  // Among unread stacks worth decides too: the strongest gave a player with 0 gp and 71 Bronze arrows the rate of Amethyst.
+  const unread = candidates.filter(o => o.held.bank === null), pool = unread.length ? unread : candidates;
   let arrow = candidates.find(o => o.equipped >= LOW_ARROWS || (o.held.total ?? 0) >= STARTER_ARROWS)
-    ?? [...candidates].sort((a, b) => (b.held.total ?? 0) - (a.held.total ?? 0)).find(o => (o.held.total ?? 0) > 0)
+    ?? [...pool].sort((a, b) => (b.held.total ?? 0) - (a.held.total ?? 0)).find(o => (o.held.total ?? 0) > 0)
     ?? candidates.find(o => o.name === 'Bronze arrow')!;
   const adequate = candidates.filter(o => o.equipped >= LOW_ARROWS || (o.held.total ?? 0) >= STARTER_ARROWS);
   const ammoBudget = cash !== null && budget !== null && arrowReserve !== null ? Math.min(cash, budget + STARTER_ARROWS * arrowReserve) : 0;
   // Review paid ammunition with a bow purchase or a needed refill, not an extra trip for every unlock.
-  const buy = (!adequate.length || !owned(bow)) ? candidates.filter(o =>
+  const buy = !adequate.length || (!unread.length && !owned(bow)) ? pool.filter(o =>
     o.held.presence !== 'PRESENT' && price(o.name) !== null && STARTER_ARROWS * price(o.name)! <= ammoBudget) : [];
   const minute = coinsPerMinute(prices, state.mode);
   const speed = Math.max(1, (stats.find(g => g.name === bow)?.speed ?? 4) - 1);
@@ -129,9 +130,9 @@ function computeRangedNeeds(state: PlayerState, prices?: PriceView | null): Meth
   if (keepCurrent) arrow = currentStack;
   else if (optionsByValue.length) arrow = optionsByValue[0];
   if (buy.includes(arrow) && budget !== null && arrowReserve !== null) budget = Math.max(0, budget - STARTER_ARROWS * Math.max(0, price(arrow.name)! - arrowReserve));
-  if (!adequate.length && !buy.length && candidates.every(o => (o.held.total ?? 0) === 0 && o.equipped === 0)) {
-    const priced = candidates.filter(o => price(o.name) !== null).sort((a, b) => price(a.name)! - price(b.name)!);
-    arrow = priced[0] ?? arrow;
+  if (!adequate.length && !buy.length && pool.every(o => (o.held.total ?? 0) === 0 && o.equipped === 0)) {
+    const priced = pool.filter(o => price(o.name) !== null).sort((a, b) => price(a.name)! - price(b.name)!);
+    arrow = priced[0] ?? unread.at(-1) ?? arrow;
   }
   // Armour through the one kit rule of every style: Ranged attack first, then total defence (studded beats hardleather at +8).
   const armour: MethodNeed[] = pickKit({
