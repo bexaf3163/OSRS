@@ -17,6 +17,7 @@ import type { useSnapshot } from './bridgeSnapshot';
 import type { useStepSending } from './bridgeSteps';
 
 const AUTOLAUNCH_KEY = STORAGE_KEYS.runeliteAutolaunch;
+const STATUS_RETRY_MS = 2_000;
 
 /** Auto-launch — once per app launch (in development StrictMode runs the effects twice). */
 let autoLaunchDone = false;
@@ -101,8 +102,11 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
     setState('connecting');
     let alive = true;
     let statusPoll = 0;
+    let streamOpen = false;
+    let retry: ReturnType<typeof setTimeout> | undefined;
     let questPointsPoll = 0;
     const refresh = (resync = false) => {
+      clearTimeout(retry);
       const seq = navSeq.current;
       const poll = ++statusPoll;
       questPointsPoll++; // A newer full status owns this fact too.
@@ -124,7 +128,10 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
       if (!s.online) {
         // A request timeout cannot override a live event delivered while it waited: the plugin is there, so ask again.
         if (!freshness.unchanged(ticket)) { refresh(resync); return; }
-        setState('offline'); forget(); return;
+        setState('offline'); forget();
+        // The event stream is still open, so the plugin is there: without this the app stayed offline until the next login.
+        if (streamOpen) retry = setTimeout(() => refresh(true), STATUS_RETRY_MS);
+        return;
       }
       const previous = liveIdentity.current;
       if (!s.inGame || (previous.player !== null && previous.player.toLowerCase() !== s.player?.toLowerCase())) clearCharacter();
@@ -236,7 +243,9 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
     };
     const handle = connectEvents(onEvent, (online) => {
       if (!alive) return;
+      streamOpen = online;
       if (!online) {
+        clearTimeout(retry);
         setState('offline');
         forget();
         return;
@@ -248,6 +257,7 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
     });
     return () => {
       alive = false;
+      clearTimeout(retry);
       freshness.reset();
       sessionEpoch.current++;
       handle.close();

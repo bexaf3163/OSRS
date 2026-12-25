@@ -69,14 +69,15 @@ const status = {
 };
 const posts: string[] = [];
 const fixtureRequests: { path: string; authorized: boolean }[] = [];
-let slowReplies = 2;
+let slowReplies = 3;
 const heartbeats = new Set<ReturnType<typeof setInterval>>();
 const bridge = http.createServer((req, res) => {
   fixtureRequests.push({ path: req.url ?? '', authorized: req.headers['x-osrs-path'] === '1' });
   if (fixtureRequests.length > 30) fixtureRequests.shift();
   if (req.headers['x-osrs-path'] !== '1') { res.writeHead(403).end(); return; }
   if (req.url === '/status') {
-    // The first replies come after the app's 1.5 s limit, as on a busy computer: the app must ask again and not stay on "Connecting".
+    // The first replies come after the app's 1.5 s limit, as on a busy computer: the app must ask again and not stay on
+    // "Connecting" or, for the third one with no event since, on "Offline".
     setTimeout(() => { res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(status)); }, slowReplies-- > 0 ? 2_000 : 0);
     return;
   }
