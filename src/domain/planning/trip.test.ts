@@ -21,8 +21,8 @@ describe('shared full-trip cost', () => {
     expect(ground.fast * 60).toBeCloseTo(24 / (2 / 0.6), 5);
     expect(ground.source).toContain('the last 4 tiles (door or stairs) are an allowance');
     expect(upstairs.fast).toBeGreaterThan(ground.fast);
-    // A route the search could not get near stays unknown.
-    expect(createWalkingCosts(scope, [batch(3000, 3002), { ...near(point(3050)), routes: [{ status: 'UNKNOWN', source: 'x', tiles: null, path: [], reason: 'far' }] }])(point(3000), point(3050))).toBeNull();
+    // Members places are off the walking map: a labelled straight line with a wide range, as no plan had a time without it.
+    expect(createWalkingCosts(scope, [batch(3000, 3002), { ...near(point(3050)), routes: [{ status: 'UNKNOWN', source: 'x', tiles: null, path: [], reason: 'far' }] }])(point(3000), point(3050))).toMatchObject({ fast: 0.25, typical: 0.5, slow: 1, source: expect.stringContaining('straight line') });
   });
 
   it('includes initial preparation, bank, exchange, work and return legs exactly once', () => {

@@ -39,6 +39,14 @@ describe('verified surface subset routing', () => {
     expect(route).toMatchObject({ status: 'UNKNOWN', tiles: null, path: [], nearest: { tiles: 3, gap: 0 } });
   });
 
+  it('starts below an upper floor and above a dungeon, as an allowance only', () => {
+    // After a quest that ended upstairs in Lumbridge Castle no place had a walking time.
+    const grid = synthetic();
+    for (const x of [0, 1, 2]) grid.set(x, 1, 2);
+    const topology = grid.topology(), [upstairs] = walkRoutes(topology, { ...point(0, 1), plane: 1 }, [point(3, 1)]);
+    expect(upstairs).toMatchObject({ status: 'UNKNOWN', tiles: null, path: [], nearest: { tiles: 3, gap: 0 } });
+    expect(walkRoutes(topology, point(0, 6401), [point(3, 6401)])[0].nearest).toEqual({ tiles: 3, gap: 0 });
+  });
   it('does not fabricate entrances, transports, paths across unknown regions or unreachable elapsed time', () => {
     const grid = synthetic(), topology = grid.topology();
     const routes = walkRoutes(topology, point(1, 1), [point(2, 1), point(70, 1), { ...point(1, 1), plane: 1 }]);

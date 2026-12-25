@@ -77,6 +77,10 @@ describe('S40: the bank is chosen by its walk, never by straight-line distance',
     expect(usedBank(minute)).toBe('first');
   });
 
+  it('finds a bank from an upper floor', () => {
+    // Upstairs in Lumbridge Castle, everything kept in a bank made the time unknown.
+    expect(preparationTime(frame(lines), { ...origin, plane: 1 }, () => minute)).not.toBeNull();
+  });
   it('a bank behind a barrier (long detour) or with no route loses to a reachable one', () => {
     expect(usedBank({ fast: 60, typical: 60, slow: 60, source: 'detour' })).not.toBe('first');
     expect(usedBank(null)).not.toBe('first');

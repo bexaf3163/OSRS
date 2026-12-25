@@ -8,7 +8,7 @@ import { boughtFirst } from '../prep/prepPlan';
 import { withYou, type WorldPoint } from '../player/playerState';
 import { costTrip, type TripStop } from './trip';
 import { noTime, sumMinutes } from './cost';
-import { BANKS, dist } from '../travel/travel';
+import { BANKS, bankTiles } from '../travel/travel';
 import { BANK_SECONDS } from '../travel/bankTrip';
 
 // shortcut: shops and the exchange reuse the bank's service seconds; replace with measured visit times (brief 10).
@@ -64,8 +64,9 @@ export function preparationTime(
   }
   if (banked) {
     // The bank is chosen by its walk (shared worker routes), never by straight-line distance: a bank across a river or wall
-    // must not win, and a bank with no route is skipped (S40). shortcut: only the 3 nearest by straight line are walked.
-    const near = BANKS.filter(bank => bank.plane === origin.plane).sort((a, b) => dist(origin, a) - dist(origin, b)).slice(0, 3)
+    // must not win, and a bank with no route is skipped (S40). shortcut: only the 3 nearest by straight line and stairs are walked.
+    // Banks on other floors count: upstairs in Lumbridge Castle, everything kept in a bank made the time unknown.
+    const near = [...BANKS].sort((a, b) => bankTiles(origin, a) - bankTiles(origin, b)).slice(0, 3)
       .map(bank => ({ bank, minutes: walk(origin, { x: bank.x, y: bank.y, plane: bank.plane }) }))
       .filter(row => row.minutes).sort((a, b) => a.minutes!.typical - b.minutes!.typical)[0]?.bank;
     if (!near) return null;

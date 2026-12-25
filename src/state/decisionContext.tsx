@@ -2,7 +2,7 @@
 // from here. It is recomputed only when the facts it reads change (levels, items, quests, prices, marks, the owner's goal), and
 // the previous decision is kept so a running objective stays sticky instead of being re-ranked from scratch.
 import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { createWalkingCosts } from '../domain/planning/trip';
+import { createWalkingCosts, MAX_LEGS } from '../domain/planning/trip';
 import { acceptsDecision, type DecisionStamp } from '../domain/planning/scope';
 import type { WorldPoint } from '../domain/player/playerState';
 import type { PlanningSnapshot } from '../domain/planning/contracts';
@@ -180,7 +180,8 @@ function useLegRoutes(snapshot: PlanningSnapshot | null, missed: readonly Leg[],
     if (!snapshot || !missed.length) return;
     const scope = snapshot.scope;
     if (asked.current.revision !== scope.snapshotRevision) asked.current = { revision: scope.snapshotRevision, legs: new Set() };
-    const fresh = missed.filter(leg => !asked.current.legs.has(legKey(leg.from, leg.to)));
+    // A larger request is refused as a whole, and with teleport landings a Members plan can ask for more legs than that.
+    const fresh = missed.filter(leg => !asked.current.legs.has(legKey(leg.from, leg.to))).slice(0, MAX_LEGS);
     if (!fresh.length) return;
     for (const leg of fresh) asked.current.legs.add(legKey(leg.from, leg.to));
     void requestTripRoutes({ ...scope, revision: scope.snapshotRevision }, fresh.map(leg => ({ origin: leg.from, stops: [{ at: leg.to }] })), () => latest.current)

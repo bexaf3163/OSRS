@@ -2,19 +2,19 @@
 // would answer it (earn coins, buy, equip, withdraw, gather, train to the target, do the quest step and take its rewards), and the next
 // decision is made from the new state. It fails when the planner stops at a check (VERIFY or MANUAL_WAIT) or does not finish the 24 F2P
 // quests. Run: npm run gate:f2p (about ten minutes; not part of npm test).
-// Fixed inputs keep it repeatable: the GE prices of tests/fixtures/gePrices.json, earning at a cowhide rate, straight-line walking. The
+// Fixed inputs keep it repeatable: the GE prices of tests/fixtures/gePrices.json, earning at a cowhide rate. The
 // game is simplified: training reaches its target at once (melee adds its Hitpoints XP), purchases land in the bag, rewards come with
 // the last step, and an item a later step takes "from step X" is in the bag after X. Turns whose remaining time is UNKNOWN are known debt:
 // the gate fails when they rise above UNKNOWN_TIME_DEBT; lower it as it shrinks, never raise it.
 import { expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { allSteps, itemById, rangedGearJson, stepsFor } from '../../src/data';
+import { allSteps, itemById, rangedGearJson, stepsFor, worldRoutingJson } from '../../src/data';
 import { FOODS } from '../../src/data/threats';
-import { buildPlayerState, type PlayerState } from '../../src/domain/player/playerState';
+import { buildPlayerState, type PlayerState, type WorldPoint } from '../../src/domain/player/playerState';
 import { toolFamilyOf } from '../../src/domain/items/toolTiers';
 import { emptyProgress } from '../../src/domain/persistence/progress';
 import { questCatalogue } from '../../src/domain/planning/catalogue';
-import type { CommittedDecision, Minutes, PlanningSnapshot } from '../../src/domain/planning/contracts';
+import type { CommittedDecision, DecisionScope, Minutes, PlanningSnapshot } from '../../src/domain/planning/contracts';
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
 import { bestEarnRate, earnAction, earnTarget, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
 import { herbRun } from '../../src/domain/training/cropRuns';
@@ -29,7 +29,8 @@ import { ctxOf, fakePrices, fakeSnap } from '../funding/helpers';
 import type { GameMode, Step } from '../../src/types';
 import { SKILL_NAMES } from '../../src/domain/training/skillTrack';
 import { scopeCheck } from '../../src/domain/training/methodRates';
-import { isUnderground } from '../../src/domain/travel/map';
+import { collisionSubset, walkRoutes } from '../../src/domain/travel/worldRouting';
+import { createWalkingCosts } from '../../src/domain/planning/trip';
 
 // TRAINING_SCOPE_VERIFY=N recomputes every Nth training forecast reused across states and fails on any difference (CI checks a sample).
 scopeCheck.every = Number(process.env.TRAINING_SCOPE_VERIFY) || 0;
@@ -51,12 +52,23 @@ const recipeItems = (Object.values(JSON.parse(readFileSync('src/data/generated/p
   .concat((JSON.parse(readFileSync('src/data/authored/trainingMethods.json', 'utf8')).methods as { needs?: { type: string; name?: string; anyOf?: string[] }[] }[])
     .flatMap(m => (m.needs ?? []).flatMap(n => (n.type === 'item' && n.name ? [n.name, ...n.anyOf ?? []] : []))));
 const rate = { methodId: 'cowhides', title: 'Collect cowhides', netPerHour: { fast: 25_000, typical: 18_000, slow: 12_000 } };
-const walk: RuntimePlanInput['walk'] = (from, to) => {
+// The app's own route search and prices. Straight lines hid until 2.292.0 that the app had no time for most Members places.
+const surface = collisionSubset(worldRoutingJson), scope: DecisionScope = { characterId: 'Gate', mode: 'f2p', gameSessionId: 'gate', snapshotRevision: 1 };
+const tile = (p: WorldPoint) => `${p.x},${p.y},${p.plane}`;
+const places = new Map<string, WorldPoint>(allSteps.flatMap(s => s.mapLocation ? [[tile(s.mapLocation), s.mapLocation]] : []));
+const legs = new Map<string, Minutes | null>();
+let searchMs = 0; // The app searches in a worker, so this is not decision time.
+const walk = (from: WorldPoint | null, to: WorldPoint): Minutes | null => {
   if (!from) return null;
-  // A dungeon lies 6,400 tiles north of the place above it (map.ts): its distance is the one on the surface, not across the map.
-  const flat = (p: { y: number }) => (isUnderground(p) ? p.y - 6400 : p.y);
-  const tiles = Math.max(Math.abs(from.x - to.x), Math.abs(flat(from) - flat(to)));
-  return { fast: tiles / 150, typical: tiles / 100, slow: tiles / 50, source: 'gate: straight-line walking' };
+  const key = `${tile(from)}>${tile(to)}`;
+  if (!legs.has(key)) {
+    const started = performance.now();
+    places.set(tile(to), to);
+    const targets = [...places.values()], cost = createWalkingCosts(scope, [{ scope, from, targets, routes: walkRoutes(surface, from, targets) }]);
+    for (const target of targets) legs.set(`${tile(from)}>${tile(target)}`, cost(from, target));
+    searchMs += performance.now() - started;
+  }
+  return legs.get(key)!;
 };
 const F2P_SKILLS = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'prayer', 'magic', 'cooking', 'woodcutting', 'fletching', 'fishing',
   'firemaking', 'crafting', 'smithing', 'mining', 'runecraft'];
@@ -180,10 +192,10 @@ function play(mode: GameMode, start?: Start) {
         richerEarn(richerEarn(ranked(stats, done, coins, player, short), productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)), undefined,
         (cash) => ranked(stats, done, cash, { ...player, coins: { bag: { known: true, value: cash, source: 'game' }, bank: { known: true, value: 0, source: 'game' } } }, short));
     };
-    const started = performance.now();
+    const started = performance.now(), searched = searchMs;
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
       detail: id => itemById.get(id), ironman: false, earn, walk, gather: gatherFor(stats, done, coins), waits: waits() });
-    decisionMs.push(performance.now() - started);
+    decisionMs.push(performance.now() - started - (searchMs - searched));
     if (!d) break;
     previous = d;
     const a = d.activeAction;

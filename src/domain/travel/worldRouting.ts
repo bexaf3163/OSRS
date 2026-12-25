@@ -1,4 +1,5 @@
 import type { WorldPoint } from '../player/playerState';
+import { isUnderground } from './map.ts';
 
 export interface CollisionSubset {
   source: { revision: string };
@@ -49,21 +50,27 @@ export type SurfaceTopology = ReturnType<typeof collisionSubset>;
 
 const DOOR_REACH = 10;
 
+/** The tile outdoors that a place is reached from: the ground floor below it, or the ground above a dungeon. */
+export const surfaceTile = (p: WorldPoint): WorldPoint => ({ x: p.x, y: isUnderground(p) ? p.y - 6400 : p.y, plane: 0 });
+
 /** One bounded flood for all requested targets. Run in a worker, never a React render or RuneLite tick. */
 export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[], limit = 150_000): WalkRoute[] {
   const unknown = (reason: string): WalkRoute => ({ status: 'UNKNOWN', source: topology.source, tiles: null, path: [], reason });
-  if (!topology.covers(from)) return targets.map(() => unknown('Origin is outside the sourced surface coverage'));
+  // A quest that ends upstairs or in a dungeon left the player without any walking time.
+  const start = surfaceTile(from), indoors = from.plane !== 0 || start.y !== from.y;
+  if (!topology.covers(start)) return targets.map(() => unknown('Origin is outside the sourced surface coverage'));
   const key = (x: number, y: number) => `${x},${y}`;
   // Uncovered targets (upstairs, behind a door) are searched on the ground floor too, for the nearest reached tile.
-  const remaining = new Set(targets.map(p => key(p.x, p.y)));
-  const visited = new Map<string, number>([[key(from.x, from.y), 0]]);
-  const points: WorldPoint[] = [from], parents: number[] = [-1], depth: number[] = [0];
+  // Targets off the map are left out, or the search would flood the whole map for them.
+  const remaining = new Set(targets.map(surfaceTile).filter(topology.covers).map(p => key(p.x, p.y)));
+  const visited = new Map<string, number>([[key(start.x, start.y), 0]]);
+  const points: WorldPoint[] = [start], parents: number[] = [-1], depth: number[] = [0];
   // An origin inside furniture or a booth ring (the Grand Exchange centre) cannot step anywhere: the search starts from the
   // nearest tiles that can, and every leg from it is only an allowance (UNKNOWN with `nearest`), never a checked path.
-  const enclosed = !DELTAS.some(([dx, dy]) => topology.canStep(from.x, from.y, dx, dy));
+  const enclosed = !DELTAS.some(([dx, dy]) => topology.canStep(start.x, start.y, dx, dy));
   for (let r = 1; enclosed && r <= DOOR_REACH && points.length === 1; r++) {
     for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
-      const x = from.x + dx, y = from.y + dy;
+      const x = start.x + dx, y = start.y + dy;
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r || !DELTAS.some(([sx, sy]) => topology.canStep(x, y, sx, sy))) continue;
       visited.set(key(x, y), points.length);
       points.push({ x, y, plane: 0 });
@@ -86,13 +93,15 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
     at++;
   }
   // A door or stairs ends most unreached legs within a few tiles of a reached one.
-  const nearest = (target: WorldPoint) => {
+  const nearest = (place: WorldPoint) => {
+    const target = surfaceTile(place);
     let best: { tiles: number; gap: number } | undefined;
-    for (let i = 0; i < points.length; i++) {
-      const gap = Math.max(Math.abs(points[i].x - target.x), Math.abs(points[i].y - target.y));
+    for (let dx = -DOOR_REACH; dx <= DOOR_REACH; dx++) for (let dy = -DOOR_REACH; dy <= DOOR_REACH; dy++) {
+      const i = visited.get(key(target.x + dx, target.y + dy)), gap = Math.max(Math.abs(dx), Math.abs(dy));
+      if (i === undefined) continue;
       const total = gap + depth[i], bestTotal = best ? best.gap + best.tiles : Infinity;
       // Shortest estimate first; on a tie, the fewest unchecked tiles.
-      if (gap <= DOOR_REACH && (total < bestTotal || (total === bestTotal && gap < best!.gap))) best = { tiles: depth[i], gap };
+      if (total < bestTotal || (total === bestTotal && gap < best!.gap)) best = { tiles: depth[i], gap };
     }
     return best;
   };
@@ -103,7 +112,7 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
   return targets.map(target => {
     if (!topology.covers(target)) return miss(target, 'Destination needs an entrance, floor change or another data source');
     const index = visited.get(key(target.x, target.y));
-    if (index === undefined || enclosed) return miss(target, enclosed ? 'The origin tile is enclosed; the route starts from the nearest open tile' : at >= limit ? 'Bounded route search reached its work limit' : 'No sourced outdoor connection; doors and transports may be required');
+    if (index === undefined || enclosed || indoors) return miss(target, enclosed ? 'The origin tile is enclosed; the route starts from the nearest open tile' : at >= limit ? 'Bounded route search reached its work limit' : 'No sourced outdoor connection; doors and transports may be required');
     const path: WorldPoint[] = [];
     for (let i = index; i >= 0; i = parents[i]) path.push(points[i]);
     path.reverse();

@@ -1,6 +1,7 @@
 import type { RouteBatch } from '../../services/worldRoutes';
 import type { WorldPoint } from '../player/playerState';
 import { TILES_PER_SECOND } from '../travel/travel';
+import { surfaceTile } from '../travel/worldRouting';
 import { acceptsDecision } from './scope';
 import type { ActionCost, DecisionScope, Minutes } from './contracts';
 import { noTime, sumMinutes } from './cost';
@@ -23,6 +24,13 @@ export function createWalkingCosts(scope: DecisionScope, batches: readonly Route
       if (near && validPoint(target) && Number.isSafeInteger(near.tiles) && near.tiles >= 0 && Number.isSafeInteger(near.gap) && near.gap >= 0) {
         const fast = (near.tiles + near.gap + STAIRS_TILES * Math.abs(target.plane - batch.from.plane)) / TILES_PER_SECOND / 60, slow = fast * 2;
         costs.set(key, { fast, typical: (fast + slow) / 2, slow, source: `${route.source}; the last ${near.gap} tiles (door or stairs) are an allowance, not a checked path` });
+        return;
+      }
+      // Off the walking map (most Members places) or across water the search has no answer. A labelled straight line stands in,
+      // as on the travel card: without it no Members plan had a time, and the quests were not chosen by time.
+      if (validPoint(target) && route.status === 'UNKNOWN') {
+        const a = surfaceTile(batch.from), b = surfaceTile(target), fast = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / TILES_PER_SECOND / 60;
+        costs.set(key, { fast, typical: fast * 2, slow: fast * 4, source: `${route.source}; no known path, so a straight line with a wide range` });
         return;
       }
       if (!validPoint(target) || route.status !== 'ESTIMATED' || route.tiles === null || !Number.isSafeInteger(route.tiles) || route.tiles < 0
@@ -54,6 +62,9 @@ export interface TripStop {
 
 export interface TripItinerary { origin: WorldPoint | null; stops: readonly TripStop[] }
 
+/** Most legs of one request; the caller asks for the rest once these are answered. */
+export const MAX_LEGS = 512;
+
 /** Distinct directed legs, grouped by origin for the existing worker. No geometric shortcut proves a connection. */
 export function tripRouteRequests(trips: readonly TripItinerary[]): { from: WorldPoint; targets: WorldPoint[] }[] | null {
   const origins = new Map<string, { from: WorldPoint; targets: Map<string, WorldPoint> }>();
@@ -67,7 +78,7 @@ export function tripRouteRequests(trips: readonly TripItinerary[]): { from: Worl
         const key = pointKey(from), group = origins.get(key) ?? { from: { ...from }, targets: new Map<string, WorldPoint>() };
         const target = pointKey(stop.at);
         if (!group.targets.has(target)) {
-          if (++legs > 512) return null; // Bound a whole planning transaction, not just one worker message.
+          if (++legs > MAX_LEGS) return null; // Bound a whole planning transaction, not just one worker message.
           group.targets.set(target, { ...stop.at });
         }
         origins.set(key, group);
