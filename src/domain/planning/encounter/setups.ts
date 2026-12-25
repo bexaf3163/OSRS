@@ -307,8 +307,11 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     .filter((a) => a.how === 'wear' || (a.cost !== null && withinMeans(a.cost, coinsOf(snapshot.player).total ?? 0, EARN_CAP[snapshot.scope.mode])))
     .sort((a, b) => allRound(b.item) - allRound(a.item) || (a.cost ?? 0) - (b.cost ?? 0))[0];
   const keyOf = (kit: readonly GearAction[]) => kit.map(a => a.item.id).sort().join(',');
-  // A copy of a bundle is left out: only the bundles, the last two kits, are trained for.
-  if (neck && !gear.equipment!.some((p) => p.name === neck.item.name)) kits.push(...[[], ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))));
+  // A copy of a bundle is left out: the bundles are trained for anyway.
+  const necks = neck && !gear.equipment!.some((p) => p.name === neck.item.name)
+    ? [[], ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))) : [];
+  const allRoundKit = necks.length > 1 ? keyOf(necks.at(-1)!) : null;
+  kits.push(...necks);
   // The coins also pay for the food and potions of the fight: the kit they buy beside those is offered too. Without it every
   // earning trip opened dearer gear and another trip (The Fremennik Isles: 161,000, then 308,000, then 576,000 gp).
   const supplied = current ? null : forecast(armed, stats, wearing(base, bundles[0].map(a => a.item)), bundles[0], '', [], protection, members, undefined, questsDone);
@@ -330,8 +333,9 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     const worn = wearing(base, kit.map(a => a.item)), label = kit.length ? names(kit) : 'Current equipment';
     // The worn kit with the spare weapon counts too: without it two amulets took turns for Perilous Moons.
     if (kit.length || spares.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members, undefined, questsDone); if (ready) result.push(ready); }
-    // Training on every individual armour permutation is redundant. Compare current kit and both advisor bundles.
-    if (kit.length && !kits.slice(-2).includes(kit)) continue;
+    // Training on every individual armour permutation is redundant. Compare current kit, both advisor bundles and the full one
+    // with the all-round amulet: once the training put on an Amulet of strength, A Kingdom Divided took 178 min instead of 87.
+    if (kit.length && !kits.slice(-2).includes(kit) && key !== allRoundKit) continue;
     for (const skill of options.weapon ? [] : single) {
       const target = fightTrainingTarget(step, stats, worn, skill, xp, members, questsDone);
       if (!target) continue;

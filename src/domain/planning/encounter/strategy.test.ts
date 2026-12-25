@@ -449,6 +449,10 @@ describe('a shield the fight must wear', () => {
       combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, defence: 78, hitpoints: 79, prayer: 60 } as never } };
     const kits = encounterSetups(exiles, snapshot, fakePrices({ 'Amulet of power': { buy: 2_000 }, 'Dragon platebody': { buy: 2_170_000 } }), false).filter((s) => !s.targets.length).map((s) => s.label);
     expect(kits).toContain('Dragon platebody + Amulet of power');
+    // It is trained for as well: with the Amulet of strength on, A Kingdom Divided lost its shorter plan and took 178 min, not 87.
+    const weak = { ...snapshot, combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 65, strength: 65, defence: 65, hitpoints: 79, prayer: 60 } as never } };
+    const trained = encounterSetups(exiles, weak, fakePrices({ 'Amulet of power': { buy: 2_000 }, 'Dragon platebody': { buy: 2_170_000 } }), false).filter((s) => s.targets.length);
+    expect(trained.map((s) => s.label)).toContain('Train strength to 93, then Dragon platebody + Dragon boots + Amulet of power');
   });
 
   it('offers a Super combat potion for a members fight that still needs training', () => {
