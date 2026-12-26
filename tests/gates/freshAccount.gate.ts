@@ -13,7 +13,7 @@ import { FOODS } from '../../src/data/threats';
 import { buildPlayerState, type PlayerState, type WorldPoint } from '../../src/domain/player/playerState';
 import { toolFamilyOf } from '../../src/domain/items/toolTiers';
 import { emptyProgress } from '../../src/domain/persistence/progress';
-import { questCatalogue } from '../../src/domain/planning/catalogue';
+import { questCatalogue, questPrerequisites } from '../../src/domain/planning/catalogue';
 import type { CommittedDecision, DecisionScope, Minutes, PlanningSnapshot } from '../../src/domain/planning/contracts';
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
 import { bestEarnRate, earnAction, earnTarget, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
@@ -21,12 +21,15 @@ import { herbRun } from '../../src/domain/training/cropRuns';
 import { netCoinsPerHour } from '../../src/domain/training/trainingGoal';
 import { personalize, trainingMethods } from '../../src/domain/training/trainingRouter';
 import { GAME_SLOT, gearData, gearPieceByName } from '../../src/domain/combat/gearAdvisor';
+import { canWear } from '../../src/domain/items/gearRequirements';
 import { nameKey } from '../../src/domain/items/itemKey';
 import { combatLevel, levelForXp, sideXp, xpForLevel } from '../../src/domain/player/xp';
 import { isReusable } from '../../src/domain/items/reusable';
 import { carryOverFrom } from '../../src/domain/prep/shopping';
 import { ctxOf, fakePrices, fakeSnap } from '../funding/helpers';
 import type { GameMode, Step } from '../../src/types';
+import { createPriceService } from '../../src/services/pricesApi';
+import { buildPriceView } from '../../src/domain/market/quotes';
 import { SKILL_NAMES } from '../../src/domain/training/skillTrack';
 import { scopeCheck } from '../../src/domain/training/methodRates';
 import { collisionSubset, walkRoutes } from '../../src/domain/travel/worldRouting';
@@ -37,7 +40,11 @@ scopeCheck.every = Number(process.env.TRAINING_SCOPE_VERIFY) || 0;
 
 const stepOf = new Map(allSteps.map(s => [s.id, s]));
 const fixture = JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')) as { prices: Record<string, { buy: number; sell: number }> };
-const prices = fakePrices(fixture.prices);
+// LIVE=1 takes today's exchange prices through the app's own price view: saved prices go by name and hid six wrong item numbers.
+const exchange = createPriceService(url => fetch(url, { headers: { 'User-Agent': 'osrs-path-planner/1.0' } }));
+const prices = process.env.LIVE
+  ? buildPriceView({ board: await exchange.getQuoteBoard({ volumes: true }), mapping: await exchange.getMapping(), baked: new Map(), now: Date.now() })
+  : fakePrices(fixture.prices);
 // Everything the route, the gear table and the foods name: the bank read covers them (an untracked item would stay unknown).
 const f2pItems = (JSON.parse(readFileSync('src/data/generated/f2p-items.json', 'utf8')) as { nameEn: string }[]).map(i => i.nameEn);
 const namesOf = (steps: Step[]) => {
@@ -103,7 +110,7 @@ interface Checkpoint {
 }
 
 /** An account that did not start fresh: levels (1, Hitpoints 10 where absent), coins and gear. */
-interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][] }
+interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][]; quests?: Checkpoint['quests'] }
 
 // One fresh account played through the route of a mode; it stops at the first check and returns what is left.
 function play(mode: GameMode, start?: Start) {
@@ -353,4 +360,41 @@ it('a fresh Members account finishes every quest through planned actions, withou
   expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
   expect(run.unknownTime, 'Members turns with an unknown remaining time (known debt)').toBeLessThanOrEqual(MEMBERS_UNKNOWN_TIME_DEBT);
   withinBudget('members', run.decisionMs);
+}, 5_400_000);
+
+// RAND=<count> [SEED=<first>] plays accounts made up by chance from the middle of the game: levels, finished quests, coins and items.
+// GATE_MAX_TURNS=150 keeps a Members account to a few minutes. Example: RAND=20 LIVE=1 npm run gate:f2p -- -t "made-up f2p"
+function madeUp(mode: GameMode, k: number): Start {
+  let seed = 5000 + k;
+  const chance = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const pick = <T,>(all: readonly T[]): T => all[Math.floor(chance() * all.length)];
+  const members = mode === 'members', top = pick(members ? [15, 35, 55, 75, 95] : [5, 15, 25, 35, 45, 60]), share = chance() * .8;
+  const levels: Record<string, number> = Object.fromEntries((members ? SKILL_NAMES : F2P_SKILLS).map(s => [s, Math.max(s === 'hitpoints' ? 10 : 1, Math.floor(top * (.4 + .6 * chance())))]));
+  const quests: Checkpoint['quests'] = {}, byId = new Map(questCatalogue.map(q => [nameKey(q.id), q]));
+  // As in the game, a finished quest has its prerequisites finished and its levels reached.
+  const finish = (id: string): void => {
+    const quest = byId.get(nameKey(id));
+    if (!quest || quests[quest.id]) return;
+    quests[quest.id] = { state: 'COMPLETED' };
+    for (const [skill, level] of Object.entries(quest.requirements.skills)) levels[skill] = Math.max(levels[skill] ?? 1, level);
+    questPrerequisites(id).forEach(finish);
+  };
+  for (const q of questCatalogue) if ((members || !q.members) && chance() < share) finish(q.id);
+  while (xpForLevel(levels.hitpoints + 1) <= 1154 + (xpForLevel(levels.attack) + xpForLevel(levels.strength) + xpForLevel(levels.defence) + xpForLevel(levels.ranged)) / 3) levels.hitpoints++;
+  const weapons = members ? ['Dragon scimitar', 'Rune 2h sword', 'Magic shortbow', 'Staff of air', 'Rune crossbow', 'Abyssal whip', 'Dragon dagger']
+    : ['Rune scimitar', 'Rune 2h sword', 'Shortbow', 'Staff of air', 'Steel scimitar', 'Mithril scimitar'];
+  const kit = [...weapons, 'Rune kiteshield', 'Bronze pickaxe', ...(members ? ['Rune arrow', 'Broad bolts', 'Shark', 'Prayer potion(4)', 'Death rune'] : ['Iron arrow', 'Swordfish', 'Trout', 'Mind rune', 'Air rune'])];
+  const wearable = weapons.filter(n => { const piece = gearPieceByName(n); return !piece || canWear(piece, levels as never); });
+  const items = kit.filter(() => chance() < .3).map((n): [string, number] => [n, /arrow|bolts|rune$/.test(n) ? 200 : 1]);
+  return { name: `${mode} ${k}`, levels, quests, coins: pick(members ? [1, 3000, 80_000, 2_000_000] : [1, 300, 5000, 80_000]),
+    worn: chance() < .7 && wearable.length ? [pick(wearable)] : [], bag: items.filter((_, i) => i % 2 === 0), bank: items.filter((_, i) => i % 2 === 1) };
+}
+const MADE_UP = Array.from({ length: Number(process.env.RAND) || 0 }, (_, i) => (Number(process.env.SEED) || 1) + i);
+it.runIf(MADE_UP.length).each((['f2p', 'members'] as const).flatMap(mode => MADE_UP.map(k => [mode, k] as const)))('made-up %s account %i has a plan and a time on every turn', (mode, k) => {
+  const run = play(mode, madeUp(mode, k)), seen = new Map<string, number>();
+  expect(run.blocked ?? null).toBeNull();
+  expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
+  // The same step at the same levels and coins for the third time is a loop.
+  for (const line of run.log) { const key = line.replace(/^\d+: /, '').split(' | ').slice(0, 5).join(' | '); seen.set(key, (seen.get(key) ?? 0) + 1); }
+  expect([...seen].filter(([key, n]) => n > 2 && !key.includes(' | BUY | '))).toEqual([]);
 }, 5_400_000);

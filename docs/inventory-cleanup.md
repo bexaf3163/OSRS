@@ -75,5 +75,5 @@ Dramen staff, Ghostspeak amulet, Anti-dragon shield, Holy symbol, Lobster pot: k
 
 * The bank is not read: only the bag (`GearState.inventory`) and the worn items are judged. Surplus is computed against the bag only, which is safe (a bank only adds). A note says when the bank has not been opened.
 * High Alchemy is not suggested (no check of access, runes and value against selling yet).
-* Live verification in the game: not done yet; the engine and the in-game part are covered by automated tests (`tests/cleanup.test.ts`,
-  `tests/cleanupHint.test.ts`, `CleanupHintTest.java` with a rendered bank card) and the UI smoke (including the snapshot the game receives).
+* Live verification in the game: not done yet; the engine and the in-game part are covered by automated tests (`src/domain/prep/cleanup.test.ts`,
+  `src/domain/prep/cleanupHint.test.ts`, `CleanupHintTest.java` with a rendered bank card) and the UI smoke (including the snapshot the game receives).
