@@ -111,13 +111,14 @@ describe('the training goal picks the fastest or the best-earning method, never 
 // The plus-or-zero rule also picks the arrows: a method whose kit arrows would lose coins fires the strongest cheaper ones that do not.
 describe('a Ranged method fires cheaper arrows when the kit arrows would lose coins', () => {
   // The Gemstone Crab never dies, so its rate has its own path: with Amethyst arrows it cost 54,400 gp an hour and was ruled out.
-  it.each([['ra-gc', ''], ['ra-brutus', 'Children of the Sun']])('Members Ranged 50 on %s', (id, open) => {
+  // Brutus drops enough to pay for them.
+  it.each([['ra-gc', '', true], ['ra-brutus', 'Children of the Sun', false]])('Members Ranged 50 on %s', (id, open, cheaper) => {
     const stats = Object.fromEntries((SKILL_NAMES as readonly string[]).map((s) => [s, 50]));
     const state = buildPlayerState({ mode: 'members', connected: true, player: 'P', stats, progress: emptyProgress(), questsDone: questCatalogue.map((q) => q.id).filter((q) => q !== open),
       owned: { bankSeen: true, items: new Map() }, gear: { equipment: [], inventory: [], coins: 0, bankCoins: 50_000_000 } } as never);
     const best = adviseTraining({ skill: 'ranged', target: 55, state, mode: 'members', prices } as never).best!.method;
     expect(best.id).toBe(id);
-    expect(best.ammo).toBeDefined();
+    expect(best.ammo !== undefined).toBe(cheaper);
     expect(losing(best, 'members')).toBe(false);
   });
 });

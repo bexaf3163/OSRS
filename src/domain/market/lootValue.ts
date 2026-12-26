@@ -1,6 +1,6 @@
 // What loot is worth in time (2.75-2.78, T10): one rule for the fight plans (combatRoute/plans.ts), the Skills page's combat methods (combatRates.ts)
 // and the gathering skills' bank-or-drop choice (skillingRates.ts). A drop is kept and banked only where its coins come faster than the simplest way to
-// earn coins - killing cows for their hides (funding's cows-cowhide rate at the exchange's price after tax); then the coins count as the minutes that way
+// earn coins (coinsPerMinute); then the coins count as the minutes that way
 // would take.
 
 import { fundingMethodsJson as fundingJson, fundingWikiJson } from '../../data';
@@ -16,8 +16,10 @@ export const LOOT_SLOTS = 26;
 type Traded = { item: { name: string }; qty: number };
 const BASELINES = (fundingJson as unknown as { methods: { id: string; inputs: Traded[]; outputs: Traded[]; rate: { perHour: { typical: number } } }[] }).methods;
 const COWHIDE = BASELINES.find((m) => m.id === 'cows-cowhide');
-// A Members minute is worth at least the simplest methods without a level (owner, 2026-11-15). One alone swung with its price: goat horn dust from 460,800 to 36,000 gp an hour.
-const SIMPLE_MEMBERS = BASELINES.filter((m) => ['grind-goat-horns', 'grind-chocolate'].includes(m.id));
+// A minute is worth at least the best simple method that needs no level (owner, 2026-11-15), each at the exchange counter. One
+// alone swung with its price: goat horn dust went from 460,800 to 36,000 gp an hour, and the Members route got 90 hours longer.
+const named = (...ids: string[]) => BASELINES.filter((m) => ids.includes(m.id));
+const SIMPLE = { f2p: named('grind-chocolate'), members: named('grind-chocolate', 'grind-goat-horns', 'make-ultracompost') };
 
 /** Coins an hour of a method's typical pace after the tax, for no more pieces than the exchange trades in an hour. */
 function hourly(m: (typeof BASELINES)[number], prices: PriceView | null | undefined): number | null {
@@ -27,10 +29,10 @@ function hourly(m: (typeof BASELINES)[number], prices: PriceView | null | undefi
   return Number.isNaN(each) ? null : each * Math.min(m.rate.perHour.typical, sold!.volumePerHour ?? Infinity);
 }
 
-/** What a minute is worth in coins: cowhides at the exchange's price after the tax. Null without a price: then no loot is planned. */
+/** What a minute is worth in coins: cowhides at the exchange's price after the tax, or a better simple method. Null without a price: then no loot is planned. */
 export function coinsPerMinute(prices: PriceView | null | undefined, mode: 'f2p' | 'members' = 'f2p'): number | null {
   const cows = COWHIDE ? hourly(COWHIDE, prices) : null;
-  return cows === null ? null : Math.max(cows, ...(mode === 'members' ? SIMPLE_MEMBERS.map((m) => hourly(m, prices) ?? 0) : [])) / 60;
+  return cows === null ? null : Math.max(cows, ...SIMPLE[mode].map((m) => hourly(m, prices) ?? 0)) / 60;
 }
 
 /**
