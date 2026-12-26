@@ -18,6 +18,31 @@ const needs = read<Record<string, Record<string, Record<string, number[][]>>>>('
 const consumed = new Map(read<{ items: { stepIds: string[]; resourceFlow: { consumes: { name: string }[] } | null }[] }>('src/data/generated/questFacts.json').items
   .flatMap(quest => quest.stepIds.map(id => [id, new Set(quest.resourceFlow?.consumes.map(item => nameKey(item.name)))] as const)));
 
+// Hand-ins that neither Quest Helper nor the line's words name, read from the quest's own lines.
+const BY_HAND: Record<string, Record<string, readonly [stageAt: number, line: number]>> = {
+  'S8-08': { coins: [45, 0] },
+  'S8-09': { 'mort myre fungus': [5, 0] },
+  'S9-05': { 'eye of newt': [1, 1], "greenman's ale": [1, 1], 'rotten tomato': [1, 1], 'fruit blast': [1, 0], ashes: [1, 0] },
+  'S9-16': { 'shantay pass': [6, 0] },
+  'S9-19': { 'air rune': [3, 3], 'mind rune': [3, 3] },
+  'S9-25': { 'shantay pass': [15, 0] },
+  'S9-40': { 'fire rune': [30, 4] },
+  'S9-57': { 'raw mackerel': [165, 0] },
+  'S9-64': { 'desert shirt': [20, 1], 'desert robe': [20, 1], vial: [20, 1] },
+  'S9-68': { 'ball of wool': [11, 20] },
+  'S9-71': { coins: [7, 0] },
+  'S9-80': { coins: [90, 0] },
+  'S9-88': { 'red dye': [5, 10], 'yellow dye': [5, 10], 'green dye': [5, 10], 'blue dye': [5, 10] },
+  'S9-103': { 'iron bar': [34, 2] },
+  'S9-121': { 'iron bar': [11, 33] },
+  'S9-135': { 'cabbages(10)': [16, 8], 'potatoes(10)': [16, 8], 'onions(10)': [16, 8] },
+  'S9-138': { 'air rune': [60, 0], 'fire rune': [60, 0], 'chaos rune': [60, 0] },
+  'S9-146': { coins: [1, 4] },
+  'S9-149': { 'tattered sun page': [1, 4], 'tattered moon page': [1, 4], 'tattered temple page': [1, 4] },
+};
+/** Ammunition, runes and potions with no line of their own go with the fights, as food does. */
+const FIGHT_SUPPLY = /( rune| arrow|bolts( \(e\))?|potion\(4\))$/;
+
 const words = (item: StepItemRequirement) => [item.nameEn, ...(item.anyOf ?? [])].map(name => name.toLowerCase().replace(/\s*\(.*\)|s$/g, ''));
 
 const amountOf = (item: StepItemRequirement) => parseInt(String(item.amount), 10) || 1;
@@ -90,11 +115,14 @@ for (const step of steps) {
   if (step.type !== 'quest' || !stages) continue;
   const foesUntil = foesOf(step, stages), food = foodUntil(step, stages, foesUntil);
   const until = Object.fromEntries((step.itemsRequired ?? []).flatMap((item): [string, ItemUntil[]][] => {
-    if (item.heals) return Object.keys(foesUntil).length && food ? [[nameKey(item.nameEn), [food]]] : [];
+    const key = nameKey(item.nameEn), hand = BY_HAND[step.id]?.[key];
+    if (hand) return [[key, [hand]]];
+    if (item.heals) return Object.keys(foesUntil).length && food ? [[key, [food]]] : [];
     // Fight kit of one bank trip follows the loadouts.
     if (item.phase || !item.wikiItemId || !needs[step.id]) return [];
     const uses = usesOf(step, item, stages);
-    return uses.length ? [[nameKey(item.nameEn), untilOf(item, uses)]] : [];
+    if (uses.length) return [[key, untilOf(item, uses)]];
+    return FIGHT_SUPPLY.test(item.nameEn) && Object.keys(foesUntil).length && food ? [[key, [food]]] : [];
   }));
   if (Object.keys(until).length || Object.keys(foesUntil).length) quests[step.id] = { until, foesUntil };
 }
