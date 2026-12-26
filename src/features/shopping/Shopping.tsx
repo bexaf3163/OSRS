@@ -24,6 +24,7 @@ import { stockShoppingContext, stockUpShopping } from '../../domain/economy/trai
 import { hrefTo } from '../../domain/pages/pages';
 import { STORAGE_KEYS } from '../../domain/persistence/storageKeys';
 import { stepTitle } from '../../data';
+import { PLAN_PENDING, usePlanPending } from '../../state/decision';
 
 const SCOPE_KEY = STORAGE_KEYS.shoppingScope;
 
@@ -94,6 +95,7 @@ export function ShoppingPage() {
   const engine = useReadinessEngine();
   const steps = engine.ctx.steps;
   const { state: link, owned, syncPlan, questPoints } = useBridge();
+  const pending = usePlanPending();
   const { state: player } = usePlayerState();
   const prices = usePriceView(true);
   const [scope, setScopeState] = useState<ScopeKind>(loadScope);
@@ -216,7 +218,7 @@ export function ShoppingPage() {
   const emptyView = (kind: EmptyKind) => {
     const text: Record<EmptyKind, { head: string; body: string }> = {
       'error': { head: 'The list could not be worked out', body: 'Your progress is safe. Switch the scope or reopen the page; if it stays, the route data needs a look.' },
-      'no-plan': { head: 'No step in progress', body: 'The planner has no step for you yet. Pick a quest in the Journal, or follow a skill plan.' },
+      'no-plan': { head: 'No step in progress', body: pending ? PLAN_PENDING : 'The planner has no step for you yet. Pick a quest in the Journal, or follow a skill plan.' },
       'no-requirements': { head: `Nothing to obtain for ${scopeName}`, body: 'The steps here ask for no items.' },
       'all-owned': { head: `Everything for ${scopeName} is with you`, body: 'No purchases and nothing to take from the bank.' },
       'offline': { head: 'Offline — ownership not confirmed', body: 'Connect RuneLite and log in: the app then checks your bag and bank. The list below is what the steps ask for.' },

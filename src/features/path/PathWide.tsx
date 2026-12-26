@@ -19,7 +19,7 @@ import { Welcome } from './Welcome';
 import { ManualConfirm } from './ManualConfirm';
 import { HerbRunCard } from '../skills/HerbRunCard';
 import { Eyebrow, Icon, Page } from '../../ledger';
-import { objectiveSteps, plannerOrder, useDecision } from '../../state/decision';
+import { PLAN_PENDING, objectiveSteps, plannerOrder, useDecision, usePlanPending } from '../../state/decision';
 import { PlannerOrder } from './PlannerOrder';
 import { F2pNext } from './F2pNext';
 import { usePlayerState } from '../../state/playerStateContext';
@@ -35,7 +35,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
   const { setSuggested } = useWiki();
   const training = useTrackedTraining();
   const activity = useActiveActivity();
-  const decision = useDecision();
+  const decision = useDecision(), pending = usePlanPending();
   const { state: player } = usePlayerState();
   // An optional quest that waits on a check (Shield of Arrav's stage or partner) does not hold the F2P checkpoints back.
   const waiting = useMemo(() => { const kind = decision?.activeAction.kind;
@@ -153,7 +153,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
           <Eyebrow>THE PLANNER'S NEXT ACTION</Eyebrow>
           <h1 className="la-t">{decision ? decision.activeAction.title : 'Waiting for the planner'}</h1>
           {decision ? <DecisionReasons decision={decision} />
-            : <p className="muted">{inGame ? 'Working out the fastest order. This takes a few seconds.' : 'Connect RuneLite and log in, or open a quest from the Journal.'}</p>}
+            : <p className="muted">{pending ? PLAN_PENDING : 'Connect RuneLite and log in, or open a quest from the Journal.'}</p>}
           </>}
           <HerbRunCard />
         </div></Page>

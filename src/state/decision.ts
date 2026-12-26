@@ -8,7 +8,8 @@ import type { CandidateRow, CommittedDecision } from '../domain/planning/contrac
 import { isClosed } from '../domain/quests/next-step';
 import { questCatalogue } from '../domain/planning/catalogue';
 
-export interface DecisionValue { decision: CommittedDecision | null; window: readonly Step[] }
+/** `pending`: the first plan is still being worked out. */
+export interface DecisionValue { decision: CommittedDecision | null; window: readonly Step[]; pending?: true }
 
 export const DecisionCtx = createContext<DecisionValue>({ decision: null, window: [] });
 
@@ -16,6 +17,9 @@ export const DecisionCtx = createContext<DecisionValue>({ decision: null, window
 export function useDecision(): CommittedDecision | null {
   return useContext(DecisionCtx).decision;
 }
+
+export const PLAN_PENDING = 'Working out the fastest order. This takes a few seconds.';
+export const usePlanPending = (): boolean => useContext(DecisionCtx).pending === true;
 
 /** The levels the committed Decision's current action needs (its skill-floor effects), with that action as the reason.
  * Skills, combat range hints and the calculator take their goals from here, never from the old guide's stages. */

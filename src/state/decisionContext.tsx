@@ -162,7 +162,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
 }
 
 const legTimes = createLegTimes();
-const NO_DECISION: DecisionValue = { decision: null, window: [] };
+const NO_DECISION: DecisionValue = { decision: null, window: [], pending: true };
 /** How far the player walks before the plan's legs start from the new place (about 10 s of running). */
 const START_TILES = 32;
 const samePoint = (a: WorldPoint, b: WorldPoint) => a.x === b.x && a.y === b.y && a.plane === b.plane;

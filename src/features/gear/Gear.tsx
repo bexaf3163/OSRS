@@ -31,7 +31,7 @@ import { PlaceMapView, usePlaceMap } from '../map/PlaceMap';
 import { ActionNotes, ActionSource, ActionTitle, OwnershipNote } from './GearPrompt';
 import { Eyebrow, Page } from '../../ledger';
 import { hrefTo } from '../../domain/pages/pages';
-import { useDecision } from '../../state/decision';
+import { PLAN_PENDING, useDecision, usePlanPending } from '../../state/decision';
 import { Icon } from '../../ledger';
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -206,7 +206,7 @@ export function GearPage() {
     return { amount: required.amount + (stocked.refillReserve ?? 0), complete: required.complete && stocked.refillReserve !== null };
   }, [engine, progress, activity.step, player, prices]);
   const { advice, fightStep, pricesReady, pricesFailed } = useGearAdvice(activity.step, { reserve: reserve.amount, reserveUnknown: !reserve.complete, strictContext: true });
-  const decision = useDecision();
+  const decision = useDecision(), pending = usePlanPending();
   const committedKit = decision?.activeAction.executionStep?.id === activity.step?.id && !!decision?.activeAction.executionStep;
   const meleeContext = !committedKit && !!fightStep && meleeHintApplies(fightStep);
   const preparation = activity.step ? engine.plan(activity.step, { ahead: 0 }) : null;
@@ -226,7 +226,7 @@ export function GearPage() {
   const incoming = advice.incoming;
   const context = fightStep && foe
     ? <>For <a href={hrefTo.step(fightStep.id)}>{fightStep.title}</a>: {foe.name}{incoming ? <>, attacks with {incoming.style}{incoming.maxHit ? `, hits up to ${incoming.maxHit}` : ''}</> : null}.</>
-    : activity.step ? <>For {activity.step.title}.</> : <>Choose a training plan or quest to check its kit.</>;
+    : activity.step ? <>For {activity.step.title}.</> : <>{pending ? PLAN_PENDING : 'Choose a training plan or quest to check its kit.'}</>;
   const coins = advice.coins;
   // Levels from the game or entered on the Skills page; without either the advisor works from level 1, which is not shown as the player's.
   const levelsKnown = activity.step?.followsMethod ? player.levels[activity.step.followsMethod]?.known === true : Boolean(stats?.attack || progress.levels.attack);
