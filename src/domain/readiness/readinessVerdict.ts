@@ -131,6 +131,9 @@ function lineReason(l: PrepLine, group: ReasonGroup): Reason {
   }
 }
 
+/** Coins this step still needs: those of the steps after it made a free quest "not ready" for a player with 0 gp. */
+const coinsShort = ({ coins }: PrepPlan): number => coins.have === null ? 0 : Math.max(0, coins.now - coins.have);
+
 export function readinessVerdict(i: VerdictInput): ReadinessVerdict {
   const { plan, combat } = i;
   const bank = bankFreshness(i.connected, i.owned, i.now);
@@ -164,8 +167,8 @@ export function readinessVerdict(i: VerdictInput): ReadinessVerdict {
     if (combat?.weapon.ok && (l.where === 'EQUIPPED' || l.where === 'INVENTORY') && combat.weapon.text.startsWith(`${l.name}:`)) continue;
     reasons.push(lineReason(l, i.isFood(l.name) ? 'safety' : 'equipment'));
   }
-  if (plan.coins.missing !== null && plan.coins.missing > 0) {
-    reasons.push({ group: 'equipment', state: 'missing', text: `Coins: ${plan.coins.missing.toLocaleString('en-US')} gp short for the purchases.` });
+  if (coinsShort(plan) > 0) {
+    reasons.push({ group: 'equipment', state: 'missing', text: `Coins: ${coinsShort(plan).toLocaleString('en-US')} gp short for the purchases.` });
   }
   if (combat) {
     const f = combat.food;
@@ -268,6 +271,6 @@ function prepHeadline(plan: PrepPlan, combat: CombatReadiness | null, isFood: (n
     const how = first.action?.label ? ` (${first.action.label})` : '';
     return isFood(first.name) ? `Preparation needed: bring food before going — ${what}${how}.` : `Preparation needed: get ${what}${how}.${food}`;
   }
-  if (plan.coins.missing) return `Preparation needed: ${plan.coins.missing.toLocaleString('en-US')} gp short for the purchases.${food}`;
+  if (coinsShort(plan)) return `Preparation needed: ${coinsShort(plan).toLocaleString('en-US')} gp short for the purchases.${food}`;
   return `Preparation needed: see the list below.${food}`;
 }

@@ -169,7 +169,8 @@ export interface PrepPlan {
   recovery: { recovery: Recovery; steps: RecoveryStep[]; missing: number } | null;
   /** Extra weight on a non-combat step: what to leave in the bank and how much longer running will last. */
   weight: WeightAdvice & { action?: PrepAction };
-  coins: { need: number; have: number | null; missing: number | null; action?: PrepAction };
+  /** `now` is the part this step itself needs, the rest is for the steps right after it. */
+  coins: { now: number; need: number; have: number | null; missing: number | null; action?: PrepAction };
   slots: PrepSlots;
   score: PrepScore;
 }
@@ -538,14 +539,14 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
   }
 
   // Coins are a separate readiness line.
-  const accessFees = purchaseFees(lines.filter(line => (line.timing === 'NOW' || line.timing === 'SOON') && line.where === 'MISSING')
+  const accessFees = (...timings: PrepTiming[]) => purchaseFees(lines.filter(line => timings.includes(line.timing) && line.where === 'MISSING')
     .map(line => ({ fee: line.action?.purchase?.fee })));
-  const coinsNeed = trip.coins.need + accessFees;
+  const coinsNeed = trip.coins.need + accessFees('NOW', 'SOON');
   const { bag: bagCoins, bank: bankCoins } = state.coins;
   const coinsHave = !bagCoins.known ? null : bankCoins.known ? bagCoins.value + bankCoins.value : bagCoins.value >= coinsNeed ? bagCoins.value : null;
   const coinsMissing = coinsHave === null ? null : Math.max(0, coinsNeed - coinsHave);
   const coins: PrepPlan['coins'] = {
-    need: coinsNeed, have: coinsHave, missing: coinsMissing,
+    now: aggregateShopping([step]).coins + accessFees('NOW'), need: coinsNeed, have: coinsHave, missing: coinsMissing,
     ...(coinsMissing !== null && coinsMissing > 0 ? { action: { kind: 'EARN' as const, label: `Short of ${gp(coinsMissing)} gp: earn it`, href: hrefTo.shopping() } } : {}),
   };
 

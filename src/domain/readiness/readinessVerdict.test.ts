@@ -331,4 +331,10 @@ describe('a quest fight that cannot be judged is never Ready (combat audit, 2.66
     const cows = readinessVerdict({ ...base, fights: [{ ...ithoi, line: 'Cow: about 10 s …', foodHigh: 0, foe: 'Cow', name: 'Cow' }], carriedFood: null });
     expect(cows.level).toBe('READY');
   });
+
+  it('coins count only for the step itself, not for the steps after it', () => {
+    const at = (now: number) => readinessVerdict({ ...base, plan: { ...base.plan, coins: { now, need: 5, have: 0, missing: 5 } }, fights: [] });
+    expect(at(0).level).toBe('READY');
+    expect(at(5).headline).toBe('Preparation needed: 5 gp short for the purchases.');
+  });
 });

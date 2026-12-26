@@ -29,7 +29,7 @@ export function reasonFor(v: MethodView, level: number, upgrade: ToolUpgrade | n
     const net = m.marketNetPerHour ?? (m.lootPerHour ?? 0) - m.costPerHour;
     const perXp = net / ((m.xph[0] + m.xph[1]) / 2);
     const k = Math.abs(net) >= 1000 ? `${Math.round(Math.abs(net) / 1000)}k` : String(Math.round(Math.abs(net)));
-    parts.push(`net ≈ ${net < 0 ? '−' : '+'}${k} gp per hour, ${perXp < 0 ? '−' : '+'}${Math.abs(perXp).toFixed(2)} gp per XP`);
+    parts.push(`net ≈ ${net < 0 ? '−' : '+'}${k} gp per hour${Math.abs(perXp) < 0.005 ? '' : `, ${perXp < 0 ? '−' : '+'}${Math.abs(perXp).toFixed(2)} gp per XP`}`);
   }
   if (v.fundingShortfall) parts.push(`earn at least ${v.fundingShortfall.toLocaleString('en-US')} gp for the missing next-trip kit first`);
   if (v.status === 'PREP') parts.push(`first: ${v.missing.map((x) => x.label).join(', ')}`);

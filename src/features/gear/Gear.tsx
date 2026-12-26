@@ -192,7 +192,7 @@ export function GearPage() {
   const engine = useReadinessEngine();
   const activity = useActiveActivity();
   const { state, stats, gear, lastGears, lastGear } = useBridge();
-  const { mode, steps, progress } = useStore();
+  const { steps, progress } = useStore();
   const { state: player } = usePlayerState();
   const profiles = useProfiles();
   const prices = usePriceView(true);
@@ -313,7 +313,6 @@ export function GearPage() {
             <Metric label="Attack interval" value={`${now.speed.toFixed(1)} s`} />
           </div>
           {advice.weaponUnknown && <p className="small muted">The weapon in hand ({advice.weaponUnknown}) is not in the app's data: counted without it.</p>}
-          {mode === 'members' && <p className="small muted">The item data holds free-world weapons and armour so far.</p>}
         </details>
       )}
 

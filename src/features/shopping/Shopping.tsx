@@ -331,7 +331,7 @@ export function ShoppingPage() {
           {split ? (
             <>
               <p className="small">
-                <strong>{current}</strong>:{' '}
+                <strong>{stepTitle(current ?? '')}</strong>:{' '}
                 {nowNothing ? <>nothing to buy before you go on</> : <>
                   {budget.required > 0 ? <>buy <strong>≈ {formatGp(budget.required)} gp</strong></> : <>no confirmed purchases</>}
                   {budget.coinsForSteps > 0 && <> · {formatGp(budget.coinsForSteps)} gp the step pays out</>}

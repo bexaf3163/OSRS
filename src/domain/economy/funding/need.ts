@@ -14,7 +14,6 @@ import { boughtFirst, type PrepLine, type PrepPlan } from '../../prep/prepPlan';
 import { healsOf } from '../../combat/combatEstimate';
 import { allocateFoodStock } from '../../player/foodStock';
 import { aggregateShopping, holdingFor } from '../../prep/shopping';
-import { purchaseFees } from '../../items/purchaseCost';
 import { allocateMaterialStock } from '../../player/materialStock';
 import type { PriceStatus, PriceView } from '../../market/quotes';
 import { needLines, priceLine, tierOf, type NeedLine, type Tier } from '../../market/needPrice';
@@ -93,8 +92,7 @@ export function buildNeed(i: NeedInput): FundingNeed {
 
   return {
     stepId: step.id,
-    fees: { now: aggregateShopping([step]).coins + purchaseFees(prep.lines.filter(line => line.timing === 'NOW' && line.where === 'MISSING')
-      .map(line => ({ fee: line.action?.purchase?.fee }))), window: prep.coins.need },
+    fees: { now: prep.coins.now, window: prep.coins.need },
     minimum: tierOf(now, prep.lines.filter(l => l.timing === 'NOW' && l.where === 'UNKNOWN').length),
     recommended: tierOf(recommended, prep.lines.filter(l => (l.timing === 'NOW' || l.timing === 'SOON') && l.where === 'UNKNOWN').length),
     objective: tierOf(objective, objectiveUnknown),

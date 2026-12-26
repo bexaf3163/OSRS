@@ -180,9 +180,9 @@ describe('the state snapshot for the game (protocol 6)', () => {
 describe('what your coins buy at the exchange', () => {
   const line = (name: string, price: number) => ({ name, count: 13, timing: 'NOW', action: { kind: 'BUY', label: 'Buy: Grand Exchange', price } }) as never;
   it('splits the coins in the step\'s proportions', () => {
-    expect(coinsCover({ lines: [line('Gold bar', 150), line('Diamond', 1_804)], coins: { need: 0, have: 486_000, missing: 0 } })).toBe('your 486,000 coins buy 248 Gold bar + 248 Diamond');
+    expect(coinsCover({ lines: [line('Gold bar', 150), line('Diamond', 1_804)], coins: { now: 0, need: 0, have: 486_000, missing: 0 } })).toBe('your 486,000 coins buy 248 Gold bar + 248 Diamond');
   });
   it('says nothing when the coins do not cover one batch', () => {
-    expect(coinsCover({ lines: [line('Diamond', 1_804)], coins: { need: 0, have: 7_000, missing: 0 } })).toBeUndefined();
+    expect(coinsCover({ lines: [line('Diamond', 1_804)], coins: { now: 0, need: 0, have: 7_000, missing: 0 } })).toBeUndefined();
   });
 });
