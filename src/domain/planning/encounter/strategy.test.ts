@@ -199,7 +199,7 @@ describe('complete encounter strategy comparison', () => {
     };
     const fast = run(60000), slow = run(100);
     expect(fast.action).toMatchObject({ kind: 'EARN', title: 'Earn 950 gp: Supported earning' });
-    expect(fast.action?.completionEvidence[0].predicate).toBe('Liquid GP covers 1050');
+    expect(fast.action?.completionEvidence[0].predicate).toBe('you have 1,050 gp');
     expect(fast.step.itemsRequired).toContainEqual(expect.objectContaining({ nameEn: 'Mithril scimitar' }));
     expect(slow.action?.kind).toBe('TRAIN');
     expect(slow.encounter?.reasons.join(' ')).toContain('Mithril scimitar');

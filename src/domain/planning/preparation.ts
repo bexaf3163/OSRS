@@ -73,7 +73,7 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
       reasons: [line?.why ?? 'Resolve a prerequisite of the selected objective'],
       ...(destination ? { destination: { x: destination.x, y: destination.y, plane: destination.plane ?? 0 } } : {}) };
   }
-  if (!snapshot.player.connected) return action('VERIFY', 'connection', 'Connect RuneLite to check the current preparation', 'Current character and usable possessions observed');
+  if (!snapshot.player.connected) return action('VERIFY', 'connection', 'Connect RuneLite to check the current preparation', 'RuneLite shows your character and items');
   // Quest points and prerequisite quests are the planner's order (questModel, over its projection), not physical preparation: a later
   // quest's kit is priced as when it is reached.
   const structural = input.readiness.requirements.filter(req => req.hard && !['item', 'coins', 'qp', 'quest'].includes(req.kind) && req.state !== 'OK');
@@ -104,20 +104,20 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     if (line.where === 'BANK' || line.unnote || (line.have.bank !== null && line.have.bank > 0)) {
       // The items the bank really holds: Swordfish there read "Withdraw Trout", a step that could never be done.
       const names = takenNames(line).join(', ');
-      return action('WITHDRAW', line.key, `Withdraw ${names}`, `${names} usable in inventory${line.equip ? ', then equip it' : ''}`, line);
+      return action('WITHDRAW', line.key, `Withdraw ${names}`, `${names} in your bag${line.equip ? ', then worn' : ''}`, line);
     }
     if (line.where === 'UNKNOWN' || bag === null) return action('VERIFY', line.key, `Check your bank for ${line.name}`, `${line.name} ownership verified`, line);
     if (line.action?.kind === 'GATHER') {
       if (!freePickup(line.action.acquisition, snapshot.quests, goalId)) {
         // No usable free pickup: gathering it yourself is a real action when a method yields it, with its own time.
         const time = line.action.acquisition?.make ? madeTime(line.action.acquisition.make, Math.max(1, line.count - held)) : input.gather?.(line.name, Math.max(1, line.count - held), goalId) ?? null;
-        if (time) return { ...action('GATHER', line.key, `Gather ${line.name}`, `${line.name} acquired`, line), time };
+        if (time) return { ...action('GATHER', line.key, `Gather ${line.name}`, `${line.name} in your bag`, line), time };
         return action('VERIFY', `source:${line.key}`, `Check how to gather ${line.name}`, 'Acquisition access, method, kit and protection verified', line);
       }
       // The place alone ("Free: Duke Horacio, Lumbridge Castle") never said what to get there.
       const { label } = line.action, title = label.startsWith('Free: ') ? `Get ${line.name} for free: ${label.slice(6)}`
         : label.includes(line.name) ? label : `Get ${line.name}: ${label}`;
-      return action('GATHER', line.key, title, `${line.name} acquired`, line);
+      return action('GATHER', line.key, title, `${line.name} in your bag`, line);
     }
     if (line.action?.kind !== 'BUY' && line.action?.kind !== 'EARN') return action('VERIFY', line.key, `Check how to obtain ${line.name}`, 'Available acquisition source verified', line);
     if (line.action.purchase?.source !== 'shop' && input.ironman !== false) {
@@ -143,15 +143,15 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     }
     // A single piece to wear is bought and put on in one step, not a second "Equip" step for the same piece.
     const wear = line.equip && count === 1;
-    const buy = action('BUY', line.key, `Get ${wear ? 'and equip ' : ''}${line.name}`, `${line.name} ${wear ? 'observed worn' : 'acquired in usable form'}`, line);
+    const buy = action('BUY', line.key, `Get ${wear ? 'and equip ' : ''}${line.name}`, `${line.name} ${wear ? 'worn' : 'in your bag'}`, line);
     buy.gpCost = price === null ? null : { amount: price, pieces: piecesToBuy(line, count, held), confidence: line.marketPrice?.state === 'current' ? 'MEDIUM' : 'LOW', source: line.action.purchase?.source ?? 'Shared acquisition quote' };
     return buy;
   }
   for (const rule of input.encounter ? [] : plan.safety ?? []) if (rule.worn && rule.equipped !== true) {
-    if (rule.equipped == null) return action('VERIFY', `protection:${rule.label}`, 'Check your worn protection', 'Required protective equipment observed worn');
+    if (rule.equipped == null) return action('VERIFY', `protection:${rule.label}`, 'Check your worn protection', 'the protective equipment is worn');
     const carried = plan.lines.find(line => rule.names.some(name => nameKey(name) === nameKey(line.name)) && (line.have.bag ?? 0) > 0);
-    if (carried) return action('EQUIP', carried.key, `Equip ${carried.name} before the fight`, `${carried.name} observed worn`, carried);
-    return action('VERIFY', `protection:${rule.label}`, `Check how to equip ${rule.names[0]}`, 'Required protective equipment available and worn');
+    if (carried) return action('EQUIP', carried.key, `Equip ${carried.name} before the fight`, `${carried.name} worn`, carried);
+    return action('VERIFY', `protection:${rule.label}`, `Check how to equip ${rule.names[0]}`, 'the protective equipment is worn');
   }
   const coinsRequired = input.coinsRequired ?? plan.coins.need;
   if (coinsRequired > 0) {

@@ -74,10 +74,10 @@ function earnNow(snapshot: PlanningSnapshot, step: Step, goalId: string, require
   if (!rate || !time) return null;
   const gp = Math.ceil(requiredGp);
   const liquid = liquidOf(snapshot.player);
-  const predicate = liquid.complete && liquid.amount !== null ? `Liquid GP covers ${Math.ceil(liquid.amount + gp)}`
-    : `Earn ${gp} additional GP and verify the liquid balance before procurement`;
+  const predicate = liquid.complete && liquid.amount !== null ? `you have ${Math.ceil(liquid.amount + gp).toLocaleString('en-US')} gp`
+    : `you have earned ${gp.toLocaleString('en-US')} gp more`;
   return {
-    id: `${goalId}:EARN:${step.id}:${rate.methodId}`, goalId, kind: 'EARN', title: `Earn ${gp} gp: ${rate.title}`, stepId: step.id,
+    id: `${goalId}:EARN:${step.id}:${rate.methodId}`, goalId, kind: 'EARN', title: `Earn ${gp.toLocaleString('en-US')} gp: ${rate.title}`, stepId: step.id,
     feasibility: 'READY', prerequisites: [],
     completionEvidence: [{ source: 'Observed liquid GP', snapshotRevision: snapshot.scope.snapshotRevision, predicate }],
     expectedEffects: [], gpCost: null, sourceIds: [rate.source ?? `funding:${rate.methodId}`],

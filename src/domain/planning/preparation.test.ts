@@ -56,7 +56,7 @@ describe('one shared tactical preparation resolver', () => {
     const input = fixture({ bank: 100 });
     const action = resolvePreparation(input)!;
     expect(action.kind).toBe('WITHDRAW');
-    expect(action.completionEvidence[0].predicate).toContain('usable in inventory');
+    expect(action.completionEvidence[0].predicate).toContain('in your bag');
     expect(action.expectedEffects).toEqual([]);
     expect(input.plan.lines[0].have.bag).toBe(0);
   });
@@ -64,7 +64,7 @@ describe('one shared tactical preparation resolver', () => {
     // Swordfish in the bank read "Withdraw Trout", and a Magic shortbow "Withdraw Shortbow": 16 of 60 F2P accounts stopped there.
     const input = fixture({ bank: 100 }), line = input.plan.lines[0];
     Object.assign(line, { name: 'Trout', foodTake: [{ name: 'Swordfish', count: 6, noted: false }, { name: 'Lobster', count: 2, noted: false }] });
-    expect(resolvePreparation(input)).toMatchObject({ title: 'Withdraw Swordfish, Lobster', completionEvidence: [{ predicate: 'Swordfish, Lobster usable in inventory' }] });
+    expect(resolvePreparation(input)).toMatchObject({ title: 'Withdraw Swordfish, Lobster', completionEvidence: [{ predicate: 'Swordfish, Lobster in your bag' }] });
   });
   it('withdraws banked equipment before equipping it, then asks to equip only after it is carried', () => {
     expect(resolvePreparation(fixture({ equip: true, bank: 1 }))?.kind).toBe('WITHDRAW');

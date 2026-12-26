@@ -2,7 +2,7 @@
 // method, a search, filters and a sort. The scenarios use the real catalogue, the recorded market and the production snapshot (scenario.ts).
 
 import { describe, expect, it } from 'vitest';
-import { badgeOf, browse, BROWSE_TARGET, capitalText, DEFAULT_FILTERS, moneyList, netText, unlockOf, type BrowseFilters } from './browse';
+import { badgeOf, browse, BROWSE_TARGET, capitalText, DEFAULT_FILTERS, goalText, moneyList, netText, unlockOf, type BrowseFilters } from './browse';
 import { combatLevel } from '../../player/xp';
 import { evaluate, type MethodEvaluation } from './evaluate';
 import { methodById, METHODS } from './methods';
@@ -216,4 +216,8 @@ describe('methods a few levels away (every wiki guide is in the catalogue, unloc
     expect(list.ranking.best?.method.risk).not.toBe('high');
     expect(list.ranking.needsAttention.map((e) => e.method.id)).toContain('collecting-chaos-runes');
   });
+});
+
+it('names a training step by its skill, never by its code', () => {
+  expect(goalText({ kind: 'shortfall', stepId: 'S0-03', coins: 17_330 })).toBe('Cover the 17,330 gp "Defence training" is short');
 });

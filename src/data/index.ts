@@ -7,6 +7,7 @@ import type {
   GameMode, LevelSkill, MembersSkillsData, PluginsData, ReferenceData, Skill, Step, WikiItemDetail, XpData,
 } from '../types';
 import { deriveQuests } from './quests';
+import { SKILL_NAMES } from './skillNames';
 import stepsJson from './authored/steps.json';
 import questStagesJson from './authored/questStages.json';
 import skillsJson from './authored/skills.json';
@@ -50,8 +51,14 @@ export const reference = referenceJson as ReferenceData;
 export const items = itemsJson as WikiItemDetail[];
 
 export const stepById = new Map(allSteps.map((s) => [s.id, s]));
-/** What the player reads for a step: its title, never the internal id (S5-06) unless the step is unknown. */
-export const stepTitle = (id: string) => stepById.get(id)?.title ?? id;
+/**
+ * What the player reads for a step: its title, never the internal id (S5-06) unless the step is unknown. Training steps are made on the
+ * run and have no entry here: "S0-03" trains Defence, the third skill.
+ */
+export const stepTitle = (id: string) => {
+  const skill = id.startsWith('S0-') && SKILL_NAMES[Number(id.slice(3)) - 1];
+  return stepById.get(id)?.title ?? (skill ? `${skill[0].toUpperCase()}${skill.slice(1)} training` : id);
+};
 /** Skill sections by code: WC, ME… and the members skills AG, SL… */
 export const skillById = new Map([...skills, ...membersSkills].map((s) => [s.id, s]));
 export const itemById = new Map(items.map((i) => [i.id, i]));

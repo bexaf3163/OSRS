@@ -223,7 +223,7 @@ function play(mode: GameMode, start?: Start) {
       const n = Number(String(item?.amount ?? 1).replace('+', ''));
       return Number.isFinite(n) && n > 0 ? n : 1;
     };
-    const subject = /^(.+?) (acquired|usable in inventory|worn|observed worn)/.exec(a.completionEvidence[0]?.predicate ?? '')?.[1] ?? null;
+    const subject = /^(.+?) (in your bag|worn)/.exec(a.completionEvidence[0]?.predicate ?? '')?.[1] ?? null;
     const nameFrom = (key: string) => NAMES.find(n => nameKey(n) === key || n.toLowerCase() === key) ?? key;
     if (a.destination) position = a.destination;
     switch (a.kind) {

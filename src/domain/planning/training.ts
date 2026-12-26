@@ -46,7 +46,7 @@ export function prerequisiteTraining(input: TrainingOptions & {
   const { snapshot, goalId, skill } = input, target = input.target ?? input.selection?.target;
   const level = levelOf(snapshot.player, skill);
   const evidence = [{ source: 'Observed skill level', snapshotRevision: snapshot.scope.snapshotRevision,
-    predicate: target === undefined ? `${skill} selected target is observed` : `${skill} >= ${target}` }];
+    predicate: target === undefined ? `your ${skill} level is known` : `${skill} ${target} reached` }];
   const verify = (reason: string): TrainingCandidate => ({ step: null, remaining: null, consumption: null, target: Number.isInteger(target) && target! >= 1 && target! <= 99 ? target! : null,
     action: { id: `${goalId}:VERIFY:training:${skill}:${target}`, kind: 'VERIFY', goalId, title: reason, feasibility: 'UNKNOWN',
       prerequisites: [], completionEvidence: evidence, expectedEffects: [], time: null, gpCost: null, sourceIds: ['trainingRouter'], reasons: [reason] } });
@@ -82,7 +82,7 @@ export function prerequisiteTraining(input: TrainingOptions & {
     id: `${goalId}:TRAIN:${skill}:${phase}:${advice.best.method.id}`, goalId, kind: 'TRAIN',
     title: `${advice.best.method.name}: ${skill} to ${phase}`, stepId: training.step.id,
     // The tactical resolver must first verify the generated step's actual kit/skill/access/safety requirements.
-    feasibility: 'PREP_REQUIRED', prerequisites: [], completionEvidence: [{ ...evidence[0], predicate: `${skill} >= ${phase}` }],
+    feasibility: 'PREP_REQUIRED', prerequisites: [], completionEvidence: [{ ...evidence[0], predicate: `${skill} ${phase} reached` }],
     expectedEffects: [{ kind: 'skill-floor', skill, level: phase, afterSuccessOnly: true }, ...sideEffects(skill, xpForLevel(phase) - (exactXp?.[skill] ?? xpForLevel(level)))],
     // A phase short of the goal gets its own forecast, so the route clock counts every phase.
     time: phase === training.target ? remaining : forecastMinutes(skill, phase, exactXp?.[skill] ?? xpForLevel(level), { state: snapshot.player, mode: snapshot.scope.mode }, input), gpCost: null, sourceIds: ['trainingRouter', advice.best.method.url], reasons: [advice.reason],

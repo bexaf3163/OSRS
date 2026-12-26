@@ -1,13 +1,11 @@
 // The skill the player tracks (Skills → "Track Skill Path"): remembered in this browser, shared by the roadmap, the card on the Path screen and the game sync.
 // While one is tracked, the plugin leads the arrow, the highlight and the HUD chip of that skill instead of the quest route; stopping gives the route back.
 
+import { SKILL_NAMES } from '../../data/skillNames.ts';
 import type { GameMode } from '../../types';
 import type { PlayerState } from '../player/playerState';
 
-export const SKILL_NAMES = [
-  'attack', 'strength', 'defence', 'ranged', 'prayer', 'magic', 'runecraft', 'construction', 'hitpoints', 'agility', 'herblore', 'thieving', 'crafting',
-  'fletching', 'slayer', 'hunter', 'mining', 'smithing', 'fishing', 'cooking', 'firemaking', 'woodcutting', 'farming',
-] as const;
+export { SKILL_NAMES };
 export type SkillName = (typeof SKILL_NAMES)[number];
 /** fast: quest XP skips and the guide's methods; 'f2p' (before 2.70): the fast lane, free only. An older save's 'afk' lane (low-effort methods, retired in 2.94.3) reads as
  * fast. */
