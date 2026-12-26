@@ -11,4 +11,12 @@ describe('the value of a minute', () => {
     // A goat horn margin that does not pay leaves the cowhide baseline.
     expect(coinsPerMinute(fakePrices({ Cowhide: { buy: 150, sell: 140 }, 'Goat horn': { buy: 400, sell: 390 }, 'Goat horn dust': { buy: 100, sell: 95 } }), 'members')).toBe(f2p);
   });
+
+  it('no more pieces count than the exchange trades, and the next simple method takes over', () => {
+    const table = { Cowhide: { buy: 150, sell: 140 }, 'Goat horn': { buy: 37, sell: 34 }, 'Goat horn dust': { buy: 105, sell: 103, volume: 600 } };
+    const chocolate = { 'Chocolate bar': { buy: 39, sell: 38 }, 'Chocolate dust': { buy: 64, sell: 60, volume: 10_514 } };
+    // 600 dust an hour at 64 gp each.
+    expect(coinsPerMinute(fakePrices(table), 'members')! * 60).toBeCloseTo(600 * 64, -3);
+    expect(coinsPerMinute(fakePrices({ ...table, ...chocolate }), 'members')! * 60).toBeGreaterThan(130_000);
+  });
 });
