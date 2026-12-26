@@ -60,7 +60,7 @@ function templateText(body: string, after: string): string {
 
 /** Wiki markup as plain text: links by their shown words, templates by what they say, chat options as the dialogue to pick. */
 export function plain(text: string): string {
-  let out = text.replace(/<!--.*?-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<\/?[a-z][^>]*>/gi, '')
+  let out = text.replace(/<!--.*?-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<\/?(?:u|b|i|big|small|sup|sub|span|div|nowiki|poem)\b[^>]*>/gi, '')
     // A map icon keeps its name where the sentence speaks of "the icon"; other pictures say nothing.
     .replace(/\[\[File:([^\]|]*?)(?: map link)? icon\.png[^\]]*\]\](?= (?:map )?icon)/gi, '$1')
     .replace(/\(\[\[File:([^\]|]* icon)\.png[^\]]*\]\]\)/gi, '($1)').replace(/\[\[File:[^\]]*\]\]/gi, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1');

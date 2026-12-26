@@ -44974,7 +44974,7 @@
       "A hidden scoring system determines your progress with a company; each ore delivery completed gives 20 points, while failing or refusing a task subtracts 2 points. Once you reach 75 points, you can deliver metal bars for the director for 12 points each; 100 points is required to progress through this section.",
       "Talk to the director after making enough progress and complete a few tasks for them. Dialogue: \"Do you have any more tasks for me?\"",
       "After enough tasks, the director asks whether you've considered joining their company or states that you don't need to be doing running errands for them anymore. Join the company. Dialogue: \"I'd like to officially join your company.\"",
-      "Tell the director that Blasidar sent you, offer your support. Dialogue: \"Blasidar the sculptor has sent me.\", \"I would support you.\", \"Yes! Long live the !\"",
+      "Tell the director that Blasidar sent you, offer your support. Dialogue: \"Blasidar the sculptor has sent me.\", \"I would support you.\", \"Yes! Long live the <company name>!\"",
       "Go back and talk to Commander Veldaban west of the bank, he will ask if you want to attend the meeting. You may choose not to.",
       "Congratulations, quest complete!"
      ]
