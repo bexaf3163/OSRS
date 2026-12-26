@@ -31,6 +31,8 @@ export interface Minutes {
   fast: number;
   slow: number;
   source: string;
+  /** The gathering method behind the time: items of one spot come together. */
+  spot?: string;
 }
 /** Unmeasured terms may cancel only when their identity and multiplicity are identical in both complete plans. */
 export interface CostExpression { known: Minutes; unresolved: readonly string[] }

@@ -135,15 +135,25 @@ function gatherOne(base: SupplyBase, name: string, count: number, cash: number |
     const first = [...(up ? [`${up.skill} ${up.level}`] : []), ...(missing > 0 ? [`earning ${Math.ceil(missing)} gp`] : [])].join(' and ');
     return minutes ? [{ id: m.id, title: first ? `${m.title} after ${first}` : m.title, minutes }] : [];
   }).sort((a, b) => a.minutes.slow - b.minutes.slow || (a.id < b.id ? -1 : 1))[0];
-  return best ? { ...best.minutes, source: `${best.title} for ${name} (Money engine, supply mode)` } : null;
+  return best ? { ...best.minutes, spot: best.id, source: `${best.title} for ${name} (Money engine, supply mode)` } : null;
 }
 
-// shortcut: each item is its own trip, so two items from one spot are counted twice; replace with a joint supply plan.
+/** Items of one spot come from the same kills or catches (the 3 tattered pages of the red dragons): only the longest of them counts. */
+export function perSpot(times: readonly Minutes[]): Minutes[] {
+  const longest = new Map<string | Minutes, Minutes>();
+  for (const time of times) {
+    const key = time.spot ?? time, before = longest.get(key);
+    if (!before || time.typical > before.typical) longest.set(key, time);
+  }
+  return [...longest.values()];
+}
+
 export function gatherTime(facts: SupplyBase, items: ReadonlyMap<string, number>, cash: number | null, train?: TrainFirst['train'], goalId = '', methods: readonly FundingMethod[] = SUPPLY_METHODS): Minutes | null {
   // The goal's own prerequisites are done by then: without Enter the Abyss the pouch of Devious Minds left every total unknown.
   const before = questPrerequisites(goalId);
   const base = { ...facts, snap: { ...facts.snap, quest: (name: string) => (before.has(nameKey(name)) ? 'DONE' as const : facts.snap.quest(name)) } };
-  return items.size ? sumMinutes([...items].map(([name, count]) => gatherOne(base, name, count, cash, methods, train))) : null;
+  const each = [...items].map(([name, count]) => gatherOne(base, name, count, cash, methods, train));
+  return each.length === 1 ? each[0] : each.length ? sumMinutes(each.every(one => one !== null) ? perSpot(each) : each) : null;
 }
 
 /** Methods blocked only by levels in one skill, each re-judged as if that level were reached. */

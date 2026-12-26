@@ -30,6 +30,13 @@ describe('one shared tactical preparation resolver', () => {
       expect(resolvePreparation(input)).toMatchObject({ kind: 'VERIFY', feasibility: 'UNKNOWN', expectedEffects: [], gpCost: null });
     }
   });
+  it('gathers what one spot yields in one go, timed by the slowest item', () => {
+    const input = fixture({ bank: 0 }), [line] = input.plan.lines, minutes: Record<string, [string, number]> = { 'Moon page': ['dragons', 100], 'Sun page': ['dragons', 144], Shield: ['guards', 60] };
+    input.plan.lines = Object.keys(minutes).map(name => ({ ...line, key: name, name, count: 4, where: 'MISSING' as const, have: { bag: 0, noted: 0, bank: 0, equipped: 0 }, action: { kind: 'GATHER' as const, label: name } }));
+    input.gather = name => ({ fast: 1, typical: minutes[name][1], slow: 200, source: name, spot: minutes[name][0] });
+    expect(resolvePreparation(input)).toMatchObject({ kind: 'GATHER', title: 'Gather Moon page, Sun page', time: { typical: 144 }, completionEvidence: [{ predicate: 'Moon page, Sun page in your bag' }] });
+  });
+
   it('checks account trading eligibility for exchange purchases and keeps known shop purchases accessible', () => {
     for (const ironman of [null, true, false]) {
       const input = fixture({ bank: 0 });

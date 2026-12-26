@@ -8,6 +8,7 @@ import { boughtFirst } from '../prep/prepPlan';
 import { withYou, type WorldPoint } from '../player/playerState';
 import { costTrip, type TripStop } from './trip';
 import { noTime, sumMinutes } from './cost';
+import { perSpot } from './earn';
 import { BANKS, bankTiles } from '../travel/travel';
 import { BANK_SECONDS } from '../travel/bankTrip';
 
@@ -75,5 +76,5 @@ export function preparationTime(
   }
   if (finish) stops.push({ at: finish });
   if (!stops.length && !gathered.length) return kind === 'EARN' ? earning : { fast: 0, typical: 0, slow: 0, source: 'Everything needed is carried or worn' };
-  return sumMinutes([earning, ...gathered, ...(stops.length ? Object.values(costTrip(origin, stops, walk).cost) : [])]);
+  return sumMinutes([earning, ...perSpot(gathered), ...(stops.length ? Object.values(costTrip(origin, stops, walk).cost) : [])]);
 }

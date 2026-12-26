@@ -11,6 +11,7 @@ import { questPrerequisites } from './catalogue';
 import { doseKind } from '../items/doses';
 import type { PurchaseFee } from '../items/purchaseCost';
 import type { CandidateAction, Minutes, PlanningSnapshot } from './contracts';
+import { perSpot } from './earn';
 
 export interface PreparationInput {
   snapshot: PlanningSnapshot;
@@ -111,7 +112,16 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
       if (!freePickup(line.action.acquisition, snapshot.quests, goalId)) {
         // No usable free pickup: gathering it yourself is a real action when a method yields it, with its own time.
         const time = line.action.acquisition?.make ? madeTime(line.action.acquisition.make, Math.max(1, line.count - held)) : input.gather?.(line.name, Math.max(1, line.count - held), goalId) ?? null;
-        if (time) return { ...action('GATHER', line.key, `Gather ${line.name}`, `${line.name} in your bag`, line), time };
+        if (time) {
+          // What the same spot also yields is named and timed with it.
+          const along = time.spot ? required.flatMap(other => {
+            const more = other.count - (withYou(other.have) ?? 0), also = other !== line && other.where === 'MISSING' && other.action?.kind === 'GATHER' && !other.action.acquisition?.make && more > 0
+              ? input.gather?.(other.name, more, goalId) : null;
+            return also?.spot === time.spot ? [{ name: other.name, time: also! }] : [];
+          }) : [];
+          const names = [line.name, ...along.map(other => other.name)].join(', ');
+          return { ...action('GATHER', line.key, `Gather ${names}`, `${names} in your bag`, line), time: perSpot([time, ...along.map(other => other.time)])[0] };
+        }
         return action('VERIFY', `source:${line.key}`, `Check how to gather ${line.name}`, 'Acquisition access, method, kit and protection verified', line);
       }
       // The place alone ("Free: Duke Horacio, Lumbridge Castle") never said what to get there.

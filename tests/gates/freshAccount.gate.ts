@@ -267,7 +267,7 @@ function play(mode: GameMode, start?: Start) {
         equip(a.title.replace(/^Equip /, '').replace(/ before the fight$/, ''));
         break;
       }
-      case 'GATHER': { const name = subject ?? nameFrom(a.id.split(':').slice(2).join(':')); add(name, countOf(name)); break; }
+      case 'GATHER': { for (const name of (subject ?? nameFrom(a.id.split(':').slice(2).join(':'))).split(', ')) add(name, countOf(name)); break; }
       case 'EARN': {
         const run = a.id.endsWith(':herb-run') ? herbs() : null;
         const m = /Earn ([\d,]+) gp/.exec(a.title);
