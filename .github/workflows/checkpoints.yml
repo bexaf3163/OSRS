@@ -1,21 +1,24 @@
 name: checkpoints
-# Rewrites tests/fixtures/membersGateCheckpoints.json from a whole Members route run (about 40 minutes on one runner), so a
-# route change does not need that run on a local machine: `gh workflow run checkpoints.yml --ref <branch>`, then
-# `gh run download <run> -n members-gate-checkpoints -D tests/fixtures` and commit the file.
 on:
   workflow_dispatch:
-
+    inputs:
+      mode: { default: members }
+      first: { default: '700' }
+      count: { default: '5' }
+      turns: { default: '150' }
 jobs:
-  checkpoints:
+  audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
-      GATE_CHECKPOINTS: '5'
-      # The whole turn log too, for route analysis without a slow local run.
-      GATE_LOG: route
-      # As in checks.yml, so a scope gap fails here and not after the release commit.
-      TRAINING_SCOPE_VERIFY: '100'
+      GATE_LOG: audit
+      GATE_MAX_TURNS: ${{ inputs.turns }}
+      RAND: ${{ inputs.count }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,15 +26,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run gate:f2p -- -t "Members"
-      # The file is written before the gate's own checks, so a slow or failed run still shows where the parts would split.
+      - run: |
+          export SEED=$(( ${{ inputs.first }} + ${{ matrix.part }} * ${{ inputs.count }} ))
+          if [ $(( ${{ matrix.part }} % 2 )) = 1 ]; then export LIVE=1; fi
+          npm run gate:f2p -- -t "made-up ${{ inputs.mode }}" 2>&1 | tee audit.out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: members-gate-checkpoints
-          path: tests/fixtures/membersGateCheckpoints.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: members-gate-log
-          path: route.members.txt
+          name: audit-${{ matrix.part }}
+          path: |
+            audit*.txt
+            audit.out
