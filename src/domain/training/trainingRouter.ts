@@ -569,12 +569,6 @@ export function methodsFor(skill: string, methods: readonly TrainingMethod[] = t
   return lists.get(skill)!;
 }
 
-/** The quests every method of a skill needs: Herblore opens with Druidic Ritual, the other skills with none. */
-export function skillQuests(skill: string): string[] {
-  const needs = methodsFor(skill).filter((m) => m.kind === 'method').map((m) => (m.needs ?? []).flatMap((n) => (n.type === 'quest' ? [n.quest] : [])));
-  return (needs[0] ?? []).filter((quest) => needs.every((list) => list.includes(quest)));
-}
-
 const availableAt = (m: TrainingMethod, level: number, mode: GameMode): boolean =>
   m.kind === 'method' && m.from <= level && (mode === 'members' || !m.members);
 
@@ -976,9 +970,8 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
   // Upgrade rates are for the current method only, not for later methods that may use another tool.
   const methodEnd = path.find(l => l.method.id !== best?.method.id)?.fromLevel ?? target;
   const methodXp = Math.max(0, xpForLevel(methodEnd) - xpNow);
-  const market = { prices: input.prices, restriction: input.restriction };
   const upgradeMethod = best ? {
-    ...best.method, upgrades: best.method.upgrades ?? combatUpgrades(best.method, skill, state, market, at => methodRate(best.method, skill, at, market)),
+    ...best.method, upgrades: best.method.upgrades ?? combatUpgrades(best.method, skill, state, input, at => methodRate(best.method, skill, at, input)),
   } : undefined;
   // Reuse the method's acquisition allowance; a trip already needed for its kit is not charged twice.
   const allowance = best ? Math.max(0, SETUP_HOURS - setupHours(best)) : SETUP_HOURS;

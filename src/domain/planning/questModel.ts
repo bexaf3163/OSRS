@@ -1,6 +1,6 @@
 import type { Step } from '../../types';
 import type { QuestFact } from './catalogue';
-import { canSupplyQuestDelivery, projectedQuestPoints, questSkillTargets, remainingQuestSteps } from './catalogue';
+import { canSupplyQuestDelivery, projectedQuestPoints, questSkillTargets, remainingQuestSteps, skillQuests } from './catalogue';
 import type { ActionCost, CandidateAction, CostExpression, ExpectedEffect, Minutes, ObjectiveEvaluation, PlannerModel, PlanningSnapshot, Projection, QuestEvidence, ResourceChange } from './contracts';
 import { noTime, sumExpressions, sumMinutes } from './cost';
 import { meleeTargets, xpForLevel } from '../player/xp';
@@ -9,7 +9,6 @@ import { prerequisiteFrontier, questGraph } from './questGraph';
 import { acceptsDecision } from './scope';
 import { projectSuccess } from './decision';
 import { questManualProof } from '../quests/questCursor';
-import { skillQuests } from '../training/trainingRouter';
 
 export interface QuestModelAdapters {
   /** Shared pipeline: one current subaction plus ALL remaining non-training preparation time for this quest. */

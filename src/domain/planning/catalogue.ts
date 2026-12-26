@@ -10,6 +10,7 @@ import { consumeMaterialStock } from '../player/materialStock';
 import type { Progress } from '../../types';
 import { isClosed } from '../quests/next-step';
 import { isOutOfStage, stageScope } from '../quests/stageScope';
+import { methodsFor } from '../training/trainingRouter';
 
 export interface QuestFact {
   id: string;
@@ -43,8 +44,16 @@ export interface QuestFact {
 // Quests the plan needs first though the Wiki card does not list them. The mithril dragons need the Anti-dragon shield, which is worn
 // only once Dragon Slayer I has started (https://oldschool.runescape.wiki/w/Anti-dragon_shield); without it the quest had no time.
 const GEAR_QUESTS: Record<string, readonly string[]> = { 'Barbarian Training': ['Dragon Slayer I'] };
-export const questCatalogue: readonly QuestFact[] = (questFactsJson.items as unknown as readonly QuestFact[]).map(q => (GEAR_QUESTS[q.id]
-  ? { ...q, requirements: { ...q.requirements, quests: [...q.requirements.quests, ...GEAR_QUESTS[q.id]] } } : q));
+/** The quests every method of a skill needs: Herblore opens with Druidic Ritual, the other skills with none. */
+export function skillQuests(skill: string): string[] {
+  const needs = methodsFor(skill).filter((m) => m.kind === 'method').map((m) => (m.needs ?? []).flatMap((n) => (n.type === 'quest' ? [n.quest] : [])));
+  return (needs[0] ?? []).filter((quest) => needs.every((list) => list.includes(quest)));
+}
+export const questCatalogue: readonly QuestFact[] = (questFactsJson.items as unknown as readonly QuestFact[]).map(q => {
+  // The Dig Site needs Herblore 10, so Druidic Ritual comes first too.
+  const first = [...GEAR_QUESTS[q.id] ?? [], ...Object.keys(q.requirements.skills).flatMap(skillQuests)].filter(id => !q.requirements.quests.includes(id));
+  return first.length ? { ...q, requirements: { ...q.requirements, quests: [...q.requirements.quests, ...first] } } : q;
+});
 
 const prerequisitesOf = new Map<string, ReadonlySet<string>>();
 /** Every prerequisite of a quest, however deep, by name key: the quests finished before it is reached. */
