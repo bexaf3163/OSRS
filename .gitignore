@@ -12,6 +12,7 @@ runelite-bridge/.gradle/
 # Local agent checkpoints/memory and generated IDE classes are not release inputs.
 .codex/
 .serena/
+.claude/
 runelite-bridge/bin/
 audit-temp/
 docs/route-export.md

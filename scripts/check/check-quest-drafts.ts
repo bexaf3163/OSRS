@@ -2,7 +2,7 @@
 // scripts/data/quest-draft.ts), then walks its stages over the planner's surface collision data (replayStages). A
 // contradiction or a line off the ground fails; what no source confirms is printed as unknown and never passes for a
 // fact.   npm run check-drafts
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { collisionSubset } from '../../src/domain/travel/worldRouting.ts';
 import { checkDraft, replayStages, type QhFacts, type QuestDraft } from '../data/quest-draft.ts';
@@ -12,7 +12,7 @@ const dir = `${root}src/data/drafts/`;
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const topology = collisionSubset(read(`${root}src/data/generated/worldRouting.json`));
 let failed = 0;
-for (const name of readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('.qh.json')).sort()) {
+for (const name of (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json') && !f.endsWith('.qh.json')).sort()) {
   const draft = read(`${dir}${name}`) as QuestDraft;
   const walk = replayStages(draft.stages.stages, draft.step.mapLocation, topology);
   const fails = [...checkDraft(draft, read(`${dir}${name.replace(/\.json$/, '.qh.json')}`) as QhFacts), ...walk.fails];
