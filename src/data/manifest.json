@@ -14,6 +14,7 @@
     "rangedGear.json": "npm run build-ranged-gear",
     "skilling.json": "npm run build-skilling",
     "slayer.json": "npm run build-slayer",
+    "stageItems.json": "npm run build-stage-items",
     "styleGear.json": "npm run build-style-gear",
     "threats.json": "npm run build-threats",
     "trainers.json": "npm run build-trainers",

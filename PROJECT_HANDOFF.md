@@ -161,8 +161,8 @@ Maps read the Wiki's atlas metadata with a verified **2019-10-31_1 archive fallb
 - **State:** v2.299.0 published. Never clear RuneLite's `--insecure-write-credentials`.
 - **Owner decisions (2.93–2.94.5):** version/update on the rail; one preparation behaviour (two steps ahead, quiet, times shown); Money asks once about trade limits; the welcome card links Reference; update Cancel stays. Per-skill goal (2.171.0): xp, balanced or coins (≥ a third of top pace), only in method choice (`trainingGoal.ts`).
 - **Now (owner, 2026-11-23):** plus-or-zero in both modes (`losesTo`; `paid` exempt), earn-then-spend (`cashFlow`, `membersCheckpoints`), game checks later. Slayer: Wiki rates capped by own damage (`slayerRates.ts`). Sweeps fail slow, untimed, unusable, unplaced, unsourced, losing legs (`trainingPaths.test.ts`, `funding/catalogue.test.ts`). Plans keep today's Hitpoints. Shortfalls earn by training (`trainingEarnRate`). `EARN_CAP` ≤1M/piece; exact XP (`useExactXp`). New data carries its Wiki link (`wiki-watch`, owner 2026-11-28).
-- **Done:** all 212 quests are on the route (Sailing skipped by the owner), Members skills have methods, planning is inside the CI limits, money guides are hand-reviewed (126) or held back. Once subscribed, quests and training are one path; a reached followed goal hands back (`nextAfterReached`). Ironman is out of scope (owner, 2026-12-26).
-- **Next:** only P4 with the owner at the game. Quest times follow the player's own pace after 3 counted quests (`QuestTimeSync`, `questPace`). Route quest forecasts stay off (`runtime.ts`).
+- **Done:** all 212 quests are on the route (no Sailing), Members skills have methods, planning is inside the CI limits, money guides are hand-reviewed (126) or held back. Once subscribed, quests and training are one path; a reached followed goal hands back (`nextAfterReached`). Ironman is out of scope (owner).
+- **Next:** audits go on (owner, 2026-12-26); P4 needs the owner at the game. Quest times follow the player's pace after 3 counted quests (`questPace`). Used items, won fights and eaten food leave a started quest by its line (`stageItems.json`, `stageScope`). Route quest forecasts stay off (`runtime.ts`).
 - **Owner:** English only; short answers, result first, at most one question; push/release once all gates pass; ask before deleting authored documents.
 
 ## Remaining work in priority order
@@ -173,7 +173,7 @@ Target: observed F2P quest planning; scoped Decision → Ledger/bridge/HUD. Supp
 
 Work on `main`; GitHub is the only copy.
 
-Foundations: runtime cutover live (23-quest DAG, scoped decisions); one intent entry for explicit goals and phased training/preparation; costs precede rewards; only sourced order-independent unknowns cancel. Cursors retire past stages; certificate proof stays physical. Procurement shares allocations/packages/fees; unknown flows weaken balances; start-only rewards never repeat; unknown hand-ins never buy; protection requires wearing; funding excludes stale/unsold cash. Shortest Path `375ce2c061df5c3961116dda6443f307df3223f1` (BSD, 64 regions, ESTIMATED); trip legs bounded, deduplicated, revision-guarded.
+Foundations: runtime cutover live (23-quest DAG, scoped decisions); one intent entry for explicit goals and phased training/preparation; costs precede rewards; only sourced order-independent unknowns cancel. Cursors retire past stages; certificate proof stays physical. Procurement shares allocations/packages/fees; unknown flows weaken balances; start-only rewards never repeat; portions and unlocated hand-ins never rebuy; protection requires wearing; funding excludes stale/unsold cash. Shortest Path `375ce2c061df5c3961116dda6443f307df3223f1` (BSD, 64 regions, ESTIMATED); trip legs bounded, deduplicated, revision-guarded.
 
 `DecisionProvider` below Funding → `runtimeDecision` drives pages/prep/maps and `DecisionSync` (step, snapshot `decision{id,objectiveId,watch}`). Worker legs/castable teleports, Money-ranked EARN/gathering, GP/tool/position/Magic/restriction counterfactuals work. Unknown-time objectives remain visible. `candidates` expose minutes, unknowns, XP, rank/verdict. Path/Previous/Next/Journal follow planner order; retired steps cannot override it. Prep/Shopping/plugin/bank/funding/Defence-later use `engine.road`; Skills uses Decision floors then engine method changes.
 
@@ -209,9 +209,9 @@ Record versions, account mode, facts, expected and actual result and evidence as
 
 Each batch releases after all gates and its Go threshold; live acceptance follows on the published Portable; re-run `npm run perf` and `check-structure` after it. Caches and context selectors (R3, R4, R8) wait until per-update script time passes 50 ms.
 
-Rejected after measuring: deferred PathWide scroll, lazy pages, V8 code cache, domain barrels, parallel Java renders, CSS split. The React hooks lint findings are deliberate. Ask the owner before deleting `docs/` files. Keep 10 newest releases; tags stay.
+Rejected after measuring: deferred PathWide scroll, lazy pages, V8 code cache, domain barrels, parallel Java renders, CSS split. The React hooks lint findings are deliberate. Keep 10 newest releases; tags stay.
 
-## Completed baseline — preserve, do not redo
+## Completed baseline — preserve
 
 | Batch | Implemented behavior |
 |---|---|
