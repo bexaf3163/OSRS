@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createLegTimes, type Leg } from './legTimes';
-import type { RouteBatch } from './worldRoutes';
+import type { RouteBatch } from '../../../services/worldRoutes';
 
 const point = (x: number) => ({ x, y: 3200, plane: 0 });
 const leg = (from: number, to: number): Leg => ({ from: point(from), to: point(to) });
@@ -12,14 +12,14 @@ const answer: Search = async (scope, from, targets) => ({ scope, from, targets, 
 const wanted = (times: ReturnType<typeof createLegTimes>, legs: Leg[]) => new Promise<void>(done => times.want(legs, done));
 
 describe('walking times of the planner', () => {
-  it('asks each start once, in parts the worker takes, and keeps the answers', async () => {
+  it('asks each start once and keeps the answers', async () => {
     const search = vi.fn(answer), times = createLegTimes(search);
     const legs = [...Array.from({ length: 130 }, (_, i) => leg(3000, 3001 + i)), leg(3500, 3001)];
     await wanted(times, legs);
-    expect(search.mock.calls.map(([, from, targets]) => [from.x, targets.length])).toEqual([[3000, 128], [3000, 2], [3500, 1]]);
+    expect(search.mock.calls.map(([, from, targets]) => [from.x, targets.length])).toEqual([[3000, 130], [3500, 1]]);
     expect(legs.every(one => times.get(one)!.typical > 0)).toBe(true);
     times.want([legs[0]], () => { throw Error('nothing new to tell'); });
-    expect(search).toHaveBeenCalledTimes(3);
+    expect(search).toHaveBeenCalledTimes(2);
   });
 
   it('loses no leg when the facts change during a search', async () => {

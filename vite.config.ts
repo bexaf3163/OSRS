@@ -65,6 +65,8 @@ export default defineConfig({
   base: './',
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   plugins: [react(), csp(), questItemReqs()],
+  // The planner's worker reads the same virtual module.
+  worker: { format: 'es', plugins: () => [questItemReqs()] },
   // Most of the build is the item database (~190 dossiers with shops and drops) and gear. The app
   // reads it from disk, so splitting into chunks makes little sense; the limit is there to notice unexpected growth.
   build: { chunkSizeWarningLimit: 900 },

@@ -29,8 +29,8 @@ export async function routedWalk(scope: DecisionScope, from: Point, to: Point, r
     else if (key(b) === key(to)) starts.set(key(a), a);
     return null;
   });
-  const fromHere = await requestWorldRoutes(scope, from, [...ends.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT), 'travel');
-  const toTarget = await requestWorldRoutes(scope, to, [...starts.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT), 'travel');
+  const fromHere = await requestWorldRoutes(scope, from, [...ends.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT));
+  const toTarget = await requestWorldRoutes(scope, to, [...starts.values()].slice(0, WORLD_ROUTE_TARGET_LIMIT));
   const here = tilesOf(fromHere, from), there = tilesOf(toTarget, to);
   return (a, b) => (key(a) === key(from) ? here.get(key(b)) : key(b) === key(to) ? there.get(key(a)) : undefined) ?? null;
 }

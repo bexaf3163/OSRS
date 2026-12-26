@@ -6,7 +6,6 @@
 // open and exactly where it was, and a plan ending only takes down its own arrow.
 
 import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { roadFrom, tripWindow } from '../domain/prep/oneTrip';
 import { usePlanWindow } from './decision';
 import { useBridge } from './bridge';
 import { FundingPlanProvider, useFunding } from './fundingPlanContext';
@@ -16,20 +15,13 @@ import { usePlayerState } from './playerStateContext';
 import { levelOf } from '../domain/player/playerState';
 import { useReadinessEngine } from './readinessContext';
 import { useCleanupAdvice } from './hooks/useCleanupAdvice';
-import { reachTiles } from '../domain/travel/travel';
-import { travelInputOf } from '../domain/travel/travelInput';
-import { isClosed } from '../domain/quests/next-step';
 import { buildNeed } from '../domain/economy/funding/need';
 import { assess, type FundingAssessment } from '../domain/economy/funding/assess';
-import { combatPersonaliser } from '../domain/economy/funding/combatAdapter';
-import { gatherPersonaliser } from '../domain/economy/funding/gatherAdapter';
-import { processPersonaliser } from '../domain/economy/funding/processAdapter';
-import type { FundingMethod } from '../domain/economy/funding/types';
-import { buildSnapshot, type FundingSnapshot } from '../domain/economy/funding/snapshot';
-import { GRAND_EXCHANGE, viewOf, type FundingPlanState, type FundingView } from '../domain/economy/funding/plan';
+import { evalBase, moneySnapshot, type EvalBase } from '../domain/economy/funding/evalBase';
+import type { FundingSnapshot } from '../domain/economy/funding/snapshot';
+import { viewOf, type FundingPlanState, type FundingView } from '../domain/economy/funding/plan';
 import { realizedSince, type Realized } from '../domain/economy/funding/session';
 import { usePriceView } from './hooks/usePriceView';
-import type { EvalContext } from '../domain/economy/funding/evaluate';
 import { moneyList, type MoneyList } from '../domain/economy/funding/browse';
 import type { PriceView } from '../domain/market/quotes';
 import type { Step } from '../types';
@@ -43,19 +35,13 @@ const POSITION_IDLE_MS = 30_000;
 type Pos = { x: number; y: number; plane: number } | null;
 
 /** The one funding snapshot for a step: the player's state, the account facts and what the steps around it protect. Before the first Decision there is no step. */
-export function useSnapshotFactory() {
+function useSnapshotFactory() {
   const engine = useReadinessEngine();
   const { state } = usePlayerState();
   const { progress } = useStore();
   const { questPoints, totalLevel, accountType, questStates } = useBridge();
-  const override = progress.sellRestrictions;
-  return useCallback((stepId: string | null, position: Pos): FundingSnapshot => {
-    // Preserve actual occurrences: distinct virtual phases may retain the same saved step ID.
-    const step = engine.ctx.steps.find((s) => s.id === stepId);
-    const window = step ? tripWindow(engine.road(step), progress, step) : [];
-    return buildSnapshot({ state, window, questPoints, questObservation: questStates, totalLevel,
-      ironman: accountType === null ? null : accountType === 'ironman', sellOverride: override, position: state.connected ? position : null });
-  }, [engine, state, progress, questPoints, questStates, totalLevel, accountType, override]);
+  return useCallback((stepId: string | null, position: Pos): FundingSnapshot => moneySnapshot({ state, progress, questPoints, questStates, totalLevel, accountType }, engine, stepId, position),
+    [engine, state, progress, questPoints, questStates, totalLevel, accountType]);
 }
 
 function useSnapshotFor(stepId: string | null, position: Pos): FundingSnapshot | null {
@@ -101,57 +87,15 @@ export interface FundingScreen {
   live: boolean;
 }
 
-/** The first melee skill an open combat step on the planner's road trains: the player's style, which a detour for money does not change. */
-function trainingSkill(road: readonly Step[], progress: Parameters<typeof isClosed>[0]): 'attack' | 'strength' | 'defence' | null {
-  const MELEE = new Set(['attack', 'strength', 'defence']);
-  for (const s of road) {
-    if (isClosed(progress, s.id)) continue;
-    const skill = s.pacing?.skill;
-    if (skill && MELEE.has(skill) && (s.foes?.length ?? 0) > 0) return skill as 'attack' | 'strength' | 'defence';
-  }
-  return null;
-}
-
-type EvalBase = Omit<EvalContext, 'cash' | 'mode' | 'target' | 'needItems'>;
-
-/**
- * What the evaluator needs besides the money and the target, for one step: the walk with the player's teleports, the combat model from the live levels
- * and gear, the player's own pace. The coin card and the Money section take it from here, so the two never judge a method differently. null - no step or
- * no snapshot.
- */
+/** What the evaluator needs for one step (evalBase); null without a step or a snapshot. */
 export function useEvalBase(step: Step | null, snap: FundingSnapshot | null, prices: PriceView): EvalBase | null {
-  const baseFor = useEvalBaseFactory();
-  return useMemo(() => (step && snap ? baseFor(step, snap, prices) : null), [baseFor, step, snap, prices]);
-}
-
-/** The same evaluation base as a function, for a caller that builds it only when it needs it. */
-export function useEvalBaseFactory() {
   const { state } = usePlayerState();
   const { progress, mode } = useStore();
-  const bridge = useBridge();
+  const { stats, xp, gear, combatLog } = useBridge();
   const { observed } = useFunding();
-  const planWindow = usePlanWindow();
-  return useCallback((step: Step | null, snap: FundingSnapshot, prices: PriceView): EvalBase => {
-    // The road is the planner's window from this step (2.82.2), not the guide's next steps.
-    const road = step ? roadFrom(planWindow, step) : [];
-    const reach = (from: { x: number; y: number; plane: number } | null, to: { x: number; y: number; plane: number }) => {
-      if (!from) return null;
-      const inp = travelInputOf({ from, to, levels: progress.levels, stats: bridge.stats, gear: bridge.gear, owned: state.owned, mode });
-      return reachTiles(inp, to).tiles;
-    };
-    const live = {
-      stats: bridge.stats as Partial<Record<string, number>> | null,
-      xp: bridge.xp as Partial<Record<string, number>> | null,
-      gear: bridge.gear, state,
-      fights: bridge.combatLog?.foes ?? null,
-      train: trainingSkill(road, progress),
-    };
-    const combat = combatPersonaliser(live, prices);
-    const gather = gatherPersonaliser(state);
-    const process = processPersonaliser(state);
-    const personalise = (m: FundingMethod, tool?: string | null) => combat(m) ?? gather(m, tool) ?? process(m);
-    return { now: Date.now(), prices, snap, reach, exchange: GRAND_EXCHANGE, personalise, observed, active: { foes: step?.foes } };
-  }, [mode, progress, state, bridge.stats, bridge.xp, bridge.gear, bridge.combatLog, observed, planWindow]);
+  const window = usePlanWindow();
+  return useMemo(() => (step && snap ? evalBase({ state, progress, mode, stats, xp, gear, foes: combatLog?.foes ?? null, observed, window }, step, snap, prices) : null),
+    [step, snap, prices, state, progress, mode, stats, xp, gear, combatLog, observed, window]);
 }
 
 /**

@@ -6,6 +6,12 @@ import { acceptsDecision } from './scope';
 
 export const PLANNING_WINDOW_SIZE = 3;
 
+/** The step the Decision's current action runs on, with its own kit first; null for a VERIFY action or a step outside `steps`. */
+export function decisionStep(decision: CommittedDecision | null, steps: readonly Step[]): Step | null {
+  const id = decision?.activeAction.stepId;
+  return id ? (decision?.activeAction.executionStep?.id === id ? decision.activeAction.executionStep : steps.find(step => step.id === id)) ?? null : null;
+}
+
 /** Project the committed choice into current+next2 kits. Never take successors from the obsolete global route or rank again. */
 export function planningWindow(input: {
   snapshot: PlanningSnapshot; decision: CommittedDecision; current: Step;

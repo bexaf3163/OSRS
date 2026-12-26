@@ -28,6 +28,8 @@ interface StoreValue {
   mode: GameMode;
   /** The steps visible in the current mode. */
   steps: Step[];
+  /** The food chosen per combat step; `steps` already carry it. */
+  foodPicks: Record<string, FoodPick>;
   qp: number;
   maxQp: number;
   /** message — a custom caption in the message at the bottom (for example, "done in the game"). */
@@ -233,10 +235,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreValue>(
     () => ({
-      progress, mode, steps, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, addQuestMinutes, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
+      progress, mode, steps, foodPicks, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, addQuestMinutes, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
       toast, notify, undo, dismissToast, persistenceWarning,
     }),
-    [progress, mode, steps, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, addQuestMinutes, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
+    [progress, mode, steps, foodPicks, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, addQuestMinutes, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
       toast, notify, undo, dismissToast, persistenceWarning],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
