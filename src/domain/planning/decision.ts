@@ -243,8 +243,8 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
     const xp = Object.fromEntries(row.value.effects.flatMap(e => e.kind === 'xp' ? [[e.skill, e.amount]] : []));
     const verdict = row === chosen
       ? (options.lockedObjectiveId && row.value.objectiveId === options.lockedObjectiveId ? 'Chosen: your selected goal'
-        : row === incumbent && row !== scored[0] ? 'Chosen: current objective kept; nothing else is clearly faster'
         : row === preferred ? 'Chosen: an early Members quest, or one it needs, within ' + Math.round(EARLY_MARGIN * 100) + '% of the fastest route'
+        : row === incumbent && row !== scored[0] ? 'Chosen: current objective kept; nothing else is clearly faster'
         : priority(row.value) > 0 ? `Chosen: no objective is ready to do yet. First: ${row.value.activeAction.title}`
         : total(row) !== null ? least < 0 ? `Chosen: about ${span(total(row)!)} to finish the open quests; a longer goal first would save only ${span(-least)}`
           : `Chosen: lowest known total time (about ${span(total(row)!)} to finish the open quests)`
