@@ -158,7 +158,7 @@ Maps read the Wiki's atlas metadata with a verified **2019-10-31_1 archive fallb
 
 ## Handover — state on 2026-12-26
 
-- **State:** v2.302.0 published. Never clear RuneLite's `--insecure-write-credentials`.
+- **State:** v2.303.0 published. Never clear RuneLite's `--insecure-write-credentials`.
 - **Owner decisions (2.93–2.94.5):** version/update on the rail; one preparation behaviour (two steps ahead, quiet, times shown); Money asks once about trade limits; the welcome card links Reference; update Cancel stays. Per-skill goal (2.171.0): xp, balanced or coins (≥ a third of top pace), only in method choice (`trainingGoal.ts`).
 - **Now (owner, 2026-11-23):** plus-or-zero in both modes (`losesTo`; `paid` exempt), earn-then-spend (`cashFlow`, `membersCheckpoints`), game checks later. Slayer: Wiki rates capped by own damage (`slayerRates.ts`). Sweeps fail slow, untimed, unusable, unplaced, unsourced, losing legs (`trainingPaths.test.ts`, `funding/catalogue.test.ts`). Plans keep today's Hitpoints. Shortfalls earn by training (`trainingEarnRate`). `EARN_CAP` ≤1M/piece; exact XP (`useExactXp`). New data carries its Wiki link (`wiki-watch`, owner 2026-11-28).
 - **Done:** all 212 quests are on the route (no Sailing), Members skills have methods, planning is inside the CI limits, money guides are hand-reviewed (126) or held back. Once subscribed, quests and training are one path; a reached followed goal hands back (`nextAfterReached`). Ironman is out of scope (owner).
@@ -175,7 +175,7 @@ Work on `main`; GitHub is the only copy.
 
 Foundations: runtime cutover live (23-quest DAG, scoped decisions); one intent entry for explicit goals and phased training/preparation; costs precede rewards; only sourced order-independent unknowns cancel. Cursors retire past stages; certificate proof stays physical. Procurement shares allocations/packages/fees; unknown flows weaken balances; start-only rewards never repeat; portions and unlocated hand-ins never rebuy; protection requires wearing; funding excludes stale/unsold cash. Shortest Path `375ce2c061df5c3961116dda6443f307df3223f1` (BSD, 64 regions, ESTIMATED); trip legs bounded, deduplicated, revision-guarded.
 
-`DecisionProvider` below Funding → `runtimeDecision` drives pages/prep/maps and `DecisionSync` (step, snapshot `decision{id,objectiveId,watch}`). Worker legs/castable teleports, Money-ranked EARN/gathering, GP/tool/position/Magic/restriction counterfactuals work. Unknown-time objectives remain visible. `candidates` expose minutes, unknowns, XP, rank/verdict. Path/Previous/Next/Journal follow planner order; retired steps cannot override it. Prep/Shopping/plugin/bank/funding/Defence-later use `engine.road`; Skills uses Decision floors then engine method changes.
+`DecisionProvider` below Funding runs `runtimeDecision` after paint; it drives pages/prep/maps and `DecisionSync` (step, snapshot `decision{id,objectiveId,watch}`). Worker legs/castable teleports, Money-ranked EARN/gathering, GP/tool/position/Magic/restriction counterfactuals work. Unknown-time objectives remain visible. `candidates` expose minutes/unknowns/XP/rank/verdict. Path/Previous/Next/Journal follow planner order; retired steps cannot override it. Prep/Shopping/plugin/bank/funding/Defence-later use `engine.road`; Skills uses Decision floors then engine method changes.
 
 ### Quest content pipeline
 
