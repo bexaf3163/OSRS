@@ -143,6 +143,8 @@ export interface RowContext {
   detail: (id: number) => WikiItemDetail | undefined;
   /** The exchange's buy side for one piece; null means no price. */
   gePrice: (line: ShoppingLine) => number | null;
+  /** What a minute is worth in coins (sourceRouter.coinRate). */
+  coinRate?: number | null;
   /** The exchange's buy limit for four hours; absent or undefined: not known, nothing is said about it. */
   geLimit?: (line: ShoppingLine) => number | undefined;
   /** Pieces the next trip needs, by line key: a long training step buys the whole goal but takes one bag at a time. */
@@ -205,15 +207,14 @@ function row(line: ShoppingLine, optional: boolean, ctx: RowContext, reserved: R
   const detail = line.id !== undefined ? ctx.detail(line.id) : undefined;
   const plan = planSources({
     name: line.nameEn, need: missing, shortage: true, manualKey: line.key, ...(detail ? { detail } : {}),
-    gePrice: tradeable ? ctx.gePrice(line) : null, kinds: ['shop', 'ge', 'free', 'drop'], qp: ctx.qp ?? null,
+    gePrice: tradeable ? ctx.gePrice(line) : null, kinds: ['shop', 'ge', 'free', 'drop'], qp: ctx.qp ?? null, coinRate: ctx.coinRate,
   }, ctx.state);
   const src = plan.primary;
-  const geOption = [plan.primary, ...plan.alternatives].find((o) => o?.kind === 'ge');
   // A shop holds a few at a time: a bigger batch than its stock is bought at the exchange when the exchange sells it.
   const stock = src?.kind === 'shop' ? detail?.buyLocations?.find((b) => src.label.startsWith(b.shopName.replace(/\.$/, '')))?.stock : undefined;
   // With the player's position unknown, "the nearest shop" is any shop in the world (a members island behind a quest): an item the exchange sells is
-  // then bought at the exchange; a shop wins only when it is known to be nearer.
-  const near = src?.distance !== undefined && (geOption?.distance === undefined || src.distance <= geOption.distance);
+  // then bought at the exchange. With a known position the shared source rule has weighed the walk (sourceRouter.ts).
+  const near = src?.distance !== undefined;
   const fits = !tradeable || ((typeof stock !== 'number' || stock >= missing) && near);
   // Only a shop the player may walk into is a destination (shopAccess.ts): a guild shop with unknown quest points, or one this app has not checked,
   // is offered as "if …" beside a verified way, never in its place.

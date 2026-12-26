@@ -1,3 +1,4 @@
+import { coinsPerMinute } from '../market/lootValue';
 import type { Step, WikiItemDetail } from '../../types';
 import type { PriceView } from '../market/quotes';
 import { aggregateShopping } from '../prep/shopping';
@@ -37,7 +38,7 @@ export function forecastProcurement(input: {
   const rows = shopRows(list, { state, detail: input.detail, onGe: input.onGe ?? (() => true),
     gePrice: line => prices.buy(line.nameEn, line.id)?.price ?? null,
     priceOf: name => prices.buy(name)?.price ?? null, geLimit: line => prices.limitOf(line.nameEn, line.id),
-    qp: projectedQuestPoints(input.snapshot, input.projection) });
+    qp: projectedQuestPoints(input.snapshot, input.projection), coinRate: coinsPerMinute(prices, state.mode) });
   const budget = budgetOf(rows, list.coins, { bag: state.coins.bag.known ? state.coins.bag.value : null,
     bank: state.coins.bank.known ? state.coins.bank.value : null });
   const unknownQuantities = rows.filter(row => !row.optional && !row.exact).length;

@@ -21,6 +21,13 @@ describe('usable acquisition sources before unlocated references', () => {
     }
   });
 
+  it('a cheaper shop across the map wins only when it saves more than the walk is worth', () => {
+    const state = player(), detail = itemById.get(307)!; // A fishing rod: 5 gp at Port Sarim, about 270 tiles from the exchange.
+    state.position = { known: true, value: matchStrict('Grand Exchange')!, source: 'game' };
+    const rod = (gePrice: number, coinRate?: number) => planSources({ name: detail.nameEn, need: 1, shortage: true, detail, gePrice, coinRate }, state).primary?.kind;
+    expect([rod(431), rod(431, 500), rod(5_000, 500)]).toEqual(['shop', 'ge', 'shop']);
+  });
+
   it('gathers an item that only an item-only money method yields (the large pouch from abyssal walkers)', () => {
     const plan = planSources({ name: 'Large pouch', need: 1, shortage: true, detail: itemById.get(5512) }, player());
     expect(plan.primary).toMatchObject({ kind: 'drop', label: 'Kill abyssal walkers for a large pouch' });

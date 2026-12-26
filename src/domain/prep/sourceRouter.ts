@@ -6,6 +6,7 @@
 import type { WikiItemDetail } from '../../types';
 import { matchStrict } from '../travel/locations';
 import { nearestBankTo } from '../travel/stepPlaces';
+import { TILES_PER_SECOND } from '../travel/travel';
 import { heldOf, levelOf, questOf, type PlayerState, type WorldPoint } from '../player/playerState';
 import { SHOP_TOWN, accessSuffix, shopAccess, shopKey, spawnAccess, type AccessState } from '../market/shopAccess';
 import { nameKey } from '../items/itemKey';
@@ -79,6 +80,8 @@ export interface SourceInput {
   manualKey?: string;
   /** The Al Kharid toll gate is free. */
   freeToll?: boolean;
+  /** Coins a minute of the player's time is worth (lootValue.coinsPerMinute): a saving is weighed against the longer walk. */
+  coinRate?: number | null;
   /** Only these kinds of source are considered (a teleport's runes are bought, not picked up one by one at a spawn). Absent: all of them. */
   kinds?: readonly SourceKind[];
   /** The game's quest points, for the guild shops; absent or null: not known, and such a shop is only "if …". */
@@ -207,7 +210,9 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
   const quantity = Math.max(1, input.need);
   const gap = shop && ge !== undefined ? (purchaseCost(shop, quantity) ?? Infinity) - ge * quantity : 0;
   const nearer = shop?.distance !== undefined && geOption?.distance !== undefined && shop.distance < geOption.distance;
-  const shopFirst = shop && shop.access === 'open' && (ge === undefined || (Math.abs(gap) < SAVE_GP ? nearer : gap < 0));
+  // The dearer one that is nearer wins unless the price gap is worth more than the extra walk.
+  const extraMinutes = shop?.distance === undefined || geOption?.distance === undefined ? 0 : Math.abs(shop.distance - geOption.distance) / TILES_PER_SECOND / 60;
+  const shopFirst = shop && shop.access === 'open' && (ge === undefined || (Math.abs(gap) < Math.max(SAVE_GP, extraMinutes * (input.coinRate ?? 0)) ? nearer : gap < 0));
   if (shop && shopFirst) out.push(shop);
   if (geOption) out.push(geOption);
   if (shop && !shopFirst) out.push(shop);

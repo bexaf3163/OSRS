@@ -30,8 +30,8 @@ async function accountSyncProofScenarios(browser: Browser) {
     }, '#/settings');
     await settle(page);
     const card = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Account sync', exact: true }) });
-    const automatic = await card.locator(':scope > ul > li code').allTextContents();
-    expect(automatic.join(',') === 'S2-12', `sync proof (${width}): only the observed quest is game-confirmed`);
+    const automatic = await card.locator(':scope > ul > li').allTextContents();
+    expect(automatic.length === 1 && automatic[0].startsWith('Goblin Diplomacy'), `sync proof (${width}): only the observed quest is game-confirmed`);
     const manual = await card.locator('details ul').textContent();
     expect(!manual?.includes('S2-10'), `sync proof (${width}): the contradicted quest is excluded`);
     await card.getByRole('button', { name: /^Mark \d+ steps$/ }).click();

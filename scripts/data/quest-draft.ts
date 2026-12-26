@@ -156,7 +156,8 @@ export function buildDraft({ qh, article, guide, retrievedAt, items, foes, trade
   const itemsRequired = bullets(details.items).map(({ name, count, note }): DraftItem => {
     const detail = items.get(name.toLowerCase());
     const wikiItemId = qhItems.get(name.toLowerCase()) ?? detail?.id ?? null;
-    const howToGet = sourceLine(detail, wikiItemId !== null && tradeable.has(wikiItemId));
+    // Coins need the reason they are paid: their first free spawn was written into 5 quests.
+    const howToGet = name === 'Coins' ? null : sourceLine(detail, wikiItemId !== null && tradeable.has(wikiItemId));
     if (wikiItemId === null) unknown.push(`item "${name}": no id in Quest Helper or on its Wiki card`);
     if (!howToGet) unknown.push(`item "${name}": where to get it is not written`);
     return { nameEn: name, amount: count, wikiItemId, howToGet, ...(note !== name ? { note } : {}) };

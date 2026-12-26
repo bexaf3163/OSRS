@@ -9,6 +9,7 @@ import { doseKind } from '../items/doseKind';
 import { FRESH_MS, type PriceView } from '../market/quotes';
 import { aggregateShopping } from '../prep/shopping';
 import { isReusable } from '../items/reusable';
+import { coinsPerMinute } from '../market/lootValue';
 import { budgetOf, scopeList, shopRows, type RowContext, type ShopRow } from './shoppingView';
 
 export function stockShoppingContext(state: PlayerState, prices?: PriceView | null, qp?: number | null): RowContext {
@@ -17,6 +18,7 @@ export function stockShoppingContext(state: PlayerState, prices?: PriceView | nu
     onGe: l => l.id !== undefined && (gearById.get(l.id)?.tradeable ?? prices?.listed?.(l.nameEn, l.id) ?? true),
     detail: id => itemById.get(id),
     gePrice: l => itemPrice(prices, l.nameEn, l.id, 1).unit,
+    coinRate: coinsPerMinute(prices, state.mode),
     geLimit: l => prices?.limitOf(l.nameEn, l.id),
     priceOf: name => itemPrice(prices, name, findLocalItem(name)?.id, 1).unit,
     priceLabel: (name, id) => itemPrice(prices, name, id ?? findLocalItem(name)?.id, 1).label,

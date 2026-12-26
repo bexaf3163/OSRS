@@ -27,6 +27,7 @@ import { planSources, RECIPES } from './sourceRouter';
 import type { SourceOption, SourcePlan } from './sourceRouter';
 import { dist } from '../travel/travel';
 import { SAVE_GP } from '../market/shopConstants';
+import { coinsPerMinute } from '../market/lootValue';
 import { sourceAction } from './acquisitionAction';
 import { safetyBlockers, safetyRulesOf } from './safety';
 import type { StepSafety } from './safety';
@@ -320,6 +321,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
   const { step, state, trip } = i;
   const detail = i.detail ?? ((id: number) => itemById.get(id));
   const ids = trip.stepIds;
+  const coinRate = coinsPerMinute(i.prices, state.mode);
   const heals = new Map(preflightItems(step).filter((p) => p.heals).map((p) => [p.nameEn.toLowerCase(), p.heals as number]));
   const coinsTotal = state.coins.bag.known && state.coins.bank.known ? state.coins.bag.value + state.coins.bank.value : null;
   const danger = Boolean(step.foes?.length);
@@ -406,12 +408,12 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
         // Shopping still prices every size and names the package.
         const potions = Math.ceil(g.missing / (doseKind(t.line.nameEn)?.per ?? 1));
         const plan = planSources({ name: t.line.nameEn, need: potions, shortage: true, detail: t.line.id !== undefined ? detail(t.line.id) : undefined, manualKey: t.line.key,
-          ...(i.prices !== undefined ? { gePrice: itemPrice(i.prices, t.line.nameEn, t.line.id, potions).unit } : {}),
+          ...(i.prices !== undefined ? { gePrice: itemPrice(i.prices, t.line.nameEn, t.line.id, potions).unit, coinRate } : {}),
         }, state);
         action = sourceAction(plan.primary, t.line.nameEn, potions, coinsTotal, step.id) ?? { kind: 'BUY', label: shortText(t.line.nameEn, g.missing), href: hrefTo.shopping() };
       } else if (where === 'MISSING') {
         const plan = sourcePlan = planSources({ name: t.line.nameEn, need: g.missing, shortage: true, detail: t.line.id !== undefined ? detail(t.line.id) : undefined, manualKey: t.line.key,
-          ...(i.prices !== undefined ? { gePrice: itemPrice(i.prices, t.line.nameEn, t.line.id, g.missing).unit } : {}),
+          ...(i.prices !== undefined ? { gePrice: itemPrice(i.prices, t.line.nameEn, t.line.id, g.missing).unit, coinRate } : {}),
         }, state);
         // No source the player can surely use (only a guild shop behind an unconfirmed door, say): the route's own way to get it, the shop as an "or".
         const maybe = plan.alternatives.find((o) => o.kind === 'shop' && o.access !== 'open');

@@ -4299,7 +4299,7 @@
       {
         "nameEn": "Coins",
         "amount": 100,
-        "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+        "howToGet": "Doctor Orbon sells the plague suit for 100 coins. Councillor Halgrive pays them back at the end.",
         "wikiItemId": 995,
         "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
       }
@@ -4420,7 +4420,7 @@
       {
         "nameEn": "Coins",
         "amount": 100,
-        "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+        "howToGet": "Shilop or Wilough takes 100 coins to talk.",
         "wikiItemId": 995,
         "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
       },
@@ -4488,7 +4488,7 @@
       {
         "nameEn": "Coins",
         "amount": 5,
-        "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+        "howToGet": "Bonzo takes 5 coins to enter the contest.",
         "wikiItemId": 995,
         "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
       },
@@ -16310,7 +16310,7 @@
       {
         "nameEn": "Coins",
         "amount": 5,
-        "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+        "howToGet": "Aggie takes 5 coins and the whitefish for white dye.",
         "wikiItemId": 995,
         "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
       },
@@ -25302,7 +25302,7 @@
       {
         "nameEn": "Coins",
         "amount": 100,
-        "howToGet": "Free spawn: Asgarnian Ice Dungeon.",
+        "howToGet": "The Khazard Barman takes a bribe of 100 coins.",
         "wikiItemId": 995,
         "iconUrl": "https://oldschool.runescape.wiki/images/Coins_1.png"
       },
