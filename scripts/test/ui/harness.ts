@@ -84,7 +84,14 @@ export async function open(browser: Browser, width: number, mock: Mock, hash: st
       Object.defineProperty(ch.port1, 'onmessage', { get: () => handler, set: (fn: ((e: MessageEvent) => void) | null) => { handler = fn; } });
       return ch;
     } as unknown as typeof MessageChannel;
-    (window as unknown as { __busy: () => number }).__busy = () => busy.size + requests + queued;
+    // Plans and walks are worked out on other threads: the page is busy from the question to the answer.
+    const asked = new Set<Worker>(), Thread = window.Worker;
+    window.Worker = class extends Thread {
+      constructor(...args: ConstructorParameters<typeof Worker>) { super(...args); this.addEventListener('message', () => asked.delete(this)); }
+      postMessage(message: unknown) { asked.add(this); super.postMessage(message); }
+      terminate() { asked.delete(this); super.terminate(); }
+    };
+    (window as unknown as { __busy: () => number }).__busy = () => busy.size + requests + queued + asked.size;
     for (const [k, v] of Object.entries(m.localStorage ?? {})) localStorage.setItem(k, v);
     const w = window as unknown as Record<string, unknown>;
     const posts: unknown[] = [];
@@ -174,7 +181,7 @@ export async function open(browser: Browser, width: number, mock: Mock, hash: st
 }
 
 /** Instead of a fixed sleep: wait until no short timer or request is pending (at most `timeout`), then two frames. */
-export async function settle(page: Page, timeout = 5000) {
+export async function settle(page: Page, timeout = 15_000) {
   await page.waitForFunction(() => ((window as unknown as { __busy?: () => number }).__busy?.() ?? 0) === 0, null, { timeout, polling: 'raf' }).catch(() => { settleTimeouts++; });
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))));
 }
