@@ -73,6 +73,14 @@ describe('canonical decision and source isolation', () => {
     expect(decide(snapshot(), { ...model, evaluate: id => evaluation(id, id === 'fast' ? 2 : 20, id === 'fast' ? 'QUEST' : 'VERIFY') })?.objectiveId).toBe('fast');
   });
 
+  it('lets a quick quest go before an early goal of more than 5 hours only', () => {
+    const chosen = (early: number, other: number) => decide(snapshot(), { objectiveIds: ['other', 'Perilous Moons'], evaluate: id => evaluation(id, id === 'other' ? other : early),
+      remaining: p => minutes(5000 + (p.completed.has('other') ? 0 : other) + (p.completed.has('Perilous Moons') ? 0 : early)) })?.objectiveId;
+    expect(chosen(2000, 20)).toBe('other');
+    expect(chosen(200, 20)).toBe('Perilous Moons');
+    expect(chosen(2000, 500)).toBe('Perilous Moons');
+  });
+
   it('starts with the shortest early Members quest', () => {
     // Perilous Moons (45 h) went before 5 short quests that A Taste of Hope needs.
     const model: PlannerModel = { objectiveIds: ['Perilous Moons', 'Forgettable Tale...'], evaluate: id => evaluation(id, id === 'Perilous Moons' ? 100 : 20),
