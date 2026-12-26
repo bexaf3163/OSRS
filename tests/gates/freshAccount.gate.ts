@@ -8,7 +8,8 @@
 // the gate fails when they rise above UNKNOWN_TIME_DEBT; lower it as it shrinks, never raise it.
 import { expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { allSteps, itemById, rangedGearJson, stepsFor, worldRoutingJson } from '../../src/data';
+import { allSteps, itemById, rangedGearJson, stepsFor } from '../../src/data';
+import { worldRoutingJson } from '../../src/data/worldRouting';
 import { FOODS } from '../../src/data/threats';
 import { buildPlayerState, type PlayerState, type WorldPoint } from '../../src/domain/player/playerState';
 import { toolFamilyOf } from '../../src/domain/items/toolTiers';

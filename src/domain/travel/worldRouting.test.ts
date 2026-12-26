@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { appendFileSync } from 'node:fs';
 import { collisionSubset, walkRoutes } from './worldRouting';
-import { worldRoutingJson } from '../../data';
+import { worldRoutingJson } from '../../data/worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 const synthetic = () => {

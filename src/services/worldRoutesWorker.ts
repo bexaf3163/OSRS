@@ -1,4 +1,4 @@
-import worldRoutingJson from '../data/generated/worldRouting.json';
+import { worldRoutingJson } from '../data/worldRouting';
 import { collisionSubset, walkRoutes } from '../domain/travel/worldRouting';
 import type { RouteBatch, RouteRequest } from './worldRoutes';
 
