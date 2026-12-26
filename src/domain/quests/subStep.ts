@@ -185,6 +185,8 @@ export interface OverviewLine {
   hasTarget: boolean;
   /** The next stages' lines that repeat this one word for word (talk to him again to go on): one line for the player, any of them is it. */
   also?: { stageAt: number; index: number }[];
+  /** The way back in that the stage before listed too, next to a new line: shown only while the player is on it. */
+  again?: true;
 }
 
 /** The whole canonical walkthrough as one ordered list (stages by their quest value, lines in Quest Helper order). Empty without stage data. */
@@ -192,16 +194,19 @@ export function overviewOf(step: Step): OverviewLine[] {
   const qs = step.questStages;
   if (!qs) return [];
   const out: OverviewLine[] = [];
+  let before = new Set<string>();
   for (const stage of [...qs.stages].sort((a, b) => a.at - b.at)) {
+    const titles = stage.do.map(titleOf), repeats = titles.some((t) => !before.has(t)) ? before : new Set<string>();
+    before = new Set(titles);
     stage.do.forEach((line, i) => {
-      const title = titleOf(line);
+      const title = titles[i];
       const prev = out[out.length - 1];
       if (prev && prev.title === title) {
         (prev.also ??= []).push({ stageAt: stage.at, index: i });
         prev.hasTarget ||= !!line.at;
         return;
       }
-      out.push({ n: out.length + 1, title, stageAt: stage.at, index: i, hasTarget: !!line.at });
+      out.push({ n: out.length + 1, title, stageAt: stage.at, index: i, hasTarget: !!line.at, ...(repeats.has(title) ? { again: true as const } : {}) });
     });
   }
   return out;

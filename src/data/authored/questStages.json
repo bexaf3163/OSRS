@@ -18445,8 +18445,8 @@
        }
       },
       {
-       "t": "Climb the ladder on the second floor.",
-       "s": "Climb the ladder on the second floor.",
+       "t": "Climb the ladder on the 1st floor.",
+       "s": "Climb the ladder on the 1st floor.",
        "k": "goUpNewCastleLadder",
        "hl": {
         "obj": [
@@ -20776,8 +20776,8 @@
        "k": "extendBrush"
       },
       {
-       "t": "Go up to the second floor of the castle.",
-       "s": "Go up to the second floor of the castle.",
+       "t": "Go up to the 1st floor of the castle.",
+       "s": "Go up to the 1st floor of the castle.",
        "k": "goUpWestStairs",
        "at": [
         3538,
@@ -20811,8 +20811,8 @@
        "k": "makeLightningRod"
       },
       {
-       "t": "Go up to the third floor using the ladder in the middle of the castle.",
-       "s": "Go up to the third floor using the ladder in the middle of the castle.",
+       "t": "Go up to the 2nd floor using the ladder in the middle of the castle.",
+       "s": "Go up to the 2nd floor using the ladder in the middle of the castle.",
        "k": "goUpTowerLadder",
        "at": [
         3548,
@@ -20846,8 +20846,8 @@
      "at": 4,
      "do": [
       {
-       "t": "Go back to the first floor of the castle and talk to Dr. Fenkenstrain.",
-       "s": "Go back to the first floor of the castle and talk to Dr. Fenkenstrain.",
+       "t": "Go back to the ground floor of the castle and talk to Dr. Fenkenstrain.",
+       "s": "Go back to the ground floor of the castle and talk to Dr. Fenkenstrain.",
        "k": "goBackToFirstFloor",
        "at": [
         3551,
@@ -20856,8 +20856,8 @@
        ]
       },
       {
-       "t": "Go back to the first floor of the castle and talk to Dr. Fenkenstrain.",
-       "s": "Go back to the first floor of the castle and talk to Dr. Fenkenstrain.",
+       "t": "Go back to the ground floor of the castle and talk to Dr. Fenkenstrain.",
+       "s": "Go back to the ground floor of the castle and talk to Dr. Fenkenstrain.",
        "k": "talkToFenkenstrainAfterFixingRod",
        "at": [
         3551,
@@ -20876,8 +20876,8 @@
      "at": 5,
      "do": [
       {
-       "t": "Go up to the second floor to confront Fenkenstrain's monster.",
-       "s": "Go up to the second floor to confront Fenkenstrain's monster.",
+       "t": "Go up to the 1st floor to confront Fenkenstrain's monster.",
+       "s": "Go up to the 1st floor to confront Fenkenstrain's monster.",
        "k": "goToMonsterFloor1",
        "at": [
         3538,
@@ -83899,8 +83899,8 @@
      "at": 0,
      "do": [
       {
-       "t": "Go to the second floor of Ardougne Castle.",
-       "s": "Go to the second floor of Ardougne Castle.",
+       "t": "Go to the 1st floor of Ardougne Castle.",
+       "s": "Go to the 1st floor of Ardougne Castle.",
        "k": "goToArdougneCastleFloor2",
        "at": [
         2572,
@@ -88776,8 +88776,8 @@
      "at": 0,
      "do": [
       {
-       "t": "Go to the second floor of Ardougne Castle.",
-       "s": "Go to the second floor of Ardougne Castle.",
+       "t": "Go to the 1st floor of Ardougne Castle.",
+       "s": "Go to the 1st floor of Ardougne Castle.",
        "k": "goToArdougneCastleFloor2",
        "at": [
         2572,
@@ -88811,8 +88811,8 @@
      "at": 1,
      "do": [
       {
-       "t": "Go to the second floor of Ardougne Castle.",
-       "s": "Go to the second floor of Ardougne Castle.",
+       "t": "Go to the 1st floor of Ardougne Castle.",
+       "s": "Go to the 1st floor of Ardougne Castle.",
        "k": "goToArdougneCastleFloor2",
        "at": [
         2572,
@@ -95176,8 +95176,8 @@
      "at": 14,
      "do": [
       {
-       "t": "Go to the second floor of Ardougne Castle.",
-       "s": "Go to the second floor of Ardougne Castle.",
+       "t": "Go to the 1st floor of Ardougne Castle.",
+       "s": "Go to the 1st floor of Ardougne Castle.",
        "k": "goToArdougneCastleFloor2",
        "at": [
         2572,

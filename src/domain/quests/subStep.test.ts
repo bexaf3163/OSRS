@@ -113,4 +113,10 @@ describe('quest overview lines', () => {
     const sub = { stage: { at: again.stageAt }, index: again.index + 1 } as unknown as SubStep;
     expect(overviewCurrent(lines, sub)).toBe(merged.n);
   });
+
+  it('the way back into Underground Pass is marked in every later stage, and each line stays once unmarked', () => {
+    const lines = overviewOf(stepById.get('S9-66')!), title = 'Talk to Koftik inside the cave.';
+    expect(lines.filter((l) => l.title === title).map((l) => !!l.again).slice(0, 3)).toEqual([false, true, true]);
+    for (const l of lines.filter((l) => l.again)) expect(lines.some((k) => k.n < l.n && !k.again && k.title === l.title)).toBe(true);
+  });
 });

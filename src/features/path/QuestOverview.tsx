@@ -30,9 +30,9 @@ export function QuestOverview({ step, sub }: { step: Step; sub: SubStep | null }
     <section className="overview" aria-label="Quest overview">
       <h3 className="overview-title">Quest overview</h3>
       <ol className="overview-list" ref={list}>
-        {lines.map((l) => (
+        {lines.filter((l) => !l.again || l.n === current).map((l, i) => (
           <li key={l.n} className={`overview-item ${current === l.n ? 'is-current' : confirmedProgress && current !== null && l.n < current ? 'is-past' : ''}`} aria-current={current === l.n ? 'step' : undefined}>
-            <span className="overview-n" aria-hidden="true">{l.n}</span>
+            <span className="overview-n" aria-hidden="true">{i + 1}</span>
             <span className="overview-text">
               <span className="overview-line">{l.title}</span>
               {current === l.n && <span className="badge badge-now">{live ? questInstruction?.stepId === step.id ? questInstruction.peeking ? 'Viewing an earlier instruction' : 'In the game now' : 'Navigation target' : 'Last known'}</span>}
