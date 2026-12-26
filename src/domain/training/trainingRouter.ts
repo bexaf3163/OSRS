@@ -19,11 +19,12 @@ import { toolFamilyOf, toolUse } from '../items/toolTiers';
 import { doseNames } from '../items/doseKind';
 import { SKILLING } from './skillingRates';
 import { evaluate, itemRequirement, type ReqState, type Requirement } from '../player/requirements';
-import { coinsOf, heldExact, heldOf, levelOf, questOf, withYou, type PlayerState } from '../player/playerState';
+import { coinsOf, heldExact, heldOf, levelOf, questOf, type PlayerState } from '../player/playerState';
 import { isClosed } from '../quests/next-step';
 import { xpForLevel } from '../player/xp';
 import { atLevel, withSideLevels } from './levelCopies';
-import { rangedEquipment, rangedNeeds, RANGED_WATCH, withArrow } from '../combat/rangedLoadout';
+import { rangedNeeds, RANGED_WATCH, withArrow } from '../combat/rangedLoadout';
+import { forecastEquipment, withEarned } from './forecastState';
 import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../combat/magicPlan';
 import { STYLE_GEAR } from '../combat/styleGear';
 import { heldProducts, PROCESSING } from './processingRates';
@@ -735,26 +736,6 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
  * The best method on each leg of the path to the goal; useful gear/recipe milestones remain separate review stages. A new unlock replaces the method in hand
  * only when it is clearly better in practice (SWITCH_GAIN): changing method for a sliver costs a trip and a new setup.
  */
-/** Conditional future preparation in a copy: never grant this kit/coins to the live player. */
-function forecastEquipment(state: PlayerState, needs: readonly MethodNeed[], prices?: PriceView | null): PlayerState {
-  const equipmentNeeds = needs.filter((n): n is Extract<MethodNeed, { type: 'item' }> => n.type === 'item' && Boolean(n.equip));
-  // What is not already held is bought at its price; an untracked stock counts as none, so coins are never invented.
-  const cost = equipmentNeeds.reduce<number | null>((sum, n) => {
-    const held = heldExact(state, n.name);
-    const missing = Math.max(0, (n.count ?? 1) - ((held.total ?? 0) - (held.bag ?? 0) + withYou(held)));
-    const price = missing ? prices?.buy(n.name)?.price : 0;
-    return sum === null || price == null ? null : sum + price * missing;
-  }, 0);
-  const cash = coinsOf(state).total, equipment = rangedEquipment(state.equipment, equipmentNeeds);
-  // What no purchase replaces stays worn: buying Rune armour at Defence 40 took the scimitar out of the forecast's hand.
-  const equipmentItems = [...new Set([...equipmentNeeds.map(n => n.name), ...Object.values(equipment)])].map(name => ({ name, count: Math.max(
-    equipmentNeeds.find(n => n.name === name)?.count ?? 1, state.equipmentItems?.find(i => nameKey(i.name) === nameKey(name))?.count ?? 0) }));
-  return { ...state, equipment, equipmentItems,
-    coins: cash !== null && cost !== null
-      ? { bag: { known: true, value: Math.max(0, cash - cost), source: 'profile' }, bank: { known: true, value: 0, source: 'profile' } } : { bag: { known: false }, bank: { known: false } },
-  };
-}
-
 // Quest forecasts ask for the same path from many equal states each turn; rateKeyOf gives equal states one key.
 // shortcut: callers must not change a returned path in place; copy legs before editing them if that is ever needed.
 const pathCache = new WeakMap<readonly TrainingMethod[], Map<string, ReturnType<typeof pathFresh>>>();
@@ -815,7 +796,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
   let timed = true;
   // The coins the plan earns (+) or spends (-) on the way, at the fast and the slow pace; one leg with unknown coins leaves the total unknown.
   const coins: [number, number] = [0, 0];
-  let coinsKnown = true;
+  let coinsKnown = true, earned = 0;
   const sources = new Set<TimeEstimate['source']>();
   let handover: string | undefined;
   // Rates, kit and views change only where the path re-rates (every FORECAST_STEP levels and at every unlock milestone), so the
@@ -825,6 +806,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
     // The model's rates are for the level the leg starts at (every FORECAST_STEP levels), not today's carried forward: a method unlocked later is
     // then compared on its own model rate, not on the wiki's guide against today's model rates.
     if (lv === level || lv % FORECAST_STEP === 0 || milestones.has(lv)) {
+      [projectedState, earned] = withEarned(projectedState, earned);
       stage = stageAt(skill, lv, level, projectedState, input, raw);
       projectedState = stage.state;
     }
@@ -852,7 +834,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
       sources.add(measured ? 'measured' : pick.rateSource ?? 'wiki');
       const net = pick.coinsUnknown ? null : pick.marketNetPerHour ?? netCoinsPerHour(pick);
       if (net === null) coinsKnown = false;
-      else { coins[0] += Math.min(net * xp / rate[1], net * xp / rate[0]); coins[1] += Math.max(net * xp / rate[1], net * xp / rate[0]); }
+      else { earned += Math.min(net * xp / rate[1], net * xp / rate[0]); coins[0] += Math.min(net * xp / rate[1], net * xp / rate[0]); coins[1] += Math.max(net * xp / rate[1], net * xp / rate[0]); }
     }
     let kit = stage.kits.get(pick.id);
     if (!kit) {
