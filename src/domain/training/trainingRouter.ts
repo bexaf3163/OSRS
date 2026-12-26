@@ -974,9 +974,12 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
     ...(cash !== null && cash < found.price ? { short: Math.round(cash) }
       : afterKit !== null && afterKit < found.price ? { afterKit: Math.floor(afterKit) } : {}),
   } : null;
-  const reason = best ? reasonFor(best, level, upgrade) + switched : opensLater(methodsFor(skill, methods), level, mode, state) ?? 'The training engine has no method for this skill at this level and mode yet.';
+  // The weapon the upgrade replaces is not something to get first (a Bronze pickaxe beside "Buy a Zombie axe").
+  const isWeapon = (name: string) => gearPieceByName(name)?.slot === 'weapon';
+  const shown = best && upgrade && isWeapon(upgrade.tool) ? { ...best, missing: best.missing.filter(n => !isWeapon(n.label)) } : best;
+  const reason = shown ? reasonFor(shown, level, upgrade) + switched : opensLater(methodsFor(skill, methods), level, mode, state) ?? 'The training engine has no method for this skill at this level and mode yet.';
   return {
-    ...empty, target, ...(input.untilChange ? { next: forecast.handover ?? null } : {}), best: best ? { ...best, reason } : null, unlock: fasterBehindQuests(views, best), others, quests, path, xpLeft, actionsLeft, actionTarget, time, coins: forecast.coins, upgrade, reason,
+    ...empty, target, ...(input.untilChange ? { next: forecast.handover ?? null } : {}), best: shown ? { ...shown, reason } : null, unlock: fasterBehindQuests(views, best), others, quests, path, xpLeft, actionsLeft, actionTarget, time, coins: forecast.coins, upgrade, reason,
     goalNeeds: (processingGoalNeeds(path, level, target, xpNow) ?? (skill === 'ranged' ? rangedGoalNeeds(path, state, xpNow, target, input.prices) : null)) ?? undefined,
     stockNeeds: trainingStockNeeds(path, skill, state, xpNow, input.prices),
     followed: followedV ? said(followedV) : null,

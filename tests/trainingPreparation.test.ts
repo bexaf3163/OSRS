@@ -33,6 +33,14 @@ describe('one prepared kit from the existing combat and Gear models', () => {
     expect(needs.some(n => n.type === 'item' && n.name === 'Bronze scimitar')).toBe(false);
     expect(state).toEqual(before);
   });
+  it('the tool in the bag is not named as a weapon to get beside the better one to buy', () => {
+    const state = character();
+    state.equipment = {}; state.equipmentItems = [];
+    for (const [name, carried] of [['Bronze scimitar', 0], ['Mithril scimitar', 0], ['Bronze pickaxe', 1]] as const) state.owned!.items.set(name.toLowerCase(), { name, carried, noted: 0, bank: 0 });
+    const advice = adviseTraining({ skill: 'attack', target: 40, mode: 'f2p', state, methods: [trainingMethods.find(m => m.id === 'me-cow')!], prices });
+    expect(advice.upgrade?.tool).toMatch(/scimitar$/);
+    expect(advice.best!.missing.map(n => n.label)).not.toContain('Bronze pickaxe');
+  });
   it('a newly declared strike trainer inherits rune substitution and recovery food without discarding model-resolved needs', () => {
     const state = character(true);
     const original = trainingMethods.find(m => m.kit === 'strike-spell')!;
