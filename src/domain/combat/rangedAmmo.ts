@@ -11,7 +11,7 @@ import { ARROW_BREAK_RATE, rangedMaximumHit, trainingRangedStyleBonus } from './
 // It never guesses: a bow or arrow without data, or an opponent without a ranged defence — no count.
 
 import { rangedGearJson } from '../../data';
-import { attacksToKill, foeVariants, spread, type BoltEffect, type CombatFoe, type Range } from './combatEstimate';
+import { attacksToKill, foeVariants, spread, swingDamage, type BoltEffect, type CombatFoe, type Range } from './combatEstimate';
 import { rangedEquipment, rangedNeeds } from './rangedLoadout';
 import type { PriceView } from '../market/quotes';
 import type { PlayerState } from '../player/playerState';
@@ -104,7 +104,7 @@ export function rangedHit(level: number, bowName: string, arrowName: string, wor
 }
 
 export function arrowsForGoal(inp: AmmoInput): AmmoEstimate | null {
-  if (!rangedHit(1, inp.bow, inp.arrow, inp.worn, inp.foe, inp.style) || inp.foe.hitpoints <= 0) return null;
+  if (!rangedHit(1, inp.bow, inp.arrow, inp.worn, inp.foe, inp.style) || (inp.foe.hitpoints <= 0 && !inp.foe.endless)) return null;
   const goalXp = xpForLevel(inp.goalLevel);
   if (inp.xp >= goalXp) return { shots: { low: 0, mid: 0, high: 0 }, lostPickingUp: { low: 0, mid: 0, high: 0 }, kills: 0, notCounted: [] };
   const hp = inp.foe.hitpoints;
@@ -117,10 +117,13 @@ export function arrowsForGoal(inp: AmmoInput): AmmoEstimate | null {
     const until = Math.min(goalXp, xpForLevel(level + 1));
     const hit = rangedHit(level, inp.bow, inp.arrow, inp.worn, inp.foe, inp.style ?? trainingRangedStyle(level))!;
     notCounted = hit.notCounted;
-    const per = attacksToKill(hp, hit.maxHit, hit.chance);
+    // An endless opponent counts by the damage of a shot, any other by whole kills.
+    const swing = swingDamage(hit.chance, hit.maxHit);
+    const per = inp.foe.endless ? { mean: 1 / swing.mean, variance: (swing.square - swing.mean ** 2) / swing.mean ** 3 } : attacksToKill(hp, hit.maxHit, hit.chance);
     if (!Number.isFinite(per.mean)) return null;
-    const k = (until - xp) / XP_PER_DAMAGE / hp;
-    kills += k;
+    const damage = (until - xp) / XP_PER_DAMAGE / (inp.foe.endless ? 1 + (inp.foe.xpBonus ?? 0) / 100 : 1);
+    const k = inp.foe.endless ? damage : damage / hp;
+    if (!inp.foe.endless) kills += k;
     mean += k * per.mean;
     variance += k * per.variance;
     xp = until;
@@ -141,8 +144,8 @@ function hitChanceOf(attRoll: number, defRoll: number): number {
 }
 
 /** The opponent of a ranged method: its first NPC, the version the "where" text names ("the level 3 Seagulls"), else the first free one. */
-export function methodFoe(m: Pick<TrainingMethod, 'npcNames' | 'where'>): CombatFoe | null {
-  const variants = m.npcNames?.length ? foeVariants(m.npcNames[0]) : [];
+export function methodFoe(m: Pick<TrainingMethod, 'npcNames' | 'where' | 'members'>): CombatFoe | null {
+  const variants = m.npcNames?.length ? foeVariants(m.npcNames[0], m.members) : [];
   const level = /level (\d+)/i.exec(m.where ?? '')?.[1];
   return variants.find((f) => level !== undefined && f.combat === Number(level)) ?? variants[0] ?? null;
 }

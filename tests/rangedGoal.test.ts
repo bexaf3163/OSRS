@@ -46,16 +46,22 @@ describe('complete supported F2P Ranged demand', () => {
     const st = state(), original = leg(26, 30, st), future = { ...original, method: { ...original.method, id: 'future-supported-bow-trainer' } };
     expect(rangedGoalNeeds([future], st, xpForLevel(26), 30, prices)).toEqual(rangedGoalNeeds([original], st, xpForLevel(26), 30, prices));
   });
+  it('Members get the arrows of the whole goal at the endless Gemstone Crab, and no food', () => {
+    const st = { ...state(41), mode: 'members' as const };
+    const needs = items(rangedGoalNeeds([leg(41, 60, st, 'ra-gc')], st, xpForLevel(41), 60, prices));
+    // 240,000 XP at 3.5 XP a point of damage and about 5 damage a shot, with 1 arrow in 5 lost.
+    expect(needs.find(n => n.name.endsWith('arrow'))!.count).toBeGreaterThan(2_000);
+    expect(needs.some(n => n.name === 'Salmon')).toBe(false);
+  });
   it('never grants future equipment, food, XP or cash to the observed character', () => {
     const st = state(), before = structuredClone(st);
     const advice = adviseTraining({ skill: 'ranged', target: 40, mode: 'f2p', state: st, prices });
     expect(advice.goalNeeds).toBeTruthy();
     expect(st).toEqual(before);
   });
-  it('does not manufacture complete supplies for unread health, Members, missing kits or incomplete paths', () => {
+  it('does not manufacture complete supplies for unread health, missing kits or incomplete paths', () => {
     const st = state(), path = [leg(26, 30, st)];
     expect(rangedGoalNeeds(path, st, xpForLevel(26), 40, prices)).toBeNull();
-    expect(rangedGoalNeeds(path, { ...st, mode: 'members' }, xpForLevel(26), 30, prices)).toBeNull();
     expect(rangedGoalNeeds(path, { ...st, levels: { ...st.levels, hitpoints: { known: false } } }, xpForLevel(26), 30, prices)).toBeNull();
     expect(rangedGoalNeeds([{ ...path[0], needs: undefined }], st, xpForLevel(26), 30, prices)).toBeNull();
     expect(rangedGoalNeeds([{ ...path[0], fromLevel: 27 }], st, xpForLevel(26), 30, prices)).toBeNull();

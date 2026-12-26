@@ -380,10 +380,10 @@ function styleRecovery(m: TrainingMethod, level: number, state: PlayerState, foe
     warning: unknown ? 'Some worn defence bonuses are unknown; food and time are approximate.' : undefined };
 }
 
-/** Complete F2P bow-path demand using the existing arrow and recovery models; never grant a projected kit. */
+/** Complete bow-path demand using the existing arrow and recovery models; never grant a projected kit. */
 export function rangedGoalNeeds(legs: readonly { method: TrainingMethod; fromLevel: number; toLevel: number; needs?: MethodNeed[] }[], state: PlayerState, xp: number, target: number, prices?: PriceView | null): MethodNeed[] | null {
   const level = levelOf(state, 'ranged');
-  if (state.mode !== 'f2p' || level === undefined || !Number.isInteger(target) || target <= level || target > 99 || !legs.length || !Number.isFinite(xp) || xp < xpForLevel(level) || xp >= xpForLevel(level + 1)) return null;
+  if (level === undefined || !Number.isInteger(target) || target <= level || target > 99 || !legs.length || !Number.isFinite(xp) || xp < xpForLevel(level) || xp >= xpForLevel(level + 1)) return null;
   type Item = Extract<MethodNeed, { type: 'item' }>;
   const materials: Item[] = [], kit: Item[] = [], buffers: Item[] = [];
   let end = level;
@@ -395,14 +395,16 @@ export function rangedGoalNeeds(legs: readonly { method: TrainingMethod; fromLev
     const hit = rangedHit(leg.fromLevel, selected.bow, selected.arrow, selected.worn, foe, trainingRangedStyle(leg.fromLevel));
     if (!hit) return null;
     // Full leg horizon: do not repeatedly give the character a fresh HP pool for every three-level rate sample.
+    // An endless opponent takes no food and no kills, only arrows.
     const perKill = xpPerKill(foe);
     const kills = Math.ceil((xpForLevel(leg.toLevel) - Math.max(xp, xpForLevel(leg.fromLevel))) / perKill);
-    const sustained = styleRecovery(leg.method, leg.fromLevel, { ...state, equipment: selected.equipment }, foe, hit, perKill, prices, leg.needs, ARROW_PICKUP, true, kills);
-    if (!sustained) return null;
+    const sustained = foe.endless ? null : styleRecovery(leg.method, leg.fromLevel, { ...state, equipment: selected.equipment }, foe, hit, perKill, prices, leg.needs, ARROW_PICKUP, true, kills);
+    if (!sustained && !foe.endless) return null;
+    const eaten = sustained?.recovery.food.high ?? 0;
     const food = leg.needs.find((n): n is Item => n.type === 'item' && FOODS.some(f => f.name === n.name));
-    if (sustained.recovery.food.high > 0 && (!food || !Number.isFinite(food.count) || food.count! <= 0)) return null; // A missing food declaration is not a funded/safe complete kit.
+    if (eaten > 0 && (!food || !Number.isFinite(food.count) || food.count! <= 0)) return null; // A missing food declaration is not a funded/safe complete kit.
     materials.push({ type: 'item', name: selected.arrow, count: Math.ceil(ammo.lostPickingUp.high) });
-    if (food) materials.push({ ...food, equip: undefined, count: Math.ceil(sustained.recovery.food.high) });
+    if (food) materials.push({ ...food, equip: undefined, count: Math.ceil(eaten) });
     for (const n of leg.needs) {
       if (n.type !== 'item') continue;
       if (n.name === selected.arrow || FOODS.some(f => f.name === n.name)) buffers.push(n);
