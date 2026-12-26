@@ -3,7 +3,7 @@
 // walks come from the shared route costs, so a leg stays UNKNOWN until the worker answers.
 import type { Minutes } from './contracts';
 import type { WorldPoint } from '../player/playerState';
-import { reachTiles } from '../travel/travel';
+import { reachTiles, readyTeleports } from '../travel/travel';
 import { sumMinutes } from './cost';
 
 type Walk = (from: WorldPoint | null, to: WorldPoint) => Minutes | null;
@@ -14,10 +14,11 @@ const CAST: Minutes = { fast: 0.05, typical: 0.08, slow: 0.15, source: 'Teleport
 
 export function withTeleports(walk: Walk, input: TeleportInput | null): Walk {
   if (!input) return walk;
+  const ready = readyTeleports(input);
   return (from, to) => {
     const foot = walk(from, to);
     if (!from) return foot;
-    const reach = reachTiles({ ...input, from }, to);
+    const reach = reachTiles({ ...input, from }, to, ready);
     if (!reach.via || !reach.landing) return foot;
     const landing = { x: reach.landing.x, y: reach.landing.y, plane: reach.landing.plane ?? 0 };
     const after = walk(landing, to);

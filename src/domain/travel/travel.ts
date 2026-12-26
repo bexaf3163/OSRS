@@ -531,29 +531,32 @@ function charterOption(inp: TravelInput): TravelOption | null {
 /** How far a place is by the best way the player can use right now: on foot, or by a teleport that is surely ready. */
 export interface Reach { tiles: number; /** The teleport that shortens it, if one does. */ via?: string; /** Where that teleport lands. */ landing?: Point }
 
+type ReachInput = Pick<TravelInput, 'from' | 'levels' | 'carried' | 'bankSeen' | 'homeCooldownSec'> & Pick<Partial<TravelInput>, 'members' | 'standardSpellbook' | 'worn' | 'chronicleCharges'>;
+
+/** The teleports that are surely ready. They do not depend on the leg, so a caller with many legs finds them once. */
+export function readyTeleports(inp: Omit<ReachInput, 'from'>): { via: string; dest: Point }[] {
+  // The Home Teleport is a teleport like the others, but its cooldown and the long cast make it a poor shortcut: it is left out of the reach.
+  // Unknown charges cannot establish a usable shortcut, even when the book itself is carried.
+  const ready = TRANSPORT.teleports.filter((t) => t.kind !== 'home' && teleportNeeds(t, inp as TravelInput).availability === 'ready').map((t) => ({ via: t.name, dest: t.dest }));
+  if (inp.carried && inp.members === true) {
+    for (const tb of NET.tablets) {
+      const spell = TRANSPORT.teleports.find((t) => t.id === tb.spell);
+      if (spell && count(inp.carried, [tb.item]) > 0) ready.push({ via: `${tb.item} tablet`, dest: spell.dest });
+    }
+  }
+  return ready;
+}
+
 /**
  * The tiles to a place, counting the teleports the player can cast or read now: the Chronicle or a tablet in the bag, a spell with the level and the runes in
  * the bag. A teleport that only may be available (unknown bag, unknown level) is not counted: the planner never assumes it. The walk after the landing is
  * counted from the landing tile, so a player standing in Al Kharid with a Varrock tablet is 60 tiles from the exchange, not 320.
  */
-export function reachTiles(inp: Pick<TravelInput, 'from' | 'levels' | 'carried' | 'bankSeen' | 'homeCooldownSec'> & Pick<Partial<TravelInput>, 'members' | 'standardSpellbook' | 'worn' | 'chronicleCharges'>, to: Point): Reach {
+export function reachTiles(inp: ReachInput, to: Point, ready = readyTeleports(inp)): Reach {
   let best: Reach = { tiles: dist(inp.from, to) };
-  const consider = (via: string, dest: Point) => {
+  for (const { via, dest } of ready) {
     const tiles = dist(dest, to);
     if (tiles < best.tiles) best = { tiles, via, landing: dest };
-  };
-  const probe = { ...inp, to } as TravelInput;
-  for (const t of TRANSPORT.teleports) {
-    // The Home Teleport is a teleport like the others, but its cooldown and the long cast make it a poor shortcut: it is left out of the reach.
-    if (t.kind === 'home') continue;
-    // Unknown charges cannot establish a usable shortcut, even when the book itself is carried.
-    if (teleportNeeds(t, probe).availability === 'ready') consider(t.name, t.dest);
-  }
-  if (inp.carried && inp.members === true) {
-    for (const tb of NET.tablets) {
-      const spell = TRANSPORT.teleports.find((t) => t.id === tb.spell);
-      if (spell && count(inp.carried, [tb.item]) > 0) consider(`${tb.item} tablet`, spell.dest);
-    }
   }
   return best;
 }
