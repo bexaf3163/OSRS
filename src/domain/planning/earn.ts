@@ -107,7 +107,7 @@ export function bestEarnRate(base: Omit<EvalContext, 'cash' | 'mode' | 'target' 
 /** The richest training method that pays (the Money page's "Earn while you train") whose first batch the coins cover.
  * Its coins follow its pace, so the slow and fast ends scale with its XP range. */
 export function trainingEarnRate(observed: PlayerState, market: Market): EarnRate | null {
-  const top = trainingEarners(observed, market, 1)[0];
+  const top = trainingEarners(observed, market)[0];
   if (!top) return null;
   const [low, high] = top.method.xph ?? [0, 0], mid = (low + high) / 2;
   const at = (xp: number) => mid > 0 ? top.net * xp / mid : top.net;

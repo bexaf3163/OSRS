@@ -46,7 +46,7 @@ it('one held ingredient does not raise what a method earns an hour', () => {
   const pizza = (held: string[]) => trainingEarners(buildPlayerState({
     mode: 'members', stats, progress: emptyProgress(), gear: { equipment: [], inventory: [], coins: 0, bankCoins: 2_000_000 }, questsDone: questCatalogue.map((q) => q.id),
     owned: { bankSeen: true, items: new Map(held.map((name) => [name.toLowerCase(), { name, carried: 0, noted: 0, bank: 1 }])) },
-  } as never), { prices } as never, 99).find((r) => r.method.id === 'ck-pineapple-pizza')!.net;
+  } as never), { prices } as never).find((r) => r.method.id === 'ck-pineapple-pizza')!.net;
   expect(pizza(['Plain pizza', 'Pineapple ring'])).toBe(pizza([]));
 });
 
@@ -58,7 +58,7 @@ it('a thin market caps what a method earns an hour at the share it can take', ()
     owned: { bankSeen: true, items: new Map() },
   } as never);
   const at = (volume: number) => fakePrices({ ...table, ...Object.fromEntries(['boots', 'bandana', 'chaps', 'body'].map((p) => [`Snakeskin ${p}`, { ...table[`Snakeskin ${p}`], volume }])) });
-  const net = (volume: number) => trainingEarners(state, { prices: at(volume) } as never, 99).find((r) => r.method.id === 'cr-snakeskin')!.net;
+  const net = (volume: number) => trainingEarners(state, { prices: at(volume) } as never).find((r) => r.method.id === 'cr-snakeskin')!.net;
   expect(net(76)).toBeLessThan(net(1_000_000) / 5);
 });
 

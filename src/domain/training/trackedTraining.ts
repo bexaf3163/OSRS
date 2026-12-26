@@ -8,7 +8,7 @@ import { freeOnlyOf, trackedTrainingContext } from './skillTrack';
 import { f2pAdviceFor, f2pPhaseOf, F2P_ORDER } from './f2pSkillAdvice';
 import { adviseTraining, methodsFor, personalize, priceKeyOf, trainingItemScope, trainingMethods, viewMethod, type TimeEstimate, type TrainingAdvice, type TrainingMethod } from './trainingRouter';
 import { pickTraining } from './methodPick';
-import { netCoinsPerHour } from './trainingGoal';
+import { netCoinsPerHour, practicalRate } from './trainingGoal';
 import { withTrainingMethod } from './methodStep';
 import { scopedMemo, scopedRateKeyOf, type Market } from './methodRates';
 import { needsRate } from '../combat/combatRates';
@@ -110,12 +110,14 @@ export function membersCheckpoints(observed: PlayerState, needs: ReadonlyMap<str
   return [...rows.filter(earns), ...rows.filter((r) => !earns(r))];
 }
 
+interface TrainingEarner { skill: SkillName; method: TrainingMethod; net: number }
+
 /**
  * Training methods that earn coins for this character now, most coins an hour first (owner, 2026-11-24: the Money page lists them beside the
  * money guides, because crafting or enchanting can out-earn the guides at the same levels). One row per method, under its first open skill.
  */
-export function trainingEarners(observed: PlayerState, market: Market = {}, limit = 8): { skill: SkillName; method: TrainingMethod; net: number }[] {
-  const rows = new Map<string, { skill: SkillName; method: TrainingMethod; net: number }>();
+export function trainingEarners(observed: PlayerState, market: Market = {}): TrainingEarner[] {
+  const rows = new Map<string, TrainingEarner>();
   const cash = coinsOf(observed).total;
   for (const skill of SKILL_NAMES) {
     const level = levelOf(observed, skill);
@@ -134,8 +136,12 @@ export function trainingEarners(observed: PlayerState, market: Market = {}, limi
       rows.set(m.id, { skill, method: m, net });
     }
   }
-  return [...rows.values()].sort((a, b) => b.net - a.net).slice(0, limit);
+  return [...rows.values()].sort((a, b) => b.net - a.net);
 }
+
+/** The earners without those that bring fewer coins and less XP than another way in their skill: 4 levels of Motherlode Mine filled half the list. */
+export const worthwhileEarners = (sorted: readonly TrainingEarner[]): TrainingEarner[] => sorted.filter((row, i) =>
+  !sorted.slice(0, i).some((other) => other.skill === row.skill && (practicalRate(other.method) ?? 0) >= (practicalRate(row.method) ?? 0)));
 
 export function nextAfterReached(tracked: TrackedSkill, rows: readonly SkillCheckpoint[], routeOpen: boolean): TrackedSkill | null {
   const next = !routeOpen && freeOnlyOf(tracked) ? rows.find((row) => row.skill !== tracked.skill) : undefined;

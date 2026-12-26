@@ -5,7 +5,7 @@ import { levelById } from '../../data';
 import { usePlayerState } from '../../state/playerStateContext';
 import { usePriceView } from '../../state/hooks/usePriceView';
 import { useTradeRestriction } from '../../state/hooks/useTradeRestriction';
-import { trainingEarners } from '../../domain/training/trackedTraining';
+import { trainingEarners, worthwhileEarners } from '../../domain/training/trackedTraining';
 import { hrefTo } from '../../domain/pages/pages';
 
 const title = (skill: string) => skill[0].toUpperCase() + skill.slice(1);
@@ -14,7 +14,7 @@ export function TrainingEarners() {
   const { state } = usePlayerState();
   const prices = usePriceView(true);
   const trade = useTradeRestriction();
-  const rows = useMemo(() => trainingEarners(state, { prices, restriction: trade.state }), [state, prices, trade.state]);
+  const rows = useMemo(() => worthwhileEarners(trainingEarners(state, { prices, restriction: trade.state })).slice(0, 8), [state, prices, trade.state]);
   if (!rows.length) return null;
   return (
     <section className="card money-reco" aria-label="Earn while you train">

@@ -7,6 +7,7 @@ import { useDecision } from '../../state/decision';
 import { useStore } from '../../state/store';
 import { useQuestPoints } from '../../state/hooks/useQuestPoints';
 import { blockerParts, blockersOf, isClosed, type DependencyFact } from '../../domain/quests/next-step';
+import { syncCandidates } from '../../domain/quests/accountSync';
 import { useReadinessEngine } from '../../state/readinessContext';
 import { IconCheck, IconChevron, IconLock, TypeIcon } from '../../ui/Icons';
 import { ItemIcon } from '../reference/WikiDrawer';
@@ -30,13 +31,14 @@ interface Row {
   blocked?: string;
 }
 
-function questRow(q: Quest, p: Progress, qp: number, fact: DependencyFact): Row {
+function questRow(q: Quest, p: Progress, qp: number, fact: DependencyFact, proven: ReadonlySet<string>): Row {
   const final = p.steps[q.stepId];
   const parts = q.parts.length ? q.parts : [q.stepId];
   const partsDone = parts.filter((id) => isClosed(p, id)).length;
   const firstOpen = parts.find((id) => !isClosed(p, id));
   const href = hrefTo.step(firstOpen ?? q.stepId);
   if (final === 'done') return { quest: q, status: 'done', href, partsDone };
+  if (proven.has(q.stepId)) return { quest: q, status: 'done', href, partsDone: parts.length };
   if (final === 'skipped') return { quest: q, status: 'skipped', href, partsDone };
   const open = parts.filter((id) => !isClosed(p, id)).map((id) => stepById.get(id)!);
   const ready = open.find((s) => !blockersOf(s, p, qp, fact));
@@ -54,7 +56,9 @@ export function QuestsPage({ embedded = false, render }: { embedded?: boolean; r
   const { progress, mode, steps } = useStore();
   const qp = useQuestPoints();
   const { dependencies } = useReadinessEngine();
-  const { questsDone } = useBridge();
+  const { questsDone, stats } = useBridge();
+  // Finished in the game but never marked here: done all the same.
+  const proven = new Set(syncCandidates(steps, progress, questsDone, stats).map((c) => c.step.id));
   // The planner's live rank orders the list; quests it did not rank (done, members) keep the guide's order after them.
   const decision = useDecision();
   const planned = new Map((decision?.candidates ?? []).map((row) => [questKey(row.id), row]));
@@ -64,7 +68,7 @@ export function QuestsPage({ embedded = false, render }: { embedded?: boolean; r
   const notInGame = (r: Row) => r.status === 'done' && gameDone !== null && !gameDone.has(questKey(r.quest.title));
   const [filter, setFilter] = useState<Filter>('all');
   const [selectedId, setSelectedId] = useState<string>();
-  const rows = allQuests.filter((q) => mode === 'members' || !q.membersOnly).map((q) => questRow(q, progress, qp, dependencies))
+  const rows = allQuests.filter((q) => mode === 'members' || !q.membersOnly).map((q) => questRow(q, progress, qp, dependencies, proven))
     .sort((a, b) => (planOf(a)?.rank ?? 1e9) - (planOf(b)?.rank ?? 1e9));
   const base: Status = 'done';
   const count = (f: Filter) => rows.filter((r) => matches(f, r.status)).length + (matches(f, base) ? 1 : 0);
