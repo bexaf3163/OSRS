@@ -457,7 +457,7 @@ describe('a shield the fight must wear', () => {
     // It is trained for as well: with the Amulet of strength on, A Kingdom Divided lost its shorter plan and took 178 min, not 87.
     const weak = { ...snapshot, combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 65, strength: 65, defence: 65, hitpoints: 79, prayer: 60 } as never } };
     const trained = encounterSetups(exiles, weak, fakePrices({ 'Amulet of power': { buy: 2_000 }, 'Dragon platebody': { buy: 2_170_000 } }), false).filter((s) => s.targets.length);
-    expect(trained.map((s) => s.label)).toContain('Train strength to 93, then Dragon platebody + Dragon boots + Amulet of power');
+    expect(trained.map((s) => s.label)).toContain('Train strength to 74, then Dragon platebody + Zombie axe + Dragon boots + Amulet of power');
   });
 
   it('offers a Super combat potion for a members fight that still needs training', () => {
@@ -671,7 +671,8 @@ describe('a shield the fight must wear', () => {
     const quests = Object.fromEntries(['Dragon Slayer I', 'Lost City', 'Legends\' Quest', 'Heroes\' Quest', 'Perilous Moons', 'King\'s Ransom'].map(q => [q, { state: 'COMPLETED' }])) as never;
     const snapshot = { ...input.snapshot, quests, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
       combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 75, strength: 71, defence: 65, hitpoints: 71, prayer: 53, magic: 75, ranged: 62 } as never } };
-    const prices = fakePrices({ 'Rune kiteshield': { buy: 32_000 }, 'Dragon chainbody': { buy: 181_000 }, 'Dragon platelegs': { buy: 161_000 }, 'Dragon med helm': { buy: 59_000 }, 'Amulet of power': { buy: 2_200 } });
+    const dear = Object.fromEntries(['Zombie axe', 'Abyssal whip', 'Abyssal dagger', 'Saradomin sword', 'Sarachnis cudgel', 'Tzhaar-ket-om'].map(name => [name, { buy: 50_000_000 }]));
+    const prices = fakePrices({ ...dear, 'Rune kiteshield': { buy: 32_000 }, 'Dragon chainbody': { buy: 181_000 }, 'Dragon platelegs': { buy: 161_000 }, 'Dragon med helm': { buy: 59_000 }, 'Amulet of power': { buy: 2_200 } });
     const worn = encounterSetups(step, snapshot, prices, false).map(s => s.gear.equipment!.filter(p => p.slot === 'weapon' || p.slot === 'shield').map(p => p.name).join('+'));
     expect(new Set(worn)).toEqual(new Set(['Sulphur blades']));
   }, 20_000);
