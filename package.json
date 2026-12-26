@@ -2,7 +2,7 @@
   "name": "osrs-put",
   "productName": "OSRS Path",
   "private": true,
-  "version": "2.298.0",
+  "version": "2.299.0",
   "description": "A personal progress tracker for Old School RuneScape (free version)",
   "author": "Mark",
   "type": "module",
@@ -75,7 +75,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "typescript": "^7.0.2",
-    "vite": "8.3.3",
+    "vite": "8.4.6",
     "vitest": "^5.0.2"
   },
   "build": {
