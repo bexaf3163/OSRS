@@ -18,7 +18,7 @@ import type { ActiveStepPayload, StepGuidePayload, StagePayload } from '../../se
 /** The RuneLite panel: the step's items with "where to get" and the points — the main one (NPC, start) and places from the step map. */
 export function stepGuide(step: Step, branch?: StepBranch): StepGuidePayload {
   const items = (step.itemsRequired ?? []).map((i) => {
-    const n = parseAmount(i.amount);
+    const n = parseAmount(i.amount), until = step.questStages?.until?.[nameKey(i.nameEn)]?.at(-1)?.[0];
     const dose = doseKind(i.nameEn);
     return {
       name: i.nameEn,
@@ -28,6 +28,7 @@ export function stepGuide(step: Step, branch?: StepBranch): StepGuidePayload {
       ...(dose ? { doses: (n ?? 1) * dose.per } : {}),
       ...(i.howToGet ? { where: i.howToGet } : {}),
       ...(i.inStep ? { inStep: true } : {}),
+      ...(until !== undefined ? { until } : {}),
       ...(alternativesOf(i.nameEn, i.anyOf).length ? { alt: alternativesOf(i.nameEn, i.anyOf) } : {}),
     };
   });

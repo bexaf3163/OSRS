@@ -2,6 +2,7 @@ package com.osrspath.bridge;
 
 import com.osrspath.bridge.TargetStages.Stage;
 import java.util.List;
+import java.util.stream.Collectors;
 import lombok.Data;
 
 import static com.osrspath.bridge.ActiveTarget.MAX_LIST;
@@ -25,6 +26,16 @@ final class TargetGuide
 		List<String> steps;
 		/** Quest stages by a game variable: what to do and where to go right now. null means the step has no stages. */
 		Stage stage;
+
+		/** What the stage needs: its own list, else the step's items whose last use is not behind it. */
+		List<GuideItem> itemsAt(TargetStages.StageStep cur)
+		{
+			if (cur.getItems() != null)
+			{
+				return cur.getItems();
+			}
+			return nonNull(items).stream().filter(i -> i.until == null || cur.getAt() <= i.until).collect(Collectors.toList());
+		}
 
 		String problem()
 		{
@@ -87,6 +98,8 @@ final class TargetGuide
 		List<String> alt;
 		/** A potion: the doses the step needs; every size counts toward them (ItemCounts.doses). null for anything else. */
 		private Integer doses;
+		/** The last quest stage that uses the item. null means the whole step. */
+		private Integer until;
 	}
 
 	@Data

@@ -19,7 +19,7 @@ import { useScopedReadiness, useStageScope } from '../../../state/hooks/useStage
 import { scopedPercent, type StageScope } from '../../../domain/quests/stageScope';
 
 /** No stage cut: the step's own items (the "now" lines) only. */
-const STEP_ONLY: StageScope = { stageAt: 0, out: new Set() };
+const STEP_ONLY: StageScope = { stageAt: 0, out: new Set(), left: new Map() };
 import { usePrepFix } from '../prep/PrepRoute';
 import { ReadinessPanel } from '../prep/ReadinessPanel';
 import { OneTripCard, RecoveryBanner } from '../prep/OneTripCard';

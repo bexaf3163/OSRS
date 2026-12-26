@@ -1,5 +1,6 @@
 import type { Step } from '../../types';
 import type { GearItem } from '../../services/runeliteBridge';
+import { nameKey } from '../items/itemKey';
 import { entryFoodStep } from './loadoutPhase';
 import { isOutOfStage, stageScope } from './stageScope';
 
@@ -45,6 +46,7 @@ export function stepAtQuestCursor(step: Step, cursor: QuestInstruction | null): 
   const changed = foes?.length !== entry.foes?.length || threats?.length !== entry.threats?.length;
   if (!scope && !changed) return entry;
   return { ...entry, ...(changed ? { foes, threats } : {}),
-    ...(scope ? { itemsRequired: entry.itemsRequired?.filter(item => !isOutOfStage(scope, item.nameEn)),
+    ...(scope ? { itemsRequired: entry.itemsRequired?.filter(item => !isOutOfStage(scope, item.nameEn))
+      .map(item => ({ ...item, amount: scope.left.get(nameKey(item.nameEn)) ?? item.amount })),
       goalItemsRequired: entry.goalItemsRequired?.filter(item => !isOutOfStage(scope, item.nameEn)) } : {}) };
 }

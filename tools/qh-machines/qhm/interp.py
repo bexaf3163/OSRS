@@ -236,7 +236,7 @@ class Interp:
     def clone(self, st, name):
         c = Step(st.kind, name)
         c.default, c.entries, c.lock, c.subs, c.owner = st.default, list(st.entries), st.lock, list(st.subs), st.owner
-        for attr in ('typ', 'wp', 'ids', 'text'):
+        for attr in ('typ', 'wp', 'ids', 'text', 'items'):
             if hasattr(st, attr):
                 setattr(c, attr, getattr(st, attr))
         return c
@@ -770,6 +770,7 @@ class Interp:
         st.wp = next((a for a in args if isinstance(a, WP)), None)
         st.ids = [a for a in args[1:] if isinstance(a, int) and not isinstance(a, bool)]
         st.text = next((a for a in args if isinstance(a, str)), None)
+        st.items = [a for a in flat(args) if isinstance(a, Req)]
         if typ == 'PuzzleWrapperStep':
             for a in args:
                 if isinstance(a, Step):
@@ -823,6 +824,7 @@ class Interp:
                 st.wp = next((a for a in args if isinstance(a, WP)), None)
                 st.ids = [a for a in args[1:] if isinstance(a, int) and not isinstance(a, bool)]
                 st.text = next((a for a in args if isinstance(a, str)), None)
+                st.items = [a for a in flat(args) if isinstance(a, Req)]
                 return
             for a in args[1:]:
                 if isinstance(a, Step):
@@ -1017,7 +1019,7 @@ class Interp:
             w = Step('leaf')
             w.subs.append(st)
             # The guide shows the puzzle's answer: the wrapper takes the wrapped step's place and text (The Final Dawn).
-            for attr in ('typ', 'wp', 'ids', 'text'):
+            for attr in ('typ', 'wp', 'ids', 'text', 'items'):
                 if getattr(st, attr, None) is not None:
                     setattr(w, attr, getattr(st, attr))
             for a in flat(args):
@@ -1027,10 +1029,13 @@ class Interp:
         if name == 'copy':
             c = Step(st.kind)
             c.default, c.entries, c.lock, c.subs = st.default, list(st.entries), st.lock, list(st.subs)
-            for attr in ('typ', 'wp', 'ids', 'text'):  # a copy keeps the original's place and text (Glouphrie's ladder)
+            for attr in ('typ', 'wp', 'ids', 'text', 'items'):  # a copy keeps the original's place and text (Glouphrie's ladder)
                 if hasattr(st, attr):
                     setattr(c, attr, getattr(st, attr))
             return c
+        if name in ('addRequirement', 'addItemRequirements', 'setRequirements'):
+            st.items = getattr(st, 'items', []) + [a for a in flat(args) if isinstance(a, Req)]
+            return st
         # the other step methods are a "fluent" interface (they return the same step) or stubs
         return st
 

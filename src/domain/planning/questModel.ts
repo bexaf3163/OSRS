@@ -117,7 +117,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       // A one-step quest's check points the game at that step: the plugin reads the stage there (questStages var) and the check resolves.
       result = check(quest, 'VERIFY', `Verify the current stage of ${quest.id}`, `Validated stage evidence for ${quest.id}`,
         quest.stepIds.length === 1 ? quest.stepIds[0] : undefined);
-    } else if (evidence.state === 'IN_PROGRESS' && quest.resourceFlow?.partialDelivery && !canSupplyQuestDelivery(quest, snapshot.player)) {
+    } else if (evidence.state === 'IN_PROGRESS' && quest.resourceFlow?.partialDelivery && !canSupplyQuestDelivery(quest, snapshot.player, byStep.get(evidence.stepId!), snapshot.instruction ?? null)) {
       result = check(quest, 'VERIFY', `Verify the remaining deliveries for ${quest.id}`, 'Observed remaining hand-in quantity; never repurchase an unknown full delivery');
     } else if (quest.requirements.unparsed) {
       result = check(quest, 'VERIFY', `Review the source prerequisites of ${quest.id}`, 'Unmodelled source requirement verified');

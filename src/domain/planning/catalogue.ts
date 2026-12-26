@@ -9,6 +9,7 @@ import type { PlayerState } from '../player/playerState';
 import { consumeMaterialStock } from '../player/materialStock';
 import type { Progress } from '../../types';
 import { isClosed } from '../quests/next-step';
+import { isOutOfStage, stageScope } from '../quests/stageScope';
 
 export interface QuestFact {
   id: string;
@@ -75,9 +76,20 @@ export function prerequisiteKeepsakes(id: string, done: (id: string) => boolean)
   return out;
 }
 
-/** Sufficient physical stock for even the maximum remaining hand-in. Does not infer how much was already delivered. */
-export function canSupplyQuestDelivery(quest: QuestFact, state: PlayerState): boolean {
-  return Boolean(quest.resourceFlow && consumeMaterialStock(currentBankView(state), quest.resourceFlow.consumes) !== null);
+/** What the quest still takes from its cursor on; without a cursor that is everything. */
+export function remainingHandIns(quest: QuestFact, step: Step | undefined, cursor: QuestInstruction | null) {
+  const scope = step ? stageScope(step, cursor) : null;
+  return (quest.resourceFlow?.consumes ?? []).filter(item => !isOutOfStage(scope, item.name))
+    .map(item => ({ ...item, count: Math.min(item.count, scope?.left.get(nameKey(item.name)) ?? item.count) }));
+}
+/** Sufficient physical stock for every hand-in that may be partly delivered: one with no known line, or a counted one on the cursor's own
+ * line. A hand-in on a line still ahead is whole. Does not infer how much was already delivered. */
+export function canSupplyQuestDelivery(quest: QuestFact, state: PlayerState, step?: Step, cursor: QuestInstruction | null = null): boolean {
+  const doubtful = remainingHandIns(quest, step, cursor).filter(item => {
+    const rows = cursor && step?.questStages?.until?.[nameKey(item.name)];
+    return !rows || (item.count > 1 && rows.some(([at, line]) => at === cursor.stageAt && line === cursor.lineIndex));
+  });
+  return Boolean(quest.resourceFlow && consumeMaterialStock(currentBankView(state), doubtful) !== null);
 }
 
 /** Conditional quest points are shared by prerequisite and acquisition forecasts; never a replacement for observed QP. */

@@ -8,6 +8,8 @@ import static org.junit.Assert.assertTrue;
 import com.google.gson.Gson;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 import org.junit.Test;
 
 /**
@@ -155,5 +157,18 @@ public class StepGuideTest
 	public void panelIconIsDrawn()
 	{
 		assertEquals(16, OsrsPathPanel.icon().getWidth());
+	}
+
+	@Test
+	public void itemPastItsLastStageLeavesTheList()
+	{
+		ActiveTarget t = GSON.fromJson("{\"stepId\":\"S9-39\",\"title\":\"Watchtower\",\"guide\":{\"items\":["
+			+ "{\"name\":\"Dragon bones\",\"id\":536,\"count\":1,\"until\":2},{\"name\":\"Gold bar\",\"id\":2357,\"count\":1,\"until\":6},"
+			+ "{\"name\":\"Antipoison\",\"count\":1}],\"places\":[],\"stage\":{\"kind\":\"varp\",\"id\":212,\"stages\":["
+			+ "{\"at\":0,\"steps\":[{\"t\":\"Talk to the wizard\"}]},{\"at\":3,\"steps\":[{\"t\":\"Return to the wizard\"}]}]}}}", ActiveTarget.class);
+		assertNull(t.prepare());
+		assertEquals(3, StepGuide.view(t, counts(), null, null, 0, 0, 0, null, 0, false).getItems().size());
+		List<StepGuide.ItemLine> later = StepGuide.view(t, counts(), null, null, 0, 0, 0, null, 3, false).getItems();
+		assertEquals(Arrays.asList("Gold bar", "Antipoison"), later.stream().map(StepGuide.ItemLine::getName).collect(Collectors.toList()));
 	}
 }

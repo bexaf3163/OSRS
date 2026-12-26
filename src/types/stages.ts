@@ -73,6 +73,9 @@ export interface QuestStage {
   items?: QuestStageItem[];
 }
 
+/** An item is needed up to this line of this stage; count when fewer than the listed amount are. The next row takes over after it. */
+export type ItemUntil = readonly [stageAt: number, line: number, count?: number];
+
 /**
  * A quest variable in the game (a varp or varbit, numbers from Quest Helper) and stages by its values. The plugin reads the value
  * and shows only the current stage in the "What you need" list. A quest is complete by Quest.getState, not by the value.
@@ -84,6 +87,8 @@ export interface QuestStages {
   encounters?: { foe: string; throughLine: string }[];
   /** Source-backed manual prerequisite already fulfilled, proven by an exact live carried item at these authored lines. */
   manualProofs?: { requirement: string; carriedId: number; atLines: string[]; source: string }[];
+  /** By item key: until which line the item is needed (src/data/generated/stageItems.json). */
+  until?: Readonly<Record<string, readonly ItemUntil[]>>;
   /** The whole quest by sections (like the Quest Helper panel): the step's "Walkthrough" is built from it. */
   route?: { title: string; steps: string[] }[];
 }

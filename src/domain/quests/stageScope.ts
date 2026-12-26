@@ -13,19 +13,28 @@ export interface StageScope {
   stageAt: number;
   /** The quest's own items (nameKey) that this stage does not ask for any more. */
   out: ReadonlySet<string>;
+  /** Items the lines ahead need fewer of than the quest's list names. */
+  left: ReadonlyMap<string, number>;
 }
 
 /**
  * The scope of the stage the confirmed quest cursor is in, or null when it cannot be told.
- * An item is out when the data places it in an earlier stage only, or when the stage is past every stage that asks for any item
+ * An item is out when the cursor has passed the last line that uses it (QuestStages.until), when the data places it in an earlier stage only, or when the stage is past every stage that asks for any item
  * (nothing is needed from the quest's list any more). An item that no stage lists at all stays until then: it is bought or found inside a line
  * ("buy an ale for Burntof"), so its absence from a stage's list proves nothing.
  */
 export function stageScope(step: Step, instruction: QuestInstruction | null): StageScope | null {
   if (!instruction || instruction.peeking || instruction.stepId !== step.id || !step.questStages) return null;
-  const stages = step.questStages.stages;
+  const { stages, until } = step.questStages;
   const current = stages.find((s) => s.at === instruction.stageAt);
-  if (!current || !Array.isArray(current.items)) return null;
+  if (!current) return null;
+  const out = new Set<string>(), left = new Map<string, number>();
+  for (const [key, rows] of Object.entries(until ?? {})) {
+    const row = rows.find(([at, line]) => at > instruction.stageAt || (at === instruction.stageAt && line >= instruction.lineIndex));
+    if (!row) out.add(key);
+    else if (row[2]) left.set(key, row[2]);
+  }
+  if (!Array.isArray(current.items)) return out.size || left.size ? { stageAt: current.at, out, left } : null;
   const keep = new Set(current.items.map((i) => nameKey(i.name)));
   const later = new Set<string>();
   const earlier = new Set<string>();
@@ -36,7 +45,6 @@ export function stageScope(step: Step, instruction: QuestInstruction | null): St
     const into = s.at > current.at ? later : s.at < current.at ? earlier : null;
     if (into) for (const i of s.items) into.add(nameKey(i.name));
   }
-  const out = new Set<string>();
   for (const k of earlier) if (!keep.has(k) && !later.has(k)) out.add(k);
   if (current.at > lastWithItems) {
     for (const i of step.itemsRequired ?? []) {
@@ -44,7 +52,7 @@ export function stageScope(step: Step, instruction: QuestInstruction | null): St
       if (!keep.has(k)) out.add(k);
     }
   }
-  return out.size ? { stageAt: current.at, out } : null;
+  return out.size || left.size ? { stageAt: current.at, out, left } : null;
 }
 
 export function isOutOfStage(scope: StageScope | null, name: string): boolean {

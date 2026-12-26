@@ -5,19 +5,23 @@ import { projectResources, projectedProcurementState } from './resources';
 import { forecastProcurement } from './procurement';
 import type { ProcurementForecast } from './procurement';
 import type { QuestFact } from './catalogue';
-import { canSupplyQuestDelivery, questPreparationSteps } from './catalogue';
+import { canSupplyQuestDelivery, questPreparationSteps, remainingHandIns } from './catalogue';
+import { stepAtQuestCursor } from '../quests/questCursor';
 import type { ResourceChange } from './contracts';
 
 /** Conditional macro flow only. The tactical resolver still requires real acquisition, wearing and quest observations. */
 export function forecastQuestResources(input: Parameters<typeof forecastProcurement>[0] & { goal: QuestFact }): {
   changes: readonly ResourceChange[]; procurement: ProcurementForecast;
 } | null {
-  const { goal, snapshot } = input, flow = goal.resourceFlow, evidence = snapshot.quests[goal.id];
+  const { snapshot } = input, evidence = snapshot.quests[input.goal.id];
+  const cursor = evidence?.state === 'IN_PROGRESS' ? snapshot.instruction ?? null : null;
+  const flow = input.goal.resourceFlow && { ...input.goal.resourceFlow, consumes: remainingHandIns(input.goal, input.steps[0], cursor) };
+  const goal = { ...input.goal, resourceFlow: flow };
   if (!flow || input.projection.completed.has(goal.id) || !['NOT_STARTED', 'IN_PROGRESS'].includes(evidence?.state) || !goal.source.url.trim()
     || (evidence.state === 'IN_PROGRESS' && (!evidence.stepId || flow.fromStartOnly))) return null;
   const partial = evidence.state === 'IN_PROGRESS' && flow.partialDelivery;
   const starting = partial ? projectedProcurementState(snapshot, input.projection) : null;
-  if (partial && (!starting || !canSupplyQuestDelivery(goal, starting))) return null; // Never buy a guessed full remainder.
+  if (partial && (!starting || !canSupplyQuestDelivery(input.goal, starting, input.steps[0], cursor))) return null; // Never buy a guessed full remainder.
   const at = evidence.state === 'IN_PROGRESS' ? goal.stepIds.indexOf(evidence.stepId!) : 0;
   if (at < 0) return null;
   const remaining = goal.stepIds.slice(at);
@@ -31,7 +35,7 @@ export function forecastQuestResources(input: Parameters<typeof forecastProcurem
   const resources = input.projection.resources && projectResources(input.projection.resources, [gifts]);
   if (!resources) return null;
   const projection = { ...input.projection, resources };
-  const steps: Step[] = questPreparationSteps(input.steps, goal, evidence);
+  const steps: Step[] = questPreparationSteps(input.steps.map(step => stepAtQuestCursor(step, cursor)), goal, evidence);
   const procurement = forecastProcurement({ ...input, projection, steps });
   // Coins the steps carry are a payment only when the reviewed flow spends them (Demon Slayer's 1, Eagles' Peak's 50); otherwise there is no payment model.
   const paid = flow.consumes.filter(item => nameKey(item.name) === 'coins').reduce((sum, item) => sum + item.count, 0);

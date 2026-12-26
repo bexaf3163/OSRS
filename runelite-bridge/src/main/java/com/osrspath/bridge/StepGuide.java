@@ -427,9 +427,9 @@ final class StepGuide
 			{
 				source = Collections.emptyList();
 			}
-			else if (cur.getItems() != null)
+			else
 			{
-				source = cur.getItems();
+				source = g.itemsAt(cur);
 			}
 		}
 		List<ItemLine> items = new ArrayList<>();

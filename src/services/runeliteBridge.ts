@@ -245,7 +245,8 @@ export type ActiveStepPayload = InGameTarget & {
  * "Go here" sets a temporary target, the arrow and Shortest Path lead there, and on arrival the arrow returns to the step.
  */
 export interface StepGuidePayload {
-  items: { name: string; id?: number; count?: number; where?: string; inStep?: boolean; alt?: string[]; doses?: number }[];
+  /** until: the last quest stage that uses the item. */
+  items: { name: string; id?: number; count?: number; where?: string; inStep?: boolean; alt?: string[]; doses?: number; until?: number }[];
   places: { x: number; y: number; plane: number; label: string; npc?: string; items?: string[] }[];
   /** The step's quick path in order: when everything is collected, the game shows the last item ("Give everything to Hetty…"). */
   steps?: string[];

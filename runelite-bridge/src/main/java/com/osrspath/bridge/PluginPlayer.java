@@ -350,12 +350,12 @@ final class PluginPlayer
 	/** For which stage the departure check was computed. */
 	String checklistStage;
 
-	/** The current quest stage's items; null means there are no stages or the stage has no list of its own (then the step's items). */
+	/** What the current quest stage still needs; null means there are no stages (then the step's items). */
 	private List<TargetGuide.GuideItem> stageItems()
 	{
 		TargetStages.Stage st = PluginQuests.stageOf(plugin.target);
 		Integer value = st == null ? null : plugin.quests.stageValue(st);
-		return value == null ? null : st.getStages().get(st.indexFor(value)).getItems();
+		return value == null ? null : plugin.target.getGuide().itemsAt(st.getStages().get(st.indexFor(value)));
 	}
 
 	void recomputeChecklist()
