@@ -32,7 +32,7 @@ export function reasonFor(v: MethodView, level: number, upgrade: ToolUpgrade | n
     parts.push(`net ≈ ${net < 0 ? '−' : '+'}${k} gp per hour${Math.abs(perXp) < 0.005 ? '' : `, ${perXp < 0 ? '−' : '+'}${Math.abs(perXp).toFixed(2)} gp per XP`}`);
   }
   if (v.fundingShortfall) parts.push(`earn at least ${v.fundingShortfall.toLocaleString('en-US')} gp for the missing next-trip kit first`);
-  if (v.status === 'PREP') parts.push(`first: ${v.missing.map((x) => x.label).join(', ')}`);
+  if (v.status === 'PREP' && v.missing.length) parts.push(`first: ${v.missing.map((x) => x.label).join(', ')}`);
   if (v.status === 'LOCKED') parts.push(`locked: ${v.missing.map((x) => x.label).join(', ')}`);
   if (level < m.from) parts.push(`from level ${m.from}`);
   if (upgrade) parts.push(`${/^[aeiou]/i.test(upgrade.tool) ? 'an' : 'a'} ${upgrade.tool} (≈ ${fmtK(upgrade.price)} gp${upgrade.short !== undefined ? `; you have ${fmtK(upgrade.short)}` : upgrade.afterKit !== undefined ? `; only ${fmtK(upgrade.afterKit)} gp after the kit` : ''}) saves ≈ ${upgrade.coinsSaved !== undefined ? `${fmtK(Math.round(upgrade.coinsSaved))} gp after its price` : hoursText(upgrade.hours)} ${toolUse(upgrade.tool) ? 'until the next tier, the trip to buy it included' : 'on this method'}${upgrade.kitCost === null ? '; check kit stock and prices before buying' : ''}`);
