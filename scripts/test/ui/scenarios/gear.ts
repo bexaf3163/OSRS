@@ -45,14 +45,14 @@ async function gearScenarios(browser: Browser) {
     // Best wearable weapon/amulet and nothing to reserve on the planner's road (2.82.2: the guide's next steps no longer
     // add supplies): no change, the next real step up with its shortfall, no purchase button, no invented budget warning.
     // The warning for supplies that cannot be priced is checked in the case below. Since 2.86.0 Brutus's specials cost food at
-    // Defence 1, so the fight's Trout is carried: nothing has to be bought, and its refill is the only reserve.
+    // Defence 1, so the fight's Trout is carried: nothing has to be bought.
     {
       const { page, errors } = await open(browser, width, live([RUNE, STRENGTH], { attack: 40, strength: 40, defence: 1, hitpoints: 40 }, 0, [],
         [{ id: 333, name: 'Trout', count: 20 }]), '#/gear');
       await settle(page);
       const reco = await text(page, '.gear-reco');
-      // The fight's food is a real supply now, so its refill is kept before the step up (Stock-up's reserve rule), and said with its amount.
-      expect(/No worthwhile change for this fight/.test(reco) && /Iron chainbody \(210 gp\), after the \d+ gp the next supplies need/.test(reco)
+      // A quest fight is done once: its food needs no refill, so nothing is kept before the step up.
+      expect(/No worthwhile change for this fight/.test(reco) && /Iron chainbody: 210 gp short\./.test(reco)
         && await page.locator('.gear-reco .btn').count() === 0, `gear none (${width} px): no change, the next step up, no purchase button`);
       expect(!/not fully checked/.test(reco) && reco.split('No worthwhile change').length === 2, `gear none (${width} px): said once, no budget warning without a supply`);
       expect(await noOverflow(page), `gear none (${width} px): no horizontal scroll`);
