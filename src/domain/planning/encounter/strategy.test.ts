@@ -460,6 +460,20 @@ describe('a shield the fight must wear', () => {
     expect(trained.map((s) => s.label)).toContain('Train strength to 74, then Dragon platebody + Zombie axe + Dragon boots + Amulet of power');
   });
 
+  it('advises the same weapon whichever of two owned amulets is worn', async () => {
+    // A Kingdom Divided equipped the Amulet of power and of strength in turns: the Dragon 2h sword was advised beside only one of them.
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find((s) => s.title === 'A Kingdom Divided')!;
+    const dear = Object.fromEntries(['Zombie axe', 'Sarachnis cudgel', 'Tzhaar-ket-om'].map(name => [name, { buy: 50_000_000 }]));
+    const prices = fakePrices({ ...dear, 'Dragon 2h sword': { buy: 134_000 }, 'Super combat potion(4)': { buy: 11_000 } });
+    const swords = (worn: string, spare: string) => {
+      const input = fixture(64, 1_250_000, ['Rune scimitar', 'Rune kiteshield', worn, 'Dragon chainbody', 'Dragon med helm', 'Dragon platelegs', 'Dragon boots'], [spare]);
+      const snapshot = { ...input.snapshot, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
+        combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 64, strength: 65, defence: 60, hitpoints: 63, prayer: 45 } as never } };
+      return encounterSetups(step, snapshot, prices, false).some((s) => !s.targets.length && s.label.includes('Dragon 2h sword'));
+    };
+    expect([swords('Amulet of strength', 'Amulet of power'), swords('Amulet of power', 'Amulet of strength')]).toEqual([true, true]);
+  });
   it('offers a Super combat potion for a members fight that still needs training', () => {
     const input = fixture(60, 50_000, ['Rune scimitar', 'Rune platebody', 'Rune platelegs'], []);
     const hard: Step = { ...fight, id: 'S99-11', foes: ['Ranis Drakan'] };

@@ -321,14 +321,19 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // The adviser ranks an amulet by damage alone, so the best all-round one is a kit of its own: with a Dragon mace in hand
   // the Amulet of power left the kit that needed its defence, and the plan trained for 5 hours instead.
   const allRound = ({ attack, defence, strength }: GearPiece) => strength + Math.max(attack.stab, attack.slash, attack.crush) + Math.min(defence.stab, defence.slash, defence.crush);
-  const neck = current || options.uneven ? undefined : allowed(adviseGear({ allCoins: true, levels: stats, gear: { ...gear, equipment: gear.equipment!.filter((p) => p.slot !== 'amulet' && p.slot !== 'neck') },
-    owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }).choices.filter((a) => a.slot === 'neck'))
+  const noNeck = current || options.uneven ? undefined : adviseGear({ allCoins: true, levels: stats, gear: { ...gear, equipment: gear.equipment!.filter((p) => p.slot !== 'amulet' && p.slot !== 'neck') },
+    owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone });
+  const neck = noNeck && allowed(noNeck.choices.filter((a) => a.slot === 'neck'))
     .filter((a) => a.how === 'wear' || (a.cost !== null && withinMeans(a.cost, coinsOf(snapshot.player).total ?? 0, EARN_CAP[snapshot.scope.mode])))
     .sort((a, b) => allRound(b.item) - allRound(a.item) || (a.cost ?? 0) - (b.cost ?? 0))[0];
   const keyOf = (kit: readonly GearAction[]) => kit.map(a => a.item.id).sort().join(',');
   // A copy of a bundle is left out: the bundles are trained for anyway.
+  // The weapon advised with no amulet on is the same whichever amulet is worn: A Kingdom Divided swapped two amulets for good, as the
+  // Dragon 2h sword was advised beside only one of them.
+  const steady = noNeck ? kitOf(noNeck.actions).filter((a) => a.slot === 'weapon') : [];
+  if (steady.length) kits.push(steady);
   const necks = neck && !gear.equipment!.some((p) => p.name === neck.item.name)
-    ? [[], ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))) : [];
+    ? [[], steady, ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))) : [];
   const allRoundKit = necks.length > 1 ? keyOf(necks.at(-1)!) : null;
   kits.push(...necks);
   // The coins also pay for the food and potions of the fight: the kit they buy beside those is offered too. Without it every
