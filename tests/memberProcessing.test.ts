@@ -38,6 +38,13 @@ describe('Members recipes inherit the shared processing rules', () => {
     expect(r.costPerHour).toBeNull();
     expect(r.needs?.some((n) => n.type === 'item' && /logs$/i.test(n.name))).toBe(true);
   });
+  it('names cutting, cleaning and enchanting by what the player does', () => {
+    const name = (id: string, skill: 'crafting' | 'magic' | 'herblore', level: number) => personalize([method(id)], skill, state(skill, level))[0].name;
+    expect(name('cr-gems', 'crafting', 20)).toBe('Cut Sapphire');
+    expect(name('ma-enchant', 'magic', 7)).toBe('Enchant Sapphire amulet');
+    expect(name('he-clean', 'herblore', 3)).toBe('Clean Guam leaf');
+  });
+
   it('Herblore gates the actual quest, names a concrete potion and requires both ingredients', () => {
     const s = state('herblore', 3);
     const m = personalize([method('he-potions')], 'herblore', s)[0];
