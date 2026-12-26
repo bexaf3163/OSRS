@@ -36,9 +36,11 @@ export function stockUpShopping(steps: Step[], ctx: RowContext, prices?: PriceVi
   // The reserve is useful to equipment advice even when this trip needs no exchange purchase.
   let refillReserve: number | null = null;
   if (prices?.status === 'live') {
-    refillReserve = list.coins;
+    // Only training comes back for the same supplies: a quest's items are bought once.
+    const again = scopeList(current.filter(s => s.type !== 'quest')).list;
+    refillReserve = again.coins;
     // What the exchange does not sell (a quest's stake, an Ecto-token) costs no coins to refill.
-    for (const line of list.required.filter(l => !isReusable(l.nameEn) && ctx.onGe(l))) {
+    for (const line of again.required.filter(l => !isReusable(l.nameEn) && ctx.onGe(l))) {
       const quote = prices.buy(line.nameEn, line.id);
       if (!usable(quote)) { refillReserve = null; break; }
       refillReserve += quote.price * Math.ceil(line.count / (doseKind(line.nameEn)?.per ?? 1));

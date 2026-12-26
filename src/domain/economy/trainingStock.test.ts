@@ -47,6 +47,8 @@ describe('shared optional bank stocking', () => {
     const ctx = stockShoppingContext(state(), p), result = stockUpShopping([quest], ctx, p);
     expect(result.rows.find((r) => r.name === 'Ecto-token')?.channel).not.toBe('ge');
     expect(result.refillReserve).toBe(200);
+    // A quest is done once: nothing to refill.
+    expect(stockUpShopping([{ ...quest, type: 'quest' }], ctx, p).refillReserve).toBe(0);
   });
   it('buys the next two useful reusable items before a larger ammunition reserve, keeping a refill funded', () => {
     const s = state(), r = run(s);
