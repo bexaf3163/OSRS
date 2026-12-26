@@ -13,19 +13,24 @@ export const PICKUP_SECONDS: [number, number] = [1.2, 3];
 /** Bag cells a loot trip fills: the weapon is worn, two cells for potions or a few pieces of food. */
 export const LOOT_SLOTS = 26;
 
-const BASELINES = (fundingJson as unknown as { methods: { id: string; rate: { perHour: { typical: number } } }[] }).methods;
-const COWHIDE_METHOD = BASELINES.find((m) => m.id === 'cows-cowhide');
-const GOAT_METHOD = BASELINES.find((m) => m.id === 'grind-goat-horns');
+type Traded = { item: { name: string }; qty: number };
+const BASELINES = (fundingJson as unknown as { methods: { id: string; inputs: Traded[]; outputs: Traded[]; rate: { perHour: { typical: number } } }[] }).methods;
+const COWHIDE = BASELINES.find((m) => m.id === 'cows-cowhide');
+// A Members minute is worth at least the simplest methods without a level (owner, 2026-11-15). One alone swung with its price: goat horn dust from 460,800 to 36,000 gp an hour.
+const SIMPLE_MEMBERS = BASELINES.filter((m) => ['grind-goat-horns', 'grind-chocolate'].includes(m.id));
+
+/** Coins an hour of a method's typical pace after the tax, for no more pieces than the exchange trades in an hour. */
+function hourly(m: (typeof BASELINES)[number], prices: PriceView | null | undefined): number | null {
+  const [out] = m.outputs, sold = prices?.sell(out.item.name);
+  const costs = m.inputs.map((i) => (prices?.buy(i.item.name)?.price ?? NaN) * i.qty);
+  const each = sold ? netEach(sold.price, out.item.name) * out.qty - costs.reduce((a, b) => a + b, 0) : NaN;
+  return Number.isNaN(each) ? null : each * Math.min(m.rate.perHour.typical, sold!.volumePerHour ?? Infinity);
+}
 
 /** What a minute is worth in coins: cowhides at the exchange's price after the tax. Null without a price: then no loot is planned. */
 export function coinsPerMinute(prices: PriceView | null | undefined, mode: 'f2p' | 'members' = 'f2p'): number | null {
-  const hide = prices?.sell('Cowhide')?.price;
-  if (!hide || !COWHIDE_METHOD) return null;
-  const cows = (COWHIDE_METHOD.rate.perHour.typical * netEach(hide, 'Cowhide')) / 60;
-  // A Members minute is worth at least the simplest Members method: grinding goat horns needs no level (owner, 2026-11-15).
-  const dust = prices?.sell('Goat horn dust')?.price, horn = prices?.buy('Goat horn')?.price;
-  if (mode !== 'members' || !GOAT_METHOD || !dust || !horn) return cows;
-  return Math.max(cows, (GOAT_METHOD.rate.perHour.typical * (netEach(dust, 'Goat horn dust') - horn)) / 60);
+  const cows = COWHIDE ? hourly(COWHIDE, prices) : null;
+  return cows === null ? null : Math.max(cows, ...(mode === 'members' ? SIMPLE_MEMBERS.map((m) => hourly(m, prices) ?? 0) : [])) / 60;
 }
 
 /**
