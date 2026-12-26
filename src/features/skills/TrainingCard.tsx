@@ -164,8 +164,8 @@ export function TrainingCard({ skill, target, followed = null, view = 'full', ad
                 <p className="small training-economics">
                   {/* The net the choice used: loot and supplies alone carry the 10% planning margin on both sides and can read as a loss. */}
                   {shown!.method.marketNetPerHour != null && shown!.method.lootPerHour != null ? `Net ≈ ${shown!.method.marketNetPerHour < 0 ? '−' : '+'}${Math.abs(Math.round(shown!.method.marketNetPerHour)).toLocaleString('en-US')} gp/h at market prices`
-                    : shown!.method.lootPerHour != null ? `Loot ≈ ${Math.round(shown!.method.lootPerHour).toLocaleString('en-US')} gp/h` : shown!.method.cost === 'free' ? 'Costs nothing · earnings not counted' : 'Earnings not estimated'}
-                  {shown!.method.costPerHour != null ? ` · Supplies ≈ ${Math.round(shown!.method.costPerHour).toLocaleString('en-US')} gp/h` : shown!.method.cost === 'cost' ? ' · Supply cost unknown' : ''}
+                    : shown!.method.lootPerHour != null ? `Loot ≈ ${Math.round(shown!.method.lootPerHour).toLocaleString('en-US')} gp/h` : shown!.method.cost === 'free' ? `${Math.round(shown!.method.costPerHour ?? 0) ? 'Earnings' : 'Costs nothing · earnings'} not counted` : 'Earnings not estimated'}
+                  {Math.round(shown!.method.costPerHour ?? 0) ? ` · Supplies ≈ ${Math.round(shown!.method.costPerHour!).toLocaleString('en-US')} gp/h` : shown!.method.costPerHour == null && shown!.method.cost === 'cost' ? ' · Supply cost unknown' : ''}
                 </p>
                 {drop && <p className="small training-drop">{drop.text}</p>}
                 {shown!.method.rateWarning && <p className="notice">{shown!.method.rateWarning}</p>}

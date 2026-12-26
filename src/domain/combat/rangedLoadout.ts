@@ -118,9 +118,9 @@ function computeRangedNeeds(state: PlayerState, prices?: PriceView | null): Meth
     ?? candidates.find(o => o.name === 'Bronze arrow')!;
   const adequate = candidates.filter(o => o.equipped >= LOW_ARROWS || (o.held.total ?? 0) >= STARTER_ARROWS);
   const ammoBudget = cash !== null && budget !== null && arrowReserve !== null ? Math.min(cash, budget + STARTER_ARROWS * arrowReserve) : 0;
-  // Review paid ammunition with a bow purchase or a needed refill, not an extra trip for every unlock.
-  const buy = !adequate.length || (!unread.length && !owned(bow)) ? pool.filter(o =>
-    o.held.presence !== 'PRESENT' && price(o.name) !== null && STARTER_ARROWS * price(o.name)! <= ammoBudget) : [];
+  // Bought arrows compete with a stack in hand at any time: reviewed only with the bow's purchase, they left the plan once the bow was bought.
+  const buy = adequate.length && unread.length ? [] : pool.filter(o =>
+    !adequate.includes(o) && price(o.name) !== null && STARTER_ARROWS * price(o.name)! <= ammoBudget);
   const minute = coinsPerMinute(prices, state.mode);
   const speed = Math.max(1, (stats.find(g => g.name === bow)?.speed ?? 4) - 1);
   const timeValue = minute === null ? 0 : minute * speed * 0.6 / 60;
@@ -130,11 +130,10 @@ function computeRangedNeeds(state: PlayerState, prices?: PriceView | null): Meth
   };
   const optionsByValue = [...adequate, ...buy].filter(o => efficiency(o.name) !== null)
     .sort((a, b) => efficiency(b.name)! - efficiency(a.name)! || price(a.name)! - price(b.name)!);
-  const currentStack = candidates.find(o => o.equipped >= LOW_ARROWS);
   const bestValue = optionsByValue[0];
-  const keepCurrent = currentStack && worn.has(nameKey(bow)) && (!bestValue || efficiency(currentStack.name) === null || efficiency(bestValue.name)! <= efficiency(currentStack.name)! * 1.1);
-  if (keepCurrent) arrow = currentStack;
-  else if (optionsByValue.length) arrow = optionsByValue[0];
+  const kept = (worn.has(nameKey(bow)) ? candidates.find(o => o.equipped >= LOW_ARROWS) : undefined) ?? optionsByValue.find(o => adequate.includes(o));
+  if (kept && (!bestValue || efficiency(kept.name) === null || efficiency(bestValue.name)! <= efficiency(kept.name)! * 1.1)) arrow = kept;
+  else if (bestValue) arrow = bestValue;
   if (buy.includes(arrow) && budget !== null && arrowReserve !== null) budget = Math.max(0, budget - STARTER_ARROWS * Math.max(0, price(arrow.name)! - arrowReserve));
   if (!adequate.length && !buy.length && pool.every(o => (o.held.total ?? 0) === 0 && o.equipped === 0)) {
     const priced = pool.filter(o => price(o.name) !== null).sort((a, b) => price(a.name)! - price(b.name)!);

@@ -142,6 +142,13 @@ describe('S6-04 actual ranged preparation', () => {
     expect(s.payload.watchItems!.length).toBeLessThanOrEqual(40);
     expect(s.payload.watchItems).toEqual(expect.arrayContaining(['Maple longbow', 'Adamant arrow', 'Salmon']));
   });
+  it('better arrows stay in the plan after the better bow was bought', () => {
+    const s = scenario(40, [piece('Yew shortbow'), piece('Iron arrow', 100)]), cost: Record<string, number> = { 'Iron arrow': 4, 'Mithril arrow': 5, 'Adamant arrow': 20, 'Rune arrow': 38, 'Goat horn': 37 };
+    const quote = (name: string) => ({ price: cost[name] ?? 100, basis: 'side' as const, confidence: 'HIGH' as const, ageMinutes: 0, volumePerHour: null, notes: [] });
+    const prices: PriceView = { status: 'live', at: 1, idOf: () => undefined, limitOf: () => undefined, buy: quote, sell: quote };
+    const state = { ...s.state, mode: 'members' as const, coins: { ...s.state.coins, bag: { known: true as const, value: 300_000, source: 'game' as const } }, owned: { ...s.state.owned!, complete: true as const } };
+    expect(methodNeeds(trainingMethods.find(m => m.id === 'ra-frog')!, state, prices).flatMap(n => n.type === 'item' && / arrow$/.test(n.name) ? [n.name] : [])).toEqual(['Rune arrow']);
+  });
   it('Members get the bow and arrows of the rate, but a worn crossbow is not replaced by a bow', () => {
     const s = scenario(40), frog = trainingMethods.find(m => m.id === 'ra-frog')!;
     const bows = (equipment: typeof s.state.equipment) => viewMethod(frog, { ...s.state, mode: 'members', equipment, owned: { ...s.state.owned!, complete: true } });
