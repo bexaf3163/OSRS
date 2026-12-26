@@ -34,11 +34,11 @@ const above = (a: readonly number[], b: readonly number[]): boolean => {
 /** The piece chosen for each slot, in slot order; a slot with nothing to wear is left out. */
 /**
  * The plan earns the shortfall only for a piece that takes at most half an hour to earn with the simplest method
- * (cowhides 27,300 gp an hour, goat horns 460,800); a dearer one is bought only from coins in hand. With one limit of
+ * (cowhides 27,300 gp an hour, ground chocolate about 130,000); a dearer one is bought only from coins in hand. With one limit of
  * 1,000,000 gp for both modes, a level 40 F2P player collected hides for 6.7 hours for rune armour to train one hour in.
  * shortcut: fixed coins at the prices of 2026-12, replace with coinsPerMinute once the Gear page passes a price view.
  */
-export const EARN_CAP: Record<GameMode, number> = { f2p: 14_000, members: 230_000 };
+export const EARN_CAP: Record<GameMode, number> = { f2p: 14_000, members: 65_000 };
 /** A weapon raises the damage of every hit, where armour only saves food: a Rune scimitar (15,000 gp) stays a goal in F2P. */
 export const WEAPON_CAP = 1_000_000;
 /** What gear costs beyond its cap, weighed by the share of the player's coins that it takes: 2 of 3 million gp hurt, 2 of 50 do not. */
