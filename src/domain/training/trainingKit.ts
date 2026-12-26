@@ -1,6 +1,6 @@
 // The training card's equipment line: the engine's own decision about the tool or kit for the selected method, never a fixed note. An advised
 // upgrade says what it saves; a kept tool says why it stays; other methods name the items the selected method actually uses.
-import type { PlayerState } from '../player/playerState';
+import { heldExact, type PlayerState } from '../player/playerState';
 import type { PriceView } from '../market/quotes';
 import { toolUse } from '../items/toolTiers';
 import { preparationNeeds, type TrainingAdvice } from './trainingRouter';
@@ -19,6 +19,8 @@ export function equipmentLine(advice: Pick<TrainingAdvice, 'best' | 'upgrade' | 
     toolUse(upgrade.tool) ? ' before the next tier, the trip to buy it included' : ' on this method'}.`;
   const tool = best.method.selectedTool, use = tool ? toolUse(tool) : null;
   if (tool && use) {
+    // The rate counts the tool the plan buys, so without one "Your Mithril axe" stood above "First: Axe".
+    if (heldExact(state, tool).presence === 'MISSING') return `Get ${an(tool)}: the rate counts on it.`;
     const top = advice.level === null ? null : toolTierAt(use.skill, advice.level, state.mode);
     if (top && toolUse(top)!.level <= use.level) return `Your ${tool} is the best tier your level allows.`;
     const next = best.method.upgrades?.[0]?.tool;

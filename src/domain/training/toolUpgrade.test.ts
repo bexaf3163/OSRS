@@ -75,5 +75,6 @@ describe('a better tool tier is weighed over its whole use', () => {
     };
     expect(line(31, 'Steel axe')).toMatch(/^Buy an Adamant axe \(≈ 517 gp\): it saves about \d+ min before the next tier, the trip to buy it included\.$/);
     expect(line(31, 'Mithril axe')).toBe('Keep your Mithril axe: an Adamant axe saves too little here to pay for the trip to buy it.');
-    expect(line(31, 'Adamant axe')).toBe('Your Adamant axe is the best tier your level allows.');  });
+    expect(line(31, 'Adamant axe')).toBe('Your Adamant axe is the best tier your level allows.');
+    expect(line(31, 'Rope')).toMatch(/^Get an? \w+ axe: the rate counts on it\.$/);  });
 });
