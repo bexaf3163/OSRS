@@ -54,7 +54,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
   const levelsKey = Object.entries(bridge.xp ?? {}).map(([skill, xp]) => `${skill}${levelForXp(xp ?? 0)}`).join() + JSON.stringify(progress.levels);
   // Planning is event driven: XP inside a level, walking and item pickups are applied together at most every 2 s, while a
   // new level, quest, bank read, character or mode replans at once. A RuneLite tick never runs the planner by itself.
-  const structure = `${state.player}|${state.mode}|${state.connected}|${levelsKey}|${state.quests.known ? state.quests.value.join(',') : -1}|${state.owned?.bankSeen}|${state.owned?.bankSavedAt ?? ''}`;
+  const structure = `${state.player}|${state.mode}|${state.connected}|${levelsKey}|${state.quests.known ? state.quests.value.join(',') : -1}|${state.owned?.bankSeen}|${state.owned?.bankSavedAt ?? ''}|${state.position.known}`;
   const [heldState, heldXp, heldGear, heldStats] = useHeld([state, bridge.xp, bridge.gear, bridge.stats] as const, structure);
   // The snapshot changes only with the facts, so routes requested for it stay valid until the facts move on.
   const snapshot = useMemo(() => {
@@ -110,7 +110,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     return { rateFor, levelled, gather: gatherOne };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [material]);
-  const value = useMemo((): DecisionValue & { missed: readonly Leg[] } => {
+  const planned = useMemo((): DecisionValue & { missed: readonly Leg[] } => {
     if (!snapshot) return { decision: null, window: [], missed: [] };
     // A few steps keep the start of the legs: a new tile every 2 s would be a new search each time.
     const here = snapshot.player.position.known ? snapshot.player.position.value : null;
@@ -144,8 +144,15 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     };
   }, [snapshot, answers, rateFor, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
   // A plan still waiting for walking times is a guess: it must not become the objective the next one keeps.
-  useEffect(() => { if (value.decision && !value.missed.length) previous.current = value.decision; }, [value]);
-  useEffect(() => { legTimes.want(value.missed, () => setAnswers(n => n + 1)); }, [value.missed]);
+  const settled = useRef(false);
+  useEffect(() => {
+    if (!planned.decision || planned.missed.length) return;
+    previous.current = planned.decision;
+    settled.current ||= snapshot!.player.position.known;
+  }, [planned, snapshot]);
+  useEffect(() => { legTimes.want(planned.missed, () => setAnswers(n => n + 1)); }, [planned.missed]);
+  // At the start that guess showed another quest for 1 to 2 s, in the game too.
+  const value = planned.missed.length && !settled.current ? NO_DECISION : planned;
   // Published upward only when its steps change: a new array of the same steps must not recompute readiness.
   const { setWindow } = useContext(PlanWindowCtx);
   const windowKey = JSON.stringify(value.window.map(s => [s.id, s.type, s.itemsRequired, s.pacing]));
@@ -155,6 +162,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
 }
 
 const legTimes = createLegTimes();
+const NO_DECISION: DecisionValue = { decision: null, window: [] };
 /** How far the player walks before the plan's legs start from the new place (about 10 s of running). */
 const START_TILES = 32;
 const samePoint = (a: WorldPoint, b: WorldPoint) => a.x === b.x && a.y === b.y && a.plane === b.plane;

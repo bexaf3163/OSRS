@@ -153,7 +153,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
           <Eyebrow>THE PLANNER'S NEXT ACTION</Eyebrow>
           <h1 className="la-t">{decision ? decision.activeAction.title : 'Waiting for the planner'}</h1>
           {decision ? <DecisionReasons decision={decision} />
-            : <p className="muted">Connect RuneLite and log in, or open a quest from the Journal.</p>}
+            : <p className="muted">{inGame ? 'Working out the fastest order. This takes a few seconds.' : 'Connect RuneLite and log in, or open a quest from the Journal.'}</p>}
           </>}
           <HerbRunCard />
         </div></Page>
