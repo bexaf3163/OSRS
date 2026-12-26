@@ -23,7 +23,7 @@ export { questFactsJson, worldRoutingJson };
 
 /** All V2 steps, including Members. Level goals are computed from the titles. */
 const stagesByStep = (questStagesJson as unknown as { quests: Record<string, Step['questStages']> }).quests;
-const itemsUntil = (stageItemsJson as unknown as { quests: Record<string, NonNullable<Step['questStages']>['until']> }).quests;
+const lastUses = (stageItemsJson as unknown as { quests: Record<string, Pick<NonNullable<Step['questStages']>, 'until' | 'foesUntil'>> }).quests;
 
 /** The quest "Walkthrough" from the Quest Helper sections: in order, without the section headings. */
 function routeSteps(q: Step['questStages']): string[] | undefined {
@@ -36,7 +36,7 @@ function routeSteps(q: Step['questStages']): string[] | undefined {
 export const allSteps: Step[] = (stepsJson as Step[]).map((s0) => {
   const q = stagesByStep[s0.id];
   // For a quest with a full "Walkthrough" route it is taken from there: the earlier points skipped moves (climb the stairs and so on).
-  const s: Step = q ? { ...s0, questStages: { ...q, until: { ...itemsUntil[s0.id], ...q.until } }, ...(routeSteps(q) ? { quickSteps: routeSteps(q) } : {}) } : s0;
+  const s: Step = q ? { ...s0, questStages: { ...lastUses[s0.id], ...q }, ...(routeSteps(q) ? { quickSteps: routeSteps(q) } : {}) } : s0;
   return s;
 });
 /** The free skills of the guide. */

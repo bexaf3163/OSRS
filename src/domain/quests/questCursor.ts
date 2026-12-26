@@ -36,7 +36,11 @@ export function stepAtQuestCursor(step: Step, cursor: QuestInstruction | null): 
   const entry = entryFoodStep(step, cursor), scope = stageScope(entry, cursor);
   const stillNeeded = (foe: string) => {
     const declarations = step.questStages!.encounters?.filter(encounter => encounter.foe === foe);
-    if (!declarations?.length) return true; // Unclassified content is never silently made safe.
+    if (!declarations?.length) {
+      const last = step.questStages!.foesUntil?.[foe];
+      // Unclassified content is never silently made safe.
+      return !last || last[0] > cursor!.stageAt || (last[0] === cursor!.stageAt && last[1] >= cursor!.lineIndex);
+    }
     return declarations.some(encounter => {
       const positions = step.questStages!.stages.flatMap(stage => stage.do.flatMap((line, index) => line.k === encounter.throughLine ? [{ at: stage.at, index }] : []));
       return !positions.length || positions.some(position => position.at > cursor!.stageAt || (position.at === cursor!.stageAt && position.index >= cursor!.lineIndex));

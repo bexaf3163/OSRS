@@ -89,6 +89,8 @@ export interface QuestStages {
   manualProofs?: { requirement: string; carriedId: number; atLines: string[]; source: string }[];
   /** By item key: until which line the item is needed (src/data/generated/stageItems.json). */
   until?: Readonly<Record<string, readonly ItemUntil[]>>;
+  /** By foe: the last line that fights it; a foe without one is never taken as beaten. */
+  foesUntil?: Readonly<Record<string, readonly [stageAt: number, line: number]>>;
   /** The whole quest by sections (like the Quest Helper panel): the step's "Walkthrough" is built from it. */
   route?: { title: string; steps: string[] }[];
 }

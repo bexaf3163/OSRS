@@ -1,6 +1,6 @@
-// Builds src/data/generated/stageItems.json: until which quest line each item of a quest's list is needed, and how many of it, so a used
-// item is not asked for again. Needs come from the Quest Helper steps (tools/qh-machines/qhm/stage_items.py) and from the lines' own words.
-// A quest whose stages carry their own item lists is left out. Run: npm run build-stage-items.
+// Builds src/data/generated/stageItems.json: until which quest line each item of a quest's list is needed, and how many of it, and the last
+// line that fights each foe, so a used item or a won fight is not prepared again. Needs come from the Quest Helper steps (tools/qh-machines/qhm/stage_items.py) and from the lines' own words.
+// A stage's own item list stays above both (stageScope). Run: npm run build-stage-items.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { nameKey } from '../../src/domain/items/itemKey.ts';
@@ -59,17 +59,45 @@ function untilOf(item: StepItemRequirement, uses: Use[]): ItemUntil[] {
   return until;
 }
 
-const quests: Record<string, Record<string, ItemUntil[]>> = {};
+type Spot = readonly [stageAt: number, line: number];
+const FIGHT = /\b(kill|defeat|fight|slay|battle|attack|beat|boss|combat)/i;
+const later = (a: Spot | undefined, b: Spot | undefined) => (!a || (b && (b[0] - a[0] || b[1] - a[1]) > 0) ? b : a);
+
+/** The last line that fights each foe. A fight line that names no foe keeps the ones before it, unless a listed fight follows it. */
+function foesOf(step: Step, { stages, encounters }: QuestStages): Record<string, Spot> {
+  const foes = [...new Set([...(step.foes ?? []), ...(step.threats ?? [])])].map(foe => ({ foe, name: foe.toLowerCase().replace(/^the |\s*\(.*\)|,.*/g, '') }));
+  if (encounters?.length) return {};
+  const lines = stages.flatMap(stage => stage.do.map((line, i) => ({ at: [stage.at, i] as Spot, text: `${line.t.replace(/ Dialogue:.*/, '')} ${line.s ?? ''}`.toLowerCase() })))
+    .filter(line => FIGHT.test(line.text));
+  const end = lines.at(-1);
+  const unnamed = end && !foes.some(({ name }) => end.text.includes(name)) ? end.at : undefined;
+  return Object.fromEntries(foes.flatMap(({ foe, name }) => {
+    const own = lines.filter(line => line.text.includes(name)).at(-1)?.at;
+    return own ? [[foe, later(own, unnamed)!]] : [];
+  }));
+}
+
+/** Food is for the fights and for the lines that hurt. Null when a foe's last line is unknown. */
+function foodUntil(step: Step, { stages }: QuestStages, foes: Record<string, Spot>): Spot | undefined {
+  if ([...(step.foes ?? []), ...(step.threats ?? [])].some(foe => !foes[foe])) return undefined;
+  const hurts = stages.flatMap(stage => stage.do.flatMap((line, i) => (line.mh || /\b(food|eat|hits?|damage|poison|trap|health|hitpoints)/i.test(line.t) ? [[stage.at, i] as Spot] : [])));
+  return [...Object.values(foes), ...hurts].reduce<Spot | undefined>(later, undefined);
+}
+
+const quests: Record<string, Pick<QuestStages, 'until' | 'foesUntil'>> = {};
 for (const step of steps) {
   const stages = stagesOf[step.id];
-  if (!stages || !needs[step.id] || stages.stages.some(stage => stage.items)) continue;
-  const rows = (step.itemsRequired ?? []).flatMap(item => {
-    // Fight kit and food follow the fights (encounters), not the hand-ins.
-    if (item.phase || item.heals || !item.wikiItemId) return [];
+  if (step.type !== 'quest' || !stages) continue;
+  const foesUntil = foesOf(step, stages), food = foodUntil(step, stages, foesUntil);
+  const until = Object.fromEntries((step.itemsRequired ?? []).flatMap((item): [string, ItemUntil[]][] => {
+    if (item.heals) return Object.keys(foesUntil).length && food ? [[nameKey(item.nameEn), [food]]] : [];
+    // Fight kit of one bank trip follows the loadouts.
+    if (item.phase || !item.wikiItemId || !needs[step.id]) return [];
     const uses = usesOf(step, item, stages);
-    return uses.length ? [[nameKey(item.nameEn), untilOf(item, uses)] as const] : [];
-  });
-  if (rows.length) quests[step.id] = Object.fromEntries(rows);
+    return uses.length ? [[nameKey(item.nameEn), untilOf(item, uses)]] : [];
+  }));
+  if (Object.keys(until).length || Object.keys(foesUntil).length) quests[step.id] = { until, foesUntil };
 }
 writeFileSync(`${root}src/data/generated/stageItems.json`, `${JSON.stringify({ source: 'Zoinkwiz/quest-helper', quests })}\n`);
-console.log(`Quests: ${Object.keys(quests).length}, items: ${Object.values(quests).reduce((n, q) => n + Object.keys(q).length, 0)}.`);
+const count = (key: 'until' | 'foesUntil') => Object.values(quests).reduce((n, q) => n + Object.keys(q[key] ?? {}).length, 0);
+console.log(`Quests: ${Object.keys(quests).length}, items: ${count('until')}, foes: ${count('foesUntil')}.`);

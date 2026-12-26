@@ -15,10 +15,17 @@ import { shortLine } from '../quests/shortText';
 import { BANK_SPOTS } from '../readiness/preflight';
 import type { ActiveStepPayload, StepGuidePayload, StagePayload } from '../../services/runeliteBridge';
 
+/** The last quest stage that uses the item or lists it; undefined when no line is known to use it. */
+function lastStage({ questStages }: Step, key: string): number | undefined {
+  const until = questStages?.until?.[key]?.at(-1)?.[0];
+  return until === undefined ? undefined
+    : Math.max(until, ...questStages!.stages.filter((s) => s.items?.some((i) => nameKey(i.name) === key)).map((s) => s.at));
+}
+
 /** The RuneLite panel: the step's items with "where to get" and the points — the main one (NPC, start) and places from the step map. */
 export function stepGuide(step: Step, branch?: StepBranch): StepGuidePayload {
   const items = (step.itemsRequired ?? []).map((i) => {
-    const n = parseAmount(i.amount), until = step.questStages?.until?.[nameKey(i.nameEn)]?.at(-1)?.[0];
+    const n = parseAmount(i.amount), until = lastStage(step, nameKey(i.nameEn));
     const dose = doseKind(i.nameEn);
     return {
       name: i.nameEn,

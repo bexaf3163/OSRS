@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allSteps } from '../../data';
-import { questCatalogue, questExecutionSteps } from './catalogue';
+import { canSupplyQuestDelivery, questCatalogue, questExecutionSteps } from './catalogue';
 import type { QuestFact } from './catalogue';
 import type { PlanningSnapshot } from './contracts';
 import { observedProjection, projectSuccess } from './decision';
@@ -210,6 +210,12 @@ describe('reviewed quest resource flows', () => {
     expect(forecastQuestResources({ ...input, snapshot: carried, projection: observedProjection(carried) })?.procurement.requiredGp).toBe(0);
   });
 
+  it('never doubts a hand-in on a line still ahead, only a counted one on the cursor\'s own line', () => {
+    const { goal, steps, snapshot } = fixture('Watchtower');
+    const at = (stageAt: number, lineIndex: number) => canSupplyQuestDelivery(goal, snapshot.player, steps[0], { stepId: steps[0].id, stageAt, lineIndex, peeking: false });
+    expect(canSupplyQuestDelivery(goal, snapshot.player)).toBe(false);
+    expect([at(2, 0), at(5, 3), at(12, 0)]).toEqual([true, false, true]); // 20 coins at the broken bridge
+  });
   it('uses owned or purchased finished wool without buying gathering-only tools or the old three optional spares', () => {
     const input = fixture('Sheep Shearer', { 'Ball of wool': 0, Shears: 0 });
     const steps = questExecutionSteps(input.steps, [input.goal]);

@@ -29,13 +29,7 @@ export function stageScope(step: Step, instruction: QuestInstruction | null): St
   const current = stages.find((s) => s.at === instruction.stageAt);
   if (!current) return null;
   const out = new Set<string>(), left = new Map<string, number>();
-  for (const [key, rows] of Object.entries(until ?? {})) {
-    const row = rows.find(([at, line]) => at > instruction.stageAt || (at === instruction.stageAt && line >= instruction.lineIndex));
-    if (!row) out.add(key);
-    else if (row[2]) left.set(key, row[2]);
-  }
-  if (!Array.isArray(current.items)) return out.size || left.size ? { stageAt: current.at, out, left } : null;
-  const keep = new Set(current.items.map((i) => nameKey(i.name)));
+  const keep = new Set((current.items ?? []).map((i) => nameKey(i.name)));
   const later = new Set<string>();
   const earlier = new Set<string>();
   let lastWithItems = -1;
@@ -45,8 +39,14 @@ export function stageScope(step: Step, instruction: QuestInstruction | null): St
     const into = s.at > current.at ? later : s.at < current.at ? earlier : null;
     if (into) for (const i of s.items) into.add(nameKey(i.name));
   }
-  for (const k of earlier) if (!keep.has(k) && !later.has(k)) out.add(k);
-  if (current.at > lastWithItems) {
+  for (const [key, rows] of Object.entries(until ?? {})) {
+    if (keep.has(key) || later.has(key)) continue;
+    const row = rows.find(([at, line]) => at > instruction.stageAt || (at === instruction.stageAt && line >= instruction.lineIndex));
+    if (!row) out.add(key);
+    else if (row[2]) left.set(key, row[2]);
+  }
+  if (current.items) for (const k of earlier) if (!keep.has(k) && !later.has(k)) out.add(k);
+  if (current.items && current.at > lastWithItems) {
     for (const i of step.itemsRequired ?? []) {
       const k = nameKey(i.nameEn);
       if (!keep.has(k)) out.add(k);

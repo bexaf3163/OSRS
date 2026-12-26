@@ -32,6 +32,14 @@ describe('shared validated quest cursor', () => {
     expect(inside.itemsRecommended?.find(item => item.nameEn === 'Tuna')?.amount).toBe(step.itemsRecommended?.find(item => item.nameEn === 'Tuna')?.amount);
     expect(step.itemsRequired?.some(item => item.nameEn === 'Tuna')).toBe(false);
   });
+  it('drops a used item, asks for fewer of a counted one and retires a won fight (Watchtower)', () => {
+    const step = stepById.get('S9-39')!;
+    const at = (stageAt: number, lineIndex: number) => stepAtQuestCursor(step, { stepId: step.id, stageAt, lineIndex, peeking: false });
+    const amount = (from: typeof step, name: string) => from.itemsRequired!.find(item => item.nameEn === name)?.amount;
+    expect([amount(at(2, 0), 'Rope'), amount(at(2, 5), 'Rope'), amount(at(3, 0), 'Rope')]).toEqual([2, 1, undefined]);
+    expect([amount(at(6, 0), 'Gold bar'), amount(at(7, 0), 'Gold bar')]).toEqual([1, undefined]);
+    expect([at(2, 0).foes, at(6, 0).foes]).toEqual([['Gorad'], []]);
+  });
   it('retires only declared encounters strictly before an observed authored cursor', () => {
     const step = stepById.get('S3-04')!;
     const at = (stageAt: number) => stepAtQuestCursor(step, { stepId: step.id, stageAt, lineIndex: 0, peeking: false });
