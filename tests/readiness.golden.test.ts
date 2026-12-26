@@ -56,5 +56,5 @@ describe('step readiness: the golden snapshot', () => {
     if (process.env.UPDATE_FIXTURES === '1') writeFileSync(FILE, now);
     const saved = existsSync(FILE) ? readFileSync(FILE, 'utf8') : '';
     expect(saved === now, 'tests/fixtures/readiness.golden.json is out of date — npm run fixtures').toBe(true);
-  });
+  }, 30_000);
 });

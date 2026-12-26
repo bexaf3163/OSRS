@@ -54,15 +54,18 @@ function modelFood(recovery: { nextTrip: number; foodOptional: boolean }, name: 
   }] : [];
 }
 
-/** Rate the selected trainer's eligible equipment purchases with the existing complete fight model. */
-export function combatUpgrades(m: TrainingMethod, skill: string, state: PlayerState, market: Market = {}): NonNullable<ModelRate['upgrades']> {
-  if (state.equipmentKnown !== true || !m.npcNames?.length || (!MELEE.has(skill) && !(skill === 'ranged' && m.kit === 'f2p-bow') && !(skill === 'magic' && m.kit === 'strike-spell'))) return [];
+/** Rate the selected trainer's eligible equipment purchases with the existing complete fight model. A Slayer master has no single foe, so
+ * its own rate is passed in. */
+export function combatUpgrades(m: TrainingMethod, skill: string, state: PlayerState, market: Market = {},
+  rateOf = (at: PlayerState): ModelRate | null => combatRate(m, skill, at, market)): NonNullable<ModelRate['upgrades']> {
+  const melee = MELEE.has(skill) || skill === 'slayer';
+  if (state.equipmentKnown !== true || (!m.npcNames?.length && skill !== 'slayer') || (!melee && !(skill === 'ranged' && m.kit === 'f2p-bow') && !(skill === 'magic' && m.kit === 'strike-spell'))) return [];
   const weapon = state.equipment.weapon;
   if (weapon && skill === 'magic' && !gearPieceByName(weapon)) return [];
   if (weapon && skill === 'ranged' && state.mode === 'members' && !RANGED_GEAR.some((g) => nameKey(g.name) === nameKey(weapon) && g.speed)) return [];
   const levels = Object.fromEntries(Object.entries(state.levels).flatMap(([k, v]) => v.known ? [[k, v.value]] : []));
-  if ((MELEE.has(skill) ? ['attack', 'strength', 'defence', 'hitpoints'] : [skill, 'hitpoints']).some((k) => levels[k] === undefined)) return [];
-  const before = combatRate(m, skill, state, market);
+  if ((melee ? ['attack', 'strength', 'defence', 'hitpoints'] : [skill, 'hitpoints']).some((k) => levels[k] === undefined)) return [];
+  const before = rateOf(state);
   if (!before) return [];
   const quests = state.quests.known ? new Set(state.quests.value) : undefined;
   // The style registry and bow model are the F2P starter kit's verified weapon list, shared with rangedNeeds.
@@ -85,7 +88,7 @@ export function combatUpgrades(m: TrainingMethod, skill: string, state: PlayerSt
     if (twoHanded) delete equipment.shield;
     const removed = new Set([state.equipment[p.slot], ...(twoHanded ? [state.equipment.shield] : [])].filter(Boolean).map(nameKey));
     const equipmentItems = [...(wornItemsOf(state) ?? []).filter((it) => !removed.has(nameKey(it.name))), { name: p.name, count: 1 }];
-    return combatRate(m, skill, { ...state, equipment, equipmentItems }, market);
+    return rateOf({ ...state, equipment, equipmentItems });
   };
   const improves = (rate: ModelRate | null) => improvesCombatRate(rate, before);
   // Gear already offers free equipment changes. Do not send the player shopping before using a better owned weapon.

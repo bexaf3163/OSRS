@@ -183,7 +183,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       ...(prepared.executionStep ? { executionStep: prepared.executionStep } : {}),
       feasibility: 'READY' as const, prerequisites: [], completionEvidence: [{ source: 'RuneLite quest state', snapshotRevision: snapshot.scope.snapshotRevision,
         predicate: `Quest ${quest.id} completed in game` }], expectedEffects: effectsOf(quest), time: stepWork,
-      gpCost: null, sourceIds: [quest.source.url], reasons: [`Advance ${quest.id} toward the F2P quest objective`, ...prepared.reasons ?? []],
+      gpCost: null, sourceIds: [quest.source.url], reasons: [`This is the next step of ${quest.id}`, ...prepared.reasons ?? []],
       ...(step.mapLocation ? { destination: { x: step.mapLocation.x, y: step.mapLocation.y, plane: step.mapLocation.plane } } : {}),
     };
     // Completing this macro also entails its prerequisite training. Later quests must not train that gap twice.

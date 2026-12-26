@@ -47,7 +47,8 @@ export function toolUpgrade(m: TrainingMethod, xpFor: number | ((tool: string) =
     const hours = trainingSaved - Math.max(0, typeof acquisition === 'number' ? acquisition : acquisition(u.tool));
     const baseCost = m.costPerHour === undefined ? (m.cost === 'cost' ? null : 0) : m.costPerHour;
     const upgradeCost = u.costPerHour === undefined ? (baseCost === 0 ? 0 : null) : u.costPerHour;
-    const costsKnown = baseCost !== null && upgradeCost !== null;
+    // A Slayer master's tasks have no modelled cost (no single foe): a better weapon only shortens them.
+    const costsKnown = (baseCost !== null && upgradeCost !== null) || (m.skills.includes('slayer') && !m.npcNames?.length);
     const costSaved = (baseCost ?? 0) * now - (upgradeCost ?? 0) * (xpLeft / mid(u.xph));
     const timeBenefit = hours >= UPGRADE_MIN_HOURS;
     const netSaved = costsKnown ? costSaved - u.price : null;

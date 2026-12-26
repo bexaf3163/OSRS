@@ -402,8 +402,9 @@ describe('gear.json data', () => {
     for (const i of gearData.items) {
       if (i.slot === 'weapon') expect(i.speed, i.name).toBeGreaterThan(0);
       // Members quest kit (Magic secateurs) and Hunter tools are only a fight's weapon, never advised.
-      // Dragon, gloves and boots are the Members tier (2.182.0, 2.258.0), except the leather pair of free worlds. So is black dragonhide.
-      if (i.kind !== 'quest' && i.kind !== 'tool') expect(i.members, i.name).toBe(i.metal === 'dragon' || (['gloves', 'boots'].includes(i.kind) && !i.name.startsWith('Leather')) || i.name.startsWith("Black d'hide"));
+      // Dragon, gloves and boots are the Members tier (2.182.0, 2.258.0), except the leather pair of free worlds. So are black dragonhide
+      // and the melee weapons with no metal.
+      if (i.kind !== 'quest' && i.kind !== 'tool') expect(i.members, i.name).toBe(i.metal === 'dragon' || (i.slot === 'weapon' && !i.metal && !['bow', 'staff'].includes(i.kind)) || (['gloves', 'boots'].includes(i.kind) && !i.name.startsWith('Leather')) || i.name.startsWith("Black d'hide"));
     }
     expect(gearData.items.length).toBeGreaterThanOrEqual(130);
   });
