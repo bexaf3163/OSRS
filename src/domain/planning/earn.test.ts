@@ -64,6 +64,9 @@ describe('gathering quest items yourself (Money engine supply mode)', () => {
     expect(gatherTime(base({ ...all, mining: 40 }, true), gloves, 5_000, train)!.typical).toBeGreaterThan(90);
     // Without coins for the pickaxe the gather earns them first.
     expect(gatherTime(base(all, true), gloves, 0)!.typical).toBeGreaterThan(gatherTime(base(all, true), gloves, 5_000)!.typical);
+    // Both at once: a level and the coins missing left Desert Treasure I, and so every total, without a time.
+    const low = base({ ...all, mining: 40 }, true);
+    expect(gatherTime(low, gloves, 0, train)!.typical).toBeGreaterThan(gatherTime(low, gloves, 5_000, train)!.typical);
   });
 });
 

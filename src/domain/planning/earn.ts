@@ -5,7 +5,7 @@ import { evaluate, type EvalContext, type Range3 } from '../economy/funding/eval
 import { METHODS, SUPPLY_METHODS } from '../economy/funding/methods';
 import type { FundingMethod } from '../economy/funding/types';
 import type { Minutes } from './contracts';
-import { sumMinutes } from './cost';
+import { noTime, sumMinutes } from './cost';
 import { questPrerequisites } from './catalogue';
 import { nameKey } from '../items/itemKey';
 import { rankMethods } from '../economy/funding/rank';
@@ -125,19 +125,15 @@ export type SupplyBase = Omit<EvalContext, 'cash' | 'mode' | 'target' | 'needIte
 function gatherOne(base: SupplyBase, name: string, count: number, cash: number | null, methods: readonly FundingMethod[], train?: TrainFirst['train']): Minutes | null {
   const ctx: EvalContext = { ...base, cash, mode: 'supply', target: 0, needItems: new Map([[name, count]]) };
   const best = methods.filter(m => m.outputs.some(out => out.item.name === name)).flatMap(m => {
-    const e = evaluate(m, ctx);
-    if (e.eligible && e.minutes) return [{ id: m.id, title: m.title, minutes: e.minutes }];
+    const here = funded(m, ctx);
     // A gather blocked only by one skill's level counts the training to it first, as earning does (S61).
-    const up = train && levelled(m, ctx);
-    if (up) {
-      const minutes = up.raised.minutes && sumMinutes([train!(up.skill, up.level), { ...up.raised.minutes, source: m.title }]);
-      return minutes ? [{ id: m.id, title: `${m.title} after ${up.skill} ${up.level}`, minutes }] : [];
-    }
-    // A gather short only of coins to start earns them first at the best dependable rate.
-    const missing = e.upfront.minimum - (cash ?? 0);
-    const rich = cash !== null && e.blockers.every(b => b.kind === 'capital') ? evaluate(m, { ...ctx, cash: e.upfront.minimum }) : null;
-    const minutes = rich?.eligible && rich.minutes ? sumMinutes([earnTime(missing, bestEarnRate(base, cash)), { ...rich.minutes, source: m.title }]) : null;
-    return minutes ? [{ id: m.id, title: `${m.title} after earning ${Math.ceil(missing)} gp`, minutes }] : [];
+    const up = here.eligible || !train ? null : levelled(m, ctx, true), e = up?.raised ?? here;
+    if (!e.eligible || !e.minutes) return [];
+    // A gather short of coins to start earns them first at the best dependable rate.
+    const missing = cash === null ? 0 : e.upfront.minimum - cash;
+    const minutes = sumMinutes([up ? train!(up.skill, up.level) : noTime(), missing > 0 ? earnTime(missing, bestEarnRate(base, cash)) : noTime(), { ...e.minutes, source: m.title }]);
+    const first = [...(up ? [`${up.skill} ${up.level}`] : []), ...(missing > 0 ? [`earning ${Math.ceil(missing)} gp`] : [])].join(' and ');
+    return minutes ? [{ id: m.id, title: first ? `${m.title} after ${first}` : m.title, minutes }] : [];
   }).sort((a, b) => a.minutes.slow - b.minutes.slow || (a.id < b.id ? -1 : 1))[0];
   return best ? { ...best.minutes, source: `${best.title} for ${name} (Money engine, supply mode)` } : null;
 }
@@ -159,14 +155,20 @@ export function levelledEarnRates(base: SupplyBase, cash: number | null): Levell
   });
 }
 
-/** The method re-judged at the level of the one skill whose levels alone block it, or null. */
-function levelled(m: FundingMethod, ctx: EvalContext) {
-  const e = evaluate(m, ctx), levels = e.blockers.map(b => b.levels);
+/** The method judged with the coins it starts with, when only they are missing. */
+function funded(m: FundingMethod, ctx: EvalContext) {
+  const e = evaluate(m, ctx);
+  return e.eligible || ctx.cash === null || e.blockers.some(b => b.kind !== 'capital') ? e : evaluate(m, { ...ctx, cash: e.upfront.minimum });
+}
+
+/** The method re-judged at the level of the one skill whose levels alone block it, or null; with `coins`, missing start money does not count. */
+function levelled(m: FundingMethod, ctx: EvalContext, coins = false) {
+  const e = evaluate(m, ctx), levels = e.blockers.filter(b => !coins || b.kind !== 'capital').map(b => b.levels);
   if (e.eligible || !levels.length || levels.some(l => !l) || new Set(levels.map(l => l!.skill)).size !== 1) return null;
   const skill = levels[0]!.skill, current = ctx.snap.level(skill);
   if (current === undefined) return null;
   const level = current + Math.max(...levels.map(l => l!.missing));
-  const raised = evaluate(m, { ...ctx, snap: { ...ctx.snap, level: (s: string) => (s === skill ? level : ctx.snap.level(s)) } });
+  const raised = (coins ? funded : evaluate)(m, { ...ctx, snap: { ...ctx.snap, level: (s: string) => (s === skill ? level : ctx.snap.level(s)) } });
   return raised.eligible ? { skill, level, raised } : null;
 }
 
