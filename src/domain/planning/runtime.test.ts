@@ -184,6 +184,31 @@ describe('different characters through the integrated runtime (brief 39 counterf
     expect(after.revision).toBe(first.revision + 1);
   });
 
+  it('buys for the next goals before it leaves the Grand Exchange, while the coins cover it twice', () => {
+    const exchange = { x: 3165, y: 3487, plane: 0 }, visit = (coins: number) => {
+      const carried: Record<string, number> = {}, bank: Record<string, number> = {}, early: string[] = [];
+      for (let turn = 0; turn < 60; turn++) {
+        const snap = counted(exchange, [], { coins, carried, bank });
+        const decision = runtimeDecision(input(snap, { walk, prices, earn: (step, gp, _budget, goalId) => earnAction(snap, step, goalId, gp, rate) }))!, action = decision.activeAction;
+        if (action.kind !== 'BUY' || Math.abs((action.destination?.x ?? 0) - exchange.x) > 30) return { early, left: coins, decision };
+        const name = action.completionEvidence[0].predicate.replace(/ (in your bag|worn)$/, ''), later = !action.id.startsWith(`${decision.objectiveId}:`);
+        if (later) {
+          early.push(action.title);
+          expect(action.time!.typical).toBe(0);
+          expect(action.gpCost!.amount * 2).toBeLessThanOrEqual(coins);
+          expect(decision.expectedNext.evidenceRequired).toBe(action.completionEvidence);
+        }
+        coins -= action.gpCost!.amount;
+        (later ? bank : carried)[name] = (carried[name] ?? 0) + (action.gpCost!.pieces ?? 1);
+      }
+      throw Error('the visit never ends');
+    };
+    const rich = visit(200_000);
+    expect(rich.early.length).toBeGreaterThan(1);
+    expect(rich.early.every(title => / for /.test(title))).toBe(true);
+    expect(visit(300).early.length).toBeLessThan(rich.early.length);
+  });
+
   // A walk through every F2P quest takes several seconds when the whole suite runs in parallel; the default 5 s limit is too tight.
   it('walks every F2P quest to completion with no repeat and no deadlock (S45 route-level harness)', () => {
     const f2p = questCatalogue.filter(q => !q.members).map(q => q.id);

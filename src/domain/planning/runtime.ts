@@ -370,12 +370,13 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     const goal = catalogue.find(quest => quest.id === id), step = goal && stepOf.get(snapshot.quests[id]?.stepId ?? goal.stepIds[0]);
     const frame = step && tactical.resolve(step, id), found = frame && purchaseHere(frame.own ?? frame.plan, coins, origin);
     if (!found) continue;
-    const { line, price, pieces } = found, { trains: _trains, kit: _kit, ...rest } = own;
-    return { ...decision, activeAction: {
-      ...rest, id: `${id}:BUY:${line.key}`, kind: 'BUY', goalId: id, title: `Get ${line.name}`, feasibility: 'READY', prerequisites: [], expectedEffects: [],
-      completionEvidence: [{ source: 'Shared readiness and physical stock allocation', snapshotRevision: snapshot.scope.snapshotRevision, predicate: `${line.name} in your bag` }],
-      time: noTime(), gpCost: { amount: price, pieces, confidence: 'MEDIUM', source: line.action?.purchase?.source ?? 'Shared acquisition quote' },
-      destination: origin, reasons: [`${id} needs it later, and it is sold where you are: this saves a trip`],
+    const { line, price, pieces } = found, later = id !== decision.objectiveId;
+    const evidence = [{ source: 'Shared readiness and physical stock allocation', snapshotRevision: snapshot.scope.snapshotRevision, predicate: `${line.name} in your bag` }];
+    const reason = `${id} needs ${line.name} later, and it is sold where you are: this saves a trip`;
+    // The rest of the action stays: the next plan reads the fight kit and training chosen for the goal in hand from it.
+    return { ...decision, why: [reason, ...decision.why], expectedNext: { effects: [], evidenceRequired: evidence }, activeAction: {
+      ...own, id: `${id}:BUY:${line.key}`, kind: 'BUY', title: `Get ${line.name}${later ? ` for ${id}` : ''}`, feasibility: 'READY', prerequisites: [], expectedEffects: [], completionEvidence: evidence,
+      time: noTime(), gpCost: { amount: price, pieces, confidence: 'MEDIUM', source: line.action?.purchase?.source ?? 'Shared acquisition quote' }, destination: origin, reasons: [reason],
     } };
   }
   return decision;
