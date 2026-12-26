@@ -166,3 +166,20 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
   }
   return null;
 }
+
+/** How far from the player a counter is still "here" (the Grand Exchange is 30 tiles across). */
+export const HERE_TILES = 20;
+/**
+ * What a later goal needs and this place sells: no trip of its own. Worn kit and food follow the levels of the day, so they wait. `coins`:
+ * what the current goal leaves free; the rest must cover as much again, so that nothing nearer goes short.
+ */
+export function purchaseHere(plan: PrepPlan, coins: number, at: { x: number; y: number; plane?: number }): { line: PrepLine; price: number; pieces: number } | null {
+  for (const line of plan.lines) {
+    const nav = line.action?.nav, held = withYou(line.have);
+    if (!boughtFirst(line) || line.where !== 'MISSING' || line.action?.kind !== 'BUY' || line.equip || line.food || !nav || held === null) continue;
+    if ((nav.plane ?? 0) !== (at.plane ?? 0) || Math.max(Math.abs(nav.x - at.x), Math.abs(nav.y - at.y)) > HERE_TILES) continue;
+    const price = buyCost(line, line.count, held), pieces = piecesToBuy(line, line.count, held);
+    if (price !== null && pieces > 0 && price * 2 <= coins) return { line, price, pieces };
+  }
+  return null;
+}

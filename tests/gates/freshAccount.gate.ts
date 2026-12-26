@@ -255,7 +255,9 @@ function play(mode: GameMode, start?: Start) {
       }
       case 'BUY': {
         const name = a.title.replace(/^Get (and equip )?/, ''), unit = prices.buy(name)?.price;
-        add(name, a.gpCost?.pieces ?? (unit && a.gpCost ? Math.max(1, Math.round(a.gpCost.amount / unit)) : countOf(name)));
+        const pieces = a.gpCost?.pieces ?? (unit && a.gpCost ? Math.max(1, Math.round(a.gpCost.amount / unit)) : countOf(name));
+        // Bought early for a later goal: it waits in the bank, and that goal pays for the bank visit.
+        if (a.goalId !== d.objectiveId) bank.set(name, (bank.get(name) ?? 0) + pieces); else add(name, pieces);
         coins -= a.gpCost?.amount ?? 0;
         if (a.title.startsWith('Get and equip ')) equip(name);
         break;
