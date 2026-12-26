@@ -84,14 +84,14 @@
       {
         "nameEn": "Pot of flour",
         "amount": 1,
-        "howToGet": "Make 1 more pot of flour at the mill: it is needed for the paste in Prince Ali Rescue (S2-10). Pots lie in the castle kitchen and are sold in the General Store for 1 gp.",
+        "howToGet": "Make 1 more pot of flour at the mill: it is needed for the paste in Prince Ali Rescue. Pots lie in the castle kitchen and are sold in the General Store for 1 gp.",
         "wikiItemId": 1933,
         "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_flour.png"
       }
     ],
     "proTip": "Cook your early food on the castle kitchen's range (Cook's range): food burns far less often there!",
     "reward": "1 QP, 300 Cooking XP, access to the castle range.",
-    "doneWhen": "The quest is green in the quest list and a second pot of flour is in the bank (for S2-10).",
+    "doneWhen": "The quest is green in the quest list and a second pot of flour is in the bank (for Prince Ali Rescue).",
     "inGame": {
       "worldPoint": {
         "x": 3208,
@@ -1581,7 +1581,8 @@
       {
         "nameEn": "Ball of wool",
         "amount": 3,
-        "howToGet": "The ones saved from S1-04!",
+        "howToGet": "The ones saved from Sheep Shearer!",
+        "fromStep": "S1-04",
         "wikiItemId": 1759,
         "iconUrl": "https://oldschool.runescape.wiki/images/Ball_of_wool.png"
       },
@@ -1630,7 +1631,8 @@
       {
         "nameEn": "Pot of flour",
         "amount": 1,
-        "howToGet": "The spare one from step S1-03.",
+        "howToGet": "The spare one from Cook's Assistant.",
+        "fromStep": "S1-03",
         "wikiItemId": 1933,
         "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_flour.png"
       },
@@ -1984,7 +1986,8 @@
       {
         "nameEn": "Bronze med helm",
         "amount": 1,
-        "howToGet": "From step S2-11 or buy in the helmet shop in Barbarian Village.",
+        "fromStep": "S2-11",
+        "howToGet": "From Ernest the Chicken, or buy it in the helmet shop in Barbarian Village.",
         "from": "Peksa",
         "wikiItemId": 1139,
         "iconUrl": "https://oldschool.runescape.wiki/images/Bronze_med_helm.png"
@@ -2845,7 +2848,8 @@
       {
         "nameEn": "Maze key",
         "amount": 1,
-        "howToGet": "From step S5-01.",
+        "howToGet": "From the Guildmaster in the Champions' Guild.",
+        "fromStep": "S5-01",
         "wikiItemId": 1542,
         "iconUrl": "https://oldschool.runescape.wiki/images/Maze_key.png"
       },
@@ -6241,7 +6245,7 @@
     "fields": [
       {
         "label": "Requirements",
-        "text": "Tree Gnome Village and The Grand Tree (S7-03, S7-05), Prayer 43 for Protect from Melee and the ability to beat a level 195 Jungle Demon: it hits up to 32 with magic and melee, and only a protection prayer stops it."
+        "text": "Tree Gnome Village and The Grand Tree, Prayer 43 for Protect from Melee and the ability to beat a level 195 Jungle Demon: it hits up to 32 with magic and melee, and only a protection prayer stops it."
       },
       {
         "label": "Before you leave the bank",
@@ -6298,7 +6302,7 @@
       {
         "nameEn": "Gold bar",
         "amount": 1,
-        "howToGet": "Waterfall Quest (S7-01) gives 2 gold bars. Otherwise buy one on the Grand Exchange or smelt it (Smithing 40). Zooknock needs it for the M'speak amulet.",
+        "howToGet": "Waterfall Quest gives 2 gold bars. Otherwise buy one on the Grand Exchange or smelt it (Smithing 40). Zooknock needs it for the M'speak amulet.",
         "wikiItemId": 2357,
         "iconUrl": "https://oldschool.runescape.wiki/images/Gold_bar.png"
       },
@@ -19093,7 +19097,7 @@
     "fields": [
       {
         "label": "Requirements",
-        "text": "The Fremennik Trials (S9-55). Prayer 43 for Protect from Melee: the Wiki has it on in the ice trolls' multicombat cave, where the males and runts hit up to 17."
+        "text": "The Fremennik Trials. Prayer 43 for Protect from Melee: the Wiki has it on in the ice trolls' multicombat cave, where the males and runts hit up to 17."
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Fremennik_Isles",
@@ -19642,7 +19646,7 @@
     "fields": [
       {
         "label": "Requirements",
-        "text": "Children of the Sun (S9-18). Prayer 43 for Protect from Melee: the Wiki recommends it against the level 113 Dire Wolf Alpha and the level 193 Minotaur."
+        "text": "Children of the Sun. Prayer 43 for Protect from Melee: the Wiki recommends it against the level 113 Dire Wolf Alpha and the level 193 Minotaur."
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Meat_and_Greet",
@@ -26737,7 +26741,7 @@
     "fields": [
       {
         "label": "Requirements",
-        "text": "Magic 80 and Desert Treasure I (S9-121) for Blood Blitz: the Fragment of Seren is weak to Magic, and the spell heals you."
+        "text": "Magic 80 and Desert Treasure I for Blood Blitz: the Fragment of Seren is weak to Magic, and the spell heals you."
       }
     ],
     "loadouts": [

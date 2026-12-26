@@ -25,7 +25,6 @@ import { canWear } from '../../src/domain/items/gearRequirements';
 import { nameKey } from '../../src/domain/items/itemKey';
 import { combatLevel, levelForXp, sideXp, xpForLevel } from '../../src/domain/player/xp';
 import { isReusable } from '../../src/domain/items/reusable';
-import { carryOverFrom } from '../../src/domain/prep/shopping';
 import { ctxOf, fakePrices, fakeSnap } from '../funding/helpers';
 import type { GameMode, Step } from '../../src/types';
 import { createPriceService } from '../../src/services/pricesApi';
@@ -247,7 +246,7 @@ function play(mode: GameMode, start?: Start) {
         } else {
           quests[q.id] = { state: 'IN_PROGRESS', stepId: q.stepIds[at + 1] };
           for (const later of q.stepIds.slice(at + 1).map(id => stepOf.get(id))) {
-            for (const item of later?.itemsRequired ?? []) if (carryOverFrom(item) === a.stepId) add(item.nameEn, Number(item.amount) || 1);
+            for (const item of later?.itemsRequired ?? []) if (item.fromStep === a.stepId) add(item.nameEn, Number(item.amount) || 1);
           }
         }
         if (at === 0) for (const r of (q.resourceFlow?.receives ?? []).filter(r => r.when === 'start')) add(r.name, r.count);

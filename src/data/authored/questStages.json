@@ -2925,22 +2925,22 @@
       {
        "name": "Black bead",
        "id": 1474,
-       "where": "From step S2-01."
+       "where": "Grand Exchange."
       },
       {
        "name": "White bead",
        "id": 1476,
-       "where": "From step S2-01."
+       "where": "Grand Exchange."
       },
       {
        "name": "Red bead",
        "id": 1470,
-       "where": "From step S2-01."
+       "where": "Grand Exchange."
       },
       {
        "name": "Yellow bead",
        "id": 1472,
-       "where": "From step S2-01."
+       "where": "Grand Exchange."
       }
      ]
     }
@@ -3786,7 +3786,7 @@
       {
        "name": "Redberry pie",
        "id": 2325,
-       "where": "From step S2-01."
+       "where": "Grand Exchange."
       }
      ]
     },
@@ -4000,7 +4000,7 @@
       {
        "name": "Iron bar",
        "id": 2351,
-       "where": "From step S2-01.",
+       "where": "Grand Exchange.",
        "count": 2
       },
       {
@@ -6108,7 +6108,7 @@
       {
        "name": "Blue dye",
        "id": 1767,
-       "where": "From step S2-01 or from Aggie the witch: 2 woad leaves (Wyson the gardener in Falador Park, 20 gp) + 5 gp."
+       "where": "Grand Exchange, or Aggie the witch: 2 woad leaves (Wyson the gardener in Falador Park, 20 gp) + 5 gp."
       },
       {
        "name": "Goblin mail",
@@ -6210,7 +6210,7 @@
       {
        "name": "Blue dye",
        "id": 1767,
-       "where": "From step S2-01 or from Aggie the witch: 2 woad leaves (Wyson the gardener in Falador Park, 20 gp) + 5 gp."
+       "where": "Grand Exchange, or Aggie the witch: 2 woad leaves (Wyson the gardener in Falador Park, 20 gp) + 5 gp."
       },
       {
        "name": "Goblin mail",
@@ -6379,19 +6379,19 @@
       {
        "name": "Clay",
        "id": 434,
-       "where": "From step S2-01.",
+       "where": "Grand Exchange.",
        "count": 6
       },
       {
        "name": "Copper ore",
        "id": 436,
-       "where": "From step S2-01.",
+       "where": "Grand Exchange.",
        "count": 4
       },
       {
        "name": "Iron ore",
        "id": 440,
-       "where": "From step S2-01.",
+       "where": "Grand Exchange.",
        "count": 2
       }
      ]
@@ -6631,7 +6631,7 @@
       {
        "name": "Bronze med helm",
        "id": 1139,
-       "where": "From step S2-11, or buy from the helmet shop in Barbarian Village."
+       "where": "From Ernest the Chicken, or buy from the helmet shop in Barbarian Village."
       },
       {
        "name": "Cabbage",
@@ -6825,7 +6825,7 @@
       {
        "name": "Bronze med helm",
        "id": 1139,
-       "where": "From step S2-11, or buy from the helmet shop in Barbarian Village."
+       "where": "From Ernest the Chicken, or buy from the helmet shop in Barbarian Village."
       },
       {
        "name": "Cabbage",
@@ -7464,7 +7464,7 @@
        "name": "Bronze pickaxe",
        "id": 1265,
        "alt": ["Iron pickaxe","Steel pickaxe","Black pickaxe","Mithril pickaxe","Adamant pickaxe","Rune pickaxe","Dragon pickaxe","Crystal pickaxe","Infernal pickaxe","3rd age pickaxe","Gilded pickaxe"],
-       "where": "Any pickaxe works. The Bronze pickaxe from step S1-12 is enough. The last room is the fight; there is no bank inside."
+       "where": "Any pickaxe works. A Bronze pickaxe is enough. The last room is the fight; there is no bank inside."
       },
       {
        "name": "Trout",
@@ -7504,7 +7504,7 @@
        "name": "Bronze pickaxe",
        "id": 1265,
        "alt": ["Iron pickaxe","Steel pickaxe","Black pickaxe","Mithril pickaxe","Adamant pickaxe","Rune pickaxe","Dragon pickaxe","Crystal pickaxe","Infernal pickaxe","3rd age pickaxe","Gilded pickaxe"],
-       "where": "Any pickaxe works. The Bronze pickaxe from step S1-12 is enough. The last room is the fight; there is no bank inside."
+       "where": "Any pickaxe works. A Bronze pickaxe is enough. The last room is the fight; there is no bank inside."
       },
       {
        "name": "Trout",
@@ -7541,7 +7541,7 @@
        "name": "Bronze pickaxe",
        "id": 1265,
        "alt": ["Iron pickaxe","Steel pickaxe","Black pickaxe","Mithril pickaxe","Adamant pickaxe","Rune pickaxe","Dragon pickaxe","Crystal pickaxe","Infernal pickaxe","3rd age pickaxe","Gilded pickaxe"],
-       "where": "Any pickaxe works. The Bronze pickaxe from step S1-12 is enough."
+       "where": "Any pickaxe works. A Bronze pickaxe is enough."
       },
       {
        "name": "Trout",
@@ -10694,7 +10694,7 @@
     {
      "title": "Hazelmere",
      "steps": [
-      "Go up to Hazelmere, on the island east of Yanille: on foot from Yanille (the fairy ring CLS opens only after Fairytale II, step S9-03).",
+      "Go up to Hazelmere, on the island east of Yanille: on foot from Yanille (the fairy ring CLS opens only after Fairytale II).",
       "Talk to Hazelmere; he takes the bark sample and gives you a message for the king."
      ]
     },
@@ -10773,7 +10773,7 @@
      "at": 10,
      "do": [
       {
-       "t": "Go up to Hazelmere, on the island east of Yanille, on foot from Yanille. The fairy ring CLS opens only after Fairytale II (step S9-03).",
+       "t": "Go up to Hazelmere, on the island east of Yanille, on foot from Yanille. The fairy ring CLS opens only after Fairytale II.",
        "s": "Hazelmere (island east of Yanille): on foot from Yanille",
        "at": [
         2677,
@@ -26449,7 +26449,7 @@
       {
        "name": "Maze key",
        "id": 1542,
-       "where": "From the Guildmaster in the Champions' Guild (S5-01). He gives another if you lose it."
+       "where": "From the Guildmaster in the Champions' Guild. He gives another if you lose it."
       },
       {
        "name": "Lobster",
@@ -26945,7 +26945,7 @@
       {
        "name": "Map part",
        "id": 1535,
-       "where": "The three map pieces: Melzar's, Thalzar's and Lozar's (S5-03 to S5-05).",
+       "where": "The three map pieces: Melzar's, Thalzar's and Lozar's.",
        "count": 3
       }
      ]
@@ -27027,7 +27027,7 @@
       {
        "name": "Anti-dragon shield",
        "id": 1540,
-       "where": "Worn before the fight: without it Elvarg's fire hits up to 70. Duke Horacio in Lumbridge Castle gives it free (S5-02)."
+       "where": "Worn before the fight: without it Elvarg's fire hits up to 70. Duke Horacio in Lumbridge Castle gives it free."
       },
       {
        "name": "Lobster",

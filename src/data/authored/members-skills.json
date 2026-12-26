@@ -109,7 +109,7 @@
               "t": "ul",
               "items": [
                 {
-                  "text": "**The Grand Tree** (S7-05): 7,900 XP. From level 25 that is about 31 at once."
+                  "text": "**The Grand Tree**: 7,900 XP. From level 25 that is about 31 at once."
                 },
                 {
                   "text": "**The Tourist Trap**: two XP rewards of your choice. If you give both to Agility, you go from level 1 to 26: faster than running the first courses."
@@ -219,7 +219,7 @@
                   "text": "**Quests:** Fight Arena gives 2,175 Thieving XP, level 16 at once."
                 },
                 {
-                  "text": "**Fairytale II** in full requires Thieving 40 (the route has only the start, S9-03)."
+                  "text": "**Fairytale II** in full requires Thieving 40 (the route has only the start)."
                 },
                 {
                   "text": "**Money:** the Knights of Ardougne and stealing valuables in Varlamore bring coins along with XP."
@@ -278,7 +278,7 @@
               "t": "ul",
               "items": [
                 {
-                  "text": "**Fight Arena** (S7-02) — 2,175."
+                  "text": "**Fight Arena** — 2,175."
                 },
                 {
                   "text": "Without big requirements: **Biohazard** (1,250), **Hazeel Cult** (1,500), **Tower of Life** (500), **Tribal Totem** (1,775, needs Thieving 21). Together with the Fight Arena that is 7,200 XP, level 24."
@@ -399,7 +399,7 @@
                 [
                   "Mazchna",
                   "Canifis, north-east",
-                  "After Priest in Peril (S8-01) and from Combat level 20",
+                  "After Priest in Peril and from Combat level 20",
                   "6"
                 ],
                 [
@@ -411,7 +411,7 @@
                 [
                   "Chaeldar",
                   "Zanaris",
-                  "After Lost City (S9-01) and from Combat level 70",
+                  "After Lost City and from Combat level 70",
                   "10"
                 ],
                 [
@@ -539,7 +539,7 @@
                   "text": "**Quests:** Fairytale I gives 3,500 XP, level 17 at once."
                 },
                 {
-                  "text": "**Fairytale II** in full requires Farming 49 (the route has only the start, S9-03)."
+                  "text": "**Fairytale II** in full requires Farming 49 (the route has only the start)."
                 },
                 {
                   "text": "**Herbs:** you grow herbs yourself for Herblore or to sell."
@@ -580,7 +580,7 @@
               "t": "ul",
               "items": [
                 {
-                  "text": "**Fairytale I - Growing Pains** (S9-02) — 3,500."
+                  "text": "**Fairytale I - Growing Pains** — 3,500."
                 },
                 {
                   "text": "**Forgettable Tale...** (17): 5,000, **The Garden of Death** (20): 10,000, **Garden of Tranquillity** (25): 5,000, **My Arm's Big Adventure** (29): 5,000, **Enlightened Journey** (30): 3,000, the Recipe for Disaster subquest with the goblins: 1,000."
@@ -974,7 +974,7 @@
                   "text": "**The trap fell empty?** The animal escaped. With level there are fewer misses."
                 },
                 {
-                  "text": "**How do I get to Piscatoris and the Feldip Hills?** Easiest by fairy rings (Fairy rings): they open with the start of Fairytale II (S9-03)."
+                  "text": "**How do I get to Piscatoris and the Feldip Hills?** Easiest by fairy rings (Fairy rings): they open with the start of Fairytale II."
                 }
               ]
             }
@@ -1271,7 +1271,7 @@
               "t": "ul",
               "items": [
                 {
-                  "text": "**Animal Magnetism** (S8-05) — 1,000."
+                  "text": "**Animal Magnetism** — 1,000."
                 },
                 {
                   "text": "**Big Chompy Bird Hunting** (5): 262, **Zogre Flesh Eaters**: 2,000. Together with Animal Magnetism that is level 18."

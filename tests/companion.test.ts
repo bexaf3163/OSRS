@@ -7,7 +7,7 @@ import { evaluatePreflight } from '../src/domain/readiness/preflight';
 import { preflightItems } from '../src/domain/prep/stepItems';
 import { nameKey } from '../src/domain/items/itemKey';
 import { evaluateBranches, evaluateCondition, reasonLabel, watchedItems, type BranchContext } from '../src/domain/quests/branching';
-import { aggregateShopping, carryOverFrom } from '../src/domain/prep/shopping';
+import { aggregateShopping } from '../src/domain/prep/shopping';
 import { plural } from '../src/domain/text/format';
 import { parseStats } from '../src/services/bridgeEvents';
 import { toInGameTarget } from '../src/domain/guide/inGameTarget';
@@ -188,12 +188,12 @@ describe('the GE bulk list', () => {
   it('the same item from an earlier step is not counted twice', () => {
     const list = aggregateShopping([
       step('S2-01', [item('Iron bar', 2, { wikiItemId: 2351 })]),
-      step('S2-07', [item('Iron bar', 2, { wikiItemId: 2351, howToGet: 'From step S2-01.' })]),
+      step('S2-07', [item('Iron bar', 2, { wikiItemId: 2351, fromStep: 'S2-01' })]),
     ]);
     expect(list.required[0].count).toBe(2);
     expect(list.required[0].sources[1].carryOver).toBe(true);
     // If S2-01 is not selected (already done), the item from S2-07 is counted.
-    expect(aggregateShopping([step('S2-07', [item('Iron bar', 2, { wikiItemId: 2351, howToGet: 'From step S2-01.' })])]).required[0].count).toBe(2);
+    expect(aggregateShopping([step('S2-07', [item('Iron bar', 2, { wikiItemId: 2351, fromStep: 'S2-01' })])]).required[0].count).toBe(2);
   });
 
   it('a tool — one for all steps; two rows in one step add up', () => {
@@ -226,14 +226,6 @@ describe('the GE bulk list', () => {
     const list = aggregateShopping([step('S2-13', [item('Feather', 'As many as you have'), item('Egg', 1, { inStep: true })])]);
     expect(list.required[0]).toMatchObject({ nameEn: 'Feather', count: 1, exact: false, inStepOnly: false });
     expect(list.required[1]).toMatchObject({ nameEn: 'Egg', inStepOnly: true });
-  });
-
-  it('references to earlier steps from the route are recognised', () => {
-    expect(carryOverFrom(item('Beads', 1, { howToGet: 'From step S2-01.' }))).toBe('S2-01');
-    expect(carryOverFrom(item('Silk', 1, { howToGet: 'From S4-05: from the silk trader' }))).toBe('S4-05');
-    expect(carryOverFrom(item('Wool', 3, { howToGet: 'The ones saved from S1-04!' }))).toBe('S1-04');
-    expect(carryOverFrom(item('Flour', 1, { howToGet: 'The spare one from step S1-03.' }))).toBe('S1-03');
-    expect(carryOverFrom(item('Rope', 1, { howToGet: 'Buy from Ned for 18 gp.' }))).toBeNull();
   });
 
   it('the number of items with the English plural', () => {

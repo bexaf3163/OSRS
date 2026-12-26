@@ -11,13 +11,6 @@ import type { MaterialHolding } from '../player/materialStock';
 import { isReusable } from '../items/reusable';
 
 const COINS_ID = 995;
-/** "From step S2-11", "The ones saved from S1-04!", "The spare one from step S1-03". */
-const CARRY_OVER = /(?:^|[\s(])from\s+(?:step\s+)?(S\d{1,2}-\d{2,3})/i;
-
-export function carryOverFrom(item: StepItemRequirement): string | null {
-  return item.howToGet.match(CARRY_OVER)?.[1] ?? null;
-}
-
 export interface ShoppingSource {
   stepId: string;
   /** The step's name for the player; virtual training steps ("S0-13") have no entry in the step data. */
@@ -98,8 +91,7 @@ function collect(
         }
         continue;
       }
-      const from = carryOverFrom(item);
-      const carryOver = from !== null && selected.has(from);
+      const carryOver = item.fromStep !== undefined && selected.has(item.fromStep);
       // A potion is one line in doses whatever size a step names: a (4) of one step and a (3) of another are one need.
       const dose = doseKind(item.nameEn);
       const name = dose ? `dose:${nameKey(dose.base)}` : nameKey(item.nameEn);

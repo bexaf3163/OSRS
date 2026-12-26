@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findSkill, levelById, membersGuide, membersSkills, skillById, skills, stepById } from '../src/data';
+import { findSkill, levelById, membersGuide, membersSkills, skillById, skills, allSteps } from '../src/data';
 
 describe('members skills: data', () => {
   it('eight skills with guide codes and RuneLite level ids', () => {
@@ -29,10 +29,8 @@ describe('members skills: data', () => {
     expect(skillById.size).toBe(20);
   });
 
-  it('step codes in the plan texts exist', () => {
-    const codes = [...new Set(JSON.stringify(membersGuide).match(/S\d-\d\d/g) ?? [])];
-    expect(codes.length).toBeGreaterThan(5);
-    for (const code of codes) expect(stepById.has(code), code).toBe(true);
+  it('texts name quests, not step codes', () => {
+    expect(JSON.stringify([membersGuide, skills, allSteps]).match(/[ (]S\d{1,2}-\d{2,3}/g)).toBeNull();
   });
 
 });

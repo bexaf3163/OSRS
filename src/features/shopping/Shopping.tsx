@@ -272,7 +272,7 @@ export function ShoppingPage() {
       {listShown && ahead.length > 0 && (
         <details className="shop-group-v2 is-ahead">
           <summary className="subhead">For the next steps <span className="muted">· {ahead.length} · {aheadIds.join(', ')}</span></summary>
-          <p className="small muted">Not needed for {current}. Buy them now only if you are at the exchange anyway.</p>
+          <p className="small muted">Not needed for {stepTitle(current ?? '')}. Buy them now only if you are at the exchange anyway.</p>
           {GROUPS.map((g) => {
             const items = ahead.filter((r) => g.channels.includes(r.channel));
             const head = groupHead(g.title);

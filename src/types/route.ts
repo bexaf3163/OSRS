@@ -43,6 +43,8 @@ export interface StepItemRequirement {
   amount: string | number;
   /** Exactly where to get the item; empty if the route does not say. */
   howToGet: string;
+  /** The earlier step that gives this item: together with that step it is not bought. */
+  fromStep?: string;
   /**
    * Where the item comes from: an NPC from npcLocations.json ("Betty") or a place from majorLocations.json ("Lumbridge General Store").
    * The place becomes a point on the step's map and a button next to the item in the in-game "What you need" list.
