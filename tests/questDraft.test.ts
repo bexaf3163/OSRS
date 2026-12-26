@@ -27,7 +27,9 @@ const sources = () => ({
 
 describe('quest drafts hold only what a source gives', () => {
   it('reads the route, the dialogue and item sources without inventing anything', () => {
-    expect(plain("Talk to [[Sanfew|him]]. {{Chat option|2I'm in.|1Okay.}} {{SCP|Herblore|3}}")).toBe('Talk to him. Dialogue: "I\'m in.", "Okay."');
+    expect(plain("Talk to [[Sanfew|him]]. {{Chat option|2I'm in.|1Okay.}} {{SCP|Herblore|3}}")).toBe('Talk to him. Dialogue: "I\'m in.", "Okay." 3 Herblore');
+    expect(plain('Climb to the {{FloorNumber|uk=1}} ({{Map|x=1}}).{{Chat option|2|136}} {{Fairycode|ajr}} by the [[File:Rare trees icon.png]] icon,<br/>{{SCP|Slayer|1,000}} [[Slayer]]'))
+      .toBe('Climb to the 1st floor. Dialogue: option 2, "36" AJR by the Rare trees icon, 1,000 Slayer');
     expect(routeOf(guide)).toEqual([{ title: 'Start', steps: ['Talk to the Guide. Dialogue: "Yes.", "I\'ll help."', 'Take the rope.'] }]);
     expect(stageOrder(qh.machine, 'n1')).toEqual(['getRope', 'useRope']);
     expect(sourceLine(undefined, true)).toBe('Buy on the Grand Exchange.');

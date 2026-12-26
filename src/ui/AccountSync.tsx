@@ -38,7 +38,7 @@ export function AccountSync({ compact = false }: { compact?: boolean }) {
         <p><strong>The game knows you have already completed {list.length} {list.length === 1 ? 'step' : 'steps'}</strong></p>
         <details>
           <summary className="small">Which ones</summary>
-          <ul className="small">{list.map((c) => <li key={c.step.id}><code className="code">{c.step.id}</code> {c.step.title} — {c.why}</li>)}</ul>
+          <ul className="small">{list.map((c) => <li key={c.step.id}>{c.step.title} — {c.why}</li>)}</ul>
         </details>
         <div className="actions">
           <button type="button" className="btn btn-primary" onClick={apply}>Mark as done</button>
@@ -68,7 +68,7 @@ export function AccountSync({ compact = false }: { compact?: boolean }) {
               ? <p className="muted small">✓ Everything the game knows is already marked ({questsDone.length} quests completed).</p>
               : (
                 <>
-                  <ul className="small">{list.map((c) => <li key={c.step.id}><code className="code">{c.step.id}</code> {c.step.title} — {c.why}</li>)}</ul>
+                  <ul className="small">{list.map((c) => <li key={c.step.id}>{c.step.title} — {c.why}</li>)}</ul>
                   <div className="actions"><button type="button" className="btn btn-primary" onClick={apply}>Mark {list.length} steps</button></div>
                 </>
               )}
@@ -76,7 +76,7 @@ export function AccountSync({ compact = false }: { compact?: boolean }) {
               <details className="small">
                 <summary>{unverified.length} earlier {unverified.length === 1 ? 'step' : 'steps'} the game cannot confirm</summary>
                 <p className="muted">You are already past these, but nothing in the game proves they were done (setting up the client, banking, buying). Mark them only if you did them.</p>
-                <ul>{unverified.map((c) => <li key={c.step.id}><code className="code">{c.step.id}</code> {c.step.title}</li>)}</ul>
+                <ul>{unverified.map((c) => <li key={c.step.id}>{c.step.title}</li>)}</ul>
                 <div className="actions"><button type="button" className="btn" onClick={markUnverified}>I did these — mark {unverified.length}</button></div>
               </details>
             )}

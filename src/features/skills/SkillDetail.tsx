@@ -157,7 +157,6 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
             {related.map((s) => (
               <li key={s.id} className={isClosed(progress, s.id) ? 'is-done' : ''}>
                 <a href={hrefTo.step(s.id)}>
-                  <code className="code">{s.id}</code>
                   <TypeIcon type={s.type} />
                   <span>{s.title}</span>
                   {isClosed(progress, s.id) && <IconCheck className="done-mark" />}

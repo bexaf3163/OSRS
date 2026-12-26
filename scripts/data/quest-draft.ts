@@ -34,13 +34,43 @@ export interface QuestDraft {
   unknown: string[];
 }
 
-/** Wiki markup as plain text: links by their shown words, chat options as the dialogue to pick, other templates dropped. */
+const FLOORS = ['ground floor', '1st floor', '2nd floor', '3rd floor'];
+
+/** What one wiki template says as text, given the words after it. Templates that only draw something say nothing. */
+function templateText(body: string, after: string): string {
+  const [name, ...rest] = body.split('|').map((p) => p.trim());
+  const args = rest.filter((p) => !/^\w+\s*=/.test(p));
+  const named = (key: string) => rest.find((p) => p.startsWith(`${key}=`))?.slice(key.length + 1);
+  switch (name.toLowerCase()) {
+    case 'chat option': case 'chat options':
+      // The Wiki writes each option with its menu number in front ("2I'm in search of a quest."), or the number alone.
+      return `Dialogue: ${rest.filter(Boolean).map((p) => (/^\d$/.test(p) ? `option ${p}` : `"${p.replace(/^\d\s*/, '')}"`)).join(', ')}`;
+    case 'fairycode': return args.join('').toUpperCase();
+    case 'floornumber': case 'floor': return FLOORS[Number(named('uk'))] ?? '';
+    case 'plink': case 'plinkt': case 'ilink': return named('txt') ?? args[0];
+    case 'scp': return after.trimStart().toLowerCase().startsWith(args[0].toLowerCase()) ? args[1] ?? '' : [args[1], args[0]].filter(Boolean).join(' ');
+    case 'coins': return `${args[0]} coins`;
+    case 'overhead': case 'mes': return `"${args[0]}"`;
+    case 'colour': case 'color': case 'wp': return args[args.length - 1];
+    case '=': return '=';
+    case 'nbsp': return ' ';
+    default: return '';
+  }
+}
+
+/** Wiki markup as plain text: links by their shown words, templates by what they say, chat options as the dialogue to pick. */
 export function plain(text: string): string {
-  let out = text.replace(/\{\{Chat options?\|([^{}]*)\}\}/gi, (_, body: string) =>
-    // The Wiki writes each option with its menu number in front ("2I'm in search of a quest.").
-    `Dialogue: ${body.split('|').map((p) => p.trim().replace(/^\d+\s*/, '')).filter(Boolean).map((p) => `"${p}"`).join(', ')}`);
-  for (let before = ''; before !== out;) { before = out; out = out.replace(/\{\{[^{}]*\}\}/g, ''); }
-  return out.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}/g, '').replace(/\s+/g, ' ').trim();
+  let out = text.replace(/<!--.*?-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<\/?[a-z][^>]*>/gi, '')
+    // A map icon keeps its name where the sentence speaks of "the icon"; other pictures say nothing.
+    .replace(/\[\[File:([^\]|]*?)(?: map link)? icon\.png[^\]]*\]\](?= (?:map )?icon)/gi, '$1')
+    .replace(/\(\[\[File:([^\]|]* icon)\.png[^\]]*\]\]\)/gi, '($1)').replace(/\[\[File:[^\]]*\]\]/gi, '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1');
+  for (let before = ''; before !== out;) {
+    before = out;
+    out = out.replace(/\{\{([^{}]*)\}\}/g, (all, body: string, at: number, whole: string) => templateText(body, whole.slice(at + all.length)));
+  }
+  // What a dropped template leaves behind: empty brackets and a space before the full stop.
+  return out.replace(/'{2,}/g, '').replace(/\(\s*\)/g, '').replace(/([^\s([])(?=Dialogue: ["o])/g, '$1 ').replace(/\s+/g, ' ')
+    .replace(/ ([.,)])(?![.\w])/g, '$1').trim();
 }
 
 /** Where the item can be had, in the words the route uses: the Grand Exchange first (owner 2026-11-09), then the
@@ -68,7 +98,7 @@ function bullets(text: string | undefined): { name: string; count: number; note:
 export function routeOf(wikitext: string): { title: string; steps: string[] }[] {
   const out: { title: string; steps: string[] }[] = [];
   let inside = false;
-  for (const raw of wikitext.split(/\r?\n/)) {
+  for (const raw of wikitext.replace(/(?<=\S)\{\{Checklist\|/g, '\n$&').split(/\r?\n/)) {
     const head = /^(={2,3})\s*(.*?)\s*\1\s*$/.exec(raw);
     if (head?.[1] === '==') { inside = /^walkthrough$/i.test(head[2]); continue; }
     if (!inside) continue;
@@ -76,7 +106,7 @@ export function routeOf(wikitext: string): { title: string; steps: string[] }[] 
     const step = /^\s*(?:\{\{Checklist\|)?\*(?!\*)(.*)$/.exec(raw);
     // The checklist's own closing braces end its last bullet; a template inside the bullet keeps its own.
     const count = (mark: string) => (step?.[1] ?? '').split(mark).length - 1;
-    const text = step ? plain(count('}}') > count('{{') ? step[1].replace(/\}\}\s*$/, '') : step[1]) : '';
+    const text = step ? plain(count('}}') > count('{{') ? step[1].replace(/\}\}[^{}]*$/, '') : step[1]) : '';
     if (!text) continue;
     if (!out.length) out.push({ title: 'Walkthrough', steps: [] });
     out[out.length - 1].steps.push(text);
