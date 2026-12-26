@@ -2,12 +2,9 @@
 // from here. It is recomputed only when the facts it reads change (levels, items, quests, prices, marks, the owner's goal), and
 // the previous decision is kept so a running objective stays sticky instead of being re-ranked from scratch.
 import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { createWalkingCosts, MAX_LEGS } from '../domain/planning/trip';
-import { acceptsDecision, type DecisionStamp } from '../domain/planning/scope';
+import { noTime } from '../domain/planning/cost';
 import type { WorldPoint } from '../domain/player/playerState';
-import type { PlanningSnapshot } from '../domain/planning/contracts';
-import { requestTripRoutes } from '../services/tripRoutes';
-import type { RouteBatch } from '../services/worldRoutes';
+import { createLegTimes, legKey, type Leg } from '../services/legTimes';
 import { itemById } from '../data';
 import { useStore } from './store';
 import { useBridge } from './bridge';
@@ -72,7 +69,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
       instruction: bridge.questInstruction, gear: heldGear, steps, manual: manualMarks(questCatalogue, progress.tasksDone),
     });
   }, [heldState, bridge.questStates, heldXp, bridge.questPoints, bridge.questInstruction, heldGear, steps, progress.tasksDone]);
-  const [routes, setRoutes] = useState<readonly RouteBatch[]>([]);
+  const [answers, setAnswers] = useState(0), start = useRef<WorldPoint | null>(null);
   // The teleports this character can cast now; the from/to of the shared travel input are filled per leg by the planner.
   const teleports = useMemo(() => {
     const here = { x: 0, y: 0, plane: 0 };
@@ -114,13 +111,19 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
   }, [material]);
   const value = useMemo((): DecisionValue & { missed: readonly Leg[] } => {
     if (!snapshot) return { decision: null, window: [], missed: [] };
-    // Every leg the planner asks for and the worker has not answered is recorded, so the next pass can ask for exactly those.
-    const known = createWalkingCosts(snapshot.scope, routes);
+    // A few steps keep the start of the legs: a new tile every 2 s would be a new search each time.
+    const here = snapshot.player.position.known ? snapshot.player.position.value : null;
+    if (!here || !start.current || here.plane !== start.current.plane
+      || Math.max(Math.abs(here.x - start.current.x), Math.abs(here.y - start.current.y)) > START_TILES) start.current = here;
+    // Every leg nobody has searched yet is recorded, so the next pass can ask for exactly those.
     const missed = new Map<string, Leg>();
     const walk = (from: WorldPoint | null, to: WorldPoint) => {
-      const minutes = known(from, to);
-      if (minutes === null && from) missed.set(legKey(from, to), { from, to });
-      return minutes;
+      if (!from) return null;
+      const leg = { from: here && samePoint(from, here) ? start.current! : from, to };
+      if (samePoint(leg.from, to)) return noTime();
+      const minutes = legTimes.get(leg);
+      if (minutes === undefined) missed.set(legKey(leg), leg);
+      return minutes ?? null;
     };
     // A herb run pays when the herbs of the last one (the Herb run card's Planted) have grown and the coins buy its seeds.
     const herbs = snapshot.scope.mode === 'members' ? herbRun(levelOf(snapshot.player, 'farming') ?? 1, new Set(Object.entries(snapshot.quests).flatMap(([id, q]) => (q.state === 'COMPLETED' ? [id] : []))), prices) : null;
@@ -138,19 +141,22 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
       decision, missed: [...missed.values()],
       window: decision && current ? planningWindow({ snapshot, decision, current, catalogue: questCatalogue, steps }) : [],
     };
-  }, [snapshot, routes, rateFor, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
-  useEffect(() => { if (value.decision) previous.current = value.decision; }, [value.decision]);
+  }, [snapshot, answers, rateFor, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
+  // A plan still waiting for walking times is a guess: it must not become the objective the next one keeps.
+  useEffect(() => { if (value.decision && !value.missed.length) previous.current = value.decision; }, [value]);
+  useEffect(() => { legTimes.want(value.missed, () => setAnswers(n => n + 1)); }, [value.missed]);
   // Published upward only when its steps change: a new array of the same steps must not recompute readiness.
   const { setWindow } = useContext(PlanWindowCtx);
   const windowKey = JSON.stringify(value.window.map(s => [s.id, s.type, s.itemsRequired, s.pacing]));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => setWindow(value.window), [windowKey, setWindow]);
-  useLegRoutes(snapshot, value.missed, setRoutes);
   return <DecisionCtx.Provider value={value}>{children}</DecisionCtx.Provider>;
 }
 
-interface Leg { from: WorldPoint; to: WorldPoint }
-const legKey = (from: WorldPoint, to: WorldPoint) => `${from.x},${from.y},${from.plane}>${to.x},${to.y},${to.plane}`;
+const legTimes = createLegTimes();
+/** How far the player walks before the plan's legs start from the new place (about 10 s of running). */
+const START_TILES = 32;
+const samePoint = (a: WorldPoint, b: WorldPoint) => a.x === b.x && a.y === b.y && a.plane === b.plane;
 
 /** Minutes left on each started waiting step; the plan is redone when the nearest one is up, so it moves back to that step. */
 function useWaits(started: Readonly<Record<string, string>> | undefined, steps: readonly Step[]): Readonly<Record<string, number>> {
@@ -166,27 +172,6 @@ function useWaits(started: Readonly<Record<string, string>> | undefined, steps: 
     return () => clearTimeout(timer);
   }, [ends, now]);
   return useMemo(() => Object.fromEntries(ends.map(([id, end]) => [id, (end - now) / 60_000])), [ends, now]);
-}
-
-/** Asks the shared route worker once per snapshot for each walking leg the planner could not cost. A reply for an older
- * snapshot is refused, and a leg stays UNKNOWN until the worker answers. */
-function useLegRoutes(snapshot: PlanningSnapshot | null, missed: readonly Leg[], setRoutes: (update: (prev: readonly RouteBatch[]) => readonly RouteBatch[]) => void) {
-  const latest = useRef<DecisionStamp | null>(null);
-  const asked = useRef({ revision: -1, legs: new Set<string>() });
-  useEffect(() => {
-    latest.current = snapshot ? { ...snapshot.scope, revision: snapshot.scope.snapshotRevision } : null;
-  }, [snapshot]);
-  useEffect(() => {
-    if (!snapshot || !missed.length) return;
-    const scope = snapshot.scope;
-    if (asked.current.revision !== scope.snapshotRevision) asked.current = { revision: scope.snapshotRevision, legs: new Set() };
-    // A larger request is refused as a whole, and with teleport landings a Members plan can ask for more legs than that.
-    const fresh = missed.filter(leg => !asked.current.legs.has(legKey(leg.from, leg.to))).slice(0, MAX_LEGS);
-    if (!fresh.length) return;
-    for (const leg of fresh) asked.current.legs.add(legKey(leg.from, leg.to));
-    void requestTripRoutes({ ...scope, revision: scope.snapshotRevision }, fresh.map(leg => ({ origin: leg.from, stops: [{ at: leg.to }] })), () => latest.current)
-      .then(batches => { if (batches?.length) setRoutes(prev => [...prev.filter(batch => acceptsDecision(scope, batch.scope)), ...batches]); });
-  }, [snapshot, missed, setRoutes]);
 }
 
 /** A tuple that follows `key` at once, while its other changes are applied together at most every `settleMs`. */

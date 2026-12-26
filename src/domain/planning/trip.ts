@@ -60,35 +60,6 @@ export interface TripStop {
   payment?: number | null;
 }
 
-export interface TripItinerary { origin: WorldPoint | null; stops: readonly TripStop[] }
-
-/** Most legs of one request; the caller asks for the rest once these are answered. */
-export const MAX_LEGS = 512;
-
-/** Distinct directed legs, grouped by origin for the existing worker. No geometric shortcut proves a connection. */
-export function tripRouteRequests(trips: readonly TripItinerary[]): { from: WorldPoint; targets: WorldPoint[] }[] | null {
-  const origins = new Map<string, { from: WorldPoint; targets: Map<string, WorldPoint> }>();
-  let legs = 0;
-  for (const trip of trips) {
-    let from = trip.origin;
-    if (from && !validPoint(from)) return null;
-    for (const stop of trip.stops) {
-      if (!validPoint(stop.at)) return null;
-      if (from && !samePoint(from, stop.at)) {
-        const key = pointKey(from), group = origins.get(key) ?? { from: { ...from }, targets: new Map<string, WorldPoint>() };
-        const target = pointKey(stop.at);
-        if (!group.targets.has(target)) {
-          if (++legs > MAX_LEGS) return null; // Bound a whole planning transaction, not just one worker message.
-          group.targets.set(target, { ...stop.at });
-        }
-        origins.set(key, group);
-      }
-      from = stop.at;
-    }
-  }
-  return [...origins.values()].map(group => ({ from: group.from, targets: [...group.targets.values()] }));
-}
-
 /** One ordered itinerary for preparation, training, quests or funding. Every walk/service/payment occurs exactly once. */
 export function costTrip(origin: WorldPoint | null, stops: readonly TripStop[], walk: ReturnType<typeof createWalkingCosts>): {
   cost: ActionCost; payment: number | null; destination: WorldPoint | null;
