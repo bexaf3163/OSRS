@@ -91,7 +91,7 @@ export function StepMap({ step, shownTarget, mapRequest = false, onMapOpened }: 
       )}
       {open && (
         <Suspense fallback={null}>
-          <WorldMapModal title={`${step.id} · ${step.title}`} points={points} active={active} onActive={(i) => setChosen(spotKey(points[i]))}
+          <WorldMapModal title={step.title} points={points} active={active} onActive={(i) => setChosen(spotKey(points[i]))}
             arrow={arrow?.instanced ? null : arrow} arrowLive={activeStepId === step.id} wikiUrl={step.mapUrl} onClose={() => setOpen(false)} />
         </Suspense>
       )}

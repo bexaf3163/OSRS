@@ -106,7 +106,7 @@ describe('the state snapshot for the game (protocol 6)', () => {
   it('recovery mode: the heading and the points in order, no more than five', () => {
     const p = planPayload(planOf('S2-07', {}, { recovery: DEATH }));
     expect(p.recovery?.title).toMatch(/You died/);
-    expect(p.recovery?.title).toContain('S2-07');
+    expect(p.recovery?.title).toContain("The Knight's Sword");
     expect(p.recovery!.steps.length).toBeGreaterThan(0);
     expect(p.recovery!.steps.length).toBeLessThanOrEqual(5);
     expect(p.recovery!.steps[0]).toMatch(/things|grave/i);

@@ -47,7 +47,7 @@ function GoalMet({ step, r }: { step: Step; r: StepReadiness }) {
         <span className="muted"> — {fromGame ? 'by the game data' : 'by the levels from the profile'}. No need to train again.</span>
       </p>
       <div className="actions">
-        <button type="button" className="btn btn-primary btn-sm" onClick={() => setStep(step.id, 'done', `${step.id} closed: the goal is already met`)}>
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => setStep(step.id, 'done', `${step.title} closed: the goal is already met`)}>
           ✓ Mark as done
         </button>
       </div>
@@ -65,11 +65,11 @@ function Chain({ step }: { step: Step }) {
       <ol className="small">
         {chain.map((l) => (
           <li key={l.step.id}>
-            <a href={hrefTo.step(l.step.id)}><strong>{l.step.id}</strong> {l.step.title}</a>
+            <a href={hrefTo.step(l.step.id)}><strong>{l.step.title}</strong></a>
             {l.why.length > 0 && <span className="muted"> — still needed: {l.why.map((w) => w.label).join(', ')}</span>}
           </li>
         ))}
-        <li><strong>{step.id}</strong> {step.title} — this step</li>
+        <li><strong>{step.title}</strong> — this step</li>
       </ol>
     </details>
   );
@@ -100,7 +100,7 @@ export function ReadinessPanel({ step, bare = false, itemsListed = false }: { st
         // A detour: the in-game arrow leads for the preparation; when the item is in the bag (or you reach the place),
         // the plugin clears the target by itself, and the arrow returns to this step.
         <p className="small readiness-detour">
-          Preparation: {detour.label}. We return to {step.id} when {detour.itemName ? `${detour.itemName} is in the bag` : 'you reach the place'}.{' '}
+          Preparation: {detour.label}. We return to {step.title} when {detour.itemName ? `${detour.itemName} is in the bag` : 'you reach the place'}.{' '}
           <button type="button" className="link-btn" onClick={() => void clearNav()}>Return to the step now</button>
         </p>
       )}

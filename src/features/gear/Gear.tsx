@@ -225,7 +225,7 @@ export function GearPage() {
   const staleWorn = snapshot ? equippedBySlot(snapshot.gear, gearData) : null;
   const incoming = advice.incoming;
   const context = fightStep && foe
-    ? <>For <a href={hrefTo.step(fightStep.id)}>{fightStep.id}</a>: {foe.name}{incoming ? <>, attacks with {incoming.style}{incoming.maxHit ? `, hits up to ${incoming.maxHit}` : ''}</> : null}.</>
+    ? <>For <a href={hrefTo.step(fightStep.id)}>{fightStep.title}</a>: {foe.name}{incoming ? <>, attacks with {incoming.style}{incoming.maxHit ? `, hits up to ${incoming.maxHit}` : ''}</> : null}.</>
     : activity.step ? <>For {activity.step.title}.</> : <>Choose a training plan or quest to check its kit.</>;
   const coins = advice.coins;
   // Levels from the game or entered on the Skills page; without either the advisor works from level 1, which is not shown as the player's.

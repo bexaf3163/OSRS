@@ -109,7 +109,7 @@ async function stepS802(browser: Browser) {
     status: { protocol: 8, questsDone: [], questPoints: 60 },
     events: [{ type: 'QUESTS', done: [] }],
   }, '#/step/S8-02');
-  expect((await page.locator('.step-blocked').allInnerTexts()).some(t => t.includes('S8-01')), 'prerequisites: live unfinished quest overrides an old route done mark');
+  expect((await page.locator('.step-blocked').allInnerTexts()).some(t => t.includes('Priest in Peril')), 'prerequisites: live unfinished quest overrides an old route done mark');
   await reveal(page, '.requires .step-ref[href="#/step/S8-01"]');
   expect(await page.locator('.requires .step-ref.is-met[href="#/step/S8-01"]').count() === 0, 'prerequisites: a contradicted done mark is not shown as met');
   await page.keyboard.press('Escape');
@@ -178,7 +178,7 @@ async function stepReadiness(browser: Browser) {
   expect(t.includes('To the bank'), 'readiness: Knife is in the bank — "To the bank"');
   // The preparation route: one main thing, the start button, the return to the step; the trip survives a page reload.
   const prep = await text(page, '.prep-route');
-  expect(prep.includes('Preparing for S9-01') && prep.includes('Start the preparation') && prep.includes('then we return to S9-01'), 'preparation: the main thing, the button and the return to the step');
+  expect(prep.includes('Preparing for Lost City') && prep.includes('Start the preparation') && prep.includes('then we return to Lost City'), 'preparation: the main thing, the button and the return to the step');
   await (await stepButton(page, /Start the preparation/)).click();
   await settle(page);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('osrs-put:prep') ?? '{}') as { stack?: { sourceStepId: string }[] });

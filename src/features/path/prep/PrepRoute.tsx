@@ -6,6 +6,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { Step } from '../../../types';
+import { stepTitle } from '../../../data';
 import { useStore } from '../../../state/store';
 import { useBridge } from '../../../state/bridge';
 import type { ReadinessAction } from '../../../domain/readiness/readiness';
@@ -103,7 +104,7 @@ export function PrepRouteBlock({ step }: { step: Step }) {
   const go = primary.guide ?? primary.action;
   return (
     <div className="prep-route" role="group" aria-label="Preparation route">
-      <p className="small prep-head"><strong>Preparing for {step.id}</strong> <span className="muted">— the main thing first</span></p>
+      <p className="small prep-head"><strong>Preparing for {step.title}</strong> <span className="muted">— the main thing first</span></p>
       <div className="prep-primary">
         <p className="prep-now">
           <Icon name={KIND_ICON[primary.kind]} size={15} /> <strong>{primary.label}</strong>
@@ -136,7 +137,7 @@ export function PrepRouteBlock({ step }: { step: Step }) {
         </details>
       )}
       {next.length === 0 && hidden > 0 && <p className="small muted">…and {hidden} more — the rest after this.</p>}
-      <p className="small muted">→ then we return to {step.id}{active.length > 1 ? ` (preparation trips: ${active.length})` : ''}.</p>
+      <p className="small muted">→ then we return to {step.title}{active.length > 1 ? ` (preparation trips: ${active.length})` : ''}.</p>
       <p className="small muted">
         The queue runs by itself; clearing the arrow in the game pauses it.
         {underway && !paused && <> <button type="button" className="link-btn" onClick={cancel}>Cancel the trip</button></>}
@@ -172,7 +173,7 @@ export function PrepWatcher() {
     if (staleArrows(prep, res.state, navTarget)) void releaseNav();
     if (res.returnTo) {
       const left = res.state.stack.length;
-      notify(left ? `One preparation trip is ready — next we return to ${res.returnTo}.` : `The preparation is ready — return to ${res.returnTo}.`);
+      notify(left ? `One preparation trip is ready — next we return to ${stepTitle(res.returnTo)}.` : `The preparation is ready — return to ${stepTitle(res.returnTo)}.`);
     }
   }, [prep, set, engine, notify, navTarget, releaseNav]);
   return null;
@@ -228,7 +229,7 @@ export function PrepAuto() {
         recent.current.set(`${focus.id}:${d.task.id}:${d.task.guide.target.x},${d.task.guide.target.y},${d.task.guide.target.itemName ?? ''}`, now);
         void navigate(d.task.guide.target);
       }
-      notify(`Preparing for ${focus.id}: ${d.task.label}. The arrow leads there; to return — "Return to the step".`);
+      notify(`Preparing for ${focus.title}: ${d.task.label}. The arrow leads there; to return — "Return to the step".`);
     } else if (d.kind === 'renav' || d.kind === 'retarget') {
       // No more than three times per target: if the plugin clears it at once (the player is already there), we do not loop.
       const n = (renavs.current.get(d.key) ?? 0) + 1;

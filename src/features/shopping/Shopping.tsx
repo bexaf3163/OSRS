@@ -161,7 +161,7 @@ export function ShoppingPage() {
   }, [planKey, link, syncPlan]);
 
   const scopeName = scope === 'trip' ? 'the upcoming steps' : 'this step';
-  const scopeLine = current ? `${scope === 'trip' ? selected.map((s) => s.id).join(', ') : current}.` : '';
+  const scopeLine = current ? `${scope === 'trip' ? [...new Set(selected.map((s) => s.title))].join(', ') : stepTitle(current)}.` : '';
   const exchange = geListText(`Grand Exchange: ${scopeName}`, rows, list.coins, split ? isAhead : undefined);
   const copyList = async () => {
     if (!exchange) return;

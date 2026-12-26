@@ -254,7 +254,7 @@ function MoneyBody({ step }: { step: Step }) {
       {running && source && (
         <section className="money-running" aria-label="Your money plan">
           <FundingCard step={source} />
-          <p className="small muted">Started from <a href={hrefTo.step(source.id)}>{source.id}</a>: the route step is not changed and waits for you.{running.goal ? ` Goal: ${goalText(running.goal).toLowerCase()}.` : ''}</p>
+          <p className="small muted">Started from <a href={hrefTo.step(source.id)}>{source.title}</a>: the route step is not changed and waits for you.{running.goal ? ` Goal: ${goalText(running.goal).toLowerCase()}.` : ''}</p>
         </section>
       )}
 

@@ -14,7 +14,7 @@ import type { Detour } from '../travel/detours';
 import type { RecommendedTransport } from '../travel/transport';
 import type { CleanupHintPayload } from './cleanupHint';
 import type { FundingHintPayload } from '../economy/fundingHint';
-import { items as itemData } from '../../data';
+import { items as itemData, stepTitle } from '../../data';
 import { nameKey } from '../items/itemKey';
 import { clipText } from '../text/format';
 
@@ -119,7 +119,7 @@ export function recoveryPayload(plan: PrepPlan): PrepPlanPayload['recovery'] | u
   if (!rec) return undefined;
   const r = rec.recovery;
   const far = r.distance !== null ? ` (~${r.distance} tiles)` : '';
-  const title = r.reason === 'DEATH' ? `You died: step ${plan.stepId} is far away${far}` : `You are in Lumbridge: step ${plan.stepId} is far away${far}`;
+  const title = r.reason === 'DEATH' ? `You died: ${stepTitle(plan.stepId)} is far away${far}` : `You are in Lumbridge: ${stepTitle(plan.stepId)} is far away${far}`;
   const steps = rec.steps.slice(0, MAX_RECOVERY).map((s) => clipText(s.detail ? `${s.label} — ${s.detail}` : s.label));
   return steps.length ? { title: clipText(title), steps } : undefined;
 }

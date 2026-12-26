@@ -80,9 +80,9 @@ export function RecoveryBanner({ step, rec }: { step: Step; rec: NonNullable<Pre
   const r = rec.recovery;
   const far = r.distance !== null ? ` (~${r.distance} tiles away)` : '';
   const head = r.reason === 'DEATH'
-    ? `You died${r.landedAt ? ' and respawned in Lumbridge' : ''} — step ${step.id} is left far behind${far}`
-    : `You are in Lumbridge, and step ${step.id} is far${far}: it looks like a teleport in the middle of the step`;
-  const back = r.target ? { label: `Step ${step.id}`, x: r.target.x, y: r.target.y, plane: r.target.plane, stepId: step.id } : null;
+    ? `You died${r.landedAt ? ' and respawned in Lumbridge' : ''} — ${step.title} is left far behind${far}`
+    : `You are in Lumbridge, and ${step.title} is far${far}: it looks like a teleport in the middle of the step`;
+  const back = r.target ? { label: step.title, x: r.target.x, y: r.target.y, plane: r.target.plane, stepId: step.id } : null;
   return (
     <div className="prep-recovery" role="alert">
       <p className="readiness-head"><strong>Recovery mode</strong></p>

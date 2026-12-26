@@ -1,6 +1,7 @@
 // Step availability and the choice of "What to do now".
 
 import type { Progress, Step } from '../../types';
+import { stepTitle } from '../../data';
 import { nameKey } from '../items/itemKey';
 
 export function isClosed(p: Progress, id: string): boolean {
@@ -106,7 +107,8 @@ export function blockersOf(step: Step, p: Progress, qp: number, fact?: Dependenc
 
 
 export function blockerParts(b: Blockers): string[] {
-  const parts = [...b.steps];
+  // By title: "First: S9-05" told the player nothing.
+  const parts = [...new Set(b.steps.map(stepTitle))];
   if (b.qp) parts.push(`quest points ${b.qp.need} (now ${b.qp.have})`);
   return parts;
 }

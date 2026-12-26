@@ -31,7 +31,7 @@ async function gearScenarios(browser: Browser) {
       const head = await text(page, '.gear-page .page-head');
       const reco = await text(page, '.gear-reco');
       // The opponent of the step in effect: Brutus, and Gear judges against him.
-      expect(/For S4-02: Brutus, attacks with \w+/.test(head), `gear (${width} px): the context names the fight in the plan in effect and the style that hits`);
+      expect(/For The Ides of Milk: Brutus, attacks with \w+/.test(head), `gear (${width} px): the context names the fight in the plan in effect and the style that hits`);
       expect(await page.locator('.gear-reco').count() === 1 && /Mithril scimitar/.test(reco) && /bank/i.test(reco), `gear (${width} px): one recommendation, to wear the scimitar from the bank`);
       expect(!/faster/.test(reco), `gear (${width} px): accuracy is not called speed`);
       expect(/Bronze scimitar/.test(await text(page, '.gear-now')), `gear (${width} px): what is worn now is shown`);

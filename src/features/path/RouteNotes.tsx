@@ -1,6 +1,7 @@
 // Two small cards that make the route model visible: what this step keeps for a later one, and the inventories of a quest's phases.
 
 import type { Loadout, Step } from '../../types';
+import { stepTitle } from '../../data';
 import { useStore } from '../../state/store';
 import { usePlayerState } from '../../state/playerStateContext';
 import { carryoverOf, carryStatus, type CarryState } from '../../domain/prep/carryover';
@@ -33,7 +34,7 @@ export function CarryNote({ step }: { step: Step }) {
         {status.map((s) => (
           <li key={s.item.item}>
             <span aria-hidden="true">{MARK[s.state]}</span>{' '}
-            {s.item.count > 1 ? `${s.item.count} × ` : ''}{s.item.item} — {s.item.where === 'bank' ? 'in the bank' : 'in the bag'} for <a href={hrefTo.step(s.item.forStep)}>{s.item.forStep}</a>
+            {s.item.count > 1 ? `${s.item.count} × ` : ''}{s.item.item} — {s.item.where === 'bank' ? 'in the bank' : 'in the bag'} for <a href={hrefTo.step(s.item.forStep)}>{stepTitle(s.item.forStep)}</a>
             {' '}<span className="muted">({WORD[s.state]}) {s.item.why}</span>
           </li>
         ))}
