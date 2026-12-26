@@ -185,7 +185,7 @@ export interface OverviewLine {
   hasTarget: boolean;
   /** The next stages' lines that repeat this one word for word (talk to him again to go on): one line for the player, any of them is it. */
   also?: { stageAt: number; index: number }[];
-  /** The way back in that the stage before listed too, next to a new line: shown only while the player is on it. */
+  /** A line that the stage before listed too (the way back in): shown only while the player is on it. */
   again?: true;
 }
 
@@ -196,7 +196,8 @@ export function overviewOf(step: Step): OverviewLine[] {
   const out: OverviewLine[] = [];
   let before = new Set<string>();
   for (const stage of [...qs.stages].sort((a, b) => a.at - b.at)) {
-    const titles = stage.do.map(titleOf), repeats = titles.some((t) => !before.has(t)) ? before : new Set<string>();
+    // A stage with only some of the lines before it is a return ("talk to him again") and stays; the same whole list is not.
+    const titles = stage.do.map(titleOf), repeats = titles.some((t) => !before.has(t)) || new Set(titles).size >= before.size ? before : new Set<string>();
     before = new Set(titles);
     stage.do.forEach((line, i) => {
       const title = titles[i];

@@ -117,6 +117,8 @@ describe('quest overview lines', () => {
   it('the way back into Underground Pass is marked in every later stage, and each line stays once unmarked', () => {
     const lines = overviewOf(stepById.get('S9-66')!), title = 'Talk to Koftik inside the cave.';
     expect(lines.filter((l) => l.title === title).map((l) => !!l.again).slice(0, 3)).toEqual([false, true, true]);
+    // Cook's Assistant has the same list in both stages: it is shown once.
+    expect(overviewOf(stepById.get('S1-03')!).filter((l) => !l.again)).toHaveLength(11);
     for (const l of lines.filter((l) => l.again)) expect(lines.some((k) => k.n < l.n && !k.again && k.title === l.title)).toBe(true);
   });
 });
