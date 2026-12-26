@@ -143,7 +143,7 @@ function play(mode: GameMode, start?: Start) {
     add(name, -count);
     worn.push(name);
   };
-  let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, turn = from?.turn ?? 0, routeMinutes = 0;
+  let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, walked = 0, turn = from?.turn ?? 0, routeMinutes = 0;
   // Route minute at which each started waiting step is ready.
   const timers: Record<string, number> = { ...from?.timers };
   let herbReadyAt = from?.herbIn ?? 0;
@@ -213,6 +213,9 @@ function play(mode: GameMode, start?: Start) {
     const reached = trained && ['attack', 'strength', 'defence', 'ranged'].includes(trained[1]) ? Math.min(target, Math.floor(levelForXp(xp[trained[1]]) / 5) * 5 + 5) : target;
     const minutes = (a.time?.typical ?? 0) * (trained && gainTo(target) ? gainTo(reached) / gainTo(target) : 1);
     routeMinutes += minutes;
+    // The clock counts work, training and shopping trips; the walks to quests and training spots are shown apart.
+    const spot = a.kind === 'QUEST' ? stepOf.get(a.stepId!)?.mapLocation : a.kind === 'TRAIN' ? a.destination : undefined;
+    if (spot) walked += walk(position, { x: spot.x, y: spot.y, plane: spot.plane ?? 0 })?.typical ?? 0;
     log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms | h ${(routeMinutes / 60).toFixed(1)}${d.estimatedRemaining ? '' : ' | time unknown'}`);
     // CI shows only the console, so an untimed turn names itself and its unknown parts there.
     if (!d.estimatedRemaining) console.log(`Untimed turn ${log.at(-1)} | ${JSON.stringify(d.candidates?.[0]?.unknown ?? [])} ${JSON.stringify(d.candidates?.[0]?.laterUnknown?.slice(0, 3) ?? [])}`);
@@ -323,7 +326,7 @@ function play(mode: GameMode, start?: Start) {
   // The app runs the same decision on every game update, so this is also its delay for this route.
   const ms = decisionMs.sort((a, b) => a - b), at = (q: number) => Math.round(ms[Math.floor(q * (ms.length - 1))] ?? 0);
   console.log(`Route gate (${mode}) decision time: p50 ${at(0.5)} ms, p95 ${at(0.95)} ms, max ${at(1)} ms`);
-  console.log(`Route gate (${mode}) planned action time: ${(routeMinutes / 60).toFixed(1)} h, ${coins} gp left`);
+  console.log(`Route gate (${mode}) planned action time: ${(routeMinutes / 60).toFixed(1)} h, walks to quests and spots ${(walked / 60).toFixed(1)} h, ${coins} gp left`);
   const earned = [...new Set(log.filter(l => l.includes(' | EARN | ')).map(l => l.split(' | ')[2].replace(/^Earn [\d,]+ gp: /, '')))];
   console.log(`Route gate (${mode}) earned with: ${earned.join(', ') || 'nothing'}.`);
   // GATE_LOG=<file> keeps the whole turn log for diagnosis.
