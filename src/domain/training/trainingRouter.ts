@@ -23,7 +23,7 @@ import { coinsOf, heldExact, heldOf, levelOf, questOf, type PlayerState } from '
 import { isClosed } from '../quests/next-step';
 import { xpForLevel } from '../player/xp';
 import { atLevel, withSideLevels } from './levelCopies';
-import { rangedNeeds, RANGED_WATCH, withArrow } from '../combat/rangedLoadout';
+import { otherRanged, rangedNeeds, RANGED_WATCH, withArrow } from '../combat/rangedLoadout';
 import { endlessFoe } from '../combat/combatEstimate';
 import { forecastEquipment, withEarned } from './forecastState';
 import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../combat/magicPlan';
@@ -246,7 +246,8 @@ function viewFresh(m: TrainingMethod, state: PlayerState, prices?: PriceView | n
   if (unpriced) needs.push({ kind: 'item', label: 'Current exchange prices', state: 'UNKNOWN', detail: 'Its margin is unknown without prices.' });
   const unsafeFoe = meleeUnsafe(m, state);
   if (unsafeFoe) needs.push({ kind: 'skill', label: `More Hitpoints: ${unsafeFoe}`, state: 'MISSING', detail: 'Not safe training at this level.' });
-  if (m.kit === 'f2p-bow' && state.mode !== 'f2p') needs.push({ kind: 'item', label: 'Members ranged loadout', state: 'UNKNOWN', detail: 'This starter kit models ordinary F2P bows only; check your Members weapon and ammunition separately.' });
+  const other = m.kit === 'f2p-bow' ? otherRanged(state) : undefined;
+  if (other) needs.push({ kind: 'item', label: `your ${other}, because the rate counts on a bow`, state: 'UNKNOWN', detail: 'Only bows have a modelled Ranged rate.' });
   const locked = needs.filter((n) => (n.kind === 'quest' || n.kind === 'skill') && n.state === 'MISSING');
   const prep = needs.filter((n) => (n.kind === 'item' || n.kind === 'tool') && (n.state === 'MISSING' || n.state === 'PARTIAL' || n.state === 'BANK'));
   const unchecked = needs.filter((n) => n.state === 'UNKNOWN');
@@ -266,8 +267,7 @@ export function methodNeeds(m: TrainingMethod, state: PlayerState, prices?: Pric
   if (m.rateSource === 'model' && (m.kit === 'strike-spell' || m.kit === 'superheat-iron')) return m.needs;
   if (m.kit === 'strike-spell') return strikeRecipe(state).needs;
   if (m.kit === 'superheat-iron') return superheatNeeds(state);
-  // Stage 6 is F2P-only. Do not demand a weaker F2P bow from Members using an unmodelled weapon.
-  if (m.kit === 'f2p-bow' && state.mode !== 'f2p') return m.needs.filter(n => n.type !== 'item' || !RANGED_WATCH.includes(n.name));
+  if (m.kit === 'f2p-bow' && otherRanged(state)) return m.needs.filter(n => n.type !== 'item' || !RANGED_WATCH.includes(n.name));
   if (m.kit === 'f2p-bow' && m.kind === 'method') return [...m.needs.filter(n => n.type !== 'item' || !RANGED_WATCH.includes(n.name)), ...withArrow(rangedNeeds(state, prices), m.ammo)];
   return m.kind === 'method' && m.skills.some(skill => MELEE_SKILLS.includes(skill) || skill === 'slayer') ? meleeNeeds(m, state, prices) : m.needs;
 }

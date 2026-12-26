@@ -1,7 +1,7 @@
 import { ARROW_BREAK_RATE, rangedMaximumHit, trainingRangedStyleBonus } from './combatEstimate';
 import { coinsPerMinute } from '../market/lootValue';
 // One level-appropriate ranged kit for preparation and forecasts; unlocks and arrow compatibility reuse StyleGear.
-import { gearPieceByName } from './gearAdvisor';
+import { gearPieceByName, shootsOnly } from './gearAdvisor';
 import { pickKit } from './kitPick';
 import { STYLE_GEAR, ammoFits, usableStyleOption, type StyleOption } from './styleGear';
 import { heldOf, levelOf, questOf, wornItemsOf, type PlayerState } from '../player/playerState';
@@ -28,6 +28,12 @@ const armourSlots = ['head', 'body', 'legs', 'hands', 'neck', 'feet', 'cape'] as
 const starter = (options: readonly StyleOption[]) => options.filter(o => !o.reqs.length && !o.quests.length).flatMap(o => o.names)
   .filter(name => stats.some(g => g.name === name && g.rangedAttack >= 0))
   .sort((a, b) => (stats.find(g => g.name === b)?.rangedAttack ?? 0) - (stats.find(g => g.name === a)?.rangedAttack ?? 0))[0];
+
+/** The worn ranged weapon that is none of the table's bows (a crossbow, a blowpipe): no bow is bought in its place. */
+export function otherRanged(state: PlayerState): string | undefined {
+  const weapon = state.equipment.weapon;
+  return weapon && shootsOnly(gearPieceByName(weapon)) && !bows.some(o => o.names.includes(weapon)) ? weapon : undefined;
+}
 
 /** The arrows a bow fires (styleGear notes), strongest first; none for a bow the table does not know. */
 export function arrowsFor(bowName: string): string[] {

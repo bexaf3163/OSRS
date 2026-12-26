@@ -142,11 +142,12 @@ describe('S6-04 actual ranged preparation', () => {
     expect(s.payload.watchItems!.length).toBeLessThanOrEqual(40);
     expect(s.payload.watchItems).toEqual(expect.arrayContaining(['Maple longbow', 'Adamant arrow', 'Salmon']));
   });
-  it('does not impose the F2P starter kit on an unmodelled Members loadout', () => {
-    const s = scenario(40);
-    const view = viewMethod(trainingMethods.find(m => m.id === 'ra-frog')!, { ...s.state, mode: 'members' });
-    expect(view.missing.some(n => /bow|arrow/i.test(n.label))).toBe(false);
-    expect(view.unchecked.some(n => n.label === 'Members ranged loadout')).toBe(true);
+  it('Members get the bow and arrows of the rate, but a worn crossbow is not replaced by a bow', () => {
+    const s = scenario(40), frog = trainingMethods.find(m => m.id === 'ra-frog')!;
+    const bows = (equipment: typeof s.state.equipment) => viewMethod(frog, { ...s.state, mode: 'members', equipment, owned: { ...s.state.owned!, complete: true } });
+    expect(bows({}).missing.filter(n => /bow|arrow/i.test(n.label))).toHaveLength(2);
+    expect(bows({ weapon: 'Rune crossbow' }).missing.some(n => /bow|arrow/i.test(n.label))).toBe(false);
+    expect(bows({ weapon: 'Rune crossbow' }).unchecked.map(n => n.label)).toEqual(['your Rune crossbow, because the rate counts on a bow']);
     expect(stepsFor('members').some(s => s.id === base.id)).toBe(false);
   });
 });

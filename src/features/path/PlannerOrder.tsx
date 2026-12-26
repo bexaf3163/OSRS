@@ -25,7 +25,7 @@ export function PlannerOrder({ rows, confidence, selectedId, onSelect, updatesWh
   return (
     <section className="planner-order" aria-label="Planner's order">
       <Eyebrow>PLANNER'S ORDER · LIVE</Eyebrow>
-      {confidence === 'LOW' && <p className="muted small">Low confidence: some times are unknown, so this order is not a proven optimum.</p>}
+      {confidence === 'LOW' && <p className="muted small">Low confidence: some times are unknown or only a forecast (training before a fight), so another order may be faster.</p>}
       <div className="la-road" style={{ height: box }}>
         <svg width="64" height={box} aria-hidden="true">
           <path d={d} fill="none" stroke="#8a6d3a" strokeWidth="2" />

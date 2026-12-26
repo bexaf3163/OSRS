@@ -200,13 +200,13 @@ export function TrainingCard({ skill, target, followed = null, view = 'full', ad
         {best.status === 'PREP' && (
             <p className="small">First: <strong>{best.missing.map((x) => x.label).join(', ')}</strong> <a href={hrefTo.shopping()}>To the shopping list</a></p>
           )}
-          {best.unchecked.length > 0 && <p className="small muted">Not checked: {best.unchecked.map((x) => x.label).join(', ')} — open the bank in the game.</p>}
+          {best.unchecked.length > 0 && <p className="small muted">Not checked: {best.unchecked.map((x) => x.label).join(', ')}{state.owned?.bankSeen ? '.' : ' — open the bank in the game.'}</p>}
           {view === 'full' && best.method.note && <p className="small muted">{best.method.note}</p>}
           </>)}
           {view === 'summary' && shown!.fundingShortfall != null && shown!.fundingShortfall > 0 && <p className="notice">Earn at least {shown!.fundingShortfall.toLocaleString('en-US')} gp for the missing next-trip kit first.</p>}
           {view === 'summary' && advice.followed && <>
             {shown!.missing.length > 0 && <p className="small">First: <strong>{shown!.missing.map(x => x.label).join(', ')}</strong> <a href={hrefTo.shopping()}>Shopping</a></p>}
-            {shown!.unchecked.length > 0 && <p className="small muted">Not checked: {shown!.unchecked.map(x => x.label).join(', ')} — open the bank in the game.</p>}
+            {shown!.unchecked.length > 0 && <p className="small muted">Not checked: {shown!.unchecked.map(x => x.label).join(', ')}{state.owned?.bankSeen ? '.' : ' — open the bank in the game.'}</p>}
           </>}
           {view === 'full' && <div className="actions">
             <a className="btn btn-ghost btn-sm" href={best.method.url} target="_blank" rel="noopener noreferrer">Wiki ↗</a>
