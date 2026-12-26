@@ -31,6 +31,8 @@ export interface TacticalFrame {
   encounter?: { work: Minutes; reasons: readonly string[]; uncertain: boolean };
   step: Step;
   plan: PrepPlan;
+  /** The step's own kit, also while `plan` prepares a training for it. */
+  own?: PrepPlan;
   readiness: StepReadiness;
   budget: Budget;
   action: CandidateAction | null;
@@ -148,9 +150,10 @@ export function createTacticalResolver(input: TacticalInput) {
         const encounter = chooseEncounter(player === snapshot.player ? input : { ...input, snapshot: { ...snapshot, player } }, execution, goalId, trainingStep => resolve(trainingStep, goalId, chain), candidateFor, budget.reserve);
         if (encounter) {
           const byGoal = frames.get(step) ?? new Map<string, TacticalFrame>();
-          byGoal.set(goalId, encounter);
+          const fought = { ...encounter, own: plan };
+          byGoal.set(goalId, fought);
           frames.set(step, byGoal);
-          return encounter;
+          return fought;
         }
         if (!assessment.unassessedFights.length) action = prepare(false) ?? check(step, goalId, 'Verify a safe, feasible combat preparation strategy');
       }
@@ -169,7 +172,7 @@ export function createTacticalResolver(input: TacticalInput) {
       : { step: execution, plan, readiness, budget, action };
     // Training for the step does not replace its own shopping: The Curse of Arrav was shown an hour too short while Ranged was trained.
     const own = child && input.preparationTime?.({ step: execution, plan, readiness, budget, action: null });
-    const frame: TacticalFrame = { ...base, preparationMinutes: child ? own && child.preparationMinutes ? sumMinutes([child.preparationMinutes, own]) : child.preparationMinutes
+    const frame: TacticalFrame = { ...base, own: plan, preparationMinutes: child ? own && child.preparationMinutes ? sumMinutes([child.preparationMinutes, own]) : child.preparationMinutes
       : action ? input.preparationTime?.(base) ?? null : noTime() };
     const byGoal = frames.get(step) ?? new Map<string, TacticalFrame>();
     byGoal.set(goalId, frame);

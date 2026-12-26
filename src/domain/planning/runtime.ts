@@ -135,7 +135,7 @@ export const withKitCoins = (ways: readonly WayToWin[], cash: number, rate: numb
 /** `time` ranks the setups and goals, `shownToWin` is what the player reads (ObjectiveEvaluation.ahead). */
 type ToWin = { time: Minutes; share: number; wasted: number; ways: WayToWin[] } | null;
 /** How many of the next goals one visit buys for. */
-const STOCK_GOALS = 5;
+const STOCK_GOALS = 6;
 const toWinMemo = new WeakMap<PriceView, Map<string, ToWin>>();
 const shareMemo = new WeakMap<PriceView, Map<string, number>>();
 
@@ -358,21 +358,24 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     },
   });
   if (!decision || !origin || ironman !== false) return decision;
-  // One visit serves several quests: before leaving, buy here what the next goals need. A trip for each quest took 30 h of the Members route.
+  // One visit serves several quests: before leaving, buy here what this goal needs after its training, and what the next goals need.
+  // Trips for each of these took 30 h of the Members route.
   const own = decision.activeAction, here = (p?: WorldPoint) => !!p && p.plane === origin.plane && Math.max(Math.abs(p.x - origin.x), Math.abs(p.y - origin.y)) <= HERE_TILES;
-  if (own.kind === 'EARN' || own.kind === 'VERIFY' || own.kind === 'MANUAL_WAIT' || (own.kind === 'BUY' && here(own.destination))) return decision;
+  // Only when this place has nothing left for the plan itself: while kit is put on, more of it may still have to be bought.
+  if (['EARN', 'EQUIP', 'VERIFY', 'MANUAL_WAIT'].includes(own.kind) || (own.kind === 'BUY' && here(own.destination))) return decision;
   const inHand = stepOf.get(own.stepId ?? ''), coins = inHand ? tactical.resolve(inHand, decision.objectiveId).budget.spendable ?? 0 : 0;
-  const next = (decision.candidates ?? []).filter(row => row.id !== decision.objectiveId && row.action !== 'VERIFY' && row.action !== 'MANUAL_WAIT').slice(0, STOCK_GOALS);
+  // The choice leads the candidates.
+  const next = (decision.candidates ?? []).filter(row => row.action !== 'VERIFY' && row.action !== 'MANUAL_WAIT').slice(0, STOCK_GOALS);
   for (const { id } of next) {
     const goal = catalogue.find(quest => quest.id === id), step = goal && stepOf.get(snapshot.quests[id]?.stepId ?? goal.stepIds[0]);
-    const found = step && purchaseHere(tactical.resolve(step, id).plan, coins, origin);
+    const frame = step && tactical.resolve(step, id), found = frame && purchaseHere(frame.own ?? frame.plan, coins, origin);
     if (!found) continue;
     const { line, price, pieces } = found, { trains: _trains, kit: _kit, ...rest } = own;
     return { ...decision, activeAction: {
       ...rest, id: `${id}:BUY:${line.key}`, kind: 'BUY', goalId: id, title: `Get ${line.name}`, feasibility: 'READY', prerequisites: [], expectedEffects: [],
       completionEvidence: [{ source: 'Shared readiness and physical stock allocation', snapshotRevision: snapshot.scope.snapshotRevision, predicate: `${line.name} in your bag` }],
       time: noTime(), gpCost: { amount: price, pieces, confidence: 'MEDIUM', source: line.action?.purchase?.source ?? 'Shared acquisition quote' },
-      destination: origin, reasons: [`You are where it is sold, and ${id} needs it later: this saves a trip`],
+      destination: origin, reasons: [`${id} needs it later, and it is sold where you are: this saves a trip`],
     } };
   }
   return decision;
