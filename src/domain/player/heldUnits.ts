@@ -1,4 +1,5 @@
 // How much of an item the player has, in its requirement's units (potions by dose).
+import { ownedRow } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { heldOf, type Held, type PlayerState } from './playerState';
 import { doseKind, doseName } from '../items/doseKind';
@@ -21,7 +22,7 @@ export function heldUnits(
 ): HeldUnits {
   const kind = doseKind(name);
   if (!kind) return { ...heldOf(s, name, manualKey), unit: 'piece' };
-  const records = DOSE_SIZES.map((size) => ({ size, o: s.owned?.items.get(nameKey(doseName(kind.base, size))) }));
+  const records = DOSE_SIZES.map((size) => ({ size, o: ownedRow(s.owned, nameKey(doseName(kind.base, size))) }));
   // The game reports every size together (ItemCounts.report); a size it did not report is not "none" but "not counted".
   const reported = records.every((r) => r.o !== undefined);
   const bankReported = s.bankSeen && records.every((r) => r.o?.bank !== undefined);

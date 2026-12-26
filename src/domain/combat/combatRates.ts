@@ -224,7 +224,8 @@ function meleeStandIn(state: PlayerState, skill: string): GearPiece | null {
   const levels = Object.fromEntries(Object.entries(state.levels).flatMap(([k, v]) => v.known ? [[k, v.value]] : []));
   const owned = (p: GearPiece) => { const i = state.owned?.items.get(nameKey(p.name)); return (i?.carried ?? 0) + (i?.bank ?? 0) > 0; };
   const lv = levels as unknown as Levels, quests = state.quests.known ? new Set(state.quests.value) : undefined;
-  return [...trainingWeapons(lv, state.mode, quests).filter(owned), ...ownedExtras(state.owned, lv, state.mode, quests).filter((p) => p.slot === 'weapon' && trainsWith(p, skill))]
+  return [...trainingWeapons(lv, state.mode, quests).filter(owned), ...ownedExtras(state.owned, lv, state.mode, quests).filter((p) => p.slot === 'weapon')]
+    .filter((p) => trainsWith(p, skill))
     .map((p) => ({ p, dps: meleeValue(levelsOf(levels), p, null) })).sort((a, b) => b.dps - a.dps)[0]?.p ?? null;
 }
 

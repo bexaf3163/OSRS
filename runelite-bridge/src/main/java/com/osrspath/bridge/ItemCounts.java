@@ -227,6 +227,20 @@ final class ItemCounts
 		return id != null ? byId.getOrDefault(id, 0) : byName.getOrDefault(ActiveTarget.nameKey(name), 0);
 	}
 
+	/** One held item by its comparison key: exact counts only, as the whole bank is listed after every change. */
+	static Map<String, Object> held(String name, String key, ItemCounts carried, ItemCounts noted, ItemCounts bank)
+	{
+		Map<String, Object> row = new java.util.LinkedHashMap<>();
+		row.put("name", name);
+		row.put("exactCarried", carried.byName.getOrDefault(key, 0));
+		row.put("exactNoted", noted.byName.getOrDefault(key, 0));
+		if (bank != null)
+		{
+			row.put("exactBank", bank.byName.getOrDefault(key, 0));
+		}
+		return row;
+	}
+
 	/** Additive wire contract: old clients keep substituted counts; new clients read exact physical quantities. */
 	static Map<String, Object> report(String name, Integer id, ItemCounts carried, ItemCounts noted, ItemCounts bank)
 	{

@@ -1,6 +1,7 @@
 // The training advice in words: rates, hours and why a method was picked.
 import type { MethodView, TimeEstimate, TrainingMethod } from './trainingRouter';
-import { hoursText, type ToolUpgrade } from './toolUpgrade';
+import { hoursText } from '../text/format';
+import type { ToolUpgrade } from './toolUpgrade';
 import { toolUse } from '../items/toolTiers';
 
 const fmtK = (n: number) => (n >= 1000 ? `${Math.round(n / 1000)}k` : String(n));

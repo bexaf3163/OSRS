@@ -106,9 +106,9 @@ describe('the single player state', () => {
   });
 
   it('snapshots: changes of levels, items, coins and quests; "unknown → known" is not a gain', () => {
-    const a = state({ stats: { defence: 27 }, owned: owned({ Lobster: { carried: 5 } }, false), gear: gear({ coins: 850 }), questsDone: [] });
+    const a = state({ stats: { defence: 27 }, owned: owned({ Lobster: { carried: 5 }, 'Rune full helm': { carried: 0 } }, false), gear: gear({ coins: 850 }), questsDone: [] });
     const b = state({
-      stats: { defence: 30 }, owned: owned({ Lobster: { carried: 8 }, 'Rune full helm': { carried: 1 } }, false),
+      stats: { defence: 30 }, owned: owned({ Lobster: { carried: 8 }, 'Rune full helm': { carried: 1 }, 'Steel bar': { carried: 9 } }, false),
       gear: gear({ coins: 2150 }), questsDone: ['Dragon Slayer I'],
     });
     const d = diffPlayerState(a, b);
@@ -116,6 +116,8 @@ describe('the single player state', () => {
     expect(d).toContainEqual({ kind: 'COINS', where: 'bag', from: 850, to: 2150 });
     expect(d).toContainEqual({ kind: 'ITEM', name: 'Lobster', from: 5, to: 8 });
     expect(d).toContainEqual({ kind: 'ITEM', name: 'Rune full helm', from: 0, to: 1 });
+    // The plugin had not counted the bars before.
+    expect(d.some((c) => c.kind === 'ITEM' && c.name === 'Steel bar')).toBe(false);
     expect(d).toContainEqual({ kind: 'QUEST', name: 'Dragon Slayer I' });
     expect(diffPlayerState(a, a)).toEqual([]);
     expect(diffPlayerState(null, a)).toEqual([]);

@@ -40,7 +40,7 @@ export function projectedProcurementState(snapshot: PlanningSnapshot, projection
   }
   const state: PlayerState = { ...snapshot.player, levels, manual: {},
     // Total physical quantities only. Their bag/bank locations are intentionally unavailable to execution.
-    equipment: {}, equipmentItems: [], equipmentKnown: false, owned: { bankSeen: true, items }, bankSeen: true,
+    equipment: {}, equipmentItems: [], equipmentKnown: false, owned: { bankSeen: true, items, ...(resources.complete ? { complete: true as const } : {}) }, bankSeen: true,
     coins: { bag: { known: true, value: resources.gp.floor, source: 'profile' },
       bank: resources.gp.complete ? { known: true, value: 0, source: 'profile' } : { known: false } },
     quests: snapshot.player.quests.known ? { known: true, value: [...new Set([...snapshot.player.quests.value, ...projection.completed])], source: 'profile' } : snapshot.player.quests,
@@ -121,7 +121,7 @@ export function observedResources(snapshot: PlanningSnapshot): ConditionalResour
   const worn = wornItemsOf(player);
   const surviving = worn ? Object.fromEntries([...new Set(worn.map(item => nameKey(item.name)))].map(key => [key,
     countWorn(worn, name => nameKey(name) === key).count])) : null;
-  return { items, gp: { floor: cashKnown ? cash.amount! : 0, complete: cashKnown && cash.complete },
+  return { ...(player.owned?.complete && player.owned.bankSeen ? { complete: true as const } : {}), items, gp: { floor: cashKnown ? cash.amount! : 0, complete: cashKnown && cash.complete },
     position: player.position.known ? player.position.value : null, worn: surviving };
 }
 
@@ -155,7 +155,7 @@ export function projectResources(before: ConditionalResources, changes: readonly
       deltas.set(key, { delta, spent, uncertain: Boolean(previous?.uncertain || item.uncertain), atLeast: Math.max(previous?.atLeast ?? 0, item.atLeast ?? 0) });
     }
     for (const [key, { delta, spent, uncertain, atLeast }] of deltas) {
-      const prior = items[key] ?? unread(), floor = Math.max(prior.floor + delta, atLeast);
+      const prior = items[key] ?? { floor: 0, complete: before.complete ?? false }, floor = Math.max(prior.floor + delta, atLeast);
       if (!validQuantity(prior) || !validCount(floor) || spent > prior.floor) return null;
       if (worn?.[key]) {
         // Unworn stock is used first. A consumed original cannot become worn again through a later purchase/reward of the same name.
@@ -171,5 +171,5 @@ export function projectResources(before: ConditionalResources, changes: readonly
       position = { x, y, plane };
     }
   }
-  return { items, gp, position, ...(worn !== undefined ? { worn } : {}) };
+  return { ...(before.complete ? { complete: true as const } : {}), items, gp, position, ...(worn !== undefined ? { worn } : {}) };
 }

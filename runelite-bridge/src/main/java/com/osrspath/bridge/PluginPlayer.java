@@ -35,7 +35,6 @@ import net.runelite.api.events.WidgetLoaded;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.RuneLite;
-import net.runelite.client.game.ItemStats;
 import net.runelite.client.util.Text;
 
 /** Levels; Bag, bank and exchange: a section of {@link OsrsPathBridgePlugin}, which owns the injected services and the state the sections share. */
@@ -58,8 +57,7 @@ final class PluginPlayer
 	static final long BANK_SAVE_GAP_MS = 3_000;
 
 	private final Map<Integer, String> itemNames = new HashMap<>();
-	/** Display names of wearable items by ID, "" for the others. */
-	private final Map<Integer, String> wearableNames = new HashMap<>();
+	private final Map<Integer, String> displayNames = new HashMap<>();
 
 	private Set<Integer> wantedIds = Collections.emptySet();
 
@@ -532,7 +530,7 @@ final class PluginPlayer
 		plugin.exchange = ItemCounts.EMPTY;
 	}
 
-	/** How many of the items the app asks about: the departure check, the variant conditions and the shopping list. */
+	/** How many of the items the app asks about (departure check, variant conditions, shopping list), and everything else the account holds. */
 	List<Map<String, Object>> ownedReport()
 	{
 		Map<String, Map<String, Object>> out = new LinkedHashMap<>();
@@ -575,39 +573,13 @@ final class PluginPlayer
 				report(out, stored, name, null);
 			}
 		}
-		// The app knows the bonuses of all gear, so an owned Abyssal whip counts without being asked for by name.
-		for (int id : ItemCounts.sum(plugin.carried, stored).idCounts().keySet())
+		// The app plans training, food, gear and travel from the whole bank: a Members route alone names 495 items, more than it may ask about.
+		for (int id : ItemCounts.sum(plugin.carried, plugin.noted, stored).idCounts().keySet())
 		{
-			String name = wearableName(id);
-			if (!name.isEmpty())
-			{
-				report(out, stored, name, null);
-			}
+			String name = displayNames.computeIfAbsent(id, k -> plugin.itemManager.getItemComposition(k).getName());
+			out.computeIfAbsent(itemName(id), key -> ItemCounts.held(name, key, plugin.carried, plugin.noted, stored));
 		}
 		return new ArrayList<>(out.values());
-	}
-
-	/** RuneLite loads its item data after the start; without it a missing item proves nothing. */
-	boolean gearDataReady()
-	{
-		return plugin.itemManager.getItemStats(ItemID.BRONZE_DAGGER) != null;
-	}
-
-	private String wearableName(int id)
-	{
-		String known = wearableNames.get(id);
-		if (known != null)
-		{
-			return known;
-		}
-		ItemStats stats = plugin.itemManager.getItemStats(id);
-		String name = stats != null && stats.isEquipable() ? plugin.itemManager.getItemComposition(id).getName() : "";
-		// RuneLite loads its item data after the start, so an item without data is asked about again.
-		if (stats != null)
-		{
-			wearableNames.put(id, name);
-		}
-		return name;
 	}
 
 	/**

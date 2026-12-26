@@ -24,6 +24,8 @@ export interface OwnedState {
   bankSavedAt?: number;
   /** The plugin listed all owned gear, so a wearable item without a row is not owned. */
   wearables?: true;
+  /** The plugin listed everything the account holds, so any item without a row is not owned (plugin 2.301.0). */
+  complete?: true;
   /** By the key nameKey(name). */
   items: Map<string, OwnedItem>;
 }
@@ -43,7 +45,7 @@ export function parseAmount(amount: string | number): number | null {
 /** Parsing of the OWNED event from the plugin; junk is dropped. */
 export function parseOwned(e: unknown): OwnedState | null {
   if (!e || typeof e !== 'object') return null;
-  const { bankSeen, items, bankSavedAt, wearables } = e as { bankSeen?: unknown; items?: unknown; bankSavedAt?: unknown; wearables?: unknown };
+  const { bankSeen, items, bankSavedAt, wearables, complete } = e as { bankSeen?: unknown; items?: unknown; bankSavedAt?: unknown; wearables?: unknown; complete?: unknown };
   if (!Array.isArray(items)) return null;
   const map = new Map<string, OwnedItem>();
   for (const raw of items) {
@@ -65,12 +67,12 @@ export function parseOwned(e: unknown): OwnedState | null {
     });
   }
   const saved = typeof bankSavedAt === 'number' && Number.isFinite(bankSavedAt) && bankSavedAt > 0 ? bankSavedAt : undefined;
-  return { bankSeen: bankSeen === true, ...(saved !== undefined ? { bankSavedAt: saved } : {}), ...(wearables === true ? { wearables } : {}), items: map };
+  return { bankSeen: bankSeen === true, ...(saved !== undefined ? { bankSavedAt: saved } : {}), ...(wearables === true ? { wearables } : {}), ...(complete === true ? { complete } : {}), items: map };
 }
 
 /** What the plugin counted of an item; undefined when it counted none of that name and cannot vouch for it. */
 export function ownedRow(owned: OwnedState | null | undefined, key: string): OwnedItem | undefined {
-  return owned?.items.get(key) ?? (owned?.wearables && isWearable(key) ? { name: key, carried: 0, noted: 0, ...(owned.bankSeen ? { bank: 0 } : {}) } : undefined);
+  return owned?.items.get(key) ?? (owned?.complete || (owned?.wearables && isWearable(key)) ? { name: key, carried: 0, noted: 0, ...(owned.bankSeen ? { bank: 0 } : {}) } : undefined);
 }
 
 /** The player's total: bag, banknotes and the bank (if it was opened). */

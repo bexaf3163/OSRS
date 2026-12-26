@@ -64,7 +64,7 @@ describe('canonical decision and source isolation', () => {
     // Its own fight's skills take 30 min less when they are trained together.
     const rows = decide(snapshot(), model)!.candidates!;
     expect(rows.find(row => row.id === 'long')!.minutes).toBe(610);
-    expect(rows.find(row => row.id === 'short')).toMatchObject({ minutes: 20, verdict: expect.stringMatching(/about 7\d\d min to finish the open quests/) });
+    expect(rows.find(row => row.id === 'short')).toMatchObject({ minutes: 20, verdict: expect.stringMatching(/about 1[23] h to finish the open quests/) });
   });
 
   it('prefers a ready early Members quest within the margin of the fastest route', () => {

@@ -4,6 +4,7 @@ import { coherentSkillXp, levelForXp, xpForLevel } from '../player/xp';
 import { observedResources, projectResources } from './resources';
 import { nameKey } from '../items/itemKey';
 import { isWornGear } from '../items/reusable';
+import { hoursText } from '../text/format';
 import { sameSession } from './scope';
 import { questCatalogue } from './catalogue';
 
@@ -223,8 +224,15 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   const ordered = [chosen, ...scored.filter(row => row !== chosen)];
   // Every order still has the training for the later fights to do; fights share it, so only the longest one is added.
   const later = Math.max(0, ...scored.map(row => (row.estimate && row.value.ahead?.(row === chosen).shown) || 0));
-  const total = (row: typeof chosen) => row.estimate ? Math.round(row.estimate.typical + later - (row.value.together?.(row === chosen) ?? 0)) : null;
-  const least = Math.min(...scored.filter(row => !priority(row.value)).map(row => total(row) ?? Infinity));
+  const total = (row: typeof chosen, estimate = row.estimate) => estimate ? Math.round(estimate.typical + later - (row.value.together?.(row === chosen) ?? 0)) : null;
+  // Outside the beam a row has only the one-step estimate, about 10% higher: next to the choice's lower one it read 80 h too slow.
+  const gap = (row: typeof chosen) => {
+    const both = row.followingObjectiveId && chosen!.followingObjectiveId;
+    const [mine, choice] = [row, chosen!].map(r => total(r, both ? r.estimate : r.oneStep));
+    return mine !== null && choice !== null ? mine - choice : null;
+  };
+  const span = (minutes: number) => hoursText(minutes / 60);
+  const least = Math.min(...scored.filter(row => !priority(row.value)).map(row => gap(row) ?? 0));
   const candidates = ordered.map((row, index): CandidateRow => {
     const parts = Object.entries(row.value.cost) as [string, Minutes | null][];
     const unknown = parts.filter(([, m]) => !validMinutes(m)).map(([key]) => key);
@@ -237,18 +245,19 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
         : row === incumbent && row !== scored[0] ? 'Chosen: current objective kept; nothing else is clearly faster'
         : row === preferred ? 'Chosen: an early Members quest, or one it needs, within ' + Math.round(EARLY_MARGIN * 100) + '% of the fastest route'
         : priority(row.value) > 0 ? `Chosen: no objective is ready to do yet. First: ${row.value.activeAction.title}`
-        : total(row) !== null ? total(row)! > least ? `Chosen: about ${total(row)} min to finish the open quests; a longer goal first would save only ${total(row)! - least} min`
-          : `Chosen: lowest known total time (about ${total(row)} min to finish the open quests)`
-        : comparableUnmeasured ? `Chosen: lowest known time (about ${Math.round(row.expression!.known.typical)} min); unmeasured quests are assumed to cost the same either way`
-        : `Chosen with no full time comparison: fewest unknown parts (${row.expression?.unresolved.length ?? 'all'}), then the lowest known minimum (about ${knownMinutes} min)`)
+        : total(row) !== null ? least < 0 ? `Chosen: about ${span(total(row)!)} to finish the open quests; a longer goal first would save only ${span(-least)}`
+          : `Chosen: lowest known total time (about ${span(total(row)!)} to finish the open quests)`
+        : comparableUnmeasured ? `Chosen: lowest known time (about ${span(row.expression!.known.typical)}); unmeasured quests are assumed to cost the same either way`
+        : `Chosen with no full time comparison: fewest unknown parts (${row.expression?.unresolved.length ?? 'all'}), then the lowest known minimum (about ${span(knownMinutes)})`)
       : priority(row.value) > priority(chosen.value) ? `${row.value.activeAction.kind === 'MANUAL_WAIT' ? 'Blocked' : 'Needs a check first'}: ${row.value.activeAction.title}`
-      : total(row) !== null && total(chosen) !== null && total(row)! < total(chosen)! ? `Saves only ${total(chosen)! - total(row)!} min in total, but takes about ${knownMinutes} min before the other quests`
-      : total(row) !== null && total(chosen) !== null ? `Slower: about ${total(row)} min in total, against ${total(chosen)} min`
+      : gap(row) === 0 ? `Same total time as the choice; ranked lower by its own time (about ${span(knownMinutes)})`
+      : gap(row) !== null && gap(row)! < 0 ? `Saves only ${span(-gap(row)!)} in total, but takes about ${span(knownMinutes)} before the other quests`
+      : gap(row) !== null ? `Slower: about ${span(gap(row)!)} more in total`
       : comparableKnown(row.expression, chosen.expression) && Math.round(row.expression!.known.typical) === Math.round(chosen.expression!.known.typical)
-        ? `Same known total as the choice (about ${Math.round(row.expression!.known.typical)} min); ranked lower by its own time (${unknown.length ? `unknown ${unknownWords}` : `${knownMinutes} min`})`
-      : comparableKnown(row.expression, chosen.expression) ? `Slower on the known part: about ${Math.round(row.expression!.known.typical)} min against ${Math.round(chosen.expression!.known.typical)} min (unmeasured parts assumed equal)`
+        ? `Same known total as the choice (about ${span(row.expression!.known.typical)}); ranked lower by its own time (${unknown.length ? `unknown ${unknownWords}` : span(knownMinutes)})`
+      : comparableKnown(row.expression, chosen.expression) ? `Slower on the known part: about ${span(row.expression!.known.typical)} against ${span(chosen.expression!.known.typical)} (unmeasured parts assumed equal)`
       : unranked.includes(row) ? `Time unknown: ${unknownWords || 'later quests'}`
-      : `Time unknown: ${unknownWords || 'later quests'}; known part about ${knownMinutes} min`;
+      : `Time unknown: ${unknownWords || 'later quests'}; known part about ${span(knownMinutes)}`;
     const laterUnknown = [...new Set((row.expression?.unresolved ?? []).map(term => term.replace(/:branch\d+/g, '')))];
     return { id: row.value.objectiveId, action: row.value.activeAction.kind, minutes: unknown.length ? null : knownMinutes, knownMinutes, unknown, laterUnknown, xp, rank: index + 1, verdict };
   });

@@ -5,6 +5,9 @@ export function plural(n: number, one: string, many: string): string {
   return n === 1 ? one : many;
 }
 
+/** "25 min", "1.5 h": hours as the app writes them. */
+export const hoursText = (h: number) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : `${h < 10 ? Math.round(h * 10) / 10 : Math.round(h)} h`);
+
 const MAX_TEXT = 200;
 /** A string no longer than the plugin's limit: cut at a word, with an ellipsis. */
 export function clipText(s: string, max = MAX_TEXT): string {

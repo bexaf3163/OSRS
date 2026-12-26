@@ -8,7 +8,7 @@
 
 import type { Step } from '../../types';
 import type { QuestInstruction } from '../../services/runeliteBridge';
-import type { OwnedState } from '../items/checklist';
+import { ownedRow, type OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { isInstancedPoint, isOverworld } from '../travel/instances';
 import { stepPlaces } from '../travel/stepPlaces';
@@ -142,7 +142,7 @@ const counted = (items: readonly GearItem[] | null | undefined, name: string) =>
 function haveOf(name: string, need: number, gear: GearState | null, owned: OwnedState | null | undefined): number | null {
   if (!gear) return null;
   const onHand = counted(gear.inventory, name) + counted(gear.equipment, name);
-  const bank = owned?.bankSeen ? owned.items.get(nameKey(name))?.bank : undefined;
+  const bank = owned?.bankSeen ? ownedRow(owned, nameKey(name))?.bank : undefined;
   if (typeof bank === 'number') return onHand + bank;
   return onHand >= need ? onHand : null;
 }
@@ -234,7 +234,7 @@ export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
     const source = buy > 0 ? inp.sourceOf?.(name, buy) ?? null : null;
     // Bag and bank apart: what the bank holds and the bag does not is a withdrawal on the same trip, not "already there".
     const inBag = inp.gear ? counted(inp.gear.inventory, name) + counted(inp.gear.equipment, name) : null;
-    const banked = inp.owned?.bankSeen ? inp.owned.items.get(nameKey(name))?.bank : undefined;
+    const banked = inp.owned?.bankSeen ? ownedRow(inp.owned, nameKey(name))?.bank : undefined;
     const covered = CHRONICLE?.charges && name === CHRONICLE.charges.item ? inp.chronicleCharges ?? 0 : 0;
     items.push({
       name, need: e.need, have, buy, certain: have !== null, source,

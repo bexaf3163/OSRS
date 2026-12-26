@@ -31,6 +31,17 @@ public class ItemOwnershipContractTest
 	}
 
 	@Test
+	public void heldItemHasExactCountsAndAnUnreadBankIsLeftOut()
+	{
+		ItemCounts bag = new ItemCounts();
+		bag.add(1511, "logs", 3);
+		ItemCounts bank = new ItemCounts();
+		bank.add(1511, "logs", 500);
+		assertEquals(java.util.Map.of("name", "Logs", "exactCarried", 3, "exactNoted", 0, "exactBank", 500), ItemCounts.held("Logs", "logs", bag, ItemCounts.EMPTY, bank));
+		assertEquals(java.util.Map.of("name", "Logs", "exactCarried", 3, "exactNoted", 0), ItemCounts.held("Logs", "logs", bag, ItemCounts.EMPTY, null));
+	}
+
+	@Test
 	public void physicalCountsAndLegacyFieldsMatchTheSharedWireFixtures()
 	{
 		Gson gson = new Gson();

@@ -45,6 +45,8 @@ export interface ActionCost {
 }
 export interface ResourceQuantity { floor: number; complete: boolean }
 export interface ConditionalResources {
+  /** The whole bank was read, so an item that is not listed is not owned. */
+  complete?: true;
   items: Readonly<Record<string, ResourceQuantity>>;
   gp: ResourceQuantity;
   /** Observed starting position or a conditional post-action destination; never arrival evidence. */

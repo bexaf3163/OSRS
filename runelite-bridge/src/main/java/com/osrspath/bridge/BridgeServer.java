@@ -316,9 +316,9 @@ public final class BridgeServer
 		reports.owned(bankSeen, items);
 	}
 
-	public void owned(boolean bankSeen, Long bankSavedAt, boolean wearables, List<Map<String, Object>> items)
+	public void owned(boolean bankSeen, Long bankSavedAt, boolean complete, List<Map<String, Object>> items)
 	{
-		reports.owned(bankSeen, bankSavedAt, wearables, items);
+		reports.owned(bankSeen, bankSavedAt, complete, items);
 	}
 
 	public void setGear(Map<String, Object> value)

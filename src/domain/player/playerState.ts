@@ -372,11 +372,13 @@ export function diffPlayerState(prev: PlayerState | null, next: PlayerState): St
     const names = new Set([...prev.owned.items.keys(), ...next.owned.items.keys()]);
     let n = 0;
     for (const k of names) {
-      const a = prev.owned.items.get(k);
-      const b = next.owned.items.get(k);
-      const from = a ? (withBank ? total(a, true) : a.carried + a.noted) : 0;
-      const to = b ? (withBank ? total(b, true) : b.carried + b.noted) : 0;
-      if (from !== to && n++ < ITEM_CHANGE_LIMIT) out.push({ kind: 'ITEM', name: b?.name ?? a?.name ?? k, from, to });
+      const a = ownedRow(prev.owned, k);
+      const b = ownedRow(next.owned, k);
+      // An item the plugin starts or stops counting is no gain or loss, and coins have their own change.
+      if (!a || !b || k === 'coins') continue;
+      const from = total(a, withBank);
+      const to = total(b, withBank);
+      if (from !== to && n++ < ITEM_CHANGE_LIMIT) out.push({ kind: 'ITEM', name: b.name === k ? a.name : b.name, from, to });
     }
   }
   return out;

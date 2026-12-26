@@ -120,7 +120,7 @@ export function rateKeyOf(s: PlayerState): string {
   const quests = s.quests?.known ? part(s.quests.value, q => JSON.stringify([...q].sort())) : '?';
   const counts = s.equipmentItems ? part(s.equipmentItems, l => l.map(i => `${i.name}:${i.count ?? '?'}`).sort().join(',')) : '?';
   const manual = s.manual ? part(s.manual, m => JSON.stringify(Object.entries(m).sort(([a], [b]) => a.localeCompare(b)))) : '[]';
-  const full = [s.mode, s.equipmentKnown ? 1 : 0, s.bankSeen ? 1 : 0, lv, eq, items, cash.bag ?? '?', cash.bank ?? '?', quests, counts, manual].join('|');
+  const full = [s.mode, s.equipmentKnown ? 1 : 0, s.bankSeen ? 1 : 0, s.owned?.complete ? 1 : 0, lv, eq, items, cash.bag ?? '?', cash.bank ?? '?', quests, counts, manual].join('|');
   let id = stateIds.get(full);
   if (id === undefined) stateIds.set(full, id = `s${stateIds.size}`);
   stateKeys.set(s, id);

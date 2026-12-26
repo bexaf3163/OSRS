@@ -33,6 +33,9 @@ describe('gear that the plugin did not list', () => {
     expect(read({ wearables: false })).toBeNull();
     expect(read({})).toBeNull();
     expect(ownedTotal(parseOwned({ type: 'OWNED', bankSeen: true, wearables: true, items: [] }), 'Rope')).toBeNull();
+    // Plugin 2.301.0 lists everything held, so a missing row means none, also for potions, food and travel items.
+    expect(ownedTotal(parseOwned({ type: 'OWNED', bankSeen: true, complete: true, items: [{ name: 'Maple logs', exactCarried: 0, exactNoted: 0, exactBank: 40 }] }), 'Maple logs')).toBe(40);
+    expect(ownedTotal(parseOwned({ type: 'OWNED', bankSeen: true, complete: true, items: [] }), 'Rope')).toBe(0);
   });
 });
 

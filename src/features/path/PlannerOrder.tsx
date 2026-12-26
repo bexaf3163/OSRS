@@ -2,6 +2,7 @@
 // is not next, with its own minutes or the parts whose time is unknown; a low-confidence choice says it was not optimised. The
 // line under it says when the plan updates: the evidence that ends the current action, and the facts it always watches.
 import { Eyebrow } from '../../ledger';
+import { hoursText } from '../../domain/text/format';
 import type { PlannerRow } from '../../state/decision';
 
 const ROW_H = 56;
@@ -46,7 +47,7 @@ export function PlannerOrder({ rows, confidence, selectedId, onSelect, updatesWh
                   <span className="la-m planner-why">{row.verdict}</span>
                 </span>
                 {i === 0 && <span className="la-ypl" aria-hidden="true">YOU ARE HERE</span>}
-                {row.minutes !== null && <span className="la-qp">{row.minutes} MIN</span>}
+                {row.minutes !== null && <span className="la-qp">{hoursText(row.minutes / 60).toUpperCase()}</span>}
               </button>
             </li>
           ))}

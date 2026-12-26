@@ -330,7 +330,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // A copy of a bundle is left out: the bundles are trained for anyway.
   // The weapon advised with no amulet on is the same whichever amulet is worn: A Kingdom Divided swapped two amulets for good, as the
   // Dragon 2h sword was advised beside only one of them.
-  const steady = noNeck ? kitOf(noNeck.actions).filter((a) => a.slot === 'weapon') : [];
+  // Only beside a second owned amulet: offered to all, it made fresh F2P accounts buy scimitars early and take 2.5 h longer.
+  const wornNeck = gear.equipment!.find((p) => p.slot === 'amulet' || p.slot === 'neck');
+  const spareNeck = wornNeck && noNeck?.choices.some((a) => a.slot === 'neck' && a.how === 'wear' && a.item.name !== wornNeck.name);
+  const steady = spareNeck ? kitOf(noNeck!.actions).filter((a) => a.slot === 'weapon') : [];
   if (steady.length) kits.push(steady);
   const necks = neck && !gear.equipment!.some((p) => p.name === neck.item.name)
     ? [[], steady, ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))) : [];

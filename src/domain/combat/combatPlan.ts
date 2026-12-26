@@ -3,7 +3,7 @@
 // combatEstimate's; here only the choice of the opponent version, counting the food you own by its healing, and rounding.
 
 import type { Step } from '../../types';
-import type { OwnedState } from '../items/checklist';
+import { ownedRow, type OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import {
   CALIBRATED_KILLS, foeLabel, healsOf, observedFor, stepGoals, type Basis, type CombatEstimate, type Fights, type Range, type StepEstimateContext,
@@ -117,7 +117,7 @@ export function ownedFood(step: Pick<Step, 'itemsRequired' | 'itemsRecommended'>
   const parts: string[] = [];
   const kept: string[] = [];
   for (const name of [...new Map([item.nameEn, ...(item.anyOf ?? [])].map((n) => [nameKey(n), n])).values()]) {
-    const o = owned.items.get(nameKey(name));
+    const o = ownedRow(owned, nameKey(name));
     const raw = name === item.nameEn ? item.heals! : healsOf(name);
     if (raw === null) continue;
     const heals = effectiveHeal({ heals: raw }, hitpoints);

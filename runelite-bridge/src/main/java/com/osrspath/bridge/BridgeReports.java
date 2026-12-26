@@ -274,9 +274,9 @@ final class BridgeReports
 
 	/**
 	 * bankSavedAt: the bank was taken from the saved previous session (the write time), not read from the game now; null means read now.
-	 * wearables: the items include all owned gear, so a wearable item that is not listed is not owned.
+	 * complete: the items are everything the account holds, so an item that is not listed is not owned.
 	 */
-	public void owned(boolean bankSeen, Long bankSavedAt, boolean wearables, List<Map<String, Object>> items)
+	public void owned(boolean bankSeen, Long bankSavedAt, boolean complete, List<Map<String, Object>> items)
 	{
 		Map<String, Object> e = new LinkedHashMap<>();
 		e.put("type", "OWNED");
@@ -285,9 +285,9 @@ final class BridgeReports
 		{
 			e.put("bankSavedAt", bankSavedAt);
 		}
-		if (wearables)
+		if (complete)
 		{
-			e.put("wearables", true);
+			e.put("complete", true);
 		}
 		e.put("items", items);
 		if (e.equals(bridge.lastOwned))

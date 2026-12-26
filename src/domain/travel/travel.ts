@@ -214,6 +214,8 @@ export interface TravelInput {
   bankSeen: boolean;
   /** What the bank holds, by nameKey; null or absent means unknown. */
   bank?: ReadonlyMap<string, number> | null;
+  /** The bank list is whole: a thing it does not hold is not there. */
+  bankComplete?: boolean;
   /** The exchange price per piece by name; absent means no prices (an unknown price is never taken as zero). */
   priceOf?: (name: string) => number | undefined;
   /** A members account or world: false locks the members-only ways, null or absent means unknown. */
@@ -244,9 +246,9 @@ export const STAFF_NAMES: readonly string[] = TRANSPORT.staves.list.map((s) => s
 export const runeName = (rune: string): string => `${rune[0].toUpperCase()}${rune.slice(1)} rune`;
 
 /** How many of a thing the bank holds: null when the bank was not seen or the game did not report this thing (unknown is not zero). */
-function bankOf(inp: Pick<TravelInput, 'bankSeen' | 'bank'>, name: string): number | null {
+function bankOf(inp: Pick<TravelInput, 'bankSeen' | 'bank' | 'bankComplete'>, name: string): number | null {
   if (!inp.bankSeen || !inp.bank) return null;
-  return inp.bank.get(nameKey(name)) ?? null;
+  return inp.bank.get(nameKey(name)) ?? (inp.bankComplete ? 0 : null);
 }
 
 function teleportNeeds(t: Teleport, inp: TravelInput): { needs: Need[]; availability: Availability } {

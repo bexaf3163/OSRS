@@ -1,6 +1,6 @@
 // The food the player holds (bag, bank, worn alternatives) and how a step's food needs are covered from it.
 import { heldExact, type Held, type PlayerState } from './playerState';
-import type { OwnedItem } from '../items/checklist';
+import { ownedRow, type OwnedItem } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { FOODS, type Food } from '../../data/threats';
 import type { Step } from '../../types';
@@ -91,7 +91,7 @@ export function allocateFoodStock(
   if (!foodLines.length) return new Map();
   const names = new Set(foodLines.flatMap(line => [line.nameEn, ...(line.anyOf ?? [])]).map(nameKey));
   const items = new Map([...names].flatMap(key => {
-    const item = state.owned?.items.get(key);
+    const item = ownedRow(state.owned, key);
     return item ? [[key, { ...item }] as [string, OwnedItem]] : [];
   }));
   const pool = { ...state, manual: { ...state.manual }, owned: state.owned ? { ...state.owned, items } : null };

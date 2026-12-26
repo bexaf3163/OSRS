@@ -5,7 +5,7 @@ import type { PriceView } from '../market/quotes';
 import { toolUse } from '../items/toolTiers';
 import { preparationNeeds, type TrainingAdvice } from './trainingRouter';
 import { toolTierAt } from './stages';
-import { hoursText } from './toolUpgrade';
+import { hoursText } from '../text/format';
 
 const an = (name: string) => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 

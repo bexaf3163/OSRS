@@ -221,7 +221,7 @@ final class PluginTick
 		if (plugin.ownedDirty)
 		{
 			plugin.ownedDirty = false;
-			plugin.server.owned(plugin.bank != null, plugin.bank != null && plugin.bankFromSave ? plugin.bankSavedAt : null, plugin.player.gearDataReady(), plugin.player.ownedReport());
+			plugin.server.owned(plugin.bank != null, plugin.bank != null && plugin.bankFromSave ? plugin.bankSavedAt : null, true, plugin.player.ownedReport());
 		}
 		if (plugin.gearDirty)
 		{

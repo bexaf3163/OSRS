@@ -177,7 +177,7 @@ export function evaluatePreflight(items: PreflightItem[], owned: OwnedState, lev
     // A potion counts in doses across its four sizes, each potion by its own doses: a (3) and a (1) are 4.
     const dose = item.doses !== undefined ? doseKind(item.nameEn) : null;
     const all = dose
-      ? [1, 2, 3, 4].map((d) => ({ o: owned.items.get(nameKey(doseName(dose.base, d))), w: d }))
+      ? [1, 2, 3, 4].map((d) => ({ o: ownedRow(owned, nameKey(doseName(dose.base, d))), w: d }))
       : [...new Set([item.nameEn, ...(item.alt ?? [])].map(nameKey))]
         .filter((n) => usableAt(n, (skill) => levels?.[skill] ?? null, members))
         .map((n) => ({ o: ownedRow(owned, n), w: 1 }));

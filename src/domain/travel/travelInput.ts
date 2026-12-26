@@ -2,7 +2,7 @@
 
 import type { GameMode, PlayerStats } from '../../types';
 import type { GearState } from '../../services/runeliteBridge';
-import type { OwnedItem, OwnedState } from '../items/checklist';
+import { ownedRow, type OwnedItem, type OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import { NET, STAFF_NAMES, TRANSPORT, type ItemSource, type Point, type TravelInput } from './travel';
 
@@ -54,7 +54,7 @@ export function transportKey(gear: GearState | null, owned: OwnedState | null | 
   const names = [...transportWatch('members'), ...STAFF_NAMES];
   const carried = gear && (gear.equipment || gear.inventory) ? [...(gear.equipment ?? []), ...(gear.inventory ?? [])] : null;
   const have = carried === null ? '?' : names.map((n) => carried.filter((g) => g.name === n).reduce((s, g) => s + (g.count ?? 1), 0)).join(',');
-  const bank = owned?.bankSeen ? names.map((n) => owned.items.get(nameKey(n))?.bank ?? '?').join(',') : '?';
+  const bank = owned?.bankSeen ? names.map((n) => ownedRow(owned, nameKey(n))?.bank ?? '?').join(',') : '?';
   const coins = typeof gear?.coins === 'number' ? COIN_STEPS.filter((c) => gear.coins! >= c).length : '?';
   const banked = typeof gear?.bankCoins === 'number' ? COIN_STEPS.filter((c) => gear.bankCoins! >= c).length : '?';
   return `${have}|${bank}|${coins}|${banked}`;
@@ -105,7 +105,7 @@ export function travelInputOf(s: TravelInputSources): TravelInput {
     // What is worn, apart from the bag: a staff gives its runes only wielded. A plugin that sends no equipment list leaves it unknown.
     ...(s.gear ? { worn: s.gear.equipment ?? null } : {}),
     ...(s.chronicleCharges !== undefined ? { chronicleCharges: s.chronicleCharges } : {}),
-    bank: s.owned?.bankSeen ? bankReport(s.owned.items.values(), s.gear?.bankCoins) : null,
+    bank: s.owned?.bankSeen ? bankReport(s.owned.items.values(), s.gear?.bankCoins) : null, bankComplete: s.owned?.complete,
     priceOf: s.priceOf, members: s.mode === 'members', homeCooldownSec: s.homeCooldownSec ?? null,
     ...(s.fairyRings === undefined ? {} : { fairyRings: s.fairyRings }),
     homeCooldownKnown: s.homeCooldownKnown === true,
