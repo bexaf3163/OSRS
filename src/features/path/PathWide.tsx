@@ -155,6 +155,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
           {decision ? <DecisionReasons decision={decision} />
             : <p className="muted">{pending ? PLAN_PENDING : 'Connect RuneLite and log in, or open a quest from the Journal.'}</p>}
           </>}
+          <Welcome />
           <HerbRunCard />
         </div></Page>
       ) : <CockpitWorkspace

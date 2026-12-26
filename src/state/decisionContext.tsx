@@ -10,6 +10,7 @@ import { useStore } from './store';
 import { useBridge } from './bridge';
 import { usePlayerState } from './playerStateContext';
 import { usePriceView } from './hooks/usePriceView';
+import { quoteStore } from '../services/quoteStore';
 import { useTradeRestriction } from './hooks/useTradeRestriction';
 import { usePlanningIntent } from './planningIntent';
 import { buildPlanningSnapshot, manualMarks } from '../domain/planning/snapshot';
@@ -110,7 +111,7 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
     return { rateFor, levelled, gather: gatherOne };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [material]);
-  const planned = useMemo((): DecisionValue & { missed: readonly Leg[] } => {
+  const plan = (): Planned => {
     if (!snapshot) return { decision: null, window: [], missed: [] };
     // A few steps keep the start of the legs: a new tile every 2 s would be a new search each time.
     const here = snapshot.player.position.known ? snapshot.player.position.value : null;
@@ -142,14 +143,22 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
       decision, missed: [...missed.values()],
       window: decision && current ? planningWindow({ snapshot, decision, current, catalogue: questCatalogue, steps }) : [],
     };
-  }, [snapshot, answers, rateFor, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
-  // A plan still waiting for walking times is a guess: it must not become the objective the next one keeps.
-  const settled = useRef(false);
+  };
+  const [planned, setPlanned] = useState<Planned>(NOT_PLANNED), settled = useRef(false);
+  // Planned after the page is drawn: facts that arrive together (food picks, prices) share one pass.
   useEffect(() => {
-    if (!planned.decision || planned.missed.length) return;
-    previous.current = planned.decision;
-    settled.current ||= snapshot!.player.position.known;
-  }, [planned, snapshot]);
+    const timer = setTimeout(() => {
+      const next = plan();
+      // A plan still waiting for walking times is a guess: it must not become the objective the next one keeps.
+      if (next.decision && !next.missed.length) {
+        previous.current = next.decision;
+        settled.current ||= snapshot!.player.position.known;
+      }
+      setPlanned(next);
+    }, prices.at === null && quoteStore.getState().loading ? PRICES_MS : 0);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [snapshot, answers, rateFor, levelled, teleports, gather, bridge.accountType, steps, progress, prices, trade.state, intent, readOnly, waits]);
   useEffect(() => { legTimes.want(planned.missed, () => setAnswers(n => n + 1)); }, [planned.missed]);
   // At the start that guess showed another quest for 1 to 2 s, in the game too.
   const value = planned.missed.length && !settled.current ? NO_DECISION : planned;
@@ -162,7 +171,11 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
 }
 
 const legTimes = createLegTimes();
+type Planned = DecisionValue & { missed: readonly Leg[] };
 const NO_DECISION: DecisionValue = { decision: null, window: [], pending: true };
+const NOT_PLANNED: Planned = { ...NO_DECISION, missed: [] };
+/** How long the first plan waits for prices that are still loading. */
+const PRICES_MS = 1500;
 /** How far the player walks before the plan's legs start from the new place (about 10 s of running). */
 const START_TILES = 32;
 const samePoint = (a: WorldPoint, b: WorldPoint) => a.x === b.x && a.y === b.y && a.plane === b.plane;
