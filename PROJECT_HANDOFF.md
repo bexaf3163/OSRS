@@ -209,7 +209,7 @@ Record versions, account mode, facts, expected and actual result and evidence as
 
 Each batch releases after all gates and its Go threshold; live acceptance follows on the published Portable; re-run `npm run perf` and `check-structure` after it. Caches and context selectors (R3, R4, R8) wait until per-update script time passes 50 ms.
 
-Rejected after measuring: deferred PathWide scroll, lazy pages, V8 code cache, domain barrels, parallel Java renders, CSS split. The React hooks lint findings are deliberate. Ask the owner before deleting `docs/` `OWNER_ARMOUR_PRICING_DATES_REQUEST.md`, `CODEX_ROUTE_CONTINUATION_REVIEW.md`, `route-reorder-proposal.md`, `readiness.md`, `inventory-cleanup.md`. Keep 10 newest releases; tags stay.
+Rejected after measuring: deferred PathWide scroll, lazy pages, V8 code cache, domain barrels, parallel Java renders, CSS split. The React hooks lint findings are deliberate. Ask the owner before deleting `docs/` files. Keep 10 newest releases; tags stay.
 
 ## Completed baseline — preserve, do not redo
 
