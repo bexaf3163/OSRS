@@ -220,10 +220,13 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     else terms.push(term(adapters.remainingPreparation(unfinished, projection), `joint-preparation:branch${branch(projection)}`));
     // The observed levels split a combat target, so every branch of a turn asks for the same melee targets and reuses their forecasts.
     const targets = viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s)), from = attackFirst(projection, targets, level(projection, 'attack'));
+    // Every order finishes these quests, so training left for later may use what they open. Counted at today's spots, a 30 min quest
+    // before Perilous Moons (the Sulphur Naguas) looked 26 h slower.
+    const opened = unfinished.map(q => ({ kind: 'quest' as const, questId: q.id, afterSuccessOnly: true as const }));
     for (const [skill, target] of Object.entries(targets)) {
       const xp = projection.xp[skill];
       // Herblore is trained after Druidic Ritual, which is counted above: without it no order but the one that starts with it had a time.
-      const at = skillQuests(skill).reduce((p, id) => projectSuccess(p, byId.has(id) ? effectsOf(byId.get(id)!) : []), from(skill));
+      const at = projectSuccess(skillQuests(skill).reduce((p, id) => projectSuccess(p, byId.has(id) ? effectsOf(byId.get(id)!) : []), from(skill)), opened);
       const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, at);
       terms.push(term(time, `training:${skill}:${target}:branch${branch(projection)}`));
     }
