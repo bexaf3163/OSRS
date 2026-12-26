@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pickKit } from '../src/domain/combat/kitPick';
-import { adviseGear, gearData } from '../src/domain/combat/gearAdvisor';
+import { adviseGear, gearData, gearPieceByName } from '../src/domain/combat/gearAdvisor';
 import fixture from './fixtures/gePrices.json';
 import { combatFoesJson } from '../src/data';
 import type { Foe } from '../src/types';
@@ -8,6 +8,7 @@ import { methodNeeds, trainingMethods } from '../src/domain/training/trainingRou
 import { buildPlayerState } from '../src/domain/player/playerState';
 import { emptyProgress } from '../src/domain/persistence/progress';
 import { nameKey } from '../src/domain/items/itemKey';
+import { fakePrices } from './funding/helpers';
 
 describe('pickKit', () => {
   const prices: Record<string, number> = { 'Dragon kiteshield': 58_498_000, 'Rune kiteshield': 32_000 };
@@ -55,6 +56,13 @@ describe('pickKit', () => {
 });
 
 describe('the melee training kit', () => {
+  it('buys no armour against the Gemstone Crab, which hits 1', () => {
+    const state = buildPlayerState({ mode: 'members', connected: true, progress: emptyProgress(), questsDone: ['Children of the Sun'], stats: { attack: 60, strength: 50, defence: 58, hitpoints: 65 },
+      gear: { equipment: [{ id: 4587, name: 'Dragon scimitar', slot: 'weapon', count: 1 }], inventory: [], coins: 500_000, bankCoins: 0 }, owned: { bankSeen: true, complete: true, items: new Map() } } as never);
+    const slots = (id: string) => methodNeeds(trainingMethods.find((m) => m.id === id)!, state, fakePrices(fixture.prices)).flatMap((n) => (n.type === 'item' && n.equip ? [gearPieceByName(n.name)?.slot] : []));
+    expect(slots('me-cow')).toContain('body');
+    expect(slots(trainingMethods.find((m) => m.npcNames?.includes('Gemstone Crab') && m.skills.includes('strength'))!.id)).toEqual(['neck']);
+  });
   // By strength bonus alone the kit wore the slow Rune 2h sword while the Gear page wore the scimitar, so a plan swapped them each turn.
   it.each(['f2p', 'members'] as const)('wears the weapon with the most damage per second, whichever is in the hand (%s)', (mode) => {
     const cow = trainingMethods.find((m) => m.id === 'me-cow')!, own = ['Rune scimitar', 'Rune 2h sword', 'Rune kiteshield'];

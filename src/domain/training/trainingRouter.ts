@@ -24,6 +24,7 @@ import { isClosed } from '../quests/next-step';
 import { xpForLevel } from '../player/xp';
 import { atLevel, withSideLevels } from './levelCopies';
 import { rangedNeeds, RANGED_WATCH, withArrow } from '../combat/rangedLoadout';
+import { endlessFoe } from '../combat/combatEstimate';
 import { forecastEquipment, withEarned } from './forecastState';
 import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../combat/magicPlan';
 import { STYLE_GEAR } from '../combat/styleGear';
@@ -384,7 +385,7 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
   const budget = cash === null || supplies === null || !prices ? null : Math.max(EARN_CAP[state.mode], cash - supplies);
   const byState = meleeKits.get(prices ?? meleeKits) ?? new WeakMap<PlayerState, Map<string, ReturnType<typeof pickKit>>>();
   meleeKits.set(prices ?? meleeKits, byState);
-  const kits = byState.get(state) ?? new Map<string, ReturnType<typeof pickKit>>(), kitKey = `${budget} ${m.trained}`;
+  const kits = byState.get(state) ?? new Map<string, ReturnType<typeof pickKit>>(), harmless = !!endlessFoe(m.npcNames?.[0] ?? ''), kitKey = `${budget} ${m.trained} ${harmless}`;
   byState.set(state, kits);
   if (!kits.has(kitKey)) {
     const lv = levelsOf(Object.fromEntries(Object.entries(state.levels).flatMap(([skill, value]) => value.known ? [[skill, value.value]] : [])));
@@ -401,7 +402,9 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
       budget,
     });
     const weapon = kitOf(['weapon']), hand = weapon[0]?.name ?? state.equipment.weapon ?? '';
-    kits.set(kitKey, [...weapon, ...kitOf(['neck', 'head', 'body', 'legs', ...(gearPieceByName(hand)?.twoHanded ? [] : ['shield']), 'hands', 'feet'])]);
+    // The Gemstone Crab never dies and hits 1: 100,000 gp of Rune armour adds nothing there.
+    const armour = harmless ? [] : ['head', 'body', 'legs', ...(gearPieceByName(hand)?.twoHanded ? [] : ['shield'])];
+    kits.set(kitKey, [...weapon, ...kitOf(['neck', ...armour, 'hands', 'feet'])]);
   }
   const kit = kits.get(kitKey)!;
   return [
