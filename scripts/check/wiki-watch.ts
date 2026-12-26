@@ -1,5 +1,6 @@
 // The Wiki watch (npm run wiki-watch, weekly in .github/workflows/wiki-watch.yml): which Wiki pages our data cites have changed
-// since they were last reviewed, and which quests the Wiki lists that it did not list then. Needs a network.
+// since they were last reviewed, which quests the Wiki lists that it did not list then, and which items the
+// exchange now lists under another name or number. Needs a network.
 //   --report <file>  writes the Markdown report (empty sections are left out)
 //   --accept         stores today's revisions and quest lists as reviewed (src/data/generated/wikiRevisions.json)
 import { execFileSync } from 'node:child_process';
@@ -17,7 +18,7 @@ const INFOBOXES = ['Template:Infobox Quest', 'Template:Infobox Miniquest'];
 const MAX_REPORT = 60_000;
 const args = process.argv.slice(2);
 
-interface Baseline { checked: string; revisions: Record<string, number>; quests: string[] }
+interface Baseline { checked: string; revisions: Record<string, number>; quests: string[]; items: string[] }
 
 // Every Wiki link in the data is watched, so new content joins the watch by carrying its link; wikiRevisions.json itself is left out.
 const files = execFileSync('git', ['ls-files', 'src/data/authored/*.json', 'src/data/generated/*.json', 'scripts/data/*.json'], { cwd: root, encoding: 'utf8' })
@@ -70,18 +71,36 @@ async function questsOnWiki(): Promise<string[]> {
   return [...new Set(out)].sort();
 }
 
+/** Items of our data the exchange names or numbers differently: a renamed net and six ensouled heads had no price. */
+async function itemsApart(): Promise<string[]> {
+  const res = await fetch('https://prices.runescape.wiki/api/v1/osrs/mapping', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) });
+  if (!res.ok) throw new Error(`Price API ${res.status}`);
+  const traded = (await res.json()) as { id: number; name: string }[];
+  const names = new Map(traded.map((m) => [m.id, m.name])), ids = new Map(traded.map((m) => [m.name.toLowerCase(), m.id])), out = new Set<string>();
+  const visit = (x: any): void => {
+    if (!x || typeof x !== 'object') return;
+    const name = x.nameEn ?? x.name, there = names.get(x.id), id = typeof name === 'string' ? ids.get(name.toLowerCase()) : undefined;
+    if (typeof name === 'string' && there && there.toLowerCase() !== name.toLowerCase()) out.add(`${name} (${x.id}) is called ${there}`);
+    else if (Number.isInteger(x.id) && !there && id) out.add(`${name} (${x.id}) is traded as ${id}`);
+    Object.values(x).forEach(visit);
+  };
+  for (const f of files.filter((f) => f.startsWith('src/'))) visit(JSON.parse(readFileSync(new URL(f, root), 'utf8')));
+  return [...out].sort();
+}
+
 // Every character a Markdown link or a URL could misread is encoded: brackets, ?, # and &.
 const link = (t: string) => `[${t.replace(/[[\]]/g, '\\$&')}](${WIKI}${encodeURIComponent(t.replace(/ /g, '_')).replace(/%2F/g, '/').replace(/\(/g, '%28').replace(/\)/g, '%29')})`;
 const baseline: Baseline | null = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')) : null;
 const { revisions, missing } = await revisionsOf(titles);
 const quests = await questsOnWiki();
+const items = await itemsApart();
 
 if (args.includes('--accept') || !baseline) {
-  writeFileSync(BASELINE, JSON.stringify({ checked: new Date().toISOString().slice(0, 10), revisions, quests } satisfies Baseline, null, 1) + '\n');
+  writeFileSync(BASELINE, JSON.stringify({ checked: new Date().toISOString().slice(0, 10), revisions, quests, items } satisfies Baseline, null, 1) + '\n');
   console.log(`Reviewed as of today: ${Object.keys(revisions).length} pages, ${quests.length} quests${baseline ? '' : ' (first baseline)'}.`);
 }
 
-const known = baseline ?? { checked: 'today', revisions, quests };
+const known = baseline ?? { checked: 'today', revisions, quests, items };
 const changed = Object.entries(revisions).filter(([t, rev]) => known.revisions[t] !== undefined && known.revisions[t] !== rev);
 const unseen = Object.keys(revisions).filter((t) => known.revisions[t] === undefined);
 const newQuests = quests.filter((q) => !known.quests.includes(q));
@@ -89,6 +108,7 @@ const sections: [string, string[]][] = [
   [`New quests on the Wiki since ${known.checked}`, newQuests.map(link)],
   ['Cited pages changed since they were reviewed', changed.map(([t, rev]) => `${link(t)}: [what changed](${API.replace('api.php', 'index.php')}?${new URLSearchParams({ title: t, diff: String(rev), oldid: String(known.revisions[t]) })})`)],
   ['Cited pages that no longer exist', missing.map(link)],
+  ['Items the exchange lists differently', items.filter((i) => !known.items?.includes(i))],
   ['Newly cited pages, not yet reviewed', unseen.map(link)],
 ];
 const full = [`# Wiki watch, ${new Date().toISOString().slice(0, 10)}`, '',

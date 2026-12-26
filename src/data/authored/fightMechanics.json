@@ -2344,7 +2344,7 @@
       "weapon": { "item": "Zamorak staff", "damageMultiplier": 1 },
       "trip": true,
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere", "cut": 0.5 },
-      "facts": ["Mage Arena II: Porazdir (level 235, 320 Hitpoints, Magic defence -60) is harmed only by Flames of Zamorak (up to 20) cast with the Zamorak staff (OSRS Wiki Mage Arena II rev 15411195, Porazdir rev 15398625).", "He hits up to 43 with Magic and 16 with melee; with Protect from Magic he still hits up to 20 or more, which the estimate counts as half his max hit. His energy ball goes through prayer for up to 30 close by and nothing from 12 tiles, which the estimate does not count."]
+      "facts": ["Mage Arena II: Porazdir (level 235, 320 Hitpoints, Magic defence -60) is harmed only by Flames of Zamorak (up to 20) cast with the Zamorak staff (OSRS Wiki Mage Arena II rev 15411195, Porazdir rev 15441817).", "He hits up to 43 with Magic and 16 with melee; with Protect from Magic he still hits up to 20 or more, which the estimate counts as half his max hit. His energy ball goes through prayer for 60 or more close by and does nothing from 12 tiles away: run when the chat says he fires a ball of energy. The estimate does not count it."]
     },
     "Justiciar Zachariah": {
       "url": "https://oldschool.runescape.wiki/w/Justiciar_Zachariah",

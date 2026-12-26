@@ -10645,7 +10645,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Energy_potion"
   },
   {
-    "id": 13471,
+    "id": 13472,
     "nameEn": "Ensouled chaos druid head",
     "examine": "The druid's soul is still in here. I could reanimate it with Adept Reanimation.",
     "members": true,
@@ -10672,7 +10672,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_chaos_druid_head"
   },
   {
-    "id": 13501,
+    "id": 13502,
     "nameEn": "Ensouled demon head",
     "examine": "The creature's soul is still in here. I could reanimate it with Expert Reanimation.",
     "members": true,
@@ -10719,7 +10719,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_demon_head"
   },
   {
-    "id": 13474,
+    "id": 13475,
     "nameEn": "Ensouled giant head",
     "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
     "members": true,
@@ -10771,7 +10771,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_giant_head"
   },
   {
-    "id": 13486,
+    "id": 13487,
     "nameEn": "Ensouled horror head",
     "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
     "members": true,
@@ -10798,7 +10798,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_horror_head"
   },
   {
-    "id": 13477,
+    "id": 13478,
     "nameEn": "Ensouled ogre head",
     "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
     "members": true,
@@ -10845,7 +10845,7 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ensouled_ogre_head"
   },
   {
-    "id": 13483,
+    "id": 13484,
     "nameEn": "Ensouled troll head",
     "examine": "The creature's soul is still in here. I could reanimate it with Adept Reanimation.",
     "members": true,
@@ -16416,14 +16416,14 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Jug_of_wine"
   },
   {
-    "id": 3159,
+    "id": 3157,
     "nameEn": "Karambwan vessel",
-    "examine": "This Karambwan Vessel is loaded with Karambwanji.",
+    "examine": "A wide bodied and thin necked vessel, encrusted with sea salt.",
     "members": true,
-    "iconUrl": "https://oldschool.runescape.wiki/images/Karambwan_vessel_(baited).png",
-    "value": 40,
-    "highAlch": 24,
-    "lowAlch": 16,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Karambwan_vessel.png",
+    "value": 5,
+    "highAlch": 3,
+    "lowAlch": 2,
     "buyLocations": [
       {
         "shopName": "Tiadeche's Karambwan Stall",

@@ -228,9 +228,12 @@ export function buildPriceView(i: ViewInput): PriceView {
     const price = side === 'buy' ? b.buy : b.sell;
     return { price, basis: 'baked', confidence: 'LOW', ageMinutes: null, volumePerHour: null, notes: ['Exchange prices are unavailable: an estimate from the guide database'] };
   };
+  // The number can be an untradeable twin's (ensouled heads had one): the exchange's own name finds the item then.
+  const useId = (name: string, id?: number): number | undefined =>
+    (id && (i.board?.quotes.has(id) || i.mapping?.has(id)) ? id : byName.get(nameKey(name))?.id);
   const quoteOf = (name: string, id?: number): Quote | undefined => {
     if (!usable) return undefined;
-    const use = id && id > 0 ? id : byName.get(nameKey(name))?.id;
+    const use = useId(name, id);
     return use === undefined ? undefined : i.board!.quotes.get(use);
   };
   const capStale = (p: UnitPrice | null): UnitPrice | null => {
@@ -254,12 +257,12 @@ export function buildPriceView(i: ViewInput): PriceView {
     sell: (name, id) => priceOf('sell', name, id),
     idOf: (name) => byName.get(nameKey(name))?.id,
     limitOf: (name, id) => {
-      const use = id && id > 0 ? id : byName.get(nameKey(name))?.id;
+      const use = useId(name, id);
       const l = use === undefined ? undefined : i.mapping?.get(use)?.limit;
       return l && l > 0 ? l : undefined;
     },
     alchOf: (name, id) => {
-      const use = id && id > 0 ? id : byName.get(nameKey(name))?.id;
+      const use = useId(name, id);
       const a = use === undefined ? undefined : i.mapping?.get(use)?.highalch;
       return a && a > 0 ? a : undefined;
     },

@@ -3372,7 +3372,7 @@ Changed:
 
 Evidence:
 
-- OSRS Wiki Mage Arena II (rev 15411195), Porazdir (rev 15398625), Justiciar Zachariah (rev 15398626), Derwen (rev 15317252), Saradomin Strike (rev 15434202), Claws of Guthix (rev 15366111) and Flames of Zamorak (rev 15366096), read 2026-12-22.
+- OSRS Wiki Mage Arena II (rev 15411195), Porazdir (rev 15441817), Justiciar Zachariah (rev 15398626), Derwen (rev 15317252), Saradomin Strike (rev 15434202), Claws of Guthix (rev 15366111) and Flames of Zamorak (rev 15366096), read 2026-12-22.
 
 ## S9-156 Sins of the Father
 

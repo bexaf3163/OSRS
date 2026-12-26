@@ -66,8 +66,9 @@ export async function fetchItemInfobox(fetchFn: FetchFn, name: string): Promise<
   if (byPage) rows = await by('page_name');
   // Two pages can name the same item (Large pouch and its Devious Minds copy): the page titled with the name is the item itself.
   const named = rows.filter((r) => first(r.item_name) === name && num(r.item_id) !== undefined);
+  // The version the exchange trades comes first (ensouled heads have an untradeable twin).
   // shortcut: the lowest id on that page is the base version (New 5512 before Degraded 5513); replace when the bucket's version order is read.
-  const own = named.filter((r) => first(r.page_name) === name).sort((a, b) => num(a.item_id)! - num(b.item_id)!);
+  const own = named.filter((r) => first(r.page_name) === name).sort((a, b) => Number(flag(b, 'tradeable')) - Number(flag(a, 'tradeable')) || num(a.item_id)! - num(b.item_id)!);
   const row = own[0] ?? named[0] ?? rows.find((r) => num(r.item_id) !== undefined);
   if (!row) return null;
   return {

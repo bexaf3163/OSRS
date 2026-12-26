@@ -157,6 +157,13 @@ describe('the price view', () => {
     expect(v.idOf('Big bones')).toBeUndefined();
   });
 
+  it('a number the exchange does not trade falls back to the name (ensouled heads had the untradeable one)', () => {
+    const v = buildPriceView({ board: board('live', [bigBones]), mapping, baked: new Map(), now: NOW });
+    expect(v.buy('Big bones', 999_999)?.price).toBe(368);
+    expect(v.limitOf('Big bones', 999_999)).toBe(v.limitOf('Big bones'));
+    expect(v.buy('Nothing named this', 999_999)).toBeNull();
+  });
+
   it('a name the board does not know falls back to the guide database, marked LOW', () => {
     const v = buildPriceView({ board: board('live', [bigBones]), mapping, baked, now: NOW });
     expect(v.buy('Salmon')).toMatchObject({ price: 33, referencePrice: 30, basis: 'baked', confidence: 'LOW' });
