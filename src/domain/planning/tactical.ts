@@ -11,7 +11,7 @@ import type { Budget } from '../economy/funding/budget';
 import { buildSnapshot } from '../economy/funding/snapshot';
 import { levelOf } from '../player/playerState';
 import { noTime, sumMinutes } from './cost';
-import { SERVICE } from './preparationTime';
+import { nearestBank, SERVICE } from './preparationTime';
 import type { CandidateAction, Minutes, PlanningSnapshot } from './contracts';
 import { resolvePreparation } from './preparation';
 import { prerequisiteTraining } from './training';
@@ -69,6 +69,13 @@ export function createTacticalResolver(input: TacticalInput) {
     return { id: `${goalId}:VERIFY:${step.id}`, goalId, stepId: step.id, kind: 'VERIFY', title, feasibility: 'UNKNOWN',
       prerequisites: [], completionEvidence: [{ source: 'Shared preparation', snapshotRevision: snapshot.scope.snapshotRevision, predicate: title }],
       expectedEffects: [], time: null, gpCost: null, sourceIds: ['readinessEngine', 'prepPlan'], reasons: [title] };
+  }
+  /** A purchase carries the walk to its shop and a withdrawal the walk to the nearest bank, each with one visit there, so the route clock counts every trip (preparationTime.ts times the whole trip). */
+  function timed(action: CandidateAction): CandidateAction {
+    const at = snapshot.player.position, { walk } = input;
+    if (action.time !== null || !walk || !at.known) return action;
+    const stop = action.kind === 'WITHDRAW' ? nearestBank(at.value, walk)?.bank : action.kind === 'BUY' ? action.destination : undefined, walked = stop && walk(at.value, stop);
+    return walked ? { ...action, destination: stop, time: sumMinutes([walked, SERVICE]) } : action;
   }
   function resolve(step: Step, goalId: string, ancestors: ReadonlySet<string> = new Set()): TacticalFrame {
     const cached = frames.get(step)?.get(goalId);
@@ -150,7 +157,7 @@ export function createTacticalResolver(input: TacticalInput) {
         const encounter = chooseEncounter(player === snapshot.player ? input : { ...input, snapshot: { ...snapshot, player } }, execution, goalId, trainingStep => resolve(trainingStep, goalId, chain), candidateFor, budget.reserve);
         if (encounter) {
           const byGoal = frames.get(step) ?? new Map<string, TacticalFrame>();
-          const fought = { ...encounter, own: plan };
+          const fought = { ...encounter, own: plan, action: encounter.action && timed(encounter.action) };
           byGoal.set(goalId, fought);
           frames.set(step, byGoal);
           return fought;
@@ -162,11 +169,7 @@ export function createTacticalResolver(input: TacticalInput) {
       else if (!action && !ready) action = check(step, goalId, assessment.verdict.headline);
     }
     // A detour carries its own kit, stock and budget, not the parent quest's shopping card.
-    // A purchase carries the walk to its shop and one visit there, so the route clock counts every shopping trip (preparationTime.ts times the whole trip).
-    if (action?.kind === 'BUY' && action.time === null && action.destination && input.walk) {
-      const walked = input.walk(snapshot.player.position.known ? snapshot.player.position.value : null, action.destination);
-      if (walked) action = { ...action, time: sumMinutes([walked, SERVICE]) };
-    }
+    if (action) action = timed(action);
     const child = nested as TacticalFrame | null;
     const base = child ? { step: child.step, plan: child.plan, readiness: child.readiness, budget: child.budget, action }
       : { step: execution, plan, readiness, budget, action };

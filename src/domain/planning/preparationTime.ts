@@ -18,9 +18,22 @@ export const SERVICE: Minutes = {
   source: 'One bank, shop or exchange visit (bank service seconds)',
 };
 
+type Walk = (from: WorldPoint | null, to: WorldPoint) => Minutes | null;
+/**
+ * The bank is chosen by its walk (shared worker routes), never by straight-line distance: a bank across a river or wall must not win,
+ * and a bank with no route is skipped (S40). shortcut: only the 3 nearest by straight line and stairs are walked.
+ * Banks on other floors count: upstairs in Lumbridge Castle, everything kept in a bank made the time unknown.
+ */
+export function nearestBank(origin: WorldPoint, walk: Walk): { bank: WorldPoint; minutes: Minutes } | undefined {
+  return [...BANKS].sort((a, b) => bankTiles(origin, a) - bankTiles(origin, b)).slice(0, 3).flatMap(({ x, y, plane }) => {
+    const bank = { x, y, plane }, minutes = walk(origin, bank);
+    return minutes ? [{ bank, minutes }] : [];
+  }).sort((a, b) => a.minutes.typical - b.minutes.typical)[0];
+}
+
 export function preparationTime(
   frame: Omit<TacticalFrame, 'preparationMinutes'>, origin: WorldPoint | null,
-  walk: (from: WorldPoint | null, to: WorldPoint) => Minutes | null,
+  walk: Walk,
   gather?: (name: string, count: number, goalId?: string) => Minutes | null,
   finish?: WorldPoint, quests: PlanningSnapshot['quests'] = {},
 ): Minutes | null {
@@ -64,12 +77,7 @@ export function preparationTime(
     stops.push({ at: { x: free.x, y: free.y, plane: free.plane }, service: { component: 'prepare', time: SERVICE } });
   }
   if (banked) {
-    // The bank is chosen by its walk (shared worker routes), never by straight-line distance: a bank across a river or wall
-    // must not win, and a bank with no route is skipped (S40). shortcut: only the 3 nearest by straight line and stairs are walked.
-    // Banks on other floors count: upstairs in Lumbridge Castle, everything kept in a bank made the time unknown.
-    const near = [...BANKS].sort((a, b) => bankTiles(origin, a) - bankTiles(origin, b)).slice(0, 3)
-      .map(bank => ({ bank, minutes: walk(origin, { x: bank.x, y: bank.y, plane: bank.plane }) }))
-      .filter(row => row.minutes).sort((a, b) => a.minutes!.typical - b.minutes!.typical)[0]?.bank;
+    const near = nearestBank(origin, walk)?.bank;
     if (!near) return null;
     // shortcut: the bank comes first and purchases follow in line order, not the shortest order; replace with an ordered trip search.
     stops.unshift({ at: { x: near.x, y: near.y, plane: near.plane }, service: { component: 'banking', time: SERVICE } });

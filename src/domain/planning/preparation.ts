@@ -92,6 +92,8 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
   if (plan.slots.over > 0) return action('WITHDRAW', 'bag-space', `Bank extras to free ${plan.slots.over} inventory slots`, 'Required free inventory slots observed');
 
   const required = plan.lines.filter(line => boughtFirst(line) && (line.priority === 'CRITICAL' || line.priority === 'IMPORTANT'));
+  const banked = (line: PrepLine) => line.where === 'BANK' || !!line.unnote || (line.have.bank !== null && line.have.bank > 0);
+  const missing = (line: PrepLine) => (input.minimum?.get(line.key) ?? line.count) > (withYou(line.have) ?? 0);
   for (const line of required) {
     const count = input.minimum?.get(line.key) ?? line.count;
     if (!Number.isFinite(count) || count < 0) return action('VERIFY', line.key, `Check the requirement for ${line.name}`, 'Valid required quantity');
@@ -102,9 +104,10 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
     // A stack (arrows) joins the worn one: the bag tops the quiver up.
     if (line.equip && bag !== null && held >= count) return action('EQUIP', line.key, `Equip ${line.name}`, `${line.name} worn`, line);
     // A noted item is not usable stock. A bank visit/withdrawal never means that it has already happened.
-    if (line.where === 'BANK' || line.unnote || (line.have.bank !== null && line.have.bank > 0)) {
-      // The items the bank really holds: Swordfish there read "Withdraw Trout", a step that could never be done.
-      const names = takenNames(line).join(', ');
+    if (banked(line)) {
+      // The items the bank really holds: Swordfish there read "Withdraw Trout", a step that could never be done. One visit takes them all.
+      const along = line.equip ? [] : required.filter(other => other !== line && !other.equip && banked(other) && missing(other));
+      const names = [...new Set([line, ...along].flatMap(takenNames))].join(', ');
       return action('WITHDRAW', line.key, `Withdraw ${names}`, `${names} in your bag${line.equip ? ', then worn' : ''}`, line);
     }
     if (line.where === 'UNKNOWN' || bag === null) return action('VERIFY', line.key, `Check your bank for ${line.name}`, `${line.name} ownership verified`, line);
