@@ -208,10 +208,11 @@ describe('methods a few levels away (every wiki guide is in the catalogue, unloc
   });
 
   it('the combat level gates a combat card, and a Wilderness method is never the default pick', () => {
-    const s = scenario(market(), { bagCoins: 5000, bankCoins: 20000, stats: SKILLED });
+    const stats = { ...SKILLED, defence: 20 };
+    const s = scenario(market(), { bagCoins: 5000, bankCoins: 20000, stats });
     const list = moneyList(s.base, s.assessment);
     expect(byId(list.evals, 'killing-chaos-dwarves').blockers.find((b) => b.kind === 'level')?.levels)
-      .toEqual({ skill: 'combat', missing: 60 - combatLevel(SKILLED)! });
+      .toEqual({ skill: 'combat', missing: 60 - combatLevel(stats)! });
     expect(list.ranking.best?.method.risk).not.toBe('high');
     expect(list.ranking.needsAttention.map((e) => e.method.id)).toContain('collecting-chaos-runes');
   });

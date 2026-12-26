@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-11-16",
+ "generatedAt": "2026-12-26",
  "source": "https://oldschool.runescape.wiki/w/Money_making_guide",
  "methods": [
   {
@@ -99,11 +99,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Blessing_unblessed_symbols",
      "title": "Money making guide/Blessing unblessed symbols",
      "revision": 15104046,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -221,11 +221,147 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Buying_ale_from_the_Rising_Sun_Inn",
      "title": "Money making guide/Buying ale from the Rising Sun Inn",
      "revision": 14381436,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
+   "confidence": "LOW",
+   "assumptions": [
+    "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
+   ]
+  },
+  {
+   "id": "buying-from-wydin-s-food-store",
+   "title": "Buying from Wydin's Food Store",
+   "family": "collecting",
+   "access": "f2p",
+   "repeatable": true,
+   "summary": "Buying from Wydin's Food Store. Port Sarim",
+   "about": "Go to the Food Store just north of the Port Sarim jail where Wydin is located: Sell the items on the Grand Exchange for profit.",
+   "requirements": [
+    {
+     "kind": "check",
+     "text": "Bring: Coins"
+    }
+   ],
+   "inputs": [
+    {
+     "item": {
+      "id": 995,
+      "name": "Coins"
+     },
+     "qty": 48,
+     "stack": true
+    }
+   ],
+   "outputs": [
+    {
+     "item": {
+      "id": 1933,
+      "name": "Pot of flour"
+     },
+     "qty": 3
+    },
+    {
+     "item": {
+      "id": 1982,
+      "name": "Tomato"
+     },
+     "qty": 3
+    },
+    {
+     "item": {
+      "id": 1963,
+      "name": "Banana"
+     },
+     "qty": 3
+    }
+   ],
+   "rate": {
+    "unit": "action",
+    "perHour": {
+     "slow": 20,
+     "typical": 29,
+     "fast": 36
+    },
+    "basis": "wiki-guide",
+    "assumes": "36 action an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+   },
+   "trip": {
+    "bagSlots": 28,
+    "overheadSeconds": 0,
+    "note": "The wiki pace already counts banking."
+   },
+   "spot": {
+    "x": 3029,
+    "y": 3221,
+    "plane": 0,
+    "label": "Port Sarim"
+   },
+   "bank": {
+    "x": 3093,
+    "y": 3243,
+    "plane": 0,
+    "label": "Draynor Bank"
+   },
+   "saleSeconds": 60,
+   "risk": "low",
+   "intensity": "high",
+   "guide": [
+    {
+     "kind": "prepare",
+     "text": "Buy Coins at the Grand Exchange."
+    },
+    {
+     "kind": "travel",
+     "text": "Go to Port Sarim.",
+     "place": {
+      "x": 3029,
+      "y": 3221,
+      "plane": 0,
+      "label": "Port Sarim"
+     }
+    },
+    {
+     "kind": "perform",
+     "text": "Buy 3 pots of flour, tomatoes, and bananas."
+    },
+    {
+     "kind": "perform",
+     "text": "Hop worlds and repeat until your inventory is full."
+    },
+    {
+     "kind": "perform",
+     "text": "Walk to the deposit box near the monks of Entrana and deposit everything except your coins."
+    },
+    {
+     "kind": "perform",
+     "text": "Run back to Wydin and repeat."
+    },
+    {
+     "kind": "bank",
+     "text": "Bank at Draynor Bank."
+    },
+    {
+     "kind": "sell",
+     "text": "Sell what you made at the Grand Exchange."
+    },
+    {
+     "kind": "restock",
+     "text": "Buy the supplies you were short of, then go back to your step."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Buying_from_Wydin's_Food_Store",
+     "title": "Money making guide/Buying from Wydin's Food Store",
+     "revision": 14860098,
+     "retrievedAt": "2026-12-26",
+     "used": "pace, inputs, outputs, levels, quests, place and the method"
+    }
+   ],
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -346,11 +482,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Buying_team_capes",
      "title": "Money making guide/Buying team capes",
      "revision": 14876465,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -468,11 +604,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Casting_Bones_to_Bananas",
      "title": "Money making guide/Casting Bones to Bananas",
      "revision": 15174068,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -594,11 +730,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_sardines_&_herring",
      "title": "Money making guide/Catching sardines & herring",
      "revision": 14957916,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -703,11 +839,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_shrimp_&_anchovies",
      "title": "Money making guide/Catching shrimp & anchovies",
      "revision": 14957332,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -812,11 +948,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_tuna_&_swordfish_(free-to-play)",
      "title": "Money making guide/Catching tuna & swordfish (free-to-play)",
      "revision": 14483592,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -930,11 +1066,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_air_talismans",
      "title": "Money making guide/Collecting air talismans",
      "revision": 15010937,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1040,11 +1176,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_and_tanning_cowhide",
      "title": "Money making guide/Collecting and tanning cowhide",
      "revision": 15265661,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1166,11 +1302,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_ashes",
      "title": "Money making guide/Collecting ashes",
      "revision": 15386459,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1258,11 +1394,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_beer_glasses",
      "title": "Money making guide/Collecting beer glasses",
      "revision": 15118236,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1402,11 +1538,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_big_bones_from_the_Bone_Yard",
      "title": "Money making guide/Collecting big bones from the Bone Yard",
      "revision": 14716893,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1516,12 +1652,12 @@
     {
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_bronze_pickaxes",
      "title": "Money making guide/Collecting bronze pickaxes",
-     "revision": 14381020,
-     "retrievedAt": "2026-11-16",
+     "revision": 15414479,
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1534,7 +1670,7 @@
    "access": "f2p",
    "repeatable": true,
    "summary": "Collecting chaos runes within the Dark Warrior's Fortress. Dark Warriors' Fortress",
-   "about": "Chaos rune spawns, along with a number of lesser runes, can be found in level 15 wilderness, located north of the Ice Mountain. The fortress is populated with level 8 dark warriors that will hit you almost anywhere on the bottom floor because it is multi-way combat. Remember, the dark warriors are only level 8 in free-to-play worlds, and level 145 in member worlds, so use only free-to-play worlds unless you feel suited to fight very high level enemies.",
+   "about": "Caution: Do not bring more than three valuable items into the wilderness. A stack of 5 Chaos runes spawns on the north-west bottom floor of the Dark Warrior's Fortress, located in level 15 wilderness north of the Ice Mountain. The fortress is populated with aggressive level 8 dark warriors in multi-way combat (free-to-play worlds do not have the level 145 warriors). Grab the stack of 5 chaos runes, switch worlds and repeat (the other runes are not worth picking up).",
    "requirements": [
     {
      "kind": "level",
@@ -1542,8 +1678,13 @@
      "level": 25
     },
     {
+     "kind": "level",
+     "skill": "defence",
+     "level": 20
+    },
+    {
      "kind": "check",
-     "text": "Bring: Armour (optional), Food to survive attacks from hostile NPCs and PKers, Law and air runes to teleport to Varrock, Energy potions"
+     "text": "Bring: Food, 1 law rune, 1 fire rune, and 3 air runes for a Teleport to Varrock, Energy potions"
     },
     {
      "kind": "check",
@@ -1623,12 +1764,12 @@
     {
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_chaos_runes",
      "title": "Money making guide/Collecting chaos runes",
-     "revision": 14435949,
-     "retrievedAt": "2026-11-16",
+     "revision": 15438416,
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1716,11 +1857,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_fish_food",
      "title": "Money making guide/Collecting fish food",
      "revision": 14385382,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1807,11 +1948,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_garlic",
      "title": "Money making guide/Collecting garlic",
      "revision": 14216376,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -1936,11 +2077,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_nature_runes",
      "title": "Money making guide/Collecting nature runes",
      "revision": 14381445,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2084,11 +2225,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_red_spiders'_eggs_(free-to-play)",
      "title": "Money making guide/Collecting red spiders' eggs (free-to-play)",
      "revision": 15392181,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2224,11 +2365,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_steel_platebodies",
      "title": "Money making guide/Collecting steel platebodies",
      "revision": 14856630,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2241,7 +2382,7 @@
    "access": "f2p",
    "repeatable": true,
    "summary": "Collecting and alching steel platebodies. Lava Maze",
-   "about": "The Lava Maze is a maze located deep in the Wilderness, around level 40-45. In the entrance and partway through the maze, there are spiderwebs that must be cut with a slash weapon or a knife. It is possible for players to get trapped inside the maze if they do not have a knife or slash weapon to cut the webs. This method is more efficient than the other method where the player collects and then banks each inventory, though riskier.",
+   "about": "The Lava Maze is a maze located deep in the Wilderness, around level 40-45. At the end of the maze, there is a respawning steel platebody, which can be high Level Alchemy'd for substantial profit. At the entrance partway through the maze, there are spiderwebs that must be cut with a slash weapon or a knife. This method is more efficient than banking inventories of steel platebodies (see collecting steel platebodies), but potentially risks a lot more gold pieces.",
    "requirements": [
     {
      "kind": "level",
@@ -2254,8 +2395,19 @@
      "level": 43
     },
     {
+     "kind": "level",
+     "skill": "woodcutting",
+     "level": 57
+    },
+    {
+     "kind": "item",
+     "role": "tool",
+     "any": [],
+     "family": "axe"
+    },
+    {
      "kind": "check",
-     "text": "Bring: Staff of fire and nature runes for High Level Alchemy, Armour (optional), Knife or a slash weapon (required to cut the web), Food to survive attacks from hostile NPCs and PKers, Law and air runes to teleport to Varrock, Energy potions"
+     "text": "Bring: Staff of fire and nature runes for High Level Alchemy, Knife or a slash weapon (required to cut the web), Armour (optional), Food to survive attacks from hostile NPCs and PKers, Law and air runes to teleport to Varrock, Energy potions"
     },
     {
      "kind": "check",
@@ -2328,15 +2480,7 @@
     },
     {
      "kind": "perform",
-     "text": "Hopping worlds and then using High Level Alchemy with level 55 Magic."
-    },
-    {
-     "kind": "perform",
-     "text": "Hop Worlds"
-    },
-    {
-     "kind": "perform",
-     "text": "High Level Alchemy"
+     "text": "Collecting and alching steel platebodies until the bag is full."
     },
     {
      "kind": "bank",
@@ -2355,12 +2499,12 @@
     {
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_steel_platebodies_(High_Alchemy)",
      "title": "Money making guide/Collecting steel platebodies (High Alchemy)",
-     "revision": 14708436,
-     "retrievedAt": "2026-11-16",
+     "revision": 15422969,
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2465,11 +2609,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_tinderboxes",
      "title": "Money making guide/Collecting tinderboxes",
      "revision": 14912496,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2596,11 +2740,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_wine_of_zamorak_(free-to-play)",
      "title": "Money making guide/Collecting wine of zamorak (free-to-play)",
      "revision": 15293976,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2720,11 +2864,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Cooking_plain_pizzas",
      "title": "Money making guide/Cooking plain pizzas",
      "revision": 14720686,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2830,11 +2974,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Cooking_raw_anchovies",
      "title": "Money making guide/Cooking raw anchovies",
      "revision": 14246137,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -2940,11 +3084,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Cooking_raw_chicken",
      "title": "Money making guide/Cooking raw chicken",
      "revision": 14246139,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -3050,11 +3194,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Cooking_raw_swordfish",
      "title": "Money making guide/Cooking raw swordfish",
      "revision": 14380688,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -3147,11 +3291,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Firecycling",
      "title": "Money making guide/Firecycling",
      "revision": 15376181,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -3378,11 +3522,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_ankou_(free-to-play)",
      "title": "Money making guide/Killing ankou (free-to-play)",
      "revision": 15266182,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -3491,11 +3635,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_bears",
      "title": "Money making guide/Killing bears",
      "revision": 14378144,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -3834,11 +3978,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_Bryophyta_(free-to-play)",
      "title": "Money making guide/Killing Bryophyta (free-to-play)",
      "revision": 15392180,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -4139,11 +4283,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_chaos_dwarves",
      "title": "Money making guide/Killing chaos dwarves",
      "revision": 15230438,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -4282,11 +4426,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_elemental_wizards",
      "title": "Money making guide/Killing elemental wizards",
      "revision": 14909026,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -4443,11 +4587,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_imps",
      "title": "Money making guide/Killing imps",
      "revision": 14457220,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -4562,11 +4706,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_monkeys",
      "title": "Money making guide/Killing monkeys",
      "revision": 14990458,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -4870,10 +5014,10 @@
     "label": "South of Falador"
    },
    "bank": {
-    "x": 2947,
-    "y": 3366,
+    "x": 2570,
+    "y": 2865,
     "plane": 0,
-    "label": "Falador West Bank"
+    "label": "Corsair Cove Bank"
    },
    "saleSeconds": 60,
    "risk": "moderate",
@@ -4903,7 +5047,7 @@
     },
     {
      "kind": "bank",
-     "text": "Bank at Falador West Bank."
+     "text": "Bank at Corsair Cove Bank."
     },
     {
      "kind": "sell",
@@ -4919,11 +5063,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_ogress_warriors",
      "title": "Money making guide/Killing ogress warriors",
      "revision": 14868637,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -5150,11 +5294,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Killing_wizards",
      "title": "Money making guide/Killing wizards",
      "revision": 15271238,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -5288,11 +5432,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Making_dough_at_Cooks'_Guild",
      "title": "Money making guide/Making dough at Cooks' Guild",
      "revision": 14488874,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -5409,12 +5553,12 @@
     {
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Making_dyes",
      "title": "Money making guide/Making dyes",
-     "revision": 14390648,
-     "retrievedAt": "2026-11-16",
+     "revision": 15428980,
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -5531,11 +5675,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Making_flour",
      "title": "Money making guide/Making flour",
      "revision": 14380730,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -5642,11 +5786,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Making_pastry_dough",
      "title": "Money making guide/Making pastry dough",
      "revision": 15128189,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -5757,11 +5901,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Mining_adamantite_ore_(free-to-play)",
      "title": "Money making guide/Mining adamantite ore (free-to-play)",
      "revision": 14381448,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -5918,11 +6062,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Mining_clay",
      "title": "Money making guide/Mining clay",
      "revision": 14380736,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6056,11 +6200,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Mining_coal_and_superheating_Adamantite_bars",
      "title": "Money making guide/Mining coal and superheating Adamantite bars",
      "revision": 14997912,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6194,11 +6338,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Mining_coal_and_superheating_Mithril_bars",
      "title": "Money making guide/Mining coal and superheating Mithril bars",
      "revision": 14997911,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6332,11 +6476,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Mining_coal_and_superheating_Runite_bars",
      "title": "Money making guide/Mining coal and superheating Runite bars",
      "revision": 14997906,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6448,11 +6592,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Mining_runite_ore_(free-to-play)",
      "title": "Money making guide/Mining runite ore (free-to-play)",
      "revision": 14863994,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6604,11 +6748,132 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Smelting_adamantite_bars_(Superheat_Item)",
      "title": "Money making guide/Smelting adamantite bars (Superheat Item)",
      "revision": 15352277,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
+   "confidence": "LOW",
+   "assumptions": [
+    "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
+   ]
+  },
+  {
+   "id": "smelting-bronze-bars",
+   "title": "Smelting bronze bars",
+   "family": "production",
+   "access": "f2p",
+   "repeatable": true,
+   "summary": "Smelting bronze bars. Edgeville Furnace",
+   "about": "Bronze bars are a common item used in Smithing, for the creation of bronze items. The best furnace in free-to-play is in Edgeville as it is the closest one to a bank. Players can smelt and bank up to 800 or more bronze bars per hour.",
+   "requirements": [
+    {
+     "kind": "level",
+     "skill": "smithing",
+     "level": 1
+    },
+    {
+     "kind": "check",
+     "text": "Bring: Copper ore, Tin ore"
+    }
+   ],
+   "inputs": [
+    {
+     "item": {
+      "id": 436,
+      "name": "Copper ore"
+     },
+     "qty": 1
+    },
+    {
+     "item": {
+      "id": 438,
+      "name": "Tin ore"
+     },
+     "qty": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": {
+      "id": 2349,
+      "name": "Bronze bar"
+     },
+     "qty": 1
+    }
+   ],
+   "rate": {
+    "unit": "bronze bar",
+    "perHour": {
+     "slow": 440,
+     "typical": 640,
+     "fast": 800
+    },
+    "basis": "wiki-guide",
+    "assumes": "800 bronze bar an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+   },
+   "trip": {
+    "bagSlots": 28,
+    "overheadSeconds": 0,
+    "note": "The wiki pace already counts banking."
+   },
+   "spot": {
+    "x": 3080,
+    "y": 3492,
+    "plane": 0,
+    "label": "Edgeville Furnace"
+   },
+   "bank": {
+    "x": 3093,
+    "y": 3495,
+    "plane": 0,
+    "label": "Edgeville Bank"
+   },
+   "saleSeconds": 60,
+   "risk": "low",
+   "intensity": "low",
+   "guide": [
+    {
+     "kind": "prepare",
+     "text": "Buy Copper ore, Tin ore at the Grand Exchange."
+    },
+    {
+     "kind": "travel",
+     "text": "Go to Edgeville Furnace.",
+     "place": {
+      "x": 3080,
+      "y": 3492,
+      "plane": 0,
+      "label": "Edgeville Furnace"
+     }
+    },
+    {
+     "kind": "perform",
+     "text": "Smelting bronze bars until the bag is full."
+    },
+    {
+     "kind": "bank",
+     "text": "Bank at Edgeville Bank."
+    },
+    {
+     "kind": "sell",
+     "text": "Sell what you made at the Grand Exchange."
+    },
+    {
+     "kind": "restock",
+     "text": "Buy the supplies you were short of, then go back to your step."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Smelting_bronze_bars",
+     "title": "Money making guide/Smelting bronze bars",
+     "revision": 14640351,
+     "retrievedAt": "2026-12-26",
+     "used": "pace, inputs, outputs, levels, quests, place and the method"
+    }
+   ],
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6621,7 +6886,7 @@
    "access": "f2p",
    "repeatable": true,
    "summary": "Smithing iron bars. Edgeville",
-   "about": "Players can produce between 900 and 1,000 iron bars in an hour. Edgeville furnace is the closest furnace to a bank, and it has no requirements.",
+   "about": "Note: Always wear a ring of forging, and promptly replace them when they break (after every 5 inventories). Smelting iron ore has a 50% failure rate without these rings. Edgeville furnace is the closest furnace to a bank.",
    "requirements": [
     {
      "kind": "level",
@@ -6728,12 +6993,12 @@
     {
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Smelting_iron_bars",
      "title": "Money making guide/Smelting iron bars",
-     "revision": 15260339,
-     "retrievedAt": "2026-11-16",
+     "revision": 15414543,
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6850,11 +7115,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Smelting_runite_bars",
      "title": "Money making guide/Smelting runite bars",
      "revision": 14640352,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -6988,11 +7253,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Smelting_runite_bars_(Superheat_Item)",
      "title": "Money making guide/Smelting runite bars (Superheat Item)",
      "revision": 15392172,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -7102,11 +7367,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Smithing_rune_items",
      "title": "Money making guide/Smithing rune items",
      "revision": 15394528,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -7216,11 +7481,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Stealing_Wydin's_bananas",
      "title": "Money making guide/Stealing Wydin's bananas",
      "revision": 14379455,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -7322,11 +7587,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Taking_from_the_infinite_money_bag_while_picking_up_coin_spawns_in_Varrock_West_bank",
      "title": "Money making guide/Taking from the infinite money bag while picking up coin spawns in Varrock West bank",
      "revision": 14824293,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -7454,11 +7719,11 @@
      "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Tanning_cowhide",
      "title": "Money making guide/Tanning cowhide",
      "revision": 15304759,
-     "retrievedAt": "2026-11-16",
+     "retrievedAt": "2026-12-26",
      "used": "pace, inputs, outputs, levels, quests, place and the method"
     }
    ],
-   "verifiedAt": "2026-11-16",
+   "verifiedAt": "2026-12-26",
    "confidence": "LOW",
    "assumptions": [
     "The pace and drops are the wiki guide's; rare drops (below 1 in 16) are shown as upside and never planned on."
@@ -7494,7 +7759,7 @@
    "about": "After completing the quest Dragon Slayer I, Oziach will sell anti-dragon shields at his shop. He has 35 shields in stock, of which 26 can be bought for. The amount of shields currently in stock does not matter, as Oziach restocks shields at an extremely fast rate and will be full 99% of the time. This method is on running shields from Oziach to the bank repeatedly and later selling them on the Grand Exchange for profit."
   },
   "smelt-steel-bars": {
-   "about": "Steel bars are frequently traded due to its use in smithing steel equipment. The best furnace for F2P players to smelt steel is at the furnace in Edgeville as it is the closest furnace to a bank in F2P. Players can smelt and bank up to 775 or more steel bars per hour."
+   "about": "Steel bars are frequently traded for their use in smithing steel equipment. The closest furnace to the bank is the Edgeville furnace. Players can smelt and bank up to 775 or more steel bars per hour. Members should strongly consider smelting steel bars at the Blast Furnace in Keldagrim instead."
   },
   "pie-shells": {
    "about": "Processing pie shells can be a profitable free-to-play method of making money. After buying a large quantity of pastry dough and pie dishes, the procedure is as follows: Keep in mind that your rate will be limited by the buying limit of pie dishes being only 500, so you may want to stock up ahead of time."
@@ -7554,7 +7819,7 @@
    "about": "After completion of Dwarf Cannon, players can smith steel cannonballs, which is profitable since many players avoid the tedium of smithing them. One steel bar at coins produces four cannonballs worth coins total, thus producing coins profit. Depending on which furnace the player chooses, one can produce between 2,160 and 2,400 cannonballs in an hour (or over twice that at the Ancient Furnace; see below). Profits can be further doubled with the use of a double ammo mould."
   },
   "enchant-sapphire-rings": {
-   "about": "Rings of recoil are often used in combat situations to augment damage. One common example is using them to kill Zulrah's snakelings. They’re also used to charge the ring of suffering and in PKing. Because of this there is a decent demand for them."
+   "about": "Enchanting sapphire rings into Rings of recoil (with Lvl-1 Enchant) is profitable, reliable and has no requirements other than starting cash. The jewellery market on the Grand Exchange can be volatile, so it's recommended to test the method in smaller quantities (<200 rings) before buying in bulk. Players may either manually cast the spell every 1.8 seconds (as the listed profit assumes) or let the game slowly auto-cast the spell after the first cast."
   },
   "enchant-jade-amulets": {
    "about": "Amulets of chemistry are often used while training Herblore. While the amulet is equipped, there is a 5% chance that you will create a 4-dose potion rather than a 3-dose potion when brewing potions (but with no extra experience), which consumes one charge. Because of this there is a decent demand for them. It is recommended to test out the profit before buying in bulk."
@@ -7593,7 +7858,7 @@
    "about": "Romily Weaklax sells Redberry pie, Meat pie, Apple pie, Garden pie, and Fish pie. Once the stock is depleted, hop worlds and repeat. There is a bank inside the Cooks' Guild available to players with 99 cooking. Alternatively you can bank elsewhere such as Castle Wars with a Ring of dueling and return with a Skills necklace."
   },
   "buy-steel-nails": {
-   "about": "The Sawmill operator at the Lumber Yard, Woodcutting Guild, north-east Prifddinas, and in the centre of Auburnvale all sell Steel Nails for 3 Coins each, and restock one nail every minute, up to 1,000. Depending on the time of day, you may find it being stocked up to 100-150 in the store at the Varrock Lumber Yard. However, during peak time you may find it more common to see 50 or less in stock, all the way down to 10. This Makes this method have a high variance in profit."
+   "about": "The Sawmill operator at the Lumber Yard, Woodcutting Guild, north-east Prifddinas, and in the centre of Auburnvale all sell Steel Nails for 3 Coins each, and restock one nail every minute, up to 1,000. Depending on the time of day, you may find it being stocked up to 100-150 in the store at the Varrock Lumber Yard. However, during peak time you may find it more common to see 50 or less in stock, all the way down to 10. This makes this method have a high variance in profit."
   },
   "agility-pyramid-tops": {
    "about": "At lower agility levels you may fail many obstacles, which might make it hard to reach the stated profit. With 75 agility it becomes impossible to fail any obstacle, allowing for a maximum of 26 laps, and an hour. At lower levels you may fall often, with failing causing up to 10 damage, and you can visit Pollnivneach to refill waterskins and buy jugs of wine from Ali the Barman."
@@ -7683,7 +7948,7 @@
    "about": "Ultracompost is the highest-level of compost and is an essential component of high-level Farming. Due to its high demand, it often sells for more than the Grand Exchange guide price, so profit calculations may vary wildly. This method involves creating ultracompost by using volcanic ash on supercompost. Each ultracompost takes 2 volcanic ash and 1 supercompost to create."
   },
   "collect-spades-falador": {
-   "about": "This guide assumes 12 full inventory runs every hour (each run should take about 5 minutes). The estate agent house in Falador has one spawn of spade, which will respawn after 60 seconds, but it is recommended to change worlds to circumvent this timer. Each spade is worth."
+   "about": "This guide assumes 12 full inventory runs every hour (each run should take about 5 minutes). The estate agent house in Falador has one spawn of spade, which will respawn after 60 seconds, but it is recommended to change worlds to circumvent this timer."
   },
   "collect-monks-robes": {
    "about": "This guide assumes 13 full inventory runs every hour (each run should take about 4 minutes and 30 seconds). The Edgeville Monastery has one spawn of Monk's robe and one of Monk's robe top both spawning on a table south-east of the upstairs section of the monastery. The robe pieces will respawn after 60 seconds, but it is recommended to change worlds to circumvent this timer. You can also equip a set of robes to free up 2 extra inventory spaces."
@@ -7835,7 +8100,7 @@
    "about": "Amethyst arrowtips are attached to headless arrow to make amethyst arrows, which have +6 higher Ranged strength bonus than Rune arrows, making them a good alternative in PvP and PvM. It can be unbelievably profitable to cut amethysts into arrowtips, however, it is a possibility to lose gold too. Therefore, before buying amethysts in bulk, test the conceivable profit in the Grand Exchange. With a chisel in the inventory, you can withdraw 27 amethysts at a time."
   },
   "make-ascension-bolts": {
-   "about": "Ascension bolts are used as ammunition for the Ascension crossbows, and due to their popularity and rapid speed, are always in high demand. The bolts are crafted from Ascension shards by using a chisel on them. As of writing, the Grand Exchange limit on Ascension shards is very low (100 every 4 hours). It would be wise to set overnight buy orders ahead of time."
+   "about": "Ascension bolts are used as ammunition for the Ascension crossbows, and due to their popularity and rapid speed, are always in high demand. The bolts are crafted from Ascension shards by using a chisel on them. You can go a step further by tipping and/or enchanting the bolts yourself following Money making guide/Crafting Diamond ascension bolts yourself; the profit/hr for doing those steps may be less than what is listed above, but may help sell the final product faster."
   },
   "make-diamond-ascension-bolts": {
    "about": "Diamond ascension bolts are used as ammunition for the Ascension crossbows, and due to their popularity and rapid speed, are always in high demand. You can go a step further by enchanting the bolts yourself; the profit/hr for doing so is generally less than what is listed above, but may help sell the final product faster."
@@ -7868,16 +8133,46 @@
    "about": "Redwood logs are used to train Firemaking and make redwood birdhouses. Although less in demand than some other logs, they are still profitable. The only locations where redwood trees can be cut are the Woodcutting Guild and the Farming Guild. The redwood tree in the Farming Guild requires the player to first grow a redwood tree (requiring level 90 Farming) and has a bank deposit box very close to the tree."
   },
   "craft-cosmic-runes": {
-   "about": "{{Map||mapID=-1|zoom=2|x=2407|y=4417|align=right|width=300|height=500|caption=The on-foot route to and from the Zanaris bank. 2411:4433,2411:4431,2419:4423,2419:4414,2412:4407,2388:4407,2385:4410, 2378:4410,2378:4404,2386:4396,2393:4396,2396:4393,2400:4393, 2404:4389,2404:4381,2406:4379"
+   "about": "Depending on the method of travel, a round trip to the Cosmic Altar takes about a minute and a half to two minutes, including banking and filling up essence pouches. To start out, players should withdraw a full inventory's worth of pure essence from the bank, and then fill their pouches with the remaining essence; this should come out to 66 essence per trip if utilising the colossal pouch, which will have to be repaired by use of the Astral Contact spell (67 Magic) to contact the Dark mage as they degrade."
   },
   "craft-aether-runes": {
-   "about": "{{Map||mapID=-1|zoom=2|x=2407|y=4417|align=right|width=300|height=500|caption=The on-foot route to and from the Zanaris bank. 2411:4433,2411:4431,2419:4423,2419:4414,2412:4407,2388:4407,2385:4410, 2378:4410,2378:4404,2386:4396,2393:4396,2396:4393,2400:4393, 2404:4389,2404:4381,2406:4379"
+   "about": "Depending on the method of travel, a round trip to the Cosmic Altar takes about 45 seconds to a minute, including banking and filling up essence pouches. To begin the player will need to build a fairy ring and Revitalisation pool or greater in their POH; Additionally, a rune pouch filled with astral and cosmic runes will save inventory space. Once the runes have been crafted, use an equipped ring of dueling to bank at Castle Wars before using a teleport to house (tablet) or Construct."
   },
   "hunt-dragon-implings": {
-   "about": "On a good day, hunting down implings can yield quite a bit of money for willing players. The elusive Dragon impling at Impetuous Impulses or throughout Gielinor is exceedingly rare, but it is valuable and worth. Players can reach Puro-Puro by travelling to Lumbridge Swamp and entering the Lost City shed with a Dramen or Lunar staff equipped. Alternatively, they can use a Fairy ring if sufficient progress in Fairytale II - Cure a Queen has been made."
+   "about": "On a good day, hunting down implings can yield quite a bit of money for willing players. Players can reach Puro-Puro by travelling to Lumbridge Swamp and entering the Lost City shed with a Dramen or Lunar staff equipped. Alternatively, they can use a Fairy ring if sufficient progress in Fairytale II - Cure a Queen has been made. Unlike the permanent crop circle in Zanaris, there are other crop circles that periodically spawn in wheat fields throughout Gielinor."
   },
   "steal-rogues-castle-chests": {
    "about": "Chests are located inside the Rogues' Castle in Deep Wilderness. Requiring 84 Thieving, looting them can be one of the most lucrative thieving activities if player-killers can be managed. As always, players should not take anything they are not prepared to lose when it comes to the Wilderness. For specific information on equipment and procedure, along with calculations on rates, see Chest (Rogues' Castle)/Strategies."
+  },
+  "catch-snowy-knights": {
+   "about": "This guide covers the Rellekka Hunter area method. For the Brittle Isle method, which is faster but has much higher requirements, see Catching snowy knights (Brittle Isle). Jarred Snowy knights are used to heal 15 hitpoints without an attack delay, which makes them useful in speedrunning and some raids setups. Snowy knights can be caught at the Rellekka Hunter area, north of fairy ring."
+  },
+  "hunt-grey-chinchompas": {
+   "about": "Although red chinchompas are more popular, money can still be made hunting grey chinchompas. A popular place to hunt them is in the Piscatoris Hunter area, next to the yew tree east of the Hunter icon where players could set their traps and cut some yew logs for Woodcutting, Firemaking and/or Fletching experience while waiting for a trap to go off. Furthermore, players who choose to fletch here could also alch their products."
+  },
+  "hunt-pyre-foxes": {
+   "about": "Pyre foxes yield valuable Hunter fur and Hunter meat. They are located to the middle of the Avium Savannah. There are many normal Trees surrounding the area they are caught in, which are useful for building the Deadfall traps used to hunt them."
+  },
+  "hunt-sunlight-antelopes": {
+   "about": "Sunlight antelopes yield multiple valuable items and are fairly fast and simple to hunt. They are located to the east of the Avium Savannah. There are many normal Trees surrounding the area they are caught in, which are useful for building the pitfall traps used to hunt them. The north-east section with three pitfall spots is ideal to use if there is an open world for it."
+  },
+  "oak-planks-auburnvale": {
+   "about": "Making oak planks at the Sawmill is a decent way to make money. Each plank requires one oak log and 250 coins. After getting the logs and coins in the Aubernvale Bank go to the sawmill north west. Run north to the Sawmill operator, and select Buy-plank, and then Buy All under the oak logs."
+  },
+  "mahogany-planks-auburnvale": {
+   "about": "Making mahogany planks at the Sawmill may be beneficial for mid-levelled accounts. Each plank requires one mahogany log and 1,500 coins. The fastest way to get to the Sawmill is through teleporting to Auburnvale via the Quetzal Transport System or the Pendant of Ates, but you only have to travel there once. The sawmill here is the closest to the bank compared to other sawmills."
+  },
+  "collect-white-berries": {
+   "about": "White berries spawn in an isolated area in Isafdar, west of Lletya and just north-west of some adamantite rocks. They respawn very quickly (about 4–5 seconds) after being picked up, although this is dependent on the population of the world so it's best to collect them on a busy world. To get to the white berries area, starting out in Lletya, head out through the strange trees due north-west of the city, and cross over the tripwire to the west. Consult the map above if you're unsure how to get there."
+  },
+  "collect-snape-grass": {
+   "about": "Snape grass is used as a Herblore secondary ingredient for Prayer potions, and is always in high demand. One can collect them at Waterbirth Island, where there are six spawns. Each snape grass respawns in approximately 16 seconds. After a full inventory, players can use the Moonclan teleport to go to the Lunar Isle and deposit the grass into their bank."
+  },
+  "mine-basalt": {
+   "about": "Basalt is only obtainable in the Salt Mine of Weiss after completion of the Making Friends With My Arm quest. It is used to create Icy basalt and Stony basalt to teleport to Weiss and the Troll Stronghold respectively. It is also used to add those teleports to the portal nexus and a portal in the portal chamber. There is no bank or deposit box nearby, but Snowflake in the centre of Weiss will note them for free."
+  },
+  "guardians-of-the-rift": {
+   "about": "The profit rate and experience rate assumes you are 85 Runecraft and averaging 10 points split between both energy types with games lasting approximately 10 minutes for reward pulls per hour. However, this will raise or lower depending on your Runecraft level, access to higher tier essence pouches, access to an abyssal lantern, and whether or not you create combination runes or do more advanced solo strategies."
   }
  },
  "notBuilt": [
@@ -7887,28 +8182,18 @@
    "reason": "input2 is a wiki formula the build cannot read"
   },
   {
-   "id": "stringing-amulets",
-   "title": "Stringing amulets",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "crafting-ruby-jewellery",
-   "title": "Crafting ruby jewellery",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
    "id": "collecting-ruby-rings",
    "title": "Collecting ruby rings",
    "reason": "needs the Robes of Ruin dig (28 items), which the route does not plan"
   },
   {
-   "id": "crafting-diamond-jewellery",
-   "title": "Crafting diamond jewellery",
+   "id": "stringing-amulets",
+   "title": "Stringing amulets",
    "reason": "nothing sellable is made every unit"
   },
   {
-   "id": "crafting-emerald-jewellery",
-   "title": "Crafting emerald jewellery",
+   "id": "crafting-diamond-jewellery",
+   "title": "Crafting diamond jewellery",
    "reason": "nothing sellable is made every unit"
   },
   {
@@ -7917,14 +8202,24 @@
    "reason": "no place for \"Far north-western corner of the free-to-play wilderness.\""
   },
   {
-   "id": "crafting-sapphire-jewellery",
-   "title": "Crafting sapphire jewellery",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
    "id": "killing-ogress-shamans",
    "title": "Killing ogress shamans",
    "reason": "needs Dragon Slayer I, not on the route yet"
+  },
+  {
+   "id": "crafting-ruby-jewellery",
+   "title": "Crafting ruby jewellery",
+   "reason": "nothing sellable is made every unit"
+  },
+  {
+   "id": "crafting-emerald-jewellery",
+   "title": "Crafting emerald jewellery",
+   "reason": "nothing sellable is made every unit"
+  },
+  {
+   "id": "crafting-sapphire-jewellery",
+   "title": "Crafting sapphire jewellery",
+   "reason": "nothing sellable is made every unit"
   },
   {
    "id": "crafting-gold-jewellery",
@@ -7937,6 +8232,11 @@
    "reason": "no Mmgtable"
   },
   {
+   "id": "killing-zamorak-monks",
+   "title": "Killing Zamorak monks",
+   "reason": "nothing sellable is made every unit"
+  },
+  {
    "id": "catching-lobsters-free-to-play",
    "title": "Catching lobsters (free-to-play)",
    "reason": "needs Dragon Slayer I, not on the route yet"
@@ -7944,317 +8244,137 @@
   {
    "id": "the-fractured-archive-duo",
    "title": "The Fractured Archive (Duo)",
-   "reason": "a combat guide without kills an hour"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "the-fractured-archive-trio",
    "title": "The Fractured Archive (Trio)",
-   "reason": "a combat guide without kills an hour"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "the-fractured-archive-4-scale",
    "title": "The Fractured Archive (4-scale)",
-   "reason": "a combat guide without kills an hour"
-  },
-  {
-   "id": "completing-the-fortis-colosseum-wave-12",
-   "title": "Completing the Fortis Colosseum (Wave 12)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-the-doom-of-mokhaiotl-delve-1-16",
    "title": "Killing the Doom of Mokhaiotl (Delve 1-16)",
-   "reason": "nothing sellable is made every unit"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-yama-contract-of-shard-acquisition-duo",
    "title": "Killing Yama (Contract of Shard Acquisition, duo)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-nex-duo",
    "title": "Killing Nex (Duo)",
-   "reason": "a combat guide without kills an hour"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-the-doom-of-mokhaiotl-delve-1-8",
-   "title": "Killing the Doom of Mokhaiotl (Delve 1-8)",
-   "reason": "input11 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "killing-the-maggot-king",
-   "title": "Killing the Maggot King",
-   "reason": "a combat guide without kills an hour"
+   "id": "completing-the-fortis-colosseum-wave-12",
+   "title": "Completing the Fortis Colosseum (Wave 12)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "chambers-of-xeric-challenge-mode",
    "title": "Chambers of Xeric (Challenge Mode)",
-   "reason": "nothing sellable is made every unit"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-phosani-s-nightmare",
-   "title": "Killing Phosani's Nightmare",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "theatre-of-blood",
-   "title": "Theatre of Blood",
-   "reason": "a combat guide without kills an hour"
-  },
-  {
-   "id": "chambers-of-xeric-normal-mode",
-   "title": "Chambers of Xeric (Normal Mode)",
-   "reason": "nothing sellable is made every unit"
+   "id": "killing-the-doom-of-mokhaiotl-delve-1-8",
+   "title": "Killing the Doom of Mokhaiotl (Delve 1-8)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "tombs-of-amascut-solo-545-raid-level",
    "title": "Tombs of Amascut (solo 545 raid level)",
-   "reason": "a combat guide without kills an hour"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-the-maggot-king-ranged",
-   "title": "Killing the Maggot King (Ranged)",
-   "reason": "no pace"
+   "id": "killing-the-maggot-king",
+   "title": "Killing the Maggot King",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "theatre-of-blood",
+   "title": "Theatre of Blood",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "chambers-of-xeric-normal-mode",
+   "title": "Chambers of Xeric (Normal Mode)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-phosani-s-nightmare",
+   "title": "Killing Phosani's Nightmare",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-duke-sucellus",
    "title": "Killing Duke Sucellus",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-maggot-king-ranged",
+   "title": "Killing the Maggot King (Ranged)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-vardorvis",
    "title": "Killing Vardorvis",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "crafting-aether-runes-using-scarred-extract",
-   "title": "Crafting aether runes using scarred extract",
-   "reason": "needs Desert Treasure II - The Fallen Empire, not on the route yet"
-  },
-  {
-   "id": "killing-phantom-muspah-twisted-bow",
-   "title": "Killing Phantom Muspah (Twisted bow)",
-   "reason": "a combat guide without kills an hour"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-the-leviathan",
    "title": "Killing The Leviathan",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-nex-team",
-   "title": "Killing Nex (Team)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "tombs-of-amascut-solo-450-raid-level",
    "title": "Tombs of Amascut (solo 450 raid level)",
-   "reason": "a combat guide without kills an hour"
-  },
-  {
-   "id": "killing-venenatis",
-   "title": "Killing Venenatis",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-zombie-pirates-max-efficiency",
-   "title": "Killing zombie pirates (Max efficiency)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-yama-contract-of-catalyst-acquisition-duo",
    "title": "Killing Yama (Contract of Catalyst Acquisition, duo)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-the-whisperer",
-   "title": "Killing The Whisperer",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-nex-team",
+   "title": "Killing Nex (Team)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-phantom-muspah-twisted-bow",
+   "title": "Killing Phantom Muspah (Twisted bow)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-yama-solo",
    "title": "Killing Yama (solo)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-kree-arra",
-   "title": "Killing Kree'arra",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-venenatis",
+   "title": "Killing Venenatis",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-vet-ion",
-   "title": "Killing Vet'ion",
-   "reason": "no Mmgtable"
+   "id": "killing-the-whisperer",
+   "title": "Killing The Whisperer",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "crafting-double-nature-runes-achievement-diary-cape-teleport",
-   "title": "Crafting double nature runes (Achievement Diary Cape teleport)",
-   "reason": "needs the Achievement Diary cape"
-  },
-  {
-   "id": "killing-vorkath-dragon-hunter-lance",
-   "title": "Killing Vorkath (Dragon hunter lance)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-demonic-gorillas",
-   "title": "Killing demonic gorillas",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-revenants-craw-s-bow",
-   "title": "Killing revenants (Craw's bow)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-tormented-demons",
-   "title": "Killing Tormented Demons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-spindel",
-   "title": "Killing Spindel",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-zombie-pirates-max-efficiency",
+   "title": "Killing zombie pirates (Max efficiency)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-araxxor",
    "title": "Killing Araxxor",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "pickpocketing-elves",
-   "title": "Pickpocketing elves",
-   "reason": "needs Song of the Elves, not on the route yet"
-  },
-  {
-   "id": "killing-the-alchemical-hydra",
-   "title": "Killing the Alchemical Hydra",
-   "reason": "no Mmgtable"
-  },
-  {
-   "id": "crafting-sunfire-runes",
-   "title": "Crafting sunfire runes",
-   "reason": "needs Children of the Sun, not on the route yet"
-  },
-  {
-   "id": "killing-the-nightmare",
-   "title": "Killing The Nightmare",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "completing-the-corrupted-gauntlet",
-   "title": "Completing The Corrupted Gauntlet",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-vorkath-dragon-hunter-crossbow",
-   "title": "Killing Vorkath (Dragon hunter crossbow)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "crafting-blood-runes",
-   "title": "Crafting blood runes",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "tombs-of-amascut-expert",
-   "title": "Tombs of Amascut (Expert)",
-   "reason": "a combat guide without kills an hour"
-  },
-  {
-   "id": "killing-the-corporeal-beast",
-   "title": "Killing the Corporeal Beast",
-   "reason": "no Mmgtable"
-  },
-  {
-   "id": "killing-general-graardor",
-   "title": "Killing General Graardor",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-revenants-magic-shortbow",
-   "title": "Killing revenants (Magic shortbow)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-commander-zilyana",
-   "title": "Killing Commander Zilyana",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "smelting-runite-bars-at-blast-furnace-player-to-player-trading",
-   "title": "Smelting runite bars at Blast Furnace (Player-to-player trading)",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "pickpocketing-vyres",
-   "title": "Pickpocketing vyres",
-   "reason": "needs Sins of the Father, not on the route yet"
-  },
-  {
-   "id": "killing-cerberus",
-   "title": "Killing Cerberus",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "crafting-wrath-runes",
-   "title": "Crafting wrath runes",
-   "reason": "needs Dragon Slayer II, not on the route yet"
-  },
-  {
-   "id": "crafting-blood-runes-through-the-abyss",
-   "title": "Crafting blood runes through the Abyss",
-   "reason": "needs Sins of the Father, not on the route yet"
-  },
-  {
-   "id": "killing-callisto",
-   "title": "Killing Callisto",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-zulrah-max-efficiency",
-   "title": "Killing Zulrah (max efficiency)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-vorkath-toxic-blowpipe",
-   "title": "Killing Vorkath (Toxic blowpipe)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "casting-tan-leather",
-   "title": "Casting Tan Leather",
-   "reason": "input3 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "smelting-runite-bars-at-blast-furnace",
-   "title": "Smelting runite bars at Blast Furnace",
-   "reason": "needs The Giant Dwarf, not on the route yet"
-  },
-  {
-   "id": "slaying-venators",
-   "title": "Slaying Venators",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "cutting-raw-yellowfin",
-   "title": "Cutting raw yellowfin",
-   "reason": "needs Sailing (a bank boat and a chum spreader), which the route does not model"
-  },
-  {
-   "id": "fletching-gem-tipped-dragon-bolts",
-   "title": "Fletching gem-tipped dragon bolts",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "crafting-death-runes-through-the-abyss",
-   "title": "Crafting death runes through the Abyss",
-   "reason": "needs Mourning's End Part II, not on the route yet"
-  },
-  {
-   "id": "crafting-astral-runes",
-   "title": "Crafting astral runes",
-   "reason": "needs Lunar Diplomacy, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "cutting-raw-marlin",
@@ -8262,44 +8382,239 @@
    "reason": "needs Sailing (a bank boat and a chum spreader), which the route does not model"
   },
   {
-   "id": "making-sanfew-serum-4",
-   "title": "Making sanfew serum(4)",
-   "reason": "needs Zogre Flesh Eaters, not on the route yet"
+   "id": "killing-demonic-gorillas",
+   "title": "Killing demonic gorillas",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-the-abyssal-sire",
-   "title": "Killing the Abyssal Sire",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-tormented-demons",
+   "title": "Killing Tormented Demons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-kree-arra",
+   "title": "Killing Kree'arra",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-vet-ion",
+   "title": "Killing Vet'ion",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-vorkath-dragon-hunter-lance",
+   "title": "Killing Vorkath (Dragon hunter lance)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "pickpocketing-elves",
+   "title": "Pickpocketing elves",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-revenants-craw-s-bow",
+   "title": "Killing revenants (Craw's bow)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-spindel",
+   "title": "Killing Spindel",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-alchemical-hydra",
+   "title": "Killing the Alchemical Hydra",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "tombs-of-amascut-expert",
+   "title": "Tombs of Amascut (Expert)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-vorkath-dragon-hunter-crossbow",
+   "title": "Killing Vorkath (Dragon hunter crossbow)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "completing-the-corrupted-gauntlet",
+   "title": "Completing The Corrupted Gauntlet",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-double-nature-runes-achievement-diary-cape-teleport",
+   "title": "Crafting double nature runes (Achievement Diary Cape teleport)",
+   "reason": "needs the Achievement Diary cape"
+  },
+  {
+   "id": "killing-the-nightmare",
+   "title": "Killing The Nightmare",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-general-graardor",
+   "title": "Killing General Graardor",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-corporeal-beast",
+   "title": "Killing the Corporeal Beast",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-revenants-magic-shortbow",
+   "title": "Killing revenants (Magic shortbow)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-cerberus",
+   "title": "Killing Cerberus",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-commander-zilyana",
+   "title": "Killing Commander Zilyana",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-sunfire-runes",
+   "title": "Crafting sunfire runes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-blood-runes",
+   "title": "Crafting blood runes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-wrath-runes",
+   "title": "Crafting wrath runes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "pickpocketing-vyres",
+   "title": "Pickpocketing vyres",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "smelting-runite-bars-at-blast-furnace-player-to-player-trading",
+   "title": "Smelting runite bars at Blast Furnace (Player-to-player trading)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-callisto",
+   "title": "Killing Callisto",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "deep-sea-trawling-for-marlin",
    "title": "Deep sea trawling for marlin",
-   "reason": "level sailing 78 is not modelled"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "smelting-adamantite-bars-at-blast-furnace",
-   "title": "Smelting adamantite bars at Blast Furnace",
-   "reason": "needs The Giant Dwarf, not on the route yet"
+   "id": "casting-tan-leather",
+   "title": "Casting Tan Leather",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-dagannoth-kings-solo-tribrid",
-   "title": "Killing Dagannoth Kings (Solo tribrid)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "hunting-black-chinchompas",
+   "title": "Hunting black chinchompas",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "looting-branda-the-fire-queen",
-   "title": "Looting Branda the Fire Queen",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-zulrah-max-efficiency",
+   "title": "Killing Zulrah (max efficiency)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-vorkath-toxic-blowpipe",
+   "title": "Killing Vorkath (Toxic blowpipe)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-death-runes-through-the-abyss",
+   "title": "Crafting death runes through the Abyss",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-double-astral-runes-teleport-to-boat",
+   "title": "Crafting double astral runes (Teleport to Boat)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "fletching-gem-tipped-dragon-bolts",
+   "title": "Fletching gem-tipped dragon bolts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-irit-leaf",
+   "title": "Degriming grimy irit leaf",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "smelting-runite-bars-at-blast-furnace",
+   "title": "Smelting runite bars at Blast Furnace",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "slaying-venators",
+   "title": "Slaying Venators",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-blood-runes-through-the-abyss",
+   "title": "Crafting blood runes through the Abyss",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-tarromin",
+   "title": "Degriming grimy tarromin",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-abyssal-sire",
+   "title": "Killing the Abyssal Sire",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-and-crushing-infernal-shale-tick-manipulation",
+   "title": "Mining and crushing infernal shale (Tick manipulation)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "wilderness-agility-course",
    "title": "Wilderness Agility Course",
-   "reason": "no place for \"Wilderness_Agility_Course\""
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-dagannoth-kings-solo-tribrid",
+   "title": "Killing Dagannoth Kings (Solo tribrid)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "cutting-raw-yellowfin",
+   "title": "Cutting raw yellowfin",
+   "reason": "needs Sailing (a bank boat and a chum spreader), which the route does not model"
   },
   {
    "id": "killing-frost-dragons-on-task",
    "title": "Killing Frost dragons (on-task)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-hueycoatl-solo",
+   "title": "Killing Hueycoatl (Solo)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "looting-branda-the-fire-queen",
+   "title": "Looting Branda the Fire Queen",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-zalcano",
+   "title": "Killing Zalcano",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "sac-jacking",
@@ -8307,304 +8622,244 @@
    "reason": "picks up other players' drops in the Kourend Catacombs, which no route can plan"
   },
   {
-   "id": "killing-calvar-ion",
-   "title": "Killing Calvar'ion",
-   "reason": "no Mmgtable"
-  },
-  {
-   "id": "mastering-mixology",
-   "title": "Mastering Mixology",
-   "reason": "output1 is a wiki formula the build cannot read"
+   "id": "degriming-grimy-toadflax",
+   "title": "Degriming grimy toadflax",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "looting-eldric-the-ice-king",
    "title": "Looting Eldric the Ice King",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-scorpia",
-   "title": "Killing Scorpia",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-zombie-pirates-budget",
-   "title": "Killing zombie pirates (Budget)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-frost-dragons-off-task",
-   "title": "Killing Frost dragons (off-task)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "completing-the-gauntlet",
-   "title": "Completing The Gauntlet",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-zalcano",
-   "title": "Killing Zalcano",
-   "reason": "needs Song of the Elves, not on the route yet"
-  },
-  {
-   "id": "degriming-grimy-cadantine",
-   "title": "Degriming grimy cadantine",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "killing-hueycoatl-solo",
-   "title": "Killing Hueycoatl (Solo)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "degriming-grimy-torstol",
-   "title": "Degriming grimy torstol",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "killing-adamant-dragons",
-   "title": "Killing adamant dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "making-super-combat-potions-with-prescription-goggles",
-   "title": "Making super combat potions (with prescription goggles)",
-   "reason": "needs prescription goggles, which the route does not plan"
-  },
-  {
-   "id": "last-man-standing",
-   "title": "Last Man Standing",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "creating-barrows-teleport-tablets",
-   "title": "Creating Barrows teleport tablets",
-   "reason": "needs Client of Kourend, not on the route yet"
-  },
-  {
-   "id": "killing-brutal-black-dragons",
-   "title": "Killing brutal black dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-chaos-elemental",
-   "title": "Killing Chaos Elemental",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "smelting-steel-bars-at-blast-furnace",
-   "title": "Smelting steel bars at Blast Furnace",
-   "reason": "needs The Giant Dwarf, not on the route yet"
-  },
-  {
-   "id": "crafting-mud-runes",
-   "title": "Crafting mud runes",
-   "reason": "needs Lunar Diplomacy, not on the route yet"
-  },
-  {
-   "id": "smelting-mithril-bars-at-blast-furnace",
-   "title": "Smelting mithril bars at Blast Furnace",
-   "reason": "needs The Giant Dwarf, not on the route yet"
-  },
-  {
-   "id": "killing-rune-dragons",
-   "title": "Killing rune dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-lava-dragons",
-   "title": "Killing lava dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "mining-and-crushing-infernal-shale-tick-manipulation",
-   "title": "Mining and crushing infernal shale (Tick manipulation)",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "killing-the-thermonuclear-smoke-devil",
-   "title": "Killing the Thermonuclear smoke devil",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "hallowed-sepulchre-floor-5",
-   "title": "Hallowed Sepulchre (Floor 5)",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "killing-araxytes-off-task",
-   "title": "Killing araxytes (off-task)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-zulrah",
-   "title": "Killing Zulrah",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "delivering-food-in-gnome-restaurant",
-   "title": "Delivering food in Gnome Restaurant",
-   "reason": "needs Troll Romance, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "degriming-grimy-lantadyme",
    "title": "Degriming grimy lantadyme",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "crafting-double-law-runes-through-the-abyss",
-   "title": "Crafting double law runes through the Abyss",
-   "reason": "needs Heroes' Quest, not on the route yet"
+   "id": "killing-calvar-ion",
+   "title": "Killing Calvar'ion",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "completing-the-fortis-colosseum-wave-1",
-   "title": "Completing the Fortis Colosseum (Wave 1)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "smelting-adamantite-bars-at-blast-furnace",
+   "title": "Smelting adamantite bars at Blast Furnace",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-zalcano-experience",
-   "title": "Killing Zalcano (Experience)",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "id": "killing-scorpia",
+   "title": "Killing Scorpia",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "degriming-grimy-tarromin",
-   "title": "Degriming grimy tarromin",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "id": "killing-zombie-pirates-budget",
+   "title": "Killing zombie pirates (Budget)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "degriming-grimy-toadflax",
-   "title": "Degriming grimy toadflax",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "id": "completing-the-gauntlet",
+   "title": "Completing The Gauntlet",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "degriming-grimy-dwarf-weed",
-   "title": "Degriming grimy dwarf weed",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "id": "degriming-grimy-harralander",
+   "title": "Degriming grimy harralander",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "hunting-pyre-foxes",
-   "title": "Hunting pyre foxes",
-   "reason": "needs Children of the Sun, not on the route yet"
+   "id": "killing-frost-dragons-off-task",
+   "title": "Killing Frost dragons (off-task)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "degriming-grimy-avantoe",
    "title": "Degriming grimy avantoe",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "moons-of-peril",
-   "title": "Moons of Peril",
-   "reason": "a combat guide without kills an hour"
+   "id": "killing-araxytes-off-task",
+   "title": "Killing araxytes (off-task)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-mud-runes",
+   "title": "Crafting mud runes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-astral-runes",
+   "title": "Crafting astral runes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "casting-plank-make",
+   "title": "Casting plank make",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-zalcano-experience",
+   "title": "Killing Zalcano (Experience)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "catching-snowy-knights-brittle-isle",
+   "title": "Catching snowy knights (Brittle Isle)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-lava-dragons",
+   "title": "Killing lava dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-brutal-black-dragons",
+   "title": "Killing brutal black dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-thermonuclear-smoke-devil",
+   "title": "Killing the Thermonuclear smoke devil",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-adamant-dragons",
+   "title": "Killing adamant dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "crafting-steam-runes",
    "title": "Crafting steam runes",
-   "reason": "needs Lunar Diplomacy, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-artio",
-   "title": "Killing Artio",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-chaos-elemental",
+   "title": "Killing Chaos Elemental",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "hunting-sunlight-antelopes",
-   "title": "Hunting sunlight antelopes",
-   "reason": "needs Children of the Sun, not on the route yet"
+   "id": "crafting-xerician-robes",
+   "title": "Crafting Xerician robes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "crafting-mist-runes",
-   "title": "Crafting mist runes",
-   "reason": "needs Lunar Diplomacy, not on the route yet"
-  },
-  {
-   "id": "killing-skeletal-wyverns",
-   "title": "Killing skeletal wyverns",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "catching-snowy-knights",
-   "title": "Catching snowy knights",
-   "reason": "needs Fairytale II - Cure a Queen, not on the route yet"
-  },
-  {
-   "id": "crafting-cosmic-runes-through-the-abyss",
-   "title": "Crafting cosmic runes through the Abyss",
-   "reason": "needs Heroes' Quest, not on the route yet"
-  },
-  {
-   "id": "buying-relicym-s-balm",
-   "title": "Buying Relicym's balm",
-   "reason": "needs Zogre Flesh Eaters, not on the route yet"
-  },
-  {
-   "id": "making-sacred-oil",
-   "title": "Making sacred oil",
-   "reason": "the figures assume the hard Morytania Diary (Morytania legs 3)"
-  },
-  {
-   "id": "killing-k-ril-tsutsaroth",
-   "title": "Killing K'ril Tsutsaroth",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-blood-moon",
-   "title": "Killing Blood Moon",
-   "reason": "a combat guide without kills an hour"
-  },
-  {
-   "id": "poisoning-ammunition",
-   "title": "Poisoning ammunition",
-   "reason": "nothing sellable is made every unit"
+   "id": "last-man-standing",
+   "title": "Last Man Standing",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "deep-sea-trawling-for-halibut",
    "title": "Deep sea trawling for halibut",
-   "reason": "level sailing 84 is not modelled"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "hunting-black-chinchompas",
-   "title": "Hunting black chinchompas",
-   "reason": "needs Eagles' Peak, not on the route yet"
+   "id": "killing-zulrah",
+   "title": "Killing Zulrah",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-spitting-wyvern",
-   "title": "Killing Spitting Wyvern",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "smelting-mithril-bars-at-blast-furnace",
+   "title": "Smelting mithril bars at Blast Furnace",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "crafting-blood-runes-at-arceuus-max",
-   "title": "Crafting blood runes at Arceuus (max)",
-   "reason": "nothing sellable is made every unit"
+   "id": "degriming-grimy-kwuarm",
+   "title": "Degriming grimy kwuarm",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "hallowed-sepulchre-floor-5",
+   "title": "Hallowed Sepulchre (Floor 5)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "moons-of-peril",
+   "title": "Moons of Peril",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-double-law-runes-through-the-abyss",
+   "title": "Crafting double law runes through the Abyss",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-rune-dragons",
+   "title": "Killing rune dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "delivering-food-in-gnome-restaurant",
+   "title": "Delivering food in Gnome Restaurant",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-k-ril-tsutsaroth",
+   "title": "Killing K'ril Tsutsaroth",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-cadantine",
+   "title": "Degriming grimy cadantine",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "poisoning-ammunition",
+   "title": "Poisoning ammunition",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-snapdragon",
+   "title": "Degriming grimy snapdragon",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-mist-runes",
+   "title": "Crafting mist runes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-torstol",
+   "title": "Degriming grimy torstol",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-skeletal-wyverns",
+   "title": "Killing skeletal wyverns",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-artio",
+   "title": "Killing Artio",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "buying-relicym-s-balm",
+   "title": "Buying Relicym's balm",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "filling-baskets-with-oranges",
+   "title": "Filling baskets with oranges",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "smelting-steel-bars-at-blast-furnace",
+   "title": "Smelting steel bars at Blast Furnace",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-blood-moon",
+   "title": "Killing Blood Moon",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-the-grotesque-guardians",
    "title": "Killing the Grotesque Guardians",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-hydras",
-   "title": "Killing hydras",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "guardians-of-the-rift",
-   "title": "Guardians of the Rift",
-   "reason": "needs Temple of the Eye, not on the route yet"
-  },
-  {
-   "id": "crafting-blood-runes-at-arceuus-no-diary",
-   "title": "Crafting blood runes at Arceuus (no diary)",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "degriming-grimy-marrentill",
-   "title": "Degriming grimy marrentill",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "killing-urium-shades",
-   "title": "Killing urium shades",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "crafting-cosmic-runes-through-the-abyss",
+   "title": "Crafting cosmic runes through the Abyss",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-toy-cats",
@@ -8612,29 +8867,99 @@
    "reason": "needs a house workshop crafting table 4"
   },
   {
+   "id": "mastering-mixology",
+   "title": "Mastering Mixology",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-marrentill",
+   "title": "Degriming grimy marrentill",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-mad-angel",
+   "title": "Killing the Mad Angel",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-guam-leaf",
+   "title": "Degriming grimy guam leaf",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "buying-monkey-nuts",
+   "title": "Buying monkey nuts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "creating-teleport-tablets-at-lectern-lunar",
+   "title": "Creating teleport tablets at Lectern (Lunar)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "casting-superglass-make",
+   "title": "Casting Superglass Make",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "degriming-grimy-dwarf-weed",
+   "title": "Degriming grimy dwarf weed",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
    "id": "buying-beer-tankards",
    "title": "Buying beer tankards",
-   "reason": "needs Troll Stronghold, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-kurasks",
    "title": "Killing kurasks",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "buying-mixed-hide-bases",
+   "title": "Buying mixed hide bases",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-giant-mole-twisted-bow",
+   "title": "Killing the Giant Mole (Twisted bow)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-hydras",
+   "title": "Killing hydras",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "crafting-chaos-runes-through-the-abyss",
    "title": "Crafting chaos runes through the Abyss",
-   "reason": "needs Heroes' Quest, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "degriming-grimy-kwuarm",
-   "title": "Degriming grimy kwuarm",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "id": "killing-spitting-wyvern",
+   "title": "Killing Spitting Wyvern",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-lizardman-shamans-settlement-or-temple",
-   "title": "Killing Lizardman Shamans (Settlement or Temple)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "making-magic-pyre-logs",
+   "title": "Making magic pyre logs",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-urium-shades",
+   "title": "Killing urium shades",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "making-sanfew-serum-4",
+   "title": "Making sanfew serum(4)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "deep-sea-trawling-for-bluefin",
+   "title": "Deep sea trawling for bluefin",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-elemental-battlestaves-ironman",
@@ -8642,89 +8967,34 @@
    "reason": "an ironman method; the route plans a trading account"
   },
   {
-   "id": "casting-superglass-make",
-   "title": "Casting Superglass Make",
-   "reason": "input2 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "killing-lizardman-shamans-canyon",
-   "title": "Killing Lizardman Shamans (Canyon)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "deep-sea-trawling-for-bluefin",
-   "title": "Deep sea trawling for bluefin",
-   "reason": "level sailing 72 is not modelled"
-  },
-  {
-   "id": "killing-the-mad-angel",
-   "title": "Killing the Mad Angel",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "degriming-grimy-irit-leaf",
-   "title": "Degriming grimy irit leaf",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "making-guthix-rests",
-   "title": "Making Guthix rests",
-   "reason": "needs One Small Favour, not on the route yet"
-  },
-  {
-   "id": "killing-green-dragons-myths-guild",
-   "title": "Killing green dragons (Myths Guild)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "buying-mixed-hide-bases",
-   "title": "Buying mixed hide bases",
-   "reason": "needs Children of the Sun, not on the route yet"
-  },
-  {
-   "id": "killing-vyrewatch-sentinels",
-   "title": "Killing Vyrewatch Sentinels",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "looting-ogre-coffins",
-   "title": "Looting ogre coffins",
-   "reason": "needs Zogre Flesh Eaters, not on the route yet"
+   "id": "killing-lizardman-shamans-settlement-or-temple",
+   "title": "Killing Lizardman Shamans (Settlement or Temple)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-basilisk-knights-slayer",
    "title": "Killing basilisk knights (Slayer)",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "casting-plank-make",
-   "title": "Casting plank make",
-   "reason": "nothing sellable is made every unit"
+   "id": "making-sacred-oil",
+   "title": "Making sacred oil",
+   "reason": "the figures assume the hard Morytania Diary (Morytania legs 3)"
   },
   {
-   "id": "creating-forester-s-rations",
-   "title": "Creating forester's rations",
-   "reason": "input1 is a wiki formula the build cannot read"
+   "id": "crafting-air-runes-high-level",
+   "title": "Crafting air runes (high level)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "degriming-grimy-guam-leaf",
-   "title": "Degriming grimy guam leaf",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "id": "killing-lizardman-shamans-canyon",
+   "title": "Killing Lizardman Shamans (Canyon)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "opening-eclectic-impling-jars",
-   "title": "Opening eclectic impling jars",
-   "reason": "solves the clue scrolls from the jars all over the world, which the route cannot plan"
-  },
-  {
-   "id": "killing-dagannoth-kings-rex-only",
-   "title": "Killing Dagannoth Kings (Rex only)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-green-dragons",
-   "title": "Killing green dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-green-dragons-myths-guild",
+   "title": "Killing green dragons (Myths Guild)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "opening-essence-impling-jars",
@@ -8732,39 +9002,44 @@
    "reason": "solves the clue scrolls from the jars all over the world, which the route cannot plan"
   },
   {
+   "id": "crafting-blood-runes-at-arceuus-max",
+   "title": "Crafting blood runes at Arceuus (max)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-dagannoth-kings-rex-only",
+   "title": "Killing Dagannoth Kings (Rex only)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "completing-the-fortis-colosseum-wave-1",
+   "title": "Completing the Fortis Colosseum (Wave 1)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "buying-kegs-of-beer",
+   "title": "Buying kegs of beer",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-green-dragons",
+   "title": "Killing green dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-blood-runes-at-arceuus-no-diary",
+   "title": "Crafting blood runes at Arceuus (no diary)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-vyrewatch-sentinels",
+   "title": "Killing Vyrewatch Sentinels",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
    "id": "killing-fiyr-shades",
    "title": "Killing fiyr shades",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-the-giant-mole-twisted-bow",
-   "title": "Killing the Giant Mole (Twisted bow)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "degriming-grimy-snapdragon",
-   "title": "Degriming grimy snapdragon",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "degriming-grimy-ranarr-weed",
-   "title": "Degriming grimy ranarr weed",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "making-oak-planks-auburnvale",
-   "title": "Making oak planks (Auburnvale)",
-   "reason": "needs Children of the Sun, not on the route yet"
-  },
-  {
-   "id": "creating-eternal-glories",
-   "title": "Creating eternal glories",
-   "reason": "needs Heroes' Quest, not on the route yet"
-  },
-  {
-   "id": "hallowed-sepulchre-floor-4",
-   "title": "Hallowed Sepulchre (Floor 4)",
-   "reason": "nothing sellable is made every unit"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "pickpocketing-master-farmers",
@@ -8774,417 +9049,42 @@
   {
    "id": "killing-gargoyles",
    "title": "Killing gargoyles",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-the-chaos-fanatic",
-   "title": "Killing the Chaos Fanatic",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-the-kraken",
-   "title": "Killing the Kraken",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "crafting-air-runes-high-level",
-   "title": "Crafting air runes (high level)",
-   "reason": "needs Temple of the Eye, not on the route yet"
-  },
-  {
-   "id": "degriming-grimy-harralander",
-   "title": "Degriming grimy harralander",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "crafting-soul-runes",
    "title": "Crafting soul runes",
-   "reason": "needs the miniquest enter the abyss, which the route does not plan"
+   "reason": "needs the Enter the Abyss miniquest and a redirected rift"
   },
   {
-   "id": "collecting-snape-grass",
-   "title": "Collecting snape grass",
-   "reason": "the guide's Waterbirth teleports need Lunar Diplomacy, not on the route yet"
+   "id": "creating-barrows-teleport-tablets",
+   "title": "Creating Barrows teleport tablets",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "making-mahogany-planks",
-   "title": "Making mahogany planks",
-   "reason": "needs Children of the Sun, not on the route yet"
+   "id": "degriming-grimy-ranarr-weed",
+   "title": "Degriming grimy ranarr weed",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "buying-monkey-nuts",
-   "title": "Buying monkey nuts",
-   "reason": "needs Monkey Madness II, not on the route yet"
+   "id": "opening-eclectic-impling-jars",
+   "title": "Opening eclectic impling jars",
+   "reason": "solves the clue scrolls from the jars all over the world, which the route cannot plan"
   },
   {
-   "id": "crafting-nature-runes-through-the-abyss",
-   "title": "Crafting nature runes through the Abyss",
-   "reason": "needs the miniquest enter the abyss, which the route does not plan"
+   "id": "hallowed-sepulchre-floor-4",
+   "title": "Hallowed Sepulchre (Floor 4)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "stealing-cave-goblin-wire",
-   "title": "Stealing cave goblin wire",
-   "reason": "needs Death to the Dorgeshuun, not on the route yet"
+   "id": "killing-the-kraken",
+   "title": "Killing the Kraken",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-cave-horrors",
-   "title": "Killing cave horrors",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-drakes",
-   "title": "Killing Drakes",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "humidifying-clay",
-   "title": "Humidifying clay",
-   "reason": "needs Dream Mentor, not on the route yet"
-  },
-  {
-   "id": "killing-wyrms-slayer",
-   "title": "Killing Wyrms (Slayer)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "crafting-blood-runes-at-arceuus-minimal-requirements",
-   "title": "Crafting blood runes at Arceuus (minimal requirements)",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "making-adamant-brutal-arrows",
-   "title": "Making adamant brutal arrows",
-   "reason": "no place for \"Anywhere\""
-  },
-  {
-   "id": "killing-kourend-necromancers",
-   "title": "Killing Kourend necromancers",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "smithing-cannonballs-grimstone-dungeon",
-   "title": "Smithing cannonballs (Grimstone Dungeon)",
-   "reason": "level sailing 87 is not modelled"
-  },
-  {
-   "id": "chopping-the-engorged-bloodwood-tree",
-   "title": "Chopping the engorged bloodwood tree",
-   "reason": "input3 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "deep-sea-trawling-for-yellowfin",
-   "title": "Deep sea trawling for yellowfin",
-   "reason": "needs Pandemonium, not on the route yet"
-  },
-  {
-   "id": "crafting-jade-jewellery",
-   "title": "Crafting jade jewellery",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "crafting-topaz-jewellery",
-   "title": "Crafting topaz jewellery",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "hunting-moonlight-antelopes",
-   "title": "Hunting moonlight antelopes",
-   "reason": "needs Children of the Sun, not on the route yet"
-  },
-  {
-   "id": "pickpocketing-h-a-m-members",
-   "title": "Pickpocketing H.A.M. members",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "barrows",
-   "title": "Barrows",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "hallowed-sepulchre-floor-3",
-   "title": "Hallowed Sepulchre (Floor 3)",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "fletching-flighted-ogre-arrows",
-   "title": "Fletching flighted ogre arrows",
-   "reason": "needs Big Chompy Bird Hunting, not on the route yet"
-  },
-  {
-   "id": "making-prayer-potions",
-   "title": "Making prayer potions",
-   "reason": "no Mmgtable"
-  },
-  {
-   "id": "pickpocketing-paladins",
-   "title": "Pickpocketing paladins",
-   "reason": "the figures assume the medium Ardougne Diary"
-  },
-  {
-   "id": "killing-mithril-dragons",
-   "title": "Killing mithril dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-the-giant-mole-dharok-s",
-   "title": "Killing the Giant Mole (Dharok's)",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-blue-dragons",
-   "title": "Killing blue dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "hunting-carnivorous-chinchompas",
-   "title": "Hunting carnivorous chinchompas",
-   "reason": "needs Eagles' Peak, not on the route yet"
-  },
-  {
-   "id": "smelting-iron-bars-at-blast-furnace",
-   "title": "Smelting iron bars at Blast Furnace",
-   "reason": "needs The Giant Dwarf, not on the route yet"
-  },
-  {
-   "id": "crafting-opal-jewellery",
-   "title": "Crafting opal jewellery",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "temple-trekking",
-   "title": "Temple Trekking",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "mining-lead-ore-deepfin-mine",
-   "title": "Mining lead ore (Deepfin mine)",
-   "reason": "level sailing 67 is not modelled"
-  },
-  {
-   "id": "crafting-law-runes-through-the-abyss",
-   "title": "Crafting law runes through the Abyss",
-   "reason": "needs the miniquest enter the abyss, which the route does not plan"
-  },
-  {
-   "id": "underwater-agility-and-thieving",
-   "title": "Underwater Agility and Thieving",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "killing-black-unicorns",
-   "title": "Killing black unicorns",
-   "reason": "a combat guide without kills an hour"
-  },
-  {
-   "id": "making-teak-planks",
-   "title": "Making teak planks",
-   "reason": "needs Enlightened Journey, not on the route yet"
-  },
-  {
-   "id": "catching-rainbow-crabs",
-   "title": "Catching rainbow crabs",
-   "reason": "level sailing 64 is not modelled"
-  },
-  {
-   "id": "killing-amoxliatl",
-   "title": "Killing Amoxliatl",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "creating-varrock-teleport-tablets",
-   "title": "Creating Varrock teleport tablets",
-   "reason": "needs a house study lectern, which the route does not plan"
-  },
-  {
-   "id": "killing-brine-rats",
-   "title": "Killing brine rats",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "planting-flower-seeds",
-   "title": "Planting flower seeds",
-   "reason": "input1 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "fletching-ogre-arrow-shafts",
-   "title": "Fletching ogre arrow shafts",
-   "reason": "needs Zogre Flesh Eaters, not on the route yet"
-  },
-  {
-   "id": "mining-basalt",
-   "title": "Mining basalt",
-   "reason": "needs Making Friends with My Arm, not on the route yet"
-  },
-  {
-   "id": "crafting-runes-at-ourania-altar",
-   "title": "Crafting runes at Ourania Altar",
-   "reason": "the guide's Ourania Teleport needs Lunar Diplomacy, not on the route yet"
-  },
-  {
-   "id": "making-oak-planks",
-   "title": "Making oak planks",
-   "reason": "needs Enlightened Journey, not on the route yet"
-  },
-  {
-   "id": "creating-teleport-tablets-at-lectern-lunar",
-   "title": "Creating teleport tablets at Lectern (Lunar)",
-   "reason": "output1 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "killing-the-kalphite-queen",
-   "title": "Killing the Kalphite Queen",
-   "reason": "no Mmgtable"
-  },
-  {
-   "id": "killing-sarachnis",
-   "title": "Killing Sarachnis",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "cooking-raw-moonlight-antelope",
-   "title": "Cooking raw moonlight antelope",
-   "reason": "needs 50 Hunters' rumours, which the route does not plan"
-  },
-  {
-   "id": "killing-ice-troll-runts",
-   "title": "Killing ice troll runts",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "mining-and-crushing-infernal-shale-infernal-shale-rocks",
-   "title": "Mining and crushing infernal shale (Infernal shale rocks)",
-   "reason": "needs A Kingdom Divided, not on the route yet"
-  },
-  {
-   "id": "smithing-bronze-dart-tips",
-   "title": "Smithing bronze dart tips",
-   "reason": "needs The Tourist Trap, not on the route yet"
-  },
-  {
-   "id": "killing-brutal-red-dragons",
-   "title": "Killing brutal red dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "nechrecycling",
-   "title": "Nechrecycling",
-   "reason": "picks up other players' drops in the Kourend Catacombs, which no route can plan"
-  },
-  {
-   "id": "recharging-rings-of-wealth",
-   "title": "Recharging rings of wealth",
-   "reason": "no place for \"Wilderness\""
-  },
-  {
-   "id": "collecting-climbing-boots",
-   "title": "Collecting climbing boots",
-   "reason": "needs Death Plateau, not on the route yet"
-  },
-  {
-   "id": "killing-black-dragons",
-   "title": "Killing black dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-jubsters",
-   "title": "Killing Jubsters",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "smithing-iron-dart-tips",
-   "title": "Smithing iron dart tips",
-   "reason": "needs The Tourist Trap, not on the route yet"
-  },
-  {
-   "id": "opening-larran-s-big-chests",
-   "title": "Opening larran's big chests",
-   "reason": "no place for \"The crashed ship west of Pirate's Hideout\""
-  },
-  {
-   "id": "mining-rubium-splinters",
-   "title": "Mining rubium splinters",
-   "reason": "level sailing 60 is not modelled"
-  },
-  {
-   "id": "buying-beer",
-   "title": "Buying beer",
-   "reason": "needs Children of the Sun, not on the route yet"
-  },
-  {
-   "id": "killing-frost-naguas",
-   "title": "Killing frost naguas",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "mining-salts",
-   "title": "Mining salts",
-   "reason": "needs Making Friends with My Arm, not on the route yet"
-  },
-  {
-   "id": "smithing-steel-dart-tips",
-   "title": "Smithing steel dart tips",
-   "reason": "needs The Tourist Trap, not on the route yet"
-  },
-  {
-   "id": "vyrecycling",
-   "title": "Vyrecycling",
-   "reason": "needs Sins of the Father, not on the route yet"
-  },
-  {
-   "id": "hunting-herbiboars",
-   "title": "Hunting herbiboars",
-   "reason": "needs Bone Voyage, not on the route yet"
-  },
-  {
-   "id": "salvaging-mercenary-shipwrecks",
-   "title": "Salvaging mercenary shipwrecks",
-   "reason": "level sailing 73 is not modelled"
-  },
-  {
-   "id": "killing-spiritual-mages",
-   "title": "Killing spiritual mages",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-ents",
-   "title": "Killing ents",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-the-king-black-dragon",
-   "title": "Killing the King Black Dragon",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "killing-skogres-and-zogres",
-   "title": "Killing skogres and zogres",
-   "reason": "nothing sellable is made every unit"
-  },
-  {
-   "id": "cutting-yew-logs",
-   "title": "Cutting yew logs",
-   "reason": "the hand-built Edgeville yews cover it; the guide's Forestry fields cannot be read"
-  },
-  {
-   "id": "crafting-clockwork-teleport-method",
-   "title": "Crafting clockwork (teleport method)",
-   "reason": "needs a house workshop crafting table"
-  },
-  {
-   "id": "killing-fever-spiders",
-   "title": "Killing fever spiders",
-   "reason": "a Members fight needs a hand-made combat profile"
-  },
-  {
-   "id": "collecting-white-berries",
-   "title": "Collecting white berries",
-   "reason": "needs Regicide, not on the route yet"
-  },
-  {
-   "id": "filling-buckets-with-water",
-   "title": "Filling buckets with water",
-   "reason": "needs Dream Mentor, not on the route yet"
+   "id": "crafting-mixed-hide-legs-from-scratch-self-hunted-fur",
+   "title": "Crafting mixed hide legs from scratch (self hunted fur)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "creating-teleport-to-house-tablets",
@@ -9192,199 +9092,459 @@
    "reason": "needs a house study lectern, which the route does not plan"
   },
   {
+   "id": "catching-rainbow-crabs",
+   "title": "Catching rainbow crabs",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-cave-horrors",
+   "title": "Killing cave horrors",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "smithing-cannonballs-grimstone-dungeon",
+   "title": "Smithing cannonballs (Grimstone Dungeon)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-drakes",
+   "title": "Killing Drakes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "chopping-the-engorged-bloodwood-tree",
+   "title": "Chopping the engorged bloodwood tree",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "humidifying-clay",
+   "title": "Humidifying clay",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-wyrms-slayer",
+   "title": "Killing Wyrms (Slayer)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "deep-sea-trawling-for-yellowfin",
+   "title": "Deep sea trawling for yellowfin",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-brine-rats",
+   "title": "Killing brine rats",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-giant-mole-dharok-s",
+   "title": "Killing the Giant Mole (Dharok's)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "fletching-ogre-arrow-shafts",
+   "title": "Fletching ogre arrow shafts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-chaos-fanatic",
+   "title": "Killing the Chaos Fanatic",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "creating-forester-s-rations",
+   "title": "Creating forester's rations",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "hunting-carnivorous-chinchompas",
+   "title": "Hunting carnivorous chinchompas",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "filling-baskets-with-apples",
+   "title": "Filling baskets with apples",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-lead-ore-deepfin-mine",
+   "title": "Mining lead ore (Deepfin mine)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "stealing-cave-goblin-wire",
+   "title": "Stealing cave goblin wire",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "making-prayer-potions",
+   "title": "Making prayer potions",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-and-crushing-infernal-shale-infernal-shale-rocks",
+   "title": "Mining and crushing infernal shale (Infernal shale rocks)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-opal-jewellery",
+   "title": "Crafting opal jewellery",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-nature-runes-through-the-abyss",
+   "title": "Crafting nature runes through the Abyss",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "barrows",
+   "title": "Barrows",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "pickpocketing-paladins",
+   "title": "Pickpocketing paladins",
+   "reason": "the figures assume the medium Ardougne Diary"
+  },
+  {
+   "id": "pickpocketing-h-a-m-members",
+   "title": "Pickpocketing H.A.M. members",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-blue-dragons",
+   "title": "Killing blue dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "hallowed-sepulchre-floor-3",
+   "title": "Hallowed Sepulchre (Floor 3)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "looting-ogre-coffins",
+   "title": "Looting ogre coffins",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-mithril-dragons",
+   "title": "Killing mithril dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "making-teak-planks",
+   "title": "Making teak planks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-blood-runes-at-arceuus-minimal-requirements",
+   "title": "Crafting blood runes at Arceuus (minimal requirements)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "making-guthix-rests",
+   "title": "Making Guthix rests",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "temple-trekking",
+   "title": "Temple Trekking",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-amoxliatl",
+   "title": "Killing Amoxliatl",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-law-runes-through-the-abyss",
+   "title": "Crafting law runes through the Abyss",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "planting-flower-seeds",
+   "title": "Planting flower seeds",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "enchanting-diamond-ascension-bolts",
+   "title": "Enchanting diamond ascension bolts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "filling-baskets-with-bananas",
+   "title": "Filling baskets with bananas",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "filling-baskets-with-tomatoes",
+   "title": "Filling baskets with tomatoes",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-kalphite-queen",
+   "title": "Killing the Kalphite Queen",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "fletching-flighted-ogre-arrows",
+   "title": "Fletching flighted ogre arrows",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "recharging-rings-of-wealth",
+   "title": "Recharging rings of wealth",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-black-unicorns",
+   "title": "Killing black unicorns",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-sarachnis",
+   "title": "Killing Sarachnis",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-kourend-necromancers",
+   "title": "Killing Kourend necromancers",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-ice-troll-runts",
+   "title": "Killing ice troll runts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-jade-jewellery",
+   "title": "Crafting jade jewellery",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-runes-at-ourania-altar",
+   "title": "Crafting runes at Ourania Altar",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
    "id": "creating-bones-to-peaches-tablets",
    "title": "Creating bones to peaches tablets",
    "reason": "needs the Bones to Peaches unlock and a lectern"
   },
   {
-   "id": "killing-aviansie",
-   "title": "Killing aviansie",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "creating-varrock-teleport-tablets",
+   "title": "Creating Varrock teleport tablets",
+   "reason": "needs a house study lectern, which the route does not plan"
   },
   {
-   "id": "filling-water-containers-hosidius-kitchen",
-   "title": "Filling water containers (Hosidius kitchen)",
-   "reason": "nothing sellable is made every unit"
+   "id": "crafting-aether-runes-using-scarred-extract",
+   "title": "Crafting aether runes using scarred extract",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "cooking-raw-sharks",
-   "title": "Cooking raw sharks",
-   "reason": "needs Family Crest, not on the route yet"
+   "id": "collecting-climbing-boots",
+   "title": "Collecting climbing boots",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-unicows",
-   "title": "Killing unicows",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-brutal-red-dragons",
+   "title": "Killing brutal red dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "mining-volcanic-ash",
-   "title": "Mining volcanic ash",
-   "reason": "needs Bone Voyage, not on the route yet"
+   "id": "killing-skogres-and-zogres",
+   "title": "Killing skogres and zogres",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "pickpocketing-knights-of-ardougne",
-   "title": "Pickpocketing Knights of Ardougne",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "id": "smithing-rune-dart-tips",
+   "title": "Smithing rune dart tips",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "stranglewood-fishing",
-   "title": "Stranglewood fishing",
-   "reason": "needs Desert Treasure II, not on the route yet"
+   "id": "killing-black-dragons",
+   "title": "Killing black dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "mining-lead-ore",
-   "title": "Mining lead ore",
-   "reason": "needs Pandemonium, not on the route yet"
+   "id": "nechrecycling",
+   "title": "Nechrecycling",
+   "reason": "picks up other players' drops in the Kourend Catacombs, which no route can plan"
   },
   {
-   "id": "killing-disciples-of-iban",
-   "title": "Killing disciples of Iban",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "smithing-bronze-dart-tips",
+   "title": "Smithing bronze dart tips",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "completing-elite-clues-urium-remains",
-   "title": "Completing elite clues (urium remains)",
-   "reason": "solves elite clue scrolls, which the route cannot plan"
+   "id": "killing-frost-naguas",
+   "title": "Killing frost naguas",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-topaz-jewellery",
+   "title": "Crafting topaz jewellery",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "filling-buckets-with-water",
+   "title": "Filling buckets with water",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "crafting-dragonstone-jewellery",
    "title": "Crafting dragonstone jewellery",
-   "reason": "nothing sellable is made every unit"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "salvaging-fremennik-shipwrecks",
-   "title": "Salvaging Fremennik shipwrecks",
-   "reason": "level sailing 80 is not modelled"
+   "id": "underwater-agility-and-thieving",
+   "title": "Underwater Agility and Thieving",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-red-dragons",
-   "title": "Killing red dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-spiritual-mages",
+   "title": "Killing spiritual mages",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "fletching-unstrung-comp-bow",
-   "title": "Fletching unstrung comp bow",
-   "reason": "needs Zogre Flesh Eaters, not on the route yet"
+   "id": "making-oak-planks",
+   "title": "Making oak planks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "mining-gemstones",
-   "title": "Mining gemstones",
-   "reason": "needs Shilo Village, not on the route yet"
+   "id": "hunting-herbiboars",
+   "title": "Hunting herbiboars",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-feral-vampyres",
-   "title": "Killing Feral Vampyres",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "killing-ents",
+   "title": "Killing ents",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "vyrecycling",
+   "title": "Vyrecycling",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-rubium-splinters",
+   "title": "Mining rubium splinters",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "fletching-moonlight-antler-bolts",
+   "title": "Fletching moonlight antler bolts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "salvaging-mercenary-shipwrecks",
+   "title": "Salvaging mercenary shipwrecks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-king-black-dragon",
+   "title": "Killing the King Black Dragon",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "cutting-yew-logs",
+   "title": "Cutting yew logs",
+   "reason": "the hand-built Edgeville yews cover it; the guide's Forestry fields cannot be read"
+  },
+  {
+   "id": "smithing-iron-dart-tips",
+   "title": "Smithing iron dart tips",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-jubsters",
+   "title": "Killing Jubsters",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-disciples-of-iban",
+   "title": "Killing disciples of Iban",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-fever-spiders",
+   "title": "Killing fever spiders",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-lead-ore",
+   "title": "Mining lead ore",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "casting-spin-flax",
    "title": "Casting Spin Flax",
-   "reason": "needs Lunar Diplomacy, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-brutal-green-dragons",
-   "title": "Killing brutal green dragons",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "mining-salts",
+   "title": "Mining salts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-the-crazy-archaeologist",
-   "title": "Killing the Crazy archaeologist",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "buying-beer",
+   "title": "Buying beer",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-scurrius",
-   "title": "Killing Scurrius",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "fletching-ruby-bolts",
+   "title": "Fletching ruby bolts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "salvaging-merchant-shipwrecks",
-   "title": "Salvaging merchant shipwrecks",
-   "reason": "level sailing 87 is not modelled"
+   "id": "killing-aviansie",
+   "title": "Killing aviansie",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "salvaging-pirate-shipwrecks",
-   "title": "Salvaging pirate shipwrecks",
-   "reason": "level sailing 64 is not modelled"
+   "id": "cooking-raw-sharks",
+   "title": "Cooking raw sharks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "barbarian-assault-high-gambles",
-   "title": "Barbarian assault high gambles",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "casting-hunter-kit",
+   "title": "Casting Hunter kit",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "hunting-chinchompas",
-   "title": "Hunting chinchompas",
-   "reason": "needs Eagles' Peak, not on the route yet"
+   "id": "filling-water-containers-hosidius-kitchen",
+   "title": "Filling water containers (Hosidius kitchen)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "chopping-infected-roots",
-   "title": "Chopping infected roots",
-   "reason": "needs The Final Dawn, not on the route yet"
+   "id": "creating-eternal-glories",
+   "title": "Creating eternal glories",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "catching-minnows",
-   "title": "Catching minnows",
-   "reason": "nothing sellable is made every unit"
+   "id": "pickpocketing-knights-of-ardougne",
+   "title": "Pickpocketing Knights of Ardougne",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "collecting-anti-dragon-shields",
-   "title": "Collecting anti-dragon shields",
-   "reason": "needs Dragon Slayer I, not on the route yet"
+   "id": "killing-unicows",
+   "title": "Killing unicows",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-sulphur-naguas",
-   "title": "Killing sulphur naguas",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "buying-iron-ore-from-ordan",
+   "title": "Buying iron ore from Ordan",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "catching-sacred-eels",
-   "title": "Catching sacred eels",
-   "reason": "needs Regicide, not on the route yet"
+   "id": "smithing-steel-dart-tips",
+   "title": "Smithing steel dart tips",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "catching-infernal-eels",
-   "title": "Catching infernal eels",
-   "reason": "output3 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "forging-giant-swords",
-   "title": "Forging Giant swords",
-   "reason": "input1 is a wiki formula the build cannot read"
-  },
-  {
-   "id": "collecting-eclipse-red-bottles",
-   "title": "Collecting eclipse red bottles",
-   "reason": "needs Children of the Sun, not on the route yet"
-  },
-  {
-   "id": "making-weapon-poison",
-   "title": "Making weapon poison(++)",
-   "reason": "needs Watchtower, not on the route yet"
-  },
-  {
-   "id": "smithing-mithril-dart-tips",
-   "title": "Smithing mithril dart tips",
-   "reason": "needs The Tourist Trap, not on the route yet"
-  },
-  {
-   "id": "salvaging-large-shipwrecks",
-   "title": "Salvaging large shipwrecks",
-   "reason": "level sailing 53 is not modelled"
-  },
-  {
-   "id": "catching-sharks-with-shark-lure",
-   "title": "Catching sharks with shark lure",
-   "reason": "needs The Fremennik Isles, not on the route yet"
-  },
-  {
-   "id": "collecting-mort-myre-fungi",
-   "title": "Collecting mort myre fungi",
-   "reason": "needs Fairytale II - Cure a Queen, not on the route yet"
-  },
-  {
-   "id": "creating-camelot-teleport-tablets",
-   "title": "Creating Camelot teleport tablets",
-   "reason": "needs a house study lectern, which the route does not plan"
+   "id": "stranglewood-fishing",
+   "title": "Stranglewood fishing",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "creating-ardougne-teleport-tablets",
@@ -9392,129 +9552,254 @@
    "reason": "needs a house study lectern, which the route does not plan"
   },
   {
-   "id": "stealing-valuables",
-   "title": "Stealing valuables",
-   "reason": "needs Children of the Sun, not on the route yet"
+   "id": "salvaging-fremennik-shipwrecks",
+   "title": "Salvaging Fremennik shipwrecks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "cooking-raw-karambwan",
-   "title": "Cooking raw karambwan",
-   "reason": "needs Tai Bwo Wannai Trio, not on the route yet"
+   "id": "fletching-unstrung-yew-longbows",
+   "title": "Fletching unstrung yew longbows",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "killing-ankou",
-   "title": "Killing ankou",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "id": "collecting-mort-myre-fungi",
+   "title": "Collecting mort myre fungi",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "picking-up-chisels",
-   "title": "Picking up chisels",
-   "reason": "needs Temple of the Eye, not on the route yet"
+   "id": "completing-elite-clues-urium-remains",
+   "title": "Completing elite clues (urium remains)",
+   "reason": "solves elite clue scrolls, which the route cannot plan"
   },
   {
-   "id": "cutting-camphor-logs",
-   "title": "Cutting camphor logs",
-   "reason": "needs Troubled Tortugans, not on the route yet"
+   "id": "mining-gemstones",
+   "title": "Mining gemstones",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-red-dragons",
+   "title": "Killing red dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "smelting-iron-bars-at-blast-furnace",
+   "title": "Smelting iron bars at Blast Furnace",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "cooking-raw-moonlight-antelope",
+   "title": "Cooking raw moonlight antelope",
+   "reason": "needs 50 Hunters' rumours, which the route does not plan"
+  },
+  {
+   "id": "killing-feral-vampyres",
+   "title": "Killing Feral Vampyres",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-scurrius",
+   "title": "Killing Scurrius",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "salvaging-pirate-shipwrecks",
+   "title": "Salvaging pirate shipwrecks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-the-crazy-archaeologist",
+   "title": "Killing the Crazy archaeologist",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-brutal-green-dragons",
+   "title": "Killing brutal green dragons",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "creating-camelot-teleport-tablets",
+   "title": "Creating Camelot teleport tablets",
+   "reason": "needs a house study lectern, which the route does not plan"
+  },
+  {
+   "id": "barbarian-assault-high-gambles",
+   "title": "Barbarian assault high gambles",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "salvaging-merchant-shipwrecks",
+   "title": "Salvaging merchant shipwrecks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-volcanic-ash",
+   "title": "Mining volcanic ash",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "fletching-atlatl-darts",
+   "title": "Fletching atlatl darts",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "catching-minnows",
+   "title": "Catching minnows",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "chopping-infected-roots",
+   "title": "Chopping infected roots",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "collecting-anti-dragon-shields",
+   "title": "Collecting anti-dragon shields",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-sulphur-naguas",
+   "title": "Killing sulphur naguas",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "filling-baskets-with-strawberries",
+   "title": "Filling baskets with strawberries",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "catching-infernal-eels",
+   "title": "Catching infernal eels",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "catching-sacred-eels",
+   "title": "Catching sacred eels",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "forging-giant-swords",
+   "title": "Forging Giant swords",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "mining-and-crushing-infernal-shale-infernal-shale-deposit",
    "title": "Mining and crushing infernal shale (Infernal shale deposit)",
-   "reason": "needs A Kingdom Divided, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "buying-iron-ore-from-ordan",
-   "title": "Buying iron ore from Ordan",
-   "reason": "needs The Giant Dwarf, not on the route yet"
+   "id": "collecting-eclipse-red-bottles",
+   "title": "Collecting eclipse red bottles",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "cutting-magic-logs",
-   "title": "Cutting magic logs",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "id": "cutting-camphor-logs",
+   "title": "Cutting camphor logs",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "salvaging-large-shipwrecks",
+   "title": "Salvaging large shipwrecks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "catching-sharks-with-shark-lure",
+   "title": "Catching sharks with shark lure",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "making-weapon-poison",
+   "title": "Making weapon poison(++)",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "stealing-valuables",
+   "title": "Stealing valuables",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "catching-raw-karambwan",
    "title": "Catching raw karambwan",
-   "reason": "needs Tai Bwo Wannai Trio, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "fletching-unstrung-maple-longbows",
+   "title": "Fletching unstrung maple longbows",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-iron-ore",
+   "title": "Mining iron ore",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "cutting-magic-logs",
+   "title": "Cutting magic logs",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "killing-ankou",
+   "title": "Killing ankou",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "mining-ascension-rocks",
+   "title": "Mining ascension rocks",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "killing-chaos-druids",
    "title": "Killing chaos druids",
-   "reason": "a Members fight needs a hand-made combat profile"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "crafting-clockwork-teleport-method",
+   "title": "Crafting clockwork (teleport method)",
+   "reason": "needs a house workshop crafting table"
+  },
+  {
+   "id": "mining-adamantite-ore",
+   "title": "Mining adamantite ore",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "brewing-chef-s-delight-m",
    "title": "Brewing chef's delight(m)",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "brewing-greenman-s-ale-m",
    "title": "Brewing greenman's ale(m)",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
-  },
-  {
-   "id": "growing-magic-saplings",
-   "title": "Growing magic saplings",
-   "reason": "needs Dream Mentor, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "growing-palm-saplings",
    "title": "Growing palm saplings",
-   "reason": "needs Dream Mentor, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "farming-snapdragon",
-   "title": "Farming snapdragon",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "id": "dying-blue-wizard-robes",
+   "title": "Dying blue wizard robes",
+   "reason": "black robes have a buy limit of 125 every four hours, so it is a one-off, not an hourly method"
   },
   {
    "id": "farming-ranarr-weed",
    "title": "Farming ranarr weed",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "farming-torstol",
-   "title": "Farming torstol",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
-  },
-  {
-   "id": "farming-kwuarm",
-   "title": "Farming kwuarm",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "id": "farming-snapdragon",
+   "title": "Farming snapdragon",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "farming-huasca",
    "title": "Farming huasca",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "farming-cadantine",
-   "title": "Farming cadantine",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
-  },
-  {
-   "id": "farming-toadflax",
-   "title": "Farming toadflax",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
-  },
-  {
-   "id": "farming-avantoe",
-   "title": "Farming avantoe",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
-  },
-  {
-   "id": "growing-coral",
-   "title": "Growing coral",
-   "reason": "needs Troubled Tortugans, not on the route yet"
-  },
-  {
-   "id": "farming-hemp",
-   "title": "Farming hemp",
-   "reason": "a farming run: the patch grows for hours, which the route does not plan"
-  },
-  {
-   "id": "buying-battlestaves-from-zaff",
-   "title": "Buying battlestaves from Zaff",
-   "reason": "a daily purchase (15 staves without the Varrock Diary), not an hourly method"
+   "id": "farming-kwuarm",
+   "title": "Farming kwuarm",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "farming-jute-fibre",
@@ -9522,24 +9807,39 @@
    "reason": "a farming run: the patch grows for hours, which the route does not plan"
   },
   {
-   "id": "farming-irit-leaves",
-   "title": "Farming irit leaves",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "id": "farming-toadflax",
+   "title": "Farming toadflax",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "opening-herb-boxes",
-   "title": "Opening herb boxes",
-   "reason": "needs 142,500 Nightmare Zone points"
+   "id": "growing-magic-saplings",
+   "title": "Growing magic saplings",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "farming-dwarf-weed",
-   "title": "Farming dwarf weed",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "id": "growing-coral",
+   "title": "Growing coral",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
-   "id": "farming-lantadyme",
-   "title": "Farming lantadyme",
-   "reason": "needs Ghosts Ahoy, not on the route yet"
+   "id": "farming-torstol",
+   "title": "Farming torstol",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "farming-avantoe",
+   "title": "Farming avantoe",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "farming-cadantine",
+   "title": "Farming cadantine",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "farming-snape-grass",
+   "title": "Farming Snape grass",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "farming-yanillian-hops",
@@ -9547,19 +9847,59 @@
    "reason": "a farming run: the patch grows for hours, which the route does not plan"
   },
   {
+   "id": "opening-herb-boxes",
+   "title": "Opening herb boxes",
+   "reason": "needs 142,500 Nightmare Zone points"
+  },
+  {
+   "id": "farming-lantadyme",
+   "title": "Farming lantadyme",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "farming-dwarf-weed",
+   "title": "Farming dwarf weed",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "farming-hemp",
+   "title": "Farming hemp",
+   "reason": "a farming run: the patch grows for hours, which the route does not plan"
+  },
+  {
+   "id": "farming-irit-leaves",
+   "title": "Farming irit leaves",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
+   "id": "buying-battlestaves-from-zaff",
+   "title": "Buying battlestaves from Zaff",
+   "reason": "a daily purchase (15 staves without the Varrock Diary), not an hourly method"
+  },
+  {
+   "id": "planting-crystal-acorn",
+   "title": "Planting Crystal acorn",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
+  },
+  {
    "id": "picking-papayas",
    "title": "Picking papayas",
-   "reason": "needs Mourning's End Part I, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "bird-house-trapping",
    "title": "Bird house trapping",
-   "reason": "needs Bone Voyage, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "farming-cotton-bolls",
    "title": "Farming cotton bolls",
    "reason": "a farming run: the patch grows for hours, which the route does not plan"
+  },
+  {
+   "id": "managing-miscellania",
+   "title": "Managing Miscellania",
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "planting-celastrus-sapling",
@@ -9569,12 +9909,7 @@
   {
    "id": "picking-coconuts",
    "title": "Picking coconuts",
-   "reason": "needs Mourning's End Part I, not on the route yet"
-  },
-  {
-   "id": "managing-miscellania",
-   "title": "Managing Miscellania",
-   "reason": "needs Throne of Miscellania, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "picking-cactus-spines",
@@ -9584,22 +9919,12 @@
   {
    "id": "claiming-runes-from-lundail",
    "title": "Claiming runes from Lundail",
-   "reason": "needs Death Plateau, not on the route yet"
-  },
-  {
-   "id": "dying-blue-wizard-robes",
-   "title": "Dying blue wizard robes",
-   "reason": "black robes have a buy limit of 125 every four hours, so it is a one-off, not an hourly method"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "claiming-dynamite-from-thirus",
    "title": "Claiming Dynamite from Thirus",
    "reason": "needs the elite Kourend & Kebos Diary"
-  },
-  {
-   "id": "planting-crystal-acorn",
-   "title": "Planting Crystal acorn",
-   "reason": "needs Song of the Elves, not on the route yet"
   },
   {
    "id": "selling-hardleather-bodies",
@@ -9609,47 +9934,47 @@
   {
    "id": "claiming-pure-essence-from-wizard-cromperty",
    "title": "Claiming pure essence from Wizard Cromperty",
-   "reason": "needs Desert Treasure I, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-bastion-potions",
    "title": "Making divine bastion potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-battlemage-potions",
    "title": "Making divine battlemage potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-magic-potions",
    "title": "Making divine magic potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-ranging-potions",
    "title": "Making divine ranging potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-super-attack-potions",
    "title": "Making divine super attack potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-super-combat-potions",
    "title": "Making divine super combat potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-super-defence-potions",
    "title": "Making divine super defence potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   },
   {
    "id": "making-divine-super-strength-potions",
    "title": "Making divine super strength potions",
-   "reason": "needs Song of the Elves, not on the route yet"
+   "reason": "Members guides are modelled by hand, and this one is not (last review 2026-12-26)"
   }
  ]
 }

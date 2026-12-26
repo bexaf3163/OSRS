@@ -65,6 +65,8 @@ describe('wiki parsing for earning methods', () => {
     expect(garlic.steps).toEqual(["Go upstairs in Morgan's house in Draynor Village and find the cupboard.", 'Open and search the cupboard repeatedly to get garlic.', 'Bank a full inventory in Draynor bank to the south.']);
     expect(garlic.about).toBe('It respawns at once.');
     expect(detailsOf("'''The profit rate assumes {{#var:kph}} kills per hour.''' Imps have 8 [[Hitpoints]].")).toEqual({ steps: [], tips: [], about: 'Imps have 8 Hitpoints.' });
+    // The Zanaris map of two rune guides and the inventory of the chaos rune guide were shown as text.
+    expect(detailsOf('{{Map|zoom=2\n|caption=The route\n|1={{plink|Chaos rune}}}}\nBars are useful. They are worth {{Coins|{{GEP|Bronze bar}}}}.').about).toBe('Bars are useful.');
     expect(detailsOf('')).toEqual({ steps: [], tips: [], about: null });
   });
 });

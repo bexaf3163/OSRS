@@ -149,7 +149,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [], receives: [], unknownItems: ['Device'], partialDelivery: false, fromStartOnly: true,
   } },
   // The yellow dye, swamp tar and 50 coins pay for the eagle disguise in Varrock; the feathers and seed are quest items.
-  "Eagles' Peak": { revision: 15389796, flow: {
+  "Eagles' Peak": { revision: 15440495, flow: {
     consumes: [{ name: 'Yellow dye', count: 1 }, { name: 'Swamp tar', count: 1 }, { name: 'Coins', count: 50 }], receives: [],
     unknownItems: ['Bird book', 'Metal feather', 'Bronze feather', 'Silver feather', 'Golden feather', 'Odd bird seed', 'Eagle feather', 'Eagle cape', 'Fake beak'],
     partialDelivery: false, fromStartOnly: true,
@@ -296,12 +296,12 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Trout'], partialDelivery: false, fromStartOnly: false,
   } },
   // Fire Bolts spend runes on the jaguar and the dragon; the tools and eggs are found in Tal Teklan.
-  'Scrambled!': { revision: 15373706, flow: {
+  'Scrambled!': { revision: 15440505, flow: {
     consumes: [], receives: [], unknownItems: ['Planks', 'Nails', 'Saw', 'Hammer', 'Bowl of water', 'Damiana leaves', 'Large egg', 'Jaguar egg', 'Dragon egg'],
     uncertainReceipts: ['Trout', 'Chaos rune', 'Air rune'], partialDelivery: false, fromStartOnly: false,
   } },
   // The coins pay the merchants and the shark enchants the lyre; the lyre drops from Lanzig and the tinderbox is kept.
-  'The Fremennik Trials': { revision: 15437795, flow: {
+  'The Fremennik Trials': { revision: 15440859, flow: {
     consumes: [{ name: 'Coins', count: 5252 }, { name: 'Raw shark', count: 1 }], receives: [],
     unknownItems: ['Golden fleece', 'Golden wool', 'Branch', 'Unstrung lyre', 'Lyre', 'Enchanted lyre', 'Strange object', 'Lit strange object', 'Low alcohol keg', 'Hunters talisman', 'Charged hunters talisman', 'Fremennik ballad', 'Exotic flower', 'Warriors contract', 'Weather forecast', 'Sea fishing map', 'Promissory note', 'Legendary cocktail', 'Champions token', 'Unusual fish', 'Custom bow string', 'Tracking map', 'Fiscal statement', 'Fremennik blade', 'Pet rock', 'Lalli stew'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
@@ -429,7 +429,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Bronze brutal'], partialDelivery: false, fromStartOnly: false,
   } },
   // Winelda takes the limpwurt roots for the shiny key; the ice arrows are shot at the Fire Warrior; the boots of lightness stay.
-  'Temple of Ikov': { revision: 15363124, flow: {
+  'Temple of Ikov': { revision: 15440956, flow: {
     consumes: [{ name: 'Limpwurt root', count: 20 }], receives: [{ name: 'Boots of lightness', count: 1, when: 'complete' }],
     unknownItems: ['Lever', 'Shiny key', 'Pendant of Lucien', 'Armadyl pendant', 'Staff of Armadyl'], uncertainReceipts: ['Ice arrows'], partialDelivery: false, fromStartOnly: false,
   } },
@@ -496,7 +496,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Rope', 'Bronze arrow', 'Bucket', 'Lobster'], partialDelivery: false, fromStartOnly: false,
   } },
   // Dunstan builds the sled from the maple logs, iron bar and rope; the tar and wax are mixed in the cake tin and spread on it.
-  'Troll Romance': { revision: 15433956, flow: {
+  'Troll Romance': { revision: 15439810, flow: {
     consumes: [{ name: 'Maple logs', count: 1 }, { name: 'Iron bar', count: 1 }, { name: 'Rope', count: 1 }, { name: 'Swamp tar', count: 1 }, { name: 'Bucket of wax', count: 1 }],
     receives: [], unknownItems: ['Wax', 'Sled', 'Trollweiss'],
     uncertainReceipts: ['Cake tin', 'Chaos rune', 'Air rune', 'Lobster'], partialDelivery: false, fromStartOnly: false,
@@ -545,7 +545,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   } },
   // The Wise Old Man takes the runes, the iron bars become wall sheets, the logs heat the press, Malignius takes the bones and the pot.
   // Franklin hands out the hammer, tinderbox and net; the monkfish, sheets and bone seeds are quest items.
-  'Swan Song': { revision: 15377580, flow: {
+  'Swan Song': { revision: 15440252, flow: {
     consumes: [{ name: 'Mist rune', count: 10 }, { name: 'Lava rune', count: 10 }, { name: 'Blood rune', count: 5 }, { name: 'Iron bar', count: 5 },
       { name: 'Logs', count: 1 }, { name: 'Bones', count: 7 }, { name: 'Airtight pot', count: 1 }], receives: [],
     unknownItems: ['Iron sheet', 'Small fishing net', 'Fresh monkfish', 'Monkfish', 'Bone seeds', 'Brown apron'],
@@ -570,7 +570,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // The rope stays tied on the rocks; the death talisman charges the crystal and is kept, the chisel and mourner set stay.
-  "Mourning's End Part II": { revision: 15432887, flow: {
+  "Mourning's End Part II": { revision: 15440828, flow: {
     consumes: [{ name: 'Rope', count: 1 }], receives: [{ name: 'Crystal trinket', count: 1, when: 'complete' }],
     unknownItems: ['New key', 'Blackened crystal', 'Newly made crystal', 'Mirror', 'Yellow crystal', 'Cyan crystal', 'Blue crystal', 'Fractured crystal', 'Item list'],
     uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
@@ -631,7 +631,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Plank', count: 2 }, { name: 'Steel nails', count: 8 }, { name: 'Air rune', count: 1 }, { name: 'Law rune', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
-  "Legends' Quest": { revision: 15385832, flow: {
+  "Legends' Quest": { revision: 15440576, flow: {
     consumes: [], receives: [], unknownItems: ['Radimus notes'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // One Telekinetic Grab, thread for the two robe halves, the rope on the crevice and arrows for the channel target; weapons, knife and candle stay.
@@ -702,7 +702,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Eblis takes the coins and supplies for the mirrors; the pot, the troll's cake and Dunstan's boots use the rest; the chest breaks lockpicks;
   // the desert takes the Shantay passes. The ice gloves, facemask and tinderbox stay, and Rasolo trades the gilded cross for the ring of visibility.
-  'Desert Treasure I': { revision: 15436801, flow: {
+  'Desert Treasure I': { revision: 15441041, flow: {
     consumes: [{ name: 'Coins', count: 650 }, { name: 'Magic logs', count: 12 }, { name: 'Steel bar', count: 6 }, { name: 'Molten glass', count: 6 },
       { name: 'Ashes', count: 1 }, { name: 'Charcoal', count: 1 }, { name: 'Blood rune', count: 1 }, { name: 'Bones', count: 1 }, { name: 'Silver bar', count: 1 },
       { name: 'Garlic powder', count: 1 }, { name: 'Spice', count: 1 }, { name: 'Cake', count: 1 }, { name: 'Climbing boots', count: 1 }, { name: 'Iron bar', count: 1 },
@@ -759,7 +759,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   // Leaves, branches, dew and sticks are gathered on the island and the bronze axe lies there; nothing is bought or kept.
   'A Shell of a Friend': { revision: 15418709, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Two wish-list bones come from a cow and a chicken; the dream runs take nothing, and the earmuffs lie in the asylum.
-  'Rag and Bone Man III': { revision: 15438046, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
+  'Rag and Bone Man III': { revision: 15440883, flow: { consumes: [], receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Cyrisus eats from the three sacks; the goutweed and astral rune go into the dream potion. The seal, tools and staff are kept.
   // The goutweed is untradeable and taken from the Troll Stronghold storeroom inside the quest, so it is not an input brought in (like Sir Amik's pod).
   'Dream Mentor': { revision: 15350904, flow: { consumes: [{ name: 'Cabbages(10)', count: 1 }, { name: 'Potatoes(10)', count: 1 }, { name: 'Onions(10)', count: 1 },
@@ -804,7 +804,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     { name: 'Molten glass', count: 2 }, { name: 'Astral rune', count: 1 }, { name: 'Fire rune', count: 21 }, { name: 'Air rune', count: 15 }, { name: 'Blood rune', count: 3 }],
     receives: [], unknownItems: ['Goutweed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The knight disguise takes the steel, dyes and silk, Baxtorian Falls the offerings, the potion the seed and vial, and the statue the bricks.
-  'Song of the Elves': { revision: 15386173, flow: { consumes: [{ name: 'Steel full helm', count: 1 }, { name: 'Steel platebody', count: 1 }, { name: 'Red dye', count: 1 }, { name: 'Purple dye', count: 1 }, { name: 'Silk', count: 1 },
+  'Song of the Elves': { revision: 15440496, flow: { consumes: [{ name: 'Steel full helm', count: 1 }, { name: 'Steel platebody', count: 1 }, { name: 'Red dye', count: 1 }, { name: 'Purple dye', count: 1 }, { name: 'Silk', count: 1 },
     { name: 'Nature rune', count: 1 }, { name: 'Irit leaf', count: 1 }, { name: 'Adamant chainbody', count: 1 }, { name: 'Wine of Zamorak', count: 1 }, { name: 'Cabbage', count: 1 }, { name: 'Black knife', count: 1 },
     { name: 'Cadantine seed', count: 1 }, { name: 'Vial of water', count: 1 }, { name: 'Runite bar', count: 1 }, { name: 'Limestone brick', count: 8 }],
     receives: [], unknownItems: ['Ardougne knight helm', 'Ardougne knight platebody', 'Crystal seed'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
@@ -844,10 +844,10 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Sheep Herder': { revision: 15422087, flow: { consumes: [{ name: 'Coins', count: 100 }],
     receives: [], unknownItems: ['Plague jacket', 'Plague trousers', 'Sheep feed', 'Cattleprod'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
   // Cedric takes the water and the logs.
-  "Monk's Friend": { revision: 15240952, flow: { consumes: [{ name: 'Jug of water', count: 1 }, { name: 'Logs', count: 1 }],
+  "Monk's Friend": { revision: 15441326, flow: { consumes: [{ name: 'Jug of water', count: 1 }, { name: 'Logs', count: 1 }],
     receives: [{ name: 'Law rune', count: 8, when: 'complete' }], unknownItems: ["Child's blanket"], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
   // The boys take the coins and the cat takes the milk and the sardine.
-  "Gertrude's Cat": { revision: 15374007, flow: { consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Coins', count: 100 }, { name: 'Seasoned sardine', count: 1 }],
+  "Gertrude's Cat": { revision: 15440185, flow: { consumes: [{ name: 'Bucket of milk', count: 1 }, { name: 'Coins', count: 100 }, { name: 'Seasoned sardine', count: 1 }],
     receives: [{ name: 'Chocolate cake', count: 1, when: 'complete' }, { name: 'Stew', count: 1, when: 'complete' }], unknownItems: ["Fluffs' kitten", 'Pet kitten'], uncertainReceipts: ['Bucket'], partialDelivery: false, fromStartOnly: true } },
   // Bonzo takes 5 coins and the garlic goes into the pipe; the spade and rod are kept.
   'Fishing Contest': { revision: 15421950, flow: { consumes: [{ name: 'Coins', count: 5 }, { name: 'Garlic', count: 1 }],

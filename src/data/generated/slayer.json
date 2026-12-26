@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki Slayer master assignment tables and Slayer training task summary (melee XP an hour), scripts/data/build-slayer.ts",
-  "generatedAt": "2026-12-19",
+  "generatedAt": "2026-12-25",
   "masters": {
     "sl-mazchna": {
       "name": "Mazchna",
@@ -1238,7 +1238,9 @@
             "slayer": 50,
             "combat": 50
           },
-          "quests": [],
+          "quests": [
+            "Priest in Peril"
+          ],
           "foe": "Bloodveld"
         },
         {
@@ -1450,7 +1452,9 @@
             "slayer": 80,
             "combat": 85
           },
-          "quests": [],
+          "quests": [
+            "Priest in Peril"
+          ],
           "foe": "Nechryael"
         },
         {

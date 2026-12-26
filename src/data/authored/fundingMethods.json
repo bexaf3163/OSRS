@@ -14397,7 +14397,7 @@
           "any": [
             {
               "id": 10010,
-              "name": "Butterfly net"
+              "name": "Insect net"
             }
           ],
           "note": "Stays in the bag."
@@ -14461,7 +14461,7 @@
       "guide": [
         {
           "kind": "prepare",
-          "text": "Buy impling jars and stamina potions; bring a butterfly net."
+          "text": "Buy impling jars and stamina potions; bring an insect net."
         },
         {
           "kind": "travel",
@@ -15480,6 +15480,1699 @@
         "The kill rate has no published figure; the combat model times the kills with your gear.",
         "Each page is gathered on its own at 1 in 25, which adds to the 300 kills twelve pages take because a drop is always the kind you have fewest of.",
         "The adult red dragons nearby and the bones and grubby keys are not counted."
+      ]
+    },
+    {
+      "id": "catch-snowy-knights",
+      "title": "Catch snowy knights",
+      "family": "production",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Catching snowy knight butterflies in the Rellekka Hunter area",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "hunter",
+          "level": 35
+        },
+        {
+          "kind": "quest",
+          "quest": "Fairytale II - Cure a Queen",
+          "state": "started"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 10010,
+              "name": "Insect net"
+            }
+          ],
+          "note": "Stays in the bag; from Hunter 45 bare hands do."
+        },
+        {
+          "kind": "check",
+          "text": "Wear a Dramen or Lunar staff for the fairy ring",
+          "hard": false
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 10012,
+            "name": "Butterfly jar"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 2552,
+            "name": "Ring of dueling(8)"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            224
+          ]
+        },
+        {
+          "item": {
+            "id": 21146,
+            "name": "Necklace of passage(5)"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            140
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 10016,
+            "name": "Snowy knight (item)"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "snowy knight",
+        "perHour": {
+          "slow": 275,
+          "typical": 400,
+          "fast": 500
+        },
+        "basis": "wiki-guide",
+        "assumes": "500 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it.",
+        "levelScale": {
+          "skill": "hunter",
+          "fromLevel": 35,
+          "atLevel": 85,
+          "minFactor": 0.55
+        }
+      },
+      "trip": {
+        "bagSlots": 27,
+        "overheadSeconds": 0,
+        "note": "The net takes one slot; the pace counts banking."
+      },
+      "spot": {
+        "x": 2712,
+        "y": 3797,
+        "plane": 0,
+        "label": "Rellekka Hunter area"
+      },
+      "bank": {
+        "x": 3130,
+        "y": 3631,
+        "plane": 0,
+        "label": "Ferox Enclave bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "moderate",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy butterfly jars, rings of dueling and necklaces of passage; bring an insect net."
+        },
+        {
+          "kind": "travel",
+          "text": "Teleport to the Wizards' Tower with the necklace and take the fairy ring there to D-K-S.",
+          "place": {
+            "x": 2712,
+            "y": 3797,
+            "plane": 0,
+            "label": "Rellekka Hunter area"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Catch the snowy knights until every jar is full; there are 2 spawns close together."
+        },
+        {
+          "kind": "bank",
+          "text": "Teleport to Ferox Enclave with the ring, bank the jars and restore your run energy at the pool."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Catching_snowy_knights",
+          "title": "Money making guide/Catching snowy knights",
+          "revision": 15428356,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The Wiki has no catch chart for snowy knights; the start rate follows the black warlock chart (56% at its first level).",
+        "Snowy knights trade in low numbers a day, so the exchange can limit this.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "hunt-grey-chinchompas",
+      "title": "Hunt grey chinchompas",
+      "family": "production",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Catching chinchompas with box traps in the Piscatoris Hunter area",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "hunter",
+          "level": 53
+        },
+        {
+          "kind": "quest",
+          "quest": "Eagles' Peak",
+          "state": "complete"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 10008,
+              "name": "Box trap"
+            }
+          ],
+          "note": "Bring one more than you can set: 3 traps at 53, 4 at 60, 5 at 80."
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 10008,
+            "name": "Box trap"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            75
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 10033,
+            "name": "Chinchompa"
+          },
+          "qty": 1,
+          "stack": true
+        }
+      ],
+      "rate": {
+        "unit": "chinchompa",
+        "perHour": {
+          "slow": 124,
+          "typical": 180,
+          "fast": 225
+        },
+        "basis": "wiki-guide",
+        "assumes": "225 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it.",
+        "levelScale": {
+          "skill": "hunter",
+          "fromLevel": 53,
+          "atLevel": 63,
+          "minFactor": 0.65
+        }
+      },
+      "trip": {
+        "bagSlots": 28,
+        "overheadSeconds": 0,
+        "note": "Chinchompas stack, so one trip lasts as long as you like."
+      },
+      "spot": {
+        "x": 2339,
+        "y": 3615,
+        "plane": 0,
+        "label": "Piscatoris Hunter area"
+      },
+      "bank": {
+        "x": 3165,
+        "y": 3490,
+        "plane": 0,
+        "label": "Grand Exchange"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "moderate",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy box traps at the Grand Exchange."
+        },
+        {
+          "kind": "travel",
+          "text": "Take the fairy ring to A-K-Q, or teleport to Piscatoris.",
+          "place": {
+            "x": 2339,
+            "y": 3615,
+            "plane": 0,
+            "label": "Piscatoris Hunter area"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Set the traps round a spawn tile, take each catch and set the trap again."
+        },
+        {
+          "kind": "bank",
+          "text": "Go back to the Grand Exchange when you stop; the chinchompas stack in the bag."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Hunting_chinchompas",
+          "title": "Money making guide/Hunting chinchompas",
+          "revision": 14436667,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The level scale follows the Wiki catch chart and the number of traps at each level.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "hunt-pyre-foxes",
+      "title": "Hunt pyre foxes",
+      "family": "production",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Catching pyre foxes with deadfall traps in the Avium Savannah",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "hunter",
+          "level": 57
+        },
+        {
+          "kind": "quest",
+          "quest": "Children of the Sun",
+          "state": "complete"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 946,
+              "name": "Knife"
+            }
+          ],
+          "note": "Stays in the bag."
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [],
+          "family": "axe"
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 29166,
+            "name": "Jerboa tail"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 2552,
+            "name": "Ring of dueling(8)"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            240
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 29163,
+            "name": "Fox fur"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 29110,
+            "name": "Raw pyre fox"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "pyre fox",
+        "perHour": {
+          "slow": 193,
+          "typical": 280,
+          "fast": 350
+        },
+        "basis": "wiki-guide",
+        "assumes": "350 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 26,
+        "overheadSeconds": 0,
+        "note": "The knife and the axe take two slots; the pace counts banking."
+      },
+      "spot": {
+        "x": 1617,
+        "y": 2997,
+        "plane": 0,
+        "label": "Avium Savannah"
+      },
+      "bank": {
+        "x": 1542,
+        "y": 3040,
+        "plane": 0,
+        "label": "Hunter Guild Bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "low",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy jerboa tails and rings of dueling; bring a knife and an axe."
+        },
+        {
+          "kind": "travel",
+          "text": "Take the fairy ring to A-J-P and walk to the middle of the Avium Savannah.",
+          "place": {
+            "x": 1617,
+            "y": 2997,
+            "plane": 0,
+            "label": "Avium Savannah"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Cut logs from the trees there, build the deadfall traps, bait them with jerboa tails and take the foxes."
+        },
+        {
+          "kind": "bank",
+          "text": "Bank the furs and the meat at the Hunter Guild."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Hunting_pyre_foxes",
+          "title": "Money making guide/Hunting pyre foxes",
+          "revision": 15358591,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The pace uses a jerboa tail on every trap; the large fur and meat pouches only save bank trips.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "hunt-sunlight-antelopes",
+      "title": "Hunt sunlight antelopes",
+      "family": "production",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Catching sunlight antelopes in pitfall traps in the Avium Savannah",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "hunter",
+          "level": 72
+        },
+        {
+          "kind": "level",
+          "skill": "fletching",
+          "level": 62
+        },
+        {
+          "kind": "quest",
+          "quest": "Children of the Sun",
+          "state": "complete"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 10029,
+              "name": "Teasing stick"
+            }
+          ],
+          "note": "Stays in the bag or in hand."
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 946,
+              "name": "Knife"
+            }
+          ],
+          "note": "Stays in the bag."
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 1755,
+              "name": "Chisel"
+            }
+          ],
+          "note": "Turns the antlers into bolts."
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [],
+          "family": "axe"
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 12625,
+            "name": "Stamina potion(4)"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            80
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 28872,
+            "name": "Sunlight antler bolts"
+          },
+          "qty": 12,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 29177,
+            "name": "Sunlight antelope fur"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 29116,
+            "name": "Raw sunlight antelope"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 28924,
+            "name": "Sunfire splinters"
+          },
+          "qty": 4,
+          "stack": true
+        }
+      ],
+      "rate": {
+        "unit": "antelope",
+        "perHour": {
+          "slow": 121,
+          "typical": 176,
+          "fast": 220
+        },
+        "basis": "wiki-guide",
+        "assumes": "220 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 24,
+        "overheadSeconds": 0,
+        "note": "The four tools take four slots; the pace counts banking."
+      },
+      "spot": {
+        "x": 1746,
+        "y": 3011,
+        "plane": 0,
+        "label": "Avium Savannah"
+      },
+      "bank": {
+        "x": 1780,
+        "y": 3096,
+        "plane": 0,
+        "label": "Fortis east bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "moderate",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy stamina potions; bring a teasing stick, a knife, a chisel and an axe."
+        },
+        {
+          "kind": "travel",
+          "text": "Take the fairy ring to A-J-P and walk east to the pitfalls.",
+          "place": {
+            "x": 1746,
+            "y": 3011,
+            "plane": 0,
+            "label": "Avium Savannah"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Build the 3 pitfalls, tease an antelope and jump over a trap; use the chisel on the antlers between catches."
+        },
+        {
+          "kind": "bank",
+          "text": "Bank the furs, the meat and the bolts in Civitas illa Fortis."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Hunting_sunlight_antelopes",
+          "title": "Money making guide/Hunting sunlight antelopes",
+          "revision": 15159979,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "Fletching 62 turns the antlers into bolts, which the pace counts.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "hunt-moonlight-antelopes",
+      "title": "Hunt moonlight antelopes",
+      "family": "production",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Catching moonlight antelopes in pitfall traps under the Hunter Guild",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "hunter",
+          "level": 91
+        },
+        {
+          "kind": "level",
+          "skill": "fletching",
+          "level": 72
+        },
+        {
+          "kind": "quest",
+          "quest": "Children of the Sun",
+          "state": "complete"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 10029,
+              "name": "Teasing stick"
+            }
+          ],
+          "note": "Stays in the bag or in hand."
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 946,
+              "name": "Knife"
+            }
+          ],
+          "note": "Stays in the bag."
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 1755,
+              "name": "Chisel"
+            }
+          ],
+          "note": "Turns the antlers into bolts."
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 1517,
+            "name": "Maple logs"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 12625,
+            "name": "Stamina potion(4)"
+          },
+          "qty": 1,
+          "chance": [
+            1,
+            80
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 28878,
+            "name": "Moonlight antler bolts"
+          },
+          "qty": 12,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 29174,
+            "name": "Moonlight antelope fur"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 29113,
+            "name": "Raw moonlight antelope"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "antelope",
+        "perHour": {
+          "slow": 110,
+          "typical": 160,
+          "fast": 200
+        },
+        "basis": "wiki-guide",
+        "assumes": "200 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 25,
+        "overheadSeconds": 0,
+        "note": "The three tools take three slots; the pace counts banking."
+      },
+      "spot": {
+        "x": 1557,
+        "y": 9422,
+        "plane": 0,
+        "label": "Hunter Guild cavern"
+      },
+      "bank": {
+        "x": 1542,
+        "y": 3040,
+        "plane": 0,
+        "label": "Hunter Guild Bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "moderate",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy maple logs and stamina potions; bring a teasing stick, a knife and a chisel."
+        },
+        {
+          "kind": "travel",
+          "text": "Go to the Hunter Guild and climb down to the cavern.",
+          "place": {
+            "x": 1557,
+            "y": 9422,
+            "plane": 0,
+            "label": "Hunter Guild cavern"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Build the pitfalls with the logs, tease an antelope and jump over a trap; use the chisel on the antlers between catches."
+        },
+        {
+          "kind": "bank",
+          "text": "Bank the furs, the meat and the bolts in the guild."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Hunting_moonlight_antelopes",
+          "title": "Money making guide/Hunting moonlight antelopes",
+          "revision": 15317024,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "Fletching 72 turns the antlers into bolts, which the pace counts.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "oak-planks-auburnvale",
+      "title": "Make oak planks in Auburnvale",
+      "family": "processing",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Making oak planks at the Auburnvale sawmill",
+      "requirements": [
+        {
+          "kind": "quest",
+          "quest": "Children of the Sun",
+          "state": "complete"
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 1521,
+            "name": "Oak logs"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 995,
+            "name": "Coins"
+          },
+          "qty": 250,
+          "stack": true
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 8778,
+            "name": "Oak plank"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "oak plank",
+        "perHour": {
+          "slow": 1975,
+          "typical": 2873,
+          "fast": 3591
+        },
+        "basis": "wiki-guide",
+        "assumes": "3,591 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 27,
+        "overheadSeconds": 0,
+        "note": "Coins take one slot; the pace counts banking."
+      },
+      "spot": {
+        "x": 1393,
+        "y": 3370,
+        "plane": 0,
+        "label": "Auburnvale sawmill"
+      },
+      "bank": {
+        "x": 1416,
+        "y": 3353,
+        "plane": 0,
+        "label": "Auburnvale Bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "moderate",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy oak logs at the Grand Exchange; bring 250 coins a log."
+        },
+        {
+          "kind": "travel",
+          "text": "Go to Auburnvale by the quetzal, or with a pendant of ates.",
+          "place": {
+            "x": 1393,
+            "y": 3370,
+            "plane": 0,
+            "label": "Auburnvale sawmill"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Run north-west to the sawmill operator and have all 27 logs made into oak planks."
+        },
+        {
+          "kind": "bank",
+          "text": "Bank the planks in Auburnvale and take the next 27 logs."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Making_oak_planks_(Auburnvale)",
+          "title": "Money making guide/Making oak planks (Auburnvale)",
+          "revision": 15128529,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The guide counts 133 runs of 27 logs an hour; the sawmill page calls this the closest sawmill to a bank.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "mahogany-planks-auburnvale",
+      "title": "Make mahogany planks in Auburnvale",
+      "family": "processing",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Making mahogany planks at the Auburnvale sawmill",
+      "requirements": [
+        {
+          "kind": "quest",
+          "quest": "Children of the Sun",
+          "state": "complete"
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 6332,
+            "name": "Mahogany logs"
+          },
+          "qty": 1
+        },
+        {
+          "item": {
+            "id": 995,
+            "name": "Coins"
+          },
+          "qty": 1500,
+          "stack": true
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 8782,
+            "name": "Mahogany plank"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "mahogany plank",
+        "perHour": {
+          "slow": 1544,
+          "typical": 2246,
+          "fast": 2808
+        },
+        "basis": "wiki-guide",
+        "assumes": "2,808 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 27,
+        "overheadSeconds": 0,
+        "note": "Coins take one slot; the pace counts banking."
+      },
+      "spot": {
+        "x": 1393,
+        "y": 3370,
+        "plane": 0,
+        "label": "Auburnvale sawmill"
+      },
+      "bank": {
+        "x": 1416,
+        "y": 3353,
+        "plane": 0,
+        "label": "Auburnvale Bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "moderate",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy mahogany logs at the Grand Exchange; bring 1,500 coins a log."
+        },
+        {
+          "kind": "travel",
+          "text": "Go to Auburnvale by the quetzal, or with a pendant of ates.",
+          "place": {
+            "x": 1393,
+            "y": 3370,
+            "plane": 0,
+            "label": "Auburnvale sawmill"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Run north-west to the sawmill operator and have all 27 logs made into mahogany planks."
+        },
+        {
+          "kind": "bank",
+          "text": "Bank the planks in Auburnvale and take the next 27 logs."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Making_mahogany_planks",
+          "title": "Money making guide/Making mahogany planks",
+          "revision": 15319346,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The guide counts 104 runs of 27 logs an hour; the sawmill page calls this the closest sawmill to a bank.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "collect-white-berries",
+      "title": "Collect white berries",
+      "family": "collecting",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Picking up white berries in Isafdar, west of Lletya",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "agility",
+          "level": 56
+        },
+        {
+          "kind": "quest",
+          "quest": "Regicide",
+          "state": "complete"
+        },
+        {
+          "kind": "quest",
+          "quest": "Mourning's End Part I",
+          "state": "started"
+        },
+        {
+          "kind": "check",
+          "text": "Bring an antipoison and some food for the forest traps",
+          "hard": false
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": {
+            "id": 239,
+            "name": "White berries"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "white berries",
+        "perHour": {
+          "slow": 220,
+          "typical": 320,
+          "fast": 400
+        },
+        "basis": "wiki-guide",
+        "assumes": "400 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 28,
+        "overheadSeconds": 0,
+        "note": "The pace counts banking."
+      },
+      "spot": {
+        "x": 2262,
+        "y": 3168,
+        "plane": 0,
+        "label": "Isafdar"
+      },
+      "bank": {
+        "x": 2352,
+        "y": 3162,
+        "plane": 0,
+        "label": "Lletya Bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "low",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Bring a teleport crystal, an antipoison and some food."
+        },
+        {
+          "kind": "travel",
+          "text": "Leave Lletya to the north-west and pass the tripwire and the leaf trap to the berries.",
+          "place": {
+            "x": 2262,
+            "y": 3168,
+            "plane": 0,
+            "label": "Isafdar"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Stand by the spawn and take the white berries each time they appear."
+        },
+        {
+          "kind": "bank",
+          "text": "Teleport to Lletya with the crystal and bank them."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_white_berries",
+          "title": "Money making guide/Collecting white berries",
+          "revision": 14389376,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The berries come back faster in a busy world.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "collect-snape-grass",
+      "title": "Collect snape grass on Waterbirth Island",
+      "family": "collecting",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Picking up snape grass on Waterbirth Island and banking on Lunar Isle",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "magic",
+          "level": 72
+        },
+        {
+          "kind": "quest",
+          "quest": "The Fremennik Trials",
+          "state": "complete"
+        },
+        {
+          "kind": "quest",
+          "quest": "Lunar Diplomacy",
+          "state": "complete"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 1383,
+              "name": "Staff of water"
+            },
+            {
+              "id": 1395,
+              "name": "Water battlestaff"
+            },
+            {
+              "id": 1403,
+              "name": "Mystic water staff"
+            }
+          ],
+          "note": "Gives the water runes for both teleports."
+        },
+        {
+          "kind": "check",
+          "text": "Bring a seal of passage for Lunar Isle",
+          "hard": false
+        }
+      ],
+      "inputs": [
+        {
+          "item": {
+            "id": 9075,
+            "name": "Astral rune"
+          },
+          "qty": 0.16,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 563,
+            "name": "Law rune"
+          },
+          "qty": 0.08,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 557,
+            "name": "Earth rune"
+          },
+          "qty": 0.08,
+          "stack": true
+        }
+      ],
+      "outputs": [
+        {
+          "item": {
+            "id": 231,
+            "name": "Snape grass"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "snape grass",
+        "perHour": {
+          "slow": 523,
+          "typical": 760,
+          "fast": 950
+        },
+        "basis": "wiki-guide",
+        "assumes": "950 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 25,
+        "overheadSeconds": 0,
+        "note": "The runes and the seal take three slots; the pace counts banking."
+      },
+      "spot": {
+        "x": 2503,
+        "y": 3757,
+        "plane": 0,
+        "label": "Waterbirth Island"
+      },
+      "bank": {
+        "x": 2101,
+        "y": 3919,
+        "plane": 0,
+        "label": "Lunar Isle Bank"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "low",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Buy astral, law and earth runes; use the Lunar spellbook with a water staff in hand."
+        },
+        {
+          "kind": "travel",
+          "text": "Cast Waterbirth Teleport.",
+          "place": {
+            "x": 2503,
+            "y": 3757,
+            "plane": 0,
+            "label": "Waterbirth Island"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Pick up the snape grass at the 6 spawns; each comes back in about 16 seconds."
+        },
+        {
+          "kind": "bank",
+          "text": "Cast Moonclan Teleport and bank the grass on Lunar Isle."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Collecting_snape_grass",
+          "title": "Money making guide/Collecting snape grass",
+          "revision": 15392914,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The guide counts 38 runs of 25 snape grass an hour. Both teleports are in the figure, with the runes of the two spell pages; the guide swaps its astral and law counts.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "mine-basalt",
+      "title": "Mine basalt in Weiss",
+      "family": "gathering",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Mining basalt in the Salt Mine of Weiss",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "mining",
+          "level": 72
+        },
+        {
+          "kind": "quest",
+          "quest": "Making Friends with My Arm",
+          "state": "complete"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 1275,
+              "name": "Rune pickaxe"
+            },
+            {
+              "id": 11920,
+              "name": "Dragon pickaxe"
+            },
+            {
+              "id": 23680,
+              "name": "Crystal pickaxe"
+            }
+          ],
+          "note": "Wield it or keep it in the bag."
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": {
+            "id": 22603,
+            "name": "Basalt"
+          },
+          "qty": 1
+        }
+      ],
+      "rate": {
+        "unit": "basalt",
+        "perHour": {
+          "slow": 385,
+          "typical": 560,
+          "fast": 700
+        },
+        "basis": "wiki-guide",
+        "assumes": "700 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it."
+      },
+      "trip": {
+        "bagSlots": 27,
+        "overheadSeconds": 0,
+        "note": "The pickaxe takes one slot when it is not wielded; the pace counts the walk to Snowflake."
+      },
+      "spot": {
+        "x": 2844,
+        "y": 10340,
+        "plane": 0,
+        "label": "Salt Mine"
+      },
+      "bank": {
+        "x": 2872,
+        "y": 3935,
+        "plane": 0,
+        "label": "Snowflake in Weiss"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "low",
+      "guide": [
+        {
+          "kind": "travel",
+          "text": "Teleport to Weiss with an icy basalt, or take the boat from Rellekka, and climb down into the mine.",
+          "place": {
+            "x": 2844,
+            "y": 10340,
+            "plane": 0,
+            "label": "Salt Mine"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Mine the basalt rocks until the bag is full."
+        },
+        {
+          "kind": "bank",
+          "text": "Give the basalt to Snowflake in the middle of Weiss, who turns it into bank notes for free."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Mining_basalt",
+          "title": "Money making guide/Mining basalt",
+          "revision": 14520261,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The guide gives 650 to 850 basalt an hour with a rune pickaxe below Mining 80.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
+      ]
+    },
+    {
+      "id": "guardians-of-the-rift",
+      "title": "Play Guardians of the Rift",
+      "family": "production",
+      "access": "members",
+      "repeatable": true,
+      "summary": "Playing Guardians of the Rift and selling the runes from its rewards",
+      "requirements": [
+        {
+          "kind": "level",
+          "skill": "runecraft",
+          "level": 77
+        },
+        {
+          "kind": "quest",
+          "quest": "Temple of the Eye",
+          "state": "complete"
+        },
+        {
+          "kind": "quest",
+          "quest": "Lost City",
+          "state": "complete"
+        },
+        {
+          "kind": "quest",
+          "quest": "Troll Stronghold",
+          "state": "complete"
+        },
+        {
+          "kind": "quest",
+          "quest": "Mourning's End Part II",
+          "state": "complete"
+        },
+        {
+          "kind": "quest",
+          "quest": "Sins of the Father",
+          "state": "complete"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [],
+          "family": "pickaxe"
+        },
+        {
+          "kind": "item",
+          "role": "tool",
+          "any": [
+            {
+              "id": 1755,
+              "name": "Chisel"
+            }
+          ],
+          "note": "Stays in the bag."
+        },
+        {
+          "kind": "check",
+          "text": "Essence pouches make every game quicker",
+          "hard": false
+        }
+      ],
+      "inputs": [],
+      "outputs": [
+        {
+          "item": {
+            "id": 562,
+            "name": "Chaos rune"
+          },
+          "qty": 8.44,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 564,
+            "name": "Cosmic rune"
+          },
+          "qty": 2,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 561,
+            "name": "Nature rune"
+          },
+          "qty": 16.57,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 563,
+            "name": "Law rune"
+          },
+          "qty": 14.45,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 560,
+            "name": "Death rune"
+          },
+          "qty": 14.45,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 565,
+            "name": "Blood rune"
+          },
+          "qty": 14.45,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 556,
+            "name": "Air rune"
+          },
+          "qty": 14.4,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 555,
+            "name": "Water rune"
+          },
+          "qty": 14.4,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 557,
+            "name": "Earth rune"
+          },
+          "qty": 14.4,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 554,
+            "name": "Fire rune"
+          },
+          "qty": 14.4,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 558,
+            "name": "Mind rune"
+          },
+          "qty": 10.4,
+          "stack": true
+        },
+        {
+          "item": {
+            "id": 559,
+            "name": "Body rune"
+          },
+          "qty": 3.68,
+          "stack": true
+        }
+      ],
+      "rate": {
+        "unit": "reward",
+        "perHour": {
+          "slow": 17,
+          "typical": 24,
+          "fast": 30
+        },
+        "basis": "wiki-guide",
+        "assumes": "30 an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it.",
+        "levelScale": {
+          "skill": "runecraft",
+          "fromLevel": 77,
+          "atLevel": 85,
+          "minFactor": 0.77
+        }
+      },
+      "trip": {
+        "bagSlots": 25,
+        "overheadSeconds": 0,
+        "note": "Runes stack; the essence is mined and crafted inside the game."
+      },
+      "spot": {
+        "x": 3616,
+        "y": 9492,
+        "plane": 0,
+        "label": "Temple of the Eye"
+      },
+      "bank": {
+        "x": 3619,
+        "y": 9473,
+        "plane": 0,
+        "label": "Guardians of the Rift chest"
+      },
+      "saleSeconds": 60,
+      "risk": "low",
+      "intensity": "moderate",
+      "guide": [
+        {
+          "kind": "prepare",
+          "text": "Bring a pickaxe, a chisel and your essence pouches."
+        },
+        {
+          "kind": "travel",
+          "text": "Teleport to the Guardians of the Rift with the minigame teleport.",
+          "place": {
+            "x": 3616,
+            "y": 9492,
+            "plane": 0,
+            "label": "Temple of the Eye"
+          }
+        },
+        {
+          "kind": "perform",
+          "text": "Craft runes at the open altars, power the Great Guardian and aim for 10 points a game in both energies."
+        },
+        {
+          "kind": "bank",
+          "text": "Search the Rewards Guardian after the games and bank the runes in the chest next to it."
+        },
+        {
+          "kind": "sell",
+          "text": "Sell the products at the Grand Exchange."
+        },
+        {
+          "kind": "restock",
+          "text": "Buy the supplies you were short of, then go back to your step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oldschool.runescape.wiki/w/Money_making_guide/Guardians_of_the_Rift",
+          "title": "Money making guide/Guardians of the Rift",
+          "revision": 15279825,
+          "retrievedAt": "2026-12-26",
+          "used": "pace, inputs, outputs, levels, quests, place and the method"
+        }
+      ],
+      "verifiedAt": "2026-12-26",
+      "confidence": "MEDIUM",
+      "assumptions": [
+        "The guide assumes Runecraft 85 and 6 games an hour. From 77 the rewards hold every rune in full; the scale follows the XP rates of the two levels.",
+        "Left out, so the figure is lower than the guide: the Raiments of the Eye bonus, combination runes, talismans and abyssal pearls.",
+        "Supplies are bought and products sold at the exchange at the instant prices."
       ]
     }
   ]

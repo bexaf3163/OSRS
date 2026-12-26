@@ -271,6 +271,12 @@
    "limit": 250,
    "highAlch": 19
   },
+  "Bracelet of slaughter": {
+   "id": 21183,
+   "members": true,
+   "limit": 15000,
+   "highAlch": 1500
+  },
   "Bronze arrow": {
    "id": 882,
    "members": false,
@@ -312,6 +318,12 @@
    "members": false,
    "limit": 125,
    "highAlch": 28
+  },
+  "Burning amulet(5)": {
+   "id": 21166,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 750
   },
   "Cadantine": {
    "id": 265,
@@ -457,6 +469,12 @@
    "limit": 10000,
    "highAlch": 2115
   },
+  "Dodgy necklace": {
+   "id": 21143,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 630
+  },
   "Dragon axe": {
    "id": 6739,
    "members": true,
@@ -474,6 +492,12 @@
    "members": true,
    "limit": 5,
    "highAlch": 33000
+  },
+  "Dragon necklace": {
+   "id": 1664,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 11025
   },
   "Dragon pickaxe": {
    "id": 11920,
@@ -595,6 +619,42 @@
    "limit": 2000,
    "highAlch": 66
   },
+  "Ensouled chaos druid head": {
+   "id": 13472,
+   "members": true,
+   "limit": 3000,
+   "highAlch": 179
+  },
+  "Ensouled demon head": {
+   "id": 13502,
+   "members": true,
+   "limit": 7500,
+   "highAlch": 316
+  },
+  "Ensouled giant head": {
+   "id": 13475,
+   "members": true,
+   "limit": 3000,
+   "highAlch": 191
+  },
+  "Ensouled horror head": {
+   "id": 13487,
+   "members": true,
+   "limit": 7500,
+   "highAlch": 241
+  },
+  "Ensouled ogre head": {
+   "id": 13478,
+   "members": true,
+   "limit": 3000,
+   "highAlch": 202
+  },
+  "Ensouled troll head": {
+   "id": 13484,
+   "members": true,
+   "limit": 7500,
+   "highAlch": 230
+  },
   "Eye of newt": {
    "id": 221,
    "members": false,
@@ -660,6 +720,12 @@
    "members": false,
    "limit": 40,
    "highAlch": 3
+  },
+  "Games necklace(8)": {
+   "id": 3853,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 630
   },
   "Glassblowing pipe": {
    "id": 1785,
@@ -937,6 +1003,18 @@
    "limit": 125,
    "highAlch": 103
   },
+  "Jade": {
+   "id": 1611,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 90
+  },
+  "Jade necklace": {
+   "id": 21093,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 765
+  },
   "Jangerberries": {
    "id": 247,
    "members": true,
@@ -1213,6 +1291,12 @@
    "limit": 18000,
    "highAlch": 108
   },
+  "Necklace of passage(5)": {
+   "id": 21146,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 765
+  },
   "Needle": {
    "id": 1733,
    "members": false,
@@ -1261,6 +1345,12 @@
    "limit": 11000,
    "highAlch": 9000
   },
+  "Opal": {
+   "id": 1609,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 60
+  },
   "Opal bolts": {
    "id": 879,
    "members": true,
@@ -1272,6 +1362,12 @@
    "members": true,
    "limit": 11000,
    "highAlch": 4
+  },
+  "Opal necklace": {
+   "id": 21090,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 630
   },
   "Pearl bolts": {
    "id": 880,
@@ -1285,11 +1381,29 @@
    "limit": 11000,
    "highAlch": 9
   },
+  "Phoenix necklace": {
+   "id": 11090,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 2430
+  },
   "Pike": {
    "id": 351,
    "members": false,
    "limit": 6000,
    "highAlch": 12
+  },
+  "Pineapple pizza": {
+   "id": 2301,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 60
+  },
+  "Pineapple ring": {
+   "id": 2118,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 1
   },
   "Pizza base": {
    "id": 2283,
@@ -1465,11 +1579,23 @@
    "limit": 2000,
    "highAlch": 52
   },
+  "Ring of dueling(8)": {
+   "id": 2552,
+   "members": true,
+   "limit": 15000,
+   "highAlch": 765
+  },
   "Ring of forging": {
    "id": 2568,
    "members": false,
    "limit": 10000,
    "highAlch": 1215
+  },
+  "Ring of recoil": {
+   "id": 2550,
+   "members": true,
+   "limit": 15000,
+   "highAlch": 540
   },
   "Ruby": {
    "id": 1603,
@@ -1645,11 +1771,47 @@
    "limit": 13000,
    "highAlch": 45
   },
+  "Skills necklace": {
+   "id": 11113,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 12120
+  },
   "Small fishing net": {
    "id": 303,
    "members": false,
    "limit": 40,
    "highAlch": 3
+  },
+  "Snakeskin": {
+   "id": 6289,
+   "members": true,
+   "limit": 13000,
+   "highAlch": 30
+  },
+  "Snakeskin bandana": {
+   "id": 6326,
+   "members": true,
+   "limit": 125,
+   "highAlch": 180
+  },
+  "Snakeskin body": {
+   "id": 6322,
+   "members": true,
+   "limit": 125,
+   "highAlch": 750
+  },
+  "Snakeskin boots": {
+   "id": 6328,
+   "members": true,
+   "limit": 125,
+   "highAlch": 150
+  },
+  "Snakeskin chaps": {
+   "id": 6324,
+   "members": true,
+   "limit": 125,
+   "highAlch": 705
   },
   "Snapdragon": {
    "id": 3000,
@@ -1837,6 +1999,12 @@
    "limit": 13000,
    "highAlch": 2
   },
+  "Topaz amulet": {
+   "id": 21114,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 750
+  },
   "Topaz bolts": {
    "id": 9336,
    "members": true,
@@ -1848,6 +2016,12 @@
    "members": true,
    "limit": 11000,
    "highAlch": 14
+  },
+  "Topaz bracelet": {
+   "id": 21123,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 900
   },
   "Torstol": {
    "id": 269,
@@ -1884,6 +2058,18 @@
    "members": false,
    "limit": 10000,
    "highAlch": 30
+  },
+  "Uncut jade": {
+   "id": 1627,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 18
+  },
+  "Uncut opal": {
+   "id": 1625,
+   "members": true,
+   "limit": 10000,
+   "highAlch": 12
   },
   "Uncut ruby": {
    "id": 1619,

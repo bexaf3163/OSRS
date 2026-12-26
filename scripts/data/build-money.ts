@@ -67,10 +67,7 @@ const UNPLANNED: Record<string, string> = {
   'opening-eclectic-impling-jars': 'solves the clue scrolls from the jars all over the world, which the route cannot plan',
   'opening-essence-impling-jars': 'solves the clue scrolls from the jars all over the world, which the route cannot plan',
   'completing-elite-clues-urium-remains': 'solves elite clue scrolls, which the route cannot plan',
-  'collecting-snape-grass':'the guide\'s Waterbirth teleports need Lunar Diplomacy, not on the route yet',
   'making-sacred-oil': 'the figures assume the hard Morytania Diary (Morytania legs 3)',
-  'crafting-runes-at-ourania-altar': 'the guide\'s Ourania Teleport needs Lunar Diplomacy, not on the route yet',
-  'stranglewood-fishing':'needs Desert Treasure II, not on the route yet',
   'cooking-raw-moonlight-antelope':'needs 50 Hunters\' rumours, which the route does not plan',
   'making-elemental-battlestaves-ironman': 'an ironman method; the route plans a trading account',
   'crafting-double-nature-runes-achievement-diary-cape-teleport': 'needs the Achievement Diary cape',
@@ -90,22 +87,9 @@ const UNPLANNED: Record<string, string> = {
   'selling-hardleather-bodies':'the guide gives hourly totals (625 bodies for 10,625 coins), not a unit the build can read',
 };
 const coverage = read<{ entries: { id: string }[] }>('src/data/authored/fundingCoverage.json');
-const places = read<{ locations: Record<string, WikiPoint & { label: string; kind: string }> }>('src/data/generated/majorLocations.json').locations;
-const BANKS = Object.entries(places).filter(([name, p]) => p.kind === 'bank' || name === 'Grand Exchange')
+const places = read<{ locations: Record<string, WikiPoint & { label: string; kind: string; members?: boolean }> }>('src/data/generated/majorLocations.json').locations;
+const BANKS = Object.entries(places).filter(([name, p]) => (p.kind === 'bank' && !p.members) || name === 'Grand Exchange')
   .map(([name, p]) => ({ x: p.x, y: p.y, plane: p.plane, label: name }));
-// Members banks: Shortest Path's bank list at the commit build-portals pins (BSD), only banks with no skill or state gate and
-// whose quest is on the route; raids, minigames and Sailing islands are left out.
-const SP_COMMIT = '99735452c7c257d3fe5ae79970429cdce907d571';
-const SPECIAL = /Chambers of Xeric|Clan Hall|Culinaromancer|Tombs of Amascut|Hallowed Sepulchre|Soul Wars|Temple of the Eye|Emir's Arena|Bank Boat|Daimon's Crater|Deepfin|Pandemonium|Port Roberts|Mage Arena|Warriors' Guild|Ancient Prison/;
-const bankTsv = await (await fetch(`https://raw.githubusercontent.com/Skretzo/shortest-path/${SP_COMMIT}/src/main/resources/destinations/game_features/bank.tsv`, { headers: { 'User-Agent': UA } })).text();
-const MEMBER_BANKS = [...BANKS];
-for (const line of bankTsv.split('\n')) {
-  const [at, name, skills, quests, varbits, varps] = line.replace(/\r$/, '').split('\t');
-  if (!name || at.startsWith('#') || skills || varbits || varps || SPECIAL.test(name) || MEMBER_BANKS.some((b) => b.label.startsWith(name))) continue;
-  if (quests && !quests.split(';').every((q) => ROUTE_QUESTS.has(q.trim()))) continue;
-  const [x, y, plane] = at.split(' ').map(Number);
-  MEMBER_BANKS.push({ x, y, plane, label: `${name} bank` });
-}
 const mapping = await fetch('https://prices.runescape.wiki/api/v1/osrs/mapping', { headers: { 'User-Agent': UA } })
   .then((r) => r.json() as Promise<{ id: number; name: string }[]>);
 const ITEMS = new Map(mapping.map((m) => [m.name.toLowerCase(), m]));
@@ -170,12 +154,12 @@ const distance = (a: WikiPoint, b: WikiPoint) => {
 };
 
 /** Where the work is: the monster's spawn named by the guide, else the map of the guide or of the place it links. */
-async function spotOf(location: string, foe: string | null, guide: string, members = false): Promise<WikiPoint | null> {
+async function spotOf(location: string, foe: string | null, guide: string): Promise<WikiPoint | null> {
   const named = links(location);
   if (foe) {
     const page = await wikitext(foe);
     const lines = page ? templates(page.text, 'LocLine') : [];
-    const free = members ? lines : lines.filter((b) => !/\|\s*members\s*=\s*yes/i.test(b));
+    const free = lines.filter((b) => !/\|\s*members\s*=\s*yes/i.test(b));
     const body = free.find((b) => named.some((n) => b.toLowerCase().includes(n.toLowerCase()))) ?? free[0];
     const point = body ? representativePoint(mapTemplatePoints(body)) : null;
     if (point) return point;
@@ -226,6 +210,8 @@ const problems: { id: string; title: string; reason: string }[] = [];
 for (const e of entries) {
   const id = slug(e.title);
   if (covered.has(id)) continue;
+  // From the card alone a sawmill landed in Varrock and Weiss basalt was banked in Keldagrim.
+  if (e.members) { problems.push({ id, title: e.title, reason: UNPLANNED[id] ?? 'Members guides are modelled by hand, and this one is not (last review 2026-12-26)' }); continue; }
   const page = await wikitext(e.page);
   // A guide with a recipe picker fills the card from variables; the first recipe it defines is the one built.
   const vars = new Map<string, string>();
@@ -306,21 +292,20 @@ for (const e of entries) {
   if (bring) requirements.push({ kind: 'check', text: `Bring: ${bring}` });
   if (field('other')) requirements.push({ kind: 'check', text: field('other') });
   // The planner judges only what it models: route quests, the known skills, and Members fights with a hand-made profile.
-  const unmodelled = (e.members && combat ? 'a Members fight needs a hand-made combat profile' : null)
-    ?? requirements.flatMap((r) => r.kind === 'level' && (!SKILLS.has(r.skill) || !(r.level >= 1 && r.level <= 99)) ? [`level ${r.skill} ${r.level} is not modelled`] : [])[0]
+  const unmodelled = requirements.flatMap((r) => r.kind === 'level' && (!SKILLS.has(r.skill) || !(r.level >= 1 && r.level <= 99)) ? [`level ${r.skill} ${r.level} is not modelled`] : [])[0]
     ?? requirements.flatMap((r) => r.kind === 'quest' && !ROUTE_QUESTS.has(r.quest) ? [`needs ${r.quest}, not on the route yet`] : [])[0]
     ?? requirements.flatMap((r) => r.kind === 'check' && r.text.startsWith('Needs the miniquest') ? [`${r.text.toLowerCase()}, which the route does not plan`] : [])[0]
     ?? UNPLANNED[id] ?? null;
   if (unmodelled) { problems.push({ id, title: e.title, reason: unmodelled }); continue; }
   const location = f.location ?? '';
-  const point = await spotOf(location, foe, page.text, e.members);
+  const point = await spotOf(location, foe, page.text);
   if (!point) { problems.push({ id, title: e.title, reason: `no place for "${wikiPlain(location)}"` }); continue; }
   // The Wilderness by its name or its tiles (above the Edgeville ditch, on the surface): many cards name only a landmark there.
   const wild = /wilderness/i.test(`${location} ${f.other ?? ''}`) || (point.plane === 0 && point.y >= 3523 && point.y < 4000 && point.x >= 2944 && point.x < 3392);
   if (wild) requirements.push({ kind: 'check', text: 'In the Wilderness: other players can attack you, so bring only what you can lose' });
   const label = (wikiPlain(location).split(/\.\s/)[0] || 'Grand Exchange').slice(0, 80);
   const spot: Place = { x: point.x, y: point.y, plane: point.plane, label };
-  const bank = [...(e.members ? MEMBER_BANKS : BANKS)].sort((a, b) => distance(point, a) - distance(point, b))[0];
+  const bank = [...BANKS].sort((a, b) => distance(point, a) - distance(point, b))[0];
 
   const activity = wikiPlain(f.activity);
   const unit = combat ? 'kill' : !perKill || (main && !main.ph && main.n === 1) ? main!.name.toLowerCase() : 'action';
@@ -347,7 +332,7 @@ for (const e of entries) {
   methods.push({
     id, title: e.title,
     family: combat ? 'combat' : category.startsWith('collect') ? 'collecting' : category.startsWith('process') ? 'processing' : inputs.length ? 'production' : 'gathering',
-    access: e.members ? 'members' : 'f2p', repeatable: true,
+    access: 'f2p', repeatable: true,
     summary: (!place || activity.toLowerCase().includes(place.toLowerCase()) ? activity : `${activity}. ${place}`).slice(0, 200),
     ...(details.about ? { about: details.about } : {}),
     ...(details.tips.length ? { tips: details.tips.slice(0, 8) } : {}),

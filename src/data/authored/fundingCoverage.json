@@ -1063,6 +1063,94 @@
       "methods": [
         "steal-rogues-castle-chests"
       ]
+    },
+    {
+      "id": "catching-snowy-knights",
+      "status": "supported",
+      "family": "production",
+      "methods": [
+        "catch-snowy-knights"
+      ]
+    },
+    {
+      "id": "hunting-chinchompas",
+      "status": "supported",
+      "family": "production",
+      "methods": [
+        "hunt-grey-chinchompas"
+      ]
+    },
+    {
+      "id": "hunting-pyre-foxes",
+      "status": "supported",
+      "family": "production",
+      "methods": [
+        "hunt-pyre-foxes"
+      ]
+    },
+    {
+      "id": "hunting-sunlight-antelopes",
+      "status": "supported",
+      "family": "production",
+      "methods": [
+        "hunt-sunlight-antelopes"
+      ]
+    },
+    {
+      "id": "hunting-moonlight-antelopes",
+      "status": "supported",
+      "family": "production",
+      "methods": [
+        "hunt-moonlight-antelopes"
+      ]
+    },
+    {
+      "id": "making-oak-planks-auburnvale",
+      "status": "supported",
+      "family": "processing",
+      "methods": [
+        "oak-planks-auburnvale"
+      ]
+    },
+    {
+      "id": "making-mahogany-planks",
+      "status": "supported",
+      "family": "processing",
+      "methods": [
+        "mahogany-planks-auburnvale"
+      ]
+    },
+    {
+      "id": "collecting-white-berries",
+      "status": "supported",
+      "family": "collecting",
+      "methods": [
+        "collect-white-berries"
+      ]
+    },
+    {
+      "id": "collecting-snape-grass",
+      "status": "supported",
+      "family": "collecting",
+      "methods": [
+        "collect-snape-grass"
+      ]
+    },
+    {
+      "id": "mining-basalt",
+      "status": "supported",
+      "family": "gathering",
+      "methods": [
+        "mine-basalt"
+      ]
+    },
+    {
+      "id": "guardians-of-the-rift",
+      "status": "supported",
+      "family": "production",
+      "methods": [
+        "guardians-of-the-rift"
+      ]
     }
   ],
   "extras": [

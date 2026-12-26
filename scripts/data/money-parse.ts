@@ -81,6 +81,8 @@ export function detailsOf(details: string): GuideDetails {
     .replace(/<mapframe[^>]*>.*?<\/mapframe>/gis, '').replace(/<mapframe[^>]*\/?>/gi, '').replace(/<span[^>]*display:\s*none[^>]*>.*?<\/span>/gis, '');
   // [[File:...]] and [[Image:...]] can hold links of their own: drop them innermost-first.
   for (let i = 0; i < 4; i++) t = t.replace(/\[\[(?:File|Image):(?:[^[\]]|\[\[[^[\]]*\]\])*\]\]/gi, '');
+  // A box over several lines (a map, an inventory) is a picture, never prose.
+  t = t.replace(/\{\{(?:[^{}]|\{\{[^{}]*\}\})*\}\}/g, (box) => (box.includes('\n') ? '' : box));
   // A picture link ({{plink|Air talisman}}) is its name in prose: keep the word, not just the plural "s" after it.
   const clean = (s: string) => wikiPlain(s.replace(/\{\{plinkp?\|([^|{}]+)[^{}]*\}\}/gi, '$1')).replace(/<[^>]+>/g, '').replace(/\(\s*\)/g, '').replace(/\s+([,.;:])/g, '$1').replace(/\s+/g, ' ').trim();
   const short = (p: string, max = 260) => {
@@ -92,7 +94,8 @@ export function detailsOf(details: string): GuideDetails {
   // A figure the wiki fills in on the page (the profit rate, a price) reads as nonsense once its template is gone.
   const hollow = (s: string) => /profit rate assumes|your actual profits? may|consult the profitability|chart above/i.test(s) || s.length < 8
     // A price the page fills in leaves a hole: "about to per hour", "worth each", "between and".
-    || /\b(?:about|between|roughly|around|worth|costs?|for|of|at)\s+(?:to|and|per|each|gp)\b/i.test(s);
+    || /\b(?:about|between|roughly|around|worth|costs?|for|of|at)\s+(?:to|and|per|each|gp)\b/i.test(s)
+    || /\bworth\.$/i.test(s);
   const numbered: string[] = [], tips: string[] = [], prose: string[] = [];
   for (const raw of t.split('\n')) {
     const line = raw.trim();

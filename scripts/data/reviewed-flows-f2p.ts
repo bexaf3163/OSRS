@@ -69,7 +69,7 @@ export const F2P_FLOWS: Record<string, { revision: number; flow: NonNullable<Que
   "Pirate's Treasure": { revision: 15430504, flow: { consumes: [{ name: 'Coins', count: 60 }],
     receives: [], unknownItems: ['Karamjan rum', 'Banana', 'Chest key', 'Pirate message'], uncertainReceipts: ['White apron', 'Casket', 'Gold ring', 'Emerald'], partialDelivery: false, fromStartOnly: true } },
   // Wig, paste, key, disguise and the guard's beers use everything up; the coins are the gate tolls.
-  'Prince Ali Rescue': { revision: 15430752, flow: { consumes: [{ name: 'Ball of wool', count: 3 }, { name: 'Yellow dye', count: 1 }, { name: 'Soft clay', count: 1 }, { name: 'Bronze bar', count: 1 }, { name: 'Pink skirt', count: 1 }, { name: 'Ashes', count: 1 }, { name: 'Redberries', count: 1 }, { name: 'Pot of flour', count: 1 }, { name: 'Bucket of water', count: 1 }, { name: 'Beer', count: 3 }, { name: 'Rope', count: 1 }, { name: 'Coins', count: 40 }],
+  'Prince Ali Rescue': { revision: 15440179, flow: { consumes: [{ name: 'Ball of wool', count: 3 }, { name: 'Yellow dye', count: 1 }, { name: 'Soft clay', count: 1 }, { name: 'Bronze bar', count: 1 }, { name: 'Pink skirt', count: 1 }, { name: 'Ashes', count: 1 }, { name: 'Redberries', count: 1 }, { name: 'Pot of flour', count: 1 }, { name: 'Bucket of water', count: 1 }, { name: 'Beer', count: 3 }, { name: 'Rope', count: 1 }, { name: 'Coins', count: 40 }],
     receives: [], unknownItems: ['Wig', 'Paste', 'Key print', 'Bronze key'], uncertainReceipts: ['Pot', 'Bucket'], partialDelivery: false, fromStartOnly: true } },
   // The goblin mail comes from the village crates.
   'Goblin Diplomacy': { revision: 15422069, flow: { consumes: [{ name: 'Orange dye', count: 1 }, { name: 'Blue dye', count: 1 }],
