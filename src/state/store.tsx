@@ -5,7 +5,7 @@ import type { GameMode, Progress, Step, StepStatus, TrainingGoal } from '../type
 import { BASE_QP, known, maxQpFor, stepsFor, stepTitle } from '../data';
 import {
   emptyProgress, gameModeOf, STORAGE_KEY,
-  withGameMode, withLevel, withLevels, withNote, withStep, withUpgradeDismissed, withOwnedManual, withSellRestrictions, withHerbRun, withTaskDone, withTrainingGoal, withWaitStarted,
+  withGameMode, withLevel, withLevels, withNote, withStep, withUpgradeDismissed, withOwnedManual, withSellRestrictions, withHerbRun, withTaskDone, withTrainingGoal, withQuestMinutes, withWaitStarted,
 } from '../domain/persistence/progress';
 import { profileStorageKey } from '../domain/persistence/profiles';
 import { readProfiles } from './profiles';
@@ -42,6 +42,8 @@ interface StoreValue {
   setHerbRun: (at: string | null) => void;
   /** A waiting step was first seen started in the game at this time. */
   setWaitStarted: (stepId: string, at: string) => void;
+  /** Minutes played on a quest's own steps; 0 when the game shows it not started. */
+  addQuestMinutes: (quest: string, minutes: number) => void;
   /** The training goal of one skill (fastest XP, balanced, most coins); a setting a reset keeps. */
   setTrainingGoal: (skill: string, goal: TrainingGoal) => void;
   /** Ticks or unticks a step's task that has no game check (key "<stepId>:<taskId>"). */
@@ -164,6 +166,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
   const setHerbRun = useCallback((at: string | null) => setProgress((p) => withHerbRun(p, at)), []);
   const setWaitStarted = useCallback((stepId: string, at: string) => setProgress((p) => (p.waitStartedAt?.[stepId] ? p : withWaitStarted(p, stepId, at))), []);
+  const addQuestMinutes = useCallback((quest: string, minutes: number) => setProgress((p) => withQuestMinutes(p, quest, minutes)), []);
   const setTrainingGoal = useCallback((skill: string, goal: TrainingGoal) => {
     setProgress((p) => ((p.trainingGoals?.[skill] ?? 'balanced') === goal ? p : withTrainingGoal(p, skill, goal)));
   }, []);
@@ -230,10 +233,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<StoreValue>(
     () => ({
-      progress, mode, steps, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
+      progress, mode, steps, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, addQuestMinutes, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
       toast, notify, undo, dismissToast, persistenceWarning,
     }),
-    [progress, mode, steps, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
+    [progress, mode, steps, qp, maxQp, setStep, setLevel, setLevels, setNote, setMode, setSellRestrictions, setHerbRun, setWaitStarted, addQuestMinutes, setTrainingGoal, setTaskDone, setFoodPicks, dismissUpgrade, setOwnedManual, markSteps, replace, reset,
       toast, notify, undo, dismissToast, persistenceWarning],
   );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

@@ -1,7 +1,7 @@
 // The RuneLite link: scenarios of the browser suite (npm run test:ui -- --only bridge).
 import { readFileSync } from 'node:fs';
 import type { Browser } from 'playwright';
-import { BASE, progressBefore, open, settle, expect, noOverflow, waitFor, stepButton, text } from '../harness.ts';
+import { BASE, progressBefore, questStatesBefore, open, settle, expect, noOverflow, waitFor, stepButton, text } from '../harness.ts';
 
 // The player cleared the arrow themselves — the queue is paused and does not set it any more.
 async function clearedArrow(browser: Browser) {
@@ -279,6 +279,32 @@ async function questObservationFreshness(browser: Browser) {
   await page.context().close();
 }
 
+// The minutes of a quest's own steps are saved while the game shows it in progress, from its start on (questPace).
+async function questMinutes(browser: Browser) {
+  const quest = 'Misthalin Mystery', states = questStatesBefore('S7-01');
+  const seen = (state: string, revision: number) => ({ ...states, revision, states: { ...states.states, [quest]: state } });
+  const progress = progressBefore('S7-01', { gameMode: 'f2p' });
+  delete (progress.steps as Record<string, string>)['S1-07'];
+  const gear = { equipment: [], inventory: [], coins: 30000, bankCoins: 0 }, stats = { attack: 40, strength: 44, defence: 44, hitpoints: 43, prayer: 8 };
+  const { page, errors } = await open(browser, 1280, { market: true, progress, status: { protocol: 8, inGame: true, player: 'Fixture', ...gear, stats, questStates: seen('NOT_STARTED', 1) },
+    events: [{ type: 'STATS', stats }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, items: [] }] }, '#/path');
+  await settle(page);
+  const counted = () => page.evaluate((q) => (JSON.parse(localStorage.getItem('osrs-put:progress') ?? '{}').questMinutes ?? {})[q] as number | undefined, quest);
+  expect(await counted() === 0, `quest minutes: the count opens at the quest's start (${await counted()})`);
+  await page.evaluate((questStates) => {
+    // A minute passes in 50 ms.
+    const every = window.setInterval.bind(window);
+    window.setInterval = ((run: () => void, ms?: number) => every(run, ms === 60_000 ? 50 : ms)) as typeof window.setInterval;
+    const w = window as unknown as { __status: unknown; __emit: (event: unknown) => void };
+    w.__status = { questStates, activeStepId: 'S1-07', questInstruction: { stepId: 'S1-07', stageAt: 10, lineIndex: 0, peeking: false } };
+    w.__emit({ type: 'QUESTS', done: [], questStates });
+    w.__emit({ type: 'STATUS', inGame: true, player: 'Fixture' });
+  }, seen('IN_PROGRESS', 2));
+  const running = await page.waitForFunction((q) => (JSON.parse(localStorage.getItem('osrs-put:progress') ?? '{}').questMinutes ?? {})[q] > 1, quest, { timeout: 8000 }).then(() => true, () => false);
+  expect(running && !errors.length, `quest minutes: they add up while the quest is in progress (${await counted()}; ${errors.join('; ')})`);
+  await page.context().close();
+}
+
 async function protectedGoalStorage(browser: Browser) {
   const future = '{"version":99,"intent":{"kind":"unknown-future-goal"}}';
   for (const external of [false, true]) {
@@ -302,6 +328,7 @@ async function protectedGoalStorage(browser: Browser) {
 }
 
 export const scenarios = {
+  'quest-minutes': questMinutes,
   'snapshot-refusal': snapshotRefusal,
   'protected-goal-storage': protectedGoalStorage,
   'quest-observation-freshness': questObservationFreshness,

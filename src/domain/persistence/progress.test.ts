@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { known, stepById } from '../../data';
 import {
   emptyProgress, exportFileName, exportProgress, gameModeOf, importProgress, loadProgress, normalizeProgress, saveProgress, STORAGE_KEY,
-  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withHerbRun, withLevel, withNote, withStep, withTrainingGoal, withWaitStarted,
+  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withHerbRun, withLevel, withNote, withStep, withTrainingGoal, withQuestMinutes, withWaitStarted,
 } from './progress';
 import { retiredStep } from '../../../tests/fixtures/retiredSteps';
 
@@ -128,6 +128,16 @@ describe('progress: storage', () => {
     const at = '2026-12-16T10:00:00.000Z';
     expect(normalizeProgress(withHerbRun(emptyProgress(), at), known)!.progress.herbRunAt).toBe(at);
     expect(normalizeProgress({ version: 3, steps: {}, herbRunAt: 'soon' }, known)!.progress.herbRunAt).toBeUndefined();
+  });
+
+  it('counts the minutes of a quest only from its start, and keeps them in the save', () => {
+    const from = withQuestMinutes(emptyProgress(), 'Doric\'s Quest', 0);
+    expect(withQuestMinutes(from, "Doric's Quest", 0)).toBe(from);
+    const played = withQuestMinutes(withQuestMinutes(from, "Doric's Quest", 1), "Doric's Quest", 1);
+    expect(normalizeProgress(played, known)!.progress.questMinutes).toEqual({ "Doric's Quest": 2 });
+    // First seen in progress: its count would be too short.
+    expect(withQuestMinutes(from, 'Imp Catcher', 1)).toBe(from);
+    expect(normalizeProgress({ version: 3, steps: {}, questMinutes: { a: 'long', b: -1 } }, known)!.progress.questMinutes).toBeUndefined();
   });
 
   it('keeps the start of a waiting step and drops a broken time or an unknown step', () => {

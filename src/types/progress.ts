@@ -35,6 +35,8 @@ export interface Progress {
   herbRunAt?: string;
   /** When the game first showed each waiting step (Step.activity.wait) started (ISO), by step ID: its timer runs from here. */
   waitStartedAt?: Record<string, string>;
+  /** Minutes played on each quest's own steps, for the quests the app saw from their start: the player's pace. */
+  questMinutes?: Record<string, number>;
   /** The player's training goal per skill (absent: balanced): the fastest XP or the most coins, always without losing coins. */
   trainingGoals?: Partial<Record<string, TrainingGoal>>;
   /** The player's ticks of tasks that have no game check: "<stepId>:<taskId>" to true (a task with a game check is not stored here). */

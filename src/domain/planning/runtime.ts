@@ -76,18 +76,25 @@ const DANGER = new Set(AUDITED.map(stage => stage.stepId));
 const RUN_PAST = new Set(AUDITED.filter(stage => stage.method === 'run' || stage.runPast).map(stage => stage.stepId));
 const ESCAPABLE = new Set(['survival', 'evasion']);
 
-// shortcut: the Wiki length category is a band, not a measurement; replace it with measured quest durations (brief 10) once sessions record them.
 const QUEST_LENGTH: Readonly<Record<string, readonly [fast: number, typical: number, slow: number]>> = {
   'Very Short': [5, 10, 20], Short: [10, 20, 40], Medium: [20, 40, 80], Long: [40, 80, 160], 'Very Long': [80, 160, 320],
 };
 
 /** The quest's remaining work from this step: its share of the Wiki length band by the steps still ahead. An unknown length stays null. */
-export function questWork(step: Step, goal: QuestFact): Minutes | null {
+export function questWork(step: Step, goal: QuestFact, pace = 1): Minutes | null {
   const band = goal.length ? QUEST_LENGTH[goal.length] : undefined;
   const at = goal.stepIds.indexOf(step.id);
   if (!band || at < 0) return null;
-  const share = (goal.stepIds.length - at) / goal.stepIds.length;
-  return { fast: band[0] * share, typical: band[1] * share, slow: band[2] * share, source: `OSRS Wiki quest length "${goal.length}" (estimated band)` };
+  const share = (goal.stepIds.length - at) / goal.stepIds.length * pace;
+  return { fast: band[0] * share, typical: band[1] * share, slow: band[2] * share, source: `OSRS Wiki quest length "${goal.length}" (estimated band${pace === 1 ? '' : ' at your own pace'})` };
+}
+
+/** The player's quest time against the Wiki band: the median of the quests finished in the game with a count, from 3 on; else 1. */
+export function questPace(minutes: Readonly<Record<string, number>> = {}, quests: PlanningSnapshot['quests'], catalogue: readonly QuestFact[]): number {
+  const ratios = catalogue.flatMap(q => (q.length && QUEST_LENGTH[q.length] && minutes[q.id] && quests[q.id]?.state === 'COMPLETED'
+    ? [minutes[q.id] / QUEST_LENGTH[q.length][1]] : [])).sort((a, b) => a - b);
+  // A long break or a quest left half counted moves one ratio, not the median; the bounds are the band's own fast and slow ends.
+  return ratios.length < 3 ? 1 : Math.min(2, Math.max(.5, ratios[Math.floor(ratios.length / 2)]));
 }
 
 /** Training to win each fight, by its fight state (laterFightKey), across decisions. */
@@ -141,6 +148,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const { snapshot, prices, steps, ironman } = input;
   // A closed optional quest is set aside unless the player asks for it by name.
   const aside = setAsideQuests(input.catalogue ?? questCatalogue, steps, input.progress, snapshot.quests);
+  const pace = questPace(input.progress.questMinutes, snapshot.quests, input.catalogue ?? questCatalogue);
   const catalogue = (input.catalogue ?? questCatalogue).filter(quest => !aside.has(quest.id) || (input.intent?.kind === 'quest' && input.intent.questId === quest.id));
   const current = input.previous?.activeAction.executionStep ?? (input.previous && steps.find(step => step.id === input.previous!.activeAction.stepId));
   const window = input.previous && current ? planningWindow({ snapshot, decision: input.previous, current, catalogue, steps }) : [];
@@ -313,7 +321,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
         work: (step, goal) => {
           const encounter = encounterOf(step, goal);
           if (!encounter && laterFight(step, goal)) return null;
-          const band = withWait(questWork(step, goal), step, input.waits);
+          const band = withWait(questWork(step, goal, pace), step, input.waits);
           if (!encounter || !band) return band;
           // The length band is a prepared player's quest, fight included: its allowance is the fight as prepared (the chosen setup), not the
           // current kit's longer one; the training and kit are preparation. Never add the fight twice, never price a negative remainder:

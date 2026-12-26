@@ -17,6 +17,7 @@ import { CleanupSync } from './sync/CleanupSync';
 import { FundingSync } from './sync/FundingSync';
 import { PrepSync } from './sync/PrepSync';
 import { DecisionSync } from './sync/DecisionSync';
+import { QuestTimeSync } from './sync/QuestTimeSync';
 import { QuestSync } from './sync/QuestSync';
 import { SkillSync } from '../features/path/step/TrackedSkillCard';
 import { PathPage } from '../features/path/Path';
@@ -145,6 +146,7 @@ export function App() {
       <FundingSync />
       <PrepSync />
       <DecisionSync />
+      <QuestTimeSync />
       <SkillSync />
       <QuestSync />
       <SearchBox open={searchOpen} onClose={() => setSearchOpen(false)} />

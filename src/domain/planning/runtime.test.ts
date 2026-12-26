@@ -9,7 +9,7 @@ import { METHODS } from '../economy/funding/methods';
 import { tradeRestriction } from '../market/tradeRestriction';
 import { questCatalogue } from './catalogue';
 import type { PlanningSnapshot } from './contracts';
-import { questWork, runtimeDecision, trainedTogether, withKitCoins, afterOwnLevels, type RuntimePlanInput } from './runtime';
+import { questPace, questWork, runtimeDecision, trainedTogether, withKitCoins, afterOwnLevels, type RuntimePlanInput } from './runtime';
 import { observedProjection } from './decision';
 import { levelForXp, xpForLevel } from '../player/xp';
 import { bestEarnRate, earnAction, type EarnRate } from './earn';
@@ -115,6 +115,17 @@ describe('quest work and travel adapters', () => {
     const step = f2pSteps.find(s => s.id === quest.stepIds[0])!;
     expect(questWork(step, quest)).toMatchObject({ fast: 5, typical: 10, slow: 20 });
     expect(questWork(step, { ...quest, length: null })).toBeNull();
+    expect(questWork(step, quest, 1.5)).toMatchObject({ typical: 15, source: expect.stringContaining('own pace') });
+  });
+
+  it('takes the player\'s pace from three quests finished in the game', () => {
+    const three = questCatalogue.filter(q => q.length === 'Short').slice(0, 3), done = Object.fromEntries(three.map(q => [q.id, { state: 'COMPLETED' }])) as never;
+    const minutes = (...m: number[]) => Object.fromEntries(m.map((x, i) => [three[i].id, x]));
+    expect(questPace(minutes(30, 26, 90), done, questCatalogue)).toBe(1.5);
+    expect(questPace(minutes(30, 26), done, questCatalogue)).toBe(1);
+    expect(questPace(minutes(30, 26, 90), {}, questCatalogue)).toBe(1);
+    expect(questPace(minutes(300, 260, 900), done, questCatalogue)).toBe(2);
+    expect(questPace(undefined, done, questCatalogue)).toBe(1);
   });
 
   it('measures quest travel from the observed position through the walking costs only', () => {

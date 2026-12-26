@@ -161,7 +161,11 @@ export function normalizeProgress(raw: unknown, known: Known): Normalized | null
     const started = Object.fromEntries(Object.entries(raw.waitStartedAt).filter(([id, at]) => known.stepIds.has(id) && typeof at === 'string' && !Number.isNaN(Date.parse(at))));
     if (Object.keys(started).length) p.waitStartedAt = started as Record<string, string>;
   }
-    const goals = isObject(raw.trainingGoals)
+    if (isObject(raw.questMinutes)) {
+    const minutes = Object.entries(raw.questMinutes).filter((e): e is [string, number] => Number.isFinite(e[1]) && (e[1] as number) >= 0);
+    if (minutes.length) p.questMinutes = Object.fromEntries(minutes);
+  }
+  const goals = isObject(raw.trainingGoals)
       ? Object.fromEntries(Object.entries(raw.trainingGoals).filter(([, g]) => g === 'xp' || g === 'coins')) as Record<string, TrainingGoal> : {};
     if (Object.keys(goals).length) p.trainingGoals = goals;
     if (isObject(raw.tasksDone)) {
@@ -335,6 +339,13 @@ export function withTrainingGoal(p: Progress, skill: string, goal: TrainingGoal)
 /** A waiting step was first seen started in the game at this time. */
 export function withWaitStarted(p: Progress, stepId: string, at: string): Progress {
   return touch({ ...p, waitStartedAt: { ...p.waitStartedAt, [stepId]: at } });
+}
+
+/** Minutes on a quest: 0 opens its count at the start; a quest first seen in progress has none and stays out. */
+export function withQuestMinutes(p: Progress, quest: string, minutes: number): Progress {
+  const had = p.questMinutes?.[quest];
+  if (minutes ? had === undefined : had === 0) return p;
+  return touch({ ...p, questMinutes: { ...p.questMinutes, [quest]: minutes ? had! + minutes : 0 } });
 }
 
 /** The herbs of a herb run were planted at this time (null forgets it). */
