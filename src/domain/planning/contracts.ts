@@ -81,6 +81,8 @@ export type ExpectedEffect =
 export interface CandidateAction {
   /** Skills that the chosen way to win a fight trains; the next plan keeps them unless another way is clearly faster. */
   trains?: string;
+  /** Everything worn in that way to win, kept for the same reason. */
+  kit?: readonly string[];
   /** Transient execution kit from the chosen tactical strategy; never a saved step, future possession or observed level. */
   executionStep?: Step;
   id: string;

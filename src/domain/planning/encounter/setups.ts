@@ -133,7 +133,7 @@ export function evaluateSetups<T>(setups: readonly EncounterSetup[], snapshot: P
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. A potion the step recommends is one more of them. */
 const UNEVEN = [['defence'], ['strength', 'defence']];
 
-export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean; uneven?: boolean } = {}): EncounterSetup[] {
+export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: SetupOptions = {}): EncounterSetup[] {
   const potions = options.currentOnly ? [] : boostPotions(step, snapshot.scope.mode === 'members' && ironman === false), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
   if (!potions.length) return own;
   const boosted = withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman, options);
@@ -158,18 +158,21 @@ function withOwnArrows(gear: GearState, player: PlanningSnapshot['player']): Gea
  * A bow cannot win some fights at any Ranged level (Knight Waves, Perilous Moons), then the search runs again as if no bow were owned.
  * It also does when every bow setup trains first: with a bow in hand Perilous Moons got 66 h (Defence and Ranged 71), melee took 23 h.
  */
-function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean; uneven?: boolean } = {}): EncounterSetup[] {
+function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: SetupOptions = {}): EncounterSetup[] {
   const found = setupsFor(step, snapshot, prices, ironman, options);
   const shoots = !!snapshot.combat?.gear && !!bowIn(snapshot.combat.gear);
   const owns = [...snapshot.player.owned?.items.values() ?? []].some((i) => (i.carried ?? 0) + (i.bank ?? 0) > 0 && shootsOnly(gearPieceByName(i.name)));
   // An owned bow counts like a worn one: with only the worn one compared, the leather and the steel kit replaced each other (Below Ice Mountain).
   const again = !options.currentOnly && (found.length ? found.every((s) => s.targets.length) && (shoots || found.some((s) => bowIn(s.gear))) : shoots || owns);
-  return again ? [...found, ...setupsFor(step, snapshot, prices, ironman, { noBow: true })] : found;
+  return again ? [...found, ...setupsFor(step, snapshot, prices, ironman, { noBow: true, keep: options.keep })] : found;
 }
+
+/** `keep` names everything worn in the last plan's way to win. */
+interface SetupOptions { currentOnly?: boolean; uneven?: boolean; keep?: readonly string[] }
 
 /** No fabricated kit, prices or monster stats. */
 function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
-  options: { currentOnly?: boolean; uneven?: boolean; noBow?: boolean; ownSpares?: boolean; weapon?: string } = {}): EncounterSetup[] {
+  options: SetupOptions & { noBow?: boolean; ownSpares?: boolean; weapon?: string } = {}): EncounterSetup[] {
   const members = snapshot.scope.mode === 'members';
   const { stats: observedStats } = snapshot.combat ?? {};
   const kit = snapshot.combat?.gear, emptied = !!options.noBow && !!kit && !!bowIn(kit);
@@ -267,7 +270,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const geQuotes = gearMarketPrices(prices), foes = stepFightFoes(step), advised = new Map<string, ReturnType<typeof adviseGear>>();
   const advice = (levels: PlayerStats, reserve = 0) => {
     const key = JSON.stringify([levels, reserve]);
-    if (!advised.has(key)) advised.set(key, adviseGear({ allCoins: true, reserve, levels, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }));
+    if (!advised.has(key)) advised.set(key, adviseGear({ allCoins: true, reserve, levels, gear, owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone, keep: options.keep }));
     return advised.get(key)!;
   };
   const picked = advice(stats);
@@ -318,25 +321,20 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const kitOf = (...lists: (readonly GearAction[])[]) => fit(allowed(lists.flat().filter((row, i, all) => !all.slice(i + 1).some(b => b.slot === row.slot))));
   const fullKit = (a: typeof picked) => kitOf(a.actions, a.armour, a.goals);
   const bundles = [kitOf(picked.actions, picked.armour), fullKit(picked)];
+  // The kit of the last plan stays on offer: with its amulet on, its boots added too little to be advised, and the plan turned back for good.
+  const kept = kitOf(picked.planned);
+  if (kept.length) kits.push(kept);
   // The adviser ranks an amulet by damage alone, so the best all-round one is a kit of its own: with a Dragon mace in hand
   // the Amulet of power left the kit that needed its defence, and the plan trained for 5 hours instead.
   const allRound = ({ attack, defence, strength }: GearPiece) => strength + Math.max(attack.stab, attack.slash, attack.crush) + Math.min(defence.stab, defence.slash, defence.crush);
-  const noNeck = current || options.uneven ? undefined : adviseGear({ allCoins: true, levels: stats, gear: { ...gear, equipment: gear.equipment!.filter((p) => p.slot !== 'amulet' && p.slot !== 'neck') },
-    owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone });
-  const neck = noNeck && allowed(noNeck.choices.filter((a) => a.slot === 'neck'))
+  const neck = current || options.uneven ? undefined : allowed(adviseGear({ allCoins: true, levels: stats, gear: { ...gear, equipment: gear.equipment!.filter((p) => p.slot !== 'amulet' && p.slot !== 'neck') },
+    owned: snapshot.player.owned, mode: snapshot.scope.mode, geQuotes, foes, questsDone }).choices.filter((a) => a.slot === 'neck'))
     .filter((a) => a.how === 'wear' || (a.cost !== null && withinMeans(a.cost, coinsOf(snapshot.player).total ?? 0, EARN_CAP[snapshot.scope.mode])))
     .sort((a, b) => allRound(b.item) - allRound(a.item) || (a.cost ?? 0) - (b.cost ?? 0))[0];
   const keyOf = (kit: readonly GearAction[]) => kit.map(a => a.item.id).sort().join(',');
   // A copy of a bundle is left out: the bundles are trained for anyway.
-  // The weapon advised with no amulet on is the same whichever amulet is worn: A Kingdom Divided swapped two amulets for good, as the
-  // Dragon 2h sword was advised beside only one of them.
-  // Only beside a second owned amulet: offered to all, it made fresh F2P accounts buy scimitars early and take 2.5 h longer.
-  const wornNeck = gear.equipment!.find((p) => p.slot === 'amulet' || p.slot === 'neck');
-  const spareNeck = wornNeck && noNeck?.choices.some((a) => a.slot === 'neck' && a.how === 'wear' && a.item.name !== wornNeck.name);
-  const steady = spareNeck ? kitOf(noNeck!.actions).filter((a) => a.slot === 'weapon') : [];
-  if (steady.length) kits.push(steady);
   const necks = neck && !gear.equipment!.some((p) => p.name === neck.item.name)
-    ? [[], steady, ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))) : [];
+    ? [[], ...bundles].map((kit) => [...kit.filter((a) => a.slot !== 'neck'), neck]).filter((kit) => !bundles.some((b) => keyOf(b) === keyOf(kit))) : [];
   const allRoundKit = necks.length > 1 ? keyOf(necks.at(-1)!) : null;
   kits.push(...necks);
   // The coins also pay for the food and potions of the fight: the kit they buy beside those is offered too. Without it every
@@ -362,7 +360,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     if (kit.length || spares.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members, undefined, questsDone); if (ready) result.push(ready); }
     // Training on every individual armour permutation is redundant. Compare current kit, both advisor bundles and the full one
     // with the all-round amulet: once the training put on an Amulet of strength, A Kingdom Divided took 178 min instead of 87.
-    if (kit.length && !kits.slice(-2).includes(kit) && key !== allRoundKit) continue;
+    if (kit.length && !kits.slice(-2).includes(kit) && kit !== kept && key !== allRoundKit) continue;
     for (const skill of options.weapon ? [] : single) {
       const target = fightTrainingTarget(step, stats, worn, skill, xp, members, questsDone);
       if (!target) continue;

@@ -569,6 +569,12 @@ export function methodsFor(skill: string, methods: readonly TrainingMethod[] = t
   return lists.get(skill)!;
 }
 
+/** The quests every method of a skill needs: Herblore opens with Druidic Ritual, the other skills with none. */
+export function skillQuests(skill: string): string[] {
+  const needs = methodsFor(skill).filter((m) => m.kind === 'method').map((m) => (m.needs ?? []).flatMap((n) => (n.type === 'quest' ? [n.quest] : [])));
+  return (needs[0] ?? []).filter((quest) => needs.every((list) => list.includes(quest)));
+}
+
 const availableAt = (m: TrainingMethod, level: number, mode: GameMode): boolean =>
   m.kind === 'method' && m.from <= level && (mode === 'members' || !m.members);
 

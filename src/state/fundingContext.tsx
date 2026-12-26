@@ -42,15 +42,14 @@ const POSITION_IDLE_MS = 30_000;
 
 type Pos = { x: number; y: number; plane: number } | null;
 
-/** The one funding snapshot for a step: the player's state, the account facts and what the steps around it protect. null for no step. */
+/** The one funding snapshot for a step: the player's state, the account facts and what the steps around it protect. Before the first Decision there is no step. */
 export function useSnapshotFactory() {
   const engine = useReadinessEngine();
   const { state } = usePlayerState();
   const { progress } = useStore();
   const { questPoints, totalLevel, accountType, questStates } = useBridge();
   const override = progress.sellRestrictions;
-  return useCallback((stepId: string | null, position: Pos): FundingSnapshot | null => {
-    if (!stepId) return null;
+  return useCallback((stepId: string | null, position: Pos): FundingSnapshot => {
     // Preserve actual occurrences: distinct virtual phases may retain the same saved step ID.
     const step = engine.ctx.steps.find((s) => s.id === stepId);
     const window = step ? tripWindow(engine.road(step), progress, step) : [];
@@ -61,7 +60,7 @@ export function useSnapshotFactory() {
 
 function useSnapshotFor(stepId: string | null, position: Pos): FundingSnapshot | null {
   const snapshotFor = useSnapshotFactory();
-  return useMemo(() => snapshotFor(stepId, position), [snapshotFor, stepId, position]);
+  return useMemo(() => (stepId ? snapshotFor(stepId, position) : null), [snapshotFor, stepId, position]);
 }
 
 /** The same snapshot for the screens; the position is the one the provider last asked the game for. */
@@ -122,7 +121,7 @@ type EvalBase = Omit<EvalContext, 'cash' | 'mode' | 'target' | 'needItems'>;
  */
 export function useEvalBase(step: Step | null, snap: FundingSnapshot | null, prices: PriceView): EvalBase | null {
   const baseFor = useEvalBaseFactory();
-  return useMemo(() => baseFor(step, snap, prices), [baseFor, step, snap, prices]);
+  return useMemo(() => (step && snap ? baseFor(step, snap, prices) : null), [baseFor, step, snap, prices]);
 }
 
 /** The same evaluation base as a function, for a caller that builds it only when it needs it. */
@@ -132,10 +131,9 @@ export function useEvalBaseFactory() {
   const bridge = useBridge();
   const { observed } = useFunding();
   const planWindow = usePlanWindow();
-  return useCallback((step: Step | null, snap: FundingSnapshot | null, prices: PriceView): EvalBase | null => {
-    if (!step || !snap) return null;
+  return useCallback((step: Step | null, snap: FundingSnapshot, prices: PriceView): EvalBase => {
     // The road is the planner's window from this step (2.82.2), not the guide's next steps.
-    const road = roadFrom(planWindow, step);
+    const road = step ? roadFrom(planWindow, step) : [];
     const reach = (from: { x: number; y: number; plane: number } | null, to: { x: number; y: number; plane: number }) => {
       if (!from) return null;
       const inp = travelInputOf({ from, to, levels: progress.levels, stats: bridge.stats, gear: bridge.gear, owned: state.owned, mode });
@@ -152,7 +150,7 @@ export function useEvalBaseFactory() {
     const gather = gatherPersonaliser(state);
     const process = processPersonaliser(state);
     const personalise = (m: FundingMethod, tool?: string | null) => combat(m) ?? gather(m, tool) ?? process(m);
-    return { now: Date.now(), prices, snap, reach, exchange: GRAND_EXCHANGE, personalise, observed, active: { foes: step.foes } };
+    return { now: Date.now(), prices, snap, reach, exchange: GRAND_EXCHANGE, personalise, observed, active: { foes: step?.foes } };
   }, [mode, progress, state, bridge.stats, bridge.xp, bridge.gear, bridge.combatLog, observed, planWindow]);
 }
 

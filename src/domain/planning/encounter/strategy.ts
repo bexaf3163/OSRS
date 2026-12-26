@@ -98,12 +98,13 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
       coinTime: rate ? strain(spent, coins, EARN_CAP[snapshot.scope.mode]) / rate : 0, unmeasuredXp, unknown: parts.filter(part => !part).length,
       known: setup.fight.typical + parts.reduce((sum, part) => sum + (part?.typical ?? 0), 0) };
   }
+  const before = input.lastAction?.goalId === goalId ? input.lastAction : undefined;
   const baseline = encounterSetups(step, snapshot, input.prices, input.ironman, { currentOnly: true });
   // Already safe and supplied: do not spend money or start training just for a marginal faster kill.
   const current = baseline[0];
   const ready = current && evaluate(current);
   const needsCheck = (kind?: string) => kind === 'VERIFY' || kind === 'MANUAL_WAIT';
-  const rows = ready && !ready.action ? [ready] : evaluateSetups(encounterSetups(step, snapshot, input.prices, input.ironman), snapshot,
+  const rows = ready && !ready.action ? [ready] : evaluateSetups(encounterSetups(step, snapshot, input.prices, input.ironman, { keep: before?.kit }), snapshot,
     setup => setup.current ? ready || null : evaluate(setup),
     row => row.total && !needsCheck(row.action?.kind) ? { train: row.train, total: row.total.typical + row.coinTime } : null);
   // Complete rows compare by total time. An incomplete row never wins by what it leaves out: an unknown part is not zero
@@ -117,7 +118,10 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   // equipped in turns for good. As for goals (decision.ts), another way must be clearly faster.
   const trains = (row: typeof rows[number]) => row.setup.targets.map(t => t.skill).join(' ');
   const time = (row: typeof rows[number]) => row.total!.typical + row.coinTime;
-  const last = input.lastAction?.goalId === goalId ? rows.find(row => row.total && !check(row) && trains(row) === input.lastAction!.trains) : undefined;
+  // The kit too: a power amulet with a platebody and a strength amulet with a chainbody took turns for good (In Search of the Myreque).
+  const kit = (row: typeof rows[number]) => (row.setup.gear.equipment ?? []).map(p => p.name).sort();
+  const same = before ? rows.filter(row => row.total && !check(row) && trains(row) === before.trains) : [];
+  const last = same.find(row => kit(row).join() === before!.kit?.join()) ?? same[0];
   const chosen = last && time(rows[0]) >= time(last) * (1 - SWITCH_THRESHOLD) ? last : rows[0];
   if (!chosen) return null;
   const describe = (row: typeof chosen) => `${row.setup.label}: ${row.preparation ? `${row.preparation.fast.toFixed(1)}–${row.preparation.slow.toFixed(1)} min preparation/travel` : 'preparation/travel time unknown'} + ${row.setup.fight.fast.toFixed(1)}–${row.setup.fight.slow.toFixed(1)} min combat${row.gp === null ? '; cost unknown' : `; ${row.gp} gp required including reserves`}`;
@@ -127,7 +131,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     describe(chosen), ...rows.filter(r => r !== chosen).slice(0, 3).map(describe),
     ...(chosen.setup.targets.length ? ['Training pace and later kit changes are phased forecasts; each phase is checked again against observed levels and possessions.'] : []),
     ...(unknown.length && chosen.total ? [`Not fully compared: ${unknown.slice(0, 3).map(r => r.setup.label).join('; ')}; missing travel, supply or earning time.`] : [])];
-  const action: CandidateAction | null = chosen.action ? { ...chosen.action, trains: trains(chosen), executionStep: chosen.actual.step,
+  const action: CandidateAction | null = chosen.action ? { ...chosen.action, trains: trains(chosen), kit: kit(chosen), executionStep: chosen.actual.step,
     reasons: [...chosen.action.reasons, ...reasons] } : null;
   return { ...chosen.actual, action, preparationMinutes: chosen.preparation, encounter: { work: chosen.setup.fight, reasons,
     uncertain: unknown.length > 0 || chosen.setup.targets.length > 0 } };

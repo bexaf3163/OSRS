@@ -9,6 +9,7 @@ import { prerequisiteFrontier, questGraph } from './questGraph';
 import { acceptsDecision } from './scope';
 import { projectSuccess } from './decision';
 import { questManualProof } from '../quests/questCursor';
+import { skillQuests } from '../training/trainingRouter';
 
 export interface QuestModelAdapters {
   /** Shared pipeline: one current subaction plus ALL remaining non-training preparation time for this quest. */
@@ -222,7 +223,9 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     const targets = viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s)), from = attackFirst(projection, targets, level(projection, 'attack'));
     for (const [skill, target] of Object.entries(targets)) {
       const xp = projection.xp[skill];
-      const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, from(skill));
+      // Herblore is trained after Druidic Ritual, which is counted above: without it no order but the one that starts with it had a time.
+      const at = skillQuests(skill).reduce((p, id) => projectSuccess(p, byId.has(id) ? effectsOf(byId.get(id)!) : []), from(skill));
+      const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, at);
       terms.push(term(time, `training:${skill}:${target}:branch${branch(projection)}`));
     }
     const expression = sumExpressions(terms);

@@ -21,7 +21,7 @@ import { DecisionCtx, PlanWindowCtx, decisionStep, type DecisionValue } from './
 import type { Step } from '../types';
 import { bestEarnRate, earnAction, earnTarget, gatherTime, herbRunRate, productSaleRate, levelledEarnRates, richerEarn, trainingEarnRate, type EarnRate, type LevelledRate, type SupplyBase } from '../domain/planning/earn';
 import { liquidOf } from '../domain/economy/funding/snapshot';
-import { useEvalBaseFactory, useFunding, useSnapshotFactory } from './fundingContext';
+import { useEvalBaseFactory, useSnapshotFactory } from './fundingContext';
 import { levelForXp } from '../domain/player/xp';
 import { levelOf } from '../domain/player/playerState';
 import { herbRun } from '../domain/training/cropRuns';
@@ -81,31 +81,32 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
   const rateStep = decisionStep(previous.current ?? null, steps) ?? steps.find(s => s.id === bridge.activeStepId) ?? null;
   const snapshotFor = useSnapshotFactory();
   const baseFor = useEvalBaseFactory();
-  const { position } = useFunding();
+  // The planner's own position: the money engine asks the game for one only on its screens, so gathering read "time unknown".
+  const position = heldState.position.known ? heldState.position.value : null;
   const cash = liquidOf(heldState).amount;
   // The Money ranking and the gathering estimates are heavy, so they run only when the plan first asks for them, and are
   // redone only on a material change (step, levels, mode, restriction, a price fetch, thousands of coins).
   // The bank arriving, a finished quest and a change of worn gear change the rates too.
-  const material = `${rateStep?.id ?? '-'}|${levelsKey}|${heldState.mode}|${trade.state}|${prices.at}|${cash === null ? '-' : Math.round(cash / 1000)}|${heldState.owned?.bankSeen}|${heldState.quests.known ? heldState.quests.value.length : -1}|${Object.values(heldState.equipment).join(',')}`;
+  const material = `${rateStep?.id ?? '-'}|${levelsKey}|${heldState.mode}|${trade.state}|${prices.at}|${cash === null ? '-' : Math.round(cash / 1000)}|${heldState.owned?.bankSeen}|${heldState.position.known}|${heldState.quests.known ? heldState.quests.value.length : -1}|${Object.values(heldState.equipment).join(',')}`;
   const { rateFor, levelled, gather } = useMemo(() => {
-    let supply: SupplyBase | null | undefined;
-    const base = () => (supply === undefined ? (supply = baseFor(rateStep, snapshotFor(rateStep?.id ?? null, position), prices)) : supply);
+    let supply: SupplyBase | undefined;
+    const base = () => (supply ??= baseFor(rateStep, snapshotFor(rateStep?.id ?? null, position), prices));
     const known = new Map<string, Minutes | null>();
     const gatherOne = (name: string, count: number, goalId: string | undefined, train: (skill: string, level: number) => Minutes | null) => {
       const key = `${name}:${count}:${goalId}`;
-      if (!known.has(key)) { const b = base(); known.set(key, b ? gatherTime(b, new Map([[name, count]]), cash, train, goalId) : null); }
+      if (!known.has(key)) known.set(key, gatherTime(base(), new Map([[name, count]]), cash, train, goalId));
       return known.get(key) ?? null;
     };
     const rates = new Map<string, EarnRate | null>();
     // The best rate for a shortfall, with the coins held or (`coins`) with the start money a better method needs.
     const rateFor = (short: number, coins?: number) => {
-      const key = `${earnTarget(short)}|${coins ?? ''}`, b = base();
+      const key = `${earnTarget(short)}|${coins ?? ''}`;
       const at = coins === undefined ? heldState : { ...heldState, coins: { bag: { known: true as const, value: coins, source: 'game' as const }, bank: { known: true as const, value: 0, source: 'game' as const } } };
-      if (!rates.has(key)) rates.set(key, richerEarn(b ? bestEarnRate(b, coins ?? cash, earnTarget(short)) : null, trainingEarnRate(at, { prices, restriction: trade.state })));
+      if (!rates.has(key)) rates.set(key, richerEarn(bestEarnRate(base(), coins ?? cash, earnTarget(short)), trainingEarnRate(at, { prices, restriction: trade.state })));
       return rates.get(key)!;
     };
     let unlocks: LevelledRate[] | undefined;
-    const levelled = () => (unlocks ??= base() ? levelledEarnRates(base()!, cash) : []);
+    const levelled = () => (unlocks ??= levelledEarnRates(base(), cash));
     return { rateFor, levelled, gather: gatherOne };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [material]);

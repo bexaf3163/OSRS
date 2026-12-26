@@ -330,6 +330,7 @@ export const LOCK_NEAR = 10;
 export interface Equipped { piece: GearPiece | null; id: number; name: string }
 
 export interface GearAdvice {
+  planned: GearAction[];
   choices: GearAction[]; // Eligible improvements before the page's budget/slot priority; encounter preparation compares their complete costs.
   /** Whether there is data from the game (worn, bag). */
   live: boolean;
@@ -383,6 +384,8 @@ export interface AdvisorInput {
   data?: GearData;
   /** Offer all that the coins cover: a fight plan weighs the coins itself against the training they save. */
   allCoins?: boolean;
+  /** Pieces of the plan being carried out, offered (`planned`) whatever they add beside the gear worn now. */
+  keep?: readonly string[];
 }
 
 /** The gate between Lumbridge and Al Kharid: 10 coins, free after Prince Ali Rescue (OSRS Wiki, Al Kharid). */
@@ -569,7 +572,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
   const foes = input.foes?.length ? [...input.foes] : [DEFAULT_FOE];
   const weaponNow = meleeWith(lv, weaponPiece, neckPiece, {}, foes[0]);
   const valueNow = meleeValue(lv, weaponPiece, neckPiece, foes);
-  const candidates: GearAction[] = [];
+  const candidates: GearAction[] = [], planned: GearAction[] = [];
   const extras = data === gearData ? ownedExtras(input.owned, lv, input.mode, input.questsDone).filter((p) => ownedWhere(p, input)) : [];
   const weapons = new Set([...trainingWeapons(lv, input.mode, input.questsDone, data), ...extras]);
   const incoming = foeAttack(foes[0]);
@@ -601,10 +604,10 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
    * an amulet — damage with the weapon in hand, and for defence — only if the damage does not drop; armor — the sum of defence against
    * stab, slash and crush hits.
    */
-  function gainFresh(slot: GearSlot, p: GearPiece, cur: Equipped | undefined): Gain | null {
+  function gainFresh(slot: GearSlot, p: GearPiece, cur: Equipped | undefined, any = false): Gain | null {
     if (slot === 'weapon') {
       const ratio = meleeValue(lv, p, neckPiece, foes) / valueNow;
-      if (ratio < WORTH.dps) return null;
+      if (!any && ratio < WORTH.dps) return null;
       // A two-handed weapon: the shield comes off, and what it gave is lost.
       const shield = p.twoHanded ? equipped.shield?.piece ?? null : null;
       const after = meleeWith(lv, p, neckPiece, {}, foes[0]);
@@ -618,13 +621,13 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
       const ratio = meleeValue(lv, weaponPiece, with_, foes) / valueNow;
       const defBefore = relevantDefence(cur?.piece ?? null, defStyle);
       const defAfter = relevantDefence(p, defStyle);
-      if (!(ratio >= WORTH.dps || (ratio >= 0.999 && defAfter - defBefore >= WORTH.defence))) return null;
+      if (!any && !(ratio >= WORTH.dps || (ratio >= 0.999 && defAfter - defBefore >= WORTH.defence))) return null;
       const after = meleeWith(lv, weaponPiece, with_, {}, foes[0]);
       return { kind: 'dps', before: weaponNow, after, ratio, ...kept(weaponPiece, with_, after), defenceBefore: defBefore, defenceAfter: defAfter, ...basis(slot, p) };
     }
     const before = relevantDefence(cur?.piece ?? null, defStyle);
     const after = relevantDefence(p, defStyle);
-    return after - before < WORTH.defence ? null : { kind: 'defence', before, after, ...basis(slot, p) };
+    return !any && after - before < WORTH.defence ? null : { kind: 'defence', before, after, ...basis(slot, p) };
   }
   const gainKey = JSON.stringify([lv, SLOTS.map((s) => equipped[s]?.piece?.id ?? null), foes]);
   const gains = (data === gearData ? gainMemo.get(gainKey) : undefined) ?? new Map<GearPiece, Gain | null>();
@@ -642,6 +645,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
       if (cur && p.id === cur.id) continue;
       const gain = gainOf(slot, p, cur);
       if (gain) candidates.push(action(slot, p, cur, gain, input, route(p)));
+      if (input.keep?.includes(p.name)) planned.push(action(slot, p, cur, gain ?? gainFresh(slot, p, cur, true)!, input, route(p)));
     }
   }
 
@@ -776,7 +780,7 @@ export function adviseGear(input: AdvisorInput): GearAdvice {
   }
 
   return {
-    live, choices: doable,
+    live, planned, choices: doable,
     levels: lv,
     equipped,
     coins: { bag, bank, total },

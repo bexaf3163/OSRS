@@ -5,7 +5,7 @@ import { questCatalogue, questEvidence, questExecutionSteps, questSkillTargets, 
 import type { QuestFact } from './catalogue';
 import { createQuestModel } from './questModel';
 import type { QuestModelAdapters } from './questModel';
-import type { CandidateAction, PlanningSnapshot } from './contracts';
+import type { CandidateAction, PlanningSnapshot, Projection } from './contracts';
 import { decide, observedProjection, projectSuccess } from './decision';
 import { noTime } from './cost';
 import { forecastProcurement } from './procurement';
@@ -241,6 +241,14 @@ describe('source-aware quest model', () => {
     }
   });
 
+  it('times Herblore after the quest that opens it, with that quest\'s XP', () => {
+    const observed: PlanningSnapshot = { ...snapshot(), xp: { herblore: { known: true, value: 0, source: 'game' } } }, facts = [goal('Druidic Ritual'), goal('potion', { herblore: 10 })];
+    facts[0].rewards.xp = { herblore: 250 };
+    const asked: [boolean, number | undefined][] = [];
+    const shared = { ...adapters(), training: (_: string, __: number, p: Projection) => { asked.push([p.completed.has('Druidic Ritual'), p.xp.herblore]); return noTime(); } };
+    createQuestModel(observed, facts, facts.map(q => ({ ...allSteps[0], id: q.id })), shared).remaining(observedProjection(observed));
+    expect(asked).toEqual([[true, 250]]);
+  });
   it('includes one joint remaining procurement estimate and refuses to call unknown procurement free', () => {
     const observed = snapshot(), quests = [goal('a'), goal('b')], shared = adapters();
     const steps = quests.map(q => ({ ...allSteps[0], id: q.id }));
