@@ -53,6 +53,9 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   { name: 'Combat bracelet', kind: 'tool' },
   // The article gives the full price and what opens it; the store data has the diary's discount.
   { name: 'Barrows gloves', kind: 'gloves', req: { quests: ['Recipe for Disaster/Defeating the Culinaromancer'] }, shops: [{ shop: "Culinaromancer's Chest", location: 'Lumbridge Castle basement', price: 130_000 }] },
+  // Members weapons above dragon that the exchange sells; the kind names their combat styles.
+  { name: 'Abyssal whip', kind: 'whip' }, { name: 'Saradomin sword', kind: '2h sword' }, { name: 'Sarachnis cudgel', kind: 'mace' },
+  { name: 'Zombie axe', kind: 'battleaxe' }, { name: 'Tzhaar-ket-om', kind: 'warhammer' }, { name: 'Abyssal dagger', kind: 'dagger' },
   { name: 'Climbing boots', kind: 'boots' },
   { name: 'Rune boots', kind: 'boots' },
   { name: 'Dragon boots', kind: 'boots' },

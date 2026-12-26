@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: item and bonus infoboxes (Bucket infobox_item, infobox_bonuses), shops (storeline, infobox_shop), requirements from the articles",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "items": [
     {
       "id": 1205,
@@ -5075,6 +5075,183 @@
         }
       ],
       "iconUrl": "https://oldschool.runescape.wiki/images/Barrows_gloves.png"
+    },
+    {
+      "id": 4151,
+      "name": "Abyssal whip",
+      "slot": "weapon",
+      "kind": "whip",
+      "req": {
+        "attack": 70
+      },
+      "reqFrom": "Abyssal whip",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 82,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 82,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Abyssal_whip.png"
+    },
+    {
+      "id": 11838,
+      "name": "Saradomin sword",
+      "slot": "weapon",
+      "kind": "2h sword",
+      "twoHanded": true,
+      "req": {
+        "attack": 70
+      },
+      "reqFrom": "Saradomin sword",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 82,
+        "crush": 60,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 82,
+      "prayer": 2,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Saradomin_sword.png"
+    },
+    {
+      "id": 23528,
+      "name": "Sarachnis cudgel",
+      "slot": "weapon",
+      "kind": "mace",
+      "req": {
+        "attack": 65
+      },
+      "reqFrom": "Sarachnis cudgel",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 30,
+        "slash": 0,
+        "crush": 70,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 70,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Sarachnis_cudgel.png"
+    },
+    {
+      "id": 28810,
+      "name": "Zombie axe",
+      "slot": "weapon",
+      "kind": "battleaxe",
+      "req": {
+        "attack": 65
+      },
+      "reqFrom": "Zombie axe",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": -3,
+        "slash": 105,
+        "crush": 90,
+        "magic": 0,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": -1,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": -1
+      },
+      "strength": 107,
+      "speed": 5,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Zombie_axe.png"
+    },
+    {
+      "id": 6528,
+      "name": "Tzhaar-ket-om",
+      "slot": "weapon",
+      "kind": "warhammer",
+      "twoHanded": true,
+      "req": {
+        "strength": 60
+      },
+      "reqFrom": "Tzhaar-ket-om",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 80,
+        "magic": -4,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 0,
+        "ranged": 0
+      },
+      "strength": 85,
+      "speed": 7,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Tzhaar-ket-om.png"
+    },
+    {
+      "id": 13265,
+      "name": "Abyssal dagger",
+      "slot": "weapon",
+      "kind": "dagger",
+      "req": {
+        "attack": 70
+      },
+      "reqFrom": "Abyssal dagger",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 75,
+        "slash": 40,
+        "crush": -4,
+        "magic": 1,
+        "ranged": 0
+      },
+      "defence": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": 1,
+        "ranged": 0
+      },
+      "strength": 75,
+      "speed": 4,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Abyssal_dagger.png"
     },
     {
       "id": 3105,

@@ -37,7 +37,7 @@ export const ARMOUR_SLOTS: GearSlot[] = ['head', 'body', 'legs', 'shield', ...EX
 export const GAME_SLOT: Record<string, GearSlot> = { weapon: 'weapon', amulet: 'neck', head: 'head', body: 'body', legs: 'legs', shield: 'shield', gloves: 'hands', boots: 'feet', ring: 'ring', cape: 'cape' };
 
 /** The weapons we advise buying. Axes and pickaxes are tools: we recognise them as weapons but do not advise them. */
-const WEAPON_KINDS = new Set(['dagger', 'sword', 'scimitar', 'longsword', 'mace', 'warhammer', 'battleaxe', '2h sword']);
+const WEAPON_KINDS = new Set(['dagger', 'sword', 'scimitar', 'longsword', 'mace', 'warhammer', 'battleaxe', '2h sword', 'whip']);
 
 /** One version per opponent, as the player meets it: the free-world version, then the lowest combat level (Ghast 30, Flesh Crawler 28). */
 const foeByName = new Map<string, Foe>();
@@ -102,7 +102,7 @@ const STYLES: Record<string, { type: AttackType; style: Style }[]> = {
 /** The weapon category by the item kind (the same place on the wiki). */
 const CATEGORY: Record<string, string> = {
   dagger: 'stab sword', sword: 'stab sword', scimitar: 'slash sword', longsword: 'slash sword',
-  mace: 'spiked', warhammer: 'blunt', battleaxe: 'axe', axe: 'axe', '2h sword': '2h sword', pickaxe: 'pickaxe',
+  mace: 'spiked', warhammer: 'blunt', battleaxe: 'axe', axe: 'axe', '2h sword': '2h sword', pickaxe: 'pickaxe', whip: 'whip',
 };
 /** The weapon's style set: by its kind, else the Wiki's own set for quest kit (Silverlight swings like a slash sword), else fists. */
 const stylesOf = (weapon: GearPiece | null) =>

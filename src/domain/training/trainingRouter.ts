@@ -449,7 +449,7 @@ export function preparationNeeds(advice: Pick<TrainingAdvice, 'best' | 'upgrade'
     const carried = heldFood(state, { nameEn: n.name, heals: food.heals, anyOf: n.anyOf }, undefined, levelOf(state, 'hitpoints')).bag;
     return { ...n, count: carried !== null && carried >= Math.max(1, Math.floor(target / 5)) ? Math.min(target, Math.floor(carried)) : target };
   });
-  const melee = method.skills.some(skill => MELEE_SKILLS.includes(skill));
+  const melee = method.skills.some(skill => MELEE_SKILLS.includes(skill) || skill === 'slayer');
   const tool = advice.upgrade?.tool;
   const piece = melee || method.kit === 'strike-spell' || method.kit === 'f2p-bow' ? upgradePiece : null;
   if (piece) return [...needs.filter(n => n.type !== 'item' || !n.equip || ![piece.slot, ...(piece.slot === 'weapon' && piece.twoHanded ? ['shield'] : [])].includes(gearPieceByName(n.name)?.slot ?? '')),
@@ -970,8 +970,9 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
   // Upgrade rates are for the current method only, not for later methods that may use another tool.
   const methodEnd = path.find(l => l.method.id !== best?.method.id)?.fromLevel ?? target;
   const methodXp = Math.max(0, xpForLevel(methodEnd) - xpNow);
+  const market = { prices: input.prices, restriction: input.restriction };
   const upgradeMethod = best ? {
-    ...best.method, upgrades: best.method.upgrades ?? combatUpgrades(best.method, skill, state, { prices: input.prices, restriction: input.restriction }),
+    ...best.method, upgrades: best.method.upgrades ?? combatUpgrades(best.method, skill, state, market, at => methodRate(best.method, skill, at, market)),
   } : undefined;
   // Reuse the method's acquisition allowance; a trip already needed for its kit is not charged twice.
   const allowance = best ? Math.max(0, SETUP_HOURS - setupHours(best)) : SETUP_HOURS;
