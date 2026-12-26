@@ -14,7 +14,7 @@ import { budgetOf, scopeList, shopRows, type RowContext, type ShopRow } from './
 export function stockShoppingContext(state: PlayerState, prices?: PriceView | null, qp?: number | null): RowContext {
   return {
     state, qp,
-    onGe: l => l.id !== undefined && (gearById.get(l.id)?.tradeable ?? true),
+    onGe: l => l.id !== undefined && (gearById.get(l.id)?.tradeable ?? prices?.listed?.(l.nameEn, l.id) ?? true),
     detail: id => itemById.get(id),
     gePrice: l => itemPrice(prices, l.nameEn, l.id, 1).unit,
     geLimit: l => prices?.limitOf(l.nameEn, l.id),
@@ -35,7 +35,8 @@ export function stockUpShopping(steps: Step[], ctx: RowContext, prices?: PriceVi
   let refillReserve: number | null = null;
   if (prices?.status === 'live') {
     refillReserve = list.coins;
-    for (const line of list.required.filter(l => !isReusable(l.nameEn))) {
+    // What the exchange does not sell (a quest's stake, an Ecto-token) costs no coins to refill.
+    for (const line of list.required.filter(l => !isReusable(l.nameEn) && ctx.onGe(l))) {
       const quote = prices.buy(line.nameEn, line.id);
       if (!usable(quote)) { refillReserve = null; break; }
       refillReserve += quote.price * Math.ceil(line.count / (doseKind(line.nameEn)?.per ?? 1));

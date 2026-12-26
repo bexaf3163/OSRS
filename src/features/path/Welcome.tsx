@@ -12,7 +12,7 @@ function dismissed(): boolean {
 }
 
 export function Welcome({ compact = false }: { compact?: boolean }) {
-  const { progress } = useStore();
+  const { progress, mode } = useStore();
   const [hidden, setHidden] = useState(dismissed);
   if (hidden || Object.keys(progress.steps).length > 0) return null;
   const close = () => {
@@ -25,7 +25,7 @@ export function Welcome({ compact = false }: { compact?: boolean }) {
         <h2>Welcome to OSRS Path</h2>
         {compact
           ? <p className="muted">Do what the big heading says, press Done, and the page moves on.</p>
-          : <p className="muted">A step-by-step route for a free-to-play account, from the first step after Tutorial Island to rune armour.</p>}
+          : <p className="muted">{mode === 'f2p' ? 'All free-to-play quests' : 'All quests'} in the order that takes the least time, with the training and items they need.</p>}
         {!compact && <ol>
           <li><strong>Read the big heading.</strong> It is what to do right now.</li>
           <li><strong>Press Done</strong> when you have finished. The page moves to the next step.</li>

@@ -58,6 +58,8 @@ export interface PriceView {
   sell(name: string, id?: number): UnitPrice | null;
   /** The exchange id of an item, when the reference knows it. */
   idOf(name: string): number | undefined;
+  /** Whether the exchange trades the item at all; undefined while its item list is not loaded. */
+  listed?(name: string, id?: number): boolean | undefined;
   /** The exchange buy limit for four hours; undefined — not known. */
   limitOf(name: string, id?: number): number | undefined;
   /** The item's High Alchemy value from the exchange reference; undefined when it is not known. */
@@ -256,6 +258,7 @@ export function buildPriceView(i: ViewInput): PriceView {
     buy: (name, id) => priceOf('buy', name, id),
     sell: (name, id) => priceOf('sell', name, id),
     idOf: (name) => byName.get(nameKey(name))?.id,
+    listed: (name, id) => (i.mapping ? useId(name, id) !== undefined : undefined),
     limitOf: (name, id) => {
       const use = useId(name, id);
       const l = use === undefined ? undefined : i.mapping?.get(use)?.limit;

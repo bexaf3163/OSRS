@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stockUpShopping } from './trainingStock';
+import { stockShoppingContext, stockUpShopping } from './trainingStock';
 import { budgetOf, exchangePlan, geListText, type RowContext } from './shoppingView';
 import { buildPlayerState, coinsOf } from '../player/playerState';
 import { emptyProgress } from '../persistence/progress';
@@ -40,6 +40,13 @@ describe('shared optional bank stocking', () => {
   it('keeps an unavailable refill price unknown rather than treating it as zero', () => {
     expect(run(state(), prices({ buy: () => null })).refillReserve).toBeNull();
     expect(run(state(), prices({ status: 'offline' })).refillReserve).toBeNull();
+  });
+  it('knows what the exchange does not sell, and keeps no coins for its refill', () => {
+    const p = prices({ buy: n => (n === 'Ecto-token' ? null : quote(2)), listed: n => n !== 'Ecto-token' });
+    const quest: Step = { ...step(), stockItems: undefined, goalItemsRequired: undefined, itemsRequired: [item('Iron arrow', 100), { ...item('Ecto-token', 5), wikiItemId: 4278 }] };
+    const ctx = stockShoppingContext(state(), p), result = stockUpShopping([quest], ctx, p);
+    expect(result.rows.find((r) => r.name === 'Ecto-token')?.channel).not.toBe('ge');
+    expect(result.refillReserve).toBe(200);
   });
   it('buys the next two useful reusable items before a larger ammunition reserve, keeping a refill funded', () => {
     const s = state(), r = run(s);

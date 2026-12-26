@@ -225,7 +225,8 @@ export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
     } else if (CHRONICLE?.charges && name === CHRONICLE.charges.item) {
       // Teleport cards: the charges already in the book count, so do the cards on hand and in the bank.
       const cards = haveOf(name, e.need, inp.gear, inp.owned);
-      const charges = inp.chronicleCharges ?? null;
+      // Without the book there are no charges to check.
+      const charges = inp.chronicleCharges ?? (haveOf(CHRONICLE.items![0], 1, inp.gear, inp.owned) === 0 ? 0 : null);
       have = charges === null ? (cards !== null && cards >= e.need ? cards : null) : cards === null ? (charges >= e.need ? charges : null) : charges + cards;
     } else {
       have = haveOf(name, e.need, inp.gear, inp.owned);

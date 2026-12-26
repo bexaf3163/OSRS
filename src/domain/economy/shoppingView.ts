@@ -499,7 +499,7 @@ export function geListText(title: string, rows: readonly ShopRow[], coinsForStep
  * is left, so a marginal upgrade never takes the money for the food.
  */
 export function supplyReserve(rows: readonly ShopRow[], coinsForSteps = 0): { amount: number; complete: boolean } {
-  const supplies = rows.filter(r => !r.optional && !wearable.has(nameKey(r.name)) && (r.channel === 'ge' || r.channel === 'shop' || r.channel === 'unknown'));
+  const supplies = rows.filter(r => !r.optional && !wearable.has(nameKey(r.name)) && (r.channel === 'ge' || r.channel === 'shop' || (r.channel === 'unknown' && r.tradeable)));
   return {
     amount: coinsForSteps + supplies.filter(r => r.channel !== 'unknown').reduce((a, r) => a + (r.cost ?? 0), 0),
     complete: supplies.every(r => r.channel !== 'unknown' && r.cost !== null),
