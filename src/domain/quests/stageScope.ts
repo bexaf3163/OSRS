@@ -30,12 +30,10 @@ export function stageScope(step: Step, instruction: QuestInstruction | null): St
   if (!current) return null;
   const out = new Set<string>(), left = new Map<string, number>();
   const keep = new Set((current.items ?? []).map((i) => nameKey(i.name)));
-  const later = new Set<string>();
+  const later = new Set<string>(), open = stages.some((s) => s.at > current.at && !s.items);
   const earlier = new Set<string>();
-  let lastWithItems = -1;
   for (const s of stages) {
     if (!s.items?.length) continue;
-    lastWithItems = Math.max(lastWithItems, s.at);
     const into = s.at > current.at ? later : s.at < current.at ? earlier : null;
     if (into) for (const i of s.items) into.add(nameKey(i.name));
   }
@@ -44,9 +42,11 @@ export function stageScope(step: Step, instruction: QuestInstruction | null): St
     const row = rows.find(([at, line]) => at > instruction.stageAt || (at === instruction.stageAt && line >= instruction.lineIndex));
     if (!row) out.add(key);
     else if (row[2]) left.set(key, row[2]);
+    // A later stage with no list of its own goes by the quest's list (Fight Arena: "nothing now" between two fights).
+    if (row && open) keep.add(key);
   }
   if (current.items) for (const k of earlier) if (!keep.has(k) && !later.has(k)) out.add(k);
-  if (current.items && current.at > lastWithItems) {
+  if (current.items && !current.items.length && !later.size && !open) {
     for (const i of step.itemsRequired ?? []) {
       const k = nameKey(i.nameEn);
       if (!keep.has(k)) out.add(k);

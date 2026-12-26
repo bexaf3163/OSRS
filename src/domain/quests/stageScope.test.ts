@@ -44,6 +44,13 @@ describe('what a quest stage still asks for (Below Ice Mountain, real data)', ()
     expect(stageScope(stepById.get('S1-03')!, { stepId: 'S1-03', stageAt: 0, lineIndex: 0, peeking: false })).toBeNull();
   });
 
+  it('"nothing now" between two fights keeps the kit of the fight ahead (Fight Arena)', () => {
+    const arena = stepById.get('S7-02')!;
+    const scope = stageScope(arena, { stepId: arena.id, stageAt: 7, lineIndex: 0, peeking: false });
+    expect(['Staff of fire', 'Chaos rune', 'Lobster'].filter((n) => isOutOfStage(scope, n))).toEqual([]);
+    expect(isOutOfStage(scope, 'Khazard armour')).toBe(true);
+  });
+
   it('an item that an earlier stage listed and a later one still lists is not out', () => {
     const step = {
       ...mountain,

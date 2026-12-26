@@ -82,12 +82,12 @@ export function remainingHandIns(quest: QuestFact, step: Step | undefined, curso
   return (quest.resourceFlow?.consumes ?? []).filter(item => !isOutOfStage(scope, item.name))
     .map(item => ({ ...item, count: Math.min(item.count, scope?.left.get(nameKey(item.name)) ?? item.count) }));
 }
-/** Sufficient physical stock for every hand-in that may be partly delivered: one with no known line, or a counted one on the cursor's own
- * line. A hand-in on a line still ahead is whole. Does not infer how much was already delivered. */
+/** Sufficient physical stock for every hand-in that may be partly delivered: one with no known line, or one the quest takes in portions.
+ * Any other hand-in still ahead of the cursor is whole. Does not infer how much was already delivered. */
 export function canSupplyQuestDelivery(quest: QuestFact, state: PlayerState, step?: Step, cursor: QuestInstruction | null = null): boolean {
   const doubtful = remainingHandIns(quest, step, cursor).filter(item => {
-    const rows = cursor && step?.questStages?.until?.[nameKey(item.name)];
-    return !rows || (item.count > 1 && rows.some(([at, line]) => at === cursor.stageAt && line === cursor.lineIndex));
+    const key = nameKey(item.name), rows = step?.questStages?.until?.[key];
+    return !cursor || !rows || (step!.questStages!.portions?.includes(key) && rows.some(([at]) => at === cursor.stageAt));
   });
   return Boolean(quest.resourceFlow && consumeMaterialStock(currentBankView(state), doubtful) !== null);
 }

@@ -63,7 +63,7 @@ export function prerequisiteTraining(input: TrainingOptions & {
     { prices: input.prices, restriction: input.restriction }, exactXp);
   if (training?.complete) return null;
   const advice = training?.advice;
-  if (!training || !advice?.best || !training.step.mapLocation) return verify('Verify a supported training method and its preparation');
+  if (!training || !advice?.best || !training.step.mapLocation) return verify((!advice?.best && advice?.reason) || 'Verify a supported training method and its preparation');
   const time = advice.time;
   const remaining = time && time.minHours >= 0 && time.maxHours >= time.minHours ? {
     fast: time.minHours * 60, typical: (time.minHours + time.maxHours) * 30, slow: time.maxHours * 60,

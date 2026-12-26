@@ -23,7 +23,7 @@ export { questFactsJson, worldRoutingJson };
 
 /** All V2 steps, including Members. Level goals are computed from the titles. */
 const stagesByStep = (questStagesJson as unknown as { quests: Record<string, Step['questStages']> }).quests;
-const lastUses = (stageItemsJson as unknown as { quests: Record<string, Pick<NonNullable<Step['questStages']>, 'until' | 'foesUntil'>> }).quests;
+const lastUses = (stageItemsJson as unknown as { quests: Record<string, Pick<NonNullable<Step['questStages']>, 'until' | 'foesUntil' | 'portions'>> }).quests;
 
 /** The quest "Walkthrough" from the Quest Helper sections: in order, without the section headings. */
 function routeSteps(q: Step['questStages']): string[] | undefined {

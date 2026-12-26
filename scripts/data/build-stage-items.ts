@@ -43,22 +43,25 @@ const BY_HAND: Record<string, Record<string, readonly [stageAt: number, line: nu
 /** Ammunition, runes and potions with no line of their own go with the fights, as food does. */
 const FIGHT_SUPPLY = /( rune| arrow|bolts( \(e\))?|potion\(4\))$/;
 
-const words = (item: StepItemRequirement) => [item.nameEn, ...(item.anyOf ?? [])].map(name => name.toLowerCase().replace(/\s*\(.*\)|s$/g, ''));
+const singular = (text: string) => text.toLowerCase().replace(/s\b/g, '');
+const names = (line: { t: string; s?: string }, item: StepItemRequirement) => [item.nameEn, ...(item.anyOf ?? [])]
+  .some(name => singular(`${line.t} ${line.s ?? ''}`).includes(singular(name.replace(/\s*\(.*\)/, ''))));
 
 const amountOf = (item: StepItemRequirement) => parseInt(String(item.amount), 10) || 1;
 
 function usesOf(step: Step, item: StepItemRequirement, { stages }: QuestStages): Use[] {
-  const uses: Use[] = [];
+  const uses: Use[] = [], noLine: Use[] = [];
   for (const [value, byStep] of Object.entries(needs[step.id])) {
     const stage = stages.filter(s => s.at <= Number(value)).at(-1);
     for (const [name, items] of Object.entries(byStep)) {
       const need = items.find(([, ...ids]) => ids.includes(item.wikiItemId!));
       if (!stage || !need) continue;
       const lines = stage.do.flatMap((line, i) => (line.k === name ? [i] : []));
-      // A helper step with no line of its own may run anywhere in the stage.
-      uses.push(...(lines.length ? lines : [0, stage.do.length - 1]).map(i => [stage.at, i, need[0]] as const));
+      (lines.length ? uses : noLine).push(...(lines.length ? lines : [0, stage.do.length - 1]).map(i => [stage.at, i, need[0]] as const));
     }
   }
+  // A helper step with no line of its own may run anywhere in its stage, unless a line of that stage uses the item too.
+  uses.push(...noLine.filter(([at]) => !uses.some(use => use[0] === at)));
   const order = (a: Use, b: Use) => a[0] - b[0] || a[1] - b[1] || b[2] - a[2];
   const last = uses.sort(order).at(-1);
   if (!last && !consumed.get(step.id)?.has(nameKey(item.nameEn))) return [];
@@ -66,7 +69,7 @@ function usesOf(step: Step, item: StepItemRequirement, { stages }: QuestStages):
   // first stage, which only names what to bring.
   for (const stage of last ? stages : stages.slice(1)) stage.do.forEach((line, i) => {
     const use: Use = [stage.at, i, last ? 1 : amountOf(item)];
-    if ((!last || order(last, use) < 0) && words(item).some(word => `${line.t} ${line.s ?? ''}`.toLowerCase().includes(word))) uses.push(use);
+    if ((!last || order(last, use) < 0) && names(line, item)) uses.push(use);
   });
   return uses.sort(order).filter((use, i) => use[0] !== uses[i - 1]?.[0] || use[1] !== uses[i - 1][1]);
 }
@@ -109,7 +112,7 @@ function foodUntil(step: Step, { stages }: QuestStages, foes: Record<string, Spo
   return [...Object.values(foes), ...hurts].reduce<Spot | undefined>(later, undefined);
 }
 
-const quests: Record<string, Pick<QuestStages, 'until' | 'foesUntil'>> = {};
+const quests: Record<string, Pick<QuestStages, 'until' | 'foesUntil' | 'portions'>> = {};
 for (const step of steps) {
   const stages = stagesOf[step.id];
   if (step.type !== 'quest' || !stages) continue;
@@ -124,7 +127,10 @@ for (const step of steps) {
     if (uses.length) return [[key, untilOf(item, uses)]];
     return FIGHT_SUPPLY.test(item.nameEn) && Object.keys(foesUntil).length && food ? [[key, [food]]] : [];
   }));
-  if (Object.keys(until).length || Object.keys(foesUntil).length) quests[step.id] = { until, foesUntil };
+  const parts = stages.stages.flatMap(stage => stage.do.filter(line => /bring them all at once|only have some/i.test(line.t)));
+  const portions = (step.itemsRequired ?? [])
+    .filter(item => consumed.get(step.id)?.has(nameKey(item.nameEn)) && parts.some(line => names(line, item))).map(item => nameKey(item.nameEn));
+  if (Object.keys(until).length || Object.keys(foesUntil).length) quests[step.id] = { until, foesUntil, ...(portions.length ? { portions } : {}) };
 }
 writeFileSync(`${root}src/data/generated/stageItems.json`, `${JSON.stringify({ source: 'Zoinkwiz/quest-helper', quests })}\n`);
 const count = (key: 'until' | 'foesUntil') => Object.values(quests).reduce((n, q) => n + Object.keys(q[key] ?? {}).length, 0);

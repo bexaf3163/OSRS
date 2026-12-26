@@ -29,6 +29,13 @@ describe('existing training engine as a prerequisite estimator', () => {
     expect(prerequisiteTraining({ snapshot: snapshot(), goalId: 'quest', skill: 'mining', target: 10 })?.action.kind).toBe('VERIFY');
     expect(prerequisiteTraining({ snapshot: snapshot(10), goalId: 'quest', skill: 'mining', target: 10 })).toBeNull();
   });
+  it('names the quest that opens a skill with no method yet', () => {
+    const observed = snapshot();
+    observed.scope.mode = 'members';
+    observed.player = buildPlayerState({ mode: 'members', connected: true, progress: { levels: {} }, stats: { herblore: 1 }, questsDone: [],
+      owned: { bankSeen: true, items: new Map() }, gear: { equipment: [], inventory: [], coins: 100, bankCoins: 0 } });
+    expect(prerequisiteTraining({ snapshot: observed, goalId: 'quest', skill: 'herblore', target: 10 })?.action).toMatchObject({ kind: 'VERIFY', title: expect.stringContaining('Druidic Ritual') });
+  });
   it('uses the same generated method, real kit and phased target as followed Skills, pending preparation', () => {
     const observed = snapshot(1);
     const training = prerequisiteTraining({ snapshot: observed, goalId: 'quest', skill: 'mining', target: 10 })!;
