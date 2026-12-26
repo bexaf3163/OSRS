@@ -364,7 +364,7 @@ export function ShoppingPage() {
             {sum && <p className="small muted">{split ? 'All of it: ' : ''}{sum}</p>}
             {total.unknownRows > 0 && <p className="small muted">{total.unknownRows} not confirmed{total.unknownMax > 0 ? `: up to ${formatGp(total.unknownMax)} gp more if none of them is owned` : ''}.</p>}
             {total.optional > 0 && <p className="small muted">Optional extras ≈ {formatGp(total.optional)} gp, not counted above.</p>}
-            <p className="small muted">Purchase quantities cover the selected steps, not one inventory; see Path for what to carry now. GE estimates are not offers. Cached prices are labelled; unpriced costs are excluded. NPC prices are separate.</p>
+            <p className="small muted">Purchase quantities cover the selected steps, not one inventory; see Journey for what to carry now. GE estimates are not offers. Cached prices are labelled; unpriced costs are excluded. NPC prices are separate.</p>
           </details>
         </details>
       )}

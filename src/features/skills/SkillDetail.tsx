@@ -152,7 +152,7 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
 
       {related.length > 0 && (
         <section className="section skill-related">
-          <h2>Path steps with this skill</h2>
+          <h2>Route steps with this skill</h2>
           <ul className="link-list">
             {related.map((s) => (
               <li key={s.id} className={isClosed(progress, s.id) ? 'is-done' : ''}>

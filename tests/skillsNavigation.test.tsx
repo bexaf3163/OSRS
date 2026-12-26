@@ -68,7 +68,7 @@ describe('direct skill access without nested menus', () => {
     expect(html).toContain('data-view="summary"');
     expect(html).not.toContain('<details');
     expect(html).not.toContain('Levels and live experience');
-    expect(html).not.toContain('Path steps with this skill');
+    expect(html).not.toContain('Route steps with this skill');
   });
   it('invalid skill selections cannot switch to another guide or create an invented skill', () => {
     const html = renderToStaticMarkup(<SkillDetailPage id="WC" selectedSkill="defence" />);
