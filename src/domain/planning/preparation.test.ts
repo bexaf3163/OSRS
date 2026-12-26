@@ -79,6 +79,12 @@ describe('one shared tactical preparation resolver', () => {
     const point = { x: 3200, y: 3200, plane: 0, label: 'Sourced pickup' };
     line.action = { kind: 'GATHER', label: 'Pick up the item', nav: { ...point }, acquisition: { kind: 'free', label: 'Pickup', access: 'open', point } };
     expect(resolvePreparation(input)).toMatchObject({ kind: 'GATHER', destination: { x: 3200, y: 3200, plane: 0 }, expectedEffects: [] });
+    // Four robe pieces from one ghost all read "Free: Valdez at Glarial's Tomb".
+    line.name = 'Ghostly gloves';
+    const title = (label: string) => { line.action = { ...line.action!, label }; return resolvePreparation(input)!.title; };
+    expect(title("Free: Valdez at Glarial's Tomb")).toBe("Get Ghostly gloves for free: Valdez at Glarial's Tomb");
+    expect(title('Triumph at Oziach')).toBe('Get Ghostly gloves: Triumph at Oziach');
+    expect(title('Take the Ghostly gloves')).toBe('Take the Ghostly gloves');
     for (const acquisition of [undefined, { kind: 'drop' as const, label: 'Pick up the item', point },
       { kind: 'free' as const, label: 'Pickup' }, { kind: 'free' as const, label: 'Pickup', point, access: 'blocked' as const }]) {
       line.action = { ...line.action, acquisition };

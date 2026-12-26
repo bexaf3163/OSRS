@@ -114,7 +114,10 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
         if (time) return { ...action('GATHER', line.key, `Gather ${line.name}`, `${line.name} acquired`, line), time };
         return action('VERIFY', `source:${line.key}`, `Check how to gather ${line.name}`, 'Acquisition access, method, kit and protection verified', line);
       }
-      return action('GATHER', line.key, line.action.label, `${line.name} acquired`, line);
+      // The place alone ("Free: Duke Horacio, Lumbridge Castle") never said what to get there.
+      const { label } = line.action, title = label.startsWith('Free: ') ? `Get ${line.name} for free: ${label.slice(6)}`
+        : label.includes(line.name) ? label : `Get ${line.name}: ${label}`;
+      return action('GATHER', line.key, title, `${line.name} acquired`, line);
     }
     if (line.action?.kind !== 'BUY' && line.action?.kind !== 'EARN') return action('VERIFY', line.key, `Check how to obtain ${line.name}`, 'Available acquisition source verified', line);
     if (line.action.purchase?.source !== 'shop' && input.ironman !== false) {
