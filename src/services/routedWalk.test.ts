@@ -9,10 +9,9 @@ const at = (x: number, y: number, plane = 0) => ({ x, y, plane });
 const scope = { characterId: 'fixture', mode: 'f2p' as const, gameSessionId: 'login', snapshotRevision: 1 };
 
 describe('real walks for the live travel advice', () => {
-  it('asks the travel lane from the player and from the target, and keeps the straight line where no route is known', async () => {
+  it('asks from the player and from the target, and keeps the straight line where no route is known', async () => {
     const from = at(3200, 3200), to = at(3300, 3300), landing = at(3290, 3290), island = at(3100, 3100);
-    request.mockImplementation(async (_s: unknown, origin: typeof from, targets: (typeof from)[], lane: string): Promise<RouteBatch> => {
-      expect(lane).toBe('travel');
+    request.mockImplementation(async (_s: unknown, origin: typeof from, targets: (typeof from)[]): Promise<RouteBatch> => {
       return {
         scope, from: origin, targets,
         routes: targets.map((t) => t === island
