@@ -136,7 +136,7 @@ const UNEVEN = [['defence'], ['strength', 'defence']];
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: { currentOnly?: boolean; uneven?: boolean } = {}): EncounterSetup[] {
   const potions = options.currentOnly ? [] : boostPotions(step, snapshot.scope.mode === 'members' && ironman === false), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
   if (!potions.length) return own;
-  const boosted = withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman);
+  const boosted = withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...potions] }, snapshot, prices, ironman, options);
   return [...own, ...boosted.map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${potions.map((p) => p.nameEn).join(' + ')}` }))];
 }
 

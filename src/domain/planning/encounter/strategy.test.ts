@@ -693,6 +693,9 @@ describe('a shield the fight must wear', () => {
     // In the worn rune armour, without 488,000 gp of dragon pieces.
     expect(weaponOnly).toContain('63/63/55');
     expect(ways(false).map(levels)).not.toContain('61/60/60');
+    // With the potion too: Dragon Slayer I was shown for 48/48/30 and won at 45/44/35 with a strength potion.
+    const boosted = ways(true).filter(s => s.label.includes('potion')).map(levels);
+    expect(boosted.some(l => new Set(l.split('/')).size > 1), boosted.join()).toBe(true);
   }, 30_000);
   it('brings enough runes for a spell fight at a low Magic level', async () => {
     // Below Magic 9 the Lesser demon of Melzar's Maze takes up to 56 casts, and its 50 runes left a level 4 account without a plan.
