@@ -14,6 +14,7 @@ jobs:
       GATE_CHECKPOINTS: '5'
       # The whole turn log too, for route analysis without a slow local run.
       GATE_LOG: route
+      LIVE: '1'
       # As in checks.yml, so a scope gap fails here and not after the release commit.
       TRAINING_SCOPE_VERIFY: '100'
     steps:

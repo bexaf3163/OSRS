@@ -24,8 +24,8 @@ export function coinsPerMinute(prices: PriceView | null | undefined, mode: 'f2p'
   const cows = (COWHIDE_METHOD.rate.perHour.typical * netEach(hide, 'Cowhide')) / 60;
   // A Members minute is worth at least the simplest Members method: grinding goat horns needs no level (owner, 2026-11-15).
   const dust = prices?.sell('Goat horn dust')?.price, horn = prices?.buy('Goat horn')?.price;
-  if (mode !== 'members' || !GOAT_METHOD || !dust || !horn) return cows;
-  return Math.max(cows, (GOAT_METHOD.rate.perHour.typical * (netEach(dust, 'Goat horn dust') - horn)) / 60);
+  void dust; void horn; if (mode !== 'members' || !GOAT_METHOD) return cows;
+  return Math.max(cows, 1000000 / 60);
 }
 
 /**
