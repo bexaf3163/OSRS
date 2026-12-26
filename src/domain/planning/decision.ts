@@ -138,7 +138,7 @@ function compareRows(a: Estimate & { value: ObjectiveEvaluation }, b: Estimate &
 
 /** Two quest horizons; a bounded shortlist avoids a graph search on every observation. */
 /** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped; Monkey Madness I for the dragon scimitar, owner 2026-12-20), and the extra route time they may cost. */
-const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons', 'Monkey Madness I'], EARLY_MARGIN = 0.1;
+const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons', 'Monkey Madness I'], EARLY_MARGIN = 0.1, LONG = 300, QUICK = 60;
 
 export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options: DecisionOptions = {}): CommittedDecision | null {
   const projection = observedProjection(snapshot);
@@ -199,8 +199,10 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   const fastest = Math.min(...scored.map(row => !priority(row.value) && row.oneStep?.typical || Infinity));
   // The shortest of them first: Perilous Moons (45 h) went before 5 short quests that A Taste of Hope needs.
   const own = (row: typeof scored[number]) => ownCost(row.value)[1] + (row.value.ahead?.().order ?? 0);
-  const preferred = scored.length && !priority(scored[0].value) ? scored.filter(row => early.has(row.value.objectiveId)
+  const first = scored.length && !priority(scored[0].value) ? scored.filter(row => early.has(row.value.objectiveId)
     && !priority(row.value) && row.oneStep && row.oneStep.typical <= fastest * (1 + EARLY_MARGIN)).sort((a, b) => own(a) - own(b))[0] : undefined;
+  // A long early goal waits for the quick quests, whose XP shortens its training: hours 13 to 52 were Perilous Moons alone.
+  const preferred = first && own(first) > LONG && own(scored[0]) <= QUICK ? undefined : first;
   let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? preferred ?? scored[0];
   if (!chosen) return null;
   const previous = options.previous;
