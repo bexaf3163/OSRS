@@ -1,5 +1,5 @@
-// The items the planner needs counted. The plugin reports only the names it is asked about, and an uncounted item stays
-// UNKNOWN, so every open step's items go to the plugin; otherwise no quest beyond the current step could be costed.
+// The items the planner needs counted, for a plugin before 2.301.0: it reports only the names it is asked about, and an
+// uncounted item stays UNKNOWN. A newer one lists the whole bank. Remove once no older plugin can be running.
 import type { Step } from '../../types';
 import type { Progress } from '../../types';
 import { isClosed } from '../quests/next-step';

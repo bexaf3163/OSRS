@@ -158,11 +158,11 @@ Maps read the Wiki's atlas metadata with a verified **2019-10-31_1 archive fallb
 
 ## Handover — state on 2026-12-26
 
-- **State:** v2.300.0 published. Never clear RuneLite's `--insecure-write-credentials`.
+- **State:** v2.301.0 published. Never clear RuneLite's `--insecure-write-credentials`.
 - **Owner decisions (2.93–2.94.5):** version/update on the rail; one preparation behaviour (two steps ahead, quiet, times shown); Money asks once about trade limits; the welcome card links Reference; update Cancel stays. Per-skill goal (2.171.0): xp, balanced or coins (≥ a third of top pace), only in method choice (`trainingGoal.ts`).
 - **Now (owner, 2026-11-23):** plus-or-zero in both modes (`losesTo`; `paid` exempt), earn-then-spend (`cashFlow`, `membersCheckpoints`), game checks later. Slayer: Wiki rates capped by own damage (`slayerRates.ts`). Sweeps fail slow, untimed, unusable, unplaced, unsourced, losing legs (`trainingPaths.test.ts`, `funding/catalogue.test.ts`). Plans keep today's Hitpoints. Shortfalls earn by training (`trainingEarnRate`). `EARN_CAP` ≤1M/piece; exact XP (`useExactXp`). New data carries its Wiki link (`wiki-watch`, owner 2026-11-28).
 - **Done:** all 212 quests are on the route (no Sailing), Members skills have methods, planning is inside the CI limits, money guides are hand-reviewed (126) or held back. Once subscribed, quests and training are one path; a reached followed goal hands back (`nextAfterReached`). Ironman is out of scope (owner).
-- **Next:** audits go on (owner, 2026-12-26); P4 needs the owner at the game. Quest times follow the player's pace after 3 counted quests (`questPace`). Used items, won fights and eaten food leave a started quest by its line (`stageItems.json`, `stageScope`). Route quest forecasts stay off (`runtime.ts`).
+- **Next:** audits (owner, 2026-12-26); P4 needs the owner. Quest times follow your pace (`questPace`). Used items and won fights leave a started quest (`stageScope`). The plugin lists the whole bank (`complete`). `legTimes.ts` keeps walks. Fights keep their kit. Route quest forecasts stay off (`runtime.ts`).
 - **Owner:** English only; short answers, result first, at most one question; push/release once all gates pass; ask before deleting authored documents.
 
 ## Remaining work in priority order

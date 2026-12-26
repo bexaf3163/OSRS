@@ -45,17 +45,16 @@ const exchange = createPriceService(url => fetch(url, { headers: { 'User-Agent':
 const prices = process.env.LIVE
   ? buildPriceView({ board: await exchange.getQuoteBoard({ volumes: true }), mapping: await exchange.getMapping(), baked: new Map(), now: Date.now() })
   : fakePrices(fixture.prices);
-// Everything the route, the gear table and the foods name: the bank read covers them (an untracked item would stay unknown).
+// Everything the route, the gear table and the foods name, for the item spelling.
 const f2pItems = (JSON.parse(readFileSync('src/data/generated/f2p-items.json', 'utf8')) as { nameEn: string }[]).map(i => i.nameEn);
 const namesOf = (steps: Step[]) => {
   const named = steps.flatMap(s => [...(s.itemsRequired ?? []), ...(s.itemsRecommended ?? [])].flatMap(i => [i.nameEn, ...(i.anyOf ?? [])]));
   return [...new Set([...named, ...named.flatMap(n => toolFamilyOf(n) ?? []), ...gearData.items.map(p => p.name), ...f2pItems, ...FOODS.map(f => f.name), ...recipeItems])];
 };
-// Training recipes buy and make their own items (Herblore potions for The Dig Site); their tools (moulds, a glassblowing pipe) are tracked too,
-// or the route asks the player to check the bank for them and that turn has no time.
+// Training recipes buy and make their own items (Herblore potions for The Dig Site), with their tools (moulds, a glassblowing pipe).
 const recipeItems = (Object.values(JSON.parse(readFileSync('src/data/generated/processing.json', 'utf8')).recipes) as { inputs: { name: string }[]; output: { name: string } | null; tools?: string[] }[])
   .flatMap(r => [...r.inputs.map(i => i.name), ...(r.output ? [r.output.name] : []), ...(r.tools ?? [])])
-  // A training method's own kit (a barbarian rod, a binding necklace) is tracked too, or its stock would be unknown.
+  // A training method's own kit (a barbarian rod, a binding necklace).
   .concat((JSON.parse(readFileSync('src/data/authored/trainingMethods.json', 'utf8')).methods as { needs?: { type: string; name?: string; anyOf?: string[] }[] }[])
     .flatMap(m => (m.needs ?? []).flatMap(n => (n.type === 'item' && n.name ? [n.name, ...n.anyOf ?? []] : []))));
 const rate = { methodId: 'cowhides', title: 'Collect cowhides', netPerHour: { fast: 25_000, typical: 18_000, slow: 12_000 } };
