@@ -72,11 +72,11 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
   const facts = catalogue.filter(q => snapshot.scope.mode === 'members' || !q.members);
   const graph = questGraph(facts.map(q => ({ id: q.id, requires: q.requirements.quests })));
   const byId = new Map(facts.map(q => [q.id, q])), byStep = new Map(steps.map(step => [step.id, step]));
-  // What finishing each quest gives, with the level it needs itself in the skills it gives XP in.
-  const gifts = facts.map(q => ({ id: q.id, effects: effectsOf(q).map(effect => {
-    const skill = effect.kind === 'xp' ? effect.skill : '';
-    return { effect, skill, need: q.requirements.skills[skill] ?? 0 };
-  }) }));
+  // The XP that quests give in each skill, with the level they need in it themselves.
+  const gifts = new Map<string, { id: string; need: number; effect: ExpectedEffect }[]>();
+  for (const q of facts) for (const effect of effectsOf(q)) {
+    if (effect.kind === 'xp') gifts.set(effect.skill, [...(gifts.get(effect.skill) ?? []), { id: q.id, need: q.requirements.skills[effect.skill] ?? 0, effect }]);
+  }
   // Projection objects are immutable search branches; identity avoids serializing the entire bank per candidate.
   const cache = new WeakMap<Projection, Map<string, ObjectiveEvaluation | null>>();
   const remainingCache = new WeakMap<Projection, CostExpression | null>();
@@ -227,15 +227,13 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     const targets = viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s));
     // Every order finishes these quests, so training left for later may use what they open and the XP they give before the level is
     // needed. Counted at today's spots, a 30 min quest before Perilous Moons (the Sulphur Naguas) looked 26 h slower.
-    // The XP of every skill and the coins count too: Slayer after Haunted Mine's Strength XP looked 21 h faster than before it, and
-    // Ranged 15 h faster after the 20,000 coins of Olaf's Quest, which buy a better bow.
-    const opened = projectSuccess(projection, gifts.flatMap(gift => projection.completed.has(gift.id) ? []
-      : gift.effects.flatMap(({ effect, skill, need }) => (need < (targets[skill] ?? 100) ? [effect] : []))));
+    const opened = projectSuccess(projection, unfinished.map(q => ({ kind: 'quest', questId: q.id, afterSuccessOnly: true })));
     const from = attackFirst(opened, targets, level(projection, 'attack'));
     for (const [skill, target] of Object.entries(targets)) {
       const xp = projection.xp[skill];
       // Herblore too is trained after Druidic Ritual: without it no order but the one that starts with it had a time.
-      const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, from(skill));
+      const at = projectSuccess(from(skill), (gifts.get(skill) ?? []).flatMap(gift => (gift.need < target && !projection.completed.has(gift.id) ? [gift.effect] : [])));
+      const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, at);
       terms.push(term(time, `training:${skill}:${target}:branch${branch(projection)}`));
     }
     const expression = sumExpressions(terms);
