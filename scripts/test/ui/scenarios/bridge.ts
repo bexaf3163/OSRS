@@ -70,7 +70,7 @@ async function pluginProtocol3(browser: Browser) {
   await page.context().close();
   const fresh = await open(browser, width, {
     localStorage: { 'osrs-put:active-step': 'S2-03' }, progress: progressBefore('S2-03'),
-    status: { activeStepId: 'S2-03', protocol: 8, pluginVersion: '2.22.0' },
+    status: { activeStepId: 'S2-03', protocol: 9, pluginVersion: '2.22.0' },
   }, '#/step/S2-03');
   const f = await text(fresh.page, '.ingame');
   // The static explanations ("In the game at the top left...", "The path over land is laid by Shortest Path...") were removed on purpose: a current plugin
@@ -86,7 +86,7 @@ async function liveGameWins(browser: Browser) {
   const width = 1100;
   const { page, errors } = await open(browser, width, {
     localStorage: { 'osrs-put:active-step': 'S2-10' }, progress: progressBefore('S2-10'),
-    status: { protocol: 8, inGame: true, activeStepId: 'S2-10', questPoints: 3, questsDone: [], stats: {}, coins: 0, bankCoins: 0, equipment: [], inventory: [],
+    status: { protocol: 9, inGame: true, activeStepId: 'S2-10', questPoints: 3, questsDone: [], stats: {}, coins: 0, bankCoins: 0, equipment: [], inventory: [],
       navTarget: { label: 'Go down to the test target', x: 3200, y: 3300, plane: 0, stepId: 'S2-10' } },
   }, '#/step/S2-10');
   await waitFor(page, '.cockpit-where-card', 5000);
@@ -106,7 +106,7 @@ async function protocol6(browser: Browser) {
   const width = 1100;
   const { page, errors } = await open(browser, width, {
     localStorage: { 'osrs-put:active-step': 'S2-07', 'osrs-put:shopping-plan': '{"items":[{"name":"Iron bar","count":2}]}' }, progress: progressBefore('S2-07'),
-    status: { protocol: 8, pluginVersion: '2.22.0', stats: {}, coins: 0, bankCoins: 0, equipment: [], inventory: [] },
+    status: { protocol: 9, pluginVersion: '2.22.0', stats: {}, coins: 0, bankCoins: 0, equipment: [], inventory: [] },
   }, '#/step/S2-07');
   await settle(page);
   const sent = await page.evaluate(() => (window as unknown as { __posts: { path: string; body: any }[] }).__posts);
@@ -127,7 +127,7 @@ async function runsInGame(browser: Browser) {
   const { page, errors } = await open(browser, 1100, {
     market: true, marketQuotes: { 'Ranarr seed': { id: 5295, price: 30000 }, 'Grimy ranarr weed': { id: 207, price: 7000 }, 'Ranarr weed': { id: 257, price: 7000 }, Ultracompost: { id: 21483, price: 400 } },
     localStorage: { 'osrs-put:active-step': 'S9-01' }, progress: { ...progressBefore('S9-01'), gameMode: 'members' },
-    status: { protocol: 8, pluginVersion: '2.312.0', stats: { farming: 40 }, coins: 0, bankCoins: 0, equipment: [], inventory: [] },
+    status: { protocol: 9, pluginVersion: '2.312.0', stats: { farming: 40 }, coins: 0, bankCoins: 0, equipment: [], inventory: [] },
   }, '#/path');
   await settle(page);
   const runs = await page.evaluate(() => (window as unknown as { __posts: { path: string; body: any }[] }).__posts.filter((p) => p.path === '/prep-plan').at(-1)?.body.runs);
@@ -142,7 +142,7 @@ async function runsInGame(browser: Browser) {
 async function snapshotRefusal(browser: Browser) {
   for (const snapshotReply of [{ stale: true }, { rejected: { step: 'Step guidance is disabled' } }]) {
     const { page, errors } = await open(browser, 1100, {
-      snapshotReply, progress: progressBefore('S2-07'), status: { protocol: 8, pluginVersion: '2.81.42' },
+      snapshotReply, progress: progressBefore('S2-07'), status: { protocol: 9, pluginVersion: '2.81.42' },
     }, '#/step/S2-07');
     await page.locator('.modern-show').click();
     await settle(page);
@@ -155,7 +155,7 @@ async function snapshotRefusal(browser: Browser) {
   }
   const { page, errors } = await open(browser, 1100, {
     snapshotReply: { rejected: { bankTags: 'Bank highlights are disabled' } }, progress: progressBefore('S2-07'),
-    status: { protocol: 8, pluginVersion: '2.81.42' },
+    status: { protocol: 9, pluginVersion: '2.81.42' },
   }, '#/step/S2-07');
   await page.locator('.modern-show').click();
   await settle(page);
@@ -226,7 +226,7 @@ async function questCursor(browser: Browser) {
   const earlier = quest.stages.find((s: { at: number; do: { t: string; k?: string }[] }) => s.at < last.at && s.do.length > 0 && s.do[0].k !== 'defeatGuardian');
   const { page } = await open(browser, 1440, {
     progress: progressBefore('S3-04'), localStorage: { 'osrs-put:active-step': 'S3-04' },
-    status: { protocol: 8, inGame: true, activeStepId: 'S3-04', questInstruction: { stepId: 'S3-04', stageAt: earlier.at, lineIndex: 0, peeking: false } },
+    status: { protocol: 9, inGame: true, activeStepId: 'S3-04', questInstruction: { stepId: 'S3-04', stageAt: earlier.at, lineIndex: 0, peeking: false } },
   }, '#/step/S3-04');
   const before = await text(page, '.current-action-title');
   await page.evaluate((at: number) => {
@@ -244,7 +244,7 @@ async function questObservationFreshness(browser: Browser) {
   const observation = { player: 'Fixture', sessionId: 'login-current', revision: 1, questPoints: 3, states: { "Doric's Quest": 'NOT_STARTED' } };
   const { page, errors } = await open(browser, 1280, {
     progress: progressBefore('S1-03', { gameMode: 'f2p' }),
-    status: { protocol: 8, inGame: true, player: 'Fixture', questPoints: 3, questsDone: [], questStates: observation },
+    status: { protocol: 9, inGame: true, player: 'Fixture', questPoints: 3, questsDone: [], questStates: observation },
   }, '#/journal');
   await page.locator('.la-stat b').filter({ hasText: /^3$/ }).waitFor();
   await page.evaluate(() => {
@@ -303,7 +303,7 @@ async function questMinutes(browser: Browser) {
   const progress = progressBefore('S7-01', { gameMode: 'f2p' });
   delete (progress.steps as Record<string, string>)['S1-07'];
   const gear = { equipment: [], inventory: [], coins: 30000, bankCoins: 0 }, stats = { attack: 40, strength: 44, defence: 44, hitpoints: 43, prayer: 8 };
-  const { page, errors } = await open(browser, 1280, { market: true, progress, status: { protocol: 8, inGame: true, player: 'Fixture', ...gear, stats, questStates: seen('NOT_STARTED', 1) },
+  const { page, errors } = await open(browser, 1280, { market: true, progress, status: { protocol: 9, inGame: true, player: 'Fixture', ...gear, stats, questStates: seen('NOT_STARTED', 1) },
     events: [{ type: 'STATS', stats }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, items: [] }] }, '#/path');
   await settle(page);
   const counted = () => page.evaluate((q) => (JSON.parse(localStorage.getItem('osrs-put:progress') ?? '{}').questMinutes ?? {})[q] as number | undefined, quest);

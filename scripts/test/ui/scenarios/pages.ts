@@ -108,7 +108,7 @@ async function visualReview(browser: Browser) {
       for (const [name, hash] of pages) {
         const { page, errors } = await open(browser, Math.round(1920 / scale), {
           scale, progress: progressBefore('S4-01'), localStorage: { 'osrs-put:active-step': 'S4-01' },
-          status: { protocol: 8, ...gear, stats, xp, activeStepId: 'S4-01', player: 'Scale Test' },
+          status: { protocol: 9, ...gear, stats, xp, activeStepId: 'S4-01', player: 'Scale Test' },
           events: [{ type: 'STATS', stats }, { type: 'XP', xp }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, items: [{ name: 'Salmon', carried: 0, noted: 0, bank: 13 }] }],
         }, hash);
         await settle(page);
@@ -154,7 +154,7 @@ async function timedPlan(browser: Browser) {
     const stats = Object.fromEntries(SKILLS.map((skill) => [skill, skill === 'hitpoints' ? 10 : 1]));
     const states = Object.fromEntries(facts.map((q) => [q.id, 'NOT_STARTED']));
     const { page, errors } = await open(browser, 1280, { market: true, marketQuotes, progress: { version: 3, steps: {}, levels: {}, notes: {}, updatedAt: '2026-12-26T10:00:00.000Z', gameMode },
-      status: { protocol: 8, inGame: true, player: 'Fixture', activeStepId: null, stats, xp: Object.fromEntries(Object.keys(stats).map((s) => [s, s === 'hitpoints' ? 1154 : 0])), pos: { x: 3222, y: 3218, plane: 0 },
+      status: { protocol: 9, inGame: true, player: 'Fixture', activeStepId: null, stats, xp: Object.fromEntries(Object.keys(stats).map((s) => [s, s === 'hitpoints' ? 1154 : 0])), pos: { x: 3222, y: 3218, plane: 0 },
         questPoints: 0, questsDone: [], equipment: [], inventory: [], coins: 25, bankCoins: 0, questStates: { player: 'Fixture', sessionId: 'login-current', revision: 1, questPoints: 0, states } },
       events: [{ type: 'STATS', stats }, { type: 'GEAR', gear: { equipment: [], inventory: [], coins: 25, bankCoins: 0 } }, { type: 'OWNED', bankSeen: true, complete: true, items: [] }] }, '#/');
     await page.waitForFunction(() => /Chosen: /.test(document.body.innerText) && !/Time unknown/.test(document.body.innerText), null, { timeout: 30_000 }).catch(() => {});
