@@ -1579,7 +1579,7 @@
       {
         "nameEn": "Ball of wool",
         "amount": 3,
-        "howToGet": "The ones saved from Sheep Shearer!",
+        "howToGet": "3 spare balls from Sheep Shearer, or shear sheep and spin the wool in Lumbridge Castle. The Grand Exchange sells them too.",
         "fromStep": "S1-04",
         "wikiItemId": 1759,
         "iconUrl": "https://oldschool.runescape.wiki/images/Ball_of_wool.png"
@@ -1629,7 +1629,7 @@
       {
         "nameEn": "Pot of flour",
         "amount": 1,
-        "howToGet": "The spare one from Cook's Assistant.",
+        "howToGet": "The spare one from Cook's Assistant, or buy it at the Grand Exchange.",
         "fromStep": "S1-03",
         "wikiItemId": 1933,
         "iconUrl": "https://oldschool.runescape.wiki/images/Pot_of_flour.png"
@@ -20820,7 +20820,7 @@
       {
         "nameEn": "Ice gloves",
         "amount": 1,
-        "howToGet": "Kept from Family Crest: without them Fareed burns any weapon you hold.",
+        "howToGet": "The Ice Queen under White Wolf Mountain drops them (Mining 50, no quest needed): without them Fareed burns any weapon you hold.",
         "wikiItemId": 1580,
         "iconUrl": "https://oldschool.runescape.wiki/images/Ice_gloves.png"
       },
@@ -21348,7 +21348,7 @@
       {
         "nameEn": "Ice gloves",
         "amount": 1,
-        "howToGet": "Kept from Family Crest: without them Flambeed makes you drop your weapon.",
+        "howToGet": "The Ice Queen under White Wolf Mountain drops them (Mining 50, no quest needed): without them Flambeed makes you drop your weapon.",
         "wikiItemId": 1580,
         "iconUrl": "https://oldschool.runescape.wiki/images/Ice_gloves.png"
       },
