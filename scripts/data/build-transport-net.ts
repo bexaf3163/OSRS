@@ -28,7 +28,20 @@ function plain(s: string): string {
     .trim();
 }
 
-interface FairyRing { code: string; x: number; y: number; place: string; note: string; underground: boolean }
+/** What a stop needs: a completed quest, or a first visit, which a completed quest of that land proves. */
+interface Condition { note: string; quest?: string; proof?: string[] }
+/** Quests that start in a land the player must have visited once: by hand. */
+const VISITS: [RegExp, string[]][] = [
+  [/Great Kourend/, ['Client of Kourend', 'The Depths of Despair', 'The Queen of Thieves', 'Tale of the Righteous', 'The Forsaken Tower', 'The Ascent of Arceuus', 'Getting Ahead', 'The Garden of Death', 'A Kingdom Divided']],
+  [/Civitas illa Fortis|Children of the Sun/, ["Twilight's Promise", 'Perilous Moons', 'At First Light', 'The Ribbiting Tale of a Lily Pad Labour Dispute', 'Death on the Isle', 'Meat and Greet', 'Ethically Acquired Antiquities', 'The Heart of Darkness', 'Shadows of Custodia', 'Scrambled!', 'The Final Dawn']],
+];
+function condition(note: string): Condition {
+  const quest = /^(?:Requires (?:completion of )?(?:the )?|Completion of |.*after completion of )((?!partial|having|visiting)[A-Z].*?)(?: quest)?(?: is required.*)?\.?$/.exec(note)?.[1];
+  const proof = VISITS.find(([land]) => land.test(note))?.[1];
+  return { note, ...(quest ? { quest } : {}), ...(proof ? { proof } : {}) };
+}
+
+interface FairyRing extends Condition { code: string; x: number; y: number; place: string; underground: boolean }
 
 function parseFairyRings(text: string): { rings: FairyRing[]; skipped: string[] } {
   const rings: FairyRing[] = [];
@@ -47,13 +60,13 @@ function parseFairyRings(text: string): { rings: FairyRing[]; skipped: string[] 
     const y = Number(pin[2]);
     const note = cells[3] ? plain(cells[3]) : '';
     // The first sentence that names a condition, if there is one.
-    const cond = note.split(/(?<=[.!?])\s+/).find((t) => /\b(Requires?|Completion|Having|after|must|needed)\b/i.test(t)) ?? '';
-    rings.push({ code, x: Number(pin[1]), y, place, note: cond.slice(0, 200), underground: y >= 4000 });
+    const cond = note.split(/(?<=[.!?])\s+/).find((t) => /\b(Requires?|Completion|Having|must|needed)\b/i.test(t)) ?? '';
+    rings.push({ code, x: Number(pin[1]), y, place, ...condition(cond.slice(0, 200)), underground: y >= 4000 });
   }
   return { rings, skipped };
 }
 
-interface Port { id: string; name: string; x: number; y: number; note: string }
+interface Port extends Condition { id: string; name: string; x: number; y: number }
 
 function parseCharter(map: string, fares: string): { ports: Port[]; fares: (number | null)[][]; skipped: string[] } {
   const ports: Port[] = [];
@@ -62,7 +75,7 @@ function parseCharter(map: string, fares: string): { ports: Port[]; fares: (numb
     const m = /^\|x:(\d+),y:(\d+),title:(.+?),desc:(.*?)(?:,icon:\w+)?$/.exec(line.trim());
     if (!m) continue;
     const name = plain(m[3]);
-    ports.push({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, x: Number(m[1]), y: Number(m[2]), note: plain(m[4]) });
+    ports.push({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, x: Number(m[1]), y: Number(m[2]), ...condition(plain(m[4])) });
   }
   // The fare table: the header row names the destinations, each following row starts with the origin.
   const header = fares.split('\n|-\n')[1] ?? '';

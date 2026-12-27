@@ -74,6 +74,9 @@ describe('teleport items, members\' spells and quetzals', () => {
     expect(cast({ questsDone: ['Plague City'] })!.availability).toBe('ready');
     expect(cast({ questsDone: [] })!.availability).toBe('locked');
     expect(cast({})!.availability).toBe('maybe');
+    const tablet = (questsDone: string[]) => find(run({ to: at(2662, 3300), members: true, carried: bag(['Ardougne teleport', 1]), questsDone }), 'ardougne-tab');
+    expect(tablet(['Plague City'])!.availability).toBe('ready');
+    expect(tablet([])).toBeUndefined();
   });
 
   it('flies between the quetzal sites of Varlamore after Twilight\'s Promise', () => {
@@ -85,6 +88,21 @@ describe('teleport items, members\' spells and quetzals', () => {
   it('leaves all of them out on a free-to-play account', () => {
     const o = run({ to: camelot, members: false, standardSpellbook: true, levels: { magic: 60 }, carried: bag(['Games necklace(8)', 1], ['Law rune', 5], ['Air rune', 20], ['Camelot teleport', 1]) });
     expect(o.filter((x) => /camelot|necklace|quetzal/i.test(x.id))).toEqual([]);
+  });
+});
+
+describe('what a stop needs', () => {
+  const varlamore = { from: at(3129, 3496), to: at(1651, 3010), members: true, fairyRings: true, carried: bag(['Dramen staff', 1]) };
+
+  it('reads the quests of a ring, and a first visit from the quests of that land', () => {
+    expect(find(run({ ...varlamore, questsDone: ['Children of the Sun', 'Perilous Moons'] }), 'fairy')).toMatchObject({ availability: 'ready', title: 'Fairy ring DKR → AJP' });
+    expect(find(run({ ...varlamore, questsDone: ['Children of the Sun'] }), 'fairy')!.availability).toBe('maybe');
+    expect(find(run({ ...varlamore, questsDone: [] }), 'fairy')!.title).not.toContain('AJP');
+  });
+
+  it('prefers a ready way, but not one that leaves a far longer walk', () => {
+    const quests = ['Tree Gnome Village', 'The Grand Tree', 'Children of the Sun'];
+    expect(recommendedTransport(run({ ...varlamore, from: at(3165, 3485), questsDone: quests }))!.type).toBe('fairy_ring');
   });
 });
 

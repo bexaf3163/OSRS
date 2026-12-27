@@ -9,7 +9,7 @@ import { isInstancedPoint, isOverworld } from './instances';
 import { purchaseCost, purchaseFees, type PurchaseFee } from '../items/purchaseCost';
 import { type DetourRejection, type DetourDecision, emitDecision } from './decisionLog';
 import { selectCastingStaff } from './castingStaff';
-import { NET, TELEPORTS, TRANSPORT, type CanoeStation, type CanoeType, type FairyRing, type NetNode, type Point, type SpiritTreeNet, type Teleport, type TeleportItem } from './network';
+import { NET, TELEPORTS, TRANSPORT, type CanoeStation, type CanoeType, type FairyRing, type NetNode, type Point, type SpiritTreeNet, type StopCondition, type Teleport, type TeleportItem } from './network';
 export * from './network';
 
 const LOCATIONS = (locationsJson as unknown as { locations: Record<string, { x: number; y: number; plane: number; label: string; kind: string; quest?: string; members?: boolean }> }).locations;
@@ -264,9 +264,16 @@ const needFrom = (have: boolean | null, bankSeen: boolean): boolean | null => (h
 
 const membersNeed = (members: boolean | null | undefined): Need => ({ text: 'a members account', ok: members === undefined ? null : members });
 
+/** A stop whose quest the game reports as not done: never part of a way. */
+const closed = (inp: TravelInput, c: StopCondition) => Boolean(c.quest && questNeed(inp, c.quest).ok === false);
+function stopNeeds(inp: TravelInput, name: string, c: StopCondition): Need[] {
+  const quest = c.quest ? [questNeed(inp, c.quest)] : [];
+  if (c.proof) return [...quest, { text: `${name}: ${c.note}`, ok: c.proof.some((q) => inp.questsDone?.includes(q)) || null }];
+  return quest.length || !c.note ? quest : [{ text: `${name}: ${c.note}`, ok: null }];
+}
 /** A fairy ring pair: the nearest ring to the player and the ring nearest to the target (surface rings only: a straight line says nothing underground). */
 function fairyOption(inp: TravelInput): TravelOption | null {
-  const rings = NET.fairyRings.filter((r) => !r.underground);
+  const rings = NET.fairyRings.filter((r) => !r.underground && !closed(inp, r));
   let best: { a: FairyRing; b: FairyRing; tiles: number } | null = null;
   for (const a of rings) {
     for (const b of rings) {
@@ -283,7 +290,7 @@ function fairyOption(inp: TravelInput): TravelOption | null {
     { text: 'Fairytale II - Cure a Queen started (the Fairy Godfather)', ok: inp.fairyRings === true ? true : null },
     { text: 'a dramen or lunar staff worn or in the bag (not needed after the elite Lumbridge diary)', ok: needFrom(staff, inp.bankSeen) },
   ];
-  for (const r of [a, b]) if (r.note) needs.push({ text: `ring ${r.code}: ${r.note}`, ok: null });
+  for (const r of [a, b]) needs.push(...stopNeeds(inp, `ring ${r.code}`, r));
   const locked = needs.some((n) => n.ok === false);
   const unsure = needs.some((n) => n.ok === null);
   return {
@@ -415,12 +422,12 @@ function cowbellOption(inp: TravelInput): TravelOption | null {
 
 /** The cheapest charter pair by tiles on foot (a tie goes to the lower fare); a pair with no route (fare null) is skipped. */
 function charterOption(inp: TravelInput): TravelOption | null {
-  const { ports, fares } = NET.charter;
+  const { ports, fares } = NET.charter, shut = ports.map((p) => closed(inp, p));
   let best: { i: number; j: number; tiles: number; fare: number } | null = null;
   for (let i = 0; i < ports.length; i++) {
     for (let j = 0; j < ports.length; j++) {
       const fare = fares[i]?.[j];
-      if (i === j || fare === null || fare === undefined) continue;
+      if (i === j || fare === null || fare === undefined || shut[i] || shut[j]) continue;
       const tiles = leg(inp, inp.from, { ...ports[i], plane: 0 }) + leg(inp, { ...ports[j], plane: 0 }, inp.to);
       if (!best || tiles < best.tiles || (tiles === best.tiles && fare < best.fare)) best = { i, j, tiles, fare };
     }
@@ -433,7 +440,7 @@ function charterOption(inp: TravelInput): TravelOption | null {
     membersNeed(inp.members),
     { text: `${best.fare} gp in coins${coins !== null ? ` (in the bag: ${coins})` : ''}`, ok: needFrom(coins === null ? null : coins >= best.fare, inp.bankSeen) },
   ];
-  for (const p of [a, b]) if (p.note) needs.push({ text: `${p.name}: ${p.note}`, ok: null });
+  for (const p of [a, b]) needs.push(...stopNeeds(inp, p.name, p));
   const locked = needs.some((n) => n.ok === false);
   const unsure = needs.some((n) => n.ok === null);
   return {
@@ -459,13 +466,14 @@ export function readyTeleports(inp: Omit<ReachInput, 'from'>): { via: string; de
   // The Home Teleport is a teleport like the others, but its cooldown and the long cast make it a poor shortcut: it is left out of the reach.
   // Unknown charges cannot establish a usable shortcut, even when the book itself is carried.
   const ready = teleportsFor(inp.members).filter((t) => t.kind !== 'home' && teleportNeeds(t, inp as TravelInput).availability === 'ready').map((t) => ({ via: t.name, dest: t.dest }));
+  const open = (quest: string | undefined) => !quest || inp.questsDone?.includes(quest);
   if (inp.carried && inp.members === true) {
     for (const tb of NET.tablets) {
       const spell = TELEPORTS.find((t) => t.id === tb.spell);
-      if (spell && count(inp.carried, [tb.item]) > 0) ready.push({ via: `${tb.item} tablet`, dest: spell.dest });
+      if (spell && open(spell.quest) && count(inp.carried, [tb.item]) > 0) ready.push({ via: `${tb.item} tablet`, dest: spell.dest });
     }
     for (const it of NET.items) if (count(inp.carried, it.names) > 0) {
-      for (const dest of it.dests) if (!dest.quest || inp.questsDone?.includes(dest.quest)) ready.push({ via: heldName(it, inp as TravelInput), dest });
+      for (const dest of it.dests) if (open(dest.quest)) ready.push({ via: heldName(it, inp as TravelInput), dest });
     }
   }
   return ready;
@@ -638,7 +646,8 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
   // Teleport tablets are members' items (the wiki's item cards): on a known free-to-play account they are not offered, in the bag or to buy.
   for (const tb of inp.members === false ? [] : NET.tablets) {
     const spell = TELEPORTS.find((t) => t.id === tb.spell);
-    if (spell) entries.push({ id: tb.id, item: tb.item, title: `${tb.item} tablet`, dest: spell.dest, plain: true });
+    // Breaking a tablet needs the quest of its spell.
+    if (spell && !(spell.quest && questNeed(inp, spell.quest).ok === false)) entries.push({ id: tb.id, item: tb.item, title: `${tb.item} tablet`, dest: spell.dest, plain: true, ...(spell.quest ? { quest: spell.quest } : {}) });
   }
   for (const t of TRANSPORT.teleports) {
     if (t.kind === 'item' && t.items?.length) entries.push({ id: t.id, item: t.items[0], title: t.name, dest: t.dest, plain: false, ...(t.note ? { note: t.note } : {}), ...(t.charges ? { charges: t.charges } : {}) });

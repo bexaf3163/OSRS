@@ -90,8 +90,10 @@ export const TRANSPORT = transportJson as unknown as {
   cowbell?: CowbellWay;
 };
 
-export interface FairyRing { code: string; x: number; y: number; place: string; note: string; underground: boolean }
-export interface CharterPort { id: string; name: string; x: number; y: number; note: string }
+/** What a stop needs: a completed quest, and a first visit to its land, which any of the `proof` quests shows. Only a note: the player checks it. */
+export interface StopCondition { note: string; quest?: string; proof?: string[] }
+export interface FairyRing extends StopCondition { code: string; x: number; y: number; place: string; underground: boolean }
+export interface CharterPort extends StopCondition { id: string; name: string; x: number; y: number }
 export interface Tablet { id: string; item: string; spell: string }
 
 /** Fairy rings, charter ports with the fare table and the teleport tablets: generated from the wiki by scripts/data/build-transport-net.ts. */

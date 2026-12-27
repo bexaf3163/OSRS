@@ -108,7 +108,8 @@ export interface TransportVerdict {
   needs: string[];
 }
 
-const RANK: Record<TransportState, number> = { ready: 0, check: 1, prepare: 2 };
+/** Tiles a way has to save over a surer one: a way that is ready wins unless it leaves a clearly longer walk (a minute of running). */
+const DOUBT: Record<TransportState, number> = { ready: 0, check: 200, prepare: 220 };
 
 /** The planner's options judged for the game: the chosen way (or none) and the verdict on every candidate. */
 export function judgeTransport(options: readonly TravelOption[]): { best: TravelOption | null; verdicts: TransportVerdict[] } {
@@ -120,7 +121,7 @@ export function judgeTransport(options: readonly TravelOption[]): { best: Travel
     const reason: TransportVerdict['reason'] | undefined = o.availability === 'locked' ? 'locked' : shortOnHand(o) ? 'short_on_hand' : saved < TIP ? 'saves_too_little' : undefined;
     return { o, journey, saved, reason, state: transportStateOf(o) };
   });
-  const best = rows.filter((r) => !r.reason).sort((a, b) => RANK[a.state] - RANK[b.state] || a.journey - b.journey)[0] ?? null;
+  const best = rows.filter((r) => !r.reason).sort((a, b) => a.journey + DOUBT[a.state] - b.journey - DOUBT[b.state])[0] ?? null;
   const verdicts: TransportVerdict[] = [
     { id: 'walk', title: walk.title, availability: walk.availability, state: 'walk', walkTiles: walk.walkTiles, journeyTiles: walk.walkTiles, savedTiles: 0, outcome: best ? 'rejected' : 'chosen', ...(best ? { reason: 'better_way' as const } : {}), needs: [] },
     ...rows.map((r): TransportVerdict => ({
@@ -163,7 +164,7 @@ function preparationOf(o: TravelOption): TransportPreparation | undefined {
 }
 
 /**
- * The best way that is clearly shorter than walking, or null. A way that is usable now comes first, then one that needs a check (an unknown bag, charges,
+ * The best way that is clearly shorter than walking, or null. A way that is usable now comes first unless it leaves a far longer walk (DOUBT), then one that needs a check (an unknown bag, charges,
  * a cooldown), then one that needs a stop first (runes, a tablet, coins, an axe). Never a locked way, and never a spell that is known to be short of runes
  * in the bag: that one is offered only as "get it first", with the stop counted in the trip.
  */

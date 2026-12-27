@@ -16,7 +16,7 @@
    "x": 2700,
    "y": 3247,
    "place": "Islands: South-east of Ardougne",
-   "note": "This is also the first fairy ring in the sequence used to access the Fairy Queen's hideout during and after the Fairytale II - Cure a Queen quest.",
+   "note": "",
    "underground": false
   },
   {
@@ -25,6 +25,20 @@
    "y": 3324,
    "place": "Varlamore: Auburn Valley",
    "note": "Requires having travelled to Civitas illa Fortis via Regulus Cento, after completion of Children of the Sun.",
+   "quest": "Children of the Sun",
+   "proof": [
+    "Twilight's Promise",
+    "Perilous Moons",
+    "At First Light",
+    "The Ribbiting Tale of a Lily Pad Labour Dispute",
+    "Death on the Isle",
+    "Meat and Greet",
+    "Ethically Acquired Antiquities",
+    "The Heart of Darkness",
+    "Shadows of Custodia",
+    "Scrambled!",
+    "The Final Dawn"
+   ],
    "underground": false
   },
   {
@@ -33,6 +47,20 @@
    "y": 3010,
    "place": "Varlamore: Avium Savannah",
    "note": "Requires having travelled to Civitas illa Fortis via Regulus Cento, after completion of Children of the Sun.",
+   "quest": "Children of the Sun",
+   "proof": [
+    "Twilight's Promise",
+    "Perilous Moons",
+    "At First Light",
+    "The Ribbiting Tale of a Lily Pad Labour Dispute",
+    "Death on the Isle",
+    "Meat and Greet",
+    "Ethically Acquired Antiquities",
+    "The Heart of Darkness",
+    "Shadows of Custodia",
+    "Scrambled!",
+    "The Final Dawn"
+   ],
    "underground": false
   },
   {
@@ -41,6 +69,7 @@
    "y": 5221,
    "place": "Dungeons: Cave south of Dorgesh-Kaan",
    "note": "Completion of Death to the Dorgeshuun is required and a light source is recommended but not required.",
+   "quest": "Death to the Dorgeshuun",
    "underground": true
   },
   {
@@ -56,7 +85,7 @@
    "x": 2500,
    "y": 3896,
    "place": "Islands: Penguins near Miscellania.",
-   "note": "This is also the fourth and final fairy ring in the sequence used to access the Fairy Queen's hideout during and after the Fairytale II - Cure a Queen quest.",
+   "note": "",
    "underground": false
   },
   {
@@ -169,6 +198,7 @@
    "y": 3070,
    "place": "Islands: Near Zul-Andra",
    "note": "Requires completion of the Regicide quest.",
+   "quest": "Regicide",
    "underground": false
   },
   {
@@ -241,6 +271,7 @@
    "y": 3884,
    "place": "Islands: Miscellania",
    "note": "Requires completion of The Fremennik Trials quest.",
+   "quest": "The Fremennik Trials",
    "underground": false
   },
   {
@@ -257,6 +288,17 @@
    "y": 3762,
    "place": "Kebos Lowlands: South of Mount Karuulm",
    "note": "The player must have visited Great Kourend at least once to access this fairy ring.",
+   "proof": [
+    "Client of Kourend",
+    "The Depths of Despair",
+    "The Queen of Thieves",
+    "Tale of the Righteous",
+    "The Forsaken Tower",
+    "The Ascent of Arceuus",
+    "Getting Ahead",
+    "The Garden of Death",
+    "A Kingdom Divided"
+   ],
    "underground": false
   },
   {
@@ -265,6 +307,17 @@
    "y": 3868,
    "place": "Great Kourend: Arceuus Library",
    "note": "The player must have visited Great Kourend at least once to access this fairy ring.",
+   "proof": [
+    "Client of Kourend",
+    "The Depths of Despair",
+    "The Queen of Thieves",
+    "Tale of the Righteous",
+    "The Forsaken Tower",
+    "The Ascent of Arceuus",
+    "Getting Ahead",
+    "The Garden of Death",
+    "A Kingdom Divided"
+   ],
    "underground": false
   },
   {
@@ -297,6 +350,20 @@
    "y": 2941,
    "place": "Varlamore: Aldarin",
    "note": "Requires having travelled to Civitas illa Fortis via Regulus Cento, after completion of Children of the Sun.",
+   "quest": "Children of the Sun",
+   "proof": [
+    "Twilight's Promise",
+    "Perilous Moons",
+    "At First Light",
+    "The Ribbiting Tale of a Lily Pad Labour Dispute",
+    "Death on the Isle",
+    "Meat and Greet",
+    "Ethically Acquired Antiquities",
+    "The Heart of Darkness",
+    "Shadows of Custodia",
+    "Scrambled!",
+    "The Final Dawn"
+   ],
    "underground": false
   },
   {
@@ -329,6 +396,7 @@
    "y": 2738,
    "place": "Islands: Ape Atoll",
    "note": "Requires completion of the Monkey Madness I quest.",
+   "quest": "Monkey Madness I",
    "underground": false
   },
   {
@@ -377,6 +445,17 @@
    "y": 3658,
    "place": "Great Kourend: Chasm of Fire",
    "note": "The player must have visited Great Kourend at least once to access this fairy ring.",
+   "proof": [
+    "Client of Kourend",
+    "The Depths of Despair",
+    "The Queen of Thieves",
+    "Tale of the Righteous",
+    "The Forsaken Tower",
+    "The Ascent of Arceuus",
+    "Getting Ahead",
+    "The Garden of Death",
+    "A Kingdom Divided"
+   ],
    "underground": false
   },
   {
@@ -416,7 +495,7 @@
    "x": 2213,
    "y": 3099,
    "place": "Islands: Poison Waste south of Isafdar",
-   "note": "This is also the second fairy ring in the sequence used to access the Fairy Queen's hideout during and after the Fairytale II - Cure a Queen quest.",
+   "note": "",
    "underground": false
   },
   {
@@ -425,6 +504,7 @@
    "y": 9824,
    "place": "Dungeons: Myreque hideout under The Hollows",
    "note": "Requires completion of the In Search of the Myreque quest.",
+   "quest": "In Search of the Myreque",
    "underground": true
   }
  ],
@@ -435,7 +515,21 @@
     "name": "Aldarin",
     "x": 1455,
     "y": 2968,
-    "note": "Requires Children of the Sun"
+    "note": "Requires Children of the Sun",
+    "quest": "Children of the Sun",
+    "proof": [
+     "Twilight's Promise",
+     "Perilous Moons",
+     "At First Light",
+     "The Ribbiting Tale of a Lily Pad Labour Dispute",
+     "Death on the Isle",
+     "Meat and Greet",
+     "Ethically Acquired Antiquities",
+     "The Heart of Darkness",
+     "Shadows of Custodia",
+     "Scrambled!",
+     "The Final Dawn"
+    ]
    },
    {
     "id": "brimhaven",
@@ -456,7 +550,21 @@
     "name": "Civitas illa Fortis",
     "x": 1743,
     "y": 3136,
-    "note": "Requires Children of the Sun"
+    "note": "Requires Children of the Sun",
+    "quest": "Children of the Sun",
+    "proof": [
+     "Twilight's Promise",
+     "Perilous Moons",
+     "At First Light",
+     "The Ribbiting Tale of a Lily Pad Labour Dispute",
+     "Death on the Isle",
+     "Meat and Greet",
+     "Ethically Acquired Antiquities",
+     "The Heart of Darkness",
+     "Shadows of Custodia",
+     "Scrambled!",
+     "The Final Dawn"
+    ]
    },
    {
     "id": "corsair-cove",
@@ -477,14 +585,26 @@
     "name": "Land's End",
     "x": 1495,
     "y": 3403,
-    "note": "Requires visiting Great Kourend"
+    "note": "Requires visiting Great Kourend",
+    "proof": [
+     "Client of Kourend",
+     "The Depths of Despair",
+     "The Queen of Thieves",
+     "Tale of the Righteous",
+     "The Forsaken Tower",
+     "The Ascent of Arceuus",
+     "Getting Ahead",
+     "The Garden of Death",
+     "A Kingdom Divided"
+    ]
    },
    {
     "id": "mos-le-harmless",
     "name": "Mos Le'Harmless",
     "x": 3670,
     "y": 2931,
-    "note": "Requires Cabin Fever"
+    "note": "Requires Cabin Fever",
+    "quest": "Cabin Fever"
    },
    {
     "id": "musa-point",
@@ -505,14 +625,26 @@
     "name": "Port Phasmatys",
     "x": 3703,
     "y": 3503,
-    "note": "Requires Priest in Peril"
+    "note": "Requires Priest in Peril",
+    "quest": "Priest in Peril"
    },
    {
     "id": "port-piscarilius",
     "name": "Port Piscarilius",
     "x": 1809,
     "y": 3679,
-    "note": "Requires visiting Great Kourend"
+    "note": "Requires visiting Great Kourend",
+    "proof": [
+     "Client of Kourend",
+     "The Depths of Despair",
+     "The Queen of Thieves",
+     "Tale of the Righteous",
+     "The Forsaken Tower",
+     "The Ascent of Arceuus",
+     "Getting Ahead",
+     "The Garden of Death",
+     "A Kingdom Divided"
+    ]
    },
    {
     "id": "port-roberts",
@@ -533,28 +665,45 @@
     "name": "Port Tyras",
     "x": 2142,
     "y": 3123,
-    "note": "Requires Regicide"
+    "note": "Requires Regicide",
+    "quest": "Regicide"
    },
    {
     "id": "prifddinas",
     "name": "Prifddinas",
     "x": 2157,
     "y": 3331,
-    "note": "Requires Song of the Elves"
+    "note": "Requires Song of the Elves",
+    "quest": "Song of the Elves"
    },
    {
     "id": "karamja-shipyard",
     "name": "Karamja Shipyard",
     "x": 3000,
     "y": 3032,
-    "note": "Requires The Grand Tree"
+    "note": "Requires The Grand Tree",
+    "quest": "The Grand Tree"
    },
    {
     "id": "sunset-coast",
     "name": "Sunset Coast",
     "x": 1514,
     "y": 2970,
-    "note": "Requires Children of the Sun"
+    "note": "Requires Children of the Sun",
+    "quest": "Children of the Sun",
+    "proof": [
+     "Twilight's Promise",
+     "Perilous Moons",
+     "At First Light",
+     "The Ribbiting Tale of a Lily Pad Labour Dispute",
+     "Death on the Isle",
+     "Meat and Greet",
+     "Ethically Acquired Antiquities",
+     "The Heart of Darkness",
+     "Shadows of Custodia",
+     "Scrambled!",
+     "The Final Dawn"
+    ]
    },
    {
     "id": "the-pandemonium",
