@@ -321,12 +321,13 @@ export function trainingItemScope(skill: string, rates = false): ItemScope {
   let fights = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'slayer'].includes(skill);
   // Forecasts read a method's own requirement only as reached or not: a Smithing level renewed every Magic forecast for Superheat Item.
   const minimums = new Map<string, number[]>(), reach = (s: string, level: number) => (rates ? minimums.set(s, [...minimums.get(s) ?? [], level]) : exact.add(s));
+  const combat = new Set<number>();
   const exact = new Set<string>([skill, ...(rates ? [] : COMBAT_STATS)]); // Combat levels decide danger and worn gear; shop and spawn rules ask for a few skills.
   for (const m of methodsFor(skill)) {
     // Pickpocketing names people too, but its rate reads no fight.
     if (m.kit || m.npcNames?.length && !(rates && skill === 'thieving')) fights = true;
     for (const n of m.needs) {
-      if (n.type === 'skill') reach(n.skill, n.min); else if (n.type === 'tool') exact.add(n.skill);
+      if (n.type === 'skill' && n.skill === 'combat') combat.add(n.min); else if (n.type === 'skill') reach(n.skill, n.min); else if (n.type === 'tool') exact.add(n.skill);
       if (n.type === 'item') add(n.name, ...n.anyOf ?? []);
       if (n.type === 'tool') add(...tools[n.skill].map(t => t.tier), ...toolFamilyOf(n.skill === 'woodcutting' ? 'axe' : 'pickaxe') ?? []);
     }
@@ -340,7 +341,7 @@ export function trainingItemScope(skill: string, rates = false): ItemScope {
       if (r?.inputs.some(i => i.staff)) COMBAT_STATS.forEach(s => exact.add(s));
       if (r?.facility === 'fire') exact.add('firemaking');
     }
-    for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.task ?? m.id]?.tasks ?? []) Object.entries(t.skills).forEach(([s, level]) => s !== 'combat' && reach(s, level as number)); // Slayer tasks' levels (slayerRates.ts)
+    for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.task ?? m.id]?.tasks ?? []) Object.entries(t.skills).forEach(([s, level]) => s === 'combat' ? combat.add(level as number) : reach(s, level as number)); // Slayer tasks' levels (slayerRates.ts)
     for (const id of SKILLING.methods[m.id] ?? []) {
       const r = SKILLING.resources.find(x => x.id === id);
       if (r) add(r.tool, ...SKILLING.tools[r.tool]?.tiers.map(t => t.item) ?? [], ...toolFamilyOf(r.tool) ?? [], ...r.products.map(p => p.name));
@@ -353,7 +354,7 @@ export function trainingItemScope(skill: string, rates = false): ItemScope {
   const own = FIGHT_STATS[skill] ?? (fights ? COMBAT_STATS : []);
   // Shop and spawn rules read a few more skills.
   if (!rates) ACCESS_RULE_SKILLS.forEach(s => exact.add(s));
-  itemScopes.set(id, scope = { id: `scope:${id}`, has, worn: fights, levels: new Set([...exact, ...minimums.keys()]), quests: questsRead(skill, !rates || fights), danger: [...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Map([...exact, ...minimums.keys()].filter((s) => s !== skill && !own.includes(s) && (COMBAT_STATS.includes(s) || !exact.has(s))).map((s) => [s, [...(COMBAT_STATS.includes(s) ? TIERS : []), ...minimums.get(s) ?? []]])) });
+  itemScopes.set(id, scope = { id: `scope:${id}`, has, worn: fights, levels: new Set([...exact, ...minimums.keys()]), quests: questsRead(skill, !rates || fights), danger: [...[...combat].map((min) => min - 0.01), ...new Set(methodsFor(skill).flatMap((m) => (SKILLING.methods[m.id] ?? []).flatMap((id) => SKILLING.spots.filter((spot) => spot.resource === id))).flatMap((spot) => (spot.hostiles ?? []).map((h) => 2 * Math.max(...h.levels))))], tiers: new Map([...exact, ...minimums.keys()].filter((s) => s !== skill && !own.includes(s) && (COMBAT_STATS.includes(s) || !exact.has(s))).map((s) => [s, [...(COMBAT_STATS.includes(s) ? TIERS : []), ...minimums.get(s) ?? []]])) });
   return scope;
 }
 

@@ -134,7 +134,7 @@ export interface ItemScope { id: string; has: (key: string) => boolean; /** Figh
   /** Levels the scope reads only against thresholds (gear tiers, spot danger, protection prayers): keyed by tier, so a level-up
    * inside a tier keeps the forecast (a Magic level-up no longer recomputes every Crafting forecast). */
   tiers?: ReadonlyMap<string, readonly number[]>;
-  /** Twice the levels of monsters at the scope's spots: a combat level at or below one is attacked, so these flags key the exact
+  /** Twice the levels of monsters at the scope's spots: a combat level at or below one is attacked, so these flags (and just under each combat level a method needs) key the exact
    * combat level that tiered stats would hide (route gate part 2, 2.206.0: iron mining spot safety). */
   danger?: readonly number[] }
 export const TIERS = [1, 5, 10, 20, 30, 37, 40, 43, 50, 55, 60, 70, 75, 80, 85, 90, 99];
