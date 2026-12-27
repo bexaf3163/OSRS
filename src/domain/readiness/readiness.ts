@@ -12,7 +12,7 @@ import { preflightItems } from '../prep/stepItems';
 import { nameKey } from '../items/itemKey';
 import type { GearState, NavTargetPayload, QuestInstruction } from '../../services/runeliteBridge';
 import { plural } from '../text/format';
-import { buildPlayerState, coinsOf, heldOf, levelOf, ownedCountOf, questOf, unusableTools, type Held, type PlayerState } from '../player/playerState';
+import { bankedTool, buildPlayerState, coinsOf, heldOf, levelOf, ownedCountOf, questOf, unusableTools, type Held, type PlayerState } from '../player/playerState';
 import { evaluate } from '../player/requirements';
 import { allocateFoodStock, bankTakeText, foodCarry } from '../player/foodStock';
 import { allocateMaterialStock, materialTake } from '../player/materialStock';
@@ -252,7 +252,8 @@ export function readinessOf(step: Step, ctx: ReadinessContext): StepReadiness {
       : alt ? heldAll(state, [it.nameEn, ...alt], key) : heldUnits(state, it.nameEn, key));
     // What to take physically: the material allocator's pieces, or for food the owned foods that heal as much (2.94.5: "Take 4 Lobster", not
     // "Salmon ×12" when the bank holds Lobster).
-    const physical = material ? materialTake(material, it.count) : food ? foodCarry(foodStock.get(`departure:${index}`)!, it.count).take : [];
+    const tool = res.state === 'BANK' ? bankedTool(state, it.nameEn) : undefined;
+    const physical = tool ? [{ name: tool, count: it.count }] : material ? materialTake(material, it.count) : food ? foodCarry(foodStock.get(`departure:${index}`)!, it.count).take : [];
     const differs = physical.some(item => nameKey(item.name) !== nameKey(it.nameEn));
     const actual = material || differs ? physical.map(item => `${item.count} ${item.name}`).join(', ') : '';
     // A potion is counted in doses (doses.ts): the label keeps the route's "×5" and says what that is in doses.
@@ -278,7 +279,7 @@ export function readinessOf(step: Step, ctx: ReadinessContext): StepReadiness {
       reqs.push({
         kind: 'item', label, item: it.nameEn, state: 'BANK', hard: true, source: 'game',
         ...(it.equip && (h.bag ?? 0) > 0 ? { equip: true } : {}), ...(actual ? { take: actual } : {}),
-        detail: actual ? bankTakeText(physical, !material)
+        detail: actual ? bankTakeText(physical, !material && !tool)
           : it.equip && (h.bag ?? 0) > 0 ? 'in your bag: equip it before training'
           : h.noted > 0 ? `${h.bag ?? 0}${u} usable, ${h.noted}${u} as banknotes: unnote at a bank before use`
           : `${h.bag ?? 0}${u} in the bag, ${h.bank ?? 0} in the bank: take it from the bank${whole((h.bag ?? 0) + (h.bank ?? 0))}`,

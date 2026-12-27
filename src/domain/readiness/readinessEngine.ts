@@ -121,6 +121,31 @@ export function createReadinessEngine(ctx: ReadinessContext): ReadinessEngine {
     return t;
   };
 
+  const plan: ReadinessEngine['plan'] = (step, opts = {}) => {
+    step = entry(step);
+    const up = opts.upgrade;
+    const rec = ctx.recovery && ctx.recovery.stepId === step.id ? ctx.recovery.recovery : null;
+    const key = `${opts.ahead ?? ''}:${up ? JSON.stringify(up) : '-'}:${rec ? `${rec.reason}/${rec.since}` : '-'}`;
+    const memo = planMemo.get(step);
+    const hit = memo?.get(key);
+    if (hit) return hit;
+    computed.plan++;
+    const p = buildPrepPlan({
+      step, steps: road(step), progress: ctx.progress, state: ctx.state,
+      trip: tripOf(step, opts.ahead), readiness: readiness(step), prices: ctx.prices, upgrade: up ?? null, recovery: rec, questInstruction: ctx.state.connected ? ctx.questInstruction : null,
+    });
+    // Only a plan that buys something can buy extra.
+    const stock = p.lines.some((l) => l.action?.kind === 'BUY') ? stockOf(step) : [];
+    if (stock.length) p.lines = p.lines.map((l) => {
+      const row = stock.find((r) => nameKey(r.name) === nameKey(l.name));
+      return row ? { ...l, stock: row.required } : l;
+    });
+    const rows = memo ?? new Map<string, PrepPlan>();
+    rows.set(key, p);
+    planMemo.set(step, rows);
+    return p;
+  };
+
   return {
     dependencies: dependencyFacts(ctx.steps, ctx.state.quests.known ? ctx.state.quests.value : null, skill => levelOf(ctx.state, skill), ownedCountOf(ctx.state)),
     ctx,
@@ -138,7 +163,7 @@ export function createReadinessEngine(ctx: ReadinessContext): ReadinessEngine {
       step = entry(step);
       const hit = queueMemo.get(step);
       if (hit) return hit;
-      const q = buildQueue(prep(step), { state: ctx.state, mode: ctx.mode });
+      const q = buildQueue(prep(step), { state: ctx.state, mode: ctx.mode, lines: plan(step, { ahead: 0 }).lines });
       queueMemo.set(step, q);
       return q;
     },
@@ -148,30 +173,7 @@ export function createReadinessEngine(ctx: ReadinessContext): ReadinessEngine {
     },
     trip: tripOf,
     road: (step) => road(entry(step)),
-    plan(step, opts = {}) {
-      step = entry(step);
-      const up = opts.upgrade;
-      const rec = ctx.recovery && ctx.recovery.stepId === step.id ? ctx.recovery.recovery : null;
-      const key = `${opts.ahead ?? ''}:${up ? JSON.stringify(up) : '-'}:${rec ? `${rec.reason}/${rec.since}` : '-'}`;
-      const memo = planMemo.get(step);
-      const hit = memo?.get(key);
-      if (hit) return hit;
-      computed.plan++;
-      const p = buildPrepPlan({
-        step, steps: road(step), progress: ctx.progress, state: ctx.state,
-        trip: tripOf(step, opts.ahead), readiness: readiness(step), prices: ctx.prices, upgrade: up ?? null, recovery: rec, questInstruction: ctx.state.connected ? ctx.questInstruction : null,
-      });
-      // Only a plan that buys something can buy extra.
-      const stock = p.lines.some((l) => l.action?.kind === 'BUY') ? stockOf(step) : [];
-      if (stock.length) p.lines = p.lines.map((l) => {
-        const row = stock.find((r) => nameKey(r.name) === nameKey(l.name));
-        return row ? { ...l, stock: row.required } : l;
-      });
-      const rows = memo ?? new Map<string, PrepPlan>();
-      rows.set(key, p);
-      planMemo.set(step, rows);
-      return p;
-    },
+    plan,
     computed,
   };
 }

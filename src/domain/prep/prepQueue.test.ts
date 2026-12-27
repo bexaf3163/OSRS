@@ -61,6 +61,18 @@ describe('unknown required facts never complete preparation or invent a detour',
 });
 
 describe('the preparation auto-queue', () => {
+  it('a missing item leads to its own source, with the amount still missing (20 Lobster, 3 owned)', () => {
+    const elvarg = step('S5-08');
+    const owned: OwnedState = { bankSeen: true, items: new Map([['lobster', { name: 'Lobster', carried: 3, noted: 0, bank: 0 }], ['anti-dragon shield', { name: 'Anti-dragon shield', carried: 0, noted: 0, bank: 0 }]]) };
+    const input: ReadinessInput = { step: elvarg, steps: allSteps, progress: before('S5-08'), qp: 40, mode: 'f2p', stats: { attack: 40 }, owned,
+      gear: { equipment: [], inventory: [], coins: 10_000, bankCoins: 0 } };
+    const ctx = contextOf(input);
+    const e = createReadinessEngine({ ...ctx, state: buildPlayerState({ mode: 'f2p', stats: input.stats, progress: input.progress, owned, gear: input.gear, questsDone: null, connected: true }) });
+    const task = e.queue(elvarg).tasks.find((t) => t.kind === 'buy')!;
+    expect(task.label).toMatch(/^Get: Anti-dragon shield, Lobster ×1\d$/);
+    expect(task.guide).toMatchObject({ kind: 'nav', label: 'Free: Duke Horacio, Lumbridge Castle', target: { itemName: 'Anti-dragon shield' } });
+  });
+
   it('an item in the bank: the queue starts a detour by itself and sets the arrow to the bank', () => {
     const e = engineFor({ item: { carried: 0, bank: 5 } });
     const q = e.queue(itemStep);

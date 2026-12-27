@@ -114,6 +114,10 @@ export function bankFreshness(connected: boolean, owned: OwnedState | null, now 
 
 const count = (l: PrepLine, n = l.count) => `${l.name}${l.unit === 'dose' ? lineAmount(l, n) : n > 1 ? ` ×${n}` : ''}`;
 
+/** The bank's own item where it stands in for the route's: an Adamant pickaxe for the Bronze one, Lobster for Trout. */
+const bankCount = (l: PrepLine): string => [...l.itemTake ?? [], ...l.foodTake ?? []].map((t) => `${t.name}${t.count > 1 ? ` ×${t.count}` : ''}`).join(', ') || count(l, l.toGet ?? l.count);
+const standsIn = (l: PrepLine): boolean => [...l.itemTake ?? [], ...l.foodTake ?? []].some((t) => t.name !== l.name);
+
 function lineReason(l: PrepLine, group: ReasonGroup): Reason {
   if (l.equip && l.where === 'INVENTORY') return { group, state: 'bank', text: `${count(l)}: with you; equip it before training.` };
   const bag = l.have.bag ?? 0;
@@ -123,7 +127,7 @@ function lineReason(l: PrepLine, group: ReasonGroup): Reason {
       return { group, state: 'ok', text: `${count(l)}: with you.` };
     case 'BANK':
       if (l.unnote) return { group, state: 'bank', text: `${count(l)}: ${unitsOf(l, l.unnote)} as banknotes; unnote at a bank before use.` };
-      return { group, state: 'bank', text: `${count(l)}: ${bag > 0 ? `${unitsOf(l, bag)} with you, ` : ''}take ${unitsOf(l, l.toGet ?? l.count)} from the bank.` };
+      return { group, state: 'bank', text: `${count(l)}: ${bag > 0 ? `${unitsOf(l, bag)} with you, ` : ''}take ${standsIn(l) ? bankCount(l) : unitsOf(l, l.toGet ?? l.count)} from the bank.` };
     case 'MISSING':
       return { group, state: 'missing', text: `${count(l)}: ${bag > 0 ? `${unitsOf(l, bag)} with you, ` : ''}${unitsOf(l, l.toGet ?? l.count)} still to get${l.action?.label ? ` — ${l.action.label}` : ''}.` };
     default:
@@ -258,7 +262,7 @@ function prepHeadline(plan: PrepPlan, combat: CombatReadiness | null, isFood: (n
   const notes = plan.lines.find((l) => l.timing === 'NOW' && l.unnote && l.priority !== 'OPTIONAL');
   if (notes) return `Bank: unnote ${count(notes, notes.unnote)} before using it${isFood(notes.name) ? ' as food' : ''}.${food}`;
   const now = plan.lines.filter((l) => l.timing === 'NOW' && l.priority !== 'OPTIONAL' && !(combat && isFood(l.name)));
-  const bank = now.filter((l) => l.where === 'BANK').map((l) => count(l, l.toGet ?? l.count));
+  const bank = now.filter((l) => l.where === 'BANK').map(bankCount);
   const get = now.filter((l) => l.where === 'MISSING');
   if (bank.length) {
     const then = get.length ? ` Then get ${count(get[0], get[0].toGet ?? get[0].count)}.` : '';

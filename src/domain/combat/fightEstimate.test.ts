@@ -252,6 +252,7 @@ describe('one quest fight with your kit', () => {
     expect(bare).toMatchObject({ worstHit: 70, unmodelled: [], extra: [] });
     expect(shielded).toMatchObject({ worstHit: 10, unmodelled: [], extra: [] });
     expect(shielded.damage.mid).toBeLessThan(bare.damage.mid / 5);
+    expect(fightLine(bare)).toMatch(/that is \d+ Lobster, more than a bag holds/);
     expect(shielded.assumed.join(' ')).toMatch(/takes the worse of them for every attack/);
     // An attack the mechanics do not cover still keeps a fight out of the model.
     const odd = estimateFight({ ...base, foe: { ...base.foe, name: 'Brutus', maxHit: 1 }, levels: { ...base.levels, hitpoints: 99 } })!;

@@ -22,7 +22,7 @@ function Row({ step, l, linked = true }: { step: Step; l: PrepLine; linked?: boo
     <li className={`quest-supply is-${l.where.toLowerCase()}`}>
       <span className="quest-supply-icon"><ItemIcon src={item?.iconUrl ?? findLocalItem(l.name)?.iconUrl} alt="" size={32} /></span>
       <span className="quest-supply-name">{l.name}{lineAmount(l)}{l.marketPrice && <><br /><span className="muted small" title={l.marketPrice.detail}>{l.marketPrice.text}</span></>}
-        {l.action && l.where === 'MISSING' && <><br /><span className="small"><Action a={l.action} /></span></>}
+        {l.action && l.where === 'MISSING' && <><br /><span className="small"><Action a={l.marketPrice && l.action.purchase?.source === 'ge' ? { ...l.action, label: 'Buy at the Grand Exchange' } : l.action} /></span></>}
       </span>
       <span className="quest-supply-state"><span aria-hidden="true">{l.where === 'UNKNOWN' ? '○' : l.where === 'MISSING' ? '!' : l.where === 'BANK' || l.equip && l.where === 'INVENTORY' ? '↗' : '✓'}</span> {l.equip && l.where === 'INVENTORY' ? 'Equip' : l.unnote ? 'Unnote at bank' : l.where === 'UNKNOWN' && !linked ? 'Bring' : partOf(l) ?? (l.where === 'BANK' && l.action?.label || LABEL[l.where])}</span>
     </li>
@@ -54,8 +54,8 @@ export function QuestSupplies({ step }: { step: Step }) {
           {lines.map((l) => <Row key={l.key} step={step} l={l} linked={linked} />)}
           {plan.coins.need > 0 && <li className="quest-supply">
             <span className="quest-supply-icon"><ItemIcon src={findLocalItem('Coins')?.iconUrl} alt="" size={32} /></span>
-            <span className="quest-supply-name">Preparation budget<br /><span className="muted small">{formatGp(plan.coins.need)}</span></span>
-            <span className="quest-supply-state">{plan.coins.have === null ? 'Balance unknown' : plan.coins.missing !== null && plan.coins.missing > 0 ? `${formatGp(plan.coins.missing)} short` : 'Funds available'}</span>
+            <span className="quest-supply-name">Coins for the step<br /><span className="muted small">{formatGp(plan.coins.need)}</span></span>
+            <span className="quest-supply-state">{plan.coins.have === null ? 'Balance unknown' : plan.coins.missing !== null && plan.coins.missing > 0 ? `${formatGp(plan.coins.missing)} short` : 'Enough'}</span>
           </li>}
         </ul>
       ) : <p className="muted quest-empty">{scope ? 'Nothing more to bring for this stage.' : 'No preparation items listed for this step.'}</p>}
@@ -76,7 +76,7 @@ export function QuestSupplies({ step }: { step: Step }) {
 export function QuestReward({ step }: { step: Step }) {
   if (!step.reward && (step.qp ?? 0) <= 0) return null;
   // The quest points stand on their own line above the text.
-  const reward = step.reward?.replace(/^\d+ QP[,.]? ?/, '');
+  const reward = step.reward?.replace(/^\d+ QP(?: and|[,.])? ?/, '').replace(/^./, (c) => c.toUpperCase());
   return (
     <section className="quest-panel quest-reward">
       <h3>{step.type === 'quest' ? 'Quest reward' : 'Step reward'}</h3>

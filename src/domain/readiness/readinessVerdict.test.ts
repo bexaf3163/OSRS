@@ -128,6 +128,11 @@ describe('the readiness verdict', () => {
     expect(v.reasons.filter((r) => r.state !== 'ok')).toEqual([]);
   });
 
+  it('names the bank item that stands in for the one of the route', () => {
+    const v = verdict(guardian, owned({ 'Bronze pickaxe': [0, 0], 'Adamant pickaxe': [0, 1], Trout: [10, 0] }));
+    expect(v.headline).toBe('Bank: withdraw Adamant pickaxe — you already own it.');
+  });
+
   it('owned but in the bank: withdraw it first, the items named', () => {
     const v = verdict(guardian, owned({ 'Bronze pickaxe': [1, 0], Trout: [0, 12] }));
     expect(v.level).toBe('PREP_NEEDED');

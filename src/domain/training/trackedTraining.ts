@@ -8,6 +8,7 @@ import { freeOnlyOf, trackedTrainingContext } from './skillTrack';
 import { f2pAdviceFor, f2pPhaseOf, F2P_ORDER } from './f2pSkillAdvice';
 import { adviseTraining, methodsFor, personalize, priceKeyOf, trainingItemScope, trainingMethods, viewMethod, type TimeEstimate, type TrainingAdvice, type TrainingMethod } from './trainingRouter';
 import { pickTraining } from './methodPick';
+import { atExchange } from './toolUpgrade';
 import { netCoinsPerHour, practicalRate } from './trainingGoal';
 import { withTrainingMethod } from './methodStep';
 import { scopedMemo, scopedRateKeyOf, type Market } from './methodRates';
@@ -25,7 +26,7 @@ export function trackedTraining(tracked: TrackedSkill | null, observed: PlayerSt
   market: Market = {}, xp?: Readonly<Record<string, number>>): TrackedTraining | null {
   if (!tracked || !methodsFor(tracked.skill).length) return null;
   const key = [JSON.stringify(tracked), scopedRateKeyOf(observed, trainingItemScope(tracked.skill)), observed.connected ? 1 : 0, mode,
-    priceKeyOf(market.prices), market.restriction ?? '-', xp ? JSON.stringify(xp) : '-'].join('|');
+    priceKeyOf(market.prices), market.restriction ?? '-', xp ? JSON.stringify(xp) : '-', atExchange(observed)].join('|');
   return scopedMemo(tracks, key, observed, `${tracked.skill} followed`, () => trackedTrainingFresh(tracked, observed, mode, market, xp), 2_000);
 }
 function trackedTrainingFresh(tracked: TrackedSkill, observed: PlayerState, mode: GameMode,

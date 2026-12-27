@@ -11,6 +11,7 @@
 import type { GameMode } from '../../types';
 import type { ReadinessAction } from '../readiness/readiness';
 import { navKeyOf, startDetour, type DetourFrame, type PrepRoute, type PrepState, type PrepTask } from './prepRoute';
+import { lineAmount, type PrepLine } from './prepPlan';
 import type { PlayerState } from '../player/playerState';
 import { adviseTraining } from '../training/trainingRouter';
 import { exchangeNav, trainingNav } from '../training/trainingNav';
@@ -31,9 +32,11 @@ export interface PrepQueue {
 export interface QueueContext {
   state: PlayerState;
   mode: GameMode;
+  /** The step's plan: it has the source and the missing amount of each item. */
+  lines?: readonly PrepLine[];
 }
 
-/** Adds "where to lead" to the preparation route: a bank as is, a level is the method's place, a purchase is the Grand Exchange. */
+/** Adds "where to lead" to the preparation route: a bank as is, a level is the method's place, a purchase its shop or the Grand Exchange. */
 export function buildQueue(route: PrepRoute, ctx: QueueContext): PrepQueue {
   const tasks = route.tasks.map((t): QueueTask => {
     if (t.action?.kind === 'nav') return { ...t, guide: t.action };
@@ -47,8 +50,12 @@ export function buildQueue(route: PrepRoute, ctx: QueueContext): PrepQueue {
       return { ...t, guide: null };
     }
     if (t.kind === 'buy' && t.items?.length) {
-      const nav = exchangeNav(t.items[0]);
-      return { ...t, guide: nav ? { kind: 'nav', label: `To the exchange: ${t.items[0]}`, target: nav } : null };
+      // Duke Horacio hands out the Anti-dragon shield: the arrow must not lead to the exchange for it.
+      const lines = t.items.flatMap((name) => ctx.lines?.find((l) => l.name === name && l.where === 'MISSING') ?? []);
+      const label = lines.length === t.items.length
+        ? `${lines.every((l) => l.action?.purchase) ? 'Buy' : 'Get'}: ${lines.map((l) => l.name + lineAmount(l, l.toGet ?? l.count)).join(', ')}` : t.label;
+      const source = lines.find((l) => l.action?.nav)?.action, nav = source?.nav ?? exchangeNav(t.items[0]);
+      return { ...t, label, guide: nav ? { kind: 'nav', label: source && source.purchase?.source !== 'ge' ? source.label : `To the exchange: ${nav.itemName ?? t.items[0]}`, target: nav } : null };
     }
     return { ...t, guide: null };
   });

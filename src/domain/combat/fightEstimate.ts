@@ -523,7 +523,10 @@ export function fightLine(e: FightEstimate): string {
   if (e.cannot) return `${foeLabel(e.foe)}: ${e.cannot}.`;
   if (e.spell && e.casts) return `${foeLabel(e.foe)}: about ${Math.round(e.casts.mid)} casts of ${e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
   const dmg = `you take about ${Math.round(e.damage.mid)} damage (up to ${Math.ceil(e.damage.high)})`;
-  const food = e.food.high <= 0 ? 'your health covers it; carry a few pieces anyway' : `bring ${e.food.high} ${e.foodName} or more`;
+  const [trip] = foodBags([e]).keys();
+  const food = e.food.high <= 0 ? 'your health covers it; carry a few pieces anyway'
+    : e.food.high > tripRoom(trip!) ? `that is ${e.food.high} ${e.foodName}, more than a bag holds, so better levels or gear come first`
+    : `bring ${e.food.high} ${e.foodName} or more`;
   const arrows = e.shots ? `; up to ${Math.ceil(e.shots.high)} arrows` : '';
   return `${foeLabel(e.foe)}: about ${sec(e.seconds.mid)} on ${STYLE_WORD[e.style]}; ${dmg}; ${food}${arrows}.${e.unmodelled.length ? ' Partial estimate: some combat facts or mechanics are not included.' : ''}`;
 }
