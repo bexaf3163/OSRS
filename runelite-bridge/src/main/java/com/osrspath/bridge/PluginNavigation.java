@@ -217,15 +217,19 @@ final class PluginNavigation
 		NavTarget n = plugin.navTarget;
 		Player me = plugin.client.getLocalPlayer();
 		int[][] way = l == null || n == null || me == null || !l.hasPoint() || l.getX() != n.getX() || l.getY() != n.getY() ? null : l.getWay();
+		WorldPoint at = way == null ? null : me.getWorldLocation();
+		int[] to = way == null ? null : QuestWay.next(way, at.getX(), at.getY(), at.getPlane());
+		boolean led = bend != null;
+		bend = to == null ? null : new WorldPoint(to[0], to[1], to[2]);
+		if (led != (bend != null))
+		{
+			updateNavigation();
+		}
 		if (way == null)
 		{
-			bend = null;
 			wayTiles = java.util.Collections.emptyList();
 			return;
 		}
-		WorldPoint at = me.getWorldLocation();
-		int[] to = QuestWay.next(way, at.getX(), at.getY(), at.getPlane());
-		bend = to == null ? null : new WorldPoint(to[0], to[1], to[2]);
 		List<LocalPoint> tiles = new ArrayList<>();
 		for (int[] t : QuestWay.tiles(way, at.getX(), at.getY(), at.getPlane(), WAY_DRAWN))
 		{
@@ -430,7 +434,8 @@ final class PluginNavigation
 		{
 			plugin.server.setShortestPath(spActive);
 		}
-		if (nav != null && loggedIn && spActive && plugin.config.useShortestPath() && !instanced)
+		// Shortest Path knows no traps and no guards: along a drawn way it would lead through them.
+		if (nav != null && loggedIn && spActive && plugin.config.useShortestPath() && !instanced && bend == null)
 		{
 			if (!nav.equals(plugin.pathSent))
 			{

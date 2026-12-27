@@ -65221,8 +65221,8 @@
      "at": 27,
      "do": [
       {
-       "t": "Unlock the machine.",
-       "s": "Unlock the machine.",
+       "t": "Put in tokens that add up to each number: colour (red 1, orange 2, yellow 3, green 4, blue 5, indigo 6, violet 7) times sides (circle 1, triangle 3, square 4, pentagon 5). The exchanger swaps equal values.",
+       "s": "Unlock the machine with tokens of the right value",
        "k": "unlockMachine"
       }
      ]
@@ -65246,8 +65246,8 @@
        }
       },
       {
-       "t": "Unlock the machine.",
-       "s": "Unlock the machine.",
+       "t": "Put in tokens that add up to each number: colour (red 1, orange 2, yellow 3, green 4, blue 5, indigo 6, violet 7) times sides (circle 1, triangle 3, square 4, pentagon 5). The exchanger swaps equal values.",
+       "s": "Unlock the machine with tokens of the right value",
        "k": "unlockMachine"
       }
      ]
@@ -117904,7 +117904,7 @@
        }
       },
       {
-       "t": "Pick the door's lock.",
+       "t": "Pick the lock: set all 4 tumblers to the lowest height and try. Keep those with a green circle, raise the others by 1 and try again, 6 times at most.",
        "s": "Pick the door's lock.",
        "k": "solvePuzzle"
       }
@@ -117964,7 +117964,7 @@
        }
       },
       {
-       "t": "Pick the door's lock.",
+       "t": "Pick the lock: set all 4 tumblers to the lowest height and try. Keep those with a green circle, raise the others by 1 and try again, 6 times at most.",
        "s": "Pick the door's lock.",
        "k": "solvePuzzle"
       }
@@ -151865,7 +151865,7 @@
        }
       },
       {
-       "t": "Assemble the schematics.",
+       "t": "Show the schematics one by one, and turn and move each until it fits the first one. The legs, body and head of the figure help. Then move all of them to the right place on the screen.",
        "s": "Assemble the schematics.",
        "k": "assembleSchematic"
       },
@@ -217332,8 +217332,8 @@
        }
       },
       {
-       "t": "Open the mausoleum's door.",
-       "s": "Open the mausoleum's door.",
+       "t": "Mark squares so that the marked numbers of each row and column add up to its sum. Start with sums below 5. For example, 11 is 5, 4 and 2, or 5, 3, 2 and 1.",
+       "s": "Open the mausoleum's door",
        "k": "doDoorPuzzle"
       }
      ]
@@ -218107,8 +218107,8 @@
      "at": 106,
      "do": [
       {
-       "t": "Set the valves in the rooms to the values calculated from the note.",
-       "s": "Set the valves in the rooms to the values calculated from the note.",
+       "t": "Set both valves so that 7 times the north one plus 4 times the south one makes the number of the note. For 29 it is north 3 and south 2.",
+       "s": "Set the north and south valves to the note's number",
        "k": "valveStep"
       }
      ]
@@ -218117,8 +218117,8 @@
      "at": 108,
      "do": [
       {
-       "t": "Set the valves in the rooms to the values calculated from the note.",
-       "s": "Set the valves in the rooms to the values calculated from the note.",
+       "t": "Set both valves so that 7 times the north one plus 4 times the south one makes the number of the note. For 29 it is north 3 and south 2.",
+       "s": "Set the north and south valves to the note's number",
        "k": "valveStep"
       }
      ]
@@ -218127,8 +218127,8 @@
      "at": 110,
      "do": [
       {
-       "t": "Set the valves in the rooms to the values calculated from the note.",
-       "s": "Set the valves in the rooms to the values calculated from the note.",
+       "t": "Set both valves so that 7 times the north one plus 4 times the south one makes the number of the note. For 29 it is north 3 and south 2.",
+       "s": "Set the north and south valves to the note's number",
        "k": "valveStep"
       }
      ]
