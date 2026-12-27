@@ -1684,7 +1684,7 @@ Assumptions:
 
 Alternatives:
 
-- Ice gloves from the Fremennik Isles let you pick up the hot cake and skip the fight.
+- Ice gloves from the Ice Queen let you pick up the hot cake and skip the fight.
 
 Changed:
 

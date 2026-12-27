@@ -245,6 +245,25 @@ function upgradesAt(r: Resource, spot: SkillSpot, level: number, state: PlayerSt
   });
 }
 
+/**
+ * A Wiki rate of a mine without a model (Motherlode Mine, Volcanic Mine) assumes the best pickaxe of the level.
+ * The player's own rolls less often: at 66 a Bronze pickaxe was promised the Dragon pickaxe's 45,000 XP an hour.
+ */
+export function withOwnPickaxe(m: TrainingMethod, skill: string, state: PlayerState, market: Market, reg: SkillingRegistry = SKILLING): TrainingMethod {
+  const level = levelOf(state, skill), tiers = reg.tools.pickaxe?.tiers ?? [];
+  if (skill !== 'mining' || !m.xph || m.upgrades || level === undefined || !m.needs.some(n => n.type === 'tool')) return m;
+  const best = tiers.find(t => t.item === toolTierAt(skill, level, state.mode)), own = toolFor({ tool: 'pickaxe' } as Resource, level, state, reg);
+  if (!best?.ticks || !own?.tier?.ticks) return m;
+  const at = (ticks: number, amount: number) => Math.round(amount * Math.min(1, best.ticks! / ticks)), share = own.tier.ticks;
+  const upgrades = tiers.flatMap(t => {
+    const price = t.ticks && t.ticks < share && t.level <= level && !(toolUse(t.item)?.members && state.mode !== 'members') ? supplyPrice(t.item, market.prices, state.mode) : null;
+    return price === null ? [] : [{ tool: t.item, price, xph: [at(t.ticks!, m.xph![0]), at(t.ticks!, m.xph![1])] as [number, number], costPerHour: 0 }];
+  });
+  return { ...m, xph: [at(share, m.xph[0]), at(share, m.xph[1])], selectedTool: own.name, rateBasis: own.name,
+    ...(m.perHour?.makes ? { perHour: { ...m.perHour, makes: m.perHour.makes.map(made => ({ ...made, qty: at(share, made.qty) })) } } : {}),
+    ...(upgrades.length ? { upgrades } : {}) };
+}
+
 /** A spot further than this from the place another engine names is not that place's spot, tiles. */
 const SAME_PLACE = 30;
 

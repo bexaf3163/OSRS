@@ -17,7 +17,7 @@ import { reasonFor } from './trainingText';
 import { purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
 import { toolFamilyOf, toolUse } from '../items/toolTiers';
 import { doseNames } from '../items/doseKind';
-import { SKILLING } from './skillingRates';
+import { SKILLING, withOwnPickaxe } from './skillingRates';
 import { evaluate, itemRequirement, type ReqState, type Requirement } from '../player/requirements';
 import { coinsOf, heldExact, heldOf, levelOf, questOf, type PlayerState } from '../player/playerState';
 import { isClosed } from '../quests/next-step';
@@ -728,7 +728,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
       ...(r.warning ? { rateWarning: r.warning } : {}),
       ...(r.upgrades?.length ? { upgrades: r.upgrades } : {}),
       ...(r.spot ? { spot: r.spot, where: r.spot.how === 'bank' && r.spot.bank ? `${r.spot.label} (bank at ${r.spot.bank})` : r.spot.label } : {}),
-    } : withHourlyCoins(m, prices, state.mode, restriction);
+    } : withHourlyCoins(withOwnPickaxe(m, skill, state, { prices, restriction }), prices, state.mode, restriction);
     if (cache.size > 2000) cache.clear();
     cache.set(key, out);
     return out;

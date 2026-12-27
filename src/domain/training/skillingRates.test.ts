@@ -6,7 +6,7 @@ import { buildPlayerState, type PlayerState } from '../player/playerState';
 import { emptyProgress } from '../persistence/progress';
 import { nameKey } from '../items/itemKey';
 import { cascade, skillChance } from '../player/skillChance';
-import { gatherPace, gatherRate, SKILLING, type SkillingRegistry } from './skillingRates';
+import { gatherPace, gatherRate, SKILLING, withOwnPickaxe, type SkillingRegistry } from './skillingRates';
 import { trainingNav } from './trainingNav';
 import { withTrainingMethod } from './methodStep';
 import { adviseTraining, trainingMethods, viewMethod, type TrainingMethod } from './trainingRouter';
@@ -421,5 +421,16 @@ describe('guide-only gathering methods use the shared manual-setup boundary', ()
     const advice = adviseTraining({ skill: 'fishing', target: 80, mode: 'members', state: state(), methods: [future] });
     expect(advice.best).toBeNull();
     expect(advice.others[0]?.method.id).toBe(future.id);
+  });
+});
+
+describe('a Wiki mining rate without a model', () => {
+  const pace = (pickaxe: string) => withOwnPickaxe(method('mi-motherlode-61'), 'mining', stateOf({ mining: 66 }, { [pickaxe]: [1, 0] }, 'members'), { prices: prices({}) });
+  it('follows the pickaxe the player owns, coins too', () => {
+    const [bronze, dragon] = [pace('Bronze pickaxe'), pace('Dragon pickaxe')];
+    expect(dragon.xph).toEqual([45_000, 48_000]);
+    expect(bronze.xph![0] / dragon.xph![0]).toBeCloseTo(17 / 6 / 8, 2);
+    expect(bronze.perHour!.makes![0]!.qty).toBeLessThan(dragon.perHour!.makes![0]!.qty / 2);
+    expect(withOwnPickaxe(method('wc-willow'), 'woodcutting', stateOf({ woodcutting: 66 }, {}, 'members'), {}).xph).toEqual(method('wc-willow').xph);
   });
 });

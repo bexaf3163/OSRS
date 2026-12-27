@@ -194,7 +194,7 @@ export function TrainingCard({ skill, target, followed = null, view = 'full', ad
             </p>
           )}
           {advice.time && (
-            <p className="small">⏱ {formatHours(advice.time)} to {target}{best.method.batchActions !== undefined ? ' (assumes future supplies; purchasing time excluded)' : arrows?.changesKit ? ' (assumes planned gear; preparation time excluded)' : advice.time.source === 'wiki' ? ' (by the wiki speed — a guide)' : advice.time.source === 'model' ? ' (for your levels and gear)' : advice.time.source === 'forecast' ? ' (across your plan)' : ' (at your pace)'}.</p>
+            <p className="small">⏱ {formatHours(advice.time)} to {target}{best.method.batchActions !== undefined ? ' (assumes future supplies; purchasing time excluded)' : arrows?.changesKit ? ' (assumes planned gear; preparation time excluded)' : advice.time.source === 'wiki' ? ' (by the wiki speed — a guide)' : advice.time.source === 'model' ? (advice.upgrade || advice.path.length > 1 ? ' (for the levels and gear of each stage)' : ' (for your levels and gear)') : advice.time.source === 'forecast' ? ' (across your plan)' : ' (at your pace)'}.</p>
           )}
           {advice.coins && <p className="small">{coinsText(advice.coins)}</p>}
         {best.status === 'PREP' && best.missing.length > 0 && (
