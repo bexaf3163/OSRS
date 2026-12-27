@@ -107,6 +107,20 @@ class WP:
         self.x, self.y, self.p = x, y, p
 
 
+class Button:
+    """A widget to click: group, child and, in a list, its number."""
+    def __init__(self, args):
+        ints = [a for a in flat(args) if isinstance(a, int) and not isinstance(a, bool)]
+        if ints and ints[0] >= 1 << 16:
+            ints[:1] = [ints[0] >> 16, ints[0] & 0xFFFF]
+        self.path = ints[:3]
+
+
+def buttons(args):
+    ready = [a for a in flat(args) if isinstance(a, Button)] or [Button(args)]
+    return [b.path for b in ready if len(b.path) > 1]
+
+
 def enum_points(cls, const):
     """The WorldPoints of an enum constant (DesertTreasurePaths.pathSmokeDungeonTorch1)."""
     path = next(os.path.join(root, cls + '.java') for root, _, names in os.walk(os.path.join(SP, 'qhpkg')) if cls + '.java' in names)
@@ -521,6 +535,8 @@ class Interp:
             return Section(typ)
         if typ in self.classes and typ != self.main['name']:
             return self.make_helper_step(typ, args)
+        if typ in ('WidgetDetails', 'WidgetHighlight'):
+            return Button(args)
         if typ.endswith('Step') or typ in ('ConditionalStep', 'QuestStep'):
             return self.make_step(typ, args, e)
         return Unk('new ' + typ)
@@ -778,6 +794,8 @@ class Interp:
         st.ids = [a for a in args[1:] if isinstance(a, int) and not isinstance(a, bool)]
         st.text = next((a for a in args if isinstance(a, str)), None)
         st.items = [a for a in flat(args) if isinstance(a, Req)]
+        if typ == 'WidgetStep':
+            st.buttons = buttons(args[1:])
         if typ == 'PuzzleWrapperStep':
             for a in args:
                 if isinstance(a, Step):
@@ -786,6 +804,7 @@ class Interp:
             sol = next((s for s in st.subs if s.kind == 'leaf' and (getattr(s, 'wp', None) or getattr(s, 'text', None))), None)
             if sol:
                 st.wp, st.ids, st.text = sol.wp, sol.ids or st.ids, sol.text or st.text
+                st.buttons = getattr(sol, 'buttons', [])
         return st
 
     def make_helper_step(self, typ, args):
@@ -1027,6 +1046,9 @@ class Interp:
             kind = 's' if 'Safe' in name else 'd' if 'HEADICONS_PK' in str(getattr(args[-1], 'what', '')) else 't'
             st.marks = getattr(st, 'marks', []) + [(kind, a) for a in flat(args) if isinstance(a, WP)]
             return st
+        if name == 'addWidgetHighlight':
+            st.buttons = getattr(st, 'buttons', []) + buttons(args)
+            return st
         if name == 'setLinePoints':
             st.way = args[0] if args and isinstance(args[0], list) else None
             return st
@@ -1052,7 +1074,7 @@ class Interp:
         if name == 'copy':
             c = Step(st.kind)
             c.default, c.entries, c.lock, c.subs = st.default, list(st.entries), st.lock, list(st.subs)
-            for attr in ('typ', 'wp', 'ids', 'text', 'items', 'way', 'marks'):  # a copy keeps the original's place and text (Glouphrie's ladder)
+            for attr in ('typ', 'wp', 'ids', 'text', 'items', 'way', 'marks', 'buttons'):  # a copy keeps the original's place and text (Glouphrie's ladder)
                 if hasattr(st, attr):
                     setattr(c, attr, getattr(st, attr))
             return c

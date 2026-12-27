@@ -1,4 +1,4 @@
-"""The walk and the tiles Quest Helper draws for a step (a maze, a safespot, a trap) -> src/data/generated/questWays.json."""
+"""What Quest Helper draws for a step: the walk (a maze), tiles (a safespot, a trap) and buttons (a puzzle) -> src/data/generated/questWays.json."""
 import json
 import os
 import sys
@@ -48,8 +48,10 @@ def main():
         own = {}
         for s in (s for root in stages.values() for s in B.all_steps(root) if s.name):
             w, m = text(getattr(s, 'way', None) or [], getattr(s, 'wp', None)), marks(s)
-            if ' ' in w or m:
-                own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {})}
+            # "247.68 718.12.9": the buttons to click, group.child and the number in a list.
+            u = ' '.join(dict.fromkeys('.'.join(map(str, b)) for b in getattr(s, 'buttons', None) or []))
+            if ' ' in w or m or u:
+                own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {}), **({'u': u} if u else {})}
         # A puzzle's real step is the line's; its fake and hidden copies are Quest Helper's own.
         own = {k.removesuffix('RealStep'): w for k, w in sorted(own.items()) if not k.endswith(('FakeStep', 'HiddenStep'))}
         lines = {l.get('k') for stage in quests[sid]['stages'] for l in stage['do']}

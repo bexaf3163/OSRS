@@ -65,6 +65,9 @@ final class PluginNavigation
 	/** The safespots and traps of the card's line. */
 	@Getter
 	private List<ActiveTarget.GroundTile> marks = java.util.Collections.emptyList();
+	/** The buttons of the card's line: a puzzle's next piece, a tab. */
+	@Getter
+	private List<int[]> buttons = java.util.Collections.emptyList();
 	private long shownMinute;
 
 	void applyNav(NavTarget t)
@@ -210,6 +213,7 @@ final class PluginNavigation
 	{
 		TargetStages.StageLine l = cardLine();
 		marks = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getMarks());
+		buttons = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getButtons());
 		NavTarget n = plugin.navTarget;
 		Player me = plugin.client.getLocalPlayer();
 		int[][] way = l == null || n == null || me == null || !l.hasPoint() || l.getX() != n.getX() || l.getY() != n.getY() ? null : l.getWay();

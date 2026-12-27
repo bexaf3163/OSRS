@@ -43,6 +43,7 @@ class OsrsPathWidgetOverlay extends Overlay
 	{
 		renderShopItem(g);
 		renderSpell(g);
+		renderButtons(g);
 		ActiveTarget target = plugin.getTarget();
 		if (target == null)
 		{
@@ -88,6 +89,27 @@ class OsrsPathWidgetOverlay extends Overlay
 			g.fillPolygon(arrow);
 		}
 		return null;
+	}
+
+	/** The buttons the quest line is about, while their window is open. */
+	private void renderButtons(Graphics2D g)
+	{
+		for (int[] b : plugin.navigation.getButtons())
+		{
+			Widget w = client.getWidget(b[0], b[1]);
+			if (w != null && b.length > 2)
+			{
+				w = w.getChild(b[2]);
+			}
+			if (w == null || w.isHidden())
+			{
+				continue;
+			}
+			Rectangle r = w.getBounds();
+			g.setColor(pulse(config.highlightColor()));
+			g.setStroke(new BasicStroke(2f));
+			g.drawRoundRect(r.x - 1, r.y - 1, r.width + 2, r.height + 2, 6, 6);
+		}
 	}
 
 	/**

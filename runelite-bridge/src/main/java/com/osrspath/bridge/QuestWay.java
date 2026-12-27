@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The walk to a line's place where the straight arrow misleads (StageLine.w): through a maze, past guards, round traps. Quest Helper's
- * points, each [x, y, plane]; null breaks the line (a door, a ladder).
+ * What a quest line draws in the game, as in Quest Helper. StageLine.w is the walk where the straight arrow misleads: through a maze, past
+ * guards, round traps; its points are [x, y, plane], and null breaks the line (a door, a ladder). m are tiles and u buttons.
  */
 final class QuestWay
 {
@@ -56,6 +56,21 @@ final class QuestWay
 			t.setLabel(part.charAt(0) == 's' ? "Safespot" : part.charAt(0) == 'd' ? "Trap" : null);
 			t.setColor(part.charAt(0) == 's' ? "#5adc78" : part.charAt(0) == 'd' ? "#eb5a50" : "#ffd25a");
 			out.add(t);
+		}
+		return out;
+	}
+
+	/** "247.68 718.12.9": [group, child] and the number in a list; null for a bad text. */
+	static List<int[]> buttons(String u)
+	{
+		if (u.length() > MAX || !u.matches("\\d{1,4}(\\.\\d{1,4}){1,2}( \\d{1,4}(\\.\\d{1,4}){1,2})*"))
+		{
+			return null;
+		}
+		List<int[]> out = new ArrayList<>();
+		for (String part : u.split(" "))
+		{
+			out.add(java.util.Arrays.stream(part.split("\\.")).mapToInt(Integer::parseInt).toArray());
 		}
 		return out;
 	}

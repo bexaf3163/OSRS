@@ -37,7 +37,7 @@ public class QuestWayTest
 	}
 
 	@Test
-	public void safespotsAndTrapsAreNamed()
+	public void safespotsTrapsAndButtonsAreRead()
 	{
 		List<ActiveTarget.GroundTile> m = QuestWay.marks("s2856,9730,0 d2767,2768,0 t2327,9399,0");
 		assertEquals("Safespot", m.get(0).getLabel());
@@ -45,6 +45,8 @@ public class QuestWayTest
 		assertNull(m.get(2).getLabel());
 		assertEquals(9399, m.get(2).getY());
 		assertNull(QuestWay.marks("x1,2,0"));
+		assertArrayEquals(new int[]{718, 12, 9}, QuestWay.buttons("247.68 718.12.9").get(1));
+		assertNull(QuestWay.buttons("247"));
 	}
 
 	@Test
