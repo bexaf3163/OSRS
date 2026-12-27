@@ -73,6 +73,13 @@ describe('canonical decision and source isolation', () => {
     expect(decide(snapshot(), { ...model, evaluate: id => evaluation(id, id === 'fast' ? 2 : 20, id === 'fast' ? 'QUEST' : 'VERIFY') })?.objectiveId).toBe('fast');
   });
 
+  it('says why a faster goal waits for an early Members quest', () => {
+    const chosen = decide(snapshot(), { objectiveIds: ['fast', 'other', 'A Taste of Hope'], evaluate: id => evaluation(id, id === 'A Taste of Hope' ? 20 : 2),
+      remaining: p => minutes(p.completed.has('A Taste of Hope') ? 96 - 8 * p.completed.size : 110 - 10 * p.completed.size) })!;
+    expect(chosen.objectiveId).toBe('A Taste of Hope');
+    expect(chosen.candidates!.find(row => row.id === 'fast')!.verdict).toBe('Saves about 8 min in total; the early Members quests go first');
+  });
+
   it('lets a quick quest go before an early goal of more than 5 hours only', () => {
     const chosen = (early: number, other: number) => decide(snapshot(), { objectiveIds: ['other', 'Perilous Moons'], evaluate: id => evaluation(id, id === 'other' ? other : early),
       remaining: p => minutes(5000 + (p.completed.has('other') ? 0 : other) + (p.completed.has('Perilous Moons') ? 0 : early)) })?.objectiveId;

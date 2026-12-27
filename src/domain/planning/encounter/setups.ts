@@ -115,17 +115,23 @@ export const completedQuests = (snapshot: PlanningSnapshot): ReadonlySet<string>
 
 /**
  * Evaluates the setups from the least training up and skips one that loses to a timed row even at 4 times the best XP rate timed so far:
- * Strength alone to 76 was half of an F2P decision and never the answer. `cost` is null for a row without a full time.
+ * Strength alone to 76 was half of an F2P decision and never the answer. The same skills train at
+ * about the same pace, so against a row of the same skills 1.5 times is enough. `cost` is null for a row without a full time.
  */
 export function evaluateSetups<T>(setups: readonly EncounterSetup[], snapshot: PlanningSnapshot, evaluate: (setup: EncounterSetup) => T | null, cost: (row: T) => { train: number; total: number } | null): T[] {
   const have = (skill: string) => (snapshot.xp[skill]?.known ? snapshot.xp[skill].value : xpForLevel(levelOf(snapshot.player, skill) ?? 1));
   const work = setups.map((setup) => ({ setup, xp: setup.targets.reduce((n, t) => n + Math.max(0, xpForLevel(t.level) - have(t.skill)), 0) }));
   let pace = 0, best = Infinity;
+  const paces = new Map<string, number>();
   return work.sort((a, b) => a.xp - b.xp).flatMap(({ setup, xp }) => {
-    if (xp * pace / 4 > best) return [];
+    const skills = setup.targets.map(t => t.skill).sort().join(), same = paces.get(skills);
+    if (xp * (same ? same / 1.5 : pace / 4) > best) return [];
     const row = evaluate(setup), timed = row && cost(row);
     if (timed) best = Math.min(best, timed.total);
-    if (timed && xp) pace = Math.min(pace || Infinity, timed.train / xp);
+    if (timed && xp) {
+      pace = Math.min(pace || Infinity, timed.train / xp);
+      paces.set(skills, Math.min(same ?? Infinity, timed.train / xp));
+    }
     return row ? [row] : [];
   });
 }
