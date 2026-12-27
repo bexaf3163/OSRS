@@ -31,6 +31,8 @@ interface Product { name: string; level: number; xp: number; low?: number; high?
 interface Resource {
   id: string; skill: string; object: string; tool: string; bait?: string; ticks?: number; cascade: boolean; products: Product[];
   byTool?: Record<string, { low: number; high: number }>; lifetime?: number | 'one';
+  /** One tree stands at a time (sulliusceps): the mean cuts before it falls and the seconds to the next one. */
+  fall?: { cuts: number; walk: [number, number] };
 }
 interface SkillSpot {
   resource: string; label: string; place: Point & { label: string }; count?: number; members: boolean; bank?: string; why?: string;
@@ -131,6 +133,7 @@ function paceAt(r: Resource, spot: SkillSpot, level: number, tool: ToolUse): { c
   const respawn = r.products[0].respawn ? (r.products[0].respawn[0] + r.products[0].respawn[1]) / 2 : 0;
   const atSpot = (i: 0 | 1): number => {
     if (r.skill === 'woodcutting') {
+      if (r.fall) return gather + r.fall.walk[i] / r.fall.cuts;
       if (r.lifetime === 'one' || r.lifetime === undefined) {
         const cap = spot.count ? (gather + respawn) / spot.count : 0;
         return Math.max(gather + TREE_MOVE[i], cap);

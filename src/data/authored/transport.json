@@ -297,6 +297,24 @@
       "cost": 0,
       "needs": ["The Corsair Curse started (Captain Tock) or finished (Cabin Boy Colin)"],
       "note": "Free: speak to Captain Tock during The Corsair Curse, or to Cabin Boy Colin after it."
+    },
+    {
+      "id": "fossil-boat",
+      "name": "Boat: Digsite to Fossil Island",
+      "from": { "x": 3362, "y": 3448, "plane": 0, "label": "the canal barge north of the Digsite (Barge guard)" },
+      "to": { "x": 3724, "y": 3808, "plane": 0, "label": "the Museum Camp on Fossil Island" },
+      "cost": 0,
+      "quest": "Bone Voyage",
+      "note": "Free: pick Quick-Travel on the Barge guard. A Digsite pendant lands beside the barge. OSRS Wiki Canal barge, checked 2026-12-27."
+    },
+    {
+      "id": "digsite-boat",
+      "name": "Boat: Fossil Island to the Digsite",
+      "from": { "x": 3724, "y": 3808, "plane": 0, "label": "the Museum Camp on Fossil Island (Barge guard)" },
+      "to": { "x": 3362, "y": 3448, "plane": 0, "label": "the canal barge north of the Digsite" },
+      "cost": 0,
+      "quest": "Bone Voyage",
+      "note": "Free: pick Quick-Travel on the Barge guard."
     }
   ],
   "dougne": {

@@ -16,7 +16,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = `${root}src/data/generated/skilling.json`;
 
 interface ToolDef { skill: string; page: string; tiers: string[] }
-interface ResourceDef { id: string; skill: string; object: string; chart: string; products: string[]; tool: string; bait?: string; ticks?: string }
+interface ResourceDef { id: string; skill: string; object: string; chart: string; products: string[]; tool: string; bait?: string; ticks?: string; /** One tree at a time: the mean cuts, stated in its evidence, and the walk to the next (seconds). */ fall?: Said & { cuts: number; walk: [number, number] } }
 interface Said { page: string; evidence: string }
 interface SpotDef { triangle?: Said; halvedRespawn?: Said; /** The level the place needs, stated in its evidence. */ guild?: Said & { level: number }; resource: string; location?: string; near?: string; members?: boolean; bank?: string; why?: string; /** The quests that open the place and its bank. */ quests?: string[]; /** The way in of a spot under the ground: a dungeon of majorLocations.json. */ entrance?: string }
 interface Defs {
@@ -86,6 +86,7 @@ function seconds(s: string | undefined): [number, number] | null {
 }
 const plain = (s: string) => s.toLowerCase().replace(/^raw /, '');
 
+const said = async (c: Said) => (await wikitext(c.page)).replace(/\[\[(?:[^|\]]+\|)?([^\]]+)\]\]/g, '$1').includes(c.evidence);
 const resources = [];
 for (const r of defs.resources) {
   if (!tools[r.tool] && r.skill !== 'fishing') { fail(r.id, `unknown tool ${r.tool}`); continue; }
@@ -110,13 +111,14 @@ for (const r of defs.resources) {
     ? Object.fromEntries(tools.axe.tiers.map((t) => [t.item, chart.lines.find((l) => l.label === t.item.replace(/ axe$/, ''))]).filter(([, l]) => l).map(([k, l]) => [k, { low: (l as { low: number }).low, high: (l as { high: number }).high }]))
     : undefined;
   if (byTool && !Object.keys(byTool).length) { fail(r.id, 'no axe lines in its chart'); continue; }
-  const lifetime = r.skill === 'woodcutting' ? lifetimeOf(r.object) : undefined;
+  if (r.fall && !(r.fall.evidence.includes(`1/${r.fall.cuts} `) && await said(r.fall))) { fail(r.id, 'its fall chance is not on its page'); continue; }
+  const lifetime = r.skill === 'woodcutting' && !r.fall ? lifetimeOf(r.object) : undefined;
   if (r.skill === 'woodcutting' && lifetime === null) { fail(r.id, `no row for ${r.object} in the Woodcutting tree table`); continue; }
   const ticks = r.ticks ? ticksOf[r.ticks] : undefined;
   if (r.ticks && !ticks) { fail(r.id, `no action length ${r.ticks}`); continue; }
   resources.push({
     id: r.id, skill: r.skill, object: r.object, tool: r.tool, ...(r.bait ? { bait: r.bait } : {}), ...(ticks ? { ticks } : {}),
-    cascade: chart.cascade, products, ...(byTool ? { byTool } : {}), ...(lifetime !== undefined ? { lifetime } : {}),
+    cascade: chart.cascade, products, ...(byTool ? { byTool } : {}), ...(lifetime !== undefined ? { lifetime } : {}), ...(r.fall ? { fall: { cuts: r.fall.cuts, walk: r.fall.walk } } : {}),
     source: `https://oldschool.runescape.wiki/w/${encodeURIComponent(r.chart.replace(/ /g, '_'))}`,
   });
 }
@@ -125,7 +127,6 @@ for (const r of defs.resources) {
 /** The map's dungeon space lies this many tiles north of the surface above it (the same rule as bankTrip.ts). */
 const UNDERGROUND = 6400;
 const spawnCache = new Map<string, ReturnType<typeof locLines>>();
-const said = async (c: Said) => (await wikitext(c.page)).replace(/\[\[(?:[^|\]]+\|)?([^\]]+)\]\]/g, '$1').includes(c.evidence);
 const spots = [];
 for (const s of defs.spots) {
   const r = defs.resources.find((x) => x.id === s.resource);

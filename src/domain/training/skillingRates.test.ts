@@ -69,6 +69,14 @@ describe('Members gathering through the shared resource model', () => {
     expect(mid(at('wc-magic', 80)!)).toBeLessThan(mid(at('wc-teak', 80)!));
   });
 
+  // The Wiki's figures carry the lumberjack outfit's 2.5%.
+  it('gives sulliusceps the Wiki rate at both ends, the walk to the next mushroom counted', () => {
+    const at = (level: number, axe: string) => gatherRate(method('wc-sulliuscep'), 'woodcutting', stateOf({ woodcutting: level, attack: 70 }, { [axe]: [1, 0] }, 'members'))!;
+    for (const [level, wiki] of [[65, 82_700], [99, 101_900]]) expect(Math.abs(at(level, 'Dragon axe').xph[1] * 1.025 / wiki - 1)).toBeLessThan(0.01);
+    expect(mid(at(65, 'Rune axe'))).toBeLessThan(mid(at(65, 'Dragon axe')));
+    expect(at(65, 'Rune axe').spot).toMatchObject({ label: 'Tar Swamp', how: 'drop' });
+  });
+
   it('opens the free maples at Corsair Cove with their quests', () => {
     const at = (done: string[]) => gatherRate(method('wc-maple-f2p'), 'woodcutting', { ...stateOf({ woodcutting: 60, attack: 40 }, { 'Rune axe': [1, 0] }), quests: { known: true, value: done, source: 'plugin' } } as never);
     expect(at(['Dragon Slayer I'])).toBeNull();

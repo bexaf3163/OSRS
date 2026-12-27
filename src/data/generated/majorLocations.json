@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki, the {{Map}} template in the article",
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "locations": {
     "Lumbridge": {
       "x": 3188,
@@ -686,6 +686,14 @@
       "label": "Mushroom Forest",
       "kind": "landmark",
       "page": "Mushroom Forest"
+    },
+    "Tar Swamp": {
+      "x": 3675,
+      "y": 3750,
+      "plane": 0,
+      "label": "Tar Swamp",
+      "kind": "landmark",
+      "page": "Tar Swamp"
     },
     "Neypotzli": {
       "x": 1440,

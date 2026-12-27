@@ -60,7 +60,7 @@ export interface CowbellWay {
 export interface CanoeType { name: string; level: number; stops: number }
 
 /** A ferry or a boat from pier to pier. needs: what the wiki says must be true first (a quest started), listed as "not checked" because the app cannot read it. */
-export interface Boat { id: string; name: string; from: Point & { label: string }; to: Point & { label: string }; cost: number; note?: string; needs?: string[] }
+export interface Boat { id: string; name: string; from: Point & { label: string }; to: Point & { label: string }; cost: number; note?: string; needs?: string[]; /** The Members quest that opens it. */ quest?: string }
 
 /**
  * A teleport that exists once, from a person: walk to them, talk, arrive. Whether the player already used it is not in the game's data, so it is a
@@ -916,6 +916,8 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
 
   // Boats: pier to pier for 30 coins.
   for (const b of TRANSPORT.boats) {
+    const quest = b.quest ? questNeed(inp, b.quest) : null;
+    if (quest && (inp.members === false || quest.ok === false)) continue;
     const tiles = leg(inp, inp.from, b.from) + leg(inp, b.to, inp.to);
     const coins = inp.carried ? count(inp.carried, ['Coins']) : null;
     const ok = b.cost <= 0 ? true : coins === null ? null : coins >= b.cost ? true : inp.bankSeen ? false : null;
@@ -925,10 +927,10 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
       id: b.id, title: b.name,
       legs: [{ kind: 'walk', label: `to ${b.from.label}`, tiles: leg(inp, inp.from, b.from) }, ride, landing],
       walkTiles: tiles,
-      availability: ok === false ? 'locked' : ok && !b.needs?.length ? 'ready' : 'maybe',
+      availability: ok === false ? 'locked' : ok && !b.needs?.length && quest?.ok !== null ? 'ready' : 'maybe',
       needs: [
         ...(b.cost > 0 ? [{ text: `${b.cost} gp in coins${coins !== null ? ` (in the bag: ${coins})` : ''}`, ok, item: { name: 'Coins', need: b.cost, have: coins, bank: bankOf(inp, 'Coins') } }] : []),
-        ...(b.needs ?? []).map((text) => ({ text, ok: null })),
+        ...(b.needs ?? []).map((text) => ({ text, ok: null })), ...(quest ? [quest] : []),
       ],
       ...(b.note ? { note: b.note } : {}),
     };

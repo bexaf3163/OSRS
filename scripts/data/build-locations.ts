@@ -98,6 +98,7 @@ const PLACES: [string, Kind, string[], string?][] = [
   ['Aldarin', 'city', []],
   ['Civitas illa Fortis', 'city', ['Civitas']],
   ['Mushroom Forest', 'landmark', []],
+  ['Tar Swamp', 'landmark', []],
   ['Neypotzli', 'dungeon', []],
   ["Kruk's Dungeon", 'dungeon', []],
   ['Teomat', 'landmark', []],

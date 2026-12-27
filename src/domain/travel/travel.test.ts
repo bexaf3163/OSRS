@@ -486,6 +486,14 @@ describe('River Lum canoes and the ferries', () => {
     }
   });
 
+  it('takes the barge to Fossil Island only after Bone Voyage, on a members account', () => {
+    const boat = (over: Partial<TravelInput>) => travelOptions(input({ from: at(3362, 3440), to: at(3675, 3750), ...over })).find((x) => x.id === 'fossil-boat');
+    expect(boat({ questsDone: ['Bone Voyage'], members: true })).toMatchObject({ availability: 'ready', walkTiles: 8 + 58 });
+    expect(boat({ members: true })!.availability).toBe('maybe');
+    expect(boat({ questsDone: [], members: true })).toBeUndefined();
+    expect(boat({ members: false })).toBeUndefined();
+  });
+
   it('Rimmington to Corsair Cove: the free ferry is possible (the quest must be started), never ready, and points at Captain Tock', () => {
     const o = travelOptions({ from: at(2915, 3226), to: at(2558, 2858), levels: {}, carried: bag(['Coins', 0]), bankSeen: true });
     const boat = o.find((x) => x.id === 'corsair-boat')!;
