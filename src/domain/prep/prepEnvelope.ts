@@ -15,7 +15,7 @@ import type { CandidateAction } from '../planning/contracts';
 import type { RecommendedTransport } from '../travel/transport';
 import type { CleanupHintPayload } from './cleanupHint';
 import type { FundingHintPayload } from '../economy/fundingHint';
-import type { FundingMethod } from '../economy/funding/types';
+import type { Work } from '../economy/funding/work';
 import { items as itemData, stepTitle } from '../../data';
 import { nameKey } from '../items/itemKey';
 import { clipText, hoursText } from '../text/format';
@@ -103,7 +103,7 @@ export interface DecisionRefPayload {
   /** The action's title, shown in the game when the action has no route step (a quest-journal check); since 2.82.7. */
   title?: string;
   /** Coins to earn or an item to fetch before the step in the game goes on (plugin 2.312.0 and later): the card leads with the title. */
-  first?: { stepId: string; why?: string; place?: { label: string; x: number; y: number; plane: number }; /** The money method's own steps and what it clicks (plugin 2.315.0 and later). */ steps?: string[]; clicks?: FundingMethod['clicks'] };
+  first?: { stepId: string; why?: string; place?: { label: string; x: number; y: number; plane: number }; /** The money method's own steps and what it clicks (plugin 2.315.0 and later). */ steps?: string[]; clicks?: Work['clicks'] };
   /** The objective after this one, with both times (plugin 2.313.0 and later); absent for a step of another quest. */
   after?: string;
   /** The items every open step needs, counted by plugins that know the field (decisionWatch). */
@@ -114,11 +114,11 @@ export interface DecisionRefPayload {
 const MAX_FIRST_STEPS = 8;
 
 /** Purchases and withdrawals are rows of the card itself; coins to earn and an item to fetch lead it. */
-export function firstAction(action: CandidateAction | undefined, stepId: string | undefined, method?: Pick<FundingMethod, 'spot' | 'guide' | 'clicks'>): DecisionRefPayload['first'] {
+export function firstAction(action: CandidateAction | undefined, stepId: string | undefined, method?: Work): DecisionRefPayload['first'] {
   if (!action || !stepId || (action.kind !== 'EARN' && action.kind !== 'GATHER')) return undefined;
-  const to = action.destination ?? method?.spot, why = action.kind === 'EARN' && action.reasons[0];
+  const to: { x: number; y: number; plane?: number; label?: string } | undefined = action.destination ?? method?.spot, why = action.kind === 'EARN' && action.reasons[0];
   // "Get Spade for free: Draynor Manor" ends with its place.
-  return { stepId, ...(method?.clicks ? { clicks: method.clicks } : {}), ...(method ? { steps: method.guide.slice(0, MAX_FIRST_STEPS).map((g) => clipText(g.text)) } : {}), ...(why ? { why: clipText(why) } : {}), ...(to ? { place: { label: clipText(action.destination || !method ? action.title.split(': ').at(-1)! : method.spot.label), x: to.x, y: to.y, plane: to.plane ?? 0 } } : {}) };
+  return { stepId, ...(method?.clicks ? { clicks: method.clicks } : {}), ...(method ? { steps: method.guide.slice(0, MAX_FIRST_STEPS).map((g) => clipText(g.text)) } : {}), ...(why ? { why: clipText(why) } : {}), ...(to ? { place: { label: clipText(to.label ?? action.title.split(': ').at(-1)!), x: to.x, y: to.y, plane: to.plane ?? 0 } } : {}) };
 }
 
 const about = (minutes: number | null) => minutes === null ? '' : `about ${hoursText(Math.max(5, Math.round(minutes / 5) * 5) / 60)}`;

@@ -10,7 +10,7 @@ import { emptyProgress } from '../persistence/progress';
 import type { OwnedItem, OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import type { Recovery } from '../travel/recovery';
-import { methodOf } from '../economy/funding/methods';
+import { methodOf } from '../economy/funding/work';
 import { afterText, buildEnvelope, firstAction, envelopeKey, MAX_PLAN_LINES, nextSeq, planPayload, EMPTY_PARTS, SNAPSHOT_VERSION, type SnapshotParts } from './prepEnvelope';
 import { coinsCover } from './prepEnvelope';
 import { clipText } from '../text/format';
@@ -64,6 +64,7 @@ describe('the state snapshot for the game (protocol 6)', () => {
     expect(earn.clicks).toEqual({ npcs: ['Hill Giant'] });
     expect(earn.place).toMatchObject({ label: 'Hill Giants, Edgeville Dungeon' });
     expect(earn.steps!.length).toBeGreaterThan(2);
+    expect(firstAction({ ...act, kind: 'EARN', destination: undefined }, 'S1-05', methodOf(['heldProducts']))).toMatchObject({ place: { label: 'Grand Exchange' }, steps: [expect.stringContaining('sell')] });
   });
 
   it('does not acknowledge stale or partially rejected snapshots merely because the HTTP request succeeded', async () => {

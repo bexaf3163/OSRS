@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { decisionWatch } from '../../domain/planning/watch';
 import { afterText, firstAction } from '../../domain/prep/prepEnvelope';
-import { methodOf } from '../../domain/economy/funding/methods';
+import { methodOf } from '../../domain/economy/funding/work';
 import { useBridge } from '../../state/bridge';
 import { useStore } from '../../state/store';
 import { decisionStep, followedSteps, objectiveSteps, plannerOrder, useDecision } from '../../state/decision';

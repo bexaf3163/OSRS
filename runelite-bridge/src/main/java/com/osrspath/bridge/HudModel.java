@@ -321,8 +321,14 @@ final class HudModel
 			{
 				now.add(Line.small(Icon.DOT, in.getFirst().getWhy(), Tone.TEXT));
 			}
-			now.add(at == null ? Line.small(Icon.DOT, "Press Start on the coins card in the app: this card then leads through it.", Tone.MUTED)
-				: new Line(Icon.GO, at.getLabel(), null, Tone.LINK, true, GuideList.Action.FIRST, "Click to point the arrow there. The app only suggests it: it takes nothing."));
+			if (at == null && in.getFirst().getSteps() == null)
+			{
+				now.add(Line.small(Icon.DOT, "Press Start on the coins card in the app: this card then leads through it.", Tone.MUTED));
+			}
+			if (at != null)
+			{
+				now.add(new Line(Icon.GO, at.getLabel(), null, Tone.LINK, true, GuideList.Action.FIRST, "Click to point the arrow there. The app only suggests it: it takes nothing."));
+			}
 			for (String how : ActiveTarget.nonNull(in.getFirst().getSteps()))
 			{
 				now.add(Line.small(Icon.DOT, how, Tone.TEXT));
