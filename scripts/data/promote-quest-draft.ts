@@ -40,7 +40,7 @@ const start = step.mapLocation;
 const place = /\b(?:in|at|on|near)\s+(.+?)\.?$/.exec(start?.label ?? '')?.[1];
 const where = place ? place[0].toUpperCase() + place.slice(1) : undefined;
 const xp = Object.entries(facts.rewards.xp).map(([skill, amount]) => `${amount.toLocaleString('en-US')} ${skill[0].toUpperCase()}${skill.slice(1)} XP`);
-const dialogue = [...new Set(stages.route.flatMap((section) => section.steps).flatMap((line) =>
+const dialogue = [...new Set(stages.route.flatMap((section) => [...section.steps, ...Object.values(section.notes ?? {}).flat()]).flatMap((line) =>
   [...(line.split('Dialogue: ')[1] ?? '').matchAll(/"([^"]+)"/g)].map((m) => m[1])))];
 const shipped = {
   id, stage: Number(id.slice(1, id.indexOf('-'))), type: 'quest', title: step.title, qp: step.qp, requires,

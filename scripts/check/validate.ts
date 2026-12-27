@@ -327,7 +327,7 @@ export function validate(d: GuideData | null, route: Route): Report {
       if (g[key]?.some((n) => !n.trim())) badGame.push(`${s.id}: an empty name in ${key}`);
     }
     // Leftovers of a Wiki chat template ("F", "Any", ".") are no answer the game offers.
-    for (const choice of g.dialogChoices ?? []) if (!/^[^.]*[a-z]{2}/i.test(choice) || /^any$/i.test(choice)) badGame.push(`${s.id}: "${choice}" is not a dialogue answer`);
+    for (const choice of g.dialogChoices ?? []) if (!/^[^.]*[a-z]{2}/i.test(choice) || /^any$|<!--|-->|^[^(]*\)/i.test(choice)) badGame.push(`${s.id}: "${choice}" is not a dialogue answer`);
     const t = g.completionTrigger;
     if (!t) continue;
     if (!TRIGGERS.has(t.type)) badGame.push(`${s.id}: an unknown trigger ${t.type}`);
