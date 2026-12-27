@@ -61,6 +61,8 @@ public class HudRenderTest
 		out.put("funding", HudModel.build(HudModelTest.with(HudModelTest.input(HudModelTest.view(s403, null), HudModelTest.quiet(), HudModelTest.attack(30)), "funding",
 			new HudModel.Funding("Kill cows and sell the cowhides at the Grand Exchange", "12 / 27 Cowhide", true))));
 		Preflight.Block pb = new Preflight.Block("Salmon", 21, 3, Preflight.Via.BANK, null, 3117, 9856, 0);
+		out.put("coins-first", HudModel.build(HudModelTest.with(HudModelTest.with(HudModelTest.input(HudModelTest.view(s403, null), HudModelTest.quiet(), null),
+			"plannerAction", "Earn 3,000 gp: Kill Hill Giants"), "first", HudModelTest.GSON.fromJson("{\"stepId\": \"S1-01\", \"why\": \"Short of 3,000 gp for Doric's Quest\", \"place\": {\"x\": 3111, \"y\": 9838, \"plane\": 0, \"label\": \"Hill Giants, Edgeville Dungeon\"}, \"steps\": [\"Take food from the bank. Keep the Big bones the route needs.\", \"Go to the Hill Giants in the Edgeville Dungeon.\", \"Kill giants until the bag is full of loot or the food runs low.\", \"Bank the loot in Edgeville.\", \"Sell the loot you do not need to keep at the Grand Exchange.\", \"Buy the supplies you were short of, then go back to your step.\"]}", PrepEnvelope.DecisionRef.First.class))));
 		out.put("preflight", HudModel.build(HudModelTest.with(HudModelTest.input(HudModelTest.view(s403, null), HudModelTest.quiet(), HudModelTest.attack(30)),
 			"preflight", pb)));
 		return out;

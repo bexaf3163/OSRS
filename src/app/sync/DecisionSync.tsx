@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { decisionWatch } from '../../domain/planning/watch';
 import { afterText, firstAction } from '../../domain/prep/prepEnvelope';
-import { clicksOf } from '../../domain/economy/funding/methods';
+import { methodOf } from '../../domain/economy/funding/methods';
 import { useBridge } from '../../state/bridge';
 import { useStore } from '../../state/store';
 import { decisionStep, followedSteps, objectiveSteps, plannerOrder, useDecision } from '../../state/decision';
@@ -28,7 +28,7 @@ export function DecisionSync() {
   // The snapshot names the Decision it carries out, so the plugin can tell a superseded action from the current one.
   // The title goes too: with no route step (a quest-journal check) the HUD shows it instead of nothing.
   const title = decision?.activeAction.title.slice(0, 200);
-  const first = useMemo(() => firstAction(decision?.activeAction, decided?.id, clicksOf(decision?.activeAction?.sourceIds)), [decision, decided?.id]);
+  const first = useMemo(() => firstAction(decision?.activeAction, decided?.id, methodOf(decision?.activeAction?.sourceIds)), [decision, decided?.id]);
   const order = useMemo(() => afterText(plannerOrder(decision, progress)), [decision, progress]);
   // A step of another quest that the player follows has another end.
   const after = activeStepId && (activeStepId === decided?.id || objectiveSteps(decision).has(activeStepId)) ? order : undefined;

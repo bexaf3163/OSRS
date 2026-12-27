@@ -56,12 +56,16 @@ public class PrepEnvelope
 		/** The objective after this one, with both times (since 2.313.0). Absent means unknown. */
 		private String after;
 
+		static final int MAX_FIRST_STEPS = 8;
+
 		@Data
 		public static class First
 		{
 			private String stepId;
 			private String why;
 			private TargetStages.Spot place;
+			/** How the money method goes, in order; null for an item to fetch. */
+			private java.util.List<String> steps;
 			private Clicks clicks;
 		}
 
@@ -76,7 +80,8 @@ public class PrepEnvelope
 				return "invalid watch list";
 			}
 			if (first != null && (title == null || first.stepId == null || ActiveTarget.tooLong(first.stepId) || ActiveTarget.tooLong(first.why)
-				|| (first.place != null && first.place.problem() != null) || (first.clicks != null && first.clicks.prepare() != null)))
+				|| (first.place != null && first.place.problem() != null) || (first.clicks != null && first.clicks.prepare() != null)
+				|| ActiveTarget.nonNull(first.steps).size() > MAX_FIRST_STEPS || ActiveTarget.nonNull(first.steps).stream().anyMatch(s -> s == null || s.isEmpty() || ActiveTarget.tooLong(s))))
 			{
 				return "invalid first action";
 			}

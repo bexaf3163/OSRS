@@ -745,6 +745,7 @@
     },
     {
       "id": "ag-brimhaven",
+      "clicks": {"objects": ["Ticket Dispenser"]},
       "skill": "agility",
       "from": 20,
       "to": 47,
@@ -951,6 +952,7 @@
     },
     {
       "id": "ck-meat",
+      "clicks": {"objects": ["Fire", "Range"]},
       "skill": "cooking",
       "from": 1,
       "to": 15,
@@ -980,6 +982,7 @@
     },
     {
       "id": "ck-trout",
+      "clicks": {"objects": ["Fire", "Range"]},
       "skill": "cooking",
       "from": 15,
       "to": 35,
@@ -1004,6 +1007,7 @@
     },
     {
       "id": "ck-tuna",
+      "clicks": {"objects": ["Fire", "Range"]},
       "skill": "cooking",
       "from": 30,
       "to": null,
@@ -1628,6 +1632,7 @@
     },
     {
       "id": "pr-ghost",
+      "clicks": {"npcs": ["Father Aereck"]},
       "skill": "prayer",
       "from": 1,
       "to": 9,
@@ -2946,7 +2951,7 @@
       ]
     },
     {
-      "id": "ck-pizza", "skill": "cooking", "from": 35, "to": null, "name": "Plain pizza", "members": false,
+      "id": "ck-pizza", "clicks": {"objects": ["Range"]}, "skill": "cooking", "from": 35, "to": null, "name": "Plain pizza", "members": false,
       "needs": [{"type": "item", "name": "Pizza base", "count": 9}, {"type": "item", "name": "Tomato", "count": 9}, {"type": "item", "name": "Cheese", "count": 9}],
       "xpa": 143, "act": "pizza|pizzas", "effort": "medium", "cost": "profit", "risk": "none",
       "where": "The range nearest a bank that this account can use (a pizza cannot be cooked on a fire)",
@@ -3290,17 +3295,17 @@
       "xph": [200000, 300000], "effort": "low", "cost": "free", "risk": "low", "where": "Kruk's Dungeon on Ape Atoll", "place": "Kruk's Dungeon",
       "note": "Monkey Madness II opens Kruk's Dungeon. Use Protect from Melee and stack the monkeys; their prayer potion drops keep the prayers up. The Wiki expects 200,000 XP an hour or more, and 300,000 with top Strength gear.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Melee_training" },
-    { "id": "ra-pest", "skill": "ranged", "from": 70, "to": 82, "name": "Pest Control (veteran boat)", "members": true,
+    { "id": "ra-pest", "clicks": {"objects": ["Gangplank"]}, "skill": "ranged", "from": 70, "to": 82, "name": "Pest Control (veteran boat)", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 100 }],
       "xph": [76600, 85800], "effort": "medium", "cost": "free", "risk": "none", "where": "The Void Knights' Outpost, by boat from the squire on the Port Sarim docks", "place": "Void Knights' Outpost Bank",
       "note": "Fight with your ranged weapon in the veteran games, then spend commendation points on Ranged XP 100 at a time for 10% more. The Wiki counts 26 games an hour and 40,000 XP an hour from the pests themselves. Combat Achievements tiers give 1 to 3 more points a game, which this rate leaves out.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training" },
-    { "id": "ra-pest-82", "skill": "ranged", "from": 82, "to": 92, "name": "Pest Control (veteran boat)", "members": true,
+    { "id": "ra-pest-82", "clicks": {"objects": ["Gangplank"]}, "skill": "ranged", "from": 82, "to": 92, "name": "Pest Control (veteran boat)", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 100 }],
       "xph": [90300, 99500], "effort": "medium", "cost": "free", "risk": "none", "where": "The Void Knights' Outpost, by boat from the squire on the Port Sarim docks", "place": "Void Knights' Outpost Bank",
       "note": "Fight with your ranged weapon in the veteran games, then spend commendation points on Ranged XP 100 at a time for 10% more. The Wiki counts 26 games an hour and 40,000 XP an hour from the pests themselves. Combat Achievements tiers give 1 to 3 more points a game, which this rate leaves out.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training" },
-    { "id": "ra-pest-92", "skill": "ranged", "from": 92, "to": null, "name": "Pest Control (veteran boat)", "members": true,
+    { "id": "ra-pest-92", "clicks": {"objects": ["Gangplank"]}, "skill": "ranged", "from": 92, "to": null, "name": "Pest Control (veteran boat)", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 100 }],
       "xph": [104100, 113200], "effort": "medium", "cost": "free", "risk": "none", "where": "The Void Knights' Outpost, by boat from the squire on the Port Sarim docks", "place": "Void Knights' Outpost Bank",
       "note": "Fight with your ranged weapon in the veteran games, then spend commendation points on Ranged XP 100 at a time for 10% more. The Wiki counts 26 games an hour and 40,000 XP an hour from the pests themselves. Combat Achievements tiers give 1 to 3 more points a game, which this rate leaves out.",
@@ -3311,7 +3316,7 @@
       "xph": [290000, 470000], "effort": "high", "cost": "cost", "risk": "low", "where": "Kruk's Dungeon on Ape Atoll", "place": "Kruk's Dungeon",
       "note": "Throw grey chinchompas at stacked maniacal monkeys, about 1,866 an hour. The Wiki's ideal rate is 290,000 XP an hour at 45 and 470,000 at 65, 10-15% less without perfect stacking. It is the fastest Ranged XP and costs far more than it earns.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training" },
-    { "id": "ma-burst", "skill": "magic", "from": 70, "to": null, "name": "Ice Burst on maniacal monkeys", "members": true,
+    { "id": "ma-burst", "clicks": {"npcs": ["Maniacal monkey"]}, "skill": "magic", "from": 70, "to": null, "name": "Ice Burst on maniacal monkeys", "members": true,
       "needs": [{ "type": "quest", "quest": "Desert Treasure I" }, { "type": "quest", "quest": "Monkey Madness II" }, { "type": "skill", "skill": "prayer", "min": 43 }],
       "perHour": { "uses": [{ "name": "Chaos rune", "qty": 4340 }, { "name": "Death rune", "qty": 2170 }] },
       "xph": [250000, 310000], "effort": "low", "cost": "cost", "risk": "low", "where": "Kruk's Dungeon on Ape Atoll", "place": "Kruk's Dungeon",
@@ -4278,6 +4283,7 @@
     },
     {
       "id": "mi-volcanic",
+      "clicks": {"objects": ["Giant Boulder", "Large Boulder", "Medium Boulder", "Small Boulder", "Boulder"]},
       "skill": "mining",
       "from": 70,
       "to": null,
@@ -4490,6 +4496,7 @@
     },
     {
       "id": "hu-herbiboar",
+      "clicks": {"npcs": ["Herbiboar"]},
       "skill": "hunter",
       "from": 80,
       "to": null,
@@ -4770,6 +4777,7 @@
     },
     {
       "id": "ck-karambwan",
+      "clicks": {"objects": ["Fire", "Range"]},
       "skill": "cooking",
       "from": 30,
       "to": null,
@@ -4791,6 +4799,7 @@
     },
     {
       "id": "ck-members-fish",
+      "clicks": {"objects": ["Fire", "Range"]},
       "skill": "cooking",
       "from": 62,
       "to": null,

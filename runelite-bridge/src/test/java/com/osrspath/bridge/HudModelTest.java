@@ -20,7 +20,7 @@ import org.junit.Test;
  */
 public class HudModelTest
 {
-	private static final Gson GSON = new Gson();
+	static final Gson GSON = new Gson();
 	private static final String S403 = "[S4-03] Attack to 40 and bank 50 Big bones";
 
 	@Test
@@ -67,6 +67,8 @@ public class HudModelTest
 		assertEquals("Short of 230 gp for Doric's Quest", c.getNow().get(0).getText());
 		first.setPlace(GSON.fromJson("{\"x\":3104,\"y\":3355,\"plane\":0,\"label\":\"Draynor Manor\"}", TargetStages.Spot.class));
 		assertEquals(GuideList.Action.FIRST, HudModel.build(with(in, "first", first)).getNow().get(1).getAction());
+		first.setSteps(List.of("Take food from the bank.", "Kill Hill Giants."));
+		assertEquals("Kill Hill Giants.", HudModel.build(with(in, "first", first)).getNow().get(3).getText());
 		List<HudModel.Line> next = HudModel.build(with(in, "after", "Black Cat (about 40 min), after Lost City (about 20 min left)")).getNext();
 		assertEquals("Black Cat (about 40 min), after Lost City (about 20 min left)", next.get(next.size() - 1).getText());
 		assertEquals("Buy 2 items", HudModel.build(in).getHeadline());

@@ -22,8 +22,8 @@ export function methodById(id: string): FundingMethod | undefined {
   return BY_ID.get(id);
 }
 
-/** What a planned action's money method clicks: its source is `funding:<method>`. */
-export const clicksOf = (sourceIds: readonly string[] = []) => methodById(sourceIds.find((id) => id.startsWith('funding:'))?.slice(8) ?? '')?.clicks;
+/** The money method of a planned action: its source is `funding:<method>`. */
+export const methodOf = (sourceIds: readonly string[] = []) => methodById(sourceIds.find((id) => id.startsWith('funding:'))?.slice(8) ?? '');
 
 /** A drop at or above this chance per unit is counted on; below it is upside shown apart and never used for time estimates. */
 export const DEPENDABLE_CHANCE = 1 / 16;
