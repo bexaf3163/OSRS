@@ -10,7 +10,7 @@ import { emptyProgress } from '../persistence/progress';
 import type { OwnedItem, OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import type { Recovery } from '../travel/recovery';
-import { buildEnvelope, firstAction, envelopeKey, MAX_PLAN_LINES, nextSeq, planPayload, EMPTY_PARTS, SNAPSHOT_VERSION, type SnapshotParts } from './prepEnvelope';
+import { afterText, buildEnvelope, firstAction, envelopeKey, MAX_PLAN_LINES, nextSeq, planPayload, EMPTY_PARTS, SNAPSHOT_VERSION, type SnapshotParts } from './prepEnvelope';
 import { coinsCover } from './prepEnvelope';
 import { clipText } from '../text/format';
 import { postPrepPlan, snapshotAccepted, supportsSnapshot, APP_PROTOCOL, BRIDGE_PATHS, missingWithPlugin } from '../../services/runeliteBridge';
@@ -182,6 +182,19 @@ describe('the state snapshot for the game (protocol 6)', () => {
     const saved = existsSync(FILE) ? readFileSync(FILE, 'utf8') : '';
     expect(saved === now, 'runelite-bridge/src/test/resources/prep-snapshots.json is out of date — npm run fixtures').toBe(true);
   });
+});
+
+it('names the next objective with both times, and nothing at the end of the route', () => {
+  const row = (title: string, minutes: number | null) => ({ title, minutes });
+  expect(afterText([row("Doric's Quest", 11), row("Witch's House", 83)])).toBe("Witch's House (about 1.4 h), after Doric's Quest (about 10 min left)");
+  expect(afterText([row('Lost City', null), row('Black Cat', null)])).toBe('Black Cat, after Lost City');
+  expect(afterText([row('Lost City', 5)])).toBeUndefined();
+});
+
+it('says in the game what a step keeps for a later quest, until that quest is done', () => {
+  const notes = (questsDone: string[]) => toInGameTarget(allSteps.find((s) => s.id === 'S1-04')!, undefined, [], [], { questsDone })!.guide!.notes ?? [];
+  expect(notes([])).toContain('Keep Ball of wool ×3 in the bank: Prince Ali Rescue needs 3 balls of wool for the wig.');
+  expect(notes(['Prince Ali Rescue']).join()).not.toMatch(/Keep Ball/);
 });
 
 describe('what your coins buy at the exchange', () => {

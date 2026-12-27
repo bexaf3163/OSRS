@@ -601,7 +601,7 @@ final class PluginNavigation
 			detour, n != null && n.isPurchase(), fund, n == null ? useLine(plugin.target, ItemCounts.sum(plugin.carried, plugin.noted)) : null,
 			loggedIn && me != null ? plugin.quests.preBlock : null, bankOpen, p != null && p.started(), plugin.bankFromSave,
 			loggedIn && plugin.bank == null && plugin.bankLoadTicks < OsrsPathBridgePlugin.BANK_LOAD_TICKS, plugin.snapshot.decisionTitle,
-			fightRows, runRows, plugin.snapshot.first(),
+			fightRows, runRows, plugin.snapshot.first(), plugin.snapshot.after,
 			plugin.target == null || plugin.target.getGuide() == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(plugin.target.getGuide().getNotes()));
 		plugin.hudCard = HudModel.build(in);
 	}

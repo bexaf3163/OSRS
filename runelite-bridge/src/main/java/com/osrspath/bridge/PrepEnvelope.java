@@ -53,6 +53,8 @@ public class PrepEnvelope
 		private String title;
 		/** What comes before the step: coins to earn or an item to fetch (since 2.312.0). Absent means the step itself. */
 		private First first;
+		/** The objective after this one, with both times (since 2.313.0). Absent means unknown. */
+		private String after;
 
 		@Data
 		public static class First
@@ -64,7 +66,7 @@ public class PrepEnvelope
 
 		String prepare()
 		{
-			if (id == null || id.isEmpty() || ActiveTarget.tooLong(id) || objectiveId == null || objectiveId.isEmpty() || ActiveTarget.tooLong(objectiveId) || ActiveTarget.tooLong(title))
+			if (id == null || id.isEmpty() || ActiveTarget.tooLong(id) || objectiveId == null || objectiveId.isEmpty() || ActiveTarget.tooLong(objectiveId) || ActiveTarget.tooLong(title) || ActiveTarget.tooLong(after))
 			{
 				return "invalid decision";
 			}

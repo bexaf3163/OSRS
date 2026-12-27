@@ -17,7 +17,7 @@ import type { CleanupHintPayload } from './cleanupHint';
 import type { FundingHintPayload } from '../economy/fundingHint';
 import { items as itemData, stepTitle } from '../../data';
 import { nameKey } from '../items/itemKey';
-import { clipText } from '../text/format';
+import { clipText, hoursText } from '../text/format';
 
 export const SNAPSHOT_VERSION = 6;
 
@@ -103,6 +103,8 @@ export interface DecisionRefPayload {
   title?: string;
   /** Coins to earn or an item to fetch before the step in the game goes on (plugin 2.312.0 and later): the card leads with the title. */
   first?: { stepId: string; why?: string; place?: { label: string; x: number; y: number; plane: number } };
+  /** The objective after this one, with both times (plugin 2.313.0 and later); absent for a step of another quest. */
+  after?: string;
   /** The items every open step needs, counted by plugins that know the field (decisionWatch). */
   watch?: string[];
 }
@@ -113,6 +115,15 @@ export function firstAction(action: CandidateAction | undefined, stepId: string 
   const to = action.destination, why = action.kind === 'EARN' && action.reasons[0];
   // "Get Spade for free: Draynor Manor" ends with its place.
   return { stepId, ...(why ? { why: clipText(why) } : {}), ...(to ? { place: { label: clipText(action.title.split(': ').at(-1)!), x: to.x, y: to.y, plane: to.plane ?? 0 } } : {}) };
+}
+
+const about = (minutes: number | null) => minutes === null ? '' : `about ${hoursText(Math.max(5, Math.round(minutes / 5) * 5) / 60)}`;
+
+/** "Witch's House (about 25 min), after Doric's Quest (about 10 min left)": the card's closed Next line shows only its start. */
+export function afterText([now, next]: readonly { title: string; minutes: number | null }[]): string | undefined {
+  if (!now || !next) return undefined;
+  const left = about(now.minutes), takes = about(next.minutes);
+  return clipText(`${next.title}${takes && ` (${takes})`}, after ${now.title}${left && ` (${left} left)`}`);
 }
 
 const countOf = (l: Pick<PrepLine, 'name' | 'count' | 'unit'>) => (l.unit === 'dose' ? `${l.name} (${l.count} ${l.count === 1 ? 'dose' : 'doses'})` : l.count > 1 ? `${l.name} ×${l.count}` : l.name);

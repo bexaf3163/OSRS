@@ -6,7 +6,8 @@ import { preflightItems } from '../prep/stepItems';
 import { nameKey } from '../items/itemKey';
 import { watchedItems } from '../quests/branching';
 import { methodToolNames } from '../training/methodStep';
-import { routeTrigger } from '../prep/carryover';
+import { carryoverOf, routeTrigger } from '../prep/carryover';
+import { rewardQuest } from '../quests/lamps';
 import { alternativesOf, toolFamilyOf } from '../items/toolTiers';
 import { doseKind, doseNames } from '../items/doseKind';
 import { maxHitOf, stepMaxHit, threatKeys } from '../combat/foodAdvice';
@@ -53,7 +54,9 @@ export function stepGuide(step: Step, branch?: StepBranch, who: BankAccess = {})
   // The plugin shows the last item as "Next", and for a quest without stage data (Shield of Arrav) the whole list is its walkthrough in the game:
   // a cut in the middle would lose instructions. Forty lines is the plugin's own limit for one stage; beyond it the first thirty-nine and the last.
   const steps = all.length > 40 ? [...all.slice(0, 39), all[all.length - 1]] : all;
-  const stage = stagePayload(step, places, who), notes = stepNotes(step);
+  const kept = carryoverOf(step).filter((c) => !who.questsDone?.includes(rewardQuest(c.forStep) ?? ''))
+    .map((c) => `Keep ${c.item}${c.count > 1 ? ` ×${c.count}` : ''} in the ${c.where}: ${c.why}`);
+  const stage = stagePayload(step, places, who), notes = [...kept, ...stepNotes(step)].slice(0, 8);
   return { items: items.slice(0, 64), places: places.slice(0, 64), ...(steps.length ? { steps } : {}), ...(stage ? { stage } : {}), ...(notes.length ? { notes } : {}) };
 }
 const near = (a: { x: number; y: number; plane: number }, b: { x: number; y: number; plane: number }) =>

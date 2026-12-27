@@ -671,11 +671,14 @@ public class OverlayLayoutTest
 		RunHint growing = RunHintTest.run(",\"readyAt\":2000000");
 		growing.setTitle("Fruit tree run");
 		StepGuide.View view = new StepGuide.View("[S3-03] Demon Slayer", "Varrock Square · Ground floor", Collections.emptyList(), Collections.emptyList(), null, null, null, null);
-		HudModel.Card c = HudModel.build(HudModelTest.with(HudModelTest.input(view, HudModelTest.quiet(), null), "runs", RunHint.lines(Arrays.asList(RunHintTest.run(""), growing), 1)));
+		view = view.withCleanup(Collections.singletonList(new CleanupHint.Line("Antique lamp", 34748, 4, false, "use", "rub it for 1,000 XP in any combat skill or Prayer", 0)));
+		HudModel.Input in = HudModelTest.with(HudModelTest.input(view, HudModelTest.quiet(), null), "after", "Black Knights' Fortress (about 1.4 h), after Demon Slayer (about 35 min left)");
+		HudModel.Card c = HudModel.build(HudModelTest.with(in, "runs", RunHint.lines(Arrays.asList(RunHintTest.run(""), growing), 1)));
 		assertEquals(3, c.adviceCount());
 		for (int width : new int[]{LedgerGuide.WIDTH, LedgerGuide.MIN_WIDTH})
 		{
 			assertEquals(LAST_WHERE.get(), 0, overflowHud(c, true, true, 1f, width, false, "runs-" + width));
+			assertEquals(LAST_WHERE.get(), 0, overflowHud(c, true, false, 1f, width, false, "lamp-" + width));
 		}
 	}
 

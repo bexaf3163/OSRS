@@ -258,6 +258,8 @@ final class HudModel
 		List<Line> runs;
 		/** Coins to earn or an item to fetch before this step ("Earn 9,100 gp: Smelting iron bars" is plannerAction); null for the step itself. */
 		PrepEnvelope.DecisionRef.First first;
+		/** What comes after this objective, with both times: the last line of the Next tab; null when unknown. */
+		String after;
 		/** The step's notes from the app: they close the Advice tab. */
 		List<String> notes;
 	}
@@ -370,6 +372,10 @@ final class HudModel
 		for (int i = 1; i < warnings.size(); i++)
 		{
 			now.add(warnings.get(i));
+		}
+		if (in.getAfter() != null)
+		{
+			next.add(Line.small(Icon.NEXT, in.getAfter(), Tone.MUTED));
 		}
 		List<Line> prepare = prepareLines(in, block);
 		List<Line> advice = adviceLines(in, block);

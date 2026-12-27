@@ -43,6 +43,8 @@ final class PluginSnapshot
 	volatile java.util.List<String> decisionWatch = java.util.Collections.emptyList();
 	/** The committed Decision's action title; the HUD shows it only when no route step is shown. */
 	volatile String decisionTitle;
+	/** What comes after the decision's objective; null when the step in the game is of another quest. */
+	volatile String after;
 	/** What comes before the step in the game; null for the step itself. */
 	private volatile PrepEnvelope.DecisionRef.First first;
 	private static final long APP_GONE_MS = 60_000L;
@@ -158,6 +160,7 @@ final class PluginSnapshot
 		{
 			decisionWatch = e.getDecision() == null || e.getDecision().getWatch() == null ? java.util.Collections.emptyList() : e.getDecision().getWatch();
 			decisionTitle = e.getDecision() == null ? null : e.getDecision().getTitle();
+			after = e.getDecision() == null ? null : e.getDecision().getAfter();
 			first = e.getDecision() == null ? null : e.getDecision().getFirst();
 			plugin.ownedDirty = true;
 		}

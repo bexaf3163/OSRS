@@ -67,6 +67,8 @@ public class HudModelTest
 		assertEquals("Short of 230 gp for Doric's Quest", c.getNow().get(0).getText());
 		first.setPlace(GSON.fromJson("{\"x\":3104,\"y\":3355,\"plane\":0,\"label\":\"Draynor Manor\"}", TargetStages.Spot.class));
 		assertEquals(GuideList.Action.FIRST, HudModel.build(with(in, "first", first)).getNow().get(1).getAction());
+		List<HudModel.Line> next = HudModel.build(with(in, "after", "Black Cat (about 40 min), after Lost City (about 20 min left)")).getNext();
+		assertEquals("Black Cat (about 40 min), after Lost City (about 20 min left)", next.get(next.size() - 1).getText());
 		assertEquals("Buy 2 items", HudModel.build(in).getHeadline());
 	}
 
@@ -119,7 +121,7 @@ public class HudModelTest
 
 	static HudModel.Input input(StepGuide.View v, Hud.State s, HudModel.Pace pace)
 	{
-		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null, Collections.emptyList(), Collections.emptyList(), null, Collections.emptyList());
+		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null, Collections.emptyList(), Collections.emptyList(), null, null, Collections.emptyList());
 	}
 
 	static HudModel.Input with(HudModel.Input in, String field, Object value)
@@ -138,7 +140,7 @@ public class HudModelTest
 			field.equals("bankStale") ? (Boolean) value : in.isBankStale(),
 			field.equals("bankLoading") ? (Boolean) value : in.isBankLoading(),
 			field.equals("plannerAction") ? (String) value : in.getPlannerAction(), field.equals("fight") ? (List<HudModel.Line>) value : in.getFight(), field.equals("runs") ? (List<HudModel.Line>) value : in.getRuns(),
-			field.equals("first") ? (PrepEnvelope.DecisionRef.First) value : in.getFirst(),
+			field.equals("first") ? (PrepEnvelope.DecisionRef.First) value : in.getFirst(), field.equals("after") ? (String) value : in.getAfter(),
 			field.equals("notes") ? (List<String>) value : in.getNotes());
 	}
 
