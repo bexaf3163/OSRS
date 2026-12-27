@@ -33,21 +33,10 @@ function routeSteps(q: Step['questStages']): string[] | undefined {
   return flat.length ? flat : undefined;
 }
 
-/** The details of those lines, by the line's index in the whole walkthrough. */
-function routeNotes(q: Step['questStages']): Step['quickNotes'] {
-  const notes: Record<number, string[]> = {};
-  let from = 0;
-  for (const section of q?.route ?? []) {
-    for (const [index, lines] of Object.entries(section.notes ?? {})) notes[from + Number(index)] = lines;
-    from += section.steps.length;
-  }
-  return notes;
-}
-
 export const allSteps: Step[] = (stepsJson as Step[]).map((s0) => {
   const q = stagesByStep[s0.id];
   // For a quest with a full "Walkthrough" route it is taken from there: the earlier points skipped moves (climb the stairs and so on).
-  const s: Step = q ? { ...s0, questStages: { ...lastUses[s0.id], ...q }, ...(routeSteps(q) ? { quickSteps: routeSteps(q), quickNotes: routeNotes(q) } : {}) } : s0;
+  const s: Step = q ? { ...s0, questStages: { ...lastUses[s0.id], ...q }, ...(routeSteps(q) ? { quickSteps: routeSteps(q) } : {}) } : s0;
   return s;
 });
 /** The free skills of the guide. */

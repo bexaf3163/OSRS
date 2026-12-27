@@ -18,7 +18,7 @@ const qh: QhFacts = {
 };
 const card = `{{Quest details|start=Talk to the [[Guide]] in [[Lumbridge]].|startmap=3200,3200|members=Yes|difficulty=Novice|length=Short
 |items=* 2 [[Rope]]s\n* [[Mystery box]]|kills=[[Giant rat]] (level 3)}}{{Quest rewards|qp=2|rewards=* 2 quest points}}`;
-const guide = `==Walkthrough==\n===Start===\n{{Checklist|*Talk to the [[Guide]]. {{Chat option|1Yes.|2I'll help.}}\n**A note.\n*Take the [[rope]].}}\n==Rewards==\n*Nothing here`;
+const guide = `==Walkthrough==\n===Start===\n''Items required:'' [[Rope]]. {{Checklist|*Talk to the [[Guide]]. {{Chat option|1Yes.|2I'll help.}}\n**A note.\n*Take the [[rope]].}}\n==Rewards==\n*Nothing here`;
 const sources = () => ({
   qh, retrievedAt: '2026-11-14', foes: new Set(['Giant rat']), tradeable: new Set([954]),
   article: { title: 'Test Quest', revision: 7, wikitext: card }, guide: { title: 'Test Quest/Quick guide', revision: 8, wikitext: guide },
@@ -31,7 +31,7 @@ describe('quest drafts hold only what a source gives', () => {
     expect(plain('Climb to the {{FloorNumber|uk=1}} ({{Map|x=1}}).{{Chat option|2|136}} {{Fairycode|ajr}} by the [[File:Rare trees icon.png]] icon,<br/>{{SCP|Slayer|1,000}} [[Slayer]]'))
       .toBe('Climb to the 1st floor. Dialogue: option 2, "36" AJR by the Rare trees icon, 1,000 Slayer');
     expect(plain('Do <u>not</u> run. {{Chat option|1Long live the <company name>!}}')).toBe('Do not run. Dialogue: "Long live the <company name>!"');
-    expect(routeOf(guide)).toEqual([{ title: 'Start', steps: ['Talk to the Guide. Dialogue: "Yes.", "I\'ll help."', 'Take the rope.'], notes: { 0: ['A note.'] } }]);
+    expect(routeOf(guide)).toEqual([{ title: 'Start', steps: ['Talk to the Guide. Dialogue: "Yes.", "I\'ll help."', 'Take the rope.'], items: 'Rope.', notes: { 0: ['A note.'] } }]);
     expect(stageOrder(qh.machine, 'n1')).toEqual(['getRope', 'useRope']);
     expect(sourceLine(undefined, true)).toBe('Buy on the Grand Exchange.');
     expect(sourceLine(undefined, false)).toBeNull();

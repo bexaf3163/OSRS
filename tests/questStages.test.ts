@@ -63,10 +63,8 @@ describe('quest stages (Quest Helper)', () => {
     }
   });
 
-  it('the details of a walkthrough line stay under that line, also past the first section', () => {
-    const quest = allSteps.find((s) => s.id === 'S9-160')!;
-    const line = quest.quickSteps!.findIndex((text) => text.startsWith('Speak with the following rulers'));
-    expect(quest.quickNotes?.[line]?.[0]).toMatch(/^Sir Amik Varze in Falador/);
+  it('every note of a walkthrough stands under a line of its part', () => {
+    for (const s of withStages) for (const part of s.questStages!.route ?? []) for (const line of Object.keys(part.notes ?? {})) expect(part.steps[Number(line)], `${s.id} ${part.title} ${line}`).toBeTruthy();
   });
 
   it('Knight’s Sword: between Imcando and the portrait there is a talk with the Squire and a climb up the stairs', () => {

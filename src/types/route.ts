@@ -251,8 +251,6 @@ export interface Step {
    */
   bondBranch?: boolean;
   quickSteps?: string[];
-  /** Details under a quickSteps line, by its index. */
-  quickNotes?: Readonly<Record<number, readonly string[]>>;
   safespot?: string;
   imageUrl?: string;
   imageCaption?: string;

@@ -1,7 +1,7 @@
 // The step details by section (StepBody), used by the workspace tabs and by the all-in-one view.
 // The order: status → title → context (NPC, place) → items → actions → tips → completion.
 
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import type { Field, Step, StepItemRequirement } from '../../../types';
 import { levelById, stepTitle } from '../../../data';
 import { useStore } from '../../../state/store';
@@ -174,9 +174,16 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
 
   const image = step.imageUrl && <StepImage src={step.imageUrl} caption={step.imageCaption} />;
 
-  const quick = step.quickSteps && step.quickSteps.length > 0 && (
-    <ol className="quick-steps">{step.quickSteps.map((q, i) => <li key={i}><Inline text={q} />{step.quickNotes?.[i] && <ul className="quick-notes">{step.quickNotes[i].map((note, n) => <li key={n}><Inline text={note} /></li>)}</ul>}</li>)}</ol>
-  );
+  const parts = step.questStages?.route?.length ? step.questStages.route : [{ title: '', steps: step.quickSteps ?? [] }];
+  const quick = !!step.quickSteps?.length && parts.map((part, p) => (
+    <Fragment key={p}>
+      {parts.length > 1 && <h4 className="subhead">{part.title}</h4>}
+      {part.items && <p className="muted small">For this part: <Inline text={part.items} /></p>}
+      <ol className="quick-steps" start={1 + parts.slice(0, p).reduce((n, before) => n + before.steps.length, 0)}>
+        {part.steps.map((q, i) => <li key={i}><Inline text={q} />{part.notes?.[i] && <ul className="quick-notes">{part.notes[i].map((note, n) => <li key={n}><Inline text={note} /></li>)}</ul>}</li>)}
+      </ol>
+    </Fragment>
+  ));
 
   // The cockpit: what to do now (the current sub-step and its items), with everything else folded away.
   const hero = sub && (

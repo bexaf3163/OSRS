@@ -60,7 +60,7 @@ export function stepText(s: Step): string {
     s.npc && `${s.npc.nameEn} ${s.npc.location}`,
     s.where, s.bring, s.how,
     ...itemsText,
-    ...(s.quickSteps ?? []), ...Object.values(s.quickNotes ?? {}).flat(),
+    ...(s.quickSteps ?? []), ...(s.questStages?.route ?? []).flatMap((part) => Object.values(part.notes ?? {}).flat()),
     s.proTip, s.safespot, s.reward,
     ...(s.fields ?? []).map((f) => (f.label ? `${f.label}: ${f.text}` : f.text)),
     ...(s.tips ?? []),

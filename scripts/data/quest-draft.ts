@@ -94,20 +94,27 @@ function bullets(text: string | undefined): { name: string; count: number; note:
   });
 }
 
-interface RouteSection { title: string; steps: string[]; notes?: Record<number, string[]> }
+interface RouteSection { title: string; steps: string[]; items?: string; notes?: Record<number, string[]> }
 
 /** The quick guide's walkthrough: its sections and top-level bullets, in order. Nested bullets are notes of the line above them. */
 export function routeOf(wikitext: string): RouteSection[] {
   const out: RouteSection[] = [];
   let inside = false;
-  for (const raw of wikitext.replace(/(?<=\S)\{\{Checklist\|/g, '\n$&').split(/\r?\n/)) {
-    const head = /^(={2,3})\s*(.*?)\s*\1\s*$/.exec(raw);
+  for (const raw of wikitext.replace(/(?<=\S ?)\{\{Checklist\|/g, '\n$&').split(/\r?\n/)) {
+    const head = /^(={2,5})\s*(.*?)\s*\1\s*$/.exec(raw);
     if (head?.[1] === '==') { inside = /^walkthrough$/i.test(head[2]); continue; }
     if (!inside) continue;
     if (head) { out.push({ title: plain(head[2]), steps: [] }); continue; }
     const [, bullet = '', body = ''] = /^\s*(?:\{\{Checklist\|)?\s*(\*[*#:]*)(.*)$/.exec(raw) ?? [];
     // The checklist's own closing braces end its last bullet; a template inside the bullet keeps its own.
     const count = (mark: string) => body.split(mark).length - 1;
+    // What to carry for this part stands above its list, not in it.
+    const carry = bullet ? null : /^\W*items? (required|needed|recommended)\b[^:]{0,30}:\W*(?:none\b\W*)?(.+)$/i.exec(plain(raw));
+    if (carry && !/^none\W*$/i.test(carry[2]!)) {
+      if (!out.length) out.push({ title: 'Walkthrough', steps: [] });
+      const section = out[out.length - 1]!, items = `${/recommended/i.test(carry[1]!) ? 'Recommended: ' : ''}${carry[2]!.trim()}`;
+      section.items = section.items ? `${section.items} ${items}` : items;
+    }
     const text = plain(count('}}') > count('{{') ? body.replace(/\}\}[^{}]*$/, '') : body);
     if (!text) continue;
     if (!out.length) out.push({ title: 'Walkthrough', steps: [] });

@@ -7126,6 +7126,7 @@
     },
     {
      "title": "Marley",
+     "items": "a knife, cooked meat and bread.",
      "steps": [
       "Speak to Marley in the Edgeville ruins. Pick up the cooked meat from the Barbarian longhall if you don't have it already.",
       "Ask the Cook at the Blue Moon Inn in Varrock for a steak sandwich. Dialogue: “I was wondering if you'd be able to make me a Steak sandwich?”.",
@@ -7136,6 +7137,7 @@
     },
     {
      "title": "Burntof",
+     "items": "a beer or 3 coins.",
      "steps": [
       "Talk to Burntof in the Rising Sun Inn in Falador.",
       "Buy an Asgarnian Ale for Burntof. Dialogue: “What ales are you serving?” → “One Asgarnian Ale, please”.",
@@ -14953,7 +14955,7 @@
      ]
     },
     {
-     "title": "=Snake weed=",
+     "title": "Snake weed",
      "steps": [
       "Go south-west of Tai Bwo Wannai until green and yellow vines labelled 'marshy jungle vine' are seen.",
       "Search the vines and clean the herb. Your character may spend several minutes finding a herb.",
@@ -14966,7 +14968,7 @@
      }
     },
     {
-     "title": "=Ardrigal=",
+     "title": "Ardrigal",
      "steps": [
       "Head north-east from Trufitus. There will be Harpie Bug Swarms and palm trees.",
       "Search the palm trees and clean the herb.",
@@ -14979,7 +14981,7 @@
      }
     },
     {
-     "title": "=Sito foil=",
+     "title": "Sito foil",
      "steps": [
       "To the direct south of Tai Bwo Wannai Village is a patch of scorched earth.",
       "Search the scorched earth (the squares immediately next to the fire) for the herb and clean it.",
@@ -14987,7 +14989,7 @@
      ]
     },
     {
-     "title": "=Volencia moss=",
+     "title": "Volencia moss",
      "steps": [
       "Go south-east from Trufitus until you reach the Karamja Jungle mine, marked with a pickaxe on minimap.",
       "Search the rocks for the herb and clean it.",
@@ -15000,7 +15002,7 @@
      }
     },
     {
-     "title": "=Rogue's purse=",
+     "title": "Rogue's purse",
      "steps": [
       "Go back by the Harpie Bug Swarms and head north-west until a cave is seen over the cavern. Search the rocks and enter the cave.",
       "In the cave, head south, look for green spots on the wall labelled 'Fungus covered Cavern wall', then search them and clean the herb. This process may take up to a minute. Do not try to use a Rogue's purse dropped by a Jogre. It must be obtained via searching the wall.",
@@ -32056,7 +32058,7 @@
      }
     },
     {
-     "title": "=Screen one=",
+     "title": "Screen one",
      "steps": [
       "Drop a sandbag.",
       "Burn a log.",
@@ -32068,7 +32070,7 @@
      ]
     },
     {
-     "title": "=Screen two=",
+     "title": "Screen two",
      "steps": [
       "Burn a log.",
       "Relax.",
@@ -32079,7 +32081,7 @@
      ]
     },
     {
-     "title": "=Screen three=",
+     "title": "Screen three",
      "steps": [
       "Relax 7 times.",
       "Pull the red rope.",
@@ -40986,6 +40988,7 @@
     },
     {
      "title": "The Kendal",
+     "items": "Axe, Pole/Staff, Plank",
      "steps": [
       "Speak to the shining pool again (remember to use the pole/staff and plank).",
       "Cross the gap back to shore",
@@ -45229,6 +45232,7 @@
     },
     {
      "title": "Fit for a King",
+     "items": "weight below 30 kg, Logs, Coal, Tinderbox, 200gp, Law and Air runes to cast Telekinetic Grab, 3 Sapphires, an iron bar, a redberry pie, one free inventory space",
      "steps": [
       "Talk to Vermundi, the silk trader in the eastern market. (Big building east side of river, silk icon) Dialogue: \"Yes, I'm looking for some special clothes.\"",
       "Talk to the Librarian in the library, located at the north-east corner of West Keldagrim. Dialogue: \"Do you know anything about King Alvis' clothes?\"",
@@ -45257,6 +45261,7 @@
     },
     {
      "title": "Halfway there",
+     "items": "Exquisite clothes, Exquisite boots, Dwarven battleaxe",
      "steps": [
       "Once in Blasidar's house, talk to Riki the sculptor's model to give him the clothes, axe and boots.",
       "Talk to Blasidar. Watch the cutscene."
@@ -45264,6 +45269,7 @@
     },
     {
      "title": "Joining the consortium",
+     "items": "various ores, various bars, Stamina/Energy potions",
      "steps": [
       "Go to the upper floor of the market and talk to the secretary of any company except the Red Axe. Dialogue: \"Is there anything I can help you with?\". Ensure you perform tasks only for the company you choose, as the progress for each is separate. Buy the ores from Ordan in the Blast Furnace to save time.",
       "Offer to help them. The secretaries require you to retrieve ores (cannot be noted). Be sure to read the dialogue to know what ores you need or fill your inventory with about 5 of each.",
@@ -50309,6 +50315,7 @@
     },
     {
      "title": "The disguise",
+     "items": "10 eagle feathers, 50 gp, swamp tar, yellow dye.",
      "steps": [
       "Head to the south-east corner of Varrock to the Fancy Clothes Store (via Varrock tele, Rat Pits Grouping teleport, etc.)",
       "Talk to Asyff. Dialogue: \"Well, specifically I'm after a couple of bird costumes.\"",
@@ -50316,7 +50323,7 @@
      ]
     },
     {
-     "title": "=Bronze feather=",
+     "title": "Bronze feather",
      "steps": [
       "Go back into the Eagles' Peak Dungeon.",
       "Enter the farthest south-west tunnel in the dungeon.",
@@ -50326,7 +50333,7 @@
      ]
     },
     {
-     "title": "=Silver feather=",
+     "title": "Silver feather",
      "steps": [
       "Exit the tunnel and enter the next tunnel to the north.",
       "Inspect the pedestal and complete the trail by inspecting the first rock to the east, then the rocks to the north-east. (27 Hunter Required)",
@@ -50335,14 +50342,14 @@
      ]
     },
     {
-     "title": "=Golden feather=",
+     "title": "Golden feather",
      "steps": [
       "Exit the tunnel back to the main dungeon and run up the farthest north-east path.",
       "Go through the tunnel entrance."
      ]
     },
     {
-     "title": "==The puzzle==",
+     "title": "The puzzle",
      "steps": [
       "Take 6 handfuls of bird seed near the entrance.",
       "Pull the lever marked (1).",
@@ -51310,6 +51317,7 @@
    "route": [
     {
      "title": "Beginning the quest",
+     "items": "ghostspeak amulet, 31 ecto-tokens or buckets, pots, and bones to get them. (Full completion of The Restless Ghost is required to start the quest)",
      "steps": [
       "Pray at the Ectofuntus 7 or more times and talk to the Ghost disciple to get enough ecto-tokens for the quest.",
       "Talk to Velorina inside Port Phasmatys in the house just east of the gates to begin the quest. Dialogue: \"Why, what is the matter?\", \"Yes, I do. It is a very sad story.\", \"Yes.\"",
@@ -51324,6 +51332,7 @@
     },
     {
      "title": "The old crone and some nettle tea",
+     "items": "a bucket of milk and nettle tea or the items to make it: A tinderbox, logs, gloves (must be closed-fingered), and a bowl of water (bring extra just in case the water boils over too much).",
      "steps": [
       "A few steps east of Slayer master Mazchna in Canifis is a patch of nettles. Wear your gloves and pick at least five: the nettle water can easily boil over, especially at low cooking levels.",
       "Combine the nettle with the bowl of water, and cook it over a fire (there is a dead tree just south-east of the slayer tower). Do not drink the tea.",
@@ -51338,7 +51347,8 @@
      }
     },
     {
-     "title": "=The book of Haricanto=",
+     "title": "The book of Haricanto",
+     "items": "ghostspeak amulet, model ship, silk, a needle, thread, a knife, three of each primary coloured dye, a spade, ecto-tokens, and food/combat gear to defeat a Giant lobster (level 32)",
      "steps": [
       "Repair the model ship by using the needle on it. This will use up the silk and a thread.",
       "Head to the wrecked ship on the coast north-west of the Ectofuntus and directly north of the farming allotment.",
@@ -51361,7 +51371,8 @@
      }
     },
     {
-     "title": "=The translation manual=",
+     "title": "The translation manual",
+     "items": "around 400 coins and an oak longbow.",
      "steps": [
       "Return to Port Phasmatys.",
       "Talk to Ak-Haranu around the docks. Dialogue: \"Okay, wait here - I'll get you your bow.\"",
@@ -51371,7 +51382,8 @@
      ]
     },
     {
-     "title": "=The robes=",
+     "title": "The robes",
+     "items": "ghostspeak amulet, bucket of slime (can be purchased during quest)",
      "steps": [
       "Ask the ghost innkeeper if he has any jobs for you. He'll give you a bedsheet. Dialogue: \"Do you have any job I can do?\", \"Yes, I'd be delighted.\"",
       "Use bucket of slime on the bedsheet to dye it (can be bought from trader crewmembers at the docks to the east) and Wear it.",
@@ -51383,6 +51395,7 @@
     },
     {
      "title": "Using the spell",
+     "items": "mystical robes, book of Haricanto, translation manual, and a ghostspeak amulet.",
      "steps": [
       "Return to the old crone. Dialogue: \"I'm here about Necrovarus.\"",
       "Head back to the ectofuntus and talk to Necrovarus. Dialogue: \"Let any ghost who so wishes pass on into the next world.\" Once you've spoken to Necrovarus, you will be able to enter Port Phasmatys freely.",
@@ -52037,7 +52050,7 @@
      }
     },
     {
-     "title": "=Powergrid=",
+     "title": "Powergrid",
      "steps": [
       "Go to The Forsaken Tower to the east of Mount Karuulm, west of Lovakengj (north-east of fairy ring CIR, Battlefront Teleport or Skills necklace to Farming Guild).",
       "Inspect the Display Case.",
@@ -52056,7 +52069,7 @@
      }
     },
     {
-     "title": "=Furnace=",
+     "title": "Furnace",
      "steps": [
       "Go up the ladder and then into the northern room. Search the cupboards for a tinderbox, 5-gallon jug, and 8-gallon jug.",
       "If doing the diary task, smelt the adamantite bar now."
@@ -52078,7 +52091,7 @@
      }
     },
     {
-     "title": "=Potion=",
+     "title": "Potion",
      "steps": [
       "Go upstairs.",
       "Open the door, then take the notes from the eastern cupboard.",
@@ -52092,7 +52105,7 @@
      }
     },
     {
-     "title": "=Altar=",
+     "title": "Altar",
      "steps": [
       "Go up the ladder.",
       "There are four discs. In the following order, remove a disc from a pylon and place it on another pylon:",
@@ -57353,7 +57366,7 @@
      ]
     },
     {
-     "title": "=Bottom floor=",
+     "title": "Bottom floor",
      "steps": [
       "Talk to Lazim.",
       "Use your chisel on the fallen statue four times to get all its limbs.",
@@ -57374,7 +57387,7 @@
      }
     },
     {
-     "title": "=Middle floor=",
+     "title": "Middle floor",
      "steps": [
       "Use soft clay on the pedestal. (Cast a fire spell on the frozen fountain if you still need a water source.)",
       "Use a chisel on the 5 kg granite.",
@@ -57387,7 +57400,7 @@
      ]
     },
     {
-     "title": "=Top floor=",
+     "title": "Top floor",
      "steps": [
       "Cast crumble undead on the boneguard.",
       "Climb down the stone ladder to the south.",
@@ -58469,7 +58482,7 @@
      }
     },
     {
-     "title": "=The crane=",
+     "title": "The crane",
      "steps": [
       "Take-from the schematic crate to the south, take both schematics.",
       "Go back upstairs and use one bar on the workbench to make a crane claw. Note: Don't accidentally let it create more than one.",
@@ -58478,7 +58491,7 @@
      ]
     },
     {
-     "title": "=The junction box=",
+     "title": "The junction box",
      "steps": [
       "Climb the stairs to the south-west to get on the catwalk.",
       "Open the junction box to the west.",
@@ -58486,7 +58499,7 @@
      ]
     },
     {
-     "title": "=Pipes and cogs=",
+     "title": "Pipes and cogs",
      "steps": [
       "Search all crates on the ground floor and the catwalk of the workshop until you find the following. IMPORTANT: Be sure to read the Crane schematic and Lever schematic, or you will be unable to find all the pieces.",
       "On the north side of the catwalk use the Pipe on the broken piping.",
@@ -58511,7 +58524,7 @@
      }
     },
     {
-     "title": "=The crane=",
+     "title": "The crane",
      "steps": [
       "On the south side place an elemental bar on the jig cart. (under the elemental claw)",
       "First, use the western lever (by the schematics crate) to raise the crane.",
@@ -58536,7 +58549,7 @@
      }
     },
     {
-     "title": "=The press=",
+     "title": "The press",
      "steps": [
       "Pull the western-most lever - in front of the press station - to flatten the bar once the cart has stopped.",
       "Pull the yellow sign lever again to move the cart to the next station."
@@ -58548,7 +58561,7 @@
      }
     },
     {
-     "title": "=The water tank=",
+     "title": "The water tank",
      "steps": [
       "Pull the northern-most lever.",
       "Turn the corkscrew lever twice.",
@@ -58567,7 +58580,7 @@
      }
     },
     {
-     "title": "=Drying=",
+     "title": "Drying",
      "steps": [
       "Pull the east lever",
       "Pull the east lever again to stop the fan.",
@@ -63669,7 +63682,7 @@
      ]
     },
     {
-     "title": "=Pickpocketing=",
+     "title": "Pickpocketing",
      "steps": [
       "Go to Ali the Operator and ask to join his gang (big purple tent, south-west) Dialogue: \"Yes, of course, those bandits should be taught a lesson.\", \"No thanks.\"",
       "Attempt to pickpocket a villager once then return to Ali the Operator. Dialogue: \"Yeah, I could do with a bit of advice.\", \"No thanks.\"",
@@ -63689,7 +63702,7 @@
      }
     },
     {
-     "title": "=Jewels=",
+     "title": "Jewels",
      "steps": [
       "Talk to Ali the Operator.",
       "Put on the desert disguise and gloves.",
@@ -63707,7 +63720,7 @@
      }
     },
     {
-     "title": "=Traitor=",
+     "title": "Traitor",
      "steps": [
       "Talk to Ali the Operator.",
       "Talk to a Menaphite Thug.",
@@ -67002,6 +67015,7 @@
    "route": [
     {
      "title": "Sneaking back",
+     "items": "Gas mask",
      "steps": [
       "To begin speak to Elena in East Ardougne (directly west of shortcut log). Dialogue: \"I'll try to retrieve it for you.\"",
       "Speak to Jerico in the house just south of the northern Ardougne bank (The house with pigeon cages in the backyard).",
@@ -67018,6 +67032,7 @@
     },
     {
      "title": "Infiltrating the Mourner Headquarters",
+     "items": "Recommended: Skills necklace(6) (teleport to Fishing Guild) OR Ardougne teleport to quickly return to Elena.",
      "steps": [
       "Head around the headquarters to the north-eastern area with the vat and mangle.",
       "Squeeze through the fence into the backyard.",
@@ -67035,6 +67050,7 @@
     },
     {
      "title": "Getting the touch paper",
+     "items": "Recommended: 30 coins or a teleport to Rimmington such as House Teleport or Skills necklace to Crafting Guild.",
      "steps": [
       "Go to the Chemist in south-western Rimmington (you can take a ship from Captain Barnaby at the Ardougne Dock directly to Rimmington for 30gp or use a teleport as the vials won't break upon teleportation anymore)",
       "Speak to the Chemist. Dialogue: \"Your quest.\" He will give you the touch paper."
@@ -67042,6 +67058,7 @@
     },
     {
      "title": "Foresight",
+     "items": "Liquid honey, ethenea, sulphuric broline, and the plague sample.",
      "steps": [
       "You will find Chancy, Da Vinci and Hops around a fire outside the Chemist's house.",
       "Give Chancy the Liquid honey. Dialogue: \"You give him the vial of liquid honey...\"",
@@ -67056,6 +67073,7 @@
     },
     {
      "title": "So far, so good",
+     "items": "12 coins or a priest gown top and bottom, the plague sample and touch paper.",
      "steps": [
       "Teleport or travel to Varrock.",
       "Travel to the fenced area to the south-east of the bank (south-eastern Varrock). The guard will search you, but you will be able to pass freely with the plague sample and touch paper in your inventory.",
@@ -67072,6 +67090,7 @@
     },
     {
      "title": "Secrets",
+     "items": "The plague sample, touch paper, a priest gown, and an Ardougne teleport (51+ Magic suggested).",
      "steps": [
       "With your Priest gown equipped head to Guidor's house in the south-east of the fenced area.",
       "Speak to Guidor, tell him Elena has sent a sample that needs to be processed. Dialogue: \"I've come to ask your assistance in stopping a plague.\"",
@@ -69605,7 +69624,7 @@
      }
     },
     {
-     "title": "=Fix the pressure machine=",
+     "title": "Fix the pressure machine",
      "steps": [
       "Take the following supplies (by searching the crates inside the tower):",
       "Head up the first staircase on the west side of the tower.",
@@ -69628,7 +69647,7 @@
      }
     },
     {
-     "title": "=Fix the pipe machine=",
+     "title": "Fix the pipe machine",
      "steps": [
       "Take the following supplies:",
       "Head up two floors.",
@@ -69645,7 +69664,7 @@
      }
     },
     {
-     "title": "=Fix the cage=",
+     "title": "Fix the cage",
      "steps": [
       "Take the following supplies:",
       "Head up to the top floor of the tower.",
@@ -69674,7 +69693,7 @@
      }
     },
     {
-     "title": "=Finishing up=",
+     "title": "Finishing up",
      "steps": [
       "Talk to Effigy.",
       "Go to the top floor for a cutscene involving the alchemists and the Homunculus.",
@@ -84295,6 +84314,7 @@
    "route": [
     {
      "title": "Hitch",
+     "items": "Climbing boots.",
      "steps": [
       "Talk to Ug in the south-west corner of the Troll Stronghold's middle level. Offer him your help. Dialogue: \"Aww, you poor troll. What seems to be the problem?\", \"Don't worry now, I'll see what I can do.\"",
       "Talk to Aga in the room to the north. Dialogue: \"So... how's your... um... love life?\", \"Errr... I've got to go.\"",
@@ -84303,6 +84323,7 @@
     },
     {
      "title": "Survival Techniques",
+     "items": "rope, maple or yew logs, iron bar, swamp tar, bucket of wax, cake tin.",
      "steps": [
       "Talk to Tenzing in the hut west of the Warriors' Guild in Burthorpe. Dialogue: \"Do you know where I can find Trollweiss?\", \"What would I need to make such a sled?\"",
       "Talk to Dunstan at the anvil in north-eastern Burthorpe. Dialogue: \"Talk about a quest.\", \"I need a sled!!\", \"Yes.\"",
@@ -84313,6 +84334,7 @@
     },
     {
      "title": "Sledding",
+     "items": "sled, climbing Boots(If not teleporting), Recommended: armour, stamina potions, energy potions.",
      "steps": [
       "Run north-west from the Trollheim teleport to reach a cave just north-west of the Troll family (Troll child if you haven't done Desert Treasure.)",
       "Enter the cave to the north-west (Not through the icy gate) then run north-west past the ice trolls.",
@@ -84323,6 +84345,7 @@
     },
     {
      "title": "The Things We Do For Love",
+     "items": "Trollweiss, Food, Armour, and a Weapon.",
      "steps": [
       "Return to Ug.",
       "Talk to Arrg. Dialogue: \"I am here to kill you!\" He will teleport you into the arena.",
@@ -84805,6 +84828,7 @@
     },
     {
      "title": "Orbs of light",
+     "items": "A plank, a spade, and 4 inventory spaces needed",
      "steps": [
       "You can now pray Rapid Heal for the duration of this step (there is an altar up ahead). Run west past the zombie camp, there will be five sets of odd markings along the walls of the corridor (You must attempt to disable the wall traps or walk past them).",
       "You will reach an altar, take the north path using the plank on the flat rocks.",
@@ -88913,6 +88937,7 @@
     },
     {
      "title": "Lyra west of Port Phasmatys",
+     "items": "3-6 onion seeds",
      "steps": [
       "Talk to Lyra west of Port Phasmatys, wearing the Ring of charos. Dialogue: \"Do you have any orchid seeds to spare?\", then choose every [Charm] option, ending with \"That's a deal - I'll grow a patch of onions for you.\"",
       "Grow onions (takes 40 minutes, planting in both patches reduce chance of failure).",
@@ -88921,6 +88946,7 @@
     },
     {
      "title": "Kragen north of Ardougne",
+     "items": "3-6 cabbage seeds",
      "steps": [
       "Talk to Kragen north of East Ardougne. Dialogue: \"Do you have any snowdrop seeds to spare?\", \"[Charm] You seem to be a little irritable, my friend.\", \"[Charm] I don't like to see a fellow human being so upset.\", \"[Charm] So what ails you, my friend?\", \"[Charm] Well, is there anything I can do for you?\", \"[Charm] So what can I do for you?\", \"That's a deal - I'll let you know when your cabbages are ready.\"",
       "Grow cabbages (takes 40 minutes, planting in both patches reduce chance of failure).",
@@ -88934,6 +88960,7 @@
     },
     {
      "title": "Elstan south of Falador",
+     "items": "a marigold seed",
      "steps": [
       "Talk to Elstan south of Falador. Dialogue: \"Do you have any delphinium seeds to spare?\", \"[Charm] That is why I have come to an expert for advice.\", \"[Charm] Not just AN expert, Elstan - they say you are THE expert.\", \"[Charm] Oh no, I love listening to gardening stories...\", \"[Charm] Millions? Ah, just what I wanted to hear...\", \"Okay, I'll grow you some marigolds.\"",
       "Grow marigolds in the patch (takes 20 minutes).",
@@ -88942,6 +88969,7 @@
     },
     {
      "title": "Dantaera in Catherby",
+     "items": "a filled plant pot (can be bought from Vanessa's Farming shop. nearby for 1 coin)",
      "steps": [
       "Talk to Dantaera in Catherby. Dialogue: \"Do you know how I could grow a White Tree?\", \"[Charm] I think that there is something that you are not telling me.\", \"[Charm] A secret is a dreadful burden to have to keep to yourself.\", \"[Charm] Unless you allow me to do this she will die anyway.\"",
       "Travel to Ice Mountain.",
@@ -88951,6 +88979,7 @@
     },
     {
      "title": "Brother Althric at the Edgeville monastery",
+     "items": "a fishing rod",
      "steps": [
       "Talk to Brother Althric at the Edgeville Monastery. Dialogue: \"[Charm] These are the most beautiful rosebushes I've ever seen.\"",
       "Run over to Edgeville and throw the Ring of Charos(a) down the well.",
@@ -88960,6 +88989,7 @@
     },
     {
      "title": "Bernald behind the Burthorpe pub",
+     "items": "a rune/pure essence, a hammer/chisel, 2 plant cures, and a pestle and mortar.",
      "steps": [
       "Talk to Bernald in Burthorpe. Dialogue: \"[Charm] But it is the only way that these vines will be cured.\", \"I accept the deal.\"",
       "Use 1 plant cure on the vines.",
@@ -88986,6 +89016,7 @@
     },
     {
      "title": "Gardening",
+     "items": "2 buckets of compost or supercompost.",
      "steps": [
       "Return to Ellamaria's garden and fill the 2 plant pots with compost.",
       "Plant everything. They take 10-15 minutes to grow and cannot die.",
@@ -96690,6 +96721,7 @@
    "route": [
     {
      "title": "Tiffy/Amik",
+     "items": "Law rune, Enchanted gem and Molten glass OR 10k Coins.",
      "steps": [
       "Speak with Sir Tiffy Cashien in Falador Park. Dialogue: \"Do you have any jobs for me yet?\", \"Yes, I'm interested.\", \"Ask about the Wanted! Quest\", \"How will all that help?\"",
       "Go talk to Sir Amik Varze in the White Knights' Castle on the west side of the 2nd floor. Dialogue: \"No, not right now...\"",
@@ -96707,6 +96739,7 @@
     },
     {
      "title": "Daquarius",
+     "items": "Combat equipment, Commorb.",
      "steps": [
       "Head over to Taverley Dungeon.",
       "Follow the dungeon north, then east and then south, down to the Black Knights' Base.",
@@ -96717,6 +96750,7 @@
     },
     {
      "title": "Mage of Zamorak",
+     "items": "20 unnoted rune essence or pure essence (Must all be the same type), Commorb.",
      "steps": [
       "Talk to the Mage of Zamorak Dialogue: \"Solus Dellagar\" (or Dialogue: option 2 if Temple of the Eye is completed.) in Varrock at the Altar of Chaos.",
       "Speak to him again to give him the 20 rune or pure essence. Dialogue: \"Solus Dellagar\""
@@ -96729,6 +96763,7 @@
     },
     {
      "title": "Hunt for Solus",
+     "items": "Commorb.",
      "steps": [
       "Head to Canifis and Savant will call you. (fairy ring CKS)",
       "Use the \"scan\" option of the Commorb near the bank in Canifis to unveil Solus Dellagar.",
@@ -96744,6 +96779,7 @@
     },
     {
      "title": "Final Battle",
+     "items": "Combat equipment, Commorb.",
      "steps": [
       "Head to the rune essence mine by talking to one of the teleporting mages.",
       "Kill Solus.",
@@ -99412,6 +99448,7 @@
    "route": [
     {
      "title": "Starting the quest",
+     "items": "a cat or kitten, 5 death runes, a catspeak amulet",
      "steps": [
       "Talk to Unferth in his house in northern Burthorpe with the catspeak amulet equipped and your cat with you. Dialogue: \"I'll help you.\"",
       "Speak to Hild in the building north-east of Unferth's house.",
@@ -99446,6 +99483,7 @@
     },
     {
      "title": "Memories and Bob's list",
+     "items": "Catspeak amulet (wear it), logs, a tinderbox, a bucket of milk, a chocolate cake (must be a full cake), shears, a rake, a seed dibber, 4 potato seeds",
      "steps": [
       "Go to Sophanem and speak to the Sphinx Dialogue: \"Ask the Sphinx for help for Bob.\", option 2",
       "Return to Unferth's house in Burthorpe and do the following:",
@@ -99463,6 +99501,7 @@
     },
     {
      "title": "Down with the \"sickness\"",
+     "items": "White robe top and bottom (Desert clothing and Druid robes are fine, but Desert legs do not work), Catspeak amulet(e), vial of water",
      "steps": [
       "Travel to Varrock and speak with the Apothecary. Dialogue: \"Talk about A Tail of Two Cats.\"",
       "Go to Unferth, unequip any weapons and equip the doctor's hat or nurse hat and desert clothing (top and bottom, make sure the clothing is white) and speak to him with a vial of water in your inventory.",
@@ -100780,7 +100819,7 @@
      ]
     },
     {
-     "title": "=Dicing=",
+     "title": "Dicing",
      "steps": [
       "Step on the south-western yellow platform.",
       "Talk to Ethereal Fluke.",
@@ -100790,7 +100829,7 @@
      ]
     },
     {
-     "title": "=Number sequence=",
+     "title": "Number sequence",
      "steps": [
       "Step on the south-eastern purple platform.",
       "Talk to Ethereal Numerator.",
@@ -100800,7 +100839,7 @@
      ]
     },
     {
-     "title": "=Logging race=",
+     "title": "Logging race",
      "steps": [
       "Step on the north-eastern blue platform.",
       "Talk to Ethereal Perceptive. If you don't have an axe, he'll give you one. Dialogue: \"Ok, let's go!\"",
@@ -100810,7 +100849,7 @@
      ]
     },
     {
-     "title": "=Memorization=",
+     "title": "Memorization",
      "steps": [
       "Step on the north-western grey platform.",
       "Talk to Ethereal Guide.",
@@ -100819,7 +100858,7 @@
      ]
     },
     {
-     "title": "=The race=",
+     "title": "The race",
      "steps": [
       "Step on the eastern cream platform.",
       "Talk to Ethereal Expert and start the race. Dialogue: \"Ok.\"",
@@ -100829,7 +100868,7 @@
      ]
     },
     {
-     "title": "=Copy cat=",
+     "title": "Copy cat",
      "steps": [
       "Step on the south-eastern green platform.",
       "Talk to Ethereal Mimic. Dialogue: \"Suppose I may as well have a go.\"",
@@ -100838,7 +100877,7 @@
      ]
     },
     {
-     "title": "=Defeating Me=",
+     "title": "Defeating Me",
      "steps": [
       "Talk to the Ethereal Being to begin the final fight. Dialogue: \"Of course. I'm ready.\"",
       "Kill Me (level 79, safespottable). (Cannot tele from this area, must kill Me or log out.)"
@@ -104837,6 +104876,7 @@
     },
     {
      "title": "Fire feather",
+     "items": "Pickaxe (if you do not have ice gloves); Stamina Potions recommended",
      "steps": [
       "To obtain the ice gloves:",
       "Equip the ice gloves.",
@@ -111656,6 +111696,7 @@
     },
     {
      "title": "The temple",
+     "items": "Pendant of Lucien (given by Lucien when talking to him), the necessary bow listed above (yew or better), items to obtain a boots of lightness (knife or slash weapon and light source), stamina and energy potions for looting ice arrows, food. Your character must weigh -1kg or less for this part; boots of lightness reduce weight by 4.5kg.",
      "steps": [
       "Enter the temple directly south of the Ranging Guild by climbing down the ladder.",
       "Go west down the stairs, slash the web, and take the boots of lightness (light source and knife or slash weapon required).",
@@ -111675,6 +111716,7 @@
     },
     {
      "title": "Killing the Fire Warrior",
+     "items": "Pendant of Lucien, ice arrows, a bow that can fire ice arrows (yew or better), 20 un-noted limpwurt root. Items suggested: food and armour; if necessary, the limpwurt roots can be retrieved from a bank after killing the fire warrior.",
      "steps": [
       "Go back through the north gate with the pendant of Lucien equipped.",
       "Continue straight north to a small room containing a lever.",
@@ -116221,6 +116263,7 @@
     },
     {
      "title": "To the village",
+     "items": "ranged or magic weapon/armour, recommended: food.",
      "steps": [
       "Make sure Zanik is following you.",
       "Talk to the Goblin scribe in the house west of Ur-tag where you started the quest.",
@@ -117282,6 +117325,7 @@
     },
     {
      "title": "Camelot Castle's Prison",
+     "items": "Telekinetic grab runes",
      "steps": [
       "Head east around Camelot Castle, past the gate and to the north-east. Search the statue to start a cutscene.",
       "Speak with Merlin inside the cell. Dialogue: \"What do we do now?\"",
@@ -117303,6 +117347,7 @@
     },
     {
      "title": "Black Knights' Fortress",
+     "items": "bronze med helm, iron chainbody, full black armour, granite, holy grail",
      "steps": [
       "Talk to Wizard Cromperty in Ardougne to receive an Animate rock scroll.",
       "Travel to the Black Knights' Fortress west of Edgeville/north of Ice Mountain. (Amulet of glory or combat bracelet (Monastery) provide convenient teleports)",
@@ -118248,6 +118293,7 @@
     },
     {
      "title": "Poisoning the food supply",
+     "items": "barrel of naphtha, mourner gear, teleport crystal, rotten apple (optional: necklace of passage, Ardougne teleport, & a teleport out)",
      "steps": [
       "Talk to the head mourner, Essyllt.",
       "Take the rotten apple, located north-west of the Mourner Headquarters by squeezing through the gap in the western fence.",
@@ -132702,7 +132748,7 @@
      ]
     },
     {
-     "title": "=Chest #1=",
+     "title": "Chest #1",
      "steps": [
       "Go back to the Temple of Light.",
       "Take the eastern set stairs, that are directly in front of the entrance, to the middle floor.",
@@ -132720,7 +132766,7 @@
      ]
     },
     {
-     "title": "=Chest #2=",
+     "title": "Chest #2",
      "steps": [
       "Reset the puzzle at the crystal dispenser and collect all items.",
       "Mirror #1 points north.",
@@ -132734,7 +132780,7 @@
      ]
     },
     {
-     "title": "=Chest #3=",
+     "title": "Chest #3",
      "steps": [
       "Pick up the Yellow crystal and replace it with Mirror #5 pointing up to the top floor. Long side of the mirror should be pointing east.",
       "Climb the north ladder to the top floor.",
@@ -132750,7 +132796,7 @@
      ]
     },
     {
-     "title": "=Chest #4=",
+     "title": "Chest #4",
      "steps": [
       "Take the east stairs to the middle floor.",
       "Take out the Cyan crystal and place the Yellow crystal instead. The light will now be yellow.",
@@ -132763,7 +132809,7 @@
      ]
     },
     {
-     "title": "==Part 1==",
+     "title": "Part 1",
      "steps": [
       "Reset the puzzle",
       "Mirror #1 points north.",
@@ -132779,7 +132825,7 @@
      ]
     },
     {
-     "title": "==Part 2==",
+     "title": "Part 2",
      "steps": [
       "Place Mirror #4 in the new position pointing south.",
       "Place the Fractured crystal.",
@@ -132794,7 +132840,7 @@
      ]
     },
     {
-     "title": "=Death Altar Puzzle=",
+     "title": "Death Altar Puzzle",
      "steps": [
       "Reset the puzzle.",
       "Mirror #1 points north.",
@@ -137467,6 +137513,7 @@
    "route": [
     {
      "title": "Starting out",
+     "items": "Commorb. Recommended item: Ardougne teleport",
      "steps": [
       "Talk to Sir Tiffy Cashien in Falador Park to get a Commorb v2. Dialogue: \"Do you have any jobs for me yet?\"",
       "Talk to Col. O'Niall on the north-east dock in Witchaven. Dialogue: \"What's the mission?\", \"Who are the important people in Witchaven?\"",
@@ -137486,6 +137533,7 @@
     },
     {
      "title": "The shrine",
+     "items": "Commorb.",
      "steps": [
       "Climb down the Old Ruin Entrance (Dungeon sign) west of Witchaven.",
       "Push the false wall on the east wall by the entrance (red on minimap).",
@@ -137497,6 +137545,7 @@
     },
     {
      "title": "The pages",
+     "items": "1 swamp paste, the Commorb, a dead seaslug, and 5 free inventory spaces",
      "steps": [
       "Talk to Col. O'Niall.",
       "Talk to Brother Maledict.",
@@ -137511,6 +137560,7 @@
     },
     {
      "title": "The imposing door",
+     "items": "chisel, 5+ rune or pure essence, the Commorb, melee combat equipment, talismans to enter the respective altars (not needed if using abyss)",
      "steps": [
       "Right click the pages and select shape-options on the pages to shape essence into air, water, fire, earth, and mind.",
       "Use the chiselled stones on their respective Runic altar. It is recommended to bring extra rune essence in case they are destroyed.",
@@ -140794,6 +140844,7 @@
    "route": [
     {
      "title": "The adventurer",
+     "items": "Climbing boots or 12 coins",
      "steps": [
       "Get at least 60% Tai Bwo Wannai favour: cut jungle around Tai Bwo Wannai with a machete. The quest uses up that 60%.",
       "Go to the Troll Stronghold, head south then downstairs into the kitchen (fairycode AJR and enter from the back through the secret door where you freed the prisoners, or utilise a slayer ring and enter the mountain through the secret entrance, or Trollheim teleport and go west).",
@@ -140803,6 +140854,7 @@
     },
     {
      "title": "Getting the goutweed",
+     "items": "Three buckets of Ugthanki dung, seven buckets of supercompost (or 7 supercompost stored in the Tool Leprechaun), a spade, climbing boots, empty bucket (no need to bring one, there is one south of the Death Plateau cooking pot), at least one free inventory slot.",
      "steps": [
       "Reach the Death Plateau. (Games necklace or minigame teleport to Burthorpe). There will be thrower trolls on the way there and on the plateau itself; protect from ranged.",
       "Use a bucket on the cooking pot in the middle of the plateau with 1 free inventory space to get the goutweedy lump.",
@@ -140821,6 +140873,7 @@
     },
     {
      "title": "Getting the tubers",
+     "items": "if you already have 60% favour in Tai Bwo Wannai Cleanup. If not, you'll need a machete, or at least 60 coins to buy one from the store north-west of the village.",
      "steps": [
       "Meet up with My Arm at Tai Bwo Wannai, east of the general store. Talk to him.",
       "Talk to Murcaily near the hardwood grove. Make sure you have at least 1 free inventory space. Dialogue: \"A troll called My Arm wants a favour...\"",
@@ -140835,6 +140888,7 @@
     },
     {
      "title": "Teaching a troll to farm",
+     "items": "Hardy gout tubers, 17 coins or a rake, seed dibber, plant cure, spade, climbing boots and optionally, supercompost or ultracompost (Bottomless Compost Bucket will not work). Remember to bring food for the boss fight to save time.",
      "steps": [
       "Prepare yourself for a level 75 fight and a level 172 fight.",
       "Go back to the roof of the Troll Stronghold by using ladder in the west room on the upper level where the Troll Generals are.",
@@ -143167,6 +143221,7 @@
    "route": [
     {
      "title": "Starting out",
+     "items": "2 planks, 8 nails and a hammer",
      "steps": [
       "Travel to Burgh de Rott.",
       "Talk to Veliaf Hurtz in the pub basement. Dialogue: \"Is there something I can do to help out?\", \"Yes, please tell me more.\", \"What is the Sanguinesti region?\", \"How can I search for the Sanguinesti order of the Myreque?\", \"Can you tell me about the Sanguinesti Myreque?\", \"How should I get into the Sanguinesti region?\", \"Okay, thanks.\"",
@@ -143188,6 +143243,7 @@
     },
     {
      "title": "The sickle logo agility course",
+     "items": "Knife (obtainable during the course)",
      "steps": [
       "Jump south to the floorboards.",
       "Jump east to the floorboards.",
@@ -143263,6 +143319,7 @@
     },
     {
      "title": "Back to Meiyerditch",
+     "items": "Pickaxe (obtainable from Meiyerditch miner), knife, 4 free inventory spaces.",
      "steps": [
       "Return to Meiyerditch and speak to a Vyrewatch. Dialogue: \"Send me to the mines!\"",
       "Talk to a Meiyerditch miner to get a pickaxe if you don't have one. Dialogue: \"How do you get out of here?\"",
@@ -143311,6 +143368,7 @@
     },
     {
      "title": "Locating the laboratory",
+     "items": "Knife, message, large ornate key; and one law rune and one air rune for Telekinetic Grab (standard spellbook) (can be obtained in the Broken rune case).",
      "steps": [
       "Exit the base, climb up the stairs, jump the gap, then climb down the ladder.",
       "Travel north towards the mine until you find a bright, red and yellow tapestry inside a building adjacent to the Eastern city wall.",
@@ -143327,6 +143385,7 @@
     },
     {
      "title": "Finishing up",
+     "items": "Sealed message",
      "steps": [
       "Travel back to Burgh de Rott.",
       "Talk to Veliaf Hurtz in the pub basement. Dialogue: \"I have a message for you from Safalaan.\"",
@@ -146970,6 +147029,7 @@
    "route": [
     {
      "title": "Walkthrough",
+     "items": "A bucket of milk, pot of cream, a pot of cornflour, any axe, a machete, Radimus notes (only if you haven't completed the Legends' Quest), a vanilla pod, a dramen branch, a dramen staff, a pestle and mortar, ice gloves, a raw chicken, combat equipment to kill a black dragon and the evil chicken. Completion of Lost City and started Legends Quest.<includeonly>==</includeonly>",
      "steps": [
       "Ask the cook how you helped Sir Amik Varze. Dialogue: \"More...\", \"More...\", \"Protecting Sir Amik Varze\"",
       "Use milk on cream.",
@@ -147234,6 +147294,7 @@
    "route": [
     {
      "title": "Getting started",
+     "items": "Tele Grab runes, needle and thread.",
      "steps": [
       "Head to Nardah, south of fairy ring DLQ, and talk to Awusah the Mayor. Dialogue: option 1, option 2, option 1",
       "Head to the house to the north and talk to Ghaslor the Elder. Make sure to receive ballad. Dialogue: \"I am trying to find out the cause of this town's curse.\", \"River spirits, what are they?\"",
@@ -147245,6 +147306,7 @@
     },
     {
      "title": "The Golems",
+     "items": "Ancestral key, Robes of Elidinis, Rope, Pickaxe, ranged weapon and ammo OR runes for magic, crush, slash and stab weapon.",
      "steps": [
       "Follow the river north until you reach a dungeon's cave opening with a waterfall coming out of it. (Alternatively: Necklace of passage Eagle's Eyrie teleport and go south-west)",
       "(You can find bronze arrows and a bronze pickaxe south of the cave entrance and a shortbow to the east)",
@@ -147276,6 +147338,7 @@
     },
     {
      "title": "The Genie",
+     "items": "Light source, Knife, Rope",
      "steps": [
       "Talk to Awusah the Mayor.",
       "Take the shoes by his door and use a knife on them whilst outside of the house to obtain sole.",
@@ -148584,6 +148647,7 @@
    "route": [
     {
      "title": "The jester outfit",
+     "items": "Raw tuna, tin/coal/mithril ores (based on mining levels, see item requirements above)",
      "steps": [
       "Talk to Mord Gunnars at the most northern dock in Rellekka to be taken to Jatizso. Dialogue: \"Can you ferry me to Jatizso?\"",
       "Talk to King Gjuki Sorvott IV in the checkered floor room. His cat will intervene.",
@@ -148596,6 +148660,7 @@
     },
     {
      "title": "The spymaster's first task",
+     "items": "Silly jester hat, silly jester top, silly jester tights, silly jester boots",
      "steps": [
       "Quick travel to Neitiznot via Maria Gunnars on the docks next to Mord.",
       "Remove anything from your weapon and shield slots and put on the Jester outfit (hat, boots, tights, top)",
@@ -148607,6 +148672,7 @@
     },
     {
      "title": "Bridge repairs",
+     "items": "8 rope, 8 split logs, a knife, one free inventory space",
      "steps": [
       "Speak to Mawnis Burowgar again without the Jester Outfit",
       "Speak to Mawnis Burowgar with the ropes, split logs, and knife in your inventory with at least one empty inventory slot.",
@@ -148652,6 +148718,7 @@
     },
     {
      "title": "The spymaster's second task",
+     "items": "Silly jester hat; Silly jester top; Silly jester tights; Silly jester boots; Yak-hide armour (top) and Yak-hide armour (legs) OR 15 coins, needle, one or more thread, and three yak hide; Neitiznot shield OR two Arctic pine logs, one bronze nail, a hammer, and rope.",
      "steps": [
       "Quick travel to Neitiznot via Maria.",
       "Speak with Spymaster Slug Hemligssen again.",
@@ -148679,6 +148746,7 @@
     },
     {
      "title": "The troll king",
+     "items": "Neitiznot shield, one-handed weapon, food, Prayer potions, combat potions, emergency teleport.",
      "steps": [
       "Equip the Neitiznot shield and combat items to fight the Ice Troll King.",
       "Use Protect from Melee while running to the east side cave entrance of the farthest north isle.",
@@ -150732,7 +150800,7 @@
      ]
     },
     {
-     "title": "=Suggested paths=",
+     "title": "Suggested paths",
      "steps": [
       "Head to the sheep pen north of Ardougne. Skills necklace to the Fishing Guild and run east or Combat bracelet to the Ranging Guild and run south, or Ardougne Teleport and run north.",
       "Head to Musa Point/the Karamja Volcano. Amulet of glory to Musa Point or Minigame Teleport to TzHaar Fight Pit.",
@@ -154000,6 +154068,7 @@
    "route": [
     {
      "title": "Starting out",
+     "items": "30 Coins",
      "steps": [
       "Talk to Prince Itzla Arkan at the Teomat to start the quest. Dialogue: option 1",
       "Talk to him again after the cutscene.",
@@ -154022,6 +154091,7 @@
     },
     {
      "title": "The First Trial",
+     "items": "Five empty inventory slots",
      "steps": [
       "Use the key to open the south-eastern gate, open the chest to receive a book and scrap of paper",
       "Open the south-western chest with a keyword. The solution is different for each player.",
@@ -154061,6 +154131,7 @@
     },
     {
      "title": "The Final Trial",
+     "items": "Four empty inventory slots",
      "steps": [
       "Fight Prince Itzla.",
       "Talk to Forebearer Janus.",
@@ -157330,6 +157401,7 @@
    "route": [
     {
      "title": "Penguin spotting",
+     "items": "10 Oak planks (unnoted), 10 steel nails, a hammer and a spade. (Note: Followers are not allowed.)",
      "steps": [
       "Talk to Larry by the penguin cage in the Ardougne Zoo. (If talking to Larry with all of the items in your inventory, Larry will automatically take you to the iceberg if you select you are ready) Dialogue: \"Okay, why not?\"",
       "Talk to Larry again. Dialogue: \"Yes, I have all the materials.\", \"Yes\""
@@ -157356,6 +157428,7 @@
     },
     {
      "title": "Clockwork penguin",
+     "items": "A regular plank, a steel bar OR a clockwork mechanism, and a piece of silk, access to a Crafting table 3 or better in a POH.",
      "steps": [
       "Go to your POH and use your Crafting table 3 to turn your steel bar into a clockwork mechanism. Dialogue: \"Clockwork mechanism\"",
       "Click on the table again and select clockwork toy and then clockwork penguin. Dialogue: \"Clockwork toy\", \"Clockwork penguin\"",
@@ -157381,6 +157454,7 @@
     },
     {
      "title": "Incognito",
+     "items": "Clockwork suit, mission report, and Ring of Charos(a) or a raw cod",
      "steps": [
       "Talk to Larry in Fred the Farmer's sheep pen in Lumbridge.",
       "Talk to the penguins who are disguised as a sheep.",
@@ -157395,6 +157469,7 @@
     },
     {
      "title": "Intelligence",
+     "items": "Clockwork suit. Already bring: 5 feathers, Swamp tar, Mahogany plank, Leather.",
      "steps": [
       "Go back to Fred the Farmer's sheep pen.",
       "Use the tuxedo-time option on Larry.",
@@ -157446,6 +157521,7 @@
     },
     {
      "title": "'Berg bards",
+     "items": "Mahogany plank, Leather (not hard leather), and Cowbells",
      "steps": [
       "Use the tuxedo-time option on Larry and re-enter the outpost.",
       "Talk to the KGP Agent by the control panel at the end of the main hall.",
@@ -159378,6 +159454,7 @@
    "route": [
     {
      "title": "Starting out",
+     "items": ". Recommended: Weight-reducing clothing and stamina potions, a teleport to Rellekka, Draynor Village, Dramen or Lunar staff, food for next part unless banking.",
      "steps": [
       "Talk to Burntmeat located in the Troll Stronghold kitchen (stairs to the south after entering). Dialogue: \"Yes, I'll take your quest.\", \"Okay.\", or Dialogue: \"Carry on\", \"Yes, I'll take your quest.\", \"Okay.\" if boosts are being used.",
       "Talk to My Arm located by the herb patch on the roof of the Troll Stronghold (ladder up to the west or Agility shortcut). Dialogue: \"I'm doing another quest for Burntmeat.\", \"Wolfbone said we should go by sea.\"",
@@ -159388,6 +159465,7 @@
     },
     {
      "title": "Troll Diplomacy",
+     "items": "Any pickaxe and rope (both obtainable during this part), Mining and Agility level boost (if necessary). Recommended: Weight-reducing clothing and stamina potions, a teleport to Draynor Village (at least 2 teleport uses, such as an amulet of glory(2)), food for failing obstacles.",
      "steps": [
       "Attempt to mine the cave entrance (do not use your boost yet if you brought one)",
       "Climb up the rockslides nearby (boosting to 68 Agility if necessary), and use a rope on the tree.",
@@ -159436,6 +159514,7 @@
     },
     {
      "title": "Matricide",
+     "items": "Combat equipment (preferably Ranged), food and potions as they can hit through Prayer, Old Man's coffin",
      "steps": [
       "Return to Weiss by travelling with Larry's boat.",
       "Go through the cave entrance.",
@@ -159448,6 +159527,7 @@
     },
     {
      "title": "A New Leader",
+     "items": "Bucket",
      "steps": [
       "Talk to My Arm.",
       "Talk to the Wise Old Man, and then Snowflake. Dialogue: \"What do you want with goat dung?\"",
@@ -163605,6 +163685,7 @@
    "route": [
     {
      "title": "Starting out",
+     "items": "650 coins, ashes, blood rune, bones, 6 molten glass, 12 magic logs, charcoal and 6 steel bars.",
      "steps": [
       "Talk to Asgarnia Smith in the Bedabin camp by the magic carpet with at least one inventory slot free. Dialogue: \"Do you have any quests?\", \"Yes, I'll help you.\"",
       "Go to the Digsite Exam Centre and talk to Terry Balando. Dialogue: \"Ask about the Desert Treasure quest.\"",
@@ -163620,6 +163701,7 @@
     },
     {
      "title": "Smoke diamond",
+     "items": "tinderbox, facemask (Slayer Helmet works) or gas mask, combat gear, food, and ice gloves or water spells or Dwarven cannon.",
      "steps": [
       "Equip your facemask and enter the Smoke Dungeon west of Pollnivneach and east of the mirrors",
       "Light the 4 standing torches, one in each corner of the dungeon, and open the chest in the centre to get the key before any of the torches burns out.",
@@ -163634,6 +163716,7 @@
     },
     {
      "title": "Shadow diamond",
+     "items": "20+ lockpicks, antipoison, food, 5,000 coins, magic combat equipment, Prayer/Super restores to combat the Prayer drain. Note: Tiles by the general store in the Bandit camp will unnote any items for a small fee, and nearby bandits can be pickpocketed for Antipoison and lockpicks.",
      "steps": [
       "Talk to Rasolo outside the house south of Baxtorian Falls. Dialogue: \"Ask about the Diamonds of Azzanadra\", \"Yes\"",
       "Go to the most southern tent in the Bandit camp. Bring antipoison, food, and 20+ lockpicks (you can bring noted ones and coins to exchange with Tiles in Bandit camp's general store, 5 coins for each lockpick) (For ironmen, note that both lockpicks and antipoisons may be pickpocketed from the Bandits in the vicinity).",
@@ -163650,6 +163733,7 @@
     },
     {
      "title": "Ice diamond",
+     "items": "runes to cast fire spells to unfreeze the Trolls after killing Kamil, any sweet food (from Troll child's list), spiked boots (get these from Dunstan with a pair of climbing boots and an iron bar), climbing boots or Trollheim Teleport, enough food and combat equipment to kill 5 Ice Trolls and Kamil. Prayer and restore/super restore/menaphite remedy potions highly recommended.",
      "steps": [
       "Give your sweet food to the Troll child north-west of Trollheim by right-clicking and using the cake on the troll child.",
       "Talk to the Troll child. Dialogue: \"Yes\"",
@@ -163668,6 +163752,7 @@
     },
     {
      "title": "Blood diamond",
+     "items": "Silver bar, spice, garlic powder (or garlic and pestle and mortar), food, prayer potions, and (after Entrana!) combat equipment. Means of travel to Draynor is also helpful.",
      "steps": [
       "Talk to Malak in the Canifis pub. Dialogue: \"I am looking for a special Diamond...\", \"Yes\", \"How can I kill Dessous?\"",
       "Travel to the Draynor Sewer and give Ruantun a silver bar for a silver pot.",
@@ -163691,6 +163776,7 @@
     },
     {
      "title": "The Ancient Pyramid",
+     "items": "all four diamonds. Recommended: weight-reducing gear, stamina potion, energy potion, antipoison, prayer potions and high-healing food.",
      "steps": [
       "Go south-east of Eblis and place a diamond in each of the pyramid's obelisks.",
       "Enter the pyramid from the top.",
@@ -168490,6 +168576,7 @@
    "route": [
     {
      "title": "Starting out",
+     "items": "a cat",
      "steps": [
       "Talk to Gertrude. Dialogue: option 1",
       "Talk to Phingspet or Grimesquit in the Varrock Sewers.",
@@ -168499,6 +168586,7 @@
     },
     {
      "title": "Jimmy Dazzler – The Mansion",
+     "items": "a cat, 3 free inventory space",
      "steps": [
       "Talk to Jimmy Dazzler in the house west of the Ardougne pub.",
       "Read the directions to arrive at the mansion. Dialogue: option 1",
@@ -168531,6 +168619,7 @@
     },
     {
      "title": "Hooknosed Jack – The Warehouse",
+     "items": "a cat, 8 fish (recommended), a catspeak amulet (not required if Dragon Slayer II is completed), 4 pieces of cheese, a bucket of milk, marrentill, and unicorn horn dust, along with either rat poison OR kwuarm, red spiders eggs and an empty vial to make rat poison",
      "steps": [
       "Talk to Hooknosed Jack in South-east Varrock near the Varrock rat pits manhole. He will make you the rat poison.",
       "Run south to the abandoned building and climb up the ladder.",
@@ -168551,6 +168640,7 @@
     },
     {
      "title": "Smokin' Joe",
+     "items": "a cat, a catspeak amulet (not required if Dragon Slayer II is completed), a pot, weeds, and a tinderbox",
      "steps": [
       "Head to Keldagrim (trapdoor in north-western part of Grand Exchange, or minigame teleport to Blast Furnace.)",
       "Talk to Smokin' Joe east of the Keldagrim mining shop in east Keldagrim. Dialogue: \"I could help you.\"",
@@ -168563,6 +168653,7 @@
     },
     {
      "title": "The Face and Felkrash",
+     "items": "a cat, a catspeak amulet (not required if Dragon Slayer II is completed)",
      "steps": [
       "Head to Port Sarim",
       "Climb down the nearby manhole to enter the rat pits",
@@ -168572,6 +168663,7 @@
     },
     {
      "title": "Charming the rats",
+     "items": "a snake charm, and 101 coins (51 coins with the Ring of Charos(a).) Note: If you have more than 101 coins in your inventory Ali will ask for all of your money unless you have the Ring of Charos(a)",
      "steps": [
       "Head to Ali (or Badir) the Snake Charmer in Pollnivneach (just south of the pub).",
       "Put a coin in his pot and talk to him. must ask about charming Dialogue: \"I want to talk to you about animal charming.\", \"What if I offered you some money?\", \"Forget about it, I don't care.\", \"Walk away slowly\", \"Stop\"",
@@ -170257,6 +170349,7 @@
    "route": [
     {
      "title": "Starting out",
+     "items": "2 beers",
      "steps": [
       "Talk to Commander Veldaban in Keldagrim, just west of the bank. This will begin a cutscene (note: If you click the east side of the bridge directly as the cutscene begins your avatar will migrate east during the cutscene). Dialogue: \"Very interested!\", \"Yes.\", \"Sounds like just the job for me!\"",
       "Buy 3 beers from the pub south of the drunken dwarf's house if you don't have them already. Dialogue: \"I'd like a beer please.\", \"Pay.\"",
@@ -170266,6 +170359,7 @@
     },
     {
      "title": "Getting the seeds",
+     "items": "a random item (see full guide for details), beer, Dwarven stout (spawns on the table)",
      "steps": [
       "Speak to the rowdy dwarf outside the East Keldagrim pub, he will request a random item. Get it and bring it to him. (If you buy it at the Grand Exchange, use the free minecart transport north-west in the GE.)",
       "Travel to the tunnel under White Wolf Mountain (Optional: Buy White Wolf Mountain ticket (100 coins) from Keldagrim Cart Conductor to travel to the White Wolf Mountain tunnel. Use the south minecart track.)",
@@ -170277,6 +170371,7 @@
     },
     {
      "title": "Planting the crops",
+     "items": "rake, Kelda seeds, seed dibber",
      "steps": [
       "Go to the \"Kelda Hops Patch\" just south-east of the bank. Speak with Rind The Gardener, or you will receive a message that you should ask for permission before using the patch.",
       "Plant the kelda seeds (there is a rake south of the patch).",
@@ -170286,6 +170381,7 @@
     },
     {
      "title": "Brewing",
+     "items": "2 buckets of water, 2 barley malts, kelda hops, empty beer glass, and ale yeast or a pot and 25 coins",
      "steps": [
       "Go upstairs in the East Keldagrim pub.",
       "If you did not bring ale yeast, buy ale yeast from Blandebir for 25 coins (empty pot spawn can be found near the vat). Dialogue: \"Do you have any spare ale yeast?\", \"That's a good deal - please fill my pot with ale yeast for 25GP.\"",
@@ -170317,7 +170413,7 @@
      }
     },
     {
-     "title": "=Room 1=",
+     "title": "Room 1",
      "steps": [
       "Search the box.",
       "Use the dwarven machinery.",
@@ -170329,31 +170425,31 @@
      ]
     },
     {
-     "title": "=Room 2=",
+     "title": "Room 2",
      "steps": [
       "Listen to the conversation, crawl to the other side, and leave."
      ]
     },
     {
-     "title": "=Room 3=",
+     "title": "Room 3",
      "steps": [
       "Complete the puzzle in the same manner as the first one."
      ]
     },
     {
-     "title": "=Room 4=",
+     "title": "Room 4",
      "steps": [
       "Search the crates and bookshelves until you've read 3 documents relating to the Red Axe, then continue into the next room."
      ]
     },
     {
-     "title": "=Room 5=",
+     "title": "Room 5",
      "steps": [
       "Complete the puzzle in the same manner as the previous ones."
      ]
     },
     {
-     "title": "=Room 6=",
+     "title": "Room 6",
      "steps": [
       "Watch the cutscene."
      ]
@@ -176454,6 +176550,7 @@
     },
     {
      "title": "Vampyric Espionage",
+     "items": "1,000 coins",
      "steps": [
       "Attempt to climb up the rubble west of the bank, within Ver Sinhaza.",
       "Speak to Harpert west of the bank and pay him 1,000 coins Dialogue: \"Fine, here's the money.\".",
@@ -176472,6 +176569,7 @@
     },
     {
      "title": "The myth of Serafina",
+     "items": "Combat equipment (melee recommended), food",
      "steps": [
       "Return to Safalaan using the method listed above and speak to him Dialogue: \"I do.\".",
       "Speak to Flaygian Screwte Dialogue: \"Anything to report?\", \"Why?\".",
@@ -176504,6 +176602,7 @@
     },
     {
      "title": "The legendary weapon",
+     "items": "Emerald, chisel, 3 air runes and 1 cosmic rune, and rod of Ivandis (very important, you must receive Flaygian's notes before you can reclaim the rod of Ivandis from Veliaf)!",
      "steps": [
       "Teleport to Burgh de Rott, and take the boat to Meiyerditch.",
       "Head to Old Man Ral's house in the centre of southern Meiyerditch. Enter the secondary Myreque base via the trapdoor in the north room.",
@@ -176520,6 +176619,7 @@
     },
     {
      "title": "The Taste of Hope",
+     "items": "Ivandis flail, melee combat equipment",
      "steps": [
       "Go to the Theatre of Blood (run east of Old Man Ral's house and go through the Ver Sinhaza castle walls) and speak to Kael Forshaw by the noticeboard.",
       "Defeat Ranis Drakan.",
@@ -181862,6 +181962,7 @@
    "route": [
     {
      "title": "Helping the fallen man",
+     "items": "3 Kinds of food, 6-7 of each, Seal of Passage.",
      "steps": [
       "Travel to Lunar Isle.",
       "Enter the mine in the north-east area of Lunar Isle.",
@@ -181891,6 +181992,7 @@
     },
     {
      "title": "Dream potion",
+     "items": "Goutweed, a hammer, a pestle and mortar, an astral rune, and a Seal of Passage.",
      "steps": [
       "Talk to the Oneiromancer at the Astral Altar for a dream vial. Dialogue: \"Cyrisus.\"",
       "(Optional) Change your spellbook as necessary if you wish to use magic in the final fight.",
@@ -181902,6 +182004,7 @@
     },
     {
      "title": "Dreamland",
+     "items": "Dream potion, good food, armour, weapon, a tinderbox, and to save a trip the Seal of Passage.",
      "steps": [
       "Light the Ceremonial Brazier in the dream hall building.",
       "Talk to Cyrisus. Dialogue: \"Yes, let's go!\"",
@@ -182861,7 +182964,7 @@
      }
     },
     {
-     "title": "= The stew =",
+     "title": " The stew ",
      "steps": [
       "Plant the potato, rosemary, and cabbage then use the Prayer to Brassica to fully grow the crops. Dennis suggests the patches in the farming guild.",
       "Harvest one potato, one rosemary, and three cabbage.",
@@ -182884,7 +182987,7 @@
      }
     },
     {
-     "title": "= The potion =",
+     "title": " The potion ",
      "steps": [
       "Speak with Allanna in the Farming Guild. Dialogue: \"I'm told you might have a book on brewing potions from cabbages?\" (Need to have completed 1 Farming contract to receive the book)",
       "Read the book.",
@@ -188309,6 +188412,7 @@
     },
     {
      "title": "Kharazi Jungle",
+     "items": "Radimus notes or 30 coins if lost, 3-5 papyrus, 1-3 charcoal, an axe, a machete, agility potion or summer pie (for boosting to 50 Agility). Recommended: Antipoison+",
      "steps": [
       "Head to the Kharazi Jungle, south of Shilo Village (fairy ring CKR or gnome glider to Karamja (aka Gandius) then cross the stepping stones towards the south-west). You will need to chop through the jungle bush. (You can get papyrus and charcoal from Shilo village General store, if needed)",
       "Note: The vanilla pod needed for Recipe for Disaster/Freeing Sir Amik Varze is accessible at this point. It is on the southern coast between the West and Middle sections of the jungle. Finish the mapping before leaving to save yourself a trip. You do not need to have started the subquest in order to pick the vanilla pod.",
@@ -188324,6 +188428,7 @@
     },
     {
      "title": "Sacred pool",
+     "items": "Radimus notes, lockpick, soul rune, mind rune, earth rune, 2 law runes (bring extra runes to avoid an extra trip if lost), opal, jade, red topaz, sapphire, emerald, ruby, diamond, 2 gold bars, hammer, at least 42 prayer points, sketch, a pickaxe, an axe, machete, bullroarer. You need at least 42 prayer points to attempt to enchant the golden bowl, so you may need to boost as failing causes you to lose prayer points. (If you are boosting mining with a Dwarven stout(m) bring a restore for the next gate - requiring 50 strength)",
      "steps": [
       "Use 2 gold bars on an anvil (barbarian anvils do not work) with a hammer to smith a golden bowl. You can fail this. You no longer need a hammer nor the sketch after this step.",
       "Use the bullroarer in Kharazi Jungle and have Gujuo enchant the bowl. Dialogue: \"Yes, I'd like you to bless my gold bowl.\"",
@@ -188344,6 +188449,7 @@
     },
     {
      "title": "Fighting Nezikchened",
+     "items": "Radimus notes, axe, machete, binding book, golden bowl, bullroarer, combat equipment; Prayer potions are highly recommended as prayer is drained at the start of the fight",
      "steps": [
       "Teleport out to prepare for the fight against Nezikchened, and return to the first room of the cave.",
       "Refill your bowl with sacred water, if needed. (Leaving the jungle has a chance to evaporate the water.)",
@@ -188365,6 +188471,7 @@
     },
     {
      "title": "Restoring the pool",
+     "items": "Radimus notes, ardrigal, snake weed, vial of water, means to cast any Charge Orb spell (double amount if choosing long/\"good\" path), an unpowered orb (two if choosing long/\"good\" path), blessed gold bowl, Yommi tree seeds, a lockpick, a rope, a pickaxe, combat equipment, food, prayer potion(s), Rune or Dragon axe (Any other axe will not work) and a machete. It is recommended to bring more than 1 lockpick if you can, in case you break it.",
      "steps": [
       "Using the map above, collect the ardrigal (search the large-leaved palm trees) and snake weed (search one of the marshy jungle vines) if extra were not obtained during Jungle Potion. Mix them with a vial of water for a bravery potion.",
       "Drink the potion now to save space. Prepare to go through the cave again. You do not need the SMELL runes.",
@@ -188411,6 +188518,7 @@
     },
     {
      "title": "Yommi tree & the final fight",
+     "items": "Yommi totem, Radimus notes, bullroarer, combat equipment, axe & machete (if you banked before fight) (You need the sacred water and seeds at this step since the totem isn't created yet.)",
      "steps": [
       "Skills needed: 45 Herblore (boostable) Use the germinated seeds on the fertile soil patch (8 steps north and 5 steps west of the pool). Note: It is possible to be unsuccessful when planting the seeds. Plant the seeds again until a sapling grows. If more seeds are needed, visit the cave and speak to Ungadulu for more.",
       "Once planted, the yommi bush will grow leaves. Use the sacred water on it and it will become an adult yommi tree.",
@@ -188441,6 +188549,7 @@
     },
     {
      "title": "Finishing up",
+     "items": "Gilded totem, Radimus notes",
      "steps": [
       "Talk to Radimus at the Legends Guild (fairy ring BLR) with the gilded totem AND Radimus notes.",
       "Talk to Radimus again in the main guild hall and select four skills for training.",
@@ -209279,6 +209388,7 @@
    "route": [
     {
      "title": "A disturbance in Rellekka",
+     "items": "Mirror shield, 650 coins+ if you still need 2 kegs of beer.",
      "steps": [
       "Buy 2 kegs of beer from Thora in the Longhall before you start the quest to save time later. (bank them when you have the chance to reduce weight while running around)",
       "Talk to Brundt in the Longhall to start the quest. Dialogue: \"Do you have any quests?\", \"Yes.\" or Dialogue: \"Do you have any quests?\", \"Yes.\"",
@@ -209293,7 +209403,8 @@
      ]
     },
     {
-     "title": "=Fremennik shield=",
+     "title": "Fremennik shield",
+     "items": "Rune thrownaxe and pet rock for option 3.",
      "steps": [
       "Obtain a Fremennik shield (this is not the tradeable Neitiznot shield)."
      ],
@@ -209306,7 +209417,8 @@
      }
     },
     {
-     "title": "=Lunar glass and V's sigil=",
+     "title": "Lunar glass and V's sigil",
+     "items": "Seal of Passage, molten glass, 100 astral runes, any pickaxe, hammer, and an amulet of glory for a fast teleport to a furnace.",
      "steps": [
       "Go to Baba Yaga on Lunar Isle to turn your molten glass into molten glass (i). Dialogue: option 3 or Dialogue: option 4 if using lunar spellbook and Ourania teleport is not unlocked.",
       "Head north-east of the town to Lunar Isle mine and mine stalagmites for 3 lunar ore.",
@@ -209322,7 +209434,8 @@
      }
     },
     {
-     "title": "=Polishing rock=",
+     "title": "Polishing rock",
+     "items": "Pet rock, Fishing rod, V sigil (e), Lunar glass, Ice gloves, Glassblowing pipe, Fremennik shield.",
      "steps": [
       "Head east of Rellekka to the Mountain Camp",
       "Follow the path north of the Mountain Camp and inspect the Large Geyser. Use your pet rock on the Geyser. Dialogue: \"It's for the good of the Province!\"",
@@ -209334,6 +209447,7 @@
     },
     {
      "title": "Basilisks in the Market",
+     "items": "V's shield, combat equipment, food, 2 kegs of beer (If you forgot to buy them at the quest start, buy them from Rasolo or on the Grand Exchange. Keg of beer from the table in the Longhall does not work.) You can go ahead and bring the recommended items for the next step as well.",
      "steps": [
       "Talk to Brundt south-east of Rellekka.",
       "Return to the Longhall and talk to Brundt again.",
@@ -209352,6 +209466,7 @@
     },
     {
      "title": "Island of Stone",
+     "items": "V's shield, combat equipment to fight Typhor (level 218) and The Jormungand (level 363), a one-handed weapon (must wield V's shield)",
      "steps": [
       "Speak with Brundt to explain the cave door puzzle.",
       "Solve the cave door puzzle (Mastermind).",
@@ -210604,7 +210719,8 @@
    ],
    "route": [
     {
-     "title": "=Heavy rod fishing=",
+     "title": "Heavy rod fishing",
+     "items": "Fishing bait or feathers, a knife",
      "steps": [
       "Talk to Otto Godblessed and ask him about heavy rod fishing. Dialogue: \"What can I learn about the use of a fishing rod?\"",
       "Search the barbarian bed to obtain a barbarian rod.",
@@ -210614,7 +210730,7 @@
      ]
     },
     {
-     "title": "=Barehanded fishing=",
+     "title": "Barehanded fishing",
      "steps": [
       "Talk to Otto Godblessed and ask him about barehanded fishing. Dialogue: \"Please teach me of your cunning with harpoons.\"",
       "Go to any fishing spot that requires a harpoon.",
@@ -210622,7 +210738,8 @@
      ]
     },
     {
-     "title": "=Lighting fires with a bow=",
+     "title": "Lighting fires with a bow",
+     "items": "Any standard bow made with logs, one set of oak logs",
      "steps": [
       "Talk to Otto Godblessed and ask him about firemaking. Dialogue: \"I'm ready for your firemaking wisdom. Please instruct me.\"",
       "Use the logs on the bow. See the table for skill requirements.",
@@ -210630,7 +210747,8 @@
      ]
     },
     {
-     "title": "=Pyre ships=",
+     "title": "Pyre ships",
+     "items": "Any woodcutting axe, some logs, and a tinderbox or suitable bow",
      "steps": [
       "Talk to Otto Godblessed and ask him about firemaking again. Dialogue: \"I have completed firemaking with a bow. What follows this?\"",
       "Kill mithril dragons until one of them drops a set of chewed bones (3/128 drop rate).",
@@ -210638,7 +210756,8 @@
      ]
     },
     {
-     "title": "=Barehanded planting=",
+     "title": "Barehanded planting",
+     "items": "Any seed (except grape seeds) that can be planted with a seed dibber (bring multiple in case you crush the first seed), 1 free Farming patch.",
      "steps": [
       "Talk to Otto Godblessed and ask him about farming. Dialogue: \"How can I use my strength in the ways of agriculture?\"",
       "Go to the farming patch and plant the seed you have.",
@@ -210646,7 +210765,8 @@
      ]
     },
     {
-     "title": "=Pot-smashing=",
+     "title": "Pot-smashing",
+     "items": "A spade, any sapling, 1 free Farming patch.",
      "steps": [
       "Talk to Otto Godblessed and ask him about farming again. Dialogue: \"Are there any other fist related farming activities I can learn?\"",
       "Go to the farming patch and plant the sapling you have.",
@@ -210655,6 +210775,7 @@
     },
     {
      "title": "Smithing",
+     "items": "Two bronze bars, two logs, and a hammer",
      "steps": [
       "Talk to Otto Godblessed and ask him about spears. Dialogue: \"Tell me more about the use of spears.\"",
       "Use one of the bronze bar and logs on the nearby barbarian anvil. Make only one bronze spear.",
@@ -210666,6 +210787,7 @@
     },
     {
      "title": "Herblore",
+     "items": "A normal attack potion (2 doses), roe, and a knife.",
      "steps": [
       "Talk to Otto Godblessed and ask him about herblore. Dialogue: \"What was that secret knowledge of herblore we talked of?\"",
       "Right-click \"Use\" the roe on the attack potion.",
@@ -229653,6 +229775,7 @@
     },
     {
      "title": "Chapter I",
+     "items": "Lemon, grapes, pestle and mortar, Translation book (if you kept it from The Grand Tree Quest), normal logs, no weapons or armour. Recommended: some magic logs (if you don't already have some in your balloon transport storage)",
      "steps": [
       "Go to Glough's house south-east of the Grand Tree and go upstairs, then climb the eastern tree.",
       "Right click and investigate the tree to receive a handkerchief.",
@@ -229677,6 +229800,7 @@
     },
     {
      "title": "Chapter II",
+     "items": "ninja monkey greegree or ancient gorilla greegree, m'speak amulet, monkey talisman (or 1,000 coins), light source. Tank path also requires: slash weapon, pickaxe, plank. Recommended: Food, Dramen Staff, antipoison, combat equipment, super combat, stamina, and prayer potions.",
      "steps": [
       "Go to Ape Atoll (CLR, one of the two Ape Atoll Teleports or via the gliders used in the first quest).",
       "Equip your monkey/gorilla greegree and use the agility shortcuts as a monkey to climb the vine down to the village.",
@@ -229697,7 +229821,7 @@
      }
     },
     {
-     "title": "= On the agility path: =",
+     "title": " On the agility path: ",
      "steps": [
       "If you fail an obstacle and receive a message '...this route feels wrong', you have to take the other path instead.",
       "You will come across areas throughout the agility path that contain Dodgy Ground, such as at the start of the path. The trick here is to only walk on the tiles that do NOT appear cracked, since otherwise you will fall down. These are fairly easily distinguishable as the \"cracked ground\" tiles look as if they have slightly darker cracks in the shape of an \"X\" on each tile, while the safer tiles look smooth and uncracked.",
@@ -229711,7 +229835,7 @@
      ]
     },
     {
-     "title": "= On the tank path: =",
+     "title": " On the tank path: ",
      "steps": [
       "You will need a slash weapon in order to cut webs, as well as a pickaxe to mine rocks blocking your path. It is not possible to fail slashing a web if that web is on the correct path.",
       "Pray ranged all the way until checkpoint 5. You will be attacked by both melee and ranged, but due to distance, melee attacks are less frequent.",
@@ -229739,7 +229863,7 @@
      }
     },
     {
-     "title": "= Combined part =",
+     "title": " Combined part ",
      "steps": [
       "For this part, pray melee if you fall down, and keep your prayer on after climbing up the rope to protect from the three monkeys walking around above.",
       "Follow the path that doesn't give a message that this route feels wrong.",
@@ -229767,7 +229891,7 @@
      }
     },
     {
-     "title": "='Convincing' the leaders=",
+     "title": "'Convincing' the leaders",
      "steps": [
       "Teleport to Trollheim using standard spellbook teleport or stony basalt and enter the Troll Stronghold.",
       "Go south-west of the entrance into the room with Kob.",
@@ -229802,7 +229926,7 @@
      }
     },
     {
-     "title": "=The airship platforms=",
+     "title": "The airship platforms",
      "steps": [
       "Navigate your way through the maze without being caught by the ninja monkeys. You will need to pick up 6 satchels, fill them with explosives, then use them in 6 different locations. Any explosives that have already been placed will remain even if caught.",
       "Go back to the boat, you can get caught to make it faster.",
@@ -229841,6 +229965,7 @@
     },
     {
      "title": "Chapter IV",
+     "items": "Weapon and armour to defeat tortured and demonic gorillas, food and prayer potions. Recommended: Slayer ring teleport, an emergency teleport.",
      "steps": [
       "Talk to King Narnode in the Grand Tree.",
       "Talk to Nieve. If you ever lose Nieve, she will be at the front doors of the Grand Tree. Dialogue: \"Talk about Monkey Madness II.\", \"Yes.\"",
@@ -229854,6 +229979,7 @@
     },
     {
      "title": "Chapter V",
+     "items": "Weapon and armour to fight Glough, food and prayer potions. Recommended: An emergency teleport.",
      "steps": [
       "Go to the next room and attack Glough until he moves on to the next room. He can be safespotted in this first room.",
       "In this second room, lure Glough back to the first room and hug the north wall two squares past the divot to safespot him with ranged/magic (because praying ranged does not protect you) until he moves on to the next room.",
@@ -232080,6 +232206,7 @@
    "route": [
     {
      "title": "Starting off",
+     "items": "Pickaxe, gear for killing a level 100 monster. Recommended: Amulet of glory, digsite pendant.",
      "steps": [
       "Talk to Alec Kincade outside the Myths' Guild (spirit tree to Feldip Hills) to start the quest. Dialogue: \"How can I gain access to the Guild?\", \"Yes.\"",
       "Talk to Dallas Jones at the Karamja pub at Musa Point. The fastest way there is amulet of glory to karamja, alternativley to take the boat from Port Sarim. Dialogue: \"Yes I know it well.\"",
@@ -232114,6 +232241,7 @@
     },
     {
      "title": "To Lithkren!",
+     "items": "8 oak planks, 10 swamp paste, at least 12 nails, a hammer and a saw.",
      "steps": [
       "Bring 8 oak planks, 10 swamp paste, 12 nails (more may be needed as you may bend them), a hammer, and a saw to the west side of the island (on the coast just south-west of the \"Mushroom Meadow\" Magic Mushtree) and build a rowboat.",
       "Talk to Dallas Jones and board the boat. Dialogue: \"I'm ready.\"",
@@ -232126,6 +232254,7 @@
     },
     {
      "title": "Bob the Cat",
+     "items": "Catspeak amulet (e). Recommended: Quick transportation to Sophanem.",
      "steps": [
       "Find Bob the Cat with your Catspeak amulet (e) and talk to him. You may choose to world hop at the Catherby archery shop to find him quickly.",
       "Talk to the Sphinx in Sophanem. Dialogue: \"Ask the Sphinx for help with Bob's memories.\""
@@ -232138,6 +232267,7 @@
     },
     {
      "title": "Robert the Strong",
+     "items": "Seal of Passage, 1 astral rune, a hammer, a pestle and mortar, goutweed, dream vial, a tinderbox, melee gear (keep gear in the bank until lighting the brazier to save run energy).",
      "steps": [
       "Bring your seal of passage and make sure you have 1 free inventory space! Note: You can still use the bank run by 'Bird's-Eye' Jack without the seal; however, it is needed to speak to the Oneiromancer.",
       "Head to Lunar Isle and talk to the Oneiromancer. Dialogue: \"Bob's memories.\", \".Yes.\"",
@@ -232168,7 +232298,8 @@
      ]
     },
     {
-     "title": "=Karamja key piece=",
+     "title": "Karamja key piece",
+     "items": "Food to survive traps, prayer potions to keep prayer on for long amounts of time, Machete, any axe Note: Players with 79 Agility (boostable) can access a vine shortcut into the Kharazi Jungle without needing an axe or machete. Recommended: Bring plenty of food and stamina potions as well as at least one prayer potion! Take the gnome glider to Karamja or bring 200 coins for the Brimhaven cart ride. You can also teleport to the Gem Mine beneath Shilo Village using Karamja Gloves 3 or 4.",
      "steps": [
       "Head to the south-eastern coast of the Kharazi Jungle and down the staircase into the maze. Turn off Auto Retaliate.",
       "Navigate to the centre of the maze and take the key piece.",
@@ -232185,7 +232316,8 @@
      }
     },
     {
-     "title": "=Morytania key piece=",
+     "title": "Morytania key piece",
+     "items": "Ghostspeak amulet, a dragonstone, 2 molten glass, glassblowing pipe, chisel, and a spade. Recommended: Ectophial, amulet of glory or Draynor Manor tab, plenty of food (and filled druid pouches if you have not lit the fire of dehumidification), stamina potion.",
      "steps": [
       "Talk to Reldo in the Varrock Castle library. Dialogue: \"Ask about Tristan.\"",
       "Search the second bookcase from the north on the west side of the central row (see this image).",
@@ -232206,7 +232338,8 @@
      }
     },
     {
-     "title": "=Ungael key piece=",
+     "title": "Ungael key piece",
+     "items": "Ranged gear, dragonfire and venom protection, food, and prayer. Recommended: Crumble Undead runes, toxic blowpipe, salve amulet(ei), super antifire potion, anti-venom+, ranging potion, prayer potion, karambwans and dark crabs or similar high healing foods.",
      "steps": [
       "Ask Brundt the Chieftain in Rellekka about the dragonkin fortress. Dialogue: \"Ask about the dragonkin fortress.\" or Dialogue: \"Ask about the dragonkin fortress.\" if you don't own a Seal of Passage or Dialogue: \"Ask about the dragonkin fortress.\" if you haven't started the Fremennik Exiles quest, whichever refers to the fortress.",
       "Prepare for a fight with Vorkath. See Vorkath/Strategies for recommended setups.",
@@ -232240,7 +232373,8 @@
      }
     },
     {
-     "title": "=Kourend key piece=",
+     "title": "Kourend key piece",
+     "items": "Food, light source, gear to protect from high level skeletons.",
      "steps": [
       "Enter the crypt whose entrance is found in the southern part of the Graveyard of Heroes. Follow the dirt path south to a small building.",
       "Head to the bottom of the crypt and inspect the tomb to find the puzzle.",
@@ -232260,7 +232394,8 @@
      }
     },
     {
-     "title": "=Reforging the key=",
+     "title": "Reforging the key",
+     "items": "The 4 dragon key pieces, hammer, ancient key, 3 casts of Fire Wave (21 fire runes, 15 air runes, 3 blood runes), any bow and Oak Logs (to complete Barbarian Firemaking). Recommended: Food, dragonfire protection, games necklace, digsite pendant.",
      "steps": [
       "Go to the Ancient Cavern (use a games necklace to teleport to Barbarian Outpost and run south to the whirlpool).",
       "Descend the stairs and run south to another set of stairs which lead to the mithril dragon area.",
@@ -232292,6 +232427,7 @@
     },
     {
      "title": "The Assault",
+     "items": "4 free inventory spaces, dragonfire protection, combat gear, plenty of food. Recommended: Antidote++, ranged gear, toxic blowpipe, super antifire potion, stamina potion, insulated boots.",
      "steps": [
       "Return to Rellekka and take the boat back to Ungael by speaking to Torfinn.",
       "Hold off the assault on your ship for 4 minutes.",
@@ -232330,7 +232466,8 @@
      }
     },
     {
-     "title": "=The Final Battle=",
+     "title": "The Final Battle",
+     "items": "Dragonfire protection (both shield and potion are required, super antifire potions do not provide full protection!), ranged gear. Recommended: Ruby bolts (e) or ruby dragon bolts (e), 3-4 super restore(4), ranging potion(4), high-healing food, stamina potion, one-click teleport. (TURN AUTO RETALIATE OFF IN ADVANCE as it is not really necessary for the fight and is likely to get you killed in the third phase). Thralls cannot be summoned in this fight.",
      "steps": [
       "Kill Galvek - he has four phases that have 300 hitpoints each."
      ],
@@ -234751,6 +234888,7 @@
    "route": [
     {
      "title": "The escape of Elena",
+     "items": "Steel full helm, Steel platebody, Steel platelegs, Red dye, Purple dye, Silk. Recommended: Stamina potion, West Ardougne Teleport.",
      "steps": [
       "Talk to Edmond, in the garden of the house north of the Flying Horse Inn in East Ardougne. Dialogue: \"Yes.\"",
       "Talk to King Lathas in Ardougne Castle. (He will not talk to you if you are wearing full mourner gear.)",
@@ -234776,6 +234914,7 @@
     },
     {
      "title": "Causing an insurrection",
+     "items": "Ardougne knight helm, Ardougne knight platebody, Steel platelegs or Ardougne knight platelegs, Mourner gear, Tinderbox.",
      "steps": [
       "Go to the Rehnison household in West Ardougne. It is on the north side of town, just west of the Mourner headquarters.",
       "Search the bed. Dialogue: \"Climb through it.\"",
@@ -234838,6 +234977,7 @@
     },
     {
      "title": "Visiting Baxtorian Falls",
+     "items": "Rope, Flowers or Irit leaf, Cabbage, Wine of Zamorak or Zamorak brew, Nature rune, Adamant chainbody, Black knife or Black dagger. Recommended: Teleport crystal, games necklace.",
      "steps": [
       "Go to the Waterfall Dungeon by boarding the log raft, using rope on the rock to the south, and finally using rope on the dead tree near the waterfall's edge to get to its entrance. [use games necklace to teleport to barbarian outpost for quick access to the waterfalls.]",
       "Go to the eastern room and search the northernmost crates for the key.",
@@ -234865,6 +235005,7 @@
     },
     {
      "title": "Preparing to enter Prifddinas",
+     "items": "Cadantine seed, Seed dibber, Hammer, Runite bar, Pickaxe, Pestle and mortar, Vial of water, Recommended: Antipoison, Teleport crystal (only if searching for Lord Amlodd before Lady Trahaearn)",
      "steps": [
       "Return to Lletya.",
       "Talk to Arianwyn.",
@@ -234890,6 +235031,7 @@
     },
     {
      "title": "Finding Lord Crwys and Lady Hefin",
+     "items": "An axe Recommended: Iorwerth camp teleport, teleport crystal, weight-reducing clothing.",
      "steps": [
       "Return to Lletya, and speak with Arianwyn.",
       "Speak with Baxtorian. Be sure you ask about how to find BOTH Lord Crwys and Lady Hefin or else the option to chop the tree and jump on the skipping stones will not appear. Dialogue: \"Lady Hefin\", \"Lord Crwys\"",
@@ -234900,6 +235042,7 @@
     },
     {
      "title": "Recovering the orb",
+     "items": "Recommended: Iorwerth camp teleport, teleport crystal, combat gear, food, potions.",
      "steps": [
       "Equip yourself with combat gear and go to the Iorwerth Camp.",
       "Enter the cave on the north side of camp, and slay the two guards within. You can trap the warrior behind the archer and kill them one at a time, taking no damage as long as you use the correct protection prayers.",
@@ -234915,6 +235058,7 @@
     },
     {
      "title": "Tracking down Ysgawyn",
+     "items": "Recommended: Iorwerth camp teleport, teleport crystal, combat gear, food, potions (drink 1 dose of antidote++ before leaving Lletya to save inventory space).",
      "steps": [
       "Speak with Elena near the pond. Dialogue: \"That's fair. Anyway, I wanted to ask you about Ysgawyn.\"",
       "Exit out of Lletya's entrance north-west.",
