@@ -14,7 +14,7 @@ import { questFactsJson, trainingMethodsJson as methodsJson, toolProgressionJson
 import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
 import { reasonFor } from './trainingText';
-import { purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
+import { atExchange, purchaseTripHours, toolUpgrade, upgradeXp, type ToolUpgrade } from './toolUpgrade';
 import { toolFamilyOf, toolUse } from '../items/toolTiers';
 import { doseNames } from '../items/doseKind';
 import { SKILLING, withOwnPickaxe } from './skillingRates';
@@ -972,7 +972,7 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
     ...best.method, upgrades: best.method.upgrades ?? combatUpgrades(best.method, skill, state, input, at => methodRate(best.method, skill, at, input)),
   } : undefined;
   // Reuse the method's acquisition allowance; a trip already needed for its kit is not charged twice.
-  const allowance = best ? Math.max(0, SETUP_HOURS - setupHours(best)) : SETUP_HOURS;
+  const allowance = atExchange(state) ? 0 : best ? Math.max(0, SETUP_HOURS - setupHours(best)) : SETUP_HOURS;
   const found = upgradeMethod ? toolUpgrade(upgradeMethod, (tool) => upgradeXp(tool, skill, mode, xpNow, methodXp, target), coinRate,
     (tool) => purchaseTripHours(best?.method.spot?.place, tool, input.prices, allowance)) : null;
   // Coins known (bag and bank) and short of the price: said, so the suggestion is not read as affordable. Unknown coins: nothing is said.

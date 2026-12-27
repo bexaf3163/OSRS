@@ -112,7 +112,7 @@ export function routeOf(wikitext: string): RouteSection[] {
     const carry = bullet ? null : /^\W*items? (required|needed|recommended)\b[^:]{0,30}:\W*(?:none\b\W*)?(.+)$/i.exec(plain(raw));
     if (carry && !/^none\W*$/i.test(carry[2]!)) {
       if (!out.length) out.push({ title: 'Walkthrough', steps: [] });
-      const section = out[out.length - 1]!, items = `${/recommended/i.test(carry[1]!) ? 'Recommended: ' : ''}${carry[2]!.trim()}`;
+      const section = out[out.length - 1]!, items = `${/recommended/i.test(carry[1]!) ? 'Recommended: ' : ''}${carry[2]!.replace(/^[.\s]+/, '').trim()}`;
       section.items = section.items ? `${section.items} ${items}` : items;
     }
     const text = plain(count('}}') > count('{{') ? body.replace(/\}\}[^{}]*$/, '') : body);

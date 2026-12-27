@@ -112565,7 +112565,7 @@
      "steps": [
       "Return and speak to Grish Dialogue: \"I found who's responsible for the Zogres being here.\". He will give you an Ogre gate key to access the Ceremonial chamber.",
       "Talk to Grish again \"There must be an easier way to kill these Zogres\" to learn how to equip Composite ogre bows Dialogue: option 2.",
-      "Prepare to fight Slash Bash (level 111). If you are using an comp ogre bow instead of Crumble Undead, follow the \"optional\" steps below."
+      "Prepare to fight Slash Bash (level 111). If you are using a comp ogre bow instead of Crumble Undead, follow the \"optional\" steps below."
      ]
     },
     {
@@ -159454,7 +159454,7 @@
    "route": [
     {
      "title": "Starting out",
-     "items": ". Recommended: Weight-reducing clothing and stamina potions, a teleport to Rellekka, Draynor Village, Dramen or Lunar staff, food for next part unless banking.",
+     "items": "Recommended: Weight-reducing clothing and stamina potions, a teleport to Rellekka, Draynor Village, Dramen or Lunar staff, food for next part unless banking.",
      "steps": [
       "Talk to Burntmeat located in the Troll Stronghold kitchen (stairs to the south after entering). Dialogue: \"Yes, I'll take your quest.\", \"Okay.\", or Dialogue: \"Carry on\", \"Yes, I'll take your quest.\", \"Okay.\" if boosts are being used.",
       "Talk to My Arm located by the herb patch on the roof of the Troll Stronghold (ladder up to the west or Agility shortcut). Dialogue: \"I'm doing another quest for Burntmeat.\", \"Wolfbone said we should go by sea.\"",

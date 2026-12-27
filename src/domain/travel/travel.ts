@@ -107,6 +107,8 @@ export const NET = netJson as unknown as {
 };
 
 const LOCATIONS = (locationsJson as unknown as { locations: Record<string, { x: number; y: number; plane: number; label: string; kind: string; quest?: string; members?: boolean }> }).locations;
+/** How far from the player a counter is still here (the Grand Exchange is 30 tiles across). */
+export const HERE_TILES = 20;
 /** Where tablets and runes are bought. */
 export const EXCHANGE: Point & { label: string } = { x: LOCATIONS['Grand Exchange'].x, y: LOCATIONS['Grand Exchange'].y, plane: 0, label: 'Grand Exchange' };
 /** The banks (free ones: a Members bank is only named by a spot): the nearest one is where a missing item is taken from. One upstairs (Lumbridge Castle's top floor) costs the climb as well. */

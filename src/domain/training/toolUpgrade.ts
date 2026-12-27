@@ -5,7 +5,8 @@ import type { PriceView } from '../market/quotes';
 import { isTaskHead } from '../items/gearRegistry';
 import { toolUse } from '../items/toolTiers';
 import { levelForXp, xpForLevel } from '../player/xp';
-import { EXCHANGE, TILES_PER_SECOND, dist, type Point } from '../travel/travel';
+import { EXCHANGE, HERE_TILES, TILES_PER_SECOND, dist, type Point } from '../travel/travel';
+import type { PlayerState } from '../player/playerState';
 import { BANK_SECONDS } from '../travel/bankTrip';
 import { isUnderground } from '../travel/map';
 import { toolReplacedAt, toolTierAt } from './stages';
@@ -65,6 +66,9 @@ export function toolUpgrade(m: TrainingMethod, xpFor: number | ((tool: string) =
   }
   return best;
 }
+
+/** A purchase costs no trip while the player stands at the exchange. */
+export const atExchange = ({ position }: PlayerState): boolean => position.known && position.value.plane === EXCHANGE.plane && Math.max(Math.abs(position.value.x - EXCHANGE.x), Math.abs(position.value.y - EXCHANGE.y)) <= HERE_TILES;
 
 /**
  * Hours to fetch a tool the exchange quotes: from the training spot on foot and back (the shared tile model at the planner's typical pace, one

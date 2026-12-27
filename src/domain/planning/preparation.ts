@@ -12,6 +12,7 @@ import { doseKind } from '../items/doses';
 import type { PurchaseFee } from '../items/purchaseCost';
 import type { CandidateAction, Minutes, PlanningSnapshot } from './contracts';
 import { perSpot } from './earn';
+import { HERE_TILES } from '../travel/travel';
 
 export interface PreparationInput {
   snapshot: PlanningSnapshot;
@@ -180,8 +181,6 @@ export function resolvePreparation(input: PreparationInput): CandidateAction | n
   return null;
 }
 
-/** How far from the player a counter is still "here" (the Grand Exchange is 30 tiles across). */
-export const HERE_TILES = 20;
 /**
  * What a later goal needs and this place sells: no trip of its own. Worn kit and food follow the levels of the day, so they wait. `coins`:
  * what the current goal leaves free; the rest must cover as much again, so that nothing nearer goes short.
