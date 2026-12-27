@@ -1,6 +1,5 @@
-// A concise current-step view of the existing preparation plan; full actions remain in Preparation.
+// What the step asks for now, one row per item with the way to get it, and the reward.
 // The list is the stage's own once the game confirms the line the player is on: what the quest used up earlier is folded away, not listed as missing.
-import type { ReactNode } from 'react';
 import type { Step } from '../../../types';
 import { useReadinessEngine } from '../../../state/readinessContext';
 import { useBridge } from '../../../state/bridge';
@@ -13,6 +12,7 @@ import { ItemIcon } from '../../reference/WikiDrawer';
 import { findLocalItem } from '../../../domain/items/localItem';
 import { formatGp } from '../../../domain/prep/shopping';
 import { ReadinessVerdictCard } from './ReadinessVerdict';
+import { Action, partOf } from './OneTripCard';
 
 const LABEL = { EQUIPPED: 'Equipped', INVENTORY: 'In your bag', BANK: 'Take from bank', MISSING: 'Missing', UNKNOWN: 'Not checked' };
 
@@ -21,16 +21,16 @@ function Row({ step, l, linked = true }: { step: Step; l: PrepLine; linked?: boo
   return (
     <li className={`quest-supply is-${l.where.toLowerCase()}`}>
       <span className="quest-supply-icon"><ItemIcon src={item?.iconUrl ?? findLocalItem(l.name)?.iconUrl} alt="" size={32} /></span>
-      <span className="quest-supply-name">{l.name}{lineAmount(l)}{l.marketPrice && <><br /><span className="muted small" title={l.marketPrice.detail}>{l.marketPrice.text}</span></>}</span>
-      <span className="quest-supply-state"><span aria-hidden="true">{l.where === 'UNKNOWN' ? '○' : l.where === 'MISSING' ? '!' : l.where === 'BANK' || l.equip && l.where === 'INVENTORY' ? '↗' : '✓'}</span> {l.equip && l.where === 'INVENTORY' ? 'Equip' : l.unnote ? 'Unnote at bank' : l.where === 'UNKNOWN' && !linked ? 'Bring' : LABEL[l.where]}</span>
+      <span className="quest-supply-name">{l.name}{lineAmount(l)}{l.marketPrice && <><br /><span className="muted small" title={l.marketPrice.detail}>{l.marketPrice.text}</span></>}
+        {l.action && l.where === 'MISSING' && <><br /><span className="small"><Action a={l.action} /></span></>}
+      </span>
+      <span className="quest-supply-state"><span aria-hidden="true">{l.where === 'UNKNOWN' ? '○' : l.where === 'MISSING' ? '!' : l.where === 'BANK' || l.equip && l.where === 'INVENTORY' ? '↗' : '✓'}</span> {l.equip && l.where === 'INVENTORY' ? 'Equip' : l.unnote ? 'Unnote at bank' : l.where === 'UNKNOWN' && !linked ? 'Bring' : partOf(l) ?? (l.where === 'BANK' && l.action?.label || LABEL[l.where])}</span>
     </li>
   );
 }
 
-/** The list of what the step (or the stage of the quest) asks for now, with the button that opens the whole preparation. */
-/** status: the step's verdict line (ring, Fix), shown at the top of this one panel instead of a card of its own above it. */
-/** statusAbove: a status line right above already names the readiness level, so the verdict card does not open with it again. */
-export function QuestSupplies({ step, onReview, status, statusAbove = false }: { step: Step; onReview?: () => void; status?: ReactNode; statusAbove?: boolean }) {
+/** The list of what the step (or the stage of the quest) asks for now. */
+export function QuestSupplies({ step }: { step: Step }) {
   const plan = useReadinessEngine().plan(step, { ahead: 0 });
   const scope = useStageScope(step);
   // Without RuneLite nothing can be checked: "Not checked" on every line says nothing, so the list is simply what to bring.
@@ -41,15 +41,14 @@ export function QuestSupplies({ step, onReview, status, statusAbove = false }: {
   const handled = (step.itemsRequired ?? []).filter(item => isOutOfStage(scope, item.nameEn));
   const unknown = lines.filter((l) => l.where === 'UNKNOWN').length;
   // Nothing to bring, no budget and no blocker: no empty box; Preparation stays one click away.
-  if (!all.length && !handled.length && plan.coins.need <= 0 && plan.blockers.length === 0) return status ? <>{status}</> : null;
+  if (!all.length && !handled.length && plan.coins.need <= 0 && plan.blockers.length === 0) return null;
   return (
     <section className="quest-panel quest-preparation">
       <header className="quest-panel-heading">
         <h3>{scope ? 'Needed for this stage' : `Prepare for this ${step.type === 'quest' ? 'quest' : 'step'}`}</h3>
         {linked && unknown > 0 && <span className="badge">{unknown} unverified</span>}
       </header>
-      {status}
-      <ReadinessVerdictCard step={step} noPill={!!status || statusAbove} />
+      <ReadinessVerdictCard step={step} noPill />
       {lines.length > 0 || plan.coins.need > 0 ? (
         <ul className="quest-supply-list">
           {lines.map((l) => <Row key={l.key} step={step} l={l} linked={linked} />)}
@@ -60,8 +59,6 @@ export function QuestSupplies({ step, onReview, status, statusAbove = false }: {
           </li>}
         </ul>
       ) : <p className="muted quest-empty">{scope ? 'Nothing more to bring for this stage.' : 'No preparation items listed for this step.'}</p>}
-      {/* On the step page the lock line above the action and the verdict already name what comes first. */}
-      {!status && plan.blockers.length > 0 && <ul className="quest-blockers">{plan.blockers.map((b) => <li key={b.label}>{b.label}</li>)}</ul>}
       {handled.length > 0 && (
         <details className="quest-handled">
           <summary>Used earlier in this quest · {handled.length}</summary>
@@ -72,28 +69,20 @@ export function QuestSupplies({ step, onReview, status, statusAbove = false }: {
           </li>)}</ul>
         </details>
       )}
-      {onReview && <button type="button" className="btn quest-review" onClick={onReview}>☷ Review preparation</button>}
     </section>
   );
 }
 
 export function QuestReward({ step }: { step: Step }) {
   if (!step.reward && (step.qp ?? 0) <= 0) return null;
+  // The quest points stand on their own line above the text.
+  const reward = step.reward?.replace(/^\d+ QP[,.]? ?/, '');
   return (
     <section className="quest-panel quest-reward">
       <h3>{step.type === 'quest' ? 'Quest reward' : 'Step reward'}</h3>
       {(step.qp ?? 0) > 0 && <p className="quest-qp"><span aria-hidden="true">✦</span> {step.qp} quest {step.qp === 1 ? 'point' : 'points'}</p>}
-      {step.reward && <p className="muted"><Inline text={step.reward} /></p>}
+      {reward && <p className="muted"><Inline text={reward} /></p>}
       <LampLine step={step} />
     </section>
-  );
-}
-
-export function QuestPreparation({ step, onReview, showReward = true }: { step: Step; onReview?: () => void; showReward?: boolean }) {
-  return (
-    <aside className="quest-sidebar" aria-label="Quest preparation and rewards">
-      <QuestSupplies step={step} onReview={onReview ?? (() => {})} />
-      {showReward && <QuestReward step={step} />}
-    </aside>
   );
 }

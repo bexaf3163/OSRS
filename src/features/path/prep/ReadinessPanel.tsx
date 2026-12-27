@@ -5,6 +5,7 @@ import type { Step } from '../../../types';
 import { useStore } from '../../../state/store';
 import { useBridge } from '../../../state/bridge';
 import { isClosed } from '../../../domain/quests/next-step';
+import { oncePerQuest } from '../../../domain/prep/prepRoute';
 import { STATUS_TEXT, type ReadinessAction, type RequirementStatus, type StepReadiness } from '../../../domain/readiness/readiness';
 import { useReadinessEngine } from '../../../state/readinessContext';
 import { useScopedReadiness } from '../../../state/hooks/useStageScope';
@@ -75,19 +76,16 @@ function Chain({ step }: { step: Step }) {
   );
 }
 
-/**
- * bare — the status line beside it already says "not everything is checked": that verdict is not repeated. A named problem (levels, items, coins, a quest)
- * always keeps its heading. itemsListed — a card above already lists the step's items with their state (the compact Bag tab): an item row here whose item
- * is on that list is not repeated; levels, quests and coins stay.
- */
-export function ReadinessPanel({ step, bare = false, itemsListed = false }: { step: Step; bare?: boolean; itemsListed?: boolean }) {
+/** Levels, quests and coins. The step's items stand in the list above with their state, so an item on it is not repeated here. */
+export function ReadinessPanel({ step }: { step: Step }) {
   const { progress } = useStore();
   const { navTarget, clearNav } = useBridge();
   const engine = useReadinessEngine();
   const r = useScopedReadiness(step);
   if (!r || isClosed(progress, step.id)) return null;
-  const listed = itemsListed ? engine.plan(step, { ahead: 0 }).lines.filter((l) => l.timing === 'NOW').map((l) => l.name.toLowerCase()) : [];
+  const listed = engine.plan(step, { ahead: 0 }).lines.filter((l) => l.timing === 'NOW').map((l) => l.name.toLowerCase());
   const shown = (x: RequirementStatus) => !(x.kind === 'item' && listed.some((n) => x.label.toLowerCase().startsWith(n)));
+  const problems = oncePerQuest(r.problems).filter(shown);
   if (r.goalMet && !r.problems.length) return <GoalMet step={step} r={r} />;
   if (!r.requirements.length) return null;
   const s = STATUS_TEXT[r.status];
@@ -95,7 +93,7 @@ export function ReadinessPanel({ step, bare = false, itemsListed = false }: { st
   const ok = r.requirements.filter((x) => x.state === 'OK' && shown(x));
   return (
     <section className={`readiness is-${r.status.toLowerCase()}`} aria-label="Step readiness">
-      {!(bare && r.status === 'UNKNOWN') && <p className="readiness-head" role="status"><Icon name={STATUS_ICON[r.status]} size={15} /> <strong>{s.text}</strong></p>}
+      {r.status !== 'UNKNOWN' && <p className="readiness-head" role="status"><Icon name={STATUS_ICON[r.status]} size={15} /> <strong>{s.text}</strong></p>}
       {detour && (
         // A detour: the in-game arrow leads for the preparation; when the item is in the bag (or you reach the place),
         // the plugin clears the target by itself, and the arrow returns to this step.
@@ -105,7 +103,7 @@ export function ReadinessPanel({ step, bare = false, itemsListed = false }: { st
         </p>
       )}
       <PrepRouteBlock step={step} />
-      {r.problems.some(shown) && <ul className="ready-list">{r.problems.filter(shown).map((x) => <Row key={`${x.kind}-${x.label}`} r={x} />)}</ul>}
+      {problems.length > 0 && <ul className="ready-list">{problems.map((x) => <Row key={`${x.kind}-${x.label}`} r={x} />)}</ul>}
       <Chain step={step} />
       {r.unknown.some(shown) && (
         <details className="ready-unknown">

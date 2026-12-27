@@ -65,7 +65,6 @@ main {
 .btn-ghost { border-color: transparent; background: none; color: var(--accent-ink); }
 .btn-ghost:hover { background: var(--accent-soft); }
 .btn-danger { background: var(--warn); border-color: var(--warn); color: var(--surface); }
-.btn-lg { min-height: 48px; }
 
 .link-btn { background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
 

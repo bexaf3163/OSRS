@@ -1,5 +1,4 @@
-// The step details by section (StepBody), used by the workspace tabs and by the all-in-one view.
-// The order: status → title → context (NPC, place) → items → actions → tips → completion.
+// The step details by section: one view of the Path workspace at a time.
 
 import { Fragment, useState, type ReactNode } from 'react';
 import type { Field, Step, StepItemRequirement } from '../../../types';
@@ -11,7 +10,6 @@ import { levelOf } from '../../../domain/persistence/progress';
 import { IconCheck, IconExternal, TYPE_LABEL } from '../../../ui/Icons';
 import { Inline } from '../../../ui/Inline';
 import { LevelInput } from '../../../ui/LevelInput';
-import { LampLine } from '../LampLine';
 import { StepImage } from './StepImage';
 import { StepMap } from '../../map/StepMap';
 import { InGamePanel } from '../InGamePanel';
@@ -21,12 +19,10 @@ import { BranchSuggestions } from '../BranchSuggestions';
 import { UpgradePrompt } from '../combat/UpgradePrompt';
 import { GearPrompt } from '../../gear/GearPrompt';
 import { ReadinessPanel } from '../prep/ReadinessPanel';
-import { ReadinessVerdictCard } from '../prep/ReadinessVerdict';
 import { OneTripCard } from '../prep/OneTripCard';
 import { useReadinessEngine } from '../../../state/readinessContext';
 import { StepTasks } from './StepTasks';
 import { StepTraining } from '../../skills/TrainingCard';
-import { StepStatus } from './StepStatus';
 import { ItemIcon, useWiki } from '../../reference/WikiDrawer';
 import { plural } from '../../../domain/text/format';
 import { LiveXp } from '../../../ui/LiveXp';
@@ -34,7 +30,6 @@ import { SubStepHero, SubStepItems, useSubStep } from './SubStepHero';
 import { QuestOverview } from '../QuestOverview';
 import { overviewOf } from '../../../domain/quests/subStep';
 import { CarryNote, LoadoutsCard } from '../RouteNotes';
-import { QuestPreparation } from '../prep/QuestPreparation';
 import { TravelTip } from '../prep/TravelTip';
 import { ItemMarketPrice } from '../prep/ItemMarketPrice';
 import { parseAmount } from '../../../domain/items/checklist';
@@ -88,18 +83,16 @@ function FieldRow({ field }: { field: Field }) {
   );
 }
 
-/** The four views of the Path workspace; without one, StepBody renders the whole card (the narrow list). */
 export type StepTab = 'steps' | 'prep' | 'travel' | 'details';
 
-/** The step details. nextId — which step opens after the mark (the caption on the button in the wide layout). tab — one view of the workspace. noAside — the workspace shows the preparation list in its own column, Steps does not repeat it. statusAbove — the verdict is on a status line above, so Preparation does not say it again. verdictShown — a panel above already shows the readiness verdict card (the compact Bag tab's QuestSupplies). */
-export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = false, noAside = false, statusAbove = false, noManual = false, verdictShown = false, mapShown = false }: { step: Step; onDone: (id: string) => void; nextId?: string; tab?: StepTab | 'safety'; onPrep?: () => void; safetyShown?: boolean; noAside?: boolean; statusAbove?: boolean; noManual?: boolean; verdictShown?: boolean; mapShown?: boolean }) {
-  const { progress, mode, setStep } = useStore();
+/** mapShown: the workspace already draws the map and the travel tip above this view. */
+export function StepBody({ step, tab, mapShown = false }: { step: Step; tab: StepTab | 'safety'; mapShown?: boolean }) {
+  const { progress, mode } = useStore();
   const qp = useQuestPoints();
   const { openNpc } = useWiki();
   const engine = useReadinessEngine();
   const recovering = engine.ctx.recovery?.stepId === step.id;
   const sub = useSubStep(step);
-  const status = progress.steps[step.id];
   const dependencyBlockers = blockersOf(step, progress, qp, engine.dependencies);
   const blockers = isClosed(progress, step.id) ? null : dependencyBlockers;
   const links = [
@@ -186,23 +179,7 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
     </Fragment>
   ));
 
-  // The cockpit: what to do now (the current sub-step and its items), with everything else folded away.
-  const hero = sub && (
-    <>
-      <SubStepHero step={step} sub={sub} />
-      <SubStepItems step={step} sub={sub} />
-    </>
-  );
-  const future = <Fold title="Future Preparation" hint="what to bring on the next steps"><OneTripCard step={step} /></Fold>;
   const nQuick = step.quickSteps?.length ?? 0;
-  const reference = (quick || (sub && how)) && (
-    <Fold title="Full Walkthrough Reference" hint={nQuick ? `${nQuick} ${nQuick === 1 ? 'step' : 'steps'}, for reference` : 'for reference'}>
-      {sub && where}
-      {sub && how}
-      {quick}
-    </Fold>
-  );
-
   // The critical field warnings ("Dangerous", "Attention", "Combat") are always visible, the other fields — in the details.
   const fieldsAll = step.fields ?? [];
   const fieldsWarn = fieldsAll.filter((f) => WARN_LABELS.has(f.label));
@@ -216,8 +193,6 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
       {mode === 'members' && step.membersAlternative && (
         <div className="plaque plaque-members"><Inline text={step.membersAlternative} /></div>
       )}
-      {step.reward && <p className="step-reward"><span className="muted">Reward: </span><Inline text={step.reward} /></p>}
-      <LampLine step={step} />
     </>
   );
 
@@ -263,157 +238,97 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
 
   const doneWhen = <div className="plaque plaque-done"><strong>Done when:</strong> <Inline text={step.doneWhen} /></div>;
 
-  const actions = (
-    <div className="actions">
-      {status === 'done'
-        ? <button type="button" className="btn" onClick={() => setStep(step.id, null)}>Remove the mark</button>
-        : <button type="button" className="btn btn-primary btn-lg" onClick={() => onDone(step.id)}><IconCheck /> Done{nextId && <span className="btn-next"> → {nextId}</span>}</button>}
-      {step.optional && (status === 'skipped'
-        ? <button type="button" className="btn" onClick={() => setStep(step.id, null)}>Return to the plan</button>
-        : status !== 'done' && <button type="button" className="btn" onClick={() => setStep(step.id, 'skipped')}>Skip</button>)}
-    </div>
-  );
-
-  if (tab) {
-    if (tab === 'safety') return <div className="workspace-safety">{warning}{fieldList(fieldsWarn)}</div>;
-    // Manual completion is a quiet, explicit action: the recommended action is the one at the top of the workspace.
-    const manual = (
-      <div className="manual-complete">
-        {status === 'done'
-          ? <button type="button" className="btn btn-ghost" onClick={() => setStep(step.id, null)}>Remove the mark</button>
-          : <button type="button" className="btn btn-ghost" onClick={() => onDone(step.id)}><IconCheck /> Mark as manually completed{nextId && <span className="btn-next"> → {nextId}</span>}</button>}
-        {step.optional && (status === 'skipped'
-          ? <button type="button" className="btn btn-ghost" onClick={() => setStep(step.id, null)}>Return to the plan</button>
-          : status !== 'done' && <button type="button" className="btn btn-ghost" onClick={() => setStep(step.id, 'skipped')}>Skip</button>)}
-      </div>
-    );
-    if (tab === 'steps') {
-      // A step without a walkthrough and without a current line has nothing for the walkthrough panel: it is not drawn as an empty box.
-      const walkthrough = !!sub || overviewOf(step).length > 0;
-      return (
-        <div className="step-details is-tab">
-          {!safetyShown && warning}
-          {!safetyShown && fieldList(fieldsWarn)}
-          {(walkthrough || !noAside) && <div className={walkthrough && !noAside ? "quest-workspace-grid" : "quest-workspace-grid is-single"}>
-            {walkthrough && <div className="quest-panel quest-walkthrough">
-              <QuestOverview step={step} sub={sub} />
-              {sub && <SubStepHero step={step} sub={sub} bare />}
-              {sub && <SubStepItems step={step} sub={sub} />}
-            </div>}
-            {!noAside && <QuestPreparation step={step} onReview={onPrep} showReward />}
-          </div>}
-          {!sub && !step.questStages && (recovering ? (
-            <details className="zen-more"><summary className="small">What to do on the step — after returning</summary>{how}</details>
-          ) : how)}
-          {/* No stage data and no live line: the quick path is the walkthrough itself, so it is open, not folded away as a reference. */}
-          {!walkthrough && quick && (
-            <section className="quest-panel quest-quick" aria-label="Walkthrough">
-              <h3 className="overview-title">Walkthrough</h3>
-              {quick}
-            </section>
-          )}
-          {doneWhen}
-          <CarryNote step={step} />
-          <StepTasks step={step} />
-          {walkthrough && (quick || (sub && how)) && (
-            <Fold title="Full walkthrough and dialogue" hint={nQuick ? `${nQuick} ${nQuick === 1 ? 'step' : 'steps'}, with detailed instructions` : 'for reference'}>
-              {sub && how}
-              {step.questStages && !sub && how}
-              {quick}
-            </Fold>
-          )}
-          {!step.questStages && !sub && !quick && !noAside && where}
-          {!noManual && manual}
-        </div>
-      );
-    }
-    if (tab === 'prep') {
-      return (
-        <div className="step-details is-tab">
-          {/* The status line above already says when nothing is checked, and the list below names every thing once. */}
-          {!verdictShown && <ReadinessVerdictCard step={step} />}
-          <ReadinessPanel step={step} bare={statusAbove && !recovering} itemsListed={verdictShown} />
-          <LoadoutsCard step={step} />
-          <CarryNote step={step} />
-          <StepTasks step={step} />
-          <OneTripCard step={step} inStatus plain nowShown={verdictShown} />
-          <StepTraining step={step} />
-          <UpgradePrompt step={step} />
-          <GearPrompt step={step} />
-          <FoodAdvice step={step} />
-          <BranchSuggestions step={step} />
-          {bring}
-          {/* "What you need" above names every item and its state once; the cards with where to get each one are a click away. */}
-          {(step.itemsRequired?.length || step.itemsRecommended?.length) ? (
-            <details className="zen-more item-sources">
-              <summary className="small">Where to get each item</summary>
-              {items}
-            </details>
-          ) : null}
-        </div>
-      );
-    }
-    if (tab === 'travel') {
-      return (
-        <div className="step-details is-tab">
-          {!mapShown && <TravelTip step={step} />}
-          {!mapShown && <StepMap step={step} />}
-          <InGamePanel step={step} />
-          <TravelPlan step={step} />
-        </div>
-      );
-    }
-    // details: rewards, requirements, sources, notes and the raw step data
+  if (tab === 'safety') return <div className="workspace-safety">{warning}{fieldList(fieldsWarn)}</div>;
+  if (tab === 'steps') {
+    // A step without a walkthrough and without a current line has nothing for the walkthrough panel: it is not drawn as an empty box.
+    const walkthrough = !!sub || overviewOf(step).length > 0;
     return (
       <div className="step-details is-tab">
-        {where}
-        <p className="small related-reference">
-          <span className="muted">Reference: </span>
-          <a href={hrefTo.reference('transport')}>Teleports, canoes and boats</a> · <a href={hrefTo.reference('plugins')}>RuneLite plugins</a> · <a href={hrefTo.reference('stuck')}>If you do not know what to do</a>
-        </p>
-        {metaRow}
-        {notes}
-        {requires}
-        {targets}
-        {(step.itemsRequired?.length || step.itemsRecommended?.length || image || fieldsRest.length > 0) && (
-          <Fold title="Items, details and fields" hint="the raw step data">
-            {items}
-            {image}
-            {fieldList(fieldsRest)}
+        {walkthrough && (
+          <div className="quest-panel quest-walkthrough">
+            <QuestOverview step={step} sub={sub} />
+            {sub && <SubStepHero step={step} sub={sub} bare />}
+            {sub && <SubStepItems step={step} sub={sub} />}
+          </div>
+        )}
+        {!sub && !step.questStages && (recovering ? (
+          <details className="zen-more"><summary className="small">What to do on the step — after returning</summary>{how}</details>
+        ) : how)}
+        {/* No stage data and no live line: the quick path is the walkthrough itself, so it is open, not folded away as a reference. */}
+        {!walkthrough && quick && (
+          <section className="quest-panel quest-quick" aria-label="Walkthrough">
+            <h3 className="overview-title">Walkthrough</h3>
+            {quick}
+          </section>
+        )}
+        {doneWhen}
+        <CarryNote step={step} />
+        <StepTasks step={step} />
+        {walkthrough && (quick || (sub && how)) && (
+          <Fold title="Full walkthrough and dialogue" hint={nQuick ? `${nQuick} ${nQuick === 1 ? 'step' : 'steps'}, with detailed instructions` : 'for reference'}>
+            {sub && how}
+            {step.questStages && !sub && how}
+            {quick}
           </Fold>
         )}
+        {!step.questStages && !sub && !quick && where}
       </div>
     );
   }
-
-    // "Zen": the current sub-step as a hero card, its items, the status in one line, the "Done" button and critical warnings.
-    // Everything else is folded: the future preparation, the full walkthrough, and "More".
+  if (tab === 'prep') {
     return (
-      <div className="step-details is-zen">
-        {!sub && where}
-        {warning}
-        {fieldList(fieldsWarn)}
-        {hero}
-        <StepStatus step={step} />
-        {!sub && (recovering ? (
-          // After a derailment "what to do on the step" comes later: first return. The text stays at hand but does not shout.
-          <details className="zen-more"><summary className="small">What to do on the step — after returning</summary>{how}</details>
-        ) : how)}
-        {doneWhen}
-        {actions}
-        {future}
-        {reference}
-        <details className="zen-more">
-          <summary className="small">More about the step</summary>
-          {metaRow}
-          {bring}
+      <div className="step-details is-tab">
+        <ReadinessPanel step={step} />
+        <LoadoutsCard step={step} />
+        <CarryNote step={step} />
+        <StepTasks step={step} />
+        <OneTripCard step={step} />
+        <StepTraining step={step} />
+        <UpgradePrompt step={step} />
+        <GearPrompt step={step} />
+        <FoodAdvice step={step} />
+        <BranchSuggestions step={step} />
+        {bring}
+        {/* "What you need" above names every item and its state once; the cards with where to get each one are a click away. */}
+        {(step.itemsRequired?.length || step.itemsRecommended?.length) ? (
+          <details className="zen-more item-sources">
+            <summary className="small">Where to get each item</summary>
+            {items}
+          </details>
+        ) : null}
+      </div>
+    );
+  }
+  if (tab === 'travel') {
+    return (
+      <div className="step-details is-tab">
+        {!mapShown && <TravelTip step={step} />}
+        {!mapShown && <StepMap step={step} />}
+        <InGamePanel step={step} />
+        <TravelPlan step={step} />
+      </div>
+    );
+  }
+  // details: rewards, requirements, sources, notes and the raw step data
+  return (
+    <div className="step-details is-tab">
+      {where}
+      <p className="small related-reference">
+        <span className="muted">Reference: </span>
+        <a href={hrefTo.reference('transport')}>Teleports, canoes and boats</a> · <a href={hrefTo.reference('plugins')}>RuneLite plugins</a> · <a href={hrefTo.reference('stuck')}>If you do not know what to do</a>
+      </p>
+      {metaRow}
+      {notes}
+      {requires}
+      {targets}
+      {(step.itemsRequired?.length || step.itemsRecommended?.length || image || fieldsRest.length > 0) && (
+        <Fold title="Items, details and fields" hint="the raw step data">
           {items}
           {image}
           {fieldList(fieldsRest)}
-          {notes}
-          {requires}
-          {targets}
-        </details>
-      </div>
-    );
+        </Fold>
+      )}
+    </div>
+  );
+  
 }

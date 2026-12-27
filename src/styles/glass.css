@@ -1,8 +1,8 @@
 /* ---------- Glass look (default; "Classic" in Settings turns it off, "Solid panels" turns the blur off) ---------- */
 /* Only tokens and surfaces: no layout and no content change. Every rule starts with :root:root. */
 
-/* The ring and the chip strip exist only in the glass look. */
-.ready-ring, .prep-strip { display: none; }
+/* The ring exists only in the glass look. */
+.ready-ring { display: none; }
 
 :root:root {
   --radius: 14px;
@@ -48,17 +48,6 @@
 :root:root .step-status.is-ready .ready-ring { --ring: var(--done); }
 :root:root .step-status.is-prep .ready-ring { --ring: var(--gold); }
 :root:root .step-status.is-blocked .ready-ring { --ring: var(--danger); }
-
-/* The chip strip in "What you need": the state is in the words and the colour. */
-:root:root .prep-strip { display: flex; flex-direction: column; gap: 8px; }
-.prep-strip-group { display: flex; flex-direction: column; gap: 4px; }
-.prep-strip-label { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.one-trip .prep-strip-chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; padding-left: 0; list-style: none; margin: 0; }
-.prep-pill { border: 1px solid var(--border); border-radius: 12px; padding: 4px 11px; font-size: 0.82rem; background: color-mix(in srgb, var(--text) 4%, transparent); }
-.prep-pill.is-ok { border-color: color-mix(in srgb, var(--done) 45%, transparent); color: var(--done); }
-.prep-pill.is-bank { border-color: color-mix(in srgb, var(--gold) 50%, transparent); color: var(--gold-ink); }
-.prep-pill.is-missing { border-color: color-mix(in srgb, var(--danger) 55%, transparent); color: var(--danger); }
-.prep-pill.is-unknown { border-style: dashed; color: var(--muted); }
 
 /* Solid panels: no blur, opaque surfaces (weak graphics, or taste). */
 @media (prefers-reduced-motion: reduce) { :root:root * { transition-duration: 0.01ms !important; } }

@@ -181,7 +181,7 @@ export function CockpitWorkspace({ step, suggested, onDone, nextId, prev, next, 
           <code className="la-chip step-id">{step.id}</code>
           {!!step.qp && <span className="la-chip">{step.qp} QP</span>}
           {step.membersOnly && <span className="la-chip">MEMBERS</span>}
-          {step.bondBranch ? <span className="la-chip">OPTIONAL · BOND BRANCH</span> : step.optional ? <span className="la-chip">OPTIONAL</span> : null}
+          {step.optional ? <span className="la-chip">OPTIONAL</span> : null}
           {suggested && !closed && <span className="la-chip la-e">CURRENT STEP</span>}
           {closed && <span className="la-chip">{status === 'skipped' ? 'SKIPPED' : 'DONE'}</span>}
         </div>
@@ -192,7 +192,7 @@ export function CockpitWorkspace({ step, suggested, onDone, nextId, prev, next, 
             <div className="quest-cursor-segments" aria-hidden="true">{stages.map((stage, i) => <span key={stage.at} className={i < stageIndex && !questInstruction?.peeking ? 'is-past' : i === stageIndex ? 'is-now' : ''} />)}</div>
           </section>
         )}
-        {recovery && <div className="cockpit-recovery"><StepStatus step={step} headline onPrep={openPrep} /></div>}
+        {recovery && <div className="cockpit-recovery"><StepStatus step={step} onPrep={openPrep} /></div>}
         {!recovery && (
           <div className="la-plaque">
             <div className="la-shield" aria-hidden="true">
@@ -203,7 +203,7 @@ export function CockpitWorkspace({ step, suggested, onDone, nextId, prev, next, 
             </div>
             <div>
               <b>READINESS</b>
-              <StepStatus step={step} headline noStart quiet onPrep={openPrep} />
+              <StepStatus step={step} onPrep={openPrep} />
             </div>
           </div>
         )}
@@ -215,13 +215,13 @@ export function CockpitWorkspace({ step, suggested, onDone, nextId, prev, next, 
             </div>
           </CurrentAction>
         </div>
-        <StepBody step={step} onDone={onDone} nextId={nextId} tab="safety" />
+        <StepBody step={step} tab="safety" />
         <div className="la-view" id="step-view-panel" role="tabpanel" aria-labelledby={`step-view-${view}`} hidden={view === 'wiki'}>
-          {view === 'steps' && <StepBody step={step} onDone={onDone} nextId={nextId} tab="steps" onPrep={openPrep} safetyShown noAside noManual />}
+          {view === 'steps' && <StepBody step={step} tab="steps" />}
           {view === 'prep' && (
             <>
               <QuestSupplies step={step} />
-              <StepBody step={step} onDone={onDone} nextId={nextId} tab="prep" onPrep={openPrep} safetyShown />
+              <StepBody step={step} tab="prep" />
             </>
           )}
           {view === 'travel' && (
@@ -233,13 +233,13 @@ export function CockpitWorkspace({ step, suggested, onDone, nextId, prev, next, 
                   <StepMap step={step} shownTarget={live ? target.worldPoint : null} mapRequest={mapRequest} onMapOpened={mapOpened} />
                 </section>
               )}
-              <StepBody step={step} onDone={onDone} nextId={nextId} tab="travel" onPrep={openPrep} safetyShown mapShown={Boolean(target)} />
+              <StepBody step={step} tab="travel" mapShown={Boolean(target)} />
             </>
           )}
           {view === 'details' && (
             <>
               <QuestReward step={step} />
-              <StepBody step={step} onDone={onDone} nextId={nextId} tab="details" onPrep={openPrep} safetyShown />
+              <StepBody step={step} tab="details" />
             </>
           )}
         </div>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allSteps, items } from '../../data';
 import { emptyProgress, withOwnedManual, withStep } from '../persistence/progress';
+import { oncePerQuest } from '../prep/prepRoute';
 import { contextOf, readinessOf, stepReadiness, type ReadinessInput } from './readiness';
 import { nearestBank } from '../travel/stepPlaces';
 import { buildPlayerState } from '../player/playerState';
@@ -85,6 +86,7 @@ describe('step readiness', () => {
     const missing = withQuests([]);
     expect(missing.problems).toContainEqual(expect.objectContaining({ kind: 'quest', label: 'Priest in Peril', source: 'game', state: 'MISSING' }));
     expect(missing.problems).toContainEqual(expect.objectContaining({ kind: 'step', label: expect.stringContaining('S8-01') }));
+    expect(oncePerQuest(missing.problems).filter((r) => r.label.includes('Priest in Peril'))).toHaveLength(1);
     const skipped = withStep(i.progress, 'S8-01', 'skipped');
     const met = withQuests(['Priest in Peril', 'The Restless Ghost'], skipped);
     expect(met.requirements.find(r => r.label === 'Priest in Peril')).toMatchObject({ state: 'OK', source: 'game' });

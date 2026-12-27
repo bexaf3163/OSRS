@@ -458,9 +458,11 @@ async function oneTrip(browser: Browser) {
   // The preparation of the next steps lives in the Preparation view of the workspace.
   await waitFor(page, '.one-trip', 5000);
   const trip = await text(page, '.one-trip');
-  expect(trip.includes('What you need') && trip.includes('Needed now') && trip.includes('Open the shopping list'), 'what you need: the "Needed now" list and a link to shopping');
-  expect(/ready \d+%/.test(trip) && trip.includes('critical'), 'what you need: the readiness in percent and the number of critical ones');
-  expect(trip.includes('missing') && /Buy|Take|Obtain|Earn/.test(trip), 'what you need: for each thing — what to do with it');
+  expect(trip.includes('The trip') && trip.includes('Open the shopping list'), 'the trip: the steps ahead and a link to shopping');
+  expect(/ready \d+%/.test(trip) && trip.includes('critical'), 'the trip: the readiness in percent and the number of critical ones');
+  const list = await text(page, '.quest-supply-list');
+  expect(list.includes('Missing') && /Buy|Take|Obtain|Earn|Free/.test(list), 'the step list: for each thing its state and what to do with it');
+  expect(await page.locator('#step-view-panel .readiness-verdict').count() === 1 && !trip.includes('Needed now'), 'Preparation: one verdict and one item list');
   if (process.env.UI_SHOTS) await page.locator('.one-trip').screenshot({ path: `${process.env.UI_SHOTS}/prep-plan-${width}.png` }).catch(() => {});
   if (process.env.UI_SHOTS) await page.screenshot({ path: `${process.env.UI_SHOTS}/step-prep-${width}.png` }).catch(() => {});
   expect(await noOverflow(page), 'one trip: no horizontal scrolling');

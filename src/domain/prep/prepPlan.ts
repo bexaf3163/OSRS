@@ -23,6 +23,7 @@ import { countWorn } from '../items/equipmentCount';
 import { carryOf, displayName, doseKind, shortText, takeFromBank } from '../items/doses';
 import { heldUnits } from '../player/heldUnits';
 import type { StepReadiness } from '../readiness/readiness';
+import { oncePerQuest } from './prepRoute';
 import { planSources, RECIPES } from './sourceRouter';
 import type { SourceOption, SourcePlan } from './sourceRouter';
 import { dist } from '../travel/travel';
@@ -556,7 +557,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
   const safety = safetyRulesOf(step).map(rule => rule.worn ? { ...rule,
     equipped: state.equipmentKnown ? countWorn(wornItemsOf(state), name => rule.names.some(variant => nameKey(variant) === nameKey(name))).count > 0 : null } : rule);
   const blockers = [
-    ...i.readiness.problems
+    ...oncePerQuest(i.readiness.problems)
       .filter((p) => p.hard && (p.kind === 'skill' || p.kind === 'quest' || p.kind === 'step' || p.kind === 'qp' || p.kind === 'mode'))
       .map((p) => ({ label: p.label, ...(p.detail ? { detail: p.detail } : {}) })),
     ...safetyBlockers(safety, lines),

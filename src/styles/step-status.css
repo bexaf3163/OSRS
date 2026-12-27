@@ -64,12 +64,6 @@ select option { background: var(--surface); color: var(--text); }
 .status-text { min-width: 0; }
 .status-actions { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .status-arrow { margin: 0; }
-.status-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
-.status-tab { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; }
-.status-tab:hover { color: var(--text); }
-.status-tab.is-active { color: var(--text); border-color: var(--border-strong); box-shadow: 0 0 0 1px var(--border-strong); font-weight: 600; }
-.status-panel { display: flex; flex-direction: column; gap: 8px; }
-.status-panel[hidden] { display: none; }
 .zen-more { border-top: 1px dashed var(--border); padding-top: 6px; }
 .zen-more > summary { cursor: pointer; color: var(--muted); }
 .zen-more[open] > summary { margin-bottom: 8px; }

@@ -37,11 +37,8 @@
 :root .modern-primary-nav > .btn { color:var(--on-accent); background:var(--accent); border-color:var(--accent); }
 .workspace-safety:empty { display:none; }
 .workspace-safety { margin:0 0 20px; }
-.quest-workspace-grid.is-single { grid-template-columns:minmax(0,1fr); }
-.quest-workspace-grid:empty { display:none; }
 .quest-quick { margin-block:4px 16px; }
 .quest-quick .quick-steps { margin:0; }
-.quest-workspace-grid:not(:has(> .quest-sidebar)) { grid-template-columns:minmax(0,1fr); }
 :root .cockpit .step-details { padding:0; }
 :root .cockpit .step-status { box-shadow:none; border:0; background:transparent; padding:12px 0; }
 :root .card, :root .training, :root .quest { box-shadow:none; border-radius:10px; }

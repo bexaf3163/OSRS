@@ -11,7 +11,6 @@ import { isOutOfStage, scopedPercent } from '../../../domain/quests/stageScope';
 import { useStageScope } from '../../../state/hooks/useStageScope';
 import { formatGp } from '../../../domain/prep/shopping';
 import { kgText } from '../../../domain/items/weight';
-import { prepChipGroups } from '../../../domain/prep/prepChips';
 import { bagCleanup, cleanupLine } from '../../../domain/prep/bagCleanup';
 import { BAG_SLOTS, lineAmount, unitsOf, type PrepPlan, type PrepAction, type PrepLine, type PrepWhere, type Supply } from '../../../domain/prep/prepPlan';
 import { NavigateButton } from '../../../ui/NavigateButton';
@@ -29,7 +28,7 @@ const SUPPLY: Record<Supply, string> = { ENOUGH: 'enough', LOW: 'low', CRITICAL:
 
 const countOf = (l: PrepLine) => lineAmount(l);
 
-function Action({ a }: { a: PrepAction }) {
+export function Action({ a }: { a: PrepAction }) {
   return (
     <span className="prep-action">
       {a.label}
@@ -40,7 +39,7 @@ function Action({ a }: { a: PrepAction }) {
 }
 
 /** Short of a part: "13 of 26" says more than "missing". */
-function partOf(l: PrepLine): string | null {
+export function partOf(l: PrepLine): string | null {
   const have = (l.have.bag ?? 0) + l.have.noted + (l.have.bank ?? 0);
   return l.where === 'MISSING' && have > 0 && l.count > have ? `${have} of ${unitsOf(l, l.count)}${l.have.bank ? ' (bank included)' : ''}` : null;
 }
@@ -98,24 +97,6 @@ export function RecoveryBanner({ step, rec }: { step: Step; rec: NonNullable<Pre
   );
 }
 
-/** The glass look: the same lines as chips by timing, at a glance; the full list with the actions stays below. Hidden in the classic look. */
-function ChipStrip({ plan }: { plan: PrepPlan }) {
-  const groups = prepChipGroups(plan);
-  if (!groups.length) return null;
-  return (
-    <div className="prep-strip" aria-label="Summary by timing">
-      {groups.map((g) => (
-        <div key={g.key} className="prep-strip-group">
-          <span className="prep-strip-label">{g.label}</span>
-          <ul className="prep-strip-chips">
-            {g.chips.map((c) => <li key={c.key} className={`prep-pill is-${c.state}`}>{c.text}</li>)}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function Section({ title, hint, lines }: { title: string; hint?: string; lines: PrepLine[] }) {
   if (!lines.length) return null;
   const known = lines.filter((l) => l.where !== 'UNKNOWN');
@@ -131,12 +112,8 @@ function Section({ title, hint, lines }: { title: string; hint?: string; lines: 
   );
 }
 
-/**
- * inStatus — the recovery mode is already shown above, in the step status (Zen): we do not repeat it here. plain — without the chip summary: the lines below
- * say the same. nowShown — a card above already lists this step's items with their state and the way to get them (the compact Bag tab): "Needed now" is not
- * repeated, the steps ahead stay.
- */
-export function OneTripCard({ step, inStatus = false, plain = false, nowShown = false }: { step: Step; inStatus?: boolean; plain?: boolean; nowShown?: boolean }) {
+/** The trip around the step: the next steps' items, coins, bag space and weight. The step's own items are in the list above it. */
+export function OneTripCard({ step }: { step: Step }) {
   const { progress } = useStore();
   const upgrade = useUpgradeRecommendation(step);
   const engine = useReadinessEngine();
@@ -166,9 +143,9 @@ export function OneTripCard({ step, inStatus = false, plain = false, nowShown = 
     </p>
   );
   return (
-    <section className="one-trip" aria-label="What you need">
+    <section className="one-trip" aria-label="The trip">
       <p className="readiness-head">
-        <strong>What you need</strong>
+        <strong>The trip</strong>
         <span className="muted"> — for {plan.stepIds.length} {plan.stepIds.length === 1 ? 'step' : 'steps'} ahead</span>
         {percent !== null && <span className={`prep-score is-${scope ? (percent === 100 ? 'ready' : 'not_ready') : score.verdict.toLowerCase()}`}> · ready {percent}%</span>}
       </p>
@@ -180,20 +157,12 @@ export function OneTripCard({ step, inStatus = false, plain = false, nowShown = 
           {score.unknown > 0 && <span className="prep-chip is-unknown">? not checked: {score.unknown}</span>}
         </p>
       )}
-      {!plain && <ChipStrip plan={plan} />}
-      {plan.recovery && !inStatus && <RecoveryBanner step={step} rec={plan.recovery} />}
       {quiet && <p className="small"><strong>All ready</strong> — you can go.</p>}
-      {plan.blockers.length > 0 && (
-        <ul className="small">
-          {plan.blockers.map((b) => <li key={b.label} className="prep-line is-missing p-critical"><span className="prep-where" aria-hidden="true"></span><strong>{b.label}</strong>{b.detail && <span className="muted"> — {b.detail}</span>}</li>)}
-        </ul>
-      )}
-      {!nowShown && <Section title="Needed now" lines={now} />}
       <Section title="Meanwhile" hint="will be needed in the next steps" lines={soon} />
       {byTheWay.length > 0 && (
         <p className="small prep-title"><strong>Along the way:</strong> <span className="muted">{byTheWay.map((l) => `${l.name}${countOf(l)}`).join(', ')} — no need to take them in advance</span></p>
       )}
-      {inStatus ? <FundingCard step={step}>{coinLine}</FundingCard> : coinLine}
+      <FundingCard step={step}>{coinLine}</FundingCard>
       {slots.over > 0 && (
         <p className="notice small" role="note">
           ⚠ <strong>It will not all fit at once:</strong> {slots.used} of {BAG_SLOTS} bag slots used, {slots.adding} more to take or collect — {slots.over}{' '}

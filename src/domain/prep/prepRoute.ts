@@ -62,13 +62,19 @@ function priorityOf(r: RequirementStatus): number {
   return 5;
 }
 
+/** A quest that the route also puts first takes one row: both rows lead to the same page. */
+export const oncePerQuest = (rows: RequirementStatus[]): RequirementStatus[] => {
+  const first = new Set(rows.flatMap((r) => r.kind === 'step' && r.action?.kind === 'link' ? [r.action.href] : []));
+  return rows.filter((r) => r.kind !== 'quest' || r.action?.kind !== 'link' || !first.has(r.action.href));
+};
+
 const taskId = (step: Pick<Step, 'trainingPhase'>, id: string) => step.trainingPhase ? `${id}@${step.trainingPhase}` : id;
 
 export function buildPrepRoute(r: StepReadiness, step: Pick<Step, 'id' | 'trainingPhase'>): PrepRoute {
   const tasks: PrepTask[] = [];
   const bank: RequirementStatus[] = [];
   const buy: RequirementStatus[] = [];
-  for (const p of r.problems) {
+  for (const p of oncePerQuest(r.problems)) {
     if (p.equip) {
       tasks.push({ id: `equip:${p.item}`, kind: 'equip', label: `Equip ${p.item}`, detail: p.detail, priority: 3, need: 'REQUIRED', urgency: 'NOW', from: [p] });
     } else if (p.state === 'BANK') {

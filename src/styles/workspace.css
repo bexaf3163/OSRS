@@ -12,11 +12,9 @@
 .journal-pane { display: flex; flex-direction: column; gap: 16px; }
 
 /* ---------- Clear Path: the step workspace ---------- */
-.quest-workspace-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .quest-panel { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-3); min-width: 0; }
 .quest-panel h3 { font-size: 1.125rem; font-weight: 650; }
 .quest-walkthrough { min-height: 380px; }
-.quest-sidebar { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .quest-panel-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
 .quest-supply-list { list-style: none; padding: 0; margin: 0; }
 .quest-supply { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
@@ -27,15 +25,12 @@
 .quest-supply-state > span { font-size: 1.25rem; }
 .quest-supply.is-inventory .quest-supply-state, .quest-supply.is-equipped .quest-supply-state { color: var(--done); }
 .quest-supply.is-missing .quest-supply-state, .quest-supply.is-bank .quest-supply-state { color: var(--warn); }
-.quest-review { width: 100%; margin-top: 16px; border-color: var(--accent-ink); color: var(--accent-ink); background: var(--accent-soft); }
 .quest-empty { padding-block: 16px; }
-.quest-blockers { padding-left: 20px; margin-top: 12px; color: var(--warn); font-size: 0.875rem; }
 .quest-reward { display: flex; flex-direction: column; gap: 14px; }
 .quest-qp { display: flex; align-items: center; gap: 14px; }
 .quest-qp > span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); font-size: 1.625rem; }
 .workspace { container-type: inline-size; }
 @container (max-width: 760px) {
-  .quest-workspace-grid { grid-template-columns: minmax(0, 1fr); }
   .quest-walkthrough { min-height: 0; }
 }
 @container (min-width: 850px) {
