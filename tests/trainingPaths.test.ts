@@ -154,7 +154,7 @@ describe('every start level gets a whole plan the route can walk', () => {
     const bad: string[] = [];
     for (let level = 1; level < 99; level += 7) {
       const advice = at(level), legs = advice.path;
-      if (!advice.best) { if (!/opens at level/.test(advice.reason)) bad.push(`${level}: ${advice.reason}`); continue; }
+      if (!advice.best) { if (!/opens at level|^Finish .+ first/.test(advice.reason)) bad.push(`${level}: ${advice.reason}`); continue; }
       // The forecast keeps today's Hitpoints (forecasting them reshuffled the Members route and broke the speed budget, 2.179.0),
       // so a plan from 10 Hitpoints may reach a foe it cannot fight safely there: that leg, and only that, stays untimed.
       if (advice.time === null && !legs.some((l) => !l.method.xph && l.method.npcNames?.length)) bad.push(`${level}: untimed`);

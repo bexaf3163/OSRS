@@ -92,6 +92,7 @@ export function opensLater(methods: readonly TrainingMethod[], level: number, mo
   const missing = (m: TrainingMethod) => m.needs?.flatMap((n) => n.type === 'quest' && questOf(state, n.quest) !== 'DONE' ? [n.quest] : []) ?? [];
   const next = methods.filter((m) => m.kind === 'method' && (m.from > level || missing(m).length) && (mode === 'members' || !m.members)).sort((a, b) => a.from - b.from)[0];
   const quests = next ? missing(next) : [];
+  if (next && next.from <= level) return `Finish ${quests.join(' and ')} first. The method after that is "${next.name}".`;
   return next ? `${next.name} opens at level ${next.from}${quests.length ? ` and needs ${quests.join(' and ')}` : ''}.` : null;
 }
 
