@@ -215,9 +215,7 @@ Rejected after measuring: deferred PathWide scroll, lazy pages, V8 code cache, d
 
 | Batch | Implemented behavior |
 |---|---|
-| 2.80.18–2.81.10 | Model-driven combat/gathering/processing with staged Optional training and per-recipe batches; Firemaking, Prayer, Runecraft and Superheat adapters; one followed-Skills lifecycle with explicit goals; complete Magic gear comparisons, physical tools, quest-XP alternatives, conservative account scope, carried versus worn capacity. |
-| 2.81.11–13 | Repaired maps, shared bank stock, one GE order per item, duplicate-step protection. |
-| 2.81.14–17 | F2P Cooking with burn charts, silver tiaras, furnace smelting, Firemaking partial batches, `pr-camdozaal`. |
+| 2.80.18–2.81.10 | Model-driven combat/gathering/processing with staged Optional training and per-recipe batches; Firemaking, Prayer, Runecraft and Superheat adapters; one followed-Skills lifecycle with explicit goals; complete Magic gear comparisons, physical tools, quest-XP alternatives, account scope. |
 
 Limits: fees are allowances; gathering competition, Forestry and Musa Point boat banking are approximations; altar timing assumes the supported exit model; food estimates are no survival guarantee. Alchemy, enchanting and splashing keep target/setup/budget safeguards.
 
@@ -226,12 +224,12 @@ Limits: fees are allowances; gathering competition, Forestry and Musa Point boat
 Kept: `planning/encounter/{setups,strategy}.ts` compares bounded preparations (`evaluateSetups` skips hopeless training); `executionStep` carries a fight's kit, `trainingStep` a training's step.
 
 - Ranking: total time; incomplete options executable-first, then least unmeasured XP, fewest unknowns, known minimum, own cost, never term text; confidence LOW. Even training joins single-skill ones. Objectives stay unless another is proven faster.
-- `authored/fightMechanics.json` feeds `fightEstimate.ts`: regeneration, drains, finishers, weapon multiplier, company, specials, protected attacks, bows (`ammo`: bolt effects), own `armour`, safespot or in-reach `spell`, protection prayer (or `leaves` styles), forms (`phases` share Hitpoints). Its `potions` count in any fight that carries one; `prayerPotions` keeps prayers on. `magicPlan.spellHit` (tier, bonus, weakness) rates training. `cannot` means train or upgrade. Protection keeps its slot, held first; quest kit is never advised; uncovered attacks stay UNKNOWN.
+- `authored/fightMechanics.json` feeds `fightEstimate.ts`: regeneration, drains, finishers, weapon multiplier, company, specials, protected attacks, bows (`ammo`: bolt effects; `bows` by Ranged level), own `armour`, safespot or in-reach `spell` (`turns` by colour), protection prayer (or `leaves` styles; `prayed`: one already trained, in hard fights), forms (`phases` share Hitpoints). Its `potions` count in any fight that carries one; `prayerPotions` keeps prayers on. `spares.ts` offers any kit a staff with the best spell or a crossbow; `fightNotes.ts` names them on the quest line. `magicPlan.spellHit` (tier, bonus, weakness) rates training. `cannot` means train or upgrade. Protection keeps its slot, held first; quest kit is never advised; uncovered attacks stay UNKNOWN.
 - Fresh account: worn pieces count as owned; melee methods unsafe at their Hitpoints are LOCKED.
 - `training/toolUpgrade.ts`: an axe/pickaxe saving counts until `toolReplacedAt`. `trainingKit.equipmentLine` states the tool/kit decision on Skills; F2P notes are one-line `F2P_PHASES` checkpoints, no Wiki rates. Weapons: one skill's XP.
 - Game line: engine's bank/drop choice; plaque shows the stamp alone. Closed optional quests are set aside (`setAsideQuests`); after all F2P quests, Path ranks `f2pCheckpoints` with Follow. One-step quests' stage checks point the game at the step. Path rows name unknown parts.
 
-Gear has bows/ranged armour; a worn bow (fitting arrows) fights via `rangedHit`, trains Ranged/Defence or takes the unlocked bow/strongest arrows; shots set arrows needed. Drops weigh cooking burns. Earning guides read the Wiki Details (`detailsOf`); F2P skill groups focus a checkpoint still ahead.
+Gear has bows/ranged armour; a worn bow (fitting arrows) fights via `rangedHit`, trains Ranged/Defence or takes the unlocked bow/strongest arrows; shots set arrows needed. Drops weigh cooking burns. Earning guides read `detailsOf`; F2P skill groups focus a checkpoint still ahead.
 
 Limits: armour by melee defence; Wiki bands for quest work, minus the prepared fight. `gate:f2p`: 24/24 quests, no checks, all turns timed. Later fights are proven by `encounterSetups`, a current one by its setup, priced with the cheapest training; long goals wait (`DELAY_SHARE`); protection follows training; QP/prerequisites are planner order; spawns lead one piece.
 
