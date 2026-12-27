@@ -145,6 +145,7 @@ final class PluginTick
 			{
 				WorldPoint before = plugin.lastPosition;
 				plugin.lastPosition = pos;
+				plugin.highlights.at = new int[]{pos.getX(), pos.getY(), pos.getPlane()};
 				// A jump of 20+ tiles in a tick is a teleport or respawn: the app turns on recovery mode.
 				if (before != null && plugin.server != null && plugin.config.shareStats()
 					&& MoveDetector.teleported(before.getX(), before.getY(), pos.getX(), pos.getY()))

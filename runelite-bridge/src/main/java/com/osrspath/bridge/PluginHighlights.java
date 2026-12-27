@@ -43,6 +43,12 @@ final class PluginHighlights
 		this.plugin = plugin;
 	}
 
+	/** Dozens of ore veins in one hall: more than this many, and only those within reach get an outline, for the eye and the frame rate. */
+	private static final int CROWD = 12;
+	private static final int CROWD_REACH = 8;
+	/** The player's tile, set when it changes. */
+	int[] at;
+
 	void rescan()
 	{
 		plugin.npcs.clear();
@@ -192,6 +198,10 @@ final class PluginHighlights
 	 */
 	boolean objectShown(TileObject o)
 	{
+		if (tooFar(o, plugin.objects.size(), at))
+		{
+			return false;
+		}
 		TargetStages.LineHighlight line = lineHl;
 		ActiveTarget step = plugin.target;
 		if (!line.objectIds.contains(o.getId()) || (step != null && step.getObjectIdSet().contains(o.getId())))
@@ -218,6 +228,11 @@ final class PluginHighlights
 			}
 		}
 		return true;
+	}
+
+	static boolean tooFar(TileObject o, int tracked, int[] at)
+	{
+		return at != null && tracked > CROWD && tileDistance(o, at) > CROWD_REACH;
 	}
 
 	private static int tileDistance(TileObject o, int[] ref)

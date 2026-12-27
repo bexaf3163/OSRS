@@ -41,6 +41,16 @@ public class ObjectShownTest
 	}
 
 	@Test
+	public void ofDozensOfOreVeinsOnlyThoseAtHandAreOutlined()
+	{
+		int[] at = {3750, 5660, 0};
+		TileObject near = object(1, 3755, 5662, 0), far = object(1, 3770, 5660, 0);
+		assertFalse(PluginHighlights.tooFar(near, 60, at));
+		assertTrue(PluginHighlights.tooFar(far, 60, at));
+		assertFalse("a few objects stay marked at any distance", PluginHighlights.tooFar(far, 8, at));
+	}
+
+	@Test
 	public void onlyTheNearestOfOneIdIsOutlined()
 	{
 		TileObject glough = object(LADDER, 2476, 3463, 0);
