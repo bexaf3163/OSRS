@@ -209,7 +209,7 @@ function withLoot(r: (ModelRate & { secondsPerKill: number }) | null, foe: strin
   const alch = (levelOf(state, 'magic') ?? 0) >= 55;
   const { secondsPerKill, ...rate } = r;
   // The method's own catalogue entry decides who may train there (members flag); here only the spot's facts are read.
-  const spot = spotsOf(true).get(foe);
+  const spot = spotsOf().get(foe);
   const each = spot?.guide ? guideDropValue(spot.guide, market.prices, market.restriction, alch) : spot?.sell ? dropValue(spot.sell, market.prices, market.restriction) : null;
   const trip = termsOf(foe).tripMinutes;
   const extra = each !== null && spot?.sell ? lootSecondsPerKill(each, trip ? (trip[0] + trip[1]) / 2 : 4.5, coinsPerMinute(market.prices, mode)) : null;

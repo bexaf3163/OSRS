@@ -68,11 +68,12 @@ export const TRAINER_LEVELS: Record<string, number[]> = Object.fromEntries(TRAIN
 export const GUARANTEED_DROPS: Record<string, string[]> = Object.fromEntries(TRAINER_SPOTS.map((t) => [t.foe, [...t.always]]));
 
 
-/** The spots of the trainers, as the registry writes them. Members spots only for members. */
-export function spotsOf(members: boolean): Map<string, Spot> {
+let spots: Map<string, Spot> | null = null;
+/** The spots of the trainers, as the registry writes them, built once. Callers only read them. */
+export function spotsOf(): Map<string, Spot> {
+  if (spots) return spots;
   const out = new Map<string, Spot>();
   for (const t of TRAINER_SPOTS) {
-    if (t.members && !members) continue;
     if (!t.place || !t.npcNames || !t.goal || !t.where) continue;
     out.set(t.foe, {
       foe: t.foe, name: t.name, place: { ...t.place }, npcNames: [...t.npcNames], goal: t.goal, where: t.where,
@@ -82,7 +83,7 @@ export function spotsOf(members: boolean): Map<string, Spot> {
       ...(t.specialMaxHit ? { specialMaxHit: t.specialMaxHit } : {}), ...(t.groupAggro ? { groupAggro: true } : {}), ...(t.prayer ? { prayer: t.prayer } : {}), ...(t.sell ? { sell: t.sell } : {}), ...(t.guide ? { guide: t.guide } : {}),
     });
   }
-  return out;
+  return spots = out;
 }
 
 import { bankTrip } from '../travel/bankTrip';
@@ -105,5 +106,5 @@ let terms: Record<string, SpotTerms> | null = null;
 /** spotTerms of every spot, computed once: the food plan and the estimate both use it, so they never disagree. Terms are facts
  * of a place (its bank trip, its respawn), so every spot has them; who may use a spot is decided where spots are offered. */
 export function termsFor(): Record<string, SpotTerms> {
-  return (terms ??= spotTerms(spotsOf(true)));
+  return (terms ??= spotTerms(spotsOf()));
 }

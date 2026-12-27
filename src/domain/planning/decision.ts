@@ -227,7 +227,8 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   // Every order still has the training for the later fights to do; fights share it, so only the longest one is added. Every order also
   // trains the choice's fight skills together: counted for the choice alone, short quests looked 8 h slower than Perilous Moons.
   const later = Math.max(0, ...scored.map(row => (row.estimate && row.value.ahead?.(row === chosen).shown) || 0));
-  const total = (row: typeof chosen, estimate = row.estimate) => estimate ? Math.round(estimate.typical + later - (chosen!.value.together?.(true) ?? 0)) : null;
+  const joint = chosen.value.together?.(true) ?? 0;
+  const total = (row: typeof chosen, estimate = row.estimate) => estimate ? Math.round(estimate.typical + later - joint) : null;
   // Outside the beam a row has only the one-step estimate, about 10% higher: next to the choice's lower one it read 80 h too slow.
   const gap = (row: typeof chosen) => {
     const both = row.followingObjectiveId && chosen!.followingObjectiveId;
