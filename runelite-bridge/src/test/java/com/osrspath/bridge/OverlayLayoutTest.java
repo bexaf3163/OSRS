@@ -755,7 +755,7 @@ public class OverlayLayoutTest
 							ActiveTarget.nonNull(f.getPray()).stream().filter(p -> !p.contains(",")).forEach(p -> prayers.put(p, ready));
 						}
 						StepGuide.View v = StepGuide.view(t, bag, null, null, 0, 0, 0, null, ss.getAt(), false, cur);
-						HudModel.Card c = HudModel.build(HudModelTest.with(HudModelTest.input(v, HudModelTest.quiet(), null), "fight",
+						HudModel.Card c = HudModel.build(HudModelTest.with(HudModelTest.with(HudModelTest.input(v, HudModelTest.quiet(), null), "notes", ActiveTarget.nonNull(t.getGuide().getNotes())), "fight",
 							FightRows.rows(fights, kit, ready ? kit : ItemCounts.EMPTY, prayers)));
 						for (int width : new int[]{LedgerGuide.WIDTH, LedgerGuide.MIN_WIDTH})
 						{

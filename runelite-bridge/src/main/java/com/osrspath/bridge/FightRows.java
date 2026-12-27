@@ -23,6 +23,10 @@ final class FightRows
 		{
 			out.add(Line.small(Icon.TRAIN, f.getFoe() + (f.getAbout() == null ? "" : ": " + f.getAbout()), Tone.TEXT)
 				.withHint("An estimate for one fight with your levels and this kit. Bring more food than it says."));
+			if (f.getTip() != null)
+			{
+				out.add(Line.small(Icon.DOT, f.getTip(), Tone.MUTED).withHint(f.getTip()));
+			}
 			for (String item : ActiveTarget.nonNull(f.getWear()))
 			{
 				boolean on = worn.count(null, item) > 0;

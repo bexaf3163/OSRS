@@ -25,6 +25,8 @@ export interface FightMechanics {
   attacks?: { label: string; maxHit: number; protection?: string; unprotected?: number }[];
   /** The route fights it from a spot it cannot reach, or behind a `prayer` that blocks all it does (Kolodion, whom only Magic hurts), with this spell: no damage taken, the casts its runes pay for. */
   safespot?: { spell: string };
+  /** Where its safespot is, for the card in the game. */
+  tip?: string;
   /** The spell is cast by turns with others (the Dagannoth Mother's colours): what the fight line calls them and the mean runes of a cast. */
   turns?: { label: string; runes: Record<string, number> };
   /** Cast with this combat spell in the foe's reach, so it still attacks (Mage Arena II's god spells): the casts the step's runes pay for. */

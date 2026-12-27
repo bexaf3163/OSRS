@@ -256,6 +256,8 @@ export interface StepGuidePayload {
   steps?: string[];
   /** Quest stages: the plugin reads the quest variable and shows only the current stage. */
   stage?: StagePayload;
+  /** The step's notes for the Advice tab (plugin 2.313.0 and later). */
+  notes?: string[];
 }
 
 export interface StagePayload {

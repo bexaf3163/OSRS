@@ -159,6 +159,10 @@ final class HudAdvice
 			out = new ArrayList<>(out.subList(0, ADVICE_SHOWN));
 			out.add(Line.small(Icon.NONE, "and " + more + " more in the OSRS Path panel", Tone.MUTED));
 		}
+		for (String n : in.getNotes())
+		{
+			out.add(Line.small(Icon.DOT, n, Tone.TEXT).withHint(n));
+		}
 		List<CleanupHint.Line> clean = v.getCleanup();
 		if (!clean.isEmpty())
 		{

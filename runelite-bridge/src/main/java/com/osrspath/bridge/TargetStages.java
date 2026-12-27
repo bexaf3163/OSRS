@@ -271,11 +271,13 @@ final class TargetStages
 		private List<String> pray;
 		/** "about 4 min, 8 Shark, hits up to 20"; null when the app has no estimate. */
 		private String about;
+		/** The step's note about the fight: a safespot or a special attack. */
+		private String tip;
 
 		static boolean bad(List<Fight> list)
 		{
 			return list != null && (list.size() > MAX || list.stream().anyMatch(f -> f == null || f.foe == null || f.foe.isEmpty() || tooLong(f.foe) || tooLong(f.cast)
-				|| tooLong(f.about) || badAlt(f.wear) || badAlt(f.pray)));
+				|| tooLong(f.about) || (f.tip != null && f.tip.length() > Guide.MAX_WHERE) || badAlt(f.wear) || badAlt(f.pray)));
 		}
 	}
 

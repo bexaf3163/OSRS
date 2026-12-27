@@ -48,6 +48,8 @@ export interface StageFight {
   pray?: string[];
   /** "about 4 min, 8 Shark, hits up to 20". */
   about?: string;
+  /** The step's own note about this fight: its safespot or special attack. */
+  tip?: string;
 }
 
 /** One pre-flight item. With an id only that exact item counts (the Draynor Manor cabbage has the name Cabbage too). */

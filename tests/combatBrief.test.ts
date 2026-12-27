@@ -19,12 +19,12 @@ describe('quest bosses: food and a potion dose as advice, the numbers in the tex
   ])('%s recommends one Strength potion(4) and says why', (id, text) => {
     expect(rec(id)).toContain('Strength potion(4) x1');
     expect(combat(id)).toMatch(text);
-    expect(combat(id)).toMatch(/Strength potion dose/);
+    expect(stepById.get(id)!.itemsRecommended!.find((i) => i.nameEn === 'Strength potion(4)')!.howToGet).toMatch(/One dose .*before the fight/);
   });
 
-  it('S4-01 and S4-02 are fought with the Adamant scimitar (Attack 30 from S3-08)', () => {
-    expect(combat('S4-01')).toMatch(/wield the Adamant scimitar/);
-    expect(combat('S4-02')).toMatch(/Wield the Adamant scimitar/);
+  // The plan picks the weapon for the player's level, so a fixed one in the note would contradict it.
+  it('the notes of S4-01 and S4-02 name no fixed weapon', () => {
+    expect(`${combat('S4-01')} ${combat('S4-02')}`).not.toMatch(/scimitar|sword|wield/i);
   });
 
   it('S3-03: food for the dark wizards, no potion for a 7 hit point demon', () => {

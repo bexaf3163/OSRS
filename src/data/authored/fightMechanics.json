@@ -70,6 +70,7 @@
     ]
   },
   "Barrelchest": {
+    "tip": "Safespot: walk back out of the church door and come in again. It cannot hit you there.",
     "url": "https://oldschool.runescape.wiki/w/Barrelchest",
     "safespot": { "spell": "Wind Blast" },
     "facts": [
@@ -87,6 +88,7 @@
     ]
   },
   "Evil spirit": {
+    "tip": "Safespot: behind the brewery's crates and barrels. It attacks only in melee.",
     "url": "https://oldschool.runescape.wiki/w/Evil_spirit",
     "safespot": { "spell": "Wind Blast" },
     "facts": [
@@ -152,6 +154,7 @@
     ]
   },
   "Black dragon": {
+    "tip": "Safespot: next to the entrance, just inside the corridor to the mine.",
     "url": "https://oldschool.runescape.wiki/w/Black_dragon",
     "attacks": [{ "label": "Dragonfire", "maxHit": 10, "protection": "Dragonfire", "unprotected": 50 }],
     "safespot": { "spell": "Water Blast" },
@@ -246,6 +249,7 @@
       ]
     },
     "Arrg": {
+      "tip": "Safespot: trap him behind the mountain wall to the west and stand by the fence.",
       "url": "https://oldschool.runescape.wiki/w/Arrg",
       "safespot": { "spell": "Fire Bolt" },
       "facts": [
@@ -363,6 +367,7 @@
       "facts": ["The wiki says Dad can be safespotted from the gate you entered through; Troll Stronghold fights him with Fire Bolt from there (combat audit S9-28)."]
     },
     "Nazastarool": {
+      "tip": "Safespot: keep the dolmen between you and each of his 3 forms.",
       "url": "https://oldschool.runescape.wiki/w/Nazastarool",
       "safespot": { "spell": "Fire Bolt" },
       "facts": ["The wiki says all three forms can be safespotted around the dolmen with Magic, Ranged or a halberd; Shilo Village fights them with Fire Bolt from there (combat audit S9-44)."]
@@ -378,6 +383,7 @@
       "facts": ["The wiki says the jaguar can be safespotted just north-east of the camp; Scrambled! fights it with Fire Bolt from there (combat audit S9-54)."]
     },
     "Red dragon (Scrambled!)": {
+      "tip": "Safespot: south-east of the eggs.",
       "url": "https://oldschool.runescape.wiki/w/Scrambled!",
       "safespot": { "spell": "Fire Bolt" },
       "facts": ["The wiki says the red dragon can be safespotted south-east of the eggs; Scrambled! fights it with Fire Bolt from there (combat audit S9-54)."]
@@ -738,6 +744,7 @@
       ]
     },
     "Keef": {
+      "tip": "Safespot: the tree west of the shortcut.",
       "url": "https://oldschool.runescape.wiki/w/Keef",
       "trip": true,
       "prayer": {
@@ -2065,6 +2072,7 @@
       "facts": ["It has Magic level 1 and no magic defence, so the estimate casts Fire Blast. It burrows away and comes back, which the estimate does not count (OSRS Wiki Dream Mentor)."]
     },
     "The Everlasting": {
+      "tip": "Safespot: directly west of the lectern on the north side of the arena.",
       "url": "https://oldschool.runescape.wiki/w/The_Everlasting",
       "trip": "Dream Mentor",
       "safespot": { "spell": "Fire Blast" },

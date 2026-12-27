@@ -119,7 +119,7 @@ public class HudModelTest
 
 	static HudModel.Input input(StepGuide.View v, Hud.State s, HudModel.Pace pace)
 	{
-		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null, Collections.emptyList(), Collections.emptyList(), null);
+		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null, Collections.emptyList(), Collections.emptyList(), null, Collections.emptyList());
 	}
 
 	static HudModel.Input with(HudModel.Input in, String field, Object value)
@@ -138,7 +138,8 @@ public class HudModelTest
 			field.equals("bankStale") ? (Boolean) value : in.isBankStale(),
 			field.equals("bankLoading") ? (Boolean) value : in.isBankLoading(),
 			field.equals("plannerAction") ? (String) value : in.getPlannerAction(), field.equals("fight") ? (List<HudModel.Line>) value : in.getFight(), field.equals("runs") ? (List<HudModel.Line>) value : in.getRuns(),
-			field.equals("first") ? (PrepEnvelope.DecisionRef.First) value : in.getFirst());
+			field.equals("first") ? (PrepEnvelope.DecisionRef.First) value : in.getFirst(),
+			field.equals("notes") ? (List<String>) value : in.getNotes());
 	}
 
 	/** The app's plan for the step: one line per item (name, where, priority, timing, supply). */

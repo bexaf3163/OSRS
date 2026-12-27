@@ -3,7 +3,7 @@ import type { Step } from '../../types';
 import { stepById } from '../../data';
 import type { FightEstimate } from '../combat/fightEstimate';
 import { toInGameTarget } from '../guide/inGameTarget';
-import { withFightNotes } from './fightNotes';
+import { stepNotes, withFightNotes } from './fightNotes';
 
 const fight = (name: string, how: Partial<FightEstimate>) => ({ foe: { name }, seconds: { mid: 240 }, food: { high: 8 }, foodName: 'Shark', worstHit: 20, unmodelled: [], ...how }) as FightEstimate;
 const lines = (step: Step) => step.questStages!.stages.flatMap((s) => s.do.map((l) => l.t));
@@ -36,6 +36,15 @@ it('the game gets the kit of the fight as rows, and the bag marks what it takes'
   expect(line.f).toEqual([{ foe: 'Giant Scarab', wear: ['Rune crossbow', 'Broad bolts'], pray: ['Protect from Missiles', 'Eagle Eye'], about: 'about 4 min, 8 Shark, hits up to 20' }]);
   expect(line.hl!.item).toEqual(expect.arrayContaining(['Rune crossbow', 'Broad bolts']));
   expect(line.t!.endsWith(line.fn!)).toBe(true);
+});
+
+it('a safespot is told first to a bow, last to a sword, and a boss keeps its own note', () => {
+  const tip = (how: Partial<FightEstimate>) => withFightNotes(stepById.get('S2-08')!, [fight('Count Draynor', how)]).questStages!.stages.flatMap((s) => s.do).find((l) => l.f)!.f![0]!.tip!;
+  expect(tip({ ammo: { bow: 'Rune crossbow', item: 'Broad bolts' } })).toMatch(/^Garlic .*safespot.*Count Draynor, level 34/i);
+  expect(tip({})).toMatch(/^Count Draynor, level 34.*safespot/i);
+  const maze = withFightNotes(stepById.get('S5-03')!, [fight('Melzar the Mad', {}), fight('Lesser demon', { spell: 'Water Strike' })]).questStages!.stages.flatMap((s) => s.do).flatMap((l) => l.f ?? []);
+  expect(maze.map(({ foe, tip: t }) => [foe, t!.slice(0, 20)])).toEqual([['Melzar the Mad', 'Level 43, hits up to'], ['Lesser demon', 'This is a magic figh']]);
+  expect(stepNotes(stepById.get('S3-02')!)).toEqual([expect.stringMatching(/^Disguise: Wear the iron chainbody/)]);
 });
 
 it('the game warns to eat on the line of the boss, not through the whole quest', () => {

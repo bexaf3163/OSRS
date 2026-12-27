@@ -2,7 +2,8 @@
 import type { QuestStageLine, StageFight, Step } from '../../types';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import type { FightEstimate } from '../combat/fightEstimate';
-import { hoursText } from '../text/format';
+import { clipText, hoursText } from '../text/format';
+import { stripMd } from '../text/md';
 import { SHORT_MAX, shortLine } from './shortText';
 
 const KILL = /^(kill|defeat|fight|beat|slay|attack)\b/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
@@ -20,8 +21,19 @@ function notesOf({ foe, spell, ammo, protect: prayer, boosts = [], spare }: Figh
   ];
 }
 
+/** The step's notes about its fight; a label that is a boss's name belongs to that boss. */
+const FIGHT_LABELS: ReadonlySet<string> = new Set(['Combat', 'Combat tactics', 'Magic from a safespot', 'Two ways', 'Fallback: safespot']);
+/** Notes the game does not repeat: its card lists what is required and what to bring. */
+const LISTED: ReadonlySet<string> = new Set(['Requirement', 'Requirements', 'Recommended', 'Rewards', 'Bring', 'Inventory', 'Equipment', 'Feature', 'Why pay', 'Bronze bar', 'Rope', 'Lesser demon', 'Melzar the Mad']);
+
+/** The step's other notes for the Advice tab of the game's card: "Important: ...". */
+export function stepNotes(step: Step): string[] {
+  const fields = (step.fields ?? []).filter(({ label }) => !FIGHT_LABELS.has(label) && !LISTED.has(label));
+  return [step.warning, ...fields.map(({ label, text }) => (label === 'Notes' ? text : `${label}: ${text}`)), step.proTip].flatMap((note) => (note ? [clipText(stripMd(note), 480)] : [])).slice(0, 8);
+}
+
 /** The same fights for the game's card, which marks what is worn and which prayer is on. Bosses fought with one kit share their rows. */
-function stageFights(fights: readonly FightEstimate[]): StageFight[] {
+function stageFights(step: Step, fights: readonly FightEstimate[]): StageFight[] {
   const kits = new Map<string, { kit: Omit<StageFight, 'foe' | 'about'>; of: FightEstimate[] }>();
   for (const e of fights) {
     const cast = FIGHT_MECHANICS[e.foe.name]?.turns?.label ?? e.spell;
@@ -30,11 +42,16 @@ function stageFights(fights: readonly FightEstimate[]): StageFight[] {
     const kit = { ...(wear.length ? { wear } : {}), ...(cast ? { cast } : {}), ...(pray.length ? { pray } : {}) }, key = JSON.stringify(kit);
     kits.set(key, { kit, of: [...(kits.get(key)?.of ?? []), e] });
   }
+  const fields = step.fields ?? [], general = fields.filter(({ label }) => FIGHT_LABELS.has(label));
   return [...kits.values()].map(({ kit, of }) => {
     const names = [...new Set(of.map((e) => e.foe.name.replace(/ \(.*\)$/, '')))], sum = (n: (e: FightEstimate) => number) => of.reduce((total, e) => total + Math.max(0, n(e)), 0);
     const food = sum((e) => e.food.high), hit = Math.max(...of.map((e) => e.worstHit));
     const about = [`about ${hoursText(sum((e) => e.seconds.mid) / 3600)}`, ...(food ? [`${food} ${of[0]!.foodName}`] : []), ...(hit ? [`hits up to ${hit}`] : [])];
-    return { foe: names.length > 2 ? `${names.length} fights` : names.join(' and '), ...kit, ...(of.some((e) => e.unmodelled.length || e.cannot) ? {} : { about: about.join(', ') }) };
+    const own = fields.filter(({ label }) => names.includes(label)), notes = own.length ? own : general, said = notes.map(({ text }) => text);
+    // A bow or a spell uses the safespot, so it is told first.
+    const spot = step.safespot && !own.length && !notes.some(({ label }) => label.includes('safespot')) ? [step.safespot] : [];
+    const tip = stripMd([...(kit.wear || kit.cast ? [...spot, ...said] : [...said, ...spot]), ...of.flatMap((e) => FIGHT_MECHANICS[e.foe.name]?.tip ?? [])].join(' '));
+    return { foe: names.length > 2 ? `${names.length} fights` : names.join(' and '), ...kit, ...(tip ? { tip: clipText(tip, 480) } : {}), ...(of.some((e) => e.unmodelled.length || e.cannot) ? {} : { about: about.join(', ') }) };
   });
 }
 
@@ -76,7 +93,7 @@ export function withFightNotes(step: Step, fights: readonly FightEstimate[]): St
   const about = foesByLine(step, fights.map((fight) => fight.foe.name));
   return { ...step, questStages: { ...step.questStages!, stages: stages.map((stage) => ({ ...stage, do: stage.do.map((line) => {
     const [text, ...dialogue] = line.t.split(' Dialogue:'), foes = about(line);
-    const fought = fights.filter((fight) => foes.includes(fight.foe.name)), f = stageFights(fought);
+    const fought = fights.filter((fight) => foes.includes(fight.foe.name)), f = stageFights(step, fought);
     if (!f.length) return line;
     // The game marks what this fight takes from the bag.
     const wear = [...new Set(f.flatMap((x) => x.wear ?? []))], marked = { ...line, f, ...(wear.length ? { hl: { ...line.hl, item: [...new Set([...(line.hl?.item ?? []), ...wear])] } } : {}) };

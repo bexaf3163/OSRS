@@ -258,6 +258,8 @@ final class HudModel
 		List<Line> runs;
 		/** Coins to earn or an item to fetch before this step ("Earn 9,100 gp: Smelting iron bars" is plannerAction); null for the step itself. */
 		PrepEnvelope.DecisionRef.First first;
+		/** The step's notes from the app: they close the Advice tab. */
+		List<String> notes;
 	}
 
 	/** The arrow's distance readout in the status line only when the target is farther than this (tiles): nearby it says nothing new. */

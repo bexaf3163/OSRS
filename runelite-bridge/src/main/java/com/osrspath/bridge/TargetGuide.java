@@ -19,6 +19,7 @@ final class TargetGuide
 	{
 		/** "Where to get it" can be longer than a usual label: a whole sentence from the route. */
 		static final int MAX_WHERE = 500;
+		private static final int MAX_NOTES = 8;
 
 		private List<GuideItem> items;
 		private List<GuidePlace> places;
@@ -26,6 +27,8 @@ final class TargetGuide
 		List<String> steps;
 		/** Quest stages by a game variable: what to do and where to go right now. null means the step has no stages. */
 		Stage stage;
+		/** The step's notes for the Advice tab (since 2.313.0). */
+		private List<String> notes;
 
 		/** What the stage needs: its own list, else the step's items whose last use is not behind it. */
 		List<GuideItem> itemsAt(TargetStages.StageStep cur)
@@ -53,6 +56,10 @@ final class TargetGuide
 				{
 					return "list too long";
 				}
+			}
+			if (notes != null && (notes.size() > MAX_NOTES || notes.stream().anyMatch(n -> n == null || n.length() > MAX_WHERE)))
+			{
+				return "invalid notes";
 			}
 			for (String s : nonNull(steps))
 			{
