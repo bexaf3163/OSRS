@@ -7923,11 +7923,11 @@
       "x": 2808,
       "y": 3672,
       "plane": 0,
-      "label": "The Mountain Camp east of Rellekka (to access the camp, see below)"
+      "label": "The Mountain Camp east of Rellekka"
     },
     "npc": {
       "nameEn": "Hamal the Chieftain",
-      "location": "The Mountain Camp east of Rellekka (to access the camp, see below)",
+      "location": "The Mountain Camp east of Rellekka",
       "floor": "Ground floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Hamal_the_Chieftain"
     },

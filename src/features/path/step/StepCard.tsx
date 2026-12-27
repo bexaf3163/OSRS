@@ -169,15 +169,20 @@ export function StepBody({ step, tab, mapShown = false }: { step: Step; tab: Ste
   const image = step.imageUrl && <StepImage src={step.imageUrl} caption={step.imageCaption} />;
 
   const parts = step.questStages?.route?.length ? step.questStages.route : [{ title: '', steps: step.quickSteps ?? [] }];
-  const quick = !!step.quickSteps?.length && parts.map((part, p) => (
-    <Fragment key={p}>
-      {parts.length > 1 && <h4 className="subhead">{part.title}</h4>}
-      {part.items && <p className="muted small">For this part: <Inline text={part.items} /></p>}
-      <ol className="quick-steps" start={1 + parts.slice(0, p).reduce((n, before) => n + before.steps.length, 0)}>
-        {part.steps.map((q, i) => <li key={i}><Inline text={q} />{part.notes?.[i] && <ul className="quick-notes">{part.notes[i].map((note, n) => <li key={n}><Inline text={note} /></li>)}</ul>}</li>)}
-      </ol>
-    </Fragment>
-  ));
+  // Lines such as "see the table on the Wiki" need the way there.
+  const pictures = step.quickGuideUrl && / on the Wiki|see the Wiki/.test(JSON.stringify(parts)) && step.quickGuideUrl;
+  const quick = !!step.quickSteps?.length && <>
+    {parts.map((part, p) => (
+      <Fragment key={p}>
+        {parts.length > 1 && <h4 className="subhead">{part.title}</h4>}
+        {part.items && <p className="muted small">For this part: <Inline text={part.items} /></p>}
+        <ol className="quick-steps" start={1 + parts.slice(0, p).reduce((n, before) => n + before.steps.length, 0)}>
+          {part.steps.map((q, i) => <li key={i}><Inline text={q} />{part.notes?.[i] && <ul className="quick-notes">{part.notes[i].map((note, n) => <li key={n}><Inline text={note} /></li>)}</ul>}</li>)}
+        </ol>
+      </Fragment>
+    ))}
+    {pictures && <p className="small"><a href={pictures} target="_blank" rel="noopener noreferrer">Pictures and tables: quick guide on the Wiki <IconExternal /></a></p>}
+  </>;
 
   const nQuick = step.quickSteps?.length ?? 0;
   // The critical field warnings ("Dangerous", "Attention", "Combat") are always visible, the other fields — in the details.

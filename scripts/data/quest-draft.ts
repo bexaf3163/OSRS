@@ -58,6 +58,15 @@ function templateText(body: string, after: string): string {
   }
 }
 
+/** Pictures, tables and the full guide stay on the Wiki: a line says so instead of "below" or "on the right". */
+const onWiki = (text: string): string => text
+  .replace(/\(see (?:the |this )?(table|image|picture|map|minimap image)(?: below| on the right)?( for [^)]*)?\)/gi, (_, what: string, why = '') => `(see the ${what} on the Wiki${why})`)
+  .replace(/\(see below\)/gi, '(see the Wiki)')
+  .replace(/\b(image|picture|table|map) (?:below|(?:on|to) the right|on this page|pictured)(?=[\s.,)])/gi, '$1 on the Wiki')
+  .replace(/\(pictured right\)/gi, '(on the Wiki)')
+  .replace(/\bas shown in the image(?=[.,])/gi, 'as shown in the image on the Wiki')
+  .replace(/\b(?:the )?full guide(?: here)?(?! on the Wiki)/gi, 'the full guide on the Wiki');
+
 /** Wiki markup as plain text: links by their shown words, templates by what they say, chat options as the dialogue to pick. */
 export function plain(text: string): string {
   let out = text.replace(/<!--.*?-->/g, '').replace(/&nbsp;/g, ' ').replace(/<br\s*\/?>/gi, ' ').replace(/<\/?(?:u|b|i|big|small|sup|sub|span|div|nowiki|poem)\b[^>]*>/gi, '')
@@ -69,10 +78,10 @@ export function plain(text: string): string {
     out = out.replace(/\{\{([^{}]*)\}\}/g, (all, body: string, at: number, whole: string) => templateText(body, whole.slice(at + all.length)));
   }
   // What a dropped template leaves behind: empty brackets and a space before the full stop.
-  return out.replace(/'{2,}/g, '').replace(/\(\s*\)| \((?:see [^()]* here|marked on [^()]* as)\)/g, '').replace(/([^\s([])(?=Dialogue: ["o])/g, '$1 ')
+  return onWiki(out.replace(/'{2,}/g, '').replace(/\(\s*\)| \((?:see [^()]* here|marked on [^()]* as)\)/g, '').replace(/([^\s([])(?=Dialogue: ["o])/g, '$1 ')
     // One label per line, after a full stop.
     .replace(/\bor Dialogue: /g, 'or ').replace(/([a-z0-9)\]])\s+(?=Dialogue:)/gi, '$1. ').replace(/\s+/g, ' ')
-    .replace(/ ([.,)])(?![.\w])/g, '$1').trim();
+    .replace(/ ([.,)])(?![.\w])/g, '$1').trim());
 }
 
 /** Where the item can be had, in the words the route uses: the Grand Exchange first (owner 2026-11-09), then the
