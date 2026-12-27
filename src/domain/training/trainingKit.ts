@@ -16,7 +16,7 @@ export function equipmentLine(advice: Pick<TrainingAdvice, 'best' | 'upgrade' | 
   // A coin-saving upgrade can cost time (hours below 0): say the coins, as the router does.
   if (upgrade?.coinsSaved !== undefined) return `Buy ${an(upgrade.tool)} (≈ ${upgrade.price.toLocaleString('en-US')} gp): it saves ≈ ${Math.round(upgrade.coinsSaved).toLocaleString('en-US')} gp after its price.`;
   if (upgrade) return `Buy ${an(upgrade.tool)} (≈ ${upgrade.price.toLocaleString('en-US')} gp): it saves about ${hoursText(upgrade.hours)}${
-    toolUse(upgrade.tool) ? ' before the next tier, the trip to buy it included' : ' against what you use now'}.`;
+    toolUse(upgrade.tool) ? ', the trip to buy it included' : ' against what you use now'}.`;
   const tool = best.method.selectedTool, use = tool ? toolUse(tool) : null;
   if (tool && use) {
     // The rate counts the tool the plan buys, so without one "Your Mithril axe" stood above "First: Axe".

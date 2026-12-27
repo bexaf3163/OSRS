@@ -40,7 +40,13 @@ describe('a better tool tier is weighed over its whole use', () => {
     expect(at36.upgrade).toMatchObject({ tool: 'Adamant axe', price: 517 });
     // The same stretch (31 to the Rune axe at 41) whatever the goal: past 41 the Rune axe does the work, before 41 the checkpoint is not its end.
     expect(at60.upgrade?.hours).toBeCloseTo(at36.upgrade!.hours, 6);
-    expect(at36.reason).toMatch(/an Adamant axe \(≈ 517 gp\) saves ≈ \d+ min until the next tier, the trip to buy it included/);
+    expect(at36.reason).toMatch(/an Adamant axe \(≈ 517 gp\) saves ≈ \d+ min, the trip to buy it included/);
+  });
+
+  it('offers the cheap older tier when the newest costs far more than it saves', () => {
+    const { state } = character({ mining: 66 }, 'Bronze pickaxe');
+    const market = fakePrices({ 'Rune pickaxe': { buy: 19_009 }, 'Dragon pickaxe': { buy: 641_548 }, Cowhide: { buy: 120, sell: 107 } });
+    expect(adviseTraining({ skill: 'mining', target: 72, state: { ...state, mode: 'members' }, mode: 'members', prices: market }).upgrade).toMatchObject({ tool: 'Rune pickaxe' });
   });
 
   it('a small step up is not worth the walk: a Mithril axe at 31 keeps working', () => {
@@ -73,7 +79,7 @@ describe('a better tool tier is weighed over its whole use', () => {
       const { state } = character({ woodcutting: level }, tool);
       return equipmentLine(adviseTraining({ skill: 'woodcutting', target: 60, state, mode: 'f2p', prices }), state, prices);
     };
-    expect(line(31, 'Steel axe')).toMatch(/^Buy an Adamant axe \(≈ 517 gp\): it saves about \d+ min before the next tier, the trip to buy it included\.$/);
+    expect(line(31, 'Steel axe')).toMatch(/^Buy an Adamant axe \(≈ 517 gp\): it saves about \d+ min, the trip to buy it included\.$/);
     expect(line(31, 'Mithril axe')).toBe('Keep your Mithril axe: an Adamant axe saves too little here to pay for the trip to buy it.');
     expect(line(31, 'Adamant axe')).toBe('Your Adamant axe is the best tier your level allows.');
     expect(line(31, 'Rope')).toMatch(/^Get an? \w+ axe: the rate counts on it\.$/);  });

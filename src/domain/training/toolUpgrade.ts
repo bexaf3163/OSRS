@@ -3,11 +3,11 @@
 import type { GameMode } from '../../types';
 import type { PriceView } from '../market/quotes';
 import { toolUse } from '../items/toolTiers';
-import { xpForLevel } from '../player/xp';
+import { levelForXp, xpForLevel } from '../player/xp';
 import { EXCHANGE, TILES_PER_SECOND, dist, type Point } from '../travel/travel';
 import { BANK_SECONDS } from '../travel/bankTrip';
 import { isUnderground } from '../travel/map';
-import { toolReplacedAt } from './stages';
+import { toolReplacedAt, toolTierAt } from './stages';
 import type { MethodNeed, TrainingMethod } from './trainingRouter';
 
 export interface ToolUpgrade { tool: string; price: number; hours: number; /** Net consumable savings after the purchase when the benefit is coins instead of meaningful time. */ coinsSaved?: number; /** The player's coins when they are known and fall short of the price. */ short?: number;
@@ -17,12 +17,14 @@ export interface ToolUpgrade { tool: string; price: number; hours: number; /** N
 }
 /**
  * The XP a better tool would serve: an axe or pickaxe tier keeps working after this method and after this checkpoint, until the path plans the
- * next tier (toolReplacedAt; the last tier of the mode, to the goal). Other upgrades (a weapon, a staff) are weighed on the current method only.
+ * next tier (toolReplacedAt of the best tier the level allows; the last tier of the mode, to the goal). A cheaper
+ * older tier serves as long: at 66 only a Dragon pickaxe was offered to a player with 900 coins. Other upgrades (a weapon, a staff) are weighed on the current method only.
  */
 export function upgradeXp(tool: string, skill: string, mode: GameMode, xpNow: number, methodXp: number, target: number): number {
   const use = toolUse(tool);
   if (!use || use.skill !== skill) return methodXp;
-  return Math.max(0, xpForLevel(toolReplacedAt(tool, mode) ?? target) - xpNow);
+  const best = toolTierAt(skill, levelForXp(xpNow), mode) ?? tool;
+  return Math.max(0, xpForLevel(toolReplacedAt(best, mode) ?? target) - xpNow);
 }
 
 /** Hours a better tool must save to the goal to be worth a line. */
