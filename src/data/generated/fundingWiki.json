@@ -1192,8 +1192,8 @@
    "family": "collecting",
    "access": "f2p",
    "repeatable": true,
-   "summary": "Collecting ashes. Any place that provides a long strip of land near a bank (e.g. Grand Exchange, Varrock west bank, Seers' Village, Falador east bank, the Emir's Arena, or Piscatoris Fishing Colony)",
-   "about": "Ashes are the result of a burned out fire, and they are used in Herblore to make Serum 207 potions. Since ashes are worth coins each, collecting them after Firemaking can be a good way to make money in free-to-play as well as gaining significant Firemaking experience. Maple logs ( each) yield more profit but willow logs ( each) may be used too if one has not reached level 45 Firemaking yet. The best location to make fires is somewhere near a bank with few other players nearby.",
+   "summary": "Collecting ashes. Any place that provides a long strip of land near a bank Grand Exchange, Varrock west bank, Seers' Village, Falador east bank, the Emir's Arena, or Piscatoris Fishing Colony)",
+   "about": "Ashes are the result of a burned out fire, and they are used in Herblore to make Serum 207 potions. Since ashes are worth coins each, collecting them after Firemaking can be a good way to make money in free-to-play as well as gaining significant Firemaking experience. Maple logs yield more profit but willow logs may be used too if one has not reached level 45 Firemaking yet. The best location to make fires is somewhere near a bank with few other players nearby.",
    "requirements": [
     {
      "kind": "level",
@@ -1242,7 +1242,7 @@
     "x": 3165,
     "y": 3490,
     "plane": 0,
-    "label": "Any place that provides a long strip of land near a bank (e.g"
+    "label": "Any place that provides a long strip of land near a bank"
    },
    "bank": {
     "x": 3165,
@@ -1260,12 +1260,12 @@
     },
     {
      "kind": "travel",
-     "text": "Go to Any place that provides a long strip of land near a bank (e.g.",
+     "text": "Go to Any place that provides a long strip of land near a bank",
      "place": {
       "x": 3165,
       "y": 3490,
       "plane": 0,
-      "label": "Any place that provides a long strip of land near a bank (e.g"
+      "label": "Any place that provides a long strip of land near a bank"
      }
     },
     {
@@ -1964,7 +1964,7 @@
    "family": "production",
    "access": "f2p",
    "repeatable": true,
-   "summary": "Collecting Nature Runes from the Lava Island south-east of Demonic Ruins.. South-east of Demonic Ruins in level 42-43 Wilderness",
+   "summary": "Collecting Nature Runes from the Lava Island south-east of Demonic Ruins. South-east of Demonic Ruins in level 42-43 Wilderness",
    "about": "Nature runes are very common runes used within Gielinor. The most common uses of nature runes are the use of the High Level Alchemy spell. Players without the required Runecraft level to craft nature runes can opt to gather them in the deeper Wilderness. As these locations of nature rune spawns are located in the wilderness, one should always be aware of the risk of player killers along with the 2 lesser demon spawns within proximity of the Telekinetic Grab location.",
    "requirements": [
     {
@@ -3948,7 +3948,7 @@
     },
     {
      "kind": "travel",
-     "text": "Go to Bryophyta's lair, Varrock sewers, Wilderness..",
+     "text": "Go to Bryophyta's lair, Varrock sewers, Wilderness.",
      "place": {
       "x": 3220,
       "y": 9933,
@@ -6493,7 +6493,7 @@
    "access": "f2p",
    "repeatable": true,
    "summary": "Mining runite ore. Lava Maze runite mine",
-   "about": "Mining runite ore, a high-level ore that frequently sells for a high price ( coins), is an achievement in itself. The runite rocks are highly competed over and are often depleted of their resources, so miners need to switch worlds in order to find fresh ones. There is only one place in Free-to-play where players can mine it: the Lava Maze runite mine, which contains two rocks. It is located north-west of the Lava Maze in level 46 Wilderness.",
+   "about": "Mining runite ore, a high-level ore that frequently sells for a high price, is an achievement in itself. The runite rocks are highly competed over and are often depleted of their resources, so miners need to switch worlds in order to find fresh ones. There is only one place in Free-to-play where players can mine it: the Lava Maze runite mine, which contains two rocks. It is located north-west of the Lava Maze in level 46 Wilderness.",
    "requirements": [
     {
      "kind": "level",
@@ -7744,7 +7744,7 @@
    "about": "Coal ore is an ore always in demand, due to its importance in Smithing. There are many locations to mine coal ore, but the best non-members location to mine it is in the Dwarven Mine, which can be accessed from a building north-east of Falador. Players are recommended to have Combat level over 65 to prevent the King scorpions and normal scorpions from being aggresive. Players can also find uncut gems while mining, which can increase profit."
   },
   "chop-oak-draynor": {
-   "about": "Depending on Woodcutting levels and equipped axe, players can chop 500–1,100 oak logs ( – coins, respectively) per hour. The best place to chop oak trees in F2P is Draynor Village. There is an oak tree just east of the bank. Since oak trees regenerate very quickly, there is not much downtime."
+   "about": "Depending on Woodcutting levels and equipped axe, players can chop 500–1,100 oak logs per hour. The best place to chop oak trees in F2P is Draynor Village. There is an oak tree just east of the bank. Since oak trees regenerate very quickly, there is not much downtime."
   },
   "chop-yew-edgeville": {
    "about": "Yew logs are the most valuable free to play logs. The best places for non-members to chop yew trees are Edgeville near the dungeon entrance, and east of the Grand Exchange. To maximize profit and obtain lots of anima-infused bark, you will want to chop with other players at these locations and do Forestry events. The F2P Forestry world tends to have the highest player counts and the lowest ratio of bots."
@@ -7849,7 +7849,7 @@
    "about": "Wines of Zamorak are used to create ranging and bastion potions. They spawn on two tables in the Chaos Temple, which is located north-west of Goblin Village, guarded by Monks of Zamorak. Wine of Zamorak can be taken from the table downstairs, which will cause the monks to attack you, even when you use the Telekinetic Grab spell. However, a table with a second Wine of Zamorak spawn can be accessed by climbing up the ladder by the entrance, which can be taken safely by use of the Telekinetic Grab spell."
   },
   "make-gloves-of-silence": {
-   "about": "Warning: The trade volume of gloves of silence and dark kebbit fur are low, so buying the furs and selling the gloves may take time. It is possible to get 10&mdash;15% higher rates than this with more precise clicks timing. Having a smoke battlestaff or rune pouch will allow for 13 gloves per inventory. A new stamina dose will need to be drunk approximately every 3 runs."
+   "about": "Warning: The trade volume of gloves of silence and dark kebbit fur are low, so buying the furs and selling the gloves may take time. It is possible to get 10—15% higher rates than this with more precise clicks timing. Having a smoke battlestaff or rune pouch will allow for 13 gloves per inventory. A new stamina dose will need to be drunk approximately every 3 runs."
   },
   "spin-flax-lumbridge": {
    "about": "At 10 Crafting, players can make money spinning flax to bow string. The spinning wheel in Nemus Retreat is the closest to a bank, accessible with Children of the Sun completed. Otherwise, the spinning wheel in Lumbridge castle is recommended. Unpacking Bales of flax and using a Bow string spool, minimal banking is needed in any given hour."
@@ -8121,7 +8121,7 @@
    "about": "Dark crabs are located in the Resource Area and are most easily accessed by using the Edgeville lever. Dark crab fishing spots never move. Fishing dark crabs is very low intensity, but fishers must remain aware of player killers. The elite Wilderness diary greatly improves the catch rate (at level 99, the chance to catch a dark crab increases from 12% to 34% with the diary completed)."
   },
   "mine-runite-wilderness": {
-   "about": "Mining runite ore, which is a high-level ore that frequently sells for a high price ( coins) due to its use in producing runite bars via Smithing, is an achievement in itself. They are highly popular and often are depleted of their resources, so players need to switch worlds in order to find fresh runite rocks. By doing quests and unlocks, more locations to mine runite will become available to you. Non-members can only mine runite at one location - the Wilderness Rune Mine, which contains two rocks."
+   "about": "Mining runite ore, which is a high-level ore that frequently sells for a high price due to its use in producing runite bars via Smithing, is an achievement in itself. They are highly popular and often are depleted of their resources, so players need to switch worlds in order to find fresh runite rocks. By doing quests and unlocks, more locations to mine runite will become available to you. Non-members can only mine runite at one location - the Wilderness Rune Mine, which contains two rocks."
   },
   "motherlode-mine": {
    "about": "Other assumptions include that the player has 99 Mining and is wearing the prospector's outfit and has all upgrades to the mine purchased. For the expected profit rates at lower levels, see the table at the bottom of the guide. Motherlode Mine, located in the Falador Dwarven Mines, is a somewhat popular Mining training method as it is low effort, can yield good profit and 30,000-60,000 Mining experience per hour."

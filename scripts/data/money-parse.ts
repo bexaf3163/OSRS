@@ -11,7 +11,8 @@ export function wikiPlain(s: string): string {
     return scp ? `${scp[1]} ${scp[2]}` : '';
   });
   t = t.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'''?/g, '');
-  return t.replace(/\s+/g, ' ').trim();
+  // A dropped price template leaves "( coins)" behind.
+  return t.replace(/&nbsp;/g, ' ').replace(/&mdash;/g, '—').replace(/ ?\(\s*(?:[—–] )?(?:coins|each)(?:, respectively)?\)/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /** The fields of the {{Mmgtable|...}} template: "|Name = value", the value may span several lines. */

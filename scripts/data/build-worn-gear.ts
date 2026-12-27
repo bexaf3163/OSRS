@@ -35,7 +35,7 @@ const known = new Set((JSON.parse(readFileSync(`${root}src/data/generated/gear.j
 const ammo = [...new Set(rows.filter((r) => String(r.equipment_slot).toLowerCase() === 'ammo' && r.item_name && !NOT_WORN.test(r.page_name_sub)).map((r) => String(r.item_name)))].sort();
 const wanted = new Map<string, Record<string, any>>();
 for (const r of rows) {
-  const slot = SLOTS[String(r.equipment_slot).toLowerCase()], name = r.item_name;
+  const slot = SLOTS[String(r.equipment_slot).toLowerCase()], name = r.item_name?.replace(/<sup.*?<\/sup>/g, ''); // "Lovley [sic] jubbly bib"
   if (slot && name && r.item_id?.length && !known.has(name) && !wanted.has(name) && !NOT_WORN.test(r.page_name_sub)) wanted.set(name, { ...r, slot });
 }
 
