@@ -1,0 +1,22 @@
+import { expect, it } from 'vitest';
+import type { Step } from '../../types';
+import { stepById } from '../../data';
+import type { FightEstimate } from '../combat/fightEstimate';
+import { withFightNotes } from './fightNotes';
+
+const fight = (name: string, how: Partial<FightEstimate>) => ({ foe: { name }, ...how }) as FightEstimate;
+const lines = (step: Step) => step.questStages!.stages.flatMap((s) => s.do.map((l) => l.t));
+
+it('the line about a boss names the spell, the bow and the prayer of the chosen kit', () => {
+  const contact = withFightNotes(stepById.get('S9-77')!, [fight('Giant Scarab', { spell: 'Fire Blast' })]);
+  expect(lines(contact).filter((t) => t.startsWith('Get ready') && t.includes('Fire Blast'))).toEqual([]);
+  const kill = contact.questStages!.stages.flatMap((s) => s.do).find((l) => l.t.startsWith('Kill the Giant Scarab'))!;
+  expect([kill.t.endsWith('from range. Cast Fire Blast.'), kill.s]).toEqual([true, 'Kill the Giant Scarab. Cast Fire Blast.']);
+  // "Defeat the dagannoth" is the first one; the Mother's line names her own way.
+  const horror = lines(withFightNotes(stepById.get('S9-107')!, [fight('Dagannoth (Horror from the Deep)', { spell: 'Earth Bolt' }), fight('Dagannoth Mother', { spell: 'Fire Bolt' })]));
+  expect(horror.filter((t) => t.includes('Earth Bolt') && t.includes('Mother'))).toEqual([]);
+  expect(horror.some((t) => t.includes('Mother') && t.includes('Cast the bolt spell of her colour.'))).toBe(true);
+  // A plain melee fight changes nothing.
+  const step = stepById.get('S9-77')!;
+  expect(lines(withFightNotes(step, [fight('Giant Scarab', {})]))).toEqual(lines(step));
+});

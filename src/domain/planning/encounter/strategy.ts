@@ -12,7 +12,9 @@ import { sumMinutes, SWITCH_THRESHOLD } from '../cost';
 import { levelOf } from '../../player/playerState';
 import { xpForLevel } from '../../player/xp';
 import type { TrainingCandidate } from '../training';
-import { encounterSetups, evaluateSetups, type EncounterSetup } from './setups';
+import { completedQuests, encounterSetups, evaluateSetups, type EncounterSetup } from './setups';
+import { estimateStepFights } from '../../combat/fightEstimate';
+import { withFightNotes } from '../../quests/fightNotes';
 import { safetyBlockers } from '../../prep/prepPlan';
 import { coinsPerMinute } from '../../market/lootValue';
 import { EARN_CAP, strain } from '../../combat/kitPick';
@@ -132,8 +134,10 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     describe(chosen), ...rows.filter(r => r !== chosen).slice(0, 3).map(describe),
     ...(chosen.setup.targets.length ? ['Training pace and later kit changes are phased forecasts; each phase is checked again against observed levels and possessions.'] : []),
     ...(unknown.length && chosen.total ? [`Not fully compared: ${unknown.slice(0, 3).map(r => r.setup.label).join('; ')}; missing travel, supply or earning time.`] : [])];
-  const action: CandidateAction | null = chosen.action ? { ...chosen.action, trains: trains(chosen), kit: kit(chosen), executionStep: chosen.actual.step,
+  const { setup } = chosen;
+  const told = withFightNotes(chosen.actual.step, estimateStepFights(setup.step, setup.stats, setup.gear, undefined, completedQuests(snapshot)));
+  const action: CandidateAction | null = chosen.action ? { ...chosen.action, trains: trains(chosen), kit: kit(chosen), executionStep: told,
     reasons: [...chosen.action.reasons, ...reasons] } : null;
-  return { ...chosen.actual, action, preparationMinutes: chosen.preparation, encounter: { work: chosen.setup.fight, reasons,
+  return { ...chosen.actual, step: told, action, preparationMinutes: chosen.preparation, encounter: { work: chosen.setup.fight, reasons,
     uncertain: unknown.length > 0 || chosen.setup.targets.length > 0 } };
 }

@@ -6,10 +6,17 @@ import type { PriceView } from '../market/quotes';
 import { supplyPrice } from '../market/itemPrice';
 import { type Hit, type Threat, type Food, THREATS, FOODS } from '../../data/threats';
 import { effectiveHeal } from '../player/foodStock';
+import { stepFightFoes } from './fightEstimate';
 
-/** The names of the step's opponents: foes and threats; those with no wiki data (a cow) are skipped. */
+/** An opponent's hits: the table with labelled ones first, else the max hit of its infobox; none for a cow or a goblin. */
+function threatOf(name: string): Threat | null {
+  const foe = THREATS[name] ? undefined : stepFightFoes({ foes: [name] }).sort((a, b) => b.maxHit - a.maxHit)[0];
+  return THREATS[name] ?? (foe && foe.maxHit > 2 ? { page: name, hits: [{ n: foe.maxHit, label: '' }], speedTicks: foe.speedTicks, hitpoints: foe.hitpoints, combat: foe.combat } : null);
+}
+
+/** The names of the step's opponents: foes and threats; those with no wiki data or no hit are skipped. */
 export function threatKeys(step: Pick<Step, 'foes' | 'threats'>): string[] {
-  return [...new Set([...(step.foes ?? []), ...(step.threats ?? [])])].filter((k) => THREATS[k]);
+  return [...new Set([...(step.foes ?? []), ...(step.threats ?? [])])].filter(threatOf);
 }
 
 /**
@@ -26,7 +33,7 @@ export function typicalHit(t: Threat): { typical: number; worst: number; exclude
 
 /** The strongest usual hit of the step's opponents for the HUD; 0 means the step has no opponents with wiki data. */
 export function stepMaxHit(step: Pick<Step, 'foes' | 'threats'>): number {
-  return Math.max(0, ...threatKeys(step).map((k) => typicalHit(THREATS[k]).typical));
+  return Math.max(0, ...threatKeys(step).map((k) => typicalHit(threatOf(k)!).typical));
 }
 
 export interface FoodView {
@@ -44,7 +51,7 @@ export interface FoodView {
 }
 
 export function viewThreat(key: string, hp: number | undefined): FoodView {
-  const threat = THREATS[key];
+  const threat = threatOf(key)!;
   const { typical, worst, excluded } = typicalHit(threat);
   return {
     key, threat, typical, worst, excluded,

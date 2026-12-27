@@ -39,8 +39,8 @@ export function FoodAdvice({ step }: { step: Step }) {
             <ul className="small">
               {fights.map((f) => (
                 <li key={`d-${foeLabel(f.foe)}`}>
-                  {foeLabel(f.foe)}: you hit {Math.round(f.hitChance * 100)}% of swings for up to {f.maxHit}; it hits you {Math.round(f.foeHitChance * 100)}% of its
-                  swings for up to {f.foe.maxHit}. {f.style[0].toUpperCase() + f.style.slice(1)} is the style that takes the least damage.
+                  {foeLabel(f.foe)}: you hit {Math.round(f.hitChance * 100)}% of attacks for up to {f.maxHit}; it hits you {Math.round(f.foeHitChance * 100)}% of its
+                  attacks for up to {f.foe.maxHit}.{!f.casts && !f.ammo && ` ${f.style[0].toUpperCase() + f.style.slice(1)} is the style that takes the least damage.`}
                   {f.assumed.length ? ` Assumed: ${f.assumed.join('; ')}.` : ''}
                 </li>
               ))}
