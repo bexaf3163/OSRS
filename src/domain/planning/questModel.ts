@@ -74,12 +74,13 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
   const byId = new Map(facts.map(q => [q.id, q])), byStep = new Map(steps.map(step => [step.id, step]));
   // The XP that quests give in each skill, with the level they need in it themselves.
   const gifts = new Map<string, { id: string; need: number; effect: ExpectedEffect }[]>();
-  for (const q of facts) for (const effect of effectsOf(q)) {
+  const rewards = new Map(facts.map(q => [q.id, effectsOf(q)]));
+  for (const q of facts) for (const effect of rewards.get(q.id)!) {
     if (effect.kind === 'xp') gifts.set(effect.skill, [...(gifts.get(effect.skill) ?? []), { id: q.id, need: q.requirements.skills[effect.skill] ?? 0, effect }]);
   }
   // Projection objects are immutable search branches; identity avoids serializing the entire bank per candidate.
   const cache = new WeakMap<Projection, Map<string, ObjectiveEvaluation | null>>();
-  const remainingCache = new WeakMap<Projection, CostExpression | null>();
+  const remainingCache = new WeakMap<Projection, CostExpression | null>(), shownCache = new WeakMap<Projection, CostExpression | null>(), openedStates = new Map<string, Projection>();
   const branchIds = new WeakMap<Projection, number>();
   let sequence = 0;
   function branch(p: Projection) {
@@ -207,14 +208,10 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       confidence: prepare && travel && work && !prepared.uncertain ? 'MEDIUM' : 'LOW', hardBlocked: false, ahead: prepared.ahead, wasted: prepared.wasted, fightTraining: prepared.fightTraining, together: prepared.together };
   }
 
-  function remainingExpression(projection: Projection): CostExpression | null {
-    if (!projection.scope || !acceptsDecision(snapshot.scope, projection.scope) || projection.invalidResources) return null;
-    if (remainingCache.has(projection)) return remainingCache.get(projection)!;
-    const unfinished = facts.filter(q => !projection.completed.has(q.id));
-    const maximum: Record<string, number> = {};
-    for (const q of unfinished) for (const [skill, target] of Object.entries(questSkillTargets(q, remainingQuestSteps(q, byStep, snapshot.quests[q.id])))) {
-      maximum[skill] = Math.max(maximum[skill] ?? 0, target);
-    }
+  // Work, walks and preparation are the same for the ranking and the shown total.
+  const workCache = new WeakMap<Projection, CostExpression | null>();
+  function workTerms(projection: Projection, unfinished: readonly QuestFact[]): CostExpression | null {
+    if (workCache.has(projection)) return workCache.get(projection)!;
     const terms = unfinished.flatMap(q => {
       const id = snapshot.quests[q.id]?.stepId ?? q.stepIds[0], step = byStep.get(id);
       return [term(step ? adapters.work(step, q, projection) : null, workKey(q, projection, step)),
@@ -223,21 +220,42 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     // A per-quest estimate from the current facts is the same in every branch, so a quest whose preparation is unknown cancels between alternatives.
     if (adapters.preparationOf) for (const q of unfinished) terms.push(term(adapters.preparationOf(q), `preparation:${q.id}`));
     else terms.push(term(adapters.remainingPreparation(unfinished, projection), `joint-preparation:branch${branch(projection)}`));
+    const sum = sumExpressions(terms);
+    workCache.set(projection, sum);
+    return sum;
+  }
+  const measured = (cost: CostExpression | null): Minutes | null => (cost && !cost.unresolved.length ? cost.known : null);
+  function remainingExpression(projection: Projection, shown = false): CostExpression | null {
+    if (!projection.scope || !acceptsDecision(snapshot.scope, projection.scope) || projection.invalidResources) return null;
+    const kept = shown ? shownCache : remainingCache;
+    if (kept.has(projection)) return kept.get(projection)!;
+    const unfinished = facts.filter(q => !projection.completed.has(q.id));
+    const maximum: Record<string, number> = {};
+    for (const q of unfinished) for (const [skill, target] of Object.entries(questSkillTargets(q, remainingQuestSteps(q, byStep, snapshot.quests[q.id])))) {
+      maximum[skill] = Math.max(maximum[skill] ?? 0, target);
+    }
+    const terms = [workTerms(projection, unfinished)];
     // The observed levels split a combat target, so every branch of a turn asks for the same melee targets and reuses their forecasts.
     const targets = viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s));
     // Every order finishes these quests, so training left for later may use what they open and the XP they give before the level is
     // needed. Counted at today's spots, a 30 min quest before Perilous Moons (the Sulphur Naguas) looked 26 h slower.
-    const opened = projectSuccess(projection, unfinished.map(q => ({ kind: 'quest', questId: q.id, afterSuccessOnly: true })));
+    const after = projectSuccess(projection, unfinished.flatMap((q): ExpectedEffect[] => (shown
+      ? rewards.get(q.id)!.filter(effect => effect.kind !== 'xp' || (q.requirements.skills[effect.skill] ?? 0) < (targets[effect.skill] ?? 100))
+      : [{ kind: 'quest', questId: q.id, afterSuccessOnly: true }])));
+    // Every order ends with the same quests done, so most rows share one state and its training times.
+    // shortcut: items a row leaves over are not in the key, replace with the whole state if a shown total ever depends on them.
+    const key = shown ? JSON.stringify([after.xp, after.levels, after.resources?.gp]) : '', opened = shown ? openedStates.get(key) ?? after : after;
+    if (shown) openedStates.set(key, opened);
     const from = attackFirst(opened, targets, level(projection, 'attack'));
     for (const [skill, target] of Object.entries(targets)) {
       const xp = projection.xp[skill];
       // Herblore too is trained after Druidic Ritual: without it no order but the one that starts with it had a time.
-      const at = projectSuccess(from(skill), (gifts.get(skill) ?? []).flatMap(gift => (gift.need < target && !projection.completed.has(gift.id) ? [gift.effect] : [])));
+      const at = shown ? from(skill) : projectSuccess(from(skill), (gifts.get(skill) ?? []).flatMap(gift => (gift.need < target && !projection.completed.has(gift.id) ? [gift.effect] : [])));
       const time = level(projection, skill) >= target || (xp !== undefined && xp >= xpForLevel(target)) ? noTime() : adapters.training(skill, target, at);
       terms.push(term(time, `training:${skill}:${target}:branch${branch(projection)}`));
     }
     const expression = sumExpressions(terms);
-    remainingCache.set(projection, expression);
+    kept.set(projection, expression);
     return expression;
   }
 
@@ -253,8 +271,5 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       }
       return [id];
     },
-    remaining(projection) {
-      const result = remainingExpression(projection);
-      return result && !result.unresolved.length ? result.known : null;
-    }, remainingExpression };
+    remaining: projection => measured(remainingExpression(projection)), remainingShown: projection => measured(remainingExpression(projection, true)), remainingExpression };
 }

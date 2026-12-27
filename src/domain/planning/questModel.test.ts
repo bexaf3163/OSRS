@@ -79,6 +79,16 @@ describe('source-aware quest model', () => {
     dragon.stepIds.slice(1).forEach((id, index) => expect(steps.find(s => s.id === id)!.requires).toEqual([dragon.stepIds[index]]));
     expect(allSteps.find(s => s.id === 'S5-07')!.requires).toHaveLength(4); // The input stays as it is.
   });
+  it('shows a total whose later training starts from the XP and coins the open quests give', () => {
+    const observed = snapshot(), facts = [goal('mine', { mining: 20 }), goal('fight')];
+    facts[1]!.rewards = { questPoints: 1, xp: { strength: 500 }, coins: 300 };
+    observed.quests = Object.fromEntries(facts.map(q => [q.id, { state: 'NOT_STARTED' as const, source: 'game' }]));
+    observed.xp = { ...observed.xp, strength: { known: true, value: 0, source: 'game' } };
+    const shared = adapters();
+    shared.training = (_skill, _target, projection) => { const typical = projection.xp.strength === 500 ? 10 : 90; return { ...noTime(), typical, slow: typical }; };
+    const model = createQuestModel(observed, facts, facts.map(q => ({ ...allSteps[0]!, id: q.id, requires: [], itemsRequired: [] })), shared), start = observedProjection(observed);
+    expect([model.remaining(start)!.typical, model.remainingShown!(start)!.typical]).toEqual([100, 20]);
+  });
   it('names another quest as required only when the game requires it', () => {
     const byId = new Map(questCatalogue.map(q => [q.id, q])), questOf = new Map(questCatalogue.flatMap(q => q.stepIds.map(id => [id, q.id] as const)));
     const needs = (id: string): string[] => [id, ...byId.get(id)!.requirements.quests.flatMap(needs)];

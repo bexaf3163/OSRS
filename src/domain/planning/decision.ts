@@ -130,7 +130,7 @@ function compareOwn(a: ObjectiveEvaluation, b: ObjectiveEvaluation): number {
  * Every quest behind a long goal waits for it, so it goes first only when that saves the whole route more than this share of its own time:
  * Song of the Elves (86 h) went before dozens of quests of about 1 h to save 1.6 h.
  */
-const DELAY_SHARE = 0.05;
+const DELAY_SHARE = 0.05, SAME_SHARE = 0.01;
 function compareRows(a: Estimate & { value: ObjectiveEvaluation }, b: Estimate & { value: ObjectiveEvaluation }): number {
   const score = (row: typeof a) => row.estimate!.typical + DELAY_SHARE * (ownCost(row.value)[1] + (row.value.ahead?.().order ?? 0)) + (row.value.wasted ?? 0);
   return a.estimate && b.estimate ? score(a) - score(b) : compareEstimates(a, b);
@@ -228,12 +228,15 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   // trains the choice's fight skills together: counted for the choice alone, short quests looked 8 h slower than Perilous Moons.
   const later = Math.max(0, ...scored.map(row => (row.estimate && row.value.ahead?.(row === chosen).shown) || 0));
   const joint = chosen.value.together?.(true) ?? 0;
-  const total = (row: typeof chosen, estimate = row.estimate) => estimate ? Math.round(estimate.typical + later - joint) : null;
-  // Outside the beam a row has only the one-step estimate, about 10% higher: next to the choice's lower one it read 80 h too slow.
+  const totals = new Map(scored.map(row => {
+    const estimate = row.after && model.remainingShown ? sumMinutes([row.cost, model.remainingShown(row.after)]) : row.oneStep;
+    return [row, estimate ? Math.round(estimate.typical + later - joint) : null] as const;
+  }));
+  const total = (row: typeof chosen) => totals.get(row) ?? null;
+  // The totals are estimates: a difference of less than 1% says nothing about the order.
   const gap = (row: typeof chosen) => {
-    const both = row.followingObjectiveId && chosen!.followingObjectiveId;
-    const [mine, choice] = [row, chosen!].map(r => total(r, both ? r.estimate : r.oneStep));
-    return mine !== null && choice !== null ? mine - choice : null;
+    const mine = total(row), choice = total(chosen!);
+    return mine === null || choice === null ? null : Math.abs(mine - choice) < choice * SAME_SHARE ? 0 : mine - choice;
   };
   const span = (minutes: number) => hoursText(minutes / 60);
   const least = Math.min(...scored.filter(row => !priority(row.value)).map(row => gap(row) ?? 0));
@@ -254,7 +257,7 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
         : comparableUnmeasured ? `Chosen: lowest known time (about ${span(row.expression!.known.typical)}); unmeasured quests are assumed to cost the same either way`
         : `Chosen with no full time comparison: fewest unknown parts (${row.expression?.unresolved.length ?? 'all'}), then the lowest known minimum (about ${span(knownMinutes)})`)
       : priority(row.value) > priority(chosen.value) ? `${row.value.activeAction.kind === 'MANUAL_WAIT' ? 'Blocked' : 'Needs a check first'}: ${row.value.activeAction.title}`
-      : gap(row) === 0 ? `Same total time as the choice; ranked lower by its own time (about ${span(knownMinutes)})`
+      : gap(row) === 0 ? `About the same total time as the choice; this one takes about ${span(knownMinutes)}`
       // No hours here: they count the row's own XP only, so Haunted Mine (34 min) promised 21 h.
       : gap(row) !== null && gap(row)! < 0 && chosen === preferred ? `The early Members quests go first; this one takes about ${span(knownMinutes)}`
       : gap(row) !== null && gap(row)! < 0 ? `Saves only ${span(-gap(row)!)} in total, but takes about ${span(knownMinutes)} before the other quests`

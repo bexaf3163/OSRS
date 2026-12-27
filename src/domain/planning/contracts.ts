@@ -165,6 +165,9 @@ export interface PlannerModel {
   evaluate: (id: string, projection: Projection) => ObjectiveEvaluation | null;
   /** Joint remaining cost: shared training/resources counted once, not once per quest. */
   remaining: (projection: Projection) => Minutes | null;
+  /** The same cost for the player to read: training left for later starts from everything the open quests give, not only the XP of
+   * its own skill. A new account read 720 h for a route of 481 h. Ranking by it made the Members route 4 to 8 h longer. */
+  remainingShown?: (projection: Projection) => Minutes | null;
   /** Optional accounting of common unmeasured work; it never fabricates an absolute duration. */
   remainingExpression?: (projection: Projection) => CostExpression | null;
 }
