@@ -699,6 +699,19 @@ describe('a shield the fight must wear', () => {
     };
     expect([shields('Rune kiteshield', 'Dragon sq shield'), shields('Dragon sq shield', 'Rune kiteshield')].map(s => [...s])).toEqual([['Dragon sq shield'], ['Dragon sq shield']]);
   }, 20_000);
+  it('offers Ranged training for the next dragonhide against magic, also in the hide of that training', async () => {
+    // A Taste of Hope trained melee for 5 h at Ranged 34. In the green hide of the Ranged training the way was lost again.
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find(s => s.id === 'S9-131')!, quests = { 'Dragon Slayer I': { state: 'COMPLETED' } } as never;
+    const targets = (ranged: number, worn: string[]) => {
+      const input = fixture(50, 5_000_000, worn, ['Rune scimitar']);
+      const snapshot = { ...input.snapshot, quests, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
+        combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, ranged } as never } };
+      return [...new Set(encounterSetups(step, snapshot, input.prices, false, { hides: true }).flatMap(s => s.targets.filter(t => t.skill === 'ranged').map(t => t.level)))].sort();
+    };
+    expect(targets(34, ['Rune scimitar', 'Rune platebody', 'Rune platelegs'])).toEqual([40, 50]);
+    expect(targets(45, ['Green d\'hide body'])).toEqual([50, 60]);
+  }, 20_000);
   it('plans a kit without a shield beside the two-handed weapon in hand', async () => {
     // Secrets of the North: every kit held a Rune kiteshield beside the worn Sulphur blades, so no level had a plan.
     const { allSteps } = await import('../../../data');

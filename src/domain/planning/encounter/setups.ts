@@ -5,7 +5,7 @@ import { PRAYER_POTION } from '../../combat/combatRates';
 import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
 import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withAmmunition, bowLevel, fightWork } from '../../combat/fightEstimate';
-import { hideFor, SPARE_ROWS, sparesFor, withSpares } from '../../combat/spares';
+import { HIDE_LEVELS, hideFor, SPARE_ROWS, sparesFor, withSpares } from '../../combat/spares';
 import type { FightEstimate, FightInput } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { ALL_SPELLS } from '../../combat/magicPlan';
@@ -145,32 +145,58 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
   const potions = options.currentOnly ? [] : boostPotions(step, snapshot.scope.mode === 'members' && ironman === false), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
   // A way without training must not go with a few seconds: the staff left with an Amulet of power on, and two amulets took turns (Below Ice Mountain).
   const spare = options.currentOnly ? [] : spareRows(step, snapshot, own.some((setup) => !setup.targets.length) ? 60 : 1);
-  const extras = [...(potions.length ? [potions] : []), ...(spare.length ? [spare] : []), ...(potions.length && spare.length ? [[...potions, ...spare]] : [])];
-  return [...own, ...extras.flatMap((extra) => withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...extra] }, snapshot, prices, ironman, options)
-    .filter((setup) => !spare.some((row) => extra.includes(row)) || spare.some((row) => setup.step.itemsRequired!.some((i) => i.nameEn === row.nameEn)))
-    .map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${extra.map((p) => p.nameEn).filter((name) => setup.step.itemsRequired!.some((i) => i.nameEn === name)).join(' + ')}` })))];
+  const search = (extra: readonly StepItemRequirement[], used: readonly StepItemRequirement[], ranged?: number) =>
+    withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...extra] }, snapshot, prices, ironman, { ...options, ranged })
+      .filter((setup) => !used.length || used.some((row) => setup.step.itemsRequired!.some((i) => i.nameEn === row.nameEn)))
+      .map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${extra.map((p) => p.nameEn).filter((name) => setup.step.itemsRequired!.some((i) => i.nameEn === name)).join(' + ')}` }));
+  const found = [...own, ...(potions.length ? search(potions, []) : []), ...(spare.length ? search(spare, spare) : []), ...(potions.length && spare.length ? search([...potions, ...spare], spare) : [])];
+  // Ranged for better dragonhide can be the shortest training: A Taste of Hope trained melee for 5 h at Ranged 34, and the Blue one takes 50.
+  const hides = !options.hides || found.some((setup) => !setup.targets.length) ? [] : hideTiers(step, snapshot);
+  return [...found, ...hides.flatMap(({ level, rows }) => search([...potions, ...spare, ...rows], rows, level))];
+}
+
+/** The worn kit, and the same with the two best owned weapons of each hit type: a late bank holds 30 weapons, and comparing them all took a third of a decision. */
+function armedKits(snapshot: PlanningSnapshot, stats: PlayerStats, gear: GearState): GearState[] {
+  const done = completedQuests(snapshot), owned = [...snapshot.player.owned?.items.values() ?? []].flatMap((i) => ((i.carried ?? 0) + (i.bank ?? 0) > 0 && gearPieceByName(i.name)) || [])
+    .filter((p) => p.slot === 'weapon' && !shootsOnly(p) && canWear(p, levelsOf(stats), done));
+  const best = new Set((['stab', 'slash', 'crush'] as const).flatMap((type) => [...owned].sort((a, b) => b.attack[type] + b.strength - a.attack[type] - a.strength).slice(0, 2)));
+  return [gear, ...[...best].map((p) => wearing(gear, [p]))];
+}
+const listed = (step: Step, more: readonly StepItemRequirement[]): Step => ({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...more] });
+
+const PLATE = ['Rune platebody', 'Rune platelegs'].map((name) => gearPieceByName(name)!);
+/**
+ * The dragonhide of these levels as spare rows, when a fight of the step is better in it than in plate, which the melee kits bring:
+ * in the green hide of its Ranged training an account lost this way and planned Attack and Strength to 91, not 84 (Sins of the Father).
+ */
+function hideRows(step: Step, snapshot: PlanningSnapshot, stats: PlayerStats, kits: readonly GearState[]): StepItemRequirement[] {
+  const done = completedQuests(snapshot), members = snapshot.scope.mode === 'members';
+  const rows = (hideFor(levelsOf(stats), done, (name) => members || !gearPieceByName(name)!.members) ?? []).map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }));
+  // Every way trains the fight's prayer first; without it the boss cannot be fought, in hide or in plate.
+  return rows.length && kits.some((kit) => estimateStepFights(listed(step, rows), { ...stats, prayer: 99 }, wearing(kit, PLATE), undefined, done).some((fight) => fight.spare?.armour)) ? rows : [];
+}
+
+/** The next two Ranged levels with a better dragonhide for a fight of the step. */
+function hideTiers(step: Step, snapshot: PlanningSnapshot): { level: number; rows: readonly StepItemRequirement[] }[] {
+  const { stats, gear } = snapshot.combat ?? {};
+  if (!stats || !gear) return [];
+  const kits = armedKits(snapshot, stats, gear);
+  return HIDE_LEVELS.filter((level) => level > (stats.ranged ?? 1)).slice(0, 2)
+    .map((level) => ({ level, rows: hideRows(step, snapshot, { ...stats, ranged: level }, kits) })).filter(({ rows }) => rows.length);
 }
 
 /** The spare weapons, when they shorten the step's fights by these seconds or more against the best owned weapon, whichever is in the hand; dragonhide, when a fight is better in it. */
 function spareRows(step: Step, snapshot: PlanningSnapshot, seconds: number): readonly StepItemRequirement[] {
   const { stats, gear } = snapshot.combat ?? {};
   if (!stats || !gear) return [];
-  const members = snapshot.scope.mode === 'members', done = completedQuests(snapshot);
-  const hide = (hideFor(levelsOf(stats), done, (name) => members || !gearPieceByName(name)!.members) ?? []).map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }));
-  if (!hide.length && !stepFightFoes(step).some((foe) => sparesFor(foe, stats as FightInput['levels'], () => true).length)) return [];
-  const rows = SPARE_ROWS.filter((row) => row.nameEn === 'Staff of air' || members);
-  const owned = [...snapshot.player.owned?.items.values() ?? []].flatMap((i) => ((i.carried ?? 0) + (i.bank ?? 0) > 0 && gearPieceByName(i.name)) || [])
-    .filter((p) => p.slot === 'weapon' && !shootsOnly(p) && canWear(p, levelsOf(stats), done));
-  // The two best of each hit type: a late bank holds 30 weapons, and comparing them all took a third of a decision.
-  const best = new Set((['stab', 'slash', 'crush'] as const).flatMap((type) => [...owned].sort((a, b) => b.attack[type] + b.strength - a.attack[type] - a.strength).slice(0, 2)));
-  const kits = [gear, ...[...best].map((p) => wearing(gear, [p]))];
-  const listed = (more: readonly StepItemRequirement[]) => ({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...more] });
+  const rows = SPARE_ROWS.filter((row) => row.nameEn === 'Staff of air' || snapshot.scope.mode === 'members'), kits = armedKits(snapshot, stats, gear);
   const work = (s: Step) => Math.min(...kits.map((kit) => {
     const fights = estimateStepFights(s, stats, kit);
     return fights.length ? fights.reduce((sum, f) => sum + fightWork(f), 0) : Infinity;
   }));
-  const weapons = work(step) - work(listed(rows)) >= seconds ? rows : [];
-  return [...weapons, ...(kits.some((kit) => estimateStepFights(listed([...weapons, ...hide]), stats, kit, undefined, done).some((fight) => fight.spare?.armour)) ? hide : [])];
+  const some = stepFightFoes(step).some((foe) => sparesFor(foe, stats as FightInput['levels'], () => true).length);
+  const weapons = some && work(step) - work(listed(step, rows)) >= seconds ? rows : [];
+  return [...weapons, ...hideRows(listed(step, weapons), snapshot, stats, kits)];
 }
 
 const bowIn = (gear: GearState) => gear.equipment?.find((p) => p.slot === 'weapon' && shootsOnly(gearPieceByName(p.name)))?.name;
@@ -202,7 +228,8 @@ function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceV
 }
 
 /** `keep` names everything worn in the last plan's way to win. */
-interface SetupOptions { currentOnly?: boolean; uneven?: boolean; keep?: readonly string[] }
+interface SetupOptions { currentOnly?: boolean; uneven?: boolean; keep?: readonly string[]; /** Ranged is trained to this first. */ ranged?: number;
+  /** Also compare Ranged training for better dragonhide: for the step being planned, as every later fight would double the search. */ hides?: boolean }
 
 /** No fabricated kit, prices or monster stats. */
 function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null,
@@ -224,7 +251,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => Math.max(FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0, planned.find((p) => p.name === FIGHT_MECHANICS[foe.name]?.boost?.prayers)?.level ?? 0)));
   // The spell of a fight needs its Magic level the same way: Barbarian Training bought its whole kit at Magic 47 for Earth Wave (70).
   const magicLevel = Math.max(0, ...stepFightFoes(step).map((foe) => ALL_SPELLS.find((s) => s.name === (FIGHT_MECHANICS[foe.name]?.spell ?? FIGHT_MECHANICS[foe.name]?.safespot?.spell))?.level ?? 0));
-  const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }, { skill: 'ranged', level: Math.max(0, ...stepFightFoes(step).map((foe) => bowLevel(foe.name))) }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic' | 'ranged'] ?? 1));
+  const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }, { skill: 'ranged', level: Math.max(options.ranged ?? 0, ...stepFightFoes(step).map((foe) => bowLevel(foe.name))) }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic' | 'ranged'] ?? 1));
   const stats = { ...observedStats, ...Object.fromEntries(first.map((t) => [t.skill, t.level])) };
   step = withAmmunition(step, stats);
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).
