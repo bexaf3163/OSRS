@@ -89,11 +89,11 @@ export function meleeTargets(l: Levels, target: number, hitpoints = 0): Record<s
 /** XP a fight gives besides the trained skill (OSRS Wiki /Combat): a melee or Ranged style gets 4 XP a damage and Hitpoints 1.33.
  * Slayer XP is the damage dealt on task, so it also brings 4 melee XP a point, split as the Controlled style splits it (1.33 each
  * to Attack, Strength and Defence), and 1.33 Hitpoints.
- * Tasks killed with a bow (TrainingMethod.task) give Ranged and Slayer XP together.
+ * Ranged XP from tasks killed with a bow (TrainingMethod.task) brings a quarter as much Slayer XP.
  */
 export function sideXp(skill: string, gained: number, bowTask = false): Record<string, number> {
   if (!(gained > 0)) return {};
-  if (bowTask) return skill === 'slayer' ? { ranged: gained * 4, hitpoints: gained * 1.33 } : { slayer: gained / 4, hitpoints: gained * 1.33 / 4 };
+  if (bowTask) return { slayer: gained / 4, hitpoints: gained * 1.33 / 4 };
   if (skill === 'slayer') return { attack: gained * 4 / 3, strength: gained * 4 / 3, defence: gained * 4 / 3, hitpoints: gained * 1.33 };
   return ['attack', 'strength', 'defence', 'ranged'].includes(skill) ? { hitpoints: gained * 1.33 / 4 } : {};
 }

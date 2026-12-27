@@ -162,11 +162,20 @@ export function ownedTaskHead(state: PlayerState): string | undefined {
 }
 export const taskBoost = (state: PlayerState): number => isTaskHead(state.equipment.head ?? '') ? 7 / 6 : 1;
 
-/** The Ranged kit on the same foe without defence, with the damage it deals an hour. */
-export function bowRate(m: TrainingMethod, state: PlayerState, market: Market): { rate: ModelRate; damage: number } | null {
-  const foe = COMBAT_FOES.find((f) => f.endless);
-  const rate = foe ? combatRate({ ...m, npcNames: [foe.name] }, 'ranged', state, market) : null;
-  return rate && { rate, damage: rate.xph[1] / 4 / (1 + (foe!.xpBonus ?? 0) / 100) };
+/** The Ranged kit on Slayer tasks: its rate and damage an hour on a foe without defence, and the hitpoints an hour from own kills of one foe. */
+type BowRate = { rate: ModelRate; damage: number; kills: (foe: string) => [number, number] | null };
+const bowRates = new WeakMap<PlayerState, { prices: Market['prices']; out: BowRate | null }>();
+export function bowRate(m: TrainingMethod, state: PlayerState, market: Market): BowRate | null {
+  const kept = bowRates.get(state);
+  if (kept && kept.prices === market.prices) return kept.out;
+  const endless = COMBAT_FOES.find((f) => f.endless), foes = new Map<string, [number, number] | null>();
+  const rate = endless ? combatRate({ ...m, npcNames: [endless.name] }, 'ranged', state, market) : null;
+  const out = endless && rate ? { rate, damage: rate.xph[1] / 4 / (1 + (endless.xpBonus ?? 0) / 100), kills: (name: string) => {
+    if (!foes.has(name)) { const r = rangedRate({ ...m, npcNames: [name] }, state, market.prices, rate.ammo); foes.set(name, r && [r.xph[0] / 4, r.xph[1] / 4]); }
+    return foes.get(name)!;
+  } } : null;
+  bowRates.set(state, { prices: market.prices, out });
+  return out;
 }
 
 /** The damage this player's melee deals an hour on a foe without defence (an endless one): no Slayer task gives more Slayer XP, which is damage dealt. */

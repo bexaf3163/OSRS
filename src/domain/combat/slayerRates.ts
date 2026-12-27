@@ -12,7 +12,7 @@ import type { TrainingMethod } from '../training/trainingRouter';
 interface Task { monster: string; weight: number; skills: Record<string, number | undefined>; quests: string[]; anyQuest?: boolean; foe?: string }
 const MASTERS: Record<string, { name: string; tasks: Task[] }> = slayerJson.masters;
 const RATES: Record<string, number[]> = slayerJson.rates;
-const QUESTS = questFactsJson.items as unknown as { id: string; requirements: { skills: Record<string, number> } }[];
+const QUESTS = questFactsJson.items as unknown as { id: string; requirements: { skills: { slayer?: number } } }[];
 /** Below this share of the assignable weight rated, the mean would rest on a minority of the tasks. */
 const RATED_SHARE = 0.5;
 
@@ -26,40 +26,35 @@ function ownKills(foe: string, state: PlayerState, prices: PriceView | null): nu
   return r ? r.xph.map((x) => x / 4 * taskBoost(state)) : null;
 }
 
-/** The highest level of a skill that an open quest of this mode needs; 0 while the quest list is unknown. */
-const openLevels = new WeakMap<object, Map<string, number>>();
-function openQuestLevel(state: PlayerState, skill: string): number {
-  if (!state.quests.known) return 0;
-  const kept = openLevels.get(state.quests) ?? new Map<string, number>();
-  openLevels.set(state.quests, kept);
-  if (!kept.has(skill)) kept.set(skill, Math.max(0, ...QUESTS.map((q) => questOf(state, q.id) === 'DONE' ? 0 : q.requirements.skills[skill] ?? 0)));
-  return kept.get(skill)!;
+/** The Slayer XP of an hour with a bow against an hour in melee with a black mask, at levels 60 to 75 (route 2.306.0: 10,600 and 15,700). */
+const BOW_SHARE = 2 / 3;
+
+/** The highest Slayer level an open quest needs; 0 while the quest list is unknown. */
+const openLevels = new WeakMap<object, number>();
+function openSlayerLevel(state: PlayerState): number {
+  let level = openLevels.get(state.quests);
+  if (level === undefined) openLevels.set(state.quests, level = !state.quests.known ? 0 : Math.max(0, ...QUESTS.map((q) => questOf(state, q.id) === 'DONE' ? 0 : q.requirements.skills.slayer ?? 0)));
+  return level;
 }
 
 export function slayerRate(m: TrainingMethod, skill: string, state: PlayerState, market: Market = {}): ModelRate | null {
   const master = MASTERS[m.task ?? m.id], prices = market.prices ?? null;
   if (!master || !m.skills.includes(skill) || state.mode !== 'members' || state.equipmentKnown !== true || levelOf(state, 'slayer') === undefined) return null;
-  const melee = meleeDamagePerHour(state), bow = m.task ? bowRate(m, state, market) : null;
-  if (melee === null || m.task && !bow) return null;
-  const mean = (cap: number): number[] | null => {
-    let all = 0, rated = 0, low = 0, high = 0;
-    for (const t of master.tasks.filter((t) => assignable(t, state))) {
-      all += t.weight;
-      const wiki = RATES[t.monster.toLowerCase().replace(/s$/, '')];
-      // shortcut: a bow kills a foe without a Wiki rate at the melee pace times its share of the melee damage, until ranged defences are modelled here.
-      const rate = wiki?.[0] ? wiki.map((r) => Math.min(r, cap)) : t.foe ? ownKills(t.foe, state, prices)?.map((r) => r * cap / melee) : null;
-      if (!rate) continue;
-      rated += t.weight;
-      low += t.weight * rate[0];
-      high += t.weight * rate[1];
-    }
-    return !all || rated / all < RATED_SHARE ? null : [low / rated, high / rated];
-  };
-  const own = mean(bow?.damage ?? melee);
-  if (!own) return null;
-  if (!bow) return { xph: [own[0], own[1]], costPerHour: null, basis: `${master.name}'s tasks` };
-  // The other skill of the pair is time saved while an open quest still needs it: Slayer at the melee pace, Ranged at the bow's own.
-  const other = skill === 'ranged' ? 'slayer' : 'ranged', needed = openQuestLevel(state, other) > (levelOf(state, other) ?? 99);
-  const pace = other === 'slayer' ? mean(melee)![1] : bow.rate.xph[1] / 4, points = skill === 'ranged' ? 4 : 1;
-  return { ...bow.rate, xph: [own[0] * points, own[1] * points], sideShare: needed ? Math.min(1, own[1] / pace) : 0, basis: `${master.name}'s tasks, ${bow.rate.basis}` };
+  const bow = m.task ? bowRate(m, state, market) : null, cap = m.task ? bow?.damage : meleeDamagePerHour(state);
+  if (!cap) return null;
+  let all = 0, rated = 0, low = 0, high = 0;
+  for (const t of master.tasks.filter((t) => assignable(t, state))) {
+    all += t.weight;
+    const wiki = RATES[t.monster.toLowerCase().replace(/s$/, '')];
+    const rate = wiki?.[0] ? wiki.map((r) => Math.min(r, cap)) : !t.foe ? null : bow ? bow.kills(t.foe) : ownKills(t.foe, state, prices);
+    if (!rate) continue;
+    rated += t.weight;
+    low += t.weight * rate[0];
+    high += t.weight * rate[1];
+  }
+  if (!all || rated / all < RATED_SHARE) return null;
+  const xph: [number, number] = [low / rated, high / rated];
+  if (!bow) return { xph, costPerHour: null, basis: `${master.name}'s tasks` };
+  // Every Slayer point brings 4 Ranged XP, and saves Slayer time while an open quest still needs the level.
+  return { ...bow.rate, xph: [xph[0] * 4, xph[1] * 4], sideShare: openSlayerLevel(state) > levelOf(state, 'slayer')! ? BOW_SHARE : 0, basis: `${master.name}'s tasks, ${bow.rate.basis}` };
 }

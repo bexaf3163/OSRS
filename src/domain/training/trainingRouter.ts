@@ -10,7 +10,7 @@ import { nameKey } from '../items/itemKey';
 //    Supported action-XP and remaining-work calculations use the shared models, not a second UI formula.
 
 import type { GameMode, Progress, Step, TrainingGoal } from '../../types';
-import { trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, wornGearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
+import { questFactsJson, trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, wornGearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
 import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
 import { reasonFor } from './trainingText';
@@ -78,7 +78,7 @@ export interface TrainingMethod {
   trained?: string;
   needs: MethodNeed[];
   kit?: 'f2p-bow' | 'superheat-iron' | 'strike-spell';
-  /** The Slayer master's method whose tasks this one kills in another style: its XP counts for both skills. */
+  /** The Slayer master's method whose tasks this one kills with a bow, for Ranged and Slayer XP together. */
   task?: string;
   /** See ModelRate.sideShare. */
   sideShare?: number;
@@ -301,7 +301,9 @@ const questsRead = (skill: string, all: boolean): Set<string> => {
       else walk(v);
     }
   };
-  [own, skillingJson, ...(all ? [gearJson, wornGearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skill === 'slayer' ? slayerJson : null] : [])].forEach(walk);
+  [own, skillingJson, ...(all ? [gearJson, wornGearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skill === 'slayer' || own.some(m => m.task) ? slayerJson : null] : [])].forEach(walk);
+  // Slayer XP of bow tasks counts while an open quest needs it (slayerRates.ts openSlayerLevel).
+  if (own.some(m => m.task)) questFactsJson.items.forEach(q => { if ('slayer' in q.requirements.skills) out.add(nameKey(q.id)); });
   return out;
 };
 const KIT_ITEM = / rune$|staff|arrows?$|bolts?$|darts?$|knife$|knives$|javelin|thrownaxe|bow$|bow \(u\)$| ore$|^coal$/;
