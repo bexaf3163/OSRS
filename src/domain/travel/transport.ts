@@ -5,7 +5,7 @@
 // The data has no game object or NPC ids for the transports (the wiki tables give names and tiles), so interactionId is 0 (unknown) and the NAME is what
 // the game highlights: the plugin already finds NPCs and objects by name. An id is added only where it is known.
 
-import { TILES_PER_SECOND, NET, TRANSPORT, effectiveTiles, shortOnHand, stopText, type Point, type PrepStop, type TravelOption } from './travel';
+import { TILES_PER_SECOND, NET, TELEPORTS, TRANSPORT, effectiveTiles, shortOnHand, stopText, type Point, type PrepStop, type TravelOption } from './travel';
 
 /** A way shorter than walking by at least this many tiles (about half a minute of running) earns a tip. */
 export const TIP_MIN_SAVING_TILES = 80;
@@ -136,7 +136,7 @@ export function judgeTransport(options: readonly TravelOption[]): { best: Travel
 
 /** What cannot be seen from the app and has to be checked before relying on the way. */
 function checkOf(o: TravelOption): string {
-  const spell = TRANSPORT.teleports.find((t) => t.id === o.id);
+  const spell = TELEPORTS.find((t) => t.id === o.id);
   // A book whose charges are not known (the game tells them when it is checked or used).
   if (spell?.kind === 'item') return 'check charges';
   if (spell?.kind === 'home') return 'check the cooldown';
@@ -152,7 +152,7 @@ function preparationOf(o: TravelOption): TransportPreparation | undefined {
   const missing = p.missing.map((m) => qty({ name: m.name, n: m.need - (m.have ?? 0) }));
   const stops = p.stops.map((s) => cap(stopText(s)));
   // Cards bought for a book are used on it: one card, one charge.
-  const book = TRANSPORT.teleports.find((t) => t.charges && p.missing.some((m) => m.name === t.charges!.item));
+  const book = TELEPORTS.find((t) => t.charges && p.missing.some((m) => m.name === t.charges!.item));
   const charge = book ? ` Use the ${book.charges!.item} on the ${book.items![0]} (one card, one charge).` : '';
   return {
     text: `Missing: ${missing.join(', ')}. ${stops.join('; ')}.${charge}`,
@@ -213,6 +213,10 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
     const station = river.find((s) => s.name === pair.split('→')[0].trim());
     return finish({ type: 'canoe', destination: to, interactionName: 'Canoe Station', ...(station ? { tile: { x: station.x, y: station.y, plane: station.plane } } : best.go ? { tile: best.go } : {}), text: `Canoe: ${best.title} ${tail}`, chip: chipOf(`Canoe: ${pair}`) }, `Canoe ${pair}`, `The canoe ${pair}`);
   }
+  if (id === 'quetzal') {
+    const pair = best.title.replace(/^Quetzal /, '').replace(/:.*$/, ''), to = pair.split('→').pop()!.trim();
+    return finish({ type: 'npc_teleport', destination: to, interactionName: 'Renu', ...(best.go ? { tile: best.go } : {}), text: `Quetzal: ${pair} ${tail}`, chip: chipOf(`Quetzal: Renu → ${to}`) }, `Quetzal: Renu → ${to}`, `The quetzal to ${to}`);
+  }
   if (id === 'spirit-tree') {
     const pair = best.title.replace(/^Spirit tree /, '').replace(/:.*$/, '');
     const to = pair.split('→').pop()!.trim();
@@ -234,7 +238,7 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
   if (boat) {
     const npc = npcsIn(boat.from.label)[0];
     const to = placeOf(boat.to.label);
-    return finish({ type: 'ferry', destination: boat.to.label, ...(npc ? { interactionName: npc } : {}), tile: boat.from, text: `Boat: ${boat.name} ${tail}`, chip: chipOf(npc ? `Ferry: talk to ${npc} → ${to}` : `Ferry → ${to}`) }, npc ? `Ferry: talk to ${npc} → ${to}` : `Ferry → ${to}`, `The ferry to ${to}`);
+    return finish({ type: 'ferry', destination: boat.to.label, ...(npc ? { interactionName: npc } : {}), tile: boat.from, text: `${boat.name} ${tail}`, chip: chipOf(npc ? `Ferry: talk to ${npc} → ${to}` : `Ferry → ${to}`) }, npc ? `Ferry: talk to ${npc} → ${to}` : `Ferry → ${to}`, `The ferry to ${to}`);
   }
   const once = TRANSPORT.oneTime?.find((w) => w.id === id);
   if (once) {
@@ -244,7 +248,7 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
       type: 'npc_teleport', destination: once.dest.label, interactionName: once.name, tile: once.at, text: `${once.name}: one free teleport to ${to} ${tail}`, chip: chipOf(use),
     }, use, once.name);
   }
-  const spell = TRANSPORT.teleports.find((t) => t.id === id);
+  const spell = TELEPORTS.find((t) => t.id === id);
   if (spell) {
     const item = spell.kind === 'item' ? spell.items?.[0] : undefined;
     const to = placeOf(spell.dest.label);
@@ -254,9 +258,13 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
       chip: chipOf(use),
     }, use, spell.name);
   }
+  if (NET.items.some((t) => t.id === id)) {
+    const [item, dest] = best.legs.find((l) => l.kind === 'teleport')!.label.split(' → '), use = `Use ${item} → ${placeOf(dest)}`;
+    return finish({ type: 'item_teleport', destination: dest, item, text: `Teleport: ${item} to ${placeOf(dest)} ${tail}`, chip: chipOf(use) }, use, item);
+  }
   const tablet = NET.tablets.find((t) => t.id === id);
   if (tablet) {
-    const dest = TRANSPORT.teleports.find((t) => t.id === tablet.spell)?.dest.label ?? best.title;
+    const dest = TELEPORTS.find((t) => t.id === tablet.spell)?.dest.label ?? best.title;
     const use = `Break ${tablet.item} tablet → ${placeOf(dest)}`;
     return finish({ type: 'tablet', destination: dest, item: tablet.item, text: `Teleport: ${tablet.item} tablet to ${placeOf(dest)} ${tail}`, chip: chipOf(use) }, use, `${cap(tablet.item)} tablet`);
   }

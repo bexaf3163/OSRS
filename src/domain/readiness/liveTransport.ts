@@ -16,7 +16,7 @@ import { stepPlaces } from '../travel/stepPlaces';
 import { instructionSubStep } from '../quests/subStep';
 import { TIP_MIN_SAVING_TILES } from '../travel/transport';
 import { judgeTransport, journeyTiles, recommendedTransport, type RecommendedTransport, type TransportVerdict } from '../travel/transport';
-import { EXCHANGE, NET, STAIRS_TILES_PER_FLOOR, TRANSPORT, dist, effectiveTiles, nearestBank, prepareFor, shortOf, travelOptions, type ItemSource, type Point, type TravelOption, type TravelInput } from '../travel/travel';
+import { EXCHANGE, NET, STAIRS_TILES_PER_FLOOR, TELEPORTS, TRANSPORT, dist, effectiveTiles, nearestBank, prepareFor, shortOf, travelOptions, type ItemSource, type Point, type TravelOption, type TravelInput } from '../travel/travel';
 import type { DetourDecision } from '../travel/decisionLog';
 import { travelInputOf, type TravelInputSources } from '../travel/travelInput';
 import { SUPPLY_MIN_TOTAL_TILES, savedText, type SupplyItem, type TravelSupplies } from './travelSupplies';
@@ -39,8 +39,8 @@ export function transportTarget(step: Step, instruction: QuestInstruction | null
 const detailByName = new Map(itemData.map((i) => [nameKey(i.nameEn), i]));
 /** The things of the ways that are traded at the exchange: runes, axes, tablets. The Chronicle is not traded: it has its shop. */
 const TRADED = new Set<string>([
-  ...TRANSPORT.teleports.flatMap((t) => Object.keys(t.runes ?? {}).map((r) => `${r[0].toUpperCase()}${r.slice(1)} rune`)),
-  ...TRANSPORT.canoe.axes, ...NET.tablets.map((t) => t.item),
+  ...TELEPORTS.flatMap((t) => Object.keys(t.runes ?? {}).map((r) => `${r[0].toUpperCase()}${r.slice(1)} rune`)),
+  ...TRANSPORT.canoe.axes, ...NET.tablets.map((t) => t.item), ...NET.items.filter((t) => t.traded).map((t) => t.names[0]),
 ].map(nameKey));
 
 /**

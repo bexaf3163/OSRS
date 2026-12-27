@@ -15,7 +15,7 @@ import { stepPlaces } from '../travel/stepPlaces';
 import { instructionSubStep } from '../quests/subStep';
 import { TIP_MIN_SAVING_TILES } from '../travel/transport';
 import { journeyTiles } from '../travel/transport';
-import { TILES_PER_SECOND, TRANSPORT, dist, runeName, travelOptions, type ItemSource, type Point, type TravelInput } from '../travel/travel';
+import { NET, OPPORTUNISTIC_MAX_COST, TELEPORTS, TILES_PER_SECOND, TRANSPORT, dist, runeName, travelOptions, type ItemSource, type Point, type TravelInput } from '../travel/travel';
 import { selectCastingStaff } from '../travel/castingStaff';
 import type { GearItem, GearState } from '../../services/runeliteBridge';
 
@@ -112,6 +112,8 @@ export interface SupplyInput {
   /** The spellbook from the game (0 standard); null or absent remains unknown. */
   spellbook?: number | null;
   chronicleCharges?: number | null;
+  /** The quests the game reports completed; null or absent: unknown. */
+  questsDone?: readonly string[] | null;
   sourceOf?: (name: string, need: number) => ItemSource | null;
 }
 
@@ -153,19 +155,24 @@ function haveOf(name: string, need: number, gear: GearState | null, owned: Owned
  */
 export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
   const legs: SupplyLeg[] = [];
+  const owns = (name: string) => (haveOf(name, 1, inp.gear, inp.owned) ?? 0) > 0;
+  const rings = inp.members === false ? [] : NET.items.filter((t) => t.names.some(owns) || (t.traded && (inp.sourceOf?.(t.names[0], 1)?.price ?? Infinity) <= OPPORTUNISTIC_MAX_COST));
   const carried: GearItem[] = [
     ...(inp.gear?.equipment ?? []), ...(inp.gear?.inventory ?? []),
     // As if every supply were on hand: the book (charged) and the runes of every spell.
     ...(CHRONICLE ? [{ id: -1, name: CHRONICLE.items![0], count: 1 }] : []),
-    ...[...new Set(TRANSPORT.teleports.flatMap((t) => Object.keys(t.runes ?? {})))].map((r, i) => ({ id: -2 - i, name: runeName(r), count: PLENTY })),
+    ...[...new Set(TELEPORTS.flatMap((t) => Object.keys(t.runes ?? {})))].map((r, i) => ({ id: -2 - i, name: runeName(r), count: PLENTY })),
+    ...rings.map((t, i) => ({ id: -100 - i, name: t.names.find(owns) ?? t.names[0], count: 1 })),
   ];
   const base: Omit<TravelInput, 'from' | 'to'> = {
-    levels: inp.levels, carried, worn: inp.gear?.equipment ?? null, bankSeen: true, bank: null, members: inp.members,
+    levels: inp.levels, carried, worn: inp.gear?.equipment ?? null, bankSeen: true, bank: null, members: inp.members, questsDone: inp.questsDone ?? null,
     chronicleCharges: PLENTY,
     // The Home Teleport is free but once every 30 minutes: it is not a supply, and it is not counted on.
     homeCooldownSec: 30 * 60, standardSpellbook: inp.spellbook === undefined || inp.spellbook === null ? null : inp.spellbook === 0,
   };
-  const supplied = new Set(TRANSPORT.teleports.filter((t) => t.kind === 'spell' || t.charges).map((t) => t.id));
+  const supplied = new Set([...TELEPORTS.filter((t) => t.kind === 'spell' || t.charges), ...rings].map((t) => t.id));
+  const ringOf = (wayId: string) => rings.find((t) => t.id === wayId);
+  const bare = (name: string) => name.replace(/\s*\(\d\)$/, '');
   for (const leg of roadLegs(inp)) {
     const direct = dist(leg.from, leg.to);
     if (direct < TIP_MIN_SAVING_TILES) continue;
@@ -181,7 +188,7 @@ export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
   const uses: SupplyUse[] = [];
   for (const l of legs) {
     const u = uses.find((x) => x.wayId === l.wayId);
-    if (u) { u.count++; u.savedTiles += l.savedTiles; } else uses.push({ wayId: l.wayId, way: l.way, count: 1, savedTiles: l.savedTiles });
+    if (u) { u.count++; u.savedTiles += l.savedTiles; } else uses.push({ wayId: l.wayId, way: ringOf(l.wayId) ? bare(l.way.split(' → ')[0]) : l.way, count: 1, savedTiles: l.savedTiles });
   }
 
   // What the uses consume: a charge per teleport, the runes per cast (a rune the worn staff gives costs nothing).
@@ -196,7 +203,16 @@ export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
   const wornOnly = { carried: inp.gear?.equipment ?? null, worn: inp.gear?.equipment ?? null, members: inp.members, levels: inp.levels };
   const bagToo = { carried: [...(inp.gear?.equipment ?? []), ...(inp.gear?.inventory ?? [])], worn: inp.gear?.equipment ?? null, members: inp.members, levels: inp.levels };
   for (const u of uses) {
-    const t = TRANSPORT.teleports.find((x) => x.id === u.wayId);
+    const ring = ringOf(u.wayId);
+    if (ring) {
+      // The names run from the most charges to one; a single name (the Ectophial) never runs out.
+      const held = ring.names.find(owns), full = ring.names.length, label = `${bare(ring.names[0])} ×${u.count}`;
+      const left = ring.names.reduce((sum, n, i) => sum + (haveOf(n, 1, inp.gear, inp.owned) ?? 0) * (full - i), 0);
+      if (held) add(held, 1, label);
+      if (full > 1 && left < u.count) add(ring.names[0], Math.ceil((u.count - left) / full), label);
+      continue;
+    }
+    const t = TELEPORTS.find((x) => x.id === u.wayId);
     if (!t) continue;
     const label = `${t.name} ×${u.count}`;
     if (t.charges) {

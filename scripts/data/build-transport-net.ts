@@ -1,14 +1,16 @@
 // Builds src/data/generated/transportNet.json — the transport networks the route planner (src/domain/travel/travel.ts) uses besides the hand-written transport.json:
-// fairy rings (code and tile), charter ship ports with the full fare table, and the teleport tablets.
+// fairy rings (code and tile), charter ship ports with the full fare table, the members' city spells, teleport items (rings, necklaces), quetzals and
+// the teleport tablets.
 // It needs a network. Run: npm run build-transport-net (a few seconds).
 //
 // Nothing here is typed from memory: the rings come from the {{Map}} pins of the "Fairy ring" article, the ports and requirements from the
 // "Charter ship" map, the fares from {{Charter ship fares}}. A row that cannot be read is skipped and counted, never guessed.
-// By hand here are only the tablets (item name -> the spell whose destination it shares).
+// By hand here are only the lists: the spells and items to read, and the tablets (item name -> the spell whose destination it shares).
 
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { fetchWikitext } from '../../src/services/wikiApi.ts';
+import { middleOf, num, pointsOf, templates, wikitext, type Pt } from './wiki.ts';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = `${root}src/data/generated/transportNet.json`;
@@ -93,6 +95,49 @@ function parseCharter(map: string, fares: string): { ports: Port[]; fares: (numb
   return { ports, fares: out, skipped };
 }
 
+/** The members' city spells: the article and the name of the place. */
+const SPELLS: [string, string][] = [['Camelot Teleport', 'Camelot'], ['Ardougne Teleport', 'Ardougne'], ['Trollheim Teleport', 'Trollheim'], ['Kourend Castle Teleport', 'Kourend Castle'], ['Civitas illa Fortis Teleport', 'Civitas illa Fortis']];
+/** Teleport items: rings and necklaces with charges, and quest rewards. */
+const ITEMS = ['Ring of dueling', 'Games necklace', 'Amulet of glory', 'Combat bracelet', 'Skills necklace', 'Ring of wealth', 'Necklace of passage', 'Digsite pendant', 'Teleport crystal', "Drakan's medallion", 'Ectophial'];
+
+const link = (s: string | undefined) => /\[\[([^\]|]+)/.exec(s ?? '')?.[1];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const mapPoint = (text: string): Pt | null => { const pts = templates(text, 'Map').map((m) => pointsOf(m, 0)).find((p) => p.length); return pts ? middleOf(pts) : null; };
+
+async function spellOf(page: string, label: string) {
+  const text = await wikitext(page), box = templates(text, 'Infobox Spell')[0], cost = templates(box?.cost ?? '', 'RuneReq')[0], at = mapPoint(text);
+  if (!box || !cost || !at || !(num(box.level) > 0)) throw new Error(`${page}: the spell was not understood, nothing was written.`);
+  const quest = link(box.quest);
+  return { id: slug(page), kind: 'spell', name: page, magic: num(box.level), runes: Object.fromEntries(Object.entries(cost).map(([r, n]) => [r.toLowerCase(), num(n)])), dest: { ...at, label }, members: true, ...(quest ? { quest } : {}) };
+}
+
+/** A teleport item: its names, the most charges first, and its surface landings. One that has to be unlocked by hand is left out: the game does not tell. */
+async function itemOf(page: string, skipped: string[]) {
+  const text = await wikitext(page), box = templates(text, 'Infobox Item')[0] ?? {};
+  const names = [...new Set(Object.entries(box).filter(([k]) => /^name\d*$/.test(k)).map(([, v]) => v))];
+  const charged = names.filter((n) => /\(\d\)$/.test(n)).sort((a, b) => Number(b.at(-2)) - Number(a.at(-2)));
+  const dests = [];
+  for (const t of templates(text, 'TeleportLocationLine')) {
+    const label = plain(t.name ?? ''), note = t.note ?? '', y = num(t.y);
+    const quest = /(?:completion of|completing|Once)\s+\[\[([^\]|]+)/.exec(note)?.[1];
+    if (y > 4200 || /unlocked (?:after|by) using|Unlocked upon/.test(note)) { skipped.push(`${page}: ${label}`); continue; }
+    dests.push({ x: num(t.x), y, plane: 0, label, ...(quest ? { quest } : {}) });
+  }
+  const at = dests.length ? null : mapPoint(text);
+  if (at) dests.push({ ...at, label: 'Port Phasmatys' });
+  if (!names.length || !dests.length) throw new Error(`${page}: no names or no landing, nothing was written.`);
+  return { id: slug(page), names: charged.length ? charged : names, traded: Object.entries(box).some(([k, v]) => /^tradeable\d*$/.test(k) && /^yes/i.test(v)), dests };
+}
+
+/** The landing sites every player has: the other six are built by hand, and the game does not tell which are. */
+async function quetzals() {
+  const text = await wikitext('Quetzal Transport System');
+  return text.split(/\n\|-/).filter((r) => /\|\|\s*Built/.test(r)).map((r) => {
+    const at = /x:(\d+),y:(\d+)/.exec(r), name = link(r)!;
+    return { id: slug(name), name, x: Number(at![1]), y: Number(at![2]), plane: 0 };
+  });
+}
+
 async function main() {
   const fr = await fetchWikitext(fetchFn, 'Fairy ring');
   const ch = await fetchWikitext(fetchFn, 'Charter ship');
@@ -104,6 +149,12 @@ async function main() {
   if (rings.rings.length < 45) throw new Error(`Only ${rings.rings.length} fairy rings were read: the article changed, nothing was written.`);
   if (charter.ports.length < 15) throw new Error(`Only ${charter.ports.length} charter ports were read: the article changed, nothing was written.`);
 
+  const skipped: string[] = [], items = [];
+  const spells = await Promise.all(SPELLS.map(([page, label]) => spellOf(page, label)));
+  for (const page of ITEMS) items.push(await itemOf(page, skipped));
+  const landings = await quetzals();
+  if (landings.length < 8) throw new Error(`Only ${landings.length} quetzal landing sites were read: the article changed, nothing was written.`);
+
   const data = {
     source: 'OSRS Wiki: "Fairy ring" ({{Map}} pins), "Charter ship" (map), Template:Charter ship fares',
     checked: new Date().toISOString().slice(0, 10),
@@ -114,10 +165,17 @@ async function main() {
       { id: 'varrock-tab', item: 'Varrock teleport', spell: 'varrock-teleport' },
       { id: 'lumbridge-tab', item: 'Lumbridge teleport', spell: 'lumbridge-teleport' },
       { id: 'falador-tab', item: 'Falador teleport', spell: 'falador-teleport' },
+      { id: 'camelot-tab', item: 'Camelot teleport', spell: 'camelot-teleport' },
+      { id: 'ardougne-tab', item: 'Ardougne teleport', spell: 'ardougne-teleport' },
+      { id: 'kourend-tab', item: 'Kourend castle teleport', spell: 'kourend-castle-teleport' },
+      { id: 'fortis-tab', item: 'Civitas illa fortis teleport', spell: 'civitas-illa-fortis-teleport' },
     ],
+    spells, items,
+    quetzals: { quest: "Twilight's Promise", overheadSeconds: 5, trees: landings, note: 'Any site to any other on Renu, the quetzal of the quest. The six sites a player has to build are left out.' },
   };
   writeFileSync(OUT, `${JSON.stringify(data, null, 1)}\n`);
   console.log(`fairy rings: ${rings.rings.length} (${rings.rings.filter((r) => r.underground).length} underground), skipped: ${rings.skipped.join(', ') || 'none'}`);
+  console.log(`spells: ${spells.length}, teleport items: ${items.length} with ${items.reduce((n, i) => n + i.dests.length, 0)} landings, left out: ${skipped.join('; ')}; quetzal sites: ${landings.length}`);
   console.log(`charter ports: ${charter.ports.length}, fare rows skipped: ${charter.skipped.join(', ') || 'none'}`);
 }
 

@@ -124,6 +124,20 @@ describe('supplies for the road', () => {
     expect(plan.items.find((i) => i.name === 'Air rune')!.source).toMatchObject({ kind: 'shop' });
   });
 
+  it('counts the charges of the rings the player has, and buys only what is short', () => {
+    const wars = at(2440, 3085), far = at(3222, 3218);
+    // 3 trips there and 2 back, by the ring's own landing near Lumbridge.
+    const steps = Array.from({ length: 3 }, (_, i) => [far, wars].map((p, j) => ({ id: `S9-${i}${j}`, title: 'x', mapLocation: { ...p, label: 'x' } }))).flat() as never;
+    const plan = (rows: Record<string, number>) => planTravelSupplies({ steps, levels: {}, members: true, gear: gear([]), owned: owned(rows), questsDone: [],
+      sourceOf: (name) => (name === 'Ring of dueling(8)' ? { kind: 'exchange', where: 'Grand Exchange', point: EXCHANGE, price: 855 } : null) });
+    const item = (p: TravelSupplies, name: string) => p.items.find((i) => i.name === name);
+    expect(plan({}).uses.find((u) => u.wayId === 'ring-of-dueling')).toMatchObject({ way: 'Ring of dueling', count: 5 });
+    expect(item(plan({}), 'Ring of dueling(8)')).toMatchObject({ need: 1, buy: 1, cost: 855 });
+    expect(item(plan({ 'Ring of dueling(5)': 1 }), 'Ring of dueling(5)')).toMatchObject({ need: 1, buy: 0, inBank: 1 });
+    expect(item(plan({ 'Ring of dueling(5)': 1 }), 'Ring of dueling(8)')).toBeUndefined();
+    expect(item(plan({ 'Ring of dueling(2)': 1 }), 'Ring of dueling(8)')).toMatchObject({ need: 1, buy: 1 });
+  });
+
   it('what the bag, the bank and the book hold is subtracted; a worn staff saves its runes', () => {
     const base = { steps, levels: { magic: 25, woodcutting: 15 }, members: false, spellbook: 0, sourceOf } as const;
     const plain = planTravelSupplies({ ...base, gear: gear([]), owned: owned({ 'Teleport card': 0, Chronicle: 0, 'Law rune': 0, 'Air rune': 0, 'Fire rune': 0 }), chronicleCharges: 0 });

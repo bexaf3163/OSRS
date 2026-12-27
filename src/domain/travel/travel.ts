@@ -2,111 +2,22 @@
 // The distances are straight lines (the obstacles are unknown), so this is a comparison of options, not an exact time. What is available now
 // is decided by the levels and things from the game; what we do not know (the bank was not opened) is marked, not invented.
 
-import { transportJson, transportNetJson as netJson, majorLocationsJson as locationsJson } from '../../data';
+import { majorLocationsJson as locationsJson } from '../../data';
 import { nameKey } from '../items/itemKey';
 import type { GearItem } from '../../services/runeliteBridge';
 import { isInstancedPoint, isOverworld } from './instances';
 import { purchaseCost, purchaseFees, type PurchaseFee } from '../items/purchaseCost';
 import { type DetourRejection, type DetourDecision, emitDecision } from './decisionLog';
 import { selectCastingStaff } from './castingStaff';
-import type { RuneStaff } from './castingStaff';
-export type { RuneStaff } from './castingStaff';
-
-export interface Point { x: number; y: number; plane: number }
-export interface Teleport {
-  id: string;
-  kind: 'home' | 'spell' | 'item';
-  name: string;
-  magic?: number;
-  runes?: Record<string, number>;
-  items?: string[];
-  dest: Point & { label: string };
-  cooldownMin?: number;
-  /** How long the cast itself takes, in seconds (the wiki's upper bound): counted against the saving. Absent means it is short or not known. */
-  castSeconds?: number;
-  /** A charged item (the Chronicle): what charges it, how many charges one gives, the most it holds. */
-  charges?: { item: string; perItem: number; max: number; note?: string };
-  note?: string;
-}
-export interface CanoeStation { id: string; name: string; x: number; y: number; plane: number; wakaOnly?: boolean; /** The station attendant (River Dougne). */ npc?: string }
-
-/**
- * A node of a network that goes from node to node (spirit trees, gnome gliders). quest / departQuest / check are what must be true to arrive or to leave
- * from it; the game's completed-quest list answers the first two, a check is something the game does not tell (shown as "not checked").
- */
-export interface NetNode {
-  id: string; name: string; x: number; y: number; plane: number;
-  /** The person to talk to (a glider captain). */
-  npc?: string;
-  /** Needed to use this node at all. */
-  quest?: string;
-  /** Needed only to leave from this node. */
-  departQuest?: string;
-  check?: string;
-  /** A one-way destination: nothing leaves from it (the crashed glider at Lemanto Andra). */
-  arriveOnly?: boolean;
-  /** A walk the straight line does not see (the Gnome Maze), in tiles. */
-  extraTiles?: number;
-  note?: string;
-}
-export interface SpiritTreeNet { quest: string; overheadSeconds: number; trees: NetNode[]; note?: string }
-/** Gliders fly from the hub to every station and from every station to the hub only: a trip between two outer stations is two flights. */
-export interface GliderNet { quest: string; hub: string; overheadSeconds: number; stations: NetNode[]; note?: string }
-/** The Cowbell amulet: one item name for two states, told apart by the item id the game reports (empty or charged). */
-export interface CowbellWay {
-  item: string; emptyId: number; chargedId: number; chargeWith: string; maxCharges: number; castSeconds: number; maxWilderness: number;
-  dest: Point & { label: string }; note?: string;
-}
-export interface CanoeType { name: string; level: number; stops: number }
-
-/** A ferry or a boat from pier to pier. needs: what the wiki says must be true first (a quest started), listed as "not checked" because the app cannot read it. */
-export interface Boat { id: string; name: string; from: Point & { label: string }; to: Point & { label: string }; cost: number; note?: string; needs?: string[]; /** The Members quest that opens it. */ quest?: string }
-
-/**
- * A teleport that exists once, from a person: walk to them, talk, arrive. Whether the player already used it is not in the game's data, so it is a
- * possible way ("maybe"), and it is dropped once the route step that uses it is closed (TravelInput.oneTimeUsed).
- */
-export interface OneTimeWay {
-  id: string;
-  name: string;
-  at: Point & { label: string };
-  dest: Point & { label: string };
-  /** The route step that is the use of it: closed means used. */
-  usedAfter: string;
-  /** What must be true, in a few words (it is "not checked": the app cannot read it). */
-  needs: string;
-  note?: string;
-}
-
-export const TRANSPORT = transportJson as unknown as {
-  checked: string;
-  teleports: Teleport[];
-  oneTime?: OneTimeWay[];
-  /** Networks a route step opens, by the step that opens them (done, not skipped): data, so a new network or a moved milestone needs no code. */
-  unlocks?: Record<string, { afterStep: string; note?: string }>;
-  boats: Boat[];
-  staves: { list: RuneStaff[] };
-  canoe: { stations: CanoeStation[]; types: CanoeType[]; axes: string[] };
-  /** The River Dougne canoes (members): the same canoe types as the River Lum, stations in river order. */
-  dougne?: { members: boolean; stations: CanoeStation[]; note?: string };
-  spiritTrees?: SpiritTreeNet;
-  gliders?: GliderNet;
-  cowbell?: CowbellWay;
-};
-
-export interface FairyRing { code: string; x: number; y: number; place: string; note: string; underground: boolean }
-export interface CharterPort { id: string; name: string; x: number; y: number; note: string }
-export interface Tablet { id: string; item: string; spell: string }
-
-/** Fairy rings, charter ports with the fare table and the teleport tablets: generated from the wiki by scripts/data/build-transport-net.ts. */
-export const NET = netJson as unknown as {
-  checked: string;
-  fairyRings: FairyRing[];
-  charter: { ports: CharterPort[]; fares: (number | null)[][] };
-  tablets: Tablet[];
-};
+import { NET, TELEPORTS, TRANSPORT, type CanoeStation, type CanoeType, type FairyRing, type NetNode, type Point, type SpiritTreeNet, type Teleport, type TeleportItem } from './network';
+export * from './network';
 
 const LOCATIONS = (locationsJson as unknown as { locations: Record<string, { x: number; y: number; plane: number; label: string; kind: string; quest?: string; members?: boolean }> }).locations;
+const teleportsFor = (members: boolean | null | undefined) => (members === false ? TRANSPORT.teleports : TELEPORTS);
+/** The teleport item as the player has it: the charge variant in the bag, else the one in the bank, else a new one. */
+const heldName = (it: TeleportItem, inp: Pick<TravelInput, 'carried' | 'bank'>) =>
+  it.names.find((n) => inp.carried && count(inp.carried, [n]) > 0) ?? it.names.find((n) => inp.bank?.get(nameKey(n))) ?? it.names[0];
+
 /** How far from the player a counter is still here (the Grand Exchange is 30 tiles across). */
 export const HERE_TILES = 20;
 /** Where tablets and runes are bought. */
@@ -295,6 +206,12 @@ function teleportNeeds(t: Teleport, inp: TravelInput): { needs: Need[]; availabi
     if (ok === false) locked = true;
     if (ok === null) unsure = true;
   }
+  if (t.quest) {
+    const quest = questNeed(inp, t.quest);
+    needs.push(quest);
+    if (quest.ok === false) locked = true;
+    if (quest.ok === null) unsure = true;
+  }
   // Another spellbook has no such spell; an unknown one is a thing to check.
   if (inp.standardSpellbook === false) {
     needs.push({ text: 'the standard spellbook (another one is active)', ok: false });
@@ -390,9 +307,11 @@ const nodeTiles = (a: Point, n: NetNode): number => dist(a, n) + Math.abs(a.plan
 
 const availabilityOf = (needs: readonly Need[]): Availability => (needs.some((n) => n.ok === false) ? 'locked' : needs.some((n) => n.ok === null) ? 'maybe' : 'ready');
 
-/** Spirit trees (members, Tree Gnome Village): any tree to any other; the Stronghold tree is left from only after The Grand Tree. */
-function spiritTreeOption(inp: TravelInput): TravelOption | null {
-  const net = TRANSPORT.spiritTrees;
+/**
+ * A members' network where any stop leads to any other: the spirit trees (Tree Gnome Village; the Stronghold tree is left from only after The Grand
+ * Tree) and the quetzals of Varlamore.
+ */
+function stopsOption(inp: TravelInput, net: SpiritTreeNet | undefined, id: string, what: string): TravelOption | null {
   if (!net || inp.members === false) return null;
   const overhead = Math.round(net.overheadSeconds * TILES_PER_SECOND);
   let best: { a: NetNode; b: NetNode; tiles: number } | null = null;
@@ -406,18 +325,18 @@ function spiritTreeOption(inp: TravelInput): TravelOption | null {
   if (!best) return null;
   const { a, b } = best;
   const needs: Need[] = [membersNeed(inp.members), questNeed(inp, net.quest)];
-  if (a.departQuest) needs.push(questNeed(inp, a.departQuest, `${a.departQuest} completed, to leave from the ${a.name} tree`));
+  if (a.departQuest) needs.push(questNeed(inp, a.departQuest, `${a.departQuest} completed, to leave from ${a.name}`));
   for (const n of [a, b]) if (n.check) needs.push({ text: n.check, ok: null });
   return {
-    id: 'spirit-tree', title: `Spirit tree ${a.name} → ${b.name}`,
+    id, title: `${what} ${a.name} → ${b.name}`,
     legs: [
-      { kind: 'walk', label: `to the spirit tree at ${a.name}${a.note ? ` (${a.note})` : ''}`, tiles: nodeTiles(inp.from, a) },
-      { kind: 'spirit', label: `spirit tree → ${b.name}`, tiles: 0 },
-      { kind: 'walk', label: `from the ${b.name} tree to the target${b.note ? ` (${b.note})` : ''}`, tiles: nodeTiles(inp.to, b) },
+      { kind: 'walk', label: `to the ${what.toLowerCase()} at ${a.name}${a.note ? ` (${a.note})` : ''}`, tiles: nodeTiles(inp.from, a) },
+      { kind: 'spirit', label: `${what.toLowerCase()} → ${b.name}`, tiles: 0 },
+      { kind: 'walk', label: `from ${b.name} to the target${b.note ? ` (${b.note})` : ''}`, tiles: nodeTiles(inp.to, b) },
     ],
     walkTiles: best.tiles, overheadTiles: overhead, availability: availabilityOf(needs), needs,
     ...(net.note ? { note: net.note } : {}),
-    go: { x: a.x, y: a.y, plane: a.plane, label: `Spirit tree — ${a.name}` },
+    go: { x: a.x, y: a.y, plane: a.plane, label: `${what} — ${a.name}` },
   };
 }
 
@@ -533,17 +452,20 @@ function charterOption(inp: TravelInput): TravelOption | null {
 /** How far a place is by the best way the player can use right now: on foot, or by a teleport that is surely ready. */
 export interface Reach { tiles: number; /** The teleport that shortens it, if one does. */ via?: string; /** Where that teleport lands. */ landing?: Point }
 
-type ReachInput = Pick<TravelInput, 'from' | 'levels' | 'carried' | 'bankSeen' | 'homeCooldownSec'> & Pick<Partial<TravelInput>, 'members' | 'standardSpellbook' | 'worn' | 'chronicleCharges'>;
+type ReachInput = Pick<TravelInput, 'from' | 'levels' | 'carried' | 'bankSeen' | 'homeCooldownSec'> & Pick<Partial<TravelInput>, 'members' | 'standardSpellbook' | 'worn' | 'chronicleCharges' | 'questsDone'>;
 
 /** The teleports that are surely ready. They do not depend on the leg, so a caller with many legs finds them once. */
 export function readyTeleports(inp: Omit<ReachInput, 'from'>): { via: string; dest: Point }[] {
   // The Home Teleport is a teleport like the others, but its cooldown and the long cast make it a poor shortcut: it is left out of the reach.
   // Unknown charges cannot establish a usable shortcut, even when the book itself is carried.
-  const ready = TRANSPORT.teleports.filter((t) => t.kind !== 'home' && teleportNeeds(t, inp as TravelInput).availability === 'ready').map((t) => ({ via: t.name, dest: t.dest }));
+  const ready = teleportsFor(inp.members).filter((t) => t.kind !== 'home' && teleportNeeds(t, inp as TravelInput).availability === 'ready').map((t) => ({ via: t.name, dest: t.dest }));
   if (inp.carried && inp.members === true) {
     for (const tb of NET.tablets) {
-      const spell = TRANSPORT.teleports.find((t) => t.id === tb.spell);
+      const spell = TELEPORTS.find((t) => t.id === tb.spell);
       if (spell && count(inp.carried, [tb.item]) > 0) ready.push({ via: `${tb.item} tablet`, dest: spell.dest });
+    }
+    for (const it of NET.items) if (count(inp.carried, it.names) > 0) {
+      for (const dest of it.dests) if (!dest.quest || inp.questsDone?.includes(dest.quest)) ready.push({ via: heldName(it, inp as TravelInput), dest });
     }
   }
   return ready;
@@ -712,23 +634,31 @@ function withPreparation(o: TravelOption, inp: TravelInput, direct: number, rest
  */
 function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
   const out: TravelOption[] = [];
-  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; charges?: Teleport['charges'] }[] = [];
+  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; charges?: Teleport['charges']; quest?: string }[] = [];
   // Teleport tablets are members' items (the wiki's item cards): on a known free-to-play account they are not offered, in the bag or to buy.
   for (const tb of inp.members === false ? [] : NET.tablets) {
-    const spell = TRANSPORT.teleports.find((t) => t.id === tb.spell);
+    const spell = TELEPORTS.find((t) => t.id === tb.spell);
     if (spell) entries.push({ id: tb.id, item: tb.item, title: `${tb.item} tablet`, dest: spell.dest, plain: true });
   }
   for (const t of TRANSPORT.teleports) {
     if (t.kind === 'item' && t.items?.length) entries.push({ id: t.id, item: t.items[0], title: t.name, dest: t.dest, plain: false, ...(t.note ? { note: t.note } : {}), ...(t.charges ? { charges: t.charges } : {}) });
   }
+  // A ring or a necklace goes to the landing nearest the target; one that is not sold is offered only when the player has it.
+  for (const it of inp.members === false ? [] : NET.items) {
+    const item = heldName(it, inp);
+    if (!it.traded && !(inp.carried && count(inp.carried, [item]) > 0) && !inp.bank?.get(nameKey(item))) continue;
+    const dest = it.dests.filter((d) => !d.quest || questNeed(inp, d.quest).ok !== false).sort((a, b) => leg(inp, a, inp.to) - leg(inp, b, inp.to))[0];
+    if (dest) entries.push({ id: it.id, item, title: `${item} → ${dest.label}`, dest, plain: true, ...(dest.quest ? { quest: dest.quest } : {}) });
+  }
   for (const e of entries) {
     const tail = leg(inp, e.dest, inp.to);
+    const quest = e.quest ? [questNeed(inp, e.quest)] : [];
     const carried = inp.carried ? count(inp.carried, [e.item]) > 0 : null;
     if (carried === true) {
       // The Chronicle in the bag is already in the plain teleport list.
       if (e.plain) {
         out.push({ id: e.id, title: e.title, legs: [{ kind: 'teleport', label: `${e.item} → ${e.dest.label}`, tiles: 0 }, { kind: 'walk', label: 'then on foot', tiles: tail }],
-          walkTiles: tail, availability: inp.members === true ? 'ready' : 'maybe', needs: [{ text: `${e.item} in the bag`, ok: true },
+          walkTiles: tail, availability: inp.members === true && quest.every((q) => q.ok) ? 'ready' : 'maybe', needs: [{ text: `${e.item} in the bag`, ok: true }, ...quest,
             ...(inp.members === true ? [] : [{ text: 'a members account', ok: null }])] });
       }
       continue;
@@ -769,7 +699,7 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
       walkTiles: total, availability: afford === false ? 'locked' : 'maybe',
       needs: [
         { text: acq.source === 'bank' ? `${e.item} in the bank (${acq.where})` : `${e.item} from ${place} (${price})`, ok: afford },
-        ...(charge ? [{ text: `a ${charge} to charge it (one card, one charge)`, ok: afford }] : []),
+        ...(charge ? [{ text: `a ${charge} to charge it (one card, one charge)`, ok: afford }] : []), ...quest,
       ],
       acquire: acq, go: { ...acq.point, label: acq.where },
       prepare: {
@@ -804,7 +734,7 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   const direct = leg(inp, inp.from, inp.to);
   out.push({ id: 'walk', title: 'On foot', legs: [{ kind: 'walk', label: inp.walk?.(inp.from, inp.to) != null ? 'running by the shortest known path' : 'running in a straight line', tiles: direct }], walkTiles: direct, availability: 'ready', needs: [] });
 
-  for (const t of TRANSPORT.teleports) {
+  for (const t of teleportsFor(inp.members)) {
     const tail = leg(inp, t.dest, inp.to);
     const { needs, availability } = teleportNeeds(t, inp);
     const legs: Leg[] = [{ kind: 'teleport', label: `${t.name} → ${t.dest.label}`, tiles: 0 }, { kind: 'walk', label: 'then on foot', tiles: tail }];
@@ -949,8 +879,7 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   if (fairy) out.push(fairy);
   const charter = inp.members === false ? null : charterOption(inp);
   if (charter) out.push(charter);
-  const spirit = spiritTreeOption(inp);
-  if (spirit) out.push(spirit);
+  for (const net of [stopsOption(inp, TRANSPORT.spiritTrees, 'spirit-tree', 'Spirit tree'), stopsOption(inp, NET.quetzals, 'quetzal', 'Quetzal')]) if (net) out.push(net);
   const glider = gliderOption(inp);
   if (glider) out.push(glider);
   const cowbell = cowbellOption(inp);

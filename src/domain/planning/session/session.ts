@@ -97,8 +97,8 @@ export function createPlanner(minutesOf: (leg: Leg) => Minutes | null | undefine
       manual: manualMarks(questCatalogue, progress.tasksDone),
     }));
     // The teleports this character can cast now; the from/to of the shared travel input are filled per leg by the planner.
-    const teleports = keepTeleports([progress.levels, stats, gear, state.owned, state.mode], () => {
-      const here = { x: 0, y: 0, plane: 0 }, { from: _from, to: _to, ...rest } = travelInputOf({ from: here, to: here, levels: progress.levels, stats, gear, owned: state.owned, mode: state.mode });
+    const teleports = keepTeleports([progress.levels, stats, gear, state.owned, state.mode, state.quests], () => {
+      const here = { x: 0, y: 0, plane: 0 }, { from: _from, to: _to, ...rest } = travelInputOf({ from: here, to: here, levels: progress.levels, stats, gear, owned: state.owned, mode: state.mode, questsDone: state.quests.known ? state.quests.value : null });
       return rest;
     });
     // shortcut: the funding rate is ranked at the previous Decision's step (else the step the game shows; none before either, never

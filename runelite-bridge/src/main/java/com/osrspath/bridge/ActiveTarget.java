@@ -258,7 +258,7 @@ public class ActiveTarget
 		return out;
 	}
 
-	/** A name as a comparison key: without tags, without non-breaking spaces, in lower case. */
+	/** A name as a comparison key: without tags, without non-breaking spaces, in lower case, and a tablet without the exchange's "(tablet)". */
 	static String nameKey(String s)
 	{
 		if (s == null)
@@ -266,7 +266,8 @@ public class ActiveTarget
 			return "";
 		}
 		String t = TAGS.matcher(s).replaceAll("").replace(' ', ' ');
-		return SPACES.matcher(t).replaceAll(" ").trim().toLowerCase(Locale.ROOT);
+		String key = SPACES.matcher(t).replaceAll(" ").trim().toLowerCase(Locale.ROOT);
+		return key.endsWith(" (tablet)") ? key.substring(0, key.length() - 9) : key;
 	}
 
 	/** A dialogue option as a key: also without a trailing full stop or exclamation mark, which the wiki writes inconsistently. */

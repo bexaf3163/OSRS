@@ -4,7 +4,7 @@ import type { GameMode, PlayerStats } from '../../types';
 import type { GearState } from '../../services/runeliteBridge';
 import { ownedRow, type OwnedItem, type OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
-import { NET, STAFF_NAMES, TRANSPORT, type ItemSource, type Point, type TravelInput } from './travel';
+import { NET, STAFF_NAMES, TELEPORTS, TRANSPORT, type ItemSource, type Point, type TravelInput } from './travel';
 
 /** What the bank holds, by name key: the planner looks for tablets there before it suggests buying them. */
 export function bankCounts(items: Iterable<Pick<OwnedItem, 'name' | 'bank'>>): Map<string, number> {
@@ -30,7 +30,7 @@ export function bankReport(items: Iterable<Pick<OwnedItem, 'name' | 'bank'>>, ba
  */
 export function transportWatch(mode: GameMode): string[] {
   const out = new Set<string>();
-  for (const t of TRANSPORT.teleports) {
+  for (const t of mode === 'members' ? TELEPORTS : TRANSPORT.teleports) {
     for (const rune of Object.keys(t.runes ?? {})) out.add(`${rune[0].toUpperCase()}${rune.slice(1)} rune`);
     for (const item of t.items ?? []) out.add(item);
     if (t.charges) out.add(t.charges.item);
@@ -39,7 +39,7 @@ export function transportWatch(mode: GameMode): string[] {
   // The Cowbell amulet (free-to-play): the bag and the bank are counted like the other teleport items; empty or charged comes from the item id.
   if (TRANSPORT.cowbell) out.add(TRANSPORT.cowbell.item);
   // Tablets are members' items: a free-to-play account is not asked about them.
-  if (mode === 'members') for (const tb of NET.tablets) out.add(tb.item);
+  if (mode === 'members') for (const name of [...NET.tablets.map((t) => t.item), ...NET.items.flatMap((t) => t.names)]) out.add(name);
   return [...out];
 }
 

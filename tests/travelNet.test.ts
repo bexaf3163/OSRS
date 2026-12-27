@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  EXCHANGE, NET, OPPORTUNISTIC_MAX_COST, cooldownText, OPPORTUNISTIC_MAX_DETOUR_TILES, OPPORTUNISTIC_MIN_SAVING_TILES, TRANSPORT, dist, travelOptions, type TravelInput, type TravelOption,
+  EXCHANGE, NET, OPPORTUNISTIC_MAX_COST, cooldownText, OPPORTUNISTIC_MAX_DETOUR_TILES, OPPORTUNISTIC_MIN_SAVING_TILES, TELEPORTS, dist, travelOptions, type TravelInput, type TravelOption,
 } from '../src/domain/travel/travel';
 import { nameKey } from '../src/domain/items/itemKey';
+import { recommendedTransport } from '../src/domain/travel/transport';
 import { parseSeconds } from '../src/services/bridgeEvents';
 import type { GearItem } from '../src/services/runeliteBridge';
 
@@ -43,9 +44,47 @@ describe('transport networks: the data generated from the wiki', () => {
   });
 
   it('the tablets point at existing spells, and the exchange is the Grand Exchange tile', () => {
-    for (const t of NET.tablets) expect(TRANSPORT.teleports.some((s) => s.id === t.spell), t.id).toBe(true);
-    expect(NET.tablets.map((t) => t.item)).toEqual(['Varrock teleport', 'Lumbridge teleport', 'Falador teleport']);
+    for (const t of NET.tablets) expect(TELEPORTS.some((s) => s.id === t.spell), t.id).toBe(true);
+    expect(NET.tablets.map((t) => t.item)).toEqual(['Varrock teleport', 'Lumbridge teleport', 'Falador teleport', 'Camelot teleport', 'Ardougne teleport', 'Kourend castle teleport', 'Civitas illa fortis teleport']);
     expect(dist(EXCHANGE, at(3165, 3490))).toBeLessThan(5);
+  });
+});
+
+describe('teleport items, members\' spells and quetzals', () => {
+  const castleWars = at(2445, 3085), camelot = at(2757, 3478);
+
+  it('uses the ring in the bag for the landing nearest the target, whatever its charges', () => {
+    const o = run({ to: castleWars, members: true, carried: bag(['Ring of dueling(3)', 1]) });
+    expect(find(o, 'ring-of-dueling')).toMatchObject({ availability: 'ready', title: 'Ring of dueling(3) → Castle Wars Arena', walkTiles: 5 });
+    expect(recommendedTransport(o)).toMatchObject({ type: 'item_teleport', item: 'Ring of dueling(3)', summary: expect.stringContaining('Use Ring of dueling(3) → Castle Wars Arena') });
+  });
+
+  it('takes a ring from the bank, buys a cheap one at the exchange, and never one that is dear or not sold', () => {
+    const price: Record<string, number> = { 'Ring of dueling(8)': 855, 'Amulet of glory(6)': 10_336 };
+    const from = at(3165, 3485), over = { from, members: true, bankSeen: true, priceOf: (n: string) => price[n] };
+    expect(find(run({ ...over, to: castleWars, carried: [], bank: new Map([[nameKey('Ring of dueling(5)'), 1]]) }), 'ring-of-dueling-acquire')!.needs[0].text).toContain('Ring of dueling(5) in the bank');
+    expect(find(run({ ...over, to: castleWars, carried: bag(['Coins', 5000]) }), 'ring-of-dueling-acquire')).toMatchObject({ acquire: { cost: 855, source: 'exchange' } });
+    const karamja = run({ ...over, to: at(2918, 3170), carried: bag(['Coins', 50_000]) });
+    expect(find(karamja, 'amulet-of-glory-acquire')).toBeUndefined();
+    expect(run({ ...over, to: at(3660, 3520), carried: bag(['Coins', 50_000]) }).some((x) => x.id.startsWith('ectophial'))).toBe(false);
+  });
+
+  it('casts a city spell only after its quest', () => {
+    const cast = (over: Partial<TravelInput>) => find(run({ to: at(2662, 3300), members: true, standardSpellbook: true, levels: { magic: 60 }, carried: bag(['Law rune', 2], ['Water rune', 2]), ...over }), 'ardougne-teleport');
+    expect(cast({ questsDone: ['Plague City'] })!.availability).toBe('ready');
+    expect(cast({ questsDone: [] })!.availability).toBe('locked');
+    expect(cast({})!.availability).toBe('maybe');
+  });
+
+  it('flies between the quetzal sites of Varlamore after Twilight\'s Promise', () => {
+    const o = run({ from: at(1700, 3140), to: at(1390, 2905), members: true, questsDone: ["Twilight's Promise"] });
+    expect(find(o, 'quetzal')).toMatchObject({ availability: 'ready', title: 'Quetzal Civitas illa Fortis → Aldarin' });
+    expect(recommendedTransport(o)!.interactionName).toBe('Renu');
+  });
+
+  it('leaves all of them out on a free-to-play account', () => {
+    const o = run({ to: camelot, members: false, standardSpellbook: true, levels: { magic: 60 }, carried: bag(['Games necklace(8)', 1], ['Law rune', 5], ['Air rune', 20], ['Camelot teleport', 1]) });
+    expect(o.filter((x) => /camelot|necklace|quetzal/i.test(x.id))).toEqual([]);
   });
 });
 

@@ -29,7 +29,7 @@ export function RoadSupplies({ steps, from = null, locate = false, heading, quie
   steps: Step[]; from?: Point | null; locate?: boolean; heading: string; quietWhenEmpty?: boolean;
 }) {
   const { progress, mode } = useStore();
-  const { state, inGame, stats, gear, owned, chronicleCharges, spellbook, questInstruction, navigate, locate: whereAmI } = useBridge();
+  const { state, inGame, stats, gear, owned, chronicleCharges, spellbook, questInstruction, questsDone, navigate, locate: whereAmI } = useBridge();
   const { prices, state: player } = usePlayerState();
   const connected = state === 'online' && inGame;
   const [here, setHere] = useState<Point | null>(null);
@@ -43,8 +43,8 @@ export function RoadSupplies({ steps, from = null, locate = false, heading, quie
   const start = from ?? (locate && connected ? here : null);
   const plan = useMemo(() => planTravelSupplies({
     steps, from: start, instruction: questInstruction, levels: { ...progress.levels, ...(stats ?? {}) }, members: mode === 'members',
-    gear: connected ? gear : null, owned: connected ? owned : null, spellbook, chronicleCharges, sourceOf: transportSources(player, prices.priceOf),
-  }), [steps, start, questInstruction, progress.levels, stats, mode, connected, gear, owned, spellbook, chronicleCharges, player, prices.priceOf]);
+    gear: connected ? gear : null, owned: connected ? owned : null, spellbook, chronicleCharges, questsDone, sourceOf: transportSources(player, prices.priceOf),
+  }), [steps, start, questInstruction, progress.levels, stats, mode, connected, gear, owned, spellbook, chronicleCharges, questsDone, player, prices.priceOf]);
 
   if (!plan.uses.length) {
     return quietWhenEmpty ? null : (
