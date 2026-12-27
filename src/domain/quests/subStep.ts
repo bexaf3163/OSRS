@@ -185,8 +185,26 @@ export interface OverviewLine {
   hasTarget: boolean;
   /** The next stages' lines that repeat this one word for word (talk to him again to go on): one line for the player, any of them is it. */
   also?: { stageAt: number; index: number }[];
-  /** A line that the stage before listed too (the way back in): shown only while the player is on it. */
+  /** A line that an earlier stage listed too (the way back in): shown only while the player is on it. */
   again?: true;
+}
+
+/** Lines in a row that a later stage repeats from any earlier one before they count as listed: Waterfall Quest showed its ending twice. */
+const LISTED_RUN = 3;
+
+/** The lines of a stage that an earlier stage lists in the same order, at least LISTED_RUN of them. */
+function listedBefore(titles: readonly string[], past: readonly (readonly string[])[]): Set<number> {
+  const listed = new Set<number>();
+  for (let i = 0; i < titles.length; i++) {
+    const run = Math.max(0, ...past.flatMap(stage => stage.flatMap((title, at) => {
+      if (title !== titles[i]) return [];
+      let n = 1;
+      while (i + n < titles.length && at + n < stage.length && stage[at + n] === titles[i + n]) n++;
+      return [n];
+    })));
+    if (run >= LISTED_RUN) for (let k = 0; k < run; k++) listed.add(i + k);
+  }
+  return listed;
 }
 
 /** The whole canonical walkthrough as one ordered list (stages by their quest value, lines in Quest Helper order). Empty without stage data. */
@@ -195,10 +213,13 @@ export function overviewOf(step: Step): OverviewLine[] {
   if (!qs) return [];
   const out: OverviewLine[] = [];
   let before = new Set<string>();
+  const past: string[][] = [];
   for (const stage of [...qs.stages].sort((a, b) => a.at - b.at)) {
     // A stage with only some of the lines before it is a return ("talk to him again") and stays; the same whole list is not.
     const titles = stage.do.map(titleOf), repeats = titles.some((t) => !before.has(t)) || new Set(titles).size >= before.size ? before : new Set<string>();
     before = new Set(titles);
+    const listed = listedBefore(titles, past);
+    past.push(titles);
     stage.do.forEach((line, i) => {
       const title = titles[i];
       const prev = out[out.length - 1];
@@ -207,7 +228,7 @@ export function overviewOf(step: Step): OverviewLine[] {
         prev.hasTarget ||= !!line.at;
         return;
       }
-      out.push({ n: out.length + 1, title, stageAt: stage.at, index: i, hasTarget: !!line.at, ...(repeats.has(title) ? { again: true as const } : {}) });
+      out.push({ n: out.length + 1, title, stageAt: stage.at, index: i, hasTarget: !!line.at, ...(repeats.has(title) || listed.has(i) ? { again: true as const } : {}) });
     });
   }
   return out;
