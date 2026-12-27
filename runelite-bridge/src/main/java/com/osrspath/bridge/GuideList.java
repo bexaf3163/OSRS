@@ -32,6 +32,8 @@ final class GuideList
 		DETOUR,
 		/** The recommended way that is not walking: the arrow to its first stop and a frame on the item it uses. */
 		TRANSPORT,
+		/** The place of what comes before the step. */
+		FIRST,
 		/** A run's nearest place left, and "Planted": the run's number in place. */
 		RUN,
 		PLANTED,
@@ -49,6 +51,7 @@ final class GuideList
 		static final Action PREV = new Action(Kind.PREV, -1);
 		static final Action RESUME = new Action(Kind.RESUME, -1);
 		static final Action DETOUR = new Action(Kind.DETOUR, -1);
+		static final Action FIRST = new Action(Kind.FIRST, -1);
 		static final Action TRANSPORT = new Action(Kind.TRANSPORT, -1);
 
 		Kind kind;

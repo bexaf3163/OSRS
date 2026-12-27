@@ -4,6 +4,7 @@
 // Before 2.82.1 any open game step stayed, so a step left from the old route order outranked the planner.
 import { useEffect, useMemo, useRef } from 'react';
 import { decisionWatch } from '../../domain/planning/watch';
+import { firstAction } from '../../domain/prep/prepEnvelope';
 import { useBridge } from '../../state/bridge';
 import { useStore } from '../../state/store';
 import { decisionStep, followedSteps, useDecision } from '../../state/decision';
@@ -26,7 +27,8 @@ export function DecisionSync() {
   // The snapshot names the Decision it carries out, so the plugin can tell a superseded action from the current one.
   // The title goes too: with no route step (a quest-journal check) the HUD shows it instead of nothing.
   const title = decision?.activeAction.title.slice(0, 200);
-  useEffect(() => { setPrepPart('decision', id && objectiveId ? { id, objectiveId, watch, ...(title ? { title } : {}) } : null); }, [id, objectiveId, watch, title, setPrepPart]);
+  const first = useMemo(() => firstAction(decision?.activeAction, decided?.id), [decision, decided?.id]);
+  useEffect(() => { setPrepPart('decision', id && objectiveId ? { id, objectiveId, watch, ...(title ? { title } : {}), ...(first ? { first } : {}) } : null); }, [id, objectiveId, watch, title, first, setPrepPart]);
   const sent = useRef<string | null>(null);
   useEffect(() => {
     if (!inGame) { sent.current = null; return; }

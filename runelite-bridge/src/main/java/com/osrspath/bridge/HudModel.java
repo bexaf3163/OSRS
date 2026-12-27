@@ -256,6 +256,8 @@ final class HudModel
 		List<Line> fight;
 		/** The runs that grow on their own ({@link RunHint}): the first lines of the Advice tab. */
 		List<Line> runs;
+		/** Coins to earn or an item to fetch before this step ("Earn 9,100 gp: Smelting iron bars" is plannerAction); null for the step itself. */
+		PrepEnvelope.DecisionRef.First first;
 	}
 
 	/** The arrow's distance readout in the status line only when the target is farther than this (tiles): nearby it says nothing new. */
@@ -302,6 +304,21 @@ final class HudModel
 			status = f.getProgress() == null ? distance : f.getProgress() + (f.isEstimated() ? " (estimated)" : "");
 			then = thenOf(act.headline);
 			now.add(Line.small(Icon.DOT, "Raising coins for this step's purchases: the app's funding plan. Nothing is bought or sold for you.", Tone.MUTED));
+			next.addAll(activityAsNext(act));
+		}
+		else if (in.getFirst() != null)
+		{
+			icon = Icon.GO;
+			headline = clean(in.getPlannerAction());
+			status = "Before the step";
+			then = thenOf(act.headline);
+			TargetStages.Spot at = in.getFirst().getPlace();
+			if (in.getFirst().getWhy() != null)
+			{
+				now.add(Line.small(Icon.DOT, in.getFirst().getWhy(), Tone.TEXT));
+			}
+			now.add(at == null ? Line.small(Icon.DOT, "Press Start on the coins card in the app: this card then leads through it.", Tone.MUTED)
+				: new Line(Icon.GO, at.getLabel(), null, Tone.LINK, true, GuideList.Action.FIRST, "Click to point the arrow there. The app only suggests it: it takes nothing."));
 			next.addAll(activityAsNext(act));
 		}
 		else if (block != null)

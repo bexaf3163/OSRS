@@ -11,6 +11,7 @@ import type { ActiveStepPayload, GearHintPayload, ShoppingPlanPayload } from '..
 import { kgText } from '../items/weight';
 import type { PrepLine, PrepPlan, PrepPriority, PrepTiming, PrepWhere, Supply } from './prepPlan';
 import type { Detour } from '../travel/detours';
+import type { CandidateAction } from '../planning/contracts';
 import type { RecommendedTransport } from '../travel/transport';
 import type { CleanupHintPayload } from './cleanupHint';
 import type { FundingHintPayload } from '../economy/fundingHint';
@@ -100,8 +101,18 @@ export interface DecisionRefPayload {
   objectiveId: string;
   /** The action's title, shown in the game when the action has no route step (a quest-journal check); since 2.82.7. */
   title?: string;
+  /** Coins to earn or an item to fetch before the step in the game goes on (plugin 2.312.0 and later): the card leads with the title. */
+  first?: { stepId: string; why?: string; place?: { label: string; x: number; y: number; plane: number } };
   /** The items every open step needs, counted by plugins that know the field (decisionWatch). */
   watch?: string[];
+}
+
+/** Purchases and withdrawals are rows of the card itself; coins to earn and an item to fetch lead it. */
+export function firstAction(action: CandidateAction | undefined, stepId: string | undefined): DecisionRefPayload['first'] {
+  if (!action || !stepId || (action.kind !== 'EARN' && action.kind !== 'GATHER')) return undefined;
+  const to = action.destination, why = action.kind === 'EARN' && action.reasons[0];
+  // "Get Spade for free: Draynor Manor" ends with its place.
+  return { stepId, ...(why ? { why: clipText(why) } : {}), ...(to ? { place: { label: clipText(action.title.split(': ').at(-1)!), x: to.x, y: to.y, plane: to.plane ?? 0 } } : {}) };
 }
 
 const countOf = (l: Pick<PrepLine, 'name' | 'count' | 'unit'>) => (l.unit === 'dose' ? `${l.name} (${l.count} ${l.count === 1 ? 'dose' : 'doses'})` : l.count > 1 ? `${l.name} ×${l.count}` : l.name);

@@ -615,36 +615,29 @@ final class PluginQuests
 			{
 				PrepPlan p = plugin.snapshot.prep;
 				NavTarget n = p != null && p.hasDetour() ? p.getActiveDetour().navTarget(plugin.target == null ? null : plugin.target.getStepId()) : null;
-				if (n == null)
+				if (n != null)
 				{
-					break;
+					arrowTo(n);
 				}
-				if (!plugin.config.autoNavigation())
+				break;
+			}
+			case FIRST:
+			{
+				PrepEnvelope.DecisionRef.First f = plugin.snapshot.first;
+				if (f != null && f.getPlace() != null)
 				{
-					plugin.guideMessage = "Navigation to places is turned off: RuneLite -> OSRS Path Bridge -> 'Arrow to places'.";
-					refreshGuide();
-					break;
+					arrowTo(f.getPlace().navTarget(f.getPlace().getLabel()));
 				}
-				plugin.guideMessage = null;
-				plugin.navigation.applyNav(n);
 				break;
 			}
 			case RUN:
 			{
 				Player me = plugin.client.getLocalPlayer();
 				RunHint r = plugin.snapshot.run(a.getPlace());
-				if (r == null || me == null)
+				if (r != null && me != null)
 				{
-					break;
+					arrowTo(r.next(me.getWorldLocation().getX(), me.getWorldLocation().getY()));
 				}
-				if (!plugin.config.autoNavigation())
-				{
-					plugin.guideMessage = "Navigation to places is turned off: RuneLite -> OSRS Path Bridge -> 'Arrow to places'.";
-					refreshGuide();
-					break;
-				}
-				plugin.guideMessage = null;
-				plugin.navigation.applyNav(r.next(me.getWorldLocation().getX(), me.getWorldLocation().getY()));
 				break;
 			}
 			case PLANTED:
@@ -695,12 +688,15 @@ final class PluginQuests
 	/** "Go here": a temporary target at a step point: the arrow, Shortest Path and the NPC highlight at the point. */
 	void goToPlace(int index)
 	{
-		ActiveTarget t = plugin.target;
-		NavTarget n = StepGuide.navTo(t, index);
-		if (n == null)
+		NavTarget n = StepGuide.navTo(plugin.target, index);
+		if (n != null)
 		{
-			return;
+			arrowTo(n);
 		}
+	}
+
+	private void arrowTo(NavTarget n)
+	{
 		if (!plugin.config.autoNavigation())
 		{
 			plugin.guideMessage = "Navigation to places is turned off: RuneLite -> OSRS Path Bridge -> 'Arrow to places'.";

@@ -1,3 +1,4 @@
+import type { CandidateAction } from '../planning/contracts';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { allSteps } from '../../data';
@@ -9,7 +10,7 @@ import { emptyProgress } from '../persistence/progress';
 import type { OwnedItem, OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import type { Recovery } from '../travel/recovery';
-import { buildEnvelope, envelopeKey, MAX_PLAN_LINES, nextSeq, planPayload, EMPTY_PARTS, SNAPSHOT_VERSION, type SnapshotParts } from './prepEnvelope';
+import { buildEnvelope, firstAction, envelopeKey, MAX_PLAN_LINES, nextSeq, planPayload, EMPTY_PARTS, SNAPSHOT_VERSION, type SnapshotParts } from './prepEnvelope';
 import { coinsCover } from './prepEnvelope';
 import { clipText } from '../text/format';
 import { postPrepPlan, snapshotAccepted, supportsSnapshot, APP_PROTOCOL, BRIDGE_PATHS, missingWithPlugin } from '../../services/runeliteBridge';
@@ -51,6 +52,12 @@ describe('the state snapshot for the game (protocol 6)', () => {
   it('names the committed Decision only when there is one', () => {
     expect(buildEnvelope({ ...EMPTY_PARTS, decision: { id: 'a1', objectiveId: 'q1' } }, 1).decision).toEqual({ id: 'a1', objectiveId: 'q1' });
     expect('decision' in buildEnvelope({ ...EMPTY_PARTS, decision: null }, 2)).toBe(false);
+    expect(buildEnvelope({ ...EMPTY_PARTS, runs: [] }, 3)).not.toHaveProperty('runs');
+    // Coins to earn and an item to fetch lead the card in the game; a purchase is a row of the card itself.
+    const act = { title: 'Get Spade for free: Draynor Manor', reasons: ['one for all the steps'], destination: { x: 3104, y: 3355, plane: 0 } } as unknown as CandidateAction;
+    expect(firstAction({ ...act, kind: 'GATHER' }, 'S1-05')).toEqual({ stepId: 'S1-05', place: { label: 'Draynor Manor', x: 3104, y: 3355, plane: 0 } });
+    expect(firstAction({ ...act, kind: 'EARN', reasons: ["Short of 230 gp for Doric's Quest"], destination: undefined }, 'S3-01')).toEqual({ stepId: 'S3-01', why: "Short of 230 gp for Doric's Quest" });
+    expect(firstAction({ ...act, kind: 'BUY' }, 'S1-05')).toBeUndefined();
   });
 
   it('does not acknowledge stale or partially rejected snapshots merely because the HTTP request succeeded', async () => {

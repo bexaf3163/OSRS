@@ -56,6 +56,21 @@ public class HudModelTest
 	}
 
 	@Test
+	public void coinsAndFreeItemsComeBeforeTheStep()
+	{
+		StepGuide.View v = view("[S3-01] Doric's Quest", null, item("Clay", StepGuide.Have.NONE, 0, 6, 0, 0, null, false), item("Iron ore", StepGuide.Have.NONE, 0, 2, 0, 0, null, false));
+		HudModel.Input in = with(input(v, quiet(), null), "plannerAction", "Earn 6,500 gp: Smelting iron bars");
+		PrepEnvelope.DecisionRef.First first = new PrepEnvelope.DecisionRef.First();
+		first.setWhy("Short of 230 gp for Doric's Quest");
+		HudModel.Card c = HudModel.build(with(in, "first", first));
+		assertEquals("Earn 6,500 gp: Smelting iron bars", c.getHeadline());
+		assertEquals("Short of 230 gp for Doric's Quest", c.getNow().get(0).getText());
+		first.setPlace(GSON.fromJson("{\"x\":3104,\"y\":3355,\"plane\":0,\"label\":\"Draynor Manor\"}", TargetStages.Spot.class));
+		assertEquals(GuideList.Action.FIRST, HudModel.build(with(in, "first", first)).getNow().get(1).getAction());
+		assertEquals("Buy 2 items", HudModel.build(in).getHeadline());
+	}
+
+	@Test
 	public void stockTargetSizesTheShoppingCard()
 	{
 		PrepPlan p = plan(line("Gold bar", 13, "INVENTORY", "CRITICAL", "NOW", null, null), line("Diamond", 13, "INVENTORY", "CRITICAL", "NOW", null, null));
@@ -104,7 +119,7 @@ public class HudModelTest
 
 	static HudModel.Input input(StepGuide.View v, Hud.State s, HudModel.Pace pace)
 	{
-		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null, Collections.emptyList(), Collections.emptyList());
+		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null, Collections.emptyList(), Collections.emptyList(), null);
 	}
 
 	static HudModel.Input with(HudModel.Input in, String field, Object value)
@@ -122,7 +137,8 @@ public class HudModelTest
 			field.equals("started") ? (Boolean) value : in.isStarted(),
 			field.equals("bankStale") ? (Boolean) value : in.isBankStale(),
 			field.equals("bankLoading") ? (Boolean) value : in.isBankLoading(),
-			field.equals("plannerAction") ? (String) value : in.getPlannerAction(), field.equals("fight") ? (List<HudModel.Line>) value : in.getFight(), field.equals("runs") ? (List<HudModel.Line>) value : in.getRuns());
+			field.equals("plannerAction") ? (String) value : in.getPlannerAction(), field.equals("fight") ? (List<HudModel.Line>) value : in.getFight(), field.equals("runs") ? (List<HudModel.Line>) value : in.getRuns(),
+			field.equals("first") ? (PrepEnvelope.DecisionRef.First) value : in.getFirst());
 	}
 
 	/** The app's plan for the step: one line per item (name, where, priority, timing, supply). */

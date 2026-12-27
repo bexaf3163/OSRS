@@ -74,11 +74,6 @@ class RunHint
 			passed.clear();
 			to = places.stream().min(near).orElseThrow();
 		}
-		NavTarget n = new NavTarget();
-		n.setLabel(to.getLabel() + ": " + title.toLowerCase(java.util.Locale.ROOT));
-		n.setX(to.getX());
-		n.setY(to.getY());
-		n.setPlane(to.getPlane());
-		return n;
+		return to.navTarget(to.getLabel() + ": " + title.toLowerCase(java.util.Locale.ROOT));
 	}
 }

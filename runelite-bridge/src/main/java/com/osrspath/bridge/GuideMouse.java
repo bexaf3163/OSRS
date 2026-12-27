@@ -102,6 +102,8 @@ class GuideMouse extends MouseAdapter
 				return "Previous line";
 			case RESUME:
 				return "Current line";
+			case FIRST:
+				return "Arrow to";
 			case RUN:
 				return "Arrow to the run";
 			case PLANTED:

@@ -184,6 +184,16 @@ final class TargetStages
 		private int plane;
 		private String label;
 
+		NavTarget navTarget(String to)
+		{
+			NavTarget n = new NavTarget();
+			n.setLabel(to);
+			n.setX(x);
+			n.setY(y);
+			n.setPlane(plane);
+			return n;
+		}
+
 		String problem()
 		{
 			return x <= 0 || y <= 0 || x >= NavTarget.MAX_COORD || y >= NavTarget.MAX_COORD || plane < 0 || plane > 3 || label == null || label.isEmpty() || tooLong(label)

@@ -51,6 +51,16 @@ public class PrepEnvelope
 		private java.util.List<String> watch;
 		/** The action's title, for the HUD when it has no route step (a quest-journal check; app 2.82.7). Absent from older apps. */
 		private String title;
+		/** What comes before the step: coins to earn or an item to fetch (since 2.312.0). Absent means the step itself. */
+		private First first;
+
+		@Data
+		public static class First
+		{
+			private String stepId;
+			private String why;
+			private TargetStages.Spot place;
+		}
 
 		String prepare()
 		{
@@ -61,6 +71,11 @@ public class PrepEnvelope
 			if (watch != null && (watch.size() > ShoppingPlan.MAX_ITEMS || watch.stream().anyMatch(n -> n == null || n.isEmpty() || ActiveTarget.tooLong(n))))
 			{
 				return "invalid watch list";
+			}
+			if (first != null && (title == null || first.stepId == null || ActiveTarget.tooLong(first.stepId) || ActiveTarget.tooLong(first.why)
+				|| (first.place != null && first.place.problem() != null)))
+			{
+				return "invalid first action";
 			}
 			return null;
 		}
