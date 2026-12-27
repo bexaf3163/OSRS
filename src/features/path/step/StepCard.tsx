@@ -175,7 +175,7 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
   const image = step.imageUrl && <StepImage src={step.imageUrl} caption={step.imageCaption} />;
 
   const quick = step.quickSteps && step.quickSteps.length > 0 && (
-    <ol className="quick-steps">{step.quickSteps.map((q, i) => <li key={i}><Inline text={q} /></li>)}</ol>
+    <ol className="quick-steps">{step.quickSteps.map((q, i) => <li key={i}><Inline text={q} />{step.quickNotes?.[i] && <ul className="quick-notes">{step.quickNotes[i].map((note, n) => <li key={n}><Inline text={note} /></li>)}</ul>}</li>)}</ol>
   );
 
   // The cockpit: what to do now (the current sub-step and its items), with everything else folded away.

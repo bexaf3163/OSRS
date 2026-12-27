@@ -31,7 +31,7 @@ describe('quest drafts hold only what a source gives', () => {
     expect(plain('Climb to the {{FloorNumber|uk=1}} ({{Map|x=1}}).{{Chat option|2|136}} {{Fairycode|ajr}} by the [[File:Rare trees icon.png]] icon,<br/>{{SCP|Slayer|1,000}} [[Slayer]]'))
       .toBe('Climb to the 1st floor. Dialogue: option 2, "36" AJR by the Rare trees icon, 1,000 Slayer');
     expect(plain('Do <u>not</u> run. {{Chat option|1Long live the <company name>!}}')).toBe('Do not run. Dialogue: "Long live the <company name>!"');
-    expect(routeOf(guide)).toEqual([{ title: 'Start', steps: ['Talk to the Guide. Dialogue: "Yes.", "I\'ll help."', 'Take the rope.'] }]);
+    expect(routeOf(guide)).toEqual([{ title: 'Start', steps: ['Talk to the Guide. Dialogue: "Yes.", "I\'ll help."', 'Take the rope.'], notes: { 0: ['A note.'] } }]);
     expect(stageOrder(qh.machine, 'n1')).toEqual(['getRope', 'useRope']);
     expect(sourceLine(undefined, true)).toBe('Buy on the Grand Exchange.');
     expect(sourceLine(undefined, false)).toBeNull();

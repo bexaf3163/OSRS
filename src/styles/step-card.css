@@ -67,8 +67,9 @@
 .item-icon { flex: none; object-fit: contain; image-rendering: pixelated; }
 .item-icon-empty { display: inline-block; border-radius: 4px; background: var(--surface-2); }
 
-.quick-steps { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: 4px; }
-.quick-steps li::marker { color: var(--accent-ink); font-weight: 650; }
+.quick-steps { margin: 0; padding-left: 2rem; display: flex; flex-direction: column; gap: 4px; }
+.quick-notes { margin: 2px 0 0; padding-left: 1.1rem; font-size: .93em; }
+.quick-steps > li::marker { color: var(--accent-ink); font-weight: 650; }
 .step-how { line-height: 1.55; }
 
 .step-image summary {

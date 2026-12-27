@@ -29,7 +29,7 @@ export interface QuestDraft {
     mapLocation: { x: number; y: number; plane: number; label: string } | null;
     npc: { nameEn: string } | null; itemsRequired: DraftItem[]; foes: string[];
   };
-  stages: { var: [string, number]; route: { title: string; steps: string[] }[]; stages: { at: number; do: DraftLine[] }[] };
+  stages: { var: [string, number]; route: RouteSection[]; stages: { at: number; do: DraftLine[] }[] };
   facts: ReturnType<typeof questFacts>;
   unknown: string[];
 }
@@ -69,7 +69,7 @@ export function plain(text: string): string {
     out = out.replace(/\{\{([^{}]*)\}\}/g, (all, body: string, at: number, whole: string) => templateText(body, whole.slice(at + all.length)));
   }
   // What a dropped template leaves behind: empty brackets and a space before the full stop.
-  return out.replace(/'{2,}/g, '').replace(/\(\s*\)/g, '').replace(/([^\s([])(?=Dialogue: ["o])/g, '$1 ').replace(/\s+/g, ' ')
+  return out.replace(/'{2,}/g, '').replace(/\(\s*\)| \((?:see [^()]* here|marked on [^()]* as)\)/g, '').replace(/([^\s([])(?=Dialogue: ["o])/g, '$1 ').replace(/\s+/g, ' ')
     .replace(/ ([.,)])(?![.\w])/g, '$1').trim();
 }
 
@@ -94,22 +94,26 @@ function bullets(text: string | undefined): { name: string; count: number; note:
   });
 }
 
-/** The quick guide's walkthrough: its sections and top-level bullets, in order. */
-export function routeOf(wikitext: string): { title: string; steps: string[] }[] {
-  const out: { title: string; steps: string[] }[] = [];
+interface RouteSection { title: string; steps: string[]; notes?: Record<number, string[]> }
+
+/** The quick guide's walkthrough: its sections and top-level bullets, in order. Nested bullets are notes of the line above them. */
+export function routeOf(wikitext: string): RouteSection[] {
+  const out: RouteSection[] = [];
   let inside = false;
   for (const raw of wikitext.replace(/(?<=\S)\{\{Checklist\|/g, '\n$&').split(/\r?\n/)) {
     const head = /^(={2,3})\s*(.*?)\s*\1\s*$/.exec(raw);
     if (head?.[1] === '==') { inside = /^walkthrough$/i.test(head[2]); continue; }
     if (!inside) continue;
     if (head) { out.push({ title: plain(head[2]), steps: [] }); continue; }
-    const step = /^\s*(?:\{\{Checklist\|)?\*(?!\*)(.*)$/.exec(raw);
+    const [, bullet = '', body = ''] = /^\s*(?:\{\{Checklist\|)?\s*(\*[*#:]*)(.*)$/.exec(raw) ?? [];
     // The checklist's own closing braces end its last bullet; a template inside the bullet keeps its own.
-    const count = (mark: string) => (step?.[1] ?? '').split(mark).length - 1;
-    const text = step ? plain(count('}}') > count('{{') ? step[1].replace(/\}\}[^{}]*$/, '') : step[1]) : '';
+    const count = (mark: string) => body.split(mark).length - 1;
+    const text = plain(count('}}') > count('{{') ? body.replace(/\}\}[^{}]*$/, '') : body);
     if (!text) continue;
     if (!out.length) out.push({ title: 'Walkthrough', steps: [] });
-    out[out.length - 1].steps.push(text);
+    const section = out[out.length - 1]!, above = section.steps.length - 1;
+    if (bullet.length === 1 || above < 0) section.steps.push(text);
+    else if (!/^\W*(?:for |ultimate )?ironm[ae]n/i.test(text)) ((section.notes ??= {})[above] ??= []).push(text);
   }
   return out.filter((section) => section.steps.length);
 }

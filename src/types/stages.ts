@@ -94,7 +94,7 @@ export interface QuestStages {
   /** By foe: the last line that fights it; a foe without one is never taken as beaten. */
   foesUntil?: Readonly<Record<string, readonly [stageAt: number, line: number]>>;
   /** The whole quest by sections (like the Quest Helper panel): the step's "Walkthrough" is built from it. */
-  route?: { title: string; steps: string[] }[];
+  route?: { title: string; steps: string[]; /** The details under a line, by its index: who to talk to, puzzle answers, boss attacks. */ notes?: Record<number, string[]> }[];
 }
 
 /** A step requirement. when: 'during' means needed during the quest, you can start without it. */
