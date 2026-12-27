@@ -367,7 +367,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // Training on every individual armour permutation is redundant. Compare current kit, both advisor bundles and the full one
     // with the all-round amulet: once the training put on an Amulet of strength, A Kingdom Divided took 178 min instead of 87.
     if (kit.length && !kits.slice(-2).includes(kit) && kit !== kept && key !== allRoundKit) continue;
-    // Attack and Strength together win where Defence is enough: for Sins of the Father Attack alone went to 86 beside Strength 75 (11 h instead of 5).
+    // Attack and Strength together: from 69 and 69 Sins of the Father needs both at 84 (4.6M XP) or Attack alone at 97 (10M XP).
     for (const skills of options.weapon ? [] : [...single.map((skill) => [skill]), ...(melee.length > 2 ? [['attack', 'strength']] : [])]) {
       const level = safeTrainingLevel(step, stats, worn, skills, xp, members, questsDone);
       if (level === null) continue;
