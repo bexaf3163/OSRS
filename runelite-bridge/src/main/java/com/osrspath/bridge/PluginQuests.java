@@ -623,7 +623,7 @@ final class PluginQuests
 			}
 			case FIRST:
 			{
-				PrepEnvelope.DecisionRef.First f = plugin.snapshot.first;
+				PrepEnvelope.DecisionRef.First f = plugin.snapshot.first();
 				if (f != null && f.getPlace() != null)
 				{
 					arrowTo(f.getPlace().navTarget(f.getPlace().getLabel()));

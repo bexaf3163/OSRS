@@ -34,6 +34,8 @@ final class PluginSnapshot
 	volatile CleanupHint cleanup;
 	/** The runs of the Path page; the Advice tab shows them. */
 	volatile List<RunHint> runs = Collections.emptyList();
+	/** Who was logged in when the runs came: another character has its own patches. null means nobody was. */
+	private String runsFor;
 
 	/** The running funding plan from the app (snapshot part "funding"); null means none. One HUD line and the app's own arrow; nothing is acted on. */
 	volatile FundingHint funding;
@@ -42,7 +44,8 @@ final class PluginSnapshot
 	/** The committed Decision's action title; the HUD shows it only when no route step is shown. */
 	volatile String decisionTitle;
 	/** What comes before the step in the game; null for the step itself. */
-	volatile PrepEnvelope.DecisionRef.First first;
+	private volatile PrepEnvelope.DecisionRef.First first;
+	private static final long APP_GONE_MS = 60_000L;
 
 	/** The funding line the HUD shows now, so that a change (the app gone too long, another character) redraws it. */
 	volatile String fundingShown;
@@ -145,6 +148,7 @@ final class PluginSnapshot
 			// A run sent again keeps the places already passed.
 			next.forEach(r -> runs.stream().filter(old -> old.getId().equals(r.getId())).forEach(old -> r.getPassed().addAll(old.getPassed())));
 			runs = next;
+			runsFor = playerName();
 		}
 		if (!bad.containsKey(PrepEnvelope.FUNDING))
 		{
@@ -204,9 +208,27 @@ final class PluginSnapshot
 		return h.hudLine(me.getName(), System.currentTimeMillis(), appSeenAt);
 	}
 
+	private String playerName()
+	{
+		Player me = plugin.client.getLocalPlayer();
+		return me == null ? null : me.getName();
+	}
+
+	List<RunHint> runs()
+	{
+		return runsFor == null || CleanupHint.samePlayer(runsFor, playerName()) ? runs : Collections.emptyList();
+	}
+
+	/** What comes before the step in the game; nothing once the app is gone, because only the app sees that it is done. */
+	PrepEnvelope.DecisionRef.First first()
+	{
+		PrepEnvelope.DecisionRef.First f = first;
+		return f != null && plugin.target != null && f.getStepId().equals(plugin.target.getStepId()) && System.currentTimeMillis() - appSeenAt < APP_GONE_MS ? f : null;
+	}
+
 	RunHint run(int index)
 	{
-		List<RunHint> all = runs;
+		List<RunHint> all = runs();
 		return index >= 0 && index < all.size() ? all.get(index) : null;
 	}
 

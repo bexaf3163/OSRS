@@ -594,14 +594,13 @@ final class PluginNavigation
 			: new HudModel.Funding(f.getBrief() != null && !f.getBrief().trim().isEmpty() ? f.getBrief() : f.getAction(), f.getProgress(), f.isEstimated());
 		boolean bankOpen = InventoryCheckOverlay.visible(plugin.client.getWidget(InterfaceID.Bankmain.ITEMS_CONTAINER));
 		PacingSet p = plugin.pacing;
-		PrepEnvelope.DecisionRef.First first = plugin.snapshot.first;
 		fightRows = fightRows();
 		runRows = runRows();
 		HudModel.Input in = new HudModel.Input(v, s, hudPace(),
 			detour, n != null && n.isPurchase(), fund, n == null ? useLine(plugin.target, ItemCounts.sum(plugin.carried, plugin.noted)) : null,
 			loggedIn && me != null ? plugin.quests.preBlock : null, bankOpen, p != null && p.started(), plugin.bankFromSave,
 			loggedIn && plugin.bank == null && plugin.bankLoadTicks < OsrsPathBridgePlugin.BANK_LOAD_TICKS, plugin.snapshot.decisionTitle,
-			fightRows, runRows, plugin.target != null && first != null && first.getStepId().equals(plugin.target.getStepId()) ? first : null);
+			fightRows, runRows, plugin.snapshot.first());
 		plugin.hudCard = HudModel.build(in);
 	}
 
@@ -639,7 +638,7 @@ final class PluginNavigation
 
 	private List<HudModel.Line> runRows()
 	{
-		return RunHint.lines(plugin.snapshot.runs, System.currentTimeMillis());
+		return RunHint.lines(plugin.snapshot.runs(), System.currentTimeMillis());
 	}
 
 	/** Nothing else redraws the card when a player standing still turns a prayer on, or a run's minute passes. */
