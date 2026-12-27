@@ -69,6 +69,8 @@ describe('XP a fight gives other skills', () => {
     expect(sideXp('strength', 4000)).toEqual({ hitpoints: 1330 });
     expect(sideXp('ranged', 4000)).toEqual({ hitpoints: 1330 });
     expect(sideXp('slayer', 3000)).toEqual({ attack: 4000, strength: 4000, defence: 4000, hitpoints: 3990 });
+    expect(sideXp('ranged', 4000, true)).toEqual({ slayer: 1000, hitpoints: 1330 });
+    expect(sideXp('slayer', 1000, true)).toEqual({ ranged: 4000, hitpoints: 1330 });
     expect(sideXp('mining', 4000)).toEqual({});
     expect(sideXp('slayer', 0)).toEqual({});
   });

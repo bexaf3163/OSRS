@@ -15,9 +15,9 @@ export function atLevel(state: PlayerState, skill: string, value: number): Playe
 }
 
 /** A leg's state with the levels the fights so far gave other skills (Slayer raises melee, so its melee cap rises along the way). */
-export function withSideLevels(state: PlayerState, start: PlayerState, skill: string, gained: number): PlayerState {
+export function withSideLevels(state: PlayerState, start: PlayerState, skill: string, gained: number, bowTask = false): PlayerState {
   let out = state;
-  for (const [side, xp] of Object.entries(sideXp(skill, gained))) {
+  for (const [side, xp] of Object.entries(sideXp(skill, gained, bowTask))) {
     const now = levelOf(start, side);
     const reached = now === undefined ? undefined : levelForXp(xpForLevel(now) + xp);
     if (reached !== undefined && reached > (levelOf(out, side) ?? 0)) out = atLevel(out, side, reached);

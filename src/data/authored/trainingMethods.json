@@ -3988,6 +3988,54 @@
       "url": "https://oldschool.runescape.wiki/w/Duradel/Slayer_assignments", "place": "Shilo Village"
     },
     {
+      "id": "sl-mazchna-bow", "task": "sl-mazchna", "skill": ["ranged", "slayer"], "from": 1, "to": null, "name": "Mazchna's Slayer tasks with a bow", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 20 }, { "type": "quest", "quest": "Priest in Peril" }],
+      "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
+      "where": "Mazchna in Canifis gives the task; kill the assigned monsters with your bow",
+      "note": "Every point of damage on a task gives 4 Ranged XP and 1 Slayer XP, so one hour trains both. The rate is that of the same tasks in melee, never above the damage your own bow deals an hour, less where the Wiki names no rate. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Mazchna/Slayer_assignments", "place": "Canifis"
+    },
+    {
+      "id": "sl-vannaka-bow", "task": "sl-vannaka", "skill": ["ranged", "slayer"], "from": 1, "to": null, "name": "Vannaka's Slayer tasks with a bow", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 40 }],
+      "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
+      "where": "Vannaka in Edgeville Dungeon gives the task; kill the assigned monsters with your bow",
+      "note": "Every point of damage on a task gives 4 Ranged XP and 1 Slayer XP, so one hour trains both. The rate is that of the same tasks in melee, never above the damage your own bow deals an hour, less where the Wiki names no rate. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Vannaka", "place": "Edgeville"
+    },
+    {
+      "id": "sl-chaeldar-bow", "task": "sl-chaeldar", "skill": ["ranged", "slayer"], "from": 1, "to": null, "name": "Chaeldar's Slayer tasks with a bow", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 70 }, { "type": "quest", "quest": "Lost City" }],
+      "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
+      "where": "Chaeldar in Zanaris gives the task; kill the assigned monsters with your bow",
+      "note": "Every point of damage on a task gives 4 Ranged XP and 1 Slayer XP, so one hour trains both. The rate is that of the same tasks in melee, never above the damage your own bow deals an hour, less where the Wiki names no rate. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Chaeldar", "place": "Zanaris"
+    },
+    {
+      "id": "sl-konar-bow", "task": "sl-konar", "skill": ["ranged", "slayer"], "from": 1, "to": null, "name": "Konar's Slayer tasks with a bow", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 75 }],
+      "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
+      "where": "Konar quo Maten on Mount Karuulm gives the task and the area to kill it in; kill the assigned monsters with your bow",
+      "note": "Every point of damage on a task gives 4 Ranged XP and 1 Slayer XP, so one hour trains both. The rate is that of the same tasks in melee, never above the damage your own bow deals an hour, less where the Wiki names no rate. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Konar_quo_Maten", "place": "Mount Karuulm"
+    },
+    {
+      "id": "sl-nieve-bow", "task": "sl-nieve", "skill": ["ranged", "slayer"], "from": 1, "to": null, "name": "Nieve's Slayer tasks with a bow", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 85 }],
+      "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
+      "where": "Nieve in the Tree Gnome Stronghold gives the task; kill the assigned monsters with your bow",
+      "note": "Every point of damage on a task gives 4 Ranged XP and 1 Slayer XP, so one hour trains both. The rate is that of the same tasks in melee, never above the damage your own bow deals an hour, less where the Wiki names no rate. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Nieve/Slayer_assignments", "place": "Tree Gnome Stronghold"
+    },
+    {
+      "id": "sl-duradel-bow", "task": "sl-duradel", "skill": ["ranged", "slayer"], "from": 1, "to": null, "name": "Duradel's Slayer tasks with a bow", "members": true,
+      "needs": [{ "type": "skill", "skill": "combat", "min": 100 }, { "type": "skill", "skill": "slayer", "min": 50 }, { "type": "quest", "quest": "Shilo Village" }],
+      "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
+      "where": "Duradel in Shilo Village gives the task; kill the assigned monsters with your bow",
+      "note": "Every point of damage on a task gives 4 Ranged XP and 1 Slayer XP, so one hour trains both. The rate is that of the same tasks in melee, never above the damage your own bow deals an hour, less where the Wiki names no rate. Travel, food and potions are not counted.",
+      "url": "https://oldschool.runescape.wiki/w/Duradel/Slayer_assignments", "place": "Shilo Village"
+    },
+    {
       "id": "hu-quiz",
       "skill": "hunter",
       "from": 1,

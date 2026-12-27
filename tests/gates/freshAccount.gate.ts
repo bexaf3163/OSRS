@@ -282,7 +282,7 @@ function play(mode: GameMode, start?: Start) {
         if (trained) {
           const gain = gainTo(reached);
           xp[trained[1]] += gain;
-          for (const [skill, side] of Object.entries(sideXp(trained[1], gain))) xp[skill] = (xp[skill] ?? 0) + Math.floor(side);
+          for (const [skill, side] of Object.entries(sideXp(trained[1], gain, trainingMethods.some((x) => x.task && a.id.endsWith(`:${x.id}`))))) xp[skill] = (xp[skill] ?? 0) + Math.floor(side);
         // The method choice counts these coins as time saved (coinTimeShare), so the account gets them.
         const [used] = personalize(trainingMethods.filter(x => a.id.endsWith(`:${x.id}`)), trained[1], player, prices);
         // Not the rate that prices materials at hand as owned: they last for one batch, and are paid back below.

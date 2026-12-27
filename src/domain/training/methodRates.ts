@@ -49,6 +49,8 @@ export interface ModelRate {
   consumables?: (Consumption & { name: string; anyOf?: string[] })[];
   /** What the cost is spent on, when it is not arrows (Ranged) or runes (Magic): "feathers". */
   costName?: string;
+  /** Hours of other training that open quests need, saved in an hour of this one. */
+  sideShare?: number;
   /** What it was worked out for, in a few words: "Shortbow, Bronze arrows", "Rune axe". */
   basis: string;
   /** The exact usable tool selected by the gathering model, not text parsed from its display basis. */
@@ -78,7 +80,7 @@ export interface Market { prices?: PriceView | null; restriction?: TradeRestrict
 
 /** The rate of one method for this player in this skill, or null when no engine has anything honest to say. */
 export function methodRate(m: TrainingMethod, skill: string, state: PlayerState, market: Market = {}): ModelRate | null {
-  return combatRate(m, skill, state, market) ?? slayerRate(m, skill, state, market.prices) ?? gatherRate(m, skill, state, market) ?? processRate(m, skill, state, market);
+  return combatRate(m, skill, state, market) ?? slayerRate(m, skill, state, market) ?? gatherRate(m, skill, state, market) ?? processRate(m, skill, state, market);
 }
 
 // Planning copies a state per level (atLevel) but shares its items, gear and quests, so each part's text is kept per object, and the

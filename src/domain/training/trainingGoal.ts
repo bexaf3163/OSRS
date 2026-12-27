@@ -19,7 +19,7 @@ const RISK_FACTOR: Record<Risk, number> = { none: 1, low: 0.95, high: 0.5 };
 /** The practical XP per hour of a method: the wiki's lower bound, less what attention, materials and risk take from it. null - no speed listed. */
 export function practicalRate(m: TrainingMethod): number | null {
   const r = rateLow(m);
-  return r === null ? null : r * EFFORT_FACTOR[m.effort] * COST_FACTOR[m.cost] * RISK_FACTOR[m.risk];
+  return r === null ? null : r * EFFORT_FACTOR[m.effort] * COST_FACTOR[m.cost] * RISK_FACTOR[m.risk] * (1 + (m.sideShare ?? 0));
 }
 
 /** Coins an hour a method nets (banked less used up), or null when what it uses up has no known price. */

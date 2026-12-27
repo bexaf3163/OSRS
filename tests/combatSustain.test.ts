@@ -110,10 +110,10 @@ describe('Slayer', () => {
     expect(weak.xph[1]).toBeLessThan(strong.xph[1]);
     expect(slayerRate(method('sl-nieve'), 'slayer', { ...at(99, 85), mode: 'f2p' })).toBeNull();
     // Vannaka's low tasks have no Wiki rate: the player's own kills of each task's monster time them.
-    const vannaka = slayerRate(method('sl-vannaka'), 'slayer', at(50, 20), market)!;
+    const vannaka = slayerRate(method('sl-vannaka'), 'slayer', at(50, 20), { prices: market })!;
     expect(vannaka.xph[1]).toBeGreaterThan(0);
     expect(vannaka.xph[1]).toBeLessThanOrEqual(meleeDamagePerHour(at(50, 20))! + 1);
-    expect(slayerRate(method('sl-mazchna'), 'slayer', at(30, 1), market)!.xph[1]).toBeGreaterThan(0);
+    expect(slayerRate(method('sl-mazchna'), 'slayer', at(30, 1), { prices: market })!.xph[1]).toBeGreaterThan(0);
   });
 
   it('a Slayer plan wears the melee kit it buys all the way to 99, as a melee plan does', async () => {
@@ -127,6 +127,19 @@ describe('Slayer', () => {
       gear: { equipment: [], inventory: [], coins, bankCoins: coins }, owned: { bankSeen: true, items: new Map() } }) } as never).time!.maxHours;
     // Unknown coins buy nothing; 0 gp are earned first.
     for (const coins of [0, 50_000_000]) expect(hours(coins)).toBeLessThan(hours(null) * 0.8);
+  });
+
+  it('Ranged is trained on Slayer tasks while an open quest still needs Slayer, and at the best Ranged spot otherwise', async () => {
+    const { adviseTraining } = await import('../src/domain/training/trainingRouter');
+    const { questCatalogue } = await import('../src/domain/planning/catalogue');
+    const { fakePrices } = await import('./funding/helpers');
+    const { readFileSync } = await import('node:fs');
+    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+    const best = (open: string[]) => adviseTraining({ skill: 'ranged', target: 75, mode: 'members', prices, state: buildPlayerState({ mode: 'members', connected: true,
+      stats: { attack: 75, strength: 75, defence: 74, hitpoints: 75, ranged: 61, magic: 80, prayer: 70, slayer: 69 }, progress: emptyProgress(), questsDone: questCatalogue.map((q) => q.id).filter((id) => !open.includes(id)),
+      gear: { equipment: [{ id: 11838, name: 'Saradomin sword', slot: 'weapon' }], inventory: [], coins: 5_000_000, bankCoins: 0 }, owned: { bankSeen: true, complete: true, items: new Map() } } as never) }).best?.method.id;
+    expect(best(['The Blood Moon Rises'])).toBe('sl-nieve-bow');
+    expect(best([])).toBe('ra-gc');
   });
 
   it('a black mask is bought for enough Slayer XP, and an owned one is worn whatever helmet protects better', async () => {

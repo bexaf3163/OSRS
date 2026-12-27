@@ -38,8 +38,8 @@ export interface TrainingOptions {
 }
 
 /** The XP a training fight gives other skills (Hitpoints; melee for Slayer) as projected effects, so later plans start from it. */
-export function sideEffects(skill: string, gained: number): ExpectedEffect[] {
-  return Object.entries(sideXp(skill, gained)).map(([s, amount]) => ({ kind: 'xp' as const, skill: s, amount: Math.floor(amount), afterSuccessOnly: true as const }));
+export function sideEffects(skill: string, gained: number, bowTask = false): ExpectedEffect[] {
+  return Object.entries(sideXp(skill, gained, bowTask)).map(([s, amount]) => ({ kind: 'xp' as const, skill: s, amount: Math.floor(amount), afterSuccessOnly: true as const }));
 }
 
 /** Adapt the shared training engine; no copied rates, per-skill routes or hypothetical gear become observed facts. */
@@ -93,7 +93,7 @@ export function prerequisiteTraining(input: TrainingOptions & {
     title: `${advice.best.method.name}: ${skill} to ${phase}`, stepId: training.step.id,
     // The tactical resolver must first verify the generated step's actual kit/skill/access/safety requirements.
     feasibility: 'PREP_REQUIRED', prerequisites: [], completionEvidence: [{ ...evidence[0], predicate: `${skill} ${phase} reached` }],
-    expectedEffects: [{ kind: 'skill-floor', skill, level: phase, afterSuccessOnly: true }, ...sideEffects(skill, xpForLevel(phase) - (exactXp?.[skill] ?? xpForLevel(level)))],
+    expectedEffects: [{ kind: 'skill-floor', skill, level: phase, afterSuccessOnly: true }, ...sideEffects(skill, xpForLevel(phase) - (exactXp?.[skill] ?? xpForLevel(level)), !!advice.best.method.task)],
     // A phase short of the goal gets its own forecast, so the route clock counts every phase.
     time: phase === training.target ? remaining : forecastMinutes(skill, phase, exactXp?.[skill] ?? xpForLevel(level), { state: snapshot.player, mode: snapshot.scope.mode }, input), gpCost: null, sourceIds: ['trainingRouter', advice.best.method.url], reasons: [advice.reason],
     destination: { x: training.step.mapLocation.x, y: training.step.mapLocation.y, plane: training.step.mapLocation.plane },

@@ -162,6 +162,13 @@ export function ownedTaskHead(state: PlayerState): string | undefined {
 }
 export const taskBoost = (state: PlayerState): number => isTaskHead(state.equipment.head ?? '') ? 7 / 6 : 1;
 
+/** The Ranged kit on the same foe without defence, with the damage it deals an hour. */
+export function bowRate(m: TrainingMethod, state: PlayerState, market: Market): { rate: ModelRate; damage: number } | null {
+  const foe = COMBAT_FOES.find((f) => f.endless);
+  const rate = foe ? combatRate({ ...m, npcNames: [foe.name] }, 'ranged', state, market) : null;
+  return rate && { rate, damage: rate.xph[1] / 4 / (1 + (foe!.xpBonus ?? 0) / 100) };
+}
+
 /** The damage this player's melee deals an hour on a foe without defence (an endless one): no Slayer task gives more Slayer XP, which is damage dealt. */
 export function meleeDamagePerHour(state: PlayerState): number | null {
   const foe = COMBAT_FOES.find((f) => f.endless);

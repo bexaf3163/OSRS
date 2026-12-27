@@ -78,6 +78,10 @@ export interface TrainingMethod {
   trained?: string;
   needs: MethodNeed[];
   kit?: 'f2p-bow' | 'superheat-iron' | 'strike-spell';
+  /** The Slayer master's method whose tasks this one kills in another style: its XP counts for both skills. */
+  task?: string;
+  /** See ModelRate.sideShare. */
+  sideShare?: number;
   /** Visible manual alternative; never an automatic default until this setup is modelled/verified. */
   manualSetup?: string;
   /** XP per hour per the wiki: [from, to] — a guide; for a combat method the model's figure for this player when it has one (rateSource). */
@@ -141,7 +145,7 @@ export interface TrainingMethod {
 
 interface Raw {
   id: string; skill: string | string[]; from: number; suggestedFrom?: number; introductory?: boolean; to: number | null; name: string; members: boolean;
-  needs?: MethodNeed[]; kit?: TrainingMethod['kit']; manualSetup?: string; xph?: [number, number]; xpa?: number; act?: string; effort: Effort; cost: MethodCost; risk: Risk;
+  needs?: MethodNeed[]; kit?: TrainingMethod['kit']; task?: string; manualSetup?: string; xph?: [number, number]; xpa?: number; act?: string; effort: Effort; cost: MethodCost; risk: Risk;
   where: string; place?: string; objectNames?: string[]; npcNames?: string[]; note?: string; url: string; kind?: 'method' | 'quest'; xpTotal?: number; questGuide?: TrainingMethod['questGuide'];
   drop?: boolean; perHour?: TrainingMethod['perHour'];
 }
@@ -161,7 +165,7 @@ export const trainingMethods: TrainingMethod[] = (methodsJson as unknown as { me
   ...(m.introductory ? { introductory: true } : {}),
   ...(m.perHour ? { perHour: m.perHour } : {}),
   ...(m.suggestedFrom !== undefined ? { suggestedFrom: m.suggestedFrom } : {}),
-  ...(m.kit ? { kit: m.kit } : {}),
+  ...(m.kit ? { kit: m.kit } : {}), ...(m.task ? { task: m.task } : {}),
   ...(m.manualSetup ? { manualSetup: m.manualSetup } : {}),
 }));
 
@@ -334,7 +338,7 @@ export function trainingItemScope(skill: string, rates = false): ItemScope {
       if (r?.inputs.some(i => i.staff)) COMBAT_STATS.forEach(s => exact.add(s));
       if (r?.facility === 'fire') exact.add('firemaking');
     }
-    for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.id]?.tasks ?? []) Object.entries(t.skills).forEach(([s, level]) => s !== 'combat' && reach(s, level as number)); // Slayer tasks' levels (slayerRates.ts)
+    for (const t of (slayerJson.masters as Record<string, { tasks: { skills: object }[] }>)[m.task ?? m.id]?.tasks ?? []) Object.entries(t.skills).forEach(([s, level]) => s !== 'combat' && reach(s, level as number)); // Slayer tasks' levels (slayerRates.ts)
     for (const id of SKILLING.methods[m.id] ?? []) {
       const r = SKILLING.resources.find(x => x.id === id);
       if (r) add(r.tool, ...SKILLING.tools[r.tool]?.tiers.map(t => t.item) ?? [], ...toolFamilyOf(r.tool) ?? [], ...r.products.map(p => p.name));
@@ -713,7 +717,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
       ...m, xph: [Math.round(r.xph[0]), Math.round(r.xph[1])], rateSource: 'model', trained: skill, rateBasis: r.basis, ...(r.batchActions !== undefined ? { batchActions: r.batchActions } : {}), ...(r.walletCapped ? { walletCapped: r.walletCapped } : {}), ...(r.consumables ? { consumables: r.consumables } : {}), costPerHour: r.costPerHour,
       ...(r.methodName ? { name: r.methodName } : {}),
       ...(r.selectedTool ? { selectedTool: r.selectedTool } : {}),
-      ...(r.ammo ? { ammo: r.ammo } : {}),
+      ...(r.ammo ? { ammo: r.ammo } : {}), ...(r.sideShare ? { sideShare: r.sideShare } : {}),
       ...(r.xpPerAction !== undefined ? { xpa: r.xpPerAction } : {}),
       ...(r.needs ? { needs: [...m.needs.filter((n) => n.type === 'skill' || n.type === 'quest'), ...r.needs.map((n) => {
         if (n.type !== 'item' || r.exactNeeds) return n;
@@ -764,14 +768,14 @@ const stageCache = new WeakMap<readonly TrainingMethod[], Map<string, PathStage>
 // Most states of a turn differ in what no method of the skill reads, so the views are kept by the skill's scope.
 const stageViews = new WeakMap<readonly TrainingMethod[], Map<string, { out: MethodView[]; state?: PlayerState }>>();
 /** What a path can pick from where it re-rates. The target decides the pick alone, so paths to other targets reuse the stage. */
-function stageAt(skill: string, lv: number, level: number, state: PlayerState, input: AdviceInput, raw: readonly TrainingMethod[]): PathStage {
+function stageAt(skill: string, lv: number, level: number, state: PlayerState, input: AdviceInput, raw: readonly TrainingMethod[], bowXp: number): PathStage {
   const cache = stageCache.get(raw) ?? new Map<string, PathStage>();
   if (!stageCache.has(raw)) stageCache.set(raw, cache);
-  const key = [skill, lv, level, rateKeyOf(state), rateKeyOf(input.state), input.state.connected ? 1 : 0, input.mode, input.xp ?? '-', priceKeyOf(input.prices), input.restriction ?? '-', goalOf(input.state, skill)].join('|');
+  const key = [skill, lv, level, bowXp, rateKeyOf(state), rateKeyOf(input.state), input.state.connected ? 1 : 0, input.mode, input.xp ?? '-', priceKeyOf(input.prices), input.restriction ?? '-', goalOf(input.state, skill)].join('|');
   const kept = cache.get(key);
   if (kept) return kept;
   // Every leg, the first too, carries the tool its stage plans, so all legs are rated by the same model, not some by the wiki guess.
-  const base = withSideLevels(atLevel(state, skill, lv), input.state, skill, xpForLevel(lv) - (input.xp ?? xpForLevel(level)));
+  const base = withSideLevels(withSideLevels(atLevel(state, skill, lv), input.state, skill, xpForLevel(lv) - (input.xp ?? xpForLevel(level)) - bowXp), input.state, skill, bowXp, true);
   let projected = withPlannedKit(base, skill, lv);
   // Melee (and Slayer, whose XP is melee damage) forecasts with the weapon and armour the Gear page would wear or buy at these levels and coins, as Ranged does with its kit.
   // Asked only where this skill unlocks a piece: between unlocks the kit bought before is carried on (state).
@@ -801,7 +805,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
   let projectedState = input.state;
   let minHours = 0;
   let maxHours = 0;
-  let timed = true;
+  let timed = true, bowXp = 0;
   // The coins the plan earns (+) or spends (-) on the way, at the fast and the slow pace; one leg with unknown coins leaves the total unknown.
   const coins: [number, number] = [0, 0];
   let coinsKnown = true, earned = 0;
@@ -815,7 +819,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
     // then compared on its own model rate, not on the wiki's guide against today's model rates.
     if (lv === level || lv % FORECAST_STEP === 0 || milestones.has(lv)) {
       [projectedState, earned] = withEarned(projectedState, earned);
-      stage = stageAt(skill, lv, level, projectedState, input, raw);
+      stage = stageAt(skill, lv, level, projectedState, input, raw, bowXp);
       projectedState = stage.state;
     }
     const cands = [...stage.views];
@@ -835,6 +839,7 @@ function pathFresh(skill: string, level: number, target: number, input: AdviceIn
       && input.measuredXph !== null && input.measuredXph !== undefined && Number.isFinite(input.measuredXph) && input.measuredXph > 0;
     const rate = measured ? [input.measuredXph!, input.measuredXph!] : pick.xph;
     const xp = Math.max(0, xpForLevel(lv + 1) - Math.max(xpForLevel(lv), input.xp ?? xpForLevel(level)));
+    if (pick.task) bowXp += xp;
     if (!rate || !rate.every((n) => Number.isFinite(n) && n > 0) || rate[1] < rate[0]) timed = false;
     else {
       minHours += xp / rate[1];

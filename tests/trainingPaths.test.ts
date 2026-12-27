@@ -21,7 +21,7 @@ const net = (m: PathLeg['method']) => m.marketNetPerHour
 const losing = (m: PathLeg['method'], mode: 'f2p' | 'members') => { const n = net(m); return n !== null && coinTimeShare(n, coinsPerMinute(prices, mode)) < -ZERO_SHARE; };
 // A slower next leg is a planning error unless the faster one began to lose coins there and the plus-or-zero rule left it.
 const slowerLegs = (legs: readonly PathLeg[]) => legs.slice(1).flatMap((leg, i) => {
-  const before = legs[i].method.xph, now = leg.method.xph;
+  const paid = ({ xph, sideShare = 0 }: PathLeg['method']) => xph?.map((x) => x * (1 + sideShare)), before = paid(legs[i].method), now = paid(leg.method);
   return before && now && (now[0] + now[1]) < 0.7 * (before[0] + before[1]) && !leg.leftLoss
     ? [`${legs[i].fromLevel}-${legs[i].toLevel} ${legs[i].method.id} ${before} -> ${leg.fromLevel}-${leg.toLevel} ${leg.method.id} ${now}`] : [];
 });
