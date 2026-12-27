@@ -564,7 +564,9 @@ export function withAmmunition(step: Step, stats: Parameters<typeof estimateStep
   return { ...step, itemsRequired: step.itemsRequired?.map((item) => {
     const nameEn = instead.get(item.nameEn) ?? item.nameEn, least = need.get(nameKey(nameEn)) ?? 0;
     const amount = typeof item.amount === 'number' && item.amount < least ? least : item.amount;
-    return nameEn === item.nameEn ? { ...item, amount } : { nameEn, amount, equip: item.equip, howToGet: item.howToGet };
+    // Taken out for the shot: worn, the kit's own weapon and the bow replaced each other for good (Monkey Madness I).
+    const { equip, ...carried } = item;
+    return !instead.has(item.nameEn) ? { ...item, amount } : nameEn === item.nameEn ? { ...carried, amount } : { nameEn, amount, howToGet: item.howToGet };
   }) };
 }
 
