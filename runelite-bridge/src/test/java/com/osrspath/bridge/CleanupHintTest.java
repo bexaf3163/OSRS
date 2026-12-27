@@ -178,6 +178,20 @@ public class CleanupHintTest
 	}
 
 	@Test
+	public void anXpLampIsOnTheNowTab_notAmongTheThingsToThrowAway()
+	{
+		String lamp = "{\"name\":\"Antique lamp\",\"id\":34748,\"qty\":2,\"action\":\"use\",\"why\":\"rub it for 1,000 Strength XP\"}";
+		CleanupHint h = hint("{\"player\":\"Bexqq\",\"lines\":[],\"use\":[" + lamp + "]}");
+		assertNull(h.prepare());
+		List<CleanupHint.Line> shown = h.visible("Bexqq", bag(34748, 1), NOW, NOW);
+		HudModel.Card c = HudModel.build(HudModelTest.input(vampyre().withCleanup(shown), HudModelTest.quiet(), null));
+		assertEquals("Antique lamp: rub it for 1,000 Strength XP", c.getNow().get(c.getNow().size() - 1).getText());
+		assertEquals(0, c.adviceCount());
+		assertNull(ShopWindow.withCleanup(null, ShopWindow.Place.BANK, shown));
+		assertTrue("used up: gone", h.visible("Bexqq", bag(1522, 1), NOW, NOW).isEmpty());
+	}
+
+	@Test
 	public void theGuideHasTheCleanupUnderMoreAdvice_itsFirstLinesOnly()
 	{
 		StepGuide.View v = vampyre().withCleanup(hint(JSON).visible("Bexqq", FULL, NOW, NOW));

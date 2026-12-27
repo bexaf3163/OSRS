@@ -16,7 +16,7 @@ import { questUsing } from '../quests/questItems';
 
 const FOOD_KEYS = new Set(FOODS.map((f) => nameKey(f.name)));
 /** Needed on the way though no step names them. */
-const KEEP = /(^coins$|\bpotion\b|\brunes?\b|\bstaff\b|\bteleport\b|^chronicle$|\bring\b|\bamulet\b|\bnecklace\b|\bbracelet\b|\bcape\b|\bpouch\b)/i;
+const KEEP = /(^coins$|\bpotion\b|\brunes?\b|\bstaff\b|\bteleport\b|^chronicle$|\bring\b|\bamulet\b|\bnecklace\b|\bbracelet\b|\bcape\b|\bpouch\b|\blamp\b|^tome of experience|^book of knowledge)/i;
 
 /** Advice shows up when the bag is tight or at least this many slots can be freed. */
 export const MIN_SLOTS_TO_ADVISE = 3;

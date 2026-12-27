@@ -163,7 +163,9 @@ final class HudAdvice
 		{
 			out.add(Line.small(Icon.DOT, n, Tone.TEXT).withHint(n));
 		}
-		List<CleanupHint.Line> clean = v.getCleanup();
+		List<CleanupHint.Line> clean = new ArrayList<>(v.getCleanup());
+		// The Now tab has those.
+		clean.removeIf(CleanupHint.Line::isUse);
 		if (!clean.isEmpty())
 		{
 			// What in the bag can go: advice only, the plugin does nothing with the items. The rest is on the bank card and in the app.

@@ -1,7 +1,7 @@
 // The inventory cleanup advice for the bag the game reports now: one hook for the Shopping page card and for the game (CleanupSync), so both say
 // the same thing. The engine is lib/cleanup.ts; prices and the tradeable list come from the exchange price service (cached there).
 
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useBridge } from '../bridge';
 import { useReadinessEngine } from '../readinessContext';
 import { useStore } from '../store';
@@ -10,6 +10,10 @@ import { protectionsFor } from '../../domain/economy/funding/snapshot';
 import { stepsFor } from '../../data';
 import { isClosed, isCompleted, questDependencyFacts } from '../../domain/quests/next-step';
 import { cleanupAdvice, type CleanupResult } from '../../domain/prep/cleanup';
+import { lampAdvice } from '../../domain/quests/lamps';
+import { levelOf } from '../../domain/player/playerState';
+import { xpForLevel } from '../../domain/player/xp';
+import { useDecision } from '../decision';
 import type { AccountKind, CleanupPrefs } from '../../domain/persistence/cleanupPrefs';
 import { useCleanupPrefs } from './useCleanupPrefs';
 import { buildPriceBook } from '../../domain/market/priceBook';
@@ -34,6 +38,7 @@ export function useCleanupAdvice(enabled = true): CleanupState {
   const { gear, player, accountType, state, questsDone } = useBridge();
   const { progress, mode } = useStore();
   const steps = useReadinessEngine().ctx.steps;
+  const goals = useDecision()?.goals;
   const trade = useTradeRestriction();
   const { prefs, update } = useCleanupPrefs(player ?? null);
   const board = usePriceView(enabled && state === 'online' && gear?.inventory !== null);
@@ -51,6 +56,7 @@ export function useCleanupAdvice(enabled = true): CleanupState {
     return { openSteps: all.filter((s) => !isClosed(progress, s.id)), closedSteps: new Set(all.filter((s) => fact(s.id) ?? isCompleted(progress, s.id)).map((s) => s.id)) };
   }, [enabled, mode, progress, steps, questsDone]);
   const reserves = useMemo(() => enabled ? protectionsFor(openSteps, playerState) : new Map(), [enabled, openSteps, playerState]);
+  const level = useCallback((skill: string) => levelOf(playerState, skill) ?? 1, [playerState]);
   const result = useMemo(
     () => cleanupAdvice({
       bag: enabled && online && bag ? bag.map((b) => ({ id: b.id, name: b.name, count: b.count ?? 1, noted: b.noted })) : null,
@@ -63,8 +69,9 @@ export function useCleanupAdvice(enabled = true): CleanupState {
       priceLabel: n => book.quoteOf(n).label,
       tradeable: n => board.idOf(n) !== undefined || findLocalItem(n)?.gePrice ? true : null,
       prefs,
+      lamp: (id, name) => lampAdvice(id, name, { level, xp: (skill) => xpForLevel(level(skill)), goals: goals ?? {} }),
     }),
-    [enabled, online, bag, gear?.equipment, gear?.bankCoins, openSteps, closedSteps, reserves, account, trade.state, book, board, prefs],
+    [enabled, online, bag, gear?.equipment, gear?.bankCoins, openSteps, closedSteps, reserves, account, trade.state, book, board, prefs, level, goals],
   );
   return { result, prefs, update, account, live: enabled && online && !!bag, bag, player: player ?? null };
 }

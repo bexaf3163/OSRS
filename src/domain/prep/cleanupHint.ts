@@ -5,7 +5,7 @@
 import { OBSOLETE, type CleanupRec, type CleanupResult } from './cleanup';
 import { clipText } from '../text/format';
 
-export type CleanupHintAction = 'sell' | 'drop' | 'destroy' | 'review';
+export type CleanupHintAction = 'use' | 'sell' | 'drop' | 'destroy' | 'review';
 
 export interface CleanupHintLine {
   name: string;
@@ -24,6 +24,8 @@ export interface CleanupHintPayload {
   /** The character the advice was made for: the plugin shows it only while that character is logged in. */
   player: string;
   lines: CleanupHintLine[];
+  /** XP lamps to use now (plugin 2.313.0 and later; an older one ignores the field). Absent means none. */
+  use?: CleanupHintLine[];
 }
 
 /** As CleanupHint.MAX_LINES in the plugin. */
@@ -49,9 +51,8 @@ function line(r: CleanupRec): CleanupHintLine {
 export function cleanupHintPayload(result: CleanupResult, player: string | null | undefined): CleanupHintPayload | null {
   const who = (player ?? '').trim();
   if (!who) return null;
-  const lines = result.recs
-    .filter((r) => r.action !== 'keep' && r.id !== undefined && r.id > 0 && r.qty > 0)
-    .slice(0, MAX_CLEANUP_LINES)
-    .map(line);
-  return lines.length ? { player: clipText(who, 30), lines } : null;
+  const sent = result.recs.filter((r) => r.action !== 'keep' && r.id !== undefined && r.id > 0 && r.qty > 0);
+  const part = (use: boolean) => sent.filter((r) => (r.action === 'use') === use).slice(0, MAX_CLEANUP_LINES).map(line);
+  const lines = part(false), use = part(true);
+  return sent.length ? { player: clipText(who, 30), lines, ...(use.length ? { use } : {}) } : null;
 }

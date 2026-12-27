@@ -232,16 +232,13 @@ final class PluginSnapshot
 		return index >= 0 && index < all.size() ? all.get(index) : null;
 	}
 
-	/** The cleanup frame colour for a bag slot, or null: frames off, or no cleanup line names this item. Lower than the step's own frames. */
+	/** The frame colour for a bag slot, or null: no line names this item, or frames are off (an XP lamp to use has one anyway). Lower than the step's own frames. */
 	java.awt.Color cleanupFrame(int itemId)
 	{
-		if (!plugin.config.cleanupHighlights())
-		{
-			return null;
-		}
+		boolean all = plugin.config.cleanupHighlights();
 		for (CleanupHint.Line l : cleanupShown)
 		{
-			if (l.getId() == itemId)
+			if (l.getId() == itemId && (all || l.isUse()))
 			{
 				return l.color();
 			}

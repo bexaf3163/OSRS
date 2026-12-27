@@ -27,17 +27,21 @@ public class CleanupHint
 	static final int MAX_WORDS = 80;
 	/** How long the advice stays after the app was last connected. */
 	static final long STALE_MS = 10 * 60_000L;
-	private static final Set<String> ACTIONS = Set.of("sell", "drop", "destroy", "review");
+	private static final Set<String> ACTIONS = Set.of("use", "sell", "drop", "destroy", "review");
 	/** Sell: a calm blue, apart from the gold and green of the step's items and the amber of gear advice. */
 	static final Color SELL = new Color(110, 180, 255);
 	/** Drop or destroy: a soft red. */
 	static final Color DROP = new Color(235, 115, 100);
+	/** Use it now: the green of the step's own items. */
+	static final Color USE = new Color(90, 220, 120);
 	/** Look at it yourself: grey. */
 	static final Color REVIEW = new Color(180, 180, 180);
 
 	/** The character the advice was made for. */
 	private String player;
 	private List<Line> lines;
+	/** XP lamps to use now (since 2.313.0); null for none. The card's Now tab leads with them. */
+	private List<Line> use;
 
 	@Data
 	@NoArgsConstructor
@@ -49,7 +53,7 @@ public class CleanupHint
 		private int id;
 		private int qty;
 		private boolean noted;
-		/** sell, drop, destroy or review. */
+		/** use, sell, drop, destroy or review. */
 		private String action;
 		/** A few words: "no use ahead". */
 		private String why;
@@ -81,13 +85,20 @@ public class CleanupHint
 
 		Color color()
 		{
-			return "sell".equals(action) ? SELL : "review".equals(action) ? REVIEW : DROP;
+			return isUse() ? USE : "sell".equals(action) ? SELL : "review".equals(action) ? REVIEW : DROP;
+		}
+
+		boolean isUse()
+		{
+			return "use".equals(action);
 		}
 
 		String label()
 		{
 			switch (action)
 			{
+				case "use":
+					return "Use";
 				case "sell":
 					return "Sell";
 				case "drop":
@@ -100,21 +111,29 @@ public class CleanupHint
 		}
 	}
 
+	private List<Line> all()
+	{
+		List<Line> all = new ArrayList<>(ActiveTarget.nonNull(use));
+		all.addAll(ActiveTarget.nonNull(lines));
+		return all;
+	}
+
 	String prepare()
 	{
 		if (player == null || player.trim().isEmpty() || ActiveTarget.tooLong(player))
 		{
 			return "invalid player";
 		}
-		if (lines == null || lines.isEmpty())
+		List<Line> all = all();
+		if (all.isEmpty())
 		{
 			return "no lines";
 		}
-		if (lines.size() > MAX_LINES)
+		if (Math.max(ActiveTarget.nonNull(lines).size(), ActiveTarget.nonNull(use).size()) > MAX_LINES)
 		{
 			return "too many lines";
 		}
-		for (Line l : lines)
+		for (Line l : all)
 		{
 			if (l == null || l.name == null || l.name.trim().isEmpty() || l.name.length() > MAX_WORDS)
 			{
@@ -142,12 +161,12 @@ public class CleanupHint
 	 */
 	List<Line> visible(String me, Map<Integer, Integer> bag, long now, long appSeenAt)
 	{
-		if (lines == null || bag == null || !samePlayer(player, me) || now - appSeenAt > STALE_MS)
+		if (bag == null || !samePlayer(player, me) || now - appSeenAt > STALE_MS)
 		{
 			return Collections.emptyList();
 		}
 		List<Line> out = new ArrayList<>();
-		for (Line l : lines)
+		for (Line l : all())
 		{
 			int have = bag.getOrDefault(l.id, 0);
 			if (have <= 0)

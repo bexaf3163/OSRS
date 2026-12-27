@@ -18,7 +18,7 @@ export interface SurplusRec {
   id?: number;
   qty: number;
   noted: boolean;
-  action: 'keep' | 'sell' | 'drop' | 'review';
+  action: 'keep' | 'use' | 'sell' | 'drop' | 'review';
   proceeds: number | null;
 }
 

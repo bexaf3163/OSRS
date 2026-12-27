@@ -18,7 +18,7 @@ import { REUSABLE } from '../items/reusable';
 import { isRestrictedItem } from '../market/tradeRestriction';
 import type { AccountKind, CleanupPrefs } from '../persistence/cleanupPrefs';
 
-export type CleanupAction = 'keep' | 'sell' | 'drop' | 'review';
+export type CleanupAction = 'keep' | 'use' | 'sell' | 'drop' | 'review';
 
 export interface BagStack {
   id?: number;
@@ -49,6 +49,8 @@ export interface CleanupInput {
   /** Whether the item can be traded at all: null while the item list has not loaded. */
   tradeable: (name: string) => boolean | null;
   prefs: CleanupPrefs;
+  /** How to use an XP item (quests/lamps.ts); null for any other item. */
+  lamp?: (id: number | undefined, name: string) => { text: string; needed: boolean } | null;
   /** Steps proven completed (live quest facts, or an explicit done fallback); skips cannot authorize disposal. */
   closedSteps?: ReadonlySet<string>;
 }
@@ -224,6 +226,14 @@ export function cleanupAdvice(i: CleanupInput): CleanupResult {
     const keepAll = (reason: string) => stacks.forEach((s) => keeps.push(make(s, { action: 'keep', reason })));
 
     if (alwaysKeep.has(key)) { keepAll('You marked it "Always keep".'); continue; }
+    // One name covers lamps of many quests, so the id decides.
+    if (stacks.every((s) => i.lamp?.(s.id, s.name))) {
+      for (const s of stacks) {
+        const { text, needed } = i.lamp!(s.id, s.name)!;
+        recs.push(make(s, { action: 'use', short: text, reason: `${text[0].toUpperCase()}${text.slice(1)}.${needed ? ' Your open quests need that skill most.' : ''}` }));
+      }
+      continue;
+    }
     if (worn.has(key) && !stacks.some((s) => !s.noted)) { keepAll('Worn.'); continue; }
     if (key === 'coins') { keepAll('Money.'); continue; }
     if (FOOD_KEYS.has(key)) { keepAll('Food is always carried.'); continue; }
@@ -329,7 +339,7 @@ export function cleanupAdvice(i: CleanupInput): CleanupResult {
     }
   }
 
-  const rank: Record<CleanupAction, number> = { sell: 0, drop: 1, review: 2, keep: 3 };
+  const rank: Record<CleanupAction, number> = { use: 0, sell: 1, drop: 2, review: 3, keep: 4 };
   recs.sort((a, b) => rank[a.action] - rank[b.action] || (b.proceeds ?? -1) - (a.proceeds ?? -1) || a.name.localeCompare(b.name));
   keeps.sort((a, b) => a.name.localeCompare(b.name));
   const visible = recs.filter((r) => !dismissed.has(`${r.key}|${r.action}`));
@@ -343,7 +353,7 @@ export function recLabel(r: CleanupRec): string {
 }
 
 /** What the action is called on the card. */
-export const ACTION_LABEL: Record<CleanupAction, string> = { keep: 'Keep', sell: 'Sell', drop: 'Drop/Destroy', review: 'Review' };
+export const ACTION_LABEL: Record<CleanupAction, string> = { keep: 'Keep', use: 'Use', sell: 'Sell', drop: 'Drop/Destroy', review: 'Review' };
 
 export function proceedsText(r: CleanupRec): string | null {
   return r.proceeds === null ? null : `~${fmtGp(r.proceeds)} (${r.priceLabel ?? 'estimate'}, before exchange tax)`;

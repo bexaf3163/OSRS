@@ -357,6 +357,14 @@ final class HudModel
 			now.add(new Line(Icon.BACK, "Arrow back to the step", null, Tone.LINK, true, GuideList.Action.BACK,
 				"The arrow now points to: " + v.getDetour() + ". Click to point the arrow and path back to the step."));
 		}
+		for (CleanupHint.Line l : v.getCleanup())
+		{
+			if (l.isUse())
+			{
+				String text = l.getName() + (l.getQty() > 1 ? " ×" + l.getQty() : "") + ": " + l.getWhy();
+				now.add(Line.small(Icon.GO, text, Tone.TEXT).withHint(text + ". It is in your bag, and the XP saves training later."));
+			}
+		}
 		Line warning = warnings.isEmpty() ? null : warnings.get(0);
 		// The other warnings, each once, open with the details.
 		for (int i = 1; i < warnings.size(); i++)

@@ -170,12 +170,16 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const trainingCost = createTrainingCost(snapshot, options), observed = observedProjection(snapshot);
   const train = (skill: string, level: number) => trainingCost(skill, level, observed);
   const open = catalogue.filter((q) => (snapshot.scope.mode === 'members' || !q.members) && snapshot.quests[q.id]?.state !== 'COMPLETED').map((q) => ({ id: q.id, key: nameKey(q.id), targets: questSkillTargets(q, remainingQuestSteps(q, stepOf, snapshot.quests[q.id])) }));
-  const lamps = Object.fromEntries(open.flatMap(({ id }) => {
-    const before = questPrerequisites(id), goals: Record<string, number> = {};
-    for (const q of open) if (q.id !== id && !before.has(q.key)) {
+  const goalsOf = (quests: typeof open) => {
+    const goals: Record<string, number> = {};
+    for (const q of quests) {
       // Fights ask for melee levels no quest card lists: every plan for Dragon Slayer I trains them to 40 and above.
       for (const [skill, target] of [...Object.entries(q.targets), ...(q.id === 'Dragon Slayer I' ? MELEE_FLOOR : [])]) goals[skill] = Math.max(goals[skill] ?? 1, target);
     }
+    return goals;
+  };
+  const lamps = Object.fromEntries(open.flatMap(({ id }) => {
+    const before = questPrerequisites(id), goals = goalsOf(open.filter((q) => q.id !== id && !before.has(q.key)));
     const level = (skill: string) => levelOf(snapshot.player, skill) ?? 1, xpNow = (skill: string) => observed.xp[skill] ?? xpForLevel(level(skill));
     const uses = lampXp(id, { level, xp: xpNow, goals });
     return Object.keys(uses).length ? [[id, uses]] : [];
@@ -377,7 +381,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     },
   });
   const action = planned && fullEarningTrip(planned, input.previous, liquidOf(snapshot.player).amount);
-  const decision = planned && action && { ...planned, lamps, ...(action === planned.activeAction ? {} : { activeAction: action, expectedNext: { ...planned.expectedNext, evidenceRequired: action.completionEvidence } }) };
+  const decision = planned && action && { ...planned, lamps, goals: goalsOf(open), ...(action === planned.activeAction ? {} : { activeAction: action, expectedNext: { ...planned.expectedNext, evidenceRequired: action.completionEvidence } }) };
   if (!decision || !origin || ironman !== false) return decision;
   // The tools of the goal's training, its next stages too: the route went back for a talisman, an axe and a lockpick.
   const trainingTools = (id: string) => {

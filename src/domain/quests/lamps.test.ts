@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { questFactsJson, questLampsJson } from '../../data';
 import { allSteps } from '../../data';
-import { lampText, lampUseText, lampXp, withLampUse, type LampView } from './lamps';
+import { lampAdvice, lampText, lampUseText, lampXp, withLampUse, type LampView } from './lamps';
 
 const view = (levels: Record<string, number>, goals: Record<string, number>): LampView => ({ level: (s) => levels[s] ?? 1, xp: () => 0, goals });
 
@@ -17,6 +17,17 @@ describe('XP a quest lets the player assign', () => {
     expect(lampXp('X Marks the Spot', view({}, {}))).toEqual({});
     expect(lampXp('Rag and Bone Man III', view({}, {}))).toEqual({ prayer: 10_000, slayer: 10_000 });
     expect(lampXp('Monkey Madness I', view({}, { strength: 40 }))).toMatchObject({ strength: 35_000, attack: 20_000 });
+  });
+
+  it('tells how to use a lamp from the bag', () => {
+    const text = (id: number, name: string, levels: Record<string, number>, goals: Record<string, number>) => lampAdvice(id, name, view(levels, goals))?.text;
+    expect(text(34748, 'Antique lamp', {}, { strength: 40, mining: 40 })).toBe('rub it for 1,000 Strength XP');
+    expect(text(34748, 'Antique lamp', {}, {})).toBe('rub it for 1,000 XP in any combat skill or Prayer');
+    expect(text(22415, 'Tome of experience', { herblore: 20 }, { herblore: 50 })).toBe('read it for 2,500 XP in any skill from level 35');
+    expect(text(2528, 'Lamp', { herblore: 20 }, { herblore: 50 })).toBe('rub it for 200 Herblore XP');
+    expect(lampAdvice(28587, 'Magic lamp', view({}, {}))).toEqual({ text: 'rub it for 30,000 Strength XP', needed: false });
+    expect(lampAdvice(1522, 'Oak logs', view({}, {}))).toBeNull();
+    for (const item of Object.values(questLampsJson.items)) if (typeof item === 'string') expect(questLampsJson.quests).toHaveProperty([item]);
   });
 
   it('the last line of the quest says where the lamps go, before its dialogue', () => {

@@ -4,6 +4,7 @@ import { cleanupAdvice, type CleanupInput } from './cleanup';
 import { emptyCleanupPrefs } from '../persistence/cleanupPrefs';
 import { cleanupHintPayload, MAX_CLEANUP_LINES } from './cleanupHint';
 import { buildEnvelope, EMPTY_PARTS, envelopeKey } from './prepEnvelope';
+import { lampAdvice } from '../quests/lamps';
 import type { Step } from '../../types';
 
 const open = (...ids: string[]): Step[] => ids.map((id) => allSteps.find((s) => s.id === id)!);
@@ -21,6 +22,14 @@ describe('inventory cleanup for the game', () => {
     expect(line.why).toContain('Cached GE sell estimate');
     expect(line.why.length).toBeLessThanOrEqual(60);
     expect(line.proceeds).toBe(3600);
+  });
+  it('an XP lamp is to be used, not thrown away, and goes beside the cleanup lines', () => {
+    const lamp: CleanupInput['lamp'] = (id, name) => lampAdvice(id, name, { level: () => 1, xp: () => 0, goals: { strength: 40 } });
+    const r = cleanupAdvice(input({ lamp, bag: [{ id: 1522, name: 'Oak logs', count: 40 }, { id: 34748, name: 'Antique lamp', count: 2 }] }));
+    const p = cleanupHintPayload(r, 'Bexqq')!;
+    expect(p.use).toEqual([{ name: 'Antique lamp', id: 34748, qty: 2, action: 'use', why: 'rub it for 1,000 Strength XP' }]);
+    expect(p.lines.map((l) => l.name)).toEqual(['Oak logs']);
+    expect(buildEnvelope({ ...EMPTY_PARTS, cleanup: { ...p, lines: [] } }, 1).cleanup?.use).toHaveLength(1);
   });
   it('a surplus sale goes with its id, count, short reason and estimate; what is kept never goes', () => {
     const r = cleanupAdvice(input({ openSteps: open('S2-10'), bag: [{ id: 1759, name: 'Ball of wool', count: 23 }, { id: 590, name: 'Tinderbox', count: 1 }] }));

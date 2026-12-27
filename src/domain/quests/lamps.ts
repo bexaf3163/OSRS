@@ -4,13 +4,13 @@ import { SKILL_NAMES } from '../../data/skillNames';
 import { xpForLevel } from '../player/xp';
 import type { Step } from '../../types';
 
-interface RawLamp { xp?: number; count?: number; skills?: string | string[]; min?: number; options?: Record<string, number>[] }
+interface RawLamp { xp?: number; perLevel?: number; count?: number; skills?: string | string[]; min?: number; options?: Record<string, number>[] }
 const PACE: Readonly<Record<string, number>> = questLampsJson.pace.xph;
 const GROUPS: Readonly<Record<string, readonly string[]>> = { ...questLampsJson.groups, any: SKILL_NAMES };
-const LAMPS = new Map(Object.entries(questLampsJson.quests as Record<string, RawLamp[]>).map(([quest, lamps]) => [quest, lamps.flatMap((l) => {
-  const skills = typeof l.skills === 'string' ? GROUPS[l.skills] : l.skills ?? [];
-  return Array.from({ length: l.count ?? 1 }, () => ({ min: l.min ?? 1, options: l.options ?? skills.map((skill): Record<string, number> => ({ [skill]: l.xp! })) }));
-})]));
+const QUESTS = questLampsJson.quests as Record<string, RawLamp[]>;
+const skillsOf = (l: RawLamp): readonly string[] => typeof l.skills === 'string' ? GROUPS[l.skills] : l.skills ?? [];
+const LAMPS = new Map(Object.entries(QUESTS).map(([quest, lamps]) => [quest, lamps.flatMap((l) =>
+  Array.from({ length: l.count ?? 1 }, () => ({ min: l.min ?? 1, options: l.options ?? skillsOf(l).map((skill): Record<string, number> => ({ [skill]: l.xp! })) })))]));
 
 export interface LampView {
   level: (skill: string) => number;
@@ -20,9 +20,11 @@ export interface LampView {
 }
 
 /** The XP by skill a quest's lamps should give; a plain lamp no later quest needs stays open. */
-export function lampXp(quest: string, view: LampView): Record<string, number> {
+export const lampXp = (quest: string, view: LampView): Record<string, number> => bestXp(LAMPS.get(quest) ?? [], view);
+
+function bestXp(lamps: readonly { min: number; options: Record<string, number>[] }[], view: LampView): Record<string, number> {
   const given: Record<string, number> = {};
-  for (const lamp of LAMPS.get(quest) ?? []) {
+  for (const lamp of lamps) {
     let best: Record<string, number> | null = null, most = -1;
     for (const option of lamp.options) {
       if (Object.keys(option).some((skill) => view.level(skill) < lamp.min)) continue;
@@ -42,6 +44,23 @@ export function lampXp(quest: string, view: LampView): Record<string, number> {
 const named = (skill: string) => skill[0].toUpperCase() + skill.slice(1);
 const listed = (names: readonly string[], word: string) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${word} ${names[names.length - 1]}`;
 const GROUP_TEXT: Readonly<Record<string, string>> = { any: 'any skill', combat: 'any combat skill except Prayer', 'combat or Prayer': 'any combat skill or Prayer' };
+
+const ITEMS: Readonly<Record<string, string | RawLamp>> = questLampsJson.items;
+
+/** How to use an XP item: "rub it for 1,000 Strength XP", and whether a quest ahead chose the skill; null for any other item. */
+export function lampAdvice(id: number | undefined, name: string, view: LampView): { text: string; needed: boolean } | null {
+  const item = ITEMS[id ?? ''];
+  if (!item) return null;
+  const lamp = typeof item === 'string' ? QUESTS[item][0] : item, skills = skillsOf(lamp);
+  const xpOf = (skill: string) => lamp.xp ?? lamp.perLevel! * view.level(skill);
+  const [best] = skills.length === 1 ? skills : Object.keys(bestXp([{ min: lamp.min ?? 1, options: skills.map((skill) => ({ [skill]: xpOf(skill) })) }], view));
+  const from = lamp.min ? ` from level ${lamp.min}` : '';
+  return {
+    text: `${/tome|book/i.test(name) ? 'read' : 'rub'} it for ${best ? `${xpOf(best).toLocaleString('en-US')} ${named(best)} XP`
+      : `${lamp.xp ? `${lamp.xp.toLocaleString('en-US')} ` : ''}XP in ${typeof lamp.skills === 'string' ? GROUP_TEXT[lamp.skills] : listed(skills.map(named), 'or')}${from}`}`,
+    needed: !!best && skills.length > 1,
+  };
+}
 
 /** False where the reward is fixed (The Path of Glouphrie). */
 export const hasLampChoice = (quest: string): boolean => !!LAMPS.get(quest)?.some((lamp) => lamp.options.length > 1);

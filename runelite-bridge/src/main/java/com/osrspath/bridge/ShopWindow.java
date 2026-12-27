@@ -215,7 +215,7 @@ final class ShopWindow
 		List<CleanupHint.Line> here = new ArrayList<>();
 		for (CleanupHint.Line l : lines == null ? Collections.<CleanupHint.Line>emptyList() : lines)
 		{
-			if (place != Place.EXCHANGE || "sell".equals(l.getAction()))
+			if (!l.isUse() && (place != Place.EXCHANGE || "sell".equals(l.getAction())))
 			{
 				here.add(l);
 			}

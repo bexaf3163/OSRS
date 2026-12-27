@@ -209,4 +209,6 @@ export interface CommittedDecision extends DecisionScope {
   estimatedRemaining: Minutes | null;
   /** Per open quest, the skills its lamps and other assignable XP save the most time in. */
   lamps?: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  /** The highest level the open quests need, by skill: an XP lamp in the bag goes there. */
+  goals?: Readonly<Record<string, number>>;
 }

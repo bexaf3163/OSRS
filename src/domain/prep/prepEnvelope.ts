@@ -297,7 +297,7 @@ export function buildEnvelope(parts: SnapshotParts, seq: number): PrepEnvelope {
     // The plugin will not apply a plan from another step; we do not send the excess either.
     plan: parts.plan && (!step || parts.plan.stepId === step.stepId) ? parts.plan : null,
     // The same: an app with nothing to clean sends the snapshot an older plugin knows, byte for byte.
-    ...(parts.cleanup && parts.cleanup.lines.length ? { cleanup: parts.cleanup } : {}),
+    ...(parts.cleanup && (parts.cleanup.lines.length || parts.cleanup.use) ? { cleanup: parts.cleanup } : {}),
     // The same: no plan running, no field.
     ...(parts.funding ? { funding: parts.funding } : {}),
     ...(parts.decision ? { decision: parts.decision } : {}),
