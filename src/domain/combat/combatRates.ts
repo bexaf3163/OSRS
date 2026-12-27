@@ -1,4 +1,5 @@
 import { bankTrip } from '../travel/bankTrip';
+import { bankAccess } from '../travel/banks';
 import { matchStrict } from '../travel/locations';
 // What a combat training method gives this player per hour, from the same combat model the fight plans use (2.76, T10): one engine for melee, Ranged
 // and Magic, so the Skills page and the route's steps never disagree about where to train.
@@ -372,7 +373,7 @@ function styleRecovery(m: TrainingMethod, level: number, state: PlayerState, foe
   const defence = levelOf(state, 'defence');
   const declared = termsOf(foe.name);
   const place = m.place ? matchStrict(m.place) : null;
-  const fallbackTrip = !declared.tripMinutes && place ? bankTrip({ place }) : null;
+  const fallbackTrip = !declared.tripMinutes && place ? bankTrip({ place }, undefined, bankAccess(state)) : null;
   const terms = { ...declared, ...(fallbackTrip ? { tripMinutes: fallbackTrip.minutes } : {}) };
   if (hp === undefined || unsafe(foe, terms, hp) || (foe.maxHit > 0 && defence === undefined)) return null;
   // The shared incoming melee roll is not a substitute for an unmodelled magic/ranged defence formula.
