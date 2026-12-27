@@ -21,7 +21,7 @@ function Row({ step, l, linked = true }: { step: Step; l: PrepLine; linked?: boo
   return (
     <li className={`quest-supply is-${l.where.toLowerCase()}`}>
       <span className="quest-supply-icon"><ItemIcon src={item?.iconUrl ?? findLocalItem(l.name)?.iconUrl} alt="" size={32} /></span>
-      <span className="quest-supply-name">{l.name}{lineAmount(l)}{l.marketPrice && <><br /><span className="muted small" title={l.marketPrice.detail}>{l.marketPrice.text}</span></>}
+      <span className="quest-supply-name">{l.name}{lineAmount(l)}{l.marketPrice && (l.where === 'MISSING' || l.where === 'UNKNOWN') && <><br /><span className="muted small" title={l.marketPrice.detail}>{l.marketPrice.text}</span></>}
         {l.action && l.where === 'MISSING' && <><br /><span className="small"><Action a={l.marketPrice && l.action.kind === 'BUY' && l.action.purchase?.source === 'ge' ? { ...l.action, label: 'Buy at the Grand Exchange' } : l.action} /></span></>}
       </span>
       <span className="quest-supply-state"><span aria-hidden="true">{l.where === 'UNKNOWN' ? '○' : l.where === 'MISSING' ? '!' : l.where === 'BANK' || l.equip && l.where === 'INVENTORY' ? '↗' : '✓'}</span> {l.equip && l.where === 'INVENTORY' ? 'Equip' : l.unnote ? 'Unnote at bank' : l.where === 'UNKNOWN' && !linked ? 'Bring' : partOf(l) ?? (l.where === 'BANK' && l.action?.label || LABEL[l.where])}</span>
