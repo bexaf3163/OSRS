@@ -305,7 +305,7 @@
       "to": { "x": 3724, "y": 3808, "plane": 0, "label": "the Museum Camp on Fossil Island" },
       "cost": 0,
       "quest": "Bone Voyage",
-      "note": "Free: pick Quick-Travel on the Barge guard. A Digsite pendant lands beside the barge. OSRS Wiki Canal barge, checked 2026-12-27."
+      "note": "Free: pick Quick-Travel on the Barge guard. A Digsite pendant lands beside the barge."
     },
     {
       "id": "digsite-boat",
@@ -323,7 +323,7 @@
       "to": { "x": 1700, "y": 3143, "plane": 0, "label": "Civitas illa Fortis" },
       "cost": 0,
       "quest": "Children of the Sun",
-      "note": "Free: talk to Regulus Cento. The first trip to Varlamore has to go this way. OSRS Wiki Regulus Cento, checked 2026-12-27."
+      "note": "Free: talk to Regulus Cento. The first trip to Varlamore has to go this way."
     },
     {
       "id": "varrock-quetzal",
@@ -341,7 +341,7 @@
       "to": { "x": 1824, "y": 3690, "plane": 0, "label": "Port Piscarilius in Great Kourend" },
       "cost": 0,
       "members": true,
-      "note": "Free. After A Kingdom Divided, talk to Cabin Boy Herbert. The first trip to Great Kourend has to go this way. OSRS Wiki Veos, checked 2026-12-27."
+      "note": "Free. After A Kingdom Divided, talk to Cabin Boy Herbert. The first trip to Great Kourend has to go this way."
     },
     {
       "id": "lands-end-ship",

@@ -844,7 +844,7 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
     const tiles = leg(inp, inp.from, b.from) + leg(inp, b.to, inp.to);
     const coins = inp.carried ? count(inp.carried, ['Coins']) : null;
     const ok = b.cost <= 0 ? true : coins === null ? null : coins >= b.cost ? true : inp.bankSeen ? false : null;
-    const ride: Leg = { kind: 'boat', label: b.cost > 0 ? `boat for ${b.cost} gp` : 'free ferry', tiles: 0 };
+    const ride: Leg = { kind: 'boat', label: b.cost > 0 ? `boat for ${b.cost} gp` : b.name.startsWith('Boat') ? 'free ferry' : 'free flight', tiles: 0 };
     const landing: Leg = { kind: 'walk', label: `from ${b.to.label} to the target`, tiles: leg(inp, b.to, inp.to) };
     const option: TravelOption = {
       id: b.id, title: b.name,
