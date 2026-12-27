@@ -11,6 +11,7 @@ import { ALL_SPELLS, isCombatSpell, spellHit, STAFFS } from './magicPlan';
 const STAFF = STAFFS.air.name;
 const NAMES = [SPARE_BOW.bow, SPARE_BOW.item, STAFF];
 const HIDES = ['Black', 'Red', 'Blue', 'Green'].map((colour) => [`${colour} d'hide body`, `${colour} d'hide chaps`]);
+export const HIDE_LEVELS = HIDES.map(([body]) => gearPieceByName(body!)!.req!.ranged!).reverse();
 /** Listed in a step to let its fights use them; `withSpares` sets the amounts. */
 export const SPARE_ROWS: readonly StepItemRequirement[] = NAMES.map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }));
 

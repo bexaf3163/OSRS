@@ -107,7 +107,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   const current = baseline[0];
   const ready = current && evaluate(current);
   const needsCheck = (kind?: string) => kind === 'VERIFY' || kind === 'MANUAL_WAIT';
-  const rows = ready && !ready.action ? [ready] : evaluateSetups(encounterSetups(step, snapshot, input.prices, input.ironman, { keep: before?.kit }), snapshot,
+  const rows = ready && !ready.action ? [ready] : evaluateSetups(encounterSetups(step, snapshot, input.prices, input.ironman, { keep: before?.kit, hides: true }), snapshot,
     setup => setup.current ? ready || null : evaluate(setup),
     row => row.total && !needsCheck(row.action?.kind) ? { train: row.train, total: row.total.typical + row.coinTime } : null);
   // Complete rows compare by total time. An incomplete row never wins by what it leaves out: an unknown part is not zero
