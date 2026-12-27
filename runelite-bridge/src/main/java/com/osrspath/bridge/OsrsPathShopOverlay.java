@@ -1,9 +1,6 @@
 package com.osrspath.bridge;
 
-import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.ArrayList;
@@ -24,9 +21,8 @@ import net.runelite.client.ui.overlay.OverlayPosition;
 class OsrsPathShopOverlay extends Overlay
 {
 	static final int WIDTH = 300;
-	private static final int PAD = 7;
 	private static final int GAP = 8;
-	private static final int MAX_LINES = 26;
+	private final LedgerPlate card = new LedgerPlate();
 
 	private final Client client;
 	private final OsrsPathBridgePlugin plugin;
@@ -137,40 +133,36 @@ class OsrsPathShopOverlay extends Overlay
 		plugin.debug.uiShown("shop", ShopWindow.plain(r));
 		Rectangle frame = o.frame != null && !o.frame.isHidden() ? o.frame.getBounds() : null;
 		boolean folded = CardFold.folded(config.foldedCards(), CardFold.SHOP);
-		java.awt.Point at = place(frame, client.getCanvasWidth(), client.getCanvasHeight(), r, g);
-		// Moved with Alt+drag (CardMouse): the offset from its own place, kept inside the canvas.
-		at = new java.awt.Point(Math.max(0, Math.min(client.getCanvasWidth() - WIDTH, at.x + offset.x)), Math.max(0, Math.min(client.getCanvasHeight() - 40, at.y + offset.y)));
 		float scale = config.hudLarge() ? Hud.LARGE : 1f;
-		Dimension size = paint(g, r, WIDTH, scale, config.hudOpacity(), at, folded);
-		FontMetrics fm = g.getFontMetrics(OverlayText.font(g.getFont(), scale));
+		int width = Math.round(WIDTH * scale);
+		java.awt.Point at = place(frame, client.getCanvasWidth(), client.getCanvasHeight(), width);
+		// Moved with Alt+drag (CardMouse): the offset from its own place, kept inside the canvas.
+		at = new java.awt.Point(Math.max(0, Math.min(client.getCanvasWidth() - width, at.x + offset.x)), Math.max(0, Math.min(client.getCanvasHeight() - 40, at.y + offset.y)));
+		g.translate(at.x, at.y);
+		Dimension size = card.paint(g, plate(r, folded, width, scale), config.hudOpacity());
+		g.translate(-at.x, -at.y);
 		drawn = new Rectangle(at.x, at.y, size.width, size.height);
-		header = new Rectangle(at.x, at.y, size.width, PAD + OverlayText.wrap(r.getTitle() + CardFold.mark(folded), fm, WIDTH - 2 * PAD).size() * fm.getHeight());
+		header = new Rectangle(at.x, at.y, size.width, card.head());
 		return size;
 	}
 
 	/** The card's top-left corner: to the left of the game window if there is room, otherwise to the right, otherwise in the screen corner. */
-	static java.awt.Point place(Rectangle frame, int canvasW, int canvasH, ShopWindow.Result r, Graphics2D g)
+	static java.awt.Point place(Rectangle frame, int canvasW, int canvasH, int width)
 	{
 		if (frame == null)
 		{
 			return new java.awt.Point(GAP, GAP);
 		}
 		int y = Math.max(GAP, Math.min(frame.y, canvasH - 120));
-		if (frame.x - WIDTH - GAP >= 0)
+		if (frame.x - width - GAP >= 0)
 		{
-			return new java.awt.Point(frame.x - WIDTH - GAP, y);
+			return new java.awt.Point(frame.x - width - GAP, y);
 		}
-		if (frame.x + frame.width + GAP + WIDTH <= canvasW)
+		if (frame.x + frame.width + GAP + width <= canvasW)
 		{
 			return new java.awt.Point(frame.x + frame.width + GAP, y);
 		}
 		return new java.awt.Point(GAP, GAP);
-	}
-
-	/** Drawing apart from the client: a test draws with the real fonts and takes a picture. Returns the card size. */
-	static Dimension paint(Graphics2D g, ShopWindow.Result r, int width, float scale, int opacity, java.awt.Point at)
-	{
-		return paint(g, r, width, scale, opacity, at, false);
 	}
 
 	/** Where the card was drawn and its title, for CardMouse; null when it is not shown. */
@@ -194,85 +186,57 @@ class OsrsPathShopOverlay extends Overlay
 		offset = new java.awt.Point(p);
 	}
 
-	static Dimension paint(Graphics2D g, ShopWindow.Result r, int width, float scale, int opacity, java.awt.Point at, boolean folded)
+	/** The card's contents. Static: a test draws it with the real fonts without a client. */
+	static LedgerPlate.Plate plate(ShopWindow.Result r, boolean folded, int width, float scale)
 	{
-		Font font = OverlayText.font(g.getFont(), scale);
-		g.setFont(font);
-		FontMetrics fm = g.getFontMetrics(font);
-		int inner = width - 2 * PAD;
-		List<String> lines = new ArrayList<>();
-		List<Color> colors = new ArrayList<>();
-		for (String l : OverlayText.wrap(r.getTitle() + CardFold.mark(folded), fm, inner))
+		List<HudModel.Line> lines = new ArrayList<>();
+		for (ShopWindow.Row row : r.getRows())
 		{
-			lines.add(l);
-			colors.add(Hud.TITLE);
+			lines.add(HudModel.Line.small(icon(row.getMark()), row.getText(), tone(row.getMark())));
 		}
-		for (ShopWindow.Row row : folded ? java.util.Collections.<ShopWindow.Row>emptyList() : r.getRows())
-		{
-			String text = glyph(row.getMark()) + row.getText();
-			boolean first = true;
-			for (String l : OverlayText.wrap(text, fm, inner))
-			{
-				if (lines.size() >= MAX_LINES)
-				{
-					break;
-				}
-				lines.add(first ? l : "  " + l);
-				colors.add(color(row.getMark()));
-				first = false;
-			}
-		}
-		int h = lines.size() * fm.getHeight() + 2 * PAD;
-		Color accent = r.getRows().stream().anyMatch(x -> x.getMark() == ShopWindow.Mark.BAD) ? OverlayCard.RED
-			: r.getTodo() > 0 ? OverlayCard.GOLD : OverlayCard.GREEN;
-		g.translate(at.x, at.y);
-		OverlayCard.paint(g, width, h, accent, Math.max(opacity, 85));
-		int y = PAD + fm.getAscent();
-		for (int i = 0; i < lines.size(); i++)
-		{
-			g.setColor(Color.BLACK);
-			g.drawString(lines.get(i), PAD + 1, y + 1);
-			g.setColor(colors.get(i));
-			g.drawString(lines.get(i), PAD, y);
-			y += fm.getHeight();
-		}
-		g.translate(-at.x, -at.y);
-		return new Dimension(width, h);
+		return new LedgerPlate.Plate(r.getTitle(), null, lines, folded, width, scale);
 	}
 
-	private static String glyph(ShopWindow.Mark m)
+	private static HudModel.Icon icon(ShopWindow.Mark m)
 	{
 		switch (m)
 		{
 			case TODO:
-				return "▶ ";
+				return HudModel.Icon.NEXT;
 			case BAD:
-				return "✗ ";
-			case GOOD:
-				return "";
-			default:
-				return "";
-		}
-	}
-
-	private static Color color(ShopWindow.Mark m)
-	{
-		switch (m)
-		{
-			case TODO:
-				return Hud.TEXT;
-			case BAD:
-				return OverlayCard.RED;
-			case GOOD:
-				return Hud.GOOD;
-			case SELL:
-				return CleanupHint.SELL;
 			case DROP:
-				return CleanupHint.DROP;
+				return HudModel.Icon.MISSING;
+			case GOOD:
+				return HudModel.Icon.CHECK;
+			case SELL:
+				return HudModel.Icon.GO;
 			case REVIEW:
-				return CleanupHint.REVIEW;
+				return HudModel.Icon.UNKNOWN;
+			case WARN:
+				return HudModel.Icon.WARN;
 			default:
-				return new Color(170, 170, 170);
+				return HudModel.Icon.DOT;
+		}
+	}
+
+	private static HudModel.Tone tone(ShopWindow.Mark m)
+	{
+		switch (m)
+		{
+			case TODO:
+				return HudModel.Tone.TEXT;
+			case BAD:
+			case DROP:
+				return HudModel.Tone.DANGER;
+			case GOOD:
+				return HudModel.Tone.GOOD;
+			case SELL:
+				return HudModel.Tone.LINK;
+			case REVIEW:
+			case WARN:
+				return HudModel.Tone.CAUTION;
+			default:
+				return HudModel.Tone.MUTED;
 		}
 	}
 }

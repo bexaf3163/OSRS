@@ -21,13 +21,6 @@ public class CardFoldTest
 	}
 
 	@Test
-	public void theTitleSaysWhatAClickDoes()
-	{
-		assertTrue(InventoryCheckOverlay.title(false).endsWith("[-]"));
-		assertTrue(InventoryCheckOverlay.title(true).endsWith("[+]"));
-	}
-
-	@Test
 	public void aBrokenSavedOffsetIsNoOffset()
 	{
 		assertEquals(new Point(-40, 12), CardFold.offset("-40,12"));

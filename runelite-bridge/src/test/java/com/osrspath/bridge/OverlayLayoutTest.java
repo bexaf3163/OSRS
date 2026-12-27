@@ -28,8 +28,6 @@ import java.util.Map;
 import java.util.Set;
 import javax.imageio.ImageIO;
 import net.runelite.client.ui.FontManager;
-import net.runelite.client.ui.overlay.components.PanelComponent;
-import net.runelite.client.ui.overlay.components.TitleComponent;
 import org.junit.Test;
 
 /**
@@ -51,11 +49,6 @@ public class OverlayLayoutTest
 	private static final int SPARE = 200;
 	/** For the eye: the step on which the player saw a heading stick out. */
 	private static final String SHOWN = "S1-13";
-
-	interface Builder
-	{
-		void build(PanelComponent panel, FontMetrics fm, int width);
-	}
 
 	/** The fonts the player chooses from in RuneLite (regular, bold, small), and the standard Dialog. */
 	private static List<Font> fonts()
@@ -325,10 +318,6 @@ public class OverlayLayoutTest
 		return out;
 	}
 
-	/**
-	 * How many opaque points ended up outside the panel's frame. PanelComponent draws the background at the size of the previous
-	 * pass, so the layout is first computed on an empty sketch and then the panel is drawn clean.
-	 */
 	/** Where it stuck out in the last check: "left 3, bottom 1". */
 	private static final ThreadLocal<String> LAST_WHERE = ThreadLocal.withInitial(() -> "");
 
@@ -348,76 +337,27 @@ public class OverlayLayoutTest
 		}).filter(java.util.Objects::nonNull).collect(java.util.stream.Collectors.toList());
 	}
 
-	private static int overflow(Builder builder, Font font, int width, String save) throws IOException
+	/** Drawn directly, not through the frame cache: the cached image is the card's own size, so it could never show text sticking out. */
+	private static int overflow(LedgerPlate.Plate p, String save) throws IOException
 	{
-		PanelComponent panel = new PanelComponent();
-		Graphics2D scratch = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB).createGraphics();
-		scratch.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-		scratch.setFont(font);
-		scratch.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-		scratch.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_OFF);
-		builder.build(panel, GuideFont.metrics(scratch, font), width);
-		panel.setPreferredLocation(new Point(MARGIN, MARGIN));
-		panel.render(scratch);
-		Dimension size = panel.render(scratch);
+		LedgerPlate card = new LedgerPlate();
+		Graphics2D scratch = canvas(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB));
+		Dimension d = card.lay(scratch, p);
 		scratch.dispose();
-		int w = MARGIN * 2 + Math.max(size.width, width) + SPARE;
-		int h = MARGIN * 2 + size.height;
-		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+		BufferedImage img = new BufferedImage(MARGIN * 2 + d.width + SPARE, MARGIN * 2 + d.height, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g = canvas(img);
+		g.translate(MARGIN, MARGIN);
+		card.draw(g, 85);
+		g.dispose();
+		return outside(img, d, save);
+	}
+
+	private static Graphics2D canvas(BufferedImage img)
+	{
 		Graphics2D g = img.createGraphics();
 		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-		g.setFont(font);
-		g.translate(MARGIN, MARGIN);
-		OverlayCard.paint(g, size.width, size.height, OverlayCard.GOLD, 85);
-		g.translate(-MARGIN, -MARGIN);
-		Dimension d = panel.render(g);
-		g.dispose();
-		int[] px = ((DataBufferInt) img.getRaster().getDataBuffer()).getData();
-		int outside = 0;
-		int left = 0;
-		int right = 0;
-		int top = 0;
-		int bottom = 0;
-		for (int y = 0; y < h; y++)
-		{
-			for (int x = 0; x < w; x++)
-			{
-				boolean inside = x >= MARGIN && x < MARGIN + d.width && y >= MARGIN && y < MARGIN + d.height;
-				if (!inside && (px[y * w + x] >>> 24) != 0)
-				{
-					outside++;
-					left = Math.max(left, MARGIN - x);
-					right = Math.max(right, x - (MARGIN + d.width - 1));
-					top = Math.max(top, MARGIN - y);
-					bottom = Math.max(bottom, y - (MARGIN + d.height - 1));
-				}
-			}
-		}
-		LAST_WHERE.set("left " + left + ", right " + right + ", top " + top + ", bottom " + bottom);
-		if (save != null)
-		{
-			OUT.mkdirs();
-			ImageIO.write(img, "png", new File(OUT, save + ".png"));
-		}
-		return outside;
-	}
-
-	private static String fontName(Font f)
-	{
-		return f.getFamily().replaceAll("[^A-Za-z]", "");
-	}
-
-	@Test
-	public void detectorCatchesAnOldTitle() throws IOException
-	{
-		// It used to be: one TitleComponent with a long step name, centred and sticking out on both sides.
-		Builder old = (panel, fm, width) ->
-		{
-			panel.setPreferredSize(new Dimension(width, 0));
-			panel.setBackgroundColor(new java.awt.Color(0, 0, 0, 180));
-			panel.getChildren().add(TitleComponent.builder().text("[S1-13] Earning money for supplies: selling cowhides and buying leather").build());
-		};
-		assertTrue(overflow(old, FontManager.getRunescapeFont(), Hud.WIDTH, "old-title") > 0);
+		g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_OFF);
+		return g;
 	}
 
 	@Test
@@ -535,6 +475,13 @@ public class OverlayLayoutTest
 		// Drawn directly, not through the frame cache: the cached image is the plaque's own size, so it could never show text sticking out.
 		LedgerGuide.draw(g, l, hovered, 85);
 		g.dispose();
+		return outside(img, d, save);
+	}
+
+	/** How many opaque points ended up outside the card of this size. */
+	private static int outside(BufferedImage img, Dimension d, String save) throws IOException
+	{
+		int w = img.getWidth(), h = img.getHeight();
 		int[] px = ((DataBufferInt) img.getRaster().getDataBuffer()).getData();
 		int outside = 0;
 		int left = 0;
@@ -665,41 +612,34 @@ public class OverlayLayoutTest
 		List<String> bad = new ArrayList<>();
 		List<Checklist.Result> checks = checklists();
 		List<List<ShoppingPlan.Row>> lists = shoppingLists();
-		for (Font base : fonts())
+		List<String> extras = Arrays.asList("Strength potion(4) x3 - Grand Exchange, about 160 gp each", "Staff of fire");
+		for (boolean large : new boolean[]{false, true})
 		{
-			for (boolean large : new boolean[]{false, true})
+			float scale = large ? Hud.LARGE : 1f;
+			String tag = large ? "-large" : "";
+			for (int i = 0; i < checks.size(); i++)
 			{
-				Font font = OverlayText.font(base, large ? Hud.LARGE : 1f);
-				String tag = fontName(base) + (large ? "-large" : "");
-				for (int i = 0; i < checks.size(); i++)
+				int out = overflow(InventoryCheckOverlay.plate(checks.get(i), false, Math.round(InventoryCheckOverlay.WIDTH * scale), scale), i == 0 ? "bank" + tag : null);
+				if (out > 0)
 				{
-					Checklist.Result r = checks.get(i);
-					int out = overflow((panel, fm, w) -> InventoryCheckOverlay.build(panel, r, fm, w, 70), font,
-						InventoryCheckOverlay.standardWidth(large), i == 0 ? "bank-" + tag : null);
-					if (out > 0)
-					{
-						bad.add("bank " + tag + " #" + i + " - " + out + " points (" + LAST_WHERE.get() + ")");
-					}
+					bad.add("bank" + tag + " #" + i + " - " + out + " points (" + LAST_WHERE.get() + ")");
 				}
-				for (int i = 0; i < lists.size(); i++)
+			}
+			for (int i = 0; i < lists.size(); i++)
+			{
+				// With the step purchases the list does not hold (one card at the exchange, ExchangeView): the same frame.
+				for (List<String> x : Arrays.asList(Collections.<String>emptyList(), extras))
 				{
-					List<ShoppingPlan.Row> rows = lists.get(i);
-					int out = overflow((panel, fm, w) -> GrandExchangeHelperOverlay.build(panel, rows, fm, w, 70), font,
-						GrandExchangeHelperOverlay.standardWidth(large), i == 0 ? "ge-" + tag : null);
+					int out = overflow(GrandExchangeHelperOverlay.plate(lists.get(i), x, false, Math.round(GrandExchangeHelperOverlay.WIDTH * scale), scale),
+						i == 0 ? "ge" + (x.isEmpty() ? "" : "-extras") + tag : null);
 					if (out > 0)
 					{
-						bad.add("exchange " + tag + " #" + i + " - " + out + " points (" + LAST_WHERE.get() + ")");
-					}
-					// With the step purchases the list does not hold (one card at the exchange, ExchangeView): the same frame.
-					int extra = overflow((panel, fm, w) -> GrandExchangeHelperOverlay.build(panel, rows, Arrays.asList("Strength potion(4) x3 - Grand Exchange, about 160 gp each", "Staff of fire"), fm, w, 70), font,
-						GrandExchangeHelperOverlay.standardWidth(large), i == 0 ? "ge-extras-" + tag : null);
-					if (extra > 0)
-					{
-						bad.add("exchange extras " + tag + " #" + i + " - " + extra + " points (" + LAST_WHERE.get() + ")");
+						bad.add("exchange" + tag + " #" + i + " - " + out + " points (" + LAST_WHERE.get() + ")");
 					}
 				}
 			}
 		}
+		assertEquals("folded", 0, overflow(InventoryCheckOverlay.plate(checks.get(0), true, InventoryCheckOverlay.WIDTH, 1f), "bank-folded"));
 		assertTrue("sticks out of the frame:\n" + String.join("\n", bad), bad.isEmpty());
 	}
 
@@ -737,6 +677,26 @@ public class OverlayLayoutTest
 		{
 			assertEquals(LAST_WHERE.get(), 0, overflowHud(c, true, true, 1f, width, false, "runs-" + width));
 		}
+	}
+
+	/** The labels over tiles and people use the arrow's face: a letter it lacks would be an empty box. */
+	@Test
+	public void theWorldLabelsHaveTheirLetters()
+	{
+		Set<String> bad = new java.util.TreeSet<>();
+		for (ActiveStepsTest.Sent sent : ActiveStepsTest.all())
+		{
+			assertTrue(sent.name, sent.target.prepare() == null);
+			for (TargetGuide.GuidePlace p : sent.target.getGuide().getPlaces())
+			{
+				int at = LedgerFont.display(14f).canDisplayUpTo(p.getLabel());
+				if (at >= 0)
+				{
+					bad.add(p.getLabel().charAt(at) + " in " + p.getLabel());
+				}
+			}
+		}
+		assertTrue(String.join("\n", bad), bad.isEmpty());
 	}
 
 	@Test

@@ -89,7 +89,7 @@ public class ChronicleChargesTest
 		java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(OsrsPathShopOverlay.WIDTH + 100, 300, java.awt.image.BufferedImage.TYPE_INT_ARGB);
 		java.awt.Graphics2D g = img.createGraphics();
 		g.setFont(net.runelite.client.ui.FontManager.getRunescapeFont());
-		java.awt.Dimension d = OsrsPathShopOverlay.paint(g, r, OsrsPathShopOverlay.WIDTH, 1f, 85, new java.awt.Point(0, 0));
+		java.awt.Dimension d = new LedgerPlate().paint(g, OsrsPathShopOverlay.plate(r, false, OsrsPathShopOverlay.WIDTH, 1f), 85);
 		g.dispose();
 		assertTrue("one title and one row fit a small card: " + d, d.height > 20 && d.height < 200 && d.width <= OsrsPathShopOverlay.WIDTH + 2);
 		java.io.File out = new java.io.File("build/overlay-render");

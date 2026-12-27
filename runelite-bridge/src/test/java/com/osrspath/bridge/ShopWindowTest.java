@@ -119,7 +119,7 @@ public class ShopWindowTest
 		assertEquals("Not in the bank: Rope", t.get(1));
 		assertFalse("optional items and 'along the way' items are not hauled", String.join("|", t).contains("Spade") || String.join("|", t).contains("Pickaxe"));
 		assertTrue(t.contains("Weight: Deposit in the bank: Iron platebody"));
-		assertTrue(t.contains("⚠ It will not all fit at once"));
+		assertTrue(t.contains("It will not all fit at once"));
 		assertTrue(t.contains("Don't take now: Blue dye, Orange dye"));
 	}
 
@@ -135,8 +135,8 @@ public class ShopWindowTest
 	public void everythingIsThereOrNothingToBuy_theWindowSaysSo()
 	{
 		StepGuide.View ok = view(null, item("Garlic", 1, StepGuide.Have.BAG, null));
-		assertEquals("Everything needed is already in the bag ✓", texts(ShopWindow.build(ShopWindow.Place.BANK, ok)).get(0));
-		assertEquals("Nothing to buy here ✓", texts(ShopWindow.build(ShopWindow.Place.EXCHANGE, ok)).get(0));
+		assertEquals("Everything needed is already in the bag", texts(ShopWindow.build(ShopWindow.Place.BANK, ok)).get(0));
+		assertEquals("Nothing to buy here", texts(ShopWindow.build(ShopWindow.Place.EXCHANGE, ok)).get(0));
 		assertEquals(0, ShopWindow.build(ShopWindow.Place.BANK, ok).getTodo());
 	}
 
@@ -165,14 +165,14 @@ public class ShopWindowTest
 	public void theCardStandsBesideTheGameWindow()
 	{
 		ShopWindow.Result r = ShopWindow.build(ShopWindow.Place.BANK, vampyre());
-		Point left = OsrsPathShopOverlay.place(new Rectangle(700, 40, 500, 600), 1900, 1000, r, null);
+		Point left = OsrsPathShopOverlay.place(new Rectangle(700, 40, 500, 600), 1900, 1000, OsrsPathShopOverlay.WIDTH);
 		assertEquals(700 - OsrsPathShopOverlay.WIDTH - 8, left.x);
 		assertEquals(40, left.y);
-		Point right = OsrsPathShopOverlay.place(new Rectangle(100, 40, 500, 600), 1900, 1000, r, null);
+		Point right = OsrsPathShopOverlay.place(new Rectangle(100, 40, 500, 600), 1900, 1000, OsrsPathShopOverlay.WIDTH);
 		assertEquals(100 + 500 + 8, right.x);
-		Point corner = OsrsPathShopOverlay.place(new Rectangle(100, 40, 1700, 600), 1900, 1000, r, null);
+		Point corner = OsrsPathShopOverlay.place(new Rectangle(100, 40, 1700, 600), 1900, 1000, OsrsPathShopOverlay.WIDTH);
 		assertEquals(new Point(8, 8), corner);
-		assertEquals(new Point(8, 8), OsrsPathShopOverlay.place(null, 1900, 1000, r, null));
+		assertEquals(new Point(8, 8), OsrsPathShopOverlay.place(null, 1900, 1000, OsrsPathShopOverlay.WIDTH));
 	}
 
 	@Test
@@ -193,7 +193,7 @@ public class ShopWindowTest
 			Graphics2D g = img.createGraphics();
 			g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 			g.setFont(FontManager.getRunescapeFont());
-			Dimension d = OsrsPathShopOverlay.paint(g, r, OsrsPathShopOverlay.WIDTH, 1f, 85, new Point(0, 0));
+			Dimension d = new LedgerPlate().paint(g, OsrsPathShopOverlay.plate(r, false, OsrsPathShopOverlay.WIDTH, 1f), 85);
 			g.dispose();
 			int stray = 0;
 			for (int y = 0; y < img.getHeight(); y++)

@@ -3,7 +3,6 @@ package com.osrspath.bridge;
 import com.osrspath.bridge.OsrsPathGuideOverlay.Layout;
 import com.osrspath.bridge.OsrsPathGuideOverlay.Part;
 import com.osrspath.bridge.OsrsPathGuideOverlay.Row;
-import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -15,7 +14,6 @@ import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Shape;
 import java.awt.TexturePaint;
-import java.awt.geom.AffineTransform;
 import java.awt.geom.Arc2D;
 import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
@@ -276,92 +274,24 @@ final class LedgerGuide
 	// ---------------------------------------------------------------------------------------------------------------------------------
 	// Painting.
 
-	/** The last plaque drawn and what it was drawn for. */
-	private static final class Drawn
-	{
-		BufferedImage image;
-		Layout layout;
-		Row hover;
-		int opacity;
-		double scaleX = 1, scaleY = 1;
-	}
-
 	// One cache per painting thread: the client paints on its one thread; the layout tests draw cards on several at once.
-	private static final ThreadLocal<Drawn> DRAWN = ThreadLocal.withInitial(Drawn::new);
+	private static final ThreadLocal<LedgerImage> DRAWN = ThreadLocal.withInitial(LedgerImage::new);
 
-	/**
-	 * Draws the laid-out plaque from (0, 0), the button under the mouse highlighted. The leather, the gradients and the spaced labels cost
-	 * about three times the classic card per frame, and the plaque only changes with its layout, the hover or the opacity, so it is
-	 * drawn once into an image and that image is copied every frame. Only the client thread paints.
-	 */
+	/** Draws the laid-out plaque from (0, 0), the button under the mouse highlighted. */
 	static void paint(Graphics2D g, Layout l, Row hovered, int opacity)
 	{
-		// A scaled canvas (Windows display scaling, the client's UI scale) would stretch an image made at the layout's size and blur
-		// the text: the image is made at the screen's own pixels and copied without scaling.
-		AffineTransform t = g.getTransform();
-		double sx = t.getScaleX(), sy = t.getScaleY();
-		Drawn cache = DRAWN.get();
-		if (cache.image == null || l != cache.layout || hovered != cache.hover || opacity != cache.opacity || sx != cache.scaleX || sy != cache.scaleY)
-		{
-			int w = (int) Math.ceil(l.getSize().width * sx), h = (int) Math.ceil(l.getSize().height * sy);
-			boolean reuse = cache.image != null && cache.image.getWidth() == w && cache.image.getHeight() == h;
-			BufferedImage img = reuse ? cache.image : new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-			Graphics2D c = img.createGraphics();
-			try
-			{
-				if (reuse)
-				{
-					c.setComposite(AlphaComposite.Clear);
-					c.fillRect(0, 0, w, h);
-					c.setComposite(AlphaComposite.SrcOver);
-				}
-				c.scale(sx, sy);
-				c.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-				c.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_OFF);
-				draw(c, l, hovered, opacity);
-			}
-			finally
-			{
-				c.dispose();
-			}
-			cache.image = img;
-			cache.layout = l;
-			cache.hover = hovered;
-			cache.opacity = opacity;
-			cache.scaleX = sx;
-			cache.scaleY = sy;
-		}
-		Graphics2D d = (Graphics2D) g.create();
-		try
-		{
-			d.setTransform(AffineTransform.getTranslateInstance(t.getTranslateX(), t.getTranslateY()));
-			d.drawImage(cache.image, 0, 0, null);
-		}
-		finally
-		{
-			d.dispose();
-		}
+		DRAWN.get().paint(g, l.getSize(), l, hovered, opacity, c -> draw(c, l, hovered, opacity));
 	}
 
 	static void draw(Graphics2D g, Layout l, Row hovered, int opacity)
 	{
-		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		int w = l.getSize().width, h = l.getSize().height, a = Math.max(OverlayCard.alpha(opacity), 236);
+		int w = l.getSize().width, h = l.getSize().height;
 		float scale = layoutScale(l);
-		Shape card = new RoundRectangle2D.Float(0.5f, 0.5f, w - 1, h - 1, 12, 12);
-		g.setPaint(new GradientPaint(0, 0, alpha(LEATHER, a), 0, 110, alpha(LEATHER_DARK, a)));
-		g.fill(card);
-		Shape clip = g.getClip();
-		g.clip(card);
-		g.setPaint(GRAIN);
-		g.fillRect(0, 0, w, h);
 		int pageTop = -1;
 		for (Row r : l.getRows()) if (r.getPart() == Part.TAB && pageTop < 0) pageTop = r.getBox().y + r.getBox().height;
-		if (pageTop >= 0)
-		{
-			g.setPaint(new GradientPaint(0, pageTop, PARCH, 0, h, PARCH_DARK));
-			g.fillRect(0, pageTop, w, h - pageTop);
-		}
+		background(g, w, h, pageTop, opacity);
+		Shape clip = g.getClip();
+		g.clip(card(w, h));
 		Row prev = null;
 		for (Row r : l.getRows())
 		{
@@ -371,11 +301,40 @@ final class LedgerGuide
 		g.setClip(clip);
 		paintRing(g, PAD, TOP, ring(scale), l, scale);
 		OsrsPathGuideOverlay.paintChevron(g, w - 22, TOP + 4, Math.round(10 * scale), pageTop >= 0, GOLD);
+		border(g, w, h);
+	}
+
+	private static Shape card(int w, int h)
+	{
+		return new RoundRectangle2D.Float(0.5f, 0.5f, w - 1, h - 1, 12, 12);
+	}
+
+	/** The leather, and the parchment page from pageTop down; -1 is a closed card without a page. */
+	static void background(Graphics2D g, int w, int h, int pageTop, int opacity)
+	{
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		int a = Math.max(Math.min(255, Math.round(opacity * 2.55f)), 236);
+		g.setPaint(new GradientPaint(0, 0, alpha(LEATHER, a), 0, 110, alpha(LEATHER_DARK, a)));
+		g.fill(card(w, h));
+		Shape clip = g.getClip();
+		g.clip(card(w, h));
+		g.setPaint(GRAIN);
+		g.fillRect(0, 0, w, h);
+		if (pageTop >= 0)
+		{
+			g.setPaint(new GradientPaint(0, pageTop, PARCH, 0, h, PARCH_DARK));
+			g.fillRect(0, pageTop, w, h - pageTop);
+		}
+		g.setClip(clip);
+	}
+
+	static void border(Graphics2D g, int w, int h)
+	{
 		g.setColor(new Color(201, 162, 75, 45));
 		g.draw(new RoundRectangle2D.Float(3.5f, 3.5f, w - 7, h - 7, 9, 9));
 		g.setColor(GOLD_DARK);
 		g.setStroke(new BasicStroke(1f));
-		g.draw(card);
+		g.draw(card(w, h));
 	}
 
 	/** The scale the plaque was laid out at, read back from where the headline starts (right of the ring). */
@@ -385,7 +344,7 @@ final class LedgerGuide
 		return 1f;
 	}
 
-	private static void paintRow(Graphics2D g, Row r, boolean hovered, Row prev, float scale)
+	static void paintRow(Graphics2D g, Row r, boolean hovered, Row prev, float scale)
 	{
 		Rectangle b = r.getBox();
 		switch (r.getPart())

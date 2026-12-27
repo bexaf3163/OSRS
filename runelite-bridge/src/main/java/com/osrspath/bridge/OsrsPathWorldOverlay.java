@@ -65,7 +65,7 @@ class OsrsPathWorldOverlay extends Overlay
 	{
 		WorldView wv = client.getTopLevelWorldView();
 		NavTarget nav = plugin.getNavTarget();
-		g.setFont(OverlayText.font(g.getFont(), 1f));
+		g.setFont(LedgerFont.display(14f * (config.hudLarge() ? Hud.LARGE : 1f)));
 		if (nav != null && wv != null)
 		{
 			renderNav(g, wv, nav);

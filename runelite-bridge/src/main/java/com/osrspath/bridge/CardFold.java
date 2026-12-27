@@ -32,12 +32,6 @@ final class CardFold
 		return Stream.concat(others, folded(saved, card) ? Stream.empty() : Stream.of(card)).collect(Collectors.joining(","));
 	}
 
-	/** The title's mark: what a click on it does. */
-	static String mark(boolean folded)
-	{
-		return folded ? "  [+]" : "  [-]";
-	}
-
 	/** "x,y" as saved; no offset when it is missing or broken. */
 	static Point offset(String saved)
 	{

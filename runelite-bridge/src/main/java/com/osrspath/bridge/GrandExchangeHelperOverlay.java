@@ -1,42 +1,37 @@
 package com.osrspath.bridge;
 
-import java.awt.Color;
+import com.osrspath.bridge.HudModel.Icon;
+import com.osrspath.bridge.HudModel.Line;
+import com.osrspath.bridge.HudModel.Tone;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
-import java.util.Arrays;
+import java.awt.Rectangle;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import javax.inject.Inject;
 import net.runelite.api.Client;
 import net.runelite.api.gameval.InterfaceID;
+import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
-import net.runelite.client.ui.overlay.OverlayPanel;
 import net.runelite.client.ui.overlay.OverlayPosition;
-import net.runelite.client.ui.overlay.components.LayoutableRenderableEntity;
-import net.runelite.client.ui.overlay.components.PanelComponent;
 
 /**
  * The Grand Exchange hint: the bulk list from the app, what you already have, what is in an order and what to
  * search for next.
  *
  * The text is not put into the exchange search: RuneLite has no public API for that, and writing into the chat
- * input field is already input automation. The name is copied with the "📋 Copy name" button in the app.
+ * input field is already input automation. The name is copied with the "Copy name" button in the app.
  * Orders are not placed or confirmed, only by the player.
  */
-class GrandExchangeHelperOverlay extends OverlayPanel
+class GrandExchangeHelperOverlay extends Overlay
 {
+	static final int WIDTH = 280;
 	private static final int MAX_ROWS = 12;
-	private static final Color NEXT = new Color(120, 210, 255);
-	private static final Color MUTED = new Color(160, 160, 160);
 
 	private final Client client;
 	private final OsrsPathBridgePlugin plugin;
 	private final OsrsPathBridgeConfig config;
-	private Object builtFor;
-	private Dimension last = new Dimension();
-	private int header;
+	private final LedgerPlate card = new LedgerPlate();
 
 	@Inject
 	GrandExchangeHelperOverlay(Client client, OsrsPathBridgePlugin plugin, OsrsPathBridgeConfig config)
@@ -48,8 +43,8 @@ class GrandExchangeHelperOverlay extends OverlayPanel
 		setPosition(OverlayPosition.BOTTOM_RIGHT);
 		setLayer(OverlayLayer.ABOVE_WIDGETS);
 		setPriority(PRIORITY_HIGH);
-		setClearChildren(false);
 		setMovable(true);
+		setResizable(true);
 	}
 
 	@Override
@@ -66,128 +61,56 @@ class GrandExchangeHelperOverlay extends OverlayPanel
 		{
 			return null;
 		}
-		List<String> extras = ExchangeView.extras(rows, step);
-		boolean large = config.hudLarge();
-		Font font = OverlayText.font(g.getFont(), large ? Hud.LARGE : 1f);
-		g.setFont(font);
-		int width = Hud.panelWidth(this, standardWidth(large));
-		boolean folded = CardFold.folded(config.foldedCards(), CardFold.BULK);
-		FontMetrics fm = g.getFontMetrics(font);
-		header = OverlayText.PAD_TOP + OverlayText.wrap(title(rows, folded), fm, OverlayText.inner(width)).size() * fm.getHeight();
-		Object key = Arrays.asList(rows, extras, step == null ? null : step.getTitle(), config.hudOpacity(), font, width, folded);
-		if (!Objects.equals(key, builtFor))
-		{
-			build(panelComponent, rows, extras, fm, width, config.hudOpacity(), folded);
-			builtFor = key;
-		}
-		OverlayCard.paint(g, last.width, last.height, accent(rows), Math.max(config.hudOpacity(), 85));
-		Dimension d = super.render(g);
-		last = d == null ? new Dimension() : d;
-		return d;
-	}
-
-	/** The share ready: "have" lines out of all. */
-	static double progress(List<ShoppingPlan.Row> rows)
-	{
-		if (rows.isEmpty())
-		{
-			return 0;
-		}
-		return (double) rows.stream().filter(r -> r.getState() == ShoppingPlan.RowState.HAVE).count() / rows.size();
-	}
-
-	static Color accent(List<ShoppingPlan.Row> rows)
-	{
-		return rows.stream().allMatch(r -> r.getState() == ShoppingPlan.RowState.HAVE) ? OverlayCard.GREEN : OverlayCard.GOLD;
-	}
-
-	static int standardWidth(boolean large)
-	{
-		return Math.round((Hud.WIDTH + 30) * (large ? Hud.LARGE : 1f));
-	}
-
-	/** The panel contents. Static: a test draws it with the real fonts without a client. */
-	static void build(PanelComponent panel, List<ShoppingPlan.Row> rows, FontMetrics fm, int width, int opacity)
-	{
-		build(panel, rows, java.util.Collections.emptyList(), fm, width, opacity);
-	}
-
-	/** As above, with the step's purchases the list does not hold ({@link ExchangeView#extras}): they follow the rows as "Also for the step". */
-	static void build(PanelComponent panel, List<ShoppingPlan.Row> rows, List<String> extras, FontMetrics fm, int width, int opacity)
-	{
-		build(panel, rows, extras, fm, width, opacity, false);
-	}
-
-	/** The title a click folds or opens (CardFold). */
-	static String title(List<ShoppingPlan.Row> rows, boolean folded)
-	{
-		long left = rows.stream().filter(r -> r.getState() != ShoppingPlan.RowState.HAVE).count();
-		return (left == 0 ? "Bulk list: have everything" : "Bulk list · buy " + left) + CardFold.mark(folded);
+		float scale = config.hudLarge() ? Hud.LARGE : 1f;
+		return card.paint(g, plate(rows, ExchangeView.extras(rows, step), CardFold.folded(config.foldedCards(), CardFold.BULK),
+			Hud.panelWidth(this, Math.round(WIDTH * scale)), scale), config.hudOpacity());
 	}
 
 	/** Where a click folds or opens the card; null before it is drawn. */
-	java.awt.Rectangle header()
+	Rectangle header()
 	{
-		java.awt.Rectangle b = getBounds();
-		return b == null || b.isEmpty() ? null : new java.awt.Rectangle(b.x, b.y, b.width, header);
+		Rectangle b = getBounds();
+		return b == null || b.isEmpty() ? null : new Rectangle(b.x, b.y, b.width, card.head());
 	}
 
-	static void build(PanelComponent panel, List<ShoppingPlan.Row> rows, List<String> extras, FontMetrics fm, int width, int opacity, boolean folded)
+	/** The card's contents: what is left to buy first, then the step's purchases the list does not hold ({@link ExchangeView#extras}). Static for the tests. */
+	static LedgerPlate.Plate plate(List<ShoppingPlan.Row> rows, List<String> extras, boolean folded, int width, float scale)
 	{
-		int inner = OverlayText.inner(width);
-		List<LayoutableRenderableEntity> c = panel.getChildren();
-		c.clear();
-		panel.setPreferredSize(new Dimension(width, 0));
-		OverlayText.frame(panel, fm);
-		long left = rows.stream().filter(r -> r.getState() != ShoppingPlan.RowState.HAVE).count();
-		OverlayText.title(c, title(rows, folded),
-			left == 0 ? Hud.GOOD : Hud.TITLE, fm, inner);
-		if (folded)
+		long have = rows.stream().filter(r -> r.getState() == ShoppingPlan.RowState.HAVE).count();
+		List<ShoppingPlan.Row> ordered = new ArrayList<>(rows);
+		ordered.sort((a, b) -> Boolean.compare(a.getState() == ShoppingPlan.RowState.HAVE, b.getState() == ShoppingPlan.RowState.HAVE));
+		List<Line> lines = new ArrayList<>();
+		for (ShoppingPlan.Row r : ordered.subList(0, Math.min(MAX_ROWS, rows.size())))
 		{
-			return;
+			lines.add(line(r));
 		}
-		c.add(new OverlayCard.Bar(progress(rows), left == 0 ? OverlayCard.GREEN : OverlayCard.GOLD));
-		// First what is left to buy: the finished ones go down.
-		List<ShoppingPlan.Row> ordered = rows.stream()
-			.sorted((a, b) -> Boolean.compare(a.getState() == ShoppingPlan.RowState.HAVE, b.getState() == ShoppingPlan.RowState.HAVE))
-			.collect(java.util.stream.Collectors.toList());
-		int shown = 0;
-		for (ShoppingPlan.Row r : ordered)
+		if (rows.size() > MAX_ROWS)
 		{
-			if (shown++ == MAX_ROWS)
-			{
-				OverlayText.line(c, "... " + (rows.size() - MAX_ROWS) + " more", MUTED, fm, inner);
-				break;
-			}
-			line(c, r, fm, inner);
+			lines.add(Line.small(Icon.NONE, "... " + (rows.size() - MAX_ROWS) + " more", Tone.MUTED));
 		}
 		if (!extras.isEmpty())
 		{
-			OverlayText.line(c, "Also for the step:", Hud.TITLE, fm, inner);
-			for (String x : extras)
-			{
-				OverlayText.line(c, "• " + x, Hud.TEXT, fm, inner);
-			}
+			lines.add(Line.of(Icon.NONE, "Also for the step", Tone.TEXT));
+			extras.forEach(x -> lines.add(Line.small(Icon.DOT, x, Tone.TEXT)));
 		}
-		OverlayText.line(c, "Name: use the 'Copy' button in OSRS Path", MUTED, fm, inner);
+		lines.add(Line.small(Icon.NONE, "Name: use the 'Copy' button in OSRS Path", Tone.MUTED));
+		String title = have == rows.size() ? "Bulk list: have everything" : "Bulk list · buy " + (rows.size() - have);
+		return new LedgerPlate.Plate(title, rows.isEmpty() ? null : (double) have / rows.size(), lines, folded, width, scale);
 	}
 
-	private static void line(List<LayoutableRenderableEntity> c, ShoppingPlan.Row r, FontMetrics fm, int inner)
+	private static Line line(ShoppingPlan.Row r)
 	{
-		String amount = r.getNeed() > 0 ? r.getHave() + "/" + r.getNeed() + (r.isDoses() ? " doses" : "") : (r.getHave() > 0 ? "have " + r.getHave() : "as needed");
+		String amount = r.getNeed() > 0 ? r.getHave() + "/" + r.getNeed() + (r.isDoses() ? " doses" : "") : r.getHave() > 0 ? "have " + r.getHave() : "as needed";
 		switch (r.getState())
 		{
 			case HAVE:
-				OverlayText.pair(c, "✓ " + r.getName(), Hud.GOOD, amount, Hud.GOOD, fm, inner);
-				return;
+				return Line.small(Icon.CHECK, r.getName(), Tone.GOOD).withRight(amount);
 			case BOUGHT:
+				return Line.small(Icon.GO, r.getName(), Tone.GOOD).withRight(r.getOffer());
 			case BUYING:
-				OverlayText.pair(c, "… " + r.getName(), Hud.TEXT, r.getOffer() == null ? "" : r.getOffer(),
-					r.getState() == ShoppingPlan.RowState.BOUGHT ? Hud.GOOD : MUTED, fm, inner);
-				return;
+				return Line.small(Icon.UNKNOWN, r.getName(), Tone.MUTED).withRight(r.getOffer());
 			default:
-				Color color = r.isNext() ? NEXT : Hud.TEXT;
-				OverlayText.pair(c, (r.isNext() ? "▶ " : "• ") + r.getName(), color, amount, color, fm, inner);
+				return Line.small(r.isNext() ? Icon.NEXT : Icon.DOT, r.getName(), r.isNext() ? Tone.LINK : Tone.TEXT).withRight(amount);
 		}
 	}
 }

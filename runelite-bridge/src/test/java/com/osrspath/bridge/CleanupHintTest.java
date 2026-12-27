@@ -215,7 +215,7 @@ public class CleanupHintTest
 		g.fillRect(0, 0, img.getWidth(), img.getHeight());
 		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 		g.setFont(FontManager.getRunescapeFont());
-		Dimension d = OsrsPathShopOverlay.paint(g, r, OsrsPathShopOverlay.WIDTH, 1f, 85, new Point(0, 0));
+		Dimension d = new LedgerPlate().paint(g, OsrsPathShopOverlay.plate(r, false, OsrsPathShopOverlay.WIDTH, 1f), 85);
 		g.dispose();
 		assertTrue("the card fits: " + d.height, d.height < 400);
 		File out = new File("build/overlay-render");

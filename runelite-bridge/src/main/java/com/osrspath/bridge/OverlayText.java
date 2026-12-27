@@ -1,18 +1,12 @@
 package com.osrspath.bridge;
 
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
-import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.runelite.client.ui.overlay.components.LayoutableRenderableEntity;
-import net.runelite.client.ui.overlay.components.LineComponent;
-import net.runelite.client.ui.overlay.components.PanelComponent;
-import net.runelite.client.ui.overlay.components.TitleComponent;
 
 /**
  * Plugin plate text: one font for the whole line and wrapping to the panel width.
@@ -22,16 +16,12 @@ import net.runelite.client.ui.overlay.components.TitleComponent;
  * if the font chosen in RuneLite cannot display these symbols itself, the whole plugin text is drawn in the Dialog font of the same
  * size and style, which is where RuneLite took those symbols from anyway.
  *
- * RuneLite's TitleComponent does not wrap lines: a long step name was centred and stuck out of the frame on
- * both sides. LineComponent wraps only by words. Here the lines are cut in advance so that each
- * fits completely, and RuneLite's components receive ready-made lines.
+ * Lines are cut in advance so that each fits completely.
  */
 final class OverlayText
 {
 	/** Symbols that the RuneScape fonts lack. */
 	private static final String PROBE = "✓✗⚠▶◀●";
-	/** The gap between the left and right part of a line ("✗ Rope    0/1"). */
-	private static final String GAP = "  ";
 
 	/** Fonts by (RuneLite font, scale): the plates and the ground labels take different ones, the same frame after frame. */
 	// Concurrent, not synchronized: the layout tests lay out cards on every core and the lock serialised them.
@@ -74,29 +64,6 @@ final class OverlayText
 		}
 		FONTS.put(key, f);
 		return f;
-	}
-
-	/** The card margins ({@link OverlayCard}): wider on the left, where the colour strip is. */
-	static final int PAD_LEFT = OverlayCard.BAR + 7;
-	static final int PAD_RIGHT = 8;
-	static final int PAD_TOP = 6;
-
-	/** The text width inside a panel of the given width. */
-	static int inner(int width)
-	{
-		return width - PAD_LEFT - PAD_RIGHT;
-	}
-
-	/**
-	 * The panel frame. LineComponent and TitleComponent put a line at the bottom edge of its height, and the descenders of letters
-	 * ("y", "g", "p") with the shadow go lower: with a large font the last line stuck out of the frame by a pixel.
-	 * The bottom padding is at least the descender plus the shadow's dot.
-	 */
-	static void frame(PanelComponent panel, FontMetrics fm)
-	{
-		panel.setBorder(new Rectangle(PAD_LEFT, PAD_TOP, PAD_RIGHT, Math.max(PAD_TOP, fm.getDescent() + 3)));
-		// The background is the OverlayCard card, which the plate draws before the panel.
-		panel.setBackgroundColor(null);
 	}
 
 	/**
@@ -241,55 +208,4 @@ final class OverlayText
 		return n;
 	}
 
-	/** A heading centred; a long one in several lines. */
-	static void title(List<LayoutableRenderableEntity> out, String text, Color color, FontMetrics fm, int width)
-	{
-		for (String l : wrap(text, fm, width))
-		{
-			out.add(TitleComponent.builder().text(l).color(color).build());
-		}
-	}
-
-	/** A line on the left; a long one in several lines. */
-	static void line(List<LayoutableRenderableEntity> out, String text, Color color, FontMetrics fm, int width)
-	{
-		for (String l : wrap(text, fm, width))
-		{
-			out.add(LineComponent.builder().left(l).leftColor(color).build());
-		}
-	}
-
-	/**
-	 * A line with a right part ("✗ Cooked chicken · +3 HP" ... "2/5 · in bank 3"). If it fits, one line;
-	 * if not, the left wraps and the right goes at the end of the last line or on a separate line on the right.
-	 */
-	static void pair(List<LayoutableRenderableEntity> out, String left, Color leftColor, String right, Color rightColor,
-		FontMetrics fm, int width)
-	{
-		int rightWidth = fm.stringWidth(right) + fm.stringWidth(GAP);
-		if (fm.stringWidth(left) + rightWidth <= width)
-		{
-			out.add(LineComponent.builder().left(left).leftColor(leftColor).right(right).rightColor(rightColor).build());
-			return;
-		}
-		List<String> lefts = wrap(left, fm, width);
-		String last = lefts.isEmpty() ? "" : lefts.remove(lefts.size() - 1);
-		for (String l : lefts)
-		{
-			out.add(LineComponent.builder().left(l).leftColor(leftColor).build());
-		}
-		if (fm.stringWidth(last) + rightWidth <= width)
-		{
-			out.add(LineComponent.builder().left(last).leftColor(leftColor).right(right).rightColor(rightColor).build());
-			return;
-		}
-		if (!last.isEmpty())
-		{
-			out.add(LineComponent.builder().left(last).leftColor(leftColor).build());
-		}
-		for (String r : wrap(right, fm, width))
-		{
-			out.add(LineComponent.builder().left("").right(r).rightColor(rightColor).build());
-		}
-	}
 }

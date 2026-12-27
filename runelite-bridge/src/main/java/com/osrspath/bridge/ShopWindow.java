@@ -32,6 +32,8 @@ final class ShopWindow
 		GOOD,
 		/** A note. */
 		INFO,
+		/** A note to mind: the bag will not hold it all. */
+		WARN,
 		/** Inventory cleanup: can be sold. */
 		SELL,
 		/** Inventory cleanup: can be dropped or destroyed. */
@@ -156,7 +158,7 @@ final class ShopWindow
 			add(rows, missing, "Not in the bank: ", Mark.BAD);
 			if (take.isEmpty() && missing.isEmpty())
 			{
-				rows.add(new Row("Everything needed is already in the bag ✓", Mark.GOOD));
+				rows.add(new Row("Everything needed is already in the bag", Mark.GOOD));
 			}
 			else if (!inBag.isEmpty())
 			{
@@ -170,7 +172,7 @@ final class ShopWindow
 				}
 				if (plan.getSlots() != null && !plan.getSlots().isEmpty())
 				{
-					rows.add(new Row("⚠ " + plan.getSlots(), Mark.INFO));
+					rows.add(new Row(plan.getSlots(), Mark.WARN));
 				}
 				if (plan.getLater() != null && !plan.getLater().isEmpty())
 				{
@@ -187,7 +189,7 @@ final class ShopWindow
 			add(rows, travel, "For the road: ", Mark.TODO);
 			if (missing.isEmpty() && travel.isEmpty())
 			{
-				rows.add(new Row("Nothing to buy here ✓", Mark.GOOD));
+				rows.add(new Row("Nothing to buy here", Mark.GOOD));
 			}
 			if (!inBank.isEmpty())
 			{

@@ -1,40 +1,35 @@
 package com.osrspath.bridge;
 
-import java.awt.Color;
+import com.osrspath.bridge.HudModel.Icon;
+import com.osrspath.bridge.HudModel.Line;
+import com.osrspath.bridge.HudModel.Tone;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
-import java.util.Arrays;
+import java.awt.Rectangle;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import javax.inject.Inject;
 import net.runelite.api.Client;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.widgets.Widget;
+import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
-import net.runelite.client.ui.overlay.OverlayPanel;
 import net.runelite.client.ui.overlay.OverlayPosition;
-import net.runelite.client.ui.overlay.components.LayoutableRenderableEntity;
-import net.runelite.client.ui.overlay.components.PanelComponent;
 
 /**
- * The departure check with the bank open: "✓ Rope 1/1", "✗ Cooked chicken 2/5 · +3 HP", "not in bank".
+ * The departure check with the bank open: "Rope 1/1", "Cooked chicken · +3 HP 2/5", "not in bank".
  * The counting is in the plugin, from ItemContainerChanged events; here it is only shown. What is needed is highlighted in the bank by
  * OsrsPathItemOverlay. Items are not moved: the player does that.
  */
-class InventoryCheckOverlay extends OverlayPanel
+class InventoryCheckOverlay extends Overlay
 {
+	static final int WIDTH = 270;
 	private static final int MAX_ROWS = 14;
-	private static final Color MISSING = new Color(255, 95, 95);
-	private static final Color MUTED = new Color(170, 170, 170);
 
 	private final Client client;
 	private final OsrsPathBridgePlugin plugin;
 	private final OsrsPathBridgeConfig config;
-	private Object builtFor;
-	private Dimension last = new Dimension();
-	private int header;
+	private final LedgerPlate card = new LedgerPlate();
 
 	@Inject
 	InventoryCheckOverlay(Client client, OsrsPathBridgePlugin plugin, OsrsPathBridgeConfig config)
@@ -47,8 +42,8 @@ class InventoryCheckOverlay extends OverlayPanel
 		setPosition(OverlayPosition.BOTTOM_RIGHT);
 		setLayer(OverlayLayer.ABOVE_WIDGETS);
 		setPriority(PRIORITY_HIGH);
-		setClearChildren(false);
 		setMovable(true);
+		setResizable(true);
 	}
 
 	static boolean visible(Widget w)
@@ -60,151 +55,59 @@ class InventoryCheckOverlay extends OverlayPanel
 	public Dimension render(Graphics2D g)
 	{
 		Checklist.Result r = plugin.getChecklist();
-		ActiveTarget target = plugin.getTarget();
-		if (plugin.isShopShown() || !config.showChecklist() || target == null || r.getRows().isEmpty()
+		if (plugin.isShopShown() || !config.showChecklist() || plugin.getTarget() == null || r.getRows().isEmpty()
 			|| !visible(client.getWidget(InterfaceID.Bankmain.ITEMS_CONTAINER)))
 		{
 			return null;
 		}
-		boolean large = config.hudLarge();
-		Font font = OverlayText.font(g.getFont(), large ? Hud.LARGE : 1f);
-		g.setFont(font);
-		int width = Hud.panelWidth(this, standardWidth(large));
-		boolean folded = CardFold.folded(config.foldedCards(), CardFold.CHECK);
-		FontMetrics fm = g.getFontMetrics(font);
-		header = OverlayText.PAD_TOP + OverlayText.wrap(title(folded), fm, OverlayText.inner(width)).size() * fm.getHeight();
-		Object key = Arrays.asList(r, target.getStepId(), config.hudOpacity(), font, width, folded);
-		if (!Objects.equals(key, builtFor))
-		{
-			build(panelComponent, r, fm, width, config.hudOpacity(), folded);
-			builtFor = key;
-		}
-		OverlayCard.paint(g, last.width, last.height, accent(r), Math.max(config.hudOpacity(), 85));
-		Dimension d = super.render(g);
-		last = d == null ? new Dimension() : d;
-		return d;
-	}
-
-	/** The share collected: ready lines out of all. */
-	static double progress(Checklist.Result r)
-	{
-		int total = r.getRows().size();
-		if (total == 0)
-		{
-			return 0;
-		}
-		long ready = r.getRows().stream().filter(x -> x.getState() == Checklist.State.IN_BAG_READY).count();
-		return (double) ready / total;
-	}
-
-	/** Ready is green; something is missing even in the bank, amber; otherwise red: take it from the bank. */
-	static Color accent(Checklist.Result r)
-	{
-		if (r.isReady())
-		{
-			return OverlayCard.GREEN;
-		}
-		return r.getRows().stream().anyMatch(x -> x.getState() == Checklist.State.NOT_FOUND_IN_BANK) ? OverlayCard.AMBER : OverlayCard.RED;
-	}
-
-	static int standardWidth(boolean large)
-	{
-		return Math.round((Hud.WIDTH + 20) * (large ? Hud.LARGE : 1f));
-	}
-
-	/** The panel contents. Static: a test draws it with the real fonts without a client. */
-	static void build(PanelComponent panel, Checklist.Result r, FontMetrics fm, int width, int opacity)
-	{
-		build(panel, r, fm, width, opacity, false);
-	}
-
-	/** The title a click folds or opens (CardFold). */
-	static String title(boolean folded)
-	{
-		return "Departure check" + CardFold.mark(folded);
+		float scale = config.hudLarge() ? Hud.LARGE : 1f;
+		return card.paint(g, plate(r, CardFold.folded(config.foldedCards(), CardFold.CHECK), Hud.panelWidth(this, Math.round(WIDTH * scale)), scale), config.hudOpacity());
 	}
 
 	/** Where a click folds or opens the card; null before it is drawn. */
-	java.awt.Rectangle header()
+	Rectangle header()
 	{
-		java.awt.Rectangle b = getBounds();
-		return b == null || b.isEmpty() ? null : new java.awt.Rectangle(b.x, b.y, b.width, header);
+		Rectangle b = getBounds();
+		return b == null || b.isEmpty() ? null : new Rectangle(b.x, b.y, b.width, card.head());
 	}
 
-	static void build(PanelComponent panel, Checklist.Result r, FontMetrics fm, int width, int opacity, boolean folded)
+	/** The card's contents: what is left to take first. Static: a test draws it with the real fonts without a client. */
+	static LedgerPlate.Plate plate(Checklist.Result r, boolean folded, int width, float scale)
 	{
-		int inner = OverlayText.inner(width);
-		List<LayoutableRenderableEntity> c = panel.getChildren();
-		c.clear();
-		panel.setPreferredSize(new Dimension(width, 0));
-		OverlayText.frame(panel, fm);
-		OverlayText.title(c, title(folded), Hud.TITLE, fm, inner);
-		if (folded)
+		List<Line> lines = new ArrayList<>();
+		List<Checklist.Row> rows = new ArrayList<>(r.getRows());
+		rows.sort((a, b) -> Boolean.compare(a.getState() == Checklist.State.IN_BAG_READY, b.getState() == Checklist.State.IN_BAG_READY));
+		for (Checklist.Row row : rows.subList(0, Math.min(MAX_ROWS, rows.size())))
 		{
-			return;
+			lines.add(line(row));
 		}
-		c.add(new OverlayCard.Bar(progress(r), accent(r)));
-		int shown = 0;
-		for (Checklist.Row row : r.getRows())
+		if (rows.size() > MAX_ROWS)
 		{
-			if (shown++ == MAX_ROWS)
-			{
-				OverlayText.line(c, "... " + (r.getRows().size() - MAX_ROWS) + " more", MUTED, fm, inner);
-				break;
-			}
-			line(c, row, fm, inner);
+			lines.add(Line.small(Icon.NONE, "... " + (rows.size() - MAX_ROWS) + " more", Tone.MUTED));
 		}
-		String footer;
-		Color color;
-		if (r.isReady())
-		{
-			footer = "Ready to depart";
-			color = Hud.GOOD;
-		}
-		else if (r.getRows().stream().anyMatch(x -> x.getState() == Checklist.State.NOT_FOUND_IN_BANK))
-		{
-			footer = "Missing in the bank too - see 'where to get it' in the app";
-			color = Hud.WARN;
-		}
-		else if (r.getRows().stream().allMatch(x -> x.getState() == Checklist.State.IN_BAG_READY || x.getState() == Checklist.State.NOT_EQUIPPED))
-		{
-			// Everything is in the bag already: only wearing is left, nothing to take.
-			footer = "Wear the highlighted items from your bag";
-			color = Hud.WARN;
-		}
-		else
-		{
-			footer = "Take the highlighted items from the bank";
-			color = Hud.WARN;
-		}
-		OverlayText.line(c, footer, color, fm, inner);
+		boolean missing = rows.stream().anyMatch(x -> x.getState() == Checklist.State.NOT_FOUND_IN_BANK);
+		boolean onlyWear = rows.stream().allMatch(x -> x.getState() == Checklist.State.IN_BAG_READY || x.getState() == Checklist.State.NOT_EQUIPPED);
+		lines.add(r.isReady() ? Line.of(Icon.CHECK, "Ready to depart", Tone.GOOD)
+			: Line.of(Icon.NEXT, missing ? "Missing in the bank too - see 'where to get it' in the app" : onlyWear ? "Wear the highlighted items from your bag"
+				: "Take the highlighted items from the bank", Tone.CAUTION));
+		long ready = rows.stream().filter(x -> x.getState() == Checklist.State.IN_BAG_READY).count();
+		return new LedgerPlate.Plate("Departure check", rows.isEmpty() ? null : (double) ready / rows.size(), lines, folded, width, scale);
 	}
 
-	private static void line(List<LayoutableRenderableEntity> c, Checklist.Row row, FontMetrics fm, int inner)
+	private static Line line(Checklist.Row row)
 	{
-		String mark;
-		Color color;
-		String right = row.amount();
+		String name = row.getName() + (row.getHeals() != null ? " · +" + row.getHeals() + " HP" : "");
+		String inBank = row.getInBank() > 0 ? " · in bank " + row.getInBank() : "";
 		switch (row.getState())
 		{
 			case IN_BAG_READY:
-				mark = "✓ ";
-				color = Hud.GOOD;
-				break;
+				return Line.small(Icon.CHECK, name, Tone.GOOD).withRight(row.amount());
 			case NOT_FOUND_IN_BANK:
-				mark = "✗ ";
-				color = Hud.WARN;
-				right += row.getInBank() > 0 ? " · in bank " + row.getInBank() : " · not in bank";
-				break;
+				return Line.small(Icon.MISSING, name, Tone.CAUTION).withRight(row.amount() + (inBank.isEmpty() ? " · not in bank" : inBank));
+			case NOT_EQUIPPED:
+				return Line.small(Icon.UNKNOWN, name, Tone.CAUTION).withRight(row.amount() + " worn");
 			default:
-				mark = "✗ ";
-				color = MISSING;
-				if (row.getInBank() > 0)
-				{
-					right += " · in bank " + row.getInBank();
-				}
+				return Line.small(Icon.BANK, name, Tone.DANGER).withRight(row.amount() + inBank);
 		}
-		String name = row.getName() + (row.getHeals() != null ? " · +" + row.getHeals() + " HP" : "");
-		OverlayText.pair(c, mark + name, color, right, color, fm, inner);
 	}
 }
