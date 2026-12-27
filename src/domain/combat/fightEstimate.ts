@@ -15,6 +15,7 @@ import { nameKey } from '../items/itemKey';
 import { ALL_SPELLS, spellHit, STAFFS } from './magicPlan';
 import { BOLT_EFFECTS, rangedHit } from './rangedAmmo';
 import { arrowsFor } from './rangedLoadout';
+import { canWear } from '../items/gearRequirements';
 import { PRAYER_POTION } from './combatRates';
 
 const TICK = 0.6;
@@ -217,8 +218,19 @@ function boostOf(mech: FightMechanics | null, potion = ''): FightMechanics['boos
   return own && carried && own.percent && own.percent < carried.percent ? { ...carried, prayers: own.prayers } : own ?? carried;
 }
 
+/** The Ranged level the weakest of the foe's bows needs; 0 without such a list. */
+export const bowLevel = (foe: string) => gearPieceByName(FIGHT_MECHANICS[foe]?.bows?.at(-1)?.bow ?? '')?.req?.ranged ?? 0;
+
+/** The strongest of the foe's bows these levels can wield, else the weakest. */
+function bowFor(foe: string, levels: Partial<Record<string, number>>): FightMechanics['ammo'] {
+  const bows = FIGHT_MECHANICS[foe]?.bows;
+  return bows?.find((b) => canWear(gearPieceByName(b.bow)!, levels)) ?? bows?.at(-1);
+}
+
 function rollFight(input: FightInput): FightEstimate | null {
-  const mech = FIGHT_MECHANICS[input.foe.name] ?? null;
+  const own = FIGHT_MECHANICS[input.foe.name] ?? null, ammo = own?.ammo ?? bowFor(input.foe.name, input.levels);
+  const mech = own && ammo ? { ...own, ammo } : own;
+  if (own?.finish) input = { ...input, foe: { ...input.foe, hitpoints: own.finish } };
   // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
   const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit, speedTicks: input.foe.speedTicks / (mech.prayer.leftShare ?? 1) }
     : mech?.prayer?.cut ? { ...input.foe, maxHit: Math.ceil(input.foe.maxHit * mech.prayer.cut) } : input.foe;
@@ -307,7 +319,8 @@ function rollFight(input: FightInput): FightEstimate | null {
   // A prayer that blocks every attack the foe can make at the player's distance: no damage while it is on.
   const prayer = mech?.prayer;
   const blocked = prayer && !prayer.leaves && !prayer.cut;
-  const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
+  const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}`
+    : (inp.levels.ranged ?? 1) < bowLevel(foe.name) ? `${ammo!.bow} needs Ranged ${bowLevel(foe.name)}` : undefined;
   if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, and the kit brings prayer potions for what your own points do not cover`);
   const shot = won.filter((part) => part.style === 'rapid');
   return {
@@ -505,23 +518,27 @@ function castRunes(foe: string): Record<string, number> {
 }
 
 /**
- * The step with the runes its spells need at this Magic level: like arrows, they are bought, not trained for.
+ * The step with the runes its spells and the bow and arrows its shots need at these levels: they are bought, not trained for.
  * Below Magic 9 the 50 runes of Melzar's Maze fell short of 56 casts, and an account with only that quest left had no plan.
  */
-export function withRunes(step: Step, stats: Parameters<typeof estimateStepFights>[1]): Step {
-  if (!stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell)) return step;
-  const need = new Map<string, number>();
+export function withAmmunition(step: Step, stats: Parameters<typeof estimateStepFights>[1]): Step {
+  if (!stepFightFoes(step).some(({ name }) => FIGHT_MECHANICS[name]?.safespot || FIGHT_MECHANICS[name]?.spell || FIGHT_MECHANICS[name]?.bows)) return step;
+  const need = new Map<string, number>(), instead = new Map<string, string>();
   // Without gear, so that any kit of the search has enough.
-  for (const { foe, casts } of estimateStepFights(step, stats, { equipment: [], inventory: [], coins: null, bankCoins: null })) {
+  for (const { foe, casts, shots } of estimateStepFights(step, stats, { equipment: [], inventory: [], coins: null, bankCoins: null })) {
     for (const [element, qty] of Object.entries(casts ? castRunes(foe.name) : {})) {
       if (step.itemsRequired?.some((item) => item.nameEn === STAFFS[element]?.name)) continue;
       const key = nameKey(`${element} rune`);
       need.set(key, (need.get(key) ?? 0) + Math.ceil(Math.ceil(casts!.high) * qty));
     }
+    const pick = bowFor(foe.name, stats ?? {});
+    for (const { bow, item } of (pick && FIGHT_MECHANICS[foe.name].bows) ?? []) instead.set(bow, pick!.bow).set(item, pick!.item);
+    if (pick) need.set(nameKey(pick.item), Math.ceil(shots?.high ?? 0));
   }
   return { ...step, itemsRequired: step.itemsRequired?.map((item) => {
-    const least = need.get(nameKey(item.nameEn)) ?? 0;
-    return typeof item.amount === 'number' && item.amount < least ? { ...item, amount: least } : item;
+    const nameEn = instead.get(item.nameEn) ?? item.nameEn, least = need.get(nameKey(nameEn)) ?? 0;
+    const amount = typeof item.amount === 'number' && item.amount < least ? least : item.amount;
+    return nameEn === item.nameEn ? { ...item, amount } : { nameEn, amount, equip: item.equip, howToGet: item.howToGet };
   }) };
 }
 

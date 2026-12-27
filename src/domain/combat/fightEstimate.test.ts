@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { tripRoom, foodBags, brewedStats, tripBrews, prayerPotions, type FightEstimate, estimateFight, estimateStepFights, fightLine, withRunes, stepFightFoes, tripFood } from './fightEstimate';
+import { tripRoom, foodBags, brewedStats, tripBrews, prayerPotions, type FightEstimate, estimateFight, estimateStepFights, fightLine, withAmmunition, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import { gearById, gearPieceByName } from './gearAdvisor';
@@ -42,8 +42,8 @@ describe('one quest fight with your kit', () => {
     for (const attackStyle of ['stab', 'slash', 'crush']) {
       expect(melee!.foeHitChance).toBeGreaterThanOrEqual(estimateFight({ ...base, foe: { ...named('Snailfeet'), attackStyle } })!.foeHitChance);
     }
-    // Protect from Magic blocks all of Mosschin from a distance, and only the magic of Strongbones.
-    expect(estimateFight({ ...base, foe: named('Mosschin') })?.food.high).toBe(0);
+    // Up close Mosschin uses melee and Magic, so no prayer stops everything.
+    expect(estimateFight({ ...base, foe: named('Mosschin') })?.food.high).toBeGreaterThan(0);
     expect(estimateFight({ ...base, foe: named('Strongbones') })?.food.high).toBeGreaterThan(0);
   });
   it('a foe that attacks with "All" styles lands as often as its best one (Tormented Demon)', () => {
@@ -71,7 +71,7 @@ describe('one quest fight with your kit', () => {
   it('spells cast by turns share the runes, and the colours no spell hurts are waited out (Horror from the Deep)', () => {
     const stats = { attack: 40, strength: 40, defence: 40, hitpoints: 45, prayer: 43, magic: 35 };
     const gear: GearState = { equipment: [], inventory: [], coins: null, bankCoins: null };
-    const step = withRunes(stepById.get('S9-107')!, stats);
+    const step = withAmmunition(stepById.get('S9-107')!, stats);
     const [first, mother] = estimateStepFights(step, stats, gear);
     expect(first.food.high + mother.food.high).toBe(0);
     expect(mother.seconds.mid / mother.casts!.mid).toBeCloseTo(3 / 0.6667, 2);
@@ -80,8 +80,24 @@ describe('one quest fight with your kit', () => {
     expect(rune('Chaos rune')).toBeGreaterThanOrEqual(Math.ceil(first.casts!.high) + Math.ceil(mother.casts!.high));
     expect(rune('Air rune')).toBe(1); // the Staff of air of the step gives the rest
     // The Gelatinnoth Mother hits back while the bolts hurt her: no safespot in the line.
-    const last = estimateStepFights(withRunes(stepById.get('S9-124')!, stats), stats, gear).find((e) => e.foe.name === 'Gelatinnoth Mother')!;
+    const last = estimateStepFights(withAmmunition(stepById.get('S9-124')!, stats), stats, gear).find((e) => e.foe.name === 'Gelatinnoth Mother')!;
     expect(fightLine(last)).toMatch(/casts of the bolt spell of her colour .* you take about \d+ damage/);
+  });
+
+  it('a fight from a distance is shot with the bow the Ranged level allows, whatever is worn (Monkey Madness I)', () => {
+    const base = { attack: 42, strength: 31, defence: 24, hitpoints: 20, prayer: 43, magic: 40 }, gear: GearState = { equipment: [{ id: id('Mithril scimitar'), name: 'Mithril scimitar', slot: 'weapon' }], inventory: [], coins: null, bankCoins: null };
+    const at = (ranged: number) => {
+      const step = withAmmunition(stepById.get('S9-04')!, { ...base, ranged });
+      return { step, demon: estimateStepFights(step, { ...base, ranged }, gear)[0], names: step.itemsRequired!.map((i) => i.nameEn) };
+    };
+    expect(at(1).demon.cannot).toBe('Oak shortbow needs Ranged 5');
+    const low = at(14), high = at(60);
+    expect(low.names).toEqual(expect.arrayContaining(['Oak shortbow', 'Steel arrow']));
+    expect(low.names).not.toContain('Maple shortbow');
+    expect(high.names).toEqual(expect.arrayContaining(['Maple shortbow', 'Mithril arrow']));
+    expect(low.demon).toMatchObject({ worstHit: 0, food: { high: 0 } });
+    expect(low.step.itemsRequired!.find((i) => i.nameEn === 'Steel arrow')!.amount).toBeGreaterThanOrEqual(Math.ceil(low.demon.shots!.high));
+    expect(high.demon.seconds.mid).toBeLessThan(low.demon.seconds.mid);
   });
 
   it('a bare-handed fight ignores the kit, and a level cap fights at the capped levels', () => {

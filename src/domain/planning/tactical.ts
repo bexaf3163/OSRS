@@ -19,7 +19,7 @@ import { prerequisiteTraining } from './training';
 import type { TrainingCandidate } from './training';
 import { assessStepReadiness } from '../readiness/stepAssessment';
 import { combatPlanView } from '../combat/combatPlan';
-import { stepFightNames } from '../combat/fightEstimate';
+import { stepFightNames, withAmmunition } from '../combat/fightEstimate';
 import { chooseEncounter } from './encounter/strategy';
 import { completedQuests } from './encounter/setups';
 import type { WorldPoint } from '../player/playerState';
@@ -81,7 +81,7 @@ export function createTacticalResolver(input: TacticalInput) {
   function resolve(step: Step, goalId: string, ancestors: ReadonlySet<string> = new Set()): TacticalFrame {
     const cached = frames.get(step)?.get(goalId);
     if (cached) return cached;
-    const execution = { ...stepAtQuestCursor(step, snapshot.instruction ?? null), requires: [] }; // Global DAG/stage evidence is validated first.
+    const execution = { ...withAmmunition(stepAtQuestCursor(step, snapshot.instruction ?? null), snapshot.combat?.stats ?? null), requires: [] }; // Global DAG/stage evidence is validated first.
     // A virtual skill step may reuse an ID at another target. Give each candidate its own immutable engine context.
     const suppliedAt = input.window.indexOf(step);
     // questExecutionSteps clones authored quest entries. Replace that one committed phase, or inserting it twice drops

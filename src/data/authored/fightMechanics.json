@@ -88,6 +88,10 @@
   },
   "Champion of Scabaras": {
     "url": "https://oldschool.runescape.wiki/w/Champion_of_Scabaras",
+    "bows": [
+      { "bow": "Rune crossbow", "item": "Ruby bolts (e)" },
+      { "bow": "Magic shortbow", "item": "Rune arrow" }
+    ],
     "prayer": { "name": "Protect from Magic", "level": 37, "distance": "a few tiles away, where he only casts" },
     "facts": [
       "The Champion attacks with shadow magic and with melee up close; the Wiki advises Protect from Magic throughout and ranged attacks from a distance, as his ranged defence is 5 (OSRS Wiki Champion of Scabaras).",
@@ -152,18 +156,16 @@
   },
   "Mosschin": {
     "url": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins",
-    "prayer": { "name": "Protect from Magic", "level": 37, "distance": "a few tiles away, where he only casts" },
     "facts": [
-      "Mosschin and Redeyes attack with magic from a distance, even though the animation is a bow; a few tiles away they only cast, so Protect from Magic blocks them (OSRS Wiki Land of the Goblins).",
-      "Protect from Magic needs Prayer 37 (OSRS Wiki)."
+      "Mosschin and Redeyes use melee and Magic up close, so no prayer stops everything and the estimate counts none (OSRS Wiki Land of the Goblins).",
+      "A few tiles away they only cast: with a bow or spells, Protect from Magic (Prayer 37) stops all their damage."
     ]
   },
   "Redeyes": {
     "url": "https://oldschool.runescape.wiki/w/Land_of_the_Goblins",
-    "prayer": { "name": "Protect from Magic", "level": 37, "distance": "a few tiles away, where he only casts" },
     "facts": [
-      "Mosschin and Redeyes attack with magic from a distance, even though the animation is a bow; a few tiles away they only cast, so Protect from Magic blocks them (OSRS Wiki Land of the Goblins).",
-      "Protect from Magic needs Prayer 37 (OSRS Wiki)."
+      "Mosschin and Redeyes use melee and Magic up close, so no prayer stops everything and the estimate counts none (OSRS Wiki Land of the Goblins).",
+      "A few tiles away they only cast: with a bow or spells, Protect from Magic (Prayer 37) stops all their damage."
     ]
   },
   "Strongbones": {
@@ -316,8 +318,16 @@
     },
     "Jungle Demon": {
       "url": "https://oldschool.runescape.wiki/w/Jungle_Demon",
-      "prayer": { "name": "Protect from Magic", "level": 37, "distance": "three squares away, where it only casts magic" },
-      "facts": ["The quest's wiki strategy: stand still three squares away with Protect from Magic on and shoot it; at that distance it only casts magic (combat audit S9-04).", "Protect from Magic needs Prayer 37 (OSRS Wiki)."]
+      "bows": [
+      { "bow": "Maple shortbow", "item": "Mithril arrow" },
+      { "bow": "Willow shortbow", "item": "Mithril arrow" },
+      { "bow": "Oak shortbow", "item": "Steel arrow" }
+    ],
+    "finish": 20,
+    "prayer": { "name": "Protect from Magic", "level": 37, "distance": "three squares away, where it only casts magic" },
+      "facts": ["Wait at the edge of the arena until the gnome squad has it down to about 10 Hitpoints, then stand three squares away with Protect from Magic on and shoot (OSRS Wiki Jungle Demon).",
+      "At three squares it only casts magic. In melee range it hits up to 32 through the prayer, so the Wiki advises against melee.",
+      "The last hit must be yours: the demon heals 12% to 25% when a gnome lands it. The estimate shoots its last 20 Hitpoints.", "Protect from Magic needs Prayer 37 (OSRS Wiki)."]
     },
     "Witch's experiment": {
       "url": "https://oldschool.runescape.wiki/w/Witch%27s_experiment",
@@ -438,8 +448,11 @@
     },
     "Minotaur (Meat and Greet)": {
       "url": "https://oldschool.runescape.wiki/w/Minotaur_(Meat_and_Greet)",
-      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
-      "facts": ["Protect from Melee blocks all of its primary damage; after it shouts Moo! one magic attack follows, and at 50% and 25% health it attacks one tick faster (OSRS Wiki Meat and Greet). The estimate does not count the magic attack."]
+      "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 14, "leftShare": 0.3 },
+      "facts": [
+        "Protect from Melee blocks its melee. Every fourth attack is magic, and every third below half health: it shouts Moo! first, and Protect from Magic blocks it (OSRS Wiki Meat and Greet).",
+        "The estimate keeps one prayer on and takes the magic attacks."
+      ]
     },
     "Emissary Brawler": {
       "url": "https://oldschool.runescape.wiki/w/Emissary_Brawler",

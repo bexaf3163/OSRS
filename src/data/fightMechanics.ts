@@ -78,6 +78,10 @@ export interface FightMechanics {
   version?: string;
   /** The fight is shot with this bow and ammunition at the Ranged level, whatever weapon is worn: only that arrow hurts the foe (Temple of Ikov's ice arrows), or melee cannot reach it and the quest supplies the bow (Another Slice of H.A.M.). */
   ammo?: { item: string; bow: string };
+  /** Fought from a distance, where no melee weapon reaches (the Jungle Demon): the bows that suit, strongest first. The Ranged level picks one as `ammo`. */
+  bows?: { item: string; bow: string }[];
+  /** Others bring it down to this many Hitpoints and the player finishes it (the 10th squad and the Jungle Demon). */
+  finish?: number;
   /** Its great blows are healed at once: this many brew doses to one restore dose, then the levels are full again (the Fragment of Seren: 3). */
   brewsPerRestore?: number;
   /** Worn for this fight in place of the player's own pieces of those slots (dragonhide against Galvek's magic). */

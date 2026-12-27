@@ -4,7 +4,7 @@ import { adviseGear, canWear, GAME_SLOT, levelsOf, openPrayer, type GearAction }
 import { PRAYER_POTION } from '../../combat/combatRates';
 import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withRunes } from '../../combat/fightEstimate';
+import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withAmmunition, bowLevel } from '../../combat/fightEstimate';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { ALL_SPELLS } from '../../combat/magicPlan';
@@ -196,9 +196,9 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => Math.max(FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0, FIGHT_MECHANICS[foe.name]?.boost?.prayers === piety.name ? piety.level : 0)));
   // The spell of a fight needs its Magic level the same way: Barbarian Training bought its whole kit at Magic 47 for Earth Wave (70).
   const magicLevel = Math.max(0, ...stepFightFoes(step).map((foe) => ALL_SPELLS.find((s) => s.name === (FIGHT_MECHANICS[foe.name]?.spell ?? FIGHT_MECHANICS[foe.name]?.safespot?.spell))?.level ?? 0));
-  const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic'] ?? 1));
+  const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }, { skill: 'ranged', level: Math.max(0, ...stepFightFoes(step).map((foe) => bowLevel(foe.name))) }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic' | 'ranged'] ?? 1));
   const stats = { ...observedStats, ...Object.fromEntries(first.map((t) => [t.skill, t.level])) };
-  step = withRunes(step, stats);
+  step = withAmmunition(step, stats);
   // Before proposing any spend/training, require a supported observed baseline model (unsafe food quantity is allowed here).
   const count = stepFightCount(step);
   let estimates = estimateStepFights(step, stats, gear, undefined, questsDone);
@@ -253,7 +253,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const protection = [...guards.filter(piece => !gear.equipment!.some(p => p.slot === piece.slot && safetyRulesOf(step).some(rule => rule.names.includes(p.name)))), ...standIn];
   const base = wearing(gear, protection);
   // Fights all done with their own weapon (fightMechanics.json) gain nothing from another one.
-  const taken = new Set([...guards.map(piece => piece.slot), ...(stepFightFoes(step).every(foe => FIGHT_MECHANICS[foe.name]?.weapon) ? ['weapon'] : [])]);
+  const taken = new Set([...guards.map(piece => piece.slot), ...(stepFightFoes(step).every(foe => FIGHT_MECHANICS[foe.name]?.weapon || FIGHT_MECHANICS[foe.name]?.bows) ? ['weapon'] : [])]);
   // A bare-handed fight (fightMechanics.json) gains nothing from any piece.
   const bare = stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.bare);
   const free = (kit: GearAction[]) => bare ? [] : kit.filter(a => !taken.has(a.item.slot) && !(a.item.twoHanded && (ownWeapon || taken.has('shield'))));
@@ -270,7 +270,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const spell = safespots.every(Boolean);
   // A fight cast in the foe's reach (fightMechanics.json spell) changes with Magic, and with Defence against its hits.
   const reach = stepFightFoes(step).every((foe) => !!FIGHT_MECHANICS[foe.name]?.spell);
-  const melee = (spell ? ['magic'] : reach ? ['magic', 'defence'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
+  const melee = (stepFightFoes(step).every((foe) => FIGHT_MECHANICS[foe.name]?.bows) ? ['ranged'] : spell ? ['magic'] : reach ? ['magic', 'defence'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
   const single = !spell && !reach && stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell) ? [...melee, 'magic'] : melee;
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.
   const geQuotes = gearMarketPrices(prices), foes = stepFightFoes(step), advised = new Map<string, ReturnType<typeof adviseGear>>();
@@ -459,7 +459,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   if ([...spareSets.values()].flat().some((a) => a.how !== 'wear')) result.push(...setupsFor(step, snapshot, prices, ironman, { ...options, ownSpares: true }).filter((s) => !s.current));
   const setups = !first.length ? result : result.map(({ current: _current, ...setup }) => {
     const before = first.filter((t) => !setup.targets.some((x) => x.skill === t.skill));
-    return { ...setup, label: `${before.map((t) => `Train ${t.skill === 'prayer' ? 'Prayer' : 'Magic'} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
+    return { ...setup, label: `${before.map((t) => `Train ${t.skill[0].toUpperCase() + t.skill.slice(1)} to ${t.level}, then `).join('')}${setup.label}`, targets: [...before, ...setup.targets] };
   });
   // Unless owned gear already wins, the other owned weapons are tried as they are: Monkey Madness II trained 14 h for Sulphur blades, and an Arkan blade won at once.
   return !options.uneven && setups.every((s) => s.targets.length || s.kit.some((a) => a.how !== 'wear')) ? [...setups, ...rivals.flatMap((weapon) => setupsFor(step, snapshot, prices, ironman, { ...options, weapon }))] : setups;

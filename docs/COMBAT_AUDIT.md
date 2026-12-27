@@ -2472,11 +2472,11 @@ Quest stage lines: 0.6, 1.10, 1.12, 3.0, 3.2, 4.8, 5.1.
 
 Assumptions:
 
-- The Wiki gives no melee max hit for the Menaphite Akh, so it is 22 from her Strength 150 and bonus +24 by the Wiki NPC formula. As the Wiki advises, Protect from Magic blocks the Champion of Scabaras from a distance and Protect from Melee blocks the Akh (fightMechanics.json); her lightning is dodged and her shadow is not counted.
+- The Wiki gives no melee max hit for the Menaphite Akh, so it is 22 from her Strength 150 and bonus +24 by the Wiki NPC formula. As the Wiki advises, the Champion of Scabaras is shot from a distance with Protect from Magic on, and Protect from Melee blocks the Akh (fightMechanics.json); her lightning is dodged and her shadow is not counted.
 
 Alternatives:
 
-- The Champion of Scabaras has ranged defence 5, so ranged is faster against him.
+- With Ranged 50 to 60 the Champion is shot with a Magic shortbow and Rune arrows.
 
 Changed:
 

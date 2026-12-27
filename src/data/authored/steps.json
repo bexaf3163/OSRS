@@ -17906,6 +17906,20 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
       },
       {
+        "nameEn": "Rune crossbow",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: the Champion of Scabaras is shot from a distance. It needs Ranged 61. At Ranged 50 to 60 a Magic shortbow with Rune arrows does it.",
+        "wikiItemId": 9185,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Rune_crossbow.png"
+      },
+      {
+        "nameEn": "Ruby bolts (e)",
+        "amount": 140,
+        "howToGet": "Buy on the Grand Exchange, for the rune crossbow.",
+        "wikiItemId": 9242,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ruby_bolts_(e)_1.png"
+      },
+      {
         "nameEn": "Lobster",
         "amount": 20,
         "howToGet": "Buy on the Grand Exchange: the Champion of Scabaras and the Menaphite Akh are fought up close. Preparation sizes the amount for your levels and armour.",
@@ -17937,6 +17951,8 @@
         "Let's go."
       ],
       "highlightItems": [
+        "Rune crossbow",
+        "Ruby bolts (e)",
         "Coal",
         "Iron bar",
         "Tinderbox",

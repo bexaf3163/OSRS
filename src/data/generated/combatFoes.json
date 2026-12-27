@@ -448,7 +448,8 @@
       "weakness": {
         "element": "water",
         "percent": 30
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Khazard Ogre",
@@ -1028,7 +1029,8 @@
       "weakness": {
         "element": "fire",
         "percent": 25
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Ogre",
@@ -2618,7 +2620,8 @@
       "weakness": {
         "element": "water",
         "percent": 25
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Arrg",
@@ -2874,7 +2877,8 @@
       "maxHit": 14,
       "speedTicks": 6,
       "aggressive": true,
-      "xpBonus": -97.5
+      "xpBonus": -97.5,
+      "magicBonus": 0
     },
     {
       "name": "Sir Leye",
@@ -3079,7 +3083,8 @@
       "weakness": {
         "element": "earth",
         "percent": 20
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Me",
@@ -3476,7 +3481,8 @@
       "attackStyle": "melee",
       "maxHit": 10,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 34
     },
     {
       "name": "Redeyes",
@@ -3498,7 +3504,8 @@
       "attackStyle": "melee",
       "maxHit": 14,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 36
     },
     {
       "name": "Strongbones",
@@ -3793,7 +3800,8 @@
       "weakness": {
         "element": "earth",
         "percent": 15
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Pirate (Cabin Fever)",
@@ -4670,7 +4678,8 @@
       "weakness": {
         "element": "fire",
         "percent": 35
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Giant rat",
@@ -5360,7 +5369,8 @@
       "maxHit": 14,
       "speedTicks": 5,
       "aggressive": true,
-      "xpBonus": 5
+      "xpBonus": 5,
+      "magicBonus": 300
     },
     {
       "name": "Emissary Brawler",
@@ -6488,7 +6498,8 @@
       "maxHit": 19,
       "speedTicks": 3,
       "aggressive": true,
-      "xpBonus": 10
+      "xpBonus": 10,
+      "magicBonus": 0
     },
     {
       "name": "Ice troll",
@@ -6627,7 +6638,8 @@
       "weakness": {
         "element": "fire",
         "percent": 10
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Fareed",
@@ -6654,7 +6666,8 @@
       "weakness": {
         "element": "water",
         "percent": 30
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Damis",
@@ -6923,7 +6936,8 @@
       "maxHit": 16,
       "speedTicks": 4,
       "aggressive": true,
-      "xpBonus": 12.5
+      "xpBonus": 12.5,
+      "magicBonus": 0
     },
     {
       "name": "Flambeed",
@@ -6950,7 +6964,8 @@
       "weakness": {
         "element": "water",
         "percent": 50
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Karamel",
@@ -7001,7 +7016,8 @@
       "maxHit": 19,
       "speedTicks": 3,
       "aggressive": true,
-      "xpBonus": 10
+      "xpBonus": 10,
+      "magicBonus": 0
     },
     {
       "name": "Gelatinnoth Mother",
@@ -7024,7 +7040,8 @@
       "maxHit": 40,
       "speedTicks": 4,
       "aggressive": true,
-      "xpBonus": 7.5
+      "xpBonus": 7.5,
+      "magicBonus": 0
     },
     {
       "name": "Culinaromancer",
@@ -7046,7 +7063,8 @@
       "attackStyle": "melee",
       "maxHit": 25,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 0
     },
     {
       "name": "Outlaw (A Ruff Situation)",
@@ -7386,7 +7404,8 @@
       "weakness": {
         "element": "earth",
         "percent": 30
-      }
+      },
+      "magicBonus": 120
     },
     {
       "name": "The Inadequacy",
@@ -7804,7 +7823,8 @@
       "weakness": {
         "element": "water",
         "percent": 10
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Gorak",
@@ -8056,7 +8076,8 @@
       "attackStyle": "crush",
       "maxHit": 9,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 0
     },
     {
       "name": "Verac the Defiled",
@@ -8402,7 +8423,8 @@
       "attackStyle": "melee",
       "maxHit": 10,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 34
     },
     {
       "name": "Redeyes (Hopespear's Will)",
@@ -8424,7 +8446,8 @@
       "attackStyle": "melee",
       "maxHit": 14,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 36
     },
     {
       "name": "Strongbones (Hopespear's Will)",
@@ -8628,7 +8651,8 @@
       "weakness": {
         "element": "earth",
         "percent": 50
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Porazdir",
@@ -8977,7 +9001,8 @@
       "maxHit": 20,
       "speedTicks": 5,
       "aggressive": true,
-      "xpBonus": -17
+      "xpBonus": -17,
+      "magicBonus": 18
     },
     {
       "name": "Vanstrom Klause (Sins of the Father)",
@@ -9067,7 +9092,8 @@
       "attackStyle": "ranged",
       "maxHit": 32,
       "speedTicks": 6,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 90
     },
     {
       "name": "Strange Creature (Secrets of the North)",
@@ -9113,7 +9139,8 @@
       "attackStyle": "ranged",
       "maxHit": 38,
       "speedTicks": 6,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 90
     },
     {
       "name": "Strange Creature (Secrets of the North)",
@@ -9136,7 +9163,8 @@
       "attackStyle": "ranged",
       "maxHit": 38,
       "speedTicks": 6,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 90
     },
     {
       "name": "Kruk (Monkey Madness II)",
@@ -9286,7 +9314,8 @@
       "weakness": {
         "element": "water",
         "percent": 35
-      }
+      },
+      "magicBonus": 40
     },
     {
       "name": "Glough",
@@ -9309,7 +9338,8 @@
       "maxHit": 61,
       "speedTicks": 6,
       "aggressive": true,
-      "xpBonus": 32.5
+      "xpBonus": 32.5,
+      "magicBonus": 80
     },
     {
       "name": "Spawn (Dragon Slayer II)",
@@ -9381,7 +9411,8 @@
       "weakness": {
         "element": "fire",
         "percent": 40
-      }
+      },
+      "magicBonus": 150
     },
     {
       "name": "Vorkath",
@@ -9408,7 +9439,8 @@
       "weakness": {
         "element": "fire",
         "percent": 40
-      }
+      },
+      "magicBonus": 148
     },
     {
       "name": "Brutal green dragon (Dragon Slayer II)",
@@ -9436,7 +9468,8 @@
       "weakness": {
         "element": "water",
         "percent": 50
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Blue dragon (Dragon Slayer II)",
@@ -9492,7 +9525,8 @@
       "weakness": {
         "element": "water",
         "percent": 50
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Mithril dragon (Dragon Slayer II)",
@@ -9520,7 +9554,8 @@
       "weakness": {
         "element": "earth",
         "percent": 50
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Galvek",
@@ -9548,7 +9583,8 @@
       "weakness": {
         "element": "water",
         "percent": 40
-      }
+      },
+      "magicBonus": 160
     },
     {
       "name": "Mourner (Song of the Elves)",
@@ -10107,7 +10143,8 @@
       "maxHit": 50,
       "speedTicks": 4,
       "aggressive": true,
-      "xpBonus": 97.5
+      "xpBonus": 97.5,
+      "magicBonus": 160
     },
     {
       "name": "The Leviathan",
@@ -10132,7 +10169,8 @@
       "maxHit": 86,
       "speedTicks": 4,
       "aggressive": true,
-      "xpBonus": 187.5
+      "xpBonus": 187.5,
+      "magicBonus": 160
     },
     {
       "name": "The Leviathan",
@@ -10157,7 +10195,8 @@
       "maxHit": 34,
       "speedTicks": 4,
       "aggressive": true,
-      "xpBonus": 62.5
+      "xpBonus": 62.5,
+      "magicBonus": 130
     },
     {
       "name": "Jhallan",
@@ -10469,7 +10508,8 @@
       "attackStyle": "ranged",
       "maxHit": 8,
       "speedTicks": 6,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 150
     },
     {
       "name": "The Maiden of Sugadinti",
@@ -10713,7 +10753,8 @@
       "weakness": {
         "element": "fire",
         "percent": 15
-      }
+      },
+      "magicBonus": 380
     },
     {
       "name": "Nylocas Vasilias",
@@ -10741,7 +10782,8 @@
       "weakness": {
         "element": "fire",
         "percent": 15
-      }
+      },
+      "magicBonus": 600
     },
     {
       "name": "Nylocas Vasilias",
@@ -10769,7 +10811,8 @@
       "weakness": {
         "element": "fire",
         "percent": 15
-      }
+      },
+      "magicBonus": 600
     },
     {
       "name": "Sotetseg",
@@ -10793,7 +10836,8 @@
       "maxHit": 20,
       "speedTicks": 5,
       "aggressive": false,
-      "xpBonus": 15
+      "xpBonus": 15,
+      "magicBonus": -10
     },
     {
       "name": "Sotetseg",
@@ -10817,7 +10861,8 @@
       "maxHit": 45,
       "speedTicks": 5,
       "aggressive": false,
-      "xpBonus": 37.5
+      "xpBonus": 37.5,
+      "magicBonus": -10
     },
     {
       "name": "Sotetseg",
@@ -10841,7 +10886,8 @@
       "maxHit": 45,
       "speedTicks": 5,
       "aggressive": false,
-      "xpBonus": 40
+      "xpBonus": 40,
+      "magicBonus": -10
     },
     {
       "name": "Xarpus",
@@ -10915,7 +10961,8 @@
       "maxHit": 16,
       "speedTicks": 4,
       "aggressive": true,
-      "xpBonus": 7.5
+      "xpBonus": 7.5,
+      "magicBonus": 32
     },
     {
       "name": "Verzik Vitur",
@@ -10943,7 +10990,8 @@
       "weakness": {
         "element": "fire",
         "percent": 50
-      }
+      },
+      "magicBonus": 20
     },
     {
       "name": "Vyrewatch Sentinel",
@@ -12024,7 +12072,8 @@
       "weakness": {
         "element": "earth",
         "percent": 50
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Rune dragon (Dragon Slayer II)",
@@ -12052,7 +12101,8 @@
       "weakness": {
         "element": "earth",
         "percent": 50
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Knight of Ardougne (Song of the Elves)",
@@ -12388,7 +12438,8 @@
       "attackStyle": "stab",
       "maxHit": 5,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 0
     },
     {
       "name": "Catablepon",
@@ -12411,7 +12462,8 @@
       "attackStyle": "stab",
       "maxHit": 6,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 0
     },
     {
       "name": "Catablepon",
@@ -12434,7 +12486,8 @@
       "attackStyle": "stab",
       "maxHit": 7,
       "speedTicks": 4,
-      "aggressive": true
+      "aggressive": true,
+      "magicBonus": 0
     },
     {
       "name": "Cave bug",
@@ -12962,7 +13015,8 @@
       "weakness": {
         "element": "air",
         "percent": 60
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Killerwatt",
@@ -12989,7 +13043,8 @@
       "weakness": {
         "element": "air",
         "percent": 60
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Pyrefiend",
@@ -14790,7 +14845,8 @@
       "weakness": {
         "element": "earth",
         "percent": 60
-      }
+      },
+      "magicBonus": 0
     },
     {
       "name": "Drake",
