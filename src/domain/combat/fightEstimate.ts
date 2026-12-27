@@ -115,7 +115,13 @@ function foeChance(foe: CombatFoe, inp: FightInput, style: TrainStyle, weapon: G
   return hitChance((foe.attackLevel + 9) * (foe.attackBonus + 64), effDef * (bonus + 64));
 }
 
-const held = (names: readonly string[] | undefined, item: string) => Boolean(names?.some((n) => nameKey(n) === nameKey(item)));
+const keysOf = new WeakMap<readonly string[], ReadonlySet<string>>();
+function held(names: readonly string[] | undefined, item: string): boolean {
+  if (!names) return false;
+  let keys = keysOf.get(names);
+  if (!keys) keysOf.set(names, keys = new Set(names.map(nameKey)));
+  return keys.has(nameKey(item));
+}
 /** Regeneration is a rate against the player's own: past this many hit points of work the fight is not one to plan. */
 const REGEN_CAP = 600;
 
@@ -211,15 +217,30 @@ function playerHit(inp: FightInput, weapon: GearPiece | null, style: TrainStyle,
 
 /** The encounter search asks for the same fight many times (each kit, each trained level): identical inputs give the same estimate. */
 const estimates = new Map<string, FightEstimate | null>();
+/** The best way to fight one foe with a step's kit: each answer compares up to 16 of the estimates above. */
+const chosen = new Map<string, FightEstimate[]>();
 const pieceKey = (p: GearPiece | null) => p?.id ?? '-';
+const ids = new WeakMap<object, number>(), texts = new Map<string, number>();
+let nextId = 0;
+/** A number for a part of the key: one foe, bag and armour serve every kit of a step, and writing them out each time cost as much as the fights. */
+function idOf(value: object | undefined, text = () => JSON.stringify(value)): number | null {
+  if (!value) return null;
+  let id = ids.get(value);
+  if (id === undefined) {
+    const written = text();
+    texts.set(written, id = texts.get(written) ?? nextId++);
+    ids.set(value, id);
+  }
+  return id;
+}
 export function estimateFight(inp: FightInput): FightEstimate | null {
   const mech = FIGHT_MECHANICS[inp.foe.name];
-  const key = JSON.stringify([inp.spare, inp.pray?.name, inp.foe, inp.levels, pieceKey(inp.weapon), pieceKey(inp.neck), inp.armour.map(pieceKey), inp.unknownPieces ?? 0, inp.food, inp.currentHp ?? null,
-    mech?.boost?.prayers ? openPrayer('attack', inp.levels, inp.quests)?.name : null,
-    Object.keys(POTIONS).find((name) => held(inp.carried, name)) ?? null, mech ? [inp.carried ?? [], inp.worn ?? [], (inp.company ?? []).map(f => [f.name, f.version]), inp.casts ?? null] : null, inp.ammo ?? null, shootsOnly(inp.weapon) ? inp.worn ?? [] : null]);
+  const key = JSON.stringify([inp.spare, inp.pray?.name, idOf(inp.foe), idOf(inp.levels), pieceKey(inp.weapon), pieceKey(inp.neck), idOf(inp.armour, () => inp.armour.map(pieceKey).join()),
+    inp.unknownPieces ?? 0, inp.food, inp.currentHp ?? null, mech?.boost?.prayers ? openPrayer('attack', inp.levels, inp.quests)?.name : null,
+    Object.keys(POTIONS).find((name) => held(inp.carried, name)) ?? null, mech ? [idOf(inp.carried), idOf(inp.worn), (inp.company ?? []).map(f => [f.name, f.version]), inp.casts ?? null] : null, inp.ammo ?? null, shootsOnly(inp.weapon) ? idOf(inp.worn) : null]);
   if (estimates.has(key)) return estimates.get(key)!;
   // One Members turn asks for about 7,000 fights: a 2,000 cap computed half of them again.
-  if (estimates.size > 20_000) estimates.clear();
+  if (estimates.size > 20_000) { estimates.clear(); chosen.clear(); texts.clear(); }
   const result = rollFight(inp);
   estimates.set(key, result);
   return result;
@@ -521,7 +542,12 @@ export function estimateStepFights(
     return paid.length ? Math.min(...paid) : undefined;
   };
   const levels: FightInput['levels'] = { ...(lv as FightInput['levels']), ...(magic !== null ? { magic } : {}), ...(ranged !== null ? { ranged } : {}), ...(prayer !== null ? { prayer } : {}) };
+  const state = JSON.stringify([idOf(levels), brewed, idOf(carried), idOf(worn), idOf(armour, () => armour.map(pieceKey).join()), pieceKey(eq.weapon?.piece ?? null), pieceKey(eq.neck?.piece ?? null),
+    unknownPieces, f, ammo ?? null, step.membersOnly ?? false, idOf(quests, () => [...quests!].join())]);
   return foes.flatMap((foe) => {
+    const casts = FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(foe.name) } : {};
+    const key = `${state} ${idOf(foe)} ${casts.casts}`, known = chosen.get(key);
+    if (known) return known;
     const listed = FIGHT_MECHANICS[foe.name]?.company ?? [];
     const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1).map((x) => prayedFoe(x, c.prayed ?? null)));
     if (company.length !== listed.length) return []; // No numbers for one that comes first: no estimate, never a smaller fight.
@@ -531,7 +557,7 @@ export function estimateStepFights(
       foe, levels: brewed && !FIGHT_MECHANICS[foe.name]?.brewsPerRestore ? brewedStats(levels) : levels,
       ...kit, ...(hide ? { spare: { ...kit.spare, armour: hide } } : {}), ...(pray ? { pray } : {}), quests, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
       armour, unknownPieces, food: f, carried, worn, company,
-      ...(FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(foe.name) } : {}),
+      ...casts,
     })).filter((x): x is FightEstimate => x !== null).sort((a, b) => fightWork(a) - fightWork(b))[0];
     // A prayer is worth it from 3 pieces of food on; a free quest has only the player's own points, no prayer potions.
     const plain = best(), pray = plain?.food.high >= 3 ? PRAYED.get(foe.name) : undefined;
@@ -541,7 +567,10 @@ export function estimateStepFights(
     const own = FIGHT_MECHANICS[foe.name], hide = own?.armour || own?.bare || own?.levelCap || own?.safespot ? undefined : hideFor(levels, quests, (name) => held(carried, name));
     const hidden = e && hide && best(e === prayed ? pray : undefined, hide);
     const change = hidden && !hidden.cannot && (e.food.high - hidden.food.high >= 3 || fightWork(e) - fightWork(hidden) >= 60);
-    return e ? [change ? hidden : e] : [];
+    const result = e ? [change ? hidden : e] : [];
+    if (chosen.size > 20_000) chosen.clear();
+    chosen.set(key, result);
+    return result;
   });
 }
 
