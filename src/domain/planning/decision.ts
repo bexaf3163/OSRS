@@ -137,8 +137,9 @@ function compareRows(a: Estimate & { value: ObjectiveEvaluation }, b: Estimate &
 }
 
 /** Two quest horizons; a bounded shortlist avoids a graph search on every observation. */
-/** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped; Monkey Madness I for the dragon scimitar, owner 2026-12-20), and the extra route time they may cost. */
-const EARLY_GOALS = ['A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons', 'Monkey Madness I'], EARLY_MARGIN = 0.1, LONG = 300, QUICK = 60;
+/** Quests the first Members hours reach (owner 2026-12-16; Sailing starters wait while Sailing is skipped; Monkey Madness I for the dragon scimitar, owner 2026-12-20), and the extra route time they may cost. The start of Fairytale II opens the
+ *  fairy rings, which shorten every later trip: the route takes 391.8 h with it early and 393.8 h without. */
+const EARLY_GOALS = ['Fairytale II - Cure a Queen (the start only)', 'A Taste of Hope', 'Forgettable Tale...', 'Perilous Moons', 'Monkey Madness I'], EARLY_MARGIN = 0.1, LONG = 300, QUICK = 60;
 
 export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options: DecisionOptions = {}): CommittedDecision | null {
   const projection = observedProjection(snapshot);
