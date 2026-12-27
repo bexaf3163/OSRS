@@ -86,8 +86,9 @@ function earnNow(snapshot: PlanningSnapshot, step: Step, goalId: string, require
   };
 }
 
-/** The walk to the spot is the same for 16 gp and for 3,000: a trip lasts at least this long, and the next purchases use the rest. */
-const TRIP_MINUTES = 10;
+/** The walk to the spot is the same for 16 gp and for 3,000: a trip lasts at least this long, and the next purchases use the rest.
+ * Near the end little is left to buy, so it stays under a share of the time to go. */
+const TRIP_MINUTES = 10, TRIP_SHARE = 0.05;
 
 /** The chosen action with an earning trip worth its walk. One under way goes on until its sum, unless the player spent from it. */
 export function fullEarningTrip(decision: CommittedDecision, previous?: CommittedDecision | null, coins?: number | null): CandidateAction {
@@ -95,7 +96,8 @@ export function fullEarningTrip(decision: CommittedDecision, previous?: Committe
   if (before?.earning && coins != null && previous!.objectiveId === decision.objectiveId && coins >= before.earning.seen && coins < before.earning.to) {
     return { ...before, earning: { ...before.earning, seen: coins } };
   }
-  const { earning, time } = own, share = time ? TRIP_MINUTES / time.typical : 0;
+  const { earning, time } = own, left = decision.estimatedRemaining;
+  const share = time ? Math.min(TRIP_MINUTES, left ? left.typical * TRIP_SHARE : TRIP_MINUTES) / time.typical : 0;
   if (!earning || !time || share <= 1 || own.id.endsWith(':herb-run')) return own;
   const gp = Math.ceil((earning.to - earning.seen) * share / 100) * 100, to = earning.seen + gp, scale = gp / (earning.to - earning.seen);
   return { ...own, earning: { ...earning, to }, title: own.title.replace(/^Earn [\d,]+ gp/, `Earn ${gp.toLocaleString('en-US')} gp`),

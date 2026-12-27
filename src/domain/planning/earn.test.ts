@@ -207,6 +207,8 @@ describe('an earning trip is worth its walk', () => {
     expect(trip.title).toBe('Earn 5,000 gp: Collect cowhides');
     expect(trip.time!.typical).toBeCloseTo(10, 5);
     expect(trip.completionEvidence[0]!.predicate).toBe('you have 5,000 gp');
+    const late = { ...decisionOf(short), estimatedRemaining: { fast: 40, typical: 60, slow: 90, source: 'test' } };
+    expect(fullEarningTrip(late).time!.typical).toBeCloseTo(3, 5);
     const long = { ...earnAction(snapshot, step, 'g', 300_000, rate)!, earning: { seen: 0, to: 300_000 } };
     expect(fullEarningTrip(decisionOf(long))).toBe(long);
   });
