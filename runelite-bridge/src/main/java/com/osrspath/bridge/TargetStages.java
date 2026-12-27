@@ -152,7 +152,7 @@ final class TargetStages
 					if (line == null || line.t == null || line.t.trim().isEmpty() || line.t.length() > Guide.MAX_WHERE || (line.s != null && line.s.length() > Guide.MAX_WHERE)
 						|| (line.x != null && (line.y == null || line.plane == null || line.x <= 0 || line.y <= 0 || line.x >= NavTarget.MAX_COORD
 						|| line.y >= NavTarget.MAX_COORD || line.plane < 0 || line.plane > 3)) || tooLong(line.has)
-						|| (line.hl != null && line.hl.problem() != null) || Pre.problem(line.pre) != null || (line.mh != null && (line.mh < 1 || line.mh > 200)) || (line.k != null && !line.k.matches("[A-Za-z0-9_.]{1,80}")))
+						|| (line.hl != null && line.hl.problem() != null) || Pre.problem(line.pre) != null || (line.mh != null && (line.mh < 1 || line.mh > 200)) || Fight.bad(line.f) || (line.fn != null && line.fn.length() > Guide.MAX_WHERE) || (line.k != null && !line.k.matches("[A-Za-z0-9_.]{1,80}")))
 					{
 						return "invalid quest stage step";
 					}
@@ -246,6 +246,26 @@ final class TargetStages
 				}
 			}
 			return null;
+		}
+	}
+
+	/** How the app's kit wins one fight of a line: rows with their live state on the card ({@link FightRows}). */
+	@Data
+	public static class Fight
+	{
+		static final int MAX = 4;
+
+		private String foe;
+		private List<String> wear;
+		private String cast;
+		private List<String> pray;
+		/** "about 4 min, 8 Shark, hits up to 20"; null when the app has no estimate. */
+		private String about;
+
+		static boolean bad(List<Fight> list)
+		{
+			return list != null && (list.size() > MAX || list.stream().anyMatch(f -> f == null || f.foe == null || f.foe.isEmpty() || tooLong(f.foe) || tooLong(f.cast)
+				|| tooLong(f.about) || badAlt(f.wear) || badAlt(f.pray)));
 		}
 	}
 
@@ -363,6 +383,9 @@ final class TargetStages
 		private List<Pre> pre;
 		/** The strongest usual hit of what attacks the player on this line; the health warning uses it while this line is current. null means none. */
 		private Integer mh;
+		/** The line's fights with the app's kit; null means none. fn is the part of t that the fight rows repeat. */
+		private List<Fight> f;
+		private String fn;
 		/** A repeat (protocol 7): the line with this k in stage r, an earlier stage; the app sends it for long quests to fit the body limit. */
 		private Integer r;
 

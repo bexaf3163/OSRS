@@ -725,6 +725,50 @@ public class OverlayLayoutTest
 	}
 
 	@Test
+	public void fightRowsFitTheCard() throws IOException
+	{
+		Set<String> seen = new java.util.HashSet<>();
+		for (ActiveStepsTest.Sent sent : ActiveStepsTest.all())
+		{
+			ActiveTarget t = sent.target;
+			assertTrue(sent.name, t.prepare() == null);
+			for (TargetStages.StageStep ss : !sent.name.endsWith(" / fights") ? new ArrayList<TargetStages.StageStep>() : t.getGuide().getStage().getStages())
+			{
+				for (int cur = 0; cur < ss.getSteps().size(); cur++)
+				{
+					List<TargetStages.Fight> fights = ss.getSteps().get(cur).getF();
+					if (fights == null || !seen.add(sent.name + ss.getSteps().get(cur).getT()))
+					{
+						continue;
+					}
+					for (boolean ready : new boolean[]{false, true})
+					{
+						// With the step's items in the bag the card shows the line, not what to buy.
+						ItemCounts bag = new ItemCounts();
+						t.getGuide().getItems().forEach(i -> bag.add(i.getId() == null ? -1 : i.getId(), ActiveTarget.nameKey(i.getName()), 10_000));
+						ItemCounts kit = new ItemCounts();
+						java.util.Map<String, Boolean> prayers = new java.util.HashMap<>();
+						for (TargetStages.Fight f : fights)
+						{
+							ActiveTarget.nonNull(f.getWear()).forEach(i -> kit.add(-1, ActiveTarget.nameKey(i), 1));
+							ActiveTarget.nonNull(f.getPray()).stream().filter(p -> !p.contains(",")).forEach(p -> prayers.put(p, ready));
+						}
+						StepGuide.View v = StepGuide.view(t, bag, null, null, 0, 0, 0, null, ss.getAt(), false, cur);
+						HudModel.Card c = HudModel.build(HudModelTest.with(HudModelTest.input(v, HudModelTest.quiet(), null), "fight",
+							FightRows.rows(fights, kit, ready ? kit : ItemCounts.EMPTY, prayers)));
+						for (int width : new int[]{LedgerGuide.WIDTH, LedgerGuide.MIN_WIDTH})
+						{
+							String save = "fight-" + sent.name.substring(0, 5).trim() + "-" + seen.size() + (ready ? "-ready" : "") + (width == LedgerGuide.WIDTH ? "" : "-narrow");
+							assertEquals(save + " " + LAST_WHERE.get(), 0, overflowHud(c, true, false, 1f, width, false, save));
+						}
+					}
+				}
+			}
+		}
+		assertTrue("lines with fights: " + seen.size(), seen.size() > 8);
+	}
+
+	@Test
 	public void theGuideForEveryStepDoesNotStickOut() throws IOException
 	{
 		// The targets exactly as the app sends them (active-steps.json), with all the places and NPCs.

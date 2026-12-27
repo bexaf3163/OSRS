@@ -23781,6 +23781,7 @@
    ]
   },
   "S9-01": {
+    "encounters": [{ "foe": "Tree spirit (Lost City)", "throughLine": "killDramenSpirit" }],
    "var": [
     "varp",
     147
@@ -76000,6 +76001,7 @@
    ]
   },
   "S9-53": {
+    "encounters": [{ "foe": "Outlaw", "throughLine": "killOutlaws" }],
    "var": [
     "varbit",
     3523
@@ -77605,6 +77607,7 @@
    ]
   },
   "S9-55": {
+    "encounters": [{ "foe": "Draugen", "throughLine": "huntDraugen" }],
    "var": [
     "varp",
     347
@@ -143214,6 +143217,7 @@
    ]
   },
   "S9-108": {
+    "encounters": [{ "foe": "Vanstrom Klause", "throughLine": "tankVanstrom" }],
    "var": [
     "varbit",
     2573
@@ -148640,6 +148644,7 @@
    ]
   },
   "S9-111": {
+    "encounters": [{ "foe": "Ice troll female", "throughLine": "killTrolls" }],
    "var": [
     "varbit",
     3311
@@ -154061,6 +154066,7 @@
    ]
   },
   "S9-116": {
+    "encounters": [{ "foe": "Emissary Brawler", "throughLine": "completeCombatTrial" }, { "foe": "Emissary Conjurer", "throughLine": "completeCombatTrial" }],
    "var": [
     "varbit",
     11117
@@ -156477,6 +156483,7 @@
    ]
   },
   "S9-117": {
+    "encounters": [{ "foe": "Bunny", "throughLine": "killRabbit" }],
    "var": [
     "varp",
     714
@@ -182939,6 +182946,7 @@
    ]
   },
   "S9-137": {
+    "encounters": [{ "foe": "Gardener of Armadyl", "throughLine": "killFarmers" }, { "foe": "Bandit cactus cultivator", "throughLine": "killFarmers" }, { "foe": "Fermenter of chaos", "throughLine": "killFarmers" }, { "foe": "Sir Loin", "throughLine": "killFarmers" }, { "foe": "Goblin meat tenderiser", "throughLine": "killFarmers" }],
    "var": [
     "varbit",
     16857
@@ -194188,6 +194196,7 @@
    ]
   },
   "S9-141": {
+    "encounters": [{ "foe": "Sir Bedivere", "throughLine": "killKnights" }, { "foe": "Sir Pelleas", "throughLine": "killKnights" }, { "foe": "Sir Tristram", "throughLine": "killKnights" }, { "foe": "Sir Palomedes", "throughLine": "killKnights" }, { "foe": "Sir Lucan", "throughLine": "killKnights" }, { "foe": "Sir Gawain", "throughLine": "killKnights" }, { "foe": "Sir Kay", "throughLine": "killKnights" }, { "foe": "Sir Lancelot", "throughLine": "killKnights" }],
    "var": [
     "varbit",
     3909
@@ -197910,6 +197919,7 @@
    ]
   },
   "S9-147": {
+    "encounters": [{ "foe": "Lucius", "throughLine": "defeatCultists" }, { "foe": "Chimalli", "throughLine": "defeatCultists" }],
    "var": [
     "varbit",
     16663
@@ -209381,6 +209391,7 @@
    ]
   },
   "S9-153": {
+    "encounters": [{ "foe": "Monstrous Basilisk (The Fremennik Exiles)", "throughLine": "killBasilisks" }],
    "var": [
     "varbit",
     9459
@@ -215980,6 +215991,7 @@
    ]
   },
   "S9-155": {
+    "encounters": [{ "foe": "Justiciar Zachariah", "throughLine": "locateFollowerSara" }, { "foe": "Derwen", "throughLine": "locateFollowerGuthix" }, { "foe": "Porazdir", "throughLine": "locateFollowerZammy" }],
    "var": [
     "varbit",
     6067
@@ -229762,6 +229774,7 @@
    ]
   },
   "S9-159": {
+    "encounters": [{ "foe": "Kruk (Monkey Madness II)", "throughLine": "doAgilitySection" }],
    "var": [
     "varbit",
     5027
@@ -232199,6 +232212,7 @@
    ]
   },
   "S9-160": {
+    "encounters": [{ "foe": "Mithril dragon (Dragon Slayer II)", "throughLine": "killMithAddyAndRuneDragons" }],
    "var": [
     "varbit",
     6104
@@ -234881,6 +234895,7 @@
    ]
   },
   "S9-161": {
+    "encounters": [{ "foe": "Paladin (Song of the Elves)", "throughLine": "defeat15Knights" }, { "foe": "Iorwerth Archer", "throughLine": "kill2IorwerthCaves" }],
    "var": [
     "varbit",
     9016
@@ -242387,6 +242402,7 @@
    ]
   },
   "S9-162": {
+    "encounters": [{ "foe": "Mercenary axeman", "throughLine": "killMercenaries" }],
    "var": [
     "varbit",
     9653
@@ -247720,6 +247736,7 @@
    ]
   },
   "S9-163": {
+    "encounters": [{ "foe": "Jhallan", "throughLine": "sucellusSteps.survive3Mins" }],
    "var": [
     "varbit",
     14862
@@ -251986,6 +252003,7 @@
    ]
   },
   "S9-164": {
+    "encounters": [{ "foe": "The Maiden of Sugadinti", "throughLine": "completeTob" }, { "foe": "Pestilent Bloat", "throughLine": "completeTob" }, { "foe": "Nylocas Vasilias", "throughLine": "completeTob" }, { "foe": "Sotetseg", "throughLine": "completeTob" }, { "foe": "Xarpus", "throughLine": "completeTob" }, { "foe": "Verzik Vitur", "throughLine": "completeTob" }],
    "var": [
     "varbit",
     12276

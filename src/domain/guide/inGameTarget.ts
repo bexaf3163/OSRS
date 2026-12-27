@@ -1,5 +1,5 @@
 // What the RuneLite plugin shows for a step (guide panel, quest stages, in-game target, auto-completion), built from the shared engines.
-import type { Progress, Step, StepBranch } from '../../types';
+import type { Progress, QuestStageLine, Step, StepBranch } from '../../types';
 import { isClosed } from '../quests/next-step';
 import { parseAmount } from '../items/checklist';
 import { preflightItems } from '../prep/stepItems';
@@ -77,7 +77,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
   const qs = step.questStages;
   if (!qs || !qs.stages.length) return undefined;
   const about = foesByLine(step, threatKeys(step));
-  const hitOf = (l: { t: string; mh?: number }) => { const mh = l.mh ?? maxHitOf(about(l.t)); return mh ? { mh } : {}; };
+  const hitOf = (l: QuestStageLine) => { const mh = l.mh ?? maxHitOf(about(l)); return mh ? { mh } : {}; };
   const stages: StagePayload['stages'] = [];
   for (const st of [...qs.stages].sort((a, b) => a.at - b.at).slice(0, 80)) {
     let go: number | undefined;
@@ -101,7 +101,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
       }
     }
     stages.push({
-      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...(l.at ? { x: l.at[0], y: l.at[1], plane: l.at[2] } : {}), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...(l.hl ? { hl: l.hl } : {}), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l) })), ...(go !== undefined ? { go } : {}),
+      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...(l.at ? { x: l.at[0], y: l.at[1], plane: l.at[2] } : {}), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...(l.hl ? { hl: { ...l.hl, ...(l.hl.item ? { item: l.hl.item.slice(0, 8) } : {}) } } : {}), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l), ...(l.f ? { f: l.f.slice(0, 4) } : {}), ...(l.fn ? { fn: l.fn } : {}) })), ...(go !== undefined ? { go } : {}),
       ...(st.items ? { items: st.items.slice(0, 12).map((i) => ({ ...i })) } : {}),
     });
   }

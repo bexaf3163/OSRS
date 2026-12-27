@@ -42,6 +42,7 @@ class OsrsPathWidgetOverlay extends Overlay
 	public Dimension render(Graphics2D g)
 	{
 		renderShopItem(g);
+		renderSpell(g);
 		ActiveTarget target = plugin.getTarget();
 		if (target == null)
 		{
@@ -139,6 +140,29 @@ class OsrsPathWidgetOverlay extends Overlay
 		g.setColor(pulse(Hud.TITLE));
 		g.setStroke(new BasicStroke(2f));
 		g.drawRoundRect(b.x - 2, b.y - 2, b.width + 3, b.height + 3, 6, 6);
+	}
+
+	/** The fight's spell in the open spellbook. */
+	private void renderSpell(Graphics2D g)
+	{
+		Widget book = client.getWidget(InterfaceID.MagicSpellbook.SPELLLAYER);
+		if (book == null || book.isHidden() || book.getStaticChildren() == null)
+		{
+			return;
+		}
+		for (TargetStages.Fight f : plugin.navigation.fights())
+		{
+			for (Widget w : book.getStaticChildren())
+			{
+				Rectangle b = f.getCast() == null || w == null || w.isHidden() || !ActiveTarget.nameKey(f.getCast()).equals(ActiveTarget.nameKey(w.getName())) ? null : w.getBounds();
+				if (b != null && b.width > 0)
+				{
+					g.setColor(pulse(config.highlightColor()));
+					g.setStroke(new BasicStroke(2f));
+					g.drawRoundRect(b.x - 2, b.y - 2, b.width + 3, b.height + 3, 6, 6);
+				}
+			}
+		}
 	}
 
 	private static boolean isWanted(Widget w, NavTarget nav)

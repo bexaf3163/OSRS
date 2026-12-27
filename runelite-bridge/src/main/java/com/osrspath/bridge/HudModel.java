@@ -252,6 +252,8 @@ final class HudModel
 		boolean bankLoading;
 		/** The planner's action when it has no route step ("Read Below Ice Mountain in the quest journal"); null otherwise. */
 		String plannerAction;
+		/** The rows of the current line's fights ({@link FightRows}); empty for a line without one. */
+		List<Line> fight;
 	}
 
 	/** The arrow's distance readout in the status line only when the target is farther than this (tiles): nearby it says nothing new. */

@@ -4,7 +4,7 @@
 
 import type { MoveEvent } from '../domain/travel/recovery';
 import type { PrepEnvelope } from '../domain/prep/prepEnvelope';
-import type { InGameTarget, PacingSkill, StageHighlight, StagePre, PlayerStats, Step, StepBranch, StepPacing } from '../types';
+import type { InGameTarget, PacingSkill, StageFight, StageHighlight, StagePre, PlayerStats, Step, StepBranch, StepPacing } from '../types';
 import { desktop } from './desktop';
 import { parseQuestObservation } from '../domain/player/questObservation';
 import type { QuestObservation } from '../domain/player/questObservation';
@@ -259,7 +259,7 @@ export interface StagePayload {
   banks?: { x: number; y: number; plane: number; label: string }[];
   kind: 'varp' | 'varbit';
   id: number;
-  stages: { at: number; steps: { /** Absent on a repeat (r). */ t?: string; s?: string; x?: number; y?: number; plane?: number; has?: string; need?: string; hl?: StageHighlight; k?: string; pre?: StagePre[]; mh?: number; /** A repeat: the line with this k in stages[r], an earlier stage (protocol 7). */ r?: number }[]; /** The index of the point in places. */ go?: number; /** The guide's item shape: the plugin reads both lists as GuideItem. */ items?: StepGuidePayload['items'] }[];
+  stages: { at: number; steps: { /** Absent on a repeat (r). */ t?: string; s?: string; x?: number; y?: number; plane?: number; has?: string; need?: string; hl?: StageHighlight; k?: string; pre?: StagePre[]; mh?: number; f?: StageFight[]; fn?: string; /** A repeat: the line with this k in stages[r], an earlier stage (protocol 7). */ r?: number }[]; /** The index of the point in places. */ go?: number; /** The guide's item shape: the plugin reads both lists as GuideItem. */ items?: StepGuidePayload['items'] }[];
 }
 
 /** A bulk list for the exchange hint: name — the English name, count — how many are needed in all. */

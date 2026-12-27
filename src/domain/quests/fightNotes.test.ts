@@ -5,7 +5,7 @@ import type { FightEstimate } from '../combat/fightEstimate';
 import { toInGameTarget } from '../guide/inGameTarget';
 import { withFightNotes } from './fightNotes';
 
-const fight = (name: string, how: Partial<FightEstimate>) => ({ foe: { name }, ...how }) as FightEstimate;
+const fight = (name: string, how: Partial<FightEstimate>) => ({ foe: { name }, seconds: { mid: 240 }, food: { high: 8 }, foodName: 'Shark', worstHit: 20, unmodelled: [], ...how }) as FightEstimate;
 const lines = (step: Step) => step.questStages!.stages.flatMap((s) => s.do.map((l) => l.t));
 
 it('the line about a boss names the spell, the bow and the prayer of the chosen kit', () => {
@@ -28,6 +28,14 @@ it('the line about a boss names the spell, the bow and the prayer of the chosen 
   // A plain melee fight changes nothing.
   const step = stepById.get('S9-77')!;
   expect(lines(withFightNotes(step, [fight('Giant Scarab', {})]))).toEqual(lines(step));
+});
+
+it('the game gets the kit of the fight as rows, and the bag marks what it takes', () => {
+  const target = toInGameTarget(withFightNotes(stepById.get('S9-77')!, [fight('Giant Scarab', { ammo: { bow: 'Rune crossbow', item: 'Broad bolts' }, protect: 'Protect from Missiles', boosts: ['Eagle Eye'] })]))!;
+  const line = target.guide!.stage!.stages.flatMap((s) => s.steps).find((l) => l.f)!;
+  expect(line.f).toEqual([{ foe: 'Giant Scarab', wear: ['Rune crossbow', 'Broad bolts'], pray: ['Protect from Missiles', 'Eagle Eye'], about: 'about 4 min, 8 Shark, hits up to 20' }]);
+  expect(line.hl!.item).toEqual(expect.arrayContaining(['Rune crossbow', 'Broad bolts']));
+  expect(line.t!.endsWith(line.fn!)).toBe(true);
 });
 
 it('the game warns to eat on the line of the boss, not through the whole quest', () => {

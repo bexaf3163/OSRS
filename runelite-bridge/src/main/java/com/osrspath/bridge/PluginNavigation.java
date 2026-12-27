@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -13,6 +14,7 @@ import net.runelite.api.NPC;
 import net.runelite.api.NPCComposition;
 import net.runelite.api.ObjectComposition;
 import net.runelite.api.Player;
+import net.runelite.api.Prayer;
 import net.runelite.api.Quest;
 import net.runelite.api.Skill;
 import net.runelite.api.Tile;
@@ -49,6 +51,8 @@ final class PluginNavigation
 	private final Map<Integer, String> objDefNames = new HashMap<>();
 
 	private Plugin shortestPath;
+	/** The fight rows on the card now. */
+	private List<HudModel.Line> fightRows = new ArrayList<>();
 
 	void applyNav(NavTarget t)
 	{
@@ -588,11 +592,54 @@ final class PluginNavigation
 			: new HudModel.Funding(f.getBrief() != null && !f.getBrief().trim().isEmpty() ? f.getBrief() : f.getAction(), f.getProgress(), f.isEstimated());
 		boolean bankOpen = InventoryCheckOverlay.visible(plugin.client.getWidget(InterfaceID.Bankmain.ITEMS_CONTAINER));
 		PacingSet p = plugin.pacing;
+		fightRows = fightRows();
 		HudModel.Input in = new HudModel.Input(v, s, hudPace(),
 			detour, n != null && n.isPurchase(), fund, n == null ? useLine(plugin.target, ItemCounts.sum(plugin.carried, plugin.noted)) : null,
 			loggedIn && me != null ? plugin.quests.preBlock : null, bankOpen, p != null && p.started(), plugin.bankFromSave,
-			loggedIn && plugin.bank == null && plugin.bankLoadTicks < OsrsPathBridgePlugin.BANK_LOAD_TICKS, plugin.snapshot.decisionTitle);
+			loggedIn && plugin.bank == null && plugin.bankLoadTicks < OsrsPathBridgePlugin.BANK_LOAD_TICKS, plugin.snapshot.decisionTitle,
+			fightRows);
 		plugin.hudCard = HudModel.build(in);
+	}
+
+	/** The fights of the line on the card. */
+	List<TargetStages.Fight> fights()
+	{
+		StepGuide.StageView st = plugin.guideView == null ? null : plugin.guideView.getStage();
+		return st == null || st.isFinished() || st.getSteps() == null || st.getSteps().isEmpty() ? java.util.Collections.emptyList()
+			: ActiveTarget.nonNull(st.getSteps().get(Math.max(0, Math.min(st.getCursor(), st.getSteps().size() - 1))).getF());
+	}
+
+	/** "Protect from Magic" as the game's prayer; null for a sentence about two of them. */
+	static Prayer prayer(String name)
+	{
+		String key = name.toUpperCase(Locale.ROOT).replace(' ', '_');
+		return java.util.Arrays.stream(Prayer.values()).filter(p -> p.name().equals(key)).findFirst().orElse(null);
+	}
+
+	private List<HudModel.Line> fightRows()
+	{
+		Map<String, Boolean> prayers = new HashMap<>();
+		for (TargetStages.Fight f : fights())
+		{
+			for (String name : ActiveTarget.nonNull(f.getPray()))
+			{
+				Prayer p = prayer(name);
+				if (p != null)
+				{
+					prayers.put(name, plugin.client.getVarbitValue(p.getVarbit()) == 1);
+				}
+			}
+		}
+		return FightRows.rows(fights(), plugin.carried, plugin.quests.worn, prayers);
+	}
+
+	/** Nothing else redraws the card when a player standing still turns a prayer on. */
+	void refreshFight()
+	{
+		if (!fightRows.isEmpty() && !fightRows.equals(fightRows()))
+		{
+			rebuildCard();
+		}
 	}
 
 	/** The training pace for the guide: the skill to train now (the next one once the growing one is done), its level, goal, style and time. */

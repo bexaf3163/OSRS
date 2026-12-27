@@ -1,10 +1,11 @@
 // How the chosen kit fights each boss, on the quest's own line about it: "Kill the Giant Scarab. Cast Fire Blast."
-import type { Step } from '../../types';
+import type { QuestStageLine, StageFight, Step } from '../../types';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import type { FightEstimate } from '../combat/fightEstimate';
+import { hoursText } from '../text/format';
 import { SHORT_MAX, shortLine } from './shortText';
 
-const KILL = /^(kill|defeat|fight|beat|slay)/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
+const KILL = /^(kill|defeat|fight|beat|slay|attack)\b/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
 
 /** What a plain melee fight does not need: the spell, the bow and the prayer, without those the line already names. */
 function notesOf({ foe, spell, ammo, protect: prayer, boosts = [], spare }: FightEstimate, text: string): string[] {
@@ -19,14 +20,34 @@ function notesOf({ foe, spell, ammo, protect: prayer, boosts = [], spare }: Figh
   ];
 }
 
-/** Which of these foes a quest line is about: the line that kills one, or the line that prepares for it when no line does. */
-export function foesByLine(step: Step, names: readonly string[]): (line: string) => string[] {
-  const foes = names.map((name) => ({ name, short: name.replace(/ \(.*\)$/, '').toLowerCase() })).sort((a, b) => b.short.length - a.short.length);
-  const kills = (step.questStages?.stages ?? []).flatMap((stage) => stage.do.map((line) => line.t.toLowerCase())).filter((t) => KILL.test(t));
-  const killed = new Set(foes.map((f) => f.short).filter((short) => kills.some((t) => t.includes(short))));
-  return (line) => {
-    const text = line.split(' Dialogue:')[0]!.toLowerCase(), kill = KILL.test(text);
-    if (!FIGHT.test(text)) return [];
+/** The same fights for the game's card, which marks what is worn and which prayer is on. Bosses fought with one kit share their rows. */
+function stageFights(fights: readonly FightEstimate[]): StageFight[] {
+  const kits = new Map<string, { kit: Omit<StageFight, 'foe' | 'about'>; of: FightEstimate[] }>();
+  for (const e of fights) {
+    const cast = FIGHT_MECHANICS[e.foe.name]?.turns?.label ?? e.spell;
+    const wear = [...(e.ammo ? [e.ammo.bow, e.ammo.item] : []), ...(e.spare?.spell ? ['Staff of air'] : []), ...(e.spare?.armour ?? [])];
+    const pray = [...(e.protect ? [e.protect.replace(/,$/, '')] : []), ...(e.boosts ?? [])];
+    const kit = { ...(wear.length ? { wear } : {}), ...(cast ? { cast } : {}), ...(pray.length ? { pray } : {}) }, key = JSON.stringify(kit);
+    kits.set(key, { kit, of: [...(kits.get(key)?.of ?? []), e] });
+  }
+  return [...kits.values()].map(({ kit, of }) => {
+    const names = [...new Set(of.map((e) => e.foe.name.replace(/ \(.*\)$/, '')))], sum = (n: (e: FightEstimate) => number) => of.reduce((total, e) => total + Math.max(0, n(e)), 0);
+    const food = sum((e) => e.food.high), hit = Math.max(...of.map((e) => e.worstHit));
+    const about = [`about ${hoursText(sum((e) => e.seconds.mid) / 3600)}`, ...(food ? [`${food} ${of[0]!.foodName}`] : []), ...(hit ? [`hits up to ${hit}`] : [])];
+    return { foe: names.length > 2 ? `${names.length} fights` : names.join(' and '), ...kit, ...(of.some((e) => e.unmodelled.length || e.cannot) ? {} : { about: about.join(', ') }) };
+  });
+}
+
+/** Which of these foes each quest line is about: the line that kills one, or the line that prepares for it when no line does. */
+export function foesByLine(step: Step, names: readonly string[]): (line: QuestStageLine) => string[] {
+  const foes = [...new Set(names)].map((name) => ({ name, short: name.replace(/ \(.*\)$/, '').toLowerCase() })).sort((a, b) => b.short.length - a.short.length);
+  const lines = (step.questStages?.stages ?? []).flatMap((stage) => stage.do), told = new Map<QuestStageLine, string[]>();
+  const textOf = (line: QuestStageLine) => line.t.split(' Dialogue:')[0]!.toLowerCase();
+  const sentences = (text: string, what: RegExp) => text.split(/(?<=[.;]) /).filter((sentence) => what.test(sentence)).join(' ');
+  const killed = new Set(foes.map((f) => f.short).filter((short) => lines.some((line) => KILL.test(textOf(line)) && textOf(line).includes(short))));
+  for (const line of lines) {
+    const text = textOf(line), kill = KILL.test(text);
+    if (!FIGHT.test(text)) continue;
     // The longest name first: "Dagannoth Mother" is not the "Dagannoth" before her.
     const named = (rest: string) => foes.flatMap(({ name, short }) => {
       if (!rest.includes(short) || (killed.has(short) && !kill)) return [];
@@ -34,9 +55,19 @@ export function foesByLine(step: Step, names: readonly string[]): (line: string)
       return [name];
     });
     // "Kill the 3 dragons. Galvek will shoot a fireball" is about the dragons.
-    const fought = named(text.split(/(?<=[.;]) /).filter((sentence) => FIGHT.test(sentence)).join(' '));
-    return fought.length ? fought : named(text);
-  };
+    const fought = named(sentences(text, FIGHT));
+    told.set(line, fought.length ? fought : named(text));
+  }
+  // "Defeat Ranis", "Kill the blue and green dragons": the words only this foe has. A fight no line names has its line in the data.
+  const words = (short: string) => short.split(/[^a-z']+/).filter((word) => word.length > 2 && word !== 'the');
+  for (const { name, short } of foes.filter((foe) => ![...told.values()].flat().includes(foe.name))) {
+    const own = words(short).filter((word) => !foes.some((other) => other.short !== short && words(other.short).includes(word)));
+    const about = (what: RegExp) => lines.filter((line) => own.some((word) => new RegExp(`\\b${word}s?\\b`).test(sentences(textOf(line), what))));
+    const through = step.questStages?.encounters?.find((encounter) => encounter.foe === name)?.throughLine;
+    const found = [about(KILL), lines.filter((line) => through && line.k === through), about(FIGHT)].find((list) => list.length) ?? [];
+    for (const line of found) told.set(line, [...(told.get(line) ?? []), name]);
+  }
+  return (line) => told.get(line) ?? [];
 }
 
 export function withFightNotes(step: Step, fights: readonly FightEstimate[]): Step {
@@ -44,17 +75,23 @@ export function withFightNotes(step: Step, fights: readonly FightEstimate[]): St
   if (!stages) return step;
   const about = foesByLine(step, fights.map((fight) => fight.foe.name));
   return { ...step, questStages: { ...step.questStages!, stages: stages.map((stage) => ({ ...stage, do: stage.do.map((line) => {
-    const [text, ...dialogue] = line.t.split(' Dialogue:'), foes = about(line.t);
-    const own = fights.filter((fight) => foes.includes(fight.foe.name)).map((fight) => ({ name: fight.foe.name.replace(/ \(.*\)$/, ''), notes: notesOf(fight, text) }));
+    const [text, ...dialogue] = line.t.split(' Dialogue:'), foes = about(line);
+    const fought = fights.filter((fight) => foes.includes(fight.foe.name)), f = stageFights(fought);
+    if (!f.length) return line;
+    // The game marks what this fight takes from the bag.
+    const wear = [...new Set(f.flatMap((x) => x.wear ?? []))], marked = { ...line, f, ...(wear.length ? { hl: { ...line.hl, item: [...new Set([...(line.hl?.item ?? []), ...wear])] } } : {}) };
+    const own = fought.map((fight) => ({ name: fight.foe.name.replace(/ \(.*\)$/, ''), notes: notesOf(fight, text) }));
     const shared = [...new Set(own.flatMap(({ notes }) => notes))].filter((note) => own.every(({ notes }) => notes.includes(note)));
     const each = new Set(own.flatMap(({ name, notes }) => {
       const rest = notes.filter((note) => !shared.includes(note)).join(' ');
       return rest ? [`${name}: ${rest[0]!.toLowerCase()}${rest.slice(1)}`] : [];
     }));
-    if (!shared.length && !each.size) return line;
+    const fn = [...shared, ...each].join(' ');
+    // The plugin refuses a line over 500 characters (TargetGuide.MAX_WHERE): 6 bosses keep only their rows.
+    if (!fn || line.t.length + fn.length > 490) return marked;
     const note = shared.join(' '), short = line.s ?? text, stop = (sentence: string) => sentence.replace(/[^.!?]$/, '$&.');
     // When both do not fit the game's row, only the first clause goes before the hint.
     const row = !note ? short : `${short.length + note.length < SHORT_MAX ? stop(short) : `${shortLine(short.split(/[;:]/)[0]!, Math.max(24, SHORT_MAX - note.length - 2))}.`.replace('….', '…')} ${note}`;
-    return { ...line, t: [`${stop(text)} ${[...shared, ...each].join(' ')}`, ...dialogue].join(' Dialogue:'), s: row };
+    return { ...marked, fn, t: [`${stop(text!)} ${fn}`, ...dialogue].join(' Dialogue:'), s: row };
   }) })) } };
 }

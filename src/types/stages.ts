@@ -34,6 +34,20 @@ export interface QuestStageLine {
   pre?: StagePre[];
   /** The strongest usual hit of what attacks the player on this line (from the wiki): the health warning uses it only while this line is current. */
   mh?: number;
+  /** The line's fights with the chosen kit, and the words of t that say the same (fightNotes.ts). */
+  f?: StageFight[];
+  fn?: string;
+}
+
+/** How the chosen kit wins one fight: the game's card shows it as rows with their live state. */
+export interface StageFight {
+  foe: string;
+  /** Taken from the bag for this fight: a bow with its bolts, a staff, dragonhide. */
+  wear?: string[];
+  cast?: string;
+  pray?: string[];
+  /** "about 4 min, 8 Shark, hits up to 20". */
+  about?: string;
 }
 
 /** One pre-flight item. With an id only that exact item counts (the Draynor Manor cabbage has the name Cabbage too). */

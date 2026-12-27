@@ -149,12 +149,18 @@ final class HudBlocks
 				left = Math.max(left, plan.getStock() - Math.max(0, i.getCount()));
 			}
 			names.add(left > 1 ? left + " " + name : name);
-			if (i != first)
+			String own = name + (i.isSubstitutes() ? " or similar" : "") + " · ";
+			if (i == first && !b.now.isEmpty() && b.now.get(0).getAction() != GuideList.Action.DETOUR)
+			{
+				Line how = b.now.get(0);
+				b.now.set(0, new Line(Icon.MISSING, own + how.getText(), amount(i), Tone.CAUTION, true, how.getAction(), how.getHint()));
+			}
+			else if (i != first)
 			{
 				b.alsoKeys.add(ActiveTarget.nameKey(name));
 				GuideList.Action action = i.getPlace() >= 0 ? GuideList.Action.place(i.getPlace()) : GuideList.Action.NONE;
 				String where = i.getWhere() == null || i.getWhere().isEmpty() ? whereWord(i, in) : i.getWhere();
-				b.now.add(new Line(Icon.MISSING, name + " · " + where, figure(i), Tone.CAUTION, true, action,
+				b.now.add(new Line(Icon.MISSING, own + where, amount(i), Tone.CAUTION, true, action,
 					name + ": " + where + (action.isClickable() ? " Click for the arrow and path there." : "")));
 			}
 		}
@@ -222,11 +228,12 @@ final class HudBlocks
 			name = base == null ? name : base;
 		}
 		String label = name + (i.isSubstitutes() ? " or similar" : "");
-		if (i.getCount() < 0)
-		{
-			return label + ": " + i.getTag();
-		}
-		return label + ": " + i.getCount() + " / " + i.getNeed() + (i.isDoses() ? " doses" : "");
+		return label + ": " + amount(i);
+	}
+
+	private static String amount(StepGuide.ItemLine i)
+	{
+		return i.getCount() < 0 ? i.getTag() : i.getCount() + " / " + i.getNeed() + (i.isDoses() ? " doses" : "");
 	}
 
 	/** Where the rest is, in words: in the bank (or last seen there), not in the bank, the bank not checked. */

@@ -49,7 +49,8 @@ public class HudModelTest
 		HudBlocks.Block b = HudBlocks.block(in);
 		assertEquals("Buy 3 items", b.headline);
 		assertEquals("Willow shortbow, 100 Mithril arrow, Coif", b.status);
-		assertTrue(b.now.stream().anyMatch(l -> l.getText().startsWith("Coif")));
+		assertTrue(b.now.stream().anyMatch(l -> l.getText().startsWith("Coif · ") && l.getRight().equals("0 / 1")));
+		assertTrue("the first item is named too", b.now.get(0).getText().startsWith("Willow shortbow · "));
 		assertTrue("the Prepare tab does not repeat the shopping card",
 			HudAdvice.prepareLines(in, b).stream().noneMatch(l -> l.getText().startsWith("Coif") || l.getText().startsWith("Mithril")));
 	}
@@ -103,7 +104,7 @@ public class HudModelTest
 
 	static HudModel.Input input(StepGuide.View v, Hud.State s, HudModel.Pace pace)
 	{
-		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null);
+		return new HudModel.Input(v, s, pace, null, false, null, null, null, false, false, false, false, null, Collections.emptyList());
 	}
 
 	static HudModel.Input with(HudModel.Input in, String field, Object value)
@@ -121,7 +122,7 @@ public class HudModelTest
 			field.equals("started") ? (Boolean) value : in.isStarted(),
 			field.equals("bankStale") ? (Boolean) value : in.isBankStale(),
 			field.equals("bankLoading") ? (Boolean) value : in.isBankLoading(),
-			field.equals("plannerAction") ? (String) value : in.getPlannerAction());
+			field.equals("plannerAction") ? (String) value : in.getPlannerAction(), field.equals("fight") ? (List<HudModel.Line>) value : in.getFight());
 	}
 
 	/** The app's plan for the step: one line per item (name, where, priority, timing, supply). */

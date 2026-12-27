@@ -6,7 +6,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { allSteps } from '../src/data';
+import { estimateStepFights } from '../src/domain/combat/fightEstimate';
+import { GAME_SLOT, gearPieceByName } from '../src/domain/combat/gearAdvisor';
+import { SPARE_ROWS } from '../src/domain/combat/spares';
 import { toInGameTarget } from '../src/domain/guide/inGameTarget';
+import { withFightNotes } from '../src/domain/quests/fightNotes';
 
 const FILE = new URL('../runelite-bridge/src/test/resources/active-steps.json', import.meta.url);
 
@@ -20,6 +24,17 @@ function fresh(): string {
       const bt = toInGameTarget(s, b);
       if (bt) rows.push(JSON.stringify({ step: s.id, branch: b.id, target: bt }));
     }
+  }
+  // The boss lines with a kit's fights, as the decision sends them: F2P, a spell, and several bosses with prayers.
+  const stats = Object.fromEntries(['attack', 'strength', 'defence', 'hitpoints', 'prayer', 'magic', 'ranged'].map((skill) => [skill, 85]));
+  const equipment = ['Rune scimitar', 'Rune kiteshield', 'Rune full helm', 'Rune platebody', 'Rune platelegs', 'Amulet of power'].map((name) => {
+    const piece = gearPieceByName(name)!;
+    return { slot: Object.keys(GAME_SLOT).find((slot) => GAME_SLOT[slot] === piece.slot)!, name, id: piece.id!, count: 1 };
+  });
+  for (const s of allSteps.filter(({ title }) => ['Vampyre Slayer', 'Contact!', 'A Taste of Hope', 'A Night at the Theatre', 'Dragon Slayer II'].includes(title))) {
+    const step = { ...s, itemsRequired: [...(s.itemsRequired ?? []), ...SPARE_ROWS, ...["Black d'hide body", "Black d'hide chaps"].map((nameEn) => ({ nameEn, amount: 1, howToGet: '' }))] };
+    const fights = estimateStepFights(step, stats, { equipment, inventory: [], coins: 0, bankCoins: 0 });
+    rows.push(JSON.stringify({ step: s.id, branch: 'fights', target: toInGameTarget({ ...withFightNotes(step, fights), itemsRequired: s.itemsRequired }) }));
   }
   // A row per target — so the history shows which step changed.
   return `[\n${rows.join(',\n')}\n]\n`;

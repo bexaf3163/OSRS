@@ -39,7 +39,7 @@ final class HudActivity
 		Pace p = in.getPace();
 		if (stage != null)
 		{
-			stageActivity(a, v, s);
+			stageActivity(a, v, s, in.getFight());
 		}
 		else if (p != null && !p.isDone())
 		{
@@ -65,7 +65,7 @@ final class HudActivity
 		return a;
 	}
 
-	private static void stageActivity(Activity a, StepGuide.View v, Hud.State s)
+	private static void stageActivity(Activity a, StepGuide.View v, Hud.State s, List<Line> fight)
 	{
 		StepGuide.StageView stage = v.getStage();
 		a.icon = Icon.QUEST;
@@ -94,7 +94,7 @@ final class HudActivity
 		a.status = join(stage.isPeeking() ? "Viewing an earlier line" : stageLabel(stage), place);
 		// The whole line when the headline is shorter (its recipe, the other way); otherwise the other way alone.
 		// The dialogue answers are highlighted in the game's own chat box; on the card they only pushed the instruction past its line limit.
-		String full = ShortText.withoutDialogue(GuideList.withoutDoneErrands(v, line.getT() == null ? line.shown() : line.getT()));
+		String full = ShortText.withoutDialogue(GuideList.withoutDoneErrands(v, line.getT() == null ? line.shown() : line.getFn() == null ? line.getT() : line.getT().replace(" " + line.getFn(), "")));
 		if (!full.isEmpty() && (!GuideList.concise(full).equals(full) || full.length() > shown.length() + 12))
 		{
 			a.now.add(Line.small(Icon.DOT, full, Tone.MUTED).withHint(line.getT()));
@@ -103,6 +103,7 @@ final class HudActivity
 		{
 			a.now.add(Line.small(Icon.DOT, "Or" + shown.substring(or + 3), Tone.MUTED));
 		}
+		a.now.addAll(fight);
 		placeLines(a.now, v, 1);
 		for (int i = cur + 1; i < Math.min(lines.size(), cur + 2); i++)
 		{

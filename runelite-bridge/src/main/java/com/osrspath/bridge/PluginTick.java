@@ -190,6 +190,7 @@ final class PluginTick
 				plugin.quests.readJournal();
 			}
 			plugin.quests.qhTick();
+			plugin.navigation.refreshFight();
 			// The training view ends by itself two minutes after the last XP, or when the bank opens: nothing else would refresh a player standing still.
 			Hud.State h = plugin.hud;
 			if (h != null && h.isTraining() != (h.getPacing() != null && plugin.navigation.trainingNow()))
