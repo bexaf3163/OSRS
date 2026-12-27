@@ -23,7 +23,8 @@ import { FOODS } from '../../data/threats';
 import { mergeGoalNeeds } from '../items/consumption';
 import { heldOf, levelOf, questOf, wornItemsOf, type PlayerState } from '../player/playerState';
 import { STYLE_GEAR, usableStyleOption } from './styleGear';
-import { ARMOUR_SLOTS, EXTRA_SLOTS, GAME_SLOT, gearPieceByName, levelsOf, meleeAs, meleeValue, shootsOnly, ownedExtras, trainingWeapons, trainsWith, wornBonus, type Levels } from './gearAdvisor';
+import { ARMOUR_SLOTS, EXTRA_SLOTS, GAME_SLOT, gearPieceByName, levelsOf, meleeAs, meleeValue, shootsOnly, canWear, ownedExtras, trainingWeapons, trainsWith, wornBonus, type Levels } from './gearAdvisor';
+import { isTaskHead } from '../items/gearRegistry';
 import { nameKey } from '../items/itemKey';
 import { supplyPrice } from '../market/itemPrice';
 import { xpForLevel } from '../player/xp';
@@ -77,7 +78,8 @@ export function combatUpgrades(m: TrainingMethod, skill: string, state: PlayerSt
         return skill === 'ranged' ? [{ name, twoHanded: true }] : p && !p.reqUnverified && !(p.members && state.mode === 'f2p') ? [p] : [];
       }))
     : trainingWeapons(levels as unknown as Levels, state.mode, quests);
-  const clothing = skill === 'magic' && state.mode === 'f2p' ? Object.entries(STYLE_GEAR.magic).filter(([slot]) => slot !== 'weapon')
+  const clothing = skill === 'slayer' ? [gearPieceByName('Black mask')].filter((p): p is GearPiece => p !== null && !ownedTaskHead(state) && canWear(p, levels, quests))
+    : skill === 'magic' && state.mode === 'f2p' ? Object.entries(STYLE_GEAR.magic).filter(([slot]) => slot !== 'weapon')
     .flatMap(([, options]) => options.filter(option => usableStyleOption(option, s => levelOf(state, s), q => questOf(state, q) === 'DONE'))
       .flatMap(option => option.names).map(gearPieceByName)
       .filter((piece): piece is GearPiece => piece !== null && !piece.reqUnverified && !piece.members)) : [];
@@ -123,7 +125,7 @@ export function combatRate(m: TrainingMethod, skill: string, state: PlayerState,
     const foe = m.npcNames[0];
     const best = (['attack', 'strength', 'defence'] as const).map(style => meleeRate(foe, style, state, market.prices))
       .filter(rate => rate !== null).sort((a, b) => b.xph[1] - a.xph[1])[0];
-    return best ? withLoot({ ...best, xph: [best.xph[0] / 4, best.xph[1] / 4] }, foe, market, state) : null;
+    return best ? withLoot({ ...best, xph: [best.xph[0] / 4 * taskBoost(state), best.xph[1] / 4 * taskBoost(state)] }, foe, market, state) : null;
   }
   const coinRate = coinsPerMinute(market.prices, state.mode);
   if (skill === 'ranged' && m.kit === 'f2p-bow') {
@@ -155,11 +157,16 @@ function killStyle<T extends 'attack' | 'strength' | 'defence'>(state: PlayerSta
   return skills.find((s) => !held || shootsOnly(held) || trainsWith(held, s)) ?? skills[0];
 }
 
+export function ownedTaskHead(state: PlayerState): string | undefined {
+  return [state.equipment.head ?? '', ...[...state.owned?.items ?? []].flatMap(([name, i]) => (i.carried ?? 0) + (i.bank ?? 0) > 0 ? [gearPieceByName(name)?.name ?? ''] : [])].find(isTaskHead);
+}
+export const taskBoost = (state: PlayerState): number => isTaskHead(state.equipment.head ?? '') ? 7 / 6 : 1;
+
 /** The damage this player's melee deals an hour on a foe without defence (an endless one): no Slayer task gives more Slayer XP, which is damage dealt. */
 export function meleeDamagePerHour(state: PlayerState): number | null {
   const foe = COMBAT_FOES.find((f) => f.endless);
   const melee = foe && wornMelee(state, killStyle(state, ['strength', 'attack'])!, foe);
-  return melee ? melee.hit.dps * 3600 : null;
+  return melee ? melee.hit.dps * 3600 * taskBoost(state) : null;
 }
 
 /**

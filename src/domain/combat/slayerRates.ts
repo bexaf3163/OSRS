@@ -4,7 +4,7 @@
 // its monster. Tasks, weights, rates and monsters come from scripts/data/build-slayer.ts.
 import { slayerJson } from '../../data';
 import { levelOf, questOf, type PlayerState } from '../player/playerState';
-import { meleeDamagePerHour, ownMelee } from './combatRates';
+import { meleeDamagePerHour, ownMelee, taskBoost } from './combatRates';
 import type { PriceView } from '../market/quotes';
 import type { ModelRate } from '../training/methodRates';
 import type { TrainingMethod } from '../training/trainingRouter';
@@ -22,7 +22,7 @@ const assignable = (t: Task, state: PlayerState) => SKILL_NEEDS.get(t)!.every(([
 /** Slayer XP an hour from this player's own melee kills of a monster: its hitpoints each kill, a quarter of the melee XP, as Turael's tasks (combatRates.ts). */
 function ownKills(foe: string, state: PlayerState, prices: PriceView | null): number[] | null {
   const r = ownMelee(foe, state, prices);
-  return r ? r.xph.map((x) => x / 4) : null;
+  return r ? r.xph.map((x) => x / 4 * taskBoost(state)) : null;
 }
 
 export function slayerRate(m: TrainingMethod, skill: string, state: PlayerState, prices: PriceView | null = null): ModelRate | null {

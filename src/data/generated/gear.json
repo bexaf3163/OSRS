@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: item and bonus infoboxes (Bucket infobox_item, infobox_bonuses), shops (storeline, infobox_shop), requirements from the articles",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "items": [
     {
       "id": 1205,
@@ -7371,6 +7371,35 @@
       "strength": 0,
       "speed": 4,
       "iconUrl": "https://oldschool.runescape.wiki/images/Insect_net.png"
+    },
+    {
+      "id": 8921,
+      "name": "Black mask",
+      "slot": "head",
+      "kind": "tool",
+      "req": {
+        "strength": 20,
+        "defence": 10
+      },
+      "reqFrom": "Black mask",
+      "members": true,
+      "tradeable": true,
+      "attack": {
+        "stab": 0,
+        "slash": 0,
+        "crush": 0,
+        "magic": -3,
+        "ranged": -1
+      },
+      "defence": {
+        "stab": 9,
+        "slash": 10,
+        "crush": 8,
+        "magic": -1,
+        "ranged": 9
+      },
+      "strength": 0,
+      "iconUrl": "https://oldschool.runescape.wiki/images/Black_mask.png"
     }
   ]
 }

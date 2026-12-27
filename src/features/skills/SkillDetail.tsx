@@ -172,7 +172,9 @@ function SkillView({ skill, selectedSkill, requestedGoal }: { skill: Skill; sele
 
       {tab === 'calculator' && <><Calculator levelIds={selectedSkill ? [selectedSkill] : skill.levelSkills} suggest={(lid, level) =>
         requestedGoal !== undefined && lid === selectedSkill ? requestedGoal
-          : mode === 'f2p' && f2pAdviceFor(lid)?.target === null ? Math.min(99, level + 1) : trainingFocus({ levelSkills: [lid], goalOf, levelOf: () => level, stopOf }).target} /><details className="section"><summary>XP table</summary><XpTable /></details></>}
+          : mode === 'f2p' && f2pAdviceFor(lid)?.target === null ? Math.min(99, level + 1)
+          // The same goal as the page: what open quests or the F2P checkpoint need, before the next change of method.
+          : trainingFocus({ levelSkills: [lid], goalOf: (id) => Math.max(goalOf(id) ?? 0, (mode === 'f2p' ? f2pAdviceFor(id)?.target : questNeeds?.get(id)?.level) ?? 0), levelOf: () => level, stopOf }).target} /><details className="section"><summary>XP table</summary><XpTable /></details></>}
 
       {tab === 'reference' && (
         <>

@@ -127,6 +127,8 @@ const EXTRA: { name: string; kind: string; set?: string; req?: GearRequirements;
   { name: 'Mirror shield', kind: 'quest' },
   { name: "V's shield", kind: 'quest' },
   { name: 'Insect net', kind: 'tool' },
+  // Worn on Slayer tasks for its attack and strength (combatRates.ts taskBoost), never for its armour.
+  { name: 'Black mask', kind: 'tool', req: { strength: 20, defence: 10 } },
 ];
 
 const SLOT: Record<string, GearSlot> = { weapon: 'weapon', '2h': 'weapon', head: 'head', body: 'body', legs: 'legs', shield: 'shield', neck: 'neck', hands: 'hands', feet: 'feet', ring: 'ring', cape: 'cape' };

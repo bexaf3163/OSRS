@@ -30,10 +30,11 @@ import { SPELLS, STAFFS, isCombatSpell, strikeRecipe, superheatNeeds } from '../
 import { STYLE_GEAR } from '../combat/styleGear';
 import { heldProducts, PROCESSING } from './processingRates';
 import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, ownedExtras, shootsOnly, trainsWith, type Levels } from '../combat/gearAdvisor';
+import { gearByName, isTaskHead } from '../items/gearRegistry';
 import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
 import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, TIERS, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
-import { combatUpgrades, meleeUnsafe, needsRate, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
+import { combatUpgrades, meleeUnsafe, needsRate, ownedTaskHead, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
 import type { PriceView } from '../market/quotes';
 import { coinsPerMinute, coinTimeShare } from '../market/lootValue';
 import type { TradeRestriction } from '../market/tradeRestriction';
@@ -308,7 +309,7 @@ const FIGHT_STATS: Record<string, string[]> = { attack: ['strength', 'defence', 
 export function trainingItemScope(skill: string, rates = false): ItemScope {
   const id = rates ? `${skill}:rates` : skill; let scope = itemScopes.get(id); if (scope) return scope;
   if (!STYLE_ITEMS.size) [FOODS, STYLE_GEAR, STAFFS, RANGED_WATCH.map(name => ({ name }))].forEach(collectNames);
-  if (!MELEE_ITEMS.size) [...[...gearData.items, ...FOODS].map(x => x.name), ...doseNames(PRAYER_POTION)].forEach(n => MELEE_ITEMS.add(nameKey(n)));
+  if (!MELEE_ITEMS.size) [...[...gearData.items, ...FOODS].map(x => x.name), ...doseNames(PRAYER_POTION), ...[...gearByName.keys()].filter(isTaskHead)].forEach(n => MELEE_ITEMS.add(nameKey(n)));
   const names = new Set<string>(['coins']);
   const add = (...list: (string | undefined)[]) => list.forEach(n => n && names.add(nameKey(n)));
   let fights = ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'slayer'].includes(skill);
@@ -385,7 +386,7 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
   const budget = cash === null || supplies === null || !prices ? null : Math.max(EARN_CAP[state.mode], cash - supplies);
   const byState = meleeKits.get(prices ?? meleeKits) ?? new WeakMap<PlayerState, Map<string, ReturnType<typeof pickKit>>>();
   meleeKits.set(prices ?? meleeKits, byState);
-  const kits = byState.get(state) ?? new Map<string, ReturnType<typeof pickKit>>(), harmless = !!endlessFoe(m.npcNames?.[0] ?? ''), kitKey = `${budget} ${m.trained} ${harmless}`;
+  const kits = byState.get(state) ?? new Map<string, ReturnType<typeof pickKit>>(), harmless = !!endlessFoe(m.npcNames?.[0] ?? ''), onTask = m.skills.includes('slayer'), kitKey = `${budget} ${m.trained} ${harmless} ${onTask}`;
   byState.set(state, kits);
   if (!kits.has(kitKey)) {
     const lv = levelsOf(Object.fromEntries(Object.entries(state.levels).flatMap(([skill, value]) => value.known ? [[skill, value.value]] : [])));
@@ -394,11 +395,12 @@ function meleeNeeds(m: TrainingMethod, state: PlayerState, prices?: PriceView | 
     const kitOf = (slots: readonly string[]) => pickKit({
       mode: state.mode,
       slots: slots.map(slot => ({ slot, names: [...usable.get(slot) ?? [], ...extras.flatMap(p => p.slot === slot ? [p.name] : [])], wearOnly: ['weapon', 'hands', 'feet'].includes(slot) })),
-      rank: name => { const p = gearPieceByName(name)!; return [p.slot === 'weapon' ? meleeValue(lv, p, null) : 0, p.strength, Math.max(p.attack.stab, p.attack.slash, p.attack.crush), p.defence.stab + p.defence.slash + p.defence.crush]; },
+      rank: name => { const p = gearPieceByName(name)!; return [p.slot === 'weapon' ? meleeValue(lv, p, null) : Number(onTask && isTaskHead(name)), p.strength, Math.max(p.attack.stab, p.attack.slash, p.attack.crush), p.defence.stab + p.defence.slash + p.defence.crush]; },
       // A worn piece is owned: total counts the bag and bank only, and is 0 rather than unknown once the bank was read.
       owned: name => { const h = heldExact(state, name); return (h.total ?? 0) + h.equipped > 0; },
       // Once the bank was opened, a piece it did not report is not owned, as the Gear advisor reads it.
-      price: name => (state.owned?.bankSeen && heldOf(state, name).presence !== 'PRESENT' ? prices?.buy(name)?.price ?? null : null),
+      // A black mask pays off or not by the Slayer XP left: the shared upgrade evaluator decides that.
+      price: name => (!isTaskHead(name) && state.owned?.bankSeen && heldOf(state, name).presence !== 'PRESENT' ? prices?.buy(name)?.price ?? null : null),
       budget,
     });
     const weapon = kitOf(['weapon']), hand = weapon[0]?.name ?? state.equipment.weapon ?? '';
@@ -774,7 +776,10 @@ function stageAt(skill: string, lv: number, level: number, state: PlayerState, i
   // Melee (and Slayer, whose XP is melee damage) forecasts with the weapon and armour the Gear page would wear or buy at these levels and coins, as Ranged does with its kit.
   // Asked only where this skill unlocks a piece: between unlocks the kit bought before is carried on (state).
   // Nothing to buy keeps the worn kit: forecastEquipment's list of worn items is the kit it is given.
-  const meleeKit = [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : [];
+  let meleeKit = [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : [];
+  // An owned black mask or slayer helmet goes on for every Slayer task (meleeNeeds), whatever helmet protects better.
+  const taskHead = skill === 'slayer' ? ownedTaskHead(projected) : undefined;
+  if (taskHead && (meleeKit.length || projected.equipment.head !== taskHead)) meleeKit = [...meleeKit.filter((n) => gearPieceByName(n.name)?.slot !== 'head'), { type: 'item', name: taskHead, count: 1, equip: true }];
   if (meleeKit.length) state = projected = forecastEquipment(projected, meleeKit, input.prices!);
   // Advance only this skill in a copy; other skill/quest entry proofs must still be satisfied.
   const viewsOf = (methods: readonly TrainingMethod[]): MethodView[] => withinGoalPace(goalOf(input.state, skill), methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode)).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));

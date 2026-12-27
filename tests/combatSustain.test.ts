@@ -129,6 +129,26 @@ describe('Slayer', () => {
     for (const coins of [0, 50_000_000]) expect(hours(coins)).toBeLessThan(hours(null) * 0.8);
   });
 
+  it('a black mask is bought for enough Slayer XP, and an owned one is worn whatever helmet protects better', async () => {
+    const { adviseTraining, preparationNeeds } = await import('../src/domain/training/trainingRouter');
+    const { questCatalogue } = await import('../src/domain/planning/catalogue');
+    const { fakePrices } = await import('./funding/helpers');
+    const { readFileSync } = await import('node:fs');
+    const prices = fakePrices(JSON.parse(readFileSync('tests/fixtures/gePrices.json', 'utf8')).prices);
+    const plan = (target: number, coins: number, head: string, banked: string[] = []) => { const state = buildPlayerState({ mode: 'members', connected: true,
+      stats: { attack: 70, strength: 70, defence: 68, hitpoints: 71, ranged: 60, magic: 60, prayer: 60, slayer: 60 }, progress: emptyProgress(), questsDone: questCatalogue.map((q) => q.id),
+      gear: { equipment: [{ id: 11838, name: 'Saradomin sword', slot: 'weapon' }, { id: gearPieceByName(head)!.id, name: head, slot: 'head' }], inventory: [], coins, bankCoins: 0 },
+      owned: { bankSeen: true, complete: true, items: new Map(banked.map((name) => [name.toLowerCase(), { name, carried: 0, bank: 1, noted: 0 }])) } } as never);
+      const advice = adviseTraining({ skill: 'slayer', target, mode: 'members', prices, state });
+      return { ...advice, worn: preparationNeeds(advice, state, prices).flatMap((n) => n.type === 'item' && gearPieceByName(n.name)?.slot === 'head' ? [n.name] : []) }; };
+    const rich = plan(74, 5_000_000, 'Dragon med helm');
+    const owned = plan(74, 0, 'Dragon med helm', ['Black mask (10)']);
+    expect(rich.upgrade?.tool).toBe('Black mask');
+    expect(rich.worn).toEqual(['Black mask']);
+    expect(plan(61, 5_000_000, 'Dragon med helm').upgrade?.tool).not.toBe('Black mask');
+    expect(owned.worn).toEqual(['Black mask (10)']);
+  });
+
   it('a plan trains at a fight with a known rate, and never with a bow in melee', async () => {
     const { adviseTraining } = await import('../src/domain/training/trainingRouter');
     const { fakePrices } = await import('./funding/helpers');

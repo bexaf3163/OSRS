@@ -2,6 +2,7 @@
 // it, against its price. The router (trainingRouter.adviseTraining) asks it for the selected method; the stock-up forecast asks it per leg.
 import type { GameMode } from '../../types';
 import type { PriceView } from '../market/quotes';
+import { isTaskHead } from '../items/gearRegistry';
 import { toolUse } from '../items/toolTiers';
 import { levelForXp, xpForLevel } from '../player/xp';
 import { EXCHANGE, TILES_PER_SECOND, dist, type Point } from '../travel/travel';
@@ -22,6 +23,8 @@ export interface ToolUpgrade { tool: string; price: number; hours: number; /** N
  */
 export function upgradeXp(tool: string, skill: string, mode: GameMode, xpNow: number, methodXp: number, target: number): number {
   const use = toolUse(tool);
+  // One black mask serves every Slayer master up to the goal.
+  if (isTaskHead(tool)) return Math.max(0, xpForLevel(target) - xpNow);
   if (!use || use.skill !== skill) return methodXp;
   const best = toolTierAt(skill, levelForXp(xpNow), mode) ?? tool;
   return Math.max(0, xpForLevel(toolReplacedAt(best, mode) ?? target) - xpNow);
