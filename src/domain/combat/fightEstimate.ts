@@ -251,7 +251,7 @@ function rollFight(input: FightInput): FightEstimate | null {
   if (inp.currentHp == null) assumed.push('you start at full health');
   if (stripped) assumed.push('the worn pieces that lower the magic attack bonus are taken off for the casting');
   if (mech) assumed.push(...mech.facts);
-  if (mech?.safespot) return fromSafespot(inp, mech.safespot.spell, assumed, mech.prayer);
+  if (mech?.safespot) return fromSafespot(inp, mech, mech.safespot, assumed);
   // Those that come first are fought with the same weapon, without its bonus against the main opponent.
   const first = mech?.weapon || mech?.ammo ? { ...mech, weapon: mech.weapon, carried: undefined, regenTicks: undefined, specials: undefined, attacks: undefined } : null;
   const main = rolls(foe, inp, mech, mech?.weapon?.damageMultiplier ?? 1);
@@ -325,7 +325,8 @@ const SPELL_TICKS = 5;
 /** From a spot it cannot reach: no damage and no food. The fight is the casts until it dies, at the Magic level and the worn magic attack
  * bonus; nothing can hit you there, so a piece that lowers that bonus is taken off (the route says so). 'cannot' below the spell's level
  * or when the step's runes pay for fewer casts than the estimate's high end. */
-function fromSafespot(inp: FightInput, name: string, assumed: string[], prayer?: FightMechanics['prayer']): FightEstimate {
+function fromSafespot(inp: FightInput, mech: FightMechanics, { spell: name }: NonNullable<FightMechanics['safespot']>, assumed: string[]): FightEstimate {
+  const { prayer, kills = 1 } = mech;
   if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, and the kit brings prayer potions for what your own points do not cover`);
   const unprayed = prayer && (inp.levels.prayer ?? 0) < prayer.level ? `${prayer.name} needs Prayer ${prayer.level}` : undefined;
   const spell = ALL_SPELLS.find((s) => s.name === name);
@@ -333,13 +334,15 @@ function fromSafespot(inp: FightInput, name: string, assumed: string[], prayer?:
   const bonus = [inp.weapon, inp.neck, ...inp.armour].reduce((n, p) => n + Math.max(0, p?.attack.magic ?? 0), 0);
   const hit = spell && magic !== undefined ? spellHit(spell, magic, bonus, inp.foe) : null;
   const a = hit ? attacksToKill(inp.foe.hitpoints, hit.maxHit, hit.chance, false) : null;
-  const casts = a && Number.isFinite(a.mean) ? spread(a.mean, a.variance, inp.unknownPieces ? 0.35 : 0.15) : null;
+  const casts = a && Number.isFinite(a.mean) ? spread(a.mean * kills, a.variance * kills, inp.unknownPieces ? 0.35 : 0.15) : null;
   const cannot = spell && magic !== undefined && magic < spell.level ? `${spell.name} needs Magic ${spell.level}`
     : casts && inp.casts !== undefined && casts.high > inp.casts ? `the step's runes pay for ${inp.casts} casts of ${name}; up to ${Math.ceil(casts.high)} may be needed`
       : unprayed;
   const unmodelled = [...(!spell ? [`no spell data for ${name}`] : []), ...(magic === undefined ? ['unread Magic level'] : []),
     ...(inp.unknownPieces ? ['worn equipment without verified combat bonuses'] : [])];
-  const seconds = casts && !cannot ? { low: casts.low * SPELL_TICKS * TICK, mid: casts.mid * SPELL_TICKS * TICK, high: casts.high * SPELL_TICKS * TICK } : NEVER;
+  // In the colours no spell hurts, the player waits.
+  const perCast = SPELL_TICKS * TICK / (mech.hurtShare ?? 1);
+  const seconds = casts && !cannot ? { low: casts.low * perCast, mid: casts.mid * perCast, high: casts.high * perCast } : NEVER;
   return {
     foe: inp.foe, style: 'accurate', seconds, damage: NONE, food: NONE, foodName: inp.food.name, hitChance: hit?.chance ?? 0, maxHit: hit?.maxHit ?? 0,
     foeHitChance: 0, worstHit: 0, assumed: [...new Set(assumed)], extra: [], unmodelled, ...(cannot ? { cannot } : {}),
@@ -473,9 +476,8 @@ export function estimateStepFights(
   const spares = carried.map((n) => gearPieceByName(n)).filter((p): p is GearPiece => p?.slot === 'weapon' && !shootsOnly(p) && p.id !== eq.weapon?.piece?.id && !(p.twoHanded && eq.shield));
   // A safespot spell's casts: the fewest its runes pay for, a rune the staff gives counted as endless (worn, or in the step's
   // kit: it is wielded to cast, and nothing reaches the player on the spot).
-  const castsOf = (name: string) => {
-    const spell = ALL_SPELLS.find((s) => s.name === name);
-    const paid = Object.entries(spell?.runes ?? {}).filter(([element]) => !(STAFFS[element] && (held(worn, STAFFS[element].name) || held(carried, STAFFS[element].name))))
+  const castsOf = (foe: string) => {
+    const paid = Object.entries(castRunes(foe)).filter(([element]) => !(STAFFS[element] && (held(worn, STAFFS[element].name) || held(carried, STAFFS[element].name))))
       .map(([element, qty]) => Math.floor((step.itemsRequired ?? []).filter((item) => nameKey(item.nameEn) === nameKey(`${element} rune`))
         .reduce((n, item) => n + (typeof item.amount === 'number' ? item.amount : 0), 0) / qty));
     return paid.length ? Math.min(...paid) : undefined;
@@ -490,10 +492,16 @@ export function estimateStepFights(
       foe, levels: brewed && !FIGHT_MECHANICS[foe.name]?.brewsPerRestore ? brewedStats(levels) : levels,
       weapon, quests, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
       armour, unknownPieces, food: f, carried, worn, company,
-      ...(FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(FIGHT_MECHANICS[foe.name].safespot?.spell ?? FIGHT_MECHANICS[foe.name].spell!) } : {}),
+      ...(FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(foe.name) } : {}),
     })).filter((x): x is FightEstimate => x !== null).sort((a, b) => a.seconds.mid - b.seconds.mid)[0];
     return e ? [e] : [];
   });
+}
+
+/** The runes of one cast in this foe's spell fight. */
+function castRunes(foe: string): Record<string, number> {
+  const mech = FIGHT_MECHANICS[foe];
+  return mech.safespot?.turns?.runes ?? ALL_SPELLS.find((s) => s.name === (mech.safespot?.spell ?? mech.spell))?.runes ?? {};
 }
 
 /**
@@ -504,10 +512,11 @@ export function withRunes(step: Step, stats: Parameters<typeof estimateStepFight
   if (!stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell)) return step;
   const need = new Map<string, number>();
   // Without gear, so that any kit of the search has enough.
-  for (const { spell, casts } of estimateStepFights(step, stats, { equipment: [], inventory: [], coins: null, bankCoins: null })) {
-    for (const [element, qty] of Object.entries(casts ? ALL_SPELLS.find((s) => s.name === spell)?.runes ?? {} : {})) {
+  for (const { foe, casts } of estimateStepFights(step, stats, { equipment: [], inventory: [], coins: null, bankCoins: null })) {
+    for (const [element, qty] of Object.entries(casts ? castRunes(foe.name) : {})) {
+      if (step.itemsRequired?.some((item) => item.nameEn === STAFFS[element]?.name)) continue;
       const key = nameKey(`${element} rune`);
-      need.set(key, Math.max(need.get(key) ?? 0, Math.ceil(casts!.high) * qty));
+      need.set(key, (need.get(key) ?? 0) + Math.ceil(Math.ceil(casts!.high) * qty));
     }
   }
   return { ...step, itemsRequired: step.itemsRequired?.map((item) => {
@@ -521,7 +530,7 @@ const sec = (s: number) => (s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60
 /** "Count Draynor: about 40 s on Aggressive; you take about 5 damage (up to 12); bring 2 Trout or more." */
 export function fightLine(e: FightEstimate): string {
   if (e.cannot) return `${foeLabel(e.foe)}: ${e.cannot}.`;
-  if (e.spell && e.casts) return `${foeLabel(e.foe)}: about ${Math.round(e.casts.mid)} casts of ${e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
+  if (e.spell && e.casts) return `${foeLabel(e.foe)}: about ${Math.round(e.casts.mid)} casts of ${FIGHT_MECHANICS[e.foe.name]?.safespot?.turns?.label ?? e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
   const dmg = `you take about ${Math.round(e.damage.mid)} damage (up to ${Math.ceil(e.damage.high)})`;
   const [trip] = foodBags([e]).keys();
   const food = e.food.high <= 0 ? 'your health covers it; carry a few pieces anyway'

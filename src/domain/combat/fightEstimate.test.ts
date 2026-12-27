@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { tripRoom, foodBags, brewedStats, tripBrews, prayerPotions, type FightEstimate, estimateFight, estimateStepFights, fightLine, stepFightFoes, tripFood } from './fightEstimate';
+import { tripRoom, foodBags, brewedStats, tripBrews, prayerPotions, type FightEstimate, estimateFight, estimateStepFights, fightLine, withRunes, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import { gearById, gearPieceByName } from './gearAdvisor';
@@ -53,12 +53,12 @@ describe('one quest fight with your kit', () => {
     expect(estimateFight({ ...base, foe: demon })!.unmodelled).toEqual([]);
   });
 
-  it('a foe hurt a sixth of the time takes six times as long, and a withstood one lasts its attacks (Horror from the Deep, Darkness of Hallowvale)', () => {
+  it('a foe hurt a sixth of the time takes six times as long, and a withstood one lasts its attacks (Recipe for Disaster, Darkness of Hallowvale)', () => {
     const base = { levels: { attack: 80, strength: 75, defence: 76, hitpoints: 76, prayer: 47, magic: 41 }, weapon: gearById.get(id('Mithril scimitar'))!,
       neck: null, armour: IRON.slice(1).map((n) => gearById.get(id(n))!), food: { name: 'Lobster', heals: 12 } };
     const named = (name: string) => COMBAT_FOES.find((f) => f.name === name)!;
-    const mother = named('Dagannoth Mother');
-    const once = estimateFight({ ...base, foe: { ...mother, name: 'Any dagannoth' } })!;
+    const mother = named('Gelatinnoth Mother');
+    const once = estimateFight({ ...base, foe: { ...mother, name: 'Any mother' } })!;
     expect(estimateFight({ ...base, foe: mother })!.seconds.mid / once.seconds.mid).toBeCloseTo(6, 0);
     const vanstrom = estimateFight({ ...base, foe: named('Vanstrom Klause') })!;
     expect(vanstrom.seconds.mid).toBeCloseTo(5 * 8 * 0.6, 5);
@@ -68,6 +68,19 @@ describe('one quest fight with your kit', () => {
     const one = estimateFight({ ...base, foe: { ...reaper, name: 'Any reaper' } })!;
     expect(estimateFight({ ...base, foe: reaper })!.seconds.mid / one.seconds.mid).toBeCloseTo(5, 0);
   });
+  it('spells cast by turns share the runes, and the colours no spell hurts are waited out (Horror from the Deep)', () => {
+    const stats = { attack: 40, strength: 40, defence: 40, hitpoints: 45, prayer: 43, magic: 35 };
+    const gear: GearState = { equipment: [], inventory: [], coins: null, bankCoins: null };
+    const step = withRunes(stepById.get('S9-107')!, stats);
+    const [first, mother] = estimateStepFights(step, stats, gear);
+    expect(first.food.high + mother.food.high).toBe(0);
+    expect(mother.seconds.mid / mother.casts!.mid).toBeCloseTo(3 / 0.6667, 2);
+    expect(fightLine(mother)).toContain('casts of the bolt spell of her colour');
+    const rune = (name: string) => step.itemsRequired!.find((i) => i.nameEn === name)!.amount as number;
+    expect(rune('Chaos rune')).toBeGreaterThanOrEqual(Math.ceil(first.casts!.high) + Math.ceil(mother.casts!.high));
+    expect(rune('Air rune')).toBe(1); // the Staff of air of the step gives the rest
+  });
+
   it('a bare-handed fight ignores the kit, and a level cap fights at the capped levels', () => {
     const base = { foe: foe('Black Knight'), levels: { attack: 40, strength: 40, defence: 40, hitpoints: 40 }, weapon: gearById.get(id('Mithril scimitar'))!, neck: null, armour: [], food: { name: 'Trout', heals: 7 } };
     const guardian = COMBAT_FOES.find((f) => f.name === 'Moss Guardian')!;

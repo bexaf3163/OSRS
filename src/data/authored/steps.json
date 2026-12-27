@@ -18458,31 +18458,45 @@
     "itemsRequired": [
       {
         "nameEn": "Fire rune",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock for 4 gp.",
+        "amount": 50,
+        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock: 1 for the strange wall, the rest for Fire Bolt.",
         "wikiItemId": 554,
         "iconUrl": "https://oldschool.runescape.wiki/images/Fire_rune.png"
       },
       {
         "nameEn": "Air rune",
         "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock for 4 gp.",
+        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock, for the strange wall. The Staff of air gives the runes for the spells.",
         "wikiItemId": 556,
         "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
       },
       {
         "nameEn": "Water rune",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock for 4 gp.",
+        "amount": 25,
+        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock: 1 for the strange wall, the rest for Water Bolt.",
         "wikiItemId": 555,
         "iconUrl": "https://oldschool.runescape.wiki/images/Water_rune.png"
       },
       {
         "nameEn": "Earth rune",
-        "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock for 4 gp.",
+        "amount": 115,
+        "howToGet": "Buy on the Grand Exchange, or from Aubury's Rune Shop in Varrock: 1 for the strange wall, the rest for Earth Bolt.",
         "wikiItemId": 557,
         "iconUrl": "https://oldschool.runescape.wiki/images/Earth_rune.png"
+      },
+      {
+        "nameEn": "Chaos rune",
+        "amount": 75,
+        "howToGet": "Buy on the Grand Exchange: 1 for each bolt spell. The estimate needs up to 63 casts for both dagannoths.",
+        "wikiItemId": 562,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Chaos_rune.png"
+      },
+      {
+        "nameEn": "Staff of air",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: endless air runes for the bolt spells.",
+        "wikiItemId": 1381,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Staff_of_air.png"
       },
       {
         "nameEn": "Bronze longsword",
@@ -18501,7 +18515,7 @@
       {
         "nameEn": "Molten glass",
         "amount": 1,
-        "howToGet": "Buy on the Grand Exchange, or from Fritz the Glassblower for 10000000000 gp.",
+        "howToGet": "Buy on the Grand Exchange.",
         "wikiItemId": 1775,
         "iconUrl": "https://oldschool.runescape.wiki/images/Molten_glass.png"
       },
@@ -18542,8 +18556,8 @@
       },
       {
         "nameEn": "Lobster",
-        "amount": 10,
-        "howToGet": "Buy on the Grand Exchange: the Dagannoth Mother hits back the whole time only one of her six colours can be hurt. Preparation sizes the amount for your levels and armour.",
+        "amount": 5,
+        "howToGet": "Buy on the Grand Exchange, for the hits you take on the way to the safespots.",
         "wikiItemId": 379,
         "heals": 12,
         "anyOf": [
@@ -18575,6 +18589,8 @@
         "Air rune",
         "Water rune",
         "Earth rune",
+        "Chaos rune",
+        "Staff of air",
         "Bronze sword",
         "Bronze arrow",
         "Molten glass",
@@ -25830,7 +25846,7 @@
       {
         "nameEn": "Molten glass",
         "amount": 2,
-        "howToGet": "Buy on the Grand Exchange, or from Fritz the Glassblower for 10000000000 gp.",
+        "howToGet": "Buy on the Grand Exchange.",
         "wikiItemId": 1775,
         "iconUrl": "https://oldschool.runescape.wiki/images/Molten_glass.png"
       },

@@ -110,7 +110,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-103 Beneath Cursed Sands | quest-fight | yes | Head Menaphite Guard (174), Scarab Mage (119), Champion of Scabaras (379), Menaphite Akh (351) | melee | Head Menaphite Guard, Scarab Mage, Champion of Scabaras, Menaphite Akh | Lobster 20 | Retain |
 | S9-104 My Arm's Big Adventure | quest-fight | yes | Baby Roc (75), Giant Roc (172) | melee | Baby Roc, Giant Roc | Lobster 10 | Retain |
 | S9-106 Recipe for Disaster/Freeing Sir Amik Varze | quest-fight | yes | Evil Chicken (Recipe for Disaster) (159), Black dragon (227) | melee | Evil Chicken (Recipe for Disaster), Black dragon | Lobster 10 | Retain |
-| S9-107 Horror from the Deep | quest-fight | yes | Dagannoth (Horror from the Deep) (100), Dagannoth Mother (100) | melee | Dagannoth (Horror from the Deep), Dagannoth Mother | Lobster 10 | Retain |
+| S9-107 Horror from the Deep | quest-fight | yes | Dagannoth (Horror from the Deep) (100), Dagannoth Mother (100) | safespot | Dagannoth (Horror from the Deep), Dagannoth Mother | Lobster 5 | Retain |
 | S9-108 Darkness of Hallowvale | quest-fight | yes | Vanstrom Klause (169) | run | Vanstrom Klause | - | Retain |
 | S9-109 Spirits of the Elid | quest-fight | yes | White golem (75), Grey golem (75), Black golem (75) | melee | Black golem, Grey golem, White golem | Lobster 5 | Retain |
 | S9-110 A Soul's Bane | quest-fight | yes | Angry unicorn (47), Fear reaper (42), Confusion beast (43), Hopeless creature (40), Tolna (46) | melee | Angry unicorn, Fear reaper, Confusion beast, Hopeless creature, Tolna | Lobster 10 | Retain |
@@ -2538,19 +2538,21 @@ Quest stage lines: 0.9.
 
 Assumptions:
 
-- With one attack type the Mother is hurt a sixth of the time, so the estimate lasts six times as long under her attacks (fightMechanics.json hurtShare).
+- Earth Bolt kills the first dagannoth from a corner it cannot reach. The four bolts hurt the Mother in 4 of her 6 colours, from behind the stalagmites with Protect from Missiles (fightMechanics.json).
 
 Alternatives:
 
-- Bringing air, water, earth and fire spells, a bow and a melee weapon lets every colour be hit.
+- A bow and a melee weapon also hurt her in green and orange.
 
 Changed:
 
 - 2.196.0: new quest; both dagannoths are in combatFoes.json.
+- 2.311.0: fought with bolt spells from the safespots, not with one melee weapon.
 
 Evidence:
 
 - OSRS Wiki Dagannoth mother (level 100, 120 Hitpoints, max hit 9 melee and 12x2 ranged, six colours every 18 seconds) and Horror from the Deep, read 2026-12-04.
+- OSRS Wiki Horror from the Deep: with a safespot and Protect from Missiles all damage can be negated, and spells are the most effective source of damage; read 2026-12-27.
 
 ## S9-108 Darkness of Hallowvale
 

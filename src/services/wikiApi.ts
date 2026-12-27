@@ -129,7 +129,8 @@ type Store = NonNullable<WikiItemDetail['buyLocations']>[number];
 export async function fetchStores(fetchFn: FetchFn, name: string, limit = 10): Promise<Store[]> {
   const lines = await bucket(fetchFn,
     `bucket('storeline').select('sold_by','store_sell_price','store_stock','store_currency').where('sold_item',${quote(name)}).limit(40).run()`);
-  const coins = lines.filter((l) => !first(l.store_currency) || /coins/i.test(first(l.store_currency)));
+  // The Wiki gives 10,000,000,000 for a trader who only buys the item (Fritz the Glassblower).
+  const coins = lines.filter((l) => (!first(l.store_currency) || /coins/i.test(first(l.store_currency))) && (num(l.store_sell_price) ?? 0) < 1e9);
   const shops = [...new Set(coins.map((l) => first(l.sold_by)).filter(Boolean))];
   const info = new Map<string, Record<string, unknown>>();
   // Shop details in batches: town, owner, members only or not.

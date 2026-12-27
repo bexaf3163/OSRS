@@ -1770,15 +1770,6 @@
     "iconUrl": "https://oldschool.runescape.wiki/images/Ardrigal.png",
     "value": 5,
     "highAlch": 3,
-    "buyLocations": [
-      {
-        "shopName": "Trufitus",
-        "location": "",
-        "price": 10000000000,
-        "stock": "N/A",
-        "members": false
-      }
-    ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ardrigal"
   },
   {
@@ -5939,13 +5930,6 @@
         "location": "",
         "price": 1,
         "stock": "∞",
-        "members": false
-      },
-      {
-        "shopName": "Lunderwin",
-        "location": "",
-        "price": 10000000000,
-        "stock": "N/A",
         "members": false
       },
       {
@@ -19637,15 +19621,6 @@
     "value": 3,
     "highAlch": 1,
     "lowAlch": 1,
-    "buyLocations": [
-      {
-        "shopName": "Fritz the Glassblower",
-        "location": "",
-        "price": 10000000000,
-        "stock": "N/A",
-        "members": false
-      }
-    ],
     "dropSources": [
       {
         "monster": "Phantom Muspah",
@@ -28288,20 +28263,6 @@
         "members": false
       },
       {
-        "shopName": "Silk merchant",
-        "location": "",
-        "price": 10000000000,
-        "stock": "N/A",
-        "members": false
-      },
-      {
-        "shopName": "Anwen",
-        "location": "",
-        "price": 10000000000,
-        "stock": "N/A",
-        "members": false
-      },
-      {
         "shopName": "Fortis Silk Stall",
         "location": "Civitas illa Fortis",
         "owner": "Silk Merchant",
@@ -28806,15 +28767,6 @@
     "iconUrl": "https://oldschool.runescape.wiki/images/Snake_weed.png",
     "value": 5,
     "highAlch": 3,
-    "buyLocations": [
-      {
-        "shopName": "Trufitus",
-        "location": "",
-        "price": 10000000000,
-        "stock": "N/A",
-        "members": false
-      }
-    ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Snake_weed"
   },
   {
@@ -31035,13 +30987,6 @@
         "location": "",
         "price": 20,
         "stock": "∞",
-        "members": false
-      },
-      {
-        "shopName": "Tree (Draynor guard)",
-        "location": "",
-        "price": 10000000000,
-        "stock": "N/A",
         "members": false
       },
       {

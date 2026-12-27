@@ -3676,7 +3676,7 @@
       "stepId": "S9-107",
       "kind": "quest-fight",
       "mandatory": true,
-      "method": "melee",
+      "method": "safespot",
       "objective": "Horror from the Deep: kill the level 100 Dagannoth, then the level 100 Dagannoth Mother, who takes only the attack her colour names.",
       "enemies": [
         {
@@ -3695,18 +3695,20 @@
       "lines": [
         "0.9"
       ],      "assumptions": [
-        "With one attack type the Mother is hurt a sixth of the time, so the estimate lasts six times as long under her attacks (fightMechanics.json hurtShare)."
+        "Earth Bolt kills the first dagannoth from a corner it cannot reach. The four bolts hurt the Mother in 4 of her 6 colours, from behind the stalagmites with Protect from Missiles (fightMechanics.json)."
       ],
       "problems": [],
       "alternatives": [
-        "Bringing air, water, earth and fire spells, a bow and a melee weapon lets every colour be hit."
+        "A bow and a melee weapon also hurt her in green and orange."
       ],
       "decision": "retain",
       "changed": [
-        "2.196.0: new quest; both dagannoths are in combatFoes.json."
+        "2.196.0: new quest; both dagannoths are in combatFoes.json.",
+        "2.311.0: fought with bolt spells from the safespots, not with one melee weapon."
       ],
       "evidence": [
-        "OSRS Wiki Dagannoth mother (level 100, 120 Hitpoints, max hit 9 melee and 12x2 ranged, six colours every 18 seconds) and Horror from the Deep, read 2026-12-04."
+        "OSRS Wiki Dagannoth mother (level 100, 120 Hitpoints, max hit 9 melee and 12x2 ranged, six colours every 18 seconds) and Horror from the Deep, read 2026-12-04.",
+        "OSRS Wiki Horror from the Deep: with a safespot and Protect from Missiles all damage can be negated, and spells are the most effective source of damage; read 2026-12-27."
       ]
     },
     {

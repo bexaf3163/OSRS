@@ -71,6 +71,7 @@
   },
   "Sorebones": {
     "url": "https://oldschool.runescape.wiki/w/Sorebones",
+    "kills": 4,
     "safespot": { "spell": "Wind Blast" },
     "facts": [
       "The four level 57 Sorebones on Harmony can be safespotted (OSRS Wiki The Great Brain Robbery); each has 52 Hitpoints and a max hit of 6 (OSRS Wiki Sorebones).",
@@ -94,12 +95,26 @@
       "Protect from Magic needs Prayer 37 (OSRS Wiki)."
     ]
   },
+  "Dagannoth (Horror from the Deep)": {
+    "url": "https://oldschool.runescape.wiki/w/Horror_from_the_Deep",
+    "safespot": { "spell": "Earth Bolt" },
+    "facts": [
+      "It attacks only with melee and cannot reach the southern corner of the pond (OSRS Wiki Horror from the Deep).",
+      "It has a 35% weakness to earth spells and Magic level 1, so the estimate casts Earth Bolt from there."
+    ]
+  },
   "Dagannoth Mother": {
     "url": "https://oldschool.runescape.wiki/w/Dagannoth_mother",
-    "hurtShare": 0.1667,
+    "safespot": {
+      "spell": "Fire Bolt",
+      "turns": { "label": "the bolt spell of her colour", "runes": { "air": 2.25, "water": 0.5, "earth": 0.75, "fire": 1, "chaos": 1 } }
+    },
+    "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "behind the stalagmites in the south-east corner" },
+    "hurtShare": 0.6667,
     "facts": [
-      "She cycles six colours every 18 seconds and only the attack her colour names hurts her: air, water, earth or fire spells, ranged or melee (OSRS Wiki Dagannoth mother).",
-      "The estimate fights with the route's one attack type, so it hurts her a sixth of the time while she keeps attacking; bringing all six cuts the fight."
+      "Her colour changes every 18 seconds and names the one attack that hurts her: white air, blue water, brown earth, red fire, green Ranged, orange melee (OSRS Wiki Dagannoth mother).",
+      "The estimate casts Wind, Water, Earth and Fire Bolt in their colours and waits out green and orange. Fire Bolt needs Magic 35.",
+      "The stalagmites and Protect from Missiles stop all her damage, and spells are the best way to hurt her (OSRS Wiki Horror from the Deep)."
     ]
   },
   "Vanstrom Klause": {

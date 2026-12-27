@@ -13,7 +13,6 @@ import { nameKey } from '../items/itemKey';
 import { fundingMethodsJson, reclaimsJson, recipesJson, stepsJson } from '../../data';
 import { purchaseCost, type PurchaseFee } from '../items/purchaseCost';
 import { SAVE_GP } from '../market/shopConstants';
-import { NOT_SOLD_PRICE } from '../market/itemPrice';
 
 export type SourceKind = 'bag' | 'bank' | 'free' | 'shop' | 'ge' | 'drop' | 'make';
 
@@ -185,8 +184,6 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
   for (const b of d?.buyLocations ?? []) {
     if (b.members && s.mode === 'f2p') continue;
     if (typeof b.stock === 'number' && b.stock === 0) continue;
-    // The item data marks a trader that does not sell the item for coins with a placeholder price (10,000,000,000, stock "N/A").
-    if (!(b.price < NOT_SOLD_PRICE)) continue;
     const town = b.location.trim() || SHOP_TOWN[shopKey(b.shopName)] || '';
     const access = shopAccess(b.shopName, town, ctx);
     if (access.state === 'blocked') continue;

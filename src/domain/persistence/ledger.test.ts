@@ -125,11 +125,10 @@ describe('where to get an item', () => {
     expect(p.alternatives.some((a) => a.label.includes('Empty') || a.label.includes('Members'))).toBe(false);
   });
 
-  it('a shop with no town in the item data takes its town from the shop table (toll included), none is named with a dangling dash, and a "not sold here" placeholder price is not a shop', () => {
+  it('a shop with no town in the item data takes its town from the shop table (toll included), and none is named with a dangling dash', () => {
     const d = detail({
       buyLocations: [
         { shopName: 'Silk trader', location: '', price: 2, stock: '∞' },
-        { shopName: 'Silk merchant', location: '', price: 10_000_000_000, stock: 'N/A' },
         { shopName: 'Barmaid', location: '', price: 5, stock: 3 },
       ],
     });
@@ -137,7 +136,6 @@ describe('where to get an item', () => {
     expect(p.primary).toMatchObject({ kind: 'shop', label: 'Silk trader — Al Kharid', price: 2, fee: { coins: 10 } });
     // A townless shop the table does not know: named alone, not "Barmaid — ", and only as an unchecked alternative.
     expect(p.alternatives.find((o) => o.label.startsWith('Barmaid'))?.label).toBe('Barmaid (entry not checked)');
-    expect([p.primary, ...p.alternatives].some((o) => o?.label.includes('Silk merchant'))).toBe(false);
   });
 
   it('a free item in the Wilderness is never offered: the exchange instead (live, 2.72.1: planks from the Graveyard of Shadows)', () => {
