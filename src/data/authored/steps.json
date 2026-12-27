@@ -21402,6 +21402,41 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Restore_potion(4).png"
       },
       {
+        "nameEn": "Staff of air",
+        "amount": 1,
+        "howToGet": "Buy on the Grand Exchange: endless air runes for the bolt spells against the Gelatinnoth Mother.",
+        "wikiItemId": 1381,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Staff_of_air.png"
+      },
+      {
+        "nameEn": "Chaos rune",
+        "amount": 75,
+        "howToGet": "Buy on the Grand Exchange: 1 for each bolt spell against the Gelatinnoth Mother.",
+        "wikiItemId": 562,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Chaos_rune.png"
+      },
+      {
+        "nameEn": "Water rune",
+        "amount": 48,
+        "howToGet": "Buy on the Grand Exchange: 2 for each Water Bolt, cast while she is blue.",
+        "wikiItemId": 555,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Water_rune.png"
+      },
+      {
+        "nameEn": "Earth rune",
+        "amount": 72,
+        "howToGet": "Buy on the Grand Exchange: 3 for each Earth Bolt, cast while she is brown.",
+        "wikiItemId": 557,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Earth_rune.png"
+      },
+      {
+        "nameEn": "Fire rune",
+        "amount": 96,
+        "howToGet": "Buy on the Grand Exchange: 4 for each Fire Bolt, cast while she is red.",
+        "wikiItemId": 554,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Fire_rune.png"
+      },
+      {
         "nameEn": "Shark",
         "amount": 20,
         "howToGet": "Buy on the Grand Exchange: six bosses without prayer. Preparation sizes the amount for your levels and armour.",
@@ -21429,6 +21464,11 @@
       "npcNames": [],
       "dialogChoices": [],
       "highlightItems": [
+        "Staff of air",
+        "Chaos rune",
+        "Water rune",
+        "Earth rune",
+        "Fire rune",
         "Ice gloves",
         "Restore potion(4)",
         "Shark"

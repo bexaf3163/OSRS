@@ -501,7 +501,7 @@ export function estimateStepFights(
 /** The runes of one cast in this foe's spell fight. */
 function castRunes(foe: string): Record<string, number> {
   const mech = FIGHT_MECHANICS[foe];
-  return mech.safespot?.turns?.runes ?? ALL_SPELLS.find((s) => s.name === (mech.safespot?.spell ?? mech.spell))?.runes ?? {};
+  return mech.turns?.runes ?? ALL_SPELLS.find((s) => s.name === (mech.safespot?.spell ?? mech.spell))?.runes ?? {};
 }
 
 /**
@@ -530,12 +530,14 @@ const sec = (s: number) => (s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60
 /** "Count Draynor: about 40 s on Aggressive; you take about 5 damage (up to 12); bring 2 Trout or more." */
 export function fightLine(e: FightEstimate): string {
   if (e.cannot) return `${foeLabel(e.foe)}: ${e.cannot}.`;
-  if (e.spell && e.casts) return `${foeLabel(e.foe)}: about ${Math.round(e.casts.mid)} casts of ${FIGHT_MECHANICS[e.foe.name]?.safespot?.turns?.label ?? e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
+  const mech = FIGHT_MECHANICS[e.foe.name];
+  const how = e.casts ? `${Math.round(e.casts.mid)} casts of ${mech.turns?.label ?? e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)}` : `${sec(e.seconds.mid)} on ${STYLE_WORD[e.style]}`;
+  if (mech?.safespot) return `${foeLabel(e.foe)}: about ${how} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
   const dmg = `you take about ${Math.round(e.damage.mid)} damage (up to ${Math.ceil(e.damage.high)})`;
   const [trip] = foodBags([e]).keys();
   const food = e.food.high <= 0 ? 'your health covers it; carry a few pieces anyway'
     : e.food.high > tripRoom(trip!) ? `that is ${e.food.high} ${e.foodName}, more than a bag holds, so better levels or gear come first`
     : `bring ${e.food.high} ${e.foodName} or more`;
   const arrows = e.shots ? `; up to ${Math.ceil(e.shots.high)} arrows` : '';
-  return `${foeLabel(e.foe)}: about ${sec(e.seconds.mid)} on ${STYLE_WORD[e.style]}; ${dmg}; ${food}${arrows}.${e.unmodelled.length ? ' Partial estimate: some combat facts or mechanics are not included.' : ''}`;
+  return `${foeLabel(e.foe)}: about ${how}; ${dmg}; ${food}${arrows}.${e.unmodelled.length ? ' Partial estimate: some combat facts or mechanics are not included.' : ''}`;
 }

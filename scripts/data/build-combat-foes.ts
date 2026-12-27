@@ -59,6 +59,12 @@ const npcMaxHit = (v: string | undefined, str: number | null, bonus: number | nu
   v?.trim().startsWith('?') && str !== null && bonus !== null ? Math.floor(0.5 + (str + 9) * (bonus + 64) / 640) : null;
 const plain = (v: string | undefined) => (v ?? '').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/<[^>]*>/g, '').trim();
 
+/** The max hit the infobox gives this attack style, a double hit added up: 40 for a ranged attacker with "9 (melee), 20x2 (ranged/magic)". */
+const styleHit = (v: string | undefined, style: string) => {
+  const m = new RegExp(`(\\d+)(?:\\s*[x×]\\s*(\\d))?\\s*\\([^)]*\\b${style}\\b`, 'i').exec(plain(v));
+  return m ? Number(m[1]) * Number(m[2] ?? 1) : 0;
+};
+
 export interface CombatFoe {
   name: string;
   version?: string;
@@ -104,6 +110,9 @@ for (const page of PAGES) {
     // A route name that carries its version ("Pirate (Cabin Fever)", a redirect to Pirate) is that version only.
     const named = /\(([^)]+)\)$/.exec(page)?.[1];
     if (named && versions.includes(named) && version !== named) continue;
+    // The Icefiend's infobox says "Magical" for a magic attack.
+    // A typeless part is a special attack beside the rolled style (the Moons of Peril list "Typeless, slash"); the max hit stays the total.
+    const attackStyle = (plain(at('attack style', i)).toLowerCase().split(/[,\s]+/).find((s) => s && s !== 'typeless') ?? 'typeless').replace(/^magical$/, 'magic');
     // A ranged attacker rolls with its Ranged level and ranged bonus, not its melee ones.
     const shoots = plain(at('attack style', i)).toLowerCase().startsWith('ranged');
     // "∞" hitpoints (the Gemstone Crab): it never dies, so its fights are rated by damage dealt, not kills.
@@ -113,7 +122,8 @@ for (const page of PAGES) {
       combat: num(at('combat', i)) ?? (at('combat', i)?.trim() === 'N/A' ? 0 : null), hitpoints: endless ? 0 : num(at('hitpoints', i)), attackLevel: num(at(shoots ? 'range' : 'att', i)), strengthLevel: num(at('str', i)),
       defenceLevel: num(at('def', i)), magicLevel: num(at('mage', i)), attackBonus: num(at(shoots ? 'arange' : 'attbns', i)),
       stab: num(at('dstab', i)), slash: num(at('dslash', i)), crush: num(at('dcrush', i)), magic: num(at('dmagic', i)),
-      maxHit: num(at('max hit', i)) ?? npcMaxHit(at('max hit', i), num(at('str', i)), num(at('strbns', i))),
+      // Porazdir's special attack comes first: "62+ (Special), 43 (Magic)".
+      maxHit: num(at('max hit', i)?.replace(/^\d+\+? \(special\),/i, '')) ?? npcMaxHit(at('max hit', i), num(at('str', i)), num(at('strbns', i))),
       // "Varies" (Tolna's heads) counts as the common 4 ticks, faster than the 5 one head states, so damage is not understated.
       speedTicks: num(at('attack speed', i)) ?? (/^\s*varies/i.test(at('attack speed', i) ?? '') ? 4 : null),
     };
@@ -128,9 +138,7 @@ for (const page of PAGES) {
       name: page, ...(version ? { version } : {}), combat: row.combat!, members, hitpoints: row.hitpoints!,
       attackLevel: row.attackLevel!, strengthLevel: row.strengthLevel!, defenceLevel: row.defenceLevel!, magicLevel: row.magicLevel!, attackBonus: row.attackBonus!,
       defence: { stab: row.stab!, slash: row.slash!, crush: row.crush!, magic: row.magic!, ...(ranged !== null ? { ranged } : {}), ...(heavy !== null && heavy !== ranged ? { heavy } : {}) },
-      // The Icefiend's infobox says "Magical" for a magic attack.
-      // A typeless part is a special attack beside the rolled style (the Moons of Peril list "Typeless, slash"); the max hit stays the total.
-      attackStyle: (plain(at('attack style', i)).toLowerCase().split(/[,\s]+/).find((s) => s && s !== 'typeless') ?? 'typeless').replace(/^magical$/, 'magic'), maxHit: row.maxHit!, speedTicks: row.speedTicks!,
+      attackStyle, maxHit: Math.max(row.maxHit!, styleHit(at('max hit', i), attackStyle)), speedTicks: row.speedTicks!,
       aggressive: /yes/i.test(at('aggressive', i) ?? ''), ...(endless ? { endless: true as const } : {}),
       ...(xpBonus ? { xpBonus } : {}),
       ...(element && percent ? { weakness: { element, percent } } : {}),

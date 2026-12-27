@@ -105,10 +105,8 @@
   },
   "Dagannoth Mother": {
     "url": "https://oldschool.runescape.wiki/w/Dagannoth_mother",
-    "safespot": {
-      "spell": "Fire Bolt",
-      "turns": { "label": "the bolt spell of her colour", "runes": { "air": 2.25, "water": 0.5, "earth": 0.75, "fire": 1, "chaos": 1 } }
-    },
+    "safespot": { "spell": "Fire Bolt" },
+    "turns": { "label": "the bolt spell of her colour", "runes": { "air": 2.25, "water": 0.5, "earth": 0.75, "fire": 1, "chaos": 1 } },
     "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "behind the stalagmites in the south-east corner" },
     "hurtShare": 0.6667,
     "facts": [
@@ -568,9 +566,14 @@
     "Gelatinnoth Mother": {
       "url": "https://oldschool.runescape.wiki/w/Gelatinnoth_Mother",
       "trip": true,
-      "hurtShare": 0.1667,
+      "room": 23,
+      "spell": "Fire Bolt",
+      "turns": { "label": "the bolt spell of her colour", "runes": { "air": 2.25, "water": 0.5, "earth": 0.75, "fire": 1, "chaos": 1 } },
+      "hurtShare": 0.6667,
       "facts": [
-        "No prayer in the final fights. Her colour names the one style that hurts her (air white, earth brown, fire red, water blue, melee orange, Ranged green); the estimate counts melee, so a sixth of the fight (OSRS Wiki). The Dagannoth Mother uses the same share."
+        "No prayer in the final fights. Her attack is two hits at once, Magic and Ranged, up to 20 each (OSRS Wiki).",
+        "Her colour names the one attack that hurts her: white air, blue water, brown earth, red fire, green Ranged, orange melee.",
+        "The estimate casts Wind, Water, Earth and Fire Bolt in their colours, because her melee defence is high and her Magic level is 1."
       ]
     },
     "Culinaromancer": {

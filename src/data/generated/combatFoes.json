@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki: Infobox Monster of each article, every version (scripts/data/build-combat-foes.ts)",
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-27",
   "foes": [
     {
       "name": "Outlaw (Ranger)",
@@ -6970,7 +6970,7 @@
         "ranged": 150
       },
       "attackStyle": "magic",
-      "maxHit": 7,
+      "maxHit": 14,
       "speedTicks": 3,
       "aggressive": true,
       "xpBonus": 5,
@@ -7021,7 +7021,7 @@
         "ranged": 50
       },
       "attackStyle": "ranged",
-      "maxHit": 9,
+      "maxHit": 40,
       "speedTicks": 4,
       "aggressive": true,
       "xpBonus": 7.5
@@ -11589,7 +11589,7 @@
         "ranged": 20
       },
       "attackStyle": "magic",
-      "maxHit": 13,
+      "maxHit": 14,
       "speedTicks": 4,
       "aggressive": true,
       "xpBonus": 42.5,

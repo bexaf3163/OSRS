@@ -53,13 +53,13 @@ describe('one quest fight with your kit', () => {
     expect(estimateFight({ ...base, foe: demon })!.unmodelled).toEqual([]);
   });
 
-  it('a foe hurt a sixth of the time takes six times as long, and a withstood one lasts its attacks (Recipe for Disaster, Darkness of Hallowvale)', () => {
+  it('a foe hurt half of the time takes twice as long, and a withstood one lasts its attacks (Twilight\'s Promise, Darkness of Hallowvale)', () => {
     const base = { levels: { attack: 80, strength: 75, defence: 76, hitpoints: 76, prayer: 47, magic: 41 }, weapon: gearById.get(id('Mithril scimitar'))!,
       neck: null, armour: IRON.slice(1).map((n) => gearById.get(id(n))!), food: { name: 'Lobster', heals: 12 } };
     const named = (name: string) => COMBAT_FOES.find((f) => f.name === name)!;
-    const mother = named('Gelatinnoth Mother');
-    const once = estimateFight({ ...base, foe: { ...mother, name: 'Any mother' } })!;
-    expect(estimateFight({ ...base, foe: mother })!.seconds.mid / once.seconds.mid).toBeCloseTo(6, 0);
+    const knight = named('Knight of Varlamore (Twilight\'s Promise)');
+    const once = estimateFight({ ...base, foe: { ...knight, name: 'Any knight' } })!;
+    expect(estimateFight({ ...base, foe: knight })!.seconds.mid / once.seconds.mid).toBeCloseTo(2, 0);
     const vanstrom = estimateFight({ ...base, foe: named('Vanstrom Klause') })!;
     expect(vanstrom.seconds.mid).toBeCloseTo(5 * 8 * 0.6, 5);
     expect(vanstrom.food.high).toBe(0);
@@ -79,6 +79,9 @@ describe('one quest fight with your kit', () => {
     const rune = (name: string) => step.itemsRequired!.find((i) => i.nameEn === name)!.amount as number;
     expect(rune('Chaos rune')).toBeGreaterThanOrEqual(Math.ceil(first.casts!.high) + Math.ceil(mother.casts!.high));
     expect(rune('Air rune')).toBe(1); // the Staff of air of the step gives the rest
+    // The Gelatinnoth Mother hits back while the bolts hurt her: no safespot in the line.
+    const last = estimateStepFights(withRunes(stepById.get('S9-124')!, stats), stats, gear).find((e) => e.foe.name === 'Gelatinnoth Mother')!;
+    expect(fightLine(last)).toMatch(/casts of the bolt spell of her colour .* you take about \d+ damage/);
   });
 
   it('a bare-handed fight ignores the kit, and a level cap fights at the capped levels', () => {

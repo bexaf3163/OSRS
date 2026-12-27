@@ -2899,15 +2899,16 @@ Evidence:
 
 Assumptions:
 
-- Each boss is its own trip (the player can leave to re-gear), and no prayer works there. The Gelatinnoth Mother is hurt by melee only in her orange phase, a sixth of the fight; Karamel's stat drain and Flambeed's weapon drop (ice gloves stop it) are not counted.
+- Each boss is its own trip (the player can leave to re-gear), and no prayer works there. The Gelatinnoth Mother is fought with bolt spells in 4 of her 6 colours (fightMechanics.json); Karamel's stat drain and Flambeed's weapon drop (ice gloves stop it) are not counted.
 
 Alternatives:
 
-- Elemental spells matching the Gelatinnoth Mother's colour, and water spells on Flambeed, shorten those fights.
+- Water spells on Flambeed shorten that fight.
 
 Changed:
 
 - 2.203.0: new quest; all six bosses are in combatFoes.json and fightMechanics.json.
+- 2.311.0: the Gelatinnoth Mother is fought with bolt spells, and she and Karamel hit twice an attack.
 
 Evidence:
 
