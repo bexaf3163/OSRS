@@ -49,7 +49,7 @@ export function useSnapshot({ liveIdentity, sessionEpoch, pluginProtocol, snapsh
     return true;
   }, []);
 
-  const setPrepPart = useCallback(<K extends 'gearHint' | 'bankTags' | 'plan' | 'cleanup' | 'funding' | 'decision'>(key: K, value: SnapshotParts[K]) => {
+  const setPrepPart = useCallback(<K extends 'gearHint' | 'bankTags' | 'plan' | 'cleanup' | 'funding' | 'decision' | 'runs'>(key: K, value: SnapshotParts[K]) => {
     const sn = snapshot.current;
     sn.parts = { ...sn.parts, [key]: value };
     if (!supportsSnapshot(pluginProtocol.current) || !sn.synced) return;

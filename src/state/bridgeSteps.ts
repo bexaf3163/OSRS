@@ -79,7 +79,13 @@ export function useStepSending({ activeStepId, setAdvance, liveIdentity, session
       // Storage is unavailable — the step simply will not return after a restart.
     }
   }, [activeStepId]);
-  return { sendStep, clearStep, onCompleted };
+  /** "Planted" clicked on the card in the game: the same timer as the button on the Path page. */
+  const onPlanted = useCallback((id: string) => {
+    const run = snapshot.current.parts.runs?.find((r) => r.id === id);
+    if (run && gateAllows(profileGate(readProfiles(), liveIdentity.current.player))) latest.current.setRunReady(id, new Date(Date.now() + run.every * 60_000).toISOString());
+  }, []);
+
+  return { sendStep, clearStep, onCompleted, onPlanted };
 }
 
 /** The next step after a mark, a step sent again when its method or plan changes, and the choices from the pages. */

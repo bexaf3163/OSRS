@@ -629,6 +629,37 @@ final class PluginQuests
 				plugin.navigation.applyNav(n);
 				break;
 			}
+			case RUN:
+			{
+				Player me = plugin.client.getLocalPlayer();
+				RunHint r = plugin.snapshot.run(a.getPlace());
+				if (r == null || me == null)
+				{
+					break;
+				}
+				if (!plugin.config.autoNavigation())
+				{
+					plugin.guideMessage = "Navigation to places is turned off: RuneLite -> OSRS Path Bridge -> 'Arrow to places'.";
+					refreshGuide();
+					break;
+				}
+				plugin.guideMessage = null;
+				plugin.navigation.applyNav(r.next(me.getWorldLocation().getX(), me.getWorldLocation().getY()));
+				break;
+			}
+			case PLANTED:
+			{
+				RunHint r = plugin.snapshot.run(a.getPlace());
+				if (r != null)
+				{
+					// The app starts the same timer; the card does not wait for its answer.
+					r.getPassed().clear();
+					r.setReadyAt(System.currentTimeMillis() + r.getEvery() * 60_000L);
+					plugin.server.runPlanted(r.getId());
+					plugin.navigation.updateHud();
+				}
+				break;
+			}
 			case BACK:
 				plugin.navigation.applyNav(null);
 				break;

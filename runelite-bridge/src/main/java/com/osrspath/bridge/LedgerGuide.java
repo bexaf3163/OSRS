@@ -41,7 +41,7 @@ final class LedgerGuide
 		"The step: what to do and how.",
 		"What to bring, and whether it is with you.",
 		"What comes after this step.",
-		"Optional advice: stops on the way, gear, weight, cleanup."};
+		"Optional advice: runs, stops on the way, gear, weight, cleanup."};
 
 	static final Color LEATHER = new Color(42, 29, 19);
 	static final Color LEATHER_DARK = new Color(22, 16, 11);

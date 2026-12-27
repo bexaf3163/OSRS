@@ -346,6 +346,12 @@ public final class BridgeServer
 		reports.moved(kind, from, to);
 	}
 
+	/** "Planted" on the card: the app starts the run's timer. */
+	void runPlanted(String id)
+	{
+		reports.runPlanted(id);
+	}
+
 	public void stepCompleted(String stepId)
 	{
 		reports.stepCompleted(stepId);

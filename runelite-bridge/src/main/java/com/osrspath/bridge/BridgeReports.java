@@ -388,6 +388,14 @@ final class BridgeReports
 		return m;
 	}
 
+	void runPlanted(String id)
+	{
+		Map<String, Object> e = new LinkedHashMap<>();
+		e.put("type", "RUN_PLANTED");
+		e.put("id", id);
+		sendAll("data: " + bridge.gson.toJson(e) + "\n\n");
+	}
+
 	public void stepCompleted(String stepId)
 	{
 		Map<String, Object> e = new LinkedHashMap<>();

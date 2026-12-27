@@ -91,7 +91,7 @@ export interface BridgeValue {
    * A part of the snapshot for the game (protocol 6): gear advice, items for the bank, the preparation plan. It goes to the plugin together
    * with everything else in one request; for a plugin older than protocol 6 the call does nothing — it has its own separate requests.
    */
-  setPrepPart: <K extends 'gearHint' | 'bankTags' | 'plan' | 'cleanup' | 'funding' | 'decision'>(key: K, value: SnapshotParts[K]) => void;
+  setPrepPart: <K extends 'gearHint' | 'bankTags' | 'plan' | 'cleanup' | 'funding' | 'decision' | 'runs'>(key: K, value: SnapshotParts[K]) => void;
   setTrainingStep: (value: Step | null) => void;
   /** Which profile and character are current: whether levels and marks from the game may be written into the profile. */
   gate: ProfileGate;

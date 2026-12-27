@@ -74,7 +74,7 @@ function loadActiveStep(): string | null {
 
 /** The provider's state and the references its parts share. The parts reach it through this object, as the plugin's sections reach the plugin. */
 export function useBridgeCore() {
-  const { progress, steps, setStep, setLevels, notify, mode, qp: routeQp } = useStore();
+  const { progress, steps, setStep, setRunReady, setLevels, notify, mode, qp: routeQp } = useStore();
   const [enabled, setEnabledState] = useState(loadEnabled);
   const [state, setState] = useState<BridgeState>(enabled ? 'connecting' : 'off');
   const [inGame, setInGame] = useState(false);
@@ -130,8 +130,8 @@ export function useBridgeCore() {
 
   // The event handler outlives a render — it takes fresh data from refs.
   const qp = questPoints ?? routeQp;
-  const latest = useRef({ progress, steps, setStep, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone });
-  latest.current = { progress, steps, setStep, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone };
+  const latest = useRef({ progress, steps, setStep, setRunReady, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone });
+  latest.current = { progress, steps, setStep, setRunReady, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone };
   /** Already handled auto-marks: one event does not mark a step twice and does not move the route twice. */
   const handled = useRef(new Set<string>());
   return {

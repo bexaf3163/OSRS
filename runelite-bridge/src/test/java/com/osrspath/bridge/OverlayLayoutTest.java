@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -721,6 +722,20 @@ public class OverlayLayoutTest
 					}
 				}
 			}
+		}
+	}
+
+	@Test
+	public void runRowsFitTheAdviceTab() throws IOException
+	{
+		RunHint growing = RunHintTest.run(",\"readyAt\":2000000");
+		growing.setTitle("Fruit tree run");
+		StepGuide.View view = new StepGuide.View("[S3-03] Demon Slayer", "Varrock Square · Ground floor", Collections.emptyList(), Collections.emptyList(), null, null, null, null);
+		HudModel.Card c = HudModel.build(HudModelTest.with(HudModelTest.input(view, HudModelTest.quiet(), null), "runs", RunHint.lines(Arrays.asList(RunHintTest.run(""), growing), 1)));
+		assertEquals(3, c.adviceCount());
+		for (int width : new int[]{LedgerGuide.WIDTH, LedgerGuide.MIN_WIDTH})
+		{
+			assertEquals(LAST_WHERE.get(), 0, overflowHud(c, true, true, 1f, width, false, "runs-" + width));
 		}
 	}
 

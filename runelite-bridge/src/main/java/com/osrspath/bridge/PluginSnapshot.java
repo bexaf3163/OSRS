@@ -32,6 +32,8 @@ final class PluginSnapshot
 
 	/** The inventory cleanup advice from the app (snapshot part "cleanup"); null means none. Shown, never acted on. */
 	volatile CleanupHint cleanup;
+	/** The runs of the Path page; the Advice tab shows them. */
+	volatile List<RunHint> runs = Collections.emptyList();
 
 	/** The running funding plan from the app (snapshot part "funding"); null means none. One HUD line and the app's own arrow; nothing is acted on. */
 	volatile FundingHint funding;
@@ -135,6 +137,13 @@ final class PluginSnapshot
 		{
 			cleanup = e.getCleanup();
 		}
+		if (!bad.containsKey(PrepEnvelope.RUNS))
+		{
+			List<RunHint> next = ActiveTarget.nonNull(e.getRuns());
+			// A run sent again keeps the places already passed.
+			next.forEach(r -> runs.stream().filter(old -> old.getId().equals(r.getId())).forEach(old -> r.getPassed().addAll(old.getPassed())));
+			runs = next;
+		}
 		if (!bad.containsKey(PrepEnvelope.FUNDING))
 		{
 			funding = e.getFunding();
@@ -190,6 +199,12 @@ final class PluginSnapshot
 			return null;
 		}
 		return h.hudLine(me.getName(), System.currentTimeMillis(), appSeenAt);
+	}
+
+	RunHint run(int index)
+	{
+		List<RunHint> all = runs;
+		return index >= 0 && index < all.size() ? all.get(index) : null;
 	}
 
 	/** The cleanup frame colour for a bag slot, or null: frames off, or no cleanup line names this item. Lower than the step's own frames. */

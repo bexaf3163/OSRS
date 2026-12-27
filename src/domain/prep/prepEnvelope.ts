@@ -79,6 +79,19 @@ export interface PrepEnvelope {
   funding?: FundingHintPayload;
   /** The committed Decision this snapshot carries out (v14); an older plugin ignores the field. Absent means none. */
   decision?: DecisionRefPayload;
+  /** The runs that grow on their own (plugin 2.312.0 and later; an older one ignores the field). Absent means none. */
+  runs?: RunHintPayload[];
+}
+
+/** One run of the Path page: readyAt in ms once its timer runs, every in minutes. */
+export interface RunHintPayload {
+  id: string;
+  title: string;
+  crop: string;
+  every: number;
+  text: string;
+  readyAt?: number;
+  places: { label: string; x: number; y: number; plane: number }[];
 }
 
 /** Which committed Decision the snapshot belongs to: its action and objective. Freshness stays with `seq`. */
@@ -248,6 +261,8 @@ export interface SnapshotParts {
   /** The running funding plan (lib/fundingHint.ts). */
   funding?: FundingHintPayload | null;
   decision?: DecisionRefPayload | null;
+  /** The runs of the Path page (RunSync). */
+  runs?: RunHintPayload[];
 }
 
 export const EMPTY_PARTS: SnapshotParts = { step: null, shopping: null, bankTags: null, gearHint: null, plan: null };
@@ -275,6 +290,7 @@ export function buildEnvelope(parts: SnapshotParts, seq: number): PrepEnvelope {
     // The same: no plan running, no field.
     ...(parts.funding ? { funding: parts.funding } : {}),
     ...(parts.decision ? { decision: parts.decision } : {}),
+    ...(parts.runs?.length ? { runs: parts.runs } : {}),
   };
 }
 

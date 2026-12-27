@@ -90,7 +90,7 @@ final class HudAdvice
 		StepGuide.View v = in.getView();
 		Hud.State s = in.getState();
 		PrepPlan prep = v.getPrep();
-		List<Line> out = new ArrayList<>();
+		List<Line> out = new ArrayList<>(in.getRuns());
 		if (s != null && s.getUpgrade() != null)
 		{
 			out.add(new Line(Icon.DOT, clean(s.getUpgrade()), null, Tone.TEXT, true, GuideList.Action.NONE, clean(s.getUpgrade()) + ". Optional: it speeds the step up."));

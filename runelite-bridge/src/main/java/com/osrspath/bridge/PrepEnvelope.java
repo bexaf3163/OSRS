@@ -21,6 +21,7 @@ public class PrepEnvelope
 	static final String GEAR_HINT = "gearHint";
 	static final String PLAN = "plan";
 	static final String CLEANUP = "cleanup";
+	static final String RUNS = "runs";
 	static final String FUNDING = "funding";
 	static final String DECISION = "decision";
 
@@ -34,6 +35,8 @@ public class PrepEnvelope
 	private PrepPlan plan;
 	/** The inventory cleanup advice for the bag (since 2.61.0). Absent means none. */
 	private CleanupHint cleanup;
+	/** The runs that grow on their own (since 2.312.0). Absent means none. */
+	private java.util.List<RunHint> runs;
 	/** The running funding plan for the HUD (since 2.64.1). Absent means none. */
 	private FundingHint funding;
 	/** The committed Decision this snapshot carries out (app v14): its action and objective. Absent from an older app. */
@@ -76,6 +79,7 @@ public class PrepEnvelope
 		check(bad, GEAR_HINT, gearHint == null ? null : gearHint.prepare());
 		check(bad, PLAN, plan == null ? null : plan.prepare());
 		check(bad, CLEANUP, cleanup == null ? null : cleanup.prepare());
+		check(bad, RUNS, RunHint.problem(runs));
 		check(bad, FUNDING, funding == null ? null : funding.prepare());
 		check(bad, DECISION, decision == null ? null : decision.prepare());
 		return bad;

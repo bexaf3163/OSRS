@@ -14,6 +14,7 @@ import { PrepAuto, PrepWatcher } from '../features/path/prep/PrepRoute';
 import { PageBoundary } from './PageBoundary';
 import { GearHintSync } from './sync/GearHintSync';
 import { CleanupSync } from './sync/CleanupSync';
+import { RunSync } from './sync/RunSync';
 import { FundingSync } from './sync/FundingSync';
 import { PrepSync } from './sync/PrepSync';
 import { DecisionSync } from './sync/DecisionSync';
@@ -143,6 +144,7 @@ export function App() {
       <ToastView />
       <GearHintSync />
       <CleanupSync />
+      <RunSync />
       <FundingSync />
       <PrepSync />
       <DecisionSync />

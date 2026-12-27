@@ -122,6 +122,23 @@ async function protocol6(browser: Browser) {
   await page.context().close();
 }
 
+// The herb run of the Path page goes to the game, and "Planted" clicked there starts the same timer.
+async function runsInGame(browser: Browser) {
+  const { page, errors } = await open(browser, 1100, {
+    market: true, marketQuotes: { 'Ranarr seed': { id: 5295, price: 30000 }, 'Grimy ranarr weed': { id: 207, price: 7000 }, 'Ranarr weed': { id: 257, price: 7000 }, Ultracompost: { id: 21483, price: 400 } },
+    localStorage: { 'osrs-put:active-step': 'S9-01' }, progress: { ...progressBefore('S9-01'), gameMode: 'members' },
+    status: { protocol: 8, pluginVersion: '2.312.0', stats: { farming: 40 }, coins: 0, bankCoins: 0, equipment: [], inventory: [] },
+  }, '#/path');
+  await settle(page);
+  const runs = await page.evaluate(() => (window as unknown as { __posts: { path: string; body: any }[] }).__posts.filter((p) => p.path === '/prep-plan').at(-1)?.body.runs);
+  expect(runs?.[0]?.id === 'herb' && runs[0].places.length > 0 && !runs[0].readyAt, `runs: the herb run goes to the game (${JSON.stringify(runs)?.slice(0, 200)})`);
+  await page.evaluate(() => (window as unknown as { __emit: (e: unknown) => void }).__emit({ type: 'RUN_PLANTED', id: 'herb' }));
+  await settle(page);
+  expect((await page.locator('section[aria-label="Herb run"]').first().innerText()).includes('Herb run in'), 'runs: "Planted" in the game starts the timer on the Path page');
+  expect(!errors.length, `runs: no console errors ${errors.join('; ')}`);
+  await page.context().close();
+}
+
 async function snapshotRefusal(browser: Browser) {
   for (const snapshotReply of [{ stale: true }, { rejected: { step: 'Step guidance is disabled' } }]) {
     const { page, errors } = await open(browser, 1100, {
@@ -338,6 +355,7 @@ export const scenarios = {
   'plugin-protocol-3': pluginProtocol3,
   'live-game-wins': liveGameWins,
   'protocol-6': protocol6,
+  'runs-in-game': runsInGame,
   'login-screen': loginScreen,
   'login-screen-keeps-target': loginScreenKeepsTarget,
   'quest-cursor': questCursor,

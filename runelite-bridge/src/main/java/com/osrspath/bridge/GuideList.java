@@ -32,6 +32,9 @@ final class GuideList
 		DETOUR,
 		/** The recommended way that is not walking: the arrow to its first stop and a frame on the item it uses. */
 		TRANSPORT,
+		/** A run's nearest place left, and "Planted": the run's number in place. */
+		RUN,
+		PLANTED,
 		/** A tab of the Ledger card: show that section (the tab's number in place). */
 		TAB,
 	}
@@ -55,6 +58,16 @@ final class GuideList
 		static Action place(int index)
 		{
 			return new Action(Kind.PLACE, index);
+		}
+
+		static Action run(int index)
+		{
+			return new Action(Kind.RUN, index);
+		}
+
+		static Action planted(int index)
+		{
+			return new Action(Kind.PLANTED, index);
 		}
 
 		static Action tab(int index)

@@ -37,7 +37,7 @@ const LAUNCH_TEXT: Partial<Record<RuneliteLaunch['state'], string>> = {
 };
 
 /** Status requests and the event stream fill the game facts, and a restart of either side sends the step again. */
-export function useLink({ enabled, setEnabledState, setState, setInGame, setStats, setOwned, setShortestPath, setGear, setPacing, setXp, setQuestsDone, setQuestStates, setMoves, setPlayer, setPosition, liveIdentity, sessionEpoch, tracker, setNavTargetState, setQuestInstruction, setChronicleCharges, setSpellbook, setQuestPoints, setCombatLog, setTotalLevel, setAccountType, setPlugin, bankSent, navSeq, pluginProtocol, snapshot, latest, handled }: BridgeCore, { flushSnapshot }: ReturnType<typeof useSnapshot>, { sendStep, onCompleted }: ReturnType<typeof useStepSending>, { setNavFromPlugin, onNavDone }: ReturnType<typeof useNavTarget>) {
+export function useLink({ enabled, setEnabledState, setState, setInGame, setStats, setOwned, setShortestPath, setGear, setPacing, setXp, setQuestsDone, setQuestStates, setMoves, setPlayer, setPosition, liveIdentity, sessionEpoch, tracker, setNavTargetState, setQuestInstruction, setChronicleCharges, setSpellbook, setQuestPoints, setCombatLog, setTotalLevel, setAccountType, setPlugin, bankSent, navSeq, pluginProtocol, snapshot, latest, handled }: BridgeCore, { flushSnapshot }: ReturnType<typeof useSnapshot>, { sendStep, onCompleted, onPlanted }: ReturnType<typeof useStepSending>, { setNavFromPlugin, onNavDone }: ReturnType<typeof useNavTarget>) {
   const setEnabled = useCallback((on: boolean) => {
     setEnabledState(on);
     try { localStorage.setItem(ENABLED_KEY, on ? '1' : '0'); } catch { /* it is remembered until a restart */ }
@@ -240,6 +240,7 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
       else if (e.type === 'NAV_SET') setNavFromPlugin(parseNavTarget((e as { target?: unknown }).target));
       else if (e.type === 'NAV_DONE') onNavDone(e);
       else if (e.type === 'STEP_AUTO_COMPLETED' && typeof (e as { stepId?: unknown }).stepId === 'string') onCompleted((e as { stepId: string }).stepId);
+      else if (e.type === 'RUN_PLANTED' && typeof (e as { id?: unknown }).id === 'string') onPlanted((e as { id: string }).id);
     };
     const handle = connectEvents(onEvent, (online) => {
       if (!alive) return;
@@ -262,7 +263,7 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
       sessionEpoch.current++;
       handle.close();
     };
-  }, [enabled, onCompleted, onNavDone, sendStep, setNavFromPlugin, flushSnapshot]);
+  }, [enabled, onCompleted, onPlanted, onNavDone, sendStep, setNavFromPlugin, flushSnapshot]);
 
   const locate = useCallback(async () => {
     const epoch = sessionEpoch.current;

@@ -254,6 +254,8 @@ final class HudModel
 		String plannerAction;
 		/** The rows of the current line's fights ({@link FightRows}); empty for a line without one. */
 		List<Line> fight;
+		/** The runs that grow on their own ({@link RunHint}): the first lines of the Advice tab. */
+		List<Line> runs;
 	}
 
 	/** The arrow's distance readout in the status line only when the target is farther than this (tiles): nearby it says nothing new. */

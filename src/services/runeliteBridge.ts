@@ -191,6 +191,7 @@ export type NavResult =
 
 export type BridgeEvent =
   | { type: 'STEP_AUTO_COMPLETED'; stepId: string }
+  | { type: 'RUN_PLANTED'; id: string }
   | { type: 'STATUS'; inGame: boolean; player?: string | null }
   | { type: 'XP'; xp?: PlayerStats | null }
   | { type: 'QUESTS'; done?: string[] | null; questStates?: QuestObservation | null }
