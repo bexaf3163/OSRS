@@ -13,6 +13,7 @@ import { CockpitWorkspace } from './CockpitWorkspace';
 import { useWiki } from '../reference/WikiDrawer';
 import { findSubStep, instructionSubStep, subStepNpcInfo } from '../../domain/quests/subStep';
 import { GearBanner } from '../gear/GearPrompt';
+import { stepFoes } from '../../domain/combat/gearAdvisor';
 import { TrackedSkillCard } from './step/TrackedSkillCard';
 import { AccountSync } from '../../ui/AccountSync';
 import { Welcome } from './Welcome';
@@ -25,6 +26,9 @@ import { F2pNext } from './F2pNext';
 import { usePlayerState } from '../../state/playerStateContext';
 import { f2pQuestsDone, questCatalogue, questEvidence } from '../../domain/planning/catalogue';
 import type { CommittedDecision } from '../../domain/planning/contracts';
+
+/** What the player does before the step itself. */
+const PREPARES: ReadonlySet<string> = new Set(['BUY', 'WITHDRAW', 'EQUIP', 'GATHER', 'EARN']);
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -53,7 +57,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
   // for the planner, or shows a step a link opened.
   const [selectedId, setSelectedId] = useState(() => focusStep ?? suggested?.id ?? null);
   const [switching, startSwitch] = useTransition();
-  const execution = decision?.activeAction.executionStep ?? decision?.activeAction.trainingStep;
+  const action = decision?.activeAction, execution = action?.trainingStep && action.trainingStep.id === action.stepId ? action.trainingStep : action?.executionStep;
   const selected = execution && selectedId === execution.id ? execution : steps.find((s) => s.id === selectedId) ?? suggested;
   const center = useRef<HTMLDivElement>(null);
 
@@ -171,7 +175,8 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
         busy={switching}
         scrollRef={center}
         notices={<>
-          {execution && selected.id === execution.id && decision && <section className="card" aria-label={decision.activeAction.executionStep ? 'Combat strategy' : 'Training'}>
+          {decision && action && selected.id === suggested?.id && (execution || PREPARES.has(action.kind)) && <section className="card" aria-label={action.executionStep ? 'Combat strategy' : 'Next action'}>
+            {PREPARES.has(action.kind) && <p className="eyebrow">Do this first</p>}
             <strong>{decision.activeAction.title}</strong>
             {decision.activeAction.executionStep
               ? <details><summary>Compare preparation strategies</summary><ul className="small">{decision.why.map((why, i) => <li key={i}>{why}</li>)}</ul></details>
@@ -183,7 +188,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
           <RunCards />
           <TrackedSkillCard />
           {/* A combat step has its own advice in the card — the banner does not repeat it. */}
-          {!selected.foes?.length && <GearBanner step={selected} />}
+          {!stepFoes(selected).length && <GearBanner step={selected} />}
         </>}
       />}
     </div>

@@ -9,7 +9,7 @@ import { useBridge } from '../../state/bridge';
 import { useStore } from '../../state/store';
 import { isClosed } from '../../domain/quests/next-step';
 import { useGearAdvice } from '../../state/hooks/useGearAdvice';
-import { hudHint, watchNames } from '../../domain/combat/gearAdvisor';
+import { hudHint, stepFoes, watchNames } from '../../domain/combat/gearAdvisor';
 import { setGearHint, supportsSnapshot, type GearHintPayload } from '../../services/runeliteBridge';
 import { useActiveActivity } from '../../state/readinessContext';
 
@@ -24,7 +24,7 @@ export function GearHintSync() {
   /** An old plugin does not know /gear-hint — we do not ask until it reconnects. */
   const old = useRef(false);
 
-  const fighting = Boolean(step?.foes?.length) && !isClosed(progress, step!.id) && !(progress.upgradeDismissedForSteps ?? []).includes(step!.id);
+  const fighting = Boolean(step && stepFoes(step).length) && !isClosed(progress, step!.id) && !(progress.upgradeDismissedForSteps ?? []).includes(step!.id);
   const top = advice.actions[0];
   const payload: GearHintPayload = {
     ...(fighting && top ? { text: hudHint(top) } : {}),

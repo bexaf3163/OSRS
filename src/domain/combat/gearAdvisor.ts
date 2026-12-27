@@ -47,9 +47,9 @@ for (const f of [...(combatFoesJson as { foes: Foe[] }).foes].sort((a, b) => Num
 /** Without a step we compare with a cow, the weakest common opponent. */
 export const DEFAULT_FOE: Foe = foeByName.get('Cow')!;
 
-/** The step's opponents from monsters.json; a step without them is not about melee. */
-export function stepFoes(step: Pick<Step, 'foes'>): Foe[] {
-  return (step.foes ?? []).map((n) => foeByName.get(n)).filter((f): f is Foe => Boolean(f));
+/** The step's opponents from monsters.json: the ones to kill, or else those that hit the player (Delrith, Elvarg). */
+export function stepFoes(step: Pick<Step, 'foes' | 'threats'>): Foe[] {
+  return (step.foes?.length ? step.foes : step.threats ?? []).map((n) => foeByName.get(n)).filter((f): f is Foe => Boolean(f));
 }
 
 export interface Levels { attack: number; strength: number; defence: number; prayer?: number; ranged?: number; magic?: number }

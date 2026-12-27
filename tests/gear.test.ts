@@ -379,7 +379,7 @@ describe('the "Gear" page', () => {
     const f2p = stepsFor('f2p');
     expect(fightStepFor(f2p, emptyProgress())?.id).toBe('S1-14');
     const firstFightDone = withStep(withStep(emptyProgress(), 'S1-14', 'done'), 'S2-08', 'done');
-    expect(fightStepFor(f2p, firstFightDone)?.id).toBe('S2-11');
+    expect(fightStepFor(f2p, firstFightDone)?.id).toBe('S2-09');
     const s401 = f2p.find((s) => s.id === 'S4-01')!;
     expect(fightStepFor(f2p, emptyProgress(), s401)?.id).toBe('S4-01');
     // A step without combat — the nearest one with combat is taken.

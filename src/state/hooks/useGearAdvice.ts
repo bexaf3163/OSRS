@@ -4,7 +4,9 @@ import type { Step } from '../../types';
 import { useStore } from '../store';
 import { useBridge } from '../bridge';
 import { isClosed } from '../../domain/quests/next-step';
+import { questCatalogue } from '../../domain/planning/catalogue';
 import { usePriceView } from './usePriceView';
+import { usePlanWindow } from '../decision';
 import { adviseGear, routeNeeds, stepFoes, type AdvisorInput, type GearAdvice } from '../../domain/combat/gearAdvisor';
 import { gearMarketPrices, fightStepFor, gearQuestEvidence, meleeHintApplies } from '../../domain/combat/gearAdvice';
 
@@ -24,7 +26,10 @@ export function useGearAdvice(step?: Step | null, opts: { reserve?: number; rese
   const board = usePriceView(true);
   const prices = useMemo(() => gearMarketPrices(board), [board]);
 
-  const fightStep = opts.strictContext ? step && meleeHintApplies(step) && stepFoes(step).length ? step : null : fightStepFor(steps, progress, step);
+  // The plan's next fight, never one of a quest the game already counts.
+  const plan = usePlanWindow();
+  const open = useMemo(() => { const done = new Set(questCatalogue.flatMap((q) => questsDone?.includes(q.id) ? q.stepIds : [])); return [...plan, ...steps].filter((s) => !done.has(s.id)); }, [plan, steps, questsDone]);
+  const fightStep = opts.strictContext ? step && meleeHintApplies(step) && stepFoes(step).length ? step : null : fightStepFor(open, progress, step);
   const input = useMemo<AdvisorInput>(() => ({
     // Levels from the game win over manual ones: they are exact and fresh.
     levels: { ...progress.levels, ...(stats ?? {}) },

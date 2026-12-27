@@ -325,7 +325,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
   const coinRate = coinsPerMinute(i.prices, state.mode);
   const heals = new Map(preflightItems(step).filter((p) => p.heals).map((p) => [p.nameEn.toLowerCase(), p.heals as number]));
   const coinsTotal = state.coins.bag.known && state.coins.bank.known ? state.coins.bag.value + state.coins.bank.value : null;
-  const danger = Boolean(step.foes?.length);
+  const danger = Boolean(step.foes?.length || step.threats?.length);
   const lines: PrepLine[] = [];
   const bought = new Map<PrepLine, SourcePlan>();
   const phase = loadoutPhase(step, i.questInstruction);
