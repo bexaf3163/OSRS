@@ -1,12 +1,16 @@
 // Herb runs (OSRS Wiki Herb patch/Seeds and Farming runs): one seed in every open herb patch, harvested about 80 minutes later.
 // The run grows the herb with the most net coins at the Farming level and live prices, and only one that pays (plus-or-zero).
+// Trees, fruit trees and bird houses (xpRuns) grow on their own too: they give XP and cost coins.
 import { cropRunsJson } from '../../data';
 import { netSale } from '../market/ge';
 import type { PriceView } from '../market/quotes';
 
-interface Patch { name: string; unlock: { quest?: string; skill?: string; level?: number; diary?: string } | null; tile: { x: number; y: number; plane: number }; url: string }
+interface Unlock { quest?: string; skill?: string; level?: number; diary?: string }
+interface Patch { name: string; unlock: Unlock | null; tile: { x: number; y: number; plane: number }; url: string }
+interface Crop { name: string; level: number; xp: number; growMinutes: number; kit: { name: string; count: number }[]; url: string }
+interface XpRunData { id: string; title: string; skill: string; unlock: Unlock | null; tools: string[]; coins: number; minutes: [number, number]; note: string; crops: Crop[]; places: Patch[] }
 interface Herb { seed: string; level: number; product: string; plantXp: number; harvestXp: number; url: string }
-const DATA = cropRunsJson as unknown as { growMinutes: number; runMinutes: [number, number]; herbsPerSeed: number; herbs: Herb[]; patches: Patch[] };
+const DATA = cropRunsJson as unknown as { growMinutes: number; runMinutes: [number, number]; herbsPerSeed: number; herbs: Herb[]; patches: Patch[]; xpRuns: XpRunData[] };
 
 export interface HerbRun {
   herb: Herb;
@@ -25,10 +29,28 @@ export interface HerbRun {
 // The game and the Wiki spell some quest names differently (apostrophes, case).
 const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
-/** Patches open to the player: no unlock, a finished quest or the Farming level. A diary cannot be read, so its patch stays out. */
-export function openPatches(farming: number, questsDone: ReadonlySet<string>): Patch[] {
+/** No unlock, a finished quest or the Farming level. A diary cannot be read, so its patch stays out. */
+function unlocked(farming: number, questsDone: ReadonlySet<string>): (place: { unlock: Unlock | null }) => boolean {
   const done = new Set([...questsDone].map(key));
-  return DATA.patches.filter(({ unlock: u }) => !u || (u.quest ? done.has(key(u.quest)) : u.skill === 'farming' && farming >= (u.level ?? Infinity)));
+  return ({ unlock: u }) => !u || (u.quest ? done.has(key(u.quest)) : u.skill === 'farming' && farming >= (u.level ?? Infinity));
+}
+
+export const openPatches = (farming: number, questsDone: ReadonlySet<string>): Patch[] => DATA.patches.filter(unlocked(farming, questsDone));
+
+export interface XpRun { run: XpRunData; crop: Crop; places: readonly Patch[]; xp: number; cost: number }
+
+/** The runs of a skill, each with the crop that gives the most XP for the time of a stop and the time its coins take to earn. */
+export function xpRuns(skill: string, level: number, questsDone: ReadonlySet<string>, prices: PriceView, coinRate: number | null): XpRun[] {
+  const open = unlocked(skill === 'farming' ? level : 0, questsDone);
+  return DATA.xpRuns.filter(run => run.skill === skill && open(run)).flatMap(run => {
+    const places = run.places.filter(open), stop = (run.minutes[0] + run.minutes[1]) / 2 / places.length;
+    const priced = run.crops.filter(crop => crop.level <= level).map(crop => ({ crop,
+      cost: crop.kit.reduce((sum, item) => sum + (prices.buy(item.name)?.price ?? NaN) * item.count, run.coins) })).filter(({ cost }) => !Number.isNaN(cost));
+    if (!priced.length || !coinRate) return [];
+    const pace = ({ crop, cost }: (typeof priced)[number]) => crop.xp / (stop + cost / coinRate);
+    const best = priced.reduce((a, b) => (pace(b) > pace(a) ? b : a));
+    return [{ run, crop: best.crop, places, xp: Math.round(best.crop.xp * places.length), cost: best.cost * places.length }];
+  });
 }
 
 // shortcut: the Wiki's 8.8 herbs a seed include magic secateurs (+10%) and the Farming cape (+5%), which act on the chance to save a

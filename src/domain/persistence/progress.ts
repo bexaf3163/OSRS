@@ -156,7 +156,11 @@ export function normalizeProgress(raw: unknown, known: Known): Normalized | null
     const manual = ownedManualOf(raw.ownedManual);
     if (Object.keys(manual).length) p.ownedManual = manual;
     if (raw.sellRestrictions === 'lifted' || raw.sellRestrictions === 'active') p.sellRestrictions = raw.sellRestrictions;
-    if (typeof raw.herbRunAt === 'string' && !Number.isNaN(Date.parse(raw.herbRunAt))) p.herbRunAt = raw.herbRunAt;
+    // herbRunAt (before 2.305.0) was the planting time of the herbs, which grow for 80 minutes.
+  const herbs = typeof raw.herbRunAt === 'string' ? Date.parse(raw.herbRunAt) : NaN;
+  const runs = { ...(Number.isNaN(herbs) ? {} : { herb: new Date(herbs + 80 * 60_000).toISOString() }),
+    ...Object.fromEntries(Object.entries(isObject(raw.runReadyAt) ? raw.runReadyAt : {}).filter(([, at]) => typeof at === 'string' && !Number.isNaN(Date.parse(at)))) } as Record<string, string>;
+  if (Object.keys(runs).length) p.runReadyAt = runs;
   if (isObject(raw.waitStartedAt)) {
     const started = Object.fromEntries(Object.entries(raw.waitStartedAt).filter(([id, at]) => known.stepIds.has(id) && typeof at === 'string' && !Number.isNaN(Date.parse(at))));
     if (Object.keys(started).length) p.waitStartedAt = started as Record<string, string>;
@@ -348,10 +352,9 @@ export function withQuestMinutes(p: Progress, quest: string, minutes: number): P
   return touch({ ...p, questMinutes: { ...p.questMinutes, [quest]: minutes ? had! + minutes : 0 } });
 }
 
-/** The herbs of a herb run were planted at this time (null forgets it). */
-export function withHerbRun(p: Progress, at: string | null): Progress {
-  const { herbRunAt: _drop, ...rest } = p;
-  return touch(at === null ? rest : { ...rest, herbRunAt: at });
+/** The crops of a run will have grown at this time. */
+export function withRunReady(p: Progress, run: string, at: string): Progress {
+  return touch({ ...p, runReadyAt: { ...p.runReadyAt, [run]: at } });
 }
 
 export function withSellRestrictions(p: Progress, value: 'lifted' | 'active' | null): Progress {

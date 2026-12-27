@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { herbRun, openPatches } from './cropRuns';
+import { herbRun, openPatches, xpRuns } from './cropRuns';
 import { fakePrices } from '../../../tests/funding/helpers';
 
 describe('herb runs', () => {
@@ -24,5 +24,20 @@ describe('herb runs', () => {
     expect(run.net).toBeGreaterThan(0);
     expect(run.everyMinutes).toBe(80);
     expect(herbRun(9, none, prices)).toBeNull();
+  });
+});
+
+describe('runs that give XP', () => {
+  const prices = fakePrices({ 'Oak sapling': { buy: 600, sell: 500 }, 'Tomatoes(5)': { buy: 800, sell: 700 }, 'Willow sapling': { buy: 600, sell: 500 }, 'Apples(5)': { buy: 1000, sell: 900 },
+    'Maple sapling': { buy: 90_000, sell: 80_000 }, 'Oranges(5)': { buy: 2500, sell: 2400 }, 'Maple bird house': { buy: 800, sell: 700 }, 'Potato seed': { buy: 1, sell: 1 } });
+  it('plants the tree with the most XP for the time of a stop and its coins', () => {
+    const [tree, ...rest] = xpRuns('farming', 45, new Set(), prices, 2000);
+    expect(rest).toEqual([]);
+    expect([tree!.crop.name, tree!.places.length, tree!.xp, tree!.cost]).toEqual(['Willow tree', 5, 7408, 9000]);
+    expect(xpRuns('farming', 65, new Set(['Children of the Sun']), prices, 2000)[0]!.places.map(p => p.name)).toEqual(expect.arrayContaining(['Farming Guild', 'Nemus Retreat']));
+  });
+  it('opens the bird houses after Bone Voyage', () => {
+    expect(xpRuns('hunter', 50, new Set(), prices, 2000)).toEqual([]);
+    expect(xpRuns('hunter', 50, new Set(['Bone Voyage']), prices, 2000)[0]).toMatchObject({ crop: { name: 'Maple bird house' }, xp: 1476, cost: 3240 });
   });
 });

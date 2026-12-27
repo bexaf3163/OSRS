@@ -17,7 +17,7 @@ import { TrackedSkillCard } from './step/TrackedSkillCard';
 import { AccountSync } from '../../ui/AccountSync';
 import { Welcome } from './Welcome';
 import { ManualConfirm } from './ManualConfirm';
-import { HerbRunCard } from '../skills/HerbRunCard';
+import { RunCards } from '../skills/RunCards';
 import { Eyebrow, Icon, Page } from '../../ledger';
 import { PLAN_PENDING, objectiveSteps, plannerOrder, useDecision, usePlanPending } from '../../state/decision';
 import { PlannerOrder } from './PlannerOrder';
@@ -156,7 +156,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
             : <p className="muted">{pending ? PLAN_PENDING : 'Connect RuneLite and log in, or open a quest from the Journal.'}</p>}
           </>}
           <Welcome />
-          <HerbRunCard />
+          <RunCards />
         </div></Page>
       ) : <CockpitWorkspace
         key={selected.id}
@@ -178,7 +178,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
           <Welcome />
           <ManualConfirm />
           <AccountSync compact />
-          <HerbRunCard />
+          <RunCards />
           <TrackedSkillCard />
           {/* A combat step has its own advice in the card — the banner does not repeat it. */}
           {!selected.foes?.length && <GearBanner step={selected} />}

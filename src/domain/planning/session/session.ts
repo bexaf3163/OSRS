@@ -127,7 +127,7 @@ export function createPlanner(minutesOf: (leg: Leg) => Minutes | null | undefine
     };
     // A herb run pays when the herbs of the last one (the Herb run card's Planted) have grown and the coins buy its seeds.
     const herbs = snapshot.scope.mode === 'members' ? herbRun(levelOf(snapshot.player, 'farming') ?? 1, new Set(Object.entries(snapshot.quests).flatMap(([id, q]) => (q.state === 'COMPLETED' ? [id] : []))), prices) : null;
-    const ripe = herbs && (!progress.herbRunAt || Date.now() >= Date.parse(progress.herbRunAt) + herbs.everyMinutes * 60_000) ? herbs : null;
+    const ripe = herbs && !(Date.parse(progress.runReadyAt?.herb ?? '') > Date.now()) ? herbs : null;
     const decision = runtimeDecision({
       snapshot, intent: facts.intent, previous, progress, prices, steps, waits: facts.waits,
       detail: id => itemById.get(id), ironman: facts.accountType === 'ironman', restriction: facts.trade, walk, teleports, gather,

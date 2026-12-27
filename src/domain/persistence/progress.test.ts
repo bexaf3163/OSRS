@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { known, stepById } from '../../data';
 import {
   emptyProgress, exportFileName, exportProgress, gameModeOf, importProgress, loadProgress, normalizeProgress, saveProgress, STORAGE_KEY,
-  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withHerbRun, withLevel, withNote, withStep, withTrainingGoal, withQuestMinutes, withWaitStarted,
+  RETIRED_STEPS, V2_FROM_V1, V3_FROM_V2, withGameMode, withLevel, withNote, withStep, withTrainingGoal, withQuestMinutes, withRunReady, withWaitStarted,
 } from './progress';
 import { retiredStep } from '../../../tests/fixtures/retiredSteps';
 
@@ -124,10 +124,11 @@ describe('progress: storage', () => {
     expect(n.progress.trainingGoals).toEqual({ ranged: 'coins' });
   });
 
-  it('keeps the herb run planting time and drops a broken one', () => {
+  it('keeps the time each run has grown, reads the old herb planting time and drops a broken one', () => {
     const at = '2026-12-16T10:00:00.000Z';
-    expect(normalizeProgress(withHerbRun(emptyProgress(), at), known)!.progress.herbRunAt).toBe(at);
-    expect(normalizeProgress({ version: 3, steps: {}, herbRunAt: 'soon' }, known)!.progress.herbRunAt).toBeUndefined();
+    expect(normalizeProgress(withRunReady(emptyProgress(), 'tree', at), known)!.progress.runReadyAt).toEqual({ tree: at });
+    expect(normalizeProgress({ version: 3, steps: {}, herbRunAt: at }, known)!.progress.runReadyAt).toEqual({ herb: '2026-12-16T11:20:00.000Z' });
+    expect(normalizeProgress({ version: 3, steps: {}, herbRunAt: 'soon', runReadyAt: { tree: 'later' } }, known)!.progress.runReadyAt).toBeUndefined();
   });
 
   it('counts the minutes of a quest only from its start, and keeps them in the save', () => {

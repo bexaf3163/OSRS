@@ -8,7 +8,11 @@
   "sources": {
     "herbs": "https://oldschool.runescape.wiki/w/Herb_patch/Seeds (revision 15322384): level, plant XP, harvest XP per herb; 8.8 herbs per seed with ultracompost, magic secateurs and the Farming cape",
     "run": "https://oldschool.runescape.wiki/w/Farming_runs (revision 15403911): a herb-only run takes 5 to 10 minutes, after a break of about 80 minutes",
-    "tiles": "https://oldschool.runescape.wiki/w/Allotment_patch/Patches (revision 15407853): map marker centres of the farming spots"
+    "tiles": "https://oldschool.runescape.wiki/w/Allotment_patch/Patches (revision 15407853): map marker centres of the farming spots",
+    "trees": "https://oldschool.runescape.wiki/w/Tree_patch/Seeds (revision 15427954) and Fruit_tree_patch/Seeds (revision 15397775): level, XP with 6 fruits, growth time and payment",
+    "treePlaces": "https://oldschool.runescape.wiki/w/Tree_patch/Patches (revision 15394695) and Fruit_tree_patch/Patches (revision 15319402): map marker centres",
+    "treeMinutes": "https://oldschool.runescape.wiki/w/Pay-to-play_Farming_training (revision 15435034): a tree run takes about 5 minutes with every teleport; 10 is the slow end of a herb run",
+    "birds": "https://oldschool.runescape.wiki/w/Bird_house_trapping/Table (revision 15315496): levels and XP; 70 to 80 seconds a run, full after about 50 minutes, 10 low-level seeds each"
   },
   "herbs": [
     {
@@ -245,6 +249,633 @@
         "plane": 0
       },
       "url": "https://oldschool.runescape.wiki/w/Harmony_Island"
+    }
+  ],
+  "xpRuns": [
+    {
+      "id": "tree",
+      "title": "Tree run",
+      "skill": "farming",
+      "unlock": null,
+      "tools": [
+        "Spade",
+        "Rake"
+      ],
+      "coins": 200,
+      "minutes": [
+        5,
+        10
+      ],
+      "note": "Check the old tree, pay the gardener 200 coins to clear it, plant the new one and pay to protect it.",
+      "crops": [
+        {
+          "name": "Oak tree",
+          "level": 15,
+          "xp": 481.3,
+          "growMinutes": 160,
+          "kit": [
+            {
+              "name": "Oak sapling",
+              "count": 1
+            },
+            {
+              "name": "Tomatoes(5)",
+              "count": 1
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Oak_tree_(Farming)"
+        },
+        {
+          "name": "Willow tree",
+          "level": 30,
+          "xp": 1481.5,
+          "growMinutes": 240,
+          "kit": [
+            {
+              "name": "Willow sapling",
+              "count": 1
+            },
+            {
+              "name": "Apples(5)",
+              "count": 1
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Willow_Tree_(Farming)"
+        },
+        {
+          "name": "Maple tree",
+          "level": 45,
+          "xp": 3448.4,
+          "growMinutes": 320,
+          "kit": [
+            {
+              "name": "Maple sapling",
+              "count": 1
+            },
+            {
+              "name": "Oranges(5)",
+              "count": 1
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Maple_tree_(Farming)"
+        },
+        {
+          "name": "Yew tree",
+          "level": 60,
+          "xp": 7150.9,
+          "growMinutes": 400,
+          "kit": [
+            {
+              "name": "Yew sapling",
+              "count": 1
+            },
+            {
+              "name": "Cactus spine",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Yew_tree_(Farming)"
+        },
+        {
+          "name": "Magic tree",
+          "level": 75,
+          "xp": 13913.8,
+          "growMinutes": 480,
+          "kit": [
+            {
+              "name": "Magic sapling",
+              "count": 1
+            },
+            {
+              "name": "Coconut",
+              "count": 25
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Magic_tree_(Farming)"
+        }
+      ],
+      "places": [
+        {
+          "name": "Lumbridge",
+          "unlock": null,
+          "tile": {
+            "x": 3193,
+            "y": 3231,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Lumbridge"
+        },
+        {
+          "name": "Varrock Castle",
+          "unlock": null,
+          "tile": {
+            "x": 3229,
+            "y": 3459,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Varrock_Castle"
+        },
+        {
+          "name": "Falador Park",
+          "unlock": null,
+          "tile": {
+            "x": 3004,
+            "y": 3373,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Falador_Park"
+        },
+        {
+          "name": "Taverley",
+          "unlock": null,
+          "tile": {
+            "x": 2936,
+            "y": 3438,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Taverley"
+        },
+        {
+          "name": "Gnome Stronghold",
+          "unlock": null,
+          "tile": {
+            "x": 2436,
+            "y": 3415,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Tree_Gnome_Stronghold"
+        },
+        {
+          "name": "Farming Guild",
+          "unlock": {
+            "skill": "farming",
+            "level": 65
+          },
+          "tile": {
+            "x": 1232,
+            "y": 3736,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Farming_Guild"
+        },
+        {
+          "name": "Nemus Retreat",
+          "unlock": {
+            "quest": "Children of the Sun"
+          },
+          "tile": {
+            "x": 1366,
+            "y": 3321,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Nemus_Retreat"
+        }
+      ]
+    },
+    {
+      "id": "fruit",
+      "title": "Fruit tree run",
+      "skill": "farming",
+      "unlock": null,
+      "tools": [
+        "Spade",
+        "Rake"
+      ],
+      "coins": 200,
+      "minutes": [
+        5,
+        10
+      ],
+      "note": "Check the old tree, pick its fruit, pay the gardener 200 coins to clear it, plant the new one and pay to protect it.",
+      "crops": [
+        {
+          "name": "Apple tree",
+          "level": 27,
+          "xp": 1272.5,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Apple sapling",
+              "count": 1
+            },
+            {
+              "name": "Sweetcorn",
+              "count": 9
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Apple_tree"
+        },
+        {
+          "name": "Banana tree",
+          "level": 33,
+          "xp": 1841.5,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Banana sapling",
+              "count": 1
+            },
+            {
+              "name": "Apples(5)",
+              "count": 4
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Banana_tree_(Farming)"
+        },
+        {
+          "name": "Orange tree",
+          "level": 39,
+          "xp": 2586.7,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Orange sapling",
+              "count": 1
+            },
+            {
+              "name": "Strawberries(5)",
+              "count": 3
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Orange_tree"
+        },
+        {
+          "name": "Curry tree",
+          "level": 42,
+          "xp": 3036.9,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Curry sapling",
+              "count": 1
+            },
+            {
+              "name": "Bananas(5)",
+              "count": 5
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Curry_tree"
+        },
+        {
+          "name": "Pineapple plant",
+          "level": 51,
+          "xp": 4791.7,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Pineapple sapling",
+              "count": 1
+            },
+            {
+              "name": "Watermelon",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Pineapple_plant"
+        },
+        {
+          "name": "Papaya tree",
+          "level": 57,
+          "xp": 6380.4,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Papaya sapling",
+              "count": 1
+            },
+            {
+              "name": "Pineapple",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Papaya_tree"
+        },
+        {
+          "name": "Palm tree",
+          "level": 68,
+          "xp": 10509.6,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Palm sapling",
+              "count": 1
+            },
+            {
+              "name": "Papaya fruit",
+              "count": 15
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Palm_tree"
+        },
+        {
+          "name": "Dragonfruit tree",
+          "level": 81,
+          "xp": 17895,
+          "growMinutes": 960,
+          "kit": [
+            {
+              "name": "Dragonfruit sapling",
+              "count": 1
+            },
+            {
+              "name": "Coconut",
+              "count": 15
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Dragonfruit_tree"
+        }
+      ],
+      "places": [
+        {
+          "name": "Gnome Stronghold",
+          "unlock": null,
+          "tile": {
+            "x": 2476,
+            "y": 3446,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Tree_Gnome_Stronghold"
+        },
+        {
+          "name": "Catherby",
+          "unlock": null,
+          "tile": {
+            "x": 2861,
+            "y": 3434,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Catherby"
+        },
+        {
+          "name": "Tree Gnome Village",
+          "unlock": null,
+          "tile": {
+            "x": 2490,
+            "y": 3180,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Tree_Gnome_Village_(location)"
+        },
+        {
+          "name": "Brimhaven",
+          "unlock": null,
+          "tile": {
+            "x": 2765,
+            "y": 3213,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Brimhaven"
+        },
+        {
+          "name": "Lletya",
+          "unlock": {
+            "quest": "Mourning's End Part I"
+          },
+          "tile": {
+            "x": 2347,
+            "y": 3162,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Lletya"
+        },
+        {
+          "name": "Farming Guild",
+          "unlock": {
+            "skill": "farming",
+            "level": 85
+          },
+          "tile": {
+            "x": 1243,
+            "y": 3759,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Farming_Guild"
+        },
+        {
+          "name": "Kastori",
+          "unlock": {
+            "quest": "Children of the Sun"
+          },
+          "tile": {
+            "x": 1350,
+            "y": 3057,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Kastori"
+        }
+      ]
+    },
+    {
+      "id": "bird",
+      "title": "Bird house run",
+      "skill": "hunter",
+      "unlock": {
+        "quest": "Bone Voyage"
+      },
+      "tools": [],
+      "coins": 0,
+      "minutes": [
+        1.2,
+        1.4
+      ],
+      "note": "Empty each full bird house on Fossil Island, set the next one and fill it with seeds. The bird nests are extra.",
+      "crops": [
+        {
+          "name": "Bird house",
+          "level": 5,
+          "xp": 112,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Oak bird house",
+          "level": 14,
+          "xp": 168,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Oak bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Willow bird house",
+          "level": 24,
+          "xp": 224,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Willow bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Teak bird house",
+          "level": 34,
+          "xp": 280,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Teak bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Maple bird house",
+          "level": 44,
+          "xp": 369,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Maple bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Mahogany bird house",
+          "level": 49,
+          "xp": 480,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Mahogany bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Yew bird house",
+          "level": 59,
+          "xp": 612,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Yew bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Magic bird house",
+          "level": 74,
+          "xp": 969,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Magic bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        },
+        {
+          "name": "Redwood bird house",
+          "level": 89,
+          "xp": 1200,
+          "growMinutes": 50,
+          "kit": [
+            {
+              "name": "Redwood bird house",
+              "count": 1
+            },
+            {
+              "name": "Potato seed",
+              "count": 10
+            }
+          ],
+          "url": "https://oldschool.runescape.wiki/w/Bird_house_trapping"
+        }
+      ],
+      "places": [
+        {
+          "name": "Verdant Valley (north)",
+          "unlock": null,
+          "tile": {
+            "x": 3768,
+            "y": 3761,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Verdant_Valley"
+        },
+        {
+          "name": "Verdant Valley (south)",
+          "unlock": null,
+          "tile": {
+            "x": 3763,
+            "y": 3755,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Verdant_Valley"
+        },
+        {
+          "name": "Mushroom Meadow",
+          "unlock": null,
+          "tile": {
+            "x": 3677,
+            "y": 3882,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Mushroom_Forest"
+        },
+        {
+          "name": "Tar Swamp entrance",
+          "unlock": null,
+          "tile": {
+            "x": 3678,
+            "y": 3815,
+            "plane": 0
+          },
+          "url": "https://oldschool.runescape.wiki/w/Tar_Swamp"
+        }
+      ]
     }
   ]
 }

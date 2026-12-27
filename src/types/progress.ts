@@ -31,8 +31,8 @@ export interface Progress {
    * Absent means the app decides from the game's quest points and total level (lib/tradeRestriction.ts).
    */
   sellRestrictions?: 'lifted' | 'active';
-  /** When the herbs of the last herb run were planted (ISO); the next run is due when they have grown. */
-  herbRunAt?: string;
+  /** When the crops of each run (herb, tree, fruit, bird) have grown (ISO): the next run is due then. */
+  runReadyAt?: Record<string, string>;
   /** When the game first showed each waiting step (Step.activity.wait) started (ISO), by step ID: its timer runs from here. */
   waitStartedAt?: Record<string, string>;
   /** Minutes played on each quest's own steps, for the quests the app saw from their start: the player's pace. */
