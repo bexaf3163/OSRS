@@ -546,7 +546,7 @@ export function estimateStepFights(
     unknownPieces, f, ammo ?? null, step.membersOnly ?? false, idOf(quests, () => [...quests!].join())]);
   return foes.flatMap((foe) => {
     const casts = FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(foe.name) } : {};
-    const key = `${state} ${idOf(foe)} ${casts.casts}`, known = chosen.get(key);
+    const key = `${state} ${idOf(foe)} ${idOf(FIGHT_MECHANICS[foe.name])} ${casts.casts}`, known = chosen.get(key);
     if (known) return known;
     const listed = FIGHT_MECHANICS[foe.name]?.company ?? [];
     const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1).map((x) => prayedFoe(x, c.prayed ?? null)));
