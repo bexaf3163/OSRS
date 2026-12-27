@@ -62,6 +62,9 @@ final class PluginNavigation
 	private WorldPoint bend;
 	@Getter
 	private List<LocalPoint> wayTiles = java.util.Collections.emptyList();
+	/** The safespots and traps of the card's line. */
+	@Getter
+	private List<ActiveTarget.GroundTile> marks = java.util.Collections.emptyList();
 	private long shownMinute;
 
 	void applyNav(NavTarget t)
@@ -206,6 +209,7 @@ final class PluginNavigation
 	void followWay()
 	{
 		TargetStages.StageLine l = cardLine();
+		marks = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getMarks());
 		NavTarget n = plugin.navTarget;
 		Player me = plugin.client.getLocalPlayer();
 		int[][] way = l == null || n == null || me == null || !l.hasPoint() || l.getX() != n.getX() || l.getY() != n.getY() ? null : l.getWay();

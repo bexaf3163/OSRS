@@ -37,6 +37,17 @@ public class QuestWayTest
 	}
 
 	@Test
+	public void safespotsAndTrapsAreNamed()
+	{
+		List<ActiveTarget.GroundTile> m = QuestWay.marks("s2856,9730,0 d2767,2768,0 t2327,9399,0");
+		assertEquals("Safespot", m.get(0).getLabel());
+		assertEquals("Trap", m.get(1).getLabel());
+		assertNull(m.get(2).getLabel());
+		assertEquals(9399, m.get(2).getY());
+		assertNull(QuestWay.marks("x1,2,0"));
+	}
+
+	@Test
 	public void aBadTextIsRefused_andEveryWayOfTheAppIsRead()
 	{
 		assertNull(QuestWay.parse("3200,3200,0"));

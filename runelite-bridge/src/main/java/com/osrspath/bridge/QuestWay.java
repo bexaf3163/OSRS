@@ -38,6 +38,28 @@ final class QuestWay
 		return out;
 	}
 
+	/** "s2856,9730,0 d2767,2768,0": a safespot, a trap, or t for a tile to use; null for a bad text. */
+	static List<ActiveTarget.GroundTile> marks(String m)
+	{
+		if (m.length() > MAX || !m.matches("[sdt]\\d{1,5},\\d{1,5},[0-3]( [sdt]\\d{1,5},\\d{1,5},[0-3])*"))
+		{
+			return null;
+		}
+		List<ActiveTarget.GroundTile> out = new ArrayList<>();
+		for (String part : m.split(" "))
+		{
+			String[] p = part.substring(1).split(",");
+			ActiveTarget.GroundTile t = new ActiveTarget.GroundTile();
+			t.setX(Integer.parseInt(p[0]));
+			t.setY(Integer.parseInt(p[1]));
+			t.setPlane(Integer.parseInt(p[2]));
+			t.setLabel(part.charAt(0) == 's' ? "Safespot" : part.charAt(0) == 'd' ? "Trap" : null);
+			t.setColor(part.charAt(0) == 's' ? "#5adc78" : part.charAt(0) == 'd' ? "#eb5a50" : "#ffd25a");
+			out.add(t);
+		}
+		return out;
+	}
+
 	/** The point the arrow leads to: the end of the piece nearest to the player. null away from the way, and at its end. */
 	static int[] next(int[][] way, int x, int y, int plane)
 	{

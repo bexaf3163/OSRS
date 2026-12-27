@@ -1,4 +1,4 @@
-"""The walk Quest Helper draws for a step (a maze, a stealth path) -> src/data/generated/questWays.json."""
+"""The walk and the tiles Quest Helper draws for a step (a maze, a safespot, a trap) -> src/data/generated/questWays.json."""
 import json
 import os
 import sys
@@ -24,6 +24,11 @@ def text(way):
     return out.strip(' |')
 
 
+def marks(step):
+    """"s2856,9730,0 d2767,2768,0": s a safespot, d a trap, t a tile to use."""
+    return ' '.join(dict.fromkeys('%s%d,%d,%d' % (k, p.x, p.y, p.p) for k, p in getattr(step, 'marks', [])))
+
+
 def main():
     ways = {}
     quests = json.load(open(os.path.join(DATA, 'authored', 'questStages.json'), encoding='utf-8'))['quests']
@@ -33,9 +38,13 @@ def main():
         it.quest_name = B.QUEST_NAMES.get(sid, '')
         stages = it.run()
         B.rename_helpers(stages)
-        own = {s.name: text(s.way) for root in stages.values() for s in B.all_steps(root) if s.name and getattr(s, 'way', None)}
+        own = {}
+        for s in (s for root in stages.values() for s in B.all_steps(root) if s.name):
+            w, m = text(getattr(s, 'way', None) or []), marks(s)
+            if ' ' in w or m:
+                own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {})}
         # A puzzle's real step is the line's; its fake and hidden copies are Quest Helper's own.
-        own = {k.removesuffix('RealStep'): w for k, w in sorted(own.items()) if ' ' in w and not k.endswith(('FakeStep', 'HiddenStep'))}
+        own = {k.removesuffix('RealStep'): w for k, w in sorted(own.items()) if not k.endswith(('FakeStep', 'HiddenStep'))}
         lines = {l.get('k') for stage in quests[sid]['stages'] for l in stage['do']}
         own = {to: w for k, w in own.items() for to in LINES.get((sid, k), (k,)) if to in lines}
         if own:

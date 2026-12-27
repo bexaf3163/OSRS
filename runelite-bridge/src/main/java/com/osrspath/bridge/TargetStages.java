@@ -160,6 +160,10 @@ final class TargetStages
 					{
 						return "invalid way";
 					}
+					if (line.m != null && (line.marks = QuestWay.marks(line.m)) == null)
+					{
+						return "invalid tiles";
+					}
 				}
 				last = s.at;
 				if (s.items != null && s.items.size() > MAX_LIST)
@@ -405,6 +409,9 @@ final class TargetStages
 		/** The walk to the tile where a straight arrow misleads (since 2.314.0), see {@link QuestWay}; null for none. */
 		private String w;
 		private transient int[][] way;
+		/** Tiles to draw (since 2.314.0): "s2856,9730,0 d2767,2768,0", s a safespot, d a trap, t a tile to use; null for none. */
+		private String m;
+		private transient List<ActiveTarget.GroundTile> marks;
 		/** A repeat (protocol 7): the line with this k in stage r, an earlier stage; the app sends it for long quests to fit the body limit. */
 		private Integer r;
 

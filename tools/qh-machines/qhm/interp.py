@@ -1022,6 +1022,11 @@ class Interp:
             # fluent: new ConditionalStep(...).addStep(a, x).addStep(b, y)
             self.add_step(st, args)
             return st
+        if name in ('addTileMarker', 'addTileMarkers', 'addSafeSpot', 'addSafeSpots'):
+            # A skull is a trap or a creaking board; a sword, a shield or a cross is a tile to use.
+            kind = 's' if 'Safe' in name else 'd' if 'HEADICONS_PK' in str(getattr(args[-1], 'what', '')) else 't'
+            st.marks = getattr(st, 'marks', []) + [(kind, a) for a in flat(args) if isinstance(a, WP)]
+            return st
         if name == 'setLinePoints':
             st.way = args[0] if args and isinstance(args[0], list) else None
             return st
@@ -1047,7 +1052,7 @@ class Interp:
         if name == 'copy':
             c = Step(st.kind)
             c.default, c.entries, c.lock, c.subs = st.default, list(st.entries), st.lock, list(st.subs)
-            for attr in ('typ', 'wp', 'ids', 'text', 'items', 'way'):  # a copy keeps the original's place and text (Glouphrie's ladder)
+            for attr in ('typ', 'wp', 'ids', 'text', 'items', 'way', 'marks'):  # a copy keeps the original's place and text (Glouphrie's ladder)
                 if hasattr(st, attr):
                     setattr(c, attr, getattr(st, attr))
             return c

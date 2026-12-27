@@ -78,6 +78,10 @@ class OsrsPathWorldOverlay extends Overlay
 			return null;
 		}
 		Color color = config.highlightColor();
+		for (ActiveTarget.GroundTile t : plugin.navigation.getMarks())
+		{
+			drawTile(g, wv, t.getX(), t.getY(), t.getPlane(), t.getLabel(), parseColor(t.getColor(), color));
+		}
 
 		for (NPC npc : plugin.getNpcs())
 		{
