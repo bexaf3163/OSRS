@@ -33,13 +33,15 @@ export function upgradeXp(tool: string, skill: string, mode: GameMode, xpNow: nu
 
 /** Hours a better tool must save to the goal to be worth a line. */
 const UPGRADE_MIN_HOURS = 1 / 6;
+/** Coins still to be earned cost this much more than the coin baseline: 1.16M for a black mask took 3.8 h, 305k an hour against 545k (route 2.307.0). */
+const SHORT_COINS = 0.8;
 /**
  * The better tool worth buying for the XP left, or null: the one whose hours saved, valued at the coin baseline (lootValue.coinsPerMinute),
  * beat its price by the most; without prices nothing is weighed. Only pass XP assigned to this method; another method need not benefit from
  * the same tool.
  */
 export function toolUpgrade(m: TrainingMethod, xpFor: number | ((tool: string) => number), coinRate: number | null,
-  acquisition: number | ((tool: string) => number) = 0): ToolUpgrade | null {
+  acquisition: number | ((tool: string) => number) = 0, cash: number | null = null): ToolUpgrade | null {
   if (!m.upgrades?.length || !m.xph) return null;
   // personalize rounds displayed rates; compare both sides at that same precision to avoid a false negative saving.
   const mid = (x: readonly [number, number]) => (Math.round(x[0]) + Math.round(x[1])) / 2;
@@ -59,7 +61,7 @@ export function toolUpgrade(m: TrainingMethod, xpFor: number | ((tool: string) =
     const timeBenefit = hours >= UPGRADE_MIN_HOURS;
     const netSaved = costsKnown ? costSaved - u.price : null;
     if (trainingSaved < 0 || (!timeBenefit && !(netSaved !== null && netSaved > 0))) continue;
-    const score = costsKnown ? (coinRate ? hours * 60 * coinRate : 0) + costSaved - u.price : -Infinity;
+    const score = costsKnown ? (coinRate ? hours * 60 * coinRate : 0) + costSaved - u.price - Math.max(0, u.price - (cash ?? u.price)) * SHORT_COINS : -Infinity;
     if (score <= 0 || score <= bestScore) continue;
     bestScore = score;
     best = { tool: u.tool, price: u.price, hours, ...(u.needs ? { needs: u.needs } : {}), ...(!timeBenefit && netSaved !== null ? { coinsSaved: netSaved } : {}) };

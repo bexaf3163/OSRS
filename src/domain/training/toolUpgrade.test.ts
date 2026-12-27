@@ -9,7 +9,7 @@ import { createTacticalResolver } from '../planning/tactical';
 import type { PlanningSnapshot } from '../planning/contracts';
 import { toInGameTarget } from '../guide/inGameTarget';
 import { equipmentLine } from './trainingKit';
-import { atExchange } from './toolUpgrade';
+import { atExchange, toolUpgrade } from './toolUpgrade';
 
 // Owner report 2026-11-10: at Woodcutting 31 the app did not advise the Adamant axe. A tool tier keeps serving the skill after the current
 // method and after the F2P checkpoint until the next tier unlocks, and the trip to buy it is a walk to the exchange, not a fixed quarter hour.
@@ -89,4 +89,11 @@ describe('a better tool tier is weighed over its whole use', () => {
 it('a purchase costs no trip while the player stands at the exchange', () => {
   const at = (x: number, y: number) => atExchange({ position: { known: true, value: { x, y, plane: 0 } } } as never);
   expect([at(3165, 3487), at(3222, 3218), atExchange({ position: { known: false } } as never)]).toEqual([true, false, false]);
+});
+
+it('coins still to be earned weigh more than coins in the bank', () => {
+  // 10,000 XP at 1,000 against 2,000 an hour saves 5 h, worth 300,000 gp at 1,000 a minute.
+  const method = { xph: [1_000, 1_000], costPerHour: 0, skills: ['mining'], upgrades: [{ tool: 'Rune pickaxe', price: 200_000, xph: [2_000, 2_000], costPerHour: 0 }] } as never;
+  expect(toolUpgrade(method, 10_000, 1_000, 0, 200_000)?.tool).toBe('Rune pickaxe');
+  expect(toolUpgrade(method, 10_000, 1_000, 0, 0)).toBeNull();
 });

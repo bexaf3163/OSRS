@@ -906,7 +906,7 @@ export function trainingStockNeeds(path: readonly PathLeg[], skill: string, stat
   for (const leg of path) {
     const projected = atLevel(state, skill, leg.fromLevel);
     const legXp = Math.max(0, xpForLevel(leg.toLevel) - Math.max(xp, xpForLevel(leg.fromLevel)));
-    const upgrade = toolUpgrade(leg.method, (tool) => upgradeXp(tool, skill, state.mode, Math.max(xp, xpForLevel(leg.fromLevel)), legXp, path[path.length - 1].toLevel), coinsPerMinute(prices, state.mode));
+    const upgrade = toolUpgrade(leg.method, (tool) => upgradeXp(tool, skill, state.mode, Math.max(xp, xpForLevel(leg.fromLevel)), legXp, path[path.length - 1].toLevel), coinsPerMinute(prices, state.mode), 0, coinsOf(state).total);
     const best: MethodView = { method: leg.method, status: 'READY', missing: [], unchecked: [] };
     const kit = preparationNeeds({ best, upgrade }, projected, prices).filter((n): n is Extract<MethodNeed, { type: 'item' }> => n.type === 'item' && isReusable(n.name));
     const key = kit.length ? JSON.stringify(kit.map(n => [n.name, n.anyOf ?? []]).sort()) : leg.method.id;
@@ -974,7 +974,7 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
   // Reuse the method's acquisition allowance; a trip already needed for its kit is not charged twice.
   const allowance = atExchange(state) ? 0 : best ? Math.max(0, SETUP_HOURS - setupHours(best)) : SETUP_HOURS;
   const found = upgradeMethod ? toolUpgrade(upgradeMethod, (tool) => upgradeXp(tool, skill, mode, xpNow, methodXp, target), coinRate,
-    (tool) => purchaseTripHours(best?.method.spot?.place, tool, input.prices, allowance)) : null;
+    (tool) => purchaseTripHours(best?.method.spot?.place, tool, input.prices, allowance), coinsOf(state).total) : null;
   // Coins known (bag and bank) and short of the price: said, so the suggestion is not read as affordable. Unknown coins: nothing is said.
   const cash = coinsOf(state).total;
   const kitCost = found && best ? requirementCost(preparationNeeds({ best, upgrade: found }, state, input.prices)
