@@ -10,7 +10,7 @@ import { questPrerequisites } from './catalogue';
 import { nameKey } from '../items/itemKey';
 import { rankMethods } from '../economy/funding/rank';
 import { BROWSE_TARGET } from '../economy/funding/browse';
-import type { CandidateAction, PlanningSnapshot } from './contracts';
+import type { CandidateAction, CommittedDecision, PlanningSnapshot } from './contracts';
 import { liquidOf } from '../economy/funding/snapshot';
 import { trainingEarners } from '../training/trackedTraining';
 import type { PlayerState } from '../player/playerState';
@@ -81,9 +81,27 @@ function earnNow(snapshot: PlanningSnapshot, step: Step, goalId: string, require
     feasibility: 'READY', prerequisites: [],
     completionEvidence: [{ source: 'Observed liquid GP', snapshotRevision: snapshot.scope.snapshotRevision, predicate }],
     expectedEffects: [], gpCost: null, sourceIds: [rate.source ?? `funding:${rate.methodId}`],
-    time,
+    time, ...(liquid.complete && liquid.amount !== null ? { earning: { seen: Math.ceil(liquid.amount), to: Math.ceil(liquid.amount + gp) } } : {}),
     reasons: [`Short of ${gp.toLocaleString('en-US')} gp for ${step.title}`, 'Earning time from the best dependable method for this character'],
   };
+}
+
+/** The walk to the spot is the same for 16 gp and for 3,000: a trip lasts at least this long, and the next purchases use the rest. */
+const TRIP_MINUTES = 10;
+
+/** The chosen action with an earning trip worth its walk. One under way goes on until its sum, unless the player spent from it. */
+export function fullEarningTrip(decision: CommittedDecision, previous?: CommittedDecision | null, coins?: number | null): CandidateAction {
+  const own = decision.activeAction, before = previous?.activeAction;
+  if (before?.earning && coins != null && previous!.objectiveId === decision.objectiveId && coins >= before.earning.seen && coins < before.earning.to) {
+    return { ...before, earning: { ...before.earning, seen: coins } };
+  }
+  const { earning, time } = own, share = time ? TRIP_MINUTES / time.typical : 0;
+  if (!earning || !time || share <= 1 || own.id.endsWith(':herb-run')) return own;
+  const gp = Math.ceil((earning.to - earning.seen) * share / 100) * 100, to = earning.seen + gp, scale = gp / (earning.to - earning.seen);
+  return { ...own, earning: { ...earning, to }, title: own.title.replace(/^Earn [\d,]+ gp/, `Earn ${gp.toLocaleString('en-US')} gp`),
+    time: { ...time, fast: time.fast * scale, typical: time.typical * scale, slow: time.slow * scale },
+    completionEvidence: own.completionEvidence.map((proof) => ({ ...proof, predicate: `you have ${to.toLocaleString('en-US')} gp` })),
+    reasons: [...own.reasons, 'One trip also pays for the next purchases'] };
 }
 
 /** Minutes to earn the coins at the rate, or null when either is unknown. */

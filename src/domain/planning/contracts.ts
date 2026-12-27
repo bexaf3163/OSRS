@@ -89,6 +89,8 @@ export interface CandidateAction {
   executionStep?: Step;
   /** The training step of a TRAIN action or of its preparation, for the page and the game: it is not on the route list. */
   trainingStep?: Step;
+  /** Coins an earning trip starts from (or was last seen with) and ends at. */
+  earning?: { seen: number; to: number };
   id: string;
   kind: ActionKind;
   goalId: string;

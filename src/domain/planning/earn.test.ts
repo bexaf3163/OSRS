@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { liquidOf } from '../economy/funding/snapshot';
-import { bestEarnRate, earnAction, earnTarget, gatherTime, herbRunRate, levelledEarnRates, richerEarn, trainingEarnRate } from './earn';
+import { bestEarnRate, earnAction, earnTarget, fullEarningTrip, gatherTime, herbRunRate, levelledEarnRates, richerEarn, trainingEarnRate } from './earn';
 import type { HerbRun } from '../training/cropRuns';
 import { emptyProgress } from '../persistence/progress';
 import { ctxOf, fakePrices, fakeSnap } from '../../../tests/funding/helpers';
 import { METHODS } from '../economy/funding/methods';
 import { buildPlayerState } from '../player/playerState';
-import type { PlanningSnapshot } from './contracts';
+import type { CandidateAction, CommittedDecision, PlanningSnapshot } from './contracts';
 
 const snapshot: PlanningSnapshot = { scope: { characterId: 'c', mode: 'f2p', gameSessionId: 's', snapshotRevision: 4 },
   player: buildPlayerState({ mode: 'f2p', connected: true, stats: {}, progress: { levels: {} }, questsDone: [],
@@ -195,5 +195,27 @@ describe('herb run earning', () => {
     expect(herbRunRate(run, 10_000, 500)).toBeNull();
     expect(herbRunRate(run, 30_000, 5_000)).toBeNull();
     expect(herbRunRate(null, 10_000, 5_000)).toBeNull();
+  });
+});
+
+describe('an earning trip is worth its walk', () => {
+  const decisionOf = (action: CandidateAction) => ({ objectiveId: 'g', activeAction: action }) as CommittedDecision;
+  const short = { ...earnAction(snapshot, step, 'g', 16, rate)!, earning: { seen: 0, to: 16 } };
+
+  it('earns for 10 minutes instead of 16 gp, at the same pace', () => {
+    const trip = fullEarningTrip(decisionOf(short));
+    expect(trip.title).toBe('Earn 5,000 gp: Collect cowhides');
+    expect(trip.time!.typical).toBeCloseTo(10, 5);
+    expect(trip.completionEvidence[0]!.predicate).toBe('you have 5,000 gp');
+    const long = { ...earnAction(snapshot, step, 'g', 300_000, rate)!, earning: { seen: 0, to: 300_000 } };
+    expect(fullEarningTrip(decisionOf(long))).toBe(long);
+  });
+
+  it('goes on until the sum, unless the player spends from it', () => {
+    const trip = fullEarningTrip(decisionOf(short)), buy = { ...short, kind: 'BUY' as const, earning: undefined };
+    const half = fullEarningTrip(decisionOf(buy), decisionOf(trip), 2_000);
+    expect(half).toMatchObject({ kind: 'EARN', earning: { seen: 2_000, to: 5_000 } });
+    expect(fullEarningTrip(decisionOf(buy), decisionOf(half), 1_990)).toBe(buy);
+    expect(fullEarningTrip(decisionOf(buy), decisionOf(half), 5_000)).toBe(buy);
   });
 });

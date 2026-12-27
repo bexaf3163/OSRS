@@ -26,7 +26,8 @@ import { withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
 import { coinsOf, levelOf, type WorldPoint } from '../player/playerState';
 import { EXCHANGE, HERE_TILES } from '../travel/travel';
-import { earnTarget } from './earn';
+import { earnTarget, fullEarningTrip } from './earn';
+import { liquidOf } from '../economy/funding/snapshot';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
 import { gearPieceByName } from '../combat/gearAdvisor';
 import { encounterSetups, evaluateSetups, laterFightKey, type EncounterSetup } from './encounter/setups';
@@ -374,7 +375,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
       options,
     },
   });
-  const decision = planned && { ...planned, lamps };
+  const action = planned && fullEarningTrip(planned, input.previous, liquidOf(snapshot.player).amount);
+  const decision = planned && action && { ...planned, lamps, ...(action === planned.activeAction ? {} : { activeAction: action, expectedNext: { ...planned.expectedNext, evidenceRequired: action.completionEvidence } }) };
   if (!decision || !origin || ironman !== false) return decision;
   // The tools of the goal's training, its next stages too: the route went back for a talisman, an axe and a lockpick.
   const trainingTools = (id: string) => {
