@@ -6,6 +6,7 @@ import type { Confidence, PriceStatus, PriceView, UnitPrice } from '../../src/do
 import type { FundingSnapshot, Protection } from '../../src/domain/economy/funding/snapshot';
 import type { EvalContext } from '../../src/domain/economy/funding/evaluate';
 import { nameKey } from '../../src/domain/items/itemKey';
+import { dist } from '../../src/domain/travel/banks';
 
 export interface PriceSpec {
   buy?: number;
@@ -85,7 +86,7 @@ export function fakeSnap(spec: SnapSpec = {}): FundingSnapshot {
 
 export const GE = { x: 3165, y: 3490, plane: 0 };
 /** Straight-line tiles, as the travel model does without teleports. */
-export const walk = (a: { x: number; y: number } | null, b: { x: number; y: number }) => (a ? Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) : null);
+export const walk = (a: { x: number; y: number } | null, b: { x: number; y: number }) => (a ? dist({ plane: 0, ...a }, { plane: 0, ...b }) : null);
 
 export function ctxOf(over: Partial<EvalContext> & Pick<EvalContext, 'prices' | 'snap'>): EvalContext {
   return {

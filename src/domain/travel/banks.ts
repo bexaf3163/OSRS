@@ -2,6 +2,8 @@
 
 import { majorLocationsJson as locationsJson } from '../../data';
 import { isSeparateArea } from './instances';
+import { surfaceOf } from './entrances';
+import { layerOf } from './portals';
 import type { Point } from './network';
 import type { PlayerState } from '../player/playerState';
 
@@ -19,12 +21,17 @@ export const banksFor = (who: BankAccess): Bank[] => ALL.filter((b) => (!b.membe
 
 /** The stairs to a bank on an upper floor and back down, as tiles of running per floor: a straight line on the map does not see them. */
 export const STAIRS_TILES_PER_FLOOR = 15;
-export const dist = (a: Point, b: Point): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
-/** Caves are drawn 6400 tiles north of the ground above them. */
-const ground = (p: Point): Point => (p.y > 6400 ? { ...p, y: p.y - 6400 } : p);
+const straight = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+/** The straight line, and through the entrance to a cave or a separate area: those are drawn thousands of tiles away from it. */
+export const dist = (a: Point, b: Point): number => {
+  const from = layerOf(a.y), to = layerOf(b.y), line = straight(a, b);
+  if (from === to && (!from || line <= 200)) return line;
+  const up = surfaceOf(a), down = surfaceOf(b);
+  return up.inside + straight(up, down) + down.inside + (Number(from > 0) + Number(to > 0)) * STAIRS_TILES_PER_FLOOR;
+};
 /** The walk to a bank as a stop: the straight line over the ground, and the stairs or the ladder between the player's level and the bank's. */
 export const bankTiles = (from: Point, bank: Point): number =>
-  dist(ground(from), ground(bank)) + (Math.abs(bank.plane - from.plane) + ((from.y > 6400) === (bank.y > 6400) ? 0 : 1)) * STAIRS_TILES_PER_FLOOR;
+  dist(from, bank) + Math.abs(bank.plane - from.plane) * STAIRS_TILES_PER_FLOOR;
 
 /** The banks by their walk from a point. A bank in a separate area (Zanaris, TzHaar) counts only for a player in such an area. */
 export function banksNear(from: Point, who: BankAccess): Bank[] {
