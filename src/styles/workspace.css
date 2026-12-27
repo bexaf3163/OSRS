@@ -21,6 +21,7 @@
 .quest-supply:last-child { border-bottom: 0; }
 .quest-supply-icon { display: grid; place-items: center; }
 .quest-supply-name { overflow-wrap: anywhere; font-size: 0.9375rem; }
+.quest-supply-name .nav-state { vertical-align: middle; }
 .quest-supply-state { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; color: var(--muted); }
 .quest-supply-state > span { font-size: 1.25rem; }
 .quest-supply.is-inventory .quest-supply-state, .quest-supply.is-equipped .quest-supply-state { color: var(--done); }
