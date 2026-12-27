@@ -55,6 +55,7 @@ final class PluginNavigation
 	private List<HudModel.Line> fightRows = new ArrayList<>();
 	/** The run lines on the card now. */
 	private List<HudModel.Line> runRows = new ArrayList<>();
+	private long shownMinute;
 
 	void applyNav(NavTarget t)
 	{
@@ -644,7 +645,10 @@ final class PluginNavigation
 	/** Nothing else redraws the card when a player standing still turns a prayer on, or a run's minute passes. */
 	void refreshRows()
 	{
-		if ((!fightRows.isEmpty() && !fightRows.equals(fightRows())) || !runRows.equals(runRows()))
+		long minute = System.currentTimeMillis() / 60_000;
+		boolean passed = minute != shownMinute && !runRows.isEmpty();
+		shownMinute = minute;
+		if ((!fightRows.isEmpty() && !fightRows.equals(fightRows())) || (passed && !runRows.equals(runRows())))
 		{
 			rebuildCard();
 		}
