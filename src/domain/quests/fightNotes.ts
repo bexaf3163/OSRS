@@ -7,13 +7,14 @@ import { SHORT_MAX, shortLine } from './shortText';
 const KILL = /^(kill|defeat|fight|beat|slay)/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
 
 /** What a plain melee fight does not need: the spell, the bow and the prayer, without those the line already names. */
-function notesOf({ foe, spell, ammo, protect: prayer }: FightEstimate, text: string): string[] {
+function notesOf({ foe, spell, ammo, protect: prayer, boosts = [] }: FightEstimate, text: string): string[] {
   const cast = FIGHT_MECHANICS[foe.name]?.turns?.label ?? spell;
+  // "Protect from Magic, or Protect from Melee against the vyrewatch" is a sentence of its own on the fight card.
+  const prayers = [...(prayer && !prayer.includes(',') && !/\bpray|protect from/i.test(text) ? [prayer] : []), ...boosts.filter((name) => !text.includes(name))];
   return [
     ...(cast && !text.includes(cast) ? [`Cast ${cast}.`] : []),
     ...(ammo && !text.includes(ammo.bow) ? [`Shoot the ${ammo.bow}.`] : []),
-    // "Protect from Magic, or Protect from Melee against the vyrewatch" is a sentence of its own on the fight card.
-    ...(prayer && !prayer.includes(',') && !/\bpray|protect from/i.test(text) ? [`Use ${prayer}.`] : []),
+    ...(prayers.length ? [`Use ${prayers.join(' + ')}.`] : []),
   ];
 }
 

@@ -416,3 +416,17 @@ it.runIf(MADE_UP.length).each((['f2p', 'members'] as const).flatMap(mode => MADE
   for (const line of run.log) { const key = line.replace(/^\d+: /, '').split(' | ').slice(0, 5).join(' | '); seen.set(key, (seen.get(key) ?? 0) + 1); }
   expect([...seen].filter(([key, n]) => n > 2 && !key.includes(' | BUY | '))).toEqual([]);
 }, 5_400_000);
+
+// FIGHTS=members|f2p [LEVEL=60] [COINS=5000000] plays each quest with a fight as the only open one. The whole route misses these: no kit or
+// level beat Galvek (Dragon Slayer II), and two weapons were equipped in turns for good (Secrets of the North).
+// Example: FIGHTS=members npm run gate:f2p -- -t "to its end"
+const fightMode = process.env.FIGHTS as GameMode | undefined;
+const fightQuests = questCatalogue.filter((q) => (fightMode === 'members' || !q.members) && q.stepIds.some((id) => stepOf.get(id)?.foes?.length || stepOf.get(id)?.threats?.length));
+it.runIf(fightMode).each(fightQuests.map((q) => [q.id, q] as const))('%s is planned to its end', (id, quest) => {
+  const level = Number(process.env.LEVEL) || 60, open = questCatalogue.filter((q) => q.id !== id && (fightMode === 'members' || !q.members));
+  const levels = Object.fromEntries((fightMode === 'members' ? SKILL_NAMES : F2P_SKILLS).map((s) => [s, Math.max(level, s === 'hitpoints' ? 10 : 1, quest.requirements.skills[s] ?? 1)]));
+  const run = play(fightMode!, { name: id.replace(/\W+/g, '-'), levels, quests: Object.fromEntries(open.map((q) => [q.id, { state: 'COMPLETED' }])), coins: Number(process.env.COINS) || 5_000_000, worn: [], bag: [] });
+  expect(run.blocked ?? null).toBeNull();
+  expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
+  expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
+}, 600_000);

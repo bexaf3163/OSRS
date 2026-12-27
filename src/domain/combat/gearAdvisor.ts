@@ -521,8 +521,8 @@ export function ownedExtras(owned: OwnedState | null | undefined, lv: Levels, mo
 
 /** The Members melee prayers open with this activity and a Defence level (OSRS Wiki Chivalry, Piety). */
 const KNIGHT_WAVES = 'Knight Waves Training Ground';
-/** Attack, strength and defence prayers by prayer level (OSRS Wiki: the level and multiplier of each). */
-const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength' | 'defence' | 'magic'; mult: number; effect: string; defence?: number; quest?: string }[] = [
+/** The boost prayers by prayer level (OSRS Wiki: the level and multiplier of each). Deadeye and Rigour need a scroll. */
+const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength' | 'defence' | 'magic' | 'ranged'; mult: number; effect: string; defence?: number; quest?: string }[] = [
   { name: 'Thick Skin', level: 1, kind: 'defence', mult: 1.05, effect: '+5% Defence' },
   { name: 'Rock Skin', level: 10, kind: 'defence', mult: 1.1, effect: '+10% Defence' },
   { name: 'Steel Skin', level: 28, kind: 'defence', mult: 1.15, effect: '+15% Defence' },
@@ -538,12 +538,15 @@ const PRAYERS: { name: string; level: number; kind: 'attack' | 'strength' | 'def
   { name: 'Piety', level: 70, kind: 'attack', mult: 1.2, effect: '+20% Attack', defence: 70, quest: KNIGHT_WAVES },
   { name: 'Piety', level: 70, kind: 'strength', mult: 1.23, effect: '+23% Strength', defence: 70, quest: KNIGHT_WAVES },
   { name: 'Piety', level: 70, kind: 'defence', mult: 1.25, effect: '+25% Defence', defence: 70, quest: KNIGHT_WAVES },
+  { name: 'Sharp Eye', level: 8, kind: 'ranged', mult: 1.05, effect: '+5% Ranged' },
+  { name: 'Hawk Eye', level: 26, kind: 'ranged', mult: 1.1, effect: '+10% Ranged' },
+  { name: 'Eagle Eye', level: 44, kind: 'ranged', mult: 1.15, effect: '+15% Ranged' },
   { name: 'Mystic Will', level: 9, kind: 'magic', mult: 1.05, effect: '+5% Magic' },
   { name: 'Mystic Lore', level: 27, kind: 'magic', mult: 1.1, effect: '+10% Magic' },
   { name: 'Mystic Might', level: 45, kind: 'magic', mult: 1.15, effect: '+15% Magic' },
 ];
 /** The best prayer of a kind the player can use; the Members ones need the finished quests to be known. */
-export const openPrayer = (kind: 'attack' | 'strength' | 'defence' | 'magic', lv: { prayer?: number; defence: number }, quests?: ReadonlySet<string>) =>
+export const openPrayer = (kind: 'attack' | 'strength' | 'defence' | 'magic' | 'ranged', lv: { prayer?: number; defence: number }, quests?: ReadonlySet<string>) =>
   PRAYERS.filter((p) => p.kind === kind && (lv.prayer ?? 1) >= p.level && lv.defence >= (p.defence ?? 1) && (!p.quest || !!quests?.has(p.quest))).pop();
 
 /**

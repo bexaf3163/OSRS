@@ -62,6 +62,8 @@ export interface FightEstimate {
   ammo?: { bow: string; item: string };
   /** The prayer kept on for the whole fight. */
   protect?: string;
+  /** The boost prayers the estimate counts on. */
+  boosts?: readonly string[];
   /** What of the bag's spares it is fought with. */
   spare?: FightInput['spare'];
 }
@@ -256,9 +258,10 @@ function rollIn(input: FightInput, strip: boolean): FightEstimate | null {
   const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit, speedTicks: input.foe.speedTicks / (mech.prayer.leftShare ?? 1) }
     : mech?.prayer?.cut ? { ...input.foe, maxHit: Math.ceil(input.foe.maxHit * mech.prayer.cut) } : input.foe;
   if (foe.hitpoints <= 0) return null;
-  const boost = boostOf(mech, Object.keys(POTIONS).find((name) => held(input.carried, name)));
+  // The fight's own potion comes first: Super combat for Robert the Strong is in the same bag as Galvek's Ranging potion.
+  const boost = boostOf(mech, [mech?.boost?.item ?? '', ...Object.keys(POTIONS)].find((name) => held(input.carried, name)));
   // The fight area's own potion raises Attack, Strength and Defence for the whole fight; where it restores prayer, the best boost prayer of each stays on.
-  const raise = (k: 'attack' | 'strength' | 'defence', b: NonNullable<typeof boost>) => Math.floor((input.levels[k] + Math.floor((input.levels[k] * b.percent) / 100) + b.flat)
+  const raise = (k: 'attack' | 'strength' | 'defence' | 'ranged', b: NonNullable<typeof boost>, level = input.levels[k] ?? 1) => Math.floor((level + Math.floor((level * b.percent) / 100) + b.flat)
     * (b.prayers ? openPrayer(k, input.levels, input.quests)?.mult ?? 1 : 1));
   const boosted: FightInput = boost && !mech?.spell ? {
     ...input,
@@ -343,12 +346,14 @@ function rollIn(input: FightInput, strip: boolean): FightEstimate | null {
     : (inp.levels.ranged ?? 1) < bowLevel(foe.name) ? `${ammo!.bow} needs Ranged ${bowLevel(foe.name)}` : undefined;
   if (prayer) assumed.push(`${prayer.name} stays on for the whole fight (${prayer.distance}); it drains 1 prayer point every 3 seconds, and the kit brings prayer potions for what your own points do not cover`);
   const shot = won.filter((part) => part.style === 'rapid');
+  const kinds = mech?.spell ? ['magic'] as const : boost?.only === 'ranged' ? ['ranged'] as const : ['strength', 'attack'] as const;
+  const boosts = boost?.prayers ? [...new Set(kinds.flatMap((kind) => openPrayer(kind, input.levels, input.quests)?.name ?? []))] : [];
   return {
     foe, style: best?.style ?? 'accurate', seconds: cannot ? NEVER : seconds, damage: cannot ? NEVER : blocked ? NONE : damage, food: cannot ? NEVER : blocked ? NONE : food, foodName: inp.food.name,
     hitChance: best?.chance ?? 0, maxHit: best?.max ?? 0, foeHitChance: best?.foeC ?? 0, worstHit: blocked ? 0 : worstHit,
     assumed: [...new Set(assumed)], extra, unmodelled, ...(cannot ?? unprayed ? { cannot: cannot ?? unprayed } : {}),
     ...(casts && !cannot ? { spell: mech!.spell, casts } : {}),
-    ...(ammo ? { ammo } : {}), ...(prayer ? { protect: prayer.name } : {}), ...(input.spare ? { spare: input.spare } : {}), ...(shot.length && !cannot ? { shots: spread(sum('atkMean', shot), sum('atkVar', shot), margin) } : {}),
+    ...(ammo ? { ammo } : {}), ...(prayer ? { protect: prayer.name } : {}), ...(boosts.length ? { boosts } : {}), ...(input.spare ? { spare: input.spare } : {}), ...(shot.length && !cannot ? { shots: spread(sum('atkMean', shot), sum('atkVar', shot), margin) } : {}),
   };
 }
 const NEVER: Range = { low: Infinity, mid: Infinity, high: Infinity };

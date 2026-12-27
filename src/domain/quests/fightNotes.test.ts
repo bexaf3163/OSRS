@@ -17,6 +17,9 @@ it('the line about a boss names the spell, the bow and the prayer of the chosen 
   const horror = lines(withFightNotes(stepById.get('S9-107')!, [fight('Dagannoth (Horror from the Deep)', { spell: 'Earth Bolt' }), fight('Dagannoth Mother', { spell: 'Fire Bolt' })]));
   expect(horror.filter((t) => t.includes('Earth Bolt') && t.includes('Mother'))).toEqual([]);
   expect(horror.some((t) => t.includes('Mother') && t.includes('Cast the bolt spell of her colour.'))).toBe(true);
+  // Her line names the protection prayers already.
+  const prayed = lines(withFightNotes(stepById.get('S9-77')!, [fight('Giant Scarab', { protect: 'Protect from Missiles', boosts: ['Eagle Eye'] })]));
+  expect(prayed.some((t) => t.endsWith('from range. Use Eagle Eye.'))).toBe(true);
   // A plain melee fight changes nothing.
   const step = stepById.get('S9-77')!;
   expect(lines(withFightNotes(step, [fight('Giant Scarab', {})]))).toEqual(lines(step));

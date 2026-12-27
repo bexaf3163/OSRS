@@ -48,10 +48,13 @@ jobs:
           - { mode: Members, segment: 3/5 }
           - { mode: Members, segment: 4/5 }
           - { mode: Members, segment: 5/5 }
+          # Every quest with a fight alone: a boss without a plan stops the player there (2.311.0: Dragon Slayer II, Secrets of the North).
+          - { mode: to its end, fights: members }
     timeout-minutes: 15
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       GATE_SEGMENT: ${{ matrix.segment }}
+      FIGHTS: ${{ matrix.fights }}
       # Recheck every 100th reused training forecast against a fresh one (src/domain/training/methodRates.ts scopedMemo); a scope gap
       # recurs thousands of times a run, and denser checks slow the decisions the budget measures.
       TRAINING_SCOPE_VERIFY: '100'

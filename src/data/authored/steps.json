@@ -26033,6 +26033,13 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Super_combat_potion(4).png"
       },
       {
+        "nameEn": "Ranging potion(4)",
+        "amount": 2,
+        "howToGet": "Buy on the Grand Exchange: one for Vorkath and one for Galvek.",
+        "wikiItemId": 2444,
+        "iconUrl": "https://oldschool.runescape.wiki/images/Ranging_potion(4).png"
+      },
+      {
         "nameEn": "Prayer potion(4)",
         "amount": 4,
         "howToGet": "Buy on the Grand Exchange: protection prayers in every fight.",
@@ -26298,6 +26305,10 @@
             "amount": 2
           },
           {
+            "nameEn": "Ranging potion(4)",
+            "amount": 1
+          },
+          {
             "nameEn": "Prayer potion(4)",
             "amount": 4
           },
@@ -26394,6 +26405,10 @@
           {
             "nameEn": "Super antifire potion(4)",
             "amount": 2
+          },
+          {
+            "nameEn": "Ranging potion(4)",
+            "amount": 1
           },
           {
             "nameEn": "Prayer potion(4)",

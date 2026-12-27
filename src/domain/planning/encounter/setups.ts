@@ -186,7 +186,8 @@ function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceV
   const shoots = !!snapshot.combat?.gear && !!bowIn(snapshot.combat.gear);
   const owns = [...snapshot.player.owned?.items.values() ?? []].some((i) => (i.carried ?? 0) + (i.bank ?? 0) > 0 && shootsOnly(gearPieceByName(i.name)));
   // An owned bow counts like a worn one: with only the worn one compared, the leather and the steel kit replaced each other (Below Ice Mountain).
-  const again = !options.currentOnly && (found.length ? found.every((s) => s.targets.length) && (shoots || found.some((s) => bowIn(s.gear))) : shoots || owns);
+  // So does a kit trained for it that holds a sword: Sulphur blades and a Magic shortbow were equipped in turns (Secrets of the North).
+  const again = !options.currentOnly && (found.length ? found.every((s) => s.targets.length) && (shoots || found.some((s) => bowIn(s.gear) || (owns && s.targets.some((t) => t.skill === 'ranged')))) : shoots || owns);
   return again ? [...found, ...setupsFor(step, snapshot, prices, ironman, { noBow: true, keep: options.keep })] : found;
 }
 
@@ -209,8 +210,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // trains Prayer to it first (The Heart of Darkness: Protect from Melee at 43).
   const questsDone = completedQuests(snapshot);
   // A fight planned with Piety trains Prayer to it once Knight Waves has opened it.
-  const piety = openPrayer('attack', { prayer: 99, defence: 99 }, questsDone)!;
-  const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => Math.max(FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0, FIGHT_MECHANICS[foe.name]?.boost?.prayers === piety.name ? piety.level : 0)));
+  const planned = (['attack', 'ranged'] as const).map((kind) => openPrayer(kind, { prayer: 99, defence: 99 }, questsDone)!);
+  const prayerLevel = Math.max(0, ...stepFightFoes(step).map((foe) => Math.max(FIGHT_MECHANICS[foe.name]?.prayer?.level ?? 0, planned.find((p) => p.name === FIGHT_MECHANICS[foe.name]?.boost?.prayers)?.level ?? 0)));
   // The spell of a fight needs its Magic level the same way: Barbarian Training bought its whole kit at Magic 47 for Earth Wave (70).
   const magicLevel = Math.max(0, ...stepFightFoes(step).map((foe) => ALL_SPELLS.find((s) => s.name === (FIGHT_MECHANICS[foe.name]?.spell ?? FIGHT_MECHANICS[foe.name]?.safespot?.spell))?.level ?? 0));
   const first = [{ skill: 'prayer', level: prayerLevel }, { skill: 'magic', level: magicLevel }, { skill: 'ranged', level: Math.max(0, ...stepFightFoes(step).map((foe) => bowLevel(foe.name))) }].filter((t) => t.level > (observedStats[t.skill as 'prayer' | 'magic' | 'ranged'] ?? 1));
@@ -288,7 +289,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   // A fight cast in the foe's reach (fightMechanics.json spell) changes with Magic, and with Defence against its hits.
   const reach = stepFightFoes(step).every((foe) => FIGHT_MECHANICS[foe.name]?.spell || FIGHT_MECHANICS[foe.name]?.safespot);
   const melee = (stepFightFoes(step).every((foe) => FIGHT_MECHANICS[foe.name]?.bows) ? ['ranged'] : spell ? ['magic'] : reach ? ['magic', 'defence'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
-  const single = !spell && !reach && stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell) ? [...melee, 'magic'] : melee;
+  const some = (way: 'safespot' | 'spell' | 'ammo') => stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.[way]);
+  // Without Ranged, Dragon Slayer II trained Strength to 95 (23 h) for its Hitpoints alone: Galvek is shot with a crossbow.
+  const single = [...melee, ...(!spell && !reach && (some('safespot') || some('spell')) ? ['magic'] : []),
+    ...(!melee.includes('ranged') && some('ammo') ? ['ranged'] : [])];
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.
   const geQuotes = gearMarketPrices(prices), foes = stepFightFoes(step), advised = new Map<string, ReturnType<typeof adviseGear>>();
   const advice = (levels: PlayerStats, reserve = 0) => {

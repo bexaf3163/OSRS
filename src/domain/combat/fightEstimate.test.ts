@@ -460,3 +460,13 @@ it("a worn item that strengthens the hits counts when the step carries it (Efari
   expect(at(["Efaritay's aid"]).hitChance).toBeGreaterThan(at([]).hitChance);
   expect(at(["Efaritay's aid"]).seconds.mid).toBeLessThan(at([]).seconds.mid / 1.1);
 });
+
+it('a crossbow fight drinks its own Ranging potion beside another potion, and counts Eagle Eye', () => {
+  const foe = COMBAT_FOES.find((f) => f.name === 'Galvek')!;
+  const at = (carried: string[], prayer = 70) => estimateFight({ foe, levels: { attack: 75, strength: 75, defence: 75, hitpoints: 80, prayer, magic: 80, ranged: 75 }, weapon: null,
+    neck: null, armour: [], worn: ['Anti-dragon shield'], food: { name: 'Shark', heals: 20 }, carried })!;
+  const potion = at(['Super combat potion(4)', 'Ranging potion(4)']);
+  expect(potion.boosts).toEqual(['Eagle Eye']);
+  expect(potion.seconds.mid).toBeLessThan(at(['Super combat potion(4)']).seconds.mid);
+  expect(at(['Ranging potion(4)'], 40).boosts).toEqual(['Hawk Eye']);
+});
