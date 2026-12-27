@@ -24,8 +24,8 @@ export function TrainingEarners() {
         {rows.map((r) => (
           <li key={r.method.id}>
             <a href={hrefTo.skills(levelById.get(r.skill)?.skill ?? '', r.skill)}><strong>{r.method.name}</strong></a>{' '}
-            <span className="small muted">{title(r.skill)} · about {Math.round(r.net).toLocaleString('en-US')} coins an hour
-              {r.method.xph ? ` · ${Math.round(r.method.xph[0]).toLocaleString('en-US')} XP an hour` : ''}</span>
+            <span className="small muted">{title(r.skill)} · about {Math.round(r.net).toLocaleString('en-US')} coins an hour{r.thin && ', all the exchange buys in that time'}
+              {r.method.xph ? ` · ${[...new Set(r.method.xph.map(Math.round))].map(n => n.toLocaleString('en-US')).join('-')} XP an hour` : ''}</span>
           </li>
         ))}
       </ul>

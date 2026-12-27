@@ -110,7 +110,7 @@ export function membersCheckpoints(observed: PlayerState, needs: ReadonlyMap<str
   return [...rows.filter(earns), ...rows.filter((r) => !earns(r))];
 }
 
-interface TrainingEarner { skill: SkillName; method: TrainingMethod; net: number }
+interface TrainingEarner { skill: SkillName; method: TrainingMethod; net: number; /** The exchange buys only part of an hour's output. */ thin: boolean }
 
 /**
  * Training methods that earn coins for this character now, most coins an hour first (owner, 2026-11-24: the Money page lists them beside the
@@ -127,13 +127,13 @@ export function trainingEarners(observed: PlayerState, market: Market = {}): Tra
       // A thin market takes only a share of an hour's output, as on the Money page (evaluate.ts): the rest of the hour earns nothing.
       const price = m.lootName && m.lootPerHour ? market.prices?.sell(m.lootName) : null;
       const sale = price && absorbs(price, m.lootPerHour! / price.price);
-      const net = full !== null && sale?.plausible === false ? full * ABSORB_SHARE / sale.share! : full;
+      const thin = sale?.plausible === false, net = full !== null && thin ? full * ABSORB_SHARE / sale.share! : full;
       if (rows.has(m.id) || !m.skills.includes(skill) || m.kind !== 'method' || m.from > level || (m.members && observed.mode !== 'members') || net === null || net <= 0) continue;
       if (viewMethod(m, observed, market.prices).status === 'LOCKED') continue;
       // Known coins must buy the first batch; stock the plugin does not report counts as none.
       const kit = requirementCost((m.needs ?? []).flatMap((n) => n.type === 'item' ? [itemRequirement(n)] : []), observed, market.prices, true);
       if (cash !== null && kit !== null && kit > cash) continue;
-      rows.set(m.id, { skill, method: m, net });
+      rows.set(m.id, { skill, method: m, net, thin: !!thin });
     }
   }
   return [...rows.values()].sort((a, b) => b.net - a.net);
