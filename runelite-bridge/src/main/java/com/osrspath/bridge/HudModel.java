@@ -431,8 +431,14 @@ final class HudModel
 	/** A route line as a headline: without its recipe (GuideList.concise) and without the closing full stop. Never cut short: the card wraps it. */
 	static String headlineOf(String line)
 	{
-		String c = GuideList.concise(line);
+		String c = GuideList.concise(firstSentence(line));
 		return c.endsWith(".") && !c.endsWith("..") ? c.substring(0, c.length() - 1).trim() : c;
+	}
+
+	/** "Train thieving to 50: Stealing artefacts." of a line that goes on; the card's lines tell the rest. */
+	static String firstSentence(String line)
+	{
+		return line == null ? "" : line.trim().split("(?<=[a-z0-9)][.!?])\\s+(?=[A-Z])", 2)[0];
 	}
 
 	/** "Then: train Attack to 40". */

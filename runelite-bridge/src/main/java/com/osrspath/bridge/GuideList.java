@@ -173,8 +173,8 @@ final class GuideList
 		return out.toString().replaceAll("\\s+", " ").replaceAll("\\s+([,.;:!?])", "$1").trim();
 	}
 
-	/** One to three words, each with a capital and no digit: a name ("Falador", "Drink From", "Port Sarim"), not a recipe ("3 balls of wool"). */
-	private static final java.util.regex.Pattern NAME = java.util.regex.Pattern.compile("\\p{Lu}[\\p{L}'-]*(?: \\p{Lu}[\\p{L}'-]*){0,2}");
+	/** One to three words, each with a capital and no digit: a name ("Falador", "Drink From", "Port Sarim") or an item's own mark ("Longbow (u)", "(p++)"), not a recipe ("3 balls of wool"). */
+	private static final java.util.regex.Pattern NAME = java.util.regex.Pattern.compile("\\p{Lu}[\\p{L}'-]*(?: \\p{Lu}[\\p{L}'-]*){0,2}|[a-z]\\+{0,2}");
 
 	// ------------------------------------------------------------------------------------------------------------
 	// Stage lines that know the bag. A stage line is the quest's fixed walkthrough text ("buy rope too"), so it cannot know what you already hold. The

@@ -24,6 +24,8 @@ export const UNKNOWN_GOAL_PREFIX = 'goal-unknown:';
 export type TrainingPick = string | {
   methodId: string; untilLevel?: number; goalNeeds?: MethodNeed[]; stockNeeds?: MethodNeed[]; needs: MethodNeed[]; name?: string; where?: string; warning?: string;
   modelled?: boolean;
+  /** The planner's XP an hour, for the time left in the game until it measures its own. */
+  xph?: number;
   /** The spot the engine picked; waypoints - the way in of a spot under the ground, entrance first. */
   spot?: { label: string; x: number; y: number; plane: number; objectNames?: string[]; waypoints?: { x: number; y: number; plane: number; label?: string }[];
     /** The engine's choice at the spot: bank the products (at this bank) or drop them. */ how?: 'bank' | 'drop'; bank?: string };
@@ -93,6 +95,18 @@ export function methodToolNames(step: Pick<Step, 'followsMethod' | 'inGame' | 'b
   return [...names];
 }
 
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** "To cook Tuna", "For regular logs", "For Gemstone Crab": a name keeps its capital. */
+function purposeOf(method: string): string {
+  if (/^(Cook|Make|Cut|Clean|Enchant|Smelt|String|Fletch|Spin|Tan|Fire|Brew|Mix|Craft|Smith|Cast|Catch|Pick|Build) /.test(method)) return `To ${lowerFirst(method)}`;
+  const named = !/^The /.test(method) && (!method.includes(' ') || / [A-Z]/.test(method));
+  return `For ${named ? method : lowerFirst(method)}`;
+}
+
+/** What the player does. Rates and sources stay in the app's description, off the card in the game. */
+const doing = (note = '') => note.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((s) => !/\bWiki\b|\b(rates?|model|counted)\b|XP (an|per) hour|XP\/h/i.test(s)).join(' ');
+
 function requirement(n: MethodNeed, m: RawMethod): StepItemRequirement | null {
   const names = needNames(n);
   const name = names[0];
@@ -102,7 +116,7 @@ function requirement(n: MethodNeed, m: RawMethod): StepItemRequirement | null {
   return {
     nameEn: name,
     amount: n.type === 'item' ? n.count ?? 1 : 1,
-    howToGet: `For ${m.name.charAt(0).toLowerCase()}${m.name.slice(1)}.${shop ? ` ${shop.shopName}, ${shop.location}.` : ''}`,
+    howToGet: `${purposeOf(m.name)}.${shop ? ` Sold at ${shop.shopName.replace(/[.!]+$/, '')}, ${shop.location}.` : ''}`,
     ...(known ? { wikiItemId: known.id, iconUrl: known.iconUrl } : {}),
     ...(names.length > 1 ? { anyOf: names.slice(1) } : {}),
     ...(n.type === 'item' && n.equip ? { equip: true } : {}),
@@ -162,6 +176,10 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
   const along = typeof pick !== 'string' ? pick.along : undefined;
   // One line for the station beside the spot: the catches are processed there before they are banked or dropped.
   const alongLine = along ? `${along.skill === 'cooking' ? 'Cook' : 'Make'} the ${along.products.join(' and ').toLowerCase()} on the ${along.station.label} beside the spot, then ${along.how === 'bank' ? 'bank them' : 'drop them'}: ${along.skill} trains at the same time.` : null;
+  // The first sentence is the card's headline in the game; the place and the method's note follow it.
+  const train = `Train ${goal.skill} to ${phaseTarget}: ${m.name.replace(/^The /, 'the ')}`;
+  const place = m.where && !m.name.includes(m.where) ? ` ${m.where.charAt(0).toUpperCase()}${m.where.slice(1)}.` : '';
+  const phased = (typeof pick === 'object' && pick.untilLevel !== undefined) || goal.skill !== step.followsMethod || ['mining', 'woodcutting', 'ranged', 'magic'].includes(goal.skill);
   const at = chosen ? { x: chosen.x, y: chosen.y, plane: chosen.plane, label: pointLabel(m, chosen.label) } : methodPoint(id);
   return {
     ...step,
@@ -169,19 +187,19 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
     goalItemsRequired: typeof pick !== 'string' && pick.goalNeeds ? pick.goalNeeds.map(n => requirement(n, m)).filter((r): r is StepItemRequirement => r !== null)
       .map(r => ({ ...r, howToGet: 'For the remaining staged training goal (estimate); future preparation may change.' })) : undefined,
     followsMethod: goal.skill,
+    trains: { skill: goal.skill, level: phaseTarget, ...(typeof pick !== 'string' && pick.xph ? { xph: pick.xph } : {}) },
     itemsRequired,
     trainingPhase,
     requirements,
-    ...(typeof pick === 'object' && pick.untilLevel !== undefined || goal.skill !== step.followsMethod || goal.skill === 'mining' || goal.skill === 'woodcutting' || goal.skill === 'ranged' || goal.skill === 'magic' ? {
+    ...(phased ? {
       itemsRecommended, foes: undefined, threats: undefined, pacing: undefined,
       where: m.where, how: `Train ${goal.skill} to ${phaseTarget}: ${m.name}. ${m.note ?? ''}`.trim(),
       // Where the engine chose the spot, the game line states its decision in a few words and the method's note stays in the app's description;
       // without a modelled spot the note is the procedure itself (Camdozaal) and stays in the line.
       quickSteps: [`Bank what you do not need for ${m.name}${itemsRequired.length ? ' and take its supplies' : ''}.`,
-        chosen?.how ? `Train ${goal.skill} to ${phaseTarget}: ${m.name}, ${chosen.how === 'bank' ? `bank at ${chosen.bank ?? 'the nearest bank'}` : 'drop as you go'}.`
-          : `Train ${goal.skill} to ${phaseTarget}${/^(At|By|Next|Near|Anywhere|Wherever)\b/.test(m.where) ? `. ${m.where}` : ` at ${m.where.replace(/^(The|An?)\b/, (w) => w.toLowerCase())}`}. ${m.note ?? ''}`.trim()],
+        [chosen?.how ? `${train}, ${chosen.how === 'bank' ? `bank at ${chosen.bank ?? 'the nearest bank'}` : 'drop as you go'}.` : `${train}.${place} ${doing(m.note)}`.trim(), alongLine].filter(Boolean).join(' ')],
     } : {}),
-    ...(alongLine ? { quickSteps: [...(goal.skill !== step.followsMethod || goal.skill === 'mining' || goal.skill === 'woodcutting' ? [] : step.quickSteps ?? []), alongLine] } : {}),
+    ...(alongLine && !phased ? { quickSteps: [...(step.quickSteps ?? []), alongLine] } : {}),
     // The engine's one safety line for its spot (aggressive NPCs that attack this player) joins the step's own warning.
     ...(typeof pick !== 'string' && pick.warning ? { warning: [step.warning, pick.warning].filter(Boolean).join(' ') } : {}),
     // The static climb contains future places. Once a method is selected, map and plugin use only its point.

@@ -577,10 +577,10 @@ final class StepGuide
 		return g == null || g.getSteps() == null || g.getSteps().isEmpty() ? null : g.getSteps().get(g.getSteps().size() - 1);
 	}
 
-	/** The last item of the step's quick path when everything needed is already collected; otherwise null, the item list is enough. */
+	/** The last line of the step's quick path when nothing is left to collect; otherwise null, the item list is enough. */
 	private static String next(TargetGuide.Guide g, List<ItemLine> items)
 	{
-		if (g == null || g.getSteps() == null || g.getSteps().isEmpty() || items.isEmpty())
+		if (g == null || g.getSteps() == null || g.getSteps().isEmpty())
 		{
 			return null;
 		}

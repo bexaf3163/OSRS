@@ -740,6 +740,32 @@ public class OverlayLayoutTest
 	}
 
 	@Test
+	public void trainingCardsFit() throws IOException
+	{
+		int seen = 0;
+		for (ActiveStepsTest.Sent sent : ActiveStepsTest.all())
+		{
+			ActiveTarget t = sent.target;
+			assertTrue(sent.name, t.prepare() == null);
+			if (!sent.name.endsWith(" / training"))
+			{
+				continue;
+			}
+			seen++;
+			ItemCounts bag = new ItemCounts();
+			t.getGuide().getItems().forEach(i -> bag.add(i.getId() == null ? -1 : i.getId(), ActiveTarget.nameKey(i.getName()), 10_000));
+			TargetNeeds.Pacing p = t.getPacing();
+			HudModel.Card c = HudModel.build(HudModelTest.input(StepGuide.view(t, bag, null, null, 0, 0, 0), HudModelTest.quiet(),
+				new HudModel.Pace(PacingTracker.skillName(p.getSkill()), 40, p.getTargetLevel(), null, false, 123_456, p.getActionName(), "~2.5 h", false, 0.4, false, "")));
+			for (int width : new int[]{LedgerGuide.WIDTH, LedgerGuide.MIN_WIDTH})
+			{
+				assertEquals(sent.name + " " + LAST_WHERE.get(), 0, overflowHud(c, true, false, 1f, width, false, "training-" + p.getSkill() + "-" + width));
+			}
+		}
+		assertEquals(5, seen);
+	}
+
+	@Test
 	public void fightRowsFitTheCard() throws IOException
 	{
 		Set<String> seen = new java.util.HashSet<>();

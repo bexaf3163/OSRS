@@ -278,6 +278,8 @@ export interface Step {
   followsMethod?: string;
   /** Runtime identity of the current training requirements; a later stage must not inherit an earlier preparation refusal/completion. */
   trainingPhase?: string;
+  /** What the chosen method trains now, to which level, and the planner's XP an hour. */
+  trains?: { skill: string; level: number; xph?: number };
   /**
    * Who the step fights in melee: wiki article names (monsters.json). The gear advisor uses them to
    * compare weapons and show a hint on the step. Absent from steps where you fight with a special weapon or magic.

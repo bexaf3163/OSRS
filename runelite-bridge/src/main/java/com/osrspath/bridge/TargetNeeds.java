@@ -1,10 +1,12 @@
 package com.osrspath.bridge;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import lombok.Data;
 import net.runelite.api.Skill;
 
@@ -22,7 +24,8 @@ final class TargetNeeds
 	{
 		/** Melee skills: their action is a defeated enemy, and XP comes for each hit. */
 		static final Set<String> COMBAT = Set.of("attack", "strength", "defence");
-		static final Set<String> SKILLS = Set.of("fishing", "woodcutting", "cooking", "mining", "attack", "strength", "defence");
+		/** Every skill of the game (since protocol 9): a chosen method counts its XP. */
+		static final Set<String> SKILLS = Arrays.stream(Skill.values()).map(s -> s.getName().toLowerCase(Locale.ROOT)).collect(Collectors.toSet());
 
 		private String skill;
 		/** More skills with the same goal, combat only: Strength and Defence after Attack. The one that is growing is shown. */

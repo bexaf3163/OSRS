@@ -90,13 +90,15 @@ export function parseCombatLog(v: unknown): CombatLogState | null {
  * know the new addresses and fields. A plugin without the protocol field is before 2.9: it works (the main addresses are the same), but without the new features.
  * 4 (2.11) — the "What you need" list on the game screen; plugin 2.10 (protocol 3) does not have it.
  * 6 (2.22) — one /prep-plan state snapshot instead of five requests, the preparation plan on the game screen.
+ * 9 (2.312) — a pace of any skill, counted in XP.
  */
-export const APP_PROTOCOL = 8;
+export const APP_PROTOCOL = 9;
 
 /** What an old plugin lacks — for the "update the plugin" warning: what appeared since which protocol. */
 export function missingWithPlugin(protocol: number | null): string[] {
   const p = protocol ?? 1;
   const out: string[] = [];
+  if (p < 9) out.push('the level, XP and time left of every training method on the game screen');
   if (p < 8) out.push('the in-game stages of the longest quests');
   if (p < 6) out.push('a single state snapshot and the preparation plan on the game screen (readiness percent, "do not take now", recovery mode)');
   if (p < 5) out.push('XP, quests and the character name from the game (account sync, profiles, time to the goal)');
@@ -234,7 +236,8 @@ export type ActiveStepPayload = InGameTarget & {
   title: string;
   checklist?: ChecklistPayloadItem[];
   watchItems?: string[];
-  pacing?: StepPacing;
+  /** Since protocol 9 of any skill, counted in XP. */
+  pacing?: Omit<StepPacing, 'skill'> & { skill: string };
   guide?: StepGuidePayload;
   /** The strongest ordinary hit of the step's opponents (wiki): the HUD warns about health below two such hits. */
   maxHit?: number;

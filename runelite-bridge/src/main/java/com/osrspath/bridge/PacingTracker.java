@@ -168,7 +168,7 @@ final class PacingTracker
 			return "✓ Target level reached: " + level + " " + name;
 		}
 		String style = styleOf(skill);
-		String line = s.getActionsLeft() + " " + actionForm(pacing.getActionName(), s.getActionsLeft())
+		String line = String.format(java.util.Locale.ROOT, "%,d ", s.getActionsLeft()) + actionForm(pacing.getActionName(), s.getActionsLeft())
 			+ " to " + level + " " + name + (style == null ? "" : " on " + style);
 		if (s.isAlmost())
 		{
@@ -205,10 +205,16 @@ final class PacingTracker
 		{
 			return "calculating the time...";
 		}
-		long min = Math.round(s.getEtaSeconds() / 60.0);
-		String time = min < 1 ? "<1 min" : "~" + min + " min";
+		String time = time(s.getEtaSeconds());
 		// An estimate from the step's data, not a measurement, and it says so: in combat it does not account for walking between enemies.
 		return s.isEstimated() ? "estimate " + time : time;
+	}
+
+	/** "<1 min", "~93 min", "~2.5 h". */
+	static String time(long seconds)
+	{
+		long min = Math.round(seconds / 60.0);
+		return min < 1 ? "<1 min" : min < 120 ? "~" + min + " min" : "~" + Math.round(min / 6.0) / 10.0 + " h";
 	}
 
 	/** The word form for a number: "shrimp|shrimps". */

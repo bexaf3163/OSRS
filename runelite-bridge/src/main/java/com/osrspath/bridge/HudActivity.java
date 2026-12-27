@@ -148,13 +148,20 @@ final class HudActivity
 			a.status = join(levels, p.getStyle(), p.isMeasured() && p.getEta() != null ? p.getEta() : null);
 		}
 		a.progress = p.getProgress();
-		String eta = p.getEta() == null ? "the time comes after a few kills" : p.getEta() + (p.isMeasured() ? " at your pace" : " (estimate, fighting only)");
-		a.now.add(Line.small(Icon.DOT, p.getActionsLeft() + " " + p.getActions() + " left" + (p.getStyle() == null ? "" : " on " + p.getStyle()) + " · " + eta, Tone.TEXT)
-			.withHint("This phase only: the kills and the fighting time to " + p.getTarget() + " " + p.getSkill()
+		String eta = p.getEta() == null ? "the time comes after a few kills" : p.getEta() + (p.isMeasured() ? " at your pace" : (p.getStyle() != null && !"XP".equals(p.getActions()) ? " (estimate, fighting only)" : " (estimate)"));
+		a.now.add(Line.small(Icon.DOT, String.format(Locale.ROOT, "%,d ", p.getActionsLeft()) + p.getActions() + " left" + (p.getStyle() == null ? "" : " on " + p.getStyle()) + " · " + eta, Tone.TEXT)
+			.withHint("This phase only: what is left and the training time to " + p.getTarget() + " " + p.getSkill()
 				+ ". Walking, banking and later phases are not in it. The app's step page has the whole plan."));
 		if (s != null && s.getFood() != null && !s.isFoodLow())
 		{
 			a.now.add(Line.small(Icon.DOT, s.getFood(), Tone.TEXT));
+		}
+		// "Train fishing to 48: Trout and salmon with fly fishing, drop as you go.": the headline has the goal, this line the way.
+		String way = in.getView().getFinale();
+		if (way != null && way.startsWith("Train ") && way.contains(": "))
+		{
+			int at = way.indexOf(": ") + 2;
+			a.now.add(Line.small(Icon.DOT, Character.toUpperCase(way.charAt(at)) + way.substring(at + 1), Tone.MUTED).withHint(way));
 		}
 		placeLines(a.now, in.getView(), 1);
 	}
@@ -183,9 +190,10 @@ final class HudActivity
 			// Everything for the step is collected: its last action is what is left ("Give everything to Hetty").
 			a.icon = Icon.QUEST;
 			a.headline = headlineOf(v.getNext());
-			if (!GuideList.concise(v.getNext()).equals(v.getNext().trim()))
+			String rest = v.getNext().trim().substring(HudModel.firstSentence(v.getNext()).length()).trim();
+			if (!rest.isEmpty() || !GuideList.concise(v.getNext()).equals(v.getNext().trim()))
 			{
-				a.now.add(Line.small(Icon.DOT, v.getNext(), Tone.MUTED));
+				a.now.add(Line.small(Icon.DOT, rest.isEmpty() ? v.getNext() : rest, Tone.MUTED).withHint(v.getNext()));
 			}
 		}
 		else

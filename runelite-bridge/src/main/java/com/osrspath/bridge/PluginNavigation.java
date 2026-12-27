@@ -682,9 +682,10 @@ final class PluginNavigation
 		{
 			level = known;
 		}
-		boolean xp = p.hasXp();
+		// A real level 1 has 0 XP, as every skill has right after login.
+		boolean xp = p.hasXp() || level == 1;
 		Long eta = xp ? snap.getEtaSeconds() : null;
-		String time = eta == null ? null : Math.round(eta / 60.0) < 1 ? "<1 min" : "~" + Math.round(eta / 60.0) + " min";
+		String time = eta == null ? null : PacingTracker.time(eta);
 		return new HudModel.Pace(PacingTracker.skillName(shown), level, pc.targetLevelOf(shown), PacingTracker.styleOf(shown), switchStyle,
 			xp ? snap.getActionsLeft() : -1, PacingTracker.actionForm(pc.getActionName(), xp ? snap.getActionsLeft() : 2), time, xp && !snap.isEstimated(),
 			xp ? p.progressOf(shown) : 0, done, String.join(", ", goals));

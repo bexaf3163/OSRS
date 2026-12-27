@@ -74,8 +74,9 @@ public final class BridgeServer
 	 * restart RuneLite if it still has plugin 2.10. Grows with the addresses, fields and what the plugin
 	 * does with them. 6 is since 2.22: one /prep-plan state snapshot instead of five requests (step, shopping, bank highlight, gear
 	 * advice, the preparation plan with a readiness percentage); the old addresses remain for an app with protocol 5.
+	 * 9 is since 2.312: a pace of any skill, counted in XP.
 	 */
-	static final int PROTOCOL = 8;
+	static final int PROTOCOL = 9;
 	/** The plugin version, the same as the app it ships with in one exe. */
 	static final String PLUGIN_VERSION = "2.311.0";
 	public static final String HEADER = "X-OSRS-Path";

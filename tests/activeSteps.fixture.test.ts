@@ -10,6 +10,9 @@ import { estimateStepFights } from '../src/domain/combat/fightEstimate';
 import { GAME_SLOT, gearPieceByName } from '../src/domain/combat/gearAdvisor';
 import { SPARE_ROWS } from '../src/domain/combat/spares';
 import { toInGameTarget } from '../src/domain/guide/inGameTarget';
+import { emptyProgress } from '../src/domain/persistence/progress';
+import { buildPlayerState } from '../src/domain/player/playerState';
+import { trackedTraining } from '../src/domain/training/trackedTraining';
 import { withFightNotes } from '../src/domain/quests/fightNotes';
 
 const FILE = new URL('../runelite-bridge/src/test/resources/active-steps.json', import.meta.url);
@@ -35,6 +38,11 @@ function fresh(): string {
     const step = { ...s, itemsRequired: [...(s.itemsRequired ?? []), ...SPARE_ROWS, ...["Black d'hide body", "Black d'hide chaps"].map((nameEn) => ({ nameEn, amount: 1, howToGet: '' }))] };
     const fights = estimateStepFights(step, stats, { equipment, inventory: [], coins: 0, bankCoins: 0 });
     rows.push(JSON.stringify({ step: s.id, branch: 'fights', target: toInGameTarget({ ...withFightNotes(step, fights), itemsRequired: s.itemsRequired }) }));
+  }
+  // A followed skill: the chosen method's text and its pace in XP.
+  const player = buildPlayerState({ mode: 'members', connected: true, stats: { thieving: 50, agility: 60, prayer: 30, hunter: 50, farming: 40 }, progress: emptyProgress(), questsDone: ['Eagles\' Peak', 'Children of the Sun'], gear: null, owned: null });
+  for (const skill of ['thieving', 'agility', 'prayer', 'hunter', 'farming'] as const) {
+    rows.push(JSON.stringify({ step: skill, branch: 'training', target: toInGameTarget(trackedTraining({ skill, mode: 'fast', target: 70 }, player, 'members')!.step) }));
   }
   // A row per target — so the history shows which step changed.
   return `[\n${rows.join(',\n')}\n]\n`;

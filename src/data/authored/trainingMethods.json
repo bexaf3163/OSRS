@@ -1062,7 +1062,7 @@
       "risk": "none",
       "where": "At the Grand Exchange bank: buy plain pizzas and anchovies and add the anchovies to the pizzas there; no fire or range",
       "place": "Grand Exchange",
-      "note": "Adding anchovies to a plain pizza never burns. It can end in profit when anchovy pizzas sell for more than the two parts; the shared model compares current prices.",
+      "note": "Adding anchovies to a plain pizza never burns. It can end in profit when anchovy pizzas sell for more than the two parts; the app compares current prices.",
       "url": "https://oldschool.runescape.wiki/w/Free-to-play_Cooking_training"
     },
     {
@@ -1360,7 +1360,7 @@
       "cost": "profit",
       "risk": "none",
       "where": "The Edgeville or Al Kharid furnace",
-      "note": "Gold rings from 5, necklaces from 6, unstrung amulets from 8, then sapphire (20), emerald (27), ruby (34) and diamond (43) rings, necklaces and amulets. Moulds cost 5 gp at Dommik in Al Kharid or Rommik in Rimmington. The shared model compares owned materials and current prices; profit is not guaranteed.",
+      "note": "Gold rings from 5, necklaces from 6, unstrung amulets from 8, then sapphire (20), emerald (27), ruby (34) and diamond (43) rings, necklaces and amulets. Moulds cost 5 gp at Dommik in Al Kharid or Rommik in Rimmington. The app compares owned materials and current prices; profit is not guaranteed.",
       "url": "https://oldschool.runescape.wiki/w/Free-to-play_Crafting_training",
       "place": "Edgeville"
     },
@@ -1483,7 +1483,7 @@
       "cost": "profit",
       "risk": "none",
       "where": "At the Grand Exchange bank: buy strung amulets, cosmic runes and the elemental runes, and cast by the bank",
-      "note": "Lvl-1 Enchant (7) makes sapphire amulets into amulets of magic, Lvl-2 (27) emerald into defence, Lvl-3 (49) ruby into strength, Lvl-4 (57) diamond into power. Use strung amulets, not (u). The shared model compares the amulet, rune and product prices; the margin moves with the market.",
+      "note": "Lvl-1 Enchant (7) makes sapphire amulets into amulets of magic, Lvl-2 (27) emerald into defence, Lvl-3 (49) ruby into strength, Lvl-4 (57) diamond into power. Use strung amulets: an unstrung one cannot be enchanted. The app compares the amulet, rune and product prices; the margin moves with the market.",
       "url": "https://oldschool.runescape.wiki/w/Free-to-play_Magic_training",
       "place": "Grand Exchange"
     },
@@ -1591,7 +1591,7 @@
       "cost": "profit",
       "risk": "none",
       "where": "At the Grand Exchange bank: buy the items and nature runes, wear a staff of fire, and cast by the bank",
-      "note": "Alch items with a high buy limit (gem necklaces, 18,000 per four hours) whose alch value beats the item and the nature rune. The shared model compares current prices; plate armour has a limit of 125 and is only an occasional bonus.",
+      "note": "Alch items with a high buy limit (gem necklaces, 18,000 per four hours) whose alch value beats the item and the nature rune. The app compares current prices; plate armour has a limit of 125 and is only an occasional bonus.",
       "url": "https://oldschool.runescape.wiki/w/Free-to-play_Magic_training",
       "place": "Grand Exchange"
     },
@@ -2617,7 +2617,7 @@
       "cost": "cost",
       "risk": "none",
       "where": "At the Grand Exchange bank: buy gem-tipped bolts and runes, and cast Enchant Crossbow Bolt on the stack",
-      "note": "Each cast enchants 10 bolts: opal (4), sapphire (7), pearl (24), emerald (27), topaz (29), ruby (49), diamond (57), dragonstone (68), onyx (87). The shared model prices the bolts, the runes or a matching staff, and the enchanted bolts at the exchange; it casts automatically every 3 ticks, and fast manual casting is about 2.75 times quicker. It costs money at most prices.",
+      "note": "Each cast enchants 10 bolts: opal (4), sapphire (7), pearl (24), emerald (27), topaz (29), ruby (49), diamond (57), dragonstone (68), onyx (87). The app prices the bolts, the runes or a matching staff, and the enchanted bolts at the exchange; it casts automatically every 3 ticks, and fast manual casting is about 2.75 times quicker. It costs money at most prices.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training",
       "place": "Grand Exchange"
     },

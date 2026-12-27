@@ -177,7 +177,7 @@ public class PacingTrackerTest
 		ActiveTarget ok = gson.fromJson("{\"stepId\":\"S1-11\",\"pacing\":{\"skill\":\"fishing\",\"targetLevel\":20,"
 			+ "\"targetExp\":4470,\"actionName\":\"shrimp\",\"expPerAction\":10}}", ActiveTarget.class);
 		assertNull(ok.prepare());
-		ActiveTarget badSkill = gson.fromJson("{\"stepId\":\"S1-11\",\"pacing\":{\"skill\":\"magic\",\"targetLevel\":20,"
+		ActiveTarget badSkill = gson.fromJson("{\"stepId\":\"S1-11\",\"pacing\":{\"skill\":\"dancing\",\"targetLevel\":20,"
 			+ "\"targetExp\":4470,\"actionName\":\"x\",\"expPerAction\":10}}", ActiveTarget.class);
 		assertEquals("unknown pacing skill", badSkill.prepare());
 		ActiveTarget zero = gson.fromJson("{\"stepId\":\"S1-11\",\"pacing\":{\"skill\":\"fishing\",\"targetLevel\":20,"

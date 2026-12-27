@@ -1,6 +1,7 @@
 // Cook on the spot (2.80): a gathering method whose catches a processing recipe takes, at a station beside the spot, trains both skills at once
 // (skillingRates.alongRate). The step with both goals takes it when it reaches both goals sooner (methodPick), and says so in one line.
 
+import { stagesForPlugin, toInGameTarget } from '../src/domain/guide/inGameTarget';
 import { describe, expect, it } from 'vitest';
 import { alongRate, gatherRate } from '../src/domain/training/skillingRates';
 import { pickTraining } from '../src/domain/training/methodPick';
@@ -37,8 +38,12 @@ describe('fishing and cooking the same catches at the fire beside the spot', () 
     const pick = pickFor(30, 20);
     expect(typeof pick === 'string' ? null : pick.along?.station.label).toBe('Barbarian Village fire');
     const step = withTrainingMethod(s602, pick);
-    expect(step.quickSteps?.at(-1)).toMatch(/^Cook the trout on the Barbarian Village fire beside the spot, then (drop|bank) them/);
+    expect(step.quickSteps?.at(-1)).toMatch(/^Train fishing to 35: Trout and salmon.* Cook the trout on the Barbarian Village fire beside the spot, then (drop|bank) them/);
     expect(step.inGame?.objectNames).toContain('Fire');
+    // The game counts the XP of any method; before protocol 9 only of 7 skills.
+    const target = toInGameTarget({ ...step, pacing: undefined, trains: { skill: 'hunter', level: 40, xph: 36_000 } })!;
+    expect(target.pacing).toEqual({ skill: 'hunter', targetLevel: 40, targetExp: 37_224, actionName: 'XP', expPerAction: 1, secondsPerAction: 0.1 });
+    expect([stagesForPlugin(target, 8).pacing, stagesForPlugin(target, 9).pacing?.skill]).toEqual([undefined, 'hunter']);
   });
   it('not when cooking alone is faster later (wine from Cooking 35): Fishing 45 / Cooking 40 just fishes', () => {
     const pick = pickFor(45, 40);

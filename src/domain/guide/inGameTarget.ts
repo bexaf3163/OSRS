@@ -1,5 +1,5 @@
 // What the RuneLite plugin shows for a step (guide panel, quest stages, in-game target, auto-completion), built from the shared engines.
-import type { Progress, QuestStageLine, Step, StepBranch } from '../../types';
+import type { PacingSkill, Progress, QuestStageLine, Step, StepBranch } from '../../types';
 import { isClosed } from '../quests/next-step';
 import { parseAmount } from '../items/checklist';
 import { preflightItems } from '../prep/stepItems';
@@ -12,6 +12,7 @@ import { doseKind, doseNames } from '../items/doseKind';
 import { maxHitOf, stepMaxHit, threatKeys } from '../combat/foodAdvice';
 import { foesByLine } from '../quests/fightNotes';
 import { npcSpot, stepPlaces } from '../travel/stepPlaces';
+import { xpForLevel } from '../player/xp';
 import { shortLine } from '../quests/shortText';
 import { bankTiles, banksFor, type BankAccess } from '../travel/banks';
 import type { ActiveStepPayload, StepGuidePayload, StagePayload } from '../../services/runeliteBridge';
@@ -125,9 +126,13 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
 }
 /** The plugin refuses a longer watch list (ActiveTarget.MAX_LIST). */
 export const WATCH_MAX = 64;
+const PACING_SKILLS: readonly string[] = ['fishing', 'woodcutting', 'cooking', 'mining', 'attack', 'strength', 'defence'] satisfies PacingSkill[];
+
 /** A protocol 7 plugin refuses a quest of more than 40 stages: it gets the first 40, as before 2.157.0. */
 export function stagesForPlugin(payload: ActiveStepPayload, protocol: number | null): ActiveStepPayload {
   const stage = payload.guide?.stage;
+  // Before protocol 9 a pace of any other skill makes the plugin refuse the whole step.
+  if ((protocol ?? 0) < 9 && payload.pacing && !PACING_SKILLS.includes(payload.pacing.skill)) return stagesForPlugin({ ...payload, pacing: undefined }, protocol);
   if ((protocol ?? 0) >= 8 || !stage || stage.stages.length <= 40) return payload;
   return { ...payload, guide: { ...payload.guide!, stage: { ...stage, stages: stage.stages.slice(0, 40) } } };
 }
@@ -179,6 +184,8 @@ export function toInGameTarget(step: Step, branch?: StepBranch, extraWatch: stri
   const watch = [...new Set([...own, ...travelWatch])].slice(0, WATCH_MAX);
   if (watch.length) payload.watchItems = watch;
   if (step.pacing) payload.pacing = step.pacing;
+  // A chosen method has no single action to count, so the game counts its XP.
+  else if (step.trains) payload.pacing = { skill: step.trains.skill, targetLevel: step.trains.level, targetExp: xpForLevel(step.trains.level), actionName: 'XP', expPerAction: 1, ...(step.trains.xph ? { secondsPerAction: 3600 / step.trains.xph } : {}) };
   const hit = stepMaxHit(step);
   if (hit) payload.maxHit = hit;
   if (step.useOn?.length) payload.useOn = step.useOn.slice(0, 8);
