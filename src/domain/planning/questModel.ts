@@ -73,7 +73,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
   const graph = questGraph(facts.map(q => ({ id: q.id, requires: q.requirements.quests })));
   const byId = new Map(facts.map(q => [q.id, q])), byStep = new Map(steps.map(step => [step.id, step]));
   // What finishing each quest gives, with the level it needs itself in the skills it gives XP in.
-  const gifts = facts.map(q => ({ id: q.id, effects: effectsOf(q).filter(effect => effect.kind === 'quest' || effect.kind === 'xp').map(effect => {
+  const gifts = facts.map(q => ({ id: q.id, effects: effectsOf(q).map(effect => {
     const skill = effect.kind === 'xp' ? effect.skill : '';
     return { effect, skill, need: q.requirements.skills[skill] ?? 0 };
   }) }));
@@ -227,7 +227,8 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
     const targets = viaMelee(maximum, s => levelOf(snapshot.player, s) ?? level(projection, s));
     // Every order finishes these quests, so training left for later may use what they open and the XP they give before the level is
     // needed. Counted at today's spots, a 30 min quest before Perilous Moons (the Sulphur Naguas) looked 26 h slower.
-    // The XP of every skill counts: Slayer after Haunted Mine's Strength XP looked 21 h faster than Slayer before it.
+    // The XP of every skill and the coins count too: Slayer after Haunted Mine's Strength XP looked 21 h faster than before it, and
+    // Ranged 15 h faster after the 20,000 coins of Olaf's Quest, which buy a better bow.
     const opened = projectSuccess(projection, gifts.flatMap(gift => projection.completed.has(gift.id) ? []
       : gift.effects.flatMap(({ effect, skill, need }) => (need < (targets[skill] ?? 100) ? [effect] : []))));
     const from = attackFirst(opened, targets, level(projection, 'attack'));
