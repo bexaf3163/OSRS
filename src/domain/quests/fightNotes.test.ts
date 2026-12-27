@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import type { Step } from '../../types';
 import { stepById } from '../../data';
 import type { FightEstimate } from '../combat/fightEstimate';
+import { toInGameTarget } from '../guide/inGameTarget';
 import { withFightNotes } from './fightNotes';
 
 const fight = (name: string, how: Partial<FightEstimate>) => ({ foe: { name }, ...how }) as FightEstimate;
@@ -19,4 +20,12 @@ it('the line about a boss names the spell, the bow and the prayer of the chosen 
   // A plain melee fight changes nothing.
   const step = stepById.get('S9-77')!;
   expect(lines(withFightNotes(step, [fight('Giant Scarab', {})]))).toEqual(lines(step));
+});
+
+it('the game warns to eat on the line of the boss, not through the whole quest', () => {
+  const target = toInGameTarget(stepById.get('S9-77')!)!;
+  const hits = target.guide!.stage!.stages.flatMap((s) => s.steps).filter((l) => l.mh);
+  expect(new Set(hits.map((l) => l.mh))).toEqual(new Set([20]));
+  expect(hits.every((l) => l.t!.startsWith('Kill the Giant Scarab'))).toBe(true);
+  expect(target.maxHit).toBeUndefined();
 });

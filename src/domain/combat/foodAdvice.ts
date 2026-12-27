@@ -31,9 +31,12 @@ export function typicalHit(t: Threat): { typical: number; worst: number; exclude
   return { typical, worst, excluded: t.hits.find(isUnprotected) ?? null };
 }
 
-/** The strongest usual hit of the step's opponents for the HUD; 0 means the step has no opponents with wiki data. */
+/** The strongest usual hit of these opponents, for the game's eat warning on their quest line; undefined without one. */
+export const maxHitOf = (names: readonly string[]) => (names.length ? Math.max(...names.map((k) => typicalHit(threatOf(k)!).typical)) : undefined);
+
+/** The same for a whole step, only from the table: a quest of 40 lines is not warned about its last boss all the way. 0 means none. */
 export function stepMaxHit(step: Pick<Step, 'foes' | 'threats'>): number {
-  return Math.max(0, ...threatKeys(step).map((k) => typicalHit(threatOf(k)!).typical));
+  return Math.max(0, ...threatKeys(step).filter((k) => THREATS[k]).map((k) => typicalHit(THREATS[k]).typical));
 }
 
 export interface FoodView {
@@ -56,7 +59,8 @@ export function viewThreat(key: string, hp: number | undefined): FoodView {
   return {
     key, threat, typical, worst, excluded,
     everySeconds: Math.round(threat.speedTicks * 0.6 * 10) / 10,
-    eatBelow: typical * 2,
+    // A boss that takes most of the health in one hit: from half a hit missing, not from more health than there is.
+    eatBelow: hp ? Math.min(typical * 2, Math.max(1, Math.ceil(hp - typical / 2))) : typical * 2,
     survives: hp ? Math.max(0, Math.ceil(hp / typical) - 1) : null,
   };
 }

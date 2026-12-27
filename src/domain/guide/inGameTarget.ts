@@ -9,7 +9,8 @@ import { methodToolNames } from '../training/methodStep';
 import { routeTrigger } from '../prep/carryover';
 import { alternativesOf, toolFamilyOf } from '../items/toolTiers';
 import { doseKind, doseNames } from '../items/doseKind';
-import { stepMaxHit } from '../combat/foodAdvice';
+import { maxHitOf, stepMaxHit, threatKeys } from '../combat/foodAdvice';
+import { foesByLine } from '../quests/fightNotes';
 import { npcSpot, stepPlaces } from '../travel/stepPlaces';
 import { shortLine } from '../quests/shortText';
 import { bankTiles, banksFor, type BankAccess } from '../travel/banks';
@@ -75,6 +76,8 @@ function banksOf(stages: StagePayload['stages'], who: BankAccess) {
 export function stagePayload(step: Step, places: StepGuidePayload['places'], who: BankAccess = {}): StagePayload | undefined {
   const qs = step.questStages;
   if (!qs || !qs.stages.length) return undefined;
+  const about = foesByLine(step, threatKeys(step));
+  const hitOf = (l: { t: string; mh?: number }) => { const mh = l.mh ?? maxHitOf(about(l.t)); return mh ? { mh } : {}; };
   const stages: StagePayload['stages'] = [];
   for (const st of [...qs.stages].sort((a, b) => a.at - b.at).slice(0, 80)) {
     let go: number | undefined;
@@ -98,7 +101,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
       }
     }
     stages.push({
-      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...(l.at ? { x: l.at[0], y: l.at[1], plane: l.at[2] } : {}), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...(l.hl ? { hl: l.hl } : {}), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...(l.mh ? { mh: l.mh } : {}) })), ...(go !== undefined ? { go } : {}),
+      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...(l.at ? { x: l.at[0], y: l.at[1], plane: l.at[2] } : {}), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...(l.hl ? { hl: l.hl } : {}), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l) })), ...(go !== undefined ? { go } : {}),
       ...(st.items ? { items: st.items.slice(0, 12).map((i) => ({ ...i })) } : {}),
     });
   }

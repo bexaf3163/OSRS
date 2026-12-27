@@ -703,7 +703,8 @@ final class PluginNavigation
 	 */
 	static String healthLine(int hp, int hpMax, Integer maxHit)
 	{
-		if (maxHit == null || hp <= 0 || hpMax <= 0 || hp >= 2 * maxHit)
+		// A boss that takes most of the health in one hit: from half a hit missing, not at full health.
+		if (maxHit == null || hp <= 0 || hpMax <= 0 || hp >= Math.min(2 * maxHit, hpMax - maxHit / 2))
 		{
 			return null;
 		}

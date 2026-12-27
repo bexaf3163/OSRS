@@ -17,6 +17,7 @@ public class HealthLineTest
 	{
 		assertNull(PluginNavigation.healthLine(40, 40, 10));
 		assertNull("exactly two hits is still early", PluginNavigation.healthLine(20, 40, 10));
+		assertNull("full health against a boss that hits 40", PluginNavigation.healthLine(66, 66, 40));
 		assertNull("hit unknown", PluginNavigation.healthLine(5, 40, null));
 		assertNull("not in the game", PluginNavigation.healthLine(0, 0, 10));
 	}
