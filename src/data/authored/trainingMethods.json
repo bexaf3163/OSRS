@@ -113,6 +113,7 @@
     },
     {
       "id": "wc-oak-p2p",
+      "clicks": { "objects": ["Oak tree"] },
       "skill": "woodcutting",
       "from": 15,
       "to": 35,
@@ -205,6 +206,7 @@
     },
     {
       "id": "fi-shrimp",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 1,
       "to": 20,
@@ -231,6 +233,7 @@
     },
     {
       "id": "fi-bait",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 5,
       "to": 20,
@@ -260,6 +263,7 @@
     },
     {
       "id": "fi-fly",
+      "clicks": { "npcs": ["Rod Fishing spot"] },
       "skill": "fishing",
       "from": 20,
       "to": null,
@@ -291,6 +295,7 @@
     },
     {
       "id": "fi-lobster",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 40,
       "to": 50,
@@ -315,6 +320,7 @@
     },
     {
       "id": "fi-harpoon",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 35,
       "to": 99,
@@ -339,6 +345,7 @@
     },
     {
       "id": "fi-monk",
+      "clicks": { "npcs": ["Fishing spot"] },
       "perHour": { "makes": [{ "name": "Raw monkfish", "qty": 298 }] },
       "xpa": 120,
       "act": "monkfish|monkfish",
@@ -370,6 +377,7 @@
     },
     {
       "id": "fi-karambwan",
+      "clicks": { "npcs": ["Fishing spot"] },
       "xpa": 50,
       "act": "karambwan|karambwans",
       "skill": "fishing",
@@ -462,6 +470,7 @@
     },
     {
       "id": "mi-motherlode",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "xpa": 60,
       "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Coal", "qty": 209 }] },
@@ -490,6 +499,7 @@
     },
     {
       "id": "mi-motherlode-40",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "xpa": 60,
       "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Gold ore", "qty": 26 }, { "name": "Coal", "qty": 218 }] },
@@ -518,6 +528,7 @@
     },
     {
       "id": "mi-motherlode-50",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "xpa": 60,
       "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Gold ore", "qty": 61 }, { "name": "Coal", "qty": 294 }] },
@@ -546,6 +557,7 @@
     },
     {
       "id": "mi-motherlode-61",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "xpa": 60,
       "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Mithril ore", "qty": 88 }, { "name": "Gold ore", "qty": 90 }, { "name": "Coal", "qty": 289 }] },
@@ -574,6 +586,7 @@
     },
     {
       "id": "mi-motherlode-70",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "xpa": 60,
       "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Adamantite ore", "qty": 22 }, { "name": "Mithril ore", "qty": 123 }, { "name": "Gold ore", "qty": 125 }, { "name": "Coal", "qty": 285 }] },
@@ -602,6 +615,7 @@
     },
     {
       "id": "mi-motherlode-80",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "xpa": 60,
       "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Adamantite ore", "qty": 58 }, { "name": "Mithril ore", "qty": 153 }, { "name": "Gold ore", "qty": 151 }, { "name": "Coal", "qty": 256 }] },
@@ -630,6 +644,7 @@
     },
     {
       "id": "mi-motherlode-90",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "xpa": 60,
       "act": "pay-dirt|pay-dirt",
       "perHour": { "makes": [{ "name": "Runite ore", "qty": 11 }, { "name": "Adamantite ore", "qty": 104 }, { "name": "Mithril ore", "qty": 188 }, { "name": "Gold ore", "qty": 178 }, { "name": "Coal", "qty": 229 }] },
@@ -658,6 +673,7 @@
     },
     {
       "id": "mi-granite",
+      "clicks": { "objects": ["Granite rocks"] },
       "skill": "mining",
       "from": 45,
       "to": null,
@@ -680,6 +696,7 @@
     },
     {
       "id": "ag-gnome",
+      "clicks": { "objects": ["Log balance", "Obstacle net", "Tree branch", "Balancing rope", "Obstacle pipe"] },
       "skill": "agility",
       "from": 1,
       "to": 20,
@@ -699,6 +716,7 @@
     },
     {
       "id": "ag-alkharid",
+      "clicks": { "objects": ["Rough wall", "Tightrope", "Cable", "Zip line", "Tropical tree", "Roof top beams", "Gap"] },
       "xpa": 216,
       "act": "lap|laps",
       "skill": "agility",
@@ -752,6 +770,7 @@
     },
     {
       "id": "ag-canifis",
+      "clicks": { "objects": ["Tall tree", "Gap", "Pole-vault"] },
       "xpa": 240,
       "act": "lap|laps",
       "skill": "agility",
@@ -784,6 +803,7 @@
     },
     {
       "id": "ag-falador",
+      "clicks": { "objects": ["Rough wall", "Tightrope", "Hand holds", "Gap", "Ledge", "Edge"] },
       "xpa": 586,
       "act": "lap|laps",
       "skill": "agility",
@@ -812,6 +832,7 @@
     },
     {
       "id": "ag-seers",
+      "clicks": { "objects": ["Wall", "Gap", "Tightrope", "Edge"] },
       "xpa": 570,
       "act": "lap|laps",
       "perHour": { "makes": [{ "name": "Amylase crystal", "qty": 124 }] },
@@ -841,6 +862,7 @@
     },
     {
       "id": "ag-pollnivneach",
+      "clicks": { "objects": ["Basket", "Market stall", "Banner", "Gap", "Tree", "Rough wall", "Monkeybars", "Drying line"] },
       "xpa": 890,
       "act": "lap|laps",
       "perHour": { "makes": [{ "name": "Amylase crystal", "qty": 135 }] },
@@ -870,6 +892,7 @@
     },
     {
       "id": "ag-rellekka",
+      "clicks": { "objects": ["Rough wall", "Gap", "Tightrope", "Pile of fish"] },
       "xpa": 780,
       "act": "lap|laps",
       "skill": "agility",
@@ -898,6 +921,7 @@
     },
     {
       "id": "ag-ardougne",
+      "clicks": { "objects": ["Wooden Beams", "Gap", "Plank", "Steep roof"] },
       "xpa": 889,
       "act": "lap|laps",
       "perHour": { "makes": [{ "name": "Amylase crystal", "qty": 171 }] },
@@ -1167,6 +1191,7 @@
     },
     {
       "id": "sm-bronze-items",
+      "clicks": { "objects": ["Anvil"] },
       "skill": "smithing",
       "from": 1,
       "to": 18,
@@ -1192,6 +1217,7 @@
     },
     {
       "id": "sm-bronze",
+      "clicks": { "objects": ["Anvil"] },
       "skill": "smithing",
       "from": 18,
       "to": 33,
@@ -1214,6 +1240,7 @@
     },
     {
       "id": "sm-iron",
+      "clicks": { "objects": ["Anvil"] },
       "skill": "smithing",
       "from": 15,
       "to": 48,
@@ -1235,6 +1262,7 @@
     },
     {
       "id": "sm-steel",
+      "clicks": { "objects": ["Anvil"] },
       "skill": "smithing",
       "from": 30,
       "to": 68,
@@ -1256,6 +1284,7 @@
     },
     {
       "id": "sm-mithril",
+      "clicks": { "objects": ["Anvil"] },
       "skill": "smithing",
       "from": 50,
       "to": 88,
@@ -1277,6 +1306,7 @@
     },
     {
       "id": "sm-adamant",
+      "clicks": { "objects": ["Anvil"] },
       "skill": "smithing",
       "from": 70,
       "to": null,
@@ -1347,6 +1377,7 @@
     },
     {
       "id": "cr-gold",
+      "clicks": { "objects": ["Furnace"] },
       "skill": "crafting",
       "from": 5,
       "to": null,
@@ -1632,6 +1663,7 @@
     },
     {
       "id": "pr-camdozaal",
+      "clicks": { "objects": ["Preparation Table", "Altar"] },
       "skill": "prayer",
       "from": 1,
       "to": 99,
@@ -1673,6 +1705,7 @@
     },
     {
       "id": "rc-air",
+      "clicks": { "objects": ["Mysterious ruins", "Altar"] },
       "skill": "runecraft",
       "from": 1,
       "to": 9,
@@ -1706,6 +1739,7 @@
     },
     {
       "id": "rc-earth",
+      "clicks": { "objects": ["Mysterious ruins", "Altar"] },
       "skill": "runecraft",
       "from": 9,
       "to": 14,
@@ -1739,6 +1773,7 @@
     },
     {
       "id": "rc-fire",
+      "clicks": { "objects": ["Mysterious ruins", "Altar"] },
       "skill": "runecraft",
       "from": 14,
       "to": 20,
@@ -1772,6 +1807,7 @@
     },
     {
       "id": "rc-body",
+      "clicks": { "objects": ["Mysterious ruins", "Altar"] },
       "skill": "runecraft",
       "from": 20,
       "to": 99,
@@ -1805,6 +1841,7 @@
     },
     {
       "id": "rc-gotr",
+      "clicks": { "npcs": ["The Great Guardian"] },
       "skill": "runecraft",
       "from": 27,
       "to": 50,
@@ -1834,6 +1871,7 @@
     },
     {
       "id": "rc-gotr-50",
+      "clicks": { "npcs": ["The Great Guardian"] },
       "skill": "runecraft",
       "from": 50,
       "to": 75,
@@ -1863,6 +1901,7 @@
     },
     {
       "id": "rc-gotr-75",
+      "clicks": { "npcs": ["The Great Guardian"] },
       "skill": "runecraft",
       "from": 75,
       "to": 85,
@@ -1892,6 +1931,7 @@
     },
     {
       "id": "rc-gotr-85",
+      "clicks": { "npcs": ["The Great Guardian"] },
       "skill": "runecraft",
       "from": 85,
       "to": 99,
@@ -1921,6 +1961,7 @@
     },
     {
       "id": "rc-lava",
+      "clicks": { "objects": ["Mysterious ruins", "Altar"] },
       "perHour": { "uses": [{ "name": "Pure essence", "qty": 4040 }, { "name": "Earth rune", "qty": 4040 }, { "name": "Earth talisman", "qty": 155 }, { "name": "Binding necklace", "qty": 10 }], "makes": [{ "name": "Lava rune", "qty": 4040 }] },
       "skill": "runecraft",
       "from": 23,
@@ -1969,6 +2010,7 @@
     },
     {
       "id": "fi-barb",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 48,
       "to": 58,
@@ -2010,6 +2052,7 @@
     },
     {
       "id": "fi-barb-58",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 58,
       "to": 70,
@@ -2051,6 +2094,7 @@
     },
     {
       "id": "fi-barb-70",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 70,
       "to": 80,
@@ -2092,6 +2136,7 @@
     },
     {
       "id": "fi-barb-80",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 80,
       "to": 90,
@@ -2133,6 +2178,7 @@
     },
     {
       "id": "fi-barb-90",
+      "clicks": { "npcs": ["Fishing spot"] },
       "skill": "fishing",
       "from": 90,
       "to": 99,
@@ -2174,6 +2220,7 @@
     },
     {
       "id": "fi-tempoross",
+      "clicks": { "npcs": ["Fishing spot", "Ammunition crate"], "objects": ["Ammunition crate"] },
       "skill": "fishing",
       "from": 35,
       "to": 70,
@@ -2205,6 +2252,7 @@
     },
     {
       "id": "fi-tempoross-70",
+      "clicks": { "npcs": ["Fishing spot", "Ammunition crate"], "objects": ["Ammunition crate"] },
       "skill": "fishing",
       "from": 70,
       "to": 80,
@@ -2236,6 +2284,7 @@
     },
     {
       "id": "fi-tempoross-80",
+      "clicks": { "npcs": ["Fishing spot", "Ammunition crate"], "objects": ["Ammunition crate"] },
       "skill": "fishing",
       "from": 80,
       "to": 90,
@@ -2267,6 +2316,7 @@
     },
     {
       "id": "fi-tempoross-90",
+      "clicks": { "npcs": ["Fishing spot", "Ammunition crate"], "objects": ["Ammunition crate"] },
       "skill": "fishing",
       "from": 90,
       "to": 99,
@@ -2298,6 +2348,7 @@
     },
     {
       "id": "fm-wintertodt",
+      "clicks": { "objects": ["Brazier", "Burning brazier", "Bruma roots"] },
       "skill": "firemaking",
       "from": 50,
       "to": 60,
@@ -2331,6 +2382,7 @@
     },
     {
       "id": "fm-wintertodt-60",
+      "clicks": { "objects": ["Brazier", "Burning brazier", "Bruma roots"] },
       "skill": "firemaking",
       "from": 60,
       "to": 70,
@@ -2364,6 +2416,7 @@
     },
     {
       "id": "fm-wintertodt-70",
+      "clicks": { "objects": ["Brazier", "Burning brazier", "Bruma roots"] },
       "skill": "firemaking",
       "from": 70,
       "to": 80,
@@ -2397,6 +2450,7 @@
     },
     {
       "id": "fm-wintertodt-80",
+      "clicks": { "objects": ["Brazier", "Burning brazier", "Bruma roots"] },
       "skill": "firemaking",
       "from": 80,
       "to": 90,
@@ -2430,6 +2484,7 @@
     },
     {
       "id": "fm-wintertodt-90",
+      "clicks": { "objects": ["Brazier", "Burning brazier", "Bruma roots"] },
       "skill": "firemaking",
       "from": 90,
       "to": 99,
@@ -2463,6 +2518,7 @@
     },
     {
       "id": "sm-foundry",
+      "clicks": { "npcs": ["Kovac"], "objects": ["Trip hammer", "Grindstone", "Polishing wheel", "Mould jig (Setup)", "Crucible (empty)", "Crucible (full)"] },
       "perHour": { "coins": 195840, "uses": [{ "name": "Bronze bar", "qty": 144 }, { "name": "Iron bar", "qty": 304 }] },
       "skill": "smithing",
       "from": 15,
@@ -2499,6 +2555,7 @@
     },
     {
       "id": "sm-foundry-30",
+      "clicks": { "npcs": ["Kovac"], "objects": ["Trip hammer", "Grindstone", "Polishing wheel", "Mould jig (Setup)", "Crucible (empty)", "Crucible (full)"] },
       "perHour": { "coins": 267840, "uses": [{ "name": "Iron bar", "qty": 224 }, { "name": "Steel bar", "qty": 224 }] },
       "skill": "smithing",
       "from": 30,
@@ -2535,6 +2592,7 @@
     },
     {
       "id": "sm-foundry-50",
+      "clicks": { "npcs": ["Kovac"], "objects": ["Trip hammer", "Grindstone", "Polishing wheel", "Mould jig (Setup)", "Crucible (empty)", "Crucible (full)"] },
       "perHour": { "coins": 329280, "uses": [{ "name": "Steel bar", "qty": 196 }, { "name": "Mithril bar", "qty": 196 }] },
       "skill": "smithing",
       "from": 50,
@@ -2571,6 +2629,7 @@
     },
     {
       "id": "sm-foundry-70",
+      "clicks": { "npcs": ["Kovac"], "objects": ["Trip hammer", "Grindstone", "Polishing wheel", "Mould jig (Setup)", "Crucible (empty)", "Crucible (full)"] },
       "skill": "smithing",
       "from": 70,
       "to": 99,
@@ -3221,12 +3280,12 @@
       "effort": "afk", "cost": "cost", "risk": "none", "where": "Tlati Rainforest",
       "note": "An idle Ranged method (OSRS Wiki Gemstone Crab): the crab has endless health and no defence and burrows every 10 minutes. XP follows your own damage at 87.5% of the usual rate; darts are similar, and a yew or magic shortbow with rune arrows matches adamant darts.",
       "url": "https://oldschool.runescape.wiki/w/Gemstone_Crab", "place": "Tlati Rainforest" },
-    { "id": "me-nagua", "skill": ["attack", "strength", "defence"], "from": 55, "to": 75, "name": "Sulphur Naguas (Neypotzli)", "members": true,
+    { "id": "me-nagua", "clicks": { "npcs": ["Sulphur Nagua"] }, "skill": ["attack", "strength", "defence"], "from": 55, "to": 75, "name": "Sulphur Naguas (Neypotzli)", "members": true,
       "needs": [{ "type": "quest", "quest": "Perilous Moons" }, { "type": "skill", "skill": "slayer", "min": 48 }, { "type": "skill", "skill": "prayer", "min": 43 }, { "type": "item", "name": "Sulphur blades", "equip": true }],
       "xph": [67500, 130000], "effort": "medium", "cost": "free", "risk": "low", "where": "Neypotzli, under Cam Torum", "place": "Neypotzli",
       "note": "Perilous Moons (with 48 Slayer) opens Neypotzli. A double-hitting weapon beats their negative armour: about 75,000 XP an hour at 60 Strength with dual macuahuitl, roughly 10% less (67,500) with the sulphur blades planned here, and up to 130,000 at 75 with the Blood Moon set and Piety (OSRS Wiki, checked 2026-12-20). Moonlight potions are made inside; the noted ore and rune drops are a bonus not counted here.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Melee_training" },
-    { "id": "me-monkey", "skill": ["attack", "strength", "defence"], "from": 75, "to": null, "name": "Maniacal monkeys with Hallowfell", "members": true,
+    { "id": "me-monkey", "clicks": { "npcs": ["Maniacal monkey"] }, "skill": ["attack", "strength", "defence"], "from": 75, "to": null, "name": "Maniacal monkeys with Hallowfell", "members": true,
       "needs": [{ "type": "quest", "quest": "Monkey Madness II" }, { "type": "skill", "skill": "prayer", "min": 43 }, { "type": "item", "name": "Hallowfell", "equip": true }],
       "xph": [200000, 300000], "effort": "low", "cost": "free", "risk": "low", "where": "Kruk's Dungeon on Ape Atoll", "place": "Kruk's Dungeon",
       "note": "Monkey Madness II opens Kruk's Dungeon. Use Protect from Melee and stack the monkeys; their prayer potion drops keep the prayers up. The Wiki expects 200,000 XP an hour or more, and 300,000 with top Strength gear.",
@@ -3246,7 +3305,7 @@
       "xph": [104100, 113200], "effort": "medium", "cost": "free", "risk": "none", "where": "The Void Knights' Outpost, by boat from the squire on the Port Sarim docks", "place": "Void Knights' Outpost Bank",
       "note": "Fight with your ranged weapon in the veteran games, then spend commendation points on Ranged XP 100 at a time for 10% more. The Wiki counts 26 games an hour and 40,000 XP an hour from the pests themselves. Combat Achievements tiers give 1 to 3 more points a game, which this rate leaves out.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Ranged_training" },
-    { "id": "ra-chin", "skill": "ranged", "from": 45, "to": null, "name": "Chinning maniacal monkeys", "members": true,
+    { "id": "ra-chin", "clicks": { "npcs": ["Maniacal monkey"] }, "skill": "ranged", "from": 45, "to": null, "name": "Chinning maniacal monkeys", "members": true,
       "needs": [{ "type": "quest", "quest": "Monkey Madness II" }, { "type": "skill", "skill": "prayer", "min": 43 }, { "type": "item", "name": "Chinchompa", "count": 1866, "equip": true }],
       "perHour": { "uses": [{ "name": "Chinchompa", "qty": 1866 }] },
       "xph": [290000, 470000], "effort": "high", "cost": "cost", "risk": "low", "where": "Kruk's Dungeon on Ape Atoll", "place": "Kruk's Dungeon",
@@ -3260,6 +3319,7 @@
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Magic_training" },
     {
       "id": "th-man",
+      "clicks": { "npcs": ["Man", "Woman"] },
       "skill": "thieving",
       "from": 1,
       "to": 5,
@@ -3281,6 +3341,7 @@
     },
     {
       "id": "th-bakery",
+      "clicks": { "objects": ["Baker's stall", "Bakery stall"] },
       "perHour": {},
       "skill": "thieving",
       "from": 5,
@@ -3302,6 +3363,7 @@
     },
     {
       "id": "th-fruit",
+      "clicks": { "objects": ["Fruit Stall"] },
       "perHour": {},
       "skill": "thieving",
       "from": 25,
@@ -3331,6 +3393,7 @@
     },
     {
       "id": "th-blackjack",
+      "clicks": { "npcs": ["Bandit", "Menaphite Thug"] },
       "perHour": { "coins": 43000 },
       "skill": "thieving",
       "from": 45,
@@ -3682,6 +3745,7 @@
     },
     {
       "id": "fa-tithe",
+      "clicks": { "npcs": ["Farmer Gricoller"], "objects": ["Tithe patch"] },
       "skill": "farming",
       "from": 34,
       "to": 54,
@@ -3708,6 +3772,7 @@
     },
     {
       "id": "fa-tithe-54",
+      "clicks": { "npcs": ["Farmer Gricoller"], "objects": ["Tithe patch"] },
       "skill": "farming",
       "from": 54,
       "to": 74,
@@ -3734,6 +3799,7 @@
     },
     {
       "id": "fa-tithe-74",
+      "clicks": { "npcs": ["Farmer Gricoller"], "objects": ["Tithe patch"] },
       "skill": "farming",
       "from": 74,
       "to": null,
@@ -3856,6 +3922,7 @@
     },
     {
       "id": "pr-gilded",
+      "clicks": { "objects": ["Altar"] },
       "skill": "prayer",
       "from": 1,
       "to": 99,
@@ -3871,12 +3938,13 @@
       "note": "Buy noted bones, unnote them at Phials in the Rimmington General Store for 5 coins each, enter a house party host's house and use each bone on the gilded altar by hand. The altar gives 350% of the burying XP, and the wiki guide's pace is 2,550 bones an hour with banking, about 643,000 XP an hour with dragon bones.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Prayer_training"
     },
-    { "id": "pr-libation", "skill": "prayer", "from": 30, "to": 99, "name": "Libation bowl at the Teomat", "members": true, "needs": [], "act": "bone|bones",
+    { "id": "pr-libation", "clicks": { "objects": ["Exposed altar", "Libation bowl"] }, "skill": "prayer", "from": 30, "to": 99, "name": "Libation bowl at the Teomat", "members": true, "needs": [], "act": "bone|bones",
       "effort": "high", "cost": "cost", "risk": "none", "where": "The Teomat in Varlamore: the exposed altar, Virilis and the libation bowl", "place": "Teomat",
       "note": "Un-note bones at Virilis (10 coins each), bless them at the exposed altar, break them into blessed bone shards with a chisel and offer the shards at the libation bowl filled with blessed sunfire wine (6 XP a shard). One jug serves 400 shards and takes 2 sunfire splinters. The Wiki's pace is 1,700 bones an hour; recharge Prayer at the Shrine of Ralos.",
       "url": "https://oldschool.runescape.wiki/w/Pay-to-play_Prayer_training" },
     {
       "id": "pr-chaos",
+      "clicks": { "objects": ["Chaos altar"] },
       "skill": "prayer",
       "from": 1,
       "to": 99,
@@ -3893,6 +3961,7 @@
     },
     {
       "id": "pr-heads",
+      "clicks": { "objects": ["Dark Altar"] },
       "skill": "prayer",
       "from": 1,
       "to": 99,
@@ -3913,6 +3982,7 @@
     },
     {
       "id": "sm-smelting",
+      "clicks": { "objects": ["Furnace"] },
       "skill": "smithing",
       "from": 1,
       "to": null,
@@ -3948,7 +4018,7 @@
       ]
     },
     {
-      "id": "sl-mazchna", "skill": ["slayer"], "from": 1, "to": null, "name": "Mazchna's Slayer tasks", "members": true,
+      "id": "sl-mazchna", "clicks": { "npcs": ["Mazchna"] }, "skill": ["slayer"], "from": 1, "to": null, "name": "Mazchna's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 20 }, { "type": "quest", "quest": "Priest in Peril" }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Mazchna in Canifis gives the task; kill the assigned monsters in melee",
@@ -3956,7 +4026,7 @@
       "url": "https://oldschool.runescape.wiki/w/Mazchna/Slayer_assignments", "place": "Canifis"
     },
     {
-      "id": "sl-vannaka", "skill": ["slayer"], "from": 1, "to": null, "name": "Vannaka's Slayer tasks", "members": true,
+      "id": "sl-vannaka", "clicks": { "npcs": ["Vannaka"] }, "skill": ["slayer"], "from": 1, "to": null, "name": "Vannaka's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 40 }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Vannaka in Edgeville Dungeon gives the task; kill the assigned monsters in melee",
@@ -3964,7 +4034,7 @@
       "url": "https://oldschool.runescape.wiki/w/Vannaka", "place": "Edgeville"
     },
     {
-      "id": "sl-chaeldar", "skill": ["slayer"], "from": 1, "to": null, "name": "Chaeldar's Slayer tasks", "members": true,
+      "id": "sl-chaeldar", "clicks": { "npcs": ["Chaeldar"] }, "skill": ["slayer"], "from": 1, "to": null, "name": "Chaeldar's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 70 }, { "type": "quest", "quest": "Lost City" }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Chaeldar in Zanaris gives the task; kill the assigned monsters in melee",
@@ -3972,7 +4042,7 @@
       "url": "https://oldschool.runescape.wiki/w/Chaeldar", "place": "Zanaris"
     },
     {
-      "id": "sl-konar", "skill": ["slayer"], "from": 1, "to": null, "name": "Konar's Slayer tasks", "members": true,
+      "id": "sl-konar", "clicks": { "npcs": ["Konar quo Maten"] }, "skill": ["slayer"], "from": 1, "to": null, "name": "Konar's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 75 }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Konar quo Maten on Mount Karuulm gives the task and the area to kill it in; kill the assigned monsters in melee",
@@ -3980,7 +4050,7 @@
       "url": "https://oldschool.runescape.wiki/w/Konar_quo_Maten", "place": "Mount Karuulm"
     },
     {
-      "id": "sl-nieve", "skill": ["slayer"], "from": 1, "to": null, "name": "Nieve's Slayer tasks", "members": true,
+      "id": "sl-nieve", "clicks": { "npcs": ["Nieve"] }, "skill": ["slayer"], "from": 1, "to": null, "name": "Nieve's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 85 }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Nieve in the Tree Gnome Stronghold gives the task; kill the assigned monsters in melee",
@@ -3988,7 +4058,7 @@
       "url": "https://oldschool.runescape.wiki/w/Nieve/Slayer_assignments", "place": "Tree Gnome Stronghold"
     },
     {
-      "id": "sl-duradel", "skill": ["slayer"], "from": 1, "to": null, "name": "Duradel's Slayer tasks", "members": true,
+      "id": "sl-duradel", "clicks": { "npcs": ["Duradel"] }, "skill": ["slayer"], "from": 1, "to": null, "name": "Duradel's Slayer tasks", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 100 }, { "type": "skill", "skill": "slayer", "min": 50 }, { "type": "quest", "quest": "Shilo Village" }],
       "effort": "medium", "cost": "free", "risk": "low",
       "where": "Duradel in Shilo Village gives the task; kill the assigned monsters in melee",
@@ -3996,7 +4066,7 @@
       "url": "https://oldschool.runescape.wiki/w/Duradel/Slayer_assignments", "place": "Shilo Village"
     },
     {
-      "id": "sl-mazchna-bow", "task": "sl-mazchna", "skill": "ranged", "from": 1, "to": null, "name": "Mazchna's Slayer tasks with a bow", "members": true,
+      "id": "sl-mazchna-bow", "clicks": { "npcs": ["Mazchna"] }, "task": "sl-mazchna", "skill": "ranged", "from": 1, "to": null, "name": "Mazchna's Slayer tasks with a bow", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 20 }, { "type": "quest", "quest": "Priest in Peril" }],
       "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
       "where": "Mazchna in Canifis gives the task; kill the assigned monsters with your bow",
@@ -4004,7 +4074,7 @@
       "url": "https://oldschool.runescape.wiki/w/Mazchna/Slayer_assignments", "place": "Canifis"
     },
     {
-      "id": "sl-vannaka-bow", "task": "sl-vannaka", "skill": "ranged", "from": 1, "to": null, "name": "Vannaka's Slayer tasks with a bow", "members": true,
+      "id": "sl-vannaka-bow", "clicks": { "npcs": ["Vannaka"] }, "task": "sl-vannaka", "skill": "ranged", "from": 1, "to": null, "name": "Vannaka's Slayer tasks with a bow", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 40 }],
       "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
       "where": "Vannaka in Edgeville Dungeon gives the task; kill the assigned monsters with your bow",
@@ -4012,7 +4082,7 @@
       "url": "https://oldschool.runescape.wiki/w/Vannaka", "place": "Edgeville"
     },
     {
-      "id": "sl-chaeldar-bow", "task": "sl-chaeldar", "skill": "ranged", "from": 1, "to": null, "name": "Chaeldar's Slayer tasks with a bow", "members": true,
+      "id": "sl-chaeldar-bow", "clicks": { "npcs": ["Chaeldar"] }, "task": "sl-chaeldar", "skill": "ranged", "from": 1, "to": null, "name": "Chaeldar's Slayer tasks with a bow", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 70 }, { "type": "quest", "quest": "Lost City" }],
       "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
       "where": "Chaeldar in Zanaris gives the task; kill the assigned monsters with your bow",
@@ -4020,7 +4090,7 @@
       "url": "https://oldschool.runescape.wiki/w/Chaeldar", "place": "Zanaris"
     },
     {
-      "id": "sl-konar-bow", "task": "sl-konar", "skill": "ranged", "from": 1, "to": null, "name": "Konar's Slayer tasks with a bow", "members": true,
+      "id": "sl-konar-bow", "clicks": { "npcs": ["Konar quo Maten"] }, "task": "sl-konar", "skill": "ranged", "from": 1, "to": null, "name": "Konar's Slayer tasks with a bow", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 75 }],
       "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
       "where": "Konar quo Maten on Mount Karuulm gives the task and the area to kill it in; kill the assigned monsters with your bow",
@@ -4028,7 +4098,7 @@
       "url": "https://oldschool.runescape.wiki/w/Konar_quo_Maten", "place": "Mount Karuulm"
     },
     {
-      "id": "sl-nieve-bow", "task": "sl-nieve", "skill": "ranged", "from": 1, "to": null, "name": "Nieve's Slayer tasks with a bow", "members": true,
+      "id": "sl-nieve-bow", "clicks": { "npcs": ["Nieve"] }, "task": "sl-nieve", "skill": "ranged", "from": 1, "to": null, "name": "Nieve's Slayer tasks with a bow", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 85 }],
       "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
       "where": "Nieve in the Tree Gnome Stronghold gives the task; kill the assigned monsters with your bow",
@@ -4036,7 +4106,7 @@
       "url": "https://oldschool.runescape.wiki/w/Nieve/Slayer_assignments", "place": "Tree Gnome Stronghold"
     },
     {
-      "id": "sl-duradel-bow", "task": "sl-duradel", "skill": "ranged", "from": 1, "to": null, "name": "Duradel's Slayer tasks with a bow", "members": true,
+      "id": "sl-duradel-bow", "clicks": { "npcs": ["Duradel"] }, "task": "sl-duradel", "skill": "ranged", "from": 1, "to": null, "name": "Duradel's Slayer tasks with a bow", "members": true,
       "needs": [{ "type": "skill", "skill": "combat", "min": 100 }, { "type": "skill", "skill": "slayer", "min": 50 }, { "type": "quest", "quest": "Shilo Village" }],
       "effort": "medium", "cost": "cost", "kit": "f2p-bow", "risk": "low",
       "where": "Duradel in Shilo Village gives the task; kill the assigned monsters with your bow",
@@ -4045,6 +4115,7 @@
     },
     {
       "id": "hu-quiz",
+      "clicks": { "npcs": ["Orlando Smith"] },
       "skill": "hunter",
       "from": 1,
       "to": 9,
@@ -4092,6 +4163,7 @@
     },
     {
       "id": "hu-ruby",
+      "clicks": { "npcs": ["Ruby harvest"] },
       "xpa": 24,
       "act": "catch|catches",
       "skill": "hunter",
@@ -4125,6 +4197,7 @@
     },
     {
       "id": "hu-sapphire",
+      "clicks": { "npcs": ["Sapphire glacialis"] },
       "xpa": 34,
       "act": "catch|catches",
       "skill": "hunter",
@@ -4153,6 +4226,7 @@
     },
     {
       "id": "hu-falconry",
+      "clicks": { "npcs": ["Spotted kebbit"] },
       "xpa": 104,
       "act": "catch|catches",
       "perHour": { "coins": -500 },
@@ -4225,6 +4299,7 @@
     },
     {
       "id": "rc-blood",
+      "clicks": { "objects": ["Dense runestone", "Dark Altar", "Altar"] },
       "perHour": { "makes": [{ "name": "Blood rune", "qty": 1474 }] },
       "skill": "runecraft",
       "from": 77,
@@ -4249,6 +4324,7 @@
     },
     {
       "id": "rc-soul",
+      "clicks": { "objects": ["Dense runestone", "Dark Altar", "Altar"] },
       "perHour": { "makes": [{ "name": "Soul rune", "qty": 1451 }] },
       "skill": "runecraft",
       "from": 90,
@@ -4294,6 +4370,7 @@
     },
     {
       "id": "th-artefacts",
+      "clicks": { "npcs": ["Captain Khaled"] },
       "perHour": { "coins": 36000 },
       "skill": "thieving",
       "from": 49,
@@ -4315,6 +4392,7 @@
     },
     {
       "id": "th-valuables",
+      "clicks": { "npcs": ["Wealthy citizen"] },
       "skill": "thieving",
       "from": 50,
       "to": null,
@@ -4335,6 +4413,7 @@
     },
     {
       "id": "hu-jerboa",
+      "clicks": { "npcs": ["Embertailed jerboa"] },
       "xpa": 137,
       "act": "catch|catches",
       "skill": "hunter",
@@ -4359,6 +4438,7 @@
     },
     {
       "id": "hu-chin-63",
+      "clicks": { "npcs": ["Carnivorous chinchompa"] },
       "xpa": 265,
       "act": "chinchompa|chinchompas",
       "perHour": { "makes": [{ "name": "Red chinchompa", "qty": 230 }] },
@@ -4384,6 +4464,7 @@
     },
     {
       "id": "hu-chin-80",
+      "clicks": { "npcs": ["Carnivorous chinchompa"] },
       "xpa": 265,
       "act": "chinchompa|chinchompas",
       "perHour": { "makes": [{ "name": "Red chinchompa", "qty": 434 }] },
@@ -4430,6 +4511,7 @@
     },
     {
       "id": "co-mh-beginner",
+      "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Plank", "qty": 375 }, { "name": "Steel bar", "qty": 18 }] },
       "skill": "construction",
       "from": 1,
@@ -4460,6 +4542,7 @@
     },
     {
       "id": "co-mh-novice",
+      "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Oak plank", "qty": 400 }, { "name": "Steel bar", "qty": 22 }] },
       "skill": "construction",
       "from": 20,
@@ -4490,6 +4573,7 @@
     },
     {
       "id": "co-mh-adept",
+      "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Teak plank", "qty": 500 }, { "name": "Steel bar", "qty": 36 }] },
       "skill": "construction",
       "from": 50,
@@ -4520,6 +4604,7 @@
     },
     {
       "id": "co-mh-expert",
+      "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Mahogany plank", "qty": 463 }, { "name": "Steel bar", "qty": 32 }] },
       "skill": "construction",
       "from": 70,
@@ -4659,6 +4744,7 @@
     },
     {
       "id": "sm-cannonball",
+      "clicks": { "objects": ["Furnace"] },
       "skill": "smithing",
       "from": 35,
       "to": null,

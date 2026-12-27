@@ -134,6 +134,8 @@ export interface TrainingMethod {
   /** Verified in-game scenery names for this method only; no future-resource highlights. */
   objectNames?: string[];
   npcNames?: string[];
+  /** What to click that is no foe (a fishing spot, a rooftop gap): the game outlines it, and no fight is planned. */
+  clicks?: { npcs?: string[]; objects?: string[] };
   note?: string;
   url: string;
   /** A quest with a one-time XP reward: it does not become the "best method", it is shown separately. */
@@ -146,7 +148,7 @@ export interface TrainingMethod {
 interface Raw {
   id: string; skill: string | string[]; from: number; suggestedFrom?: number; introductory?: boolean; to: number | null; name: string; members: boolean;
   needs?: MethodNeed[]; kit?: TrainingMethod['kit']; task?: string; manualSetup?: string; xph?: [number, number]; xpa?: number; act?: string; effort: Effort; cost: MethodCost; risk: Risk;
-  where: string; place?: string; objectNames?: string[]; npcNames?: string[]; note?: string; url: string; kind?: 'method' | 'quest'; xpTotal?: number; questGuide?: TrainingMethod['questGuide'];
+  where: string; place?: string; objectNames?: string[]; npcNames?: string[]; clicks?: TrainingMethod['clicks']; note?: string; url: string; kind?: 'method' | 'quest'; xpTotal?: number; questGuide?: TrainingMethod['questGuide'];
   drop?: boolean; perHour?: TrainingMethod['perHour'];
 }
 // The weapon's own level: Strength was trained with Hallowfell (75 Attack) at 65 Attack.
@@ -161,7 +163,7 @@ export const trainingMethods: TrainingMethod[] = (methodsJson as unknown as { me
   kind: m.kind ?? 'method', xpTotal: m.xpTotal ?? null,
   ...(m.questGuide ? { questGuide: m.questGuide } : {}),
   ...(m.objectNames ? { objectNames: m.objectNames } : {}),
-  ...(m.npcNames ? { npcNames: m.npcNames } : {}),
+  ...(m.npcNames ? { npcNames: m.npcNames } : {}), ...(m.clicks ? { clicks: m.clicks } : {}),
   ...(m.introductory ? { introductory: true } : {}),
   ...(m.perHour ? { perHour: m.perHour } : {}),
   ...(m.suggestedFrom !== undefined ? { suggestedFrom: m.suggestedFrom } : {}),

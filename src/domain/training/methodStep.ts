@@ -41,7 +41,7 @@ export function trainingMethodIdOf(step: Pick<Step, 'trainingPhase'>): string | 
   return typeof id === 'string' ? id : null;
 }
 
-interface RawMethod { id: string; skills: string[]; name: string; members?: boolean; from: number; to: number | null; needs?: MethodNeed[]; place?: string; objectNames?: string[]; npcNames?: string[]; where: string; note?: string }
+interface RawMethod { id: string; skills: string[]; name: string; members?: boolean; from: number; to: number | null; needs?: MethodNeed[]; place?: string; objectNames?: string[]; npcNames?: string[]; clicks?: { npcs?: string[]; objects?: string[] }; where: string; note?: string }
 
 const RAW: RawMethod[] = (methodsJson as unknown as { methods: (Omit<RawMethod, 'skills'> & { skill: string | string[] })[] }).methods
   .map((m) => ({ ...m, skills: Array.isArray(m.skill) ? m.skill : [m.skill] }));
@@ -210,8 +210,8 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
       ...step.inGame,
       worldPoint: at ?? undefined, groundTiles: at ? [at] : [], pathWaypoints: chosen?.waypoints?.length ? chosen.waypoints.map((p) => ({ x: p.x, y: p.y, plane: p.plane })) : undefined,
       goal: at?.label ?? `${m.name}: ${m.where}`,
-      objectNames: [...new Set([...m.objectNames ?? [], ...chosen?.objectNames ?? [], ...(along ? ['Fire'] : [])])], objectIds: [],
-      ...(m.npcNames || goal.skill !== step.followsMethod || goal.skill === 'ranged' || goal.skill === 'magic' ? { npcNames: m.npcNames ?? [], npcIds: [] } : {}),
+      objectNames: [...new Set([...m.objectNames ?? [], ...m.clicks?.objects ?? [], ...chosen?.objectNames ?? [], ...(along ? ['Fire'] : [])])], objectIds: [],
+      ...(m.npcNames || m.clicks?.npcs || goal.skill !== step.followsMethod || goal.skill === 'ranged' || goal.skill === 'magic' ? { npcNames: [...m.npcNames ?? [], ...m.clicks?.npcs ?? []], npcIds: [] } : {}),
       highlightItems: itemsRequired.map((i) => i.nameEn),
     } } : {}),
   };

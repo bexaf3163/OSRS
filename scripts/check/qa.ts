@@ -17,7 +17,7 @@ export interface QaInput {
     stages: { at: number; do: { t: string; s?: string; k?: string; at?: number[]; has?: string; need?: string; hl?: { npc?: unknown; obj?: unknown; on?: unknown; item?: unknown } }[]; go?: unknown; items?: { name: string }[] }[];
   }> };
   /** The training methods (src/data/authored/trainingMethods.json) and the place dictionary — for the method router rules. If absent — the rules are not applied. */
-  training?: { methods: { id: string; skill: string | string[]; from: number; suggestedFrom?: number; to?: number | null; name: string; where: string; place?: string; objectNames?: string[]; npcNames?: string[]; kit?: string; manualSetup?: string; url: string; xph?: number[]; xpa?: number; kind?: string; xpTotal?: number; questGuide?: { name: string; stepId: string } }[] };
+  training?: { methods: { id: string; skill: string | string[]; from: number; suggestedFrom?: number; to?: number | null; name: string; where: string; place?: string; clicks?: { npcs?: string[]; objects?: string[] }; objectNames?: string[]; npcNames?: string[]; kit?: string; manualSetup?: string; url: string; xph?: number[]; xpa?: number; kind?: string; xpTotal?: number; questGuide?: { name: string; stepId: string } }[] };
   places?: { locations: Record<string, unknown> };
   /** The skill identifiers with levels (levels.json + the members skills). */
   skillIds?: string[];
@@ -197,7 +197,7 @@ export function qa(input: QaInput): QaIssue[] {
       if (input.places && m.place && !(m.place in input.places.locations)) add('training-place', m.id, `the place "${m.place}" is not in the place dictionary`);
       // A method the router can pick is a route step, and a step without a place stops the route.
       if (m.kind === 'method' && !m.manualSetup && !m.place) add('training-place', m.id, 'a method the router can pick needs a place');
-      for (const names of [m.objectNames, m.npcNames]) if (names !== undefined && (!Array.isArray(names) || names.length > 8 || names.some(n => typeof n !== 'string' || !n.trim() || n.length > 200))) add('training-scene', m.id, 'invalid method scene names');
+      for (const names of [m.objectNames, m.npcNames, m.clicks?.objects, m.clicks?.npcs]) if (names !== undefined && (!Array.isArray(names) || names.length > 8 || names.some(n => typeof n !== 'string' || !n.trim() || n.length > 200))) add('training-scene', m.id, 'invalid method scene names');
       const c = firstChar(m.name);
       if (!c || c !== c.toUpperCase() || !m.where.trim()) add('text', m.id, `the method name or place: "${m.name.slice(0, 40)}"`);
     }

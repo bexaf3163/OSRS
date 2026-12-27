@@ -37,6 +37,14 @@ describe('followed account scope and usable tools', () => {
     expect(followed.step.itemsRequired).toContainEqual(expect.objectContaining({ nameEn: 'Dragon axe' }));
     expect(followed.step.itemsRequired?.find(item => item.nameEn === 'Dragon axe')?.equip).not.toBe(true);
   });
+  it('outlines what a method clicks in the game, and plans no fight for it', () => {
+    const starter = { ...state(1), levels: { ...state(1).levels, fishing: { known: true, value: 1, source: 'game' } as const } };
+    const fishing = toInGameTarget(trackedTraining({ skill: 'fishing', mode: 'fast', target: 5 }, starter, 'f2p')!.step)!;
+    expect(fishing.npcNames).toEqual(['Fishing spot']);
+    expect(fishing.maxHit).toBeUndefined();
+    const agility = toInGameTarget(trackedTraining({ skill: 'agility', mode: 'fast', target: 5 }, { ...member(), levels: { ...member().levels, agility: { known: true, value: 1, source: 'game' } as const } }, 'members')!.step)!;
+    expect(agility.objectNames).toEqual(expect.arrayContaining(['Log balance', 'Obstacle net']));
+  });
   it('scope is local to the followed skill and cannot promote an actually free context to Members', () => {
     const observed = member();
     expect(trackedTrainingContext({ skill: 'fishing', mode: 'f2p' }, 'woodcutting', observed, 'members').state).toBe(observed);
