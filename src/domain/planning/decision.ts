@@ -255,7 +255,8 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
         : `Chosen with no full time comparison: fewest unknown parts (${row.expression?.unresolved.length ?? 'all'}), then the lowest known minimum (about ${span(knownMinutes)})`)
       : priority(row.value) > priority(chosen.value) ? `${row.value.activeAction.kind === 'MANUAL_WAIT' ? 'Blocked' : 'Needs a check first'}: ${row.value.activeAction.title}`
       : gap(row) === 0 ? `Same total time as the choice; ranked lower by its own time (about ${span(knownMinutes)})`
-      : gap(row) !== null && gap(row)! < 0 && chosen === preferred ? `Saves about ${span(-gap(row)!)} in total; the early Members quests go first`
+      // No hours here: they count the row's own XP only, so Haunted Mine (34 min) promised 21 h.
+      : gap(row) !== null && gap(row)! < 0 && chosen === preferred ? `The early Members quests go first; this one takes about ${span(knownMinutes)}`
       : gap(row) !== null && gap(row)! < 0 ? `Saves only ${span(-gap(row)!)} in total, but takes about ${span(knownMinutes)} before the other quests`
       : gap(row) !== null ? `Slower: about ${span(gap(row)!)} more in total`
       : comparableKnown(row.expression, chosen.expression) && Math.round(row.expression!.known.typical) === Math.round(chosen.expression!.known.typical)

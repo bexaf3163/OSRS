@@ -77,7 +77,7 @@ describe('canonical decision and source isolation', () => {
     const chosen = decide(snapshot(), { objectiveIds: ['fast', 'other', 'A Taste of Hope'], evaluate: id => evaluation(id, id === 'A Taste of Hope' ? 20 : 2),
       remaining: p => minutes(p.completed.has('A Taste of Hope') ? 96 - 8 * p.completed.size : 110 - 10 * p.completed.size) })!;
     expect(chosen.objectiveId).toBe('A Taste of Hope');
-    expect(chosen.candidates!.find(row => row.id === 'fast')!.verdict).toBe('Saves about 8 min in total; the early Members quests go first');
+    expect(chosen.candidates!.find(row => row.id === 'fast')!.verdict).toBe('The early Members quests go first; this one takes about 2 min');
   });
 
   it('lets a quick quest go before an early goal of more than 5 hours only', () => {
