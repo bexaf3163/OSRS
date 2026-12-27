@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { questFactsJson, questLampsJson } from '../../data';
-import { lampText, lampUseText, lampXp, type LampView } from './lamps';
+import { allSteps } from '../../data';
+import { lampText, lampUseText, lampXp, withLampUse, type LampView } from './lamps';
 
 const view = (levels: Record<string, number>, goals: Record<string, number>): LampView => ({ level: (s) => levels[s] ?? 1, xp: () => 0, goals });
 
@@ -16,6 +17,13 @@ describe('XP a quest lets the player assign', () => {
     expect(lampXp('X Marks the Spot', view({}, {}))).toEqual({});
     expect(lampXp('Rag and Bone Man III', view({}, {}))).toEqual({ prayer: 10_000, slayer: 10_000 });
     expect(lampXp('Monkey Madness I', view({}, { strength: 40 }))).toMatchObject({ strength: 35_000, attack: 20_000 });
+  });
+
+  it('the last line of the quest says where the lamps go, before its dialogue', () => {
+    const step = (id: string) => allSteps.find((s) => s.id === id)!, last = (id: string, uses: Record<string, Record<string, number>>) => withLampUse(step(id), uses).questStages!.stages.at(-1)!.do.at(-1)!;
+    expect(last('S1-05', { 'X Marks the Spot': { attack: 300 } }).t).toMatch(/to finish the quest\. Then take the XP reward in Attack\.$/);
+    expect(last('S1-14', { "Mudfoot's Big Adventure": { attack: 2_000 } }).t).toMatch(/Then take the XP reward in Attack\. Dialogue: "/);
+    expect(withLampUse(step('S1-05'), {})).toBe(step('S1-05'));
   });
 
   it('names real quests and reads as a sentence', () => {

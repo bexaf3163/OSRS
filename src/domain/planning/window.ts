@@ -3,13 +3,15 @@ import type { QuestFact } from './catalogue';
 import { remainingQuestSteps } from './catalogue';
 import type { CommittedDecision, PlanningSnapshot } from './contracts';
 import { acceptsDecision } from './scope';
+import { withLampUse } from '../quests/lamps';
 
 export const PLANNING_WINDOW_SIZE = 3;
 
 /** The step the Decision's current action runs on, with its own kit first; null for a VERIFY action or a step outside `steps`. */
 export function decisionStep(decision: CommittedDecision | null, steps: readonly Step[]): Step | null {
   const id = decision?.activeAction.stepId;
-  return id ? (decision?.activeAction.executionStep?.id === id ? decision.activeAction.executionStep : steps.find(step => step.id === id)) ?? null : null;
+  const step = id ? decision?.activeAction.executionStep?.id === id ? decision.activeAction.executionStep : steps.find(step => step.id === id) : undefined;
+  return step ? withLampUse(step, decision?.lamps) : null;
 }
 
 /** Project the committed choice into current+next2 kits. Never take successors from the obsolete global route or rank again. */

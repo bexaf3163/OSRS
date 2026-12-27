@@ -1,7 +1,8 @@
 // XP a quest lets the player assign (lamps, tomes, Daero's training): it goes where it saves the most training for the quests after it.
-import { questLampsJson } from '../../data';
+import { questFactsJson, questLampsJson } from '../../data';
 import { SKILL_NAMES } from '../../data/skillNames';
 import { xpForLevel } from '../player/xp';
+import type { Step } from '../../types';
 
 interface RawLamp { xp?: number; count?: number; skills?: string | string[]; min?: number; options?: Record<string, number>[] }
 const PACE: Readonly<Record<string, number>> = questLampsJson.pace.xph;
@@ -57,4 +58,23 @@ export function lampText(quest: string): string | null {
 export function lampUseText(uses: Readonly<Record<string, number>>): string {
   const parts = Object.entries(uses);
   return parts.length === 1 ? named(parts[0][0]) : listed(parts.map(([skill, xp]) => `${xp.toLocaleString('en-US')} XP in ${named(skill)}`), 'and');
+}
+
+const QUEST_OF = new Map(questFactsJson.items.map((q) => [q.stepIds[q.stepIds.length - 1], q.id]));
+/** The quest whose reward a step hands out: its last one. */
+export const rewardQuest = (stepId: string): string | undefined => QUEST_OF.get(stepId);
+
+const hinted = new WeakMap<Step, { use: string; step: Step }>();
+/** The last line of a quest also says, in the game too, where its lamps go. */
+export function withLampUse(step: Step, lamps: Readonly<Record<string, Readonly<Record<string, number>>>> | undefined): Step {
+  const quest = rewardQuest(step.id) ?? '', uses = lamps?.[quest], stages = step.questStages?.stages;
+  if (!uses || !stages?.length || !hasLampChoice(quest)) return step;
+  const use = lampUseText(uses), kept = hinted.get(step);
+  if (kept?.use === use) return kept.step;
+  const last = stages.reduce((a, b) => b.at > a.at ? b : a), line = last.do[last.do.length - 1];
+  const [text, ...dialogue] = line.t.split(' Dialogue:'), short = `${line.s ?? line.t} XP: ${use}`;
+  const told = { ...line, t: [`${text} Then take the XP reward in ${use.replace(/ XP in /g, ' ')}.`, ...dialogue].join(' Dialogue:'), ...(short.length <= 70 ? { s: short } : {}) };
+  const out = { ...step, questStages: { ...step.questStages!, stages: stages.map((stage) => stage === last ? { ...stage, do: [...stage.do.slice(0, -1), told] } : stage) } };
+  hinted.set(step, { use, step: out });
+  return out;
 }
