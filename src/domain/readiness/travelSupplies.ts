@@ -114,6 +114,8 @@ export interface SupplyInput {
   chronicleCharges?: number | null;
   /** The quests the game reports completed; null or absent: unknown. */
   questsDone?: readonly string[] | null;
+  /** The fairy rings are open (TravelInput.fairyRings): a leg they serve needs no teleport. */
+  fairyRings?: boolean | null;
   sourceOf?: (name: string, need: number) => ItemSource | null;
 }
 
@@ -162,10 +164,11 @@ export function planTravelSupplies(inp: SupplyInput): TravelSupplies {
     // As if every supply were on hand: the book (charged) and the runes of every spell.
     ...(CHRONICLE ? [{ id: -1, name: CHRONICLE.items![0], count: 1 }] : []),
     ...[...new Set(TELEPORTS.flatMap((t) => Object.keys(t.runes ?? {})))].map((r, i) => ({ id: -2 - i, name: runeName(r), count: PLENTY })),
+    ...['Dramen staff', 'Lunar staff'].filter(owns).map((name, i) => ({ id: -200 - i, name, count: 1 })),
     ...rings.map((t, i) => ({ id: -100 - i, name: t.names.find(owns) ?? t.names[0], count: 1 })),
   ];
   const base: Omit<TravelInput, 'from' | 'to'> = {
-    levels: inp.levels, carried, worn: inp.gear?.equipment ?? null, bankSeen: true, bank: null, members: inp.members, questsDone: inp.questsDone ?? null,
+    levels: inp.levels, carried, worn: inp.gear?.equipment ?? null, bankSeen: true, bank: null, members: inp.members, questsDone: inp.questsDone ?? null, fairyRings: inp.fairyRings ?? null,
     chronicleCharges: PLENTY,
     // The Home Teleport is free but once every 30 minutes: it is not a supply, and it is not counted on.
     homeCooldownSec: 30 * 60, standardSpellbook: inp.spellbook === undefined || inp.spellbook === null ? null : inp.spellbook === 0,

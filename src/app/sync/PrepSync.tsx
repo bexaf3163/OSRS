@@ -95,7 +95,7 @@ function StepPlan({ step }: { step: Step }) {
       // player: a shop passed on this leg can only serve the legs after it (this leg's own way is judged by decideTransport itself).
       const supplies = pos ? planTravelSupplies({
         steps: b.road, from: null, instruction: b.questInstruction, levels: { ...b.levels, ...(b.stats ?? {}) }, members: b.mode === 'members',
-        gear: b.gear, owned: b.owned, spellbook: live ? st.spellbook : null, chronicleCharges: charges, questsDone: b.questsDone, sourceOf,
+        gear: b.gear, owned: b.owned, spellbook: live ? st.spellbook : null, chronicleCharges: charges, questsDone: b.questsDone, fairyRings: b.fairyRings, sourceOf,
       }) : null;
       const input = {
         step, pos, instruction: b.questInstruction, nextStep: b.nextStep,

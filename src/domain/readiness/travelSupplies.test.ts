@@ -136,6 +136,7 @@ describe('supplies for the road', () => {
     expect(item(plan({ 'Ring of dueling(5)': 1 }), 'Ring of dueling(5)')).toMatchObject({ need: 1, buy: 0, inBank: 1 });
     expect(item(plan({ 'Ring of dueling(5)': 1 }), 'Ring of dueling(8)')).toBeUndefined();
     expect(item(plan({ 'Ring of dueling(2)': 1 }), 'Ring of dueling(8)')).toMatchObject({ need: 1, buy: 1 });
+    expect(planTravelSupplies({ steps, levels: {}, members: false, gear: gear([]), owned: owned({ 'Ring of dueling(5)': 1 }) }).uses.map((u) => u.wayId)).not.toContain('ring-of-dueling');
   });
 
   it('what the bag, the bank and the book hold is subtracted; a worn staff saves its runes', () => {

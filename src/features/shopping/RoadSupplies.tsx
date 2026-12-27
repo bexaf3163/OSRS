@@ -11,6 +11,7 @@ import { transportSources } from '../../domain/readiness/liveTransport';
 import { planTravelSupplies, savedText, type SupplyItem } from '../../domain/readiness/travelSupplies';
 import { formatGp } from '../../domain/prep/shopping';
 import type { Point } from '../../domain/travel/travel';
+import { fairyRingsUnlocked } from '../../domain/travel/travelInput';
 
 function haveText(i: SupplyItem, connected: boolean, chargesKnown: boolean): string {
   if (i.buy === 0) return `✓ enough (${i.have})`;
@@ -43,8 +44,8 @@ export function RoadSupplies({ steps, from = null, locate = false, heading, quie
   const start = from ?? (locate && connected ? here : null);
   const plan = useMemo(() => planTravelSupplies({
     steps, from: start, instruction: questInstruction, levels: { ...progress.levels, ...(stats ?? {}) }, members: mode === 'members',
-    gear: connected ? gear : null, owned: connected ? owned : null, spellbook, chronicleCharges, questsDone, sourceOf: transportSources(player, prices.priceOf),
-  }), [steps, start, questInstruction, progress.levels, stats, mode, connected, gear, owned, spellbook, chronicleCharges, questsDone, player, prices.priceOf]);
+    gear: connected ? gear : null, owned: connected ? owned : null, spellbook, chronicleCharges, questsDone, fairyRings: fairyRingsUnlocked(progress), sourceOf: transportSources(player, prices.priceOf),
+  }), [steps, start, questInstruction, progress, stats, mode, connected, gear, owned, spellbook, chronicleCharges, questsDone, player, prices.priceOf]);
 
   if (!plan.uses.length) {
     return quietWhenEmpty ? null : (
