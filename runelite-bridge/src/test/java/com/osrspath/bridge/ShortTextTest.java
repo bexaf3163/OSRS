@@ -131,7 +131,8 @@ public class ShortTextTest
 						continue;
 					}
 					seen++;
-					String card = ShortText.withoutDialogue(l.getT());
+					// The fight's words are rows of their own (HudActivity).
+					String card = ShortText.withoutDialogue(l.getFn() == null ? l.getT() : l.getT().replace(" " + l.getFn(), ""));
 					assertTrue(s.target.getStepId() + " " + l.getK() + " (" + card.length() + "): " + card, card.length() <= 225);
 				}
 			}
