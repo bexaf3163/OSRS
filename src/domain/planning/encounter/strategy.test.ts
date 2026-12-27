@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { FIGHT_MECHANICS, type FightMechanics } from '../../../data/fightMechanics';
 import type { Step } from '../../../types';
 import { gearData, gearPieceByName } from '../../combat/gearAdvisor';
 import { buildPlayerState } from '../../player/playerState';
@@ -27,9 +28,16 @@ import { prerequisiteTraining } from '../training';
 import { chooseEncounter } from './strategy';
 import { encounterSetups, evaluateSetups, type EncounterSetup } from './setups';
 
+// Setups without the spare staff, whose spells need no weapon and other training.
+const handheld = (setups: EncounterSetup[]) => setups.filter((s) => !s.label.includes('Staff of air'));
+
 const fight: Step = { id: 'S99-01', title: 'A supported quest encounter', stage: 1, type: 'quest', requires: [],
   foes: ['Black Knight'], doneWhen: 'Observed quest stage', mapLocation: { x: 3030, y: 3500, plane: 0, label: 'Encounter' },
   itemsRequired: [{ nameEn: 'Trout', amount: 26, heals: 7, howToGet: '' }] };
+// A Black Knight no spell hurts, so no spare staff joins the comparison.
+const MECHANICS = FIGHT_MECHANICS as Record<string, FightMechanics>;
+const noSpells = () => { MECHANICS['Black Knight'] = { url: '', facts: [], immune: 'magic' }; };
+afterEach(() => { delete MECHANICS['Black Knight']; });
 function fixture(level = 1, coins = 5000, worn: string[] = [], bank: string[] = [], archer?: { ranged: number; arrows: number; carried?: number; arrow?: string }): TacticalInput {
   const progress = emptyProgress();
   const stats = { attack: level, strength: level, defence: level, hitpoints: Math.max(10, level), magic: level, ranged: archer?.ranged ?? 1, prayer: 1 };
@@ -282,6 +290,7 @@ describe('complete encounter strategy comparison', () => {
     expect(input.snapshot.player.coins.bag).toMatchObject({ value: 3000 });
   });
   it('ranks an option with fewer unknown parts first: an unrouted purchase beats training whose two trips are unknown', () => {
+    noSpells();
     const input = fixture(20);
     input.walk = () => null; // No route at all: every option is incomplete, and none may win by what it leaves out.
     const result = createTacticalResolver(input).resolve(fight, 'test');
@@ -290,6 +299,7 @@ describe('complete encounter strategy comparison', () => {
     expect(result.encounter?.reasons[0]).toContain('Time comparison incomplete');
   });
   it('never counts unknown training time as zero: the unmeasured skill loses to measured ones and to less unmeasured XP', () => {
+    noSpells();
     const input = fixture(20, 0);
     const resolver = createTacticalResolver(input);
     const candidates = (unknown: readonly string[]) => (skill: string, target: number) => {
@@ -541,7 +551,7 @@ describe('a shield the fight must wear', () => {
     const mixed: Step = { ...fight, id: 'S99-07', foes: ['Vyrewatch', 'Moss giant'] };
     const plans = (worn: string, other: string) => {
       const input = fixture(20, 0, [worn], [other, 'Bronze scimitar', 'Ivandis flail']);
-      return encounterSetups(mixed, input.snapshot, input.prices, false).map((s) => JSON.stringify([s.targets, s.gear.equipment?.find((p) => p.slot === 'weapon')?.name])).sort();
+      return handheld(encounterSetups(mixed, input.snapshot, input.prices, false)).map((s) => JSON.stringify([s.targets, s.gear.equipment?.find((p) => p.slot === 'weapon')?.name])).sort();
     };
     const staff = plans('Staff of earth', 'Rune 2h sword');
     expect(staff.length).toBeGreaterThan(0);
@@ -633,7 +643,7 @@ describe('a shield the fight must wear', () => {
     const held = (name: string, carried: number): [string, OwnedItem] => [name.toLowerCase(), { name, carried, bank: 0, noted: 0 }];
     const owned = { bankSeen: true, items: new Map([...input.snapshot.player.owned!.items, held('Oak shortbow', 1), held('Bronze arrow', 500)]) };
     const player = buildPlayerState({ progress: input.progress, mode: 'f2p', stats, gear: input.snapshot.combat!.gear!, owned, questsDone: [], connected: true });
-    const setups = encounterSetups(step, { ...input.snapshot, player, combat: { ...input.snapshot.combat!, stats } }, input.prices, false);
+    const setups = handheld(encounterSetups(step, { ...input.snapshot, player, combat: { ...input.snapshot.combat!, stats } }, input.prices, false));
     const trains = (skill: string) => setups.some((s) => s.targets.some((t) => t.skill === skill));
     expect([setups.every((s) => s.targets.length > 0), trains('ranged'), trains('attack')]).toEqual([true, true, true]);
   });
@@ -723,9 +733,19 @@ describe('a shield the fight must wear', () => {
 
   it('compares melee when a worn bow has to train first', () => {
     // Perilous Moons got 66 h of Defence and Ranged to 71 while a bow was worn; melee to 60 takes 23 h.
-    const setups = encounterSetups(fight, fixture(1, 5000, ['Shortbow'], [], { ranged: 1, arrows: 500, arrow: 'Bronze arrow' }).snapshot, fixture().prices, false);
+    const setups = handheld(encounterSetups(fight, fixture(1, 5000, ['Shortbow'], [], { ranged: 1, arrows: 500, arrow: 'Bronze arrow' }).snapshot, fixture().prices, false));
     const trains = (skill: string) => setups.some((s) => s.targets.some((t) => t.skill === skill));
     expect([setups.every((s) => s.targets.length > 0), trains('ranged'), trains('strength')]).toEqual([true, true, true]);
+  });
+
+  it('takes a staff and its runes for bosses that spells hurt more (Dream Mentor)', async () => {
+    const { allSteps } = await import('../../../data');
+    const input = fixture(65, 500_000, ['Dragon scimitar', 'Rune platebody', 'Rune platelegs', 'Rune full helm']);
+    const setups = encounterSetups(allSteps.find((s) => s.title === 'Dream Mentor')!, input.snapshot, input.prices, false);
+    const cast = setups.filter((s) => s.label.includes('Staff of air')), least = (list: EncounterSetup[]) => Math.min(...list.map((s) => Math.max(0, ...s.targets.map((t) => t.level))));
+    expect(least(cast)).toBeLessThan(least(handheld(setups)));
+    const runes = (s: EncounterSetup) => Number(s.step.itemsRequired!.find((i) => i.nameEn === 'Death rune')!.amount);
+    expect(runes(cast[0])).toBeGreaterThan(runes(handheld(setups)[0]));
   });
 
   it('never plans an owned weapon above the player\'s level as the one to start from', () => {

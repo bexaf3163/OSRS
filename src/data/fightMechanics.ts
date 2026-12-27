@@ -56,6 +56,8 @@ export interface FightMechanics {
   phases?: Record<string, number>;
   /** The place allows no weapon, armour or runes (Glarial's Tomb): fought bare-handed, whatever is worn. */
   bare?: boolean;
+  /** Magic does nothing to it. */
+  immune?: 'magic';
   /** Only melee hurts the foe here (Knight Waves Training Ground): a bow has no estimate, so the setup swaps to an owned melee weapon. */
   melee?: boolean;
   /** It lowers every combat level, Hitpoints included, to this before the fight (the Mourner's potion). */

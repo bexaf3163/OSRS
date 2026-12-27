@@ -4,7 +4,8 @@ import { adviseGear, canWear, GAME_SLOT, levelsOf, openPrayer, type GearAction }
 import { PRAYER_POTION } from '../../combat/combatRates';
 import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
-import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withAmmunition, bowLevel } from '../../combat/fightEstimate';
+import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withAmmunition, bowLevel, fightWork } from '../../combat/fightEstimate';
+import { SPARE_ROWS, withSpares } from '../../combat/spares';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { ALL_SPELLS } from '../../combat/magicPlan';
@@ -14,7 +15,7 @@ import { protectionChoice, safetyRulesOf } from '../../prep/safety';
 import { arrowsFor, rangedNeeds } from '../../combat/rangedLoadout';
 import { coinsOf, heldOf, levelOf } from '../../player/playerState';
 import { xpForLevel } from '../../player/xp';
-import { FIGHT_MECHANICS, POTIONS, SPARE_BOW } from '../../../data/fightMechanics';
+import { FIGHT_MECHANICS, POTIONS } from '../../../data/fightMechanics';
 import { stepFood } from '../../player/foodStock';
 import { inFightTrip } from '../../quests/loadoutPhase';
 import { evenlyTrainedStats, safeTrainingLevel, trainedCombatStats } from '../../readiness/stepAssessment';
@@ -70,11 +71,7 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const quiver = ammo && shots ? [{ nameEn: ammo, amount: Math.max(shots, listed), equip: true, howToGet: '' }] : [];
   // The potion in the bag is drunk in this fight, so it is part of the kit and the next fight needs another one.
   const drunk = boostPotions(step, members).filter(p => gear.inventory?.some(i => i.name === p.nameEn) && !step.itemsRequired?.some(i => i.nameEn === p.nameEn));
-  // A crossbow in the bag is part of the kit too, and its bolts last every fight it is used in.
-  const bolts = (name: string) => Math.ceil(fights.reduce((sum, f) => sum + (f.ammo?.item === name ? f.shots?.high ?? 0 : 0), 0));
-  const spare = bolts(SPARE_BOW.item) && !step.itemsRequired?.some(item => item.nameEn === SPARE_BOW.bow) ? spareRows : [];
-  const items = [...(step.itemsRequired ?? []), ...drunk, ...spare].map(item => typeof item.amount === 'number' && bolts(item.nameEn) > item.amount
-    ? { ...item, amount: bolts(item.nameEn) } : item).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
+  const items = withSpares([...(step.itemsRequired ?? []), ...drunk], fights).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
   const inTrip = inFightTrip(step, authoredFood.nameEn);
   const others = items.filter(item => !item.equip && inTrip(item.nameEn)).length;
   const prayers = prayerPotions(step, fights, stats.prayer);
@@ -140,25 +137,30 @@ export function evaluateSetups<T>(setups: readonly EncounterSetup[], snapshot: P
   });
 }
 
-const spareRows: StepItemRequirement[] = [{ nameEn: SPARE_BOW.bow, amount: 1, howToGet: '' }, { nameEn: SPARE_BOW.item, amount: 0, howToGet: '' }];
-
 /** Bounded alternatives INSIDE tactical preparation, not another objective planner. A potion the step recommends is one more of them. */
 const UNEVEN = [['defence'], ['strength', 'defence']];
 
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: SetupOptions = {}): EncounterSetup[] {
   const potions = options.currentOnly ? [] : boostPotions(step, snapshot.scope.mode === 'members' && ironman === false), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
-  const spare = options.currentOnly || snapshot.scope.mode !== 'members' ? [] : spareBow(step, snapshot);
+  const spare = options.currentOnly ? [] : spareRows(step, snapshot);
   const extras = [...(potions.length ? [potions] : []), ...(spare.length ? [spare] : []), ...(potions.length && spare.length ? [[...potions, ...spare]] : [])];
   return [...own, ...extras.flatMap((extra) => withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...extra] }, snapshot, prices, ironman, options)
-    .filter((setup) => !spare.length || !extra.includes(spare[0]) || setup.step.itemsRequired!.some((i) => i.nameEn === SPARE_BOW.item && Number(i.amount)))
-    .map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${extra.map((p) => p.nameEn).join(' + ')}` })))];
+    .filter((setup) => !spare.some((row) => extra.includes(row)) || spare.some((row) => setup.step.itemsRequired!.some((i) => i.nameEn === row.nameEn)))
+    .map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${extra.map((p) => p.nameEn).filter((name) => setup.step.itemsRequired!.some((i) => i.nameEn === name)).join(' + ')}` })))];
 }
 
-/** The crossbow and bolts, when they shorten the step's fights by a minute or more in the worn kit. */
-function spareBow(step: Step, { combat }: PlanningSnapshot): StepItemRequirement[] {
-  if (!combat?.gear || step.itemsRequired?.some((item) => item.nameEn === SPARE_BOW.bow)) return [];
-  const seconds = (s: Step) => estimateStepFights(s, combat.stats, combat.gear).reduce((sum, f) => sum + (f.cannot ? 0 : f.seconds.mid), 0);
-  return seconds(step) - seconds({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...spareRows] }) >= 60 ? spareRows : [];
+/** The spare weapons, when they shorten the step's fights by a minute or more against the best owned weapon, whichever is in the hand. */
+function spareRows(step: Step, snapshot: PlanningSnapshot): readonly StepItemRequirement[] {
+  const { stats, gear } = snapshot.combat ?? {};
+  if (!stats || !gear) return [];
+  const rows = SPARE_ROWS.filter((row) => row.nameEn === 'Staff of air' || snapshot.scope.mode === 'members');
+  const owned = [...snapshot.player.owned?.items.values() ?? []].flatMap((i) => ((i.carried ?? 0) + (i.bank ?? 0) > 0 && gearPieceByName(i.name)) || [])
+    .filter((p) => p.slot === 'weapon' && !shootsOnly(p) && canWear(p, levelsOf(stats), completedQuests(snapshot)));
+  const work = (s: Step) => Math.min(...[gear, ...owned.map((p) => wearing(gear, [p]))].map((kit) => {
+    const fights = estimateStepFights(s, stats, kit);
+    return fights.length ? fights.reduce((sum, f) => sum + fightWork(f), 0) : Infinity;
+  }));
+  return work(step) - work({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...rows] }) >= 60 ? rows : [];
 }
 
 const bowIn = (gear: GearState) => gear.equipment?.find((p) => p.slot === 'weapon' && shootsOnly(gearPieceByName(p.name)))?.name;

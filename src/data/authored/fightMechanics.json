@@ -105,6 +105,11 @@
     "melee": true,
     "facts": ["He keeps Protect from Missiles and Protect from Magic on, so only melee hurts him (OSRS Wiki Judge of Yama)."]
   },
+  "Temple Guardian": {
+    "url": "https://oldschool.runescape.wiki/w/Temple_guardian",
+    "immune": "magic",
+    "facts": ["Magic cannot be used to kill it (OSRS Wiki Temple guardian)."]
+  },
   "Slug Prince": {
     "url": "https://oldschool.runescape.wiki/w/Slug_Prince",
     "melee": true,
@@ -494,6 +499,7 @@
     },
     "Mother": {
       "url": "https://oldschool.runescape.wiki/w/Mother",
+      "immune": "magic",
       "prayer": { "name": "Protect from Missiles", "level": 40, "distance": "anywhere", "leaves": "crush" },
       "facts": ["Mother attacks with Ranged and crush (max hit 16), stuns and drains prayer; attacks hurt her once a bucket of water from the barrel puts out the Fire of Domination (OSRS Wiki Making Friends with My Arm)."]
     },
@@ -512,8 +518,9 @@
     },
     "Kamil": {
       "url": "https://oldschool.runescape.wiki/w/Kamil",
+      "immune": "magic",
       "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 10 },
-      "facts": ["Kamil hits up to 23 in melee and casts two ice spells of up to 5; the quick guide brings him close with Protect from Magic, then fights under Protect from Melee (OSRS Wiki Desert Treasure I)."]
+      "facts": ["Kamil hits up to 23 in melee and casts two ice spells of up to 5; the quick guide brings him close with Protect from Magic, then fights under Protect from Melee (OSRS Wiki Desert Treasure I). Only fire spells hurt him, so the estimate casts none."]
     },
     "Fareed": {
       "url": "https://oldschool.runescape.wiki/w/Fareed",
@@ -2067,6 +2074,7 @@
     },
     "Xamphur": {
       "url": "https://oldschool.runescape.wiki/w/Xamphur",
+      "immune": "magic",
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere, as he has no melee attacks" },
       "facts": ["Xamphur (level 239, 450 Hitpoints) is immune to Magic and casts for up to 18 every five ticks; the Wiki strategy prays Protect from Magic throughout, which greatly reduces his hits, to almost 0 in good gear (OSRS Wiki Xamphur rev 15402822). shortcut: the estimate counts Protect from Magic as a full block, as the Wiki gives no amount for what leaks through; replace it once the Wiki gives the reduction. Unprotected, his casts need more food than one bag holds. His hands and falling hands are dodged and not counted."]
     },
