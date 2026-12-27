@@ -17,6 +17,10 @@ import { emptyProgress } from '../../src/domain/persistence/progress';
 import { questCatalogue, questPrerequisites } from '../../src/domain/planning/catalogue';
 import type { CommittedDecision, DecisionScope, Minutes, PlanningSnapshot } from '../../src/domain/planning/contracts';
 import { runtimeDecision, type RuntimePlanInput } from '../../src/domain/planning/runtime';
+import { combatPersonaliser } from '../../src/domain/economy/funding/combatAdapter';
+import { gatherPersonaliser } from '../../src/domain/economy/funding/gatherAdapter';
+import { processPersonaliser } from '../../src/domain/economy/funding/processAdapter';
+import type { EvalContext } from '../../src/domain/economy/funding/evaluate';
 import { bestEarnRate, earnAction, earnTarget, gatherTime, herbRunRate, productSaleRate, richerEarn, trainingEarnRate, type EarnRate } from '../../src/domain/planning/earn';
 import { herbRun } from '../../src/domain/training/cropRuns';
 import { netCoinsPerHour } from '../../src/domain/training/trainingGoal';
@@ -162,8 +166,12 @@ function play(mode: GameMode, start?: Start) {
     return supply;
   };
   const ranked = (levels: Record<string, number>, done: string[], cash: number, player: PlayerState, short: number) => {
-    const key = `${JSON.stringify(levels)}|${done.join(',')}|${Math.floor(cash / 1000)}|${earnTarget(short)}`;
-    if (!rates.has(key)) rates.set(key, richerEarn(bestEarnRate(supplyOf(levels, done), cash, earnTarget(short)), trainingEarnRate(player, { prices })));
+    const key = `${JSON.stringify(levels)}|${worn.join(',')}|${done.join(',')}|${Math.floor(cash / 1000)}|${earnTarget(short)}`;
+    // The character's own pace, as in the app: without gear every kill had the pace of level 40 with an Adamant scimitar.
+    const gear = { equipment: worn.map(n => ({ id: gearPieceByName(n)?.id ?? 1, name: n, slot: slotOf(n), count: 1 })), inventory: [], coins: cash, bankCoins: 0 };
+    const combat = combatPersonaliser({ stats: levels, xp: null, gear, state: player, fights: [], train: null }, prices), gathering = gatherPersonaliser(player), process = processPersonaliser(player);
+    const personalise: NonNullable<EvalContext['personalise']> = (m, tool) => combat(m) ?? gathering(m, tool) ?? process(m);
+    if (!rates.has(key)) rates.set(key, richerEarn(bestEarnRate({ ...supplyOf(levels, done), personalise }, cash, earnTarget(short)), trainingEarnRate(player, { prices })));
     return rates.get(key) ?? rate;
   };
   // As in the app (decisionContext.tsx), an item no shop or exchange sells is gathered by the Money engine's supply mode (the large pouch).
