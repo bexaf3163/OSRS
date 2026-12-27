@@ -91,10 +91,13 @@ export interface FightMechanics {
   facts: string[];
 }
 
-const data = mechanicsJson as unknown as { potions: Record<string, NonNullable<FightMechanics['boost']>>; spareBow: NonNullable<FightMechanics['ammo']>; protections: Record<string, string[]>; foes: Record<string, FightMechanics> };
+const data = mechanicsJson as unknown as { potions: Record<string, NonNullable<FightMechanics['boost']>>; spareBow: NonNullable<FightMechanics['ammo']>; prayed: Record<'melee' | 'magic' | 'ranged', string[]>; protections: Record<string, string[]>; foes: Record<string, FightMechanics> };
 export const FIGHT_MECHANICS: Readonly<Record<string, FightMechanics>> = data.foes;
 /** Potions that raise the melee levels of any fight once they are carried. */
 export const POTIONS = data.potions;
+/** The prayer that stops all damage of a foe with one attack style: worth it in a hard fight, and never trained for. */
+export const PRAYED: ReadonlyMap<string, NonNullable<FightMechanics['prayer']>> = new Map(([['melee', 'Protect from Melee', 43], ['ranged', 'Protect from Missiles', 40], ['magic', 'Protect from Magic', 37]] as const)
+  .flatMap(([style, name, level]) => data.prayed[style].map((foe) => [foe, { name, level, distance: `it attacks only with ${style}` }])));
 /** A bow worth carrying beside a melee weapon: its bolts take a share of a boss's Hitpoints. */
 export const SPARE_BOW = data.spareBow;
 /** Worn items that count as a protection, by the hazard's name as the Wiki labels the attack. */

@@ -5,6 +5,13 @@
     "Strength potion(4)": { "url": "https://oldschool.runescape.wiki/w/Strength_potion", "flat": 3, "percent": 10, "only": "strength" }
   },
   "spareBow": { "url": "https://oldschool.runescape.wiki/w/Ruby_bolts_(e)", "bow": "Rune crossbow", "item": "Ruby bolts (e)" },
+  "prayed": {
+    "url": "https://oldschool.runescape.wiki/w/Prayer#Protection_prayers",
+    "note": "Bosses whose infobox names one attack style and whose page and quest name no exception: the matching prayer stops all their damage. Checked 2026-12-27.",
+    "melee": ["Black Knight Titan", "Big Snake", "Slagilith", "Skeleton Hellhound", "Mutated Bloodveld", "Tanglefoot", "Spawn (Dragon Slayer II)", "Mountain troll", "Monstrous Basilisk (The Fremennik Exiles)", "Fire giant", "Ice Queen", "Chaos Golem", "Bandit champion", "The Kendal", "Othainian", "Kalrag", "Holthion", "Doomion", "Werewolf", "Vyrewatch", "Sir Jerro", "Sir Harry", "Sir Carl", "Mogre", "Knight of Varlamore (Twilight's Promise)", "Baby Roc", "Tough Guy", "Ogre", "Monkey Zombie", "Jogre", "Ice giant", "Gorad", "Ancient Guardian", "SnelmLover500", "Pirate (Cabin Fever)", "Moss giant", "Harpie Bug Swarm", "Experiment", "Zogre", "Vulture", "Skeleton fremennik", "Sir Mordred", "Mercenary Captain", "Lizard", "Jailer", "Goblin guard", "Ghoul", "Fear reaper", "Dwarf gang member", "Confusion beast", "Basilisk", "Basilisk Youngling", "Baby blue dragon", "Angry unicorn", "Slug Prince", "Shadow (Temple of Light)"],
+    "magic": ["Scarab Mage", "Fire Warrior of Lesarkus", "Ithoi the Navigator"],
+    "ranged": ["Monkey Archer", "Arzinian Avatar of Ranging"]
+  },
   "protections": {
     "Basilisk gaze": [
       "V's shield",

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
 import { tripRoom, foodBags, brewedStats, tripBrews, prayerPotions, type FightEstimate, estimateFight, estimateStepFights, fightLine, withAmmunition, stepFightFoes, tripFood } from './fightEstimate';
 import { COMBAT_FOES } from './combatEstimate';
+import { allSteps } from '../../data';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import { gearById, gearPieceByName } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
@@ -98,6 +99,18 @@ describe('one quest fight with your kit', () => {
     expect(low.demon).toMatchObject({ worstHit: 0, food: { high: 0 } });
     expect(low.step.itemsRequired!.find((i) => i.nameEn === 'Steel arrow')!.amount).toBeGreaterThanOrEqual(Math.ceil(low.demon.shots!.high));
     expect(high.demon.seconds.mid).toBeLessThan(low.demon.seconds.mid);
+  });
+
+  it('a hard fight with one attack style takes the prayer the player has, and an easy one does not (Holy Grail)', () => {
+    const at = (prayer: number, level: number) => estimateStepFights(allSteps.find((s) => s.title === 'Holy Grail')!, { attack: level, strength: level, defence: level, hitpoints: level, prayer, magic: 1 },
+      { equipment: [{ id: id('Mithril scimitar'), name: 'Mithril scimitar', slot: 'weapon' }], inventory: [], coins: null, bankCoins: null }).find((f) => f.foe.name === 'Black Knight Titan')!;
+    expect(at(42, 40)).not.toHaveProperty('protect');
+    expect(at(42, 40).food.high).toBeGreaterThan(2);
+    expect(at(43, 40)).toMatchObject({ protect: 'Protect from Melee', food: { high: 0 } });
+    // Sir Mordred's few hits are not worth it.
+    const easy = estimateStepFights(allSteps.find((s) => s.title === "Merlin's Crystal")!, { attack: 70, strength: 70, defence: 70, hitpoints: 70, prayer: 43, magic: 1 },
+      { equipment: [{ id: id('Mithril scimitar'), name: 'Mithril scimitar', slot: 'weapon' }], inventory: [], coins: null, bankCoins: null });
+    expect(easy.filter((f) => f.protect)).toEqual([]);
   });
 
   it('a bare-handed fight ignores the kit, and a level cap fights at the capped levels', () => {
@@ -386,7 +399,7 @@ describe('potions of any fight', () => {
 
   it('keep a protection prayer on for the length of the fight', () => {
     // 600 seconds drain 200 points; 50 are the player's own, and a dose restores 7 + 50/4 = 19, so 8 doses.
-    const fights = [{ foe: { name: 'Ranis Drakan' }, seconds: { low: 0, mid: 0, high: 600 } }] as unknown as FightEstimate[];
+    const fights = [{ foe: { name: 'Ranis Drakan' }, protect: 'Protect from Magic', seconds: { low: 0, mid: 0, high: 600 } }] as unknown as FightEstimate[];
     expect(prayerPotions({}, fights, 50)('Ranis Drakan')).toBe(2);
     expect(prayerPotions({ itemsRequired: [{ nameEn: 'Prayer potion(4)', amount: 3, howToGet: '' }] }, fights, 50)('Ranis Drakan')).toBe(0);
   });

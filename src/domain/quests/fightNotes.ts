@@ -7,8 +7,8 @@ import { SHORT_MAX, shortLine } from './shortText';
 const KILL = /^(kill|defeat|fight|beat|slay)/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
 
 /** What a plain melee fight does not need: the spell, the bow and the prayer, without those the line already names. */
-function notesOf({ foe, spell, ammo }: FightEstimate, text: string): string[] {
-  const mech = FIGHT_MECHANICS[foe.name], cast = mech?.turns?.label ?? spell, prayer = mech?.prayer?.name;
+function notesOf({ foe, spell, ammo, protect: prayer }: FightEstimate, text: string): string[] {
+  const cast = FIGHT_MECHANICS[foe.name]?.turns?.label ?? spell;
   return [
     ...(cast && !text.includes(cast) ? [`Cast ${cast}.`] : []),
     ...(ammo && !text.includes(ammo.bow) ? [`Shoot the ${ammo.bow}.`] : []),
