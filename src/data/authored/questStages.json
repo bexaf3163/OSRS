@@ -19850,7 +19850,7 @@
       "Chop an undead tree outside Draynor Manor with the blessed axe until you receive undead twigs.",
       "Give the undead twigs to Ava.",
       "Talk to Ava to receive the research notes.",
-      "Translate the research notes: click all the highlighted switches.",
+      "Translate the research notes: turn off every green switch except the 2nd, 5th and 9th from the left.",
       "Give Ava the translated research notes.",
       "Combine hard leather and polished buttons with the pattern.",
       "Give Ava the container."
@@ -20438,8 +20438,8 @@
      "at": 200,
      "do": [
       {
-       "t": "Translate the research notes by clicking all the highlighted switches.",
-       "s": "Translate the notes: click all highlighted switches",
+       "t": "Translate the research notes: turn off every green switch except the 2nd, 5th and 9th from the left.",
+       "s": "Translate the notes: leave only switches 2, 5 and 9 on",
        "k": "translateNotes"
       }
      ]
@@ -40593,8 +40593,8 @@
        }
       },
       {
-       "t": "Travel through the tunnels. Make sure you follow the marked path, or you'll be dropped into a hole and your light source extinguished!",
-       "s": "Follow the marked path through the tunnels to Mistag",
+       "t": "Travel through the tunnels. Click ahead on the minimap, because that walk keeps to the safe way: off it you fall into a hole and your light goes out.",
+       "s": "Go through the tunnels to Mistag: click on the minimap",
        "k": "walkToMistag",
        "at": [
         3319,
@@ -156785,7 +156785,7 @@
        }
       },
       {
-       "t": "Kill a cave goblin in the east of the swamp caves and pick up its skull. Keep to the marked tiles to avoid the wall beasts.",
+       "t": "Kill a cave goblin in the east of the swamp caves and pick up its skull. Walk away from the holes in the walls, where wall beasts grab you.",
        "s": "Kill a cave goblin in the swamp caves for its skull.",
        "k": "killCaveGoblin",
        "at": [
@@ -168851,7 +168851,7 @@
        "k": "readDirections"
       },
       {
-       "t": "Climb the trellis around the back of the mansion, avoiding the guards. You may need to deviate from the marked path depending on what the guards are doing.",
+       "t": "Climb the trellis around the back of the mansion, avoiding the guards. Go west and then north round the back, and wait while a guard looks your way.",
        "s": "Climb the trellis behind the mansion, avoiding the guards.",
        "k": "climbTrellis",
        "at": [
