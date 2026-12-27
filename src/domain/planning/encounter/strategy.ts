@@ -124,7 +124,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   const last = same.find(row => kit(row).join() === before!.kit?.join()) ?? same[0];
   const chosen = last && time(rows[0]) >= time(last) * (1 - SWITCH_THRESHOLD) ? last : rows[0];
   if (!chosen) return null;
-  const describe = (row: typeof chosen) => `${row.setup.label}: ${row.preparation ? `${row.preparation.fast.toFixed(1)}–${row.preparation.slow.toFixed(1)} min preparation/travel` : 'preparation/travel time unknown'} + ${row.setup.fight.fast.toFixed(1)}–${row.setup.fight.slow.toFixed(1)} min combat${row.gp === null ? '; cost unknown' : `; ${row.gp} gp required including reserves`}`;
+  const describe = (row: typeof chosen) => `${row.setup.label}: ${row.preparation ? `${row.preparation.fast.toFixed(1)}–${row.preparation.slow.toFixed(1)} min preparation/travel` : 'preparation/travel time unknown'} + ${row.setup.fight.fast.toFixed(1)}–${row.setup.fight.slow.toFixed(1)} min combat${row.gp === null ? '; cost unknown' : `; ${row.gp.toLocaleString('en-US')} gp required including reserves`}`;
   const unknown = rows.filter(r => !r.total);
   const reasons = [`Combat strategy: ${chosen.setup.label}. ${chosen !== rows[0] ? 'Kept from the last plan, as no other way is clearly faster.' : chosen.total ? 'Lowest estimated complete time among costed safe alternatives, counting the coins they use.' : 'Time comparison incomplete; verify the unpriced parts.'}`,
     ...(!current ? ['Current equipment: the conservative food estimate does not fit the encounter inventory.'] : []),

@@ -114,7 +114,7 @@ describe('S61: earn now or train first, by total wall-clock time', () => {
   it('trains first when the unlocked method gets 4,300 GP sooner in total, and says why', () => {
     // Earn now: 4,300 GP at 30k/h is about 8.6 min; train 2 min + 4,300 at 600k/h ≈ 0.4 min.
     const action = earnAction(snapshot, step, 'Prince Ali Rescue', 4_300, rate, { levelled: [unlock], train: train(2) })!;
-    expect(action).toMatchObject({ kind: 'TRAIN', title: 'Train mining to 15, then earn 4300 gp: Faster method', stepId: 'S1-01' });
+    expect(action).toMatchObject({ kind: 'TRAIN', title: 'Train mining to 15, then earn 4,300 gp: Faster method', stepId: 'S1-01' });
     expect(action.time!.typical).toBeCloseTo(2 + 4_300 / 600_000 * 60, 5);
     expect(action.reasons.join(' ')).toMatch(/unlocks Faster method/);
   });

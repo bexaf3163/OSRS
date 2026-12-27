@@ -756,7 +756,7 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
       ...(buying && acq.cost === null ? { caveat: 'price_unknown' as const } : afford === false ? { caveat: 'missing_coins' as const } : {}),
     }, inp.onDecision);
     const verb = acq.source === 'bank' ? 'withdraw' : 'buy';
-    const price = acq.source === 'bank' && !charge ? 'free' : acq.cost === null ? 'price unknown' : `~${acq.cost} gp`;
+    const price = acq.source === 'bank' && !charge ? 'free' : acq.cost === null ? 'price unknown' : `~${acq.cost.toLocaleString('en-US')} gp`;
     // "the Grand Exchange", "the Draynor Bank", but "Diango's Toy Store".
     const place = acq.source === 'bank' || acq.where === EXCHANGE.label ? `the ${acq.where}` : acq.where;
     out.push({

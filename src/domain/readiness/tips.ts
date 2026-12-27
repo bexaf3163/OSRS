@@ -20,7 +20,7 @@ export function travelTip(options: readonly TravelOption[]): string | null {
   // "the Grand Exchange", "the Draynor Bank", but "Diango's Toy Store".
   const place = (where: string) => (best.acquire?.source === 'bank' || where === EXCHANGE.label ? `the ${where}` : where);
   const first = best.acquire
-    ? ` — ${best.acquire.source === 'bank' ? 'withdraw it at' : 'buy it at'} ${place(best.acquire.where)} first${best.acquire.cost ? ` (~${best.acquire.cost} gp)` : ''}`
+    ? ` — ${best.acquire.source === 'bank' ? 'withdraw it at' : 'buy it at'} ${place(best.acquire.where)} first${best.acquire.cost ? ` (~${best.acquire.cost.toLocaleString('en-US')} gp)` : ''}`
     : best.prepare ? ` — first ${best.prepare.stops.map((s) => stopText(s)).join(', then ')}`
     : best.availability === 'maybe' ? ' (check what it needs)' : '';
   // Running at least this long: the planner's lower bound, so "about".

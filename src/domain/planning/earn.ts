@@ -61,11 +61,11 @@ function trainThenEarn(snapshot: PlanningSnapshot, step: Step, goalId: string, r
   if (!best) return null;
   const { alt, training, time } = best, gp = Math.ceil(requiredGp);
   return {
-    id: `${goalId}:TRAIN-TO-EARN:${step.id}:${alt.methodId}`, goalId, kind: 'TRAIN', title: `Train ${alt.skill} to ${alt.level}, then earn ${gp} gp: ${alt.title}`, stepId: step.id,
+    id: `${goalId}:TRAIN-TO-EARN:${step.id}:${alt.methodId}`, goalId, kind: 'TRAIN', title: `Train ${alt.skill} to ${alt.level}, then earn ${gp.toLocaleString('en-US')} gp: ${alt.title}`, stepId: step.id,
     feasibility: 'READY', prerequisites: [],
-    completionEvidence: [{ source: 'Observed skill level', snapshotRevision: snapshot.scope.snapshotRevision, predicate: `${alt.skill} >= ${alt.level}` }],
+    completionEvidence: [{ source: 'Observed skill level', snapshotRevision: snapshot.scope.snapshotRevision, predicate: `${alt.skill} ${alt.level} reached` }],
     expectedEffects: [], gpCost: null, sourceIds: [`funding:${alt.methodId}`, 'trainingRouter'], time,
-    reasons: [`Short of ${gp} gp for ${step.title}`, `Training ${alt.skill} to ${alt.level} first (about ${Math.round(training.typical)} min) unlocks ${alt.title}, which gets the coins sooner than any method open now`],
+    reasons: [`Short of ${gp.toLocaleString('en-US')} gp for ${step.title}`, `Training ${alt.skill} to ${alt.level} first (about ${Math.round(training.typical)} min) unlocks ${alt.title}, which gets the coins sooner than any method open now`],
   };
 }
 
@@ -82,7 +82,7 @@ function earnNow(snapshot: PlanningSnapshot, step: Step, goalId: string, require
     completionEvidence: [{ source: 'Observed liquid GP', snapshotRevision: snapshot.scope.snapshotRevision, predicate }],
     expectedEffects: [], gpCost: null, sourceIds: [rate.source ?? `funding:${rate.methodId}`],
     time,
-    reasons: [`Short of ${gp} gp for ${step.title}`, 'Earning time from the best dependable method for this character'],
+    reasons: [`Short of ${gp.toLocaleString('en-US')} gp for ${step.title}`, 'Earning time from the best dependable method for this character'],
   };
 }
 

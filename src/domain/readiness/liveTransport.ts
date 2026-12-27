@@ -267,7 +267,7 @@ export function supplyStop(supplies: TravelSupplies, pos: Point, to: Point): { r
   const placeOf = (where: string) => (where === EXCHANGE.label ? `the ${where}` : where.replace(/ — .*$/, ''));
   const what = ordered.flatMap((r) => r.fetches.map((f) => `${f.item.name} ×${f.qty}`));
   const unsure = buys.some((f) => !f.item.certain);
-  const price = cost === null ? '' : cost > 0 ? ` (~${cost} gp)` : '';
+  const price = cost === null ? '' : cost > 0 ? ` (~${cost.toLocaleString('en-US')} gp)` : '';
   const ways = [...new Set(items.flatMap((x) => x.for))];
   // "take X from the bank; buy Y at the shop; Z at the exchange": the verb is said again only when it changes.
   const parts = (withUpTo: boolean) => {

@@ -28,7 +28,7 @@ import { f2pQuestsDone, questCatalogue, questEvidence } from '../../domain/plann
 import type { CommittedDecision } from '../../domain/planning/contracts';
 
 /** What the player does before the step itself. */
-const PREPARES: ReadonlySet<string> = new Set(['BUY', 'WITHDRAW', 'EQUIP', 'GATHER', 'EARN']);
+const PREPARES: ReadonlySet<string> = new Set(['BUY', 'WITHDRAW', 'EQUIP', 'GATHER', 'EARN', 'TRAIN']);
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -176,7 +176,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
         scrollRef={center}
         notices={<>
           {decision && action && selected.id === suggested?.id && (execution || PREPARES.has(action.kind)) && <section className="card" aria-label={action.executionStep ? 'Combat strategy' : 'Next action'}>
-            {PREPARES.has(action.kind) && <p className="eyebrow">Do this first</p>}
+            {PREPARES.has(action.kind) && (action.kind !== 'TRAIN' || !execution) && <p className="eyebrow">Do this first</p>}
             <strong>{decision.activeAction.title}</strong>
             {decision.activeAction.executionStep
               ? <details><summary>Compare preparation strategies</summary><ul className="small">{decision.why.map((why, i) => <li key={i}>{why}</li>)}</ul></details>
