@@ -10,6 +10,7 @@ import { consumeMaterialStock } from '../player/materialStock';
 import type { Progress } from '../../types';
 import { isClosed } from '../quests/next-step';
 import { isOutOfStage, stageScope } from '../quests/stageScope';
+import { wholeQuest } from '../quests/accountSync';
 import { methodsFor } from '../training/trainingRouter';
 
 export interface QuestFact {
@@ -187,8 +188,6 @@ export function questExecutionSteps(steps: readonly Step[], catalogue: readonly 
   });
 }
 
-/** A goal that only starts a quest, beside the whole quest: "Legends' Quest (the start only)". */
-const START_ONLY = / \(the start only\)$/;
 /** Completion, global started state and validated local cursor are separate facts. `reached`: the game's trigger closed the step. */
 export function questEvidence(catalogue: readonly QuestFact[], observation: QuestObservation | null,
   completed: readonly string[] | null, instruction: QuestInstruction | null, reached: (stepId: string) => boolean = () => false): Record<string, QuestEvidence> {
@@ -196,7 +195,7 @@ export function questEvidence(catalogue: readonly QuestFact[], observation: Ques
   const states = new Map(Object.entries(observation?.states ?? {}).map(([id, state]) => [nameKey(id), state]));
   return Object.fromEntries(catalogue.map(quest => {
     // The game knows only the whole quest: started is enough for a started-only goal, unless its step waits for a later stage (the fairy rings).
-    const start = START_ONLY.test(quest.id), name = nameKey(quest.id.replace(START_ONLY, ''));
+    const start = wholeQuest(quest.id), name = nameKey(start ?? quest.id);
     const whole = states.get(name) ?? (done?.has(name) ? 'COMPLETED' : 'UNKNOWN');
     const state = start && whole === 'IN_PROGRESS' && reached(quest.stepIds[0]) ? 'COMPLETED' : whole;
     if (start && state === 'IN_PROGRESS') return [quest.id, { state, source: 'RuneLite quest state', stepId: quest.stepIds[0] }];

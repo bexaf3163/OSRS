@@ -46,7 +46,7 @@ export function TravelPlan({ step }: { step: Step }) {
 
   const pairKey = (a: Point, b: Point) => `${a.x},${a.y},${a.plane}>${b.x},${b.y},${b.plane}`;
   const inputOf = (from: Point, dest: Point): TravelInput => travelInputOf({
-    from, to: dest, levels: progress.levels, stats, gear, owned, priceOf: prices.priceOf, mode, homeCooldownSec: homeCooldown, fairyRings: fairyRingsUnlocked(progress), oneTimeUsed: oneTimeUsedOf(progress), questsDone,
+    from, to: dest, levels: progress.levels, stats, gear, owned, priceOf: prices.priceOf, mode, homeCooldownSec: homeCooldown, fairyRings: fairyRingsUnlocked(progress, questsDone), oneTimeUsed: oneTimeUsedOf(progress), questsDone,
     ...(homeKnown !== null ? { homeCooldownKnown: homeKnown } : {}),
     spellbook, chronicleCharges: charges, sourceOf: transportSources(player, prices.priceOf),
   });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { contradictedMarks, syncCandidates, earlierUnverified } from '../src/domain/quests/accountSync';
 import { emptyProgress } from '../src/domain/persistence/progress';
+import { allSteps } from '../src/data';
 import type { Step } from '../src/types';
 
 const training = {
@@ -42,4 +43,10 @@ it('a quest marked done that the game says is not finished loses its mark (Shiel
   expect(contradictedMarks([arrav, doric], p, { "Doric's Quest": 'COMPLETED', 'Shield of Arrav': 'IN_PROGRESS' }).map((s) => s.id)).toEqual(['ARRAV']);
   // A quest the game could not read keeps the mark.
   expect(contradictedMarks([arrav, doric], p, { "Doric's Quest": 'COMPLETED', 'Shield of Arrav': 'UNKNOWN' })).toEqual([]);
+});
+
+it('closes the step that only starts a quest once the whole quest is finished', () => {
+  const start = allSteps.find((s) => s.id === 'S9-03')!;
+  expect(syncCandidates([start], emptyProgress(), ['Fairytale II - Cure a Queen'], null).map((c) => c.step.id)).toEqual(['S9-03']);
+  expect(syncCandidates([start], emptyProgress(), [], null)).toEqual([]);
 });

@@ -144,6 +144,8 @@ describe('S7-05: no fairy ring before the route unlocks them', () => {
     expect(fairyRingsUnlocked(emptyProgress())).toBe(false);
     expect(fairyRingsUnlocked(withStep(emptyProgress(), 'S9-03', 'skipped'))).toBe(false);
     expect(fairyRingsUnlocked(withStep(emptyProgress(), 'S9-03', 'done'))).toBe(true);
+    // The game reports the whole quest: no mark is needed.
+    expect(fairyRingsUnlocked(emptyProgress(), ['Fairytale II - Cure a Queen'])).toBe(true);
     const lines = step('S7-05').questStages!.stages.flatMap((s) => s.do);
     const hazelmere = lines.find((l) => /Hazelmere/.test(l.t) && /island east of Yanille/.test(l.t))!;
     expect(hazelmere.s).not.toMatch(/CLS/);

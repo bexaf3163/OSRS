@@ -6099,7 +6099,7 @@
       }
     ],
     "reward": "Access to the Fairy rings portal network! With a Dramen staff worn you can teleport all over the mainland of Gielinor in a couple of seconds.",
-    "doneWhen": "The Fairy Godfather has given you permission to use the fairy rings (the game counts it as quest stage 40). The rest of the quest is not part of the route.",
+    "doneWhen": "The Fairy Godfather has given you permission to use the fairy rings (the game counts it as quest stage 40). The rest of the quest comes later on the route.",
     "inGame": {
       "npcNames": [
         "Martin the Master Gardener",
@@ -18214,7 +18214,7 @@
     },
     "itemsRequired": [],
     "reward": "0 QP",
-    "doneWhen": "Radimus Erkle has given you his notes (the game counts it as quest stage 1). The rest of the quest is not part of the route.",
+    "doneWhen": "Radimus Erkle has given you his notes (the game counts it as quest stage 1). The rest of the quest comes later on the route.",
     "inGame": {
       "npcNames": [
         "Legends' Guard"

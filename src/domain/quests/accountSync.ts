@@ -11,6 +11,10 @@ export interface SyncCandidate {
   why: string;
 }
 
+const START = ' (the start only)';
+/** The whole quest of a step or goal that only starts it ("Legends' Quest (the start only)"); null for any other. */
+export const wholeQuest = (title: string): string | null => (title.endsWith(START) ? title.slice(0, -START.length) : null);
+
 /** The quest name as a comparison key: case, apostrophes and punctuation do not matter. */
 export const questKey = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 
@@ -25,6 +29,8 @@ export function syncCandidates(steps: readonly Step[], p: Progress, questsDone: 
       Number.isFinite(levels[l.skill]) && levels[l.skill] >= l.level);
     if (t.type === 'QUEST_COMPLETED' && t.questName && done.has(questKey(t.questName))) {
       out.push({ step, why: `quest ${t.questName} complete` });
+    } else if (t.type === 'VARBIT_CHANGED' && done.has(questKey(wholeQuest(step.title) ?? ''))) {
+      out.push({ step, why: `quest ${wholeQuest(step.title)} complete` });
     } else if (t.type === 'SKILL_LEVEL' && t.levels?.length && levelsMet(t.levels)) {
       out.push({ step, why: 'the required levels are already reached' });
     }

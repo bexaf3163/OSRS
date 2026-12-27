@@ -91,12 +91,12 @@ export interface TravelInputSources {
 export const oneTimeUsedOf = (progress: { steps: Record<string, string | undefined> }): string[] =>
   (TRANSPORT.oneTime ?? []).filter((w) => progress.steps[w.usedAfter] === 'done' || progress.steps[w.usedAfter] === 'skipped').map((w) => w.id);
 
-/** Whether a route step has opened a network (transport.json "unlocks"): its step done; skipping is not an unlock, an unknown network is closed. */
-export const networkUnlocked = (network: string, progress: { steps: Record<string, string | undefined> }): boolean => {
+/** Whether a network is open (transport.json "unlocks"): its route step done, or one of its quests finished in the game. Skipping is not an unlock, an unknown network is closed. */
+export const networkUnlocked = (network: string, progress: { steps: Record<string, string | undefined> }, questsDone?: readonly string[] | null): boolean => {
   const at = TRANSPORT.unlocks?.[network]?.afterStep;
-  return at !== undefined && progress.steps[at] === 'done';
+  return (at !== undefined && progress.steps[at] === 'done') || Boolean(TRANSPORT.unlocks?.[network]?.quests?.some((q) => questsDone?.includes(q)));
 };
-export const fairyRingsUnlocked = (progress: { steps: Record<string, string | undefined> }): boolean => networkUnlocked('fairyRings', progress);
+export const fairyRingsUnlocked = (progress: { steps: Record<string, string | undefined> }, questsDone?: readonly string[] | null): boolean => networkUnlocked('fairyRings', progress, questsDone);
 
 export function travelInputOf(s: TravelInputSources): TravelInput {
   const carried = s.gear && (s.gear.equipment || s.gear.inventory) ? [...(s.gear.equipment ?? []), ...(s.gear.inventory ?? [])] : null;
