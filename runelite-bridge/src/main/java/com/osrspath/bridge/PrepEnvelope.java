@@ -62,6 +62,7 @@ public class PrepEnvelope
 			private String stepId;
 			private String why;
 			private TargetStages.Spot place;
+			private Clicks clicks;
 		}
 
 		String prepare()
@@ -75,7 +76,7 @@ public class PrepEnvelope
 				return "invalid watch list";
 			}
 			if (first != null && (title == null || first.stepId == null || ActiveTarget.tooLong(first.stepId) || ActiveTarget.tooLong(first.why)
-				|| (first.place != null && first.place.problem() != null)))
+				|| (first.place != null && first.place.problem() != null) || (first.clicks != null && first.clicks.prepare() != null)))
 			{
 				return "invalid first action";
 			}

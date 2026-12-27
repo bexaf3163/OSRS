@@ -41,6 +41,8 @@ public class FundingHint
 	private int stepIndex;
 	private int stepCount;
 	private boolean needsConfirm;
+	/** What the work clicks; null while the plan is at a bank or a shop. */
+	private Clicks clicks;
 
 	String prepare()
 	{
@@ -76,7 +78,7 @@ public class FundingHint
 		{
 			return "invalid step count";
 		}
-		return null;
+		return clicks == null ? null : clicks.prepare();
 	}
 
 	/**

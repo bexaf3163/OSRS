@@ -73,7 +73,7 @@ class OsrsPathWorldOverlay extends Overlay
 			renderNav(g, wv, nav);
 		}
 		ActiveTarget target = plugin.getTarget();
-		if (target == null || wv == null)
+		if (wv == null || (target == null && plugin.highlights.work == Clicks.NONE))
 		{
 			return null;
 		}
@@ -112,6 +112,10 @@ class OsrsPathWorldOverlay extends Overlay
 			}
 		}
 
+		if (target == null)
+		{
+			return null;
+		}
 		if (target.getGroundTiles() != null)
 		{
 			for (ActiveTarget.GroundTile t : target.getGroundTiles())

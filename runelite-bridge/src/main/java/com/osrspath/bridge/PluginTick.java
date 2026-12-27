@@ -112,6 +112,7 @@ final class PluginTick
 		{
 			plugin.snapshot.appSeenAt = System.currentTimeMillis();
 		}
+		plugin.snapshot.updateWork();
 		// The funding line follows the character and the app's absence (expiry): a change redraws the HUD.
 		if ((plugin.snapshot.funding != null || plugin.snapshot.fundingShown != null) && !Objects.equals(plugin.snapshot.fundingLine(), plugin.snapshot.fundingShown))
 		{

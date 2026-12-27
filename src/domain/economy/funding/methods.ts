@@ -22,6 +22,9 @@ export function methodById(id: string): FundingMethod | undefined {
   return BY_ID.get(id);
 }
 
+/** What a planned action's money method clicks: its source is `funding:<method>`. */
+export const clicksOf = (sourceIds: readonly string[] = []) => methodById(sourceIds.find((id) => id.startsWith('funding:'))?.slice(8) ?? '')?.clicks;
+
 /** A drop at or above this chance per unit is counted on; below it is upside shown apart and never used for time estimates. */
 export const DEPENDABLE_CHANCE = 1 / 16;
 
@@ -103,6 +106,8 @@ export function validateCatalogue(c: Catalogue, ctx: ValidationContext = {}): st
     ids.add(m.id);
     if (!m.title || !m.summary) note(m.id, 'title and summary are required');
     if (m.outputs.length === 0) note(m.id, 'a method must produce something');
+    // The plugin refuses the whole plan on a bad name (Clicks.java).
+    for (const names of [m.clicks?.npcs, m.clicks?.objects]) if (names && (names.length > 8 || names.some((n) => !n.trim() || n.length > 200))) note(m.id, 'invalid scene names');
     for (const f of [...m.inputs, ...m.outputs]) {
       note(m.id, ...flowProblems(f, `item ${f.item?.name ?? '?'}`));
       const known = nameOfId.get(f.item.id);

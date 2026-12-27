@@ -48,13 +48,15 @@ final class PluginHighlights
 	private static final int CROWD_REACH = 8;
 	/** The player's tile, set when it changes. */
 	int[] at;
+	/** What the running money method clicks, set by {@link PluginSnapshot#updateWork}. Client thread. */
+	Clicks work = Clicks.NONE;
 
 	void rescan()
 	{
 		plugin.npcs.clear();
 		plugin.objects.clear();
 		boolean navObjects = plugin.navTarget != null && !plugin.navTarget.getObjectNameSet().isEmpty();
-		if ((plugin.target == null && !navObjects) || plugin.client.getGameState() != GameState.LOGGED_IN)
+		if ((plugin.target == null && !navObjects && work == Clicks.NONE) || plugin.client.getGameState() != GameState.LOGGED_IN)
 		{
 			return;
 		}
@@ -125,17 +127,19 @@ final class PluginHighlights
 
 	private boolean matches(NPC npc)
 	{
-		if (plugin.target == null || npc == null)
+		ActiveTarget step = plugin.target;
+		if (npc == null || (step == null && work == Clicks.NONE))
 		{
 			return false;
 		}
-		if (plugin.target.getNpcIdSet().contains(npc.getId()) || lineHl.npcIds.contains(npc.getId()))
+		if ((step != null && step.getNpcIdSet().contains(npc.getId())) || lineHl.npcIds.contains(npc.getId()))
 		{
 			return true;
 		}
 		NPCComposition c = npc.getTransformedComposition();
 		String name = c != null ? c.getName() : npc.getName();
-		return name != null && plugin.target.getNpcNameSet().contains(ActiveTarget.nameKey(name));
+		String key = name == null ? null : ActiveTarget.nameKey(name);
+		return key != null && (work.getNpcKeys().contains(key) || (step != null && step.getNpcNameSet().contains(key)));
 	}
 
 	/** An object's name accounting for impostors: the look of some objects depends on quest progress. */
@@ -162,14 +166,15 @@ final class PluginHighlights
 		ActiveTarget step = plugin.target;
 		NavTarget nav = plugin.navTarget;
 		Set<String> navObjects = nav == null ? Collections.emptySet() : nav.getObjectNameSet();
-		if (o == null || (step == null && navObjects.isEmpty()))
+		if (o == null || (step == null && navObjects.isEmpty() && work == Clicks.NONE))
 		{
 			return;
 		}
 		TargetStages.LineHighlight line = lineHl;
 		Set<Integer> stepIds = step == null ? Collections.emptySet() : step.getObjectIdSet();
 		Set<String> stepNames = step == null ? Collections.emptySet() : step.getObjectNameSet();
-		if (stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty())
+		if (stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty()
+			&& work.getObjectKeys().isEmpty())
 		{
 			return;
 		}
@@ -177,7 +182,7 @@ final class PluginHighlights
 		Portals.Portal portal = plugin.portalShown;
 		boolean byId = stepIds.contains(o.getId()) || line.objectIds.contains(o.getId()) || (portal != null && portal.getId() > 0 && portal.getId() == o.getId());
 		boolean byName = name != null && (stepNames.contains(ActiveTarget.nameKey(name)) || line.objectNames.contains(ActiveTarget.nameKey(name))
-			|| navObjects.contains(ActiveTarget.nameKey(name)));
+			|| navObjects.contains(ActiveTarget.nameKey(name)) || work.getObjectKeys().contains(ActiveTarget.nameKey(name)));
 		if (byId || byName)
 		{
 			plugin.objects.put(o, name == null ? "" : name);

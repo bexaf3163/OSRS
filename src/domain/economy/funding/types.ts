@@ -117,6 +117,8 @@ export interface FundingMethod {
   /** Where the work is and the bank it banks at. */
   spot: Place;
   bank: Place;
+  /** What to click there: the game outlines it. */
+  clicks?: { npcs?: string[]; objects?: string[] };
   /** Seconds to sell a trip's worth at the exchange once there (open, list, wait, collect). */
   saleSeconds: number;
   risk: 'low' | 'moderate' | 'high';
@@ -138,6 +140,8 @@ export interface FundingMethod {
 }
 
 export interface Catalogue {
+  /** Checked by hand for the wiki's own guides, whose cards name a vague or wrong place: where the work is, and what it clicks. */
+  guides?: Record<string, { spot?: Place; /** Its bank, where the nearest one lies across water or a mountain. */ bank?: string; source?: string; clicks?: FundingMethod['clicks'] }>;
   version: number;
   generatedAt: string;
   methods: FundingMethod[];

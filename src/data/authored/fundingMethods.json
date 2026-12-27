@@ -1,9 +1,54 @@
 {
   "version": 1,
   "generatedAt": "2026-10-18",
+  "guides": {
+    "blessing-unblessed-symbols": { "spot": { "x": 3052, "y": 3491, "plane": 1, "label": "Edgeville Monastery, upstairs" }, "source": "https://oldschool.runescape.wiki/w/Brother_Jered", "clicks": { "npcs": ["Brother Jered"] } },
+    "buying-ale-from-the-rising-sun-inn": { "clicks": { "npcs": ["Kaylee"] } },
+    "buying-from-wydin-s-food-store": { "spot": { "x": 3013, "y": 3207, "plane": 0, "label": "Wydin's shop, Port Sarim" }, "source": "https://oldschool.runescape.wiki/w/Wydin", "clicks": { "npcs": ["Wydin"] } },
+    "buying-team-capes": { "spot": { "x": 3099, "y": 3518, "plane": 0, "label": "Richard's cape shop, Edgeville" }, "source": "https://oldschool.runescape.wiki/w/Richard%27s_Wilderness_Cape_Shop.", "clicks": { "npcs": ["Richard"] } },
+    "catching-sardines-herring": { "spot": { "x": 3086, "y": 3229, "plane": 0, "label": "Draynor Village fishing spots" }, "source": "https://oldschool.runescape.wiki/w/Fishing_spot_(small_net,_bait)", "clicks": { "npcs": ["Fishing spot"] } },
+    "catching-shrimp-anchovies": { "spot": { "x": 3086, "y": 3229, "plane": 0, "label": "Draynor Village fishing spots" }, "source": "https://oldschool.runescape.wiki/w/Fishing_spot_(small_net,_bait)", "clicks": { "npcs": ["Fishing spot"] } },
+    "catching-tuna-swordfish-free-to-play": { "spot": { "x": 2925, "y": 3180, "plane": 0, "label": "Musa Point fishing spots" }, "source": "https://oldschool.runescape.wiki/w/Fishing_spot_(cage,_harpoon)", "clicks": { "npcs": ["Fishing spot"] } },
+    "collecting-air-talismans": { "clicks": { "npcs": ["Duke Horacio"] } },
+    "collecting-and-tanning-cowhide": { "clicks": { "npcs": ["Cow", "Ellis"] } },
+    "collecting-ashes": { "spot": { "x": 3165, "y": 3490, "plane": 0, "label": "Grand Exchange" }, "source": "https://oldschool.runescape.wiki/w/Ashes" },
+    "collecting-beer-glasses": { "spot": { "x": 3404, "y": 3165, "plane": 0, "label": "Citharede Abbey mine, east of Al Kharid" }, "source": "https://oldschool.runescape.wiki/w/Beer_glass" },
+    "collecting-garlic": { "clicks": { "objects": ["Cupboard"] } },
+    "collecting-red-spiders-eggs-free-to-play": { "spot": { "x": 3177, "y": 9880, "plane": 0, "label": "Varrock Sewers" }, "source": "https://oldschool.runescape.wiki/w/Red_spiders%27_eggs" },
+    "collecting-steel-platebodies": { "spot": { "x": 3085, "y": 3859, "plane": 0, "label": "Lava Maze" }, "source": "https://oldschool.runescape.wiki/w/Steel_platebody" },
+    "collecting-steel-platebodies-high-alchemy": { "spot": { "x": 3085, "y": 3859, "plane": 0, "label": "Lava Maze" }, "source": "https://oldschool.runescape.wiki/w/Steel_platebody" },
+    "collecting-wine-of-zamorak-free-to-play": { "spot": { "x": 2934, "y": 3516, "plane": 0, "label": "Chaos Temple, west of Goblin Village" }, "source": "https://oldschool.runescape.wiki/w/Wine_of_zamorak" },
+    "cooking-raw-anchovies": { "spot": { "x": 3165, "y": 3490, "plane": 0, "label": "Grand Exchange" }, "source": "https://oldschool.runescape.wiki/w/Grand_Exchange", "clicks": { "objects": ["Fire"] } },
+    "cooking-raw-chicken": { "spot": { "x": 3165, "y": 3490, "plane": 0, "label": "Grand Exchange" }, "source": "https://oldschool.runescape.wiki/w/Grand_Exchange", "clicks": { "objects": ["Fire"] } },
+    "cooking-raw-swordfish": { "spot": { "x": 3165, "y": 3490, "plane": 0, "label": "Grand Exchange" }, "source": "https://oldschool.runescape.wiki/w/Grand_Exchange", "clicks": { "objects": ["Fire"] } },
+    "killing-ankou-free-to-play": { "clicks": { "npcs": ["Ankou"] } },
+    "killing-bears": { "spot": { "x": 2973, "y": 3482, "plane": 0, "label": "South of the Mind Altar" }, "source": "https://oldschool.runescape.wiki/w/Black_bear", "clicks": { "npcs": ["Black bear"] } },
+    "killing-bryophyta-free-to-play": { "clicks": { "npcs": ["Bryophyta", "Growthling"] } },
+    "killing-chaos-dwarves": { "clicks": { "npcs": ["Chaos dwarf"] } },
+    "killing-elemental-wizards": { "clicks": { "npcs": ["Air wizard", "Water wizard", "Earth wizard", "Fire wizard"] } },
+    "killing-imps": { "clicks": { "npcs": ["Imp"] } },
+    "killing-monkeys": { "bank": "Draynor Bank", "spot": { "x": 2877, "y": 3154, "plane": 0, "label": "Karamja, by the volcano" }, "source": "https://oldschool.runescape.wiki/w/Monkey_(monster)", "clicks": { "npcs": ["Monkey"] } },
+    "killing-ogress-warriors": { "spot": { "x": 1996, "y": 8985, "plane": 0, "label": "Corsair Cove Dungeon" }, "source": "https://oldschool.runescape.wiki/w/Ogress_Warrior", "clicks": { "npcs": ["Ogress Warrior"] } },
+    "killing-wizards": { "clicks": { "npcs": ["Wizard"] } },
+    "making-dough-at-cooks-guild": { "clicks": { "objects": ["Hopper", "Hopper controls", "Sink"] } },
+    "making-dyes": { "spot": { "x": 3086, "y": 3259, "plane": 0, "label": "Aggie's house, Draynor Village" }, "source": "https://oldschool.runescape.wiki/w/Aggie", "clicks": { "npcs": ["Aggie"] } },
+    "making-flour": { "clicks": { "objects": ["Hopper", "Hopper controls", "Flour bin"] } },
+    "mining-adamantite-ore-free-to-play": { "clicks": { "objects": ["Adamantite rocks"] } },
+    "mining-clay": { "spot": { "x": 3180, "y": 3372, "plane": 0, "label": "South-west Varrock mine" }, "source": "https://oldschool.runescape.wiki/w/Clay_rocks", "clicks": { "objects": ["Clay rocks"] } },
+    "mining-coal-and-superheating-adamantite-bars": { "bank": "Falador East Bank", "spot": { "x": 3018, "y": 3450, "plane": 0, "label": "Dwarven Mine entrance (the coal rocks are inside)" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
+    "mining-coal-and-superheating-mithril-bars": { "bank": "Falador East Bank", "spot": { "x": 3018, "y": 3450, "plane": 0, "label": "Dwarven Mine entrance (the coal rocks are inside)" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
+    "mining-coal-and-superheating-runite-bars": { "bank": "Falador East Bank", "spot": { "x": 3018, "y": 3450, "plane": 0, "label": "Dwarven Mine entrance (the coal rocks are inside)" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
+    "mining-runite-ore-free-to-play": { "clicks": { "objects": ["Runite rocks"] } },
+    "smelting-bronze-bars": { "spot": { "x": 3109, "y": 3499, "plane": 0, "label": "Edgeville furnace" }, "source": "https://oldschool.runescape.wiki/w/Furnace", "clicks": { "objects": ["Furnace"] } },
+    "smelting-iron-bars": { "spot": { "x": 3109, "y": 3499, "plane": 0, "label": "Edgeville furnace" }, "source": "https://oldschool.runescape.wiki/w/Furnace", "clicks": { "objects": ["Furnace"] } },
+    "smelting-runite-bars": { "spot": { "x": 3109, "y": 3499, "plane": 0, "label": "Edgeville furnace" }, "source": "https://oldschool.runescape.wiki/w/Furnace", "clicks": { "objects": ["Furnace"] } },
+    "smithing-rune-items": { "spot": { "x": 3188, "y": 3425, "plane": 0, "label": "Varrock west anvils" }, "source": "https://oldschool.runescape.wiki/w/Anvil", "clicks": { "objects": ["Anvil"] } },
+    "tanning-cowhide": { "clicks": { "npcs": ["Ellis"] } }
+  },
   "methods": [
     {
       "id": "hill-giants",
+      "clicks": { "npcs": ["Hill Giant"] },
       "title": "Kill Hill Giants",
       "family": "combat",
       "access": "f2p",
@@ -71,6 +116,7 @@
     },
     {
       "id": "cows-cowhide",
+      "clicks": { "npcs": ["Cow"] },
       "title": "Kill cows for cowhide",
       "family": "combat",
       "access": "f2p",
@@ -114,6 +160,7 @@
     },
     {
       "id": "mine-iron-dwarven",
+      "clicks": { "objects": ["Iron rocks"] },
       "title": "Mine iron ore",
       "family": "gathering",
       "access": "f2p",
@@ -167,6 +214,7 @@
     },
     {
       "id": "mine-coal-dwarven",
+      "clicks": { "objects": ["Coal rocks"] },
       "title": "Mine coal",
       "family": "gathering",
       "access": "f2p",
@@ -217,6 +265,7 @@
     },
     {
       "id": "chop-oak-draynor",
+      "clicks": { "objects": ["Oak tree"] },
       "title": "Chop oak logs",
       "family": "gathering",
       "access": "f2p",
@@ -265,6 +314,7 @@
     },
     {
       "id": "chop-yew-edgeville",
+      "clicks": { "objects": ["Yew tree"] },
       "title": "Chop yew logs",
       "family": "gathering",
       "access": "f2p",
@@ -314,6 +364,7 @@
     },
     {
       "id": "fish-lobster-musa",
+      "clicks": { "npcs": ["Fishing spot"] },
       "title": "Catch lobsters at Musa Point",
       "family": "gathering",
       "access": "f2p",
@@ -408,6 +459,7 @@
     },
     {
       "id": "oziach-shields",
+      "clicks": { "npcs": ["Oziach"] },
       "title": "Buy anti-dragon shields from Oziach",
       "family": "shop",
       "access": "f2p",
@@ -455,6 +507,7 @@
     },
     {
       "id": "smelt-steel-bars",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Smelt steel bars",
       "family": "processing",
       "access": "f2p",
@@ -546,6 +599,7 @@
     },
     {
       "id": "feather-packs",
+      "clicks": { "npcs": ["Gerrant"] },
       "title": "Buy feather packs",
       "family": "shop",
       "access": "f2p",
@@ -590,6 +644,7 @@
     },
     {
       "id": "giant-frogs",
+      "clicks": { "npcs": ["Giant frog"] },
       "title": "Kill Giant frogs",
       "family": "combat",
       "access": "f2p",
@@ -644,6 +699,7 @@
     },
     {
       "id": "jug-packs",
+      "clicks": { "npcs": ["Fortunato"] },
       "title": "Buy jug packs",
       "family": "shop",
       "access": "f2p",
@@ -691,6 +747,7 @@
     },
     {
       "id": "kebabs-al-kharid",
+      "clicks": { "npcs": ["Karim"] },
       "title": "Buy kebabs in Al Kharid",
       "family": "shop",
       "access": "f2p",
@@ -740,6 +797,7 @@
     },
     {
       "id": "fill-jugs-falador",
+      "clicks": { "objects": ["Waterpump"] },
       "title": "Fill jugs with water",
       "family": "processing",
       "access": "f2p",
@@ -974,6 +1032,7 @@
     },
     {
       "id": "smelt-silver-bars",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Smelt silver bars",
       "family": "processing",
       "access": "f2p",
@@ -1267,6 +1326,7 @@
     },
     {
       "id": "tan-green-dragonhide",
+      "clicks": { "npcs": ["Ellis"] },
       "title": "Tan green dragonhide",
       "family": "processing",
       "access": "members",
@@ -1380,6 +1440,7 @@
     },
     {
       "id": "tan-blue-dragonhide",
+      "clicks": { "npcs": ["Ellis"] },
       "title": "Tan blue dragonhide",
       "family": "processing",
       "access": "members",
@@ -1493,6 +1554,7 @@
     },
     {
       "id": "tan-red-dragonhide",
+      "clicks": { "npcs": ["Ellis"] },
       "title": "Tan red dragonhide",
       "family": "processing",
       "access": "members",
@@ -1606,6 +1668,7 @@
     },
     {
       "id": "tan-black-dragonhide",
+      "clicks": { "npcs": ["Ellis"] },
       "title": "Tan black dragonhide",
       "family": "processing",
       "access": "members",
@@ -1719,6 +1782,7 @@
     },
     {
       "id": "smith-steel-cannonballs",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Smith steel cannonballs",
       "family": "processing",
       "access": "members",
@@ -2095,6 +2159,7 @@
     },
     {
       "id": "craft-gold-bracelets",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Craft gold bracelets",
       "family": "processing",
       "access": "members",
@@ -2211,6 +2276,7 @@
     },
     {
       "id": "craft-sapphire-bracelets",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Craft sapphire bracelets",
       "family": "processing",
       "access": "members",
@@ -2334,6 +2400,7 @@
     },
     {
       "id": "craft-emerald-bracelets",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Craft emerald bracelets",
       "family": "processing",
       "access": "members",
@@ -2807,6 +2874,7 @@
     },
     {
       "id": "pick-bananas",
+      "clicks": { "objects": ["Banana Tree"] },
       "title": "Pick bananas at Musa Point",
       "family": "collecting",
       "access": "members",
@@ -3237,6 +3305,7 @@
     },
     {
       "id": "spin-flax-lumbridge",
+      "clicks": { "objects": ["Spinning wheel"] },
       "title": "Spin flax into bow strings",
       "family": "processing",
       "access": "members",
@@ -3346,6 +3415,7 @@
     },
     {
       "id": "buy-pies-cooks-guild",
+      "clicks": { "npcs": ["Romily Weaklax"] },
       "title": "Buy pies at the Cooks' Guild",
       "family": "collecting",
       "access": "members",
@@ -3527,6 +3597,7 @@
     },
     {
       "id": "buy-steel-nails",
+      "clicks": { "npcs": ["Sawmill operator"] },
       "title": "Buy steel nails at the sawmill",
       "family": "collecting",
       "access": "members",
@@ -7306,6 +7377,7 @@
     },
     {
       "id": "craft-ruby-bracelets",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Craft ruby bracelets",
       "family": "production",
       "access": "members",
@@ -7665,6 +7737,7 @@
     },
     {
       "id": "mahogany-planks-varrock",
+      "clicks": { "npcs": ["Sawmill operator"] },
       "title": "Make mahogany planks at the Varrock sawmill",
       "family": "processing",
       "access": "members",
@@ -7783,6 +7856,7 @@
     },
     {
       "id": "sell-silk-ardougne",
+      "clicks": { "npcs": ["Silk merchant"] },
       "title": "Sell silk to the Ardougne silk merchant",
       "family": "processing",
       "access": "members",
@@ -8025,6 +8099,7 @@
     },
     {
       "id": "exchange-mole-parts",
+      "clicks": { "npcs": ["Wyson the gardener"] },
       "title": "Exchange mole parts for bird nests",
       "family": "processing",
       "access": "members",
@@ -8453,6 +8528,7 @@
     },
     {
       "id": "weave-bolts-of-canvas",
+      "clicks": { "objects": ["Loom"] },
       "title": "Weave bolts of canvas",
       "family": "production",
       "access": "members",
@@ -8558,6 +8634,7 @@
     },
     {
       "id": "weave-drift-nets",
+      "clicks": { "objects": ["Loom"] },
       "title": "Weave drift nets",
       "family": "production",
       "access": "members",
@@ -8995,6 +9072,7 @@
     },
     {
       "id": "craft-diamond-bracelets",
+      "clicks": { "objects": ["Furnace"] },
       "title": "Craft diamond bracelets",
       "family": "production",
       "access": "members",
@@ -9696,6 +9774,7 @@
     },
     {
       "id": "charge-water-orbs",
+      "clicks": { "objects": ["Obelisk of Water"] },
       "title": "Charge water orbs",
       "family": "production",
       "access": "members",
@@ -9837,6 +9916,7 @@
     },
     {
       "id": "charge-fire-orbs",
+      "clicks": { "objects": ["Obelisk of Fire"] },
       "title": "Charge fire orbs",
       "family": "production",
       "access": "members",
@@ -9981,6 +10061,7 @@
     },
     {
       "id": "charge-earth-orbs",
+      "clicks": { "objects": ["Obelisk of Earth"] },
       "title": "Charge earth orbs",
       "family": "production",
       "access": "members",
@@ -10138,6 +10219,7 @@
     },
     {
       "id": "charge-air-orbs",
+      "clicks": { "objects": ["Obelisk of Air"] },
       "title": "Charge air orbs",
       "family": "production",
       "access": "members",
@@ -10645,6 +10727,7 @@
     },
     {
       "id": "open-crystal-chests",
+      "clicks": { "objects": ["Closed chest"] },
       "title": "Open crystal chests in Taverley",
       "family": "processing",
       "access": "members",
@@ -11120,6 +11203,7 @@
     },
     {
       "id": "mahogany-planks-woodcutting-guild",
+      "clicks": { "npcs": ["Sawmill operator"] },
       "title": "Make mahogany planks at the Woodcutting Guild",
       "family": "processing",
       "access": "members",
@@ -11277,6 +11361,7 @@
     },
     {
       "id": "subdue-tempoross",
+      "clicks": { "npcs": ["Fishing spot", "Ammunition crate"], "objects": ["Ammunition crate"] },
       "title": "Subdue Tempoross",
       "family": "gathering",
       "access": "members",
@@ -11517,6 +11602,7 @@
     },
     {
       "id": "aerial-fishing-molch",
+      "clicks": { "npcs": ["Fishing spot"] },
       "title": "Aerial fishing at Lake Molch",
       "family": "production",
       "access": "members",
@@ -11623,6 +11709,7 @@
     },
     {
       "id": "open-grubby-chests",
+      "clicks": { "objects": ["Grubby Chest"] },
       "title": "Open grubby chests in the Forthos Dungeon",
       "family": "processing",
       "access": "members",
@@ -11895,6 +11982,7 @@
     },
     {
       "id": "open-sinister-chests",
+      "clicks": { "objects": ["Closed chest"] },
       "title": "Open sinister chests in the Yanille Agility Dungeon",
       "family": "processing",
       "access": "members",
@@ -12309,6 +12397,7 @@
     },
     {
       "id": "cook-anglerfish",
+      "clicks": { "objects": ["Fire"] },
       "title": "Cook anglerfish",
       "family": "production",
       "access": "members",
@@ -12414,6 +12503,7 @@
     },
     {
       "id": "cook-dark-crabs",
+      "clicks": { "objects": ["Fire"] },
       "title": "Cook dark crabs",
       "family": "production",
       "access": "members",
@@ -12519,6 +12609,7 @@
     },
     {
       "id": "cook-marlin",
+      "clicks": { "objects": ["Fire"] },
       "title": "Cook marlin",
       "family": "production",
       "access": "members",
@@ -13411,6 +13502,7 @@
     },
     {
       "id": "fish-anglerfish",
+      "clicks": { "npcs": ["Rod Fishing spot"] },
       "title": "Fish anglerfish at Port Piscarilius",
       "family": "production",
       "access": "members",
@@ -13527,6 +13619,7 @@
     },
     {
       "id": "fish-dark-crabs",
+      "clicks": { "npcs": ["Fishing spot"] },
       "title": "Fish dark crabs in the Wilderness Resource Area",
       "family": "production",
       "access": "members",
@@ -13655,6 +13748,7 @@
     },
     {
       "id": "mine-runite-wilderness",
+      "clicks": { "objects": ["Runite rocks"] },
       "title": "Mine runite ore in the Wilderness",
       "family": "gathering",
       "access": "members",
@@ -13763,6 +13857,7 @@
     },
     {
       "id": "motherlode-mine",
+      "clicks": { "objects": ["Ore vein", "Hopper", "Sack"] },
       "title": "Mine pay-dirt in the Motherlode Mine",
       "family": "gathering",
       "access": "members",
@@ -13898,6 +13993,7 @@
     },
     {
       "id": "mine-amethyst",
+      "clicks": { "objects": ["Amethyst crystals"] },
       "title": "Mine amethyst in the Mining Guild",
       "family": "gathering",
       "access": "members",
@@ -14001,6 +14097,7 @@
     },
     {
       "id": "cut-redwood-logs",
+      "clicks": { "objects": ["Redwood tree"] },
       "title": "Cut redwood logs in the Woodcutting Guild",
       "family": "gathering",
       "access": "members",
@@ -14115,6 +14212,7 @@
     },
     {
       "id": "craft-cosmic-runes",
+      "clicks": { "objects": ["Altar"] },
       "title": "Craft cosmic runes in Zanaris",
       "family": "production",
       "access": "members",
@@ -14375,6 +14473,7 @@
     },
     {
       "id": "hunt-dragon-implings",
+      "clicks": { "npcs": ["Dragon impling"] },
       "title": "Hunt implings in Puro-Puro",
       "family": "production",
       "access": "members",
@@ -14503,6 +14602,7 @@
     },
     {
       "id": "steal-rogues-castle-chests",
+      "clicks": { "objects": ["Chest"] },
       "title": "Steal from the Rogues' Castle chests",
       "family": "production",
       "access": "members",
@@ -14757,6 +14857,7 @@
     },
     {
       "id": "abyssal-walkers-large-pouch",
+      "clicks": { "npcs": ["Abyssal walker"] },
       "title": "Kill abyssal walkers for a large pouch",
       "family": "combat",
       "access": "members",
@@ -14806,6 +14907,7 @@
     },
     {
       "id": "forthos-baby-red-dragons-tattered-pages",
+      "clicks": { "npcs": ["Baby red dragon"] },
       "title": "Kill baby red dragons in the Forthos Dungeon for tattered pages",
       "family": "combat",
       "access": "members",
@@ -14940,6 +15042,7 @@
     },
     {
       "id": "waterbirth-dagannoth-fremennik-shield",
+      "clicks": { "npcs": ["Dagannoth"] },
       "title": "Kill Waterbirth dagannoth for a Fremennik shield",
       "family": "combat",
       "access": "members",
@@ -15064,6 +15167,7 @@
     },
     {
       "id": "rellekka-market-guards-fremennik-shield",
+      "clicks": { "npcs": ["Market Guard"] },
       "title": "Kill Rellekka market guards for a Fremennik shield",
       "family": "combat",
       "access": "members",
@@ -15307,6 +15411,7 @@
     },
     {
       "id": "ice-queen-ice-gloves",
+      "clicks": { "npcs": ["Ice Queen"] },
       "title": "Kill the Ice Queen for ice gloves",
       "family": "combat",
       "access": "members",
@@ -15370,6 +15475,7 @@
     },
     {
       "id": "ancient-cavern-mithril-dragons-chewed-bones",
+      "clicks": { "npcs": ["Mithril dragon"] },
       "title": "Kill mithril dragons in the Ancient Cavern for chewed bones",
       "family": "combat",
       "access": "members",
@@ -15484,6 +15590,7 @@
     },
     {
       "id": "catch-snowy-knights",
+      "clicks": { "npcs": ["Snowy knight"] },
       "title": "Catch snowy knights",
       "family": "production",
       "access": "members",
@@ -15644,6 +15751,7 @@
     },
     {
       "id": "hunt-grey-chinchompas",
+      "clicks": { "npcs": ["Chinchompa"] },
       "title": "Hunt grey chinchompas",
       "family": "production",
       "access": "members",
@@ -15781,6 +15889,7 @@
     },
     {
       "id": "hunt-pyre-foxes",
+      "clicks": { "npcs": ["Pyre fox"] },
       "title": "Hunt pyre foxes",
       "family": "production",
       "access": "members",
@@ -15931,6 +16040,7 @@
     },
     {
       "id": "hunt-sunlight-antelopes",
+      "clicks": { "npcs": ["Sunlight antelope"] },
       "title": "Hunt sunlight antelopes",
       "family": "production",
       "access": "members",
@@ -16117,6 +16227,7 @@
     },
     {
       "id": "hunt-moonlight-antelopes",
+      "clicks": { "npcs": ["Moonlight antelope"] },
       "title": "Hunt moonlight antelopes",
       "family": "production",
       "access": "members",
@@ -16296,6 +16407,7 @@
     },
     {
       "id": "oak-planks-auburnvale",
+      "clicks": { "npcs": ["Sawmill operator"] },
       "title": "Make oak planks in Auburnvale",
       "family": "processing",
       "access": "members",
@@ -16414,6 +16526,7 @@
     },
     {
       "id": "mahogany-planks-auburnvale",
+      "clicks": { "npcs": ["Sawmill operator"] },
       "title": "Make mahogany planks in Auburnvale",
       "family": "processing",
       "access": "members",
@@ -16810,6 +16923,7 @@
     },
     {
       "id": "mine-basalt",
+      "clicks": { "objects": ["Basalt rocks"] },
       "title": "Mine basalt in Weiss",
       "family": "gathering",
       "access": "members",
@@ -16932,6 +17046,7 @@
     },
     {
       "id": "guardians-of-the-rift",
+      "clicks": { "npcs": ["The Great Guardian"] },
       "title": "Play Guardians of the Rift",
       "family": "production",
       "access": "members",

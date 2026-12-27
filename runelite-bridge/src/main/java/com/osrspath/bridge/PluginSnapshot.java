@@ -229,6 +229,19 @@ final class PluginSnapshot
 		return f != null && plugin.target != null && f.getStepId().equals(plugin.target.getStepId()) && System.currentTimeMillis() - appSeenAt < APP_GONE_MS ? f : null;
 	}
 
+	/** What the running money method clicks, else what the first action clicks: a change looks for it in the scene. Client thread, each tick. */
+	void updateWork()
+	{
+		PrepEnvelope.DecisionRef.First f = first();
+		Clicks c = fundingLine() != null ? funding.getClicks() : f != null ? f.getClicks() : null;
+		Clicks now = c == null ? Clicks.NONE : c;
+		if (!now.equals(plugin.highlights.work))
+		{
+			plugin.highlights.work = now;
+			plugin.highlights.rescan();
+		}
+	}
+
 	RunHint run(int index)
 	{
 		List<RunHint> all = runs();

@@ -39,6 +39,16 @@ public class FundingHintTest
 	}
 
 	@Test
+	public void whatTheWorkClicksIsKnownByNameAndBadNamesAreRefused()
+	{
+		FundingHint h = hint(JSON.replace("\"stepIndex\"", "\"clicks\":{\"npcs\":[\"Cow\"],\"objects\":[\"Iron rocks\"]},\"stepIndex\""));
+		assertNull(h.prepare());
+		assertTrue(h.getClicks().getNpcKeys().contains(ActiveTarget.nameKey("Cow")));
+		assertTrue(h.getClicks().getObjectKeys().contains(ActiveTarget.nameKey("Iron rocks")));
+		assertEquals("invalid clicks", hint(JSON.replace("\"stepIndex\"", "\"clicks\":{\"npcs\":[\"\"]},\"stepIndex\"")).prepare());
+	}
+
+	@Test
 	public void anEstimateIsSaidToBeOne()
 	{
 		FundingHint h = hint(JSON.replace("\"stepIndex\"", "\"estimated\":true,\"stepIndex\""));

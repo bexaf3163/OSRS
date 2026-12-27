@@ -9,7 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Flow, FundingMethod, GuideAction, Place, Requirement } from '../../src/domain/economy/funding/types.ts';
+import type { Catalogue, Flow, FundingMethod, GuideAction, Place, Requirement } from '../../src/domain/economy/funding/types.ts';
 import { articleMapPoint, mapTemplatePoints, representativePoint, templates, type WikiPoint } from '../../src/services/wikiApi.ts';
 import { detailsOf, mmgFields, parseSkillsHtml, plain, wikiPlain } from './money-parse.ts';
 
@@ -48,6 +48,7 @@ const links = (s: string) => [...s.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].
 const ROUTE_QUESTS = new Set(read<{ title: string }[]>('src/data/authored/steps.json').map((s) => s.title));
 // The skills the planner models (tradeRestriction ALL_SKILLS) plus the combat level.
 const SKILLS = new Set(['attack', 'strength', 'defence', 'ranged', 'prayer', 'magic', 'runecraft', 'construction', 'hitpoints', 'agility', 'herblore', 'thieving', 'crafting', 'fletching', 'slayer', 'hunter', 'mining', 'smithing', 'fishing', 'cooking', 'firemaking', 'woodcutting', 'farming', 'combat']);
+const GUIDES = read<Catalogue>('src/data/authored/fundingMethods.json').guides ?? {};
 // Guides whose Other field is an unlock the route does not plan, or a diary the guide's figures assume (read by hand, 2026-11-15).
 const UNPLANNED: Record<string, string> = {
   'collecting-ruby-rings': 'needs the Robes of Ruin dig (28 items), which the route does not plan',
@@ -297,15 +298,16 @@ for (const e of entries) {
     ?? requirements.flatMap((r) => r.kind === 'check' && r.text.startsWith('Needs the miniquest') ? [`${r.text.toLowerCase()}, which the route does not plan`] : [])[0]
     ?? UNPLANNED[id] ?? null;
   if (unmodelled) { problems.push({ id, title: e.title, reason: unmodelled }); continue; }
-  const location = f.location ?? '';
-  const point = await spotOf(location, foe, page.text);
+  const hand = GUIDES[id];
+  const location = hand?.spot?.label ?? f.location ?? '';
+  const point = hand?.spot ?? await spotOf(location, foe, page.text);
   if (!point) { problems.push({ id, title: e.title, reason: `no place for "${wikiPlain(location)}"` }); continue; }
   // The Wilderness by its name or its tiles (above the Edgeville ditch, on the surface): many cards name only a landmark there.
   const wild = /wilderness/i.test(`${location} ${f.other ?? ''}`) || (point.plane === 0 && point.y >= 3523 && point.y < 4000 && point.x >= 2944 && point.x < 3392);
   if (wild) requirements.push({ kind: 'check', text: 'In the Wilderness: other players can attack you, so bring only what you can lose' });
   const label = (wikiPlain(location).split(/\.\s/)[0] || 'Grand Exchange').slice(0, 80);
   const spot: Place = { x: point.x, y: point.y, plane: point.plane, label };
-  const bank = [...BANKS].sort((a, b) => distance(point, a) - distance(point, b))[0];
+  const bank = BANKS.find((b) => b.label === hand?.bank) ?? [...BANKS].sort((a, b) => distance(point, a) - distance(point, b))[0];
 
   const activity = wikiPlain(f.activity);
   const unit = combat ? 'kill' : !perKill || (main && !main.ph && main.n === 1) ? main!.name.toLowerCase() : 'action';
@@ -343,7 +345,8 @@ for (const e of entries) {
       basis: 'wiki-guide',
       assumes: `${Math.round(pace).toLocaleString('en-US')} ${unit} an hour is the wiki guide's pace at its recommended levels and gear, banking included. Slow is 55% and typical 80% of it.`,
     },
-      trip: { bagSlots: 28, overheadSeconds: 0, note: 'The wiki pace already counts banking.' },
+      ...(hand?.clicks ? { clicks: hand.clicks } : {}),
+    trip: { bagSlots: 28, overheadSeconds: 0, note: 'The wiki pace already counts banking.' },
     spot, bank: { x: bank.x, y: bank.y, plane: bank.plane, label: bank.label },
     saleSeconds: 60,
     risk: wild ? 'high' : combat ? 'moderate' : 'low',

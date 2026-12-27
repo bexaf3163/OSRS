@@ -25,6 +25,13 @@ describe('the funding line for the game says what the app says', () => {
     expect(p.title).toBe(view.title);
   });
 
+  it('names what the work clicks only while the work goes on, so the game outlines it', () => {
+    const { plan, snap } = running();
+    const view = viewOf(plan, snap);
+    expect(fundingHintPayload(plan, { ...view, kind: 'perform' }, 'Tester')!.clicks).toEqual({ npcs: ['Cow'] });
+    expect(fundingHintPayload(plan, { ...view, kind: 'travel' }, 'Tester')).not.toHaveProperty('clicks');
+  });
+
   it('gives the narrow HUD plate a few words: the activity while working, the first sentence otherwise', () => {
     expect(briefOf({ kind: 'perform', title: 'Kill cows for cowhide', action: 'Kill cows and pick up the hides until the bag is full.' })).toBe('Kill cows for cowhide');
     expect(briefOf({ kind: 'travel', title: 'Kill cows for cowhide', action: 'Go to the cow field north of Lumbridge. Take the gate.' })).toBe('Go to the cow field north of Lumbridge.');

@@ -10,6 +10,7 @@ import { emptyProgress } from '../persistence/progress';
 import type { OwnedItem, OwnedState } from '../items/checklist';
 import { nameKey } from '../items/itemKey';
 import type { Recovery } from '../travel/recovery';
+import { clicksOf } from '../economy/funding/methods';
 import { afterText, buildEnvelope, firstAction, envelopeKey, MAX_PLAN_LINES, nextSeq, planPayload, EMPTY_PARTS, SNAPSHOT_VERSION, type SnapshotParts } from './prepEnvelope';
 import { coinsCover } from './prepEnvelope';
 import { clipText } from '../text/format';
@@ -58,6 +59,8 @@ describe('the state snapshot for the game (protocol 6)', () => {
     expect(firstAction({ ...act, kind: 'GATHER' }, 'S1-05')).toEqual({ stepId: 'S1-05', place: { label: 'Draynor Manor', x: 3104, y: 3355, plane: 0 } });
     expect(firstAction({ ...act, kind: 'EARN', reasons: ["Short of 230 gp for Doric's Quest"], destination: undefined }, 'S3-01')).toEqual({ stepId: 'S3-01', why: "Short of 230 gp for Doric's Quest" });
     expect(firstAction({ ...act, kind: 'BUY' }, 'S1-05')).toBeUndefined();
+    // Money work is outlined in the game like training is.
+    expect(firstAction({ ...act, kind: 'EARN' }, 'S1-05', clicksOf(['funding:hill-giants']))?.clicks).toEqual({ npcs: ['Hill Giant'] });
   });
 
   it('does not acknowledge stale or partially rejected snapshots merely because the HTTP request succeeded', async () => {
