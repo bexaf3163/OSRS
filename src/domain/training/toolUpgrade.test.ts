@@ -9,6 +9,7 @@ import { createTacticalResolver } from '../planning/tactical';
 import type { PlanningSnapshot } from '../planning/contracts';
 import { toInGameTarget } from '../guide/inGameTarget';
 import { equipmentLine } from './trainingKit';
+import { atExchange } from './toolUpgrade';
 
 // Owner report 2026-11-10: at Woodcutting 31 the app did not advise the Adamant axe. A tool tier keeps serving the skill after the current
 // method and after the F2P checkpoint until the next tier unlocks, and the trip to buy it is a walk to the exchange, not a fixed quarter hour.
@@ -83,4 +84,9 @@ describe('a better tool tier is weighed over its whole use', () => {
     expect(line(31, 'Mithril axe')).toBe('Keep your Mithril axe: an Adamant axe saves too little here to pay for the trip to buy it.');
     expect(line(31, 'Adamant axe')).toBe('Your Adamant axe is the best tier your level allows.');
     expect(line(31, 'Rope')).toMatch(/^Get an? \w+ axe: the rate counts on it\.$/);  });
+});
+
+it('a purchase costs no trip while the player stands at the exchange', () => {
+  const at = (x: number, y: number) => atExchange({ position: { known: true, value: { x, y, plane: 0 } } } as never);
+  expect([at(3165, 3487), at(3222, 3218), atExchange({ position: { known: false } } as never)]).toEqual([true, false, false]);
 });
