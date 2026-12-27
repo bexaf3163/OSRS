@@ -609,6 +609,16 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.name === 'Willow shortbow'))).toBe(true);
   });
 
+  it('fights in the worn kit once the bow the foe is immune to is put away', async () => {
+    // Fairytale I: the Amulet of power that won the fight left the plan once it was worn, and two amulets took turns 106 times.
+    const { allSteps } = await import('../../../data');
+    const step = allSteps.find((s) => s.title === 'Fairytale I - Growing Pains')!;
+    const input = fixture(65, 0, ['Rune crossbow', 'Dragon med helm', 'Dragon chainbody', 'Dragon platelegs', 'Dragon sq shield', 'Amulet of power']);
+    Object.assign(input.snapshot.combat!.stats!, { hitpoints: 74 });
+    const ready = encounterSetups(step, { ...input.snapshot, scope: { ...input.snapshot.scope, mode: 'members' } }, input.prices, false).filter((s) => !s.targets.length && !s.kit.length);
+    expect(ready.length).toBeGreaterThan(0);
+  });
+
   it('plans a fight that no bow can win without the bow', async () => {
     // Perilous Moons: with a bow and arrows in hand the search trained Ranged only and found no plan.
     const { allSteps } = await import('../../../data');

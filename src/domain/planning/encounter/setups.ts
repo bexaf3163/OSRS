@@ -421,7 +421,8 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     seen.add(key);
     const worn = wearing(base, kit.map(a => a.item)), label = kit.length ? names(kit) : 'Current equipment';
     // The worn kit with the spare weapon counts too: without it two amulets took turns for Perilous Moons.
-    if (kit.length || spares.length) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members, undefined, questsDone); if (ready) result.push(ready); }
+    // The worn kit with the bow put away is a kit as well: left out, the amulet that won left the plan once it was on (Fairytale I).
+    if (kit.length || spares.length || emptied) { const ready = forecast(armed, stats, worn, kit, label, [], protection, members, undefined, questsDone); if (ready) result.push(ready); }
     // Training on every individual armour permutation is redundant. Compare current kit, both advisor bundles and the full one
     // with the all-round amulet: once the training put on an Amulet of strength, A Kingdom Divided took 178 min instead of 87.
     if (kit.length && !kits.slice(-2).includes(kit) && kit !== kept && key !== allRoundKit) continue;
