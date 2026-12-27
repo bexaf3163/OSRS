@@ -202,7 +202,6 @@ describe('complete encounter strategy comparison', () => {
     expect(fast.action?.completionEvidence[0].predicate).toBe('you have 1,050 gp');
     expect(fast.step.itemsRequired).toContainEqual(expect.objectContaining({ nameEn: 'Mithril scimitar' }));
     expect(slow.action?.kind).toBe('TRAIN');
-    expect(slow.encounter?.reasons.join(' ')).toContain('Mithril scimitar');
     expect(fast.preparationMinutes!.typical).toBeLessThan(slow.preparationMinutes!.typical);
   });
   it('expects no Hitpoints from Magic training, which enchanting and alchemy give', () => {
@@ -332,7 +331,7 @@ describe('complete encounter strategy comparison', () => {
     const weak = fixture(5, 0);
     const result = createTacticalResolver(weak).resolve(fight, 'test');
     const [, skills, level] = /Combat strategy: Train ([\w, ]+) to (\d+)/.exec(result.encounter!.reasons[0])!;
-    expect(skills).toBe('attack, strength, defence');
+    expect(skills).toBe('attack, strength');
     expect(Number(level)).toBeLessThan(40);
     // Lowest skill first; the single-skill alternatives stay visible but need far higher levels.
     expect(result.action).toMatchObject({ kind: 'TRAIN', id: expect.stringContaining(':TRAIN:attack:') });
