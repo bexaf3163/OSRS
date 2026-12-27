@@ -153,8 +153,15 @@ export function validate(d: GuideData | null, route: Route): Report {
   check(!questsNoWiki.length, 'Every quest has a wiki link', `Quests without a wiki link: ${questsNoWiki.join(', ')}`);
   const noFloor = steps.filter((s) => (s.npc || s.floor !== undefined) && !(s.npc?.floor || s.floor)).map((s) => s.id);
   check(!noFloor.length, 'Every NPC and place with a floor has the floor stated', `The floor is not stated: ${noFloor.join(', ')}`);
-  const badFloor = steps.flatMap((s) => [s.npc?.floor, s.floor].filter(Boolean).filter((f) => !/^(Ground|\d(st|nd|rd|th)) floor$/.test(f!)).map(() => s.id));
+  const badFloor = steps.flatMap((s) => [s.npc?.floor, s.floor].filter(Boolean).filter((f) => !/^((Ground|\d(st|nd|rd|th)) floor|Underground)$/.test(f!)).map(() => s.id));
   check(!badFloor.length, 'The floors are written in the UK numbering ("1st floor")', `An unrecognised floor: ${badFloor.join(', ')}`);
+  // The map point may be the door; the floor is the person's own, from the stage line that talks to them.
+  const wrongFloor = steps.filter((s) => {
+    const name = s.npc?.nameEn.replace(/ \(.*/, '').split(' ').pop() ?? '';
+    const talks = s.npc?.floor === 'Ground floor' ? (route.stages?.[s.id]?.stages ?? []).slice(0, 2).flatMap((stage) => stage.do).filter((line) => line.at && /^(talk|speak) to/i.test(line.t) && line.t.includes(name)) : [];
+    return talks.some((line) => line.t === talks[0]!.t && (line.at![1] > 6400 || line.at![2]! > 0));
+  }).map((s) => s.id);
+  check(!wrongFloor.length, 'The floor is the one the NPC stands on', `The NPC stands on another floor: ${wrongFloor.join(', ')}`);
 
   // --- Dependencies and points ---
   lines.push('Dependencies and quest points');

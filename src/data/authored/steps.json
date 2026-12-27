@@ -5125,7 +5125,7 @@
     "npc": {
       "nameEn": "Drezel",
       "location": "The basement of the Paterdomus temple at the north end of the River Salve",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Drezel"
     },
     "itemsRequired": [
@@ -7847,7 +7847,7 @@
     "npc": {
       "nameEn": "Sigmund",
       "location": "Lumbridge Castle",
-      "floor": "Ground floor",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Sigmund"
     },
     "itemsRequired": [
@@ -8267,7 +8267,7 @@
     "npc": {
       "nameEn": "Thormac",
       "location": "The top floor of the Sorcerer's Tower, south-east of the Ranging Guild",
-      "floor": "Ground floor",
+      "floor": "3rd floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Thormac"
     },
     "itemsRequired": [
@@ -8469,7 +8469,7 @@
     "npc": {
       "nameEn": "Dwarven Boatman",
       "location": "The cave beyond the statues",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Dwarven_Boatman"
     },
     "itemsRequired": [
@@ -8788,12 +8788,12 @@
       "x": 2897,
       "y": 3427,
       "plane": 0,
-      "label": "The of the herbalist shop in Taverley"
+      "label": "The herbalist shop in Taverley"
     },
     "npc": {
       "nameEn": "Sanfew",
-      "location": "The of the herbalist shop in Taverley",
-      "floor": "Ground floor",
+      "location": "The herbalist shop in Taverley",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Sanfew"
     },
     "itemsRequired": [
@@ -8902,7 +8902,7 @@
     },
     "npc": {
       "nameEn": "Juna",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Juna"
     },
     "itemsRequired": [
@@ -9664,7 +9664,7 @@
     "npc": {
       "nameEn": "Mistag",
       "location": "The Dorgesh-Kaan mine",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Mistag"
     },
     "itemsRequired": [
@@ -10371,7 +10371,7 @@
     "npc": {
       "nameEn": "Brimstail",
       "location": "His cave south-west side of the Tree Gnome Stronghold, directly west of the bank near the Stronghold Slayer Cave",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Brimstail"
     },
     "itemsRequired": [
@@ -11520,7 +11520,7 @@
     "npc": {
       "nameEn": "Veliaf Hurtz",
       "location": "The Myreque Hideout below the Canifis pub",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Veliaf_Hurtz"
     },
     "itemsRequired": [
@@ -12708,7 +12708,7 @@
     "npc": {
       "nameEn": "Ug",
       "location": "The Troll Stronghold",
-      "floor": "Ground floor",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Ug"
     },
     "itemsRequired": [
@@ -12933,8 +12933,8 @@
     },
     "npc": {
       "nameEn": "King Lathas",
-      "location": "The of Ardougne Castle",
-      "floor": "Ground floor",
+      "location": "Ardougne Castle",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/King_Lathas"
     },
     "itemsRequired": [
@@ -13278,12 +13278,12 @@
       "x": 2577,
       "y": 3293,
       "plane": 0,
-      "label": "The of Ardougne Castle"
+      "label": "Ardougne Castle"
     },
     "npc": {
       "nameEn": "King Lathas",
-      "location": "The of Ardougne Castle",
-      "floor": "Ground floor",
+      "location": "Ardougne Castle",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/King_Lathas"
     },
     "itemsRequired": [
@@ -13683,7 +13683,7 @@
     },
     "npc": {
       "nameEn": "Sir Amik Varze",
-      "floor": "Ground floor",
+      "floor": "2nd floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Sir_Amik_Varze"
     },
     "itemsRequired": [],
@@ -14375,7 +14375,7 @@
     "npc": {
       "nameEn": "Evil Dave",
       "location": "The Lumbridge Castle dining room",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Evil_Dave"
     },
     "itemsRequired": [
@@ -14583,7 +14583,7 @@
     "npc": {
       "nameEn": "King Vargas",
       "location": "The Miscellania Castle",
-      "floor": "Ground floor",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/King_Vargas"
     },
     "itemsRequired": [
@@ -15646,7 +15646,7 @@
     "npc": {
       "nameEn": "Ur-tag",
       "location": "Dorgesh-Kaan",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Ur-tag"
     },
     "itemsRequired": [
@@ -16138,7 +16138,7 @@
     "npc": {
       "nameEn": "Advisor Ghrim",
       "location": "Miscellania Castle",
-      "floor": "Ground floor",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Advisor_Ghrim"
     },
     "itemsRequired": [
@@ -16237,7 +16237,7 @@
     "npc": {
       "nameEn": "Grubfoot",
       "location": "The Dorgesh-Kaan mine",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Grubfoot"
     },
     "itemsRequired": [
@@ -17098,10 +17098,10 @@
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mourning's_End_Part_II",
     "quickGuideUrl": "https://oldschool.runescape.wiki/w/Mourning's_End_Part_II/Quick_guide",
-    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2838,3285,0",
+    "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2354,3170,0",
     "mapLocation": {
-      "x": 2838,
-      "y": 3285,
+      "x": 2354,
+      "y": 3170,
       "plane": 0,
       "label": "Lletya"
     },
@@ -17970,7 +17970,7 @@
     "npc": {
       "nameEn": "Burntmeat",
       "location": "The Troll Stronghold kitchen",
-      "floor": "Ground floor",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Burntmeat"
     },
     "itemsRequired": [
@@ -18611,7 +18611,7 @@
     "npc": {
       "nameEn": "Veliaf Hurtz",
       "location": "The basement of the Burgh de Rott inn",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Veliaf_Hurtz"
     },
     "itemsRequired": [
@@ -20446,7 +20446,7 @@
     "npc": {
       "nameEn": "Burntmeat",
       "location": "The Troll Stronghold's kitchen",
-      "floor": "Ground floor",
+      "floor": "1st floor",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Burntmeat"
     },
     "itemsRequired": [
@@ -21692,7 +21692,7 @@
     "npc": {
       "nameEn": "Veldaban",
       "location": "The Dwarven Black Guard headquarters in Keldagrim",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Veldaban"
     },
     "itemsRequired": [
@@ -22386,7 +22386,7 @@
     "npc": {
       "nameEn": "Cyrisus",
       "location": "The small cave in the Lunar Isle mine",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Cyrisus"
     },
     "itemsRequired": [
@@ -22732,11 +22732,7 @@
       "plane": 0,
       "label": "Cabbage field south of Hosidius"
     },
-    "npc": {
-      "nameEn": "Dishop Dennis",
-      "floor": "Ground floor",
-      "wikiUrl": "https://oldschool.runescape.wiki/w/Dishop_Dennis"
-    },
+    "where": "The cabbage field south of Hosidius",
     "itemsRequired": [
       {
         "nameEn": "Cabbage",
@@ -24227,7 +24223,7 @@
     },
     "npc": {
       "nameEn": "Brother Aimeri",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Brother_Aimeri"
     },
     "itemsRequired": [
@@ -27575,7 +27571,7 @@
     },
     "npc": {
       "nameEn": "Ancient Vault",
-      "floor": "Ground floor",
+      "floor": "Underground",
       "wikiUrl": "https://oldschool.runescape.wiki/w/Ancient_Vault"
     },
     "itemsRequired": [
