@@ -94,7 +94,7 @@ Cross-page activity selection is `resolveActiveActivity` in `src/domain/quests/a
 | Tool capabilities | `src/domain/items/toolTiers.ts`, `src/data/authored/toolProgression.json` | A purchase catalogue is not a usability whitelist. |
 | Followed Skills and virtual steps | `src/domain/training/` (`skillTrack.ts`, `trackedTraining.ts`, `methodStep.ts`), `src/state/hooks/useTracked.ts`, `src/state/trainingSessionContext.tsx` | Follow the selected goal and conservative mode scope; keep the return to the original activity and stable phase IDs. |
 | Acquisition | `src/domain/prep/` (`prepPlan.ts`, `prepQueue.ts`, `prepRoute.ts`, `prepEnvelope.ts`, `sourceRouter.ts`), `reclaims.json` (lost quest items), `src/state/hooks/usePrep.ts` | Reuse banking, sources, task detection, cancellation and resumption. |
-| Travel | `src/domain/travel/` (`travel.ts`, `transport.ts`, `travelInput.ts`), `src/domain/readiness/` (`liveTransport.ts`, `travelSupplies.ts`) | Explicit supported modes (contract above). |
+| Travel | `src/domain/travel/` (`travel.ts`, `banks.ts`, `transport.ts`, `travelInput.ts`), `src/domain/readiness/` (`liveTransport.ts`, `travelSupplies.ts`) | Explicit supported modes (contract above). |
 | Quests, goals and completion | `src/data/authored/questStages.json`, `src/domain/quests/` (`questSteps.ts`, `questItems.ts`, `goals.ts`, `triggers.ts`, `next-step.ts`) | Keep quest entry/preparation, branches, observed progress and prerequisite semantics. |
 | Economy | `src/domain/market/` (quotes, GE tax, prices, loot value, need pricing), `src/domain/economy/` (`funding/`), `src/state/{fundingPlanContext,fundingContext}.tsx` | Reuse quotes, freshness, volume/trade limits, budget and sessions. Cash is not equipment value; future earnings are conditional. |
 | Item keys | `src/domain/items/itemKey.ts` (memoized `nameKey`), `src/domain/market/shopConstants.ts` (`SAVE_GP`) | Import-free leaves; never re-create `nameKey`. |
@@ -158,7 +158,7 @@ Maps read the Wiki's atlas metadata with a verified **2019-10-31_1 archive fallb
 
 ## Handover — state on 2026-12-27
 
-- **State:** v2.308.0 published. Never clear RuneLite's `--insecure-write-credentials`.
+- **State:** v2.309.0 published. Never clear RuneLite's `--insecure-write-credentials`.
 - **Owner decisions (2.93–2.94.5):** version/update on the rail; preparation two steps ahead, quiet, times shown; Money asks once about trade limits; the welcome card links Reference; update Cancel stays. Per-skill goal (2.171.0): xp, balanced or coins (≥ a third of top pace), only in method choice (`trainingGoal.ts`).
 - **Now (owner, 2026-11-23):** plus-or-zero in both modes (`losesTo`; `paid` exempt), earn-then-spend (`cashFlow`, `membersCheckpoints`), game checks later. Slayer: Wiki rates capped by own damage (`slayerRates.ts`). Sweeps fail slow, untimed, unusable, unplaced, unsourced, losing legs (`trainingPaths.test.ts`, `funding/catalogue.test.ts`). Plans keep today's Hitpoints. Shortfalls earn by training (`trainingEarnRate`), 10 min or longer (`fullEarningTrip`). `EARN_CAP` ≤1M/piece; exact XP (`useExactXp`). New data carries its Wiki link (`wiki-watch`, owner 2026-11-28).
 - **Done:** all 212 quests are on the route (no Sailing), Members skills have methods, planning is inside the CI limits, money guides are hand-reviewed (126) or held back. Once subscribed, quests and training are one path; then `checkpointsAfterQuests`. Ironman is out of scope (owner).
