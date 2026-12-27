@@ -2028,13 +2028,31 @@
       "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere", "leaves": "magic", "leftMax": 22 },
       "facts": ["The Skeletal Horror (level 220, 300 Hitpoints, max hit 22) is fought in the asylum basement right after a cutscene. Protect from Melee negates its melee and its skeletal hands; it occasionally casts a magic attack, and the shadow rifts are walked away from (OSRS Wiki Rag and Bone Man III, Skeletal Horror).", "The Wiki gives no separate magic max hit, so the estimate counts the magic attack at the full 22."]
     },
+    "The Inadequacy": {
+      "url": "https://oldschool.runescape.wiki/w/The_Inadequacy",
+      "trip": "Dream Mentor",
+      "room": 24,
+      "spell": "Fire Blast",
+      "facts": [
+        "The Wiki advises Magic for all four dream bosses: they have Magic level 1, and spells land often even in melee armour (OSRS Wiki Dream Mentor, The Inadequacy).",
+        "No prayer works in the dream. You can bank before you light the brazier; the fight needs the staff, Air and Death runes, food, the dream potion and a tinderbox."
+      ]
+    },
+    "The Illusive": {
+      "url": "https://oldschool.runescape.wiki/w/The_Illusive",
+      "trip": "Dream Mentor",
+      "spell": "Fire Blast",
+      "facts": ["It has Magic level 1 and no magic defence, so the estimate casts Fire Blast. It burrows away and comes back, which the estimate does not count (OSRS Wiki Dream Mentor)."]
+    },
     "The Everlasting": {
       "url": "https://oldschool.runescape.wiki/w/The_Everlasting",
+      "trip": "Dream Mentor",
       "safespot": { "spell": "Fire Blast" },
       "facts": ["The level 223 Everlasting (230 Hitpoints, max hit 24) can be safespotted standing directly west of the lectern on the north side of the arena (OSRS Wiki Dream Mentor); Quest Helper safespots it by the entry book.", "It has Magic 1 and no magic defence, so the estimate casts Fire Blast from the safespot."]
     },
     "The Untouchable": {
       "url": "https://oldschool.runescape.wiki/w/The_Untouchable",
+      "trip": "Dream Mentor",
       "safespot": { "spell": "Fire Blast" },
       "facts": ["The level 274 Untouchable (90 Hitpoints, max hit 26, Defence 434) can be safespotted with Magic or a halberd (OSRS Wiki Dream Mentor).", "It has Magic 1 and no magic defence, so the estimate casts Fire Blast from the safespot."]
     },

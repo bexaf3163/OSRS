@@ -135,7 +135,7 @@ Every stage of the route where the player fights or can be attacked, checked aga
 | S9-132 The Path of Glouphrie | quest-fight | yes | Evil Creature (1), Warped Terrorbird (138) | melee | Warped Terrorbird, Evil Creature | Shark 10 | Retain |
 | S9-133 A Shell of a Friend | quest-fight | yes | Leech (A Shell of a Friend) (39), SnelmLover500 (50) | melee | Leech (A Shell of a Friend), SnelmLover500 | Trout 3 | Retain |
 | S9-134 Rag and Bone Man III | quest-fight | yes | Ancient Banshee (113), Skeletal Horror (220) | melee | Ancient Banshee, Skeletal Horror | Shark 10 | Retain |
-| S9-135 Dream Mentor | quest-fight | yes | The Inadequacy (343), The Everlasting (223), The Untouchable (274), The Illusive (108) | melee | The Inadequacy, The Everlasting, The Untouchable, The Illusive | Shark 20 | Retain |
+| S9-135 Dream Mentor | quest-fight | yes | The Inadequacy (343), The Everlasting (223), The Untouchable (274), The Illusive (108) | safespot | The Inadequacy, The Everlasting, The Untouchable, The Illusive | Shark 20 | Retain |
 | S9-137 A New Leaf | quest-fight | yes | Gardener of Armadyl (64), Bandit cactus cultivator (57), Fermenter of chaos (53), Sir Loin (52), Goblin meat tenderiser (50) | melee | Gardener of Armadyl, Bandit cactus cultivator, Fermenter of chaos, Sir Loin, Goblin meat tenderiser | Lobster 10 | Retain |
 | S9-138 A Kingdom Divided | quest-fight | yes | Judge of Yama (A Kingdom Divided) (168), Assassin (A Kingdom Divided) (132), Lizardman brute (75), Xamphur (239), Barbarian Warlord (91) | melee | Judge of Yama (A Kingdom Divided), Assassin (A Kingdom Divided), Lizardman brute, Xamphur, Barbarian Warlord | Shark 10 | Retain |
 | S9-139 Legends' Quest | quest-fight | yes | Ranalph Devere (92), Irvig Senay (100), San Tojalon (106), Nezikchened (187) | melee | Ranalph Devere, Irvig Senay, San Tojalon, Nezikchened | Shark 10 | Retain |
@@ -3051,15 +3051,16 @@ Quest stage lines: 0.4, 1.1, 1.5, 2.2.
 
 Assumptions:
 
-- The four fights come in a row with no prayer and no bank, so their food shares one bag. The Everlasting and the Untouchable are fought with Fire Blast from the safespots by the entry book (fightMechanics.json); the Inadequacy and the Illusive in melee, though the Wiki recommends Magic, which hits all four well. Cyrisus's occasional attacks and Vengeance are not counted.
+- The four fights come in a row with no prayer and no bank, so their food shares one bag. All four are fought with Fire Blast, the Everlasting and the Untouchable from the safespots by the entry book (fightMechanics.json). Cyrisus's occasional attacks and Vengeance are not counted.
 
 Alternatives:
 
-- Magic for all four fights, which the Wiki recommends (a trident of the seas, Iban Blast or Blood Rush).
+- A trident of the seas, Iban Blast or Blood Rush hit harder than Fire Blast.
 
 Changed:
 
 - 2.220.0: new quest; the four bosses are in combatFoes.json, the safespots in fightMechanics.json.
+- 2.311.0: all four bosses are fought with Fire Blast on a trip of their own.
 
 Evidence:
 

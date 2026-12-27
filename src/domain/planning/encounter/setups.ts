@@ -286,7 +286,7 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
   const safespots = stepFightFoes(step).map(foe => !!FIGHT_MECHANICS[foe.name]?.safespot);
   const spell = safespots.every(Boolean);
   // A fight cast in the foe's reach (fightMechanics.json spell) changes with Magic, and with Defence against its hits.
-  const reach = stepFightFoes(step).every((foe) => !!FIGHT_MECHANICS[foe.name]?.spell);
+  const reach = stepFightFoes(step).every((foe) => FIGHT_MECHANICS[foe.name]?.spell || FIGHT_MECHANICS[foe.name]?.safespot);
   const melee = (stepFightFoes(step).every((foe) => FIGHT_MECHANICS[foe.name]?.bows) ? ['ranged'] : spell ? ['magic'] : reach ? ['magic', 'defence'] : bow ? ['ranged', 'defence'] : ['attack', 'strength', 'defence']);
   const single = !spell && !reach && stepFightFoes(step).some((foe) => FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell) ? [...melee, 'magic'] : melee;
   // One quote table and one advice per level set for the whole search: the even-training search asks again at each searched level.

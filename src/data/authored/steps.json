@@ -22537,14 +22537,14 @@
       },
       {
         "nameEn": "Air rune",
-        "amount": 240,
+        "amount": 520,
         "howToGet": "Buy on the Grand Exchange: Fire Blast uses 4 a cast.",
         "wikiItemId": 556,
         "iconUrl": "https://oldschool.runescape.wiki/images/Air_rune.png"
       },
       {
         "nameEn": "Death rune",
-        "amount": 60,
+        "amount": 130,
         "howToGet": "Buy on the Grand Exchange: Fire Blast uses 1 a cast.",
         "wikiItemId": 560,
         "iconUrl": "https://oldschool.runescape.wiki/images/Death_rune.png"

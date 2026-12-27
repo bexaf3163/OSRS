@@ -738,14 +738,14 @@ describe('a shield the fight must wear', () => {
     expect([setups.every((s) => s.targets.length > 0), trains('ranged'), trains('strength')]).toEqual([true, true, true]);
   });
 
-  it('takes a staff and its runes for bosses that spells hurt more (Dream Mentor)', async () => {
+  it('takes a staff and its runes for a boss that spells hurt more (Contact!)', async () => {
     const { allSteps } = await import('../../../data');
     const input = fixture(65, 500_000, ['Dragon scimitar', 'Rune platebody', 'Rune platelegs', 'Rune full helm']);
-    const setups = encounterSetups(allSteps.find((s) => s.title === 'Dream Mentor')!, input.snapshot, input.prices, false);
+    const setups = encounterSetups(allSteps.find((s) => s.title === 'Contact!')!, input.snapshot, input.prices, false);
     const cast = setups.filter((s) => s.label.includes('Staff of air')), least = (list: EncounterSetup[]) => Math.min(...list.map((s) => Math.max(0, ...s.targets.map((t) => t.level))));
     expect(least(cast)).toBeLessThan(least(handheld(setups)));
-    const runes = (s: EncounterSetup) => Number(s.step.itemsRequired!.find((i) => i.nameEn === 'Death rune')!.amount);
-    expect(runes(cast[0])).toBeGreaterThan(runes(handheld(setups)[0]));
+    const runes = (s: EncounterSetup) => s.step.itemsRequired!.filter((i) => / rune$/.test(i.nameEn)).map((i) => i.nameEn);
+    expect([runes(cast[0]), runes(handheld(setups)[0])]).toEqual([['Fire rune', 'Death rune'], []]);
   });
 
   it('never plans an owned weapon above the player\'s level as the one to start from', () => {
