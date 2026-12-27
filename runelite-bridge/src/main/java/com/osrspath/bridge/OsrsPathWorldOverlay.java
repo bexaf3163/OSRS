@@ -29,6 +29,7 @@ class OsrsPathWorldOverlay extends Overlay
 	private static final int OUTLINE_WIDTH = 2;
 	private static final int OUTLINE_FEATHER = 4;
 	private static final BasicStroke TILE_STROKE = new BasicStroke(2f);
+	private static final BasicStroke WAY_STROKE = new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
 
 	private final Client client;
 	private final OsrsPathBridgePlugin plugin;
@@ -68,6 +69,7 @@ class OsrsPathWorldOverlay extends Overlay
 		g.setFont(LedgerFont.display(14f * (config.hudLarge() ? Hud.LARGE : 1f)));
 		if (nav != null && wv != null)
 		{
+			drawWay(g, wv, plugin.navigation.getWayTiles());
 			renderNav(g, wv, nav);
 		}
 		ActiveTarget target = plugin.getTarget();
@@ -145,6 +147,23 @@ class OsrsPathWorldOverlay extends Overlay
 			}
 		}
 		drawTile(g, wv, nav.getX(), nav.getY(), nav.getPlane(), plugin.getNavNpcs().isEmpty() ? nav.getLabel() : null, gold);
+	}
+
+	/** The walk to the place as a line on the ground ({@link QuestWay}). */
+	private void drawWay(Graphics2D g, WorldView wv, java.util.List<LocalPoint> tiles)
+	{
+		g.setColor(Hud.TITLE);
+		g.setStroke(WAY_STROKE);
+		Point from = null;
+		for (LocalPoint lp : tiles)
+		{
+			Point to = lp == null ? null : Perspective.localToCanvas(client, lp, wv.getPlane());
+			if (from != null && to != null)
+			{
+				g.drawLine(from.getX(), from.getY(), to.getX(), to.getY());
+			}
+			from = to;
+		}
 	}
 
 	/** A world tile: an outline and a label. Outside the loaded area or on another plane, nothing. */

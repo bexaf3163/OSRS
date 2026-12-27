@@ -22,6 +22,8 @@ describe('quest stages (Quest Helper)', () => {
   it('no line sends the player to the panel of Quest Helper, which this plugin does not have', () => {
     const lines = allSteps.flatMap((s) => s.questStages?.stages.flatMap((st) => st.do.flatMap((l) => [l.t, l.s ?? ''])) ?? []);
     expect(lines.filter((t) => /sidebar|Quest Helper/i.test(t))).toEqual([]);
+    // Its answers are on that panel too: "Solve the disc puzzle." alone helps nobody.
+    expect(lines.filter((t, i) => i % 2 === 0 && /^(Solve|Complete|Work out|Figure out)\b.{0,60}\b(puzzle|challenge|riddle|code|words)\b/.test(t))).toEqual([]);
   });
 
   it('a quest without a written route lists its game texts on the card', () => {

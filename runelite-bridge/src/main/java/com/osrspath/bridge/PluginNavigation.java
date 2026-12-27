@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import lombok.Getter;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.NPC;
@@ -18,6 +19,7 @@ import net.runelite.api.Prayer;
 import net.runelite.api.Quest;
 import net.runelite.api.Skill;
 import net.runelite.api.Tile;
+import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.events.PluginMessage;
@@ -55,6 +57,11 @@ final class PluginNavigation
 	private List<HudModel.Line> fightRows = new ArrayList<>();
 	/** The run lines on the card now. */
 	private List<HudModel.Line> runRows = new ArrayList<>();
+	/** The way is drawn this many tiles around the player. */
+	private static final int WAY_DRAWN = 25;
+	private WorldPoint bend;
+	@Getter
+	private List<LocalPoint> wayTiles = java.util.Collections.emptyList();
 	private long shownMinute;
 
 	void applyNav(NavTarget t)
@@ -186,13 +193,37 @@ final class PluginNavigation
 	/** For the big arrow: the current path point while the player is in the game; null means do not draw the arrow. */
 	WorldPoint arrowTarget()
 	{
-		return plugin.client.getGameState() == GameState.LOGGED_IN ? navTarget() : null;
+		return plugin.client.getGameState() != GameState.LOGGED_IN ? null : bend != null ? bend : navTarget();
 	}
 
-	/** "✓ Close" from the HUD, with the same protection against flicker at the boundary. */
+	/** "✓ Close" from the HUD, with the same protection against flicker at the boundary. A hedge away in a maze is not close. */
 	boolean isNavNear()
 	{
-		return plugin.near;
+		return plugin.near && bend == null;
+	}
+
+	/** The way of the card's line near the player, tile by tile (null breaks it), and its next bend. Counted when the tile or the line changes. */
+	void followWay()
+	{
+		TargetStages.StageLine l = cardLine();
+		NavTarget n = plugin.navTarget;
+		Player me = plugin.client.getLocalPlayer();
+		int[][] way = l == null || n == null || me == null || !l.hasPoint() || l.getX() != n.getX() || l.getY() != n.getY() ? null : l.getWay();
+		if (way == null)
+		{
+			bend = null;
+			wayTiles = java.util.Collections.emptyList();
+			return;
+		}
+		WorldPoint at = me.getWorldLocation();
+		int[] to = QuestWay.next(way, at.getX(), at.getY(), at.getPlane());
+		bend = to == null ? null : new WorldPoint(to[0], to[1], to[2]);
+		List<LocalPoint> tiles = new ArrayList<>();
+		for (int[] t : QuestWay.tiles(way, at.getX(), at.getY(), at.getPlane(), WAY_DRAWN))
+		{
+			tiles.add(t == null ? null : LocalPoint.fromWorld(plugin.client.getTopLevelWorldView(), t[0], t[1]));
+		}
+		wayTiles = tiles;
 	}
 
 	/**
@@ -604,14 +635,22 @@ final class PluginNavigation
 			fightRows, runRows, plugin.snapshot.first(), plugin.snapshot.after,
 			plugin.target == null || plugin.target.getGuide() == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(plugin.target.getGuide().getNotes()));
 		plugin.hudCard = HudModel.build(in);
+		followWay();
 	}
 
 	/** The fights of the line on the card. */
 	List<TargetStages.Fight> fights()
 	{
+		TargetStages.StageLine l = cardLine();
+		return l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getF());
+	}
+
+	/** The quest line on the card; null for none. */
+	private TargetStages.StageLine cardLine()
+	{
 		StepGuide.StageView st = plugin.guideView == null ? null : plugin.guideView.getStage();
-		return st == null || st.isFinished() || st.getSteps() == null || st.getSteps().isEmpty() ? java.util.Collections.emptyList()
-			: ActiveTarget.nonNull(st.getSteps().get(Math.max(0, Math.min(st.getCursor(), st.getSteps().size() - 1))).getF());
+		return st == null || st.isFinished() || st.getSteps() == null || st.getSteps().isEmpty() ? null
+			: st.getSteps().get(Math.max(0, Math.min(st.getCursor(), st.getSteps().size() - 1)));
 	}
 
 	/** "Protect from Magic" as the game's prayer; null for a sentence about two of them. */

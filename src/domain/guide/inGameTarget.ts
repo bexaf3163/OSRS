@@ -1,5 +1,6 @@
 // What the RuneLite plugin shows for a step (guide panel, quest stages, in-game target, auto-completion), built from the shared engines.
 import type { PacingSkill, Progress, QuestStageLine, Step, StepBranch } from '../../types';
+import { questWaysJson } from '../../data';
 import { isClosed } from '../quests/next-step';
 import { parseAmount } from '../items/checklist';
 import { preflightItems } from '../prep/stepItems';
@@ -77,12 +78,15 @@ function banksOf(stages: StagePayload['stages'], who: BankAccess) {
   return banksFor(who).map((b) => ({ b, d: far(b) })).sort((a, b) => a.d - b.d).slice(0, 40).map(({ b: { x, y, plane, label } }) => ({ x, y, plane, label }));
 }
 
+const WAYS: Readonly<Record<string, Readonly<Record<string, string>>>> = questWaysJson;
+const tileOf = (at: readonly number[] | undefined) => (at ? { x: at[0], y: at[1], plane: at[2] } : {});
+
 export function stagePayload(step: Step, places: StepGuidePayload['places'], who: BankAccess = {}): StagePayload | undefined {
   const qs = step.questStages;
   if (!qs || !qs.stages.length) return undefined;
   const about = foesByLine(step, threatKeys(step));
   const hitOf = (l: QuestStageLine) => { const mh = l.mh ?? maxHitOf(about(l)); return mh ? { mh } : {}; };
-  const stages: StagePayload['stages'] = [];
+  const stages: StagePayload['stages'] = [], ways = WAYS[step.id] ?? {};
   for (const st of [...qs.stages].sort((a, b) => a.at - b.at).slice(0, 80)) {
     let go: number | undefined;
     if (st.go) {
@@ -105,7 +109,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
       }
     }
     stages.push({
-      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...(l.at ? { x: l.at[0], y: l.at[1], plane: l.at[2] } : {}), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...(l.hl ? { hl: { ...l.hl, ...(l.hl.item ? { item: l.hl.item.slice(0, 8) } : {}) } } : {}), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l), ...(l.f ? { f: l.f.slice(0, 4) } : {}), ...(l.fn ? { fn: l.fn } : {}) })), ...(go !== undefined ? { go } : {}),
+      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...tileOf(l.at ?? ways[l.k ?? '']?.split(' ').at(-1)!.split(',').map(Number)), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...(l.hl ? { hl: { ...l.hl, ...(l.hl.item ? { item: l.hl.item.slice(0, 8) } : {}) } } : {}), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l), ...(l.f ? { f: l.f.slice(0, 4) } : {}), ...(l.fn ? { fn: l.fn } : {}), ...(ways[l.k ?? ''] ? { w: ways[l.k!] } : {}) })), ...(go !== undefined ? { go } : {}),
       ...(st.items ? { items: st.items.slice(0, 12).map((i) => ({ ...i })) } : {}),
     });
   }

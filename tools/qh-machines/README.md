@@ -21,6 +21,7 @@ The Quest Helper license (BSD 2-Clause) is in `THIRD_PARTY_NOTICES.md` in the re
 | `qhm/golden.py` | Random and hand-picked sets of facts → the reference answers → `runelite-bridge/src/test/resources/qh-golden.json` |
 | `qhm/steps_info.py`, `qhm/export_fixture.py` | The tile, type and id of each Quest Helper step → `tests/fixtures/qh-steps.json` |
 | `qhm/stage_items.py` | The items each Quest Helper step needs → `work/stage_items.json`, read by `npm run build-stage-items` |
+| `qhm/ways.py` | The walk drawn for a step (a maze, a stealth path) → `src/data/generated/questWays.json` |
 | `qhm/reach.py`, `qhm/gaps.py`, `qhm/compare_pos.py`, `qhm/compare_hl.py` | Checking our data against Quest Helper: unreachable lines, steps without a line, tiles, highlights |
 | `qhm/pretty.py` | A quest machine as a readable tree: `python qhm/pretty.py S2-09 1` |
 | `qhm/draft.py` | The same facts for a quest that is not on the route yet (machine, variable, each step's tile, ids and text), for `npm run quest-draft` |
@@ -36,6 +37,7 @@ python qhm/fetch_qh.py            # the Quest Helper sources → work/ (work/QH_
 python qhm/dump_consts.py         # the RuneLite constants → work/consts/
 python qhm/build_machines.py      # src/data/generated/questMachines.json (with --check it only compares and writes nothing)
 python qhm/stage_items.py && (cd ../.. && npm run build-stage-items)  # src/data/generated/stageItems.json
+python qhm/ways.py                 # src/data/generated/questWays.json
 python qhm/golden.py              # the reference vectors for QhGoldenTest
 python qhm/steps_info.py && python qhm/export_fixture.py   # tests/fixtures/qh-steps.json
 ```

@@ -119,6 +119,7 @@ export { default as npcLocationsJson } from './authored/npcLocations.json';
 export { default as portalsJson } from './generated/portals.json';
 export { default as processingJson } from './generated/processing.json';
 export { default as questMachinesJson } from './generated/questMachines.json';
+export { default as questWaysJson } from './generated/questWays.json';
 export { default as rangedGearJson } from './generated/rangedGear.json';
 export { default as reclaimsJson } from './authored/reclaims.json';
 export { default as recipesJson } from './authored/recipes.json';

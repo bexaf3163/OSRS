@@ -107,6 +107,13 @@ class WP:
         self.x, self.y, self.p = x, y, p
 
 
+def enum_points(cls, const):
+    """The WorldPoints of an enum constant (DesertTreasurePaths.pathSmokeDungeonTorch1)."""
+    path = next(os.path.join(root, cls + '.java') for root, _, names in os.walk(os.path.join(SP, 'qhpkg')) if cls + '.java' in names)
+    src = re.search(r'\b%s\((.*?)\)\)' % const, open(path, encoding='utf-8').read(), re.S).group(1)
+    return [WP(*map(int, p)) for p in re.findall(r'WorldPoint\((\d+), (\d+), (\d+)', src + ')')]
+
+
 class Zone:
     def __init__(self, x1, x2, y1, y2, p1=0, p2=2):
         self.x1, self.x2, self.y1, self.y2, self.p1, self.p2 = x1, x2, y1, y2, p1, p2
@@ -872,6 +879,14 @@ class Interp:
         # getQuestHelper().getQuest().getName() — the quest name
         if name == 'getName' and obj[0] == 'call' and obj[2] == 'getQuest':
             return self.quest_name
+        if name == 'reverse' and obj[0] == 'name' and obj[1] in ('Lists', 'Collections'):
+            xs = self.ev(rawargs[0])
+            if obj[1] == 'Lists':
+                return xs[::-1]
+            xs.reverse()
+            return None
+        if name == 'getPoints' and obj[0] == 'field':
+            return enum_points(obj[1][1], obj[2])
         # List.of / Arrays.asList / ImmutableList.of
         if obj[0] == 'name' and obj[1] in ('List', 'Arrays', 'ImmutableList', 'Set', 'Collections') and name in ('of', 'asList', 'singletonList', 'copyOf'):
             return flat([self.ev(a) for a in rawargs])
@@ -1007,6 +1022,9 @@ class Interp:
             # fluent: new ConditionalStep(...).addStep(a, x).addStep(b, y)
             self.add_step(st, args)
             return st
+        if name == 'setLinePoints':
+            st.way = args[0] if args and isinstance(args[0], list) else None
+            return st
         if name == 'setLockingCondition' and args and isinstance(args[0], Req):
             st.lock = args[0]
             return None
@@ -1029,7 +1047,7 @@ class Interp:
         if name == 'copy':
             c = Step(st.kind)
             c.default, c.entries, c.lock, c.subs = st.default, list(st.entries), st.lock, list(st.subs)
-            for attr in ('typ', 'wp', 'ids', 'text', 'items'):  # a copy keeps the original's place and text (Glouphrie's ladder)
+            for attr in ('typ', 'wp', 'ids', 'text', 'items', 'way'):  # a copy keeps the original's place and text (Glouphrie's ladder)
                 if hasattr(st, attr):
                     setattr(c, attr, getattr(st, attr))
             return c

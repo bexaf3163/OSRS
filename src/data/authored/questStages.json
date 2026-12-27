@@ -43273,8 +43273,8 @@
        ]
       },
       {
-       "t": "Solve the door puzzle.",
-       "s": "Solve the door puzzle.",
+       "t": "Turn all tiles to gold: each click flips a 3 by 3 block. Click the gold picture until the start matches the picture on the quest's Wiki page, then copy its clicks.",
+       "s": "Turn all tiles of the door to gold",
        "k": "solveDoorPuzzle"
       }
      ]
@@ -43339,8 +43339,8 @@
        ]
       },
       {
-       "t": "Solve the door puzzle.",
-       "s": "Solve the door puzzle.",
+       "t": "Turn all tiles to gold: each click flips a 3 by 3 block. Click the gold picture until the start matches the picture on the quest's Wiki page, then copy its clicks.",
+       "s": "Turn all tiles of the door to gold",
        "k": "solveDoorPuzzle"
       }
      ]
@@ -44229,8 +44229,8 @@
        ]
       },
       {
-       "t": "Solve the door puzzle again.",
-       "s": "Solve the door puzzle again.",
+       "t": "Turn all tiles to gold again: each click flips a 3 by 3 block. The quest's Wiki page has a picture of the clicks.",
+       "s": "Turn all tiles of the door to gold again",
        "k": "solvePuzzleAgain"
       }
      ]
@@ -44309,8 +44309,8 @@
        ]
       },
       {
-       "t": "Solve the door puzzle again.",
-       "s": "Solve the door puzzle again.",
+       "t": "Turn all tiles to gold again: each click flips a 3 by 3 block. The quest's Wiki page has a picture of the clicks.",
+       "s": "Turn all tiles of the door to gold again",
        "k": "solvePuzzleAgain"
       }
      ]
@@ -52305,8 +52305,8 @@
        ]
       },
       {
-       "t": "Solve the power puzzle.",
-       "s": "Solve the power puzzle.",
+       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },
       {
@@ -52315,8 +52315,8 @@
        "k": "potionPuzzle"
       },
       {
-       "t": "Climb the ladder and move the four discs between the west, centre and east pylons in the Wiki guide's 16-move order.",
-       "s": "Move the four discs between the pylons in the Wiki's order.",
+       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
+       "s": "Move the 4 discs between the pylons",
        "k": "altarPuzzle"
       }
      ]
@@ -52407,8 +52407,8 @@
        ]
       },
       {
-       "t": "Solve the power puzzle.",
-       "s": "Solve the power puzzle.",
+       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },
       {
@@ -52417,8 +52417,8 @@
        "k": "potionPuzzle"
       },
       {
-       "t": "Climb the ladder and move the four discs between the west, centre and east pylons in the Wiki guide's 16-move order.",
-       "s": "Move the four discs between the pylons in the Wiki's order.",
+       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
+       "s": "Move the 4 discs between the pylons",
        "k": "altarPuzzle"
       }
      ]
@@ -52509,8 +52509,8 @@
        ]
       },
       {
-       "t": "Solve the power puzzle.",
-       "s": "Solve the power puzzle.",
+       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },
       {
@@ -52519,8 +52519,8 @@
        "k": "potionPuzzle"
       },
       {
-       "t": "Climb the ladder and move the four discs between the west, centre and east pylons in the Wiki guide's 16-move order.",
-       "s": "Move the four discs between the pylons in the Wiki's order.",
+       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
+       "s": "Move the 4 discs between the pylons",
        "k": "altarPuzzle"
       }
      ]
@@ -52611,8 +52611,8 @@
        ]
       },
       {
-       "t": "Solve the power puzzle.",
-       "s": "Solve the power puzzle.",
+       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },
       {
@@ -52621,8 +52621,8 @@
        "k": "potionPuzzle"
       },
       {
-       "t": "Climb the ladder and move the four discs between the west, centre and east pylons in the Wiki guide's 16-move order.",
-       "s": "Move the four discs between the pylons in the Wiki's order.",
+       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
+       "s": "Move the 4 discs between the pylons",
        "k": "altarPuzzle"
       }
      ]
@@ -55100,8 +55100,8 @@
        ]
       },
       {
-       "t": "Sneak your way to the end of the secret area.",
-       "s": "Sneak your way to the end of the secret area.",
+       "t": "Wait until the third guard walks away from you, then tell Zanik to kill him.",
+       "s": "Tell Zanik to kill the third guard as he walks away",
        "k": "tellZanikToKillGuard3"
       },
       {
@@ -55115,8 +55115,8 @@
        ]
       },
       {
-       "t": "Sneak your way to the end of the secret area.",
-       "s": "Sneak your way to the end of the secret area.",
+       "t": "Tell Zanik to wait.",
+       "s": "Tell Zanik to wait",
        "k": "tellZanikToWaitForGuard4"
       },
       {
@@ -55140,8 +55140,8 @@
        ]
       },
       {
-       "t": "Sneak your way to the end of the secret area.",
-       "s": "Sneak your way to the end of the secret area.",
+       "t": "Tell Zanik to wait.",
+       "s": "Tell Zanik to wait",
        "k": "tellZanikToWaitForGuard5"
       },
       {
@@ -73323,8 +73323,8 @@
        "k": "attemptTranslation"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
        "k": "inputWords1"
       }
      ]
@@ -73393,8 +73393,8 @@
        "k": "attemptTranslation"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
        "k": "inputWords1"
       }
      ]
@@ -73463,8 +73463,8 @@
        "k": "attemptTranslation"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
        "k": "inputWords1"
       }
      ]
@@ -73533,8 +73533,8 @@
        "k": "attemptTranslation"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
        "k": "inputWords1"
       }
      ]
@@ -73603,8 +73603,8 @@
        "k": "attemptTranslation"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
        "k": "inputWords1"
       }
      ]
@@ -73673,8 +73673,8 @@
        "k": "attemptTranslation"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
        "k": "inputWords1"
       }
      ]
@@ -73788,8 +73788,8 @@
        "k": "attemptTranslation2"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
        "k": "inputWords2"
       }
      ]
@@ -73903,8 +73903,8 @@
        "k": "attemptTranslation2"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
        "k": "inputWords2"
       }
      ]
@@ -74018,8 +74018,8 @@
        "k": "attemptTranslation2"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
        "k": "inputWords2"
       }
      ]
@@ -74133,8 +74133,8 @@
        "k": "attemptTranslation2"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
        "k": "inputWords2"
       }
      ]
@@ -74248,8 +74248,8 @@
        "k": "attemptTranslation2"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
        "k": "inputWords2"
       }
      ]
@@ -74363,8 +74363,8 @@
        "k": "attemptTranslation2"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
        "k": "inputWords2"
       }
      ]
@@ -74478,8 +74478,8 @@
        "k": "attemptTranslation2"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
        "k": "inputWords2"
       }
      ]
@@ -74563,8 +74563,8 @@
        "k": "attemptTranslation3"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Make, Yes, No, Move, Arrive, East, South.",
+       "s": "Type Make, Yes, No, Move, Arrive, East and South",
        "k": "inputWords3"
       }
      ]
@@ -74648,8 +74648,8 @@
        "k": "attemptTranslation3"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Make, Yes, No, Move, Arrive, East, South.",
+       "s": "Type Make, Yes, No, Move, Arrive, East and South",
        "k": "inputWords3"
       }
      ]
@@ -74733,8 +74733,8 @@
        "k": "attemptTranslation3"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Make, Yes, No, Move, Arrive, East, South.",
+       "s": "Type Make, Yes, No, Move, Arrive, East and South",
        "k": "inputWords3"
       }
      ]
@@ -74818,8 +74818,8 @@
        "k": "attemptTranslation3"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Make, Yes, No, Move, Arrive, East, South.",
+       "s": "Type Make, Yes, No, Move, Arrive, East and South",
        "k": "inputWords3"
       }
      ]
@@ -74903,8 +74903,8 @@
        "k": "attemptTranslation3"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Make, Yes, No, Move, Arrive, East, South.",
+       "s": "Type Make, Yes, No, Move, Arrive, East and South",
        "k": "inputWords3"
       }
      ]
@@ -74973,8 +74973,8 @@
        "k": "attemptTranslation4"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Few, Big, Sun, Moon, Life, Death, Mind, Home, Air, Fire.",
+       "s": "Type the last 10 words",
        "k": "inputWords4"
       }
      ]
@@ -75043,8 +75043,8 @@
        "k": "attemptTranslation4"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Few, Big, Sun, Moon, Life, Death, Mind, Home, Air, Fire.",
+       "s": "Type the last 10 words",
        "k": "inputWords4"
       }
      ]
@@ -75113,8 +75113,8 @@
        "k": "attemptTranslation4"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Few, Big, Sun, Moon, Life, Death, Mind, Home, Air, Fire.",
+       "s": "Type the last 10 words",
        "k": "inputWords4"
       }
      ]
@@ -75183,8 +75183,8 @@
        "k": "attemptTranslation4"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Few, Big, Sun, Moon, Life, Death, Mind, Home, Air, Fire.",
+       "s": "Type the last 10 words",
        "k": "inputWords4"
       }
      ]
@@ -75253,8 +75253,8 @@
        "k": "attemptTranslation4"
       },
       {
-       "t": "Work out various translation words and input them to the word translations.",
-       "s": "Work out the translation words and enter them.",
+       "t": "Type these words one by one: Few, Big, Sun, Moon, Life, Death, Mind, Home, Air, Fire.",
+       "s": "Type the last 10 words",
        "k": "inputWords4"
       }
      ]
@@ -78717,8 +78717,8 @@
        }
       },
       {
-       "t": "Solve Swensen's challenge.",
-       "s": "Solve Swensen's challenge.",
+       "t": "A wrong portal ends the way: climb the rope and start again. The portals spell SWENSEN: south, west, east, north, south, east, north.",
+       "s": "Climb the rope and start the portals again",
        "k": "resetSwensen"
       },
       {
@@ -78872,33 +78872,33 @@
        }
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Click the door again and set its lock to MIND.",
+       "s": "Set the door's lock to MIND",
        "k": "inputMind"
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Click the door again and set its lock to TREE.",
+       "s": "Set the door's lock to TREE",
        "k": "inputTree"
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Click the door again and set its lock to LIFE.",
+       "s": "Set the door's lock to LIFE",
        "k": "inputLife"
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Click the door again and set its lock to FIRE.",
+       "s": "Set the door's lock to FIRE",
        "k": "inputFire"
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Click the door again and set its lock to TIME.",
+       "s": "Set the door's lock to TIME",
        "k": "inputTime"
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Click the door again and set its lock to WIND.",
+       "s": "Set the door's lock to WIND",
        "k": "inputWind"
       },
       {
@@ -78977,8 +78977,8 @@
        ]
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Use the sticky red goop on the wooden disk.",
+       "s": "Use the sticky red goop on the wooden disk",
        "k": "useGoopOnDisk"
       },
       {
@@ -79132,8 +79132,8 @@
        }
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Empty the jug and the bucket, and start the measuring again.",
+       "s": "Empty the jug and the bucket",
        "k": "emptyJugAndBucket"
       },
       {
@@ -79152,8 +79152,8 @@
        }
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Use the full bucket on the empty jug.",
+       "s": "Use the full bucket on the empty jug",
        "k": "useBucketOnJug1"
       },
       {
@@ -79172,8 +79172,8 @@
        }
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Use the 2/5 full bucket on the empty jug.",
+       "s": "Use the 2/5 full bucket on the empty jug",
        "k": "useBucketOnJug2"
       },
       {
@@ -79192,8 +79192,8 @@
        }
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Use the full bucket on the 2/3 full jug.",
+       "s": "Use the full bucket on the 2/3 full jug",
        "k": "useBucketOnJug3"
       },
       {
@@ -79207,8 +79207,8 @@
        ]
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Take the lid off the vase and fill the vase with water.",
+       "s": "Take the lid off the vase and fill the vase with water",
        "k": "takeLidOff"
       },
       {
@@ -79227,8 +79227,8 @@
        }
       },
       {
-       "t": "Solve Peer's challenge.",
-       "s": "Solve Peer's challenge.",
+       "t": "Use the vase lid on the filled vase.",
+       "s": "Use the vase lid on the filled vase",
        "k": "useLidOnVase"
       },
       {
@@ -104655,13 +104655,13 @@
        "k": "doTreeChallenge"
       },
       {
-       "t": "Solve the memory puzzle.",
-       "s": "Solve the memory puzzle.",
+       "t": "Find the way over the cloud tiles by trying: a wrong tile sends you back, and the right ones stay the same.",
+       "s": "Find the way over the cloud tiles",
        "k": "doMemoryChallenge"
       },
       {
-       "t": "Solve the dice challenge.",
-       "s": "Solve the dice challenge.",
+       "t": "He calls out a number: roll the dice that do not fit until all of them add up to it. For 12, roll every 4, 5 and 6.",
+       "s": "Roll the dice until they add up to his number",
        "k": "doChanceChallenge"
       },
       {
@@ -104680,13 +104680,13 @@
        }
       },
       {
-       "t": "Complete the mimic challenge.",
-       "s": "Complete the mimic challenge.",
+       "t": "Copy each emote that the NPC does.",
+       "s": "Copy each emote that the NPC does",
        "k": "doMimicChallenge"
       },
       {
-       "t": "Complete the numbers challenge.",
-       "s": "Complete the numbers challenge.",
+       "t": "Click on the numbers that finish each pattern.",
+       "s": "Click on the numbers that finish each pattern",
        "k": "doNumberChallenge"
       },
       {
@@ -117163,8 +117163,8 @@
        ]
       },
       {
-       "t": "Work out how to avoid all the H.A.M guards.",
-       "s": "Work out how to avoid all the H.A.M guards.",
+       "t": "Let 2 guards pass and tell your sergeant to wait here. Run to the boxes, so that a third guard comes, and hide from him. Then let the sergeant follow you, and walk, do not run, to the end.",
+       "s": "Hide until 3 guards have passed, then walk to the end",
        "k": "waitAtCrate"
       },
       {
@@ -127065,8 +127065,8 @@
      "at": 30,
      "do": [
       {
-       "t": "Choose the dialogue options that shame Curator Haig Halen (the Wiki in-depth guide lists them).",
-       "s": "Pick the options that shame Curator Haig Halen.",
+       "t": "Shame Curator Haig Halen: choose the answers that call him a thief or his museum full of stolen goods. Dialogue: \"A real historian would never steal!\", \"Are you even a real historian, or just a petty criminal?\", \"Do you really think you did the right thing?\", \"Hand that artefact back this instant!\", \"How will Varlamorians learn their history now?\", \"Is everything here stolen from other museums?\", \"Just give it back already!\".",
+       "s": "Shame Curator Haig Halen",
        "k": "shameCuratorHaigHalen",
        "hl": {
         "npc": [
@@ -139085,8 +139085,8 @@
        ]
       },
       {
-       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
-       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "t": "Open the chest with the passcode 1118513.",
+       "s": "Open the chest with the passcode 1118513",
        "k": "openChest"
       },
       {
@@ -139110,8 +139110,8 @@
        ]
       },
       {
-       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
-       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "t": "Read the stone tablet.",
+       "s": "Read the stone tablet",
        "k": "readStoneTablet"
       },
       {
@@ -139165,8 +139165,8 @@
        ]
       },
       {
-       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
-       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "t": "Open the chest with the passcode 1118513.",
+       "s": "Open the chest with the passcode 1118513",
        "k": "openChest"
       },
       {
@@ -139190,8 +139190,8 @@
        ]
       },
       {
-       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
-       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "t": "Read the stone tablet.",
+       "s": "Read the stone tablet",
        "k": "readStoneTablet"
       },
       {
@@ -139225,18 +139225,18 @@
        }
       },
       {
-       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
-       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "t": "Turn the scarab on the emblem until it faces down, with its pincers up.",
+       "s": "Turn the scarab until it faces down",
        "k": "rotateScarabLeft"
       },
       {
-       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
-       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "t": "Turn the scarab on the emblem until it faces down, with its pincers up.",
+       "s": "Turn the scarab until it faces down",
        "k": "rotateScarabRight"
       },
       {
-       "t": "Work out how to unlock the underground entrance west of the obelisk in Ullek.",
-       "s": "Unlock the underground entrance west of the obelisk in Ullek.",
+       "t": "The scarab faces down: confirm it.",
+       "s": "The scarab faces down: confirm it",
        "k": "confirmScarabRotation"
       },
       {
@@ -139470,8 +139470,8 @@
        }
       },
       {
-       "t": "Solve the tomb riddle.",
-       "s": "Solve the tomb riddle.",
+       "t": "Read both west plaques and fill the urns. First gift: centre-south. The one from just south: southernmost. The 2 gods in order: northernmost, centre-north. Scarab carving, Human wine, Crocodile necklace, Baboon linen.",
+       "s": "Put the 4 emblems in the urns as the plaque says",
        "k": "solveTombRiddle"
       },
       {
@@ -151348,8 +151348,8 @@
        ]
       },
       {
-       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
-       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "t": "Pay the Dwarven Ferryman 2 coins to cross back.",
+       "s": "Pay the Dwarven Ferryman 2 coins to cross back",
        "k": "travelBackWithFerryman",
        "at": [
         2854,
@@ -151363,8 +151363,8 @@
        }
       },
       {
-       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
-       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "t": "Take the Dwarven Boatman's boat to Keldagrim.",
+       "s": "Take the Dwarven Boatman's boat to Keldagrim",
        "k": "talkToBoatman",
        "at": [
         2842,
@@ -151775,8 +151775,8 @@
        "k": "travelToKeldagrimAgain"
       },
       {
-       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
-       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "t": "Pay the Dwarven Ferryman 2 coins to cross back.",
+       "s": "Pay the Dwarven Ferryman 2 coins to cross back",
        "k": "travelBackWithFerrymanAgain",
        "at": [
         2854,
@@ -151790,8 +151790,8 @@
        }
       },
       {
-       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
-       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
+       "t": "Take the Dwarven Boatman's boat to Keldagrim.",
+       "s": "Take the Dwarven Boatman's boat to Keldagrim",
        "k": "talkToBoatmanAgain",
        "at": [
         2842,
@@ -153732,8 +153732,8 @@
        }
       },
       {
-       "t": "Figure out the correct code to unlock the box of spices.",
-       "s": "Work out the code to unlock the box of spices.",
+       "t": "Open the box of spices with the code 2546.",
+       "s": "Open the box of spices with the code 2546",
        "k": "enterCodeWrapper"
       }
      ]
@@ -153762,8 +153762,8 @@
      "at": 8,
      "do": [
       {
-       "t": "Figure out the correct ratio of meat, salad, spice, and sauce by talking to the kebab connoisseurs outside then give the final recipe to Emelio.",
-       "s": "Find the kebab ratio from the connoisseurs and tell Emelio.",
+       "t": "Give Emelio the recipe: 4 portions of meat, 2 of salad, 1 of spice and 3 of sauce.",
+       "s": "Give Emelio 4 meat, 2 salad, 1 spice and 3 sauce",
        "k": "recipeStepWrapper"
       }
      ]
@@ -178913,8 +178913,8 @@
        }
       },
       {
-       "t": "Solve the monolith puzzle in the storeroom: push the monoliths and search the chests for discs, the strongroom key and the crystal chime seed (Wiki quick guide).",
-       "s": "Solve the monolith puzzle in the storeroom",
+       "t": "Push a monolith north and search the chest. Then the south-west one north, the north-west one east, and search 2 chests. Then the small one south, the north-west one west, and search the chest. Last the south-east one west.",
+       "s": "Push the monoliths and search the chests",
        "k": "unveilEvil.solveMonolithPuzzle"
       }
      ]
@@ -178983,8 +178983,8 @@
        }
       },
       {
-       "t": "Solve the monolith puzzle in the storeroom: push the monoliths and search the chests for discs, the strongroom key and the crystal chime seed (Wiki quick guide).",
-       "s": "Solve the monolith puzzle in the storeroom",
+       "t": "Push a monolith north and search the chest. Then the south-west one north, the north-west one east, and search 2 chests. Then the small one south, the north-west one west, and search the chest. Last the south-east one west.",
+       "s": "Push the monoliths and search the chests",
        "k": "unveilEvil.solveMonolithPuzzle"
       }
      ]
@@ -179053,8 +179053,8 @@
        }
       },
       {
-       "t": "Solve the monolith puzzle in the storeroom: push the monoliths and search the chests for discs, the strongroom key and the crystal chime seed (Wiki quick guide).",
-       "s": "Solve the monolith puzzle in the storeroom",
+       "t": "Push a monolith north and search the chest. Then the south-west one north, the north-west one east, and search 2 chests. Then the small one south, the north-west one west, and search the chest. Last the south-east one west.",
+       "s": "Push the monoliths and search the chests",
        "k": "unveilEvil.solveMonolithPuzzle"
       }
      ]
@@ -179218,8 +179218,8 @@
        }
       },
       {
-       "t": "Solve the disc puzzle.",
-       "s": "Solve the disc puzzle.",
+       "t": "Pick up everything from the ground first, or it is lost. Put discs in the left side of Yewnock's machine that add up to the right side. His exchanger splits a disc into smaller ones.",
+       "s": "Match both sides of Yewnock's machine with discs",
        "k": "unveilEvil.solveYewnocksMachinePuzzle"
       }
      ]
@@ -184867,8 +184867,8 @@
      "at": 46,
      "do": [
       {
-       "t": "Solve the wall panel puzzle.",
-       "s": "Solve the wall panel puzzle.",
+       "t": "Enter the code for ROSE on the wall panel. The stone piles gave a number for each letter: with R 1, O 3, S 3 and E 7 it is 1337.",
+       "s": "Enter your code for ROSE on the wall panel",
        "k": "solvePanelPuzzle"
       }
      ]
@@ -184877,8 +184877,8 @@
      "at": 48,
      "do": [
       {
-       "t": "Solve the wall panel puzzle.",
-       "s": "Solve the wall panel puzzle.",
+       "t": "Enter the code for ROSE on the wall panel. The stone piles gave a number for each letter: with R 1, O 3, S 3 and E 7 it is 1337.",
+       "s": "Enter your code for ROSE on the wall panel",
        "k": "solvePanelPuzzle"
       }
      ]
@@ -224103,8 +224103,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -224118,8 +224118,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -224489,8 +224489,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -224504,8 +224504,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -224875,8 +224875,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -224890,8 +224890,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -225261,8 +225261,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -225276,8 +225276,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -225647,8 +225647,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -225662,8 +225662,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -226033,8 +226033,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -226048,8 +226048,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -226419,8 +226419,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -226434,8 +226434,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -226805,8 +226805,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -226820,8 +226820,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -227191,8 +227191,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -227206,8 +227206,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -227577,8 +227577,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -227592,8 +227592,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -227963,8 +227963,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -227978,8 +227978,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -228349,8 +228349,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -228364,8 +228364,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -228735,8 +228735,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -228750,8 +228750,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -229121,8 +229121,8 @@
        ]
       },
       {
-       "t": "Work out and enter the code to the central room's gate.",
-       "s": "Work out and enter the code to the central room's gate.",
+       "t": "Unlock the gate of the central room with the code BLOOD.",
+       "s": "Unlock the gate of the central room with the code BLOOD",
        "k": "solveCenterGate"
       },
       {
@@ -229136,8 +229136,8 @@
        ]
       },
       {
-       "t": "Open the north chest after working out its code.",
-       "s": "Open the north chest after working out its code.",
+       "t": "Open the north chest with the code 7402.",
+       "s": "Open the north chest with the code 7402",
        "k": "solveChestPuzzle"
       },
       {
@@ -233191,8 +233191,8 @@
        }
       },
       {
-       "t": "Solve the map tile puzzle.",
-       "s": "Solve the map tile puzzle.",
+       "t": "Put the map together: drag a tile to swap it, and click it to turn it.",
+       "s": "Put the map together: drag and turn its tiles",
        "k": "solveMap"
       }
      ]
@@ -233846,8 +233846,8 @@
        }
       },
       {
-       "t": "Solve the crypt puzzle.",
-       "s": "Solve the crypt puzzle.",
+       "t": "Aivas crossbow Zartharim, Camorra axe Saranthium, Robert bow Arkney, Tristan sword Karville. The one named by his place goes north, the one opposite him south, the one who asked west, the last one east.",
+       "s": "Place the 4 statues as the tomb says",
        "k": "solveCryptPuzzle"
       },
       {
@@ -236433,8 +236433,8 @@
        }
       },
       {
-       "t": "Solve the pillar puzzle.",
-       "s": "Solve the pillar puzzle.",
+       "t": "Inspect the 6 pillars for their numbers, then use the items on them: 1 nature rune, 2 irit leaf, 3 black knife, 4 Zamorak wine, 5 adamant chainbody, 6 cabbage. The Wiki's quick guide explains the clues.",
+       "s": "Use the right item on each of the 6 pillars",
        "k": "pillarPuzzle"
       }
      ]

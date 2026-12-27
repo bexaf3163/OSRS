@@ -156,6 +156,10 @@ final class TargetStages
 					{
 						return "invalid quest stage step";
 					}
+					if (line.w != null && (line.way = QuestWay.parse(line.w)) == null)
+					{
+						return "invalid way";
+					}
 				}
 				last = s.at;
 				if (s.items != null && s.items.size() > MAX_LIST)
@@ -398,6 +402,9 @@ final class TargetStages
 		/** The line's fights with the app's kit; null means none. fn is the part of t that the fight rows repeat. */
 		private List<Fight> f;
 		private String fn;
+		/** The walk to the tile where a straight arrow misleads (since 2.314.0), see {@link QuestWay}; null for none. */
+		private String w;
+		private transient int[][] way;
 		/** A repeat (protocol 7): the line with this k in stage r, an earlier stage; the app sends it for long quests to fit the body limit. */
 		private Integer r;
 
