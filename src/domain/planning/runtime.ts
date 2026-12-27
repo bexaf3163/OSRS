@@ -23,7 +23,6 @@ import { preparationTime } from './preparationTime';
 import { withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
 import { coinsOf, type WorldPoint } from '../player/playerState';
-import { isReusable } from '../items/reusable';
 import { EXCHANGE } from '../travel/travel';
 import { earnTarget } from './earn';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
@@ -365,9 +364,9 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const trainingTools = (id: string) => {
     const goal = catalogue.find(quest => quest.id === id);
     return Object.entries(goal ? questSkillTargets(goal, remainingQuestSteps(goal, stepOf, snapshot.quests[id])) : {}).flatMap(([skill, target]) => {
-      const step = prerequisiteTraining({ snapshot, goalId: id, skill, target, prices, restriction: input.restriction })?.step;
-      const tools = [...(step?.itemsRequired ?? []), ...(step?.stockItems ?? [])].filter(item => isReusable(item.nameEn));
-      return step && tools.length ? [{ id, step: { ...step, itemsRequired: tools, itemsRecommended: [], stockItems: undefined } }] : [];
+      const training = prerequisiteTraining({ snapshot, goalId: id, skill, target, prices, restriction: input.restriction });
+      const tools = training?.tools?.() ?? [];
+      return training?.step && tools.length ? [{ id, step: { ...training.step, itemsRequired: tools.map(tool => ({ nameEn: tool.name, amount: tool.count, howToGet: '' })), itemsRecommended: [] } }] : [];
     });
   };
   // One visit serves several quests: before leaving, buy here what this goal needs after its training, and what the next goals need.
@@ -375,13 +374,14 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const own = decision.activeAction, here = (p?: WorldPoint) => !!p && p.plane === origin.plane && Math.max(Math.abs(p.x - origin.x), Math.abs(p.y - origin.y)) <= HERE_TILES;
   // Only when this place has nothing left for the plan itself: while kit is put on, more of it may still have to be bought.
   if (['EARN', 'EQUIP', 'VERIFY', 'MANUAL_WAIT'].includes(own.kind) || (own.kind === 'BUY' && here(own.destination))) return decision;
-  const inHand = stepOf.get(own.stepId ?? ''), coins = inHand ? tactical.resolve(inHand, decision.objectiveId).budget.spendable ?? 0 : 0;
   // The choice leads the candidates.
   const next = (decision.candidates ?? []).filter(row => row.action !== 'VERIFY' && row.action !== 'MANUAL_WAIT').slice(0, STOCK_GOALS);
   const kits = next.flatMap(({ id }) => {
     const goal = catalogue.find(quest => quest.id === id), step = goal && stepOf.get(snapshot.quests[id]?.stepId ?? goal.stepIds[0]);
     return step ? [{ id, step }] : [];
   });
+  const coins = kits[0]?.id === decision.objectiveId ? tactical.resolve(kits[0].step, decision.objectiveId).budget.spendable ?? 0 : 0;
+  if (coins <= 0) return decision;
   for (const { id, step } of [...kits.slice(0, 1), ...(here(EXCHANGE) ? trainingTools(decision.objectiveId) : []), ...kits.slice(1)]) {
     const frame = tactical.resolve(step, id), found = purchaseHere(frame.own ?? frame.plan, coins, origin);
     if (!found) continue;

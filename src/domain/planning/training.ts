@@ -7,6 +7,7 @@ import { trackedTraining } from '../training/trackedTraining';
 import { trackedTrainingContext } from '../training/skillTrack';
 import type { TrackedSkill } from '../training/skillTrack';
 import { levelOf } from '../player/playerState';
+import { isReusable } from '../items/reusable';
 import { coherentSkillXp, levelForXp, sideXp, xpForLevel } from '../player/xp';
 import { processingGoalFlows } from '../training/processingGoal';
 import { adviseTraining, priceKeyOf, trainingItemScope } from '../training/trainingRouter';
@@ -27,6 +28,8 @@ export interface TrainingCandidate {
   target: number | null;
   /** What the whole goal consumes; null leaves consumption UNKNOWN (no metadata never proves zero inputs). */
   consumption: ResourceChange | null;
+  /** Carried tools of every stage up to the target (a talisman, a lockpick, the next axe): worn kit and materials are left out. */
+  tools?: () => readonly { name: string; count: number }[];
 }
 
 export interface TrainingOptions {
@@ -75,7 +78,14 @@ export function prerequisiteTraining(input: TrainingOptions & {
   const consumption: ResourceChange | null = flows
     ? { unknownItems: [...new Set(flows.materials.flatMap(m => [m.name, ...(m.anyOf ?? [])]))], items: [], gp: 0, source: `Shared processing forecast for ${skill} ${advice.target}` }
     : null;
-  return { step: training.step, target: training.target, remaining, consumption,
+  const tools = () => {
+    const carried = advice.path.flatMap(leg => (leg.needs ?? []).flatMap(n => (n.type === 'item' && !n.equip && !n.optional && !leg.method.consumables?.some(c => c.name === n.name) ? [n] : [])));
+    // Stages share their tools: a talisman of 4 stages is one talisman.
+    const counts = new Map<string, number>();
+    for (const n of [...carried, ...(advice.stockNeeds ?? []).filter(n => n.type === 'item' && !n.equip && isReusable(n.name))]) if (n.type === 'item') counts.set(n.name, Math.max(counts.get(n.name) ?? 0, n.count ?? 1));
+    return [...counts].map(([name, count]) => ({ name, count }));
+  };
+  return { step: training.step, target: training.target, remaining, consumption, tools,
     combatXp: ['attack', 'strength', 'defence', 'ranged'].includes(skill) && advice.path.length > 0
       // A fight earns Hitpoints XP even against a monster the data does not name (the Gemstone Crab).
       && advice.path.every(leg => leg.method.kind !== 'quest' && (!!leg.method.npcNames?.length || leg.method.skills.some(s => ['attack', 'strength', 'defence', 'ranged'].includes(s)))), action: {

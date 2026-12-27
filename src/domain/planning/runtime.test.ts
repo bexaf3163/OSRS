@@ -209,6 +209,17 @@ describe('different characters through the integrated runtime (brief 39 counterf
     expect(visit(300).early.length).toBeLessThan(rich.early.length);
   });
 
+  it('buys the talisman of the next training stage while it stands at the Grand Exchange', () => {
+    const exchange = { x: 3165, y: 3487, plane: 0 }, stats = { attack: 40, strength: 40, defence: 40, hitpoints: 40, runecraft: 5 };
+    const has = (name: string, carried: number) => [name.toLowerCase(), { name, carried, bank: 0, noted: 0 }] as const;
+    const owned = { bankSeen: true, complete: true as const, items: new Map([has('Air talisman', 1), has('Pure essence', 27)]) };
+    const player = buildPlayerState({ mode: 'members', connected: true, player: 'Runtime', stats, progress: { levels: {} }, questsDone: ['Rune Mysteries'], owned, gear: { equipment: [], inventory: [{ id: 1438, name: 'Air talisman', count: 1 }, { id: 7936, name: 'Pure essence', count: 27 }], coins: 200_000, bankCoins: 0 }, position: exchange });
+    const base = snapshot(['Rune Mysteries']), snap = { ...base, scope: { ...base.scope, mode: 'members' as const }, player, bankRead: { kind: 'current' as const } } as PlanningSnapshot;
+    const market = fakePrices({ 'Air talisman': { buy: 100 }, 'Earth talisman': { buy: 100 }, 'Pure essence': { buy: 2 }, Cowhide: { buy: 120, sell: 107 } });
+    const decision = runtimeDecision(input(snap, { steps: allSteps, walk, prices: market, intent: { kind: 'quest', questId: 'What Lies Below' } }))!;
+    expect([decision.objectiveId, decision.activeAction.title]).toEqual(['What Lies Below', 'Get Earth talisman']);
+  });
+
   // A walk through every F2P quest takes several seconds when the whole suite runs in parallel; the default 5 s limit is too tight.
   it('walks every F2P quest to completion with no repeat and no deadlock (S45 route-level harness)', () => {
     const f2p = questCatalogue.filter(q => !q.members).map(q => q.id);
