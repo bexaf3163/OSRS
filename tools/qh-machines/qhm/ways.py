@@ -18,10 +18,17 @@ LINES = {
 }
 
 
-def text(way):
-    """"3222,9618,0 3224,9618,0 | 3230,9634,0": "|" breaks the line."""
+def text(way, to):
+    """"3222,9618,0 3224,9618,0 | 3230,9634,0" towards the step's tile; "|" breaks the line. Quest Helper only draws it, so some run backwards."""
+    ends = [p for p in way if isinstance(p, WP)]
+    if ends and isinstance(to, WP) and far(ends[0], to) + 3 < far(ends[-1], to):
+        way = way[::-1]
     out = ' '.join('%d,%d,%d' % (p.x, p.y, p.p) if isinstance(p, WP) else '|' for p in way)
     return out.strip(' |')
+
+
+def far(a, b):
+    return max(abs(a.x - b.x), abs(a.y - b.y)) + 100 * abs(a.p - b.p)
 
 
 def marks(step):
@@ -40,7 +47,7 @@ def main():
         B.rename_helpers(stages)
         own = {}
         for s in (s for root in stages.values() for s in B.all_steps(root) if s.name):
-            w, m = text(getattr(s, 'way', None) or []), marks(s)
+            w, m = text(getattr(s, 'way', None) or [], getattr(s, 'wp', None)), marks(s)
             if ' ' in w or m:
                 own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {})}
         # A puzzle's real step is the line's; its fake and hidden copies are Quest Helper's own.

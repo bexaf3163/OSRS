@@ -73324,7 +73324,7 @@
       },
       {
        "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
-       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North.",
        "k": "inputWords1"
       }
      ]
@@ -73394,7 +73394,7 @@
       },
       {
        "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
-       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North.",
        "k": "inputWords1"
       }
      ]
@@ -73464,7 +73464,7 @@
       },
       {
        "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
-       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North.",
        "k": "inputWords1"
       }
      ]
@@ -73534,7 +73534,7 @@
       },
       {
        "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
-       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North.",
        "k": "inputWords1"
       }
      ]
@@ -73604,7 +73604,7 @@
       },
       {
        "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
-       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North.",
        "k": "inputWords1"
       }
      ]
@@ -73674,7 +73674,7 @@
       },
       {
        "t": "Type these words one by one: Island, Water, Time, Vessel, North.",
-       "s": "Type these words one by one: Island, Water, Time, Vessel, North",
+       "s": "Type these words one by one: Island, Water, Time, Vessel, North.",
        "k": "inputWords1"
       }
      ]
@@ -73789,7 +73789,7 @@
       },
       {
        "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
-       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth.",
        "k": "inputWords2"
       }
      ]
@@ -73904,7 +73904,7 @@
       },
       {
        "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
-       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth.",
        "k": "inputWords2"
       }
      ]
@@ -74019,7 +74019,7 @@
       },
       {
        "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
-       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth.",
        "k": "inputWords2"
       }
      ]
@@ -74134,7 +74134,7 @@
       },
       {
        "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
-       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth.",
        "k": "inputWords2"
       }
      ]
@@ -74249,7 +74249,7 @@
       },
       {
        "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
-       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth.",
        "k": "inputWords2"
       }
      ]
@@ -74364,7 +74364,7 @@
       },
       {
        "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
-       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth.",
        "k": "inputWords2"
       }
      ]
@@ -74479,7 +74479,7 @@
       },
       {
        "t": "Type these words one by one: West, Poison, Body, Food, Earth.",
-       "s": "Type these words one by one: West, Poison, Body, Food, Earth",
+       "s": "Type these words one by one: West, Poison, Body, Food, Earth.",
        "k": "inputWords2"
       }
      ]
@@ -127065,7 +127065,7 @@
      "at": 30,
      "do": [
       {
-       "t": "Shame Curator Haig Halen: choose the answers that call him a thief or his museum full of stolen goods. Dialogue: \"A real historian would never steal!\", \"Are you even a real historian, or just a petty criminal?\", \"Do you really think you did the right thing?\", \"Hand that artefact back this instant!\", \"How will Varlamorians learn their history now?\", \"Is everything here stolen from other museums?\", \"Just give it back already!\".",
+       "t": "Shame Curator Haig Halen: choose the answers that call him a thief or his museum full of stolen goods. Dialogue: “A real historian would never steal!” → “Are you even a real historian, or just a petty criminal?” → “Do you really think you did the right thing?” → “Hand that artefact back this instant!” → “How will Varlamorians learn their history now?” → “Is everything here stolen from other museums?” → “Just give it back already!”.",
        "s": "Shame Curator Haig Halen",
        "k": "shameCuratorHaigHalen",
        "hl": {
@@ -139111,7 +139111,7 @@
       },
       {
        "t": "Read the stone tablet.",
-       "s": "Read the stone tablet",
+       "s": "Read the stone tablet.",
        "k": "readStoneTablet"
       },
       {
@@ -139191,7 +139191,7 @@
       },
       {
        "t": "Read the stone tablet.",
-       "s": "Read the stone tablet",
+       "s": "Read the stone tablet.",
        "k": "readStoneTablet"
       },
       {
@@ -153733,7 +153733,7 @@
       },
       {
        "t": "Open the box of spices with the code 2546.",
-       "s": "Open the box of spices with the code 2546",
+       "s": "Open the box of spices with the code 2546.",
        "k": "enterCodeWrapper"
       }
      ]
@@ -224104,7 +224104,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -224119,7 +224119,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -224490,7 +224490,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -224505,7 +224505,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -224876,7 +224876,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -224891,7 +224891,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -225262,7 +225262,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -225277,7 +225277,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -225648,7 +225648,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -225663,7 +225663,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -226034,7 +226034,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -226049,7 +226049,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -226420,7 +226420,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -226435,7 +226435,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -226806,7 +226806,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -226821,7 +226821,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -227192,7 +227192,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -227207,7 +227207,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -227578,7 +227578,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -227593,7 +227593,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -227964,7 +227964,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -227979,7 +227979,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -228350,7 +228350,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -228365,7 +228365,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -228736,7 +228736,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -228751,7 +228751,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {
@@ -229122,7 +229122,7 @@
       },
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
-       "s": "Unlock the gate of the central room with the code BLOOD",
+       "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
       {
@@ -229137,7 +229137,7 @@
       },
       {
        "t": "Open the north chest with the code 7402.",
-       "s": "Open the north chest with the code 7402",
+       "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
       {

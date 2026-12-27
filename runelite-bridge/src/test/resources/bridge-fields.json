@@ -119,6 +119,7 @@
  "guide.stage.stages[].steps[].mh",
  "guide.stage.stages[].steps[].fn",
  "guide.stage.stages[].steps[].w",
+ "guide.stage.stages[].steps[].m",
  "guide.stage.stages[].steps[].f",
  "guide.stage.stages[].steps[].f[].foe",
  "guide.stage.stages[].steps[].f[].wear",
