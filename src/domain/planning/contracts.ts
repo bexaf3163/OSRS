@@ -203,4 +203,6 @@ export interface CommittedDecision extends DecisionScope {
   confidence: Confidence;
   why: readonly string[];
   estimatedRemaining: Minutes | null;
+  /** Per open quest, the skills its lamps and other assignable XP save the most time in. */
+  lamps?: Readonly<Record<string, Readonly<Record<string, number>>>>;
 }

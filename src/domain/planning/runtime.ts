@@ -9,7 +9,9 @@ import type { Progress } from '../../types';
 import type { CommittedDecision, ObjectiveEvaluation, PlanningSnapshot, Projection } from './contracts';
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
-import { questCatalogue, questExecutionSteps, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
+import { questCatalogue, questExecutionSteps, questPrerequisites, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
+import { lampXp } from './lamps';
+import { nameKey } from '../items/itemKey';
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost, prerequisiteTraining, sideEffects } from './training';
 import { levelForXp, xpForLevel } from '../player/xp';
@@ -22,7 +24,7 @@ import { HERE_TILES, purchaseHere } from './preparation';
 import { preparationTime } from './preparationTime';
 import { withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
-import { coinsOf, type WorldPoint } from '../player/playerState';
+import { coinsOf, levelOf, type WorldPoint } from '../player/playerState';
 import { EXCHANGE } from '../travel/travel';
 import { earnTarget } from './earn';
 import { modelsRegeneration, stepFightNames } from '../combat/fightEstimate';
@@ -140,6 +142,7 @@ const STOCK_GOALS = 6;
 const toWinMemo = new WeakMap<PriceView, Map<string, ToWin>>();
 const shareMemo = new WeakMap<PriceView, Map<string, number>>();
 
+const MELEE_FLOOR: [string, number][] = [['attack', 40], ['strength', 40], ['defence', 40]];
 export function runtimeDecision(input: RuntimePlanInput): CommittedDecision | null {
   // A quest whose step is waiting gives way to other work; when nothing else can be done, waiting for it is the plan.
   const waiting = Object.values(input.waits ?? {}).some(left => left > 0);
@@ -164,6 +167,18 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   // Training time to a level from the shared training cost, measured from the observed state (train-then-earn, S61).
   const trainingCost = createTrainingCost(snapshot, options), observed = observedProjection(snapshot);
   const train = (skill: string, level: number) => trainingCost(skill, level, observed);
+  const open = catalogue.filter((q) => (snapshot.scope.mode === 'members' || !q.members) && snapshot.quests[q.id]?.state !== 'COMPLETED').map((q) => ({ id: q.id, key: nameKey(q.id), targets: questSkillTargets(q, remainingQuestSteps(q, stepOf, snapshot.quests[q.id])) }));
+  const lamps = Object.fromEntries(open.flatMap(({ id }) => {
+    const before = questPrerequisites(id), goals: Record<string, number> = {};
+    for (const q of open) if (q.id !== id && !before.has(q.key)) {
+      // Fights ask for melee levels no quest card lists: every plan for Dragon Slayer I trains them to 40 and above.
+      for (const [skill, target] of [...Object.entries(q.targets), ...(q.id === 'Dragon Slayer I' ? MELEE_FLOOR : [])]) goals[skill] = Math.max(goals[skill] ?? 1, target);
+    }
+    const level = (skill: string) => levelOf(snapshot.player, skill) ?? 1, xpNow = (skill: string) => observed.xp[skill] ?? xpForLevel(level(skill));
+    const uses = lampXp(id, { level, xp: xpNow, goals });
+    return Object.keys(uses).length ? [[id, uses]] : [];
+  }));
+  const rewarded = catalogue.map((q) => !lamps[q.id] ? q : { ...q, rewards: { ...q.rewards, xp: Object.fromEntries([...new Set([...Object.keys(q.rewards.xp), ...Object.keys(lamps[q.id])])].map((skill) => [skill, (q.rewards.xp[skill] ?? 0) + (lamps[q.id][skill] ?? 0)])) } });
   const gather = input.gather && ((name: string, count: number, goalId?: string) => input.gather!(name, count, goalId, train));
   // A fight the encounter engine can win: now, with the current levels and gear, or after some training and kit.
   const winnings = new Map<string, boolean>();
@@ -269,10 +284,10 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     const minutesOf = (step?: Step) => (step ? tactical.resolve(step, goal.id).preparationMinutes : null);
     return minutesOf(stepOf.get(id)) ?? minutesOf(steps.find(step => step.id === id));
   };
-  const decision = planIntent({
+  const planned = planIntent({
     snapshot, intent: input.intent, previous: input.previous,
     quests: {
-      catalogue, steps,
+      catalogue: rewarded, steps,
       adapters: {
         prepare: (step, goal, observed, projection) => {
           const frame = tactical.resolve(stepOf.get(step.id)!, goal.id);
@@ -359,6 +374,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
       options,
     },
   });
+  const decision = planned && { ...planned, lamps };
   if (!decision || !origin || ironman !== false) return decision;
   // The tools of the goal's training, its next stages too: the route went back for a talisman, an axe and a lockpick.
   const trainingTools = (id: string) => {

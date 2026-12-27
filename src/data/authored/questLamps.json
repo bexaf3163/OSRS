@@ -1,0 +1,51 @@
+{
+  "source": "OSRS Wiki, the Quest rewards box of each quest page, read 2026-12-27. The three lamps of 1,000 XP from Historian Minas (Merlin's Crystal, Making History, Shield of Arrav) are left out: the walk to the museum takes as long as they save.",
+  "pace": {
+    "source": "XP an hour of each skill's training on the Members route of 2.306.0, mostly at levels 50 to 72. Forecasting all skills for every decision took 42 ms, and the order of the skills barely differs between accounts.",
+    "xph": { "slayer": 17000, "herblore": 26000, "fishing": 38000, "ranged": 42000, "attack": 45000, "strength": 45000, "defence": 45000, "hitpoints": 45000, "woodcutting": 55000, "mining": 60000, "prayer": 60000, "farming": 65000, "hunter": 65000, "agility": 65000, "runecraft": 80000, "fletching": 90000, "crafting": 100000, "magic": 100000, "thieving": 120000, "cooking": 120000, "construction": 130000, "smithing": 150000, "firemaking": 200000 }
+  },
+  "groups": {
+    "combat": ["attack", "strength", "defence", "hitpoints", "ranged", "magic"],
+    "combat or Prayer": ["attack", "strength", "defence", "hitpoints", "ranged", "magic", "prayer"]
+  },
+  "quests": {
+    "X Marks the Spot": [{ "xp": 300, "skills": "any" }],
+    "Mudfoot's Big Adventure": [{ "xp": 500, "count": 4, "skills": "combat or Prayer" }],
+    "Romeo & Juliet": [{ "xp": 500, "skills": "any" }],
+    "Ernest the Chicken": [{ "xp": 500, "skills": "any" }],
+    "Black Knights' Fortress": [{ "xp": 1000, "count": 2, "skills": "combat or Prayer" }],
+    "Demon Slayer": [{ "xp": 1000, "count": 2, "skills": "combat or Prayer" }],
+    "Shield of Arrav": [{ "xp": 500, "skills": "any" }],
+    "The Ides of Milk": [{ "xp": 1000, "skills": "combat or Prayer" }],
+    "Monkey Madness I": [{ "options": [{ "attack": 35000, "defence": 35000, "strength": 20000, "hitpoints": 20000 }, { "strength": 35000, "hitpoints": 35000, "attack": 20000, "defence": 20000 }] }],
+    "Client of Kourend": [{ "xp": 500, "count": 2, "skills": "any" }],
+    "The Tourist Trap": [{ "xp": 4650, "count": 2, "skills": ["agility", "fletching", "smithing", "thieving"] }],
+    "A Tail of Two Cats": [{ "xp": 2500, "count": 2, "skills": "any", "min": 30 }],
+    "Contact!": [{ "xp": 7000, "count": 2, "skills": "combat" }],
+    "Shadow of the Storm": [{ "xp": 10000, "skills": "combat" }],
+    "One Small Favour": [{ "xp": 10000, "count": 2, "skills": "any", "min": 30 }],
+    "King's Ransom": [{ "xp": 5000, "skills": "any", "min": 50 }],
+    "Defender of Varrock": [{ "xp": 5000, "skills": "any", "min": 30 }],
+    "The Great Brain Robbery": [{ "xp": 5000, "skills": "any", "min": 30 }],
+    "Darkness of Hallowvale": [{ "xp": 2000, "count": 3, "skills": "any", "min": 30 }],
+    "The Fremennik Isles": [{ "xp": 10000, "count": 2, "skills": ["attack", "strength", "defence", "hitpoints"] }],
+    "Recipe for Disaster/Defeating the Culinaromancer": [{ "xp": 20000, "skills": "any", "min": 50 }],
+    "A Taste of Hope": [{ "xp": 2500, "count": 3, "skills": "any", "min": 35 }],
+    "The Path of Glouphrie": [{ "options": [{ "slayer": 20000, "thieving": 5000, "strength": 30000, "magic": 5000 }] }],
+    "Rag and Bone Man III": [{ "options": [{ "prayer": 10000, "slayer": 10000 }] }],
+    "Dream Mentor": [{ "xp": 15000, "skills": ["strength", "defence", "hitpoints", "ranged", "magic"] }],
+    "A New Leaf": [{ "xp": 2500, "skills": "combat or Prayer" }],
+    "A Kingdom Divided": [{ "xp": 10000, "count": 2, "skills": "any", "min": 40 }],
+    "Legends' Quest": [{ "xp": 30000, "count": 4, "skills": ["attack", "strength", "defence", "hitpoints", "prayer", "magic", "woodcutting", "crafting", "smithing", "herblore", "agility", "thieving"] }],
+    "Fairytale II - Cure a Queen": [{ "xp": 2500, "skills": "any", "min": 30 }],
+    "The Final Dawn": [{ "xp": 55000, "skills": "combat or Prayer", "min": 40 }],
+    "Sins of the Father": [{ "xp": 15000, "count": 6, "skills": "any", "min": 60 }],
+    "Monkey Madness II": [{ "xp": 50000, "count": 2, "skills": "combat" }],
+    "Dragon Slayer II": [{ "xp": 25000, "count": 4, "skills": "combat" }],
+    "Desert Treasure II - The Fallen Empire": [{ "xp": 100000, "count": 3, "skills": "combat or Prayer", "min": 60 }],
+    "A Night at the Theatre": [{ "xp": 20000, "count": 4, "skills": "combat", "min": 50 }],
+    "The Blood Moon Rises": [{ "xp": 30000, "count": 6, "skills": "any", "min": 70 }],
+    "In Search of Knowledge": [{ "xp": 10000, "skills": "any", "min": 40 }],
+    "Curse of the Empty Lord": [{ "xp": 10000, "skills": "any", "min": 50 }]
+  }
+}

@@ -242,6 +242,7 @@ function play(mode: GameMode, start?: Start) {
         if (at === q.stepIds.length - 1) {
           quests[q.id] = { state: 'COMPLETED' };
           for (const [s, amount] of Object.entries(q.rewards.xp)) xp[s] = (xp[s] ?? 0) + Math.floor(amount); // the game reports whole XP
+          for (const [s, amount] of Object.entries(d.lamps?.[q.id] ?? {})) xp[s] = (xp[s] ?? 0) + amount;
           coins += q.rewards.coins ?? 0;
           for (const r of q.resourceFlow?.receives ?? []) add(r.name, r.count);
           // An uncertain receipt (the Ghostspeak amulet) is uncertain for the app, which cannot see whether it was kept;

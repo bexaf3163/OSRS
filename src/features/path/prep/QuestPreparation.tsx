@@ -7,6 +7,7 @@ import { useBridge } from '../../../state/bridge';
 import { useStageScope } from '../../../state/hooks/useStageScope';
 import { isOutOfStage } from '../../../domain/quests/stageScope';
 import { lineAmount, type PrepLine } from '../../../domain/prep/prepPlan';
+import { LampLine } from '../LampLine';
 import { Inline } from '../../../ui/Inline';
 import { ItemIcon } from '../../reference/WikiDrawer';
 import { findLocalItem } from '../../../domain/items/localItem';
@@ -83,6 +84,7 @@ export function QuestReward({ step }: { step: Step }) {
       <h3>{step.type === 'quest' ? 'Quest reward' : 'Step reward'}</h3>
       {(step.qp ?? 0) > 0 && <p className="quest-qp"><span aria-hidden="true">✦</span> {step.qp} quest {step.qp === 1 ? 'point' : 'points'}</p>}
       {step.reward && <p className="muted"><Inline text={step.reward} /></p>}
+      <LampLine step={step} />
     </section>
   );
 }

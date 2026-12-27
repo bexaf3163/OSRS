@@ -24,8 +24,6 @@ export function syncCandidates(steps: readonly Step[], p: Progress, questsDone: 
     const levelsMet = (goals: NonNullable<typeof t.levels>) => !!levels && goals.every(l =>
       Number.isFinite(levels[l.skill]) && levels[l.skill] >= l.level);
     if (t.type === 'QUEST_COMPLETED' && t.questName && done.has(questKey(t.questName))) {
-      // A quest that also names a level (the lamp used on Prayer) is closed only when the level proves it.
-      if (t.levels?.length && !levelsMet(t.levels)) continue;
       out.push({ step, why: `quest ${t.questName} complete` });
     } else if (t.type === 'SKILL_LEVEL' && t.levels?.length && levelsMet(t.levels)) {
       out.push({ step, why: 'the required levels are already reached' });

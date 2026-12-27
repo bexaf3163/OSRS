@@ -291,9 +291,8 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Spade.png"
       }
     ],
-    "proTip": "Put the 300 XP lamp into Prayer: in F2P it is the slowest and most expensive skill. Together with The Restless Ghost, Prayer jumps straight to level 11.",
-    "reward": "1 QP, 200 Coins, a 300 XP lamp for any skill.",
-    "doneWhen": "The quest is green and the lamp has been used on Prayer.",
+    "reward": "1 QP, 200 Coins.",
+    "doneWhen": "The quest is green.",
     "inGame": {
       "worldPoint": {
         "x": 3228,
@@ -342,13 +341,7 @@
       ],
       "completionTrigger": {
         "type": "QUEST_COMPLETED",
-        "questName": "X Marks the Spot",
-        "levels": [
-          {
-            "skill": "prayer",
-            "level": 4
-          }
-        ]
+        "questName": "X Marks the Spot"
       }
     }
   },
@@ -404,7 +397,7 @@
         "heals": 3
       }
     ],
-    "reward": "1 QP, 1,125 Prayer XP: from level 1 that is Prayer level 9, and together with the lamp from X Marks the Spot it is level 11.",
+    "reward": "1 QP, 1,125 Prayer XP: from level 1 that is Prayer level 9.",
     "doneWhen": "The quest is green.",
     "inGame": {
       "worldPoint": {
@@ -752,7 +745,7 @@
       "Outlaw (Mage)",
       "Outlaw (Warrior)"
     ],
-    "reward": "1 QP, 500 Coins, 4 lamps of 500 XP for any combat skill or Prayer, a shortbow with 80 bronze arrows, a staff with 80 mind and 80 air runes, and an iron scimitar with a kiteshield.",
+    "reward": "1 QP, 500 Coins, a shortbow with 80 bronze arrows, a staff with 80 mind and 80 air runes, and an iron scimitar with a kiteshield.",
     "doneWhen": "The quest is green.",
     "inGame": {
       "npcNames": [
@@ -2687,8 +2680,8 @@
     "foes": [
       "Brutus"
     ],
-    "reward": "1 QP, access to the cow boss Brutus, a 1,000 XP lamp for any combat skill or Prayer (put it into Prayer) and the Cowbell amulet from Gillie Groats.",
-    "doneWhen": "The quest is green and the lamp from Gillie Groats has been used on Prayer.",
+    "reward": "1 QP, access to the cow boss Brutus and the Cowbell amulet from Gillie Groats.",
+    "doneWhen": "The quest is green.",
     "inGame": {
       "npcNames": [
         "Cassius",
@@ -2701,13 +2694,7 @@
       ],
       "completionTrigger": {
         "type": "QUEST_COMPLETED",
-        "questName": "The Ides of Milk",
-        "levels": [
-          {
-            "skill": "prayer",
-            "level": 9
-          }
-        ]
+        "questName": "The Ides of Milk"
       }
     },
     "warning": "Brutus's specials (Snort and Growl) are avoided by moving two tiles to the side, not by eating. Bring 5 Salmon for the plain hits.",
@@ -6257,7 +6244,7 @@
     "threats": [
       "Jungle Demon"
     ],
-    "reward": "3 QP, 10,000 Coins, 3 diamonds, Daero's training (choose: 35,000 XP in Attack and Defence plus 20,000 in Strength and Hitpoints, or the other way round) and the right to wear the Dragon scimitar with 60 Attack.",
+    "reward": "3 QP, 10,000 Coins, 3 diamonds, Daero's training and the right to wear the Dragon scimitar with 60 Attack.",
     "doneWhen": "The quest is green and a Dragon scimitar is bought.",
     "inGame": {
       "npcNames": [
@@ -27749,7 +27736,7 @@
       "Mysterious Figure",
       "Persten the Deceitful"
     ],
-    "reward": "5 QP, 3 lamps of 100,000 XP for a combat skill or Prayer at level 60, and the ring of shadows",
+    "reward": "5 QP and the ring of shadows",
     "doneWhen": "The quest is green.",
     "inGame": {
       "npcNames": [
@@ -28283,7 +28270,7 @@
       "Xarpus",
       "Verzik Vitur"
     ],
-    "reward": "2 QP and 4 lamps of 20,000 XP for Attack, Strength, Defence, Ranged, Magic or Hitpoints",
+    "reward": "2 QP",
     "doneWhen": "The quest is green.",
     "inGame": {
       "npcNames": [
@@ -28568,7 +28555,7 @@
       "Wyrd",
       "Lowerniel Drakan"
     ],
-    "reward": "4 QP, the hallowed flail, access to Vampyrium, and a tome with 6 rewards of 30,000 XP for any skill above level 70",
+    "reward": "4 QP, the hallowed flail, and access to Vampyrium",
     "doneWhen": "The quest is green.",
     "inGame": {
       "npcNames": [

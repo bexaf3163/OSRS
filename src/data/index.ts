@@ -20,6 +20,7 @@ import itemsJson from './generated/f2p-items.json';
 import questFactsJson from './generated/questFacts.json';
 import stageItemsJson from './generated/stageItems.json';
 export { questFactsJson };
+export { default as questLampsJson } from './authored/questLamps.json';
 
 /** All V2 steps, including Members. Level goals are computed from the titles. */
 const stagesByStep = (questStagesJson as unknown as { quests: Record<string, Step['questStages']> }).quests;

@@ -11,6 +11,7 @@ import { levelOf } from '../../../domain/persistence/progress';
 import { IconCheck, IconExternal, TYPE_LABEL } from '../../../ui/Icons';
 import { Inline } from '../../../ui/Inline';
 import { LevelInput } from '../../../ui/LevelInput';
+import { LampLine } from '../LampLine';
 import { StepImage } from './StepImage';
 import { StepMap } from '../../map/StepMap';
 import { InGamePanel } from '../InGamePanel';
@@ -216,6 +217,7 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
         <div className="plaque plaque-members"><Inline text={step.membersAlternative} /></div>
       )}
       {step.reward && <p className="step-reward"><span className="muted">Reward: </span><Inline text={step.reward} /></p>}
+      <LampLine step={step} />
     </>
   );
 
