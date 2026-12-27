@@ -1,19 +1,25 @@
 // Builds src/data/generated/stageItems.json: until which quest line each item of a quest's list is needed, and how many of it, and the last
 // line that fights each foe, so a used item or a won fight is not prepared again. Needs come from the Quest Helper steps (tools/qh-machines/qhm/stage_items.py) and from the lines' own words.
 // A stage's own item list stays above both (stageScope). Run: npm run build-stage-items.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { nameKey } from '../../src/domain/items/itemKey.ts';
 import type { ItemUntil, StepItemRequirement, QuestStages, Step } from '../../src/types/index.ts';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = <T>(rel: string): T => JSON.parse(readFileSync(`${root}${rel}`, 'utf8')) as T;
+const SOURCE = 'tools/qh-machines/work/stage_items.json';
+// The Quest Helper export is not committed, so CI has nothing to compare with.
+if (process.argv.includes('--check') && !existsSync(`${root}${SOURCE}`)) {
+  console.log('Stage items: no Quest Helper export here, not compared.');
+  process.exit(0);
+}
 type Use = readonly [stageAt: number, line: number, count: number];
 
 const steps = read<Step[]>('src/data/authored/steps.json');
 const stagesOf = read<{ quests: Record<string, QuestStages> }>('src/data/authored/questStages.json').quests;
 /** By route step, quest variable value and Quest Helper step: the count and the ids of each item it needs. */
-const needs = read<Record<string, Record<string, Record<string, number[][]>>>>('tools/qh-machines/work/stage_items.json');
+const needs = read<Record<string, Record<string, Record<string, number[][]>>>>(SOURCE);
 
 const consumed = new Map(read<{ items: { stepIds: string[]; resourceFlow: { consumes: { name: string }[] } | null }[] }>('src/data/generated/questFacts.json').items
   .flatMap(quest => quest.stepIds.map(id => [id, new Set(quest.resourceFlow?.consumes.map(item => nameKey(item.name)))] as const)));
