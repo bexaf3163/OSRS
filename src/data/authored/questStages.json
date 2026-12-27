@@ -16053,7 +16053,7 @@
      "title": "Fixing the Observatory",
      "steps": [
       "Speak with the Observatory professor. Dialogue: \"Talk about the Observatory quest.\", \"An Observatory?\", \"Sounds interesting. How can I help?\"",
-      "Give the Observatory professor the three planks, bronze bar and molten glass (speak to him 3 separate times Dialogue: \"Talk about the Observatory quest.\" each time).",
+      "Give the Observatory professor the three planks, bronze bar and molten glass (speak to him 3 separate times. Dialogue: \"Talk about the Observatory quest.\" each time).",
       "Speak to the assistant.",
       "Go up the east hill and down the stairs.",
       "Once downstairs, search all the chests until you find the goblin kitchen key (most commonly found in south-eastern part when you go down the stairs, don't skip the dialogue once you find the key or you will not pick it up. If not found in the two chests directly south-east from the stairs, it is guaranteed to be in the last chest in the dungeon. The other chests will contain poisonous spiders.).",
@@ -17965,7 +17965,7 @@
      ],
      "notes": {
       "3": [
-       "(Talk to Galahad again to complete a task in the Kandarin easy diary Dialogue: \"Do you get lonely here on your own?\")"
+       "(Talk to Galahad again to complete a task in the Kandarin easy diary. Dialogue: \"Do you get lonely here on your own?\")"
       ]
      }
     },
@@ -21795,7 +21795,7 @@
     {
      "title": "Walkthrough",
      "steps": [
-      "Talk to Vanstrom Klause in the Canifis pub (near the staircase). CKS Dialogue: \"Why do they need help? Are they in trouble?\", \"Perhaps I could help you out here.\"",
+      "Talk to Vanstrom Klause in the Canifis pub (near the staircase). CKS. Dialogue: \"Why do they need help? Are they in trouble?\", \"Perhaps I could help you out here.\"",
       "Grab the 6 wooden planks, 10 coins, a hammer, all the steel weapons and nails, and fill your Druid Pouch if you haven't done so already before teleporting!",
       "Travel to Mort'ton (Mort'ton teleport, Minigame teleport to Shades of Mort'ton, Barrows teleport, BIP with 50 Agility, BKR and get Swamp Boaty, or run from Canifis)",
       "Talk to Cyreg Paddlehorn (east, by the boat). Dialogue: \"Well, I guess they'll just die without weapons.\", \"Resourceful enough to get their own steel weapons?\", \"If you don't tell me, their deaths are on your head!\", \"What kind of man are you to say that you don't care?\", \"Give wooden planks to Cyreg\"",
@@ -30365,7 +30365,7 @@
       "Investigate the most north-eastern crate for the address label.",
       "Use the label on the crate located 2 tiles to the south of the first crate.",
       "Talk to a GPDT employee. Dialogue: \"So, when are you going to deliver this crate?\"",
-      "Talk to Wizard Cromperty in the house north-east of the Ardougne market with the checkered floor. Dialogue: \"So what have you invented?\", \"Can I be teleported please?\", \"Yes, that sounds good. Teleport me!\", or Dialogue: option 2, option 2, option 1, option 1 if you have completed the medium or higher Ardougne diaries.",
+      "Talk to Wizard Cromperty in the house north-east of the Ardougne market with the checkered floor. Dialogue: \"So what have you invented?\", \"Can I be teleported please?\", \"Yes, that sounds good. Teleport me!\", or option 2, option 2, option 1, option 1 if you have completed the medium or higher Ardougne diaries.",
       "Go west 2 doors and enter the password KURT. If you click too quickly it will say \"This combination is incorrect\", try again slower.",
       "Right-click Investigate the stairs, requiring 21 Thieving, then climb them.",
       "Search the chest on the top floor for the totem. You must finish the dialogue.",
@@ -32029,7 +32029,7 @@
      "title": "Getting started",
      "steps": [
       "Travel to Entrana (speak to monks on second most northern dock in Port Sarim)",
-      "Talk to Auguste on Entrana north of the Herblore shop (3 times) Dialogue: \"Yes! Sign me up.\", \"Umm, yes. What's your point?\", \"Yes.\"",
+      "Talk to Auguste on Entrana north of the Herblore shop (3 times). Dialogue: \"Yes! Sign me up.\", \"Umm, yes. What's your point?\", \"Yes.\"",
       "Use the papyrus with the ball of wool.",
       "Use the unlit candle on the balloon structure.",
       "Talk to Auguste again.",
@@ -32049,7 +32049,7 @@
       "Leave Entrana to retrieve the remaining items. You may consider banking in Pest Control, either using Minigame Teleport or returning to Port Sarim and travelling there and back via the ships.",
       "Back on Entrana, use the branches on the balloon frame on the nearby platform.",
       "(Optional) Store any additional logs in the log storage.",
-      "Talk to Auguste Dialogue: \"Okay.\""
+      "Talk to Auguste. Dialogue: \"Okay.\""
      ],
      "notes": {
       "0": [
@@ -32887,7 +32887,7 @@
       "Pick a black mushroom near the stairs east of the golem before heading down (or downstairs at your right).",
       "Climb down the stairs in the ruins.",
       "Take the strange implement from the north-western room.",
-      "Speak to the Golem again Dialogue: \"How do I open the portal?\"",
+      "Speak to the Golem again. Dialogue: \"How do I open the portal?\"",
       "Head to the most north-eastern part of the Digsite, near the large buried skeleton, and talk to Elissa. Dialogue: \"I found a letter in the desert with your name on.\" (make sure to read the letter if no 3rd option is seen)",
       "Head to the Exam Centre just south of the Digsite.",
       "Search the bookcase in the south-east corner and read Varmen's notes.",
@@ -40038,16 +40038,16 @@
       "Climb-down the trapdoor in the kitchen on the ground floor.",
       "Use your pickaxe on the rubble in the basement and climb through the hole.",
       "Light your light source and grab the brooch which sits on the floor about 10 steps into cave.",
-      "Show the brooch to the duke. Dialogue: \"Talk about something else.\", \"I dug through the rubble...\" or Dialogue: \"I dug through the rubble...\" or Dialogue: \"I dug through the rubble...\"",
+      "Show the brooch to the duke. Dialogue: \"Talk about something else.\", \"I dug through the rubble...\" or \"I dug through the rubble...\" or \"I dug through the rubble...\"",
       "Go to the Varrock Palace library in Varrock.",
-      "Talk to Reldo. Dialogue: \"...\" or Dialogue: option 2 if not started shield of Arrav",
+      "Talk to Reldo. Dialogue: \"...\" or option 2 if not started shield of Arrav",
       "Search the northern bookcase on the west wall for goblin symbol book.",
       "Read through the book.",
       "Go to Goblin Village and talk to the generals, and mediate for them until you learn goblin emotes. Dialogue: \"Have you ever heard of the Dorgeshuun?\", \"It doesn't really matter\", \"Well either way they refused to fight\", \"Well I found a brooch underground...\", \"Well why not show me both greetings?\"",
       "Go back to the Lumbridge Castle cellar and follow the map in the image on this page through the caves. Don't stray from it! (Clicking on the minimap also auto-paths the correct path)",
       "At the end of the cave talk to Mistag, and do your Goblin Bow in front of him.",
       "Talk to Mistag then let him take you back to Lumbridge. Dialogue: \"Can you show me the way out of the mines?\"",
-      "Talk to the duke. He won't believe you. Dialogue: \"I've made contact with the cave goblins...\" or Dialogue: \"I've made contact with the cave goblins...\"",
+      "Talk to the duke. He won't believe you. Dialogue: \"I've made contact with the cave goblins...\" or \"I've made contact with the cave goblins...\"",
       "Pickpocket Sigmund and unlock his chest in the other room to find some HAM robes. Keep them for Death to the Dorgeshuun.",
       "Go to the HAM lair west of Lumbridge Castle.",
       "Pick the lock on the trapdoor and enter the lair.",
@@ -40058,12 +40058,12 @@
      ],
      "notes": {
       "1": [
-       "Duke Horacio Dialogue: \"What happened in the cellar?\" (Dialogue: \"What happened in the cellar?\" if started Dragon Slayer)",
-       "Cook Dialogue: \"Do you know what happened in the castle cellar?\" (Dialogue: \"Do you know what happened in the castle cellar?\" if started Recipe for Disaster)",
-       "Hans Dialogue: \"Do you know what happened in the cellar?\"",
-       "Father Aereck Dialogue: \"Do you know what happened in the castle cellar?\"",
-       "Bob Dialogue: \"Do you know what happened in the castle cellar?\"",
-       "Gee or Donie Dialogue: \"Do you know what happened in the castle cellar?\""
+       "Duke Horacio. Dialogue: \"What happened in the cellar?\" (Dialogue: \"What happened in the cellar?\" if started Dragon Slayer)",
+       "Cook. Dialogue: \"Do you know what happened in the castle cellar?\" (Dialogue: \"Do you know what happened in the castle cellar?\" if started Recipe for Disaster)",
+       "Hans. Dialogue: \"Do you know what happened in the cellar?\"",
+       "Father Aereck. Dialogue: \"Do you know what happened in the castle cellar?\"",
+       "Bob. Dialogue: \"Do you know what happened in the castle cellar?\"",
+       "Gee or Donie. Dialogue: \"Do you know what happened in the castle cellar?\""
       ]
      }
     }
@@ -40936,7 +40936,7 @@
      "steps": [
       "Head to the entrance of the mountain camp east of Rellekka or north of the AJR fairy ring.",
       "Take the path north, past the guard, and use your rope on a boulder you can push to get around.",
-      "Head into the camp and talk to Hamal the Chieftain. Dialogue: \"Why is everyone so hostile?\", \"So what are you doing up here?\", \"I will search for her!\" (or Dialogue: \"Why is everyone so hostile?\", \"So what are you doing up here?\", \"I will search for her!\" with The Fremennik Trials completed)"
+      "Head into the camp and talk to Hamal the Chieftain. Dialogue: \"Why is everyone so hostile?\", \"So what are you doing up here?\", \"I will search for her!\" (or \"Why is everyone so hostile?\", \"So what are you doing up here?\", \"I will search for her!\" with The Fremennik Trials completed)"
      ]
     },
     {
@@ -40962,10 +40962,10 @@
       "Talk to Hamal the Chieftain about the people of Rellekka. Dialogue: \"About the people of Rellekka...\", \"Why do you hate them so much?\"",
       "Speak to Jokul north of the Cheiftains tent before leaving the camp to speak to Svidi.",
       "Search for Svidi between Rellekka and the entrance to Keldagrim. Dialogue: \"Can't I persuade you to go in there somehow?\"",
-      "Go to Rellekka and talk to Brundt the Chieftain in the longhall. Dialogue: \"Ask about the mountain camp.\", \"Did it contain vast magical powers?\" or Dialogue: \"Ask about the mountain camp.\", \"Did it contain vast magical powers?\" if Lunar Diplomacy started/completed.",
+      "Go to Rellekka and talk to Brundt the Chieftain in the longhall. Dialogue: \"Ask about the mountain camp.\", \"Did it contain vast magical powers?\" or \"Ask about the mountain camp.\", \"Did it contain vast magical powers?\" if Lunar Diplomacy started/completed.",
       "Return to the Mountain Camp, and enter the large tent south-west of Hamal the Chieftain.",
       "Use your pickaxe on the Ancient Rock located in the southern tent to get half a rock.",
-      "Take this back to Rellekka, and talk to Brundt the Chieftain Dialogue: \"Ask about the mountain camp.\" or Dialogue: \"Ask about the mountain camp.\" if Lunar Diplomacy started/completed, who will give you the guarantee of safe passage.",
+      "Take this back to Rellekka, and talk to Brundt the Chieftain. Dialogue: \"Ask about the mountain camp.\" or \"Ask about the mountain camp.\" if Lunar Diplomacy started/completed, who will give you the guarantee of safe passage.",
       "Take the guarantee to Svidi. You do not need to check on Svidi afterward.",
       "Return to Hamal the Chieftain. Dialogue: \"About the people of Rellekka...\""
      ],
@@ -42464,7 +42464,7 @@
      "title": "Getting started",
      "steps": [
       "Talk to Thormac on the top floor of the Sorcerer's Tower south of Seers' Village. Dialogue: \"What do you need assistance with?\", \"So how would I go about catching them then?\", \"Ok, I will do it then\" (BLR)",
-      "Go to Seers Village and speak to a Seer. (Wait until the seer is done checking himself in the mirror.) Dialogue: \"Your friend Thormac sent me to speak to you.\" Be sure not to skip this step, as the scorpion in Taverley Dungeon is not accessible without first speaking to the seer.",
+      "Go to Seers Village and speak to a Seer. (Wait until the seer is done checking himself in the mirror.). Dialogue: \"Your friend Thormac sent me to speak to you.\" Be sure not to skip this step, as the scorpion in Taverley Dungeon is not accessible without first speaking to the seer.",
       "Scorpions can be caught in any order and there is no need to return between each catch."
      ]
     },
@@ -45225,7 +45225,7 @@
     {
      "title": "Starting out",
      "steps": [
-      "Speak to the Dwarven Boatman. (DKS then go through the tunnel to the south west. Once inside proceed through the Cave Entrance directly ahead between the two statues.) Dialogue: \"That's a deal!\", \"Yes, I'm ready and don't mind it taking a few minutes.\"",
+      "Speak to the Dwarven Boatman. (DKS then go through the tunnel to the south west. Once inside proceed through the Cave Entrance directly ahead between the two statues.). Dialogue: \"That's a deal!\", \"Yes, I'm ready and don't mind it taking a few minutes.\"",
       "Finish the conversation with Commander Veldaban. Dialogue: \"Yes, I will do this.\"",
       "Talk to Blasidar the sculptor on the east side of Keldagrim, south of the kebab shop. Dialogue: \"Yes, I will do this.\""
      ]
@@ -45234,7 +45234,7 @@
      "title": "Fit for a King",
      "items": "weight below 30 kg, Logs, Coal, Tinderbox, 200gp, Law and Air runes to cast Telekinetic Grab, 3 Sapphires, an iron bar, a redberry pie, one free inventory space",
      "steps": [
-      "Talk to Vermundi, the silk trader in the eastern market. (Big building east side of river, silk icon) Dialogue: \"Yes, I'm looking for some special clothes.\"",
+      "Talk to Vermundi, the silk trader in the eastern market. (Big building east side of river, silk icon). Dialogue: \"Yes, I'm looking for some special clothes.\"",
       "Talk to the Librarian in the library, located at the north-east corner of West Keldagrim. Dialogue: \"Do you know anything about King Alvis' clothes?\"",
       "Climb any bookcase to find a book on costumes known as the 'Scholars Guide to Dwarven Costumes'.",
       "If you didn't bring coal, mine in the north-east corner of East Keldagrim or purchase from Ordan in the Blast Furnace.",
@@ -45797,7 +45797,7 @@
     {
      "title": "Walkthrough",
      "steps": [
-      "Speak with Ceril Carnillean (ground floor of the house south-west of East Ardougne castle) Dialogue: \"What's wrong?\", \"Yes.\"",
+      "Speak with Ceril Carnillean (ground floor of the house south-west of East Ardougne castle). Dialogue: \"What's wrong?\", \"Yes.\"",
       "Siding with Ceril will reward 5 additional coins and gives you the option to obtain Carnillean armour, although this armour has lower defensive bonuses than an iron platebody.",
       "Siding with Hazeel will reward the Hazeel's mark, which is a purely cosmetic reward.",
       "Turn Valve 1 LEFT",
@@ -45805,13 +45805,13 @@
       "Turn Valve 3 RIGHT",
       "Turn Valve 4 RIGHT",
       "Turn Valve 5 RIGHT",
-      "Enter the Ardougne Sewers east of the clocktower (south of Valve 1) and talk to Clivet Dialogue: \"Alright, I've made my decision.\", \"I won't help you.\"",
+      "Enter the Ardougne Sewers east of the clocktower (south of Valve 1) and talk to Clivet. Dialogue: \"Alright, I've made my decision.\", \"I won't help you.\"",
       "Board the raft, and talk to Alomone to the south.",
       "Kill Alomone and loot the Carnillean armour from the chest.",
       "Board the raft again and run back to the Carnilleans house.",
       "Talk to Ceril Carnillean (quest incomplete!)",
       "Search the cupboard in the room upstairs east of the staircase to find the evidence.",
-      "Enter the Ardougne Sewers east of the clocktower (south of Valve 1) and talk to Clivet to receive a bottle of poison Dialogue: \"Alright, I've made my decision.\", \"I'll help you.\", \"Alright, how do I do it?\"",
+      "Enter the Ardougne Sewers east of the clocktower (south of Valve 1) and talk to Clivet to receive a bottle of poison. Dialogue: \"Alright, I've made my decision.\", \"I'll help you.\", \"Alright, how do I do it?\"",
       "Turn Valve 1 LEFT",
       "Turn Valve 2 RIGHT",
       "Turn Valve 3 RIGHT",
@@ -48535,7 +48535,7 @@
     {
      "title": "Starting out",
      "steps": [
-      "Talk to Sanfew (top floor of the Taverley herblore store) Dialogue: \"Have you any more work for me, to help reclaim the circle?\", \"I'll do it.\", or Dialogue: \"Ask general questions.\", \"Have you any more work for me, to help reclaim the circle?\", \"I'll do it.\" if you have completed Zogre Flesh Eaters).",
+      "Talk to Sanfew (top floor of the Taverley herblore store). Dialogue: \"Have you any more work for me, to help reclaim the circle?\", \"I'll do it.\", or \"Ask general questions.\", \"Have you any more work for me, to help reclaim the circle?\", \"I'll do it.\" if you have completed Zogre Flesh Eaters).",
       "Climb to the top of Trollheim, using the agility shortcuts if you can to save time, and enter Eadgar's Cave (see map for path alternatives).",
       "If you have not yet freed Eadgar in the troll stronghold's prison, pickpocket (30+ Thieving) or kill Berry the northern sleeping troll guard and use the cell key 2 on Eadgar's cell. Check your Troll Stronghold quest log and there will be a line that will either say \"I've rescued Godric\" or \"I've rescued Godric and Mad Eadgar\" to make sure.",
       "Speak with Eadgar in his cave. Dialogue: \"I need to find some goutweed.\"",
@@ -52036,7 +52036,7 @@
     {
      "title": "Start",
      "steps": [
-      "Talk to Lady Vulcana Lovakengj in the Lovakengj Assembly building to the west of the southern bank. (Xeric's Talisman, Xeric's Inferno) Dialogue: \"Yes.\", \"I'll get going.\"",
+      "Talk to Lady Vulcana Lovakengj in the Lovakengj Assembly building to the west of the southern bank. (Xeric's Talisman, Xeric's Inferno). Dialogue: \"Yes.\", \"I'll get going.\"",
       "Go to the Wintertodt camp (Games necklace teleport).",
       "Talk to the dwarf Undor inside the camp. Dialogue: \"I've been sent to help you.\""
      ],
@@ -52096,7 +52096,7 @@
       "Go upstairs.",
       "Open the door, then take the notes from the eastern cupboard.",
       "Take the cleansing fluid from the northern table. The position will be random for everyone. Look at the notes to see the riddle: the fluids are listed in order of 1-2-3-4-5 (e.g. if cleansing fluid is the second potion mentioned in the fourth sentence, it is number 5).",
-      "Use the cleansing fluid on the refinery to the south, then activate it Dialogue: \"Yes.\", \"Yes.\""
+      "Use the cleansing fluid on the refinery to the south, then activate it. Dialogue: \"Yes.\", \"Yes.\""
      ],
      "notes": {
       "2": [
@@ -52825,7 +52825,7 @@
        "His house is on the north-east side of town. Dialogue: \"North East side of town\"",
        "His brother's name is Blanin. Dialogue: \"Blanin\"",
        "His pet cat is named Fluffy. Dialogue: \"Fluffy\"",
-       "5 plus 7 is 12 Dialogue: \"12, but what does that have to do with anything?\""
+       "5 plus 7 is 12. Dialogue: \"12, but what does that have to do with anything?\""
       ]
      }
     },
@@ -53076,7 +53076,7 @@
       "Use flour and flypaper to dust each silver item and the dagger.",
       "Use the silver items' prints on the dagger's print until you get a match. Remember who it is.",
       "Talk to Gossip outside the front gate of the mansion and ask who he thinks is responsible. Dialogue: \"Who do you think was responsible?\"",
-      "Talk to the poison salesman in the Seers' Village pub, ask who he sold poison to. (Select Murder Mystery quest) (Be sure to not select the Fremennik Trials option.) Dialogue: \"Who did you sell Poison to at the house?\"",
+      "Talk to the poison salesman in the Seers' Village pub, ask who he sold poison to. (Select Murder Mystery quest) (Be sure to not select the Fremennik Trials option.). Dialogue: \"Who did you sell Poison to at the house?\"",
       "Talk to the person whose prints matched, ask why they bought poison. Dialogue: \"Why'd you buy poison the other day?\"",
       "Search the item they say they used the poison on.",
       "Drop the silver necklace (if you took it from Anna's barrel) before talking to the guard if you want to keep it, you can't get it back afterward.",
@@ -54319,7 +54319,7 @@
      "steps": [
       "Follow Kazgar, who is through the hole in the wall under Lumbridge kitchen",
       "Talk to Mistag at the Dorgeshuun mines to start the quest. Dialogue: \"What is this favour?\", \"Yes.\"",
-      "Bring two sets of H.A.M. robes to Zanik in Lumbridge cellar. (Can be purchased from the G.E.) Dialogue: \"Yes, I'm [player name]!\", \"Yes, I have two sets of robes!\"",
+      "Bring two sets of H.A.M. robes to Zanik in Lumbridge cellar. (Can be purchased from the G.E.). Dialogue: \"Yes, I'm [player name]!\", \"Yes, I have two sets of robes!\"",
       "Zanik will follow you, if you lose her go back to the cellar. Talk to the townspeople with her following.",
       "Talk to the Cook",
       "Talk to the Duke",
@@ -63684,11 +63684,11 @@
     {
      "title": "Pickpocketing",
      "steps": [
-      "Go to Ali the Operator and ask to join his gang (big purple tent, south-west) Dialogue: \"Yes, of course, those bandits should be taught a lesson.\", \"No thanks.\"",
+      "Go to Ali the Operator and ask to join his gang (big purple tent, south-west). Dialogue: \"Yes, of course, those bandits should be taught a lesson.\", \"No thanks.\"",
       "Attempt to pickpocket a villager once then return to Ali the Operator. Dialogue: \"Yeah, I could do with a bit of advice.\", \"No thanks.\"",
       "Talk to the street urchin near the centre town well.",
       "Pickpocket the villager with an arrow over their head.",
-      "Talk to Ali the Operator Dialogue: \"Yeah, I could do with a bit of advice.\"",
+      "Talk to Ali the Operator. Dialogue: \"Yeah, I could do with a bit of advice.\"",
       "Equip the oak blackjack and then lure a villager into a secluded area."
      ],
      "notes": {
@@ -63729,7 +63729,7 @@
       "Buy special sauce from the kebab seller. He can be found north-west of the well in the middle of the town. Dialogue: \"Would you sell me that bottle of special kebab sauce?\", \"No thanks, I'm good.\"",
       "Use it on a trough behind the camel shop.",
       "Use a bucket on the dung if it is brown. Obtain three more buckets of dung if you plan to complete My Arm's Big Adventure.",
-      "Use a coin on the snake charmer's money pot, sitting south of the bar Dialogue: \"Wow, a snake charmer. Can I have a go? Can I have a go? Please?\" with 2 free inventory spaces to get a snake charm and a snake basket.",
+      "Use a coin on the snake charmer's money pot, sitting south of the bar. Dialogue: \"Wow, a snake charmer. Can I have a go? Can I have a go? Please?\" with 2 free inventory spaces to get a snake charm and a snake basket.",
       "Use the snake charm on a desert snake north of the Menaphite tent until it goes into the snake basket.",
       "Go to Ali the Hag north-west of the kebab seller. Talk to her twice to give her the snake basket and Ugthanki dung to receive the hag's poison in exchange.",
       "Use the hag's poison on the table with a beer in the bar.",
@@ -73198,7 +73198,7 @@
       "Read the word translations scroll and click \"Attempt Translation\". Input the following words and press enter for each: Island, Water, Time, Vessel, North.",
       "Chat will show a prompt about having translated enough once you enter all words. The hole on Molch Island will not appear if any words are missing.",
       "Climb-up the rope to exit the hole.",
-      "Travel to Lake Molch via Boaty and select Molch Island. (Fairy ring with code DJR and head west.) Dialogue: \"Molch Island\"",
+      "Travel to Lake Molch via Boaty and select Molch Island. (Fairy ring with code DJR and head west.). Dialogue: \"Molch Island\"",
       "Enter the hole on Molch Island.",
       "Inspect the vines for a dirty note.",
       "Cut the vines with your secateurs and squeeze through them.",
@@ -76551,11 +76551,11 @@
     {
      "title": "Walkthrough",
      "steps": [
-      "Talk to Alan, Tal Teok Temple north of Tal Teklan Dialogue: \"Yes.\"",
+      "Talk to Alan, Tal Teok Temple north of Tal Teklan. Dialogue: \"Yes.\"",
       "Talk to Alan again. Dialogue: \"Of course!.\"",
       "Inspect the egg",
       "Talk to King, the bartender in The King's Inn west of the bank. Dialogue: \"Scrumpty Rumpty fell off a wall!.\"",
-      "Talk to Acatzin in the inn Dialogue: \"I can talk to the blacksmith!.\"",
+      "Talk to Acatzin in the inn. Dialogue: \"I can talk to the blacksmith!.\"",
       "Fill the bowl with water at the fountain outside.",
       "Talk to Nezketi at the temple directly south of the inn for an empty cup. Dialogue: \"I can get you some tea!.\"",
       "Talk to Kauayotl, outside the eastern entrance of Tal Teklan. Dialogue: \"I see. Well, maybe I can help out with that?\"",
@@ -77613,7 +77613,7 @@
     {
      "title": "Starting out",
      "steps": [
-      "Talk to Brundt in the longhall to start the quest. (Fairy ring DKS and run south-west to Rellekka) Dialogue: \"Do you have any quests?\", \"Yes, I am interested.\", \"I want to become a Fremennik!\", or Dialogue: \"Ask about anything else.\", \"Do you have any quests?\", \"Yes, I am interested.\", \"I want to become a Fremennik!\" if started or finished Mountain Daughter",
+      "Talk to Brundt in the longhall to start the quest. (Fairy ring DKS and run south-west to Rellekka). Dialogue: \"Do you have any quests?\", \"Yes, I am interested.\", \"I want to become a Fremennik!\", or \"Ask about anything else.\", \"Do you have any quests?\", \"Yes, I am interested.\", \"I want to become a Fremennik!\" if started or finished Mountain Daughter",
       "The trials may be done in any order, however this quick guide will show you the fastest order."
      ]
     },
@@ -77682,7 +77682,7 @@
       "Talk to the Sailor on the docks to the north-west. Dialogue: \"Ask about the Merchant's trial\"",
       "Talk to Olaf the Bard just east of the longhall. Dialogue: \"Ask about the Merchant's trial\"",
       "Talk to Yrsa at the clothing store west of the market. Dialogue: \"Ask about the Merchant's trial\"",
-      "Talk to Brundt the Chieftain in the longhall. Dialogue: \"Ask about the Merchant's trial\" or Dialogue: \"Ask about anything else\", \"Ask about the Merchant's trial\" if you are doing or have finished Mountain Daughter",
+      "Talk to Brundt the Chieftain in the longhall. Dialogue: \"Ask about the Merchant's trial\" or \"Ask about anything else\", \"Ask about the Merchant's trial\" if you are doing or have finished Mountain Daughter",
       "Talk to Sigli the Huntsman just south of the longhall. Dialogue: \"Ask about the Merchant's trial\"",
       "Talk to Skulgrimen in the hut just north of the longhall. Dialogue: \"Ask about the Merchant's trial\"",
       "Talk to the Fisherman north of the market. Dialogue: \"Ask about the Merchant's trial\"",
@@ -83580,11 +83580,11 @@
       "Head back to Uzer and talk to the clay golem outside about last night. Dialogue: \"Did you see anything happen last night?\"",
       "Search the nearby kilns for a book (there are four kilns – the last two are on the east side of the ruin, and by the magic carpet).",
       "Read the book, and take it to Matthew on the other side of the portal",
-      "Go north and talk to Denath. Dialogue: \"I forgot the incantation.\" (or Dialogue: \"I forgot the incantation.\" during the ritual). Write down the incantation he tells you as it is used twice during the quest.",
+      "Go north and talk to Denath. Dialogue: \"I forgot the incantation.\" (or \"I forgot the incantation.\" during the ritual). Write down the incantation he tells you as it is used twice during the quest.",
       "Complete the circle and click the sigil in your inventory to chant the incantation (unequip the Silverlight if nothing happens).",
       "Take the demonic sigil Denath dropped on the floor. If you do not, you will have to create another demonic sigil.",
       "Enter the portal to exit the room and take Tanya's sigil.",
-      "Tell Evil Dave to return to the lair Dialogue: \"You've got to get back to the throne room!\" – you should have 4 sigils now."
+      "Tell Evil Dave to return to the lair. Dialogue: \"You've got to get back to the throne room!\" – you should have 4 sigils now."
      ]
     },
     {
@@ -89830,7 +89830,7 @@
      "title": "Deadly chemistry",
      "steps": [
       "The coal from your bank can be noted, but you will need to un-note it using Phials in the nearby general store once you get there.",
-      "Talk to the chemist Dialogue: \"Your quest.\" in Rimmington. Make sure you have the book in your inventory. (If you don't, the Quest Journal will not update!)",
+      "Talk to the chemist. Dialogue: \"Your quest.\" in Rimmington. Make sure you have the book in your inventory. (If you don't, the Quest Journal will not update!)",
       "Un-note your coal and then use your barrel of coal tar on the fractionalising still outside. All 20 coal should be in the inventory at once, as leaving the interface for the still will reset all process towards making the naphtha.",
       "Read this whole section first before you distill! When you are ready, operate the still:",
       "Once the green bar is full you may exit out of the interface and automatically receive the barrel of naphtha",
@@ -96752,7 +96752,7 @@
      "title": "Mage of Zamorak",
      "items": "20 unnoted rune essence or pure essence (Must all be the same type), Commorb.",
      "steps": [
-      "Talk to the Mage of Zamorak Dialogue: \"Solus Dellagar\" (or Dialogue: option 2 if Temple of the Eye is completed.) in Varrock at the Altar of Chaos.",
+      "Talk to the Mage of Zamorak. Dialogue: \"Solus Dellagar\" (or option 2 if Temple of the Eye is completed.) in Varrock at the Altar of Chaos.",
       "Speak to him again to give him the 20 rune or pure essence. Dialogue: \"Solus Dellagar\""
      ],
      "notes": {
@@ -99485,7 +99485,7 @@
      "title": "Memories and Bob's list",
      "items": "Catspeak amulet (wear it), logs, a tinderbox, a bucket of milk, a chocolate cake (must be a full cake), shears, a rake, a seed dibber, 4 potato seeds",
      "steps": [
-      "Go to Sophanem and speak to the Sphinx Dialogue: \"Ask the Sphinx for help for Bob.\", option 2",
+      "Go to Sophanem and speak to the Sphinx. Dialogue: \"Ask the Sphinx for help for Bob.\", option 2",
       "Return to Unferth's house in Burthorpe and do the following:",
       "Talk to Unferth once all the chores are done."
      ],
@@ -104860,18 +104860,18 @@
       "Talk to Grip to receive a Miscellaneous key. If you already have a key in your bank, Grip will not give you another one. Dialogue: \"So what do my duties involve?\", \"Anything I can do now?\"",
       "Go to Varrock and talk to Straven in the Phoenix hideout",
       "Gang password: Gherkin",
-      "Inside Brimhaven food shop, talk to Alfonse the Waiter about gherkins Dialogue: \"Do you sell Gherkins?\"",
-      "Go through the door, talk to Charlie Dialogue: \"I'm looking for a gherkin...\", \"I want to steal Scarface Pete's candlesticks.\"",
+      "Inside Brimhaven food shop, talk to Alfonse the Waiter about gherkins. Dialogue: \"Do you sell Gherkins?\"",
+      "Go through the door, talk to Charlie. Dialogue: \"I'm looking for a gherkin...\", \"I want to steal Scarface Pete's candlesticks.\"",
       "Enter the secret wall panel by the range, through the yard, into the side door, then use the key on the north door",
-      "Enter the room north of the entrance and search the cupboard Dialogue: \"He won't notice me having a quick look.\"",
+      "Enter the room north of the entrance and search the cupboard. Dialogue: \"He won't notice me having a quick look.\"",
       "Grip will then come into the room. Close the door behind him",
       "Take Grip's key",
       "Go to the north-west part of the building, use the key on the door",
       "Take 2 candlesticks from the chest",
       "Give your partner 1 candlestick",
-      "Take your candlestick back to Katrine to receive the Thieves' armband Dialogue: \"I have a candlestick now.\"",
+      "Take your candlestick back to Katrine to receive the Thieves' armband. Dialogue: \"I have a candlestick now.\"",
       "Trade your partner for a candlestick",
-      "Take your candlestick back to Straven to receive the Thieves' armband Dialogue: \"I have a candlestick now.\""
+      "Take your candlestick back to Straven to receive the Thieves' armband. Dialogue: \"I have a candlestick now.\""
      ]
     },
     {
@@ -109034,11 +109034,11 @@
       "Return west and speak with King Vargas",
       "Return east and speak with the Queen again",
       "Go back again and speak with Prince Brand in the room south of King Vargas to receive the Awful anthem",
-      "Speak with Advisor Ghrim who is next to the King Dialogue: option 1 to turn the Awful anthem into a Good anthem",
+      "Speak with Advisor Ghrim who is next to the King. Dialogue: option 1 to turn the Awful anthem into a Good anthem",
       "Take the Good Anthem to the Queen to the East to get the Treaty",
       "Take the treaty back to King Vargas",
       "Leave the castle and head north to the anvil symbol",
-      "Speak with Derrik with an iron bar in your inventory Dialogue: option 2 to receive a giant nib",
+      "Speak with Derrik with an iron bar in your inventory. Dialogue: option 2 to receive a giant nib",
       "Use the giant nib on the logs in your inventory to create a Giant pen",
       "Return to the King"
      ],
@@ -112540,7 +112540,7 @@
     {
      "title": "Incriminating Sithik",
      "steps": [
-      "Speak to Sithik Ints in his bed in the upstairs bedroom in the guest house north of the Wizards' Guild Dialogue: \"Do you mind if I look around?\"",
+      "Speak to Sithik Ints in his bed in the upstairs bedroom in the guest house north of the Wizards' Guild. Dialogue: \"Do you mind if I look around?\"",
       "Search the drawers, cupboard and wardrobe for Book of portraiture, Necromancy book, papyrus, charcoal, and a book of 'H.A.M'.",
       "Read all three books.",
       "Use all three books on Sithik.",
@@ -112550,7 +112550,7 @@
       "Speak to Zavistic Rarve while holding the Necromancy book, book of 'H.A.M', the tankard and the signed portrait. Dialogue: \"I have some items that I'd like you to look at.\" or \"I'm here about the sicks...err Zogres\", \"I have some items that I'd like you to look at.\" if you have started Hand in the Sand.",
       "Use the Strange potion on the Cup of tea on top of Sithik's drawers.",
       "Go downstairs and back upstairs.",
-      "Speak to Sithik, obtain answers to all three questions in order to make Relicym's balm and Brutal arrows Dialogue: \"How do I remove the effects of the spell from the area?\", \"How do I get rid of the undead ogres\", \"How do I get rid of the disease\", \"Sorry, I have to go.\"."
+      "Speak to Sithik, obtain answers to all three questions in order to make Relicym's balm and Brutal arrows. Dialogue: \"How do I remove the effects of the spell from the area?\", \"How do I get rid of the undead ogres\", \"How do I get rid of the disease\", \"Sorry, I have to go.\"."
      ],
      "notes": {
       "5": [
@@ -112563,8 +112563,8 @@
     {
      "title": "Relocating the ceremonial grounds",
      "steps": [
-      "Return and speak to Grish Dialogue: \"I found who's responsible for the Zogres being here.\". He will give you an Ogre gate key to access the Ceremonial chamber.",
-      "Talk to Grish again \"There must be an easier way to kill these Zogres\" to learn how to equip Composite ogre bows Dialogue: option 2.",
+      "Return and speak to Grish. Dialogue: \"I found who's responsible for the Zogres being here.\". He will give you an Ogre gate key to access the Ceremonial chamber.",
+      "Talk to Grish again \"There must be an easier way to kill these Zogres\" to learn how to equip Composite ogre bows. Dialogue: option 2.",
       "Prepare to fight Slash Bash (level 111). If you are using a comp ogre bow instead of Crumble Undead, follow the \"optional\" steps below."
      ]
     },
@@ -120435,11 +120435,11 @@
      ],
      "notes": {
       "2": [
-       "South-west: Snothead Dialogue: \"What was your predecessor's name?\"",
-       "South-east: Snailfeet Dialogue: \"What was your predecessor's name?\"",
-       "North-west: Mosschin Dialogue: \"What was your predecessor's name?\"",
-       "North-east: Redeyes Dialogue: \"What was your predecessor's name?\"",
-       "North: Strongbones (ignore the skoblins and use Protect from Magic) Dialogue: \"Where is Yu'biusk?\""
+       "South-west: Snothead. Dialogue: \"What was your predecessor's name?\"",
+       "South-east: Snailfeet. Dialogue: \"What was your predecessor's name?\"",
+       "North-west: Mosschin. Dialogue: \"What was your predecessor's name?\"",
+       "North-east: Redeyes. Dialogue: \"What was your predecessor's name?\"",
+       "North: Strongbones (ignore the skoblins and use Protect from Magic). Dialogue: \"Where is Yu'biusk?\""
       ]
      }
     },
@@ -123234,7 +123234,7 @@
      "steps": [
       "Speak to Elias at Varrock Palace and report your findings.",
       "After finishing speaking to Captain Rovin, head to the Ruins of Camdozaal",
-      "Speak to Ramarno at the Sacred Forge and ask him about a shield. Dialogue: \"I need your help with a shield.\" or Dialogue: \"I need your help with a shield.\" or Dialogue: \"I need your help with a shield.\" depending on previous quests (If he is not at the Forge, you need to speak to him at the big door shortly after you enter the ruins).",
+      "Speak to Ramarno at the Sacred Forge and ask him about a shield. Dialogue: \"I need your help with a shield.\" or \"I need your help with a shield.\" or \"I need your help with a shield.\" depending on previous quests (If he is not at the Forge, you need to speak to him at the big door shortly after you enter the ruins).",
       "Use a chaos core on a barronite deposit",
       "Use the imbued barronite on the Sacred Forge."
      ],
@@ -126664,24 +126664,24 @@
     {
      "title": "Walkthrough",
      "steps": [
-      "Inspect the empty display case in the north-east corner of the Grand Museum in Civitas illa Fortis to start the quest Dialogue: \"Yes.\"",
-      "Talk to Curator Herminius in the middle of the museum. Talk about the empty display case Dialogue: \"Could you tell me more about that empty display?\"",
+      "Inspect the empty display case in the north-east corner of the Grand Museum in Civitas illa Fortis to start the quest. Dialogue: \"Yes.\"",
+      "Talk to Curator Herminius in the middle of the museum. Talk about the empty display case. Dialogue: \"Could you tell me more about that empty display?\"",
       "Investigate the tools behind the display case.",
       "Inspect the display case again.",
       "Talk to the citizens, academics, and tourists around the room about their suspicions until one mentions a mysterious individual.",
-      "Talk to Regulus Cento by the quetzals south-west of the museum Dialogue: \"Have you seen anybody suspicious around?\"",
-      "Go east and talk to a Trader Crewmember (charter ship crewmember) about the suspicious man (1 inventory space required) Dialogue: \"Have you seen a man with a case?\", \"As long as it is just the one favour...\"",
-      "Go to the crafting shop south-east and get the sail repaired by Artima Dialogue: \"I was hoping for some help.\", \"Go on then.\"",
-      "Go back to the Trader Crewmember and talk about the suspicious man again Dialogue: \"So, about that man with the case\"",
-      "Head to Port Sarim, then talk to Trader Stan or any of the Trader Crewmembers who are located at the most south dock Dialogue: \"Have you seen a grey-haired man with a case?\"",
-      "Talk to Betty in the runeshop in north-west Port Sarim Dialogue: \"Have you seen a grey-haired man with a case?\"",
+      "Talk to Regulus Cento by the quetzals south-west of the museum. Dialogue: \"Have you seen anybody suspicious around?\"",
+      "Go east and talk to a Trader Crewmember (charter ship crewmember) about the suspicious man (1 inventory space required). Dialogue: \"Have you seen a man with a case?\", \"As long as it is just the one favour...\"",
+      "Go to the crafting shop south-east and get the sail repaired by Artima. Dialogue: \"I was hoping for some help.\", \"Go on then.\"",
+      "Go back to the Trader Crewmember and talk about the suspicious man again. Dialogue: \"So, about that man with the case\"",
+      "Head to Port Sarim, then talk to Trader Stan or any of the Trader Crewmembers who are located at the most south dock. Dialogue: \"Have you seen a grey-haired man with a case?\"",
+      "Talk to Betty in the runeshop in north-west Port Sarim. Dialogue: \"Have you seen a grey-haired man with a case?\"",
       "Read the note you receive",
-      "Talk to Curator Haig Halen in Varrock Museum about Xerna's Diadem Dialogue: \"I'm looking for Xerna's Diadem.\" - Option 2 if Bone Voyage is complete",
+      "Talk to Curator Haig Halen in Varrock Museum about Xerna's Diadem. Dialogue: \"I'm looking for Xerna's Diadem.\" - Option 2 if Bone Voyage is complete",
       "Pickpocket him for the storeroom key.",
       "Open the storeroom in the north-east part of the museum and search the crates.",
-      "Go back and talk to Haig Halen selecting option 1 to begin the scene Dialogue: \"I found Xerna's Diadem...\" - Option 2 if Bone Voyage is complete",
+      "Go back and talk to Haig Halen selecting option 1 to begin the scene. Dialogue: \"I found Xerna's Diadem...\" - Option 2 if Bone Voyage is complete",
       "Select options that will shame Haig Halen. A full list of which options to select can be found in the in-depth guide.",
-      "Return to the Grand Museum in Civitas illa Fortis and talk to Curator Herminius to complete the quest Dialogue: \"About that empty display...\""
+      "Return to the Grand Museum in Civitas illa Fortis and talk to Curator Herminius to complete the quest. Dialogue: \"About that empty display...\""
      ]
     }
    ],
@@ -135682,9 +135682,9 @@
     {
      "title": "Walkthrough",
      "steps": [
-      "Read the Noticeboard in the Auburn Pub Dialogue: \"Yes.\"",
+      "Read the Noticeboard in the Auburn Pub. Dialogue: \"Yes.\"",
       "Talk to Marcus in the bar",
-      "Talk to the Bartender Dialogue: \"About the missing people...\"",
+      "Talk to the Bartender. Dialogue: \"About the missing people...\"",
       "Talk to Ictus north of the Quetzal and west of the nearby hill",
       "Talk to Captain Ariadna in south-west Auburnvale, between the two guard towers",
       "Talk to Francis or Aemilia in the house west of the bar",
@@ -136190,7 +136190,7 @@
       "Equip your item(s) to breath underwater then descend.",
       "Repair the stairs at the end of the tunnel and climb up.",
       "Climb up the ladder then peer through the peephole.",
-      "Return to Brother Tranquility, talk to him to be transported back to Mos Le' Harmless Dialogue: option 1, then talk to him again there."
+      "Return to Brother Tranquility, talk to him to be transported back to Mos Le' Harmless. Dialogue: option 1, then talk to him again there."
      ],
      "notes": {
       "0": [
@@ -137526,7 +137526,7 @@
       ],
       "2": [
        "Talk to Brother Maledict (church)",
-       "Talk to Mayor Hobb (most north-west building) Dialogue: \"I'm here to relax.\". After Savant prompts you, scan with your Commorb v2.",
+       "Talk to Mayor Hobb (most north-west building). Dialogue: \"I'm here to relax.\". After Savant prompts you, scan with your Commorb v2.",
        "Talk to Holgart (green shirt, north-east of quest icon, by the boat to the Fishing Platform)"
       ]
      }
@@ -138116,7 +138116,7 @@
       "Speak to the barge foreman.",
       "Right click the Embark option on the barge guard.",
       "Speak to the Lead Navigator. Dialogue: \"Yep, that would be me.\", \"I'm aware, no need to tell me about them.\"",
-      "Talk to Jack Seagull in the Rusty Anchor Inn in Port Sarim. Dialogue: \"Ever made any cursed voyages?\" or Dialogue: \"Ever made any cursed voyages?\"",
+      "Talk to Jack Seagull in the Rusty Anchor Inn in Port Sarim. Dialogue: \"Ever made any cursed voyages?\" or \"Ever made any cursed voyages?\"",
       "Return to the northern part of the digsite and board the boat through the barge guard.",
       "Talk to the Lead Navigator.",
       "Speak to the Odd Old Man at the limestone mine to the north. You can get there by deboarding the boat and walking west, north, then east. Dialogue: \"Talk about lucky charms.\", \"I'm making a cursed voyage.\" He will give you the Bone charm.",
@@ -138575,7 +138575,7 @@
       "Talk to Jamila in Sophanem (Crafting shop icon on the minimap) to start the quest. Dialogue: \"What's this special item?\", \"Yes.\"",
       "Read the message she gives you.",
       "Make your way to the campsite, east of Sophanem, directly north of the small mining site by the cliffs.",
-      "Talk to Maisa Dialogue: \"Let's go.\"",
+      "Talk to Maisa. Dialogue: \"Let's go.\"",
       "Inspect the blocked entry at the Jaltevas Pyramid.",
       "Talk to either a citizen or Menaphite Guard.",
       "Fight the Head Menaphite Guard. Do not use Protect from Melee, or he will damage you for 1/3rd of your total hitpoints. Boosting prayers like piety can still be used.",
@@ -142582,8 +142582,8 @@
     {
      "title": "Radimus Erkle",
      "steps": [
-      "Talk to a Legends' Guard east of Ardougne Dialogue: \"Can I speak to someone in charge?\", \"Can I go on the quest?\", \"Yes, I'd like to talk to Grand Vizier Erkle.\". Fairy ring BLR.",
-      "Talk to Radimus. (A machete can be obtained from the cupboards next to Radimus Erkle. Papyrus can be obtained on the table next to him.) Dialogue: \"Yes actually, what's involved?\", \"Yes, it sounds great!\""
+      "Talk to a Legends' Guard east of Ardougne. Dialogue: \"Can I speak to someone in charge?\", \"Can I go on the quest?\", \"Yes, I'd like to talk to Grand Vizier Erkle.\". Fairy ring BLR.",
+      "Talk to Radimus. (A machete can be obtained from the cupboards next to Radimus Erkle. Papyrus can be obtained on the table next to him.). Dialogue: \"Yes actually, what's involved?\", \"Yes, it sounds great!\""
      ]
     }
    ],
@@ -143294,7 +143294,7 @@
      ],
      "notes": {
       "0": [
-       "Note: you may have to select chat option Dialogue: option 2 in order to receive the note from Vertida. Double check your quest log to make sure it's updated, or else you'll have to re-run the entire course again!"
+       "Note: you may have to select chat option. Dialogue: option 2 in order to receive the note from Vertida. Double check your quest log to make sure it's updated, or else you'll have to re-run the entire course again!"
       ]
      }
     },
@@ -147040,7 +147040,7 @@
       "Run north past the dragons and kill the Evil Chicken, pick up its egg and add it to the brulee.",
       "Kill a black dragon, there is a safespot to the east, pick up the dragon token.",
       "Grind a dramen branch with a pestle and mortar to make cinnamon, add it to the brulee.",
-      "Equip ice gloves then rub the token. (It will still work if you don't have ice gloves however you will take some damage) Dialogue: \"Please flambe this creme brulee for me.\"",
+      "Equip ice gloves then rub the token. (It will still work if you don't have ice gloves however you will take some damage). Dialogue: \"Please flambe this creme brulee for me.\"",
       "Give the Brulee supreme to Sir Amik in Lumbridge.",
       "Congratulations, section complete!"
      ]
@@ -147344,7 +147344,7 @@
       "Take the shoes by his door and use a knife on them whilst outside of the house to obtain sole.",
       "Head west from the Nardah General Store to a crevice. Make sure you have a light source.",
       "Use a rope on it and head through the door to the north.",
-      "Talk to the Genie to the north Dialogue: \"I'm after a statue that was thrown down here.\", \"Maybe I can make a deal for it?\", \"Ok I agree to the deal.\". Visiting the Genie is a Medium task in the Desert Diary.",
+      "Talk to the Genie to the north. Dialogue: \"I'm after a statue that was thrown down here.\", \"Maybe I can make a deal for it?\", \"Ok I agree to the deal.\". Visiting the Genie is a Medium task in the Desert Diary.",
       "Talk to Genie again.",
       "Head back to Nardah and use the statuette on the plinth in the Shrine to Elidinis north of the fountain.",
       "Congratulations, quest complete!"
@@ -151185,7 +151185,7 @@
      "title": "The rock",
      "steps": [
       "Find the Dwarven Ferryman. Either enter the tunnel and subsequent cave just south of the Polar Hunter area (fairy ring DKS) OR go to northern part of Keldagrim and use the Travel option on the Dwarven Boatman.",
-      "Talk to the Dwarven Ferryman (not the Dwarven Boatman) and use the Ring of Charos(a) Dialogue: \"(Charm) I don't have any money on me.\" or use the Travel option to go across the river.",
+      "Talk to the Dwarven Ferryman (not the Dwarven Boatman) and use the Ring of Charos(a). Dialogue: \"(Charm) I don't have any money on me.\" or use the Travel option to go across the river.",
       "Run north and east across the bridge and west past the second wooden bridge to talk to Dondakan. Dialogue: \"Why are you firing a cannon at a wall?\", \"So why were you trying to get through the rock again?\", \"Sounds interesting!\"",
       "Go to western Keldagrim and talk to the Dwarven Engineer in the Trading Consortium's palace smithing shop."
      ],
@@ -153566,8 +153566,8 @@
     {
      "title": "Walkthrough",
      "steps": [
-      "Talk to Emelio in south-east Outer Fortis Dialogue: \"Yes.\"",
-      "Talk to the Spice Merchant in the Bazaar about missing delivery Dialogue: \"I'm here about a missing delivery.\"",
+      "Talk to Emelio in south-east Outer Fortis. Dialogue: \"Yes.\"",
+      "Talk to the Spice Merchant in the Bazaar about missing delivery. Dialogue: \"I'm here about a missing delivery.\"",
       "Open the box using the code 2546.",
       "Talk to Alba at the north of Ortus Farm just outside the western entryway of the city, in the building north of the Buffalo pen.",
       "Go west of the farm to the wolf den and inside the cave and kill the Dire Wolf Alpha. Bring food, as this fight takes place in a multicombat area with both melee and ranged damage being dealt simultaneously.",
@@ -154078,9 +154078,9 @@
       "Talk to the Prince.",
       "Talk to the shopkeeper in the general store east of the pub about help. Dialogue: \"I hear you can offer help to those in need.\"",
       "Return to the rented room in the pub and talk to the Prince again.",
-      "Go through the large gate to the north and run all the way east to the Tower of Ascension and talk to the Prince Dialogue: \"Alright, I'll get mingling.\" (just outside the entrance to the tower with the dungeon icon on the minimap).",
+      "Go through the large gate to the north and run all the way east to the Tower of Ascension and talk to the Prince. Dialogue: \"Alright, I'll get mingling.\" (just outside the entrance to the tower with the dungeon icon on the minimap).",
       "Talk to the nearby recruits, Nova, Sergius, Felius, and Caritta.",
-      "Talk to the Prince again Dialogue: \"Could you remind me what Ximoua is?\" (make sure you don't have a pet following you, or you'll be unable to proceed)",
+      "Talk to the Prince again. Dialogue: \"Could you remind me what Ximoua is?\" (make sure you don't have a pet following you, or you'll be unable to proceed)",
       "Enter the tower to the west and talk to Forebearer Janus and climb the stairs."
      ],
      "notes": {
@@ -157403,14 +157403,14 @@
      "title": "Penguin spotting",
      "items": "10 Oak planks (unnoted), 10 steel nails, a hammer and a spade. (Note: Followers are not allowed.)",
      "steps": [
-      "Talk to Larry by the penguin cage in the Ardougne Zoo. (If talking to Larry with all of the items in your inventory, Larry will automatically take you to the iceberg if you select you are ready) Dialogue: \"Okay, why not?\"",
+      "Talk to Larry by the penguin cage in the Ardougne Zoo. (If talking to Larry with all of the items in your inventory, Larry will automatically take you to the iceberg if you select you are ready). Dialogue: \"Okay, why not?\"",
       "Talk to Larry again. Dialogue: \"Yes, I have all the materials.\", \"Yes\""
      ]
     },
     {
      "title": "Hello world!",
      "steps": [
-      "Travel to the dock north-east of Rellekka and speak to Larry Dialogue: option 1 to sail to the Iceberg.",
+      "Travel to the dock north-east of Rellekka and speak to Larry. Dialogue: option 1 to sail to the Iceberg.",
       "Use an oak plank on firm snow patch.",
       "Use your spade on, or dig next to, the newly built hut to cover it in snow.",
       "Talk to Larry to enter the bird hide and PAY ATTENTION to this cutscene.",
@@ -158560,7 +158560,7 @@
      "steps": [
       "Go to the stone tower south of the Mind Altar.",
       "Climb over the crumbling wall on the East side (58 Thieving)",
-      "Talk-into to the drain pipe. Then talk into it again Dialogue: \"I think I might have an idea!\", \"I could try and climb up.\", \"Is there anything up there that can help?\"",
+      "Talk-into to the drain pipe. Then talk into it again. Dialogue: \"I think I might have an idea!\", \"I could try and climb up.\", \"Is there anything up there that can help?\"",
       "Climb the beard and talk to Rupert the Beard. (59 Agility)",
       "Climb down the beard and talk to Miazrqa behind the tower. Dialogue: \"I see there is an embarrassed-looking dwarf...\", \"Your second-cousin, twice removed?\", \"I need a key for the house.\", \"I should be off, I think.\""
      ]
@@ -159456,10 +159456,10 @@
      "title": "Starting out",
      "items": "Recommended: Weight-reducing clothing and stamina potions, a teleport to Rellekka, Draynor Village, Dramen or Lunar staff, food for next part unless banking.",
      "steps": [
-      "Talk to Burntmeat located in the Troll Stronghold kitchen (stairs to the south after entering). Dialogue: \"Yes, I'll take your quest.\", \"Okay.\", or Dialogue: \"Carry on\", \"Yes, I'll take your quest.\", \"Okay.\" if boosts are being used.",
+      "Talk to Burntmeat located in the Troll Stronghold kitchen (stairs to the south after entering). Dialogue: \"Yes, I'll take your quest.\", \"Okay.\", or \"Carry on\", \"Yes, I'll take your quest.\", \"Okay.\" if boosts are being used.",
       "Talk to My Arm located by the herb patch on the roof of the Troll Stronghold (ladder up to the west or Agility shortcut). Dialogue: \"I'm doing another quest for Burntmeat.\", \"Wolfbone said we should go by sea.\"",
-      "Talk to Larry (Fairy ring code DKS then run to the transportation symbol on the coast to the north, east of Rellekka) Dialogue: \"Could I transport My Arm in your boat?\", \"My Arm is a troll.\", or Dialogue: \"Can I transport My Arm in your boat?\", \"My Arm is a troll.\" if you no longer have the clockwork book",
-      "Talk to Larry again. Dialogue: \"Can I transport My Arm in your boat?\", or Dialogue: \"Can I transport My Arm in your boat?\" if you no longer have the clockwork book",
+      "Talk to Larry (Fairy ring code DKS then run to the transportation symbol on the coast to the north, east of Rellekka). Dialogue: \"Could I transport My Arm in your boat?\", \"My Arm is a troll.\", or \"Can I transport My Arm in your boat?\", \"My Arm is a troll.\" if you no longer have the clockwork book",
+      "Talk to Larry again. Dialogue: \"Can I transport My Arm in your boat?\", or \"Can I transport My Arm in your boat?\" if you no longer have the clockwork book",
       "Board the boat."
      ]
     },
@@ -163692,7 +163692,7 @@
       "Talk to him again for a translation. Dialogue: \"Ask about the Desert Treasure quest.\"",
       "Talk to Asgarnia Smith in the desert. Dialogue: \"Don't read book\"",
       "Talk to him again. Dialogue: \"Help him\"",
-      "Run south to the bandit camp and buy a drink in the pub for 650 coins. (If you are wearing any saradomin or zamorak items e.g. unholy blessing, remove them now so you don't get attacked by the Bandits) Dialogue: \"Buy a drink\", \"Buy a beer\"",
+      "Run south to the bandit camp and buy a drink in the pub for 650 coins. (If you are wearing any saradomin or zamorak items e.g. unholy blessing, remove them now so you don't get attacked by the Bandits). Dialogue: \"Buy a drink\", \"Buy a beer\"",
       "Talk to the bartender again. Dialogue: \"I heard about four diamonds...\"",
       "Talk to Eblis in or just outside of the small rectangular building east of the bar. Dialogue: \"Tell me of The four diamonds of Azzanadra\", \"Yes\", \"Yes, I will go get those for you.\"",
       "Deliver all the required items to Eblis by using them on him (items can remain noted), then talk to him again.",
@@ -168666,7 +168666,7 @@
      "items": "a snake charm, and 101 coins (51 coins with the Ring of Charos(a).) Note: If you have more than 101 coins in your inventory Ali will ask for all of your money unless you have the Ring of Charos(a)",
      "steps": [
       "Head to Ali (or Badir) the Snake Charmer in Pollnivneach (just south of the pub).",
-      "Put a coin in his pot and talk to him. must ask about charming Dialogue: \"I want to talk to you about animal charming.\", \"What if I offered you some money?\", \"Forget about it, I don't care.\", \"Walk away slowly\", \"Stop\"",
+      "Put a coin in his pot and talk to him. must ask about charming. Dialogue: \"I want to talk to you about animal charming.\", \"What if I offered you some money?\", \"Forget about it, I don't care.\", \"Walk away slowly\", \"Stop\"",
       "Return to the Port Sarim manhole. Don't go down.",
       "Remove items from your hand slots",
       "Click the Snake charm to open the interface.",
@@ -170363,7 +170363,7 @@
      "steps": [
       "Speak to the rowdy dwarf outside the East Keldagrim pub, he will request a random item. Get it and bring it to him. (If you buy it at the Grand Exchange, use the free minecart transport north-west in the GE.)",
       "Travel to the tunnel under White Wolf Mountain (Optional: Buy White Wolf Mountain ticket (100 coins) from Keldagrim Cart Conductor to travel to the White Wolf Mountain tunnel. Use the south minecart track.)",
-      "Talk to Khorvak in the pub under White Wolf Mountain Dialogue: \"What if I offer you a drink?\".",
+      "Talk to Khorvak in the pub under White Wolf Mountain. Dialogue: \"What if I offer you a drink?\".",
       "Give a dwarven stout to Khorvak. (If you didn't bring a dwarven stout, pick up the dwarven stout spawn from table in pub.)",
       "(Optional) Buy a Keldagrim ticket from the Cart Conductor under White Wolf Mountain for 100 coins (50 if Ring of Charos(a) is used) to get back to Keldagrim, or teleport to Blast Furnace minigame.",
       "Talk to Gauss in the bar south of the bank (western side of Keldagrim). Give him cheers with another beer."
@@ -172263,7 +172263,7 @@
     {
      "title": "Salvaging",
      "steps": [
-      "Talk to Will or Anne at the south docks of Port Sarim Dialogue: \"Yes\", \"I guess I'm ready...\" to accept their shipwreck salvaging job.",
+      "Talk to Will or Anne at the south docks of Port Sarim. Dialogue: \"Yes\", \"I guess I'm ready...\" to accept their shipwreck salvaging job.",
       "Navigate the helm to take control of the ship.",
       "Navigate south through the Bay of Sarim until you reach east of the Karamja Shipyard.",
       "Un-set the sails when Will says you have arrived.",
@@ -176531,7 +176531,7 @@
     {
      "title": "Starting out",
      "steps": [
-      "Speak to Garth Dialogue: \"Yes please.\".",
+      "Speak to Garth. Dialogue: \"Yes please.\".",
       "Travel to the Myreque Hideout in Meiyerditch, the following method can be used to arrive there quickly:",
       "Climb down the trapdoor and speak to Safalaan in the north part of the underground base.",
       "Return to the Theatre of Blood."
@@ -176553,7 +176553,7 @@
      "items": "1,000 coins",
      "steps": [
       "Attempt to climb up the rubble west of the bank, within Ver Sinhaza.",
-      "Speak to Harpert west of the bank and pay him 1,000 coins Dialogue: \"Fine, here's the money.\".",
+      "Speak to Harpert west of the bank and pay him 1,000 coins. Dialogue: \"Fine, here's the money.\".",
       "Climb the rubble.",
       "Climb the steam vent directly to the north-east when it is inactive.",
       "Run to the north and jump off the roof.",
@@ -176571,8 +176571,8 @@
      "title": "The myth of Serafina",
      "items": "Combat equipment (melee recommended), food",
      "steps": [
-      "Return to Safalaan using the method listed above and speak to him Dialogue: \"I do.\".",
-      "Speak to Flaygian Screwte Dialogue: \"Anything to report?\", \"Why?\".",
+      "Return to Safalaan using the method listed above and speak to him. Dialogue: \"I do.\".",
+      "Speak to Flaygian Screwte. Dialogue: \"Anything to report?\", \"Why?\".",
       "Speak to Safalaan.",
       "Go to Serafina's house.",
       "Speak to Safalaan.",
@@ -176581,10 +176581,10 @@
       "Use the pestle and mortar on the mysterious meat.",
       "Use the mysterious crushed meat on the unfinished potion.",
       "Use the finished potion on the door.",
-      "Speak to Safalaan Dialogue: \"Yes.\".",
+      "Speak to Safalaan. Dialogue: \"Yes.\".",
       "Make the potion again, but this time use the ingredients on the vial of blood instead of a vial of water.",
-      "Use the blood potion on the door Dialogue: \"Yes.\", open and search the chest to receive the old notes.",
-      "Talk to Safalaan with the notes Dialogue: \"Here you go.\".",
+      "Use the blood potion on the door. Dialogue: \"Yes.\", open and search the chest to receive the old notes.",
+      "Talk to Safalaan with the notes. Dialogue: \"Here you go.\".",
       "Return to the Myreque hideout and speak to Safalaan to start a cutscene.",
       "Let Vertida kill the abomination while you hide behind the brick wall. (Note: Complete the post-fight dialogue until the point where the Myreque leave or you'll have to return to the Hideout.)"
      ],
@@ -182981,8 +182981,8 @@
        "Mary in the farm south of the guild."
       ],
       "5": [
-       "Talk about making and distributing stew Dialogue: \"Can we talk about making and distributing stew?\"",
-       "Talk about communicating with Brassica Prime Dialogue: \"Can we talk about communicating with Brassica Prime?\""
+       "Talk about making and distributing stew. Dialogue: \"Can we talk about making and distributing stew?\"",
+       "Talk about communicating with Brassica Prime. Dialogue: \"Can we talk about communicating with Brassica Prime?\""
       ]
      }
     },
@@ -184012,7 +184012,7 @@
       "Go to the ground floor of the Kourend Castle and speak to Commander Fullore. A short cutscene will occur. Dialogue: \"Let's get going.\"",
       "Once the cutscene is over, you will be south of a little house that you will need to investigate.",
       "Go in the house, go up the stairs, and search the drawers in the eastern room. Read the receipt.",
-      "Go down the stairs and talk to Tomas Lawry by the roses Dialogue: option 2.",
+      "Go down the stairs and talk to Tomas Lawry by the roses. Dialogue: option 2.",
       "Go to the Lovakengj pub north-west of the Kourend Castle and speak to Fuggy. Dialogue: \"Had any councillors stay here recently?\"",
       "Go to Veos's boat in the south-eastern corner of Port Piscarilius and talk to Cabin Boy Herbert close to the quest and travel marker. Dialogue: \"I'm looking for a councillor.\" A short cutscene will occur.",
       "After the cutscene you will need to defeat the level 168 demon Judge of Yama. Dodge the fire waves like Galvek by standing away from the fire and running to the boss to melee him. He will have protect from magic & protect from missiles overhead during the entire fight.",
@@ -184106,10 +184106,10 @@
       "A level 91 Barbarian Warlord will attack you. Kill him, and then talk to Phileas Rimor.",
       "Go to the prison just outside the Shayzien wall, west of the Graveyard of Heroes, and go down the staircase. (Kharedst's memoirs - History and Hearsay (Shayzien), then west down into a dungeon icon on the map)",
       "Talk to Martin Holt.",
-      "Go to the Graveyard of Heroes in Shayzien and go to the south of the church. Talk to Jorra Dialogue: \"Evil only triumphs when the good do nothing.\" and kill the level 132 assassin that spawns (he attacks with melee and ranged). Speak to Jorra again to receive the declaration.",
+      "Go to the Graveyard of Heroes in Shayzien and go to the south of the church. Talk to Jorra. Dialogue: \"Evil only triumphs when the good do nothing.\" and kill the level 132 assassin that spawns (he attacks with melee and ranged). Speak to Jorra again to receive the declaration.",
       "Go to the Arceuus church (get the dark essence block beforehand if you don't already have it), climb up either of the two staircases, run all the way east, climb the stairs, and then talk to Mori. Bring her molten glass and dark essence block. She will give you a dark nullifier.",
       "Go to the Chasm of Fire (north-west of fairy ring DJR). Try to go inside and complete the dialogue.",
-      "Go to the Hosidius Vinery (fairy ring AKR) and inspect the eastern Wine barrel (west of the fairy ring). Go inside Dialogue: \"Climb through it.\" and picklock the chest to get a Shayzien journal.",
+      "Go to the Hosidius Vinery (fairy ring AKR) and inspect the eastern Wine barrel (west of the fairy ring). Go inside. Dialogue: \"Climb through it.\" and picklock the chest to get a Shayzien journal.",
       "Go back to Xeric's Lookout and talk to all five of the lords.",
       "Talk with Commander Fullore. A cutscene will follow.",
       "Speak with Commander Fullore again.",
@@ -188406,8 +188406,8 @@
     {
      "title": "Radimus Erkle",
      "steps": [
-      "Talk to a Legends' Guard east of Ardougne Dialogue: \"Can I speak to someone in charge?\", \"Can I go on the quest?\", \"Yes, I'd like to talk to Grand Vizier Erkle.\". Fairy ring BLR.",
-      "Talk to Radimus. (A machete can be obtained from the cupboards next to Radimus Erkle. Papyrus can be obtained on the table next to him.) Dialogue: \"Yes actually, what's involved?\", \"Yes, it sounds great!\""
+      "Talk to a Legends' Guard east of Ardougne. Dialogue: \"Can I speak to someone in charge?\", \"Can I go on the quest?\", \"Yes, I'd like to talk to Grand Vizier Erkle.\". Fairy ring BLR.",
+      "Talk to Radimus. (A machete can be obtained from the cupboards next to Radimus Erkle. Papyrus can be obtained on the table next to him.). Dialogue: \"Yes actually, what's involved?\", \"Yes, it sounds great!\""
      ]
     },
     {
@@ -188417,7 +188417,7 @@
       "Head to the Kharazi Jungle, south of Shilo Village (fairy ring CKR or gnome glider to Karamja (aka Gandius) then cross the stepping stones towards the south-west). You will need to chop through the jungle bush. (You can get papyrus and charcoal from Shilo village General store, if needed)",
       "Note: The vanilla pod needed for Recipe for Disaster/Freeing Sir Amik Varze is accessible at this point. It is on the southern coast between the West and Middle sections of the jungle. Finish the mapping before leaving to save yourself a trip. You do not need to have started the subquest in order to pick the vanilla pod.",
       "Start mapping on either the east or west to save having to backtrack. For each part of the jungle (west, middle, and east), right-click Radimus notes and select the 'complete' option. Make sure you successfully map a section before moving to the next.",
-      "Use the notes on a Jungle forester south of Shilo to obtain the bullroarer. (If they don't want it, read the map first) Dialogue: \"Yes, go ahead make a copy!\"",
+      "Use the notes on a Jungle forester south of Shilo to obtain the bullroarer. (If they don't want it, read the map first). Dialogue: \"Yes, go ahead make a copy!\"",
       "Cut your way back into the Kharazi Jungle.",
       "Swing the bullroarer by a totem pole to summon Gujuo (if it doesn't work, try another totem pole).",
       "Talk to Gujuo. Dialogue: \"I was hoping to attract the attention of a native.\", \"I want to develop friendly relations with your people.\", \"Can you get your people together?\", \"What can we do instead then?\", \"How do we make the totem pole?\", \"I will release Ungadulu...\"",
@@ -208829,7 +208829,7 @@
      "title": "Walkthrough",
      "steps": [
       "Equip all ghostly robes, the ring of visibility and a Ghostspeak amulet.",
-      "Talk to the ghost of General Khazard, north of the log balance, south-east of Rellekka. (Fairy ring CJR if 48 agility, otherwise AJR is faster) Dialogue: \"Any\", \"I'm a very trustworthy person.\"",
+      "Talk to the ghost of General Khazard, north of the log balance, south-east of Rellekka. (Fairy ring CJR if 48 agility, otherwise AJR is faster). Dialogue: \"Any\", \"I'm a very trustworthy person.\"",
       "Talk to Sin Seer in Seers' Village. She is upstairs in the spinning wheel house. You need an empty inventory spot and 40 coins. Dialogue: \"Any\", \"Here's the money.\"",
       "Return to General Khazard.",
       "Talk to the ghost Scout south of Shantay Pass. (Fairy ring BIQ and run east)",
@@ -209391,14 +209391,14 @@
      "items": "Mirror shield, 650 coins+ if you still need 2 kegs of beer.",
      "steps": [
       "Buy 2 kegs of beer from Thora in the Longhall before you start the quest to save time later. (bank them when you have the chance to reduce weight while running around)",
-      "Talk to Brundt in the Longhall to start the quest. Dialogue: \"Do you have any quests?\", \"Yes.\" or Dialogue: \"Do you have any quests?\", \"Yes.\"",
+      "Talk to Brundt in the Longhall to start the quest. Dialogue: \"Do you have any quests?\", \"Yes.\" or \"Do you have any quests?\", \"Yes.\"",
       "Go north and talk to Freygerd in the house south of the sandpit.",
       "Equip your mirror shield (to avoid taking damage and stat drain), then search the sandpit (to the north) and kill the Basilisk Youngling (level 53).",
       "Pick up the Unsealed letter and read it.",
       "Search the rockslide west of the house to get the Fang.",
       "Search the boxes south of the house to get the Venom gland.",
       "Talk to Freygerd to give her the items.",
-      "Return to Brundt to receive a note, read it, then talk to him again for a cutscene. Dialogue: \"Ask about the investigation.\" or Dialogue: \"Ask about the investigation.\"",
+      "Return to Brundt to receive a note, read it, then talk to him again for a cutscene. Dialogue: \"Ask about the investigation.\" or \"Ask about the investigation.\"",
       "Go south-east of Rellekka, following the dirt path, and talk to Brundt. Go through all chat options to learn how to restore V's shield. Dialogue: \"Where can I find a Fremennik Shield?\", \"Where can I get Lunar Glass?\", \"How do I make the Polishing Rock?\", \"How do I make V's Sigil?\""
      ]
     },
@@ -209420,12 +209420,12 @@
      "title": "Lunar glass and V's sigil",
      "items": "Seal of Passage, molten glass, 100 astral runes, any pickaxe, hammer, and an amulet of glory for a fast teleport to a furnace.",
      "steps": [
-      "Go to Baba Yaga on Lunar Isle to turn your molten glass into molten glass (i). Dialogue: option 3 or Dialogue: option 4 if using lunar spellbook and Ourania teleport is not unlocked.",
+      "Go to Baba Yaga on Lunar Isle to turn your molten glass into molten glass (i). Dialogue: option 3 or option 4 if using lunar spellbook and Ourania teleport is not unlocked.",
       "Head north-east of the town to Lunar Isle mine and mine stalagmites for 3 lunar ore.",
       "Leave the mine and travel to the Astral Altar with 100 astral runes in your inventory and craft on the altar to obtain Lunar glass. Then return to Rellekka.",
       "Smelt 3 lunar bars in a furnace (Rellekka is convenient) or you can use Superheat Item.",
       "Smith the V sigil on an anvil (Rellekka is convenient).",
-      "Talk to the Fossegrimen to enchant the sigil. (Found by summoning at the Strange altar south-west of Rellekka) Dialogue: \"Ask about V's Sigil.\"."
+      "Talk to the Fossegrimen to enchant the sigil. (Found by summoning at the Strange altar south-west of Rellekka). Dialogue: \"Ask about V's Sigil.\"."
      ],
      "notes": {
       "2": [
@@ -209456,7 +209456,7 @@
      ],
      "notes": {
       "0": [
-       "If you destroyed your Seal of Passage to return to Rellekka quickly, now is a good time to ask for another one Dialogue: \"Ask about a Seal of Passage.\" and then talk to Brundt again."
+       "If you destroyed your Seal of Passage to return to Rellekka quickly, now is a good time to ask for another one. Dialogue: \"Ask about a Seal of Passage.\" and then talk to Brundt again."
       ],
       "2": [
        "Monstrous Basilisk (level 135) counts for 10% completion.",
@@ -229871,7 +229871,7 @@
       "After unlocking this shortcut, enter the large cave south of the dodgy ground, to encounter Kruk.",
       "Kill Kruk.",
       "Pick up Kruk's paw.",
-      "Talk to Zooknock Dialogue: \"Talk about your mission.\" at the end of the Ape Atoll Dungeon from Monkey Madness I, bringing the paw and a monkey talisman. He will give you a Kruk monkey greegree.",
+      "Talk to Zooknock. Dialogue: \"Talk about your mission.\" at the end of the Ape Atoll Dungeon from Monkey Madness I, bringing the paw and a monkey talisman. He will give you a Kruk monkey greegree.",
       "Talk to Awowogei.",
       "Talk to Garkor."
      ],
@@ -229902,9 +229902,9 @@
       "Activate Protect from Melee and talk to Keef. Dialogue: \"I know about your deal with the monkeys.\", \"I offer to spare your life.\", \"I accept your challenge.\" Fight him until he gives up.",
       "You may now want to bank your heavy armour and weapons and withdraw your graceful outfit and some stamina potions, as there is no more combat involved in the next section.",
       "Go back to Ape Atoll and talk to Garkor near Awowogei.",
-      "Find Assistant Le Smith and talk to him Dialogue: \"I was going to ask you the same question.\", \"Why is that?\", \"Awowogei has already informed me about the battleships.\", \"Where is the fleet, currently?\", who is found somewhere on the rooftops of Marim. There are four possible locations:",
+      "Find Assistant Le Smith and talk to him. Dialogue: \"I was going to ask you the same question.\", \"Why is that?\", \"Awowogei has already informed me about the battleships.\", \"Where is the fleet, currently?\", who is found somewhere on the rooftops of Marim. There are four possible locations:",
       "Talk to Garkor.",
-      "Go to the west side of the island and talk to the monkey guard Dialogue: \"What's going on here?\", \"Construction platform?\", \"Can I visit the platform?\" next to a boat to go to the airship platform."
+      "Go to the west side of the island and talk to the monkey guard. Dialogue: \"What's going on here?\", \"Construction platform?\", \"Can I visit the platform?\" next to a boat to go to the airship platform."
      ],
      "notes": {
       "3": [
@@ -232341,7 +232341,7 @@
      "title": "Ungael key piece",
      "items": "Ranged gear, dragonfire and venom protection, food, and prayer. Recommended: Crumble Undead runes, toxic blowpipe, salve amulet(ei), super antifire potion, anti-venom+, ranging potion, prayer potion, karambwans and dark crabs or similar high healing foods.",
      "steps": [
-      "Ask Brundt the Chieftain in Rellekka about the dragonkin fortress. Dialogue: \"Ask about the dragonkin fortress.\" or Dialogue: \"Ask about the dragonkin fortress.\" if you don't own a Seal of Passage or Dialogue: \"Ask about the dragonkin fortress.\" if you haven't started the Fremennik Exiles quest, whichever refers to the fortress.",
+      "Ask Brundt the Chieftain in Rellekka about the dragonkin fortress. Dialogue: \"Ask about the dragonkin fortress.\" or \"Ask about the dragonkin fortress.\" if you don't own a Seal of Passage or \"Ask about the dragonkin fortress.\" if you haven't started the Fremennik Exiles quest, whichever refers to the fortress.",
       "Prepare for a fight with Vorkath. See Vorkath/Strategies for recommended setups.",
       "Talk to Torfinn on the dock to the north to go to Ungael. Dialogue: \"Yes please.\"",
       "Kill Vorkath.",
@@ -232419,9 +232419,9 @@
      ],
      "notes": {
       "1": [
-       "Sir Amik Varze in Falador Dialogue: \"Talk about the dragon threat.\"",
-       "King Lathas (King Thoros after Song of the Elves) in East Ardougne Dialogue: \"Talk about the dragon threat.\"",
-       "Brundt the Chieftain in Rellekka Dialogue: \"Talk about the dragon threat.\" or Dialogue: \"Talk about the dragon threat.\" if you completed The Fremennik Exiles, whichever refers to the threat."
+       "Sir Amik Varze in Falador. Dialogue: \"Talk about the dragon threat.\"",
+       "King Lathas (King Thoros after Song of the Elves) in East Ardougne. Dialogue: \"Talk about the dragon threat.\"",
+       "Brundt the Chieftain in Rellekka. Dialogue: \"Talk about the dragon threat.\" or \"Talk about the dragon threat.\" if you completed The Fremennik Exiles, whichever refers to the threat."
       ]
      }
     },
@@ -234935,12 +234935,12 @@
       ],
       "6": [
        "Go to Ardougne Market and talk to the:",
-       "Silver merchant Dialogue: \"I'm here to tell you about some new taxes.\"",
-       "East Baker Dialogue: \"I'm here to tell you about some new taxes.\"",
-       "West Baker Dialogue: \"I'm here to tell you about some new taxes.\"",
-       "Gem merchant Dialogue: \"I'm here to tell you about some new taxes.\"",
-       "Fur trader Dialogue: \"I'm here to tell you about some new taxes.\"",
-       "Spice seller Dialogue: \"I'm here to tell you about some new taxes.\"",
+       "Silver merchant. Dialogue: \"I'm here to tell you about some new taxes.\"",
+       "East Baker. Dialogue: \"I'm here to tell you about some new taxes.\"",
+       "West Baker. Dialogue: \"I'm here to tell you about some new taxes.\"",
+       "Gem merchant. Dialogue: \"I'm here to tell you about some new taxes.\"",
+       "Fur trader. Dialogue: \"I'm here to tell you about some new taxes.\"",
+       "Spice seller. Dialogue: \"I'm here to tell you about some new taxes.\"",
        "Silk merchant",
        "Talk to the Town Crier. Dialogue: \"I'm here to tell you about some new taxes.\"",
        "Talk to Zenesha in the platebody shop. Dialogue: \"I'm here to tell you about some new taxes.\"",
@@ -234982,7 +234982,7 @@
       "Go to the Waterfall Dungeon by boarding the log raft, using rope on the rock to the south, and finally using rope on the dead tree near the waterfall's edge to get to its entrance. [use games necklace to teleport to barbarian outpost for quick access to the waterfalls.]",
       "Go to the eastern room and search the northernmost crates for the key.",
       "Go to the western room and past the two doors.",
-      "Talk to Arianwyn Dialogue: \"Let's just crack on.\".",
+      "Talk to Arianwyn. Dialogue: \"Let's just crack on.\".",
       "Read the \"Ode to eternity\" book",
       "Inspect each pillar and then use the items in order on the pillars, the number of each pillar is different for everyone."
      ],

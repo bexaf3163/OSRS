@@ -405,7 +405,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     const evidence = [{ source: 'Shared readiness and physical stock allocation', snapshotRevision: snapshot.scope.snapshotRevision, predicate: `${line.name} in your bag` }];
     const reason = `${id} needs ${line.name} later, and it is sold where you are: this saves a trip`;
     // The rest of the action stays: the next plan reads the fight kit and training chosen for the goal in hand from it.
-    return { ...decision, why: [reason, ...decision.why], expectedNext: { effects: [], evidenceRequired: evidence }, activeAction: {
+    return { ...decision, why: [reason, ...decision.why.filter((w) => !own.reasons.includes(w))], expectedNext: { effects: [], evidenceRequired: evidence }, activeAction: {
       ...own, id: `${id}:BUY:${line.key}`, kind: 'BUY', title: `Get ${line.name}${later ? ` for ${id}` : ''}`, feasibility: 'READY', prerequisites: [], expectedEffects: [], completionEvidence: evidence,
       time: noTime(), gpCost: { amount: price, pieces, confidence: 'MEDIUM', source: line.action?.purchase?.source ?? 'Shared acquisition quote' }, destination: origin, reasons: [reason],
     } };

@@ -69,7 +69,9 @@ export function plain(text: string): string {
     out = out.replace(/\{\{([^{}]*)\}\}/g, (all, body: string, at: number, whole: string) => templateText(body, whole.slice(at + all.length)));
   }
   // What a dropped template leaves behind: empty brackets and a space before the full stop.
-  return out.replace(/'{2,}/g, '').replace(/\(\s*\)| \((?:see [^()]* here|marked on [^()]* as)\)/g, '').replace(/([^\s([])(?=Dialogue: ["o])/g, '$1 ').replace(/\s+/g, ' ')
+  return out.replace(/'{2,}/g, '').replace(/\(\s*\)| \((?:see [^()]* here|marked on [^()]* as)\)/g, '').replace(/([^\s([])(?=Dialogue: ["o])/g, '$1 ')
+    // One label per line, after a full stop.
+    .replace(/\bor Dialogue: /g, 'or ').replace(/([a-z0-9)\]])\s+(?=Dialogue:)/gi, '$1. ').replace(/\s+/g, ' ')
     .replace(/ ([.,)])(?![.\w])/g, '$1').trim();
 }
 
