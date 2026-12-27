@@ -7890,7 +7890,6 @@
         "The cook says he saw something in the cellar",
         "Talk about something else.",
         "I dug through the rubble...",
-        "...",
         "Have you ever heard of the Dorgeshuun?",
         "It doesn't really matter",
         "Well either way they refused to fight",
@@ -8433,7 +8432,6 @@
         "Yes. I have them all here.",
         "I need help.",
         "Okay, that sounds fair.",
-        ".",
         "Totally positive.",
         "Sure, no problem."
       ],
@@ -9477,8 +9475,7 @@
         "Ok, I'll make a stand for history!",
         "Ask about the outpost.",
         "I'm after important answers.",
-        "Why, you're the famous warrior Dron!",
-        "F"
+        "Why, you're the famous warrior Dron!"
       ],
       "highlightItems": [
         "Spade",
@@ -10450,7 +10447,6 @@
         "Of course, I'd love to!",
         "I've visited Hazelmere, he told me all sorts of interesting things.",
         "I think I've fixed the machine now!",
-        "I",
         "I can't work out what to do with these discs!",
         "Phew! I've got that machine working now. What do I need to do now?"
       ],
@@ -16339,7 +16335,6 @@
         "Yes",
         "So why have you come to talk to Zanik?",
         "What was this new dream?",
-        "Any",
         "I'm ready.",
         "Can you turn me into a goblin?",
         "I need to slip past some goblin guards.",
@@ -21821,7 +21816,6 @@
       "dialogChoices": [
         "Yes",
         "I guess I'm ready...",
-        "Any",
         "About Will and Anne...",
         "Do you have any idea where Will and Anne might have gone?"
       ],
@@ -24441,7 +24435,6 @@
         "General Khazard"
       ],
       "dialogChoices": [
-        "Any",
         "I'm a very trustworthy person.",
         "Here's the money."
       ],
@@ -25986,7 +25979,6 @@
         "I'm ready.",
         "Ask the Sphinx for help with Bob's memories.",
         "Bob's memories.",
-        ".Yes.",
         "Ask about Tristan.",
         "I need your help with a key piece.",
         "Ask about the dragonkin fortress.",
