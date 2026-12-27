@@ -5,7 +5,7 @@ import type { Progress, Step } from '../../types';
 import { isClosed, isCompleted, questDependencyFacts } from '../quests/next-step';
 import type { PriceView } from '../market/quotes';
 import { itemPrice, type ItemPrice } from '../market/itemPrice';
-import { gearData, stepFoes } from './gearAdvisor';
+import { gearData } from './gearAdvisor';
 
 // Every fight search and training forecast asks for the list again, and it changes only with the prices.
 const quotesOf = new WeakMap<PriceView, ReadonlyMap<number, ItemPrice>>();
@@ -18,8 +18,8 @@ export function gearMarketPrices(board: PriceView): ReadonlyMap<number, ItemPric
 
 /** Who to compare weapons against: a step with opponents uses its own; otherwise the nearest unfinished combat step; otherwise nobody (a cow). */
 export function fightStepFor(steps: Step[], p: Progress, step?: Step | null): Step | null {
-  if (step && stepFoes(step).length) return step;
-  return steps.find((s) => stepFoes(s).length && !isClosed(p, s.id)) ?? null;
+  if (step?.foes?.length) return step;
+  return steps.find((s) => s.foes?.length && !isClosed(p, s.id)) ?? null;
 }
 
 /** Training outside melee must not borrow an unrelated upgrade from the future melee comparison. */

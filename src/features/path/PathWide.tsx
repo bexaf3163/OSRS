@@ -13,7 +13,6 @@ import { CockpitWorkspace } from './CockpitWorkspace';
 import { useWiki } from '../reference/WikiDrawer';
 import { findSubStep, instructionSubStep, subStepNpcInfo } from '../../domain/quests/subStep';
 import { GearBanner } from '../gear/GearPrompt';
-import { stepFoes } from '../../domain/combat/gearAdvisor';
 import { TrackedSkillCard } from './step/TrackedSkillCard';
 import { AccountSync } from '../../ui/AccountSync';
 import { Welcome } from './Welcome';
@@ -188,7 +187,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
           <RunCards />
           <TrackedSkillCard />
           {/* A combat step has its own advice in the card — the banner does not repeat it. */}
-          {!stepFoes(selected).length && <GearBanner step={selected} />}
+          {!selected.foes?.length && <GearBanner step={selected} />}
         </>}
       />}
     </div>

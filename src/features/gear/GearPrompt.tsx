@@ -10,7 +10,7 @@ import { isClosed } from '../../domain/quests/next-step';
 import { formatGp } from '../../domain/prep/shopping';
 import { meleeHintApplies } from '../../domain/combat/gearAdvice';
 import { useGearAdvice } from '../../state/hooks/useGearAdvice';
-import { actionNav, gainText, missingText, sourceText, stepFoes, type GearAction, type GearAdvice } from '../../domain/combat/gearAdvisor';
+import { actionNav, gainText, missingText, sourceText, type GearAction, type GearAdvice } from '../../domain/combat/gearAdvisor';
 import type { Foe } from '../../types';
 import { NavigateButton } from '../../ui/NavigateButton';
 import { PlaceButton, PlaceMapView, usePlaceMap } from '../map/PlaceMap';
@@ -91,7 +91,7 @@ export function LockedOwnedNote({ advice }: { advice: GearAdvice }) {
 export function GearPrompt({ step }: { step: Step }) {
   const { progress } = useStore();
   // Cheap checks — before the analysis: it is needed only for an expanded unfinished combat step.
-  if (!meleeHintApplies(step) || !stepFoes(step).length || isClosed(progress, step.id) || progress.upgradeDismissedForSteps?.includes(step.id)) return null;
+  if (!meleeHintApplies(step) || !step.foes?.length || isClosed(progress, step.id) || progress.upgradeDismissedForSteps?.includes(step.id)) return null;
   return <GearPromptBody step={step} />;
 }
 
@@ -193,14 +193,14 @@ function GearBannerBody() {
   const { progress, dismissUpgrade } = useStore();
   const { advice, fightStep } = useGearAdvice();
   const top = advice.actions[0];
-  if (!advice.live || !top || (fightStep && progress.upgradeDismissedForSteps?.includes(fightStep.id))) return null;
+  if (!advice.live || !top || !fightStep || progress.upgradeDismissedForSteps?.includes(fightStep.id)) return null;
   return (
     <section className="upgrade gear-banner" aria-label="Stronger in combat">
       <p className="upgrade-kicker">Suggested gear change</p>
       <p className="small"><ActionTitle a={top} /> — {gainText(top)} {foesText(advice.foes)}.</p>
       <div className="upgrade-actions">
         <a className="btn btn-sm" href={hrefTo.gear()}>Gear analysis</a>
-        {fightStep && <button type="button" className="btn btn-ghost btn-sm" onClick={() => dismissUpgrade(fightStep.id)}>✕ Hide</button>}
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => dismissUpgrade(fightStep.id)}>✕ Hide</button>
       </div>
     </section>
   );

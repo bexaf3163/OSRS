@@ -3315,7 +3315,7 @@
         ]
       }
     },
-    "threats": [
+    "foes": [
       "Elvarg"
     ],
     "itemsRecommended": [
@@ -4055,7 +4055,7 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Trout.png"
       }
     ],
-    "threats": [
+    "foes": [
       "Witch's experiment"
     ],
     "reward": "4 QP, 6,325 Hitpoints XP",
@@ -4787,7 +4787,7 @@
         "iconUrl": "https://oldschool.runescape.wiki/images/Trout.png"
       }
     ],
-    "threats": [
+    "foes": [
       "Sir Mordred"
     ],
     "reward": "6 QP, 1,000 Firemaking XP",
@@ -5089,7 +5089,7 @@
         "questName": "Priest in Peril"
       }
     },
-    "threats": [
+    "foes": [
       "Temple Guardian"
     ]
   },
