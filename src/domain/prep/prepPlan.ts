@@ -237,7 +237,7 @@ function whyOf(line: ShoppingLine, group: string[], all: string[], currentId: st
   } else {
     parts.push('Needed in the next steps');
   }
-  if (line.reusable) parts.push('tool: one for all the steps');
+  if (line.reusable) parts.push('one for all the steps');
   if (heal) parts.push(`heals +${heal} HP`);
   return parts.join(' · ');
 }

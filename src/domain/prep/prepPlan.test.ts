@@ -99,7 +99,7 @@ describe('the preparation plan: where an item is and what to do with it', () => 
     expect(line(p, 'Hammer').why).not.toContain('For this step');
     expect(line(p, 'Silk').why).toContain('Needed for A2, in 1 step');
     expect(line(p, 'Rope').why).toContain('in 2 steps');
-    expect(line(p, 'Hammer').why).toContain('tool');
+    expect(line(p, 'Hammer').why).toContain('one for all the steps');
     const heal = [mk('H1', [item('Lobster', 20, { heals: 12 })]), steps[1]];
     const h = plan(state(owned({ Lobster: { carried: 0, bank: 0 } }, true)), { list: heal, id: 'H1' });
     expect(line(h, 'Lobster').why).toContain('heals +12 HP');
