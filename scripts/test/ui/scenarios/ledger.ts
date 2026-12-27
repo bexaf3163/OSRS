@@ -222,6 +222,7 @@ async function ledgerScenarios(browser: Browser) {
 export const scenarios = {
   'ledger': ledgerScenarios,
   'combat-strategy': combatStrategy,
+  'members-next': membersNext,
   'f2p-next': f2pNext,
   'f2p-next-optional': f2pNextOptional,
   'update-notice': updateNotice,
@@ -255,6 +256,22 @@ async function combatStrategy(browser: Browser) {
   const shopping = await page.locator('body').innerText();
   expect(!/Get Mithril scimitar|Attack to 30|Train attack/.test(shopping), 'combat strategy: Shopping does not require a replacement weapon or an unnecessary training detour');
   expect(!errors.length && await noOverflow(page), 'combat strategy: no console errors or horizontal overflow');
+  await page.context().close();
+}
+
+// Every quest done with membership: the same page has the next goal of each skill, not the F2P text.
+async function membersNext(browser: Browser) {
+  const stats = { attack: 75, strength: 75, defence: 75, hitpoints: 75, woodcutting: 93, fishing: 71, cooking: 99 };
+  const { states } = questStatesBefore('S1-01'), done = Object.fromEntries(Object.keys(states).map((quest) => [quest, 'COMPLETED']));
+  const gear = { equipment: [], inventory: [], coins: 30000, bankCoins: 0 };
+  const { page, errors } = await open(browser, 1440, { market: true, progress: { ...progressBefore('S1-01'), gameMode: 'members' },
+    status: { protocol: 8, inGame: true, player: 'Fixture', ...gear, stats, questStates: { ...questStatesBefore('S1-01'), states: done } },
+    events: [{ type: 'STATS', stats }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, items: [] }] }, '#/path');
+  await settle(page);
+  const next = await page.getByRole('region', { name: 'Next action' }).innerText();
+  expect(/Next skill goals/.test(next) && !/F2P/.test(next), 'every quest done: Members skill goals, no F2P text');
+  expect(/Woodcutting 93 → 99/.test(next) && /Fishing 71 → 80/.test(next) && !/Cooking/.test(next), 'every quest done: the next ten levels, then 99');
+  expect(!errors.length && await noOverflow(page), 'every quest done: no console errors or horizontal overflow');
   await page.context().close();
 }
 

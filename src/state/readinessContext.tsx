@@ -17,7 +17,7 @@ import { f2pCheckpoints, nextAfterReached, trackedTraining, type TrackedTraining
 import { useTradeRestriction } from './hooks/useTradeRestriction';
 import { useExactXp } from './hooks/useExactXp';
 import { resolveActiveActivity } from '../domain/quests/activeActivity';
-import { f2pQuestsDone, questCatalogue, questEvidence } from '../domain/planning/catalogue';
+import { modeQuestsDone, questCatalogue, questEvidence } from '../domain/planning/catalogue';
 import { decisionStep, followedSteps, useDecision, usePlanWindow } from './decision';
 
 const Ctx = createContext<ReadinessEngine | null>(null);
@@ -44,7 +44,7 @@ export function ReadinessProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!reached || !tracked) return;
     const evidence = questEvidence(questCatalogue, bridge.questStates ?? null, state.quests.known ? state.quests.value : null, null);
-    const questsLeft = !f2pQuestsDone(steps, progress, evidence).done;
+    const questsLeft = !modeQuestsDone(mode, steps, progress, evidence).done;
     setTracked(nextAfterReached(tracked, f2pCheckpoints(state, { prices, restriction: trade.state }, xp), questsLeft));
   }, [reached, tracked, state, prices, trade.state, steps, progress, bridge.questStates, xp]);
   const engineSteps = useMemo(() => {

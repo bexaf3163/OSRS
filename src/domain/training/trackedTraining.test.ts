@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cashFlow, f2pCheckpoints, membersCheckpoints, nextAfterReached, trackedTraining, trainingEarners, worthwhileEarners, type SkillCheckpoint } from './trackedTraining';
+import { cashFlow, checkpointsAfterQuests, f2pCheckpoints, membersCheckpoints, nextAfterReached, trackedTraining, trainingEarners, worthwhileEarners, type SkillCheckpoint } from './trackedTraining';
 import { practicalRate } from './trainingGoal';
 import { fakePrices } from '../../../tests/funding/helpers';
 import { readFileSync } from 'node:fs';
@@ -177,6 +177,13 @@ describe('training methods that earn coins, for the Money page', () => {
     expect(rows.map((r) => r.net)).toEqual(rows.map((r) => r.net).sort((a, b) => b - a));
     // The less it earns in a skill, the more XP it must give.
     rows.forEach((r, i) => rows.slice(i + 1).filter((next) => next.skill === r.skill).forEach((next) => expect(practicalRate(next.method)).toBeGreaterThan(practicalRate(r.method)!)));
+  });
+});
+
+describe('after the last quest', () => {
+  it('a Members account gets each skill to its next ten levels, then to 99', () => {
+    const st = buildPlayerState({ mode: 'members', stats: { woodcutting: 75, cooking: 93, fishing: 99 }, progress: emptyProgress(), owned: null, gear: null, questsDone: null, connected: true });
+    expect(checkpointsAfterQuests(st).filter((row) => row.level > 1).map((row) => [row.skill, row.target]).sort()).toEqual([['cooking', 99], ['woodcutting', 80]]);
   });
 });
 

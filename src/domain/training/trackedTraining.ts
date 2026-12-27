@@ -111,6 +111,13 @@ export function membersCheckpoints(observed: PlayerState, needs: ReadonlyMap<str
   return [...rows.filter(earns), ...rows.filter((r) => !earns(r))];
 }
 
+/** After the last quest of the mode: the F2P checkpoints, or each Members skill to its next ten levels, then to 99. */
+export function checkpointsAfterQuests(observed: PlayerState, market: Market = {}, xp: Readonly<Record<string, number>> = {}): SkillCheckpoint[] {
+  if (observed.mode === 'f2p') return f2pCheckpoints(observed, market, xp);
+  const next = (level: number) => Math.min(99, (Math.floor(level / 10) + 1) * 10);
+  return membersCheckpoints(observed, new Map(SKILL_NAMES.map((skill) => [skill, next(levelOf(observed, skill) ?? 0)])), market, xp);
+}
+
 interface TrainingEarner { skill: SkillName; method: TrainingMethod; net: number; /** The exchange buys only part of an hour's output. */ thin: boolean }
 
 /**

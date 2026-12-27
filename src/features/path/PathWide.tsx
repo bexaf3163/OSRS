@@ -21,9 +21,9 @@ import { RunCards } from '../skills/RunCards';
 import { Eyebrow, Icon, Page } from '../../ledger';
 import { PLAN_PENDING, objectiveSteps, plannerOrder, useDecision, usePlanPending } from '../../state/decision';
 import { PlannerOrder } from './PlannerOrder';
-import { F2pNext } from './F2pNext';
+import { AfterQuests } from './AfterQuests';
 import { usePlayerState } from '../../state/playerStateContext';
-import { f2pQuestsDone, questCatalogue, questEvidence } from '../../domain/planning/catalogue';
+import { modeQuestsDone, questCatalogue, questEvidence } from '../../domain/planning/catalogue';
 import type { CommittedDecision } from '../../domain/planning/contracts';
 
 /** What the player does before the step itself. */
@@ -32,7 +32,7 @@ const PREPARES: ReadonlySet<string> = new Set(['BUY', 'WITHDRAW', 'EQUIP', 'GATH
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey: number }) {
-  const { progress, maxQp, steps, setStep, notify } = useStore();
+  const { progress, mode, maxQp, steps, setStep, notify } = useStore();
   const qp = useQuestPoints();
   const { advance, navTarget, questInstruction, state, inGame, activeStepId, questStates } = useBridge();
   const { setSuggested } = useWiki();
@@ -44,10 +44,10 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
   const waiting = useMemo(() => { const kind = decision?.activeAction.kind;
     const quest = kind === 'MANUAL_WAIT' || kind === 'VERIFY' ? questCatalogue.find(q => q.id === decision!.objectiveId) : undefined;
     return quest && steps.find(s => s.id === quest.stepIds[0])?.optional ? quest.id : null; }, [decision, steps]);
-  // Every F2P quest observed complete in the game, or optional and waiting or closed in the route (setAsideQuests): the Path offers the F2P
+  // Every quest of the mode observed complete in the game, or optional and waiting or closed in the route (setAsideQuests): the Path offers the skill
   // checkpoints instead of waiting for a quest, naming the optional one left.
-  const { done: f2pDone, optional } = useMemo(() => f2pQuestsDone(steps, progress,
-    questEvidence(questCatalogue, questStates ?? null, player.quests.known ? player.quests.value : null, null), waiting), [questStates, player.quests, waiting, steps, progress]);
+  const { done: questsDone, optional } = useMemo(() => modeQuestsDone(mode, steps, progress,
+    questEvidence(questCatalogue, questStates ?? null, player.quests.known ? player.quests.value : null, null), waiting), [mode, questStates, player.quests, waiting, steps, progress]);
   // The committed Decision's step; with none (offline, waiting for data) nothing is current.
   // A Decision whose current action has no step of its own (VERIFY a level) still has an objective: its quest's first open step.
   const objectiveStart = useMemo(() => { const own = objectiveSteps(decision); return steps.find((s) => own.has(s.id) && !isClosed(progress, s.id)) ?? null; }, [decision, steps, progress]);
@@ -147,12 +147,12 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
         <div className="la-scroll">
           <PlannerOrder rows={order} confidence={decision?.confidence ?? null} selectedId={selected?.id ?? ''} onSelect={(id) => select(id, false)}
             updatesWhen={decision?.expectedNext.evidenceRequired.map((e) => e.predicate) ?? []}
-            empty={!decision && f2pDone ? `Every F2P quest is done${optional ? `; ${optional} is optional and set aside` : ''}. Choose what to train next on the right.` : undefined} />
+            empty={!decision && questsDone ? `Every ${mode === 'f2p' ? 'F2P ' : ''}quest is done${optional ? `; ${optional} is optional and set aside` : ''}. Choose what to train next on the right.` : undefined} />
         </div>
       </Page>
       {training ? <Page side="r" label="Training plan"><div className="la-scroll"><TrackedSkillCard /></div></Page> : !selected ? (
         <Page side="r" label="Next action"><div className="la-scroll">
-          {(!decision || waiting) && f2pDone ? <><ManualConfirm /><F2pNext waiting={optional} /></> : <>
+          {(!decision || waiting) && questsDone ? <><ManualConfirm /><AfterQuests waiting={optional} /></> : <>
           <Eyebrow>THE PLANNER'S NEXT ACTION</Eyebrow>
           <h1 className="la-t">{decision ? decision.activeAction.title : 'Waiting for the planner'}</h1>
           {decision ? <DecisionReasons decision={decision} />

@@ -1,5 +1,5 @@
 import { questFactsJson } from '../../data';
-import type { Step } from '../../types';
+import type { GameMode, Step } from '../../types';
 import type { QuestInstruction } from '../../services/runeliteBridge';
 import type { PlanningSnapshot, Projection, QuestEvidence } from './contracts';
 import type { QuestObservation } from '../player/questObservation';
@@ -122,13 +122,13 @@ export function setAsideQuests(catalogue: readonly QuestFact[], steps: readonly 
     && !open.some(other => other.requirements.quests.includes(quest.id))).map(quest => quest.id));
 }
 
-/** Every F2P quest complete in the game, waiting on a check (`waiting`) or set aside in the route: the F2P checkpoints come
+/** Every quest of the mode complete in the game, waiting on a check (`waiting`) or set aside in the route: the skill checkpoints come
  *  next, naming the optional quest left. */
-export function f2pQuestsDone(steps: readonly Step[], progress: Progress, evidence: Readonly<Record<string, Pick<QuestEvidence, 'state'>>>,
+export function modeQuestsDone(mode: GameMode, steps: readonly Step[], progress: Progress, evidence: Readonly<Record<string, Pick<QuestEvidence, 'state'>>>,
   waiting: string | null = null): { done: boolean; optional: string | null } {
-  const aside = setAsideQuests(questCatalogue, steps, progress, evidence), free = questCatalogue.filter(q => !q.members);
-  return { done: free.every(q => evidence[q.id]?.state === 'COMPLETED' || q.id === waiting || aside.has(q.id)),
-    optional: waiting ?? free.find(q => aside.has(q.id))?.id ?? null };
+  const aside = setAsideQuests(questCatalogue, steps, progress, evidence), own = questCatalogue.filter(q => mode === 'members' || !q.members);
+  return { done: own.every(q => evidence[q.id]?.state === 'COMPLETED' || q.id === waiting || aside.has(q.id)),
+    optional: waiting ?? own.find(q => aside.has(q.id))?.id ?? null };
 }
 
 export function remainingQuestSteps(quest: QuestFact, steps: ReadonlyMap<string, Step>, evidence?: QuestEvidence): Step[] {
