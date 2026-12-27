@@ -260,9 +260,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const encounterOf = (step: Step, goal: QuestFact) => snapshot.quests[goal.id]?.state !== 'UNKNOWN'
     && snapshot.quests[goal.id] && stepFightNames(step).length && snapshot.combat?.stats && snapshot.combat.gear?.equipment
     ? tactical.resolve(stepOf.get(step.id)!, goal.id).encounter : undefined;
-  // A fight ahead of the quest's current step that is not ready now: proven by a modelled way to win it, its training and kit unpriced.
-  const laterFight = (step: Step, goal: QuestFact) => stepFightNames(step).length > 0
-    && remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id])[0]?.id !== step.id && tactical.resolve(step, goal.id).action !== null;
+  // A fight ahead of the quest's current step: proven by a modelled way to win it, its training and kit unpriced.
+  const laterFight = (step: Step, goal: QuestFact) => stepFightNames(step).length > 0 && remainingQuestSteps(goal, stepOf, snapshot.quests[goal.id])[0]?.id !== step.id;
   const preparationOf = (goal: QuestFact) => {
     const id = snapshot.quests[goal.id]?.stepId ?? goal.stepIds[0];
     // The training of a skill still locked (Herblore before Druidic Ritual) is timed on its own: then only the step's kit counts here.
@@ -288,6 +287,8 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           const shownFor = (fight: Step, finer: boolean) => { const win = trainingToWin(fight, goal, finer); return win ? shownToWin(win, fight, goal) : Infinity; };
           const shownBest = (fight: Step, chosen?: boolean) => Math.min(shownFor(fight, false), chosen ? shownFor(fight, true) : Infinity);
           const met = fights.length > 0 && fights.filter(fight => remaining.has(fight.id)).every(fight => {
+            // Comparing every way to win a later fight took 14% of an F2P decision for this yes.
+            if (laterFight(fight, goal) && winnable(fight)) return true;
             const frame = tactical.resolve(fight, goal.id);
             // A later fight is prepared when it is reached, with kit the quest hands over on the way (a maze key, a shield):
             // a modelled, safe way to win it is the proof now. The current one, still buying its kit, is proven when the current

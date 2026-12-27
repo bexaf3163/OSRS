@@ -487,12 +487,12 @@ describe('a shield the fight must wear', () => {
     expect(setups('members').every((s) => s.step.itemsRequired?.some((i) => i.nameEn === 'Super combat potion(4)'))).toBe(true);
   });
 
-  it('skips training that loses even at 4 times the best rate', () => {
+  it('skips training that loses even at 4 times the best rate, or 1.5 times that of the same skills', () => {
     const { snapshot } = fixture(20, 5_000, [], []);
-    const row = (level: number) => ({ label: `${level}`, targets: [{ skill: 'strength', level }] }) as unknown as EncounterSetup;
+    const row = (skill: string, level: number) => ({ label: `${skill} ${level}`, targets: [{ skill, level }] }) as unknown as EncounterSetup;
     const seen: string[] = [];
-    evaluateSetups([row(76), row(22), row(24)], snapshot, (s) => { seen.push(s.label); return Number(s.label); }, (n) => ({ train: n, total: n }));
-    expect(seen).toEqual(['22', '24']);
+    evaluateSetups([row('strength', 76), row('strength', 22), row('strength', 24), row('attack', 24)], snapshot, (s) => { seen.push(s.label); return s.targets[0].level; }, (n) => ({ train: n, total: n }));
+    expect(seen).toEqual(['strength 22', 'attack 24']);
   });
 
   it('offers the kit the coins buy beside the supplies of the fight', async () => {
