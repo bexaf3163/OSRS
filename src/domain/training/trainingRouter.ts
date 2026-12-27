@@ -132,12 +132,10 @@ export interface TrainingMethod {
   /** The key of the place in the place dictionary (majorLocations.json) — for the in-game arrow; none — words only. */
   place?: string;
   /** Verified in-game scenery names for this method only; no future-resource highlights. */
-  objectNames?: string[];
-  npcNames?: string[];
+  objectNames?: string[]; npcNames?: string[];
   /** What to click that is no foe (a fishing spot, a rooftop gap): the game outlines it, and no fight is planned. */
   clicks?: { npcs?: string[]; objects?: string[] };
-  note?: string;
-  url: string;
+  note?: string; url: string;
   /** A quest with a one-time XP reward: it does not become the "best method", it is shown separately. */
   kind: 'method' | 'quest';
   xpTotal: number | null;
