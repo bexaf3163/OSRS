@@ -41,7 +41,7 @@ export function trainingMethodIdOf(step: Pick<Step, 'trainingPhase'>): string | 
   return typeof id === 'string' ? id : null;
 }
 
-interface RawMethod { id: string; skills: string[]; name: string; members?: boolean; from: number; to: number | null; needs?: MethodNeed[]; place?: string; objectNames?: string[]; npcNames?: string[]; clicks?: { npcs?: string[]; objects?: string[] }; where: string; note?: string }
+interface RawMethod { id: string; skills: string[]; name: string; members?: boolean; from: number; to: number | null; needs?: MethodNeed[]; place?: string; at?: MapLocation; objectNames?: string[]; npcNames?: string[]; clicks?: { npcs?: string[]; objects?: string[] }; where: string; note?: string }
 
 const RAW: RawMethod[] = (methodsJson as unknown as { methods: (Omit<RawMethod, 'skills'> & { skill: string | string[] })[] }).methods
   .map((m) => ({ ...m, skills: Array.isArray(m.skill) ? m.skill : [m.skill] }));
@@ -130,7 +130,7 @@ const pointLabel = (m: { name: string; skills: readonly string[] }, place: strin
 /** The place of a method as a step point, from the place dictionary only (no guessing from the text); null when it has none. */
 export function methodPoint(methodId: string): MapLocation | null {
   const m = METHODS.get(methodId);
-  const p = m?.place ? matchStrict(m.place) : null;
+  const p = m?.at ?? (m?.place ? matchStrict(m.place) : null);
   return m && p ? { x: p.x, y: p.y, plane: p.plane, label: pointLabel(m, p.label) } : null;
 }
 

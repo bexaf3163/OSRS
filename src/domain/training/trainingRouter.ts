@@ -9,7 +9,7 @@ import { nameKey } from '../items/itemKey';
 //  — measured, modelled and reference rates are distinct; estimates are not promises.
 //    Supported action-XP and remaining-work calculations use the shared models, not a second UI formula.
 
-import type { GameMode, Progress, Step, TrainingGoal } from '../../types';
+import type { GameMode, MapLocation, Progress, Step, TrainingGoal } from '../../types';
 import { questFactsJson, trainingMethodsJson as methodsJson, toolProgressionJson, gearJson, wornGearJson, styleGearJson, transportJson, trainersJson, spellsJson, processingJson, skillingJson, slayerJson } from '../../data';
 import { ACCESS_RULE_QUESTS, ACCESS_RULE_SKILLS } from '../market/shopAccess';
 import { withPlannedKit } from './stages';
@@ -129,8 +129,8 @@ export interface TrainingMethod {
   cost: MethodCost;
   risk: Risk;
   where: string;
-  /** The key of the place in the place dictionary (majorLocations.json) — for the in-game arrow; none — words only. */
-  place?: string;
+  /** The key of the place in the place dictionary (majorLocations.json); `at` is the exact tile where that is a town: the in-game arrow. None: words only. */
+  place?: string; at?: MapLocation;
   /** Verified in-game scenery names for this method only; no future-resource highlights. */
   objectNames?: string[]; npcNames?: string[];
   /** What to click that is no foe (a fishing spot, a rooftop gap): the game outlines it, and no fight is planned. */
@@ -146,7 +146,7 @@ export interface TrainingMethod {
 interface Raw {
   id: string; skill: string | string[]; from: number; suggestedFrom?: number; introductory?: boolean; to: number | null; name: string; members: boolean;
   needs?: MethodNeed[]; kit?: TrainingMethod['kit']; task?: string; manualSetup?: string; xph?: [number, number]; xpa?: number; act?: string; effort: Effort; cost: MethodCost; risk: Risk;
-  where: string; place?: string; objectNames?: string[]; npcNames?: string[]; clicks?: TrainingMethod['clicks']; note?: string; url: string; kind?: 'method' | 'quest'; xpTotal?: number; questGuide?: TrainingMethod['questGuide'];
+  where: string; place?: string; at?: MapLocation; objectNames?: string[]; npcNames?: string[]; clicks?: TrainingMethod['clicks']; note?: string; url: string; kind?: 'method' | 'quest'; xpTotal?: number; questGuide?: TrainingMethod['questGuide'];
   drop?: boolean; perHour?: TrainingMethod['perHour'];
 }
 // The weapon's own level: Strength was trained with Hallowfell (75 Attack) at 65 Attack.
@@ -157,7 +157,7 @@ export const trainingMethods: TrainingMethod[] = (methodsJson as unknown as { me
   skills: Array.isArray(m.skill) ? m.skill : [m.skill],
   from: m.from, to: m.to ?? null, name: m.name, members: m.members,
   needs: [...m.needs ?? [], ...wieldNeeds(m)], xph: m.xph ?? null, xpa: m.xpa ?? null, act: m.act ?? null,
-  effort: m.effort, cost: m.cost, risk: m.risk, where: m.where, ...(m.drop ? { drop: true } : {}), ...(m.place ? { place: m.place } : {}), ...(m.note ? { note: m.note } : {}), url: m.url,
+  effort: m.effort, cost: m.cost, risk: m.risk, where: m.where, ...(m.drop ? { drop: true } : {}), ...(m.place ? { place: m.place } : {}), ...(m.at ? { at: m.at } : {}), ...(m.note ? { note: m.note } : {}), url: m.url,
   kind: m.kind ?? 'method', xpTotal: m.xpTotal ?? null,
   ...(m.questGuide ? { questGuide: m.questGuide } : {}),
   ...(m.objectNames ? { objectNames: m.objectNames } : {}),

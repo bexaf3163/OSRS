@@ -104,6 +104,21 @@ export const DUNGEON_REACH = 120;
  * target. A way with a requirement is only taken when no free one fits.
  */
 export function pickPortal(portals: readonly Portal[], px: number, py: number, tx: number, ty: number): Portal | null {
+  const straight = pickDirect(portals, px, py, tx, ty), from = layerOf(py), to = layerOf(ty);
+  if (straight || from === to) return straight;
+  // Two ways in a row: the Motherlode Mine opens from the Dwarven Mine. In: the way to that door. Out, or between two caves: the player's nearest way.
+  const reach = (layer: number) => (layer === 1 ? AREA_REACH : DUNGEON_REACH);
+  const nearest = (fits: (p: Portal) => boolean, far: (p: Portal) => number) => portals.filter(fits).sort((a, b) => far(a) - far(b))[0];
+  const door = to === 0 ? undefined : nearest((p) => layerOf(p.toY) === to && layerOf(p.y) !== to && dist(p.toX, p.toY, tx, ty) <= reach(to), (p) => dist(p.toX, p.toY, tx, ty));
+  if (from === 0) {
+    const first = door ? pickDirect(portals, px, py, door.x, door.y) : null;
+    // A cave 100 tiles off is another cave: the Gnome Stronghold's stood in for the Underground Pass.
+    return first && door && dist(first.toX, first.toY, door.x, door.y) <= AREA_REACH ? first : null;
+  }
+  return nearest((p) => layerOf(p.y) === from && layerOf(p.toY) !== from && dist(p.x, p.y, px, py) <= reach(from), (p) => dist(p.x, p.y, px, py)) ?? null;
+}
+
+function pickDirect(portals: readonly Portal[], px: number, py: number, tx: number, ty: number): Portal | null {
   const from = layerOf(py);
   const to = layerOf(ty);
   if (from === to) return null;

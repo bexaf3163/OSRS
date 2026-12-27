@@ -22,6 +22,16 @@ const AUTHORED: (number | string)[][] = [
   [3361, 3150, 0, 3361, 11482, 0, 44635, 'Enter Cave', ''], // Giants' Foundry (Sleeping Giants)
   [3361, 11482, 0, 3361, 3150, 0, 44636, 'Exit Cave', ''],
   [3059, 3590, 0, 2281, 4837, 0, 34742, 'Enter Mysterious ruins', ''], // Chaos altar, with a chaos talisman (What Lies Below)
+  // The other rune altars (OSRS Wiki altar pages), each to its own exit portal of the table.
+  [2984, 3291, 0, 2842, 4829, 0, 0, 'Enter Mysterious ruins', ''], // Air
+  [2981, 3513, 0, 2792, 4828, 0, 0, 'Enter Mysterious ruins', ''], // Mind
+  [3184, 3164, 0, 2726, 4833, 0, 0, 'Enter Mysterious ruins', ''], // Water
+  [3305, 3473, 0, 2655, 4831, 0, 0, 'Enter Mysterious ruins', ''], // Earth
+  [3312, 3254, 0, 2575, 4848, 0, 0, 'Enter Mysterious ruins', ''], // Fire
+  [3052, 3444, 0, 2521, 4835, 0, 0, 'Enter Mysterious ruins', ''], // Body
+  [2857, 3380, 0, 2464, 4819, 0, 0, 'Enter Mysterious ruins', ''], // Law
+  [2868, 3018, 0, 2399, 4840, 0, 0, 'Enter Mysterious ruins', ''], // Nature
+  [3105, 3162, 0, 3616, 9485, 0, 0, 'Enter Portal in the basement', ''], // Temple of the Eye, through the Wizards' Tower
   // shortcut: areas reached through other areas, so the row is the first entrance on the surface, not one step; replace when the arrow follows chains.
   [3209, 3216, 0, 2512, 5564, 0, 14880, 'Climb-down Trapdoor', ''], // Dorgesh-Kaan railway dig (cellar, mines, city, train; Another Slice of H.A.M.)
   [3169, 3172, 0, 2404, 5540, 0, 5947, 'Climb-down Dark hole', ''], // H.A.M. storerooms (swamp caves, then the H.A.M. ladder)

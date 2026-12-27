@@ -152,9 +152,46 @@ final class Portals
 	/**
 	 * The way to take from the player's tile toward a target in another layer, or null (same layer, or nothing fits). Into an area: the way whose
 	 * far end is nearest the target. Out of one: a way near the player whose far end is nearest the target. A way with a requirement only when no free
-	 * one fits.
+	 * one fits. Without one, two ways in a row (the Motherlode Mine opens from the Dwarven Mine): in, the way to the door of the target's area. Out, or
+	 * between two caves, the player's nearest way.
 	 */
 	static Portal pick(List<Portal> portals, int px, int py, int tx, int ty)
+	{
+		Portal straight = pickDirect(portals, px, py, tx, ty);
+		int from = Navigation.layer(py);
+		int to = Navigation.layer(ty);
+		if (straight != null || from == to)
+		{
+			return straight;
+		}
+		Portal best = null;
+		double bestFar = from == 0 ? reach(to) : reach(from);
+		for (Portal p : portals)
+		{
+			boolean fits = from == 0 ? Navigation.layer(p.getToY()) == to && Navigation.layer(p.getY()) != to
+				: Navigation.layer(p.getY()) == from && Navigation.layer(p.getToY()) != from;
+			double far = from == 0 ? Math.hypot(p.getToX() - tx, p.getToY() - ty) : Math.hypot(p.getX() - px, p.getY() - py);
+			if (fits && (far < bestFar || (best == null && far == bestFar)))
+			{
+				best = p;
+				bestFar = far;
+			}
+		}
+		if (best == null || from != 0)
+		{
+			return best;
+		}
+		Portal first = pickDirect(portals, px, py, best.getX(), best.getY());
+		// A cave 100 tiles off is another cave: the Gnome Stronghold's stood in for the Underground Pass.
+		return first != null && Math.hypot(first.getToX() - best.getX(), first.getToY() - best.getY()) <= AREA_REACH ? first : null;
+	}
+
+	private static int reach(int layer)
+	{
+		return layer == 1 ? AREA_REACH : DUNGEON_REACH;
+	}
+
+	private static Portal pickDirect(List<Portal> portals, int px, int py, int tx, int ty)
 	{
 		int from = Navigation.layer(py);
 		int to = Navigation.layer(ty);
@@ -176,7 +213,7 @@ final class Portals
 				if (to != 0)
 				{
 					double d = Math.hypot(p.getToX() - tx, p.getToY() - ty);
-					if (d > (to == 1 ? AREA_REACH : DUNGEON_REACH))
+					if (d > reach(to))
 					{
 						continue;
 					}
@@ -185,7 +222,7 @@ final class Portals
 				else
 				{
 					double near = Math.hypot(p.getX() - px, p.getY() - py);
-					if (near > (from == 1 ? AREA_REACH : DUNGEON_REACH))
+					if (near > reach(from))
 					{
 						continue;
 					}

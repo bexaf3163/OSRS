@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { portalsJson as portalsFile } from '../../data';
+import { methodPoint } from '../training/methodStep';
+import { trainingMethods } from '../training/trainingRouter';
 import { dedupePortals, fromRow, layerOf, parseTransports, pickPortal, type PortalRow } from './portals';
 
 const all = (portalsFile.portals as PortalRow[]).map(fromRow);
@@ -34,6 +36,20 @@ describe('ways between layers (portals)', () => {
   it('Chief Tess (The Corsair Curse) is reached through the hole on the beach, and left by the vine ladder', () => {
     expect(pickPortal(all, 2552, 2846, 2012, 9006)).toMatchObject({ id: 31791, action: 'Enter Hole' });
     expect(pickPortal(all, 2012, 9004, 2504, 2840)).toMatchObject({ id: 31790 });
+  });
+
+  it('two ways in a row: the Motherlode Mine opens from the Dwarven Mine', () => {
+    expect(pickPortal(all, 3017, 3356, 3744, 5664)).toMatchObject({ id: 16664 }); // Falador: the staircase to the Dwarven Mine
+    expect(pickPortal(all, 3058, 9776, 3744, 5664)).toMatchObject({ id: 26654 }); // the mine: the cave
+    expect(pickPortal(all, 3728, 5692, 3017, 3356)).toMatchObject({ id: 26655 }); // home: the tunnel out
+  });
+
+  it('every cave that training sends to has a way in from the surface', () => {
+    const lost = trainingMethods.flatMap((m) => {
+      const at = methodPoint(m.id);
+      return at && layerOf(at.y) !== 0 && !pickPortal(all, 3222, 3218, at.x, at.y) ? [`${m.id} ${at.label}`] : [];
+    });
+    expect(lost).toEqual([]);
   });
 
   it('the same layer needs no way', () => {

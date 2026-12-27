@@ -46,6 +46,21 @@ public class PortalsTest
 		assertEquals(2147, p.getId());
 	}
 
+	/** Two ways in a row: the Motherlode Mine opens from the Dwarven Mine, as in portals.test.ts. */
+	@Test
+	public void theMotherlodeMineIsThroughTheDwarvenMine()
+	{
+		assertEquals(16664, Portals.pick(3017, 3356, 3744, 5664).getId());
+		assertEquals(26654, Portals.pick(3058, 9776, 3744, 5664).getId());
+		assertEquals(26655, Portals.pick(3728, 5692, 3017, 3356).getId());
+	}
+
+	@Test
+	public void theAirAltarIsThroughItsRuins()
+	{
+		assertEquals("Way in: Enter Mysterious ruins", Portals.pick(3017, 3356, 2843, 4833).label());
+	}
+
 	@Test
 	public void theHillGiantsAreThroughTheEdgevilleTrapdoor()
 	{

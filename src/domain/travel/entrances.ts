@@ -2,8 +2,8 @@
 import { portalsJson } from '../../data';
 import { AREA_REACH, DUNGEON_REACH, fromRow, layerOf, type Portal, type PortalRow } from './portals';
 
-/** Ways the transport table lacks: Puro-Puro through Zanaris (its shed in Lumbridge Swamp), the Temple of the Eye through the Wizards' Tower. */
-const MORE_WAYS: PortalRow[] = [[3202, 3169, 0, 2592, 4320, 0, 0, '', ''], [3105, 3162, 0, 3616, 9485, 0, 0, '', '']];
+/** A way the transport table lacks: Puro-Puro through Zanaris (its shed in Lumbridge Swamp). */
+const MORE_WAYS: PortalRow[] = [[3202, 3169, 0, 2592, 4320, 0, 0, '', '']];
 const WAYS = [...portalsJson.portals as unknown as PortalRow[], ...MORE_WAYS].map(fromRow);
 const tilesTo = (w: Portal, p: { x: number; y: number }) => Math.max(Math.abs(w.toX - p.x), Math.abs(w.toY - p.y));
 const surfaces = new Map<number, { x: number; y: number; inside: number }>();
