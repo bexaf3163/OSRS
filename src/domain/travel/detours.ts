@@ -8,7 +8,7 @@
 import { recipesJson } from '../../data';
 import type { PrepLine, PrepPlan } from '../prep/prepPlan';
 import { takenNames } from '../player/materialStock';
-import { OPPORTUNISTIC_MAX_DETOUR_TILES, OPPORTUNISTIC_MAX_EXCHANGE_TILES, TILES_PER_SECOND, bankOnRoute, dist, EXCHANGE, reachTiles, type Point } from './travel';
+import { OPPORTUNISTIC_MAX_DETOUR_TILES, OPPORTUNISTIC_MAX_EXCHANGE_TILES, TILES_PER_SECOND, bankOnRoute, dist, type BankAccess, EXCHANGE, reachTiles, type Point } from './travel';
 import { emitDecision, type DetourDecision } from './decisionLog';
 
 export type DetourAction = 'BUY' | 'GET' | 'WITHDRAW';
@@ -52,7 +52,7 @@ const isExchange = (p: Point & { label?: string }) => dist(p, EXCHANGE) <= 6 || 
 
 interface Candidate { line: PrepLine; stop: Point & { label: string }; kind: string }
 
-function candidatesOf(plan: Pick<PrepPlan, 'now' | 'soon'>, log: (d: DetourDecision) => void, from: Point, to: Point): Candidate[] {
+function candidatesOf(plan: Pick<PrepPlan, 'now' | 'soon'>, log: (d: DetourDecision) => void, from: Point, to: Point, who: BankAccess): Candidate[] {
   const out: Candidate[] = [];
   for (const l of [...plan.now, ...plan.soon]) {
     const nav = l.action?.nav;
@@ -66,7 +66,7 @@ function candidatesOf(plan: Pick<PrepPlan, 'now' | 'soon'>, log: (d: DetourDecis
       continue;
     }
     // An item in the bank is never bought: the stop is the bank that costs the least extra walk on the way, not the one nearest the step.
-    const bank = l.action.kind === 'TAKE' ? bankOnRoute(from, to) : null;
+    const bank = l.action.kind === 'TAKE' ? bankOnRoute(from, to, who) : null;
     const stop = bank ?? { x: nav.x, y: nav.y, plane: nav.plane, label: nav.label.split(':')[0] };
     out.push({ line: l, stop, kind: l.action.kind });
   }
@@ -96,7 +96,7 @@ export function procurementDetour(i: {
   const direct = dist(i.from, i.to);
   const inv = { ...i.travel, from: i.from, levels: i.travel?.levels ?? {}, carried: i.travel?.carried ?? null, bankSeen: i.travel?.bankSeen ?? false };
   const groups = new Map<string, { stop: Point & { label: string }; items: Candidate[] }>();
-  for (const c of candidatesOf(i.plan, log, i.from, i.to)) {
+  for (const c of candidatesOf(i.plan, log, i.from, i.to, i.travel ?? {})) {
     if (c.stop.plane !== i.from.plane) {
       log({ subject: c.line.name, outcome: 'rejected', reason: 'exceeds_detour_limit', detail: { reason: 'another floor' } });
       continue;

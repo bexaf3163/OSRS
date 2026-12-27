@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { allSteps, stepById } from '../src/data';
 import type { QuestStageLine } from '../src/types';
-import { BANK_SPOTS, countOf, guardedDestination, itemPreflight, missingChip } from '../src/domain/readiness/preflight';
-import { dist, EXCHANGE } from '../src/domain/travel/travel';
+import { countOf, guardedDestination, itemPreflight, missingChip } from '../src/domain/readiness/preflight';
+import { BANKS, dist, EXCHANGE } from '../src/domain/travel/travel';
 import { nameKey } from '../src/domain/items/itemKey';
 import { stepGuide } from '../src/domain/guide/inGameTarget';
 import type { GearItem } from '../src/services/runeliteBridge';
@@ -75,15 +75,15 @@ describe('S3-02 Black Knights Fortress: the cabbage comes first', () => {
   it('a cabbage in the bank turns the arrow to the nearest bank instead of the field', () => {
     const b = itemPreflight(door, { carried: [], bank: bag(['Cabbage', 1965, 3]), from: at(2965, 3380) })!;
     expect(b.via).toBe('bank');
-    expect(BANK_SPOTS).toContainEqual(expect.objectContaining({ x: b.target.x, y: b.target.y }));
-    const nearest = BANK_SPOTS.reduce((m, c) => (dist(at(2965, 3380), c) < dist(at(2965, 3380), m) ? c : m));
+    expect(BANKS).toContainEqual(expect.objectContaining({ x: b.target.x, y: b.target.y }));
+    const nearest = BANKS.reduce((m, c) => (dist(at(2965, 3380), c) < dist(at(2965, 3380), m) ? c : m));
     expect(b.target).toMatchObject({ x: nearest.x, y: nearest.y });
     // A bank holding only the Draynor cabbage does not help.
     expect(itemPreflight(door, { carried: [], bank: bag(['Cabbage', 1967]), from: at(2965, 3380) })!.via).toBe('source');
   });
 
   it('the banks include the Grand Exchange’s bankers once and Lumbridge Castle’s top floor, whose stairs count', () => {
-    expect(BANK_SPOTS.filter((b) => dist(b, EXCHANGE) <= 6)).toHaveLength(1);
+    expect(BANKS.filter((b) => dist(b, EXCHANGE) <= 6)).toHaveLength(1);
     // In the castle courtyard the castle's bank is nearest, stairs and all; halfway to Draynor its stairs tip the choice to Draynor.
     expect(itemPreflight(door, { carried: [], bank: bag(['Cabbage', 1965]), from: at(3222, 3219) })!.target.label).toBe('Lumbridge Bank (castle top floor)');
     expect(itemPreflight(door, { carried: [], bank: bag(['Cabbage', 1965]), from: at(3162, 3235) })!.target.label).toBe('Draynor Bank');

@@ -42,7 +42,7 @@ export function useStepSending({ activeStepId, setAdvance, liveIdentity, session
       return epoch === sessionEpoch.current && ok;
     }
     // What the ways to the step need is counted too: the planner says "withdraw it" only for what the bank is known to hold.
-    const built = toInGameTarget(target, branch, ahead, transportWatch(latest.current.mode));
+    const built = toInGameTarget(target, branch, ahead, transportWatch(latest.current.mode), { members: latest.current.mode === 'members', questsDone: latest.current.questsDone });
     if (!built) return false;
     const payload = stagesForPlugin(built, pluginProtocol.current);
     const sn = snapshot.current;

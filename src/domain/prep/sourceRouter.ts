@@ -5,7 +5,7 @@
 
 import type { WikiItemDetail } from '../../types';
 import { matchStrict } from '../travel/locations';
-import { nearestBankTo } from '../travel/stepPlaces';
+import { bankAccess, nearestBank } from '../travel/banks';
 import { TILES_PER_SECOND } from '../travel/travel';
 import { heldOf, levelOf, questOf, type PlayerState, type WorldPoint } from '../player/playerState';
 import { SHOP_TOWN, accessSuffix, shopAccess, shopKey, spawnAccess, type AccessState } from '../market/shopAccess';
@@ -144,7 +144,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
     return { satisfied: true, primary: { kind: 'bag', label: `In the bag: ${have}`, price: 0 }, alternatives: [], total: 1 };
   }
   if (!input.shortage && (held.bank ?? 0) > 0 && have + (held.bank ?? 0) >= input.need) {
-    const b = nearestBankTo(here);
+    const b = here ? nearestBank(here, bankAccess(s)) : null;
     out.push({
       kind: 'bank', label: `In the bank: ${held.bank}`, price: 0,
       ...(b ? { point: { x: b.x, y: b.y, plane: b.plane, label: b.label }, distance: here ? dist(b, here) : undefined } : {}),

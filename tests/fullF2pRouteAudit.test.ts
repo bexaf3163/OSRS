@@ -418,7 +418,7 @@ describe('F2P route audit: where things come from and when the plan says so', ()
       if (d) {
         expect(d.actionType, id).toBe('WITHDRAW');
         expect(d.text, id).not.toMatch(/Grand Exchange|Buy/);
-        expect(bankOnRoute(from, to)!.label, id).toMatch(/Falador|Draynor|Port Sarim|Varrock/);
+        expect(bankOnRoute(from, to, {})!.label, id).toMatch(/Falador|Draynor|Port Sarim|Varrock/);
       }
     }
   });

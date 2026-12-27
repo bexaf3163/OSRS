@@ -13,7 +13,9 @@ import { usePrepFix } from '../prep/PrepRoute';
 import { NavigateButton } from '../../../ui/NavigateButton';
 import { useTrainingFunding } from '../../../state/trainingSessionContext';
 import { levelById } from '../../../data';
-import { nearestBank } from '../../../domain/travel/stepPlaces';
+import { stepBank } from '../../../domain/travel/stepPlaces';
+import { bankAccess } from '../../../domain/travel/banks';
+import { usePlayerState } from '../../../state/playerStateContext';
 import { hrefTo } from '../../../domain/pages/pages';
 
 /** Sends the tracked skill's training step with every change; nothing is sent while no skill is tracked. */
@@ -46,14 +48,14 @@ export function TrackedSkillCard() {
 function EngineTrackedCard() {
   const training = useTrackedTraining()!;
   const { step, complete, target } = training;
-  const engine = useReadinessEngine();
+  const engine = useReadinessEngine(), { state: player } = usePlayerState();
   const queue = engine.queue(step);
   const funding = useTrainingFunding();
   const blocked = Boolean(funding?.plan || funding?.assessment?.state !== 'COVERED');
   const fix = usePrepFix(step, () => { window.location.hash = hrefTo.shopping(); });
   const place = step.mapLocation;
   const unchecked = engine.readiness(step).unknown.some(item => item.hard);
-  const bank = unchecked ? nearestBank(step) : null;
+  const bank = unchecked ? stepBank(step, bankAccess(player)) : null;
   return <section className="tracked-skill card" aria-label="Tracked skill">
     <p className="eyebrow">Your training plan · goal {target}</p>
     <h2 className="next-title">{complete ? `${step.title}: checkpoint reached` : step.inGame?.goal ?? step.title}</h2>

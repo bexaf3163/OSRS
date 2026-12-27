@@ -22,6 +22,7 @@ import { planningWindow } from './window';
 import { noTime, sumMinutes } from './cost';
 import { purchaseHere } from './preparation';
 import { preparationTime } from './preparationTime';
+import { bankAccess } from '../travel/banks';
 import { withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
 import { coinsOf, levelOf, type WorldPoint } from '../player/playerState';
@@ -270,7 +271,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
     restriction: input.restriction, ironman, walk,
     earn: (step, gp, budget, goalId) => input.earn(step, gp, budget, goalId, train),
     gather,
-    preparationTime: frame => preparationTime(frame, origin, walk, gather, undefined, snapshot.quests),
+    preparationTime: frame => preparationTime(frame, origin, walk, gather, undefined, snapshot.quests, bankAccess(snapshot.player)),
   });
   // Unknown quests and steps without an encounter need only the original length/route estimate. Resolving their full
   // preparation here would eagerly scan every unopened quest on each STATS event, before any candidate can use it.

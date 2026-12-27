@@ -4,6 +4,7 @@
 
 import type { GamePoint, MapLocation, Step, StepBranch } from '../../types';
 import { npcLocationsJson as npcJson, majorLocationsJson as locationsJson } from '../../data';
+import { nearestBank, type Bank, type BankAccess } from './banks';
 import { initialPoint, stepPoints } from './map';
 
 /** Where an NPC stands (the map of its OSRS Wiki article). steps — only for these steps: one name can belong to different NPCs. */
@@ -108,19 +109,7 @@ export function mapPlaces(step: Step): MapLocation[] {
   return withSources(step, points, main, undefined);
 }
 
-export interface Place { x: number; y: number; plane: number; label: string; kind: string; quest?: string }
-const places = Object.values((locationsJson as { locations: Record<string, Place> }).locations);
-// A bank that opens after a quest (Corsair Cove) is named only by the spots that need that quest.
-const banks = places.filter((p) => p.kind === 'bank' && !p.quest);
-/** The bank nearest to the step's place: go there for things, not across half the map. */
-export function nearestBank(step: Step): Place | null {
-  return nearestBankTo(step.mapLocation);
-}
-
-/** The bank nearest to a point. shortcut: straight-line guide hint, not a routed walk (planner costs use routes, S40); replace
- * with the routed chooser when the hints move onto the route worker. */
-export function nearestBankTo(at: { x: number; y: number } | null | undefined): Place | null {
-  if (!at || !banks.length) return null;
-  return banks.reduce((a, b) => (dist(b, at) < dist(a, at) ? b : a));
-}
-const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+/** The bank nearest to the step's place, for this account: go there for things, not across half the map. shortcut: a straight-line hint; use the
+ *  routed chooser when the hints move onto the route worker. */
+export const stepBank = (step: Step, who: BankAccess): Bank | null =>
+  (step.mapLocation ? nearestBank({ ...step.mapLocation, plane: step.mapLocation.plane ?? 0 }, who) : null);

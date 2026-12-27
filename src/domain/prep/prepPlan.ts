@@ -13,7 +13,8 @@
 import type { Progress, Step, WikiItemDetail } from '../../types';
 import { itemById, stepTitle } from '../../data';
 import { bankTakeText, foodCarry, type FoodCarry, type FoodHolding } from '../player/foodStock';
-import { npcSpot, nearestBank } from '../travel/stepPlaces';
+import { npcSpot, stepBank } from '../travel/stepPlaces';
+import { bankAccess } from '../travel/banks';
 import type { NavTargetPayload, QuestInstruction } from '../../services/runeliteBridge';
 import { upgradeNav, type UpgradeRecommendation } from '../training/gearUpgradeRouter';
 import { aggregateShopping, type ShoppingLine } from './shopping';
@@ -242,8 +243,8 @@ function whyOf(line: ShoppingLine, group: string[], all: string[], currentId: st
   return parts.join(' · ');
 }
 
-function bankAction(step: Step, name: string, n: number, doses = false, unnote = 0, food?: readonly MaterialTake[], isFood = false): PrepAction {
-  const b = nearestBank(step);
+function bankAction(step: Step, state: PlayerState, name: string, n: number, doses = false, unnote = 0, food?: readonly MaterialTake[], isFood = false): PrepAction {
+  const b = stepBank(step, bankAccess(state));
   const actual = food?.length && food.some(item => nameKey(item.name) !== nameKey(name)) ? food : null;
   const itemName = actual?.[0].name ?? name;
   return {
@@ -280,7 +281,7 @@ function recipeLines(parent: PrepLine, step: Step, state: PlayerState): PrepLine
       have: { bag: held.bag, noted: held.noted, bank: held.bank, equipped: held.equipped },
       toGet: where === 'MISSING' ? Math.max(0, count - total) : where === 'BANK' ? count - usable : null, priority: 'IMPORTANT', timing: parent.timing,
       ...(unnote > 0 ? { unnote } : {}),
-      action: where === 'BANK' ? bankAction(step, ing.nameEn, count - usable, false, unnote)
+      action: where === 'BANK' ? bankAction(step, state, ing.nameEn, count - usable, false, unnote)
         : { kind: 'GATHER', label: ing.how, ...(spot ? { nav: { label: `${recipe.makeAt}: ${ing.nameEn}`, x: spot.x, y: spot.y, plane: spot.plane, itemName: ing.nameEn, stepId: step.id } } : {}) },
       why: `${parent.name} is made from ${recipe.from.map((f) => f.nameEn).join(' + ')} — or buy it`, usedIn: parent.usedIn,
     });
@@ -400,7 +401,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
       if (inStep && !satisfied) {
         action = { kind: 'GATHER', label: 'You get it during the step' };
       } else if (where === 'BANK') {
-        action = bankAction(step, t.line.nameEn, g.bank, dose, g.noted, itemTake.length ? itemTake : foodTake, !itemTake.length && foodTake.length > 0);
+        action = bankAction(step, state, t.line.nameEn, g.bank, dose, g.noted, itemTake.length ? itemTake : foodTake, !itemTake.length && foodTake.length > 0);
       } else if (where === 'MISSING' && acquired) {
         const spot = acquired.from ? npcSpot(acquired.from, step.id) : undefined;
         action = { kind: 'GATHER', label: acquired.howToGet, ...(spot ? { nav: { label: `${acquired.from}: ${acquired.nameEn}`, x: spot.x, y: spot.y, plane: spot.plane, itemName: acquired.nameEn, stepId: step.id } } : {}) };
@@ -519,7 +520,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
       where: held.presence === 'UNKNOWN' ? 'UNKNOWN' : bank ? 'BANK' : 'MISSING',
       have: { bag: held.bag, noted: held.noted, bank: held.bank, equipped: held.equipped },
       toGet: null, priority: inCurrent ? 'OPTIMIZATION' : 'OPTIONAL', timing: inCurrent ? 'NOW' : 'SOON',
-      ...(bank ? { action: bankAction(step, r.nameEn, Math.min((held.bank ?? 0) + held.noted, Math.max(0, r.count - bagHas)), Boolean(r.dose), Math.min(held.noted, Math.max(0, r.count - bagHas))) } : buy ? { action: buy } : {}),
+      ...(bank ? { action: bankAction(step, state, r.nameEn, Math.min((held.bank ?? 0) + held.noted, Math.max(0, r.count - bagHas)), Boolean(r.dose), Math.min(held.noted, Math.max(0, r.count - bagHas))) } : buy ? { action: buy } : {}),
       why: r.sources[0] ? `Recommended in ${r.sources[0].stepId}` : 'Recommended', usedIn: r.sources.map((s) => s.stepId),
       ...(r.dose ? { unit: 'dose' as const } : {}),
     });
@@ -658,7 +659,7 @@ export function buildPrepPlan(i: PrepPlanInput): PrepPlan {
   for (const w of window) for (const c of carryoverOf(w)) needed.add(c.item);
   for (const k of questItemKeys(window)) needed.add(k);
   const advice = weightAdvice(step, state, needed, window);
-  const bank = nearestBank(step);
+  const bank = stepBank(step, bankAccess(state));
   const weight: PrepPlan['weight'] = {
     ...advice,
     ...(advice.items.length && bank ? { action: { kind: 'TAKE' as const, label: `Deposit in the bank: ${bank.label}`, nav: { label: `${bank.label}: deposit the extra`, x: bank.x, y: bank.y, plane: bank.plane, stepId: step.id } } } : {}),

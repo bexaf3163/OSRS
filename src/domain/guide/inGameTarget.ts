@@ -12,7 +12,7 @@ import { doseKind, doseNames } from '../items/doseKind';
 import { stepMaxHit } from '../combat/foodAdvice';
 import { npcSpot, stepPlaces } from '../travel/stepPlaces';
 import { shortLine } from '../quests/shortText';
-import { BANK_SPOTS } from '../readiness/preflight';
+import { bankTiles, banksFor, type BankAccess } from '../travel/banks';
 import type { ActiveStepPayload, StepGuidePayload, StagePayload } from '../../services/runeliteBridge';
 
 /** The last quest stage that uses the item or lists it; undefined when no line is known to use it. */
@@ -23,7 +23,7 @@ function lastStage({ questStages }: Step, key: string): number | undefined {
 }
 
 /** The RuneLite panel: the step's items with "where to get" and the points — the main one (NPC, start) and places from the step map. */
-export function stepGuide(step: Step, branch?: StepBranch): StepGuidePayload {
+export function stepGuide(step: Step, branch?: StepBranch, who: BankAccess = {}): StepGuidePayload {
   const items = (step.itemsRequired ?? []).map((i) => {
     const n = parseAmount(i.amount), until = lastStage(step, nameKey(i.nameEn));
     const dose = doseKind(i.nameEn);
@@ -51,7 +51,7 @@ export function stepGuide(step: Step, branch?: StepBranch): StepGuidePayload {
   // The plugin shows the last item as "Next", and for a quest without stage data (Shield of Arrav) the whole list is its walkthrough in the game:
   // a cut in the middle would lose instructions. Forty lines is the plugin's own limit for one stage; beyond it the first thirty-nine and the last.
   const steps = all.length > 40 ? [...all.slice(0, 39), all[all.length - 1]] : all;
-  const stage = stagePayload(step, places);
+  const stage = stagePayload(step, places, who);
   return { items: items.slice(0, 64), places: places.slice(0, 64), ...(steps.length ? { steps } : {}), ...(stage ? { stage } : {}) };
 }
 const near = (a: { x: number; y: number; plane: number }, b: { x: number; y: number; plane: number }) =>
@@ -65,7 +65,14 @@ function shortOf(l: { t: string; s?: string }): { s?: string } {
   const short = l.s?.trim() || shortLine(l.t);
   return short && short !== l.t ? { s: short } : {};
 }
-export function stagePayload(step: Step, places: StepGuidePayload['places']): StagePayload | undefined {
+/** The banks nearest to the quest's own places, as many as the plugin takes (TargetStages.MAX_BANKS). */
+function banksOf(stages: StagePayload['stages'], who: BankAccess) {
+  const points = stages.flatMap((s) => s.steps.flatMap((l) => (l.x === undefined ? [] : [{ x: l.x, y: l.y!, plane: l.plane ?? 0 }])));
+  const far = (b: { x: number; y: number; plane: number }) => Math.min(...points.map((p) => bankTiles(p, b)));
+  return banksFor(who).map((b) => ({ b, d: far(b) })).sort((a, b) => a.d - b.d).slice(0, 40).map(({ b: { x, y, plane, label } }) => ({ x, y, plane, label }));
+}
+
+export function stagePayload(step: Step, places: StepGuidePayload['places'], who: BankAccess = {}): StagePayload | undefined {
   const qs = step.questStages;
   if (!qs || !qs.stages.length) return undefined;
   const stages: StagePayload['stages'] = [];
@@ -111,7 +118,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places']): St
     });
   }
   const guarded = stages.some((s) => s.steps.some((l) => l.pre));
-  return { kind: qs.var[0], id: qs.var[1], stages, ...(guarded ? { banks: BANK_SPOTS.slice(0, 40) } : {}) };
+  return { kind: qs.var[0], id: qs.var[1], stages, ...(guarded ? { banks: banksOf(stages, who) } : {}) };
 }
 /** The plugin refuses a longer watch list (ActiveTarget.MAX_LIST). */
 export const WATCH_MAX = 64;
@@ -127,7 +134,7 @@ export function stagesForPlugin(payload: ActiveStepPayload, protocol: number | n
  * branch — the chosen quick variant: its point replaces the step point, and the waypoints of the ordinary path are not needed.
  * travelWatch — the things the ways to the step need (runes, a teleport item, an axe): counted by the game like the step's own items.
  */
-export function toInGameTarget(step: Step, branch?: StepBranch, extraWatch: string[] = [], travelWatch: string[] = []): ActiveStepPayload | null {
+export function toInGameTarget(step: Step, branch?: StepBranch, extraWatch: string[] = [], travelWatch: string[] = [], who: BankAccess = {}): ActiveStepPayload | null {
   const g = step.inGame ?? {};
   const start = step.mapLocation;
   const alt = branch?.replacementTarget;
@@ -172,7 +179,7 @@ export function toInGameTarget(step: Step, branch?: StepBranch, extraWatch: stri
   const hit = stepMaxHit(step);
   if (hit) payload.maxHit = hit;
   if (step.useOn?.length) payload.useOn = step.useOn.slice(0, 8);
-  const guide = stepGuide(step, branch);
+  const guide = stepGuide(step, branch, who);
   payload.guide = guide;
   // A step without a point but with items (a shopping step) goes to the game too: the "What you need" list with "where to get" is useful there.
   const empty = !worldPoint && !groundTiles?.length && !g.npcNames?.length && !g.objectNames?.length

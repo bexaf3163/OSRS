@@ -1629,7 +1629,8 @@
       "label": "Fishing Guild Bank",
       "kind": "bank",
       "page": "Fishing Guild bank",
-      "members": true
+      "members": true,
+      "needs": "Fishing 68"
     },
     "Canifis Bank": {
       "x": 3512,
@@ -1765,7 +1766,7 @@
       "kind": "bank",
       "page": "Warriors' Guild bank",
       "members": true,
-      "quest": "Warriors' Guild"
+      "needs": "See main page"
     },
     "Lunar Isle Bank": {
       "x": 2101,
@@ -1805,7 +1806,7 @@
       "kind": "bank",
       "page": "Neitiznot bank",
       "members": true,
-      "quest": "Fremennik Isles"
+      "quest": "The Fremennik Isles"
     },
     "Jatizso Bank": {
       "x": 2417,
@@ -1815,7 +1816,7 @@
       "kind": "bank",
       "page": "Jatizso bank",
       "members": true,
-      "quest": "Fremennik Isles"
+      "quest": "The Fremennik Isles"
     },
     "Dorgesh-Kaan Bank": {
       "x": 2702,
@@ -1834,7 +1835,8 @@
       "label": "Camelot PvP chest",
       "kind": "bank",
       "page": "PvP world",
-      "members": true
+      "members": true,
+      "needs": "a PvP world"
     },
     "Blast Furnace Bank": {
       "x": 2931,
@@ -1853,7 +1855,8 @@
       "label": "Motherlode Mine chest",
       "kind": "bank",
       "page": "Motherlode Mine",
-      "members": true
+      "members": true,
+      "needs": "Mining 30"
     },
     "Crafting Guild chest": {
       "x": 2936,
@@ -1863,7 +1866,7 @@
       "kind": "bank",
       "page": "Crafting Guild",
       "members": true,
-      "quest": "Falador Diary"
+      "needs": "Crafting 99 or Falador hard diary"
     },
     "Barbarian Outpost chest": {
       "x": 2537,
@@ -1891,7 +1894,7 @@
       "kind": "bank",
       "page": "Cooks' Guild",
       "members": true,
-      "quest": "Varrock Diary"
+      "needs": "Cooking 99 or Varrock hard diary"
     },
     "Arceuus Bank": {
       "x": 1630,
@@ -2018,7 +2021,8 @@
       "label": "Woodcutting Guild chest",
       "kind": "bank",
       "page": "Woodcutting Guild",
-      "members": true
+      "members": true,
+      "needs": "Woodcutting 60"
     },
     "Ent dungeon chest": {
       "x": 1549,
@@ -2027,7 +2031,8 @@
       "label": "Ent dungeon chest",
       "kind": "bank",
       "page": "Woodcutting Guild",
-      "members": true
+      "members": true,
+      "needs": "Woodcutting 60"
     },
     "Wintertodt chest": {
       "x": 1638,
@@ -2082,7 +2087,8 @@
       "label": "Mining Guild chest",
       "kind": "bank",
       "page": "Mining Guild",
-      "members": true
+      "members": true,
+      "needs": "Mining 60"
     },
     "Fossil Island Bank": {
       "x": 3739,
@@ -2141,7 +2147,8 @@
       "label": "Farming Guild chest",
       "kind": "bank",
       "page": "Farming Guild",
-      "members": true
+      "members": true,
+      "needs": "Farming 60"
     },
     "Farming Guild Bank": {
       "x": 1246,
@@ -2150,7 +2157,8 @@
       "label": "Farming Guild Bank",
       "kind": "bank",
       "page": "Farming Guild bank",
-      "members": true
+      "members": true,
+      "needs": "Farming 85"
     },
     "Mount Karuulm chest": {
       "x": 1321,
@@ -2269,6 +2277,15 @@
       "members": true,
       "quest": "Beneath Cursed Sands"
     },
+    "Chambers of Xeric lobby chest": {
+      "x": 3278,
+      "y": 5201,
+      "plane": 0,
+      "label": "Chambers of Xeric lobby chest",
+      "kind": "bank",
+      "page": "Chambers of Xeric",
+      "members": true
+    },
     "Daimon's Crater chests": {
       "x": 3426,
       "y": 4064,
@@ -2326,7 +2343,7 @@
       "kind": "bank",
       "page": "Fortis Colosseum",
       "members": true,
-      "quest": "Glory"
+      "needs": "2,000 Glory"
     },
     "Mage Training Arena chest": {
       "x": 3367,
@@ -2377,6 +2394,16 @@
       "members": true,
       "quest": "Children of the Sun"
     },
+    "The Darkfrost Bank": {
+      "x": 1526,
+      "y": 3293,
+      "plane": 0,
+      "label": "The Darkfrost Bank",
+      "kind": "bank",
+      "page": "The Hueycoatl",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
     "Auburnvale Bank": {
       "x": 1416,
       "y": 3353,
@@ -2397,6 +2424,16 @@
       "members": true,
       "quest": "Children of the Sun"
     },
+    "Nemus Retreat Bank": {
+      "x": 1387,
+      "y": 3311,
+      "plane": 0,
+      "label": "Nemus Retreat Bank",
+      "kind": "bank",
+      "page": "Nemus Retreat",
+      "members": true,
+      "quest": "Children of the Sun"
+    },
     "The Pandemonium bank crab": {
       "x": 3039,
       "y": 3000,
@@ -2404,7 +2441,8 @@
       "label": "The Pandemonium bank crab",
       "kind": "bank",
       "page": "The Pandemonium",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Deepfin Point chest": {
       "x": 1936,
@@ -2413,7 +2451,8 @@
       "label": "Deepfin Point chest",
       "kind": "bank",
       "page": "Deepfin Point",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "The Great Conch Bank": {
       "x": 3179,
@@ -2423,7 +2462,8 @@
       "kind": "bank",
       "page": "The Great Conch bank",
       "members": true,
-      "quest": "Troubled Tortugans"
+      "quest": "Troubled Tortugans",
+      "needs": "a boat"
     },
     "The Onyx Crest chest": {
       "x": 2985,
@@ -2432,7 +2472,8 @@
       "label": "The Onyx Crest chest",
       "kind": "bank",
       "page": "The Onyx Crest",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Charred Island chest": {
       "x": 2655,
@@ -2441,7 +2482,8 @@
       "label": "Charred Island chest",
       "kind": "bank",
       "page": "Charred Island",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Port Roberts Bank": {
       "x": 1883,
@@ -2450,7 +2492,8 @@
       "label": "Port Roberts Bank",
       "kind": "bank",
       "page": "Port Roberts bank",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Sunbleak Island chest": {
       "x": 2194,
@@ -2459,7 +2502,8 @@
       "label": "Sunbleak Island chest",
       "kind": "bank",
       "page": "Sunbleak Island",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Bank boat": {
       "x": 2280,
@@ -2468,7 +2512,8 @@
       "label": "Bank boat",
       "kind": "bank",
       "page": "Bank boat",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Buccaneers' Haven chest": {
       "x": 2097,
@@ -2477,7 +2522,8 @@
       "label": "Buccaneers' Haven chest",
       "kind": "bank",
       "page": "Buccaneers' Haven",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Deepfin Mine western chest": {
       "x": 2011,
@@ -2486,7 +2532,8 @@
       "label": "Deepfin Mine western chest",
       "kind": "bank",
       "page": "Deepfin Mine",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Deepfin Mine eastern chest": {
       "x": 2093,
@@ -2495,7 +2542,8 @@
       "label": "Deepfin Mine eastern chest",
       "kind": "bank",
       "page": "Deepfin Mine",
-      "members": true
+      "members": true,
+      "needs": "a boat"
     },
     "Red Rock chest": {
       "x": 2809,
@@ -2505,7 +2553,7 @@
       "kind": "bank",
       "page": "Red Rock",
       "members": true,
-      "quest": "The Red Reef"
+      "needs": "Partial completion of The Red Reef"
     },
     "Sangvesti Bank": {
       "x": 2581,
@@ -2515,7 +2563,7 @@
       "kind": "bank",
       "page": "Sangvesti bank",
       "members": true,
-      "quest": "The Blood Moon Rises"
+      "needs": "The Blood Moon Rises, must be built"
     },
     "Wyrmscraig chest": {
       "x": 2586,
@@ -2525,7 +2573,7 @@
       "kind": "bank",
       "page": "Wyrmscraig",
       "members": true,
-      "quest": "Fallen From Grace"
+      "needs": "Fallen From Grace, must be built"
     },
     "Lumbridge Bank": {
       "x": 3208,

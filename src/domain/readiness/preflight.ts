@@ -1,6 +1,6 @@
 import type { QuestStageLine, StagePre } from '../../types';
 import type { GearItem } from '../../services/runeliteBridge';
-import { BANKS, EXCHANGE, bankTiles, type Point } from '../travel/travel';
+import { EXCHANGE, nearestBank, type Point } from '../travel/travel';
 import { nameKey } from '../items/itemKey';
 import { usableAt, toolFamilyOf } from '../items/toolTiers';
 import { effectiveHeal, foodCarry, heldFood, allocateFoodStock } from '../player/foodStock';
@@ -80,12 +80,6 @@ const healOf = (name: string): number | null => HEALS.get(nameKey(name)) ?? null
 
 export const missingChip = (item: string): string => `⚠ Missing Item: ${item} - Turn back!`;
 
-/** Where a banked item is taken from: the banks, the Grand Exchange's bankers and Lumbridge Castle's top floor among them. */
-export const BANK_SPOTS: (Point & { label: string })[] = BANKS;
-
-/** The nearest bank, the stairs to an upstairs one counted (the plugin's Preflight.nearest weighs them the same way). */
-const nearest = <T extends Point>(from: Point, list: T[]): T | null => list.reduce<T | null>((m, c) => (!m || bankTiles(from, c) < bankTiles(from, m) ? c : m), null);
-
 /** Name whole physical bank food/notes using the same healing allocation as preparation. */
 function foodBankInstruction(p: StagePre, inp: PreflightInput): string | null {
   const food = FOODS.find(item => nameKey(item.name) === nameKey(p.item));
@@ -126,7 +120,7 @@ export function itemPreflight(line: Pick<QuestStageLine, 'pre'>, inp: PreflightI
     const base = { item: p.item, need, have, chip: missingChip(p.item) };
     const foodTake = foodBankInstruction(p, inp);
     if (foodTake || (inp.bankCurrent !== false && inp.bank && countOf([...inp.carried, ...inp.bank], p, inp.levels) >= need)) {
-      const bank = nearest(inp.from, BANK_SPOTS);
+      const bank = nearestBank(inp.from, {});
       if (bank) return { ...base, via: 'bank', target: bank, instruction: foodTake ?? `Take ${p.item} from the bank` };
     }
     if (p.at) {
@@ -136,7 +130,7 @@ export function itemPreflight(line: Pick<QuestStageLine, 'pre'>, inp: PreflightI
       };
     }
     if (!inp.bank || inp.bankCurrent === false) {
-      const bank = nearest(inp.from, BANK_SPOTS);
+      const bank = nearestBank(inp.from, {});
       if (bank) return { ...base, via: 'check-bank', target: bank, instruction: `Check your bank for ${p.item} before buying` };
     }
     return { ...base, via: 'exchange', target: EXCHANGE, instruction: `Buy ${p.item} on the Grand Exchange` };

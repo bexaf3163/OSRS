@@ -20,7 +20,8 @@ import { toolFamilyOf } from '../items/toolTiers';
 import { doseKind, needUnits } from '../items/doses';
 import { heldUnits } from '../player/heldUnits';
 import { currentLoadoutStep, loadoutPhase } from '../quests/loadoutPhase';
-import { npcSpot, type Place, nearestBank } from '../travel/stepPlaces';
+import { npcSpot, stepBank } from '../travel/stepPlaces';
+import { bankAccess, type Bank } from '../travel/banks';
 import type { PriceView } from '../market/quotes';
 import { questStepOf } from '../quests/questSteps';
 import { hrefTo } from '../pages/pages';
@@ -205,7 +206,7 @@ export function readinessOf(step: Step, ctx: ReadinessContext): StepReadiness {
   }
 
   // Items taken along (not obtained during the step) and coins.
-  const bank = nearestBank(step);
+  const bank = stepBank(step, bankAccess(state));
   const departureItems = preflightItems(currentLoadoutStep(step, state.connected ? ctx.questInstruction : null));
   const foodStock = allocateFoodStock(state, departureItems.map((it, index) => ({ ...it, key: `departure:${index}`,
     manualKey: it.id !== undefined ? `id:${it.id}` : `name:${nameKey(it.nameEn)}`, anyOf: it.alt })), levelOf(state, 'hitpoints'));
@@ -384,7 +385,7 @@ function heldAll(state: PlayerState, names: readonly string[], key: string): Pic
   return { bag: sum((p) => p.bag), noted: parts.reduce((a, p) => a + p.noted, 0), bank: sum((p) => p.bank), source };
 }
 
-function bankNav(bank: Place, step: Step, itemName: string): ReadinessAction {
+function bankNav(bank: Bank, step: Step, itemName: string): ReadinessAction {
   // The target clears itself when the item is in the bag: the arrow returns to the step.
   return { kind: 'nav', label: `To the bank: ${bank.label}`, target: { label: `${bank.label}: take ${itemName}`, x: bank.x, y: bank.y, plane: bank.plane, itemName, stepId: step.id } };
 }

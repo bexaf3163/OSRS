@@ -12,6 +12,7 @@ import { buildSnapshot } from '../economy/funding/snapshot';
 import { levelOf } from '../player/playerState';
 import { noTime, sumMinutes } from './cost';
 import { nearestBank, SERVICE } from './preparationTime';
+import { bankAccess } from '../travel/banks';
 import type { CandidateAction, Minutes, PlanningSnapshot } from './contracts';
 import { resolvePreparation } from './preparation';
 import { prerequisiteTraining } from './training';
@@ -74,7 +75,7 @@ export function createTacticalResolver(input: TacticalInput) {
   function timed(action: CandidateAction): CandidateAction {
     const at = snapshot.player.position, { walk } = input;
     if (action.time !== null || !walk || !at.known) return action;
-    const stop = action.kind === 'WITHDRAW' ? nearestBank(at.value, walk)?.bank : action.kind === 'BUY' ? action.destination : undefined, walked = stop && walk(at.value, stop);
+    const stop = action.kind === 'WITHDRAW' ? nearestBank(at.value, walk, bankAccess(snapshot.player))?.bank : action.kind === 'BUY' ? action.destination : undefined, walked = stop && walk(at.value, stop);
     return walked ? { ...action, destination: stop, time: sumMinutes([walked, SERVICE]) } : action;
   }
   function resolve(step: Step, goalId: string, ancestors: ReadonlySet<string> = new Set()): TacticalFrame {

@@ -10,7 +10,9 @@ import { purchaseCost, purchaseFees, type PurchaseFee } from '../items/purchaseC
 import { type DetourRejection, type DetourDecision, emitDecision } from './decisionLog';
 import { selectCastingStaff } from './castingStaff';
 import { NET, TELEPORTS, TRANSPORT, type CanoeStation, type CanoeType, type FairyRing, type NetNode, type Point, type SpiritTreeNet, type StopCondition, type Teleport, type TeleportItem } from './network';
+import { STAIRS_TILES_PER_FLOOR, dist, nearestBank } from './banks';
 export * from './network';
+export * from './banks';
 
 const LOCATIONS = (locationsJson as unknown as { locations: Record<string, { x: number; y: number; plane: number; label: string; kind: string; quest?: string; members?: boolean }> }).locations;
 const teleportsFor = (members: boolean | null | undefined) => (members === false ? TRANSPORT.teleports : TELEPORTS);
@@ -22,12 +24,6 @@ const heldName = (it: TeleportItem, inp: Pick<TravelInput, 'carried' | 'bank'>) 
 export const HERE_TILES = 20;
 /** Where tablets and runes are bought. */
 export const EXCHANGE: Point & { label: string } = { x: LOCATIONS['Grand Exchange'].x, y: LOCATIONS['Grand Exchange'].y, plane: 0, label: 'Grand Exchange' };
-/** The banks (free ones: a Members bank is only named by a spot): the nearest one is where a missing item is taken from. One upstairs (Lumbridge Castle's top floor) costs the climb as well. */
-export const BANKS: (Point & { label: string })[] = Object.values(LOCATIONS).filter((l) => l.kind === 'bank' && !l.quest && !l.members).map((l) => ({ x: l.x, y: l.y, plane: l.plane, label: l.label }));
-/** The stairs to a bank on an upper floor and back down, as tiles of running per floor: a straight line on the map does not see them. */
-export const STAIRS_TILES_PER_FLOOR = 15;
-/** The walk to a bank as a stop: the straight line, and the stairs between the player's floor and the bank's. */
-export const bankTiles = (from: Point, bank: Point): number => dist(from, bank) + Math.abs(bank.plane - from.plane) * STAIRS_TILES_PER_FLOOR;
 
 /** Running is 2 tiles per tick (0.6 s): that is the lower bound of the walking time. */
 export const TILES_PER_SECOND = 2 / 0.6;
@@ -48,7 +44,6 @@ export const OPPORTUNISTIC_MAX_DETOUR_TILES = 300;
 export const OPPORTUNISTIC_MAX_EXCHANGE_TILES = 500;
 export const OPPORTUNISTIC_MAX_COST = 3000;
 
-export const dist = (a: Point, b: Point): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 /** A walking leg from the player or to the target: its real route when known, else the straight line. */
 const leg = (inp: Pick<TravelInput, 'walk'>, a: Point, b: Point): number => inp.walk?.(a, b) ?? dist(a, b);
 
@@ -493,20 +488,6 @@ export function reachTiles(inp: ReachInput, to: Point, ready = readyTeleports(in
   return best;
 }
 
-/** The bank that costs the least extra walk on the way from one place to another (the straight line through it is the shortest). */
-export function bankOnRoute(from: Point, to: Point): (Point & { label: string }) | null {
-  let best: { bank: Point & { label: string }; extra: number } | null = null;
-  for (const b of BANKS) {
-    if (b.plane !== from.plane) continue;
-    const extra = dist(from, b) + dist(b, to) - dist(from, to);
-    if (!best || extra < best.extra) best = { bank: b, extra };
-  }
-  return best?.bank ?? null;
-}
-
-/** The bank nearest to a point, the stairs to an upper-floor bank counted. */
-export const nearestBank = (from: Point): (Point & { label: string }) | null =>
-  BANKS.reduce<(Point & { label: string }) | null>((m, c) => (!m || bankTiles(from, c) < bankTiles(from, m) ? c : m), null);
 const isExchangePoint = (p: Point) => dist(p, EXCHANGE) <= 6;
 
 /**
@@ -515,7 +496,7 @@ const isExchangePoint = (p: Point) => dist(p, EXCHANGE) <= 6;
  */
 function acquireFor(item: string, inp: TravelInput): Acquire | null {
   if (inp.bank?.get(nameKey(item))) {
-    const bank = nearestBank(inp.from);
+    const bank = nearestBank(inp.from, inp);
     if (bank) {
       const r = reachTiles(inp, bank);
       return { what: item, where: bank.label, point: bank, tiles: r.tiles + bank.plane * STAIRS_TILES_PER_FLOOR, cost: 0, source: 'bank', ...(r.via ? { via: r.via } : {}) };
@@ -557,7 +538,7 @@ export function prepareFor(missing: readonly NeedItem[], inp: TravelInput): { pr
   };
   for (const m of missing) {
     const qty = m.need - (m.have ?? 0);
-    const bank = m.bank !== null && m.bank >= qty ? nearestBank(inp.from) : null;
+    const bank = m.bank !== null && m.bank >= qty ? nearestBank(inp.from, inp) : null;
     if (bank) { add('withdraw', bank.label, bank, { name: m.name, qty, price: 0 }); continue; }
     const src = inp.sourceOf?.(m.name, qty) ?? null;
     if (!src) return { reject: 'no_source', what: m.name };

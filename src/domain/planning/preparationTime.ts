@@ -9,7 +9,7 @@ import { withYou, type WorldPoint } from '../player/playerState';
 import { costTrip, type TripStop } from './trip';
 import { noTime, sumMinutes } from './cost';
 import { perSpot } from './earn';
-import { BANKS, bankTiles } from '../travel/travel';
+import { banksNear, type BankAccess } from '../travel/banks';
 import { BANK_SECONDS } from '../travel/bankTrip';
 
 // shortcut: shops and the exchange reuse the bank's service seconds; replace with measured visit times (brief 10).
@@ -24,8 +24,8 @@ type Walk = (from: WorldPoint | null, to: WorldPoint) => Minutes | null;
  * and a bank with no route is skipped (S40). shortcut: only the 3 nearest by straight line and stairs are walked.
  * Banks on other floors count: upstairs in Lumbridge Castle, everything kept in a bank made the time unknown.
  */
-export function nearestBank(origin: WorldPoint, walk: Walk): { bank: WorldPoint; minutes: Minutes } | undefined {
-  return [...BANKS].sort((a, b) => bankTiles(origin, a) - bankTiles(origin, b)).slice(0, 3).flatMap(({ x, y, plane }) => {
+export function nearestBank(origin: WorldPoint, walk: Walk, who: BankAccess): { bank: WorldPoint; minutes: Minutes } | undefined {
+  return banksNear(origin, who).slice(0, 3).flatMap(({ x, y, plane }) => {
     const bank = { x, y, plane }, minutes = walk(origin, bank);
     return minutes ? [{ bank, minutes }] : [];
   }).sort((a, b) => a.minutes.typical - b.minutes.typical)[0];
@@ -35,7 +35,7 @@ export function preparationTime(
   frame: Omit<TacticalFrame, 'preparationMinutes'>, origin: WorldPoint | null,
   walk: Walk,
   gather?: (name: string, count: number, goalId?: string) => Minutes | null,
-  finish?: WorldPoint, quests: PlanningSnapshot['quests'] = {},
+  finish?: WorldPoint, quests: PlanningSnapshot['quests'] = {}, who: BankAccess = {},
 ): Minutes | null {
   const kind = frame.action?.kind;
   if (!origin || kind === 'VERIFY' || kind === 'MANUAL_WAIT') return null;
@@ -77,7 +77,7 @@ export function preparationTime(
     stops.push({ at: { x: free.x, y: free.y, plane: free.plane }, service: { component: 'prepare', time: SERVICE } });
   }
   if (banked) {
-    const near = nearestBank(origin, walk)?.bank;
+    const near = nearestBank(origin, walk, who)?.bank;
     if (!near) return null;
     // shortcut: the bank comes first and purchases follow in line order, not the shortest order; replace with an ordered trip search.
     stops.unshift({ at: { x: near.x, y: near.y, plane: near.plane }, service: { component: 'banking', time: SERVICE } });

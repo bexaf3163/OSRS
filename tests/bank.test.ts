@@ -56,7 +56,7 @@ describe('bank snapshot: what the bank holds is withdrawn, not bought', () => {
     expect(d!.actionType).toBe('WITHDRAW');
     expect(d!.text).toMatch(/^Bank: Withdraw Orange dye at /);
     expect(d!.text).not.toMatch(/Grand Exchange|Aggie|Buy/);
-    const bank = bankOnRoute(draynor, to)!;
+    const bank = bankOnRoute(draynor, to, {})!;
     expect(d!.stop).toMatchObject({ x: bank.x, y: bank.y });
   });
 

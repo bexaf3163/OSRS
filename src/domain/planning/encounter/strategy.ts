@@ -7,6 +7,7 @@ import { buildSnapshot } from '../../economy/funding/snapshot';
 import { buildBudget } from '../../economy/funding/budget';
 import { resolvePreparation } from '../preparation';
 import { preparationTime } from '../preparationTime';
+import { bankAccess } from '../../travel/banks';
 import { sumMinutes, SWITCH_THRESHOLD } from '../cost';
 import { levelOf } from '../../player/playerState';
 import { xpForLevel } from '../../player/xp';
@@ -78,7 +79,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
         active = resolveTraining(candidate.step);
         if (active.action?.kind === 'VERIFY' || active.action?.kind === 'MANUAL_WAIT') return null;
         action = active.action ?? { ...candidate.action, feasibility: 'READY' as const };
-        parts.push(spot ? preparationTime(active, origin, walk, input.gather, spot, snapshot.quests) : null);
+        parts.push(spot ? preparationTime(active, origin, walk, input.gather, spot, snapshot.quests, bankAccess(snapshot.player)) : null);
       } else parts.push(spot ? walk(from, spot) : null);
       const work = candidate.remaining && { ...candidate.remaining, fast: candidate.remaining.fast * share, typical: candidate.remaining.typical * share, slow: candidate.remaining.slow * share };
       parts.push(work);
@@ -87,7 +88,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
       from = spot;
     }
     const pricedFrame = { ...supplies, action: earning ?? supplies.action };
-    parts.push(finish ? preparationTime(pricedFrame, from, walk, input.gather, finish, snapshot.quests) : null);
+    parts.push(finish ? preparationTime(pricedFrame, from, walk, input.gather, finish, snapshot.quests, bankAccess(snapshot.player)) : null);
     const preparation = sumMinutes(parts);
     const total = sumMinutes([preparation, setup.fight]);
     const actual = active ?? supplies;

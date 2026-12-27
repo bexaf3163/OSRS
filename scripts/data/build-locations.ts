@@ -203,10 +203,12 @@ interface Entry extends WikiPoint {
   kind: Kind;
   aliases?: string[];
   page: string;
-  /** A bank that opens only after this quest: never a "nearest bank" guess, only named by a spot that needs the quest. */
+  /** A bank that opens after this quest: a "nearest bank" only once the game reports it done. */
   quest?: string;
-  /** A Members bank (the Wiki's List of banks): never a "nearest bank" guess, only named by a spot. */
+  /** A Members bank (the Wiki's List of banks): a "nearest bank" for members only. */
   members?: true;
+  /** Another condition of a Members bank (a level, a chest to build): only named by a spot, never the nearest. */
+  needs?: string;
 }
 
 const fetchFn = (url: string) => fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20_000) });
@@ -245,21 +247,25 @@ try {
   // The first run.
 }
 for (const name of failed.map((f) => f.replace(/ \(.*\)$/, ''))) if (previous[name]) out[name] = previous[name];
+/** The quest titles of the route: the bank list says "Fremennik Isles" for The Fremennik Isles. */
+const TITLES = new Set((JSON.parse(readFileSync(new URL('../../src/data/authored/steps.json', import.meta.url), 'utf8')) as { title: string }[]).map((s) => s.title));
 // Members banks from the Wiki's List of banks: the name, the {{Map}} point (or the first corner of its area) and a quest requirement.
 const banks = await fetchWikitext(fetchFn, 'List of banks').catch(() => null);
 const bankTable = banks ? wikitables(banks.text).find((t) => t.headers.some((h) => /Members/.test(h)) && t.headers.some((h) => /Requirements/.test(h))) : undefined;
 if (!bankTable) failed.push('List of banks (no table)');
-for (const [nameCell = '', mapCell = '', , , membersCell = '', reqCell = ''] of bankTable?.rows ?? []) {
+for (const [nameCell = '', mapCell = '', , releasedCell = '', membersCell = '', reqCell = ''] of bankTable?.rows ?? []) {
   const link = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/.exec(nameCell);
   const map = /\{\{Map\|([^}]*)\}\}/.exec(mapCell)?.[1];
   if (!/\{\{Members\|Yes\}\}/i.test(membersCell) || !link || !map) continue;
   const arg = (k: string) => new RegExp(`(?:^|\\|)${k}=([^|]*)`).exec(map)?.[1];
-  const corner = /\|(\d{3,5}),(\d{3,5})/.exec(`|${map}`);
+  const corner = /\|(?:x:)?(\d{3,5}),(?:y:)?(\d{3,5})/.exec(`|${map}`);
   const [x, y] = arg('x') && arg('y') ? [Number(arg('x')), Number(arg('y'))] : [Number(corner?.[1]), Number(corner?.[2])];
   const name = (link[2] ?? link[1]).trim().replace(/\u2019/g, "'").replace(/ bank$/, ' Bank');
   if (!Number.isInteger(x) || !Number.isInteger(y) || out[name]) continue;
-  const quest = /\[\[([^\]|#]+)/.exec(reqCell)?.[1];
-  out[name] = { x, y, plane: Number(arg('plane') ?? 0) || 0, label: name, kind: 'bank', page: link[1], members: true, ...(quest ? { quest } : {}) };
+  // "None", one quest, or anything else: a level, a chest to build, a PvP world.
+  const only = /^(?:Started )?\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]$/.exec(reqCell.trim())?.[1], quest = only && TITLES.has(`The ${only}`) ? `The ${only}` : only;
+  const needs = link[1] === 'PvP world' ? 'a PvP world' : /Sailing is OUT/.test(releasedCell) ? 'a boat' : quest || /^None$/i.test(reqCell.trim()) ? undefined : reqCell.replace(/\{\{SCP\|(\w+)\|(\d+)[^}]*\}\}/g, '$1 $2').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').trim();
+  out[name] = { x, y, plane: Number(arg('plane') ?? 0) || 0, label: name, kind: 'bank', page: link[1], members: true, ...(quest ? { quest } : {}), ...(needs ? { needs } : {}) };
 }
 
 // The Corsair Cove bank is usable only after The Corsair Curse (the wiki's Corsair Cove article).

@@ -3,7 +3,7 @@ import { allSteps, items } from '../../data';
 import { emptyProgress, withOwnedManual, withStep } from '../persistence/progress';
 import { oncePerQuest } from '../prep/prepRoute';
 import { contextOf, readinessOf, stepReadiness, type ReadinessInput } from './readiness';
-import { nearestBank } from '../travel/stepPlaces';
+import { stepBank } from '../travel/stepPlaces';
 import { buildPlayerState } from '../player/playerState';
 import { validate } from '../../../scripts/check/validate';
 import type { Progress, Step } from '../../types';
@@ -143,7 +143,7 @@ describe('step readiness', () => {
   });
 
   it('the nearest bank to the step — from the place dictionary', () => {
-    expect(nearestBank(step('S2-07'))?.label).toMatch(/Bank/);
+    expect(stepBank(step('S2-07'), {})?.label).toMatch(/Bank/);
   });
 
   it('check-data catches a mismatch of the requirements with the "Requirements" field and a quest not from the route', () => {
