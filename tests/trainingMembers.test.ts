@@ -24,6 +24,16 @@ describe('Members training methods from Wiki recipes', () => {
   });
 });
 
+it('names no carried weapon as something to get first', () => {
+  const stats = { ...Object.fromEntries(allLevelSkills.map((s) => [s.id, 25])), attack: 28, strength: 16, hitpoints: 19, slayer: 20 };
+  const gear = { equipment: [{ id: 0, name: 'Iron 2h sword', slot: 'weapon' }], inventory: [{ id: 1, name: 'Bronze pickaxe', count: 1 }], coins: 1_300_000, bankCoins: 0 };
+  const owned = { bankSeen: true, complete: true, items: new Map(['Iron 2h sword', 'Bronze pickaxe'].map((name) => [name.toLowerCase(), { name, carried: 1, noted: 0, bank: 0 }])) };
+  const state = buildPlayerState({ mode: 'members', connected: true, player: 'P', stats, progress: emptyProgress(), gear, questsDone: questCatalogue.map((q) => q.id), owned } as never);
+  const advice = adviseTraining({ skill: 'slayer', target: 74, state, mode: 'members', prices } as never);
+  expect(advice.others.length).toBeGreaterThan(0);
+  expect(advice.others.flatMap((v) => v.missing.map((n) => n.label))).not.toContain('Bronze pickaxe');
+});
+
 it('ensouled heads are timed by the player own kills, under the wiki limit of 220 an hour', () => {
   const heads = (level: number, weapon: string) => {
     const stats = { ...Object.fromEntries(allLevelSkills.map((s) => [s.id, level])), hitpoints: level };

@@ -219,7 +219,7 @@
                   "text": "**Quests:** Fight Arena gives 2,175 Thieving XP, level 16 at once."
                 },
                 {
-                  "text": "**Fairytale II** in full requires Thieving 40 (the route has only the start)."
+                  "text": "**Fairytale II** requires Thieving 40, but not for its start, which opens the fairy rings."
                 },
                 {
                   "text": "**Money:** the Knights of Ardougne and stealing valuables in Varlamore bring coins along with XP."
@@ -539,7 +539,7 @@
                   "text": "**Quests:** Fairytale I gives 3,500 XP, level 17 at once."
                 },
                 {
-                  "text": "**Fairytale II** in full requires Farming 49 (the route has only the start)."
+                  "text": "**Fairytale II** requires Farming 49, but not for its start, which opens the fairy rings."
                 },
                 {
                   "text": "**Herbs:** you grow herbs yourself for Herblore or to sell."

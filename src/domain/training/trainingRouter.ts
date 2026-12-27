@@ -936,7 +936,10 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
   const switched = running && top && !keep && running !== top ? ` Switched from ${running.method.name}: it is materially slower now.` : '';
   const said = (v: MethodView): MethodView => ({ ...v, reason: reasonFor(v, level) });
   const followedV = input0.followed ? views.find((v) => v.method.id === input0.followed && v !== pickV) ?? null : null;
-  const others = views.filter((v) => v !== pickV && v !== followedV).slice(0, 3).map(said);
+  const isWeapon = (name: string) => gearPieceByName(name)?.slot === 'weapon';
+  // Rates count the best weapon owned; one in the bag is not something to get first ("first: Bronze pickaxe" for Slayer tasks).
+  const others = views.filter((v) => v !== pickV && v !== followedV).slice(0, 3)
+    .map((v) => said({ ...v, missing: v.missing.filter((n) => !(isWeapon(n.label) && heldOf(state, n.label).presence === 'PRESENT')) }));
   const best = pickV;
   const quests = methodsFor(skill, methods).filter((m) => m.kind === 'quest' && m.from <= level && (m.to === null || level < m.to) && (mode === 'members' || !m.members));
   const forecast = buildPath(skill, level, target, input, best?.method ?? null, input0.methods ?? trainingMethods);
@@ -975,7 +978,6 @@ export function adviseTraining(input0: AdviceInput): TrainingAdvice {
       : afterKit !== null && afterKit < found.price ? { afterKit: Math.floor(afterKit) } : {}),
   } : null;
   // The weapon the upgrade replaces is not something to get first (a Bronze pickaxe beside "Buy a Zombie axe").
-  const isWeapon = (name: string) => gearPieceByName(name)?.slot === 'weapon';
   const shown = best && upgrade && isWeapon(upgrade.tool) ? { ...best, missing: best.missing.filter(n => !isWeapon(n.label)) } : best;
   const reason = shown ? reasonFor(shown, level, upgrade) + switched : opensLater(methodsFor(skill, methods), level, mode, state) ?? 'The training engine has no method for this skill at this level and mode yet.';
   return {
