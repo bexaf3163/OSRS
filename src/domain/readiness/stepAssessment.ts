@@ -87,7 +87,7 @@ export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: G
     // A members fight whose food does not fit heals with brews and restores instead (encounter setups' forecast).
     const heals = stepFood(step)?.heals;
     const brewed = members && heals ? estimateStepFights(step, levels, gear, undefined, quests, true) : [];
-    return safe(brewed) && fit([...tripBrews(brewed, heals!, levels.hitpoints, prayerPotions(step, brewed, levels.prayer))].map(([key, [b, r]]) => [key, b + r]));
+    return safe(brewed) && fit([...tripBrews(brewed, heals!, levels, prayerPotions(step, brewed, levels.prayer))].map(([key, [b, r]]) => [key, b + r]));
   };
   if (fits(stats)) return null;
   if (!fits(evenlyTrainedStats(stats, skills, 99, xp))) return null;

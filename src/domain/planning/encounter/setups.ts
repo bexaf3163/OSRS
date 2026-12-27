@@ -83,7 +83,7 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const brewing = members && !!authoredFood.heals && (tight || shared + prayers('') > 28 - others);
   const used = brewing ? estimateStepFights(step, stats, gear, undefined, quests, true) : fights;
   if (brewing && (used.length !== fights.length || used.some(f => f.unmodelled.length || f.cannot || f.worstHit >= stats.hitpoints))) return null;
-  const bags = brewing ? [...tripBrews(used, authoredFood.heals!, stats.hitpoints, prayerPotions(step, used, stats.prayer))] : [];
+  const bags = brewing ? [...tripBrews(used, authoredFood.heals!, stats, prayerPotions(step, used, stats.prayer))] : [];
   const bag = bags.reduce<[string, [number, number]] | undefined>((m, b) => !m || b[1][0] + b[1][1] > m[1][0] + m[1][1] ? b : m, undefined);
   const sharedBag = bags.find(([key]) => key === '')?.[1] ?? [0, 0];
   if (bag ? bags.some(([key, [b, r]]) => b + r > tripRoom(key)) || sharedBag[0] + sharedBag[1] > 28 - others : tight || shared + prayers('') > 28 - others) return null;

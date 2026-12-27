@@ -346,10 +346,11 @@ describe('the opponents of a step (combat audit, 2.66.0)', () => {
 });
 
 describe('brews', () => {
-  it('heal a bag with brews and one super restore dose for two brew doses, at one dose of drain', () => {
-    // 10 pieces of 20-heal food at 85% use is 170 Hitpoints; a dose heals ⌊87 × 15/100⌋ + 2 = 15, so 12 doses: 3 brews and 6 restore doses.
+  it('heal a bag with brews and one super restore dose for three brew doses (two from level 90), at one dose of drain', () => {
+    // 10 pieces of 20-heal food at 85% use is 170 Hitpoints; a dose heals ⌊87 × 15/100⌋ + 2 = 15, so 12 doses: 3 brews and 4 restore doses, or 6.
     const fight = { foe: { name: 'Goblin' }, food: { low: 0, mid: 0, high: 10 } } as unknown as FightEstimate;
-    expect(tripBrews([fight], 20, 87, () => 0).get('')).toEqual([3, 2]);
+    expect(tripBrews([fight], 20, { hitpoints: 87, attack: 89 }, () => 0).get('')).toEqual([3, 1]);
+    expect(tripBrews([fight], 20, { hitpoints: 87, attack: 90 }, () => 0).get('')).toEqual([3, 2]);
     expect(brewedStats({ attack: 75, strength: 1, defence: 60 })).toEqual({ attack: 66, strength: 1, defence: 60 });
   });
 

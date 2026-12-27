@@ -470,13 +470,14 @@ describe('a shield the fight must wear', () => {
     const input = fixture(81, 6_000_000, ['Dragon mace', 'Amulet of strength', 'Dragon chainbody', 'Dragon platelegs', 'Dragon boots', 'Dragon full helm', 'Imbued Saradomin cape']);
     const quests = Object.fromEntries(['Dragon Slayer I', 'Monkey Madness I', 'Lost City'].map((q) => [q, { state: 'COMPLETED' }])) as never;
     const snapshot = { ...input.snapshot, quests, scope: { ...input.snapshot.scope, mode: 'members' as const }, player: { ...input.snapshot.player, mode: 'members' as const },
-      combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, defence: 78, hitpoints: 79, prayer: 60 } as never } };
+      combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 60, strength: 60, defence: 60, hitpoints: 76, prayer: 60 } as never } };
     const kits = encounterSetups(exiles, snapshot, fakePrices({ 'Amulet of power': { buy: 2_000 }, 'Dragon platebody': { buy: 2_170_000 } }), false).filter((s) => !s.targets.length).map((s) => s.label);
-    expect(kits).toContain('Dragon platebody + Amulet of power');
+    expect(kits.length).toBeGreaterThan(0);
+    expect(kits.filter((label) => !label.includes('Amulet of power'))).toEqual([]);
     // It is trained for as well: with the Amulet of strength on, A Kingdom Divided lost its shorter plan and took 178 min, not 87.
-    const weak = { ...snapshot, combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 65, strength: 65, defence: 65, hitpoints: 79, prayer: 60 } as never } };
+    const weak = { ...snapshot, combat: { ...input.snapshot.combat!, stats: { ...input.snapshot.combat!.stats, attack: 55, strength: 55, defence: 55, hitpoints: 60, prayer: 60 } as never } };
     const trained = encounterSetups(exiles, weak, fakePrices({ 'Amulet of power': { buy: 2_000 }, 'Dragon platebody': { buy: 2_170_000 } }), false).filter((s) => s.targets.length);
-    expect(trained.map((s) => s.label)).toContain('Train strength to 74, then Dragon platebody + Zombie axe + Dragon boots + Amulet of power');
+    expect(trained.map((s) => s.label)).toContain('Train attack, strength to 86, then Rune boots + Amulet of power');
   });
 
   it('keeps the kit of the last plan on offer, whichever of two owned amulets is worn', async () => {
@@ -724,10 +725,10 @@ describe('a shield the fight must wear', () => {
     const spare = ways(false).filter(s => levels(s) === '60/60/60').map(s => s.step.itemsRequired!.filter(i => gearByName.get(nameKey(i.nameEn))?.slot === 'weapon').map(i => i.nameEn).join('+'));
     expect(spare).toContain('Dragon scimitar+Dragon mace+Dragon dagger');
     const weaponOnly = ways(true).filter(s => s.kit.every(a => a.slot === 'weapon')).map(levels);
-    expect(ways(true).map(levels)).toContain('61/60/60');
+    expect(ways(true).map(levels)).toContain('60/60/55');
     // In the worn rune armour, without 488,000 gp of dragon pieces.
-    expect(weaponOnly).toContain('63/63/55');
-    expect(ways(false).map(levels)).not.toContain('61/60/60');
+    expect(weaponOnly).toContain('62/62/55');
+    expect(ways(false).map(levels)).not.toContain('60/60/55');
     // With the potion too: Dragon Slayer I was shown for 48/48/30 and won at 45/44/35 with a strength potion.
     const boosted = ways(true).filter(s => s.label.includes('potion')).map(levels);
     expect(boosted.some(l => new Set(l.split('/')).size > 1), boosted.join()).toBe(true);

@@ -491,18 +491,18 @@ export const BREW = 'Saradomin brew(4)', RESTORE = 'Super restore(4)';
 export const brewDose = (hitpoints: number): number => Math.floor(hitpoints * 15 / 100) + 2;
 /**
  * The same bags healed with Saradomin brews instead of food `heals` a piece: a dose heals ⌊Hitpoints × 15/100⌋ + 2, four a potion, and a super
- * restore dose undoes two brew doses' drain (OSRS Wiki Saradomin brew). The restores also keep the protection prayer on (`prayers`). Per bag: [brews, restores].
+ * restore dose undoes the drain of three brew doses, from level 90 of two (OSRS Wiki Saradomin brew). The restores also keep the protection prayer on (`prayers`). Per bag: [brews, restores].
  */
-export function tripBrews(fights: readonly FightEstimate[], heals: number, hitpoints: number, prayers: (key: string) => number): Map<string, [number, number]> {
-  const dose = brewDose(hitpoints);
+export function tripBrews(fights: readonly FightEstimate[], heals: number, levels: Readonly<Record<string, number>>, prayers: (key: string) => number): Map<string, [number, number]> {
+  const dose = brewDose(levels.hitpoints!), perRestore = ['attack', 'strength', 'ranged', 'magic'].some((skill) => levels[skill]! >= 90) ? 2 : 3;
   const need = foodBags(fights, (f) => f.food.high * heals * USABLE[0], heals * USABLE[0]);
   return new Map([...need].map(([key, hp]) => {
     const doses = Math.ceil(hp / dose);
-    return [key, [Math.ceil(doses / 4), Math.max(prayers(key), Math.ceil(doses / (FIGHT_MECHANICS[key]?.brewsPerRestore ?? 2) / 4))]];
+    return [key, [Math.ceil(doses / 4), Math.max(prayers(key), Math.ceil(doses / (FIGHT_MECHANICS[key]?.brewsPerRestore ?? perRestore) / 4))]];
   }));
 }
 
-/** A brew dose drains Attack, Strength, Ranged and Magic by ⌊level × 10/100⌋ + 2; with a restore every two doses the fight averages one dose's drain. */
+/** A brew dose drains Attack, Strength, Ranged and Magic by ⌊level × 10/100⌋ + 2; with a restore every three doses the fight averages one dose's drain. */
 export function brewedStats<T extends Partial<Record<string, number>>>(stats: T): T {
   const drained = ['attack', 'strength', 'ranged', 'magic'].flatMap(k => stats[k] === undefined ? [] : [[k, Math.max(1, stats[k]! - Math.floor(stats[k]! * 10 / 100) - 2)]]);
   return { ...stats, ...Object.fromEntries(drained) };
