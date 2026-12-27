@@ -77,7 +77,14 @@ describe('source-aware quest model', () => {
     expect(steps.find(s => s.id === 'S3-04')!.requirements).toContainEqual({ type: 'skill', skill: 'mining', min: 10, when: 'during', boostable: true });
     const dragon = questCatalogue.find(q => q.id === 'Dragon Slayer I')!;
     dragon.stepIds.slice(1).forEach((id, index) => expect(steps.find(s => s.id === id)!.requires).toEqual([dragon.stepIds[index]]));
-    expect(allSteps.find(s => s.id === 'S2-12')!.requires).toContain('S2-10'); // Input remains intact for history/migration.
+    expect(allSteps.find(s => s.id === 'S5-07')!.requires).toHaveLength(4); // The input stays as it is.
+  });
+  it('names another quest as required only when the game requires it', () => {
+    const byId = new Map(questCatalogue.map(q => [q.id, q])), questOf = new Map(questCatalogue.flatMap(q => q.stepIds.map(id => [id, q.id] as const)));
+    const needs = (id: string): string[] => [id, ...byId.get(id)!.requirements.quests.flatMap(needs)];
+    const wrong = allSteps.flatMap(s => s.requires.map(r => [questOf.get(s.id), questOf.get(r)] as const)).filter(([quest, other]) => quest && other && !needs(quest).includes(other));
+    // Bone Voyage needs 100 kudos: these quests are the route's way to earn them.
+    expect([...new Set(wrong.map(([quest]) => quest))]).toEqual(['Bone Voyage']);
   });
 
   it('does not infer unstarted status from absence in completed names or invent a stage from manual route marks', () => {

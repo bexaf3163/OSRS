@@ -36,13 +36,13 @@ describe('"What to do now"', () => {
   });
 
   it('does not pick a step with an unmet dependency', () => {
-    // Everything before S2-10 is done except S1-04, which Prince Ali Rescue needs.
-    const done = allBefore('S2-10');
-    delete done['S1-04'];
+    // Everything before the first map piece is done except the start of Dragon Slayer I.
+    const done = allBefore('S5-03');
+    delete done['S5-01'];
     const p = progressWith(done);
     const qp = questPoints(f2p, p, BASE_QP);
-    expect(blockersOf(f2p.find((s) => s.id === 'S1-04')!, p, qp)).toBeNull();
-    expect(blockersOf(f2p.find((s) => s.id === 'S2-10')!, p, qp)).toEqual({ steps: ['S1-04'] });
+    expect(blockersOf(f2p.find((s) => s.id === 'S5-01')!, p, qp)).toBeNull();
+    expect(blockersOf(f2p.find((s) => s.id === 'S5-03')!, p, qp)).toEqual({ steps: ['S5-01'] });
   });
 
   it('bypasses a blocked step and takes the next available one', () => {

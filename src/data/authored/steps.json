@@ -1559,9 +1559,7 @@
     "type": "quest",
     "title": "Prince Ali Rescue",
     "qp": 3,
-    "requires": [
-      "S1-04"
-    ],
+    "requires": [],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Prince_Ali_Rescue",
     "quickGuideUrl": "https://oldschool.runescape.wiki/w/Prince_Ali_Rescue/Quick_guide",
     "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=3298,3163,0",
@@ -1800,9 +1798,7 @@
     "type": "quest",
     "title": "Goblin Diplomacy",
     "qp": 5,
-    "requires": [
-      "S2-10"
-    ],
+    "requires": [],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Goblin_Diplomacy",
     "quickGuideUrl": "https://oldschool.runescape.wiki/w/Goblin_Diplomacy/Quick_guide",
     "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2958,3512,0",
@@ -1944,9 +1940,7 @@
     "title": "Black Knights' Fortress",
     "qp": 3,
     "minQp": 12,
-    "requires": [
-      "S2-11"
-    ],
+    "requires": [],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Black_Knights'_Fortress",
     "quickGuideUrl": "https://oldschool.runescape.wiki/w/Black_Knights'_Fortress/Quick_guide",
     "mapUrl": "https://oldschool.runescape.wiki/w/World_map#/m=2960,3339,2",
@@ -26334,8 +26328,7 @@
     "requires": [
       "S9-98",
       "S9-35",
-      "S7-06",
-      "S9-121"
+      "S7-06"
     ],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Song_of_the_Elves",
