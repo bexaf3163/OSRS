@@ -17,7 +17,7 @@ import { xpForLevel } from '../../player/xp';
 import { FIGHT_MECHANICS, POTIONS } from '../../../data/fightMechanics';
 import { stepFood } from '../../player/foodStock';
 import { inFightTrip } from '../../quests/loadoutPhase';
-import { evenlyTrainedStats, fightTrainingTarget, safeTrainingLevel, trainedCombatStats } from '../../readiness/stepAssessment';
+import { evenlyTrainedStats, safeTrainingLevel, trainedCombatStats } from '../../readiness/stepAssessment';
 import type { PriceView } from '../../market/quotes';
 import type { PlanningSnapshot, Minutes } from '../contracts';
 
@@ -367,11 +367,12 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // Training on every individual armour permutation is redundant. Compare current kit, both advisor bundles and the full one
     // with the all-round amulet: once the training put on an Amulet of strength, A Kingdom Divided took 178 min instead of 87.
     if (kit.length && !kits.slice(-2).includes(kit) && kit !== kept && key !== allRoundKit) continue;
-    for (const skill of options.weapon ? [] : single) {
-      const target = fightTrainingTarget(step, stats, worn, skill, xp, members, questsDone);
-      if (!target) continue;
-      const trained = trainedCombatStats(stats, skill, target.level, xp);
-      const ready = forecast(armedAt(trained), trained, worn, kit, `Train ${skill} to ${target.level}${kit.length ? `, then ${label}` : ''}`, [target], protection, members, undefined, questsDone);
+    // Attack and Strength together win where Defence is enough: for Sins of the Father Attack alone went to 86 beside Strength 75 (11 h instead of 5).
+    for (const skills of options.weapon ? [] : [...single.map((skill) => [skill]), ...(melee.length > 2 ? [['attack', 'strength']] : [])]) {
+      const level = safeTrainingLevel(step, stats, worn, skills, xp, members, questsDone);
+      if (level === null) continue;
+      const trained = evenlyTrainedStats(stats, skills, level, xp), targets = skills.filter((skill) => stats[skill] < level).map((skill) => ({ skill, level })).sort((a, b) => stats[a.skill] - stats[b.skill]);
+      const ready = forecast(armedAt(trained), trained, worn, kit, `Train ${targets.map((t) => t.skill).join(', ')} to ${level}${kit.length ? `, then ${label}` : ''}`, targets, protection, members, undefined, questsDone);
       if (ready) result.push(ready);
     }
   }
