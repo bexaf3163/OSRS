@@ -16,7 +16,7 @@
     "preview": "vite preview",
     "test": "vitest run --project shared --project isolated --testTimeout=30000",
     "gate:f2p": "vitest run --project gate --silent=false",
-    "check-data": "node scripts/check/check-data.ts",
+    "check-data": "node scripts/check/check-data.ts && node scripts/data/build-stage-items.ts --check",
     "check-drafts": "node scripts/check/check-quest-drafts.ts",
     "check-structure": "node scripts/check/check-structure.mjs --strict",
     "verify:quick": "node scripts/check/verify-quick.mjs",

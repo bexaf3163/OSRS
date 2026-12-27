@@ -182764,21 +182764,6 @@
        }
       },
       {
-       "t": "Kill The Illusive.",
-       "s": "Kill The Illusive.",
-       "k": "killIllusive",
-       "at": [
-        1824,
-        5150,
-        2
-       ],
-       "hl": {
-        "npc": [
-         3476
-        ]
-       }
-      },
-      {
        "t": "Kill The Inadequacy.",
        "s": "Kill The Inadequacy.",
        "k": "killInadaquacy",
@@ -182820,6 +182805,21 @@
        "hl": {
         "npc": [
          3475
+        ]
+       }
+      },
+      {
+       "t": "Kill The Illusive.",
+       "s": "Kill The Illusive.",
+       "k": "killIllusive",
+       "at": [
+        1824,
+        5150,
+        2
+       ],
+       "hl": {
+        "npc": [
+         3476
         ]
        }
       }

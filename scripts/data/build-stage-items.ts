@@ -132,6 +132,10 @@ for (const step of steps) {
     .filter(item => consumed.get(step.id)?.has(nameKey(item.nameEn)) && parts.some(line => names(line, item))).map(item => nameKey(item.nameEn));
   if (Object.keys(until).length || Object.keys(foesUntil).length) quests[step.id] = { until, foesUntil, ...(portions.length ? { portions } : {}) };
 }
-writeFileSync(`${root}src/data/generated/stageItems.json`, `${JSON.stringify({ source: 'Zoinkwiz/quest-helper', quests })}\n`);
+const out = `${root}src/data/generated/stageItems.json`, text = `${JSON.stringify({ source: 'Zoinkwiz/quest-helper', quests })}\n`;
+// check-data runs this: a new item or line of a quest moves what is needed until when.
+if (process.argv.includes('--check')) {
+  if (readFileSync(out, 'utf8').replaceAll('\r\n', '\n') !== text) { console.error('src/data/generated/stageItems.json is out of date: npm run build-stage-items'); process.exit(1); }
+} else writeFileSync(out, text);
 const count = (key: 'until' | 'foesUntil') => Object.values(quests).reduce((n, q) => n + Object.keys(q[key] ?? {}).length, 0);
 console.log(`Quests: ${Object.keys(quests).length}, items: ${count('until')}, foes: ${count('foesUntil')}.`);
