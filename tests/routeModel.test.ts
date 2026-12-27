@@ -3,11 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { allSteps, stepsFor, questStagesJson as questStages } from '../src/data';
 import { alchMargin } from '../src/domain/economy/alchemy';
 import { carryoverOf, routeTrigger } from '../src/domain/prep/carryover';
-import { DAERO_SMALL, daeroAdvice } from '../src/domain/training/daero';
 import { blockersOf } from '../src/domain/quests/next-step';
 import { emptyProgress } from '../src/domain/persistence/progress';
 import { alternativesOf, PICKAXES, toolFamilyOf } from '../src/domain/items/toolTiers';
-import { xpForLevel } from '../src/domain/player/xp';
 import { stepOrRetired } from './fixtures/retiredSteps';
 
 // The route model of 2.49: dependencies, optional branches, carryover, loadouts, tool tiers, Daero, alchemy and the S3-04 rework.
@@ -108,11 +106,10 @@ describe('loadouts: a quest that changes what you may carry', () => {
     expect(s.itemsRequired!.find((i) => i.nameEn === 'Air rune')!.phase).toBe('dungeon');
   });
 
-  it('Monkey Madness I is prepared before the first step: gold bar, wool, lockpick, food, prayer, and the Daero choice', () => {
+  it('Monkey Madness I is prepared before the first step: gold bar, wool, lockpick, food and prayer', () => {
     const s = step('S9-04');
     const names = s.itemsRequired!.map((i) => i.nameEn);
     expect(names).toEqual(expect.arrayContaining(['Gold bar', 'Ball of wool', 'Lockpick']));
-    expect(s.rewardChoice).toBe('daero');
     expect(s.requirements!.some((r) => r.type === 'skill' && r.skill === 'prayer' && r.min === 43)).toBe(true);
     expect(s.loadouts!.length).toBeGreaterThanOrEqual(3);
   });
@@ -128,18 +125,7 @@ describe('tool tiers', () => {
   });
 });
 
-describe('Daero\'s training and High Level Alchemy', () => {
-  const need = xpForLevel(60);
-
-  it('Attack and Defence while 60 is far, Strength and Hitpoints when the smaller share is enough or nothing is missing', () => {
-    expect(daeroAdvice(50, xpForLevel(50)).pick).toBe('ATTACK_DEFENCE');
-    expect(daeroAdvice(undefined, undefined).pick).toBe('ATTACK_DEFENCE');
-    expect(daeroAdvice(60, undefined).pick).toBe('STRENGTH_HITPOINTS');
-    expect(daeroAdvice(58, need - DAERO_SMALL).pick).toBe('STRENGTH_HITPOINTS');
-    expect(daeroAdvice(58, need - DAERO_SMALL - 1).pick).toBe('ATTACK_DEFENCE');
-    expect(daeroAdvice(58, need - DAERO_SMALL - 1).missing).toBe(DAERO_SMALL + 1);
-  });
-
+describe('High Level Alchemy', () => {
   it('a margin is the alchemy value minus the item and the Nature rune; an unknown price is not a profit', () => {
     expect(alchMargin(1000, 700, 100)).toEqual({ profit: 200, worth: true });
     expect(alchMargin(1000, 920, 100)).toEqual({ profit: -20, worth: false });

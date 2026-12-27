@@ -10,7 +10,7 @@ import type { CommittedDecision, ObjectiveEvaluation, PlanningSnapshot, Projecti
 import type { PlanningIntent } from './intent';
 import { planIntent } from './planner';
 import { questCatalogue, questExecutionSteps, questPrerequisites, questSkillTargets, remainingQuestSteps, setAsideQuests, type QuestFact } from './catalogue';
-import { lampXp } from './lamps';
+import { lampXp } from '../quests/lamps';
 import { nameKey } from '../items/itemKey';
 import { createTacticalResolver, type TacticalInput } from './tactical';
 import { createTrainingCost, prerequisiteTraining, sideEffects } from './training';

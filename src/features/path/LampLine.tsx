@@ -1,6 +1,6 @@
 // The lamps and other XP a quest lets the player assign, with the skills the plan would put them in.
 import { questFactsJson } from '../../data';
-import { hasLampChoice, lampText, lampUseText } from '../../domain/planning/lamps';
+import { hasLampChoice, lampText, lampUseText } from '../../domain/quests/lamps';
 import { useDecision } from '../../state/decision';
 import type { Step } from '../../types';
 

@@ -33,7 +33,7 @@ import { LiveXp } from '../../../ui/LiveXp';
 import { SubStepHero, SubStepItems, useSubStep } from './SubStepHero';
 import { QuestOverview } from '../QuestOverview';
 import { overviewOf } from '../../../domain/quests/subStep';
-import { CarryNote, LoadoutsCard, RewardChoice } from '../RouteNotes';
+import { CarryNote, LoadoutsCard } from '../RouteNotes';
 import { QuestPreparation } from '../prep/QuestPreparation';
 import { TravelTip } from '../prep/TravelTip';
 import { ItemMarketPrice } from '../prep/ItemMarketPrice';
@@ -132,9 +132,9 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
           <button type="button" className="npc-name" onClick={() => openNpc(step.npc!)} title="Open in the OSRS Wiki inspector">
             {step.npc.nameEn} <Icon name="search" size={13} />
           </button>
-          <p><Inline text={step.npc.location} /></p>
+          {step.npc.location && <p><Inline text={step.npc.location} /></p>}
           <p className="npc-badges">
-            <span className="badge badge-floor">Floor: {step.npc.floor}</span>
+            {step.npc.floor && <span className="badge badge-floor">Floor: {step.npc.floor}</span>}
             {step.npc.dialogue && <span className="badge badge-dialogue">Dialogue: {step.npc.dialogue}</span>}
           </p>
         </section>
@@ -313,7 +313,6 @@ export function StepBody({ step, onDone, nextId, tab, onPrep, safetyShown = fals
             </section>
           )}
           {doneWhen}
-          <RewardChoice step={step} />
           <CarryNote step={step} />
           <StepTasks step={step} />
           {walkthrough && (quick || (sub && how)) && (

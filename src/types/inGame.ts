@@ -98,9 +98,9 @@ export interface StepPacing {
 /** The NPC or the start point of the step. */
 export interface StepNpcInfo {
   nameEn: string;
-  location: string;
+  location?: string;
   /** The floor in the British numbering: "1st floor". */
-  floor: string;
+  floor?: string;
   dialogue?: string;
   wikiUrl?: string;
 }

@@ -53,7 +53,7 @@ describe('the active sub-step', () => {
     const keli = findSubStep(ali, nav('Lady Keli: use soft clay on the key for a print'))!;
     const npc = subStepNpcInfo(ali, keli);
     expect(npc?.nameEn).toMatch(/Keli/);
-    expect(npc?.location.length).toBeGreaterThan(0);
+    expect(npc?.location).toBeTruthy();
     const furnace = findSubStep(ali, nav('Use the key print and bronze bar on a furnace'))!;
     expect(subStepNpcInfo(ali, furnace)).toBeNull();
   });

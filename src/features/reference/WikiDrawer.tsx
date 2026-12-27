@@ -324,7 +324,7 @@ function ItemView({ query, label }: { query: string | number; label?: string }) 
 function NpcView({ npc }: { npc: StepNpcInfo }) {
   const [info, setInfo] = useState<NpcInfo | null | undefined>(undefined);
   const places = usePlaceMap();
-  const here: PlaceQuery = { kind: 'npc', location: info?.location || npc.location, npc: npc.nameEn };
+  const here: PlaceQuery = { kind: 'npc', location: info?.location || npc.location || '', npc: npc.nameEn };
   useEffect(() => {
     let alive = true;
     getNpcDetail(npc.nameEn).then((d) => alive && setInfo(d)).catch(() => alive && setInfo(null));

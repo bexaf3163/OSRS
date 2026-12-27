@@ -243,8 +243,6 @@ export interface Step {
   carryover?: CarryItem[];
   /** Follow-ups and optional tasks tracked beside the step: they do not complete or block it (see StepTask). */
   tasks?: StepTask[];
-  /** A reward the player chooses at the end: the step shows which choice fits the player's current levels. */
-  rewardChoice?: 'daero';
   /**
    * The way to a Bond for an account that is not a member yet. In Members mode (membership is active) these steps are not part of the route:
    * nothing before the Members content is made to wait for them.

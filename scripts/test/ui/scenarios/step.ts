@@ -324,7 +324,31 @@ async function dragonScimitarTasks(browser: Browser) {
   await page.context().close();
 }
 
+/** Every tab of every step page renders: the Details tab went blank for 37 quests whose giver has no written location. */
+async function everyTabScenario(browser: Browser) {
+  const { page, errors } = await open(browser, 1440, { progress: progressBefore('S1-01', { gameMode: 'members' }) }, `#/step/${steps[0]!.id}`);
+  await settle(page);
+  const blank = await page.evaluate(async (ids) => {
+    const frame = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done)));
+    const out: string[] = [];
+    for (const id of ids) {
+      location.hash = `#/step/${id}`;
+      await frame();
+      for (let t = 0; t < 5; t++) {
+        const tab = document.querySelectorAll<HTMLElement>('[role=tab]')[t];
+        tab?.click();
+        await frame();
+        if (!tab || !document.querySelector('[role=tab]')) { out.push(`${id} tab ${t + 1}`); if (!document.querySelector('[role=tab]')) return out; }
+      }
+    }
+    return out;
+  }, steps.map((s) => s.id));
+  expect(!blank.length && !errors.length, `every tab of ${steps.length} step pages renders${[...blank, ...errors].slice(0, 2).map((x) => `; ${x.slice(0, 100)}`).join('')}`);
+  await page.context().close();
+}
+
 export const scenarios = {
+  'every-tab': everyTabScenario,
   'canonical-plan': (browser: Browser) => canonicalPlanScenario(browser, 1100),
   'workspace': workspaceScenarios,
   'step-s9-01': stepS901,

@@ -1,5 +1,6 @@
 // A melee training plan's future kit: what the Gear page would wear or buy at each level, as Ranged plans its bows.
 import { adviseGear, gearData, gearPieceByName, type AdvisorInput, type Levels } from '../combat/gearAdvisor';
+import { ownedTaskHead } from '../combat/combatRates';
 import { gearMarketPrices } from '../combat/gearAdvice';
 import { coinsOf, type PlayerState } from '../player/playerState';
 import type { PriceView } from '../market/quotes';
@@ -41,4 +42,10 @@ function plannedMeleeKitFresh(state: PlayerState, prices: PriceView): { type: 'i
     ...(state.quests.known ? { questsDone: new Set(state.quests.value) } : {}) });
   // The plan earns the coins for its goals, so a player with 0 gp trains in them too; unknown coins buy nothing.
   return [...advice.actions, ...advice.armour, ...(bag === null && bank === null ? [] : advice.goals)].filter((a) => a.cost !== null).map((a) => ({ type: 'item' as const, name: a.item.name, count: 1, equip: true }));
+}
+
+/** An owned black mask or slayer helmet goes on for every Slayer task (meleeNeeds), whatever helmet protects better. */
+export function withTaskHead(skill: string, state: PlayerState, kit: ReturnType<typeof plannedMeleeKitFresh>): ReturnType<typeof plannedMeleeKitFresh> {
+  const head = skill === 'slayer' ? ownedTaskHead(state) : undefined;
+  return head && (kit.length || state.equipment.head !== head) ? [...kit.filter((n) => gearPieceByName(n.name)?.slot !== 'head'), { type: 'item', name: head, count: 1, equip: true }] : kit;
 }

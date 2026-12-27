@@ -31,10 +31,10 @@ import { STYLE_GEAR } from '../combat/styleGear';
 import { heldProducts, PROCESSING } from './processingRates';
 import { canWear, gearData, gearPieceByName, levelsOf, meleeValue, ownedExtras, shootsOnly, trainsWith, type Levels } from '../combat/gearAdvisor';
 import { gearByName, isTaskHead } from '../items/gearRegistry';
-import { meleeUnlocks, plannedMeleeKit } from './meleeKit';
+import { meleeUnlocks, plannedMeleeKit, withTaskHead } from './meleeKit';
 import { EARN_CAP, pickKit } from '../combat/kitPick';
 import { methodRate, rateKeyOf, scopedMemo, scopedRateKeyOf, TIERS, type ItemScope, type RateSpot, type ModelRate, type Market } from './methodRates';
-import { combatUpgrades, meleeUnsafe, needsRate, ownedTaskHead, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
+import { combatUpgrades, meleeUnsafe, needsRate, PRAYER_POTION, rangedGoalNeeds } from '../combat/combatRates';
 import type { PriceView } from '../market/quotes';
 import { coinsPerMinute, coinTimeShare } from '../market/lootValue';
 import type { TradeRestriction } from '../market/tradeRestriction';
@@ -783,10 +783,7 @@ function stageAt(skill: string, lv: number, level: number, state: PlayerState, i
   // Melee (and Slayer, whose XP is melee damage) forecasts with the weapon and armour the Gear page would wear or buy at these levels and coins, as Ranged does with its kit.
   // Asked only where this skill unlocks a piece: between unlocks the kit bought before is carried on (state).
   // Nothing to buy keeps the worn kit: forecastEquipment's list of worn items is the kit it is given.
-  let meleeKit = [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : [];
-  // An owned black mask or slayer helmet goes on for every Slayer task (meleeNeeds), whatever helmet protects better.
-  const taskHead = skill === 'slayer' ? ownedTaskHead(projected) : undefined;
-  if (taskHead && (meleeKit.length || projected.equipment.head !== taskHead)) meleeKit = [...meleeKit.filter((n) => gearPieceByName(n.name)?.slot !== 'head'), { type: 'item', name: taskHead, count: 1, equip: true }];
+  const meleeKit = withTaskHead(skill, projected, [...MELEE_SKILLS, 'slayer'].includes(skill) && input.prices && (lv === level || meleeUnlocks(skill).has(lv)) ? plannedMeleeKit(projected, input.prices) : []);
   if (meleeKit.length) state = projected = forecastEquipment(projected, meleeKit, input.prices!);
   // Advance only this skill in a copy; other skill/quest entry proofs must still be satisfied.
   const viewsOf = (methods: readonly TrainingMethod[]): MethodView[] => withinGoalPace(goalOf(input.state, skill), methodsFor(skill, methods).filter((m) => !m.manualSetup && recommendedAt(m, lv, input.mode)).map((m) => viewMethod(m, projected, input.prices, input.restriction)).filter((v) => v.status !== 'LOCKED'), coinsPerMinute(input.prices, input.mode));
