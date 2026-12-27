@@ -296,7 +296,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     uncertainReceipts: ['Trout'], partialDelivery: false, fromStartOnly: false,
   } },
   // Fire Bolts spend runes on the jaguar and the dragon; the tools and eggs are found in Tal Teklan.
-  'Scrambled!': { revision: 15440505, flow: {
+  'Scrambled!': { revision: 15442721, flow: {
     consumes: [], receives: [], unknownItems: ['Planks', 'Nails', 'Saw', 'Hammer', 'Bowl of water', 'Damiana leaves', 'Large egg', 'Jaguar egg', 'Dragon egg'],
     uncertainReceipts: ['Trout', 'Chaos rune', 'Air rune'], partialDelivery: false, fromStartOnly: false,
   } },
@@ -627,7 +627,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: ['Steel nails'], partialDelivery: false, fromStartOnly: false,
   } },
   // Planks and nails mend the Meiyerditch way, and one Telekinetic Grab uses an air and a law rune; hammer and knife stay.
-  'Darkness of Hallowvale': { revision: 15419221, flow: {
+  'Darkness of Hallowvale': { revision: 15441808, flow: {
     consumes: [{ name: 'Plank', count: 2 }, { name: 'Steel nails', count: 8 }, { name: 'Air rune', count: 1 }, { name: 'Law rune', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
@@ -646,7 +646,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // Tuna for the cat, ores for the king (coal at Mining 2-54), ropes and split logs for the bridges; yak-hide armour and the shield stay.
-  'The Fremennik Isles': { revision: 15413385, flow: {
+  'The Fremennik Isles': { revision: 15441626, flow: {
     consumes: [{ name: 'Raw tuna', count: 1 }, { name: 'Coal', count: 7 }, { name: 'Rope', count: 8 }, { name: 'Split log', count: 8 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
@@ -676,7 +676,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
   // Vinegar, Brimhaven's fee and boats take the coins; pots, logs, the rope on the swamp hole, the ice cooler and the explosive are used up.
-  'Rag and Bone Man II': { revision: 15413780, flow: {
+  'Rag and Bone Man II': { revision: 15442462, flow: {
     consumes: [{ name: 'Coins', count: 1027 }, { name: 'Pot', count: 27 }, { name: 'Logs', count: 27 }, { name: 'Rope', count: 1 }, { name: 'Ice cooler', count: 1 }, { name: 'Fishing explosive', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false,
   } },
@@ -697,7 +697,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     consumes: [{ name: 'Tarromin potion (unf)', count: 2 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The coffin takes the planks and the cloth, the Apothecary the berries, the tree the rope; the saw, hammer, pickaxe and boots stay.
-  'Making Friends with My Arm': { revision: 15424676, flow: {
+  'Making Friends with My Arm': { revision: 15442503, flow: {
     consumes: [{ name: 'Mahogany plank', count: 5 }, { name: 'Bolt of cloth', count: 1 }, { name: 'Cadava berries', count: 1 }, { name: 'Rope', count: 1 }], receives: [],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Eblis takes the coins and supplies for the mirrors; the pot, the troll's cake and Dunstan's boots use the rest; the chest breaks lockpicks;
@@ -768,7 +768,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'Farming contracts': { revision: 15396605, flow: { consumes: [], receives: [], uncertainReceipts: ['Seed pack'], partialDelivery: false, fromStartOnly: false } },
   // Dishop Dennis hands out the seeds, compost and prayer; the cabbages are picked or harvested and the bowls are in his crates.
   // The lamp is not assigned XP.
-  'A New Leaf': { revision: 15427690, flow: { consumes: [{ name: 'Vial of water', count: 1 }], receives: [],
+  'A New Leaf': { revision: 15442452, flow: { consumes: [{ name: 'Vial of water', count: 1 }], receives: [],
     unknownItems: ['Communication cabbage', 'Prayer to Brassica', 'Perfect cabbage stew', 'Brassican sentience potion', 'Sprout spy', 'Seed of growth'],
     uncertainReceipts: ['Antique lamp'], partialDelivery: false, fromStartOnly: false } },
   // Valdez gives the robe top at the start; the other five ghosts each give one piece on the way.
@@ -776,7 +776,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     ...['Ghostly gloves', 'Ghostly boots', 'Ghostly robe (bottom)', 'Ghostly hood', 'Ghostly cloak'].map(name => ({ name, count: 1, when: 'complete' as const }))],
     unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The Sin Seer takes 40 coins for her note; the severed leg is thrown at Bouncer.
-  "The General's Shadow": { revision: 15404136, flow: { consumes: [{ name: 'Coins', count: 40 }], receives: [],
+  "The General's Shadow": { revision: 15442682, flow: { consumes: [{ name: 'Coins', count: 40 }], receives: [],
     unknownItems: ["Sin Seer's note", 'Severed leg'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Otto's lessons use up a seed, the sapling, logs for the pyre, spear and hasta, the chewed bones, two bars, the potion and
   // its roe; the bait is spent while fishing, the runes on the mithril dragons, and the spirit's pyre reward is random.
@@ -813,7 +813,7 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
     { name: 'Air rune', count: 1000 }, { name: 'Blood rune', count: 200 }, { name: 'Water rune', count: 130 }, { name: 'Earth rune', count: 100 }, { name: 'Nature rune', count: 30 }, { name: 'Law rune', count: 10 }, { name: 'Body rune', count: 10 }],
     receives: [], unknownItems: ['Mort myre fungus', 'Pink dye', 'Snapdragon seed', 'Papyrus', 'Charcoal', 'Restore potion', 'Death rune'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // The four totems take the burst runes, and the Leviathan and The Whisperer the rest.
-  'Desert Treasure II - The Fallen Empire': { revision: 15401542, flow: { consumes: [{ name: 'Death rune', count: 368 }, { name: 'Chaos rune', count: 36 }, { name: 'Fire rune', count: 2 },
+  'Desert Treasure II - The Fallen Empire': { revision: 15442338, flow: { consumes: [{ name: 'Death rune', count: 368 }, { name: 'Chaos rune', count: 36 }, { name: 'Fire rune', count: 2 },
     { name: 'Air rune', count: 13 }, { name: 'Water rune', count: 4 }, { name: 'Soul rune', count: 12 }, { name: 'Blood rune', count: 682 }],
     receives: [], unknownItems: [], uncertainReceipts: [], partialDelivery: false, fromStartOnly: false } },
   // Quest Helper lists the kit of the raid as items; the quest itself hands out what it takes.
@@ -925,6 +925,6 @@ export const REVIEWED_FLOWS: Record<string, { revision: number; flow: NonNullabl
   'The Fremennik Exiles': { revision: 15415518, flow: { consumes: [{ name: 'Keg of beer', count: 2 }, { name: 'Molten glass', count: 1 }, { name: 'Astral rune', count: 100 }, { name: 'Fremennik shield', count: 1 }],
     receives: [{ name: "V's shield", count: 1, when: 'complete' }], unknownItems: ['Pet rock', 'Lunar ore', 'Lunar bar', 'Lunar glass', 'V sigil', 'Polishing rock'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
   // The barman takes the coins and the last fight the bolts and potions.
-  'Secrets of the North': { revision: 15430818, flow: { consumes: [{ name: 'Coins', count: 100 }, { name: 'Ruby bolts (e)', count: 200 }, { name: 'Super combat potion(4)', count: 1 }, { name: 'Prayer potion(4)', count: 4 }],
+  'Secrets of the North': { revision: 15441820, flow: { consumes: [{ name: 'Coins', count: 100 }, { name: 'Ruby bolts (e)', count: 200 }, { name: 'Super combat potion(4)', count: 1 }, { name: 'Prayer potion(4)', count: 4 }],
     receives: [], unknownItems: ['Ancient map', 'Numbers note', 'Settlements note', 'Jewel shard', 'Icy key'], uncertainReceipts: [], partialDelivery: false, fromStartOnly: true } },
 };
