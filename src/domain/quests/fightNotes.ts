@@ -1,7 +1,7 @@
 // How the chosen kit fights each boss, on the quest's own line about it: "Kill the Giant Scarab. Cast Fire Blast."
 import type { Step } from '../../types';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
-import { hideName, type FightEstimate } from '../combat/fightEstimate';
+import type { FightEstimate } from '../combat/fightEstimate';
 import { SHORT_MAX, shortLine } from './shortText';
 
 const KILL = /^(kill|defeat|fight|beat|slay)/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
@@ -14,7 +14,7 @@ function notesOf({ foe, spell, ammo, protect: prayer, boosts = [], spare }: Figh
   return [
     ...(cast && !text.includes(cast) ? [`Cast ${cast}.`] : []),
     ...(ammo && !text.includes(ammo.bow) ? [`Shoot the ${ammo.bow}.`] : []),
-    ...(spare?.armour ? [`Wear ${hideName(spare.armour)}.`] : []),
+    ...(spare?.armour ? [`Wear ${spare.armour[0]!.replace(' body', '')}.`] : []),
     ...(prayers.length ? [`Use ${prayers.join(' + ')}.`] : []),
   ];
 }

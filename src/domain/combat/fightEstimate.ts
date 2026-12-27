@@ -579,14 +579,13 @@ export function withAmmunition(step: Step, stats: Parameters<typeof estimateStep
   }) };
 }
 
-export const hideName = (armour: readonly string[]) => armour[0]!.replace(' body', '');
 const sec = (s: number) => (s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60)} min`);
 
 /** "Count Draynor: about 40 s on Aggressive; you take about 5 damage (up to 12); bring 2 Trout or more." */
 export function fightLine(e: FightEstimate): string {
   if (e.cannot) return `${foeLabel(e.foe)}: ${e.cannot}.`;
   const mech = FIGHT_MECHANICS[e.foe.name];
-  const how = e.casts ? `${Math.round(e.casts.mid)} casts of ${mech?.turns?.label ?? e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)}` : `${sec(e.seconds.mid)} on ${STYLE_WORD[e.style]}${e.ammo ? ` with the ${e.ammo.bow}` : ''}${e.spare?.armour ? ` in ${hideName(e.spare.armour)}` : ''}`;
+  const how = e.casts ? `${Math.round(e.casts.mid)} casts of ${mech?.turns?.label ?? e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)}` : `${sec(e.seconds.mid)} on ${STYLE_WORD[e.style]}${e.ammo ? ` with the ${e.ammo.bow}` : ''}${e.spare?.armour ? ` in ${e.spare.armour[0]!.replace(' body', '')}` : ''}`;
   if (mech?.safespot) return `${foeLabel(e.foe)}: about ${how} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
   const dmg = `${e.protect ? `with ${e.protect} on ` : ''}you take ${e.damage.high ? `about ${Math.round(e.damage.mid)} damage (up to ${Math.ceil(e.damage.high)})` : 'no damage'}`;
   const [trip] = foodBags([e]).keys();
