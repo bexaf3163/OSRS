@@ -110,6 +110,13 @@ describe('step readiness', () => {
     expect(none.problems[0].action).toMatchObject({ href: '#/shopping' });
   });
 
+  it('asks the bank only for what the bag still lacks', () => {
+    const s = { ...step('S7-02'), questStages: undefined, itemsRequired: [{ nameEn: 'Air rune', amount: 180 }] } as Step;
+    const gear = { equipment: [], inventory: [], coins: 100_000, bankCoins: 0 };
+    const row = stepReadiness(input(s, { gear, owned: owned({ 'Air rune': { carried: 8, bank: 293 } }) })).problems.find((r) => r.item === 'Air rune')!;
+    expect(row).toMatchObject({ state: 'BANK', label: 'Air rune ×180', take: 'Air rune ×172' });
+  });
+
   it('the bank is not open — the item is "not checked", not "no"; the manual "already have" mark counts', () => {
     const s = allSteps.find((x) => x.itemsRequired?.some((i) => !i.inStep && i.wikiItemId !== undefined && i.wikiItemId !== 995))!;
     const it = s.itemsRequired!.find((i) => !i.inStep && i.wikiItemId !== undefined && i.wikiItemId !== 995)!;

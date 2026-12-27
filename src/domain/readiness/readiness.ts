@@ -62,7 +62,7 @@ export interface RequirementStatus {
   stat?: { skill: string; min: number };
   /** For an item row: the English name, by which it is searched in the bank, at the exchange and in a shop. */
   item?: string;
-  /** For an item in the bank: what to take physically when it is not the row's own name ("4 Lobster" for food listed as Salmon ×12). */
+  /** For an item in the bank: what to take when it is not the row's own name or amount ("4 Lobster" for food listed as Salmon ×12). */
   take?: string;
 }
 
@@ -277,9 +277,11 @@ export function readinessOf(step: Step, ctx: ReadinessContext): StepReadiness {
         detail: it.equip ? 'worn' : manual ? `marked "already have: ${state.manual[key]}"` : 'in the bag',
       });
     } else if (res.state === 'BANK') {
+      // Part of it is in the bag already: 172 more of 180 runes.
+      const rest = it.count - (h.bag ?? 0), part = doses === null && !it.equip && rest < it.count && rest > 0 ? `${it.nameEn}${rest > 1 ? ` ×${rest}` : ''}` : null;
       reqs.push({
         kind: 'item', label, item: it.nameEn, state: 'BANK', hard: true, source: 'game',
-        ...(it.equip && (h.bag ?? 0) > 0 ? { equip: true } : {}), ...(actual ? { take: actual } : {}),
+        ...(it.equip && (h.bag ?? 0) > 0 ? { equip: true } : {}), ...(actual ? { take: actual } : part ? { take: part } : {}),
         detail: actual ? bankTakeText(physical, !material && !tool)
           : it.equip && (h.bag ?? 0) > 0 ? 'in your bag: equip it before training'
           : h.noted > 0 ? `${h.bag ?? 0}${u} usable, ${h.noted}${u} as banknotes: unnote at a bank before use`
