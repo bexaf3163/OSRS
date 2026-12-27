@@ -9,7 +9,7 @@ import { useBridge } from '../../state/bridge';
 import { isClosed } from '../../domain/quests/next-step';
 import { formatGp } from '../../domain/prep/shopping';
 import { meleeHintApplies } from '../../domain/combat/gearAdvice';
-import { useGearAdvice } from '../../state/hooks/useGearAdvice';
+import { useGearAdvice, usePlannedKit } from '../../state/hooks/useGearAdvice';
 import { actionNav, gainText, missingText, sourceText, type GearAction, type GearAdvice } from '../../domain/combat/gearAdvisor';
 import type { Foe } from '../../types';
 import { NavigateButton } from '../../ui/NavigateButton';
@@ -90,8 +90,9 @@ export function LockedOwnedNote({ advice }: { advice: GearAdvice }) {
 
 export function GearPrompt({ step }: { step: Step }) {
   const { progress } = useStore();
+  const planned = usePlannedKit(step);
   // Cheap checks — before the analysis: it is needed only for an expanded unfinished combat step.
-  if (!meleeHintApplies(step) || !step.foes?.length || isClosed(progress, step.id) || progress.upgradeDismissedForSteps?.includes(step.id)) return null;
+  if (planned || !meleeHintApplies(step) || !step.foes?.length || isClosed(progress, step.id) || progress.upgradeDismissedForSteps?.includes(step.id)) return null;
   return <GearPromptBody step={step} />;
 }
 
@@ -185,7 +186,7 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  */
 export function GearBanner({ step }: { step: Step }) {
   const { gear } = useBridge();
-  if (!gear || !meleeHintApplies(step)) return null;
+  if (usePlannedKit(step) || !gear || !meleeHintApplies(step)) return null;
   return <GearBannerBody />;
 }
 

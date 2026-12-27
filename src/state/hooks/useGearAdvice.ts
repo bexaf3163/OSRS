@@ -6,7 +6,7 @@ import { useBridge } from '../bridge';
 import { isClosed } from '../../domain/quests/next-step';
 import { questCatalogue } from '../../domain/planning/catalogue';
 import { usePriceView } from './usePriceView';
-import { usePlanWindow } from '../decision';
+import { useDecision, usePlanWindow } from '../decision';
 import { adviseGear, routeNeeds, stepFoes, type AdvisorInput, type GearAdvice } from '../../domain/combat/gearAdvisor';
 import { gearMarketPrices, fightStepFor, gearQuestEvidence, meleeHintApplies } from '../../domain/combat/gearAdvice';
 
@@ -19,6 +19,12 @@ export interface GearAdviceView {
   pricesReady: boolean;
   pricesFailed: boolean;
 }
+
+/** The plan compared whole kits for this fight or for the training before it: another weapon beside its choice would contradict it. */
+export const usePlannedKit = (step?: Step | null): boolean => {
+  const action = useDecision()?.activeAction;
+  return Boolean(step && action?.kit && (action.stepId === step.id || action.executionStep?.id === step.id));
+};
 
 export function useGearAdvice(step?: Step | null, opts: { reserve?: number; reserveUnknown?: boolean; strictContext?: boolean } = {}): GearAdviceView {
   const { progress, mode, steps } = useStore();
