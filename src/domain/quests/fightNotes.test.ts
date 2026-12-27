@@ -20,6 +20,11 @@ it('the line about a boss names the spell, the bow and the prayer of the chosen 
   // Her line names the protection prayers already.
   const prayed = lines(withFightNotes(stepById.get('S9-77')!, [fight('Giant Scarab', { protect: 'Protect from Missiles', boosts: ['Eagle Eye'] })]));
   expect(prayed.some((t) => t.endsWith('from range. Use Eagle Eye.'))).toBe(true);
+  // Galvek only throws a fireball on the dragons' line, and two bosses with different prayers are named.
+  const dragons = lines(withFightNotes(stepById.get('S9-160')!, [fight('Brutal red dragon (Dragon Slayer II)', { protect: 'Protect from Magic' }), fight('Galvek', { protect: 'Protect from Missiles' })]));
+  expect(dragons.filter((t) => t.includes('Occasionally Galvek') && t.endsWith('Use Protect from Magic.'))).toHaveLength(1);
+  const two = lines(withFightNotes(stepById.get('S9-165')!, [fight('The Maiden of Sugadinti', { boosts: ['Piety'], protect: 'Protect from Magic' }), fight('Nylocas Vasilias', { protect: 'Protect from Melee' })]));
+  expect(two.find((t) => t.includes('Vasilias'))).toMatch(/The Maiden of Sugadinti: use Protect from Magic \+ Piety\. Nylocas Vasilias: use Protect from Melee\.$/);
   // A plain melee fight changes nothing.
   const step = stepById.get('S9-77')!;
   expect(lines(withFightNotes(step, [fight('Giant Scarab', {})]))).toEqual(lines(step));
