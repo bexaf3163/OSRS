@@ -259,11 +259,13 @@ const needFrom = (have: boolean | null, bankSeen: boolean): boolean | null => (h
 
 const membersNeed = (members: boolean | null | undefined): Need => ({ text: 'a members account', ok: members === undefined ? null : members });
 
-/** A stop whose quest the game reports as not done: never part of a way. */
-const closed = (inp: TravelInput, c: StopCondition) => Boolean(c.quest && questNeed(inp, c.quest).ok === false);
-function stopNeeds(inp: TravelInput, name: string, c: StopCondition): Need[] {
+type QuestsDone = Pick<TravelInput, 'questsDone'>;
+const proven = (inp: QuestsDone, c: StopCondition) => !c.proof || c.proof.some((q) => inp.questsDone?.includes(q));
+/** A stop whose quest is not done, or whose land no finished quest shows as visited: never part of a way. The first trip there has its own way. */
+const closed = (inp: QuestsDone, c: StopCondition) => Boolean(inp.questsDone && ((c.quest && !inp.questsDone.includes(c.quest)) || !proven(inp, c)));
+function stopNeeds(inp: QuestsDone, name: string, c: StopCondition): Need[] {
   const quest = c.quest ? [questNeed(inp, c.quest)] : [];
-  if (c.proof) return [...quest, { text: `${name}: ${c.note}`, ok: c.proof.some((q) => inp.questsDone?.includes(q)) || null }];
+  if (c.proof) return [...quest, { text: `${name}: ${c.note}`, ok: proven(inp, c) || null }];
   return quest.length || !c.note ? quest : [{ text: `${name}: ${c.note}`, ok: null }];
 }
 /** A fairy ring pair: the nearest ring to the player and the ring nearest to the target (surface rings only: a straight line says nothing underground). */
@@ -279,11 +281,12 @@ function fairyOption(inp: TravelInput): TravelOption | null {
   }
   if (!best) return null;
   const { a, b } = best;
-  const staff = inp.carried ? count(inp.carried, ['Dramen staff', 'Lunar staff']) > 0 : null;
+  const staves = ['Dramen staff', 'Lunar staff'], held = inp.carried ? count(inp.carried, staves) : null;
+  const staff = staves.find((n) => inp.bank?.get(nameKey(n))) ?? staves[0];
   const needs: Need[] = [
     membersNeed(inp.members),
     { text: 'Fairytale II - Cure a Queen started (the Fairy Godfather)', ok: inp.fairyRings === true ? true : null },
-    { text: 'a dramen or lunar staff worn or in the bag (not needed after the elite Lumbridge diary)', ok: needFrom(staff, inp.bankSeen) },
+    { text: 'a dramen or lunar staff worn or in the bag (not needed after the elite Lumbridge diary)', ok: needFrom(held === null ? null : held > 0, inp.bankSeen), item: { name: staff, need: 1, have: held, bank: bankOf(inp, staff) } },
   ];
   for (const r of [a, b]) needs.push(...stopNeeds(inp, `ring ${r.code}`, r));
   const locked = needs.some((n) => n.ok === false);
@@ -461,14 +464,14 @@ export function readyTeleports(inp: Omit<ReachInput, 'from'>): { via: string; de
   // The Home Teleport is a teleport like the others, but its cooldown and the long cast make it a poor shortcut: it is left out of the reach.
   // Unknown charges cannot establish a usable shortcut, even when the book itself is carried.
   const ready = teleportsFor(inp.members).filter((t) => t.kind !== 'home' && teleportNeeds(t, inp as TravelInput).availability === 'ready').map((t) => ({ via: t.name, dest: t.dest }));
-  const open = (quest: string | undefined) => !quest || inp.questsDone?.includes(quest);
+  const open = (c: StopCondition) => (!c.quest || inp.questsDone?.includes(c.quest)) && proven(inp, c);
   if (inp.carried && inp.members === true) {
     for (const tb of NET.tablets) {
       const spell = TELEPORTS.find((t) => t.id === tb.spell);
-      if (spell && open(spell.quest) && count(inp.carried, [tb.item]) > 0) ready.push({ via: `${tb.item} tablet`, dest: spell.dest });
+      if (spell && open(spell) && count(inp.carried, [tb.item]) > 0) ready.push({ via: `${tb.item} tablet`, dest: spell.dest });
     }
     for (const it of NET.items) if (count(inp.carried, it.names) > 0) {
-      for (const dest of it.dests) if (open(dest.quest)) ready.push({ via: heldName(it, inp as TravelInput), dest });
+      for (const dest of it.dests) if (open(dest)) ready.push({ via: heldName(it, inp as TravelInput), dest });
     }
   }
   return ready;
@@ -623,12 +626,12 @@ function withPreparation(o: TravelOption, inp: TravelInput, direct: number, rest
  */
 function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
   const out: TravelOption[] = [];
-  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; charges?: Teleport['charges']; quest?: string }[] = [];
+  const entries: { id: string; item: string; title: string; dest: Teleport['dest']; note?: string; plain: boolean; charges?: Teleport['charges']; stop?: StopCondition }[] = [];
   // Teleport tablets are members' items (the wiki's item cards): on a known free-to-play account they are not offered, in the bag or to buy.
   for (const tb of inp.members === false ? [] : NET.tablets) {
     const spell = TELEPORTS.find((t) => t.id === tb.spell);
     // Breaking a tablet needs the quest of its spell.
-    if (spell && !(spell.quest && questNeed(inp, spell.quest).ok === false)) entries.push({ id: tb.id, item: tb.item, title: `${tb.item} tablet`, dest: spell.dest, plain: true, ...(spell.quest ? { quest: spell.quest } : {}) });
+    if (spell && !closed(inp, { quest: spell.quest })) entries.push({ id: tb.id, item: tb.item, title: `${tb.item} tablet`, dest: spell.dest, plain: true, stop: { quest: spell.quest } });
   }
   for (const t of TRANSPORT.teleports) {
     if (t.kind === 'item' && t.items?.length) entries.push({ id: t.id, item: t.items[0], title: t.name, dest: t.dest, plain: false, ...(t.note ? { note: t.note } : {}), ...(t.charges ? { charges: t.charges } : {}) });
@@ -637,12 +640,12 @@ function itemTeleportOptions(inp: TravelInput, direct: number): TravelOption[] {
   for (const it of inp.members === false ? [] : NET.items) {
     const item = heldName(it, inp);
     if (!it.traded && !(inp.carried && count(inp.carried, [item]) > 0) && !inp.bank?.get(nameKey(item))) continue;
-    const dest = it.dests.filter((d) => !d.quest || questNeed(inp, d.quest).ok !== false).sort((a, b) => leg(inp, a, inp.to) - leg(inp, b, inp.to))[0];
-    if (dest) entries.push({ id: it.id, item, title: `${item} → ${dest.label}`, dest, plain: true, ...(dest.quest ? { quest: dest.quest } : {}) });
+    const dest = it.dests.filter((d) => !closed(inp, d)).sort((a, b) => leg(inp, a, inp.to) - leg(inp, b, inp.to))[0];
+    if (dest) entries.push({ id: it.id, item, title: `${item} → ${dest.label}`, dest, plain: true, stop: dest });
   }
   for (const e of entries) {
     const tail = leg(inp, e.dest, inp.to);
-    const quest = e.quest ? [questNeed(inp, e.quest)] : [];
+    const quest = e.stop ? stopNeeds(inp, e.dest.label, e.stop) : [];
     const carried = inp.carried ? count(inp.carried, [e.item]) > 0 : null;
     if (carried === true) {
       // The Chronicle in the bag is already in the plain teleport list.
@@ -837,7 +840,7 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   // Boats: pier to pier for 30 coins.
   for (const b of TRANSPORT.boats) {
     const quest = b.quest ? questNeed(inp, b.quest) : null;
-    if (quest && (inp.members === false || quest.ok === false)) continue;
+    if ((quest || b.members) && (inp.members === false || quest?.ok === false)) continue;
     const tiles = leg(inp, inp.from, b.from) + leg(inp, b.to, inp.to);
     const coins = inp.carried ? count(inp.carried, ['Coins']) : null;
     const ok = b.cost <= 0 ? true : coins === null ? null : coins >= b.cost ? true : inp.bankSeen ? false : null;
@@ -866,7 +869,12 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   // Fairy rings and charter ships (members), and the tablets that may have to be fetched first.
   // On a known free-to-play account the members-only ways are left out: they are noise there, not "not yet".
   const fairy = inp.members === false || inp.fairyRings === false ? null : fairyOption(inp);
-  if (fairy) out.push(fairy);
+  if (fairy) {
+    out.push(fairy);
+    // The staff is in the bank: the same rings after a stop there.
+    const prepared = withPreparation(fairy, inp, direct, (from) => ({ legs: fairy.legs, tiles: dist(from, fairy.go!) + fairy.legs[2].tiles }));
+    if (prepared) out.push(prepared);
+  }
   const charter = inp.members === false ? null : charterOption(inp);
   if (charter) out.push(charter);
   for (const net of [stopsOption(inp, TRANSPORT.spiritTrees, 'spirit-tree', 'Spirit tree'), stopsOption(inp, NET.quetzals, 'quetzal', 'Quetzal')]) if (net) out.push(net);

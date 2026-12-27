@@ -315,6 +315,60 @@
       "cost": 0,
       "quest": "Bone Voyage",
       "note": "Free: pick Quick-Travel on the Barge guard."
+    },
+    {
+      "id": "varlamore-quetzal",
+      "name": "Quetzal: Varrock to Civitas illa Fortis",
+      "from": { "x": 3281, "y": 3413, "plane": 0, "label": "the quetzal outside Varrock's east gate (Regulus Cento)" },
+      "to": { "x": 1700, "y": 3143, "plane": 0, "label": "Civitas illa Fortis" },
+      "cost": 0,
+      "quest": "Children of the Sun",
+      "note": "Free: talk to Regulus Cento. The first trip to Varlamore has to go this way. OSRS Wiki Regulus Cento, checked 2026-12-27."
+    },
+    {
+      "id": "varrock-quetzal",
+      "name": "Quetzal: Civitas illa Fortis to Varrock",
+      "from": { "x": 1700, "y": 3143, "plane": 0, "label": "the quetzal south-east of the Sunrise Palace (Regulus Cento)" },
+      "to": { "x": 3281, "y": 3413, "plane": 0, "label": "Varrock's east gate" },
+      "cost": 0,
+      "quest": "Children of the Sun",
+      "note": "Free: talk to Regulus Cento."
+    },
+    {
+      "id": "kourend-ship",
+      "name": "Boat: Port Sarim to Port Piscarilius",
+      "from": { "x": 3054, "y": 3245, "plane": 0, "label": "Veos' ship south of the Rusty Anchor in Port Sarim (Veos)" },
+      "to": { "x": 1824, "y": 3690, "plane": 0, "label": "Port Piscarilius in Great Kourend" },
+      "cost": 0,
+      "members": true,
+      "note": "Free. After A Kingdom Divided, talk to Cabin Boy Herbert. The first trip to Great Kourend has to go this way. OSRS Wiki Veos, checked 2026-12-27."
+    },
+    {
+      "id": "lands-end-ship",
+      "name": "Boat: Port Sarim to Land's End",
+      "from": { "x": 3054, "y": 3245, "plane": 0, "label": "Veos' ship south of the Rusty Anchor in Port Sarim (Veos)" },
+      "to": { "x": 1505, "y": 3401, "plane": 0, "label": "Land's End in Great Kourend" },
+      "cost": 0,
+      "members": true,
+      "note": "Free. After A Kingdom Divided, talk to Cabin Boy Herbert."
+    },
+    {
+      "id": "piscarilius-ship",
+      "name": "Boat: Port Piscarilius to Port Sarim",
+      "from": { "x": 1824, "y": 3690, "plane": 0, "label": "the ship at Port Piscarilius (Veos)" },
+      "to": { "x": 3054, "y": 3245, "plane": 0, "label": "Port Sarim" },
+      "cost": 0,
+      "members": true,
+      "note": "Free. After A Kingdom Divided, talk to Cabin Boy Herbert."
+    },
+    {
+      "id": "lands-end-return",
+      "name": "Boat: Land's End to Port Sarim",
+      "from": { "x": 1505, "y": 3401, "plane": 0, "label": "the ship at Land's End (Captain Magoro)" },
+      "to": { "x": 3054, "y": 3245, "plane": 0, "label": "Port Sarim" },
+      "cost": 0,
+      "members": true,
+      "note": "Free: talk to Captain Magoro."
     }
   ],
   "dougne": {

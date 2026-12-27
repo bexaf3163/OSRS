@@ -96,13 +96,32 @@ describe('what a stop needs', () => {
 
   it('reads the quests of a ring, and a first visit from the quests of that land', () => {
     expect(find(run({ ...varlamore, questsDone: ['Children of the Sun', 'Perilous Moons'] }), 'fairy')).toMatchObject({ availability: 'ready', title: 'Fairy ring DKR → AJP' });
-    expect(find(run({ ...varlamore, questsDone: ['Children of the Sun'] }), 'fairy')!.availability).toBe('maybe');
-    expect(find(run({ ...varlamore, questsDone: [] }), 'fairy')!.title).not.toContain('AJP');
+    expect(find(run({ ...varlamore }), 'fairy')).toMatchObject({ availability: 'maybe', title: 'Fairy ring DKR → AJP' });
+    for (const questsDone of [['Children of the Sun'], []]) expect(find(run({ ...varlamore, questsDone }), 'fairy')?.title ?? '').not.toContain('AJP');
+  });
+
+  it('takes the staff of the rings from the bank first', () => {
+    const o = run({ from: at(3165, 3485), to: at(1645, 3860), members: true, fairyRings: true, carried: [], bankSeen: true, bank: new Map([[nameKey('Dramen staff'), 1]]), questsDone: ['Client of Kourend'] });
+    expect(find(o, 'fairy')!.availability).toBe('locked');
+    expect(recommendedTransport(o)).toMatchObject({ type: 'fairy_ring', prepare: { withdraw: [{ name: 'Dramen staff', quantity: 1 }] } });
+  });
+
+  it('flies from Varrock to Varlamore after Children of the Sun', () => {
+    const fly = (questsDone: string[]) => recommendedTransport(run({ from: at(3253, 3420), to: at(1690, 3140), members: true, carried: [], bankSeen: true, questsDone }));
+    expect(fly(['Children of the Sun'])).toMatchObject({ interactionName: 'Regulus Cento', chip: expect.stringContaining('Quetzal: talk to Regulus Cento') });
+    expect(fly([])?.interactionName).not.toBe('Regulus Cento');
   });
 
   it('prefers a ready way, but not one that leaves a far longer walk', () => {
-    const quests = ['Tree Gnome Village', 'The Grand Tree', 'Children of the Sun'];
-    expect(recommendedTransport(run({ ...varlamore, from: at(3165, 3485), questsDone: quests }))!.type).toBe('fairy_ring');
+    const o = run({ from: at(3165, 3485), to: at(1645, 3860), members: true, carried: bag(['Dramen staff', 1]), questsDone: ['Tree Gnome Village', 'The Grand Tree', 'Client of Kourend'] });
+    expect([find(o, 'spirit-tree')!.availability, find(o, 'fairy')!.availability]).toEqual(['ready', 'maybe']);
+    expect(recommendedTransport(o)!.type).toBe('fairy_ring');
+  });
+
+  it('sails to Kourend with Veos first, and never by a stop that needs an earlier visit', () => {
+    const o = run({ from: at(3165, 3485), to: at(1826, 3690), members: true, carried: bag(['Coins', 9000], ['Games necklace(8)', 1], ['Skills necklace(4)', 1]), questsDone: ['X Marks the Spot'] });
+    expect(recommendedTransport(o)).toMatchObject({ type: 'ferry', interactionName: 'Veos' });
+    expect(o.filter((x) => /necklace|charter/.test(x.id) && /Wintertodt|Farming|Woodcutting|Piscarilius/.test(x.title))).toEqual([]);
   });
 });
 

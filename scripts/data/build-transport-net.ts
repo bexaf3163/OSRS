@@ -37,7 +37,8 @@ const VISITS: [RegExp, string[]][] = [
 ];
 function condition(note: string): Condition {
   const quest = /^(?:Requires (?:completion of )?(?:the )?|Completion of |.*after completion of )((?!partial|having|visiting)[A-Z].*?)(?: quest)?(?: is required.*)?\.?$/.exec(note)?.[1];
-  const proof = VISITS.find(([land]) => land.test(note))?.[1];
+  // A place only a ship of one's own reaches (Port Roberts) has no proof, so it stays closed.
+  const proof = VISITS.find(([land]) => land.test(note))?.[1] ?? (/visit/.test(note) ? [] : undefined);
   return { note, ...(quest ? { quest } : {}), ...(proof ? { proof } : {}) };
 }
 
@@ -134,7 +135,7 @@ async function itemOf(page: string, skipped: string[]) {
     const label = plain(t.name ?? ''), note = t.note ?? '', y = num(t.y);
     const quest = /(?:completion of|completing|Once)\s+\[\[([^\]|]+)/.exec(note)?.[1];
     if (y > 4200 || /unlocked (?:after|by) using|Unlocked upon/.test(note)) { skipped.push(`${page}: ${label}`); continue; }
-    dests.push({ x: num(t.x), y, plane: 0, label, ...(quest ? { quest } : {}) });
+    dests.push({ x: num(t.x), y, plane: 0, label, ...(quest ? { quest } : {}), ...(num(t.x) < 1950 ? { note: 'Requires a first visit to Great Kourend', proof: VISITS[0][1] } : {}) });
   }
   const at = dests.length ? null : mapPoint(text);
   if (at) dests.push({ ...at, label: 'Port Phasmatys' });

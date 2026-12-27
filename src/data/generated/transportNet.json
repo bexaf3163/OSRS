@@ -326,6 +326,7 @@
    "y": 2447,
    "place": "The Great Conch",
    "note": "The player must have visited The Great Conch at least once to access this fairy ring.",
+   "proof": [],
    "underground": false
   },
   {
@@ -578,7 +579,8 @@
     "name": "Deepfin Point",
     "x": 1944,
     "y": 2751,
-    "note": "Requires visiting Deepfin Point"
+    "note": "Requires visiting Deepfin Point",
+    "proof": []
    },
    {
     "id": "land-s-end",
@@ -651,7 +653,8 @@
     "name": "Port Roberts",
     "x": 1871,
     "y": 3314,
-    "note": "Requires visiting Port Roberts"
+    "note": "Requires visiting Port Roberts",
+    "proof": []
    },
    {
     "id": "port-sarim",
@@ -710,14 +713,16 @@
     "name": "The Pandemonium",
     "x": 3060,
     "y": 3000,
-    "note": "Requires visiting The Pandemonium"
+    "note": "Requires visiting The Pandemonium",
+    "proof": []
    },
    {
     "id": "the-summer-shore",
     "name": "The Summer Shore",
     "x": 3187,
     "y": 2365,
-    "note": "Requires visiting The Summer Shore"
+    "note": "Requires visiting The Summer Shore",
+    "proof": []
    },
    {
     "id": "red-rock",
@@ -1408,7 +1413,19 @@
      "x": 1631,
      "y": 3940,
      "plane": 0,
-     "label": "Wintertodt Camp"
+     "label": "Wintertodt Camp",
+     "note": "Requires a first visit to Great Kourend",
+     "proof": [
+      "Client of Kourend",
+      "The Depths of Despair",
+      "The Queen of Thieves",
+      "Tale of the Righteous",
+      "The Forsaken Tower",
+      "The Ascent of Arceuus",
+      "Getting Ahead",
+      "The Garden of Death",
+      "A Kingdom Divided"
+     ]
     }
    ]
   },
@@ -1522,13 +1539,37 @@
      "x": 1662,
      "y": 3505,
      "plane": 0,
-     "label": "Woodcutting Guild"
+     "label": "Woodcutting Guild",
+     "note": "Requires a first visit to Great Kourend",
+     "proof": [
+      "Client of Kourend",
+      "The Depths of Despair",
+      "The Queen of Thieves",
+      "Tale of the Righteous",
+      "The Forsaken Tower",
+      "The Ascent of Arceuus",
+      "Getting Ahead",
+      "The Garden of Death",
+      "A Kingdom Divided"
+     ]
     },
     {
      "x": 1248,
      "y": 3719,
      "plane": 0,
-     "label": "Farming Guild"
+     "label": "Farming Guild",
+     "note": "Requires a first visit to Great Kourend",
+     "proof": [
+      "Client of Kourend",
+      "The Depths of Despair",
+      "The Queen of Thieves",
+      "Tale of the Righteous",
+      "The Forsaken Tower",
+      "The Ascent of Arceuus",
+      "Getting Ahead",
+      "The Garden of Death",
+      "A Kingdom Divided"
+     ]
     }
    ]
   },

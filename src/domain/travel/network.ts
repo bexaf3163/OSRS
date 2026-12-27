@@ -22,7 +22,7 @@ export interface Teleport {
   quest?: string;
 }
 /** A teleport item (a ring, a necklace, a quest reward): its names, the most charges first, and where it lands. */
-export interface TeleportItem { id: string; names: string[]; traded: boolean; dests: (Point & { label: string; quest?: string })[] }
+export interface TeleportItem { id: string; names: string[]; traded: boolean; dests: (Point & StopCondition & { label: string })[] }
 
 export interface CanoeStation { id: string; name: string; x: number; y: number; plane: number; wakaOnly?: boolean; /** The station attendant (River Dougne). */ npc?: string }
 
@@ -56,7 +56,7 @@ export interface CowbellWay {
 export interface CanoeType { name: string; level: number; stops: number }
 
 /** A ferry or a boat from pier to pier. needs: what the wiki says must be true first (a quest started), listed as "not checked" because the app cannot read it. */
-export interface Boat { id: string; name: string; from: Point & { label: string }; to: Point & { label: string }; cost: number; note?: string; needs?: string[]; /** The Members quest that opens it. */ quest?: string }
+export interface Boat { id: string; name: string; from: Point & { label: string }; to: Point & { label: string }; cost: number; note?: string; needs?: string[]; /** The Members quest that opens it. */ quest?: string; members?: true }
 
 /**
  * A teleport that exists once, from a person: walk to them, talk, arrive. Whether the player already used it is not in the game's data, so it is a
@@ -91,7 +91,7 @@ export const TRANSPORT = transportJson as unknown as {
 };
 
 /** What a stop needs: a completed quest, and a first visit to its land, which any of the `proof` quests shows. Only a note: the player checks it. */
-export interface StopCondition { note: string; quest?: string; proof?: string[] }
+export interface StopCondition { note?: string; quest?: string; proof?: string[] }
 export interface FairyRing extends StopCondition { code: string; x: number; y: number; place: string; underground: boolean }
 export interface CharterPort extends StopCondition { id: string; name: string; x: number; y: number }
 export interface Tablet { id: string; item: string; spell: string }

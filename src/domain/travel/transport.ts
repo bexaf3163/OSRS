@@ -237,9 +237,9 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
   }
   const boat = TRANSPORT.boats.find((b) => b.id === id);
   if (boat) {
-    const npc = npcsIn(boat.from.label)[0];
+    const npc = npcsIn(boat.from.label)[0], kind = boat.name.startsWith('Boat') ? 'Ferry' : boat.name.split(':')[0];
     const to = placeOf(boat.to.label);
-    return finish({ type: 'ferry', destination: boat.to.label, ...(npc ? { interactionName: npc } : {}), tile: boat.from, text: `${boat.name} ${tail}`, chip: chipOf(npc ? `Ferry: talk to ${npc} → ${to}` : `Ferry → ${to}`) }, npc ? `Ferry: talk to ${npc} → ${to}` : `Ferry → ${to}`, `The ferry to ${to}`);
+    return finish({ type: 'ferry', destination: boat.to.label, ...(npc ? { interactionName: npc } : {}), tile: boat.from, text: `${boat.name} ${tail}`, chip: chipOf(npc ? `${kind}: talk to ${npc} → ${to}` : `${kind} → ${to}`) }, npc ? `${kind}: talk to ${npc} → ${to}` : `${kind} → ${to}`, `The ${kind.toLowerCase()} to ${to}`);
   }
   const once = TRANSPORT.oneTime?.find((w) => w.id === id);
   if (once) {

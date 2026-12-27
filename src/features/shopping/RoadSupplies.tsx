@@ -66,7 +66,7 @@ export function RoadSupplies({ steps, from = null, locate = false, heading, quie
       <h3 className="subhead">{heading}</h3>
       <p className="small">
         {plan.uses.map((u) => `${u.way} ×${u.count}`).join(', ')} save <strong>{savedText(plan.savedTiles)}</strong> over {plan.steps} {plan.steps === 1 ? 'step' : 'steps'}
-        {' '}(counted only where a teleport beats walking and the canoe by a clear margin).
+        {' '}(counted only where a teleport clearly beats every other way).
       </p>
       <ul className="travel-list">
         {plan.items.map((i) => (
