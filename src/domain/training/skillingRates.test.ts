@@ -94,7 +94,7 @@ describe('Members gathering through the shared resource model', () => {
   });
 
   it('rates a held tier without its own rates as the best modelled tier its level allows, never a Bronze axe', () => {
-    // The plan buys a Crystal axe at 71: a null rate there dropped teaks for willows at 75.
+    // No rate for a held tier dropped teaks for willows at 75.
     const s = stateOf({ woodcutting: 75, attack: 60 }, { 'Infernal axe': [1, 0] }, 'members');
     const dragon = stateOf({ woodcutting: 75, attack: 60 }, { 'Dragon axe': [1, 0] }, 'members');
     const rate = gatherRate(method('wc-teak'), 'woodcutting', s);

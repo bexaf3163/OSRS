@@ -18,8 +18,9 @@ export interface Stage {
   changes: string[];
 }
 
-/** Special and cosmetic tiers that are not the next upgrade (a gilded pickaxe works as a rune one). */
-const SIDE_TIER = /^(gilded|3rd age|infernal) /i;
+/** Special and cosmetic tiers that are not the next upgrade: a gilded pickaxe works as a rune one, and a crystal one
+ * cannot be bought (Song of the Elves and a Gauntlet seed). */
+const SIDE_TIER = /^(gilded|3rd age|infernal|crystal) /i;
 
 /** The best axe or pickaxe the level allows (members tiers only on a members account); null for other skills. */
 export function toolTierAt(skill: string, level: number, mode: GameMode): string | null {
