@@ -10,7 +10,7 @@ import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step, StepItemRequirement } from '../../types';
 import { attacksToKill, boltCounts, chainDamage, COMBAT_FOES, foeLabel, hitChance, prayedFoe, spread, swingDamage, swingsOfFight, type CombatFoe, type Range } from './combatEstimate';
 import { THREATS } from '../../data/threats';
-import { FIGHT_MECHANICS, POTIONS, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
+import { FIGHT_MECHANICS, POTIONS, PROTECTIONS, SPARE_BOW, type FightMechanics } from '../../data/fightMechanics';
 import { nameKey } from '../items/itemKey';
 import { ALL_SPELLS, spellHit, STAFFS } from './magicPlan';
 import { BOLT_EFFECTS, rangedHit } from './rangedAmmo';
@@ -57,6 +57,8 @@ export interface FightEstimate {
   prayer?: string;
   /** Shot with a bow: the shots it takes, each with an arrow from the quiver. */
   shots?: Range;
+  /** Its bow and arrows, when they are not the worn ones. */
+  ammo?: { bow: string; item: string };
 }
 
 export interface FightInput {
@@ -74,6 +76,8 @@ export interface FightInput {
   carried?: readonly string[];
   /** Worn item names, for a named protection (the Anti-dragon shield). */
   worn?: readonly string[];
+  /** A bow from the bag for this fight, in place of the worn weapon. */
+  spare?: { bow: string; item: string };
   /** The opponents its mechanics say come first (fightMechanics.json company), from the same table. */
   company?: readonly CombatFoe[];
   /** Casts of a safespot fight's spell that the step's runes pay for. */
@@ -201,7 +205,7 @@ const estimates = new Map<string, FightEstimate | null>();
 const pieceKey = (p: GearPiece | null) => p?.id ?? '-';
 export function estimateFight(inp: FightInput): FightEstimate | null {
   const mech = FIGHT_MECHANICS[inp.foe.name];
-  const key = JSON.stringify([inp.foe, inp.levels, pieceKey(inp.weapon), pieceKey(inp.neck), inp.armour.map(pieceKey), inp.unknownPieces ?? 0, inp.food, inp.currentHp ?? null,
+  const key = JSON.stringify([inp.spare?.bow, inp.foe, inp.levels, pieceKey(inp.weapon), pieceKey(inp.neck), inp.armour.map(pieceKey), inp.unknownPieces ?? 0, inp.food, inp.currentHp ?? null,
     mech?.boost?.prayers ? openPrayer('attack', inp.levels, inp.quests)?.name : null,
     Object.keys(POTIONS).find((name) => held(inp.carried, name)) ?? null, mech ? [inp.carried ?? [], inp.worn ?? [], (inp.company ?? []).map(f => [f.name, f.version]), inp.casts ?? null] : null, inp.ammo ?? null, shootsOnly(inp.weapon) ? inp.worn ?? [] : null]);
   if (estimates.has(key)) return estimates.get(key)!;
@@ -228,8 +232,8 @@ function bowFor(foe: string, levels: Partial<Record<string, number>>): FightMech
 }
 
 function rollFight(input: FightInput): FightEstimate | null {
-  const own = FIGHT_MECHANICS[input.foe.name] ?? null, ammo = own?.ammo ?? bowFor(input.foe.name, input.levels);
-  const mech = own && ammo ? { ...own, ammo } : own;
+  const own = FIGHT_MECHANICS[input.foe.name] ?? null, ammo = own?.ammo ?? bowFor(input.foe.name, input.levels) ?? input.spare;
+  const mech = ammo ? { ...(own ?? { url: '', facts: [] }), ammo } : own;
   if (own?.finish) input = { ...input, foe: { ...input.foe, hitpoints: own.finish } };
   // A prayer that blocks one of the foe's styles leaves the others hitting the armour.
   const foe = mech?.prayer?.leaves ? { ...input.foe, attackStyle: mech.prayer.leaves, maxHit: mech.prayer.leftMax ?? input.foe.maxHit, speedTicks: input.foe.speedTicks / (mech.prayer.leftShare ?? 1) }
@@ -328,7 +332,7 @@ function rollFight(input: FightInput): FightEstimate | null {
     hitChance: best?.chance ?? 0, maxHit: best?.max ?? 0, foeHitChance: best?.foeC ?? 0, worstHit: blocked ? 0 : worstHit,
     assumed: [...new Set(assumed)], extra, unmodelled, ...(cannot ?? unprayed ? { cannot: cannot ?? unprayed } : {}),
     ...(casts && !cannot ? { spell: mech!.spell, casts } : {}),
-    ...(shot.length && !cannot ? { shots: spread(sum('atkMean', shot), sum('atkVar', shot), margin) } : {}),
+    ...(ammo ? { ammo } : {}), ...(shot.length && !cannot ? { shots: spread(sum('atkMean', shot), sum('atkVar', shot), margin) } : {}),
   };
 }
 const NEVER: Range = { low: Infinity, mid: Infinity, high: Infinity };
@@ -401,7 +405,7 @@ export function boostPotions(step: Pick<Step, 'foes' | 'threats' | 'pacing' | 'i
   const listed = (step.itemsRecommended ?? []).filter((i) => i.nameEn in POTIONS);
   if (listed.length || !buys || step.itemsRequired?.some((i) => i.nameEn in POTIONS)) return listed;
   const best = 'Super combat potion(4)';
-  const helped = stepFightFoes(step).some(({ name }) => { const m = FIGHT_MECHANICS[name] ?? null; return !m?.spell && !m?.safespot && boostOf(m, best) !== boostOf(m); });
+  const helped = stepFightFoes(step).some(({ name }) => { const m = FIGHT_MECHANICS[name] ?? null; return !m?.spell && !m?.safespot && !m?.ammo && !m?.bows && boostOf(m, best) !== boostOf(m); });
   return helped ? [{ nameEn: best, amount: 1, howToGet: '' }] : [];
 }
 
@@ -484,9 +488,10 @@ export function estimateStepFights(
   const magic = need('magic'), prayer = need('prayer');
   // The step's own kit is what the fight is done with: an item it requires is carried there, whatever the bag holds now.
   const carried = (step.itemsRequired ?? []).flatMap((item) => [item.nameEn, ...(item.anyOf ?? [])])
-    .concat(Object.keys(POTIONS).filter((name) => gear.inventory?.some((i) => i.name === name)));
+    .concat([...Object.keys(POTIONS), SPARE_BOW.bow, SPARE_BOW.item].filter((name) => gear.inventory?.some((i) => i.name === name)));
   const worn = gear.equipment.map((piece) => piece.name);
   const spares = carried.map((n) => gearPieceByName(n)).filter((p): p is GearPiece => p?.slot === 'weapon' && !shootsOnly(p) && p.id !== eq.weapon?.piece?.id && !(p.twoHanded && eq.shield));
+  const spare = held(carried, SPARE_BOW.bow) && held(carried, SPARE_BOW.item) && canWear(gearPieceByName(SPARE_BOW.bow)!, { ranged: ranged ?? 1 }) ? SPARE_BOW : undefined;
   // A safespot spell's casts: the fewest its runes pay for, a rune the staff gives counted as endless (worn, or in the step's
   // kit: it is wielded to cast, and nothing reaches the player on the spot).
   const castsOf = (foe: string) => {
@@ -501,9 +506,11 @@ export function estimateStepFights(
     const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1).map((x) => prayedFoe(x, c.prayed ?? null)));
     if (company.length !== listed.length) return []; // No numbers for one that comes first: no estimate, never a smaller fight.
     // A melee weapon the step carries is swapped in when it beats this foe faster (each Moon is weak to another hit type).
-    const e = [eq.weapon?.piece ?? null, ...spares].map((weapon) => estimateFight({
+    const own = FIGHT_MECHANICS[foe.name], fixed = own && (own.ammo || own.bows || own.weapon || own.spell || own.safespot || own.melee || own.bare || own.withstand || own.levelCap);
+    const kits = [...[eq.weapon?.piece ?? null, ...spares].map((weapon) => ({ weapon })), ...(spare && !fixed ? [{ weapon: null, spare }] : [])];
+    const e = kits.map((kit) => estimateFight({
       foe, levels: brewed && !FIGHT_MECHANICS[foe.name]?.brewsPerRestore ? brewedStats(levels) : levels,
-      weapon, quests, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
+      ...kit, quests, neck: eq.neck?.piece ?? null, ...(ammo ? { ammo } : {}),
       armour, unknownPieces, food: f, carried, worn, company,
       ...(FIGHT_MECHANICS[foe.name]?.safespot || FIGHT_MECHANICS[foe.name]?.spell ? { casts: castsOf(foe.name) } : {}),
     })).filter((x): x is FightEstimate => x !== null).sort((a, b) => a.seconds.mid - b.seconds.mid)[0];
@@ -548,7 +555,7 @@ const sec = (s: number) => (s < 90 ? `${Math.round(s)} s` : `${Math.round(s / 60
 export function fightLine(e: FightEstimate): string {
   if (e.cannot) return `${foeLabel(e.foe)}: ${e.cannot}.`;
   const mech = FIGHT_MECHANICS[e.foe.name];
-  const how = e.casts ? `${Math.round(e.casts.mid)} casts of ${mech.turns?.label ?? e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)}` : `${sec(e.seconds.mid)} on ${STYLE_WORD[e.style]}`;
+  const how = e.casts ? `${Math.round(e.casts.mid)} casts of ${mech.turns?.label ?? e.spell} (up to ${Math.ceil(e.casts.high)}), about ${sec(e.seconds.mid)}` : `${sec(e.seconds.mid)} on ${STYLE_WORD[e.style]}${e.ammo ? ` with the ${e.ammo.bow}` : ''}`;
   if (mech?.safespot) return `${foeLabel(e.foe)}: about ${how} ${e.prayer ? `behind ${e.prayer}; it cannot hurt you through it` : 'from the safespot; it cannot reach you there'}.`;
   const dmg = `you take about ${Math.round(e.damage.mid)} damage (up to ${Math.ceil(e.damage.high)})`;
   const [trip] = foodBags([e]).keys();

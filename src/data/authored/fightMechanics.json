@@ -4,6 +4,7 @@
     "Super combat potion(4)": { "url": "https://oldschool.runescape.wiki/w/Super_combat_potion", "flat": 5, "percent": 15 },
     "Strength potion(4)": { "url": "https://oldschool.runescape.wiki/w/Strength_potion", "flat": 3, "percent": 10, "only": "strength" }
   },
+  "spareBow": { "url": "https://oldschool.runescape.wiki/w/Ruby_bolts_(e)", "bow": "Rune crossbow", "item": "Ruby bolts (e)" },
   "protections": {
     "Basilisk gaze": [
       "V's shield",
