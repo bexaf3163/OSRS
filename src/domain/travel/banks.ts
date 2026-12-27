@@ -35,7 +35,7 @@ export const bankTiles = (from: Point, bank: Point): number =>
 
 /** The banks by their walk from a point. A bank in a separate area (Zanaris, TzHaar) counts only for a player in such an area. */
 export function banksNear(from: Point, who: BankAccess): Bank[] {
-  return banksFor(who).filter((b) => !isSeparateArea(b) || isSeparateArea(from)).sort((a, b) => bankTiles(from, a) - bankTiles(from, b));
+  return banksFor(who).filter((b) => !isSeparateArea(b) || isSeparateArea(from)).map((bank) => ({ bank, tiles: bankTiles(from, bank) })).sort((a, b) => a.tiles - b.tiles).map(({ bank }) => bank);
 }
 export const nearestBank = (from: Point, who: BankAccess): Bank | null => banksNear(from, who)[0] ?? null;
 

@@ -5,8 +5,8 @@ import { PRAYER_POTION } from '../../combat/combatRates';
 import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
 import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withAmmunition, bowLevel, fightWork } from '../../combat/fightEstimate';
-import { hideFor, SPARE_ROWS, withSpares } from '../../combat/spares';
-import type { FightEstimate } from '../../combat/fightEstimate';
+import { hideFor, SPARE_ROWS, sparesFor, withSpares } from '../../combat/spares';
+import type { FightEstimate, FightInput } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { ALL_SPELLS } from '../../combat/magicPlan';
 import { gearById, gearByName, gearPieceByName, shootsOnly } from '../../items/gearRegistry';
@@ -155,16 +155,21 @@ export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: 
 function spareRows(step: Step, snapshot: PlanningSnapshot, seconds: number): readonly StepItemRequirement[] {
   const { stats, gear } = snapshot.combat ?? {};
   if (!stats || !gear) return [];
-  const members = snapshot.scope.mode === 'members', done = completedQuests(snapshot), rows = SPARE_ROWS.filter((row) => row.nameEn === 'Staff of air' || members);
+  const members = snapshot.scope.mode === 'members', done = completedQuests(snapshot);
+  const hide = (hideFor(levelsOf(stats), done, (name) => members || !gearPieceByName(name)!.members) ?? []).map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }));
+  if (!hide.length && !stepFightFoes(step).some((foe) => sparesFor(foe, stats as FightInput['levels'], () => true).length)) return [];
+  const rows = SPARE_ROWS.filter((row) => row.nameEn === 'Staff of air' || members);
   const owned = [...snapshot.player.owned?.items.values() ?? []].flatMap((i) => ((i.carried ?? 0) + (i.bank ?? 0) > 0 && gearPieceByName(i.name)) || [])
-    .filter((p) => p.slot === 'weapon' && !shootsOnly(p) && canWear(p, levelsOf(stats), done)), kits = [gear, ...owned.map((p) => wearing(gear, [p]))];
+    .filter((p) => p.slot === 'weapon' && !shootsOnly(p) && canWear(p, levelsOf(stats), done));
+  // The two best of each hit type: a late bank holds 30 weapons, and comparing them all took a third of a decision.
+  const best = new Set((['stab', 'slash', 'crush'] as const).flatMap((type) => [...owned].sort((a, b) => b.attack[type] + b.strength - a.attack[type] - a.strength).slice(0, 2)));
+  const kits = [gear, ...[...best].map((p) => wearing(gear, [p]))];
   const listed = (more: readonly StepItemRequirement[]) => ({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...more] });
   const work = (s: Step) => Math.min(...kits.map((kit) => {
     const fights = estimateStepFights(s, stats, kit);
     return fights.length ? fights.reduce((sum, f) => sum + fightWork(f), 0) : Infinity;
   }));
   const weapons = work(step) - work(listed(rows)) >= seconds ? rows : [];
-  const hide = (hideFor(levelsOf(stats), done, (name) => members || !gearPieceByName(name)!.members) ?? []).map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }));
   return [...weapons, ...(kits.some((kit) => estimateStepFights(listed([...weapons, ...hide]), stats, kit, undefined, done).some((fight) => fight.spare?.armour)) ? hide : [])];
 }
 
