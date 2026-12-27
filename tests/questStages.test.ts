@@ -19,6 +19,11 @@ describe('quest stages (Quest Helper)', () => {
     }
   });
 
+  it('no line sends the player to the panel of Quest Helper, which this plugin does not have', () => {
+    const lines = allSteps.flatMap((s) => s.questStages?.stages.flatMap((st) => st.do.flatMap((l) => [l.t, l.s ?? ''])) ?? []);
+    expect(lines.filter((t) => /sidebar|Quest Helper/i.test(t))).toEqual([]);
+  });
+
   it('a quest without a written route lists its game texts on the card', () => {
     const quest = allSteps.find((s) => s.id === 'S9-59')!;
     expect(quests['S9-59'].route).toEqual([]);

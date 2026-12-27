@@ -12,7 +12,7 @@ it('the line about a boss names the spell, the bow and the prayer of the chosen 
   const contact = withFightNotes(stepById.get('S9-77')!, [fight('Giant Scarab', { spell: 'Fire Blast' })]);
   expect(lines(contact).filter((t) => t.startsWith('Get ready') && t.includes('Fire Blast'))).toEqual([]);
   const kill = contact.questStages!.stages.flatMap((s) => s.do).find((l) => l.t.startsWith('Kill the Giant Scarab'))!;
-  expect([kill.t.endsWith('from range. Cast Fire Blast.'), kill.s]).toEqual([true, 'Kill the Giant Scarab. Cast Fire Blast.']);
+  expect([kill.t.endsWith("from range. Cast Fire Blast. Safespot: beside Kaleef's body."), kill.s]).toEqual([true, 'Kill the Giant Scarab; relight your lantern if it goes out.']);
   // "Defeat the dagannoth" is the first one; the Mother's line names her own way.
   const horror = lines(withFightNotes(stepById.get('S9-107')!, [fight('Dagannoth (Horror from the Deep)', { spell: 'Earth Bolt' }), fight('Dagannoth Mother', { spell: 'Fire Bolt' })]));
   expect(horror.filter((t) => t.includes('Earth Bolt') && t.includes('Mother'))).toEqual([]);
@@ -24,7 +24,7 @@ it('the line about a boss names the spell, the bow and the prayer of the chosen 
   const dragons = lines(withFightNotes(stepById.get('S9-160')!, [fight('Brutal red dragon (Dragon Slayer II)', { protect: 'Protect from Magic' }), fight('Galvek', { protect: 'Protect from Missiles' })]));
   expect(dragons.filter((t) => t.includes('Occasionally Galvek') && t.endsWith('Use Protect from Magic.'))).toHaveLength(1);
   const two = lines(withFightNotes(stepById.get('S9-165')!, [fight('The Maiden of Sugadinti', { boosts: ['Piety'], protect: 'Protect from Magic' }), fight('Nylocas Vasilias', { protect: 'Protect from Melee' })]));
-  expect(two.find((t) => t.includes('Vasilias'))).toMatch(/The Maiden of Sugadinti: use Protect from Magic \+ Piety\. Nylocas Vasilias: use Protect from Melee\.$/);
+  expect(two.find((t) => t.includes('Vasilias'))).toMatch(/The Maiden of Sugadinti: use Protect from Magic \+ Piety\. Nylocas Vasilias: use Protect from Melee\. The Maiden of Sugadinti: Move 3 tiles .* Nylocas Vasilias: Its colour/);
   // A plain melee fight changes nothing.
   const step = stepById.get('S9-77')!;
   expect(lines(withFightNotes(step, [fight('Giant Scarab', {})]))).toEqual(lines(step));
@@ -33,7 +33,7 @@ it('the line about a boss names the spell, the bow and the prayer of the chosen 
 it('the game gets the kit of the fight as rows, and the bag marks what it takes', () => {
   const target = toInGameTarget(withFightNotes(stepById.get('S9-77')!, [fight('Giant Scarab', { ammo: { bow: 'Rune crossbow', item: 'Broad bolts' }, protect: 'Protect from Missiles', boosts: ['Eagle Eye'] })]))!;
   const line = target.guide!.stage!.stages.flatMap((s) => s.steps).find((l) => l.f)!;
-  expect(line.f).toEqual([{ foe: 'Giant Scarab', wear: ['Rune crossbow', 'Broad bolts'], pray: ['Protect from Missiles', 'Eagle Eye'], about: 'about 4 min, 8 Shark, hits up to 20' }]);
+  expect(line.f).toEqual([{ foe: 'Giant Scarab', wear: ['Rune crossbow', 'Broad bolts'], pray: ['Protect from Missiles', 'Eagle Eye'], about: 'about 4 min, 8 Shark, hits up to 20', tip: "Safespot: beside Kaleef's body." }]);
   expect(line.hl!.item).toEqual(expect.arrayContaining(['Rune crossbow', 'Broad bolts']));
   expect(line.t!.endsWith(line.fn!)).toBe(true);
 });

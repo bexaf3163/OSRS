@@ -2,9 +2,9 @@
 import type { QuestStageLine, StageFight, Step } from '../../types';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import type { FightEstimate } from '../combat/fightEstimate';
+import { shortLine } from './shortText';
 import { clipText, hoursText } from '../text/format';
 import { stripMd } from '../text/md';
-import { SHORT_MAX, shortLine } from './shortText';
 
 const KILL = /^(kill|defeat|fight|beat|slay|attack)\b/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
 
@@ -32,6 +32,12 @@ export function stepNotes(step: Step): string[] {
   return [step.warning, ...fields.map(({ label, text }) => (label === 'Notes' ? text : `${label}: ${text}`)), step.proTip].flatMap((note) => (note ? [clipText(stripMd(note), 480)] : [])).slice(0, 8);
 }
 
+/** What each boss does, from the Wiki; the name leads where one text covers several. A safespot is no use to a sword. */
+const tipsOf = (fights: readonly FightEstimate[]): string[] => [...new Set(fights.map((e) => e.foe.name))].flatMap((name, _i, names) => {
+  const tip = FIGHT_MECHANICS[name]?.tip, far = fights.some((e) => e.foe.name === name && (e.ammo || e.spell));
+  return tip && (far || !tip.startsWith('Safespot')) ? [names.length > 1 ? `${name.replace(/ \(.*\)$/, '')}: ${tip}` : tip] : [];
+});
+
 /** The same fights for the game's card, which marks what is worn and which prayer is on. Bosses fought with one kit share their rows. */
 function stageFights(step: Step, fights: readonly FightEstimate[]): StageFight[] {
   const kits = new Map<string, { kit: Omit<StageFight, 'foe' | 'about'>; of: FightEstimate[] }>();
@@ -50,7 +56,7 @@ function stageFights(step: Step, fights: readonly FightEstimate[]): StageFight[]
     const own = fields.filter(({ label }) => names.includes(label)), notes = own.length ? own : general, said = notes.map(({ text }) => text);
     // A bow or a spell uses the safespot, so it is told first.
     const spot = step.safespot && !own.length && !notes.some(({ label }) => label.includes('safespot')) ? [step.safespot] : [];
-    const tip = stripMd([...(kit.wear || kit.cast ? [...spot, ...said] : [...said, ...spot]), ...of.flatMap((e) => FIGHT_MECHANICS[e.foe.name]?.tip ?? [])].join(' '));
+    const tip = stripMd([...(kit.wear || kit.cast ? [...spot, ...said] : [...said, ...spot]), ...tipsOf(of)].join(' '));
     return { foe: names.length > 2 ? `${names.length} fights` : names.join(' and '), ...kit, ...(tip ? { tip: clipText(tip, 480) } : {}), ...(of.some((e) => e.unmodelled.length || e.cannot) ? {} : { about: about.join(', ') }) };
   });
 }
@@ -103,12 +109,10 @@ export function withFightNotes(step: Step, fights: readonly FightEstimate[]): St
       const rest = notes.filter((note) => !shared.includes(note)).join(' ');
       return rest ? [`${name}: ${rest[0]!.toLowerCase()}${rest.slice(1)}`] : [];
     }));
-    const fn = [...shared, ...each].join(' ');
+    const kit = [...shared, ...each], fits = (fn: string) => fn && line.t.length + fn.length <= 490;
     // The plugin refuses a line over 500 characters (TargetGuide.MAX_WHERE): 6 bosses keep only their rows.
-    if (!fn || line.t.length + fn.length > 490) return marked;
-    const note = shared.join(' '), short = line.s ?? text, stop = (sentence: string) => sentence.replace(/[^.!?]$/, '$&.');
-    // When both do not fit the game's row, only the first clause goes before the hint.
-    const row = !note ? short : `${short.length + note.length < SHORT_MAX ? stop(short) : `${shortLine(short.split(/[;:]/)[0]!, Math.max(24, SHORT_MAX - note.length - 2))}.`.replace('….', '…')} ${note}`;
-    return { ...marked, fn, t: [`${stop(text!)} ${fn}`, ...dialogue].join(' Dialogue:'), s: row };
+    const fn = [[...kit, ...tipsOf(fought)].join(' '), kit.join(' ')].find(fits);
+    if (!fn) return marked;
+    return { ...marked, fn, t: [`${text!.replace(/[^.!?]$/, '$&.')} ${fn}`, ...dialogue].join(' Dialogue:'), s: line.s ?? shortLine(text!) };
   }) })) } };
 }

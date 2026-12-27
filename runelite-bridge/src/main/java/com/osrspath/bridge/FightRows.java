@@ -25,7 +25,11 @@ final class FightRows
 				.withHint("An estimate for one fight with your levels and this kit. Bring more food than it says."));
 			if (f.getTip() != null)
 			{
-				out.add(Line.small(Icon.DOT, f.getTip(), Tone.MUTED).withHint(f.getTip()));
+				// One row a sentence: a row is cut after 3 lines, and nobody hovers in a fight.
+				for (String said : f.getTip().split("(?<=[.!]) (?=[A-Z])"))
+				{
+					out.add(Line.small(Icon.DOT, said, Tone.MUTED).withHint(f.getTip()));
+				}
 			}
 			for (String item : ActiveTarget.nonNull(f.getWear()))
 			{

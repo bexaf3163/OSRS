@@ -48,6 +48,7 @@
     ]
   },
   "Chronozon": {
+      "tip": "Safespot: between the southern rocks. Poison spiders live nearby, so carry an antipoison.",
     "url": "https://oldschool.runescape.wiki/w/Chronozon",
     "safespot": { "spell": "Fire Blast" },
     "facts": [
@@ -97,6 +98,7 @@
     ]
   },
   "Champion of Scabaras": {
+      "tip": "Stay out of its melee reach. When it shouts \"We are born in the shadows!\", destroy the Shadow Rift before it explodes. When it shouts \"The children of Scabaras are eternal!\", kill the scarab swarm and keep off its dark fire.",
     "url": "https://oldschool.runescape.wiki/w/Champion_of_Scabaras",
     "bows": [
       { "bow": "Rune crossbow", "item": "Ruby bolts (e)" },
@@ -120,6 +122,7 @@
     "facts": ["Magic cannot be used to kill it (OSRS Wiki Temple guardian)."]
   },
   "Slug Prince": {
+      "tip": "Only melee hurts it, and its hits drain Prayer points.",
     "url": "https://oldschool.runescape.wiki/w/Slug_Prince",
     "melee": true,
     "facts": ["Ranged and Magic attacks bounce off him, so only melee is estimated. Protect from Melee blocks all his damage; the estimate goes without it (OSRS Wiki Slug Prince)."]
@@ -258,6 +261,7 @@
       ]
     },
     "Agrith Naar": {
+      "tip": "He heals if you run away during the final blow.",
       "url": "https://oldschool.runescape.wiki/w/Agrith_Naar",
       "weapon": { "item": "Silverlight" },
       "facts": [
@@ -378,6 +382,7 @@
       "facts": ["The wiki says the Troll General can be safespotted; Troll Stronghold kills one with Fire Bolt for the prison key (combat audit S9-28)."]
     },
     "Black jaguar (Scrambled!)": {
+      "tip": "Safespot: directly west of the tropical tree closest to the river.",
       "url": "https://oldschool.runescape.wiki/w/Scrambled!",
       "safespot": { "spell": "Fire Bolt" },
       "facts": ["The wiki says the jaguar can be safespotted just north-east of the camp; Scrambled! fights it with Fire Bolt from there (combat audit S9-54)."]
@@ -389,6 +394,7 @@
       "facts": ["The wiki says the red dragon can be safespotted south-east of the eggs; Scrambled! fights it with Fire Bolt from there (combat audit S9-54)."]
     },
     "Ulfric": {
+      "tip": "Safespot: the dirt just north of his gravestone.",
       "url": "https://oldschool.runescape.wiki/w/Ulfric",
       "safespot": { "spell": "Fire Bolt" },
       "facts": ["The wiki says Ulfric can be safespotted (Olaf's Quest kills field); Olaf's Quest fights him with Fire Bolt from there (combat audit S9-56)."]
@@ -500,6 +506,7 @@
       "facts": ["The fourth trial: the prince uses melee, and his sword swipe turns prayers off until you turn them on again (OSRS Wiki The Heart of Darkness)."]
     },
     "Amoxliatl": {
+      "tip": "Step away from the spikes and the ice pools. When she turns your prayer off, turn it on again. Break the ice blocks she summons with melee, because they heal her.",
       "url": "https://oldschool.runescape.wiki/w/Amoxliatl",
       "version": "Quest",
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere" },
@@ -549,6 +556,7 @@
       "facts": ["Damis is fought in two forms in a row, level 103 (90 Hitpoints, max hit 22) and level 174 (200 Hitpoints, max hit 28), only in melee. The Wiki: Protect from Melee mitigates all his damage, and without the bat safespot bring many prayer potions for his prayer drain, which the estimate does not count."]
     },
     "Golem guard": {
+      "tip": "When the screen shakes, move 1 tile away: its slam goes through prayer and hits 3 times for up to 28.",
       "url": "https://oldschool.runescape.wiki/w/Golem_guard",
       "prayer": { "name": "Protect from Melee", "level": 43, "distance": "anywhere" },
       "facts": ["The Golem guard hits with crush up to 18; when the screen shakes, its prayer-piercing slam (up to 28, three times) is avoided by stepping one tile away and is not counted (OSRS Wiki The Curse of Arrav)."]
@@ -638,6 +646,7 @@
       "facts": ["Level 98 with 100 Hitpoints and a slash attack up to 11; Protect from Melee will negate its damage (OSRS Wiki Perilous Moons/Quick guide)."]
     },
     "Blue Moon": {
+      "tip": "Crush hurts her most. When she freezes your weapon, punch the block of ice that glows blue, and step away from the shards. In the frost storm relight both braziers, or she heals.",
       "url": "https://oldschool.runescape.wiki/w/Blue_Moon",
       "chain": [4, 8, 20],
       "boost": { "flat": 3, "percent": 10, "prayers": true },
@@ -645,6 +654,7 @@
       "facts": ["Level 329 with 500 Hitpoints; each attack is up to three hits of 4, 8 and 20, and a miss ends it; protection prayers do not help and its crush defence is 0 (OSRS Wiki Blue Moon, Moons of Peril/Strategies).", "Moonlight potions made in the camp boost Attack, Strength and Defence by 10% + 3 and restore prayer, so the best Skin, Strength and Reflexes prayers stay on; from 45 Herblore the potions boost more, which is not counted (OSRS Wiki Moonlight potion, Moons of Peril/Strategies). Each moon has its own chamber, so food is restocked between them."]
     },
     "Blood Moon": {
+      "tip": "Slash hurts her most. She heals from each hit on you, so stay on the glowing circle and off the blood pools. When the jaguars come, stand on the lit symbol, hit the jaguar and step back before it bites.",
       "url": "https://oldschool.runescape.wiki/w/Blood_Moon",
       "chain": [4, 8, 20],
       "boost": { "flat": 3, "percent": 10, "prayers": true },
@@ -652,6 +662,7 @@
       "facts": ["Level 329 with 500 Hitpoints; each attack is up to three hits of 4, 8 and 20, and a miss ends it; protection prayers do not help and its slash defence is 0 (OSRS Wiki Blood Moon, Moons of Peril/Strategies).", "Moonlight potions made in the camp boost Attack, Strength and Defence by 10% + 3 and restore prayer, so the best Skin, Strength and Reflexes prayers stay on; from 45 Herblore the potions boost more, which is not counted (OSRS Wiki Moonlight potion, Moons of Peril/Strategies). Each moon has its own chamber, so food is restocked between them."]
     },
     "Eclipse Moon": {
+      "tip": "Stab hurts her most. When she fires rays of light, walk along with the moon shield. When her clones appear, click towards each one at once: that blocks the hit and strikes back.",
       "url": "https://oldschool.runescape.wiki/w/Eclipse_Moon",
       "chain": [4, 8, 20],
       "boost": { "flat": 3, "percent": 10, "prayers": true },
@@ -686,6 +697,7 @@
       "facts": ["Damien Leucurte (level 204, 217 Hitpoints) is only harmed by the Ivandis flail; he uses Ranged and Magic up to 20, and the player banks before the fight (OSRS Wiki Sins of the Father)."]
     },
     "Vanstrom Klause (Sins of the Father)": {
+      "tip": "A special comes every 8 to 10 attacks. Shoot the bloodveld before it reaches you. Lure him onto his blood orb, and stay off it. On \"Stare into darkness!\" face away from him. After he heals 200, leave the tiles with dark circles.",
       "url": "https://oldschool.runescape.wiki/w/Vanstrom_Klause",
       "weapon": { "item": "Blisterwood flail", "damageMultiplier": 1.25, "accuracy": 1.05 },
       "aid": { "item": "Efaritay's aid", "damage": 1.1, "accuracy": 1.15 },
@@ -701,6 +713,7 @@
       "facts": ["Evelot (level 148, 160 Hitpoints, max hit 34) uses only melee. Her special turns protection prayers off every few attacks, so the estimate counts no prayer (OSRS Wiki Evelot, Secrets of the North)."]
     },
     "Assassin (Secrets of the North)": {
+      "tip": "He uses the style you do not pray against. You can only hurt him inside his own smoke bombs, so lure him there. His poison vials hit up to 30.",
       "url": "https://oldschool.runescape.wiki/w/Assassin",
       "trip": true,
       "hurtShare": 0.5,
@@ -708,6 +721,7 @@
       "facts": ["The assassin (level 262, 400 Hitpoints, max hit 39) attacks with the style you are not praying against, so the estimate counts no prayer. Walk away from his green vials (OSRS Wiki Secrets of the North).", "He is only hurt while he stands in the smoke of his own bombs. The Wiki gives no share of time, so the estimate assumes half of the fight."]
     },
     "Strange Creature (Secrets of the North)": {
+      "tip": "Brown: it uses melee, so keep your distance. Green: switch between Protect from Missiles and Protect from Magic. When it moves to the centre, hide behind spikes. Run from spikes and orbs that follow you.",
       "url": "https://oldschool.runescape.wiki/w/Phantom_Muspah",
       "trip": true,
       "phases": { "Ranged": 280, "Melee": 160, "Shielded": 75, "Post-shield": 110 },
@@ -716,6 +730,7 @@
       "facts": ["The Strange Creature (level 368, 550 Hitpoints) changes form after 100 damage in its ranged form and 80 in its melee form, as the Phantom Muspah does. At 20% health it raises a prayer shield of 75 (OSRS Wiki Phantom Muspah, Secrets of the North).", "The right protection prayers stop most of its damage. The Wiki gives no share, so the estimate assumes a fifth still lands. Keep your distance from the melee form and run from the spikes. The ruby bolts' own effect is not counted."]
     },
     "Kruk (Monkey Madness II)": {
+      "tip": "Hit and run: stay out of his melee reach.",
       "url": "https://oldschool.runescape.wiki/w/Kruk",
       "trip": true,
       "prayer": {
@@ -731,6 +746,7 @@
       ]
     },
     "Kob": {
+      "tip": "He leaves with full health if the fight takes too long.",
       "url": "https://oldschool.runescape.wiki/w/Kob",
       "trip": true,
       "prayer": {
@@ -804,6 +820,7 @@
       ]
     },
     "Glough": {
+      "tip": "Room 1: use a bow or spell from a safespot. Room 2: lure him back to room 1 and stay by the north wall, 2 squares past the divot. Last room: Protect from Melee next to him, Protect from Magic when he pushes you away.",
       "url": "https://oldschool.runescape.wiki/w/Glough",
       "trip": true,
       "boost": {
@@ -831,6 +848,7 @@
       ]
     },
     "Robert the Strong": {
+      "tip": "When he shouts \"See if you can hide from this!\", run behind a pillar: the arrow hits up to 60 and turns your prayers off. His Ranged and Magic defence is very high, so use crush.",
       "url": "https://oldschool.runescape.wiki/w/Robert_the_Strong",
       "trip": true,
       "boost": {
@@ -851,6 +869,7 @@
       ]
     },
     "Vorkath": {
+      "tip": "Orange fireball: move 2 squares away. Pink fireball: turn your prayers on again. Acid: walk along a clear line until the fireballs stop. Ice: kill the spawn with Crumble Undead before it reaches you. Renew the antifire every 3 minutes.",
       "url": "https://oldschool.runescape.wiki/w/Vorkath",
       "version": "Dragon Slayer II",
       "trip": true,
@@ -1030,6 +1049,7 @@
       ]
     },
     "Galvek": {
+      "tip": "Turn your prayers on again after pink fire, and run from each ground fireball. Phase 1: keep off the fire traps. Phase 2 to 4: Protect from Missiles. Phase 3: stand in the gap of each wave. Phase 4: dodge the earth balls.",
       "url": "https://oldschool.runescape.wiki/w/Galvek",
       "trip": true,
       "boost": {
@@ -1262,6 +1282,7 @@
       ]
     },
     "Arianwyn": {
+      "tip": "Purple arrows turn your prayers off, so turn them on again.",
       "url": "https://oldschool.runescape.wiki/w/Arianwyn",
       "trip": true,
       "boost": {
@@ -1302,6 +1323,7 @@
       ]
     },
     "Fragment of Seren": {
+      "tip": "Her specials come in one order. Run away after the teleport orb. Attack the copy with crystals under it. Hit each healing spell once. Be at full health when she freezes you.",
       "url": "https://oldschool.runescape.wiki/w/Fragment_of_Seren",
       "trip": true,
       "spell": "Blood Blitz",
@@ -1391,6 +1413,7 @@
       ]
     },
     "Surok Magis": {
+      "tip": "Every 7th attack is a special. Cast Weaken on the Strong Warrior or Bind on the Agile Warrior, then kill him. Take the orb with Telekinetic Grab and alch it. Answer a surge with its opposite: air and earth, water and fire.",
       "url": "https://oldschool.runescape.wiki/w/Surok_Magis",
       "trip": true,
       "spell": "Fire Wave",
@@ -1422,6 +1445,7 @@
       ]
     },
     "Balance Elemental": {
+      "tip": "Orange: Protect from Missiles. White: Protect from Melee. Blue: Protect from Magic. Below 550 Hitpoints it prays, so change your attack style.",
       "url": "https://oldschool.runescape.wiki/w/Balance_Elemental",
       "version": "Ranged",
       "trip": true,
@@ -1444,6 +1468,7 @@
       ]
     },
     "Tormented Demon": {
+      "tip": "They change prayer and attack style during the fight, so change your weapon and prayer with them.",
       "url": "https://oldschool.runescape.wiki/w/Tormented_Demon",
       "version": "1",
       "trip": true,
@@ -1595,6 +1620,7 @@
       ]
     },
     "The Whisperer": {
+      "tip": "Grey barbs: Protect from Missiles. Blue orbs: Protect from Magic. After each attack step 2 tiles and then 1 to the side, away from the tentacles. Never stand next to her, and leave the Shadow Realm before your sanity runs out.",
       "url": "https://oldschool.runescape.wiki/w/The_Whisperer",
       "version": "Quest",
       "trip": true,
@@ -1733,6 +1759,7 @@
       ]
     },
     "The Maiden of Sugadinti": {
+      "tip": "Move 3 tiles when she throws blood.",
       "url": "https://oldschool.runescape.wiki/w/The_Maiden_of_Sugadinti",
       "phases": {
         "Entry Mode": 500
@@ -1759,6 +1786,7 @@
       ]
     },
     "Pestilent Bloat": {
+      "tip": "Stay behind the pillar until it kneels, hit it 4 times and run back.",
       "url": "https://oldschool.runescape.wiki/w/Pestilent_Bloat",
       "phases": {
         "Entry": 320
@@ -1787,6 +1815,7 @@
       ]
     },
     "Nylocas Vasilias": {
+      "tip": "Its colour changes every 6 seconds: match your weapon and your prayer to it.",
       "url": "https://oldschool.runescape.wiki/w/Nylocas_Vasilias",
       "phases": {
         "Entry": 360
@@ -1812,6 +1841,7 @@
       ]
     },
     "Sotetseg": {
+      "tip": "Protect from Magic against red balls and from Missiles against grey ones. In the maze follow the red path.",
       "url": "https://oldschool.runescape.wiki/w/Sotetseg",
       "phases": {
         "Entry": 560
@@ -1838,6 +1868,7 @@
       ]
     },
     "Xarpus": {
+      "tip": "Stand on the green pools first, then move 2 tiles after each hit. Below 22.5% attack once after each turn, never while he looks at you.",
       "url": "https://oldschool.runescape.wiki/w/Xarpus",
       "phases": {
         "": 850
@@ -1863,6 +1894,7 @@
       ]
     },
     "Verzik Vitur": {
+      "tip": "Phase 1: hide behind a pillar before each hit. Phase 2: step away from each bomb. Phase 3: pray against the green or blue glow, stay out of her reach, and stand on the yellow pool.",
       "url": "https://oldschool.runescape.wiki/w/Verzik_Vitur",
       "phases": {
         "Phase 1": 300,
@@ -2044,6 +2076,7 @@
       ]
     },
     "Warped Terrorbird": {
+      "tip": "Earmuffs or a Slayer helmet cut their Ranged damage, to nothing with Protect from Missiles on.",
       "url": "https://oldschool.runescape.wiki/w/Warped_terrorbird",
       "version": "Level 138",
       "kills": 3,
@@ -2079,6 +2112,7 @@
       "facts": ["The level 223 Everlasting (230 Hitpoints, max hit 24) can be safespotted standing directly west of the lectern on the north side of the arena (OSRS Wiki Dream Mentor); Quest Helper safespots it by the entry book.", "It has Magic 1 and no magic defence, so the estimate casts Fire Blast from the safespot."]
     },
     "The Untouchable": {
+      "tip": "Safespot: by the lectern to the north.",
       "url": "https://oldschool.runescape.wiki/w/The_Untouchable",
       "trip": "Dream Mentor",
       "safespot": { "spell": "Fire Blast" },
@@ -2119,12 +2153,14 @@
       "facts": ["A Kingdom Divided has two fights with a level 132 assassin who stabs for up to 12 with a dragon dagger and throws dragon darts, one in the Settlement Ruins and one by the Graveyard of Heroes (OSRS Wiki A Kingdom Divided, Assassin rev 15200268). The estimate counts both kills on one trip of food."]
     },
     "Xamphur": {
+      "tip": "Kill the hands he summons, because they corrupt you. When hands fall from above, walk back and forth in a straight line.",
       "url": "https://oldschool.runescape.wiki/w/Xamphur",
       "immune": "magic",
       "prayer": { "name": "Protect from Magic", "level": 37, "distance": "anywhere, as he has no melee attacks" },
       "facts": ["Xamphur (level 239, 450 Hitpoints) is immune to Magic and casts for up to 18 every five ticks; the Wiki strategy prays Protect from Magic throughout, which greatly reduces his hits, to almost 0 in good gear (OSRS Wiki Xamphur rev 15402822). shortcut: the estimate counts Protect from Magic as a full block, as the Wiki gives no amount for what leaks through; replace it once the Wiki gives the reduction. Unprotected, his casts need more food than one bag holds. His hands and falling hands are dodged and not counted."]
     },
     "Nezikchened": {
+      "tip": "The fight cuts your Prayer points to a tenth, so drink a prayer potion first. Magic barely hurts him. If you take too long he leaves, and you repeat the water and binding book.",
       "url": "https://oldschool.runescape.wiki/w/Nezikchened",
       "kills": 3,
       "facts": ["Legends' Quest makes you defeat the level 187 Nezikchened three times; he drains your prayer at the start of each fight and slashes for up to 18, casts a fire bolt of up to 20 after the first defeat and throws the dark dagger for a quarter of your Hitpoints in the second (OSRS Wiki Nezikchened rev 15355335). The estimate counts three kills without prayer and none of the specials."]
@@ -2178,6 +2214,7 @@
       "facts": ["Knight 8 of 8 in the Knight Waves Training Ground, where Prayer, Ranged and Magic do not work, so only melee is estimated; teleporting out and back resumes at the same knight, so each is a trip of its own with its own food; his hits lower your Defence and Strength (OSRS Wiki Sir Lancelot rev 15294814, Knight Waves Training Ground rev 15385972). shortcut: the stat drain and the time limit before a knight disappears are not counted; replace them once the Wiki gives the amounts."]
     },
     "Tarn": {
+      "tip": "Turn Protect from Melee on as soon as the cutscene ends, and Auto Retaliate off. Keep the terror dogs behind Tarn, so that only he reaches you.",
       "url": "https://oldschool.runescape.wiki/w/Tarn",
       "kills": 2,
       "facts": ["Lair of Tarn Razorlor fights Tarn (level 69, 80 Hitpoints) as a mutant, then straight away as a ghost; both forms have the same stats and hit up to 9, the mutant with crush and magic, so the estimate fights him twice (OSRS Wiki Tarn rev 15207953)."]
@@ -2251,6 +2288,7 @@
       ]
     },
     "Lucius": {
+      "tip": "Kill Lucius first: Chimalli's special attack is easier to avoid.",
       "url": "https://oldschool.runescape.wiki/w/Lucius",
       "prayer": {
         "name": "Protect from Magic",
@@ -2281,6 +2319,7 @@
       ]
     },
     "Augur Metzli": {
+      "tip": "Every 3 attacks she uses a special. Cross the flame walls through a gap or on a gold symbol. Below 10% she burns the quarter you stand in: the white portal takes you to the next one.",
       "url": "https://oldschool.runescape.wiki/w/Metzli,_Teokan_of_Ranul",
       "prayer": {
         "name": "Protect from Magic",
@@ -2398,6 +2437,7 @@
       ]
     },
     "The Jormungand": {
+      "tip": "When the screen turns red, face away from it, or it hits over 50. When it turns you to rock, click to attack it until you break free. Crush hurts it most.",
       "url": "https://oldschool.runescape.wiki/w/The_Jormungand",
       "trip": true,
       "prayer": {
@@ -2420,6 +2460,7 @@
       ]
     },
     "Kolodion": {
+      "tip": "Safespot: trap him behind a skeleton in the arena.",
       "url": "https://oldschool.runescape.wiki/w/Kolodion",
       "forms": true,
       "safespot": {
@@ -2481,6 +2522,15 @@
       "facts": [
         "Barbarian Training: a mithril dragon picks a physical attack 60% of the time, ranged (up to 18) when the player is out of its melee reach, and magic (up to 18) 40%; one in five of those breathes dragonfire (50) instead. Protect from Missiles leaves the magic share and the anti-dragon shield the dragonfire, counted like the black dragon's (OSRS Wiki Mithril dragon rev 15437322).", "The Wiki strategy recommends Magic (75+) from a distance with Protect from Missiles, and melee only from about 90 combat; it is weak to earth spells (50%), so the fight is cast with Earth Wave and its runes are the step's items (OSRS Wiki Mithril dragon/Strategies rev 15367803). The dragons are a trip of their own into the Ancient Cavern from the Barbarian Outpost bank, apart from Otto's lessons."
       ]
-    }
+    },
+    "The Kendal": { "url": "https://oldschool.runescape.wiki/w/The_Kendal", "tip": "Safespot: keep one of the skeletons in the room between you and him.", "facts": [] },
+    "Bandit champion": { "url": "https://oldschool.runescape.wiki/w/Bandit_champion", "tip": "Safespot: behind the chair in the house to the east.", "facts": [] },
+    "Tough Guy": { "url": "https://oldschool.runescape.wiki/w/Tough_Guy", "tip": "Safespot: behind the bush.", "facts": [] },
+    "Treus Dayth": { "url": "https://oldschool.runescape.wiki/w/Treus_Dayth", "tip": "Stay close after each attack to drive him into the north-east corner. Then run to the west end of the north shaft and attack from there: he stops teleporting, and the crane cannot reach you.", "facts": [] },
+    "Giant Scarab": { "url": "https://oldschool.runescape.wiki/w/Giant_Scarab", "tip": "Safespot: beside Kaleef's body.", "facts": [] },
+    "Giant Sea Snake": { "url": "https://oldschool.runescape.wiki/w/Giant_Sea_Snake", "tip": "Fight it from a distance with Protect from Missiles on.", "facts": [] },
+    "Fever spider": { "url": "https://oldschool.runescape.wiki/w/Fever_spider", "tip": "Safespot: north-west of the ladder.", "facts": [] },
+    "Sea Troll Queen": { "url": "https://oldschool.runescape.wiki/w/Sea_Troll_Queen", "tip": "Stand next to her with Protect from Magic on, and attack with Ranged or melee.", "facts": [] },
+    "Kroy": { "url": "https://oldschool.runescape.wiki/w/Kroy", "tip": "Safespot: behind a lab table.", "facts": [] }
   }
 }

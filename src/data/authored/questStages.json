@@ -4041,7 +4041,7 @@
     {
      "title": "Garlic",
      "steps": [
-      "Take the garlic from the cupboard upstairs in Morgan's house. Garlic is optional (mark it off in Quest Helper's panel), but it weakens the vampyre."
+      "Take the garlic from the cupboard upstairs in Morgan's house. Garlic is optional, but it weakens the vampyre."
      ]
     },
     {
@@ -4094,7 +4094,7 @@
      "at": 1,
      "do": [
       {
-       "t": "Take the garlic from the cupboard on the first floor of Morgan's house. Garlic is optional (mark it off in Quest Helper's panel), but it weakens the vampyre.",
+       "t": "Take the garlic from the cupboard on the first floor of Morgan's house. Garlic is optional, but it weakens the vampyre.",
        "s": "Take the garlic from the cupboard in Morgan's house",
        "has": "Garlic",
        "hl": {
@@ -16795,7 +16795,7 @@
        }
       },
       {
-       "t": "Check the altar in the Zamorak Temple in south east Varrock. If you've already learnt the spell, just mark this step complete in the Quest Helper sidebar.",
+       "t": "Check the altar in the Zamorak Temple in south east Varrock. If you have already learnt the spell, skip this line.",
        "s": "Read the altar in the Zamorak Temple in south-east Varrock.",
        "k": "goReadMagicWords",
        "at": [
@@ -24791,7 +24791,7 @@
     {
      "title": "Bones for RFD (optional)",
      "steps": [
-      "This section will help you get ready for Recipe for Disaster. If you aren't interested in this, tick the box for this section in the sidebar to skip it. Dialogue: “I've lost that toy you gave me” → “Wow - can I borrow it?” → “Ok, I promise!”.",
+      "This part gets you ready for Recipe for Disaster, and you can skip it. Dialogue: “I've lost that toy you gave me” → “Wow - can I borrow it?” → “Ok, I promise!”.",
       "Kill a monkey archer for its bones.",
       "Kill a gorilla in the temple for its bones. If it can attack you it heals on hit, so it's recommended to safespot or flinch one.",
       "Enter the temple's basement to kill a zombie monkey for its bones.",
@@ -25464,7 +25464,7 @@
        "k": "talkToChildForTalisman"
       },
       {
-       "t": "This section will help you get ready for Recipe for Disaster. If you aren't interested in this, tick the box for this section in the sidebar to skip it. Dialogue: “I've lost that toy you gave me” → “Wow - can I borrow it?” → “Ok, I promise!”.",
+       "t": "This part gets you ready for Recipe for Disaster, and you can skip it. Dialogue: “I've lost that toy you gave me” → “Wow - can I borrow it?” → “Ok, I promise!”.",
        "s": "Section for Recipe for Disaster - can be skipped",
        "at": [
         2743,
@@ -132103,8 +132103,8 @@
      "at": 30,
      "do": [
       {
-       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
-       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "t": "No instruction is known for this point of the quest: follow the quest guide on the OSRS Wiki.",
+       "s": "No instruction for this point: follow the Wiki quest guide.",
        "k": "unreachableStep"
       },
       {
@@ -132349,8 +132349,8 @@
      "at": 36,
      "do": [
       {
-       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
-       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "t": "No instruction is known for this point of the quest: follow the quest guide on the OSRS Wiki.",
+       "s": "No instruction for this point: follow the Wiki quest guide.",
        "k": "unreachableStep"
       },
       {
@@ -132471,8 +132471,8 @@
      "at": 38,
      "do": [
       {
-       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
-       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "t": "No instruction is known for this point of the quest: follow the quest guide on the OSRS Wiki.",
+       "s": "No instruction for this point: follow the Wiki quest guide.",
        "k": "unreachableStep"
       },
       {
@@ -135733,8 +135733,8 @@
      "at": 2,
      "do": [
       {
-       "t": "If this line shows, Quest Helper has no step for your progress here; follow the quest guide on the OSRS Wiki.",
-       "s": "Quest Helper has no step here; follow the Wiki quest guide.",
+       "t": "No instruction is known for this point of the quest: follow the quest guide on the OSRS Wiki.",
+       "s": "No instruction for this point: follow the Wiki quest guide.",
        "k": "unreachableState"
       },
       {
@@ -156194,8 +156194,8 @@
        }
       },
       {
-       "t": "Defeat Amoxliatl. See the sidebar for more details.",
-       "s": "Defeat Amoxliatl. See the sidebar for more details.",
+       "t": "Defeat Amoxliatl.",
+       "s": "Defeat Amoxliatl.",
        "k": "defeatAmoxliatl",
        "at": [
         1365,
@@ -156319,8 +156319,8 @@
        }
       },
       {
-       "t": "Defeat Amoxliatl. See the sidebar for more details.",
-       "s": "Defeat Amoxliatl. See the sidebar for more details.",
+       "t": "Defeat Amoxliatl.",
+       "s": "Defeat Amoxliatl.",
        "k": "defeatAmoxliatl",
        "at": [
         1365,
@@ -156444,8 +156444,8 @@
        }
       },
       {
-       "t": "Defeat Amoxliatl. See the sidebar for more details.",
-       "s": "Defeat Amoxliatl. See the sidebar for more details.",
+       "t": "Defeat Amoxliatl.",
+       "s": "Defeat Amoxliatl.",
        "k": "defeatAmoxliatl",
        "at": [
         1365,
@@ -165500,7 +165500,7 @@
      "at": 16,
      "do": [
       {
-       "t": "Quest Helper has no step for this point; follow the Wiki quick guide.",
+       "t": "No instruction is known for this point of the quest: follow the Wiki quick guide.",
        "s": "Follow the Wiki quick guide from here.",
        "k": "unreachableState"
       },
@@ -174497,8 +174497,8 @@
        }
       },
       {
-       "t": "Use the talismans to find the correct location. More details in the sidebar.",
-       "s": "Use the talismans to find the right spot (see the sidebar).",
+       "t": "Use the talismans to find the correct location. One pulls east or west and the other north or south, so together they show the spot. It differs for each player, and the way can lead through several doors.",
+       "s": "Use both talismans: one points east or west, one north or south.",
        "k": "useTalismans"
       },
       {
@@ -174547,8 +174547,8 @@
        }
       },
       {
-       "t": "Use the talismans to find the correct location. More details in the sidebar.",
-       "s": "Use the talismans to find the right spot (see the sidebar).",
+       "t": "Use the talismans to find the correct location. One pulls east or west and the other north or south, so together they show the spot. It differs for each player, and the way can lead through several doors.",
+       "s": "Use both talismans: one points east or west, one north or south.",
        "k": "useTalismans"
       },
       {
@@ -175761,8 +175761,8 @@
        }
       },
       {
-       "t": "Defeat the blue moon. The sidebar has more details.",
-       "s": "Defeat the blue moon. The sidebar has more details.",
+       "t": "Defeat the blue moon.",
+       "s": "Defeat the blue moon.",
        "k": "fightBlueMoon",
        "at": [
         1441,
@@ -175806,8 +175806,8 @@
        }
       },
       {
-       "t": "Defeat the blood moon. The sidebar has more details.",
-       "s": "Defeat the blood moon. The sidebar has more details.",
+       "t": "Defeat the blood moon.",
+       "s": "Defeat the blood moon.",
        "k": "fightBloodMoon",
        "at": [
         1391,
@@ -175851,8 +175851,8 @@
        }
       },
       {
-       "t": "Defeat the eclipse moon. The sidebar has more details.",
-       "s": "Defeat the eclipse moon. The sidebar has more details.",
+       "t": "Defeat the eclipse moon.",
+       "s": "Defeat the eclipse moon.",
        "k": "fightEclipseMoon",
        "at": [
         1487,
@@ -175946,8 +175946,8 @@
        }
       },
       {
-       "t": "Defeat the blue moon. The sidebar has more details.",
-       "s": "Defeat the blue moon. The sidebar has more details.",
+       "t": "Defeat the blue moon.",
+       "s": "Defeat the blue moon.",
        "k": "fightBlueMoon",
        "at": [
         1441,
@@ -175991,8 +175991,8 @@
        }
       },
       {
-       "t": "Defeat the blood moon. The sidebar has more details.",
-       "s": "Defeat the blood moon. The sidebar has more details.",
+       "t": "Defeat the blood moon.",
+       "s": "Defeat the blood moon.",
        "k": "fightBloodMoon",
        "at": [
         1391,
@@ -176036,8 +176036,8 @@
        }
       },
       {
-       "t": "Defeat the eclipse moon. The sidebar has more details.",
-       "s": "Defeat the eclipse moon. The sidebar has more details.",
+       "t": "Defeat the eclipse moon.",
+       "s": "Defeat the eclipse moon.",
        "k": "fightEclipseMoon",
        "at": [
         1487,
@@ -206047,8 +206047,8 @@
        }
       },
       {
-       "t": "Defeat Metzli. Read the sidebar for more details.",
-       "s": "Defeat Metzli. Read the sidebar for more details.",
+       "t": "Defeat Metzli.",
+       "s": "Defeat Metzli.",
        "k": "defeatFinalBoss",
        "at": [
         1311,
@@ -218412,8 +218412,8 @@
        }
       },
       {
-       "t": "Fight Vanstrom Klause. Check the sidebar for more details.",
-       "s": "Fight Vanstrom Klause. Check the sidebar for more details.",
+       "t": "Fight Vanstrom Klause.",
+       "s": "Fight Vanstrom Klause.",
        "k": "fightVanstrom",
        "at": [
         3567,
@@ -234026,7 +234026,7 @@
        }
       },
       {
-       "t": "Defeat Vorkath. This is a hard fight, so if you're unfamiliar with it it's recommended you watch a video and read the sidebar first.",
+       "t": "Defeat Vorkath. This is a hard fight, so read its notes before you enter.",
        "s": "Defeat Vorkath. Read the fight notes before you enter.",
        "k": "killVorkath",
        "at": [
@@ -234856,8 +234856,8 @@
        }
       },
       {
-       "t": "Kill Galvek. Read the sidebar for more details.",
-       "s": "Kill Galvek. Read the sidebar for more details.",
+       "t": "Kill Galvek.",
+       "s": "Kill Galvek.",
        "k": "killGalvek",
        "at": [
         1631,
@@ -245831,7 +245831,7 @@
        }
       },
       {
-       "t": "Bank if you haven't already to get ready for the Surok fight (details in the sidebar). Climb up the ladder to the east once you're ready.",
+       "t": "Bank if you haven't already to get ready for the Surok fight. Climb up the ladder to the east once you're ready.",
        "s": "Bank first if you need to, then climb the ladder to the east.",
        "k": "climbUpCatacombLadder",
        "at": [
@@ -245936,8 +245936,8 @@
        }
       },
       {
-       "t": "Defeat Surok. Read the sidebar for more details.",
-       "s": "Defeat Surok. Read the sidebar for more details.",
+       "t": "Defeat Surok.",
+       "s": "Defeat Surok.",
        "k": "defeatSurok",
        "at": [
         4145,
