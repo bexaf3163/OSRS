@@ -56,7 +56,7 @@ export interface CowbellWay {
 export interface CanoeType { name: string; level: number; stops: number }
 
 /** A ferry or a boat from pier to pier. needs: what the wiki says must be true first (a quest started), listed as "not checked" because the app cannot read it. */
-export interface Boat { id: string; name: string; from: Point & { label: string }; to: Point & { label: string }; cost: number; note?: string; needs?: string[]; /** The Members quest that opens it. */ quest?: string; members?: true }
+export interface Boat { id: string; name: string; from: Point & { label: string }; to: Point & { label: string }; cost: number; note?: string; needs?: string[]; /** The Members quest that opens it. */ quest?: string; members?: true; /** Finished quests that show its `needs` are met. */ proof?: string[] }
 
 /**
  * A teleport that exists once, from a person: walk to them, talk, arrive. Whether the player already used it is not in the game's data, so it is a
@@ -79,7 +79,7 @@ export const TRANSPORT = transportJson as unknown as {
   teleports: Teleport[];
   oneTime?: OneTimeWay[];
   /** Networks a route step opens, by the step that opens them (done, not skipped): data, so a new network or a moved milestone needs no code. */
-  unlocks?: Record<string, { afterStep: string; note?: string }>;
+  unlocks?: Record<string, { afterStep: string; /** Or one of these quests, finished. */ quests?: string[]; note?: string }>;
   boats: Boat[];
   staves: { list: RuneStaff[] };
   canoe: { stations: CanoeStation[]; types: CanoeType[]; axes: string[] };

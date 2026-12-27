@@ -17,6 +17,8 @@ export function buildPlanningSnapshot(input: {
   gear?: GearState | null;
   steps?: readonly Step[];
   manual?: Readonly<Record<string, boolean | undefined>>;
+  /** The steps the game's own trigger closed (Progress.steps): only a started quest reads them. */
+  stepsDone?: Readonly<Record<string, string | undefined>>;
 }): PlanningSnapshot | null {
   const { scope, player: observed } = input;
   const current = observed.connected;
@@ -25,7 +27,8 @@ export function buildPlanningSnapshot(input: {
   if (current && (!observed.player || (input.observation && !observation))) return null;
   const step = observation && input.instruction ? input.steps?.find(step => step.id === input.instruction!.stepId) : null;
   const candidateCursor = step ? validatedQuestCursor(step, input.instruction) : null;
-  const quests = questEvidence(input.catalogue, observation, current && observed.quests.known ? observed.quests.value : null, candidateCursor);
+  const quests = questEvidence(input.catalogue, observation, current && observed.quests.known ? observed.quests.value : null, candidateCursor,
+    id => input.stepsDone?.[id] === 'done' || input.steps?.find(step => step.id === id)?.inGame?.completionTrigger?.targetValue === 1);
   const instruction = candidateCursor && Object.values(quests).some(quest => quest.state === 'IN_PROGRESS' && quest.stepId === candidateCursor.stepId) ? candidateCursor : null;
   const xp = Object.fromEntries(Object.entries(current ? input.xp ?? {} : {}).flatMap(([skill, value]) =>
     coherentSkillXp(value, levelOf(observed, skill)) ? [[skill, { known: true as const, value, source: 'game' as const }]] : []));

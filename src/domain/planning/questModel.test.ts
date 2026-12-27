@@ -118,6 +118,18 @@ describe('source-aware quest model', () => {
     expect(questEvidence(questCatalogue, observation, [], { stepId: 'S3-01', stageAt: 1, lineIndex: 2, peeking: true })["Doric's Quest"].stepId).toBeUndefined();
   });
 
+  it('reads a started-only goal from the state of the whole quest', () => {
+    const rings = 'Fairytale II - Cure a Queen (the start only)', whole = 'Fairytale II - Cure a Queen';
+    const state = (observed: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED', reached: string[] = []) =>
+      questEvidence(questCatalogue, { player: 'fixture', sessionId: 'login', revision: 1, states: { [whole]: observed } }, [], null, id => reached.includes(id))[rings];
+    expect(state('NOT_STARTED').state).toBe('NOT_STARTED');
+    // Started, but the Fairy Godfather has not opened the rings yet.
+    expect(state('IN_PROGRESS')).toMatchObject({ state: 'IN_PROGRESS', stepId: 'S9-03' });
+    expect(state('IN_PROGRESS', ['S9-03']).state).toBe('COMPLETED');
+    expect(state('COMPLETED').state).toBe('COMPLETED');
+    expect(questCatalogue.find(q => q.id === whole)!.requirements.quests).toContain(rings);
+  });
+
   it('never starts a skill-gated quest if its tactical adapter failed to provide prerequisite training', () => {
     const observed = snapshot(), q = goal('mining quest', { mining: 10 });
     observed.quests = { [q.id]: { state: 'NOT_STARTED', source: 'game' } };

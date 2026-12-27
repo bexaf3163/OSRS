@@ -16,7 +16,8 @@ import { levelOf, type PlayerState, type WorldPoint } from '../../player/playerS
 import { levelForXp } from '../../player/xp';
 import { createReadinessEngine } from '../../readiness/readinessEngine';
 import { herbRun } from '../../training/cropRuns';
-import { travelInputOf } from '../../travel/travelInput';
+import { fairyRingsUnlocked, travelInputOf } from '../../travel/travelInput';
+import { RING_QUESTS } from '../../travel/openNet';
 import { questCatalogue } from '../catalogue';
 import { noTime } from '../cost';
 import { legKey, type Leg } from './legTimes';
@@ -91,14 +92,15 @@ export function createPlanner(minutesOf: (leg: Leg) => Minutes | null | undefine
     const steps = keepSteps([mode, facts.foodPicks], () => stepsFor(mode).map(step => withFoodPlan(step, facts.foodPicks[step.id])));
     const prices = keepPrices([facts.board, facts.mapping], () => buildPriceView({ board: facts.board, mapping: facts.mapping, baked: new Map(), now: Date.now() }));
     // The snapshot changes only with the facts, so a plan redone for its walking times keeps its revision.
-    const snapshot = keepSnapshot([state, questStates, xp, facts.questPoints, questInstruction, gear, steps, progress.tasksDone], () => buildPlanningSnapshot({
+    const snapshot = keepSnapshot([state, questStates, xp, facts.questPoints, questInstruction, gear, steps, progress.tasksDone, progress.steps], () => buildPlanningSnapshot({
       scope: { characterId: state.player ?? 'offline', mode: state.mode, gameSessionId: questStates?.sessionId ?? (state.connected ? 'live' : 'offline'), snapshotRevision: ++revision },
       player: state, catalogue: questCatalogue, observation: questStates, xp, questPoints: facts.questPoints, instruction: questInstruction, gear, steps,
-      manual: manualMarks(questCatalogue, progress.tasksDone),
+      manual: manualMarks(questCatalogue, progress.tasksDone), stepsDone: progress.steps,
     }));
     // The teleports this character can cast now; the from/to of the shared travel input are filled per leg by the planner.
-    const teleports = keepTeleports([progress.levels, stats, gear, state.owned, state.mode, state.quests], () => {
-      const here = { x: 0, y: 0, plane: 0 }, { from: _from, to: _to, ...rest } = travelInputOf({ from: here, to: here, levels: progress.levels, stats, gear, owned: state.owned, mode: state.mode, questsDone: state.quests.known ? state.quests.value : null });
+    const rings = fairyRingsUnlocked(progress) || RING_QUESTS.some((q) => ['IN_PROGRESS', 'COMPLETED'].includes(snapshot?.quests[q]?.state ?? ''));
+    const teleports = keepTeleports([progress.levels, stats, gear, state.owned, state.mode, state.quests, rings], () => {
+      const here = { x: 0, y: 0, plane: 0 }, { from: _from, to: _to, ...rest } = travelInputOf({ from: here, to: here, levels: progress.levels, stats, gear, owned: state.owned, mode: state.mode, questsDone: state.quests.known ? state.quests.value : null, fairyRings: rings });
       return rest;
     });
     // shortcut: the funding rate is ranked at the previous Decision's step (else the step the game shows; none before either, never

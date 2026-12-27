@@ -23,7 +23,7 @@ import { noTime, sumMinutes } from './cost';
 import { purchaseHere } from './preparation';
 import { preparationTime } from './preparationTime';
 import { bankAccess } from '../travel/banks';
-import { withTeleports, type TeleportInput } from './teleportWalk';
+import { walksAfter, withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
 import { coinsOf, levelOf, type WorldPoint } from '../player/playerState';
 import { EXCHANGE, HERE_TILES } from '../travel/travel';
@@ -161,7 +161,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const catalogue = (input.catalogue ?? questCatalogue).filter(quest => !aside.has(quest.id) || (input.intent?.kind === 'quest' && input.intent.questId === quest.id));
   const current = input.previous?.activeAction.executionStep ?? (input.previous && steps.find(step => step.id === input.previous!.activeAction.stepId));
   const window = input.previous && current ? planningWindow({ snapshot, decision: input.previous, current, catalogue, steps }) : [];
-  const walk = withTeleports(input.walk ?? (() => null), input.teleports ?? null);
+  const walk = withTeleports(input.walk ?? (() => null), input.teleports ?? null), walkAfter = walksAfter(input.walk ?? (() => null), input.teleports ?? null);
   const origin = snapshot.player.position.known ? snapshot.player.position.value : null;
   // The steps as the quest model plans them, one object each: another copy of a step prepares its fight again.
   const stepOf = new Map(questExecutionSteps(steps, catalogue, snapshot.quests).map(step => [step.id, step]));
@@ -357,7 +357,7 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
           if (encounterOf(step, _goal)) return noTime(); // Complete preparation trip already ends at the fight.
           const from = projection.resources?.position ?? origin;
           const to = step.mapLocation;
-          return from && to ? walk(from, { x: to.x, y: to.y, plane: to.plane }) : null;
+          return from && to ? walkAfter(projection.completed)(from, { x: to.x, y: to.y, plane: to.plane }) : null;
         },
         // shortcut: each quest's preparation is resolved from the current facts, so stock two quests share is counted for both; replace with forecastProcurement's joint allocation.
         preparationOf,

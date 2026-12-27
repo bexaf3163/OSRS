@@ -2847,6 +2847,58 @@
       }
     },
     {
+      "id": "Fairytale II - Cure a Queen (the start only)",
+      "stepIds": [
+        "S9-03"
+      ],
+      "members": true,
+      "requirements": {
+        "skills": {},
+        "questPoints": 0,
+        "quests": [
+          "Fairytale I - Growing Pains"
+        ],
+        "manual": [],
+        "capabilities": [],
+        "unparsed": null,
+        "text": "*Completion of the following quests:\n**[[Fairytale I - Growing Pains]]\n***[[Lost City]]\n***[[Nature Spirit]]\n****[[The Restless Ghost]]\n****[[Priest in Peril]]\n'''Note:''' The following skill levels are required to complete the quest. These skills are '''not''' required to unlock access to [[fairy rings]], for which you only need to progress the quest up to a [[#Unlocking fairy rings|certain point]]. However, building fairy rings in the [[player-owned house]] requires full quest completion.\n*{{SCP|Thieving|40|link=yes}} {{Boostable|no}} {{Questreqstart|no}}\n*{{SCP|Farming|49|link=yes}} {{Boostable|yes}} {{Questreqstart|no}}\n*{{SCP|Herblore|57|link=yes}} {{Boostable|yes}} {{Questreqstart|no}}"
+      },
+      "rewards": {
+        "questPoints": 0,
+        "xp": {},
+        "coins": 0
+      },
+      "resourceFlow": {
+        "consumes": [
+          {
+            "name": "Vial of water",
+            "count": 1
+          }
+        ],
+        "receives": [],
+        "unknownItems": [
+          "Nuff's certificate",
+          "Queen's secateurs",
+          "Star flower",
+          "Gorak claws",
+          "Gorak claw powder",
+          "Magic essence"
+        ],
+        "uncertainReceipts": [
+          "Antique lamp"
+        ],
+        "partialDelivery": false,
+        "fromStartOnly": true
+      },
+      "length": "Very Short",
+      "source": {
+        "url": "https://oldschool.runescape.wiki/w/Special:Redirect/revision/15372454",
+        "title": "Fairytale II - Cure a Queen",
+        "revision": 15372454,
+        "retrievedAt": "2026-12-27T09:10:24.372Z"
+      }
+    },
+    {
       "id": "Monkey Madness I",
       "stepIds": [
         "S9-04"

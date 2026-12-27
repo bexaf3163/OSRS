@@ -23,7 +23,7 @@ for (const quest of quests) {
   // It keeps its own title once the whole quest is on the route too, so a quest that names the quest asks for the whole one.
   const startOnly = / \(the start only\)$/.test(step.title);
   items.push(startOnly
-    ? { ...facts, ...(steps.some((s) => s.title === facts.id) ? { id: step.title } : {}), requirements: { ...facts.requirements, capabilities: [] }, length: 'Very Short', rewards: { questPoints: 0, xp: {}, coins: 0 } } : facts);
+    ? { ...facts, ...(steps.some((s) => s.title === facts.id) ? { id: step.title } : {}), requirements: { ...facts.requirements, ...(step.startFree ? { skills: {} } : {}), capabilities: [] }, length: 'Very Short', rewards: { questPoints: 0, xp: {}, coins: 0 } } : facts);
 }
 if (!items.length || new Set(items.map(q => q.id)).size !== quests.length) throw new Error('Incomplete or duplicated quest catalogue');
 writeFileSync(new URL('../../src/data/generated/questFacts.json', import.meta.url), JSON.stringify({ items }, null, 2) + '\n');

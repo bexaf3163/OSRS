@@ -49,9 +49,12 @@ export function skillQuests(skill: string): string[] {
   const needs = methodsFor(skill).filter((m) => m.kind === 'method').map((m) => (m.needs ?? []).flatMap((n) => (n.type === 'quest' ? [n.quest] : [])));
   return (needs[0] ?? []).filter((quest) => needs.every((list) => list.includes(quest)));
 }
-export const questCatalogue: readonly QuestFact[] = (questFactsJson.items as unknown as readonly QuestFact[]).map(q => {
+const FACTS = questFactsJson.items as unknown as readonly QuestFact[];
+export const questCatalogue: readonly QuestFact[] = FACTS.map(q => {
   // The Dig Site needs Herblore 10, so Druidic Ritual comes first too.
-  const first = [...GEAR_QUESTS[q.id] ?? [], ...Object.keys(q.requirements.skills).flatMap(skillQuests)].filter(id => !q.requirements.quests.includes(id));
+  // Its start, when that is a goal of its own (Fairytale II for the fairy rings), comes before the whole quest.
+  const start = FACTS.filter(f => f.id === `${q.id} (the start only)`).map(f => f.id);
+  const first = [...start, ...GEAR_QUESTS[q.id] ?? [], ...Object.keys(q.requirements.skills).flatMap(skillQuests)].filter(id => !q.requirements.quests.includes(id));
   return first.length ? { ...q, requirements: { ...q.requirements, quests: [...q.requirements.quests, ...first] } } : q;
 });
 
@@ -184,13 +187,19 @@ export function questExecutionSteps(steps: readonly Step[], catalogue: readonly 
   });
 }
 
-/** Completion, global started state and validated local cursor are separate facts. */
+/** A goal that only starts a quest, beside the whole quest: "Legends' Quest (the start only)". */
+const START_ONLY = / \(the start only\)$/;
+/** Completion, global started state and validated local cursor are separate facts. `reached`: the game's trigger closed the step. */
 export function questEvidence(catalogue: readonly QuestFact[], observation: QuestObservation | null,
-  completed: readonly string[] | null, instruction: QuestInstruction | null): Record<string, QuestEvidence> {
+  completed: readonly string[] | null, instruction: QuestInstruction | null, reached: (stepId: string) => boolean = () => false): Record<string, QuestEvidence> {
   const done = completed ? new Set(completed.map(nameKey)) : null;
   const states = new Map(Object.entries(observation?.states ?? {}).map(([id, state]) => [nameKey(id), state]));
   return Object.fromEntries(catalogue.map(quest => {
-    const state = states.get(nameKey(quest.id)) ?? (done?.has(nameKey(quest.id)) ? 'COMPLETED' : 'UNKNOWN');
+    // The game knows only the whole quest: started is enough for a started-only goal, unless its step waits for a later stage (the fairy rings).
+    const start = START_ONLY.test(quest.id), name = nameKey(quest.id.replace(START_ONLY, ''));
+    const whole = states.get(name) ?? (done?.has(name) ? 'COMPLETED' : 'UNKNOWN');
+    const state = start && whole === 'IN_PROGRESS' && reached(quest.stepIds[0]) ? 'COMPLETED' : whole;
+    if (start && state === 'IN_PROGRESS') return [quest.id, { state, source: 'RuneLite quest state', stepId: quest.stepIds[0] }];
     const cursor = state === 'IN_PROGRESS' && instruction && !instruction.peeking && quest.stepIds.includes(instruction.stepId) ? instruction.stepId : undefined;
     return [quest.id, { state, source: observation ? `RuneLite quest observation ${observation.sessionId}:${observation.revision}` : 'RuneLite completed-quest list',
       ...(cursor ? { stepId: cursor } : {}) }];

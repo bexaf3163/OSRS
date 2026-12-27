@@ -839,7 +839,7 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
 
   // Boats: pier to pier for 30 coins.
   for (const b of TRANSPORT.boats) {
-    const quest = b.quest ? questNeed(inp, b.quest) : null;
+    const quest = b.quest ? questNeed(inp, b.quest) : null, shown = Boolean(b.proof && proven(inp, b));
     if ((quest || b.members) && (inp.members === false || quest?.ok === false)) continue;
     const tiles = leg(inp, inp.from, b.from) + leg(inp, b.to, inp.to);
     const coins = inp.carried ? count(inp.carried, ['Coins']) : null;
@@ -850,10 +850,10 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
       id: b.id, title: b.name,
       legs: [{ kind: 'walk', label: `to ${b.from.label}`, tiles: leg(inp, inp.from, b.from) }, ride, landing],
       walkTiles: tiles,
-      availability: ok === false ? 'locked' : ok && !b.needs?.length && quest?.ok !== null ? 'ready' : 'maybe',
+      availability: ok === false ? 'locked' : ok && (!b.needs?.length || shown) && quest?.ok !== null ? 'ready' : 'maybe',
       needs: [
         ...(b.cost > 0 ? [{ text: `${b.cost} gp in coins${coins !== null ? ` (in the bag: ${coins})` : ''}`, ok, item: { name: 'Coins', need: b.cost, have: coins, bank: bankOf(inp, 'Coins') } }] : []),
-        ...(b.needs ?? []).map((text) => ({ text, ok: null })), ...(quest ? [quest] : []),
+        ...(b.needs ?? []).map((text) => ({ text, ok: shown || null })), ...(quest ? [quest] : []),
       ],
       ...(b.note ? { note: b.note } : {}),
     };

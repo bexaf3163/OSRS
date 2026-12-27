@@ -1,29 +1,43 @@
-// Walking legs with the teleports this character can really cast now (reachTiles: the level, the runes or a tablet in the bag,
-// the Chronicle's charges). A leg is the faster known of walking there and teleporting, then walking from the landing; both
-// walks come from the shared route costs, so a leg stays UNKNOWN until the worker answers.
+// A leg of the plan is the quicker of the known walk and a trip over the ways this account has open now (travel/openNet.ts): teleports it can really
+// cast, rings, trees, gliders, quetzals and ships. A leg stays UNKNOWN until the route worker has its walk.
 import type { Minutes } from './contracts';
 import type { WorldPoint } from '../player/playerState';
-import { reachTiles, readyTeleports } from '../travel/travel';
-import { sumMinutes } from './cost';
+import { NET_QUESTS, RING_QUESTS, openNet, type NetInput } from '../travel/openNet';
+import { surfaceTile } from '../travel/worldRouting';
 
 type Walk = (from: WorldPoint | null, to: WorldPoint) => Minutes | null;
-export type TeleportInput = Omit<Parameters<typeof reachTiles>[0], 'from'>;
-
-// shortcut: a cast and its landing take a few seconds; replace with measured teleport times (brief 10).
-const CAST: Minutes = { fast: 0.05, typical: 0.08, slow: 0.15, source: 'Teleport cast and landing (seconds, estimated)' };
+export type TeleportInput = NetInput;
 
 export function withTeleports(walk: Walk, input: TeleportInput | null): Walk {
   if (!input) return walk;
-  const ready = readyTeleports(input);
+  const net = openNet(input);
   return (from, to) => {
     const foot = walk(from, to);
-    if (!from) return foot;
-    const reach = reachTiles({ ...input, from }, to, ready);
-    if (!reach.via || !reach.landing) return foot;
-    const landing = { x: reach.landing.x, y: reach.landing.y, plane: reach.landing.plane ?? 0 };
-    const after = walk(landing, to);
-    const teleport = after ? sumMinutes([CAST, after]) : null;
-    if (!teleport) return foot;
-    return foot && foot.typical <= teleport.typical ? foot : { ...teleport, source: `${reach.via}, then ${after!.source}` };
+    const trip = from && foot && net(surfaceTile(from), surfaceTile(to));
+    if (!trip) return foot;
+    // The walks of a trip are straight lines, with the same wide range as a walk off the map (trip.ts).
+    const way = { fast: (trip.foot + trip.ride) / 60, typical: (trip.foot * 2 + trip.ride) / 60, slow: (trip.foot * 4 + trip.ride * 2) / 60, source: `${trip.via}, straight lines between` };
+    return foot.typical <= way.typical ? foot : way;
+  };
+}
+
+/** The same legs once more quests are done: a quest that opens a network (Children of the Sun, the start of Fairytale II) shortens every later trip. */
+export function walksAfter(walk: Walk, input: TeleportInput | null): (completed: ReadonlySet<string>) => Walk {
+  const known = new Map<string, Walk>();
+  return (completed) => {
+    if (!input) return walk;
+    const done = NET_QUESTS.filter((q) => completed.has(q)), key = done.join('|');
+    let found = known.get(key);
+    if (!found) {
+      const legs = withTeleports(walk, { ...input, questsDone: done, fairyRings: input.fairyRings || RING_QUESTS.some((q) => completed.has(q)) }), kept = new Map<string, Minutes | null>();
+      // One plan asks for the same legs in hundreds of branches.
+      known.set(key, found = (from, to) => {
+        if (!from) return null;
+        const leg = `${from.x},${from.y},${from.plane}>${to.x},${to.y},${to.plane}`;
+        if (!kept.has(leg)) kept.set(leg, legs(from, to));
+        return kept.get(leg)!;
+      });
+    }
+    return found;
   };
 }

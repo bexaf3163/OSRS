@@ -6071,6 +6071,8 @@
     "stage": 9,
     "type": "quest",
     "title": "Fairytale II - Cure a Queen (the start only)",
+    "qp": 0,
+    "startFree": true,
     "requires": [
       "S9-02"
     ],

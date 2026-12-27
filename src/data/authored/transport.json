@@ -127,6 +127,7 @@
   "unlocks": {
     "fairyRings": {
       "afterStep": "S9-03",
+      "quests": ["Fairytale II - Cure a Queen (the start only)", "Fairytale II - Cure a Queen"],
       "note": "The route opens the fairy rings at its Fairytale II milestone (the quest started, a Dramen staff in hand); a skipped step unlocks nothing."
     }
   },
@@ -277,6 +278,7 @@
       },
       "cost": 0,
       "needs": ["The Corsair Curse started (Captain Tock) or finished (Cabin Boy Colin)"],
+      "proof": ["The Corsair Curse"],
       "note": "Free: speak to Captain Tock during The Corsair Curse, or to Cabin Boy Colin after it. Before the quest is started, Captain Tock stands north of Port Sarim."
     },
     {
@@ -296,6 +298,7 @@
       },
       "cost": 0,
       "needs": ["The Corsair Curse started (Captain Tock) or finished (Cabin Boy Colin)"],
+      "proof": ["The Corsair Curse"],
       "note": "Free: speak to Captain Tock during The Corsair Curse, or to Cabin Boy Colin after it."
     },
     {

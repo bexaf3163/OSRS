@@ -205,6 +205,8 @@ export interface Step {
   type: StepType;
   title: string;
   qp?: number;
+  /** A started-only quest whose start needs none of the quest's skills (the fairy rings of Fairytale II). */
+  startFree?: true;
   minQp?: number;
   requires: string[];
   /**

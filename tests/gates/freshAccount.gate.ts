@@ -37,6 +37,9 @@ import { buildPriceView } from '../../src/domain/market/quotes';
 import { SKILL_NAMES } from '../../src/domain/training/skillTrack';
 import { scopeCheck } from '../../src/domain/training/methodRates';
 import { collisionSubset, walkRoutes } from '../../src/domain/travel/worldRouting';
+import { travelInputOf } from '../../src/domain/travel/travelInput';
+import { RING_QUESTS } from '../../src/domain/travel/openNet';
+import { withTeleports } from '../../src/domain/planning/teleportWalk';
 import { createWalkingCosts } from '../../src/domain/planning/trip';
 
 // TRAINING_SCOPE_VERIFY=N recomputes every Nth training forecast reused across states and fails on any difference (CI checks a sample).
@@ -206,9 +209,11 @@ function play(mode: GameMode, start?: Start) {
         richerEarn(richerEarn(ranked(stats, done, coins, player, short), productSaleRate(player, step, short, { prices })), herbRunRate(herbs(), short, coins)), undefined,
         (cash) => ranked(stats, done, cash, { ...player, coins: { bag: { known: true, value: cash, source: 'game' }, bank: { known: true, value: 0, source: 'game' } } }, short));
     };
+    // The ways this account has open: rings, trees, gliders, ships, quetzals and the teleports in its bag.
+    const { from: _from, to: _to, ...teleports } = travelInputOf({ from: position, to: position, levels: stats, stats, gear, owned, mode, questsDone: done, spellbook: 0, fairyRings: RING_QUESTS.some(q => done.includes(q)) });
     const started = performance.now(), searched = searchMs;
     const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
-      detail: id => itemById.get(id), ironman: false, earn, walk, gather: gatherFor(stats, done, coins), waits: waits() });
+      detail: id => itemById.get(id), ironman: false, earn, walk, teleports, gather: gatherFor(stats, done, coins), waits: waits() });
     decisionMs.push(performance.now() - started - (searchMs - searched));
     if (!d) break;
     previous = d;
@@ -223,7 +228,7 @@ function play(mode: GameMode, start?: Start) {
     routeMinutes += minutes;
     // The clock counts work, training and shopping trips; the walks to quests and training spots are shown apart.
     const spot = a.kind === 'QUEST' ? stepOf.get(a.stepId!)?.mapLocation : a.kind === 'TRAIN' ? a.destination : undefined;
-    if (spot) walked += walk(position, { x: spot.x, y: spot.y, plane: spot.plane ?? 0 })?.typical ?? 0;
+    if (spot) walked += withTeleports(walk, teleports)(position, { x: spot.x, y: spot.y, plane: spot.plane ?? 0 })?.typical ?? 0;
     log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms | h ${(routeMinutes / 60).toFixed(1)}${d.estimatedRemaining ? '' : ' | time unknown'}`);
     // CI shows only the console, so an untimed turn names itself and its unknown parts there.
     if (!d.estimatedRemaining) console.log(`Untimed turn ${log.at(-1)} | ${JSON.stringify(d.candidates?.[0]?.unknown ?? [])} ${JSON.stringify(d.candidates?.[0]?.laterUnknown?.slice(0, 3) ?? [])}`);
