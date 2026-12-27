@@ -443,6 +443,16 @@ describe('a shield the fight must wear', () => {
     expect(setups.some((s) => s.gear.equipment?.some((p) => p.slot === 'weapon'))).toBe(true);
   });
 
+  it('keeps a slot free for the item in the hand', () => {
+    // Below Ice Mountain: the worn pickaxe still took a bag slot, so the staff looked better, and the other way round.
+    const need = (worn: string[]) => {
+      const input = fixture(99, 50_000, worn), step: Step = { ...fight, itemsRequired: [...fight.itemsRequired ?? [], { nameEn: 'Bronze pickaxe', amount: 1, howToGet: '' }] };
+      const full = { ...step, itemsRequired: [...step.itemsRequired!, ...Array.from({ length: 28 }, (_, i) => ({ nameEn: `Relic ${i}`, amount: 1, howToGet: '' }))] };
+      return encounterSetups(full, input.snapshot, input.prices, false, { currentOnly: true }).length;
+    };
+    expect([need(['Bronze pickaxe']), need(['Bronze scimitar'])]).toEqual([1, 0]);
+  });
+
   it('offers the worn kit with a spare weapon, not only a changed kit with one', () => {
     // Perilous Moons: the Amulet of power and the Amulet of strength each looked better while the other was worn.
     const moons: Step = { ...fight, id: 'S99-09', foes: ['Blood Moon', 'Blue Moon', 'Eclipse Moon'] };

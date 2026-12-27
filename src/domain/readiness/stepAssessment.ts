@@ -74,7 +74,7 @@ export function safeTrainingLevel(step: Step, stats: PlayerStats | null, gear: G
     || ['hitpoints', ...MELEE, ...skills].some(s => !Number.isInteger(stats[s]) || stats[s] < 1 || stats[s] > 99)) return null;
   // The step's other items that go on the fight's trip, as the encounter setups count them.
   const inTrip = inFightTrip(step, (stepFood(step) ?? { nameEn: 'Trout' }).nameEn);
-  const otherSlots = (step.itemsRequired ?? []).filter(item => !item.heals && !item.equip && inTrip(item.nameEn)).length;
+  const otherSlots = (step.itemsRequired ?? []).filter(item => !item.heals && !item.equip && inTrip(item.nameEn) && !gear?.equipment?.some(piece => piece.name === item.nameEn)).length;
   const fits = (levels: PlayerStats) => {
     // A fight on a trip of its own packs a whole bag; the step's other items share the rest's (encounter setups' forecast).
     const room = Math.min(26, BAG_SLOTS - otherSlots);

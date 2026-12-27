@@ -1,4 +1,4 @@
-// What the bag holds beside the worn weapon for a boss it hurts more: a crossbow, or a staff with the runes of the best spell.
+// What the bag holds for a boss beside the worn kit: a crossbow, a staff with the runes of the best spell, or dragonhide against magic.
 import type { StepItemRequirement } from '../../types';
 import { FIGHT_MECHANICS, SPARE_BOW } from '../../data/fightMechanics';
 import { canWear } from '../items/gearRequirements';
@@ -10,8 +10,13 @@ import { ALL_SPELLS, isCombatSpell, spellHit, STAFFS } from './magicPlan';
 /** The Staff of air gives the runes every Strike, Bolt and Blast needs most. */
 const STAFF = STAFFS.air.name;
 const NAMES = [SPARE_BOW.bow, SPARE_BOW.item, STAFF];
+const HIDES = ['Black', 'Red', 'Blue', 'Green'].map((colour) => [`${colour} d'hide body`, `${colour} d'hide chaps`]);
 /** Listed in a step to let its fights use them; `withSpares` sets the amounts. */
 export const SPARE_ROWS: readonly StepItemRequirement[] = NAMES.map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }));
+
+/** The best dragonhide these levels wear: a Rune platebody has -6 against magic and the Black one 45 (the Wiki's kit for Vanstrom Klause). */
+export const hideFor = (levels: Parameters<typeof canWear>[1], quests: ReadonlySet<string> | undefined, holds: (name: string) => boolean): readonly string[] | undefined =>
+  HIDES.find((set) => set.every((name) => canWear(gearPieceByName(name)!, levels, quests) && holds(name)));
 
 /** The bag's spares that may hurt this foe: none where the Wiki fixes the way it is fought. */
 export function sparesFor(foe: CombatFoe, levels: FightInput['levels'], holds: (name: string) => boolean): Pick<FightInput, 'weapon' | 'spare'>[] {
@@ -30,6 +35,7 @@ export function withSpares(items: readonly StepItemRequirement[], fights: readon
   const once = new Set<string>(), need = new Map<string, number>();
   const add = (name: string, n: number) => need.set(name, (need.get(name) ?? 0) + Math.ceil(n));
   for (const { spare, shots, casts } of fights) {
+    spare?.armour?.forEach((name) => once.add(name));
     if (spare?.ammo) { once.add(spare.ammo.bow); add(spare.ammo.item, shots?.high ?? 0); }
     if (spare?.spell) {
       once.add(STAFF);
@@ -40,5 +46,5 @@ export function withSpares(items: readonly StepItemRequirement[], fights: readon
   }
   const rows = items.map((item) => ({ ...item, amount: once.has(item.nameEn) ? Math.max(1, Number(item.amount)) : need.has(item.nameEn) ? Number(item.amount) + need.get(item.nameEn)! : item.amount }));
   const added = [...need].filter(([name]) => !items.some((item) => item.nameEn === name)).map(([nameEn, amount]) => ({ nameEn, amount, howToGet: '' }));
-  return [...rows.filter((item) => item.amount !== 0 || !NAMES.includes(item.nameEn)), ...added];
+  return [...rows.filter((item) => item.amount !== 0 || ![...NAMES, ...HIDES.flat()].includes(item.nameEn)), ...added];
 }

@@ -1,19 +1,20 @@
 // How the chosen kit fights each boss, on the quest's own line about it: "Kill the Giant Scarab. Cast Fire Blast."
 import type { Step } from '../../types';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
-import type { FightEstimate } from '../combat/fightEstimate';
+import { hideName, type FightEstimate } from '../combat/fightEstimate';
 import { SHORT_MAX, shortLine } from './shortText';
 
 const KILL = /^(kill|defeat|fight|beat|slay)/i, FIGHT = /\b(kill|defeat|fight|beat|slay)/i;
 
 /** What a plain melee fight does not need: the spell, the bow and the prayer, without those the line already names. */
-function notesOf({ foe, spell, ammo, protect: prayer, boosts = [] }: FightEstimate, text: string): string[] {
+function notesOf({ foe, spell, ammo, protect: prayer, boosts = [], spare }: FightEstimate, text: string): string[] {
   const cast = FIGHT_MECHANICS[foe.name]?.turns?.label ?? spell;
   // "Protect from Magic, or Protect from Melee against the vyrewatch" is a sentence of its own on the fight card.
   const prayers = [...(prayer && !prayer.includes(',') && !/\bpray|protect from/i.test(text) ? [prayer] : []), ...boosts.filter((name) => !text.includes(name))];
   return [
     ...(cast && !text.includes(cast) ? [`Cast ${cast}.`] : []),
     ...(ammo && !text.includes(ammo.bow) ? [`Shoot the ${ammo.bow}.`] : []),
+    ...(spare?.armour ? [`Wear ${hideName(spare.armour)}.`] : []),
     ...(prayers.length ? [`Use ${prayers.join(' + ')}.`] : []),
   ];
 }

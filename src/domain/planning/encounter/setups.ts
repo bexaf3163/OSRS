@@ -5,7 +5,7 @@ import { PRAYER_POTION } from '../../combat/combatRates';
 import { EARN_CAP, withinMeans } from '../../combat/kitPick';
 import { gearMarketPrices } from '../../combat/gearAdvice';
 import { BREW, RESTORE, boostPotions, brewDose, foodBags, prayerPotions, tripBrews, tripFood, tripRoom, estimateStepFights, stepFightCount, stepFightNames, stepFightFoes, withAmmunition, bowLevel, fightWork } from '../../combat/fightEstimate';
-import { SPARE_ROWS, withSpares } from '../../combat/spares';
+import { hideFor, SPARE_ROWS, withSpares } from '../../combat/spares';
 import type { FightEstimate } from '../../combat/fightEstimate';
 import { EAT_SECONDS } from '../../combat/combatEstimate';
 import { ALL_SPELLS } from '../../combat/magicPlan';
@@ -73,7 +73,8 @@ function forecast(step: Step, stats: PlayerStats, gear: GearState, kit: readonly
   const drunk = boostPotions(step, members).filter(p => gear.inventory?.some(i => i.name === p.nameEn) && !step.itemsRequired?.some(i => i.nameEn === p.nameEn));
   const items = withSpares([...(step.itemsRequired ?? []), ...drunk], fights).filter(item => !item.heals && !worn.some(piece => piece.name === item.nameEn) && !(quiver.length && item.nameEn === ammo));
   const inTrip = inFightTrip(step, authoredFood.nameEn);
-  const others = items.filter(item => !item.equip && inTrip(item.nameEn)).length;
+  // What is worn takes no slot: with a pickaxe or a staff in hand the other one always won by that slot (Below Ice Mountain).
+  const others = items.filter(item => !item.equip && inTrip(item.nameEn) && !gear.equipment?.some((piece) => piece.name === item.nameEn)).length;
   const prayers = prayerPotions(step, fights, stats.prayer);
   const carried = tripFood(fights), tight = [...foodBags(fights)].some(([key, n]) => n + prayers(key) > tripRoom(key));
   // A fight on a trip of its own starts from the bank, so only the shared bag holds the step's other items.
@@ -142,25 +143,29 @@ const UNEVEN = [['defence'], ['strength', 'defence']];
 
 export function encounterSetups(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ironman: boolean | null, options: SetupOptions = {}): EncounterSetup[] {
   const potions = options.currentOnly ? [] : boostPotions(step, snapshot.scope.mode === 'members' && ironman === false), own = withOrWithoutBow(step, snapshot, prices, ironman, options);
-  const spare = options.currentOnly ? [] : spareRows(step, snapshot);
+  // A way without training must not go with a few seconds: the staff left with an Amulet of power on, and two amulets took turns (Below Ice Mountain).
+  const spare = options.currentOnly ? [] : spareRows(step, snapshot, own.some((setup) => !setup.targets.length) ? 60 : 1);
   const extras = [...(potions.length ? [potions] : []), ...(spare.length ? [spare] : []), ...(potions.length && spare.length ? [[...potions, ...spare]] : [])];
   return [...own, ...extras.flatMap((extra) => withOrWithoutBow({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...extra] }, snapshot, prices, ironman, options)
     .filter((setup) => !spare.some((row) => extra.includes(row)) || spare.some((row) => setup.step.itemsRequired!.some((i) => i.nameEn === row.nameEn)))
     .map(({ current: _, ...setup }) => ({ ...setup, label: `${setup.label} + ${extra.map((p) => p.nameEn).filter((name) => setup.step.itemsRequired!.some((i) => i.nameEn === name)).join(' + ')}` })))];
 }
 
-/** The spare weapons, when they shorten the step's fights by a minute or more against the best owned weapon, whichever is in the hand. */
-function spareRows(step: Step, snapshot: PlanningSnapshot): readonly StepItemRequirement[] {
+/** The spare weapons, when they shorten the step's fights by these seconds or more against the best owned weapon, whichever is in the hand; dragonhide, when a fight is better in it. */
+function spareRows(step: Step, snapshot: PlanningSnapshot, seconds: number): readonly StepItemRequirement[] {
   const { stats, gear } = snapshot.combat ?? {};
   if (!stats || !gear) return [];
-  const rows = SPARE_ROWS.filter((row) => row.nameEn === 'Staff of air' || snapshot.scope.mode === 'members');
+  const members = snapshot.scope.mode === 'members', done = completedQuests(snapshot), rows = SPARE_ROWS.filter((row) => row.nameEn === 'Staff of air' || members);
   const owned = [...snapshot.player.owned?.items.values() ?? []].flatMap((i) => ((i.carried ?? 0) + (i.bank ?? 0) > 0 && gearPieceByName(i.name)) || [])
-    .filter((p) => p.slot === 'weapon' && !shootsOnly(p) && canWear(p, levelsOf(stats), completedQuests(snapshot)));
-  const work = (s: Step) => Math.min(...[gear, ...owned.map((p) => wearing(gear, [p]))].map((kit) => {
+    .filter((p) => p.slot === 'weapon' && !shootsOnly(p) && canWear(p, levelsOf(stats), done)), kits = [gear, ...owned.map((p) => wearing(gear, [p]))];
+  const listed = (more: readonly StepItemRequirement[]) => ({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...more] });
+  const work = (s: Step) => Math.min(...kits.map((kit) => {
     const fights = estimateStepFights(s, stats, kit);
     return fights.length ? fights.reduce((sum, f) => sum + fightWork(f), 0) : Infinity;
   }));
-  return work(step) - work({ ...step, itemsRequired: [...(step.itemsRequired ?? []), ...rows] }) >= 60 ? rows : [];
+  const weapons = work(step) - work(listed(rows)) >= seconds ? rows : [];
+  const hide = (hideFor(levelsOf(stats), done, (name) => members || !gearPieceByName(name)!.members) ?? []).map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }));
+  return [...weapons, ...(kits.some((kit) => estimateStepFights(listed([...weapons, ...hide]), stats, kit, undefined, done).some((fight) => fight.spare?.armour)) ? hide : [])];
 }
 
 const bowIn = (gear: GearState) => gear.equipment?.find((p) => p.slot === 'weapon' && shootsOnly(gearPieceByName(p.name)))?.name;
@@ -389,7 +394,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     // with the all-round amulet: once the training put on an Amulet of strength, A Kingdom Divided took 178 min instead of 87.
     if (kit.length && !kits.slice(-2).includes(kit) && kit !== kept && key !== allRoundKit) continue;
     // Attack and Strength together: from 69 and 69 Sins of the Father needs both at 84 (4.6M XP) or Attack alone at 97 (10M XP).
-    for (const skills of options.weapon ? [] : [...single.map((skill) => [skill]), ...(melee.length > 2 ? [['attack', 'strength']] : [])]) {
+    const alone = [...single.map((skill) => [skill]), ...(melee.length > 2 ? [['attack', 'strength']] : [])];
+    // At 40 in all, the Gelatinnoth Mother (hits of 40, hurt by spells) needs Hitpoints and Magic: when no way wins, all are trained together.
+    for (const skills of options.weapon ? [] : [...alone, ...(single.length > melee.length ? [single] : [])]) {
+      if (skills === single && result.some((setup) => setup.targets.length)) continue;
       const level = safeTrainingLevel(step, stats, worn, skills, xp, members, questsDone);
       if (level === null) continue;
       const trained = evenlyTrainedStats(stats, skills, level, xp), targets = skills.filter((skill) => stats[skill] < level).map((skill) => ({ skill, level })).sort((a, b) => stats[a.skill] - stats[b.skill]);

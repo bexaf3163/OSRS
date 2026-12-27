@@ -1407,10 +1407,10 @@
         "name": "Protect from Magic",
         "level": 37,
         "distance": "anywhere",
-        "cut": 0.4
+        "cut": 0.2
       },
       "facts": [
-        "Surok Magis (level 265, 450 Hitpoints) prays against melee and Ranged, so only standard combat spells hurt him. Protect from Magic lowers his hits of over 40 a lot (OSRS Wiki While Guthix Sleeps). The Wiki gives no number, so the estimate assumes 40% is left.",
+        "Surok Magis (level 265, 450 Hitpoints) prays against melee and Ranged, so only standard combat spells hurt him. Protect from Magic lowers his hits of over 40 a lot (OSRS Wiki While Guthix Sleeps). Its quick guide calls 10 to 15 karambwans and 1 prayer potion enough, which fits a fifth of his damage.",
         "Every 7 to 8 attacks he uses a special for 45 or more. Cast Weaken on the strong warrior or Snare on the agile one, Telekinetic Grab and then Low Level Alchemy on the explosive, and the opposite element on each surge. The estimate counts them as answered and 85% of your casts on him."
       ]
     },

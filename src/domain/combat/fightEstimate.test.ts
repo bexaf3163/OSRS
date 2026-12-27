@@ -4,6 +4,7 @@ import { tripRoom, foodBags, brewedStats, tripBrews, prayerPotions, type FightEs
 import { COMBAT_FOES } from './combatEstimate';
 import { allSteps } from '../../data';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
+import { hideFor } from './spares';
 import { gearById, gearPieceByName } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import { retiredStep } from '../../../tests/fixtures/retiredSteps';
@@ -469,4 +470,18 @@ it('a crossbow fight drinks its own Ranging potion beside another potion, and co
   expect(potion.boosts).toEqual(['Eagle Eye']);
   expect(potion.seconds.mid).toBeLessThan(at(['Super combat potion(4)']).seconds.mid);
   expect(at(['Ranging potion(4)'], 40).boosts).toEqual(['Hawk Eye']);
+});
+
+it('a fight against magic changes into the dragonhide of the bag when it saves food', () => {
+  const step = stepById.get('S9-131')!, quests = new Set(['Dragon Slayer I']);
+  const gear = { equipment: ['Dragon scimitar', 'Rune platebody', 'Rune platelegs'].map((name) => ({ id: gearPieceByName(name)!.id, name, slot: gearPieceByName(name)!.slot, count: 1 })), inventory: [], coins: 0, bankCoins: 0 };
+  const at = (ranged: number) => {
+    const hide = hideFor({ attack: 70, strength: 70, defence: 70, ranged }, quests, () => true) ?? [];
+    return estimateStepFights({ ...step, itemsRequired: [...step.itemsRequired ?? [], ...hide.map((nameEn) => ({ nameEn, amount: 0, howToGet: '' }))] },
+      { attack: 70, strength: 70, defence: 70, hitpoints: 72, prayer: 60, magic: 70, ranged }, gear, undefined, quests).find((f) => f.foe.name === 'Ranis Drakan')!;
+  };
+  expect(at(70).spare?.armour).toEqual(["Black d'hide body", "Black d'hide chaps"]);
+  expect(at(55).spare?.armour).toEqual(["Blue d'hide body", "Blue d'hide chaps"]);
+  expect(at(1).spare).toBeUndefined();
+  expect(at(70).food.high).toBeLessThan(at(1).food.high - 2);
 });

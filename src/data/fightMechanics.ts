@@ -87,7 +87,7 @@ export interface FightMechanics {
   /** Its great blows are healed at once: this many brew doses to one restore dose, then the levels are full again (the Fragment of Seren: 3). */
   brewsPerRestore?: number;
   /** Worn for this fight in place of the player's own pieces of those slots (dragonhide against Galvek's magic). */
-  armour?: string[];
+  armour?: readonly string[];
   facts: string[];
 }
 
