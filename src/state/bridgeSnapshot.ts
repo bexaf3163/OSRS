@@ -86,7 +86,7 @@ export function useBankTags({ steps, mode, state, activeStepId, plugin, bankSent
   // They go on a step or road change and after a reconnect; with no step the highlight is removed.
   useEffect(() => {
     if (state !== 'online') return;
-    const step = activeStepId ? steps.find((s) => s.id === activeStepId) : undefined;
+    const step = activeStepId ? [...planWindow, ...steps].find((s) => s.id === activeStepId) : undefined;
     const ids = step ? roadBankItemIds(roadFrom(planWindow, step), mode) : [];
     const snap = supportsSnapshot(plugin?.protocol ?? null);
     const key = `${snap ? 'v6' : 'v5'}|${step?.id ?? '-'}|${mode}|${ids.join(',')}`;

@@ -54,7 +54,7 @@ export function buildQueue(route: PrepRoute, ctx: QueueContext): PrepQueue {
       const lines = t.items.flatMap((name) => ctx.lines?.find((l) => l.name === name && l.where === 'MISSING') ?? []);
       const label = lines.length === t.items.length
         ? `${lines.every((l) => l.action?.purchase) ? 'Buy' : 'Get'}: ${lines.map((l) => l.name + lineAmount(l, l.toGet ?? l.count)).join(', ')}` : t.label;
-      const source = lines.find((l) => l.action?.nav)?.action, nav = source?.nav ?? exchangeNav(t.items[0]);
+      const source = lines.find((l) => l.action?.nav)?.action, nav = source?.nav ?? (lines.some((l) => l.action?.kind === 'EARN') ? null : exchangeNav(t.items[0])); // no coins, no trip
       return { ...t, label, guide: nav ? { kind: 'nav', label: source && source.purchase?.source !== 'ge' ? source.label : `To the exchange: ${nav.itemName ?? t.items[0]}`, target: nav } : null };
     }
     return { ...t, guide: null };

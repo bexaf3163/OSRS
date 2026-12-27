@@ -11,7 +11,7 @@
 // It buys nothing: the player decides and confirms.
 
 import type { Progress, Step, WikiItemDetail } from '../../types';
-import { itemById } from '../../data';
+import { itemById, stepTitle } from '../../data';
 import { bankTakeText, foodCarry, type FoodCarry, type FoodHolding } from '../player/foodStock';
 import { npcSpot, nearestBank } from '../travel/stepPlaces';
 import type { NavTargetPayload, QuestInstruction } from '../../services/runeliteBridge';
@@ -233,7 +233,7 @@ function whyOf(line: ShoppingLine, group: string[], all: string[], currentId: st
     if (others > 0) parts.push(`Also needed in ${others} ${plural(others, 'next step', 'next steps')}`);
   } else if (group[0]) {
     const dist = Math.max(1, ids.indexOf(group[0]));
-    parts.push(`Needed in ${group[0]}, in ${dist} ${plural(dist, 'step', 'steps')}${more}`);
+    parts.push(`Needed for ${stepTitle(group[0])}, in ${dist} ${plural(dist, 'step', 'steps')}${more}`);
   } else {
     parts.push('Needed in the next steps');
   }

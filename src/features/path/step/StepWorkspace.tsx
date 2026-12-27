@@ -33,11 +33,11 @@ export function CurrentAction({ step, children }: { step: Step; children?: React
   const place = sub ? npc ? [npc.location, npc.floor].filter(Boolean).join(' · ') : null : placeOf(step);
 
   // Live evidence (the arrow follows a line of this step) names the instruction. Without it the card names where the step starts and says so.
-  const start = step.npc ? `Talk to ${step.npc.nameEn}` : overviewOf(step)[0]?.title ?? step.quickSteps?.[0] ?? step.title;
+  const start = step.followsMethod ? step.inGame?.goal ?? step.title : step.npc ? `Talk to ${step.npc.nameEn}` : overviewOf(step)[0]?.title ?? step.quickSteps?.[0] ?? step.title;
   const skipped = progress.steps[step.id] === 'skipped';
   const title = closed ? (skipped ? 'This step is skipped' : 'This step is done') : sub ? sub.title : start;
   const confirmed = state === 'online' && inGame && questInstruction?.stepId === step.id;
-  const kicker = closed ? (skipped ? 'Skipped' : 'Completed') : sub ? confirmed ? questInstruction.peeking ? 'Viewing an earlier instruction' : 'What to do now' : 'Navigation target' : 'Starting point';
+  const kicker = closed ? (skipped ? 'Skipped' : 'Completed') : sub ? confirmed ? questInstruction.peeking ? 'Viewing an earlier instruction' : 'What to do now' : 'Navigation target' : step.followsMethod ? 'What to do now' : 'Starting point';
   const alternative = step.type === 'quest' ? alternativeAt(title) : -1;
 
   return (

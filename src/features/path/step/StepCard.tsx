@@ -251,7 +251,8 @@ export function StepBody({ step, tab, mapShown = false }: { step: Step; tab: Ste
             {sub && <SubStepItems step={step} sub={sub} />}
           </div>
         )}
-        {!sub && !step.questStages && (recovering ? (
+        {/* The walkthrough of a training step already has its method. */}
+        {!sub && !step.questStages && !step.followsMethod && (recovering ? (
           <details className="zen-more"><summary className="small">What to do on the step — after returning</summary>{how}</details>
         ) : how)}
         {/* No stage data and no live line: the quick path is the walkthrough itself, so it is open, not folded away as a reference. */}

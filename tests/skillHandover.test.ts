@@ -142,7 +142,7 @@ describe('one coherent Mining/Woodcutting handover', () => {
       expect(s.payload.objectNames).toEqual([object]);
       expect(s.payload.checklist?.map(r => r.name)).toEqual(['Bronze axe']);
       expect(s.engine.plan(s.step).now.find(r => r.name === 'Bronze axe')?.action?.kind).toBe('TAKE');
-      expect(s.step.quickSteps?.[0]).toContain('Bank finished-skill tools');
+      expect(s.step.quickSteps?.[0]).toContain('Bank what you do not need');
       expect(s.payload.worldPoint?.label).not.toMatch(/mine|ore/i);
       expect(s.payload.completionTrigger).toEqual(mining.inGame!.completionTrigger);
       expect(chosenSpotOf(s.pick!, s.payload.worldPoint?.label)).toBe(true);

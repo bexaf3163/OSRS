@@ -10,7 +10,8 @@ export const PLANNING_WINDOW_SIZE = 3;
 /** The step the Decision's current action runs on, with its own kit first; null for a VERIFY action or a step outside `steps`. */
 export function decisionStep(decision: CommittedDecision | null, steps: readonly Step[]): Step | null {
   const id = decision?.activeAction.stepId;
-  const step = id ? decision?.activeAction.executionStep?.id === id ? decision.activeAction.executionStep : steps.find(step => step.id === id) : undefined;
+  const own = decision && [decision.activeAction.executionStep, decision.activeAction.trainingStep].find(step => step && step.id === id);
+  const step = own ?? (id ? steps.find(step => step.id === id) : undefined);
   return step ? withLampUse(step, decision?.lamps) : null;
 }
 

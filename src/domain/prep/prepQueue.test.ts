@@ -71,6 +71,9 @@ describe('the preparation auto-queue', () => {
     const task = e.queue(elvarg).tasks.find((t) => t.kind === 'buy')!;
     expect(task.label).toMatch(/^Get: Anti-dragon shield, Lobster ×1\d$/);
     expect(task.guide).toMatchObject({ kind: 'nav', label: 'Free: Duke Horacio, Lumbridge Castle', target: { itemName: 'Anti-dragon shield' } });
+    // Nothing left but a purchase the coins do not cover: earning comes first, so no arrow to the exchange.
+    const poor = { ...task, items: ['Lobster'] }, lines = e.plan(elvarg, { ahead: 0 }).lines.map((l) => (l.name === 'Lobster' ? { ...l, action: { kind: 'EARN' as const, label: 'Short of 900 gp' } } : l));
+    expect(buildQueue({ stepId: elvarg.id, tasks: [poor], primary: poor, next: [], hidden: 0, returnTo: elvarg.id, ready: false }, { state: e.ctx.state, mode: 'f2p', lines }).tasks[0]!.guide).toBeNull();
   });
 
   it('an item in the bank: the queue starts a detour by itself and sets the arrow to the bank', () => {

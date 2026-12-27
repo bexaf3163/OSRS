@@ -177,9 +177,9 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
       where: m.where, how: `Train ${goal.skill} to ${phaseTarget}: ${m.name}. ${m.note ?? ''}`.trim(),
       // Where the engine chose the spot, the game line states its decision in a few words and the method's note stays in the app's description;
       // without a modelled spot the note is the procedure itself (Camdozaal) and stays in the line.
-      quickSteps: ['Bank finished-skill tools and surplus supplies before withdrawing the current batch.', `Prepare the listed supplies for ${m.name}.`,
+      quickSteps: [`Bank what you do not need for ${m.name}${itemsRequired.length ? ' and take its supplies' : ''}.`,
         chosen?.how ? `Train ${goal.skill} to ${phaseTarget}: ${m.name}, ${chosen.how === 'bank' ? `bank at ${chosen.bank ?? 'the nearest bank'}` : 'drop as you go'}.`
-          : `Train ${goal.skill} to ${phaseTarget} at ${m.where}. ${m.note ?? ''}`.trim()],
+          : `Train ${goal.skill} to ${phaseTarget}${/^(At|By|Next|Near|Anywhere|Wherever)\b/.test(m.where) ? `. ${m.where}` : ` at ${m.where.replace(/^(The|An?)\b/, (w) => w.toLowerCase())}`}. ${m.note ?? ''}`.trim()],
     } : {}),
     ...(alongLine ? { quickSteps: [...(goal.skill !== step.followsMethod || goal.skill === 'mining' || goal.skill === 'woodcutting' ? [] : step.quickSteps ?? []), alongLine] } : {}),
     // The engine's one safety line for its spot (aggressive NPCs that attack this player) joins the step's own warning.

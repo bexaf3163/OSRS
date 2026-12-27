@@ -1,7 +1,7 @@
 // The step workspace: scenarios of the browser suite (npm run test:ui -- --only step).
 import { readFileSync } from 'node:fs';
 import type { Browser, Page } from 'playwright';
-import { BASE, steps, progressBefore, open, settle, expect, noOverflow, reveal, waitFor, stepButton, text } from '../harness.ts';
+import { BASE, steps, progressBefore, questStatesBefore, open, settle, expect, noOverflow, reveal, waitFor, stepButton, text } from '../harness.ts';
 
 async function canonicalPlanScenario(browser: Browser, width = 1000) {
     // A catalogue-backed skill uses its canonical plan and priorities, never the old competing roadmap.
@@ -347,7 +347,30 @@ async function everyTabScenario(browser: Browser) {
   await page.context().close();
 }
 
+// Training for a quest is the current step: the page names it and the game gets its place, not the quest's first line.
+async function trainingAction(browser: Browser) {
+  const states: Record<string, string> = { ...Object.fromEntries(Object.keys(questStatesBefore('S1-01').states).map((q) => [q, 'COMPLETED'])), 'Fishing Contest': 'NOT_STARTED' };
+  const stats = { attack: 40, strength: 40, defence: 40, hitpoints: 40, mining: 40, smithing: 40, crafting: 40, magic: 40, prayer: 40, ranged: 40, cooking: 40, fishing: 5, woodcutting: 40, firemaking: 40, runecraft: 20 };
+  const gear = { equipment: [], inventory: [{ id: 303, name: 'Small fishing net', count: 1 }], coins: 5000, bankCoins: 0 };
+  const { page, errors } = await open(browser, 1440, {
+    progress: { ...progressBefore('S1-01', { gameMode: 'members' }), steps: {} },
+    status: { protocol: 8, inGame: true, player: 'Fixture', activeStepId: null, stats, pos: { x: 3222, y: 3218, plane: 0 }, questPoints: 300, questsDone: Object.keys(states).filter((q) => states[q] === 'COMPLETED'), ...gear,
+      questStates: { player: 'Fixture', sessionId: 'login-current', revision: 1, questPoints: 300, states } },
+    events: [{ type: 'STATS', stats }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, complete: true, items: [{ name: 'Small fishing net', carried: 1, noted: 0, bank: 0 }] }],
+  }, '#/');
+  await page.getByRole('heading', { name: 'Fishing to 10' }).first().waitFor({ timeout: 20_000 });
+  const page1 = await text(page, 'main');
+  expect(/planner #1 of/i.test(page1) && /what to do now/i.test(page1), 'training action: the page names the training as the current step of the first quest');
+  expect(await page.locator('.btn-done').count() === 0, 'training action: the level ends it, not a mark');
+  await page.waitForFunction(() => /^S0-/.test((window as any).__posts.filter((post: any) => post.path === '/prep-plan').at(-1)?.body?.step?.stepId ?? ''), null, { timeout: 15_000 }).catch(() => undefined);
+  const sent = await page.evaluate(() => (window as any).__posts.filter((post: any) => post.path === '/prep-plan').at(-1)?.body?.step);
+  expect(/^S0-/.test(sent?.stepId ?? '') && !!sent?.worldPoint, `training action: the game gets the training step with its place (${sent?.stepId})`);
+  expect(!errors.length, `training action: no console errors ${errors.join('; ')}`);
+  await page.context().close();
+}
+
 export const scenarios = {
+  'training-action': trainingAction,
   'every-tab': everyTabScenario,
   'canonical-plan': (browser: Browser) => canonicalPlanScenario(browser, 1100),
   'workspace': workspaceScenarios,

@@ -53,7 +53,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
   // for the planner, or shows a step a link opened.
   const [selectedId, setSelectedId] = useState(() => focusStep ?? suggested?.id ?? null);
   const [switching, startSwitch] = useTransition();
-  const execution = decision?.activeAction.executionStep;
+  const execution = decision?.activeAction.executionStep ?? decision?.activeAction.trainingStep;
   const selected = execution && selectedId === execution.id ? execution : steps.find((s) => s.id === selectedId) ?? suggested;
   const center = useRef<HTMLDivElement>(null);
 
@@ -126,7 +126,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
 
   // Previous/Next follow the planner's live order of quests, never the guide's written order between quests.
   const order = useMemo(() => plannerOrder(decision, progress), [decision, progress]);
-  const ranked = order.findIndex((row) => row.stepId === selected?.id);
+  const ranked = order.findIndex((row) => selected?.followsMethod ? row.id === decision?.objectiveId : row.stepId === selected?.id);
   const near = (index: number) => steps.find((s) => s.id === order[index]?.stepId);
 
   return (
@@ -171,9 +171,11 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
         busy={switching}
         scrollRef={center}
         notices={<>
-          {execution && selected.id === execution.id && decision && <section className="card" aria-label="Combat strategy">
+          {execution && selected.id === execution.id && decision && <section className="card" aria-label={decision.activeAction.executionStep ? 'Combat strategy' : 'Training'}>
             <strong>{decision.activeAction.title}</strong>
-            <details><summary>Compare preparation strategies</summary><ul className="small">{decision.why.map((why, i) => <li key={i}>{why}</li>)}</ul></details>
+            {decision.activeAction.executionStep
+              ? <details><summary>Compare preparation strategies</summary><ul className="small">{decision.why.map((why, i) => <li key={i}>{why}</li>)}</ul></details>
+              : <DecisionReasons decision={decision} />}
           </section>}
           <Welcome />
           <ManualConfirm />
@@ -190,7 +192,7 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
 
 /** Why this action, in the action's own words; how the planner weighed the other objectives stays folded away. */
 function DecisionReasons({ decision }: { decision: CommittedDecision }) {
-  const own = decision.activeAction.reasons.filter((reason) => reason !== decision.activeAction.title);
+  const own = decision.activeAction.reasons.filter((reason) => reason && reason !== decision.activeAction.title);
   const weighed = decision.why.slice(decision.activeAction.reasons.length);
   return <>
     {own.length > 0 && <ul className="small">{own.map((reason) => <li key={reason}>{reason}</li>)}</ul>}

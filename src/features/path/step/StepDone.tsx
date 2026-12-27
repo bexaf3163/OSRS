@@ -9,6 +9,8 @@ import { IconCheck } from '../../../ui/Icons';
 export function StepDone({ step, onDone, nextId }: { step: Step; onDone: (id: string) => void; nextId?: string }) {
   const { progress, setStep } = useStore();
   const status = progress.steps[step.id];
+  // The game's level ends a training step, a mark cannot.
+  if (step.followsMethod) return null;
   const next = nextId ? stepById.get(nextId)?.title : undefined;
   return (
     <div className="manual-complete">

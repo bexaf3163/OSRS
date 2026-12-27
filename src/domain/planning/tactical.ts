@@ -170,6 +170,7 @@ export function createTacticalResolver(input: TacticalInput) {
     }
     // A detour carries its own kit, stock and budget, not the parent quest's shopping card.
     if (action) action = timed(action);
+    if (action && step.followsMethod && action.stepId === step.id) action = { ...action, trainingStep: step };
     const child = nested as TacticalFrame | null;
     const base = child ? { step: child.step, plan: child.plan, readiness: child.readiness, budget: child.budget, action }
       : { step: execution, plan, readiness, budget, action };

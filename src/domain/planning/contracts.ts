@@ -87,6 +87,8 @@ export interface CandidateAction {
   kit?: readonly string[];
   /** Transient execution kit from the chosen tactical strategy; never a saved step, future possession or observed level. */
   executionStep?: Step;
+  /** The training step of a TRAIN action or of its preparation, for the page and the game: it is not on the route list. */
+  trainingStep?: Step;
   id: string;
   kind: ActionKind;
   goalId: string;

@@ -67,7 +67,7 @@ export function followedSteps(decision: CommittedDecision | null, gameStepId: st
   // An open quest step in the game may be one the player pointed there (Show in game, Start the step), and a quest instruction
   // means its guide is open, so both stay. A non-quest step stays only when no quest states are known (an older plugin).
   const quest = questCatalogue.some(q => q.stepIds.includes(gameStepId));
-  if (quest || instruction?.stepId === gameStepId || quests === null) steps.add(gameStepId);
+  if (quest || instruction?.stepId === gameStepId || (quests === null && !gameStepId.startsWith('S0-'))) steps.add(gameStepId);
   return steps;
 }
 
@@ -82,8 +82,10 @@ export function objectiveTitle(id: string): string {
 /** The planner's live order of open objectives, each with the step it opens: the chosen one at its current action, the rest at their first open step. */
 export function plannerOrder(decision: CommittedDecision | null, progress: Progress): PlannerRow[] {
   return (decision?.candidates ?? []).map(row => {
-    const own = row.id === decision!.objectiveId ? decision!.activeAction.stepId : undefined;
-    return { ...row, title: objectiveTitle(row.id), stepId: own ?? questCatalogue.find(quest => quest.id === row.id)?.stepIds.find(id => !isClosed(progress, id)) ?? null };
+    const quest = questCatalogue.find(entry => entry.id === row.id), active = decision!.activeAction.stepId;
+    // Training for a quest has a step of its own: the row still opens the quest.
+    const own = row.id === decision!.objectiveId && active && (!quest || quest.stepIds.includes(active)) ? active : undefined;
+    return { ...row, title: objectiveTitle(row.id), stepId: own ?? quest?.stepIds.find(id => !isClosed(progress, id)) ?? null };
   });
 }
 

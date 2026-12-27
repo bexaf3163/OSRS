@@ -90,7 +90,7 @@ export function prerequisiteTraining(input: TrainingOptions & {
       // A fight earns Hitpoints XP even against a monster the data does not name (the Gemstone Crab).
       && advice.path.every(leg => leg.method.kind !== 'quest' && (!!leg.method.npcNames?.length || leg.method.skills.some(s => ['attack', 'strength', 'defence', 'ranged'].includes(s)))), action: {
     id: `${goalId}:TRAIN:${skill}:${phase}:${advice.best.method.id}`, goalId, kind: 'TRAIN',
-    title: `${advice.best.method.name}: ${skill} to ${phase}`, stepId: training.step.id,
+    title: `${advice.best.method.name}: ${skill} to ${phase}`, stepId: training.step.id, trainingStep: training.step,
     // The tactical resolver must first verify the generated step's actual kit/skill/access/safety requirements.
     feasibility: 'PREP_REQUIRED', prerequisites: [], completionEvidence: [{ ...evidence[0], predicate: `${skill} ${phase} reached` }],
     expectedEffects: [{ kind: 'skill-floor', skill, level: phase, afterSuccessOnly: true }, ...sideEffects(skill, xpForLevel(phase) - (exactXp?.[skill] ?? xpForLevel(level)), !!advice.best.method.task)],
