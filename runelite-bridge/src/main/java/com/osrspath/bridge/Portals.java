@@ -166,6 +166,16 @@ final class Portals
 		return x >= 2944 && x < 3392 && y >= 3520 && y < 3968;
 	}
 
+	/** How far a way in may be from the open tile beside it. */
+	private static final int MOUTH = 3;
+
+	/** The way down beside a tile above ground; null for none. */
+	static Portal mouth(int x, int y)
+	{
+		return all().stream().filter(p -> Navigation.layer(p.getY()) == 0 && Navigation.layer(p.getToY()) != 0 && Math.max(Math.abs(p.getX() - x), Math.abs(p.getY() - y)) <= MOUTH)
+			.min(java.util.Comparator.comparingDouble(p -> Math.hypot(p.getX() - x, p.getY() - y))).orElse(null);
+	}
+
 	/** The hole above ground whose cave leads to the target; null where no walk is known. */
 	private static Portal hole(List<Portal> portals, int tx, int ty)
 	{

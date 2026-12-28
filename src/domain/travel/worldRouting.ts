@@ -10,6 +10,8 @@ export interface CollisionSubset {
   bits: Uint8Array;
   /** Free passages that are no plain step: stiles, rope bridges, the Shantay Pass. [x, y, x, y], both ways; a 1 at the end is one way (a slide). */
   links?: readonly (readonly number[])[];
+  /** Ways through a cave, one way each: [x, y, x, y, steps] from the hole to the way out (npm run build-ways-in). */
+  tunnels?: readonly (readonly number[])[];
   /** Passages with a requirement (a quest, a level, an item): never walked, but they keep two lands from counting as apart. */
   gated?: readonly (readonly number[])[];
 }
@@ -24,6 +26,11 @@ export interface WalkRoute {
 const DELTAS = [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]] as const;
 /** Marks on a tile: a passage starts here, a searched target lies here. */
 const LINKED = 4, GOAL = 8;
+/** Guilds with doors on two sides that need a level, so nobody crosses one to somewhere else: the box [x, y, x, y] and the y of its western doors.
+ * https://oldschool.runescape.wiki/w/Wizards%27_Guild and https://oldschool.runescape.wiki/w/Woodcutting_Guild */
+const GUILDS = [[2585, 3083, 2596, 3092, 3087, 3088], [1563, 3472, 1657, 3518, 3487, 3488]];
+/** Deeper than any walk. */
+const NEVER = 65_535;
 /** An object, a counter or a wide tree keeps you at most this far from the tile of a place. */
 const REACH = 10;
 
@@ -68,26 +75,41 @@ export function collisionSubset(data: CollisionSubset) {
       | (s && w && east(corner) && north(corner) ? 32 : 0) | (n && w && east(beside(i, 7)) && north(left) ? 128 : 0);
   }
   const links = new Map<number, number[]>();
-  for (const [ax, ay, bx, by] of data.links ?? []) for (const [a, b] of [[index(ax, ay), index(bx, by)], [index(bx, by), index(ax, ay)]]) {
+  for (const [ax, ay, bx, by] of [...data.links ?? [], ...data.tunnels ?? []]) for (const [a, b] of [[index(ax, ay), index(bx, by)], [index(bx, by), index(ax, ay)]]) {
     links.set(a, [...links.get(a) ?? [], b]);
     edges[a] |= LINKED;
   }
   const queue = new Int32Array(open + 2 * links.size + 512), depth = new Uint16Array(size);
   let reached = 0;
   let shut: Iterable<number> = [];
+  /** The way out of each cave that begins at a tile, and the steps to it; `holes` is the same from the way out. */
+  const caves = new Map<number, [tile: number, steps: number][]>(), holes = new Map<number, [tile: number, steps: number][]>();
+  /** The ways out ahead of a flood, with their depth. */
+  let ahead: [tile: number, depth: number][] = [];
+  const comeOut = (now: number, tail: number) => {
+    for (const [tile, d] of ahead) if (d === now && depth[tile] === 0) { depth[tile] = d; queue[tail++] = tile; }
+    ahead = ahead.filter(([, d]) => d > now);
+    return tail;
+  };
   /** Walks from the open tiles in `starts` until every goal tile is `found`, or everywhere without goals. Depth is 1 at a start, 0 where nobody came.
    * Nobody enters the tiles in `closed`. */
   function flood(starts: readonly number[], goals: Iterable<number> = [], found: (tile: number) => boolean = () => false, closed: Iterable<number> = []) {
     // The planner runs this over the whole mainland for each new position, so the loop works on locals and spells out open ground.
     const [up, upRight, right, downRight, down, downLeft, left, upLeft] = moves;
-    let tail = 0;
+    let tail = 0, due = NEVER;
+    ahead = [];
     for (let i = 0; i < reached; i++) depth[queue[i]] = 0;
     for (const tile of shut) depth[tile] = 0;
     shut = closed;
     for (const tile of closed) depth[tile] = 65_535;
     for (const tile of starts) { depth[tile] = 1; queue[tail++] = tile; }
     for (const tile of goals) edges[tile] |= GOAL;
-    for (let at = 0; at < tail; at++) {
+    for (let at = 0; at < tail || due < NEVER; at++) {
+      if (at === tail || depth[queue[at]] >= due) {
+        tail = comeOut(due, tail);
+        due = Math.min(NEVER, ...ahead.map(([, d]) => d));
+        if (at === tail) { at--; continue; }
+      }
       const tile = queue[at], open = steps[tile], d = depth[tile] + 1, marks = edges[tile];
       if (marks & GOAL && found(tile)) break;
       if (inner(tile)) {
@@ -113,7 +135,10 @@ export function collisionSubset(data: CollisionSubset) {
         const next = beside(tile, i);
         if (depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
       }
-      if (marks & LINKED) for (const next of links.get(tile)!) if (depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+      if (marks & LINKED) {
+        for (const next of links.get(tile)!) if (depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+        for (const [next, steps] of caves.get(tile) ?? []) { ahead.push([next, d + steps - 1]); due = Math.min(due, d + steps - 1); }
+      }
     }
     reached = tail;
     for (const tile of goals) edges[tile] &= ~GOAL;
@@ -133,6 +158,12 @@ export function collisionSubset(data: CollisionSubset) {
     const a = index(ax, ay), b = index(bx, by);
     cut(links, b, a); cut(into, a, b);
   }
+  for (const [ax, ay, bx, by, steps] of data.tunnels ?? []) {
+    const a = index(ax, ay), b = index(bx, by);
+    for (const ways of [links, into]) { cut(ways, a, b); cut(ways, b, a); }
+    caves.set(a, [...caves.get(a) ?? [], [b, steps]]);
+    holes.set(b, [...holes.get(b) ?? [], [a, steps]]);
+  }
   /** Lands joined by passages with a requirement carry one group number. */
   for (const [ax, ay, bx, by] of data.gated ?? []) {
     const a = group[land[index(ax, ay)]], b = group[land[index(bx, by)]];
@@ -146,9 +177,16 @@ export function collisionSubset(data: CollisionSubset) {
     back(tile: number, before: number): [tile: number, direction: number] {
       const nearer = (next: number) => depth[next] === depth[tile] - 1;
       for (const i of [before, 0, 1, 2, 3, 4, 5, 6, 7]) if (i >= 0 && steps[tile] & (1 << i) && nearer(beside(tile, i))) return [beside(tile, i), i];
-      return [(into.get(tile) ?? []).find(nearer) ?? tile, -1];
+      const hole = holes.get(tile)?.find(([from, steps]) => depth[from] > 0 && depth[from] + steps === depth[tile]);
+      return [(into.get(tile) ?? []).find(nearer) ?? hole?.[0] ?? tile, -1];
     },
+    /** Whether a walk goes on through a cave from here. */
+    isHole: (p: WorldPoint) => caves.has(index(p.x, p.y)),
+    throughCave: (a: number, b: number) => caves.get(a)?.some(([tile]) => tile === b) ?? false,
     groupOf: (tile: number) => group[land[tile]],
+    /** The doors of the guilds that hold none of these places. */
+    guildDoors: (places: readonly { x: number; y: number }[]): number[] => GUILDS.filter(([left, bottom, right, top]) => (
+      !places.some(p => p.x >= left && p.x <= right && p.y >= bottom && p.y <= top))).flatMap(([left, , , , ...doors]) => doors.map(y => index(left, y))).filter(tile => tile >= 0),
     canStep(x: number, y: number, dx: number, dy: number): boolean {
       const i = DELTAS.findIndex(([ex, ey]) => ex === dx && ey === dy);
       const tile = index(x, y);
@@ -204,7 +242,7 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
   if (wanted) topology.flood(out.ring, [...open.keys()], tile => {
     for (const i of open.get(tile)!) if (!tiles.has(i)) tiles.set(i, topology.depth[tile] - 1);
     return tiles.size === wanted;
-  });
+  }, topology.guildDoors([start, ...targets]));
   return targets.map((target, i) => {
     const goal = goals[i], walked = tiles.get(i);
     if (goal === null) return unknown('Destination is outside the walking map');
@@ -246,7 +284,8 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
   if (!topology.covers(from) || !topology.covers(to)) return null;
   const start = around(topology, from), goal = around(topology, to);
   if (!start || !goal) return null;
-  const search = (closed?: ReadonlySet<number>): number[] | null => {
+  const doors = topology.guildDoors([from, to]);
+  const search = (closed: Iterable<number>): number[] | null => {
     let end = -1;
     topology.flood(start.ring, goal.ring, tile => { end = tile; return true; }, closed);
     if (end < 0) return null;
@@ -257,7 +296,7 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
     }
     return tiles.reverse();
   };
-  let tiles = search();
+  let tiles = search(doors);
   if (!tiles) return null;
   const noticed = new Set(foes.filter(foe => !near(foe, from, AT_THE_END) && !near(foe, to, AT_THE_END)).flatMap(foe => {
     const out: number[] = [];
@@ -265,7 +304,7 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
     return out.filter(tile => tile >= 0);
   }));
   if (tiles.some(tile => noticed.has(tile))) {
-    const around = search(noticed);
+    const around = search([...noticed, ...doors]);
     if (around && around.length <= tiles.length * DETOUR + DETOUR_TILES) tiles = around;
     else noticed.clear();
   }
@@ -282,8 +321,7 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
   };
   const corners = [walk[0]];
   for (let i = 1; i < walk.length && corners.length < MAX_CORNERS; i++) {
-    const jump = Math.max(Math.abs(walk[i].x - walk[i - 1].x), Math.abs(walk[i].y - walk[i - 1].y)) > JUMP;
-    if (jump) break;
+    if (!near(walk[i], walk[i - 1], JUMP) || topology.throughCave(tiles[i - 1], tiles[i])) break;
     if (i + 1 === walk.length || !clear(corners[corners.length - 1], walk[i + 1])) corners.push(walk[i]);
   }
   return corners;
@@ -397,6 +435,37 @@ export function waysIn(surface: SurfaceTopology, caves: SurfaceTopology, gated: 
     (out[`${holes[at].x},${holes[at].y}`] ??= []).push(square, Math.round(steps / tiles));
   }
   return out;
+}
+
+/** A passage with a requirement from one tile to the next is a door: the map has it open. */
+const isDoor = ([ax, ay, bx, by]: readonly number[]) => near({ x: ax, y: ay }, { x: bx, y: by }, 1);
+/** Holes and ways out this far from open ground belong to an upper floor or an islet. */
+const MOUTH = 3;
+/** The secret wall under Crandor opens for the player who came by ship, so no walk leads to the island. */
+const CRANDOR = { x: 2834, y: 3258 };
+/** The free ways through a cave between two lands, the shortest for each pair: [x, y, x, y, steps]. `surface` has no tunnels yet, `locked` are the doors below that need something. */
+export function tunnelsOf(surface: SurfaceTopology, caves: SurfaceTopology, portals: readonly Portal[], locked: readonly (readonly number[])[]): number[][] {
+  const shut = locked.filter(isDoor).map(([x, y]) => caves.index(x, y));
+  const mouth = (map: SurfaceTopology, p: { x: number; y: number }) => {
+    const spot = around(map, { x: p.x, y: p.y, plane: 0 });
+    return spot && spot.gap <= MOUTH ? spot.ring[0] : -1;
+  };
+  const free = portals.filter(way => !way.req && !way.plane && !way.toPlane).map(way => ({ way, down: !layerOf(way.y) && layerOf(way.toY) > 0, up: layerOf(way.y) > 0 && !layerOf(way.toY) }));
+  const outs = free.filter(({ way, up }) => up && !inWilderness({ x: way.toX, y: way.toY }) && !near({ x: way.toX, y: way.toY }, CRANDOR, REACH))
+    .map(({ way }) => ({ from: mouth(caves, way), to: mouth(surface, { x: way.toX, y: way.toY }) })).filter(out => out.from >= 0 && out.to >= 0);
+  const best = new Map<string, number[]>();
+  for (const { way, down } of free) {
+    const hole = down && !inWilderness(way) && !near(way, CRANDOR, REACH) ? mouth(surface, way) : -1, inside = hole < 0 ? -1 : mouth(caves, { x: way.toX, y: way.toY });
+    if (inside < 0) continue;
+    caves.flood([inside], [], undefined, shut);
+    for (const out of outs) {
+      const lands = [surface.land[hole], surface.land[out.to]], steps = caves.depth[out.from] + 1, pair = lands.join(' ');
+      if (lands[0] === lands[1] || !caves.depth[out.from] || steps >= (best.get(pair)?.[4] ?? NEVER)) continue;
+      const a = surface.pointOf(hole), b = surface.pointOf(out.to);
+      best.set(pair, [a.x, a.y, b.x, b.y, steps]);
+    }
+  }
+  return [...best.values()];
 }
 
 /** The rooms of the caves that free passages join: the rows of the portals that leave the room, and its squares. */

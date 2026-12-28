@@ -73,6 +73,17 @@ public class WalkLineTest
 	}
 
 	@Test
+	public void aCaveOnTheWayComesFirst()
+	{
+		WalkLine w = new Gson().fromJson("{\"to\":{\"x\":3493,\"y\":3480,\"plane\":0},\"way\":\"3253,3420,0 3405,3506,0\",\"cave\":true}", WalkLine.class);
+		assertNull(w.problem());
+		assertTrue(w.crosses());
+		assertEquals("Way down: Climb-down Trapdoor", w.portal(3253, 3420).label());
+		assertFalse(walk("3222,3218,0 3230,3230,0").crosses());
+		assertEquals("out on the other side of the river", 3423, Portals.pick(3405, 9906, 3493, 3480).getToX());
+	}
+
+	@Test
 	public void onlyOutdoorsAndNotNextToThePlace()
 	{
 		assertTrue(WalkLine.fits(3222, 3218, 0, 3213, 3424, 0));

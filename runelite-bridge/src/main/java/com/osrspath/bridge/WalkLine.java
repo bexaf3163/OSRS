@@ -19,6 +19,8 @@ class WalkLine
 	private String way;
 	/** No passage joins the player's cave and the place's (since 2.339.0). */
 	private boolean apart;
+	/** The bends end at a hole: the way goes on through its cave, such as Paterdomus on the way to Canifis (since 2.342.0). */
+	private boolean cave;
 	/** "White wolf (level 25)": monsters that attack this player and that no way around avoids (since 2.341.0); null for none. */
 	private String foes;
 	/** The steps left when the last of them is behind. */
@@ -45,6 +47,19 @@ class WalkLine
 	boolean leadsTo(int x, int y)
 	{
 		return to.getX() == x && to.getY() == y;
+	}
+
+	/** Whether a way in or out comes before the place itself: its cave is another one, or a cave lies between. */
+	boolean crosses()
+	{
+		return cave && bends != null || apart && Navigation.layer(to.getY()) != 0;
+	}
+
+	/** That way in or out for the player's tile; null for none. */
+	Portals.Portal portal(int x, int y)
+	{
+		int[] last = cave ? bends[bends.length - 1] : null;
+		return last == null ? Portals.wayOut(x, y, to.getX(), to.getY()) : Portals.mouth(last[0], last[1]);
 	}
 
 	/** At a ladder or tunnel on the way, whose other end is far from the place itself: the arrow stays there. */

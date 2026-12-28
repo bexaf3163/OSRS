@@ -29,6 +29,8 @@ ROOM, WALL = 400, 2
 MIN_LAND = 2
 # A region of the sea has this many open painted tiles of its 4,096, and a paint of the sea this many of them.
 SEA, SEA_PAINT = 4000, 100
+# Fewer painted tiles than this are shallows at a shore or under a pier, where people walk.
+SHALLOWS = 200
 # A longer passage is a ride (a boat, a cart), which the travel options price themselves. A guide you follow is a walk:
 # Elkoy through the Gnome Maze (everybody who has a reason to go in has met him) and the Mountain Guide of Varlamore.
 MAX_PASSAGE = 12
@@ -48,7 +50,7 @@ def build(SOUTH, NORTH, surface):
     """The walking bits and passages of a band of regions."""
     HEIGHT = (NORTH - SOUTH) * 64
     SIZE = (EAST - WEST) * 64 * HEIGHT
-    known, block, north, east = (bytearray(SIZE) for _ in range(4))
+    known, block, north, east, wet = (bytearray(SIZE) for _ in range(5))
 
 
     def wall(x, y, side, door):
@@ -76,7 +78,8 @@ def build(SOUTH, NORTH, surface):
                 at = (bx + (tile >> 6)) * HEIGHT + by + (tile & 63)
                 known[at] = 1
                 bridge = ground[1][tile] & 2
-                block[at] |= ground[1][tile] & 1 if bridge else ground[0][tile] & 1 or painted[0][tile] in water
+                block[at] |= ground[1][tile] & 1 if bridge else ground[0][tile] & 1
+                wet[at] = not bridge and painted[0][tile] in water
             for number, x, y, plane, shape, turn in objects(files[1]) if files.get(1) else ():
                 if plane != (1 if ground[1][x << 6 | y] & 2 else 0): continue
                 width, length, blocks, door = OBJECTS[number]
@@ -91,6 +94,17 @@ def build(SOUTH, NORTH, surface):
                     for a in range(x, min(SIZE // HEIGHT, x + width)):
                         for c in range(y, min(HEIGHT, y + length)): block[a * HEIGHT + c] = 1
                 elif shape == 22 and blocks == 1: block[x * HEIGHT + y] = 1
+
+    for start in range(SIZE):
+        if not wet[start] or block[start]: continue
+        stretch, wet[start] = [start], 0
+        for i in stretch:
+            for j, shut in ((i + 1, north[i]), (i + HEIGHT, east[i]), (i - 1, north[i - 1]), (i - HEIGHT, east[i - HEIGHT])):
+                if 0 <= j < SIZE and wet[j] and not block[j] and not shut:
+                    wet[j] = 0
+                    stretch.append(j)
+        if len(stretch) >= SHALLOWS:
+            for i in stretch: block[i] = 1
 
     free = bytearray(known[i] and not block[i] for i in range(SIZE))
     edges = bytearray(SIZE)

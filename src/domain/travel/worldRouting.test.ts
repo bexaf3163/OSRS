@@ -30,6 +30,19 @@ describe('walking on the map', () => {
     expect(walkRoutes(map, point(0, 0), [point(0, 2)])[0].status).toBe('UNKNOWN');
     expect(walkCorners(map, point(0, 2), point(0, 0))).toEqual([point(0, 2), point(3, 2), point(3, 0), point(0, 0)]);
   });
+  it('goes through a cave at its real length, one way, and ends the arrow at its hole', () => {
+    const wall = ['x'.repeat(12), ...Array<string>(9).fill('xxxxx.xxxxxx'), 'xxxxx.xxxxxx'], tunnels = [[4, 9, 6, 9, 7]];
+    const steps = (map: ReturnType<typeof drawn>, a: [number, number], b: [number, number]) => walkRoutes(map, point(...a), [point(...b)])[0].tiles;
+    // Around the wall it is 20 steps, through the cave 7.
+    expect(steps(drawn(wall, { tunnels }), [4, 9], [6, 9])).toBe(7);
+    expect(steps(drawn(wall, { tunnels }), [6, 9], [4, 9])).toBe(20);
+    expect(steps(drawn(wall, { tunnels: [[4, 9, 6, 9, 40]] }), [4, 9], [6, 9])).toBe(20);
+    const lands = drawn(wall.slice(1), { tunnels });
+    expect(steps(lands, [0, 8], [11, 8])).toBe(4 + 7 + 5);
+    expect(apartOnFoot(lands, point(0, 8), point(11, 8))).toBe(false);
+    expect(walkCorners(lands, point(0, 8), point(11, 8))?.at(-1)).toEqual(point(4, 9));
+    expect(lands.isHole(point(4, 9))).toBe(true);
+  });
   it('gives each cave room its own exits', () => {
     // The bank basement beside the Varrock Sewers has a staircase that the sewers do not reach.
     const caves = drawn(['x'.repeat(30) + '..' + 'x'.repeat(20)], { regions: [100] }), way = { plane: 0, toX: 0, toY: 3400, toPlane: 0, id: 1, action: 'Climb-up Ladder', req: '' };
@@ -128,12 +141,19 @@ describe('the shipped map', async () => {
     near(point(3222, 3218), point(3213, 3424), 330); // Lumbridge to Varrock
     near(point(2965, 3380), point(2895, 3455), 250); // Falador to Taverley, through the gate
     near(point(3304, 3190), point(3311, 3109), 140); // Al Kharid to the desert, through the Shantay Pass
+    near(point(3253, 3420), point(3493, 3480), 350); // Varrock to Canifis, under the Paterdomus temple
     near(point(2660, 3300), point(2461, 3440), 400); // East Ardougne to the Gnome Stronghold
   });
   it('tells islands from the mainland, and a cliff from a short walk', () => {
     expect(tiles(point(3222, 3218), point(2540, 2850))).toBe('apart'); // Corsair Cove
+    expect(tiles(point(3222, 3218), point(3680, 2970))).toBe('apart'); // Mos Le'Harmless
     expect(tiles(point(3045, 3235), point(2925, 3150))).toBe('apart'); // Karamja: a ship goes there
     expect(tiles(point(3405, 3157), point(3361, 3147))).toBeGreaterThan(250); // down from the Eagles' Eyrie, where the necklace of passage lands: 44 tiles in a straight line
+  });
+  it('crosses no guild that needs a level', () => {
+    const inGuild = (from: ReturnType<typeof point>, to: ReturnType<typeof point>) => walkCorners(map, from, to)!.some(p => p.x > 2585 && p.x < 2596 && p.y > 3082 && p.y < 3093);
+    expect(inGuild(point(2570, 3087), point(2612, 3092))).toBe(false);
+    expect(inGuild(point(2570, 3087), point(2590, 3087))).toBe(true);
   });
   it('leads the arrow of the game around rivers and walls', () => {
     const stiles = new Set(worldRoutingJson.links.flatMap(([ax, ay, bx, by]) => [`${ax},${ay}>${bx},${by}`, `${bx},${by}>${ax},${ay}`]));
