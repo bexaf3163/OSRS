@@ -492,6 +492,10 @@
     },
     "fields": [
       {
+        "label": "Free slots",
+        "text": "3 in your bag for the rewards at the end."
+      },
+      {
         "label": "Notes",
         "text": "A detective quest in a manor, with no combat. You will find the bucket, tinderbox and knife during the quest. Follow the Quest Helper hints."
       }
@@ -2092,6 +2096,10 @@
       }
     ],
     "fields": [
+      {
+        "label": "Free slots",
+        "text": "3 in your bag."
+      },
       {
         "label": "Combat",
         "text": "The demon Delrith (level 27) at the stone circle south of Varrock. Finish him only with the sword Silverlight, speaking the incantation from the gypsy. Delrith has 7 hit points and hits up to 3; the dark wizards around the circle (levels 7 and 20) attack on sight and hit up to 6 with magic: eat when your health falls to 12."
@@ -4008,6 +4016,12 @@
     "type": "quest",
     "title": "Witch's House",
     "qp": 4,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "4 in your bag."
+      }
+    ],
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Witch's_House",
@@ -5179,6 +5193,10 @@
     ],
     "fields": [
       {
+        "label": "Free slots",
+        "text": "6 in your bag."
+      },
+      {
         "label": "Requirements",
         "text": "Priest in Peril and The Restless Ghost."
       },
@@ -5523,6 +5541,12 @@
     "type": "quest",
     "title": "Shades of Mort'ton",
     "qp": 3,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "11 in your bag."
+      }
+    ],
     "requires": [
       "S8-01"
     ],
@@ -7538,6 +7562,12 @@
     "type": "quest",
     "title": "The Tourist Trap",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "2 in your bag."
+      }
+    ],
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Tourist_Trap",
@@ -7928,6 +7958,12 @@
     "type": "quest",
     "title": "Mountain Daughter",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "8 in your bag."
+      }
+    ],
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mountain_Daughter",
@@ -8998,6 +9034,12 @@
     "type": "quest",
     "title": "Eagles' Peak",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "6 in your bag."
+      }
+    ],
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Eagles'_Peak",
@@ -9580,6 +9622,12 @@
     "type": "quest",
     "title": "Sleeping Giants",
     "qp": 1,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "20 in your bag to search a crate."
+      }
+    ],
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sleeping_Giants",
@@ -9991,6 +10039,12 @@
     "hazards": {
       "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
     },
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "4 in your bag."
+      }
+    ],
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Enakhra's_Lament",
@@ -10743,6 +10797,12 @@
     "type": "quest",
     "title": "Haunted Mine",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "2 in your bag, for the key and the fungus."
+      }
+    ],
     "requires": [
       "S8-01"
     ],
@@ -12602,6 +12662,12 @@
     "hazards": {
       "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
     },
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "3 in your bag."
+      }
+    ],
     "requires": [
       "S9-16",
       "S3-03"
@@ -13952,6 +14018,12 @@
     "type": "quest",
     "title": "Temple of the Eye",
     "qp": 1,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "1 in your bag."
+      }
+    ],
     "requires": [
       "S9-29"
     ],
@@ -14715,6 +14787,12 @@
     "type": "quest",
     "title": "Lunar Diplomacy",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "3 in your bag."
+      }
+    ],
     "requires": [
       "S9-55",
       "S9-01",
@@ -15147,6 +15225,12 @@
     "type": "quest",
     "title": "Zogre Flesh Eaters",
     "qp": 1,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "5 in your bag near the start."
+      }
+    ],
     "requires": [
       "S9-12",
       "S7-14"
@@ -15686,6 +15770,12 @@
     "type": "quest",
     "title": "Another Slice of H.A.M.",
     "qp": 1,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "8 in your bag at the start."
+      }
+    ],
     "requires": [
       "S9-38",
       "S9-26",
@@ -15902,6 +15992,12 @@
     "type": "quest",
     "title": "Mourning's End Part I",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "7 in your bag for the mourner gear."
+      }
+    ],
     "requires": [
       "S9-69",
       "S9-12",
@@ -16568,6 +16664,12 @@
     "type": "quest",
     "title": "Defender of Varrock",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "3 in your bag."
+      }
+    ],
     "requires": [
       "S9-82",
       "S3-04",
@@ -17150,6 +17252,12 @@
     "type": "quest",
     "title": "Mourning's End Part II",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "3 in your bag."
+      }
+    ],
     "requires": [
       "S9-88"
     ],
@@ -18801,6 +18909,12 @@
     "type": "quest",
     "title": "Spirits of the Elid",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "4 in your bag."
+      }
+    ],
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Spirits_of_the_Elid",
@@ -19523,6 +19637,12 @@
     "type": "quest",
     "title": "Between a Rock...",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "15 in your bag is best."
+      }
+    ],
     "requires": [
       "S7-08",
       "S7-13"
@@ -21194,6 +21314,12 @@
     "hazards": {
       "venom": "The fight and its pools deal venom."
     },
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "2 in your bag."
+      }
+    ],
     "requires": [
       "S9-65"
     ],
@@ -21822,6 +21948,12 @@
     "type": "quest",
     "title": "Forgettable Tale...",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "2 in your bag, and both hands empty: no weapon and no shield."
+      }
+    ],
     "requires": [
       "S9-26",
       "S7-13"
@@ -22014,6 +22146,12 @@
     "hazards": {
       "poison": "Below combat level 100 the grimy lizards attack and poison you."
     },
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "5 in your bag for the building supplies."
+      }
+    ],
     "requires": [
       "S9-114"
     ],
@@ -22295,6 +22433,12 @@
     "type": "quest",
     "title": "The Path of Glouphrie",
     "qp": 2,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "10 to 14 in your bag for the crystal discs."
+      }
+    ],
     "requires": [
       "S9-43",
       "S7-01",
@@ -23160,6 +23304,12 @@
     "type": "quest",
     "title": "Legends' Quest",
     "qp": 4,
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "4 in your bag."
+      }
+    ],
     "requires": [
       "S9-84",
       "S9-44",
@@ -25270,6 +25420,12 @@
     "hazards": {
       "poison": "One of the fights can poison you."
     },
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "8 in your bag."
+      }
+    ],
     "requires": [
       "S2-08",
       "S9-131"
@@ -25678,6 +25834,12 @@
     "hazards": {
       "poison": "Traps and darts poison you from 6 to 8 damage."
     },
+    "fields": [
+      {
+        "label": "Free slots",
+        "text": "6 in your bag."
+      }
+    ],
     "requires": [
       "S9-14",
       "S9-158",
@@ -27981,6 +28143,10 @@
       }
     ],
     "fields": [
+      {
+        "label": "Free slots",
+        "text": "2 or 3 in your bag."
+      },
       {
         "label": "Requirements",
         "text": "Magic 80 for Blood Blitz: The Whisperer is weak to Magic, and the spell heals you. Be on the Ancient Magicks from the start."
