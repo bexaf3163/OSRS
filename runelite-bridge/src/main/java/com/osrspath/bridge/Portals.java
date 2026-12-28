@@ -186,6 +186,20 @@ final class Portals
 		return first != null && Math.hypot(first.getToX() - best.getX(), first.getToY() - best.getY()) <= AREA_REACH ? first : null;
 	}
 
+	/** Out of an area without a known way: the tile where the player came in (a ladder, a cave mouth, a fairy ring); null when that is unknown or far. */
+	static Portal back(int[] cameIn, int px, int py, int tx, int ty, int tplane)
+	{
+		int from = Navigation.layer(py);
+		return cameIn == null || from == 0 || from == Navigation.layer(ty) || Navigation.layer(cameIn[1]) != from
+			|| Math.hypot(cameIn[0] - px, cameIn[1] - py) > reach(from) ? null : new Portal(cameIn[0], cameIn[1], cameIn[2], tx, ty, tplane, 0, "Where you came in", "");
+	}
+
+	/** Whether the player has come to another place since the last tick: another layer, or a jump no run makes. Unknown at login. */
+	static boolean arrived(int[] before, int x, int y)
+	{
+		return before != null && (Navigation.layer(before[1]) != Navigation.layer(y) || Math.hypot(before[0] - x, before[1] - y) > AREA_REACH);
+	}
+
 	private static int reach(int layer)
 	{
 		return layer == 1 ? AREA_REACH : DUNGEON_REACH;

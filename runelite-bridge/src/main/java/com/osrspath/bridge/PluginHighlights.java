@@ -431,6 +431,8 @@ final class PluginHighlights
 			plugin.radar.reset();
 			plugin.danger = DangerRadar.QUIET;
 			plugin.lastPosition = null;
+			at = null;
+			plugin.navigation.cameIn = null;
 			plugin.hints.setupPacing();
 			plugin.player.containersChanged();
 		}

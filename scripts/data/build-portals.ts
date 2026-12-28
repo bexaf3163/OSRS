@@ -8,7 +8,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dedupePortals, parseTransports, toRow } from '../../src/domain/travel/portals.ts';
 
-const COMMIT = '99735452c7c257d3fe5ae79970429cdce907d571';
+const COMMIT = 'ede6ea3ada70bd5b19c54fa6c69afe6836ed0524';
 const URL_TSV = `https://raw.githubusercontent.com/Skretzo/shortest-path/${COMMIT}/src/main/resources/transports/transports.tsv`;
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = `${root}src/data/generated/portals.json`;

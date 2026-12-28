@@ -1,6 +1,7 @@
 package com.osrspath.bridge;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -44,6 +45,22 @@ public class PortalsTest
 		Portals.Portal p = Portals.pick(3222, 3218, 3104, 9571);
 		assertNotNull(p);
 		assertEquals(2147, p.getId());
+	}
+
+	/** No table knows every story cave: the player leaves where they came in. */
+	@Test
+	public void outOfAnUnknownAreaIsWhereThePlayerCameIn()
+	{
+		int[] surface = {3222, 3218, 0};
+		int[] inside = {1904, 4660, 0};
+		assertTrue(Portals.arrived(surface, inside[0], inside[1]));
+		assertFalse("a walk is no arrival", Portals.arrived(inside, 1906, 4662));
+		assertFalse("a login is no arrival", Portals.arrived(null, 1906, 4662));
+		Portals.Portal p = Portals.back(inside, 1910, 4670, 3222, 3218, 0);
+		assertEquals(1904, p.getX());
+		assertEquals("Way out: Where you came in", p.label());
+		assertNull("on the surface", Portals.back(surface, 3230, 3220, 1904, 4660, 0));
+		assertNull("far from it", Portals.back(inside, 2100, 4670, 3222, 3218, 0));
 	}
 
 	/** Two ways in a row: the Motherlode Mine opens from the Dwarven Mine, as in portals.test.ts. */
