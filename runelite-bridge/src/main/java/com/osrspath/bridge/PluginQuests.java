@@ -68,7 +68,7 @@ final class PluginQuests
 
 	/** Windows with a text to read: an answer in a note counts like one an NPC said. */
 	static final Set<Integer> NOTES = Set.of(InterfaceID.NOTE, InterfaceID.LONGSCROLL, InterfaceID.BOOK, InterfaceID.MESSAGESCROLL, InterfaceID.MESSAGESCROLL_HANDWRITING, InterfaceID.LETTERSCROLL,
-		InterfaceID.SCROLL);
+		InterfaceID.SCROLL, InterfaceID.STONEPLAQUE, InterfaceID.WOODPLAQUE);
 	private int note = -1;
 	private int noteTick;
 
@@ -91,7 +91,7 @@ final class PluginQuests
 			List<String> t = qhFacts().widget(note, child, false);
 			if (t != null && !t.get(0).isEmpty())
 			{
-				text.append(t.get(0).replace("<br>", " ")).append('\n');
+				text.append(t.get(0).replace("<br>", " ").trim()).append(' ');
 			}
 		}
 		note = -1;

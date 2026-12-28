@@ -143294,6 +143294,10 @@
    ]
   },
   "S9-103": {
+   "told": [
+    {"say": "the 2 gods in order, the first gift, the last gift. Scarab isolation, carving. Human health, wine. Crocodile resourcefulness, necklace. Baboon companionship, linen", "vars": [{"said": " arrived just before", "names": ["(?<=god(?:dess)? of isolation arrived just before)", "(?<=god(?:dess)? of health arrived just before)", "(?<=god(?:dess)? of resourcefulness arrived just before)", "(?<=god(?:dess)? of companionship arrived just before)"]}, {"said": "arrived just before the ", "names": ["god(?:dess)? of isolation", "god(?:dess)? of health", "god(?:dess)? of resourcefulness", "god(?:dess)? of companionship"]}, {"said": "To the one that arrived first, he offered ", "names": ["a carving", "some wine", "a necklace", "some linen"]}, {"said": "The one that was offered ", "names": ["a carving", "some wine", "a necklace", "some linen"]}], "words": ["", "scarab", "human", "crocodile", "baboon"]},
+    {"say": "as the plaque says", "vars": [{"said": " arrived just before", "names": ["(?<=god(?:dess)? of isolation arrived just before)", "(?<=god(?:dess)? of health arrived just before)", "(?<=god(?:dess)? of resourcefulness arrived just before)", "(?<=god(?:dess)? of companionship arrived just before)"]}, {"said": "arrived just before the ", "names": ["god(?:dess)? of isolation", "god(?:dess)? of health", "god(?:dess)? of resourcefulness", "god(?:dess)? of companionship"]}, {"said": "To the one that arrived first, he offered ", "names": ["a carving", "some wine", "a necklace", "some linen"]}, {"said": "The one that was offered ", "names": ["a carving", "some wine", "a necklace", "some linen"]}], "words": ["", "scarab", "human", "crocodile", "baboon"]}
+   ],
    "var": [
     "varbit",
     13841
@@ -144197,8 +144201,8 @@
        }
       },
       {
-       "t": "Read both west plaques and fill the urns. First gift: centre-south. The one from just south: southernmost. The 2 gods in order: northernmost, centre-north. Scarab carving, Human wine, Crocodile necklace, Baboon linen.",
-       "s": "Put the 4 emblems in the urns as the plaque says",
+       "t": "Read the west plaques and fill the urns from north to south: the 2 gods in order, the first gift, the last gift. Scarab isolation, carving. Human health, wine. Crocodile resourcefulness, necklace. Baboon companionship, linen.",
+       "s": "Fill the urns from north to south as the plaque says",
        "k": "solveTombRiddle"
       },
       {
@@ -188852,6 +188856,9 @@
    ]
   },
   "S9-138": {
+   "told": [
+    {"say": "the code for ROSE", "vars": [{"said": "'R", "names": ["[^']*0'", "[^']*1'", "[^']*2'", "[^']*3'", "[^']*4'", "[^']*5'", "[^']*6'", "[^']*7'", "[^']*8'", "[^']*9'"]}, {"said": "'O", "names": ["[^']*0'", "[^']*1'", "[^']*2'", "[^']*3'", "[^']*4'", "[^']*5'", "[^']*6'", "[^']*7'", "[^']*8'", "[^']*9'"]}, {"said": "'S", "names": ["[^']*0'", "[^']*1'", "[^']*2'", "[^']*3'", "[^']*4'", "[^']*5'", "[^']*6'", "[^']*7'", "[^']*8'", "[^']*9'"]}, {"said": "'E", "names": ["[^']*0'", "[^']*1'", "[^']*2'", "[^']*3'", "[^']*4'", "[^']*5'", "[^']*6'", "[^']*7'", "[^']*8'", "[^']*9'"]}], "words": ["", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]}
+   ],
    "var": [
     "varbit",
     12296
@@ -189712,7 +189719,7 @@
      "do": [
       {
        "t": "Enter the code for ROSE on the wall panel. The stone piles gave a number for each letter: with R 1, O 3, S 3 and E 7 it is 1337.",
-       "s": "Enter your code for ROSE on the wall panel",
+       "s": "Enter the code for ROSE on the wall panel",
        "k": "solvePanelPuzzle"
       }
      ]
@@ -189722,7 +189729,7 @@
      "do": [
       {
        "t": "Enter the code for ROSE on the wall panel. The stone piles gave a number for each letter: with R 1, O 3, S 3 and E 7 it is 1337.",
-       "s": "Enter your code for ROSE on the wall panel",
+       "s": "Enter the code for ROSE on the wall panel",
        "k": "solvePanelPuzzle"
       }
      ]
@@ -237074,6 +237081,10 @@
    ]
   },
   "S9-160": {
+   "told": [
+    {"say": "Aivas crossbow Zartharim, Camorra axe Saranthium, Robert bow Arkney, Tristan sword Karville. The one named by his place goes north, the one opposite him south, the one who asked west", "vars": [{"said": " at the north of the table", "names": ["(?<=Zartharim sat at the north of the table)", "(?<=Saranthium sat at the north of the table)", "(?<=Arkney sat at the north of the table)", "(?<=Karville sat at the north of the table)"]}, {"said": "opposite the one with the ", "names": ["(?!)", "(?!)", "(?!)", "(?!)", "crossbow\\b", "axe\\b", "bow\\b", "sword\\b"]}, {"said": "The one with ", "names": ["(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "a crossbow asked the", "an axe asked the", "a bow asked the", "a sword asked the"]}], "words": ["", "Aivas north", "Camorra north", "Robert north", "Tristan north", "Aivas south", "Camorra south", "Robert south", "Tristan south", "Aivas west", "Camorra west", "Robert west", "Tristan west"]},
+    {"say": "as the tomb says", "vars": [{"said": " at the north of the table", "names": ["(?<=Zartharim sat at the north of the table)", "(?<=Saranthium sat at the north of the table)", "(?<=Arkney sat at the north of the table)", "(?<=Karville sat at the north of the table)"]}, {"said": "opposite the one with the ", "names": ["(?!)", "(?!)", "(?!)", "(?!)", "crossbow\\b", "axe\\b", "bow\\b", "sword\\b"]}, {"said": "The one with ", "names": ["(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "(?!)", "a crossbow asked the", "an axe asked the", "a bow asked the", "a sword asked the"]}], "words": ["", "Aivas north", "Camorra north", "Robert north", "Tristan north", "Aivas south", "Camorra south", "Robert south", "Tristan south", "Aivas west", "Camorra west", "Robert west", "Tristan west"]}
+   ],
     "encounters": [{ "foe": "Mithril dragon (Dragon Slayer II)", "throughLine": "killMithAddyAndRuneDragons" }],
    "var": [
     "varbit",
@@ -238708,8 +238719,8 @@
        }
       },
       {
-       "t": "Aivas crossbow Zartharim, Camorra axe Saranthium, Robert bow Arkney, Tristan sword Karville. The one named by his place goes north, the one opposite him south, the one who asked west, the last one east.",
-       "s": "Place the 4 statues as the tomb says",
+       "t": "Read the tomb. Aivas crossbow Zartharim, Camorra axe Saranthium, Robert bow Arkney, Tristan sword Karville. The one named by his place goes north, the one opposite him south, the one who asked west, the last one east.",
+       "s": "Place the statues as the tomb says, the last one east",
        "k": "solveCryptPuzzle"
       },
       {
@@ -252598,6 +252609,9 @@
    ]
   },
   "S9-163": {
+   "told": [
+    {"say": "in the order they light up", "vars": [{"varbit": 15212}, {"varbit": 15213}, {"varbit": 15214}, {"varbit": 15215}, {"varbit": 15216}], "words": ["south-west", "north-west", "north-east", "south-east"]}
+   ],
     "encounters": [{ "foe": "Jhallan", "throughLine": "sucellusSteps.survive3Mins" }],
    "var": [
     "varbit",
@@ -254736,8 +254750,8 @@
        "s": "Enter the memory puzzle room to the east."
       },
       {
-       "t": "Touch the stem, then the 4 growths in the order they light up. Stand in an air bubble when your air runs low.",
-       "s": "Touch the 4 growths in the order they light up",
+       "t": "Touch the stem, then the growths in the order they light up. Stand in an air bubble when your air runs low.",
+       "s": "Touch the growths in the order they light up",
        "k": "perseriyaSteps.memoryPuzzleSteps"
       },
       {

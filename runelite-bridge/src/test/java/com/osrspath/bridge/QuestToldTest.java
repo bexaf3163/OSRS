@@ -32,6 +32,7 @@ public class QuestToldTest
 	private static String after(String step, String key, String... texts)
 	{
 		TargetStages.Stage stage = ActiveStepsTest.all().stream().filter(s -> step.equals(s.target.getStepId())).findFirst().get().target.getGuide().getStage();
+		assertTrue(stage.expandRepeats());
 		java.util.Map<String, Integer> kept = new java.util.HashMap<>();
 		for (String text : texts)
 		{
@@ -88,6 +89,16 @@ public class QuestToldTest
 		assertTrue(arrows, arrows.contains("in right, up, right, left to open"));
 		String phrase = after("S9-116", "tellJanusPasscode", "Moki - Huka - Ami");
 		assertTrue(phrase, phrase.contains("→ “Moki” → “Huka” → “Ami”"));
+	}
+
+	@Test
+	public void plaquesNameTheOrder()
+	{
+		String tomb = after("S9-160", "solveCryptPuzzle", "Four friends met. The one from Karville sat at the north of the table opposite the one with the axe. The one with a crossbow asked the others.");
+		assertTrue(tomb, tomb.contains("Tristan north, Camorra south, Aivas west, the last one east."));
+		String urns = after("S9-103", "solveTombRiddle", "The goddess of companionship arrived just before the god of health. To the one that arrived first, he offered a necklace. The one that was offered a carving came from just south.");
+		assertTrue(urns, urns.contains("from north to south: baboon, human, crocodile, scarab."));
+		assertTrue(after("S9-138", "solvePanelPuzzle", "It reads 'R 4'", "It reads 'O 0'", "It reads 'S 4'", "It reads 'E 9'").startsWith("Enter 4, 0, 4, 9 on"));
 	}
 
 	@Test

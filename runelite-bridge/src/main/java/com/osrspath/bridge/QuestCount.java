@@ -1,7 +1,6 @@
 package com.osrspath.bridge;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.function.ToIntFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -68,12 +67,15 @@ class QuestCount
 			{
 				return super.heard(line);
 			}
-			int at = line.toLowerCase(Locale.ROOT).indexOf(getSaid().toLowerCase(Locale.ROOT));
-			for (int i = 0; at >= 0 && i < names.size(); i++)
+			Matcher after = Pattern.compile(Pattern.quote(getSaid()), Pattern.CASE_INSENSITIVE).matcher(line);
+			while (after.find())
 			{
-				if (Pattern.compile(names.get(i)).matcher(line).region(at + getSaid().length(), line.length()).useTransparentBounds(true).lookingAt())
+				for (int i = 0; i < names.size(); i++)
 				{
-					return i + 1;
+					if (Pattern.compile(names.get(i)).matcher(line).region(after.end(), line.length()).useTransparentBounds(true).lookingAt())
+					{
+						return i + 1;
+					}
 				}
 			}
 			return until != null && line.contains(until) ? 0 : null;
