@@ -795,15 +795,7 @@ final class PluginQuests
 				}
 				// The item in the bag is framed for a few seconds; the arrow goes to the first stop when the app knew one. Nothing is activated.
 				plugin.snapshot.transportFrameUntil = System.nanoTime() + PluginSnapshot.TRANSPORT_FRAME_NANOS;
-				NavTarget n = p.getRecommendedTransport().navTarget(plugin.target == null ? null : plugin.target.getStepId());
-				if (n != null && plugin.config.autoNavigation())
-				{
-					plugin.guideMessage = null;
-					plugin.navigation.applyNav(n);
-					plugin.snapshot.navViaTransport = true;
-					plugin.navigation.updateHud();
-				}
-				else
+				if (!plugin.navigation.leadToTransport())
 				{
 					refreshGuide();
 				}

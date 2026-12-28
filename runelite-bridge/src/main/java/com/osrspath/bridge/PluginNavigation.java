@@ -286,12 +286,39 @@ final class PluginNavigation
 	void applyWalk(WalkLine w)
 	{
 		walk = w;
-		if (w.isApart() && Navigation.layer(w.getTo().getY()) != 0)
+		WorldPoint to = !w.isApart() ? null : new WorldPoint(w.getTo().getX(), w.getTo().getY(), w.getTo().getPlane());
+		if (to != null && Navigation.layer(to.getY()) != 0)
 		{
-			otherCave = new WorldPoint(w.getTo().getX(), w.getTo().getY(), w.getTo().getPlane());
+			otherCave = to;
 			portalFor = null;
 		}
+		// Across the sea the arrow goes to the dock by itself, once for each place.
+		else if (to != null && !to.equals(shipped) && plugin.navTarget == null && ridesFrom(plugin.snapshot.prep) && leadToTransport())
+		{
+			shipped = to;
+		}
 		followWay();
+	}
+
+	/** A way that starts at a place (a dock, a station, a ring) and needs nothing first. */
+	static boolean ridesFrom(PrepPlan p)
+	{
+		return p != null && p.hasTransport() && p.getRecommendedTransport().getTile() != null && !p.getRecommendedTransport().needsPreparation();
+	}
+
+	/** The arrow goes to the first stop of the recommended way; false where it has none. */
+	boolean leadToTransport()
+	{
+		NavTarget n = plugin.snapshot.prep.getRecommendedTransport().navTarget(plugin.target == null ? null : plugin.target.getStepId());
+		if (n == null || !plugin.config.autoNavigation())
+		{
+			return false;
+		}
+		plugin.guideMessage = null;
+		applyNav(n);
+		plugin.snapshot.navViaTransport = true;
+		updateHud();
+		return true;
 	}
 
 	/** The app's walk to the arrow's place; null and a question to the app where there is none yet or the player left it. */
@@ -430,6 +457,8 @@ final class PluginNavigation
 	int[] cameIn;
 	/** A target in another cave than the player's, as the app answered. Forgotten with the next ladder or tunnel. */
 	WorldPoint otherCave;
+	/** The place no walk leads to, for which the arrow went to the dock. */
+	WorldPoint shipped;
 
 	/** The target and the player's tile the last way was picked for. */
 	private WorldPoint portalFor;

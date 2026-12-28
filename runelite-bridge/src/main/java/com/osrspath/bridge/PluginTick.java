@@ -186,6 +186,10 @@ final class PluginTick
 					plugin.navigation.updateNavigation();
 				}
 				boolean jumped = before != null && MoveDetector.teleported(before.getX(), before.getY(), pos.getX(), pos.getY());
+				if (jumped)
+				{
+					plugin.navigation.shipped = null;
+				}
 				if (PluginNavigation.transportStopOutdated(plugin.snapshot.navViaTransport, jumped))
 				{
 					plugin.navigation.finishNav("teleported");
