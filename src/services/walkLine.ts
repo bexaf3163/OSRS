@@ -11,5 +11,5 @@ export async function answerWalk(asked: { from?: unknown; to?: unknown }, transp
   const batch = from && to && await requestWorldRoutes(SCOPE, from, [to], 'corners');
   // A newer question took this one's place, or the worker is gone: the plugin asks again after a few steps.
   if (!batch) return;
-  await transport.request('POST', '/walk', { to, way: (batch.corners ?? []).map(p => `${p.x},${p.y},${p.plane}`).join(' ') });
+  await transport.request('POST', '/walk', { to, way: (batch.corners ?? []).map(p => `${p.x},${p.y},${p.plane}`).join(' '), ...(batch.apart ? { apart: true } : {}) });
 }

@@ -201,4 +201,14 @@ public class PortalsTest
 			assertEquals(r[0] + "," + r[1], r[2] + "," + r[3], p.getX() + "," + p.getY());
 		}
 	}
+
+	@Test
+	public void anotherCaveStartsWithTheWayOut()
+	{
+		// From the Varrock Sewers to Edgeville Dungeon: up the sewer ladder, not through the rock.
+		Portals.Portal p = Portals.wayOut(3237, 9858, 3097, 9868);
+		assertTrue(p.label(), p.label().startsWith("Way out"));
+		assertTrue(p.getX() + "," + p.getY(), Math.abs(p.getX() - 3237) <= 3 && Math.abs(p.getY() - 9858) <= 3);
+		assertNull("one cave", Portals.wayOut(3237, 9858, 3240, 9866));
+	}
 }

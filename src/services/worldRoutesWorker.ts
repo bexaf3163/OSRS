@@ -1,7 +1,7 @@
 import { worldRoutingJson } from '../data/worldRouting';
 import { placeRoutes } from '../domain/travel/entrances';
 import { isOverworld } from '../domain/travel/instances';
-import { walkCorners, walkingMap } from '../domain/travel/worldRouting';
+import { apartOnFoot, walkCorners, walkingMap } from '../domain/travel/worldRouting';
 import type { RouteBatch, RouteRequest } from './worldRoutes';
 
 const topology = walkingMap(worldRoutingJson);
@@ -13,7 +13,8 @@ self.addEventListener('message', async (event: MessageEvent<RouteRequest>) => {
   const { id, scope, from, targets, corners } = event.data;
   try {
     if (corners) {
-      self.postMessage({ id, result: { scope, from, targets, routes: [], corners: walkCorners(await (isOverworld(from) ? topology : below ??= walkingMap({ ...worldRoutingJson.below, source: worldRoutingJson.source })), from, targets[0]) } satisfies RouteBatch });
+      const map = await (isOverworld(from) ? topology : below ??= walkingMap({ ...worldRoutingJson.below, source: worldRoutingJson.source }));
+      self.postMessage({ id, result: { scope, from, targets, routes: [], corners: walkCorners(map, from, targets[0]), apart: apartOnFoot(map, from, targets[0]) } satisfies RouteBatch });
       return;
     }
     const key = JSON.stringify([from, targets]);

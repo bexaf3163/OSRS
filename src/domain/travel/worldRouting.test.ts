@@ -4,7 +4,7 @@ import { allSteps, majorLocationsJson, processingJson, questStagesJson, skilling
 import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
 import { TRANSPORT } from './network';
 import { worldRoutingJson } from '../../data/worldRouting';
-import { bankTable, bankWalks, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
+import { apartOnFoot, bankTable, bankWalks, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 /** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
@@ -29,6 +29,12 @@ describe('walking on the map', () => {
     expect(walkRoutes(map, point(0, 2), [point(0, 0)])[0]).toMatchObject({ status: 'ESTIMATED', tiles: 7 });
     expect(walkRoutes(map, point(0, 0), [point(0, 2)])[0].status).toBe('UNKNOWN');
     expect(walkCorners(map, point(0, 2), point(0, 0))).toEqual([point(0, 2), point(3, 2), point(3, 0), point(0, 0)]);
+  });
+  it('tells two caves apart, unless a locked passage joins them', () => {
+    const rows = ['xxx..xxx'];
+    expect(apartOnFoot(drawn(rows), point(0, 0), point(7, 0))).toBe(true);
+    expect(apartOnFoot(drawn(rows, { gated: [[2, 0, 5, 0]] }), point(0, 0), point(7, 0))).toBe(false);
+    expect(apartOnFoot(drawn(rows), point(0, 0), point(30, 0))).toBe(false);
   });
   it('names the hole whose cave reaches the place, not the nearest one', () => {
     // The wall at 5 keeps the first hole's room apart from the long cave.

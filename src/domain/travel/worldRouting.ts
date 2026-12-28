@@ -212,6 +212,14 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
   });
 }
 
+/** Whether no passage joins two places, not even one with a requirement. */
+export function apartOnFoot(topology: SurfaceTopology, from: WorldPoint, to: WorldPoint): boolean {
+  const start = around(topology, from), goal = around(topology, to);
+  if (!start || !goal) return false;
+  const groups = new Set(start.ring.map(tile => topology.groupOf(tile)));
+  return !goal.ring.some(tile => groups.has(topology.groupOf(tile)));
+}
+
 /** Corners the game gets at once; near the last one it asks again. */
 const MAX_CORNERS = 120;
 /** A longer jump is a ladder or a tunnel: the arrow leads to it, and the way goes on from its other end. */

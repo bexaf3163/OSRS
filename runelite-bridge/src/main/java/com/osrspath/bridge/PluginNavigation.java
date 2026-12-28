@@ -286,6 +286,11 @@ final class PluginNavigation
 	void applyWalk(WalkLine w)
 	{
 		walk = w;
+		if (w.isApart() && Navigation.layer(w.getTo().getY()) != 0)
+		{
+			otherCave = new WorldPoint(w.getTo().getX(), w.getTo().getY(), w.getTo().getPlane());
+			portalFor = null;
+		}
 		followWay();
 	}
 
@@ -396,6 +401,7 @@ final class PluginNavigation
 		// The world's ways do not lead into a story area; its quest may name the entrance.
 		Portals.Portal p = Navigation.isInstanced(base.getX(), base.getY()) ? null : Navigation.layer(pos.getY()) != Navigation.layer(base.getY()) ? Portals.pick(pos.getX(), pos.getY(), base.getX(), base.getY())
 			// Another floor of the same place: the staircase or ladder, not "a floor up" with nothing to climb.
+			: base.equals(otherCave) ? Portals.wayOut(pos.getX(), pos.getY(), base.getX(), base.getY())
 			: pos.getPlane() != base.getPlane() ? Portals.pickFloor(pos.getX(), pos.getY(), pos.getPlane(), base.getX(), base.getY(), base.getPlane()) : null;
 		if (p == null && !Navigation.isInstanced(base.getX(), base.getY()))
 		{
@@ -422,6 +428,8 @@ final class PluginNavigation
 
 	/** Where the player came into this area, x, y, plane; null when unknown (login). Set each tick. */
 	int[] cameIn;
+	/** A target in another cave than the player's, as the app answered. Forgotten with the next ladder or tunnel. */
+	WorldPoint otherCave;
 
 	/** The target and the player's tile the last way was picked for. */
 	private WorldPoint portalFor;

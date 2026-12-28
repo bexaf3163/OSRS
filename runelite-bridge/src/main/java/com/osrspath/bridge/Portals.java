@@ -327,6 +327,14 @@ final class Portals
 		return null;
 	}
 
+	/** From one cave to another: the way out toward the hole of the target's cave; null when they share the hole. */
+	static Portal wayOut(int px, int py, int tx, int ty)
+	{
+		Portal in = hole(all(), tx, ty);
+		Portal own = hole(all(), px, py);
+		return in == null || in.equals(own) ? null : pick(all(), px, py, in.getX(), in.getY());
+	}
+
 	static Portal pick(int px, int py, int tx, int ty)
 	{
 		Portal hole = Navigation.layer(py) == 0 && Navigation.layer(ty) != 0 ? hole(all(), tx, ty) : null;

@@ -48,6 +48,8 @@ public class WalkLineTest
 		WalkLine none = walk("");
 		assertNull(none.problem());
 		assertNull(none.getBends());
+		assertFalse(none.isApart());
+		assertTrue(new Gson().fromJson("{\"to\":{\"x\":1,\"y\":2,\"plane\":0},\"way\":\"\",\"apart\":true}", WalkLine.class).isApart());
 		assertEquals("invalid walk", walk("3222,3218").problem());
 		assertEquals("invalid walk", new Gson().fromJson("{\"way\":\"\"}", WalkLine.class).problem());
 	}

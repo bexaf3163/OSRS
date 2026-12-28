@@ -20,6 +20,10 @@ describe('the walk line of the game', () => {
     request.mockResolvedValue({ corners: null });
     await answerWalk({ from, to }, t as never);
     expect(t.request).toHaveBeenCalledWith('POST', '/walk', { to, way: '' });
+    // Another cave: the game then points at the way out of this one (plugin 2.339.0).
+    request.mockResolvedValue({ corners: null, apart: true });
+    await answerWalk({ from, to }, t as never);
+    expect(t.request).toHaveBeenLastCalledWith('POST', '/walk', { to, way: '', apart: true });
     t.request.mockClear();
     request.mockResolvedValue(null);
     await answerWalk({ from, to }, t as never);

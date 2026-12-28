@@ -16,6 +16,8 @@ class WalkLine
 	private ActiveTarget.WorldPointDto to;
 	/** "3222,3218,0 3230,3225,0"; empty when the app knows no walk. */
 	private String way;
+	/** No passage joins the player's cave and the place's (since 2.339.0). */
+	private boolean apart;
 	private transient int[][] bends;
 
 	String problem()
