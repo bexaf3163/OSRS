@@ -9026,6 +9026,9 @@
         "type": "QUEST_COMPLETED",
         "questName": "Tears of Guthix"
       }
+    },
+    "hazards": {
+      "wallBeast": "Wall beasts grab you in the Lumbridge Swamp Caves."
     }
   },
   {
@@ -9869,6 +9872,9 @@
         "type": "QUEST_COMPLETED",
         "questName": "Death to the Dorgeshuun"
       }
+    },
+    "hazards": {
+      "wallBeast": "Wall beasts grab you in the Lumbridge Swamp Caves."
     }
   },
   {
@@ -13920,6 +13926,9 @@
         "type": "QUEST_COMPLETED",
         "questName": "Wanted!"
       }
+    },
+    "hazards": {
+      "wallBeast": "Wall beasts grab you in the Lumbridge Swamp Caves."
     }
   },
   {
@@ -16852,6 +16861,9 @@
         "type": "QUEST_COMPLETED",
         "questName": "Rum Deal"
       }
+    },
+    "hazards": {
+      "disease": "Fever spiders give you a disease through prayer. The gloves need 42 Slayer."
     }
   },
   {
@@ -22539,6 +22551,9 @@
         "type": "QUEST_COMPLETED",
         "questName": "The Path of Glouphrie"
       }
+    },
+    "hazards": {
+      "screech": "Warped terrorbirds deal much less damage through earmuffs."
     }
   },
   {
@@ -29112,6 +29127,9 @@
         ],
         "note": "Bring the hallowed flail. For the last fight take the free supplies from the chest next to the door."
       }
-    ]
+    ],
+    "hazards": {
+      "screech": "They halve the damage of the wyrd that screeches at a protection prayer."
+    }
   }
 ]

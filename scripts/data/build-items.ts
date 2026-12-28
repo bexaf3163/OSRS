@@ -59,6 +59,8 @@ const KEY_ITEMS: string[] = [
   'Adamant arrow', 'Rune arrow',
   'Staff of air', 'Staff of fire', 'Wizard hat', 'Blue wizard robe',
   'Steel nails', 'Plank', 'Coins', 'Old school bond',
+  // The protection of quest hazards (src/data/index.ts).
+  'Anti-venom(4)', 'Spiny helmet', 'Earmuffs', 'Slayer gloves',
 ];
 
 // The wiki limits the request rate: no more than one per 350 ms, on a 429 — wait and repeat.

@@ -35,7 +35,7 @@ export interface Target {
 export type GameMode = 'f2p' | 'members';
 
 /** An item to take, or worth taking, for a step. */
-export type Hazard = 'poison' | 'venom' | 'dragonfire' | 'heat';
+export type Hazard = 'poison' | 'venom' | 'dragonfire' | 'heat' | 'wallBeast' | 'screech' | 'disease';
 
 export interface StepItemRequirement {
   /** Preparation requires this item to be worn, not merely owned or carried. */

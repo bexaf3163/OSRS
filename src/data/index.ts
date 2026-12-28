@@ -35,15 +35,18 @@ function routeSteps(q: Step['questStages']): string[] | undefined {
 }
 
 /** The protection of each hazard, as the shop and the bank name it. */
-export const PROTECTION: Record<Hazard, Pick<StepItemRequirement, 'nameEn' | 'wikiItemId' | 'anyOf'>> = {
+export const PROTECTION: Record<Hazard, Pick<StepItemRequirement, 'nameEn' | 'wikiItemId' | 'anyOf'> & { howToGet?: string }> = {
   poison: { nameEn: 'Antipoison(4)', wikiItemId: 2446, anyOf: ['Superantipoison(4)', 'Antidote+(4)', 'Antidote++(4)', 'Anti-venom(4)', 'Serpentine helm'] },
   venom: { nameEn: 'Anti-venom(4)', wikiItemId: 12905, anyOf: ['Anti-venom+(4)', 'Serpentine helm'] },
   dragonfire: { nameEn: 'Anti-dragon shield', wikiItemId: 1540, anyOf: ['Dragonfire shield', 'Dragonfire ward', 'Ancient wyvern shield'] },
   heat: { nameEn: 'Waterskin(4)', wikiItemId: 1823, anyOf: ['Circlet of water', 'Desert amulet 4'] },
+  wallBeast: { nameEn: 'Spiny helmet', wikiItemId: 4551, anyOf: ['Slayer helmet', 'Slayer helmet (i)'] },
+  screech: { nameEn: 'Earmuffs', wikiItemId: 4166, anyOf: ['Slayer helmet', 'Slayer helmet (i)'] },
+  disease: { nameEn: 'Slayer gloves', wikiItemId: 6720, howToGet: 'From the shop of a Slayer master for 200 coins.' },
 };
 export const hazardsOf = (s: Pick<Step, 'hazards'>) => Object.entries(s.hazards ?? {}) as [Hazard, string][];
 const protectionsOf = (s: Step): StepItemRequirement[] => hazardsOf(s).map(([kind, why]) => ({
-  ...PROTECTION[kind], amount: 1, howToGet: `On the Grand Exchange. ${why}`, iconUrl: `https://oldschool.runescape.wiki/images/${PROTECTION[kind].nameEn.replaceAll(' ', '_')}.png`,
+  ...PROTECTION[kind], amount: 1, howToGet: `${PROTECTION[kind].howToGet ?? 'On the Grand Exchange.'} ${why}`, iconUrl: `https://oldschool.runescape.wiki/images/${PROTECTION[kind].nameEn.replaceAll(' ', '_')}.png`,
 }));
 
 export const allSteps: Step[] = (stepsJson as Step[]).map((raw) => {
