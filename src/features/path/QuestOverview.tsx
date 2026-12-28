@@ -6,6 +6,7 @@ import type { Step } from '../../types';
 import { useBridge } from '../../state/bridge';
 import { overviewCurrent, overviewOf, type SubStep } from '../../domain/quests/subStep';
 import { TARGET_LABEL, targetStatus } from '../../domain/player/linkState';
+import { useQuestCursor } from '../../state/hooks/useStageScope';
 
 export function QuestOverview({ step, sub }: { step: Step; sub: SubStep | null }) {
   const { state, activeStepId, inGame, questInstruction } = useBridge();
@@ -24,7 +25,8 @@ export function QuestOverview({ step, sub }: { step: Step; sub: SubStep | null }
   }, [current, step.id]);
   if (lines.length === 0) return null;
   const live = current !== null && state === 'online' && inGame;
-  const confirmedProgress = live && questInstruction?.stepId === step.id && !questInstruction.peeking;
+  const { cursor, live: followed } = useQuestCursor(step), stopped = !!cursor && !followed;
+  const confirmedProgress = live && !!cursor && !cursor.peeking;
   const saved = targetStatus(activeStepId === step.id, state, inGame) === 'saved';
   return (
     <section className="overview" aria-label="Quest overview">
@@ -35,7 +37,7 @@ export function QuestOverview({ step, sub }: { step: Step; sub: SubStep | null }
             <span className="overview-n" aria-hidden="true">{i + 1}</span>
             <span className="overview-text">
               <span className="overview-line">{l.title}</span>
-              {current === l.n && <span className="badge badge-now">{live ? questInstruction?.stepId === step.id ? questInstruction.peeking ? 'Viewing an earlier instruction' : 'In the game now' : 'Navigation target' : 'Last known'}</span>}
+              {current === l.n && <span className="badge badge-now">{stopped ? 'You stopped here' : live ? questInstruction?.stepId === step.id ? questInstruction.peeking ? 'Viewing an earlier instruction' : 'In the game now' : 'Navigation target' : 'Last known'}</span>}
               {current === null && l.n === 1 && saved && <span className="badge">{TARGET_LABEL.saved}</span>}
             </span>
           </li>

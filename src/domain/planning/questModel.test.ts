@@ -131,7 +131,7 @@ describe('source-aware quest model', () => {
     };
     const known = at({ 'S3-01': [10], 'S1-04': [13, 13], 'S5-01': [2] }, { 'S5-01': 'done' });
     expect(['Doric\'s Quest', 'Sheep Shearer', 'Dragon Slayer I'].map(id => known.quests[id].stepId)).toEqual(['S3-01', 'S1-04', 'S5-03']);
-    expect(instructionOf(known, 'S1-04')).toMatchObject({ stageAt: 0, left: { 'ball of wool': 8 } });
+    expect(instructionOf(known, 'S1-04')).toMatchObject({ stageAt: 1, left: { 'ball of wool': 8 } });
     // At 7 Ned is on the ship, whatever the route marks tell.
     expect(at({ 'S5-01': [7] }).quests['Dragon Slayer I'].stepId).toBe('S5-08');
   });

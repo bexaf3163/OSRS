@@ -462,7 +462,19 @@
         ]
        },
        "k": "startStep"
-      },
+      }
+     ],
+     "go": {
+      "x": 3190,
+      "y": 3273,
+      "plane": 0,
+      "label": "Fred the Farmer — farm north of Lumbridge",
+      "npc": "Fred the Farmer"
+     }
+    },
+    {
+     "at": 1,
+     "do": [
       {
        "t": "Pickup the shears in Fred's house.",
        "s": "Pick up the shears in Fred's house",

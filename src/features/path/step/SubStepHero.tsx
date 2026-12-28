@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import type { Step } from '../../../types';
 import { useBridge } from '../../../state/bridge';
 import { useStore } from '../../../state/store';
+import { useQuestCursor } from '../../../state/hooks/useStageScope';
 import { isClosed } from '../../../domain/quests/next-step';
 import { usePlayerState } from '../../../state/playerStateContext';
 import { findSubStep, instructionSubStep, itemStatus, subStepItems, type ItemStatus, type SubStep } from '../../../domain/quests/subStep';
@@ -16,18 +17,19 @@ import { findLocalItem } from '../../../domain/items/localItem';
 
 /** The sub-step the arrow is on for this step; null while closed, offline, or on a detour. */
 export function useSubStep(step: Step): SubStep | null {
-  const { navTarget, questInstruction, state, inGame, activeStepId } = useBridge();
+  const { navTarget } = useBridge(), { cursor } = useQuestCursor(step);
   const { progress } = useStore();
   const closed = isClosed(progress, step.id);
   return useMemo(() => {
     if (closed) return null;
-    if (state === 'online' && inGame && activeStepId === step.id && questInstruction) return instructionSubStep(step, questInstruction);
+    if (cursor) return instructionSubStep(step, cursor);
     return findSubStep(step, navTarget);
-  }, [step, navTarget, questInstruction, state, inGame, activeStepId, closed]);
+  }, [step, navTarget, cursor, closed]);
 }
 
 /** bare: the title is already the current action of the workspace, so only the detail (what to say, the lead button) is drawn. */
 export function SubStepHero({ step, sub, bare = false }: { step: Step; sub: SubStep; bare?: boolean }) {
+  const { live } = useQuestCursor(step);
   const showAction = sub.action && sub.action.replace(/[.\s]+$/, '') !== sub.title.replace(/[….\s]+$/, '');
   return (
     <section className={`sub-hero ${bare ? 'is-bare' : ''}`} aria-label="Current sub-step">
@@ -35,7 +37,7 @@ export function SubStepHero({ step, sub, bare = false }: { step: Step; sub: SubS
         <>
           <p className="sub-hero-kicker">
             <span className="badge badge-now">Step {sub.index} of {sub.size}</span>
-            <span className="muted small">in the game now</span>
+            <span className="muted small">{live ? 'in the game now' : 'you stopped here'}</span>
           </p>
           <h3 className="sub-hero-title">{sub.title}</h3>
         </>

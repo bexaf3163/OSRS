@@ -10,6 +10,7 @@ import { LINK_LABEL, linkStatus, TARGET_LABEL, targetStatus } from '../../../dom
 import { IconTalk, TypeIcon } from '../../../ui/Icons';
 import { Inline } from '../../../ui/Inline';
 import { useSubStep } from './SubStepHero';
+import { useQuestCursor } from '../../../state/hooks/useStageScope';
 import { alternativeAt, overviewOf, subStepNpcInfo } from '../../../domain/quests/subStep';
 import { hrefTo } from '../../../domain/pages/pages';
 import { STORAGE_KEYS } from '../../../domain/persistence/storageKeys';
@@ -36,8 +37,8 @@ export function CurrentAction({ step, children }: { step: Step; children?: React
   const start = step.followsMethod ? step.inGame?.goal ?? step.title : step.npc ? `Talk to ${step.npc.nameEn}` : overviewOf(step)[0]?.title ?? step.quickSteps?.[0] ?? step.title;
   const skipped = progress.steps[step.id] === 'skipped';
   const title = closed ? (skipped ? 'This step is skipped' : 'This step is done') : sub ? sub.title : start;
-  const confirmed = state === 'online' && inGame && questInstruction?.stepId === step.id;
-  const kicker = closed ? (skipped ? 'Skipped' : 'Completed') : sub ? confirmed ? questInstruction.peeking ? 'Viewing an earlier instruction' : 'What to do now' : 'Navigation target' : step.followsMethod ? 'What to do now' : 'Starting point';
+  const confirmed = state === 'online' && inGame && questInstruction?.stepId === step.id, { cursor } = useQuestCursor(step);
+  const kicker = closed ? (skipped ? 'Skipped' : 'Completed') : sub ? confirmed ? questInstruction.peeking ? 'Viewing an earlier instruction' : 'What to do now' : cursor ? 'You stopped here' : 'Navigation target' : step.followsMethod ? 'What to do now' : 'Starting point';
   const alternative = step.type === 'quest' ? alternativeAt(title) : -1;
 
   return (

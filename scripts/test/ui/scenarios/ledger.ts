@@ -354,13 +354,23 @@ async function startedQuest(browser: Browser) {
   expect(JSON.stringify((await sent())?.decision?.quests) === '{"S1-04":[{"varp":179},{"varp":179}]}', `started quest: the app asks for its stage and count (${JSON.stringify((await sent())?.decision)})`);
   await page.evaluate((questStates) => {
     const w = window as unknown as { __status: object; __emit: (e: object) => void };
-    w.__status = { ...w.__status, questStates, activeStepId: 'S1-04', questInstruction: { stepId: 'S1-04', stageAt: 0, lineIndex: 6, peeking: false } };
+    w.__status = { ...w.__status, questStates, activeStepId: 'S1-04', questInstruction: { stepId: 'S1-04', stageAt: 1, lineIndex: 5, peeking: false } };
     w.__emit({ type: 'QUESTS', done: [], questStates });
     w.__emit({ type: 'STATUS' });
   }, { ...observation, revision: observation.revision + 1, values: { 'S1-04': [13, 13] } });
   await settle(page);
   const now = await sent(), wool = now?.plan?.lines.find(l => l.name === 'Ball of wool');
   expect(!/Verify/.test(now?.decision?.title ?? 'Verify') && wool?.need === 8, `started quest: 8 balls are planned (${now?.decision?.title}, ${JSON.stringify(wool)})`);
+  // The game follows another step: the quest's page still tells where the player stopped.
+  await page.evaluate(() => {
+    const w = window as unknown as { __status: object; __emit: (e: object) => void };
+    w.__status = { ...w.__status, activeStepId: null, questInstruction: null };
+    w.__emit({ type: 'STATUS', inGame: true, player: 'Fixture' });
+    location.hash = '#/step/S1-04';
+  });
+  await settle(page);
+  const body = await page.locator('body').innerText();
+  expect(/you stopped here/i.test(body), 'started quest: its page tells where the player stopped');
   expect(!errors.length && await noOverflow(page), 'started quest: no console errors or horizontal overflow');
   await page.context().close();
 }
