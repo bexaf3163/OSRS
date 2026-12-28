@@ -270,6 +270,11 @@ def flight():
                 yield f'{here} b2883{test} > 471.{button}'
 
 
+def make(names):
+    """The product in the "make" window, on the anvil or in the jewellery windows, as in src/domain/travel/windows.ts."""
+    return f'make 270.14,312.0,446.0,6.4,218.3 {names}'
+
+
 def rules(lines):
     return 'rules ' + '; '.join(lines)
 
@@ -327,6 +332,16 @@ PUZZLES = {
     ('The Eyes of Glouphrie', 'operateMachine'): GNOME_MACHINE,
     ('The Path of Glouphrie', 'unveilEvil.solveYewnocksMachinePuzzle'):
         'discs 852.0 856 | 848.26 848.25 p3997+3998:3994@848.19 p3999:3995@848.20,3996@848.21',
+    ('Sheep Shearer', 'spinBalls'): make('Ball of wool'),
+    ('One Small Favour', 'spinPotLid'): make('Unfired pot lid'),
+    ('One Small Favour', 'firePotLid'): make('Pot lid|Unfired pot lid'),
+    ('Family Crest', 'smeltGold'): make("'perfect' gold bar|Gold bar"),
+    ('Family Crest', 'makeRing'): make("Ruby ring|'perfect' ring"),
+    ('Family Crest', 'makeNecklace'): make("Ruby necklace|'perfect' necklace"),
+    ('Barbarian Training', 'makeBronzeSpear'): make('Bronze spear'),
+    ('Barbarian Training', 'makeBronzeHasta'): make('Bronze hasta'),
+    (BLOOD_MOON, 'cookMeatOnRange'): make('Cooked meat'),
+    (BLOOD_MOON, 'cookStew'): make('Stew'),
     ('Sins of the Father', 'doDoorPuzzle'): 'sums 665.19 665.26 665.32.0',
     ('Scrambled!', 'puzzleSolver'): 'jigsaw 922.0 922.7 ' + ' '.join(EGG.split()),
     # The picture of the emote's button, or the variable that chooses one.
