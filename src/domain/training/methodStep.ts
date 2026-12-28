@@ -22,7 +22,7 @@ export const UNKNOWN_GOAL_PREFIX = 'goal-unknown:';
 /** Resolved supplies travel with the method pick, as combat/food projections already do; the store never rebuilds a loadout from stale state. */
 /** A picked method: its id, or with what the player needs for it, a name for this player, and the spot the gathering engine chose (methodRates.ts). */
 export type TrainingPick = string | {
-  methodId: string; untilLevel?: number; goalNeeds?: MethodNeed[]; stockNeeds?: MethodNeed[]; needs: MethodNeed[]; name?: string; where?: string; warning?: string;
+  methodId: string; untilLevel?: number; goalNeeds?: MethodNeed[]; stockNeeds?: MethodNeed[]; needs: MethodNeed[]; name?: string; makes?: string; where?: string; warning?: string;
   modelled?: boolean;
   /** The planner's XP an hour, for the time left in the game until it measures its own. */
   xph?: number;
@@ -187,7 +187,7 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
     goalItemsRequired: typeof pick !== 'string' && pick.goalNeeds ? pick.goalNeeds.map(n => requirement(n, m)).filter((r): r is StepItemRequirement => r !== null)
       .map(r => ({ ...r, howToGet: 'For the remaining staged training goal (estimate); future preparation may change.' })) : undefined,
     followsMethod: goal.skill,
-    trains: { skill: goal.skill, level: phaseTarget, ...(typeof pick !== 'string' && pick.xph ? { xph: pick.xph } : {}) },
+    trains: { skill: goal.skill, level: phaseTarget, ...(typeof pick !== 'string' && pick.xph ? { xph: pick.xph } : {}), ...(typeof pick !== 'string' && pick.makes ? { makes: pick.makes } : {}) },
     itemsRequired,
     trainingPhase,
     requirements,

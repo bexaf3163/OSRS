@@ -31,6 +31,8 @@ export interface RateSpot {
 export interface ModelRate {
   /** A concrete recipe when a catalogue method spans several products. */
   methodName?: string;
+  /** What to click for the recipe, "|" between several: the product in the "make" window or the spell. */
+  makes?: string;
   /** XP per hour in the trained skill now: the slow and the fast end. */
   xph: [number, number];
   /** Coins an hour the training uses up (arrows broken, runes, bait, food), at exchange prices; 0 - nothing is used up; null - used up, price unknown. */

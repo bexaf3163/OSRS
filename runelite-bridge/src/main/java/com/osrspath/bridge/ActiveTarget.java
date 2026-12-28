@@ -55,6 +55,9 @@ public class ActiveTarget
 	private Integer maxHit;
 	/** "Use X on Y": an item from the bag and what it is used on. The HUD reminds of the action and the target is highlighted. */
 	private List<UseOn> useOn;
+	/** What to click in the window the step's work opens (app 2.324.0+), see {@link Puzzle}; null for none. */
+	private String window;
+	private transient Puzzle puzzle;
 
 	private transient Set<String> npcNameSet = Collections.emptySet();
 	private transient Set<Integer> npcIdSet = Collections.emptySet();
@@ -195,6 +198,7 @@ public class ActiveTarget
 			}
 		}
 		npcNameSet = names(npcNames);
+		puzzle = window == null ? null : Puzzle.parse(window);
 		objectNameSet = names(objectNames);
 		itemNameSet = names(highlightItems);
 		// The target and item of the "use" action are highlighted like everything else from the step.

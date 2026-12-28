@@ -71,13 +71,13 @@ final class PuzzleWindow implements Puzzle.Window
 	}
 
 	@Override
-	public int[] find(String words, int group, int child)
+	public int[] find(String words, boolean exact, int group, int child)
 	{
 		Widget list = client.getWidget(group, child);
-		return list == null || list.isHidden() ? null : find(list, ActiveTarget.nameKey(words), 0);
+		return list == null || list.isHidden() ? null : find(list, ActiveTarget.nameKey(words), exact, 0);
 	}
 
-	private static int[] find(Widget list, String words, int depth)
+	private int[] find(Widget list, String words, boolean exact, int depth)
 	{
 		for (Widget[] parts : new Widget[][] {list.getDynamicChildren(), list.getStaticChildren(), list.getNestedChildren()})
 		{
@@ -87,12 +87,14 @@ final class PuzzleWindow implements Puzzle.Window
 				{
 					continue;
 				}
-				if (ActiveTarget.nameKey(w.getText()).contains(words) || ActiveTarget.nameKey(w.getName()).contains(words))
+				String name = ActiveTarget.nameKey(w.getName());
+				if (exact ? name.equals(words) || w.getItemId() > 0 && ActiveTarget.nameKey(client.getItemDefinition(w.getItemId()).getName()).equals(words)
+					: name.contains(words) || ActiveTarget.nameKey(w.getText()).contains(words))
 				{
 					int group = w.getId() >>> 16, child = w.getId() & 0xFFFF;
 					return w.getIndex() < 0 ? new int[] {group, child} : new int[] {group, child, w.getIndex()};
 				}
-				int[] in = depth < 3 ? find(w, words, depth + 1) : null;
+				int[] in = depth < 3 ? find(w, words, exact, depth + 1) : null;
 				if (in != null)
 				{
 					return in;

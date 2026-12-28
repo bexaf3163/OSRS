@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { processingGoalFlows, processingGoalNeeds } from './processingGoal';
 import { adviseTraining, trainingMethods, type PathLeg } from './trainingRouter';
 import { xpForLevel } from '../player/xp';
+import { toInGameTarget } from '../guide/inGameTarget';
 import { emptyProgress } from '../persistence/progress';
 import { buildPlayerState } from '../player/playerState';
 import { methodToolNames, withTrainingMethod } from './methodStep';
@@ -116,5 +117,17 @@ describe('the followed skill counts from the exact XP', () => {
     const goal = (xp?: Record<string, number>) => trackedTraining({ skill: 'crafting', mode: 'fast', freeOnly: true, target: 70 }, st, 'f2p', { prices }, xp)!
       .step.goalItemsRequired!.reduce((sum, item) => sum + Number(item.amount), 0);
     expect(goal({ crafting: xpForLevel(57) + 5_000 })).toBeLessThan(goal());
+  });
+});
+
+describe('the window of the work', () => {
+  const window = (skill: 'crafting' | 'smithing' | 'cooking', level: number, mode: 'f2p' | 'members', coins = 5_000_000) => {
+    const st = buildPlayerState({ mode, connected: true, stats: { [skill]: level, smithing: Math.max(15, skill === 'smithing' ? level : 0), hitpoints: 31 }, progress: emptyProgress(), questsDone: [],
+      gear: { equipment: [], inventory: [], coins, bankCoins: 0 }, owned: { bankSeen: true, items: new Map() } });
+    return toInGameTarget(trackedTraining({ skill, mode: 'fast', freeOnly: mode === 'f2p', target: 70 }, st, mode, { prices })!.step)?.window;
+  };
+  it('names the product, or the spell, that the game shows', () => {
+    for (const mode of ['f2p', 'members'] as const) for (const [skill, level] of [['crafting', 40], ['smithing', 40], ['cooking', 40]] as const)
+      expect(window(skill, level, mode), `${skill} ${mode}`).toMatch(/^make 270\.14,312\.0,446\.0,6\.4,218\.3 [A-Z]/);
   });
 });

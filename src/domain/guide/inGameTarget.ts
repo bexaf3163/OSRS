@@ -78,6 +78,8 @@ function banksOf(stages: StagePayload['stages'], who: BankAccess) {
   return banksFor(who).map((b) => ({ b, d: far(b) })).sort((a, b) => a.d - b.d).slice(0, 40).map(({ b: { x, y, plane, label } }) => ({ x, y, plane, label }));
 }
 
+/** The lists of the "make" window, the anvil, gold and silver jewellery and the spellbook (RuneLite's InterfaceID). */
+const MAKE_WINDOWS = '270.14,312.0,446.0,6.4,218.3';
 const WAYS: Readonly<Record<string, Readonly<Record<string, { w?: string; m?: string; u?: string; g?: string; d?: string }>>>> = questWaysJson;
 const tileOf = (at: readonly number[] | undefined) => (at ? { x: at[0], y: at[1], plane: at[2] } : {});
 
@@ -196,6 +198,7 @@ export function toInGameTarget(step: Step, branch?: StepBranch, extraWatch: stri
   else if (step.trains) payload.pacing = { skill: step.trains.skill, targetLevel: step.trains.level, targetExp: xpForLevel(step.trains.level), actionName: 'XP', expPerAction: 1, ...(step.trains.xph ? { secondsPerAction: 3600 / step.trains.xph } : {}) };
   const hit = stepMaxHit(step);
   if (hit) payload.maxHit = hit;
+  if (step.trains?.makes) payload.window = `make ${MAKE_WINDOWS} ${step.trains.makes}`;
   if (step.useOn?.length) payload.useOn = step.useOn.slice(0, 8);
   const guide = stepGuide(step, branch, who);
   payload.guide = guide;

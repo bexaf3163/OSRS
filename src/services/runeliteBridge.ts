@@ -248,6 +248,8 @@ export type ActiveStepPayload = InGameTarget & {
   /** The strongest ordinary hit of the step's opponents (wiki): the HUD warns about health below two such hits. */
   maxHit?: number;
   useOn?: { item: string; target: string; kind?: string }[];
+  /** What to click in the window the step's work opens, a text of the plugin's Puzzle.java (plugin 2.324.0 and later). */
+  window?: string;
 };
 
 /**

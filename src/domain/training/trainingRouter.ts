@@ -89,7 +89,7 @@ export interface TrainingMethod {
   /** model - xph is the model's for this player's levels and gear (methodRates.ts: the combat or the gathering engine), not the wiki's guide. */
   rateSource?: 'model';
   /** Physical tool/recipe/loadout used by the rate, for useful progression milestones. */
-  rateBasis?: string;
+  rateBasis?: string; makes?: string;
   selectedTool?: string;
   /** The arrows the model fires here when the kit's would lose coins (ModelRate.ammo); the kit's needs carry them instead. */
   ammo?: string;
@@ -718,7 +718,7 @@ export function personalize(methods: readonly TrainingMethod[], skill: string, s
     const r = methodRate(m, skill, state, { prices, restriction });
     const out: TrainingMethod = r ? {
       ...m, xph: [Math.round(r.xph[0]), Math.round(r.xph[1])], rateSource: 'model', trained: skill, rateBasis: r.basis, ...(r.batchActions !== undefined ? { batchActions: r.batchActions } : {}), ...(r.walletCapped ? { walletCapped: r.walletCapped } : {}), ...(r.consumables ? { consumables: r.consumables } : {}), costPerHour: r.costPerHour,
-      ...(r.methodName ? { name: r.methodName } : {}),
+      ...(r.methodName ? { name: r.methodName } : {}), ...(r.makes ? { makes: r.makes } : {}),
       ...(r.selectedTool ? { selectedTool: r.selectedTool } : {}),
       ...(r.ammo ? { ammo: r.ammo } : {}), ...(r.sideShare ? { sideShare: r.sideShare } : {}),
       ...(r.xpPerAction !== undefined ? { xpa: r.xpPerAction } : {}),

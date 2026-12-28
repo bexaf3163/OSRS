@@ -63,6 +63,7 @@
  "pacing.goals",
  "pacing.goals{}.level",
  "pacing.goals{}.exp",
+ "window",
  "useOn",
  "useOn[].item",
  "useOn[].target",

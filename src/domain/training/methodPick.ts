@@ -33,7 +33,7 @@ export function pickTraining(step: Step, state: PlayerState, mode: GameMode,
   const pick = best.method.kit || spot || best.method.needs.length || advice.actionTarget !== null ? {
     methodId: best.method.id, modelled: best.method.rateSource === 'model', ...(best.method.xph ? { xph: Math.round((best.method.xph[0] + best.method.xph[1]) / 2) } : {}), untilLevel: advice.actionTarget ?? goal.target,
     goalNeeds: remaining.length === 1 ? advice.goalNeeds : undefined, stockNeeds: remaining.length === 1 ? advice.stockNeeds : undefined,
-    needs: preparationNeeds(advice, state, market.prices), name: best.method.name,
+    needs: preparationNeeds(advice, state, market.prices), name: best.method.name, ...(best.method.makes ? { makes: best.method.makes } : {}),
     ...(spot ? { spot: { label: spot.label, x: spot.place.x, y: spot.place.y, plane: spot.place.plane,
       ...(spot.objectNames ? { objectNames: [...spot.objectNames] } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}),
       how: spot.how, ...(spot.bank ? { bank: spot.bank } : {}) }, where: best.method.where } : {}),

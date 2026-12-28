@@ -219,8 +219,10 @@ final class PluginNavigation
 			PuzzleWindow window = new PuzzleWindow(plugin.client);
 			PrepPlan prep = plugin.snapshot.prep;
 			Puzzle travel = prep != null && prep.hasTransport() ? prep.getRecommendedTransport().puzzle() : null;
+			Puzzle work = plugin.target == null ? null : plugin.target.getPuzzle();
 			List<int[]> shown = new ArrayList<>(puzzle == null ? lineButtons : puzzle.buttons(window));
 			shown.addAll(travel == null ? java.util.Collections.emptyList() : travel.buttons(window));
+			shown.addAll(work == null ? java.util.Collections.emptyList() : work.buttons(window));
 			buttons = shown;
 		}
 		return buttons;

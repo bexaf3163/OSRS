@@ -19,7 +19,7 @@ const FIELDS = [
   'checklist', 'checklist[].equip', 'checklist[].name', 'checklist[].id', 'checklist[].count', 'checklist[].heals', 'checklist[].alt', 'checklist[].doses',
   'pacing', 'pacing.skill', 'pacing.also', 'pacing.foodHpPerKill', 'pacing.targetLevel', 'pacing.targetExp', 'pacing.actionName',
   'pacing.expPerAction', 'pacing.secondsPerAction', 'pacing.goals', 'pacing.goals{}.level', 'pacing.goals{}.exp',
-  'useOn', 'useOn[].item', 'useOn[].target', 'useOn[].kind',
+  'window', 'useOn', 'useOn[].item', 'useOn[].target', 'useOn[].kind',
   'guide', 'guide.steps',
   'guide.items', 'guide.items[].name', 'guide.items[].id', 'guide.items[].count', 'guide.items[].where', 'guide.items[].inStep',
   'guide.items[].alt', 'guide.items[].doses', 'guide.items[].until',

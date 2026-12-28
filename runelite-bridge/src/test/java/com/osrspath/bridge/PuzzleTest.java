@@ -33,9 +33,9 @@ public class PuzzleTest
 		}
 
 		@Override
-		public int[] find(String words, int group, int child)
+		public int[] find(String words, boolean exact, int group, int child)
 		{
-			int at = Arrays.equals(list, new int[] {group, child}) ? (int) rows.stream().takeWhile(r -> !r.contains(words)).count() : rows.size();
+			int at = Arrays.equals(list, new int[] {group, child}) ? (int) rows.stream().takeWhile(r -> exact ? !r.equals(words) : !r.contains(words)).count() : rows.size();
 			return at < rows.size() ? new int[] {group, child, at} : null;
 		}
 
@@ -214,6 +214,14 @@ public class PuzzleTest
 		Puzzle exchange = Puzzle.parse("text 219.1,187.3 Grand Exchange");
 		assertEquals("187.3.2", framed(exchange, trees));
 		assertEquals("another list is open", "", framed(exchange, new Screen().rows(300, 16, "Grand Exchange")));
+	}
+
+	@Test
+	public void aProductIsFramedByItsWholeName()
+	{
+		Screen make = new Screen().rows(270, 14, "Maple shortbow (u)", "Maple longbow (u)", "Maple longbow");
+		assertEquals("270.14.2", framed(Puzzle.parse("make 270.14,312.0 Maple longbow"), make));
+		assertEquals("one of several", "270.14.1", framed(Puzzle.parse("make 270.14,312.0 Oak longbow (u)|Maple longbow (u)"), make));
 	}
 
 	@Test

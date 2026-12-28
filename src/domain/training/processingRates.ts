@@ -36,6 +36,18 @@ function actionName(r: Recipe): string {
   return `${from.startsWith('Grimy ') ? 'Clean' : from.startsWith('Uncut ') ? 'Cut' : 'Make'} ${to}`;
 }
 
+/** The Magic level of the 7 jewellery enchantments. */
+const ENCHANT = [7, 27, 49, 57, 68, 87, 93];
+
+/** What the player clicks for the recipe: the product in its window, and before it the spell. The two enchantment spells open a list of their own. */
+function clicksOf(r: Recipe): string[] {
+  const made = r.output ? [r.output.name] : [];
+  if (r.skill !== 'magic') return made;
+  if (r.id.startsWith('alch-')) return ['High Level Alchemy'];
+  if (r.id.startsWith('superheat-')) return ['Superheat Item'];
+  return r.output?.name.endsWith('(e)') ? [...made, 'Crossbow Bolt Enchantments'] : [`Lvl-${ENCHANT.indexOf(r.level) + 1} Enchant`, 'Jewellery Enchantments'];
+}
+
 interface Recipe {
   id: string; skill: string; level: number; xp: number; ticks: number; facility: Facility | null; tools: string[];
   /** output: null - nothing kept (logs burnt). retry: a failed attempt keeps the material and costs only its time (lighting a log). */
@@ -284,6 +296,8 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
     for (const at of placesFor(r, state, reg)) {
       const o = option(mixed ?? r, at, level, state, market, coinRate, products, bagOf);
       if (!o) continue;
+      const made = (mixed ? ids.map((x) => reg.recipes.find((y) => y.id === x)) : [r]).flatMap((x) => (x ? clicksOf(x) : []));
+      if (made.length) o.rate.makes = [...new Set(made)].join('|');
       if (mixed) {
         // The XP mechanics match, but a mixture must not inherit one product's sale value or input price.
         o.rate.methodName = m.name;
