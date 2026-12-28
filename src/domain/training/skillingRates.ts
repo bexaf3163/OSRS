@@ -290,10 +290,10 @@ export function gatherPace(product: string, near: Point & { plane?: number }, st
   for (const r of reg.resources) {
     if (!r.products.some((p) => p.name.toLowerCase() === key)) continue;
     for (const spot of reg.spots) {
-      // A spot under the ground is found from its way in: where a method on the surface says to go.
-      const door = spot.waypoints?.[0] ?? spot.place;
-      if (spot.resource !== r.id || (spot.members && state.mode !== 'members') || !opened(spot, state) || (door.plane ?? 0) !== (near.plane ?? 0)) continue;
-      const far = Math.max(Math.abs(door.x - near.x), Math.abs(door.y - near.y));
+      // A method in a cave names the spot or its way in.
+      const ends = [spot.place, spot.waypoints?.[0] ?? spot.place];
+      if (spot.resource !== r.id || (spot.members && state.mode !== 'members') || !opened(spot, state) || !ends.some((p) => (p.plane ?? 0) === (near.plane ?? 0))) continue;
+      const far = Math.min(...ends.map((p) => Math.max(Math.abs(p.x - near.x), Math.abs(p.y - near.y))));
       if (far <= SAME_PLACE && (!found || far < found.far)) found = { r, spot, far };
     }
   }

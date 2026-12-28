@@ -30,7 +30,7 @@ describe('a money method at a registry spot is timed by the gathering engine', (
   it('a tool whose ownership is unknown leaves the pace unknown: the published pace applies', () => {
     expect(gatherPersonaliser(stateOf({ woodcutting: 60 }, null))(yew, null)).toBeNull();
   });
-  it('a spot under the ground is found from its way in: the Dwarven Mine methods name the entrance, the rocks are below it', () => {
+  it('a spot in a cave is found: the Dwarven Mine methods name the rocks', () => {
     const st = stateOf({ mining: 60 }, { 'Rune pickaxe': 1 });
     expect(gatherPersonaliser(st)(methodById('mine-iron-dwarven')!, 'Rune pickaxe')?.basis).toMatch(/Rune pickaxe/);
     expect(gatherPersonaliser(st)(methodById('mine-coal-dwarven')!, 'Rune pickaxe')).not.toBeNull();

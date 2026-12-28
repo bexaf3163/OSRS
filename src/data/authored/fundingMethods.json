@@ -35,9 +35,9 @@
     "making-flour": { "clicks": { "objects": ["Hopper", "Hopper controls", "Flour bin"] } },
     "mining-adamantite-ore-free-to-play": { "clicks": { "objects": ["Adamantite rocks"] } },
     "mining-clay": { "spot": { "x": 3180, "y": 3372, "plane": 0, "label": "South-west Varrock mine" }, "source": "https://oldschool.runescape.wiki/w/Clay_rocks", "clicks": { "objects": ["Clay rocks"] } },
-    "mining-coal-and-superheating-adamantite-bars": { "bank": "Falador East Bank", "spot": { "x": 3061, "y": 3376, "plane": 0, "label": "Dwarven Mine staircase in Falador (the coal rocks are inside)" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
-    "mining-coal-and-superheating-mithril-bars": { "bank": "Falador East Bank", "spot": { "x": 3061, "y": 3376, "plane": 0, "label": "Dwarven Mine staircase in Falador (the coal rocks are inside)" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
-    "mining-coal-and-superheating-runite-bars": { "bank": "Falador East Bank", "spot": { "x": 3061, "y": 3376, "plane": 0, "label": "Dwarven Mine staircase in Falador (the coal rocks are inside)" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
+    "mining-coal-and-superheating-adamantite-bars": { "bank": "Falador East Bank", "spot": { "x": 3048, "y": 9775, "plane": 0, "label": "Coal rocks, Dwarven Mine" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
+    "mining-coal-and-superheating-mithril-bars": { "bank": "Falador East Bank", "spot": { "x": 3048, "y": 9775, "plane": 0, "label": "Coal rocks, Dwarven Mine" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
+    "mining-coal-and-superheating-runite-bars": { "bank": "Falador East Bank", "spot": { "x": 3048, "y": 9775, "plane": 0, "label": "Coal rocks, Dwarven Mine" }, "source": "https://oldschool.runescape.wiki/w/Dwarven_Mine", "clicks": { "objects": ["Coal rocks"] } },
     "mining-runite-ore-free-to-play": { "clicks": { "objects": ["Runite rocks"] } },
     "smelting-bronze-bars": { "spot": { "x": 3109, "y": 3499, "plane": 0, "label": "Edgeville furnace" }, "source": "https://oldschool.runescape.wiki/w/Furnace", "clicks": { "objects": ["Furnace"] } },
     "smelting-iron-bars": { "spot": { "x": 3109, "y": 3499, "plane": 0, "label": "Edgeville furnace" }, "source": "https://oldschool.runescape.wiki/w/Furnace", "clicks": { "objects": ["Furnace"] } },
@@ -188,7 +188,7 @@
         "toolScale": { "assumed": "Rune pickaxe", "better": ["Rune pickaxe", "Dragon pickaxe", "Crystal pickaxe", "Infernal pickaxe", "3rd age pickaxe", "Gilded pickaxe"], "below": 0.6 }
       },
       "trip": { "bagSlots": 27, "overheadSeconds": 90, "note": "Falador east bank is the nearest to the Dwarven Mine." },
-      "spot": { "x": 3061, "y": 3376, "plane": 0, "label": "Dwarven Mine staircase in Falador (the iron rocks are inside)" },
+      "spot": { "x": 3039, "y": 9777, "plane": 0, "label": "Iron rocks, Dwarven Mine" },
       "bank": { "x": 3017, "y": 3356, "plane": 0, "label": "Falador East Bank" },
       "saleSeconds": 60,
       "risk": "moderate",
@@ -238,7 +238,7 @@
         "toolScale": { "assumed": "Rune pickaxe", "better": ["Rune pickaxe", "Dragon pickaxe", "Crystal pickaxe", "Infernal pickaxe", "3rd age pickaxe", "Gilded pickaxe"], "below": 0.6 }
       },
       "trip": { "bagSlots": 27, "overheadSeconds": 90, "note": "Falador east bank is the nearest to the Dwarven Mine." },
-      "spot": { "x": 3061, "y": 3376, "plane": 0, "label": "Dwarven Mine staircase in Falador (the coal rocks are inside)" },
+      "spot": { "x": 3048, "y": 9775, "plane": 0, "label": "Coal rocks, Dwarven Mine" },
       "bank": { "x": 3017, "y": 3356, "plane": 0, "label": "Falador East Bank" },
       "saleSeconds": 60,
       "risk": "moderate",
@@ -11903,10 +11903,10 @@
         "note": "3 to 5 keys a trip; the loot fills the bag; the pace counts the walk to Hosidius."
       },
       "spot": {
-        "x": 1690,
-        "y": 3570,
+        "x": 1794,
+        "y": 9925,
         "plane": 0,
-        "label": "Forthos Dungeon"
+        "label": "Grubby chest, Forthos Dungeon"
       },
       "bank": {
         "x": 1674,

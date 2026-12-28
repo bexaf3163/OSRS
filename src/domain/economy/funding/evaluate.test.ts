@@ -262,9 +262,9 @@ describe('zero capital and tools', () => {
     const bronze = evaluate(mine, ctxOf({ prices: ore(), snap: fakeSnap({ ...base, items: { 'Bronze pickaxe': 1 } }), cash: 0 }));
     const rune = evaluate(mine, ctxOf({ prices: ore(), snap: fakeSnap({ ...base, items: { 'Rune pickaxe': 1 } }), cash: 0 }));
     expect(bronze.upfront.setup).toBe(0);
-    // A trip is 26 ore (a gem may take the 27th slot), 90 s at the bank, one 138.6 s sale per 104 ore. Rune: 448 an hour = 8.036 s an ore;
+    // A trip is 26 ore (a gem may take the 27th slot), 90 s at the bank, one 149.7 s sale per 104 ore. Rune: 448 an hour = 8.036 s an ore;
     // a bronze pickaxe is scaled to 60%: 13.393 s.
-    const overhead = 90 / 26 + 138.6 / 104;
+    const overhead = 90 / 26 + 149.7 / 104;
     expect(rune.unitsPerHour!.typical).toBeCloseTo(3600 / (3600 / 448 + overhead), 1);
     expect(bronze.unitsPerHour!.typical).toBeCloseTo(3600 / (3600 / (448 * 0.6) + overhead), 1);
   });
