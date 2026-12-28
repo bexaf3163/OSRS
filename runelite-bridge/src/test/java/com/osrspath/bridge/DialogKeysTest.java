@@ -80,6 +80,15 @@ public class DialogKeysTest
 		}
 	}
 
+	@Test public void theRewardMenuFramesTheSkillOfTheLine()
+	{
+		ActiveTarget t = new com.google.gson.Gson().fromJson("{\"stepId\":\"S9-139\"}", ActiveTarget.class);
+		TargetStages.StageLine line = new com.google.gson.Gson().fromJson("{\"t\":\"Talk to Radimus. Then take the XP reward in Magic.\"}", TargetStages.StageLine.class);
+		List<Set<String>> answers = DialogMenu.answers(t, List.of(line), line);
+		assertEquals(Set.of(4), DialogMenu.framed(List.of(TITLE, "* Attack *", "* Defence *", "* Strength *", "--- Go to Skill Menu 2 ----", "No, I've got something else to do."), answers, Set.of()));
+		assertEquals(Set.of(3), DialogMenu.framed(List.of(TITLE, "* Hitpoints *", "* Prayer *", "* Magic *", "--- Go to Skill Menu 3 ----"), answers, Set.of()));
+	}
+
 	@Test public void everyDialogueLineOfTheRouteYieldsItsAnswers_andShieldOfArravNamesBaraeksOption()
 	{
 		int lines = 0;

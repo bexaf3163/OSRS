@@ -19,11 +19,18 @@ final class LampWindow
 	{
 	}
 
+	/** The skill the text names; "" for none. */
+	static String skill(String text)
+	{
+		Matcher m = SKILL.matcher(text == null ? "" : text);
+		String name = m.find() ? m.group(1) == null ? m.group(2) : m.group(1) : "";
+		return SKILLS.contains(name) ? name : "";
+	}
+
 	/** The button as group.child; null when the text names no skill. */
 	static int[] button(String text)
 	{
-		Matcher m = SKILL.matcher(text == null ? "" : text);
-		int at = m.find() ? SKILLS.indexOf(m.group(1) == null ? m.group(2) : m.group(1)) : -1;
+		int at = SKILLS.indexOf(skill(text));
 		return at < 0 ? null : new int[] {InterfaceID.XPREWARD, (InterfaceID.Xpreward.ATTACK & 0xFFFF) + at};
 	}
 }

@@ -18,7 +18,7 @@ final class DialogMenu
 	/** Options that end the talk or turn the page: they wait until no better answer is left. */
 	private static final Pattern WAY_OUT = Pattern.compile("(ok |alright |no |thats all )?(thanks|thank you)( bye| for (the|your) \\w+)?|never ?mind.*|(ok )?(good ?)?bye.*"
 		+ "|((sorry|ok|well) )?i(ll| will) (be (back|off|going)|get going).*|((sorry|ok|well) )?(id|i had) better (be|get|go)\\b.*|((sorry|ok|well) )?i (have to|must|should) (go|be (going|off)).*"
-		+ "|none of the above|nothing.*|leave|exit|cancel|next|previous.*|more( options)?");
+		+ "|none of the above|nothing.*|leave|exit|cancel|next|previous.*|more( options)?|go to skill menu \\d");
 	private static final int[] TALK = {InterfaceID.CHATMENU, InterfaceID.CHAT_LEFT, InterfaceID.CHAT_RIGHT, InterfaceID.CHAT_BOTH,
 		InterfaceID.MESSAGEBOX, InterfaceID.OBJECTBOX, InterfaceID.OBJECTBOX_DOUBLE};
 
@@ -120,6 +120,12 @@ final class DialogMenu
 		if (now != null)
 		{
 			own.addAll(ActiveTarget.dialogKeysOf(now.getT()));
+			// Legends' Quest hands its XP out in 4 menus of 3 skills.
+			String skill = ActiveTarget.dialogKey(LampWindow.skill(now.getT()));
+			if (!skill.isEmpty())
+			{
+				own.addAll(List.of(skill, "go to skill menu 1", "go to skill menu 2", "go to skill menu 3", "go to skill menu 4"));
+			}
 			for (String answer : now.getD() == null ? new String[0] : now.getD().split("\\|"))
 			{
 				String[] parts = answer.split("\\^");
