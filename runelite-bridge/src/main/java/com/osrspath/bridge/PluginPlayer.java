@@ -780,6 +780,7 @@ final class PluginPlayer
 			}
 			birdHouses[house] = e.getValue();
 		}
+		plugin.navigation.varbitChanged(e.getVarbitId());
 		if (RunePouch.reads(e.getVarbitId()))
 		{
 			rebuildCarried();

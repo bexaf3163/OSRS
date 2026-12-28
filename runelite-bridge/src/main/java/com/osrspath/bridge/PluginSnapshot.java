@@ -46,7 +46,7 @@ final class PluginSnapshot
 	/** What comes after the decision's objective; null when the step in the game is of another quest. */
 	volatile String after;
 	/** What to read of each started quest (PrepEnvelope.DecisionRef.quests). */
-	volatile Map<String, List<QuestCount.Var>> questVars = Collections.emptyMap();
+	volatile Map<String, List<QuestCount.Assigned>> questVars = Collections.emptyMap();
 	/** What comes before the step in the game; null for the step itself. */
 	private volatile PrepEnvelope.DecisionRef.First first;
 	private static final long APP_GONE_MS = 60_000L;
@@ -161,7 +161,7 @@ final class PluginSnapshot
 		if (!bad.containsKey(PrepEnvelope.DECISION))
 		{
 			decisionWatch = e.getDecision() == null || e.getDecision().getWatch() == null ? java.util.Collections.emptyList() : e.getDecision().getWatch();
-			Map<String, List<QuestCount.Var>> vars = e.getDecision() == null || e.getDecision().getQuests() == null ? Collections.emptyMap() : e.getDecision().getQuests();
+			Map<String, List<QuestCount.Assigned>> vars = e.getDecision() == null || e.getDecision().getQuests() == null ? Collections.emptyMap() : e.getDecision().getQuests();
 			if (!vars.equals(questVars))
 			{
 				questVars = vars;

@@ -43336,7 +43336,7 @@
        ]
       },
       {
-       "t": "Turn all tiles to gold: each click flips a 3 by 3 block. Click the gold picture until the start matches the picture on the quest's Wiki page, then copy its clicks.",
+       "t": "Turn all tiles to gold: click each tile with a frame once, in any order. Each click flips a 3 by 3 block.",
        "s": "Turn all tiles of the door to gold",
        "k": "solveDoorPuzzle"
       }
@@ -43402,7 +43402,7 @@
        ]
       },
       {
-       "t": "Turn all tiles to gold: each click flips a 3 by 3 block. Click the gold picture until the start matches the picture on the quest's Wiki page, then copy its clicks.",
+       "t": "Turn all tiles to gold: click each tile with a frame once, in any order. Each click flips a 3 by 3 block.",
        "s": "Turn all tiles of the door to gold",
        "k": "solveDoorPuzzle"
       }
@@ -44292,7 +44292,7 @@
        ]
       },
       {
-       "t": "Turn all tiles to gold again: each click flips a 3 by 3 block. The quest's Wiki page has a picture of the clicks.",
+       "t": "Turn all tiles to gold again: click each tile with a frame once, in any order. Each click flips a 3 by 3 block.",
        "s": "Turn all tiles of the door to gold again",
        "k": "solvePuzzleAgain"
       }
@@ -44372,7 +44372,7 @@
        ]
       },
       {
-       "t": "Turn all tiles to gold again: each click flips a 3 by 3 block. The quest's Wiki page has a picture of the clicks.",
+       "t": "Turn all tiles to gold again: click each tile with a frame once, in any order. Each click flips a 3 by 3 block.",
        "s": "Turn all tiles of the door to gold again",
        "k": "solvePuzzleAgain"
       }
@@ -52368,7 +52368,7 @@
        ]
       },
       {
-       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "t": "Click each tile of the power grid that has a frame until the frame is gone.",
        "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },
@@ -52470,7 +52470,7 @@
        ]
       },
       {
-       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "t": "Click each tile of the power grid that has a frame until the frame is gone.",
        "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },
@@ -52572,7 +52572,7 @@
        ]
       },
       {
-       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "t": "Click each tile of the power grid that has a frame until the frame is gone.",
        "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },
@@ -52674,7 +52674,7 @@
        ]
       },
       {
-       "t": "Turn the tiles of the power grid until they match the picture on the quest's Wiki page.",
+       "t": "Click each tile of the power grid that has a frame until the frame is gone.",
        "s": "Turn the tiles of the power grid",
        "k": "doPowerPuzzle"
       },

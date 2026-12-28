@@ -50,7 +50,7 @@ public class PrepEnvelope
 		/** Items every unfinished quest needs: the plugin counts them so the planner never reads an uncounted item as none. */
 		private java.util.List<String> watch;
 		/** What to read of each started quest, by its first step (since 2.318.0): the planner then knows the stage of all of them. */
-		private java.util.Map<String, java.util.List<QuestCount.Var>> quests;
+		private java.util.Map<String, java.util.List<QuestCount.Assigned>> quests;
 		/** The action's title, for the HUD when it has no route step (a quest-journal check; app 2.82.7). Absent from older apps. */
 		private String title;
 		/** What comes before the step: coins to earn or an item to fetch (since 2.312.0). Absent means the step itself. */

@@ -36,6 +36,13 @@ def marks(step):
     return ' '.join(dict.fromkeys('%s%d,%d,%d' % (k, p.x, p.y, p.p) for k, p in getattr(step, 'marks', [])))
 
 
+# Windows of tiles, for the plugin's GridPuzzle: Quest Helper's DoorPuzzleStep and PowerPuzzle.
+GRIDS = {
+    'S9-25': {k: {'g': '420 147.4 ' + '1' * 25 + ' 5'} for k in ('solveDoorPuzzle', 'solvePuzzleAgain')},
+    'S9-34': {'doPowerPuzzle': {'g': '7811 624.2.0 001041304301034331142022232001344012'}},
+}
+
+
 def main():
     ways = {}
     quests = json.load(open(os.path.join(DATA, 'authored', 'questStages.json'), encoding='utf-8'))['quests']
@@ -56,6 +63,7 @@ def main():
         own = {k.removesuffix('RealStep'): w for k, w in sorted(own.items()) if not k.endswith(('FakeStep', 'HiddenStep'))}
         lines = {l.get('k') for stage in quests[sid]['stages'] for l in stage['do']}
         own = {to: w for k, w in own.items() for to in LINES.get((sid, k), (k,)) if to in lines}
+        own.update(GRIDS.get(sid, {}))
         if own:
             ways[sid] = own
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:

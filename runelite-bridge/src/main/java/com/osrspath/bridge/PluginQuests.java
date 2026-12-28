@@ -51,7 +51,7 @@ final class PluginQuests
 	/** An NPC's line may tell how many more he needs: no variable counts Traiborn's bones (Demon Slayer). */
 	void heard(String line)
 	{
-		for (List<QuestCount.Var> vars : plugin.snapshot.questVars.values())
+		for (List<QuestCount.Assigned> vars : plugin.snapshot.questVars.values())
 		{
 			for (QuestCount.Var v : vars)
 			{
@@ -99,7 +99,7 @@ final class PluginQuests
 	/** Whether a started quest's stage or count goes by this variable. */
 	boolean counts(int varp, int varbit)
 	{
-		for (List<QuestCount.Var> vars : plugin.snapshot.questVars.values())
+		for (List<QuestCount.Assigned> vars : plugin.snapshot.questVars.values())
 		{
 			for (QuestCount.Var v : vars)
 			{
