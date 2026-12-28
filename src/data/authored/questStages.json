@@ -46536,13 +46536,8 @@
        }
       },
       {
-       "t": "Turn the sewer valves: valve 1 left, then valves 2, 3, 4 and 5 right.",
-       "s": "Turn valve 1 left, then valves 2 to 5 right",
-       "k": "valveStepsCeril"
-      },
-      {
-       "t": "Go back to the surface.",
-       "s": "Go back to the surface.",
+       "t": "Leave the cave to turn the 5 valves.",
+       "s": "Leave the cave to turn the 5 valves",
        "k": "leaveCaveForValves",
        "at": [
         2571,
@@ -46555,6 +46550,11 @@
         ]
        }
       },
+      {"t": "Turn the valve west of the Clock Tower to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve west of the Clock Tower to the right", "k": "valveStepsCeril.turnValve1", "at": [2562, 3247, 0], "hl": {"obj": [2844]}},
+      {"t": "Turn the valve next to the Carnillean house to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the Carnillean house to the right", "k": "valveStepsCeril.turnValve2", "at": [2572, 3263, 0], "hl": {"obj": [2845]}},
+      {"t": "Turn the valve east of the Clock Tower to the left. Dialogue: “Turn it to the left.”", "s": "Turn the valve east of the Clock Tower to the left", "k": "valveStepsCeril.turnValve3", "at": [2585, 3245, 0], "hl": {"obj": [2846]}},
+      {"t": "Turn the valve next to the zoo to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the zoo to the right", "k": "valveStepsCeril.turnValve4", "at": [2597, 3263, 0], "hl": {"obj": [2847]}},
+      {"t": "Turn the valve north of the monastery to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve north of the monastery to the right", "k": "valveStepsCeril.turnValve5", "at": [2611, 3242, 0], "hl": {"obj": [2848]}},
       {
        "t": "Re-enter the cave.",
        "s": "Re-enter the cave.",
@@ -46737,11 +46737,11 @@
         0
        ]
       },
-      {
-       "t": "Turn the sewer valves: valve 1 left, then valves 2, 3, 4 and 5 right.",
-       "s": "Turn valve 1 left, then valves 2 to 5 right",
-       "k": "valveStepsHazeel"
-      },
+      {"t": "Turn the valve west of the Clock Tower to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve west of the Clock Tower to the right", "k": "valveStepsHazeel.turnValve1", "at": [2562, 3247, 0], "hl": {"obj": [2844]}},
+      {"t": "Turn the valve next to the Carnillean house to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the Carnillean house to the right", "k": "valveStepsHazeel.turnValve2", "at": [2572, 3263, 0], "hl": {"obj": [2845]}},
+      {"t": "Turn the valve east of the Clock Tower to the left. Dialogue: “Turn it to the left.”", "s": "Turn the valve east of the Clock Tower to the left", "k": "valveStepsHazeel.turnValve3", "at": [2585, 3245, 0], "hl": {"obj": [2846]}},
+      {"t": "Turn the valve next to the zoo to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the zoo to the right", "k": "valveStepsHazeel.turnValve4", "at": [2597, 3263, 0], "hl": {"obj": [2847]}},
+      {"t": "Turn the valve north of the monastery to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve north of the monastery to the right", "k": "valveStepsHazeel.turnValve5", "at": [2611, 3242, 0], "hl": {"obj": [2848]}},
       {
        "t": "Return to Clivet in the cave south of East Ardougne.",
        "s": "Return to Clivet in the cave south of East Ardougne.",
@@ -47005,13 +47005,8 @@
        }
       },
       {
-       "t": "Turn the sewer valves: valve 1 left, then valves 2, 3, 4 and 5 right.",
-       "s": "Turn valve 1 left, then valves 2 to 5 right",
-       "k": "valveStepsCeril"
-      },
-      {
-       "t": "Go back to the surface.",
-       "s": "Go back to the surface.",
+       "t": "Leave the cave to turn the 5 valves.",
+       "s": "Leave the cave to turn the 5 valves",
        "k": "leaveCaveForValves",
        "at": [
         2571,
@@ -47024,6 +47019,11 @@
         ]
        }
       },
+      {"t": "Turn the valve west of the Clock Tower to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve west of the Clock Tower to the right", "k": "valveStepsCeril.turnValve1", "at": [2562, 3247, 0], "hl": {"obj": [2844]}},
+      {"t": "Turn the valve next to the Carnillean house to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the Carnillean house to the right", "k": "valveStepsCeril.turnValve2", "at": [2572, 3263, 0], "hl": {"obj": [2845]}},
+      {"t": "Turn the valve east of the Clock Tower to the left. Dialogue: “Turn it to the left.”", "s": "Turn the valve east of the Clock Tower to the left", "k": "valveStepsCeril.turnValve3", "at": [2585, 3245, 0], "hl": {"obj": [2846]}},
+      {"t": "Turn the valve next to the zoo to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the zoo to the right", "k": "valveStepsCeril.turnValve4", "at": [2597, 3263, 0], "hl": {"obj": [2847]}},
+      {"t": "Turn the valve north of the monastery to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve north of the monastery to the right", "k": "valveStepsCeril.turnValve5", "at": [2611, 3242, 0], "hl": {"obj": [2848]}},
       {
        "t": "Re-enter the cave.",
        "s": "Re-enter the cave.",
@@ -47378,13 +47378,8 @@
        }
       },
       {
-       "t": "Turn the sewer valves: valve 1 left, then valves 2, 3, 4 and 5 right.",
-       "s": "Turn valve 1 left, then valves 2 to 5 right",
-       "k": "valveStepsCeril"
-      },
-      {
-       "t": "Go back to the surface.",
-       "s": "Go back to the surface.",
+       "t": "Leave the cave to turn the 5 valves.",
+       "s": "Leave the cave to turn the 5 valves",
        "k": "leaveCaveForValves",
        "at": [
         2571,
@@ -47397,6 +47392,11 @@
         ]
        }
       },
+      {"t": "Turn the valve west of the Clock Tower to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve west of the Clock Tower to the right", "k": "valveStepsCeril.turnValve1", "at": [2562, 3247, 0], "hl": {"obj": [2844]}},
+      {"t": "Turn the valve next to the Carnillean house to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the Carnillean house to the right", "k": "valveStepsCeril.turnValve2", "at": [2572, 3263, 0], "hl": {"obj": [2845]}},
+      {"t": "Turn the valve east of the Clock Tower to the left. Dialogue: “Turn it to the left.”", "s": "Turn the valve east of the Clock Tower to the left", "k": "valveStepsCeril.turnValve3", "at": [2585, 3245, 0], "hl": {"obj": [2846]}},
+      {"t": "Turn the valve next to the zoo to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve next to the zoo to the right", "k": "valveStepsCeril.turnValve4", "at": [2597, 3263, 0], "hl": {"obj": [2847]}},
+      {"t": "Turn the valve north of the monastery to the right. Dialogue: “Turn it to the right.”", "s": "Turn the valve north of the monastery to the right", "k": "valveStepsCeril.turnValve5", "at": [2611, 3242, 0], "hl": {"obj": [2848]}},
       {
        "t": "Re-enter the cave.",
        "s": "Re-enter the cave.",
@@ -52142,7 +52142,7 @@
        }
       },
       {
-       "t": "Search the mast at the top of the ship for the 3 flag colours. Then use dyes on the model ship to match them: skull emblem, top half, bottom half.",
+       "t": "The mast at the top of the ship shows 3 flag colours. Dye the model ship's flag to match them: skull emblem, top half, bottom half.",
        "s": "Dye the model ship: skull emblem, top half, bottom half",
        "k": "dyeFlags"
       },
@@ -68105,21 +68105,10 @@
     {
      "at": 12,
      "do": [
-      {
-       "t": "Go speak to Hops, Da Vinci and Chancy in the pub in the south east of Varrock. If you lost any of the chemicals, return to Elena to get more.",
-       "s": "Ask Hops, Da Vinci and Chancy in the south-east Varrock pub.",
-       "k": "goToVarrock",
-       "at": [
-        3270,
-        3390,
-        0
-       ]
-      },
-      {
-       "t": "Give Hops, Da Vinci and Chancy one chemical each to carry past the guards to Varrock.",
-       "s": "Give Hops, Da Vinci and Chancy one chemical each.",
-       "k": "giveChemicals"
-      },
+      {"t": "Give Hops the sulphuric broline, outside the chemist's house in Rimmington. Dialogue: “You give him the vial of sulphuric broline...”", "s": "Give Hops the sulphuric broline", "k": "giveChemicals.giveHopsBroline", "at": [2930, 3220, 0], "hl": {"npc": [1107]}},
+      {"t": "Give Chancy the liquid honey. Dialogue: “You give him the vial of liquid honey...”", "s": "Give Chancy the liquid honey", "k": "giveChemicals.giveChancyHoney", "at": [2930, 3220, 0], "hl": {"npc": [1105]}},
+      {"t": "Give Da Vinci the ethenea. Dialogue: “You give him the vial of ethenea...”", "s": "Give Da Vinci the ethenea", "k": "giveChemicals.giveVinciEthenea", "at": [2930, 3220, 0], "hl": {"npc": [1103]}},
+      {"t": "Go speak to Hops, Da Vinci and Chancy in the pub in the south east of Varrock. If you lost any of the chemicals, return to Elena to get more.", "s": "Ask Hops, Da Vinci and Chancy in the south-east Varrock pub.", "k": "goToVarrock", "at": [3270, 3390, 0]},
       {
        "t": "Talk to Chancy for the Liquid honey.",
        "s": "Talk to Chancy for the Liquid honey.",
@@ -234643,7 +234632,7 @@
    ]
   },
   "S9-159": {
-    "encounters": [{ "foe": "Kruk (Monkey Madness II)", "throughLine": "doAgilitySection" }],
+    "encounters": [{ "foe": "Kruk (Monkey Madness II)", "throughLine": "doAgilitySection.fightKruk" }],
    "var": [
     "varbit",
     5027
@@ -235471,11 +235460,16 @@
         ]
        }
       },
-      {
-       "t": "Cross the dungeon to Kruk by the agility route: holes, vines and ledges. Pray against Melee or Missiles as soon as you fall, and keep your light source lit.",
-       "s": "Cross the dungeon to Kruk; pray at once if you fall.",
-       "k": "doAgilitySection"
-      },
+      {"t": "Cross the dungeon by holes, vines and ledges, with a lit light source. Have Protect from Melee ready for a fall.", "s": "Cross the dungeon; Protect from Melee if you fall", "k": "doAgilitySection.traverseDungeonFirstSection"},
+      {"t": "After a fall, turn on Protect from Melee at once and climb the nearest rope back up.", "s": "After a fall: Protect from Melee, then the nearest rope", "k": "doAgilitySection"},
+      {"t": "Right-click the chest in the cavern to the east and unlock it for a bronze key.", "s": "Unlock the chest to the east for a bronze key", "k": "doAgilitySection.getKey", "at": [2653, 9163, 1], "hl": {"obj": [28792]}},
+      {"t": "Go north and through the bronze door.", "s": "Go north and through the bronze door", "k": "doAgilitySection.openBronzeDoor", "at": [2610, 9195, 1], "hl": {"obj": [28794]}},
+      {"t": "Cross the next part of the dungeon to the north. Have Protect from Missiles ready for a fall.", "s": "Cross the next part; Protect from Missiles if you fall", "k": "doAgilitySection.traverseDungeonThirdSection", "at": [2595, 9266, 1], "hl": {"obj": [28764]}},
+      {"t": "After a fall among the archers, turn on Protect from Missiles and climb the rope to the south-east.", "s": "Fell among archers: Protect from Missiles, then the south-east rope", "k": "doAgilitySection.leaveFallArea3", "at": [2414, 9189, 1], "hl": {"obj": [28775]}},
+      {"t": "Go on until you can open the shortcut. Have Protect from Melee ready for a fall.", "s": "Go on and open the shortcut", "k": "doAgilitySection.openShortcut", "at": [2544, 9232, 1], "hl": {"obj": [28814]}},
+      {"t": "If you left the dungeon, use the opened shortcut near its entrance.", "s": "Use the shortcut near the entrance", "k": "doAgilitySection.enterShortcut", "at": [2515, 9173, 1], "hl": {"obj": [28814]}},
+      {"t": "Prepare to fight Kruk, then enter the hole to the south.", "s": "Enter the hole to Kruk", "k": "doAgilitySection.goToKruk", "at": [2531, 9227, 1], "hl": {"obj": [28684]}},
+      {"t": "Kill Kruk. You can hit him and step round a corner of the room.", "s": "Kill Kruk", "k": "doAgilitySection.fightKruk", "at": [2535, 9213, 1], "hl": {"npc": [6805]}},
       {
        "t": "Pick up your greegree!",
        "s": "Pick up your greegree!",

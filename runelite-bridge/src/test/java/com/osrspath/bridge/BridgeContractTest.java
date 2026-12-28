@@ -40,6 +40,10 @@ public class BridgeContractTest
 	/** The fields Gson fills: not static, not transient. */
 	private static void fields(Class<?> type, String prefix, Set<String> out)
 	{
+		if (type.getSuperclass() != null && type.getSuperclass() != Object.class)
+		{
+			fields(type.getSuperclass(), prefix, out);
+		}
 		for (Field f : type.getDeclaredFields())
 		{
 			if (Modifier.isStatic(f.getModifiers()) || Modifier.isTransient(f.getModifiers()) || f.isSynthetic())

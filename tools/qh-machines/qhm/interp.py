@@ -96,6 +96,27 @@ OPS = {'GREATER': '>', 'LESS': '<', 'LESS_EQUAL': '<=', 'EQUAL': '==', 'GREATER_
 # ---------------------------------------------------------------- values
 # Puzzles whose parts each have a line of ours; any other puzzle is one line.
 OPEN_PUZZLES = {'MissCheeversStep'}
+# Steps that choose their own part in updateSteps(), where each part has a line of ours; any other such step is one line.
+OPEN_OWNERS = {'HazeelValves', 'GiveIngredientsToHelpersStep', 'AgilityDungeonSteps'}
+
+
+def valve(x1, y1, x2, y2, side):
+    """Hazeel Cult: at this valve the game says, or its menu shows, that it points to its side."""
+    def shows(way):
+        return req('wt', g=219, c=1, cc=0, m=['to the ' + way])
+    other = 'left' if side == 'right' else 'right'
+    return req('and', a=[req('zone', z=[Zone(x1, x2, y1, y2, 0, 0).json()]), req('or', a=[
+        req('mes', m=['valve to the ' + side]), req('and', a=[shows(side), req('nor', a=[shows(other)])])])])
+
+
+# Facts a helper's own code writes down for good, by the name it gives them.
+WRITTEN = {
+    'hazeelvalves1': lambda: valve(2560, 3245, 2565, 3251, 'right'),
+    'hazeelvalves2': lambda: valve(2567, 3262, 2575, 3264, 'right'),
+    'hazeelvalves3': lambda: valve(2581, 3242, 2589, 3248, 'left'),
+    'hazeelvalves4': lambda: valve(2594, 3261, 2600, 3266, 'right'),
+    'hazeelvalves5': lambda: valve(2607, 3239, 2615, 3245, 'right'),
+}
 
 class Enum:
     def __init__(self, cls, name, value=None):
@@ -568,6 +589,8 @@ class Interp:
         if typ == 'RuneliteRequirement' and len(args) > 2 and isinstance(args[1], str) and (isinstance(args[2], Req) or args[2:3] == ['true'] and len(args) > 3 and isinstance(args[3], Req)):
             # (config, id[, "true"], condition): true for good once the condition was; Quest Helper keeps it per character, and so does the plugin
             return req('or', a=[next(a for a in args if isinstance(a, Req))], keep=args[1])
+        if typ == 'RuneliteRequirement' and len(args) > 1 and args[1] in WRITTEN:
+            return req('or', a=[WRITTEN[args[1]]()], keep=args[1])
         if typ in ('RuneliteRequirement', 'ManualRequirement', 'NpcHintArrowRequirement', 'NpcInteractingRequirement',
                    'PrayerRequirement', 'PrayerPointRequirement', 'InInstanceRequirement', 'FreeInventorySlotRequirement',
                    'CombatLevelRequirement', 'NoItemRequirement', 'MultiChatMessageRequirement', 'WidgetModelRequirement',
@@ -881,6 +904,8 @@ class Interp:
                 self.stmt(f)
             for s in cls['ctor']:
                 self.ctor_stmt(cls, s, st)
+            if typ in OPEN_OWNERS:
+                self.open_owner(cls, st)
         finally:
             self.this_stack.pop()
             inner = self.env
@@ -895,6 +920,46 @@ class Interp:
         # the names of the inner steps get the owner's prefix (we learn it on assignment)
         st.inner_env = inner
         return st
+
+    def open_owner(self, cls, st):
+        """updateSteps() as a choice: if (a.check(client) && !b.check(client)) startUpStep(x), nested, the first that holds."""
+        self.call_method(cls, 'setupSteps')
+
+        def cond(text):
+            out = []
+            for part in text.split('&&'):
+                m = re.fullmatch(r'\s*(!?)(\w+)\.check\(client\)\s*', part)
+                r = self.env.get(m[2]) if m else None
+                assert isinstance(r, Req), (st.helper, text)
+                out.append(req('nor', a=[r]) if m[1] else r)
+            return out
+        # Facts of several facts: solved.setShouldPass(solved1.check(client) && solved2.check(client))
+        for name, all_ in re.findall(r'(\w+)\.setShouldPass\(((?:\s*(?:&&\s*)?\w+\.check\(client\))+)\);', cls['src']):
+            self.env[name] = req('and', a=cond(all_))
+        body = re.sub(r'//[^\n]*', '', cls['src'].split('void updateSteps()', 1)[1])
+        toks = re.findall(r'if\s*\(((?:[^()]|\([^()]*\))*)\)|(else)\b|([{}])|startUpStep\((\w+)\);', body)
+        at = 0
+
+        def statement(guard):
+            nonlocal at
+            test, other, brace, name = toks[at]
+            at += 1
+            if brace:
+                while toks[at][2] != '}':
+                    statement(guard)
+                at += 1
+            elif test:
+                statement(guard + cond(test))
+                if toks[at][1]:
+                    at += 1
+                    statement(guard)
+            elif name:
+                st.entries.append((req('and', a=guard) if len(guard) > 1 else guard[0] if guard else None, self.env[name]))
+        st.entries = []
+        statement([])
+        # The last part is for everything else, or the only one left.
+        st.default = st.entries.pop()[1]
+        st.kind = 'cond'
 
     def ctor_stmt(self, cls, s, st):
         # super(...) — the first: new ConditionalStep(..., defaultStep)
@@ -1192,5 +1257,6 @@ def collect_classes(cls_name, qdir):
                     except SyntaxError as e:  # a helper the parser cannot read (a puzzle solver) holds no steps
                         print('skipped %s: %s' % (fn, e), file=sys.stderr)
                         continue
+                    c['src'] = src
                     classes[c['name'] or fn[:-5]] = c
     return classes
