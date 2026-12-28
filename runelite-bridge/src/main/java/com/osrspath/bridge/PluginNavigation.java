@@ -332,9 +332,9 @@ final class PluginNavigation
 		{
 			to = walk.end(at.getX(), at.getY());
 		}
-		boolean led = bend != null;
+		WorldPoint before = bend;
 		bend = to == null ? null : new WorldPoint(to[0], to[1], to[2]);
-		if (led != (bend != null))
+		if (!Objects.equals(before, bend))
 		{
 			updateNavigation();
 		}
@@ -539,7 +539,7 @@ final class PluginNavigation
 		}
 		else
 		{
-			plugin.client.setHintArrow(nav);
+			plugin.client.setHintArrow(bend == null ? nav : bend);
 			plugin.arrowSet = true;
 		}
 

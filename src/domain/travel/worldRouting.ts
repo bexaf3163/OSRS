@@ -43,9 +43,9 @@ export function collisionSubset(data: CollisionSubset) {
   };
   const moves = DELTAS.map(([dx, dy]) => dx * 64 + dy);
   /** The tile one step away in a direction of DELTAS, also across the border of a region. */
+  const inner = (tile: number) => { const x = tile >> 6 & 63, y = tile & 63; return x > 0 && x < 63 && y > 0 && y < 63; };
   const beside = (tile: number, i: number) => {
-    const x = tile >> 6 & 63, y = tile & 63;
-    if (x > 0 && x < 63 && y > 0 && y < 63) return tile + moves[i];
+    if (inner(tile)) return tile + moves[i];
     const p = pointOf(tile);
     return index(p.x + DELTAS[i][0], p.y + DELTAS[i][1]);
   };
@@ -58,8 +58,7 @@ export function collisionSubset(data: CollisionSubset) {
   const steps = new Uint8Array(size);
   let open = 0;
   for (let i = 0; i < size; i++) {
-    const below = beside(i, 4), left = beside(i, 6);
-    const n = north(i), e = east(i), s = north(below), w = east(left);
+    const n = north(i), e = east(i), below = beside(i, 4), left = beside(i, 6), s = north(below), w = east(left);
     if (!n && !e && !s && !w) continue;
     open++;
     const above = beside(i, 0), right = beside(i, 2), corner = beside(i, 5);
@@ -83,8 +82,9 @@ export function collisionSubset(data: CollisionSubset) {
     for (let at = 0; at < reached; at++) {
       const tile = queue[at], open = steps[tile], d = depth[tile] + 1;
       if (edges[tile] & GOAL && found(tile)) break;
+      const whole = inner(tile);
       for (let i = 0; i < 8; i++) if (open & (1 << i)) {
-        const next = beside(tile, i);
+        const next = whole ? tile + moves[i] : beside(tile, i);
         if (depth[next] === 0) { depth[next] = d; queue[reached++] = next; }
       }
       if (edges[tile] & LINKED) for (const next of links.get(tile)!) if (depth[next] === 0) { depth[next] = d; queue[reached++] = next; }
