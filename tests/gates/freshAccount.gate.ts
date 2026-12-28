@@ -116,7 +116,7 @@ interface Checkpoint {
 }
 
 /** An account that did not start fresh: levels (1, Hitpoints 10 where absent), coins and gear. */
-interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][]; quests?: Checkpoint['quests'] }
+interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][]; quests?: Checkpoint['quests']; position?: Checkpoint['position'] }
 
 // One fresh account played through the route of a mode; it stops at the first check and returns what is left.
 function play(mode: GameMode, start?: Start) {
@@ -404,7 +404,14 @@ function madeUp(mode: GameMode, k: number): Start {
   const kit = [...weapons, 'Rune kiteshield', 'Bronze pickaxe', ...(members ? ['Rune arrow', 'Broad bolts', 'Shark', 'Prayer potion(4)', 'Death rune'] : ['Iron arrow', 'Swordfish', 'Trout', 'Mind rune', 'Air rune'])];
   const wearable = weapons.filter(n => { const piece = gearPieceByName(n); return !piece || canWear(piece, levels as never); });
   const items = kit.filter(() => chance() < .3).map((n): [string, number] => [n, /arrow|bolts|rune$/.test(n) ? 200 : 1]);
-  return { name: `${mode} ${k}`, levels, quests, coins: pick(members ? [1, 3000, 80_000, 2_000_000] : [1, 300, 5000, 80_000]),
+  // Quests half done (but for hand-ins that only the plugin can count) and a player who stands anywhere, as in a real save. Drawn apart, so an older seed keeps its levels and kit.
+  let other = 9000 + k;
+  const luck = () => { other = (other * 1103515245 + 12345) % 2147483648; return other / 2147483648; };
+  for (const q of questCatalogue) if ((members || !q.members) && !quests[q.id] && !q.resourceFlow?.partialDelivery && luck() < .2 && [...questPrerequisites(q.id)].every((id) => quests[byId.get(nameKey(id))?.id ?? id]?.state === 'COMPLETED')
+    && Object.entries(q.requirements.skills).every(([skill, level]) => (levels[skill] ?? 1) >= level)) quests[q.id] = { state: 'IN_PROGRESS', stepId: q.stepIds[Math.floor(luck() * q.stepIds.length)] };
+  const spots = [[3222, 3218], [3185, 3440], [2964, 3378], [3274, 3170], [3116, 9850], [2925, 3180], ...(members ? [[2662, 3305], [2809, 3440], [3493, 3488], [2660, 3657], [2444, 4431], [1640, 3673]] : [])];
+  const [x, y] = spots[Math.floor(luck() * spots.length)];
+  return { name: `${mode} ${k}`, position: { x, y, plane: 0 }, levels, quests, coins: pick(members ? [1, 3000, 80_000, 2_000_000] : [1, 300, 5000, 80_000]),
     worn: chance() < .7 && wearable.length ? [pick(wearable)] : [], bag: items.filter((_, i) => i % 2 === 0), bank: items.filter((_, i) => i % 2 === 1) };
 }
 const MADE_UP = Array.from({ length: Number(process.env.RAND) || 0 }, (_, i) => (Number(process.env.SEED) || 1) + i);
