@@ -202,9 +202,12 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   const own = (row: typeof scored[number]) => ownCost(row.value)[1] + (row.value.ahead?.().order ?? 0);
   const first = scored.length && !priority(scored[0].value) ? scored.filter(row => early.has(row.value.objectiveId)
     && !priority(row.value) && row.oneStep && row.oneStep.typical <= fastest * (1 + EARLY_MARGIN)).sort((a, b) => own(a) - own(b))[0] : undefined;
-  // A long early goal waits for the quick quests, whose XP shortens its training: hours 13 to 52 were Perilous Moons alone.
-  const preferred = first && own(first) > LONG && own(scored[0]) <= QUICK ? undefined : first;
-  let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? preferred ?? scored[0];
+  // A long early goal waits for the quick quests, whose XP shortens its training: hours 13 to 52 were Perilous Moons alone. Any quick one that costs
+  // the route nothing, not only the best row: with one longer quest in front of them it started at hour 21 and took 31 h.
+  const quick = first && own(first) > LONG
+    ? scored.find(row => !priority(row.value) && own(row) <= QUICK && row.oneStep && row.oneStep.typical <= first.oneStep!.typical) : undefined;
+  const preferred = quick ? undefined : first;
+  let chosen = scored.find(row => row.value.objectiveId === options.lockedObjectiveId) ?? quick ?? preferred ?? scored[0];
   if (!chosen) return null;
   const previous = options.previous;
   const incumbent = previous && sameSession(snapshot.scope, previous) ? scored.find(row => row.value.objectiveId === previous.objectiveId) : null;
@@ -215,7 +218,10 @@ export function decide(snapshot: PlanningSnapshot, model: PlannerModel, options:
   const chosenMinutes = chosen.estimate ?? (sharedUnknowns ? chosen.expression!.known : null);
   // Only a proven, material saving replaces the running objective: an unknown time proves nothing, so two objectives that cannot be
   // compared never trade places on every observation (an equip, a bank read).
-  const provablyFaster = !!(incumbentMinutes && chosenMinutes && chosenMinutes.typical < incumbentMinutes.typical * (1 - threshold));
+  // A quick quest that saves more than it takes needs no 10%: Haunted Mine (21 min) saved 20 h and still waited for Perilous Moons.
+  const quickFirst = !!(incumbent?.oneStep && chosen.oneStep) && own(incumbent) > LONG && own(chosen) <= QUICK
+    && incumbent.oneStep.typical - chosen.oneStep.typical > own(chosen);
+  const provablyFaster = quickFirst || !!(incumbentMinutes && chosenMinutes && chosenMinutes.typical < incumbentMinutes.typical * (1 - threshold));
   if (!options.lockedObjectiveId && incumbent && priority(incumbent.value) <= priority(chosen.value) && (begun || !provablyFaster)) chosen = incumbent;
   const { value, estimate } = chosen;
   const comparableUnmeasured = !estimate && scored.some(row => row !== chosen && comparableKnown(row.expression, chosen.expression));

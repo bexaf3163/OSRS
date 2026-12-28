@@ -88,6 +88,17 @@ describe('canonical decision and source isolation', () => {
     expect(chosen(2000, 500)).toBe('Perilous Moons');
   });
 
+  it('lets any quick quest that costs nothing go before a long early goal, also once that goal is running', () => {
+    // Haunted Mine (21 min) saved 20 h of the training for Perilous Moons, but a 3 h quest was ranked first and 20 h is no 10% of the route.
+    const own: Record<string, number> = { 'three hours': 180, quick: 21, 'Perilous Moons': 1800 };
+    const model = (saves: number): PlannerModel => ({ objectiveIds: Object.keys(own), evaluate: (id) => evaluation(id, own[id]),
+      remaining: (p) => minutes(20_000 + Object.keys(own).reduce((n, id) => n + (p.completed.has(id) ? 0 : own[id]), 0) - (p.completed.has('three hours') ? 50 : 0) - (p.completed.has('quick') ? saves : 0)) });
+    expect(decide(snapshot(), model(10))?.objectiveId).toBe('quick');
+    const running = decide(snapshot(), { ...model(0), objectiveIds: ['Perilous Moons'] })!;
+    expect(decide(snapshot(), model(1200), { previous: running })?.objectiveId).toBe('quick');
+    expect(decide(snapshot(), model(10), { previous: running })?.objectiveId).toBe('Perilous Moons'); // saves less than it takes
+  });
+
   it('starts with the shortest early Members quest', () => {
     // Perilous Moons (45 h) went before 5 short quests that A Taste of Hope needs.
     const model: PlannerModel = { objectiveIds: ['Perilous Moons', 'Forgettable Tale...'], evaluate: id => evaluation(id, id === 'Perilous Moons' ? 100 : 20),

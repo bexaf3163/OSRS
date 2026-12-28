@@ -229,6 +229,8 @@ function play(mode: GameMode, start?: Start) {
     // The clock counts work, training and shopping trips; the walks to quests and training spots are shown apart.
     const spot = a.kind === 'QUEST' ? stepOf.get(a.stepId!)?.mapLocation : a.kind === 'TRAIN' ? a.destination : undefined;
     if (spot) walked += withTeleports(walk, teleports)(position, { x: spot.x, y: spot.y, plane: spot.plane ?? 0 })?.typical ?? 0;
+    // DBG=<turn> prints the first candidates of every later decision.
+    if (process.env.DBG && turn >= Number(process.env.DBG)) console.log('CAND', turn, d.objectiveId, JSON.stringify(d.candidates?.slice(0, 6).map((c) => [c.id, c.minutes, c.verdict])));
     log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms | h ${(routeMinutes / 60).toFixed(1)}${d.estimatedRemaining ? '' : ` | time unknown: ${[...d.candidates?.[0]?.unknown ?? [], ...d.candidates?.[0]?.laterUnknown ?? []].slice(0, 4).join(', ')}`}`);
     // CI shows only the console, so an untimed turn names itself and its unknown parts there.
     if (!d.estimatedRemaining) console.log(`Untimed turn ${log.at(-1)} | ${JSON.stringify(d.candidates?.[0]?.unknown ?? [])} ${JSON.stringify(d.candidates?.[0]?.laterUnknown?.slice(0, 3) ?? [])}`);
