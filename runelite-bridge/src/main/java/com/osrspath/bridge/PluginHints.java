@@ -68,9 +68,13 @@ final class PluginHints
 		}
 	}
 
-	/** Whether the item that makes the zone harmless is on: the Anti-dragon shield worn (or, for the boat, anywhere in the bag). */
+	/** Whether the zone is no danger: the player's level keeps its monsters away, or the item against it is on (the Anti-dragon shield worn, for the boat anywhere in the bag). */
 	private boolean dangerCovered(DangerRadar.Zone zone)
 	{
+		if (zone.harmless(plugin.client.getLocalPlayer().getCombatLevel()))
+		{
+			return true;
+		}
 		if (zone.getOnlySteps() != null && !zone.getOnlySteps().isEmpty())
 		{
 			ActiveTarget t = plugin.target;

@@ -64,6 +64,8 @@ final class DangerRadar
 		private List<String> unlessWorn;
 		/** The warning is dropped while one of these is worn or in the bag (the shield for the boat, not yet for the fight). */
 		private List<String> unlessHeld;
+		/** The highest level among its monsters: they leave a player alone who is above twice that. Null: a danger at every level. */
+		private Integer monsterLevel;
 
 		private transient Set<String> npcNameSet = Collections.emptySet();
 		private transient List<int[]> boundary = Collections.emptyList();
@@ -71,6 +73,11 @@ final class DangerRadar
 		int warn()
 		{
 			return warningRadius != null && warningRadius > radius ? warningRadius : radius;
+		}
+
+		boolean harmless(int combatLevel)
+		{
+			return monsterLevel != null && combatLevel > 2 * monsterLevel;
 		}
 
 		boolean critical()

@@ -48,6 +48,9 @@ public class DangerRadarTest
 		assertNotNull(wizards);
 		assertEquals("CRITICAL", wizards.getSeverity());
 		assertTrue(wizards.getNpcNameSet().contains("dark wizard"));
+		assertFalse("level 20 wizards attack up to level 40", wizards.harmless(40));
+		assertTrue(wizards.harmless(41));
+		assertFalse("no level: a danger for everybody", zone("ok", 3200, 3200, 5, null, "LOW").harmless(126));
 	}
 
 	@Test
