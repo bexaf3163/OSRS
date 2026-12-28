@@ -8,6 +8,7 @@ import { useStore } from '../../state/store';
 import { useQuestPoints } from '../../state/hooks/useQuestPoints';
 import { blockerParts, blockersOf, isClosed, type DependencyFact } from '../../domain/quests/next-step';
 import { syncCandidates } from '../../domain/quests/accountSync';
+import { stepNotes } from '../../domain/quests/fightNotes';
 import { useReadinessEngine } from '../../state/readinessContext';
 import { IconCheck, IconChevron, IconLock, TypeIcon } from '../../ui/Icons';
 import { ItemIcon } from '../reference/WikiDrawer';
@@ -76,6 +77,7 @@ export function QuestsPage({ embedded = false, render }: { embedded?: boolean; r
   const selected = visible.find(r => r.quest.stepId === selectedId) ?? visible.find(r => r.status === 'available') ?? visible[0];
   // The planned step (personal food plan), never the raw guide step.
   const selectedStep = selected ? steps.find((s) => s.id === stepIdOf(selected.href)) : undefined;
+  const required = selectedStep?.itemsRequired?.length ?? 0, needs = [...(selectedStep?.itemsRequired ?? []), ...(selectedStep?.itemsRecommended ?? [])];
 
   const list = (<div className={embedded ? 'journal-pane' : 'page'}>
       <header className="page-head">
@@ -144,7 +146,8 @@ export function QuestsPage({ embedded = false, render }: { embedded?: boolean; r
         {planOf(selected) && <p className="muted small">Planner #{planOf(selected)!.rank}: {planOf(selected)!.verdict}</p>}
         <a className={`la-btn ${selected.status === 'done' || selected.status === 'skipped' ? 'la-d' : 'la-p'} quest-preview-go`} href={selected.href}>{selected.status === 'done' || selected.status === 'skipped' ? 'Review route' : selected.partsDone > 0 ? 'Continue quest' : 'View route'} <IconChevron /></a>
         <details className="quest-preview-requirements" open={selected.status !== 'done' || undefined}><summary>What it needs</summary>
-          {selectedStep?.itemsRequired?.length ? <ul>{selectedStep.itemsRequired.map((item,i) => <li key={`${item.nameEn}-${i}`}><ItemIcon src={item.iconUrl} alt="" size={28} /><span>{item.nameEn}{item.amount ? ` ×${item.amount}` : ''}</span></li>)}</ul> : <p className="muted small">No preparation items listed.</p>}
+          {needs.length > 0 ? <ul>{needs.map((item, i) => <li key={`${item.nameEn}-${i}`}><ItemIcon src={item.iconUrl} alt="" size={28} /><span>{item.nameEn}{item.amount ? ` ×${item.amount}` : ''}{i >= required && <span className="muted small"> · recommended</span>}</span></li>)}</ul> : <p className="muted small">No preparation items listed.</p>}
+          {selectedStep && stepNotes(selectedStep).map((note) => <p className="small" key={note}>{note}</p>)}
           {selectedStep?.doneWhen && <p className="muted small">Done when: {selectedStep.doneWhen}</p>}
         </details>
       </section>}
