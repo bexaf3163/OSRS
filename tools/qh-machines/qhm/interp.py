@@ -102,7 +102,10 @@ OPEN_WRAPPERS = {'chemistryPuzzleWrapped', 'recipeStepWrapper', 'makeMatchingNer
 # While Guthix Sleeps: number, contents varbit and tile of each statue, in the order Quest Helper walks them (HerblorePuzzle, StatueLocation).
 STATUES = [(4, 10924, 4091, 4374), (1, 10868, 4041, 4454), (7, 10927, 4153, 4450), (2, 10869, 4037, 4419),
            (8, 10928, 4151, 4421), (5, 10925, 4101, 4468), (3, 10913, 4040, 4375), (6, 10926, 4142, 4469)]
-OPEN_OWNERS = {'HazeelValves', 'GiveIngredientsToHelpersStep', 'AgilityDungeonSteps'}
+OPEN_OWNERS = {'HazeelValves', 'GiveIngredientsToHelpersStep', 'AgilityDungeonSteps', 'AltarPuzzle', 'MakeEvilStew'}
+# 5 of an item are handed over, counted by a varbit from its first value: the step for those in the bag, the step without them, and the one after.
+COUNTED = {'FishMonkfish': (2105, 1, [((7943,), 'talkToArnoldWithMonkfish'), ((7942, 7943), 'cookMonkfish')], 'fishMonkfish', None),
+           'SlugSteps': (1354, 0, [((6715, 6716, 6717), 'pressureSluglings')], 'getSluglings', 'pullPressureLever')}
 
 
 def valve(x1, y1, x2, y2, side):
@@ -960,6 +963,8 @@ class Interp:
                 self.ctor_stmt(cls, s, st)
             if typ == 'HerblorePuzzle':
                 self.statues(st)
+            if typ in COUNTED:
+                self.counted(cls, st)
             if typ in OPEN_OWNERS:
                 self.open_owner(cls, st)
         finally:
@@ -988,23 +993,41 @@ class Interp:
             done = [vb(contents, 35), vb(contents, 15), req('and', a=[vb(contents, 3), req('nor', a=[vb(10859 + i, 13)])])]
             st.entries.append((req('nor', a=done), step))
 
+    def counted(self, cls, st):
+        self.call_method(cls, 'setupSteps')
+        varbit, first, held, without, after = COUNTED[st.helper]
+        st.entries = [(req('vb', id=varbit, v=first + 5), self.env[after])] if after else []
+        for given in range(5):
+            for ids, step in held:
+                st.entries.append((req('and', a=[req('vb', id=varbit, v=first + given), req('item', nm=step, ids=list(ids), q=5 - given if given < 4 else None)]), self.env[step]))
+        st.default, st.kind = self.env[without], 'cond'
+
     def open_owner(self, cls, st):
         """updateSteps() as a choice: if (a.check(client) && !b.check(client)) startUpStep(x), nested, the first that holds."""
         self.call_method(cls, 'setupSteps')
+        # int currentW = client.getVarbitValue(VarbitID.LOVAQUEST_PYLON_1);
+        numbers = {name: self.const('VarbitID', bit) for name, bit in re.findall(r'int (\w+) = client\.getVarbitValue\(VarbitID\.(\w+)\);', cls['src'])}
 
         def cond(text):
             out = []
             for part in text.split('&&'):
+                if m := re.fullmatch(r'\s*(\w+) == (\d+)\s*', part):
+                    out.append(req('vb', id=numbers[m[1]], v=int(m[2])))
+                    continue
                 m = re.fullmatch(r'\s*(!?)(\w+)\.check\(client\)\s*', part)
                 r = self.env.get(m[2]) if m else None
                 assert isinstance(r, Req), (st.helper, text)
                 out.append(req('nor', a=[r]) if m[1] else r)
             return out
+        # Copies of one step in a list, filled by a loop: rebalanceW.add(new ObjectStep(..., ObjectID.LOVAQUEST_PYLON_1, new WorldPoint(1380, 3824, 2), "..."))
+        for name, obj, x, y, z, text in re.findall(r'(\w+)\.add\(new ObjectStep\(getQuestHelper\(\), ObjectID\.(\w+), new WorldPoint\((\d+), (\d+), (\d+)\), "([^"]*)"', cls['src']):
+            step = self.env[name] = Step('leaf', name)
+            step.typ, step.wp, step.ids, step.text, step.items = 'ObjectStep', WP(int(x), int(y), int(z)), [self.const('ObjectID', obj)], text, []
         # Facts of several facts: solved.setShouldPass(solved1.check(client) && solved2.check(client))
         for name, all_ in re.findall(r'(\w+)\.setShouldPass\(((?:\s*(?:&&\s*)?\w+\.check\(client\))+)\);', cls['src']):
             self.env[name] = req('and', a=cond(all_))
         body = re.sub(r'//[^\n]*', '', cls['src'].split('void updateSteps()', 1)[1])
-        toks = re.findall(r'if\s*\(((?:[^()]|\([^()]*\))*)\)|(else)\b|([{}])|startUpStep\((\w+)\);', body)
+        toks = re.findall(r'if\s*\(((?:[^()]|\([^()]*\))*)\)|(else)\b|([{}])|startUpStep\((\w+)(?:\.get\(\d+\))?\);', body)
         at = 0
 
         def statement(guard):

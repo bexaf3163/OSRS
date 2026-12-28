@@ -52838,11 +52838,13 @@
        "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
-      {
-       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
-       "s": "Move the 4 discs between the pylons",
-       "k": "altarPuzzle"
-      }
+      {"t": "Climb the staircase to the tower's 1st floor.", "s": "Climb the staircase to the tower's 1st floor.", "k": "altarPuzzle.goUpStairs", "at": [1378, 3825, 0], "hl": {"obj": [33550]}},
+      {"t": "Leave the tower's basement by the ladder.", "s": "Leave the tower's basement by the ladder.", "k": "altarPuzzle.goUpLadder", "at": [1382, 10229, 0], "hl": {"obj": [33484]}},
+      {"t": "Climb the ladder to the top floor.", "s": "Climb the ladder to the top floor.", "k": "altarPuzzle.goUpToSecondFloor", "at": [1382, 3827, 1], "hl": {"obj": [33486]}},
+      {"t": "Click the west pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the west pylon", "k": "altarPuzzle.rebalanceW", "at": [1380, 3824, 2], "hl": {"obj": [34598]}},
+      {"t": "Click the centre pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the centre pylon", "k": "altarPuzzle.rebalanceC", "at": [1382, 3824, 2], "hl": {"obj": [34599]}},
+      {"t": "Click the east pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the east pylon", "k": "altarPuzzle.rebalanceE", "at": [1384, 3824, 2], "hl": {"obj": [34600]}},
+      {"t": "The discs are in an order without a mark. Restart the altar puzzle.", "s": "Restart the altar puzzle", "k": "altarPuzzle.restartStep"}
      ]
     },
     {
@@ -52940,11 +52942,13 @@
        "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
-      {
-       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
-       "s": "Move the 4 discs between the pylons",
-       "k": "altarPuzzle"
-      }
+      {"t": "Climb the staircase to the tower's 1st floor.", "s": "Climb the staircase to the tower's 1st floor.", "k": "altarPuzzle.goUpStairs", "at": [1378, 3825, 0], "hl": {"obj": [33550]}},
+      {"t": "Leave the tower's basement by the ladder.", "s": "Leave the tower's basement by the ladder.", "k": "altarPuzzle.goUpLadder", "at": [1382, 10229, 0], "hl": {"obj": [33484]}},
+      {"t": "Climb the ladder to the top floor.", "s": "Climb the ladder to the top floor.", "k": "altarPuzzle.goUpToSecondFloor", "at": [1382, 3827, 1], "hl": {"obj": [33486]}},
+      {"t": "Click the west pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the west pylon", "k": "altarPuzzle.rebalanceW", "at": [1380, 3824, 2], "hl": {"obj": [34598]}},
+      {"t": "Click the centre pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the centre pylon", "k": "altarPuzzle.rebalanceC", "at": [1382, 3824, 2], "hl": {"obj": [34599]}},
+      {"t": "Click the east pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the east pylon", "k": "altarPuzzle.rebalanceE", "at": [1384, 3824, 2], "hl": {"obj": [34600]}},
+      {"t": "The discs are in an order without a mark. Restart the altar puzzle.", "s": "Restart the altar puzzle", "k": "altarPuzzle.restartStep"}
      ]
     },
     {
@@ -53042,11 +53046,13 @@
        "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
-      {
-       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
-       "s": "Move the 4 discs between the pylons",
-       "k": "altarPuzzle"
-      }
+      {"t": "Climb the staircase to the tower's 1st floor.", "s": "Climb the staircase to the tower's 1st floor.", "k": "altarPuzzle.goUpStairs", "at": [1378, 3825, 0], "hl": {"obj": [33550]}},
+      {"t": "Leave the tower's basement by the ladder.", "s": "Leave the tower's basement by the ladder.", "k": "altarPuzzle.goUpLadder", "at": [1382, 10229, 0], "hl": {"obj": [33484]}},
+      {"t": "Climb the ladder to the top floor.", "s": "Climb the ladder to the top floor.", "k": "altarPuzzle.goUpToSecondFloor", "at": [1382, 3827, 1], "hl": {"obj": [33486]}},
+      {"t": "Click the west pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the west pylon", "k": "altarPuzzle.rebalanceW", "at": [1380, 3824, 2], "hl": {"obj": [34598]}},
+      {"t": "Click the centre pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the centre pylon", "k": "altarPuzzle.rebalanceC", "at": [1382, 3824, 2], "hl": {"obj": [34599]}},
+      {"t": "Click the east pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the east pylon", "k": "altarPuzzle.rebalanceE", "at": [1384, 3824, 2], "hl": {"obj": [34600]}},
+      {"t": "The discs are in an order without a mark. Restart the altar puzzle.", "s": "Restart the altar puzzle", "k": "altarPuzzle.restartStep"}
      ]
     },
     {
@@ -53144,11 +53150,13 @@
        "s": "Use the fluid they name on the refinery",
        "k": "potionPuzzle"
       },
-      {
-       "t": "Climb the ladder and move the 4 discs between the pylons (West, Centre, East): W-E, W-C, E-C, W-E, C-W, C-E, W-E, W-C, E-C, E-W, C-W, E-C, W-E, W-C, E-C.",
-       "s": "Move the 4 discs between the pylons",
-       "k": "altarPuzzle"
-      }
+      {"t": "Climb the staircase to the tower's 1st floor.", "s": "Climb the staircase to the tower's 1st floor.", "k": "altarPuzzle.goUpStairs", "at": [1378, 3825, 0], "hl": {"obj": [33550]}},
+      {"t": "Leave the tower's basement by the ladder.", "s": "Leave the tower's basement by the ladder.", "k": "altarPuzzle.goUpLadder", "at": [1382, 10229, 0], "hl": {"obj": [33484]}},
+      {"t": "Climb the ladder to the top floor.", "s": "Climb the ladder to the top floor.", "k": "altarPuzzle.goUpToSecondFloor", "at": [1382, 3827, 1], "hl": {"obj": [33486]}},
+      {"t": "Click the west pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the west pylon", "k": "altarPuzzle.rebalanceW", "at": [1380, 3824, 2], "hl": {"obj": [34598]}},
+      {"t": "Click the centre pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the centre pylon", "k": "altarPuzzle.rebalanceC", "at": [1382, 3824, 2], "hl": {"obj": [34599]}},
+      {"t": "Click the east pylon. The marks move all 4 discs to the centre one in 15 moves.", "s": "Click the east pylon", "k": "altarPuzzle.rebalanceE", "at": [1384, 3824, 2], "hl": {"obj": [34600]}},
+      {"t": "The discs are in an order without a mark. Restart the altar puzzle.", "s": "Restart the altar puzzle", "k": "altarPuzzle.restartStep"}
      ]
     },
     {
@@ -97272,8 +97280,8 @@
        }
       },
       {
-       "t": "Answer the riddle of Ms. Hynn Terprett. Type 10 for the age of her daughter and 0 for the fingers. Dialogue: “The wolves.” → “Bucket A (32 degrees)” → “The number of false statements here is three.”.",
-       "s": "Answer the riddle: the daughter is 10, the fingers make 0",
+       "t": "Talk to Ms. Hynn Terprett and answer her riddle. Dialogue: “The wolves.” → “Bucket A (32 degrees)” → “The number of false statements here is three.” → “Zero.”.",
+       "s": "Talk to Ms. Hynn and answer her riddle",
        "k": "pwMsHynnTerprett",
        "hl": {
         "npc": [
@@ -98842,11 +98850,7 @@
         ]
        }
       },
-      {
-       "t": "Touch the runes in the order the Guardian shows you.",
-       "s": "Touch the runes in the order the Guardian shows you.",
-       "k": "touchRunes"
-      }
+      {"t": "Touch the runes in the order the Guardian shows you.", "s": "Touch the runes in the order the Guardian shows you.", "k": "touchRunes", "at": [3039, 4832, 0], "hl": {"obj": [43768, 43769, 43770, 43771, 43772, 43773]}}
      ]
     },
     {
@@ -101496,11 +101500,8 @@
     {
      "at": 3,
      "do": [
-      {
-       "t": "In Evil Dave's basement, let your cat kill the hell-rats for their spices, and add the spices to the stew.",
-       "s": "Let your cat kill hell-rats; spice the stew.",
-       "k": "makeStew"
-      }
+      {"t": "Go down the trapdoor to Evil Dave's basement in Edgeville.", "s": "Go down the trapdoor to Evil Dave's basement in Edgeville.", "k": "makeStew.enterBasement", "at": [3077, 3493, 0], "hl": {"obj": [12267]}},
+      {"t": "In Evil Dave's basement, let your cat kill the hell-rats for their spices, and add the spices to the stew.", "s": "Let your cat kill hell-rats; spice the stew.", "k": "makeStew.catchRats"}
      ]
     },
     {
@@ -130518,7 +130519,15 @@
     {
      "at": 11,
      "do": [
-      {"t": "Catch sluglings at the fishing spots near the farming patch with the fishbowl and net.", "s": "Catch sluglings at the fishing spots near the farming patch.", "k": "getSlugs", "hl": {"npc": [635]}},
+      {"t": "Talk to Pirate Pete north-east of the Ectofuntus to sail back. Dialogue: “Okay!”.", "s": "Sail back with Pirate Pete", "k": "getSlugs.talkToPete", "at": [3680, 3537, 0], "hl": {"npc": [601]}},
+      {"t": "Go down the stairs to the shore for 5 sluglings.", "s": "Go down the stairs to the shore for 5 sluglings.", "k": "getSlugs.goDownToSluglings", "at": [2150, 5088, 1], "hl": {"obj": [10137]}},
+      {"t": "Fish 5 sluglings or karamthulu around the shore with the fishbowl and net.", "s": "Fish 5 sluglings or karamthulu", "k": "getSlugs.fish5Slugs", "at": [2173, 5073, 0], "hl": {"npc": [635]}},
+      {"t": "Climb the stairs with the sea creatures.", "s": "Climb the stairs with the sea creatures.", "k": "getSlugs.goUpFromSluglings", "at": [2150, 5088, 0], "hl": {"obj": [10136]}},
+      {"t": "Climb the ladder to the top floor with the sea creatures.", "s": "Climb the ladder to the top floor with the sea creatures.", "k": "getSlugs.goUpToDropSluglings", "at": [2163, 5092, 1], "hl": {"obj": [10167]}},
+      {"t": "Use the sea creatures on the pressure barrel on the top floor.", "s": "Use the sea creatures on the pressure barrel", "k": "getSlugs.addSluglings", "at": [2142, 5102, 2], "hl": {"obj": [10171]}},
+      {"t": "The barrel is full. Climb the stairs.", "s": "The barrel is full. Climb the stairs.", "k": "getSlugs.goUpF1ToPressure", "at": [2150, 5088, 0], "hl": {"obj": [10136]}},
+      {"t": "Climb the ladder to the pressure lever.", "s": "Climb the ladder to the pressure lever.", "k": "getSlugs.goUpToF2ToPressure", "at": [2163, 5092, 1], "hl": {"obj": [10167]}},
+      {"t": "Pull the pressure lever.", "s": "Pull the pressure lever.", "k": "getSlugs.pressure", "at": [2141, 5103, 2], "hl": {"obj": [10164]}},
       {
        "t": "Go up the ladder.",
        "s": "Go up the ladder.",
@@ -132083,11 +132092,9 @@
         ]
        }
       },
-      {
-       "t": "Fish 5 fresh monkfish at the fishing spot north-west of the colony, then cook them in the kitchen south of it.",
-       "s": "Fish 5 fresh monkfish and cook them in the colony kitchen.",
-       "k": "fishAndCookMonkfish"
-      }
+      {"t": "Fish 5 fresh monkfish north-west of the colony with a small fishing net. Sea trolls attack you there.", "s": "Fish 5 fresh monkfish and kill the sea trolls", "k": "fishAndCookMonkfish.fishMonkfish", "at": [2311, 3696, 0], "hl": {"obj": [13477]}},
+      {"t": "Cook the fresh monkfish on the stove. Catch more if some burn.", "s": "Cook the monkfish on the stove", "k": "fishAndCookMonkfish.cookMonkfish", "at": [2316, 3669, 0], "hl": {"obj": [12611]}},
+      {"t": "Bring the 5 cooked monkfish to Arnold at the bank.", "s": "Bring the 5 cooked monkfish to Arnold at the bank.", "k": "fishAndCookMonkfish.talkToArnoldWithMonkfish", "at": [2329, 3688, 0], "hl": {"npc": [4293]}}
      ]
     },
     {
@@ -189747,21 +189754,13 @@
     {
      "at": 70,
      "do": [
-      {
-       "t": "Go back down the wall and push the statue panels in the order shown on the panel upstairs.",
-       "s": "Push the statue panels in the order shown on the panel upstairs.",
-       "k": "solveStatuesPuzzle"
-      }
+      {"t": "Go back down the wall and push the statue panels in the order shown on the panel upstairs.", "s": "Push the statue panels in the order shown on the panel upstairs.", "k": "solveStatuesPuzzle", "hl": {"obj": [41842, 41844, 41846, 41848, 41850]}}
      ]
     },
     {
      "at": 72,
      "do": [
-      {
-       "t": "Go back down the wall and push the statue panels in the order shown on the panel upstairs.",
-       "s": "Push the statue panels in the order shown on the panel upstairs.",
-       "k": "solveStatuesPuzzle"
-      }
+      {"t": "Go back down the wall and push the statue panels in the order shown on the panel upstairs.", "s": "Push the statue panels in the order shown on the panel upstairs.", "k": "solveStatuesPuzzle", "hl": {"obj": [41842, 41844, 41846, 41848, 41850]}}
      ]
     },
     {
@@ -241084,11 +241083,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect each pillar for a number: 1 nature rune, 2 irit leaf, 3 black knife, 4 Zamorak wine, 5 adamant chainbody, 6 cabbage. SW and E tell their own item, W the one for SE, NW for W, NE for NW, and SE for NE.",
-       "s": "Use the right item on each of the 6 pillars",
-       "k": "pillarPuzzle"
-      }
+      {"t": "Inspect each pillar for a number: 1 nature rune, 2 irit leaf, 3 black knife, 4 Zamorak wine, 5 adamant chainbody, 6 cabbage. SW and E tell their own item, W the one for SE, NW for W, NE for NW, and SE for NE.", "s": "Use the right item on each of the 6 pillars", "k": "pillarPuzzle", "at": [2600, 9911, 0], "hl": {"obj": [2005]}}
      ]
     },
     {
@@ -249247,11 +249242,7 @@
         ]
        }
       },
-      {
-       "t": "Compare the pressure gauge with your weight. Too light: carry weights from the pile. Too heavy: put the difference on the statue. Then leave by the east door.",
-       "s": "Match your weight to the pressure gauge, then leave east.",
-       "k": "solveWeightPuzzle"
-      },
+      {"t": "Compare the pressure gauge with your weight. Too light: carry weights from the pile. Too heavy: put the difference on the statue. Then leave by the east door.", "s": "Match your weight to the pressure gauge, then leave east.", "k": "solveWeightPuzzle", "at": [4177, 4945, 1], "hl": {"obj": [53935, 53934, 54014]}},
       {
        "t": "Talk to Thaerisk.",
        "s": "Talk to Thaerisk.",
