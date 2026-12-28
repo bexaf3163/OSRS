@@ -75,20 +75,41 @@ export function collisionSubset(data: CollisionSubset) {
   let reached = 0;
   /** Walks from the open tiles in `starts` until every goal tile is `found`, or everywhere without goals. Depth is 1 at a start, 0 where nobody came. */
   function flood(starts: readonly number[], goals: Iterable<number> = [], found: (tile: number) => boolean = () => false) {
+    // The planner runs this over the whole mainland for each new position, so the loop works on locals and spells out open ground.
+    const [up, upRight, right, downRight, down, downLeft, left, upLeft] = moves;
+    let tail = 0;
     for (let i = 0; i < reached; i++) depth[queue[i]] = 0;
-    reached = 0;
-    for (const tile of starts) { depth[tile] = 1; queue[reached++] = tile; }
+    for (const tile of starts) { depth[tile] = 1; queue[tail++] = tile; }
     for (const tile of goals) edges[tile] |= GOAL;
-    for (let at = 0; at < reached; at++) {
-      const tile = queue[at], open = steps[tile], d = depth[tile] + 1;
-      if (edges[tile] & GOAL && found(tile)) break;
-      const whole = inner(tile);
-      for (let i = 0; i < 8; i++) if (open & (1 << i)) {
-        const next = whole ? tile + moves[i] : beside(tile, i);
-        if (depth[next] === 0) { depth[next] = d; queue[reached++] = next; }
+    for (let at = 0; at < tail; at++) {
+      const tile = queue[at], open = steps[tile], d = depth[tile] + 1, marks = edges[tile];
+      if (marks & GOAL && found(tile)) break;
+      if (inner(tile)) {
+        let next = tile + up;
+        if (open & 1 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+        next = tile + right;
+        if (open & 4 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+        next = tile + down;
+        if (open & 16 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+        next = tile + left;
+        if (open & 64 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+        if (open & 0b10101010) {
+          next = tile + upRight;
+          if (open & 2 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+          next = tile + downRight;
+          if (open & 8 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+          next = tile + downLeft;
+          if (open & 32 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+          next = tile + upLeft;
+          if (open & 128 && depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
+        }
+      } else for (let i = 0; i < 8; i++) if (open & (1 << i)) {
+        const next = beside(tile, i);
+        if (depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
       }
-      if (edges[tile] & LINKED) for (const next of links.get(tile)!) if (depth[next] === 0) { depth[next] = d; queue[reached++] = next; }
+      if (marks & LINKED) for (const next of links.get(tile)!) if (depth[next] === 0) { depth[next] = d; queue[tail++] = next; }
     }
+    reached = tail;
     for (const tile of goals) edges[tile] &= ~GOAL;
   }
   /** The land of a tile (0: blocked), so a target across water costs no search. */
