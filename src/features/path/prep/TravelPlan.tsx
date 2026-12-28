@@ -14,7 +14,7 @@ import { usePlayerState } from '../../../state/playerStateContext';
 import { checkStatus } from '../../../services/runeliteBridge';
 import { fairyRingsUnlocked, oneTimeUsedOf, travelInputOf } from '../../../domain/travel/travelInput';
 import { stepPlaces } from '../../../domain/travel/stepPlaces';
-import { dist, travelOptions, TRANSPORT, walkText, type Availability, type Point, type TravelInput, type TravelOption } from '../../../domain/travel/travel';
+import { dist, NO_WALK, travelOptions, TRANSPORT, walkText, type Availability, type Point, type TravelInput, type TravelOption } from '../../../domain/travel/travel';
 import { isOverworld } from '../../../domain/travel/instances';
 import { transportSources } from '../../../domain/readiness/liveTransport';
 import { RoadSupplies } from '../../shopping/RoadSupplies';
@@ -72,6 +72,7 @@ export function TravelPlan({ step }: { step: Step }) {
 
   const onMap = Boolean(pos) && isOverworld(pos) && isOverworld(target);
   const walk = pos && routed?.key === pairKey(pos, target) ? routed.walk : undefined;
+  const onFoot = pos && walk?.(pos, target);
   const all: TravelOption[] = pos && onMap ? travelOptions({ ...inputOf(pos, target), walk }) : [];
   // A way and the same way "after a stop" are one line: the one with the stop says what is missing and where to get it.
   const options = all.filter((o) => !all.some((x) => x.id === `${o.id}-prepare`));
@@ -100,7 +101,7 @@ export function TravelPlan({ step }: { step: Step }) {
       )}
       {pos && options.length > 0 && (
         <>
-          <p className="small">You are at tile {pos.x}, {pos.y} — to "{target.label}" {walk?.(pos, target) != null ? <>{walk(pos, target)} tiles on foot by the shortest known path</> : <>in a straight line {dist(pos, target)} tiles</>}.</p>
+          <p className="small">You are at tile {pos.x}, {pos.y} — to "{target.label}" {onFoot != null && onFoot >= NO_WALK ? <>no way on foot</> : onFoot != null ? <>{onFoot} tiles on foot by the shortest known path</> : <>in a straight line {dist(pos, target)} tiles</>}.</p>
           <ul className="travel-list">
             {options.slice(0, 4).map((o) => (
               <li key={o.id} className={`travel-option is-${o.availability}`}>
@@ -108,7 +109,7 @@ export function TravelPlan({ step }: { step: Step }) {
                   <strong className="travel-title">{o.title}</strong>
                   <span className={`badge travel-badge is-${o.availability}`}>{badgeOf(o)}</span>
                 </div>
-                <p className="muted small travel-walk">on foot {walkText(o.walkTiles)}</p>
+                <p className="muted small travel-walk">{o.walkTiles < NO_WALK && 'on foot '}{walkText(o.walkTiles)}</p>
                 {o.legs.length > 1 && <p className="muted small">{o.legs.map((l) => l.label).join(' → ')}</p>}
                 {o.needs.filter((n) => n.ok !== true).length > 0 && (
                   <p className="small">
