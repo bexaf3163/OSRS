@@ -23,7 +23,7 @@
     "cooking-raw-swordfish": { "spot": { "x": 3165, "y": 3490, "plane": 0, "label": "Grand Exchange" }, "source": "https://oldschool.runescape.wiki/w/Grand_Exchange", "clicks": { "objects": ["Fire"] } },
     "killing-ankou-free-to-play": { "clicks": { "npcs": ["Ankou"] } },
     "killing-bears": { "spot": { "x": 2973, "y": 3482, "plane": 0, "label": "South of the Mind Altar" }, "source": "https://oldschool.runescape.wiki/w/Black_bear", "clicks": { "npcs": ["Black bear"] } },
-    "killing-bryophyta-free-to-play": { "clicks": { "npcs": ["Bryophyta", "Growthling"] } },
+    "killing-bryophyta-free-to-play": { "spot": { "x": 3220, "y": 9933, "plane": 0, "label": "Bryophyta's lair, Varrock Sewers" }, "source": "https://oldschool.runescape.wiki/w/Bryophyta", "clicks": { "npcs": ["Bryophyta", "Growthling"] } },
     "killing-chaos-dwarves": { "clicks": { "npcs": ["Chaos dwarf"] } },
     "killing-elemental-wizards": { "clicks": { "npcs": ["Air wizard", "Water wizard", "Earth wizard", "Fire wizard"] } },
     "killing-imps": { "clicks": { "npcs": ["Imp"] } },

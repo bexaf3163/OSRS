@@ -329,9 +329,11 @@ final class HudModel
 			{
 				now.add(new Line(Icon.GO, at.getLabel(), null, Tone.LINK, true, GuideList.Action.FIRST, "Click to point the arrow there. The app only suggests it: it takes nothing."));
 			}
+			// Numbered: a guide says "repeat steps 3-6".
+			int n = 0;
 			for (String how : ActiveTarget.nonNull(in.getFirst().getSteps()))
 			{
-				now.add(Line.small(Icon.DOT, how, Tone.TEXT));
+				now.add(Line.small(Icon.NONE, ++n + ". " + how, Tone.TEXT));
 			}
 			next.addAll(activityAsNext(act));
 		}
