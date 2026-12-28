@@ -329,11 +329,11 @@ describe('complete encounter strategy comparison', () => {
     const input = fixture(20, 0), resolver = createTacticalResolver(input);
     const trained = (attack: number, last?: string) => {
       const minutes: Record<string, number> = { attack, strength: 100, defence: 1_000 };
-      return chooseEncounter({ ...input, ...(last ? { lastAction: { goalId: 'test', trains: last } as TacticalInput['lastAction'] } : {}) }, fight, 'test',
+      return chooseEncounter({ ...input, ...(last ? { lastAction: { goalId: 'test', trains: [{ skill: last, level: 30 }] } as unknown as TacticalInput['lastAction'] } : {}) }, fight, 'test',
         step => resolver.resolve(step, 'test'), (skill, target) => {
           const candidate = prerequisiteTraining({ snapshot: input.snapshot, goalId: 'test', skill, target, prices: input.prices }), n = minutes[skill];
           return candidate && { ...candidate, remaining: { fast: n, typical: n, slow: n, source: 'fixture' } };
-        }, 0)!.action!.trains;
+        }, 0)!.action!.trains![0].skill;
     };
     expect([trained(95), trained(95, 'strength'), trained(80, 'strength'), trained(95, 'attack')]).toEqual(['attack', 'strength', 'attack', 'attack']);
   });
@@ -451,6 +451,18 @@ describe('a shield the fight must wear', () => {
       return encounterSetups(full, input.snapshot, input.prices, false, { currentOnly: true }).length;
     };
     expect([need(['Bronze pickaxe']), need(['Bronze scimitar'])]).toEqual([1, 0]);
+  });
+
+  it('keeps the pickaxe of the step and the way of the last plan, whatever the training put on', async () => {
+    // Below Ice Mountain at Defence 2: a scimitar, two bodies and two amulets took turns for good.
+    const { allSteps } = await import('../../../data');
+    const ice = allSteps.find((s) => s.title === 'Below Ice Mountain')!;
+    const input = fixture(20, 5_000, ['Iron scimitar', 'Iron full helm', 'Amulet of strength'], ['Bronze pickaxe', 'Amulet of power']);
+    const stats = { ...input.snapshot.combat!.stats!, attack: 3, strength: 2, defence: 2, magic: 1, hitpoints: 12 }, combat = { ...input.snapshot.combat!, stats };
+    const armour = ['Amulet of power', 'Iron chainbody', 'Iron platelegs', 'Iron kiteshield'];
+    const ways = encounterSetups(ice, { ...input.snapshot, combat }, input.prices, false, { keep: armour, trains: [{ skill: 'defence', level: 70 }] });
+    const last = ways.find((s) => s.label.startsWith('Train defence to 70'))!;
+    expect(last.gear.equipment!.map((p) => p.name).sort()).toEqual([...armour, 'Bronze pickaxe', 'Iron full helm'].sort());
   });
 
   it('offers the worn kit with a spare weapon, not only a changed kit with one', () => {

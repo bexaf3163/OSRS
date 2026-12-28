@@ -81,8 +81,8 @@ export type ExpectedEffect =
   | { kind: 'resources-unknown'; source: string; afterSuccessOnly: true; /** Items the objective asks for: it may hand them in. */ items?: readonly string[] }
   | { kind: 'resources'; change: ResourceChange; afterSuccessOnly: true };
 export interface CandidateAction {
-  /** Skills that the chosen way to win a fight trains; the next plan keeps them unless another way is clearly faster. */
-  trains?: string;
+  /** Skills and levels that the chosen way to win a fight trains; the next plan keeps them unless another way is clearly faster. */
+  trains?: readonly { skill: string; level: number }[];
   /** Everything worn in that way to win, kept for the same reason. */
   kit?: readonly string[];
   /** Transient execution kit from the chosen tactical strategy; never a saved step, future possession or observed level. */

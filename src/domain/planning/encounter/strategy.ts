@@ -107,7 +107,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
   const current = baseline[0];
   const ready = current && evaluate(current);
   const needsCheck = (kind?: string) => kind === 'VERIFY' || kind === 'MANUAL_WAIT';
-  const rows = ready && !ready.action ? [ready] : evaluateSetups(encounterSetups(step, snapshot, input.prices, input.ironman, { keep: before?.kit, hides: true }), snapshot,
+  const rows = ready && !ready.action ? [ready] : evaluateSetups(encounterSetups(step, snapshot, input.prices, input.ironman, { keep: before?.kit, trains: before?.trains, hides: true }), snapshot,
     setup => setup.current ? ready || null : evaluate(setup),
     row => row.total && !needsCheck(row.action?.kind) ? { train: row.train, total: row.total.typical + row.coinTime } : null);
   // Complete rows compare by total time. An incomplete row never wins by what it leaves out: an unknown part is not zero
@@ -119,11 +119,11 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     || (a.gp ?? Infinity) - (b.gp ?? Infinity) || a.setup.label.localeCompare(b.setup.label));
   // Without memory of the last plan a bow and a melee plan each looked faster in the other's body armour, so the two were
   // equipped in turns for good. As for goals (decision.ts), another way must be clearly faster.
-  const trains = (row: typeof rows[number]) => row.setup.targets.map(t => t.skill).join(' ');
+  const skills = (targets: EncounterSetup['targets']) => targets.map(t => t.skill).join(' ');
   const time = (row: typeof rows[number]) => row.total!.typical + row.coinTime;
   // The kit too: a power amulet with a platebody and a strength amulet with a chainbody took turns for good (In Search of the Myreque).
   const kit = (row: typeof rows[number]) => (row.setup.gear.equipment ?? []).map(p => p.name).sort();
-  const same = before ? rows.filter(row => row.total && !check(row) && trains(row) === before.trains) : [];
+  const was = before?.trains, same = was ? rows.filter(row => row.total && !check(row) && skills(row.setup.targets) === skills(was)) : [];
   const last = same.find(row => kit(row).join() === before!.kit?.join()) ?? same[0];
   const chosen = last && time(rows[0]) >= time(last) * (1 - SWITCH_THRESHOLD) ? last : rows[0];
   if (!chosen) return null;
@@ -136,7 +136,7 @@ export function chooseEncounter(input: TacticalInput, step: Step, goalId: string
     ...(unknown.length && chosen.total ? [`Not fully compared: ${unknown.slice(0, 3).map(r => r.setup.label).join('; ')}; missing travel, supply or earning time.`] : [])];
   const { setup } = chosen;
   const told = withFightNotes(chosen.actual.step, estimateStepFights(setup.step, setup.stats, setup.gear, undefined, completedQuests(snapshot)));
-  const action: CandidateAction | null = chosen.action ? { ...chosen.action, trains: trains(chosen), kit: kit(chosen), executionStep: told,
+  const action: CandidateAction | null = chosen.action ? { ...chosen.action, trains: chosen.setup.targets, kit: kit(chosen), executionStep: told,
     reasons: [...chosen.action.reasons, ...reasons] } : null;
   return { ...chosen.actual, step: told, action, preparationMinutes: chosen.preparation, encounter: { work: chosen.setup.fight, reasons,
     uncertain: unknown.length > 0 || chosen.setup.targets.length > 0 } };

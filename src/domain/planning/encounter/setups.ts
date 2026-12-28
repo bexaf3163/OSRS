@@ -224,11 +224,11 @@ function withOrWithoutBow(step: Step, snapshot: PlanningSnapshot, prices: PriceV
   // An owned bow counts like a worn one: with only the worn one compared, the leather and the steel kit replaced each other (Below Ice Mountain).
   // So does a kit trained for it that holds a sword: Sulphur blades and a Magic shortbow were equipped in turns (Secrets of the North).
   const again = !options.currentOnly && (found.length ? found.every((s) => s.targets.length) && (shoots || found.some((s) => bowIn(s.gear) || (owns && s.targets.some((t) => t.skill === 'ranged')))) : shoots || owns);
-  return again ? [...found, ...setupsFor(step, snapshot, prices, ironman, { noBow: true, keep: options.keep })] : found;
+  return again ? [...found, ...setupsFor(step, snapshot, prices, ironman, { noBow: true, keep: options.keep, trains: options.trains })] : found;
 }
 
-/** `keep` names everything worn in the last plan's way to win. */
-interface SetupOptions { currentOnly?: boolean; uneven?: boolean; keep?: readonly string[]; /** Ranged is trained to this first. */ ranged?: number;
+/** `keep` names everything worn in the last plan's way to win, `trains` the levels it raises first. */
+interface SetupOptions { currentOnly?: boolean; uneven?: boolean; keep?: readonly string[]; trains?: EncounterSetup['targets']; /** Ranged is trained to this first. */ ranged?: number;
   /** Also compare Ranged training for better dragonhide: for the step being planned, as every later fight would double the search. */ hides?: boolean }
 
 /** No fabricated kit, prices or monster stats. */
@@ -281,8 +281,10 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
       // Owned is not wearable: at Attack 20 the plan said to equip a Rune scimitar (40) from the bag.
       .filter(p => (!p.reqUnverified || gear!.equipment!.some(w => w.name === p.name)) && canWear(p, levelsOf(stats), questsDone) && !(options.noBow && shootsOnly(p)));
     ownBow ??= owned.find(p => shootsOnly(p))?.name;
+    // The step's own weapon goes first among equals, as it takes a bag slot otherwise: with a scimitar in hand beside the pickaxe the food did not fit (Below Ice Mountain).
+    const brought = (kit: GearState) => kit.equipment!.some(p => p.slot === 'weapon' && step.itemsRequired?.some(i => i.nameEn === p.name));
     const ranked = (kits: GearState[]) => kits.map(kit => ({ kit, fights: estimateStepFights(step, stats, kit, undefined, questsDone) }))
-      .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical);
+      .filter(s => s.fights.length === count).sort((a, b) => encounterWork(a.fights).typical - encounterWork(b.fights).typical || Number(brought(b.kit)) - Number(brought(a.kit)));
     // An owned bow counts with the arrows owned.
     const [armed, ...others] = ranked(owned.filter(p => p.slot === 'weapon' && (!options.weapon || p.name === options.weapon) && !((shieldWorn || ownWeapon) && p.twoHanded)).map(p => withOwnArrows(wearing(bare, [p]), snapshot.player)));
     // A worn shield stays, and the kits below bring a better one: by fight time a Steel kiteshield beat the worn Black one that
@@ -516,6 +518,13 @@ function setupsFor(step: Step, snapshot: PlanningSnapshot, prices: PriceView, ir
     if (!upgraded || (ironman !== false && upgraded.source.kind === 'ge')) continue;
     if (!free([upgraded]).length) continue;
     const ready = forecast(armedAt(raised), raised, wearing(base, [upgraded.item]), [upgraded], `Train ${target.skill} to ${target.level}, then ${lock.item.name}`, [target], protection, members, undefined, questsDone);
+    if (ready) result.push(ready);
+  }
+  // The last plan's way as it was: what its training puts on hides a better piece from the advice, and the plan turned back for good (Below Ice Mountain).
+  const again = options.weapon || options.uneven ? [] : (options.trains ?? []).filter(t => (stats[t.skill as keyof PlayerStats] ?? 1) < t.level);
+  if (again.length) {
+    const raised = again.reduce((to, t) => evenlyTrainedStats(to, [t.skill], t.level, xp), stats), kit = kitOf(advice(raised).planned);
+    const ready = forecast(armedAt(raised), raised, wearing(base, kit.map(a => a.item)), kit, `Train ${again.map(t => `${t.skill} to ${t.level}`).join(', ')}${kit.length ? `, then ${names(kit)}` : ''}`, again, protection, members, undefined, questsDone);
     if (ready) result.push(ready);
   }
   if ([...spareSets.values()].flat().some((a) => a.how !== 'wear')) result.push(...setupsFor(step, snapshot, prices, ironman, { ...options, ownSpares: true }).filter((s) => !s.current));
