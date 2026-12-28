@@ -332,6 +332,7 @@ PUZZLES = {
     ('The Eyes of Glouphrie', 'operateMachine'): GNOME_MACHINE,
     ('The Path of Glouphrie', 'unveilEvil.solveYewnocksMachinePuzzle'):
         'discs 852.0 856 | 848.26 848.25 p3997+3998:3994@848.19 p3999:3995@848.20,3996@848.21',
+    ('Haunted Mine', 'readPanel'): 'rules v144.155=1 > 144.155',
     ('Sheep Shearer', 'spinBalls'): make('Ball of wool'),
     ('One Small Favour', 'spinPotLid'): make('Unfired pot lid'),
     ('One Small Favour', 'firePotLid'): make('Pot lid|Unfired pot lid'),
