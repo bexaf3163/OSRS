@@ -20,6 +20,10 @@ final class PuzzleWindow implements Puzzle.Window
 	@Override
 	public int read(char kind, int... id)
 	{
+		if (kind == 'c')
+		{
+			return client.getVarcIntValue(id[0]);
+		}
 		if (kind == 'b' || kind == 'p')
 		{
 			return kind == 'b' ? client.getVarbitValue(id[0]) : client.getVarpValue(id[0]);

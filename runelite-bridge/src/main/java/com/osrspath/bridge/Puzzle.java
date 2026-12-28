@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
  */
 abstract class Puzzle
 {
-	/** What the game shows: b a varbit, p a varp; of a widget x and y its place, m its model, a its animation, r its turn, t its number, v 1 if seen. */
+	/** What the game shows: b a varbit, p a varp, c a value of the client (since 2.323.0); of a widget x and y its place, m its model, a its animation, r its turn, t its number, v 1 if seen. */
 	interface Window
 	{
 		int MISSING = Integer.MIN_VALUE;
@@ -187,7 +187,7 @@ abstract class Puzzle
 	/** "b3356!0 x511.9-x511.10<4 > 510.136; ...": the first line whose values all hold names the button. */
 	private static final class Rules extends Puzzle
 	{
-		private static final String VALUE = "([bpxymartv])(\\d+(?:\\.\\d+)*)";
+		private static final String VALUE = "([bcpxymartv])(\\d+(?:\\.\\d+)*)";
 		private static final Pattern CONDITION = Pattern.compile(VALUE + "(?:-" + VALUE + ")?([=!<>])(-?\\d+)");
 
 		private static final class Condition

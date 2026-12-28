@@ -37,7 +37,7 @@ public class PuzzleTest
 		public int read(char kind, int... id)
 		{
 			String name = kind + Arrays.stream(id).mapToObj(String::valueOf).collect(Collectors.joining("."));
-			return values.getOrDefault(name, kind == 'b' || kind == 'p' || kind == 'v' ? 0 : MISSING);
+			return values.getOrDefault(name, kind == 'b' || kind == 'c' || kind == 'p' || kind == 'v' ? 0 : MISSING);
 		}
 
 		@Override
@@ -190,6 +190,77 @@ public class PuzzleTest
 		}
 	}
 
+	private static Puzzle ofLine(String step, String line) throws Exception
+	{
+		String all = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("../src/data/generated/questWays.json")), java.nio.charset.StandardCharsets.UTF_8);
+		return Puzzle.parse(new com.google.gson.Gson().fromJson(all, com.google.gson.JsonObject.class).getAsJsonObject(step).getAsJsonObject(line).get("g").getAsString());
+	}
+
+	@Test
+	public void theDialsOfALockTurnTheShortWay() throws Exception
+	{
+		Puzzle nalia = ofLine("S9-49", "enterCode");
+		int[] dials = {1, 9, 4, 0, 9};
+		Screen s = new Screen().set("v809.4", 1);
+		int clicks = 0;
+		while (true)
+		{
+			for (int i = 0; i < 5; i++)
+			{
+				s.set("c" + (1113 + i), dials[i]);
+			}
+			String next = framed(nalia, s);
+			if (next.equals("809.5"))
+			{
+				break;
+			}
+			int button = Integer.parseInt(next.substring("809.4.".length())) - 3;
+			dials[button / 7] = Math.floorMod(dials[button / 7] + (button % 7 == 0 ? -1 : 1), 10);
+			assertTrue("no end", ++clicks < 30);
+		}
+		assertEquals("[3, 3, 4, 4, 9]", Arrays.toString(dials));
+		assertEquals(2 + 4 + 0 + 4 + 0, clicks);
+	}
+
+	@Test
+	public void aWrongArrowIsTakenBack() throws Exception
+	{
+		Puzzle gate = ofLine("S9-157", "openNorthGate");
+		Screen s = new Screen().set("c1119", 0).set("c1120", 0);
+		assertEquals("left", "810.8", framed(gate, s));
+		assertEquals("then up", "810.6", framed(gate, s.set("c1119", 3).set("c1120", 1)));
+		assertEquals("right was wrong", "810.14", framed(gate, s.set("c1119", 7).set("c1120", 2)));
+		assertEquals("all 4 are in", "810.15", framed(gate, s.set("c1119", 179).set("c1120", 4)));
+	}
+
+	@Test
+	public void theSpiceBoxGetsItsCode() throws Exception
+	{
+		Puzzle box = ofLine("S9-115", "enterCodeWrapper");
+		Screen s = new Screen().set("v888.1", 1);
+		assertEquals("888.6.2", framed(box, s));
+		assertEquals("888.6.8", framed(box, s.set("t888.5.0", 2)));
+		assertEquals("a wrong digit", "888.6.20", framed(box, s.set("t888.5.1", 7)));
+		assertEquals("888.7", framed(box, s.set("t888.5.1", 5).set("t888.5.2", 4).set("t888.5.3", 6)));
+	}
+
+	@Test
+	public void theBalloonReachesTaverley() throws Exception
+	{
+		Puzzle flight = ofLine("S9-14", "doPuzzle");
+		Map<String, Integer> lift = Map.of("471.17", 2, "471.24", 1, "471.27", 0, "471.6", -1, "471.9", -2);
+		int[] end = {5, 8, 5}, length = {20, 20, 20}, start = {5, 5, 8};
+		for (int map = 0; map < 3; map++)
+		{
+			int height = start[map];
+			for (int x = 0; x < length[map]; x++)
+			{
+				height += lift.get(framed(flight, new Screen().set("b2884", map + 1).set("b2882", x).set("b2883", height)));
+			}
+			assertEquals("map " + (map + 1), end[map], height);
+		}
+	}
+
 	/** Every puzzle the app sends is one this plugin reads. */
 	@Test
 	public void theAppsPuzzlesAreRead() throws Exception
@@ -202,6 +273,6 @@ public class PuzzleTest
 			assertTrue(m.group(1), Puzzle.parse(m.group(1)) != null);
 			found++;
 		}
-		assertTrue(found + " puzzles", found >= 17);
+		assertTrue(found + " puzzles", found >= 34);
 	}
 }

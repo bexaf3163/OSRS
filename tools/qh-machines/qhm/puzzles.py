@@ -115,10 +115,68 @@ MAP_TURNS = [6166, 6172, 6177, 6181, -1, 6197, 6201, 6202, 6160, 6161, 6163, 616
              6210, 6212, 6213, 6214, 6215, 6192, -1, 6193, 6194, 6195, 6196, 6218]
 
 
+def runs(values):
+    """(first, last, value) for each run of equal values."""
+    first = 0
+    for i in range(1, len(values) + 1):
+        if i == len(values) or values[i] != values[first]:
+            yield first, i - 1, values[first]
+            first = i
+
+
+def between(var, first, last):
+    return f'{var}={first}' if first == last else f'{var}>{first - 1} {var}<{last + 1}'
+
+
+def lock_dials(*answer, size=10):
+    """A combination lock: each dial turns the short way to its value, then the lock is tried."""
+    for i, goal in enumerate(answer):
+        turn = [0 if v == goal else 3 if (v - goal) % size < (goal - v) % size else 4 for v in range(size)]
+        for first, last, button in runs(turn):
+            if button:
+                yield f'{between(f"c{1113 + i}", first, last)} > 809.4.{button + 7 * i}'
+    yield 'v809.4=1 > 809.5'
+
+
+def lock_arrows(*order):
+    """A lock with 4 arrows (0 up, 1 right, 2 down, 3 left): a wrong one is taken back first."""
+    entered = 0
+    for i, arrow in enumerate(order):
+        yield f'c1120={i} c1119={entered} > 810.{(6, 9, 7, 8)[arrow]}'
+        entered += arrow * 4 ** i
+    yield f'c1120={len(order)} c1119={entered} > 810.15'
+    yield 'c1120>0 > 810.14'
+
+
+def spices():
+    """Meat and Greet: the pad of the spice box, 2546. A dash is no number, so an empty place meets no rule."""
+    code, keys = (2, 5, 4, 6), (2, 8, 6, 10)
+    yield ' '.join(f't888.5.{i}={n}' for i, n in enumerate(code)) + ' > 888.7'
+    for i, n in enumerate(code):
+        yield f't888.5.{i}!{n} > 888.6.20'
+    for i in (2, 1, 0):
+        yield f't888.5.{i}={code[i]} > 888.6.{keys[i + 1]}'
+    yield f'v888.1=1 > 888.6.{keys[0]}'
+
+
+# Enlightened Journey: the height at each place of the 3 maps, for the clear way to Taverley.
+FLIGHT = ['578888888888666555555', '556677777777777888888', '888888888655556666655']
+
+
+def flight():
+    """The balloon rises 2 with a sandbag and 1 with a log, sinks 1 or 2 with the ropes, or drifts on."""
+    for map_, heights in enumerate(FLIGHT):
+        for first, last, height in runs(heights[1:]):
+            here = f'b2884={map_ + 1} {between("b2882", first, last)}'
+            for test, button in ((f'<{int(height) - 1}', 17), (f'={int(height) - 1}', 24), (f'={height}', 27), (f'={int(height) + 1}', 6), (f'>{int(height) + 1}', 9)):
+                yield f'{here} b2883{test} > 471.{button}'
+
+
 def rules(lines):
     return 'rules ' + '; '.join(lines)
 
 
+DT2, BLOOD_MOON = 'Desert Treasure II - The Fallen Empire', 'The Blood Moon Rises'
 GOLD_DOOR = 'grid 420 147.4 ' + '1' * 25 + ' 5'
 PUZZLES = {
     ("Icthlarin's Little Helper", 'solveDoorPuzzle'): GOLD_DOOR,
@@ -138,4 +196,21 @@ PUZZLES = {
     ("Olaf's Quest", 'doPuzzle'): rules(skulls()),
     ('Sins of the Father', 'doDoorPuzzle'): 'sums 665.19 665.26 665.32.0',
     ('Scrambled!', 'puzzleSolver'): 'jigsaw 922.0 922.7 ' + ' '.join(EGG.split()),
+    ('Enlightened Journey', 'doPuzzle'): rules(flight()),
+    ('The Ribbiting Tale of a Lily Pad Labour Dispute', 'enterCode'): rules(lock_dials(3, 3, 4, 4, 9)),
+    ('Meat and Greet', 'enterCodeWrapper'): rules(spices()),
+    ('Rag and Bone Man III', 'solveDoorLockPW'): rules(lock_dials(3, 1, 1, 8)),
+    ('The Final Dawn', 'openDoorWithGusCode'): rules(lock_dials(0, 4, 0)),
+    ('Secrets of the North', 'solveCenterGate'): rules(lock_dials(3, 5, 9, 4, 7)),
+    ('Secrets of the North', 'solveChestPuzzle'): rules(lock_dials(7, 4, 0, 2)),
+    ('Secrets of the North', 'openNorthGate'): rules(lock_arrows(3, 0, 3, 2)),
+    (DT2, 'sucellusSteps.unlockChestStep'): rules(lock_dials(2, 1, 4, 0, 1, 3, size=5)),
+    (DT2, 'sucellusSteps.unlockChest2'): rules(lock_dials(0, 4, 1, 5)),
+    (DT2, 'sucellusSteps.openArrowChestStep'): rules(lock_arrows(0, 1, 3, 2, 1, 0)),
+    (DT2, 'sucellusSteps.openDiamondChestStep'): rules(lock_dials(2, 3, 5, 9, 5)),
+    (BLOOD_MOON, 'castleDrakan.cmkArrowChestPuzzleStepPW'): rules(lock_arrows(1, 2, 1, 3, 3)),
+    (BLOOD_MOON, 'castleDrakan.ggkpSolveLockboxPuzzlePW'): rules(lock_dials(2, 3, 7)),
+    (BLOOD_MOON, 'castleDrakan.ggkpSolveDoorPuzzlePW'): rules(lock_dials(1, 1, 1, 3, 0)),
+    (BLOOD_MOON, 'boltCutterShedCombinationLockPW'): rules(lock_dials(8, 2, 9, 1, 2)),
+    (BLOOD_MOON, 'solveAltarChestLockPW'): rules(lock_dials(3, 5, 1, 5, 8)),
 }

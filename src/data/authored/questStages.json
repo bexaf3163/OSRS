@@ -32926,8 +32926,8 @@
        }
       },
       {
-       "t": "Fly the balloon to Taverley: burn logs to climb and drop sandbags to clear the obstacles.",
-       "s": "Fly the balloon to Taverley with logs and sandbags.",
+       "t": "Fly the balloon to Taverley: click the button with a frame at each place. A sandbag lifts it by 2 and a log by 1, the red rope lowers it by 2 and the brown rope by 1.",
+       "s": "Fly the balloon: click the button with a frame",
        "k": "doPuzzle"
       }
      ]
