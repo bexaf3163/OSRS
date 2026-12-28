@@ -91,8 +91,10 @@ final class Portals
 	{
 		private final Map<Integer, int[]> holes = new HashMap<>();
 		private final Map<Integer, List<Portal>> exits = new HashMap<>();
+		/** "x,y,plane" of a place upstairs: every flight on the way into its room. */
+		private final Map<String, List<Portal>> stairs = new HashMap<>();
 
-		private Caves(List<Portal> ways)
+		private Caves(List<Portal> ways, List<Portal> floors)
 		{
 			InputStream in = Portals.class.getResourceAsStream("portals.json");
 			if (in == null)
@@ -118,6 +120,12 @@ final class Portals
 					e.getAsJsonArray().get(0).getAsJsonArray().forEach(row -> out.add(ways.get(row.getAsInt())));
 					e.getAsJsonArray().get(1).getAsJsonArray().forEach(square -> exits.put(square.getAsInt(), out));
 				}
+				for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("stairs").entrySet())
+				{
+					List<Portal> up = new ArrayList<>();
+					e.getValue().getAsJsonArray().forEach(row -> up.add(floors.get(row.getAsInt())));
+					stairs.put(e.getKey(), up);
+				}
 			}
 			catch (Exception ex)
 			{
@@ -133,7 +141,7 @@ final class Portals
 		Caves c = loadedCaves;
 		if (c == null)
 		{
-			c = new Caves(all());
+			c = new Caves(all(), floors());
 			loadedCaves = c;
 		}
 		return c;
@@ -450,6 +458,11 @@ final class Portals
 
 	static Portal pickFloor(int px, int py, int pplane, int tx, int ty, int tplane)
 	{
-		return pickFloor(floors(), px, py, pplane, tx, ty, tplane);
+		// The nearest staircase can end in another room: Merlin's in Camelot is not the one beside him.
+		Portal own = pplane >= tplane ? null : caves().stairs.getOrDefault(tx + "," + ty + "," + tplane, Collections.emptyList()).stream()
+			.filter(p -> p.getPlane() == pplane)
+			.min(java.util.Comparator.comparing((Portal p) -> !p.getReq().isEmpty()).thenComparing(p -> Math.hypot(p.getX() - px, p.getY() - py)))
+			.orElse(null);
+		return own != null ? own : pickFloor(floors(), px, py, pplane, tx, ty, tplane);
 	}
 }

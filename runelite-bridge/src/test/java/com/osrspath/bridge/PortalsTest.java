@@ -214,4 +214,14 @@ public class PortalsTest
 		assertEquals(3468, Portals.pick(3097, 9900, 3050, 3515).getToY());
 		assertEquals(3571, Portals.pick(3097, 9960, 3090, 3600).getToY(), 2);
 	}
+
+	@Test
+	public void theStaircaseLeadsIntoTheRoomOfThePlace()
+	{
+		// Merlin in Camelot: the stairs beside him end in another room.
+		assertEquals(2750, Portals.pickFloor(2758, 3500, 0, 2764, 3503, 1).getX(), 1);
+		// Gianne jnr stands 26 tiles from the ladders of the Grand Tree.
+		assertEquals(2466, Portals.pickFloor(2465, 3490, 0, 2439, 3502, 1).getX(), 1);
+		assertEquals("the second flight", 2, Portals.pickFloor(3206, 3210, 1, 3208, 3220, 2).getToPlane());
+	}
 }
