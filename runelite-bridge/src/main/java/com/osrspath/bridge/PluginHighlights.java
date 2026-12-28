@@ -131,7 +131,8 @@ final class PluginHighlights
 	private boolean matches(NPC npc)
 	{
 		ActiveTarget step = plugin.target;
-		if (npc == null || (step == null && work == Clicks.NONE))
+		Portals.Portal way = plugin.portalShown;
+		if (npc == null || (step == null && work == Clicks.NONE && way == null))
 		{
 			return false;
 		}
@@ -142,7 +143,7 @@ final class PluginHighlights
 		NPCComposition c = npc.getTransformedComposition();
 		String name = c != null ? c.getName() : npc.getName();
 		String key = name == null ? null : ActiveTarget.nameKey(name);
-		return key != null && (work.getNpcKeys().contains(key) || (step != null && step.getNpcNameSet().contains(key)));
+		return key != null && (work.getNpcKeys().contains(key) || (way != null && way.isCalled(name)) || (step != null && step.getNpcNameSet().contains(key)));
 	}
 
 	/** An object's name accounting for impostors: the look of some objects depends on quest progress. */
@@ -170,21 +171,23 @@ final class PluginHighlights
 		NavTarget nav = plugin.navTarget;
 		Set<String> navObjects = nav == null ? Collections.emptySet() : nav.getObjectNameSet();
 		List<Integer> patches = plugin.quests.run == null ? Collections.emptyList() : ActiveTarget.nonNull(plugin.quests.run.getObjects());
-		if (o == null || (step == null && navObjects.isEmpty() && patches.isEmpty() && work == Clicks.NONE))
+		Portals.Portal portal = plugin.portalShown;
+		if (o == null || (step == null && portal == null && navObjects.isEmpty() && patches.isEmpty() && work == Clicks.NONE))
 		{
 			return;
 		}
 		TargetStages.LineHighlight line = lineHl;
 		Set<Integer> stepIds = step == null ? Collections.emptySet() : step.getObjectIdSet();
 		Set<String> stepNames = step == null ? Collections.emptySet() : step.getObjectNameSet();
-		if (stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty() && patches.isEmpty()
+		if (portal == null && stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty() && patches.isEmpty()
 			&& work.getObjectKeys().isEmpty())
 		{
 			return;
 		}
 		String name = objectName(o);
-		Portals.Portal portal = plugin.portalShown;
-		boolean byId = patches.contains(o.getId()) || stepIds.contains(o.getId()) || line.objectIds.contains(o.getId()) || (portal != null && portal.getId() > 0 && portal.getId() == o.getId());
+		WorldPoint at = o.getWorldLocation();
+		boolean byId = patches.contains(o.getId()) || stepIds.contains(o.getId()) || line.objectIds.contains(o.getId()) || (portal != null && at != null
+			&& portal.isObject(o.getId(), name, at.getX(), at.getY(), at.getPlane(), plugin.client.getTopLevelWorldView().isInstance()));
 		boolean byName = name != null && (stepNames.contains(ActiveTarget.nameKey(name)) || line.objectNames.contains(ActiveTarget.nameKey(name))
 			|| navObjects.contains(ActiveTarget.nameKey(name)) || work.getObjectKeys().contains(ActiveTarget.nameKey(name)));
 		if (byId || byName)

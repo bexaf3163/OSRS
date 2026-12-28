@@ -372,10 +372,7 @@ final class PluginNavigation
 		if (!Objects.equals(before, p))
 		{
 			plugin.debug.tel("portal", "label", p == null ? null : p.label(), "at", p == null ? null : new int[] {p.getX(), p.getY(), p.getPlane()}, "id", p == null ? null : p.getId());
-			if ((before == null ? 0 : before.getId()) != (p == null ? 0 : p.getId()))
-			{
-				plugin.clientThread.invokeLater(plugin.highlights::rescan);
-			}
+			plugin.clientThread.invokeLater(plugin.highlights::rescan);
 		}
 	}
 

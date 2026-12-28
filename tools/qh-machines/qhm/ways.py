@@ -22,8 +22,15 @@ LINES = {
 
 # Items on the ground that Quest Helper names in another class or by a condition, 24 at most.
 LOOT = {
+    ('S2-11', 'getTube'): '276',
+    ('S3-05', 'getWeaponStoreKey'): '759',
     ('S3-05', 'pickupTwoCrossbows'): '767',
     ('S3-05', 'pickupIntelReport'): '761',
+    ('S7-17', 'optionalGetRepellent'): '28',
+    ('S7-19', 'takeWhistles'): '16',
+    ('S9-01', 'getAxe'): '1351',
+    ('S9-06', 'pickUpRedCog'): '23',
+    ('S9-06', 'pickupBlackCog'): '21',
     ('S9-112', 'pickupBone'): '7824 7821 7815 7818 7812 7908 7854 7827',
     ('S9-117', 'pickupBone'): '7833 7890 7893 7866 7881 7863 7836 7869 7905 7914 7860 7902 7911 7887 7875 7851 7845 7839 7884 7896 7899 7857 7872 7878',
 }
@@ -58,9 +65,11 @@ def lying(step, line):
 
 
 def others(step, hl):
-    """Other numbers of the step's person (n) or object (o) that our line lacks: King Roald has 3."""
-    npc = 'Npc' in (getattr(step, 'typ', None) or '')
-    lack = [i for i in dict.fromkeys(getattr(step, 'alt', [])) if i not in (hl.get('npc' if npc else 'obj') or [])]
+    """Other numbers of the step's person (n) or object (o) that our line lacks: King Roald has 3. A line without an outline takes them all."""
+    typ = getattr(step, 'solved', None) or getattr(step, 'typ', None) or ''
+    npc = 'Npc' in typ
+    own = [i for i in getattr(step, 'ids', []) if i > 0] if not hl and (npc or 'Object' in typ) else []
+    lack = [i for i in dict.fromkeys(own + getattr(step, 'alt', [])) if i not in (hl.get('npc' if npc else 'obj') or [])]
     return {'n' if npc else 'o': ' '.join(map(str, lack[:8]))} if lack else {}
 
 
@@ -127,13 +136,13 @@ def main():
         for (quest, k), g in PUZZLES.items():
             if quest == it.quest_name:
                 own[k] = {**own.get(k, {}), 'g': g}
-        for (quest, k), ids in LOOT.items():
-            if quest == sid:
-                own[k] = {**own.get(k, {}), 'i': ids}
         for k, a in said.items():
             own[k] = {**own.get(k, {}), 'd': a}
         if own:
             ways[sid] = own
+    for (quest, k), ids in LOOT.items():
+        line = ways.setdefault(quest, {}).setdefault(k, {})
+        line['i'] = ids
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(ways, f, separators=(',', ':'))
         f.write('\n')

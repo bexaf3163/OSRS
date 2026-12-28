@@ -542,7 +542,7 @@ class Interp:
                 v = QUEST_VARPLAYERS.get(name)
                 return Enum('QuestVarPlayer', name) if v is None else Enum('QuestVarPlayer', name, v)
             if cls in ('Skill', 'QuestState', 'QuestHelperQuest', 'Prayer', 'ChatMessageType', 'Quest', 'Varbits', 'VarPlayer', 'VarbitID',
-                       'VarPlayerID', 'ItemID', 'NpcID', 'ObjectID', 'NullObjectID', 'InterfaceID'):
+                       'VarPlayerID', 'ItemID', 'NpcID', 'ObjectID', 'NullObjectID', 'QHObjectID', 'InterfaceID'):
                 v = self.const(cls, name)
                 if v is not None:
                     return v
@@ -941,7 +941,7 @@ class Interp:
             if sol:
                 st.wp, st.ids, st.text = sol.wp, sol.ids or st.ids, sol.text or st.text
                 st.buttons = getattr(sol, 'buttons', [])
-                st.items, st.alt = getattr(sol, 'items', []), getattr(sol, 'alt', [])
+                st.items, st.alt, st.solved = getattr(sol, 'items', []), getattr(sol, 'alt', []), sol.typ
         return st
 
     def make_helper_step(self, typ, args):

@@ -19,6 +19,18 @@ public class PortalsTest
 		assertTrue("ways: " + Portals.all().size(), Portals.all().size() > 500);
 	}
 
+	/** The Grand Tree and Lumbridge Castle got new stairs; the table still has the old numbers. */
+	@Test
+	public void renumberedStairsAreKnownByTheirName()
+	{
+		Portals.Portal up = Portals.floors().stream().filter(p -> p.getX() == 3206 && p.getY() == 3208 && p.getPlane() == 0).findFirst().get();
+		assertTrue("the new number", up.isObject(56230, "Staircase", 3204, 3207, 0, false));
+		assertFalse("another floor", up.isObject(56231, "Staircase", 3205, 3208, 2, false));
+		assertFalse("the north stairs", up.isObject(56230, "Staircase", 3204, 3229, 0, false));
+		assertFalse("the same old number far away", up.isObject(up.getId(), "Staircase", 3100, 3267, 0, false));
+		assertFalse(up.isObject(1, null, 3206, 3208, 0, false));
+	}
+
 	/** The owner, 2026-10-17: "Talk to Chief Tess (Corsair Cove Dungeon)" said only "Target is underground - find the way down". */
 	@Test
 	public void chiefTessIsReachedThroughTheHoleOnTheBeach()

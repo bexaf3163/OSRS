@@ -501,16 +501,7 @@
        },
        "k": "shearSheep"
       },
-      {
-       "t": "Climb the staircase in the Lumbridge Castle to spin the wool in your inventory into balls of wool.",
-       "s": "Climb up Lumbridge Castle to the spinning wheel",
-       "at": [
-        3204,
-        3207,
-        0
-       ],
-       "k": "climbStairsUp"
-      },
+      {"t": "Climb the staircase in the Lumbridge Castle to spin the wool in your inventory into balls of wool.", "s": "Climb up Lumbridge Castle to the spinning wheel", "at": [3204, 3207, 0], "hl": {"obj": [56230]}, "k": "climbStairsUp"},
       {
        "t": "Spin your wool into balls.",
        "s": "Spin the wool into balls of wool",
@@ -3079,34 +3070,9 @@
        },
        "k": "killRat"
       },
-      {
-       "t": "Buy an eye of newt from Betty's Magic Emporium in Port Sarim (3 gp).",
-       "s": "Buy an eye of newt from Betty (Port Sarim, 3 gp)",
-       "at": [
-        3014,
-        3259,
-        0
-       ],
-       "has": "Eye of newt",
-       "k": "getEye"
-      },
-      {
-       "t": "Get burnt meat: kill a giant rat by the Port Sarim chapel, take its raw rat meat (raw beef works too) and cook it twice on the fireplace in Hetty's house until it burns.",
-       "s": "Cook raw rat meat twice on Hetty's fireplace",
-       "has": "Burnt meat",
-       "k": "getMeat"
-      },
-      {
-       "t": "Pick an onion in the field north of Rimmington.",
-       "s": "Pick an onion north of Rimmington",
-       "at": [
-        2950,
-        3251,
-        0
-       ],
-       "has": "Onion",
-       "k": "getOnion"
-      },
+      {"t": "Buy an eye of newt from Betty's Magic Emporium in Port Sarim (3 gp).", "s": "Buy an eye of newt from Betty (Port Sarim, 3 gp)", "at": [3014, 3259, 0], "has": "Eye of newt", "hl": {"npc": [5905, 1788]}, "k": "getEye"},
+      {"t": "Get burnt meat: kill a giant rat by the Port Sarim chapel, take its raw rat meat (raw beef works too) and cook it twice on the fireplace in Hetty's house until it burns.", "s": "Cook raw rat meat twice on Hetty's fireplace", "has": "Burnt meat", "hl": {"npc": [2856, 2857, 2858, 2859, 2860, 2861, 2862, 2863]}, "k": "getMeat"},
+      {"t": "Pick an onion in the field north of Rimmington.", "s": "Pick an onion north of Rimmington", "at": [2950, 3251, 0], "has": "Onion", "hl": {"obj": [3366]}, "k": "getOnion"},
       {
        "t": "Bring the ingredients to Hetty.",
        "s": "Bring Hetty the four ingredients",
@@ -3302,16 +3268,7 @@
        },
        "k": "talkToLawrence"
       },
-      {
-       "t": "Pick cadava berries from the bushes south-east of Varrock.",
-       "s": "Pick cadava berries south-east of Varrock",
-       "at": [
-        3271,
-        3367,
-        0
-       ],
-       "k": "getBerries"
-      }
+      {"t": "Pick cadava berries from the bushes south-east of Varrock.", "s": "Pick cadava berries south-east of Varrock", "at": [3271, 3367, 0], "hl": {"obj": [23625, 23626]}, "k": "getBerries"}
      ],
      "go": {
       "x": 3254,
@@ -3325,17 +3282,7 @@
     {
      "at": 40,
      "do": [
-      {
-       "t": "Pick cadava berries from the bushes south-east of Varrock.",
-       "s": "Pick cadava berries south-east of Varrock",
-       "at": [
-        3271,
-        3367,
-        0
-       ],
-       "has": "Cadava berries",
-       "k": "getBerries"
-      },
+      {"t": "Pick cadava berries from the bushes south-east of Varrock.", "s": "Pick cadava berries south-east of Varrock", "has": "Cadava berries", "at": [3271, 3367, 0], "hl": {"obj": [23625, 23626]}, "k": "getBerries"},
       {
        "t": "Bring the cadava berries to the Apothecary in south west Varrock. Dialogue: “Talk about something else” → “Talk about Romeo & Juliet”.",
        "s": "Bring cadava berries to the Apothecary (SW Varrock)",
@@ -8710,21 +8657,7 @@
        },
        "k": "talkToTess"
       },
-      {
-       "t": "Dig next to the tree south west of the Cove. Dialogue: “Search for the possessed doll and face the consequences”.",
-       "s": "Dig by the tree SW of the cove for the doll",
-       "at": [
-        2504,
-        2840,
-        0
-       ],
-       "hl": {
-        "obj": [
-         31790
-        ]
-       },
-       "k": "digSand"
-      },
+      {"t": "Dig next to the tree south west of the Cove. Dialogue: “Search for the possessed doll and face the consequences”.", "s": "Dig by the tree SW of the cove for the doll", "at": [2504, 2840, 0], "hl": {"obj": [31720, 31718, 31719]}, "k": "digSand"},
       {
        "t": "Go look through Ithoi's telescope.",
        "s": "Look through Ithoi's telescope",
@@ -12075,21 +12008,7 @@
         ]
        }
       },
-      {
-       "t": "Open the cupboard and get a magnet from it",
-       "s": "Open the cupboard and take the magnet",
-       "k": "openCupboardAndLoot2",
-       "at": [
-        2898,
-        9874,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2869
-        ]
-       }
-      },
+      {"t": "Open the cupboard and get a magnet from it", "s": "Open the cupboard and take the magnet", "at": [2898, 9874, 0], "hl": {"obj": [2869, 2868]}, "k": "openCupboardAndLoot2"},
       {
        "t": "Climb back up the ladder.",
        "s": "Climb back up the ladder",
@@ -12215,21 +12134,7 @@
         ]
        }
       },
-      {
-       "t": "Open the cupboard and get a magnet from it",
-       "s": "Open the cupboard and take the magnet",
-       "k": "openCupboardAndLoot2",
-       "at": [
-        2898,
-        9874,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2869
-        ]
-       }
-      },
+      {"t": "Open the cupboard and get a magnet from it", "s": "Open the cupboard and take the magnet", "at": [2898, 9874, 0], "hl": {"obj": [2869, 2868]}, "k": "openCupboardAndLoot2"},
       {
        "t": "Climb back up the ladder.",
        "s": "Climb back up the ladder",
@@ -12355,21 +12260,7 @@
         ]
        }
       },
-      {
-       "t": "Open the cupboard and get a magnet from it",
-       "s": "Open the cupboard and take the magnet",
-       "k": "openCupboardAndLoot2",
-       "at": [
-        2898,
-        9874,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2869
-        ]
-       }
-      },
+      {"t": "Open the cupboard and get a magnet from it", "s": "Open the cupboard and take the magnet", "at": [2898, 9874, 0], "hl": {"obj": [2869, 2868]}, "k": "openCupboardAndLoot2"},
       {
        "t": "Climb back up the ladder.",
        "s": "Climb back up the ladder",
@@ -12555,21 +12446,7 @@
         ]
        }
       },
-      {
-       "t": "Open the cupboard and get a magnet from it",
-       "s": "Open the cupboard and take the magnet",
-       "k": "openCupboardAndLoot2",
-       "at": [
-        2898,
-        9874,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2869
-        ]
-       }
-      },
+      {"t": "Open the cupboard and get a magnet from it", "s": "Open the cupboard and take the magnet", "at": [2898, 9874, 0], "hl": {"obj": [2869, 2868]}, "k": "openCupboardAndLoot2"},
       {
        "t": "Climb back up the ladder.",
        "s": "Climb back up the ladder",
@@ -14363,21 +14240,7 @@
         ]
        }
       },
-      {
-       "t": "Go back down the manhole to return to Edmond.",
-       "s": "Go back down the manhole to return to Edmond.",
-       "k": "goDownManhole",
-       "at": [
-        2529,
-        3303,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2544
-        ]
-       }
-      },
+      {"t": "Go back down the manhole to return to Edmond.", "s": "Go back down the manhole to return to Edmond.", "at": [2529, 3303, 0], "hl": {"obj": [2544, 2543]}, "k": "goDownManhole"},
       {
        "t": "Go back down the manhole to return to Edmond.",
        "s": "Go back down the manhole to return to Edmond.",
@@ -18075,21 +17938,7 @@
         ]
        }
       },
-      {
-       "t": "Search the chest.",
-       "s": "Search the chest.",
-       "k": "searchChest",
-       "at": [
-        3374,
-        3378,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2360
-        ]
-       }
-      },
+      {"t": "Search the chest.", "s": "Search the chest.", "at": [3374, 3378, 0], "hl": {"obj": [2360, 2361]}, "k": "searchChest"},
       {
        "t": "Use a trowel on the barrel west of the chest's tent.",
        "s": "Use a trowel on the barrel west of the chest's tent.",
@@ -25515,16 +25364,7 @@
        },
        "k": "talkToWaydarAfterPuzzle"
       },
-      {
-       "t": "Go up to Daero on the 1st floor of the Tree Gnome Stronghold.",
-       "s": "Go up to Daero on the 1st floor",
-       "k": "goUpToDaero",
-       "at": [
-        2466,
-        3495,
-        0
-       ]
-      },
+      {"t": "Go up to Daero on the 1st floor of the Tree Gnome Stronghold.", "s": "Go up to Daero on the 1st floor", "at": [2466, 3495, 0], "hl": {"obj": [4458]}, "k": "goUpToDaero"},
       {
        "t": "Head west and enter the valley going north WITH PROTECT FROM RANGED ON. Be wary of poison and taking damage.",
        "s": "Head west into the valley going north (Protect from Ranged)",
@@ -25631,23 +25471,7 @@
        "s": "Stock up before teleporting out: energy, food, prayer potions",
        "k": "leaveToPrepareForBar"
       },
-      {
-       "t": "Get food, antipoison, energy / stamina / prayer potions, and return to Ape Atoll.",
-       "s": "Get food, antipoison, potions; return to Ape Atoll",
-       "at": [
-        2466,
-        3495,
-        0
-       ],
-       "hl": {
-        "npc": [
-         1444,
-         6675,
-         1453
-        ]
-       },
-       "k": "goUpToDaeroForAmuletRun"
-      },
+      {"t": "Get food, antipoison, energy / stamina / prayer potions, and return to Ape Atoll.", "s": "Get food, antipoison, potions; return to Ape Atoll", "at": [2466, 3495, 0], "hl": {"npc": [1444, 6675, 1453], "obj": [4458]}, "k": "goUpToDaeroForAmuletRun"},
       {
        "t": "Enter the dungeon in south Ape Atoll.",
        "s": "Enter the dungeon in south Ape Atoll",
@@ -25742,23 +25566,7 @@
        "s": "Before teleporting out: food, prayer potions, antipoison, mould, bar",
        "k": "leaveToPrepareForAmulet"
       },
-      {
-       "t": "Get food, antipoison, prayer potions, and return to Ape Atoll.",
-       "s": "Get food, antipoison, potions; return to Ape Atoll",
-       "at": [
-        2466,
-        3495,
-        0
-       ],
-       "hl": {
-        "npc": [
-         1444,
-         6675,
-         1453
-        ]
-       },
-       "k": "goUpToDaeroForAmuletMake"
-      },
+      {"t": "Get food, antipoison, prayer potions, and return to Ape Atoll.", "s": "Get food, antipoison, potions; return to Ape Atoll", "at": [2466, 3495, 0], "hl": {"npc": [1444, 6675, 1453], "obj": [4458]}, "k": "goUpToDaeroForAmuletMake"},
       {
        "t": "Head west and enter the valley going north WITH PROTECT FROM RANGED ON. Be wary of poison and taking damage.",
        "s": "Head west into the valley going north (Protect from Ranged)",
@@ -25985,23 +25793,7 @@
        "s": "Stock up before teleporting out: food, prayer potions, antipoison",
        "k": "leaveToPrepareForTalismanRun"
       },
-      {
-       "t": "Get food, antipoison, prayer potions, and return to Ape Atoll.",
-       "s": "Get food, antipoison, potions; return to Ape Atoll",
-       "at": [
-        2466,
-        3495,
-        0
-       ],
-       "hl": {
-        "npc": [
-         1444,
-         6675,
-         1453
-        ]
-       },
-       "k": "goUpToDaeroForTalismanRun"
-      },
+      {"t": "Get food, antipoison, prayer potions, and return to Ape Atoll.", "s": "Get food, antipoison, potions; return to Ape Atoll", "at": [2466, 3495, 0], "hl": {"npc": [1444, 6675, 1453], "obj": [4458]}, "k": "goUpToDaeroForTalismanRun"},
       {
        "t": "Enter the dungeon in south Ape Atoll.",
        "s": "Enter the dungeon in south Ape Atoll",
@@ -26156,23 +25948,7 @@
        },
        "k": "talkToMinderAgain"
       },
-      {
-       "t": "WALK/RUN to Daero to return to Ape Atoll. If you teleport, you'll have to start again.",
-       "s": "Walk to Daero and back to Ape Atoll (do not teleport)",
-       "at": [
-        2466,
-        3495,
-        0
-       ],
-       "hl": {
-        "npc": [
-         1444,
-         6675,
-         1453
-        ]
-       },
-       "k": "goUpToDaeroForTalkingToAwow"
-      },
+      {"t": "WALK/RUN to Daero to return to Ape Atoll. If you teleport, you'll have to start again.", "s": "Walk to Daero and back to Ape Atoll (do not teleport)", "at": [2466, 3495, 0], "hl": {"npc": [1444, 6675, 1453], "obj": [4458]}, "k": "goUpToDaeroForTalkingToAwow"},
       {
        "t": "Equip the Karamjan monkey greegree and wear the M'speak amulet, then enter the gate to Marim. The monkeys do not attack you while you hold the greegree.",
        "s": "Marim gate: enter wearing the greegree and the M'speak amulet",
@@ -42723,16 +42499,7 @@
         ]
        }
       },
-      {
-       "t": "Talk to Blurberry in the Grand Tree.",
-       "s": "Talk to Blurberry in the Grand Tree.",
-       "k": "goUpToBlurberry",
-       "at": [
-        2466,
-        3495,
-        0
-       ]
-      },
+      {"t": "Talk to Blurberry in the Grand Tree.", "s": "Talk to Blurberry in the Grand Tree.", "at": [2466, 3495, 0], "hl": {"obj": [4458]}, "k": "goUpToBlurberry"},
       {
        "t": "Talk to Blurberry in the Grand Tree.",
        "s": "Talk to Blurberry in the Grand Tree.",
@@ -46566,21 +46333,7 @@
         ]
        }
       },
-      {
-       "t": "Go upstairs in the house.",
-       "s": "Go upstairs in the house.",
-       "k": "goUpToCupboard",
-       "at": [
-        2569,
-        3269,
-        0
-       ],
-       "hl": {
-        "obj": [
-         15645
-        ]
-       }
-      },
+      {"t": "Go upstairs in the house.", "s": "Go upstairs in the house.", "at": [2569, 3269, 0], "hl": {"obj": [15645, 46704, 46705]}, "k": "goUpToCupboard"},
       {
        "t": "Search the cupboard in the east room.",
        "s": "Search the cupboard in the east room.",
@@ -47035,21 +46788,7 @@
         ]
        }
       },
-      {
-       "t": "Go upstairs in the house.",
-       "s": "Go upstairs in the house.",
-       "k": "goUpToCupboard",
-       "at": [
-        2569,
-        3269,
-        0
-       ],
-       "hl": {
-        "obj": [
-         15645
-        ]
-       }
-      },
+      {"t": "Go upstairs in the house.", "s": "Go upstairs in the house.", "at": [2569, 3269, 0], "hl": {"obj": [15645, 46704, 46705]}, "k": "goUpToCupboard"},
       {
        "t": "Search the cupboard in the east room.",
        "s": "Search the cupboard in the east room.",
@@ -47408,21 +47147,7 @@
         ]
        }
       },
-      {
-       "t": "Go upstairs in the house.",
-       "s": "Go upstairs in the house.",
-       "k": "goUpToCupboard",
-       "at": [
-        2569,
-        3269,
-        0
-       ],
-       "hl": {
-        "obj": [
-         15645
-        ]
-       }
-      },
+      {"t": "Go upstairs in the house.", "s": "Go upstairs in the house.", "at": [2569, 3269, 0], "hl": {"obj": [15645, 46704, 46705]}, "k": "goUpToCupboard"},
       {
        "t": "Search the cupboard in the east room.",
        "s": "Search the cupboard in the east room.",
@@ -54843,21 +54568,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Climb through the hole in the Lumbridge cellar wall.",
        "s": "Climb through the hole in the Lumbridge cellar wall.",
@@ -54938,21 +54649,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Talk to Zanik in the Lumbridge cellar.",
        "s": "Talk to Zanik in the Lumbridge cellar.",
@@ -55033,21 +54730,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Talk to Zanik in the Lumbridge cellar.",
        "s": "Talk to Zanik in the Lumbridge cellar.",
@@ -55128,21 +54811,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Talk to Zanik in the Lumbridge cellar.",
        "s": "Talk to Zanik in the Lumbridge cellar.",
@@ -55158,21 +54827,7 @@
         ]
        }
       },
-      {
-       "t": "Go up to the first floor of Lumbridge Castle.",
-       "s": "Go up to the first floor of Lumbridge Castle.",
-       "k": "goUpToF1",
-       "at": [
-        3205,
-        3208,
-        0
-       ],
-       "hl": {
-        "obj": [
-         16671
-        ]
-       }
-      },
+      {"t": "Go up to the first floor of Lumbridge Castle.", "s": "Go up to the first floor of Lumbridge Castle.", "at": [3205, 3208, 0], "hl": {"obj": [16671, 56231]}, "k": "goUpToF1"},
       {
        "t": "Show Zanik the Duke of Lumbridge on the castle's first floor.",
        "s": "Show Zanik the Duke of Lumbridge on the castle's first floor.",
@@ -55313,21 +54968,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Talk to Zanik in the Lumbridge cellar.",
        "s": "Talk to Zanik in the Lumbridge cellar.",
@@ -55443,21 +55084,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Talk to Zanik in the Lumbridge cellar.",
        "s": "Talk to Zanik in the Lumbridge cellar.",
@@ -55603,21 +55230,7 @@
         0
        ]
       },
-      {
-       "t": "Listen to the large door.",
-       "s": "Listen to the large door.",
-       "k": "listenToDoor",
-       "at": [
-        2571,
-        5204,
-        0
-       ],
-       "hl": {
-        "obj": [
-         15757
-        ]
-       }
-      }
+      {"t": "Listen to the large door.", "s": "Listen to the large door.", "at": [2571, 5204, 0], "hl": {"obj": [15757, 13094]}, "k": "listenToDoor"}
      ]
     },
     {
@@ -55683,21 +55296,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Climb through the hole in the Lumbridge cellar wall.",
        "s": "Climb through the hole in the Lumbridge cellar wall.",
@@ -55828,21 +55427,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Talk to Zanik in the Lumbridge cellar.",
        "s": "Talk to Zanik in the Lumbridge cellar.",
@@ -55893,21 +55478,7 @@
         ]
        }
       },
-      {
-       "t": "Go downstairs.",
-       "s": "Go downstairs.",
-       "k": "goDownFromF2",
-       "at": [
-        3205,
-        3208,
-        2
-       ],
-       "hl": {
-        "obj": [
-         16673
-        ]
-       }
-      },
+      {"t": "Go downstairs.", "s": "Go downstairs.", "at": [3205, 3208, 2], "hl": {"obj": [16673, 56231]}, "k": "goDownFromF2"},
       {
        "t": "Talk to Zanik in the Lumbridge cellar.",
        "s": "Talk to Zanik in the Lumbridge cellar.",
@@ -56683,21 +56254,7 @@
         ]
        }
       },
-      {
-       "t": "Attempt to cross the battlement again with a rock cake.",
-       "s": "Attempt to cross the battlement again with a rock cake.",
-       "k": "talkToGuardWithRockCake",
-       "at": [
-        2507,
-        3012,
-        0
-       ],
-       "hl": {
-        "obj": [
-         4371
-        ]
-       }
-      },
+      {"t": "Attempt to cross the battlement again with a rock cake.", "s": "Attempt to cross the battlement again with a rock cake.", "at": [2507, 3012, 0], "hl": {"obj": [2832, 4371]}, "k": "talkToGuardWithRockCake"},
       {
        "t": "Jump over the broken bridge.",
        "s": "Jump over the broken bridge.",
@@ -56778,21 +56335,7 @@
         ]
        }
       },
-      {
-       "t": "Attempt to cross the battlement again with a rock cake.",
-       "s": "Attempt to cross the battlement again with a rock cake.",
-       "k": "talkToGuardWithRockCake",
-       "at": [
-        2507,
-        3012,
-        0
-       ],
-       "hl": {
-        "obj": [
-         4371
-        ]
-       }
-      },
+      {"t": "Attempt to cross the battlement again with a rock cake.", "s": "Attempt to cross the battlement again with a rock cake.", "at": [2507, 3012, 0], "hl": {"obj": [2832, 4371]}, "k": "talkToGuardWithRockCake"},
       {
        "t": "Jump over the broken bridge.",
        "s": "Jump over the broken bridge.",
@@ -65836,36 +65379,9 @@
         ]
        }
       },
-      {
-       "t": "Kill the evil creature at the top of the Grand Tree.",
-       "s": "Kill the evil creature at the top of the Grand Tree.",
-       "k": "climbUpToF1Tree",
-       "at": [
-        2466,
-        3495,
-        0
-       ]
-      },
-      {
-       "t": "Kill the evil creature at the top of the Grand Tree.",
-       "s": "Kill the evil creature at the top of the Grand Tree.",
-       "k": "climbUpToF2Tree",
-       "at": [
-        2466,
-        3495,
-        1
-       ]
-      },
-      {
-       "t": "Kill the evil creature at the top of the Grand Tree.",
-       "s": "Kill the evil creature at the top of the Grand Tree.",
-       "k": "climbUpToF3Tree",
-       "at": [
-        2466,
-        3495,
-        2
-       ]
-      },
+      {"t": "Kill the evil creature at the top of the Grand Tree.", "s": "Kill the evil creature at the top of the Grand Tree.", "at": [2466, 3495, 0], "hl": {"obj": [4458]}, "k": "climbUpToF1Tree"},
+      {"t": "Kill the evil creature at the top of the Grand Tree.", "s": "Kill the evil creature at the top of the Grand Tree.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbUpToF2Tree"},
+      {"t": "Kill the evil creature at the top of the Grand Tree.", "s": "Kill the evil creature at the top of the Grand Tree.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbUpToF3Tree"},
       {
        "t": "Kill the evil creature at the top of the Grand Tree.",
        "s": "Kill the evil creature at the top of the Grand Tree.",
@@ -65976,36 +65492,9 @@
         ]
        }
       },
-      {
-       "t": "Kill the evil creature at the top of the Grand Tree.",
-       "s": "Kill the evil creature at the top of the Grand Tree.",
-       "k": "climbUpToF1Tree",
-       "at": [
-        2466,
-        3495,
-        0
-       ]
-      },
-      {
-       "t": "Kill the evil creature at the top of the Grand Tree.",
-       "s": "Kill the evil creature at the top of the Grand Tree.",
-       "k": "climbUpToF2Tree",
-       "at": [
-        2466,
-        3495,
-        1
-       ]
-      },
-      {
-       "t": "Kill the evil creature at the top of the Grand Tree.",
-       "s": "Kill the evil creature at the top of the Grand Tree.",
-       "k": "climbUpToF3Tree",
-       "at": [
-        2466,
-        3495,
-        2
-       ]
-      },
+      {"t": "Kill the evil creature at the top of the Grand Tree.", "s": "Kill the evil creature at the top of the Grand Tree.", "at": [2466, 3495, 0], "hl": {"obj": [4458]}, "k": "climbUpToF1Tree"},
+      {"t": "Kill the evil creature at the top of the Grand Tree.", "s": "Kill the evil creature at the top of the Grand Tree.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbUpToF2Tree"},
+      {"t": "Kill the evil creature at the top of the Grand Tree.", "s": "Kill the evil creature at the top of the Grand Tree.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbUpToF3Tree"},
       {
        "t": "Kill the evil creature at the top of the Grand Tree.",
        "s": "Kill the evil creature at the top of the Grand Tree.",
@@ -73137,21 +72626,7 @@
         ]
        }
       },
-      {
-       "t": "Search the bookshelf on the west wall.",
-       "s": "Search the bookshelf on the west wall.",
-       "k": "searchBookshelf",
-       "at": [
-        1461,
-        9331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         54726
-        ]
-       }
-      },
+      {"t": "Search the bookshelf on the west wall.", "s": "Search the bookshelf on the west wall.", "at": [1461, 9331, 0], "hl": {"obj": [54726, 54729]}, "k": "searchBookshelf"},
       {
        "t": "Search the crate next to the stairs.",
        "s": "Search the crate next to the stairs.",
@@ -84452,21 +83927,7 @@
         ]
        }
       },
-      {
-       "t": "Leave the throne room.",
-       "s": "Leave the throne room.",
-       "k": "leavePortal",
-       "at": [
-        2720,
-        4883,
-        2
-       ],
-       "hl": {
-        "obj": [
-         10251
-        ]
-       }
-      },
+      {"t": "Leave the throne room.", "s": "Leave the throne room.", "at": [2720, 4883, 2], "hl": {"obj": [10251, 6282]}, "k": "leavePortal"},
       {
        "t": "Talk to Evil Dave.",
        "s": "Talk to Evil Dave.",
@@ -85498,11 +84959,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -85633,11 +85090,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -85974,11 +85427,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -86410,11 +85859,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -87006,11 +86451,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -87502,11 +86943,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -88053,11 +87490,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -88791,11 +88224,7 @@
        "s": "Use the oily cloth on an arrow.",
        "k": "useClothOnArrow"
       },
-      {
-       "t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.",
-       "s": "Light the arrow with your tinderbox, or use it on the nearby fire.",
-       "k": "lightArrow"
-      },
+      {"t": "Use the tinderbox on the fire arrow. If you don't have a tinderbox, use the arrow on the nearby fire instead.", "s": "Light the arrow with your tinderbox, or use it on the nearby fire.", "hl": {"obj": [26185]}, "k": "lightArrow"},
       {
        "t": "Walk to the room north of Koftik.",
        "s": "Walk to the room north of Koftik.",
@@ -117976,21 +117405,7 @@
         ]
        }
       },
-      {
-       "t": "Pull the north wall lever again.",
-       "s": "Pull the north wall lever again.",
-       "k": "pullNorthLeverAgain",
-       "at": [
-        2722,
-        9710,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2422
-        ]
-       }
-      },
+      {"t": "Pull the north wall lever again.", "s": "Pull the north wall lever again.", "at": [2722, 9710, 0], "hl": {"obj": [2422, 2421]}, "k": "pullNorthLeverAgain"},
       {
        "t": "Pull the lever in the north room up.",
        "s": "Pull the lever in the north room up.",
@@ -118021,21 +117436,7 @@
         ]
        }
       },
-      {
-       "t": "Pull the lever in the south room down.",
-       "s": "Pull the lever in the south room down.",
-       "k": "pullSouthRoomLever2",
-       "at": [
-        2724,
-        9669,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2424
-        ]
-       }
-      },
+      {"t": "Pull the lever in the south room down.", "s": "Pull the lever in the south room down.", "at": [2724, 9669, 0], "hl": {"obj": [2424, 2423]}, "k": "pullSouthRoomLever2"},
       {
        "t": "Mine 2 perfect gold in the east room.",
        "s": "Mine 2 perfect gold in the east room.",
@@ -123392,21 +122793,7 @@
        "s": "Use the sieve on the naphtha apple mix",
        "k": "useSieveOnBarrel"
       },
-      {
-       "t": "Cook the toxic naphtha on a range. DO NOT USE IT ON A FIRE, and MAKE SURE TO HAVE TWO FREE INVENTORY SPACES.",
-       "s": "Cook the toxic naphtha on a range, never a fire; keep 2 spaces free.",
-       "k": "cookNaphtha",
-       "at": [
-        2970,
-        3210,
-        0
-       ],
-       "hl": {
-        "obj": [
-         2859
-        ]
-       }
-      },
+      {"t": "Cook the toxic naphtha on a range. DO NOT USE IT ON A FIRE, and MAKE SURE TO HAVE TWO FREE INVENTORY SPACES.", "s": "Cook the toxic naphtha on a range, never a fire; keep 2 spaces free.", "at": [2970, 3210, 0], "hl": {"obj": [2859, 9682]}, "k": "cookNaphtha"},
       {
        "t": "Use the toxic powder on the food store in the room north west of West Ardougne's town centre.",
        "s": "Use the toxic powder on the food store north-west of the town centre.",
@@ -124000,21 +123387,7 @@
         ]
        }
       },
-      {
-       "t": "Now is where you should get your combat gear, antipoisons, and 5 coal.",
-       "s": "Bank for combat gear, antipoison and 5 coal.",
-       "k": "getCoalOrPickaxe",
-       "at": [
-        2612,
-        3900,
-        0
-       ],
-       "hl": {
-        "obj": [
-         6084
-        ]
-       }
-      },
+      {"t": "Now is where you should get your combat gear, antipoisons, and 5 coal.", "s": "Bank for combat gear, antipoison and 5 coal.", "at": [2612, 3900, 0], "hl": {"obj": [31582, 6084]}, "k": "getCoalOrPickaxe"},
       {
        "t": "Go down the ladder south of Miscellania castle.",
        "s": "Go down the ladder south of Miscellania castle.",
@@ -156146,11 +155519,7 @@
         ]
        }
       },
-      {
-       "t": "Use a gold bar on a furnace to make a gold cannonball.",
-       "s": "Use a gold bar on a furnace to make a gold cannonball.",
-       "k": "useGoldBarOnFurnace"
-      },
+      {"t": "Use a gold bar on a furnace to make a gold cannonball.", "s": "Use a gold bar on a furnace to make a gold cannonball.", "hl": {"obj": [24009]}, "k": "useGoldBarOnFurnace"},
       {
        "t": "Return to Dondakan with the book and the gold cannonball.",
        "s": "Return to Dondakan with the book and the gold cannonball.",
@@ -156432,11 +155801,7 @@
         ]
        }
       },
-      {
-       "t": "Mine 15 gold ores: 6 stop the Avatar healing and 15 lower it from level 125 to 75. Keep the ore in your inventory and keep the gold helmet on.",
-       "s": "Mine 15 gold ores and keep them in your inventory for the fight.",
-       "k": "mineGoldRocks"
-      },
+      {"t": "Mine 15 gold ores: 6 stop the Avatar healing and 15 lower it from level 125 to 75. Keep the ore in your inventory and keep the gold helmet on.", "s": "Mine 15 gold ores and keep them in your inventory for the fight.", "hl": {"obj": [11370]}, "k": "mineGoldRocks"},
       {
        "t": "TALK to the central wall of flame.",
        "s": "TALK to the central wall of flame.",
@@ -158184,21 +157549,7 @@
         ]
        }
       },
-      {
-       "t": "Exit the wolf den, then head back to Alba in the farmhouse west of Civitas illa Fortis.",
-       "s": "Leave the wolf den and go back to Alba at the farmhouse.",
-       "k": "exitWolfDen",
-       "at": [
-        1488,
-        9502,
-        1
-       ],
-       "hl": {
-        "obj": [
-         54691
-        ]
-       }
-      },
+      {"t": "Exit the wolf den, then head back to Alba in the farmhouse west of Civitas illa Fortis.", "s": "Leave the wolf den and go back to Alba at the farmhouse.", "at": [1488, 9502, 1], "hl": {"obj": [54691, 54690]}, "k": "exitWolfDen"},
       {
        "t": "Talk to the Spice Merchant in the Bazaar in the middle of Civitas illa Fortis about the missing delivery.",
        "s": "Ask the Spice Merchant in the Fortis Bazaar about the delivery.",
@@ -161182,21 +160533,7 @@
         ]
        }
       },
-      {
-       "t": "Go down the manhole south-east of Varrock Castle into the Varrock Sewers.",
-       "s": "Go down into the Varrock Sewers.",
-       "k": "enterSewer",
-       "at": [
-        3237,
-        3458,
-        0
-       ],
-       "hl": {
-        "obj": [
-         882
-        ]
-       }
-      },
+      {"t": "Go down the manhole south-east of Varrock Castle into the Varrock Sewers.", "s": "Go down into the Varrock Sewers.", "at": [3237, 3458, 0], "hl": {"obj": [882, 881]}, "k": "enterSewer"},
       {
        "t": "Kill a zombie in the sewers and pick up its bone.",
        "s": "Kill a zombie in the sewers for its bone.",
@@ -183898,36 +183235,9 @@
     {
      "at": 24,
      "do": [
-      {
-       "t": "Climb the ladder in the Grand Tree up to Gianne jnr.",
-       "s": "Climb the Grand Tree to Gianne jnr.",
-       "k": "informKingBolren.climbUpToGianneJnr",
-       "at": [
-        2466,
-        3495,
-        0
-       ]
-      },
-      {
-       "t": "Climb down the Grand Tree ladder to Gianne jnr.",
-       "s": "Climb down to Gianne jnr.",
-       "k": "informKingBolren.climbGrandTreeF3ToF2",
-       "at": [
-        2466,
-        3495,
-        3
-       ]
-      },
-      {
-       "t": "Climb down the Grand Tree ladder to Gianne jnr.",
-       "s": "Climb down to Gianne jnr.",
-       "k": "informKingBolren.climbGrandTreeF2ToF1",
-       "at": [
-        2466,
-        3495,
-        2
-       ]
-      },
+      {"t": "Climb the ladder in the Grand Tree up to Gianne jnr.", "s": "Climb the Grand Tree to Gianne jnr.", "at": [2466, 3495, 0], "hl": {"obj": [4458]}, "k": "informKingBolren.climbUpToGianneJnr"},
+      {"t": "Climb down the Grand Tree ladder to Gianne jnr.", "s": "Climb down to Gianne jnr.", "at": [2466, 3495, 3], "hl": {"obj": [56229]}, "k": "informKingBolren.climbGrandTreeF3ToF2"},
+      {"t": "Climb down the Grand Tree ladder to Gianne jnr.", "s": "Climb down to Gianne jnr.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "informKingBolren.climbGrandTreeF2ToF1"},
       {
        "t": "Talk to Gianne jnr. in Tree Gnome Stronghold to ask for Longramble's whereabouts.",
        "s": "Ask Gianne jnr. where Longramble is",
@@ -184983,21 +184293,7 @@
         ]
        }
       },
-      {
-       "t": "Make the wizard's bed.",
-       "s": "Make the wizard's bed.",
-       "k": "makeBed",
-       "at": [
-        3100,
-        9573,
-        0
-       ],
-       "hl": {
-        "obj": [
-         63351
-        ]
-       }
-      },
+      {"t": "Make the wizard's bed.", "s": "Make the wizard's bed.", "at": [3100, 9573, 0], "hl": {"obj": [63351, 427]}, "k": "makeBed"},
       {
        "t": "Talk to Wizard Traiborn.",
        "s": "Talk to Wizard Traiborn.",
@@ -185238,21 +184534,7 @@
         ]
        }
       },
-      {
-       "t": "Make the wizard's bed.",
-       "s": "Make the wizard's bed.",
-       "k": "makeBed",
-       "at": [
-        3100,
-        9573,
-        0
-       ],
-       "hl": {
-        "obj": [
-         63351
-        ]
-       }
-      },
+      {"t": "Make the wizard's bed.", "s": "Make the wizard's bed.", "at": [3100, 9573, 0], "hl": {"obj": [63351, 427]}, "k": "makeBed"},
       {
        "t": "Talk to Wizard Traiborn.",
        "s": "Talk to Wizard Traiborn.",
@@ -185493,21 +184775,7 @@
         ]
        }
       },
-      {
-       "t": "Make the wizard's bed.",
-       "s": "Make the wizard's bed.",
-       "k": "makeBed",
-       "at": [
-        3100,
-        9573,
-        0
-       ],
-       "hl": {
-        "obj": [
-         63351
-        ]
-       }
-      },
+      {"t": "Make the wizard's bed.", "s": "Make the wizard's bed.", "at": [3100, 9573, 0], "hl": {"obj": [63351, 427]}, "k": "makeBed"},
       {
        "t": "Talk to Wizard Traiborn.",
        "s": "Talk to Wizard Traiborn.",
@@ -185748,21 +185016,7 @@
         ]
        }
       },
-      {
-       "t": "Make the wizard's bed.",
-       "s": "Make the wizard's bed.",
-       "k": "makeBed",
-       "at": [
-        3100,
-        9573,
-        0
-       ],
-       "hl": {
-        "obj": [
-         63351
-        ]
-       }
-      },
+      {"t": "Make the wizard's bed.", "s": "Make the wizard's bed.", "at": [3100, 9573, 0], "hl": {"obj": [63351, 427]}, "k": "makeBed"},
       {
        "t": "Talk to Wizard Traiborn.",
        "s": "Talk to Wizard Traiborn.",
@@ -186003,21 +185257,7 @@
         ]
        }
       },
-      {
-       "t": "Make the wizard's bed.",
-       "s": "Make the wizard's bed.",
-       "k": "makeBed",
-       "at": [
-        3100,
-        9573,
-        0
-       ],
-       "hl": {
-        "obj": [
-         63351
-        ]
-       }
-      },
+      {"t": "Make the wizard's bed.", "s": "Make the wizard's bed.", "at": [3100, 9573, 0], "hl": {"obj": [63351, 427]}, "k": "makeBed"},
       {
        "t": "Talk to Wizard Traiborn.",
        "s": "Talk to Wizard Traiborn.",
@@ -199859,21 +199099,7 @@
         ]
        }
       },
-      {
-       "t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.",
-       "s": "Go into the north passage (a terror dog here is a diary task)",
-       "k": "enterFinalRoom",
-       "at": [
-        3186,
-        4627,
-        0
-       ],
-       "hl": {
-        "obj": [
-         15774
-        ]
-       }
-      },
+      {"t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.", "s": "Go into the north passage (a terror dog here is a diary task)", "at": [3186, 4627, 0], "hl": {"obj": [15774, 15772]}, "k": "enterFinalRoom"},
       {
        "t": "Pick up Tarn's diary. Quest complete!",
        "s": "Pick up Tarn's diary. Quest complete!",
@@ -200274,21 +199500,7 @@
         ]
        }
       },
-      {
-       "t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.",
-       "s": "Go into the north passage (a terror dog here is a diary task)",
-       "k": "enterFinalRoom",
-       "at": [
-        3186,
-        4627,
-        0
-       ],
-       "hl": {
-        "obj": [
-         15774
-        ]
-       }
-      },
+      {"t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.", "s": "Go into the north passage (a terror dog here is a diary task)", "at": [3186, 4627, 0], "hl": {"obj": [15774, 15772]}, "k": "enterFinalRoom"},
       {
        "t": "Pick up Tarn's diary. Quest complete!",
        "s": "Pick up Tarn's diary. Quest complete!",
@@ -200689,21 +199901,7 @@
         ]
        }
       },
-      {
-       "t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.",
-       "s": "Go into the north passage (a terror dog here is a diary task)",
-       "k": "enterFinalRoom",
-       "at": [
-        3186,
-        4627,
-        0
-       ],
-       "hl": {
-        "obj": [
-         15774
-        ]
-       }
-      },
+      {"t": "Go into the north passageway. If you would like to complete a task for the Morytania Diary, you should kill a Terror Dog now.", "s": "Go into the north passage (a terror dog here is a diary task)", "at": [3186, 4627, 0], "hl": {"obj": [15774, 15772]}, "k": "enterFinalRoom"},
       {
        "t": "Pick up Tarn's diary. Quest complete!",
        "s": "Pick up Tarn's diary. Quest complete!",
@@ -204063,36 +203261,8 @@
         ]
        }
       },
-      {
-       "t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.",
-       "s": "Fill the empty coin purse from the sandy plant pot on the roof",
-       "k": "fillCoinPurse",
-       "at": [
-        1645,
-        3098,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56472
-        ]
-       }
-      },
-      {
-       "t": "Use the knife on the inspectable potted fan.",
-       "s": "Use the knife on the inspectable potted fan.",
-       "k": "useKnifeOnPottedFan",
-       "at": [
-        1650,
-        3095,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56470
-        ]
-       }
-      },
+      {"t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.", "s": "Fill the empty coin purse from the sandy plant pot on the roof", "at": [1645, 3098, 2], "hl": {"obj": [56472, 56473]}, "k": "fillCoinPurse"},
+      {"t": "Use the knife on the inspectable potted fan.", "s": "Use the knife on the inspectable potted fan.", "at": [1650, 3095, 2], "hl": {"obj": [56470, 56471]}, "k": "useKnifeOnPottedFan"},
       {
        "t": "Use the branch on the coin purse.",
        "s": "Use the branch on the coin purse.",
@@ -204249,36 +203419,8 @@
         ]
        }
       },
-      {
-       "t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.",
-       "s": "Fill the empty coin purse from the sandy plant pot on the roof",
-       "k": "fillCoinPurse",
-       "at": [
-        1645,
-        3098,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56472
-        ]
-       }
-      },
-      {
-       "t": "Use the knife on the inspectable potted fan.",
-       "s": "Use the knife on the inspectable potted fan.",
-       "k": "useKnifeOnPottedFan",
-       "at": [
-        1650,
-        3095,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56470
-        ]
-       }
-      },
+      {"t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.", "s": "Fill the empty coin purse from the sandy plant pot on the roof", "at": [1645, 3098, 2], "hl": {"obj": [56472, 56473]}, "k": "fillCoinPurse"},
+      {"t": "Use the knife on the inspectable potted fan.", "s": "Use the knife on the inspectable potted fan.", "at": [1650, 3095, 2], "hl": {"obj": [56470, 56471]}, "k": "useKnifeOnPottedFan"},
       {
        "t": "Use the branch on the coin purse.",
        "s": "Use the branch on the coin purse.",
@@ -204435,36 +203577,8 @@
         ]
        }
       },
-      {
-       "t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.",
-       "s": "Fill the empty coin purse from the sandy plant pot on the roof",
-       "k": "fillCoinPurse",
-       "at": [
-        1645,
-        3098,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56472
-        ]
-       }
-      },
-      {
-       "t": "Use the knife on the inspectable potted fan.",
-       "s": "Use the knife on the inspectable potted fan.",
-       "k": "useKnifeOnPottedFan",
-       "at": [
-        1650,
-        3095,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56470
-        ]
-       }
-      },
+      {"t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.", "s": "Fill the empty coin purse from the sandy plant pot on the roof", "at": [1645, 3098, 2], "hl": {"obj": [56472, 56473]}, "k": "fillCoinPurse"},
+      {"t": "Use the knife on the inspectable potted fan.", "s": "Use the knife on the inspectable potted fan.", "at": [1650, 3095, 2], "hl": {"obj": [56470, 56471]}, "k": "useKnifeOnPottedFan"},
       {
        "t": "Use the branch on the coin purse.",
        "s": "Use the branch on the coin purse.",
@@ -204621,36 +203735,8 @@
         ]
        }
       },
-      {
-       "t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.",
-       "s": "Fill the empty coin purse from the sandy plant pot on the roof",
-       "k": "fillCoinPurse",
-       "at": [
-        1645,
-        3098,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56472
-        ]
-       }
-      },
-      {
-       "t": "Use the knife on the inspectable potted fan.",
-       "s": "Use the knife on the inspectable potted fan.",
-       "k": "useKnifeOnPottedFan",
-       "at": [
-        1650,
-        3095,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56470
-        ]
-       }
-      },
+      {"t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.", "s": "Fill the empty coin purse from the sandy plant pot on the roof", "at": [1645, 3098, 2], "hl": {"obj": [56472, 56473]}, "k": "fillCoinPurse"},
+      {"t": "Use the knife on the inspectable potted fan.", "s": "Use the knife on the inspectable potted fan.", "at": [1650, 3095, 2], "hl": {"obj": [56470, 56471]}, "k": "useKnifeOnPottedFan"},
       {
        "t": "Use the branch on the coin purse.",
        "s": "Use the branch on the coin purse.",
@@ -204807,36 +203893,8 @@
         ]
        }
       },
-      {
-       "t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.",
-       "s": "Fill the empty coin purse from the sandy plant pot on the roof",
-       "k": "fillCoinPurse",
-       "at": [
-        1645,
-        3098,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56472
-        ]
-       }
-      },
-      {
-       "t": "Use the knife on the inspectable potted fan.",
-       "s": "Use the knife on the inspectable potted fan.",
-       "k": "useKnifeOnPottedFan",
-       "at": [
-        1650,
-        3095,
-        2
-       ],
-       "hl": {
-        "obj": [
-         56470
-        ]
-       }
-      },
+      {"t": "Use the empty coin purse on the plant pot in the north-west of the roof with sand in it.", "s": "Fill the empty coin purse from the sandy plant pot on the roof", "at": [1645, 3098, 2], "hl": {"obj": [56472, 56473]}, "k": "fillCoinPurse"},
+      {"t": "Use the knife on the inspectable potted fan.", "s": "Use the knife on the inspectable potted fan.", "at": [1650, 3095, 2], "hl": {"obj": [56470, 56471]}, "k": "useKnifeOnPottedFan"},
       {
        "t": "Use the branch on the coin purse.",
        "s": "Use the branch on the coin purse.",
@@ -205279,21 +204337,7 @@
        "s": "Drink a beer.",
        "k": "drinkBeer"
       },
-      {
-       "t": "Place empty glass on the east barrel.",
-       "s": "Place empty glass on the east barrel.",
-       "k": "placeEmptyGlass",
-       "at": [
-        1469,
-        9571,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56490
-        ]
-       }
-      },
+      {"t": "Place empty glass on the east barrel.", "s": "Place empty glass on the east barrel.", "at": [1469, 9571, 0], "hl": {"obj": [56490, 56495]}, "k": "placeEmptyGlass"},
       {
        "t": "Search the south-west cabinet for dwarven stout.",
        "s": "Search the south-west cabinet for dwarven stout.",
@@ -205309,21 +204353,7 @@
         ]
        }
       },
-      {
-       "t": "Place dwarven stout on the south barrel.",
-       "s": "Place dwarven stout on the south barrel.",
-       "k": "placeDwarvenStout",
-       "at": [
-        1466,
-        9568,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56493
-        ]
-       }
-      },
+      {"t": "Place dwarven stout on the south barrel.", "s": "Place dwarven stout on the south barrel.", "at": [1466, 9568, 0], "hl": {"obj": [56493, 56495]}, "k": "placeDwarvenStout"},
       {
        "t": "Search the south-west cabinet for steamforge brew.",
        "s": "Search the south-west cabinet for steamforge brew.",
@@ -205339,21 +204369,7 @@
         ]
        }
       },
-      {
-       "t": "Place steamforge brew on the south-west barrel.",
-       "s": "Place steamforge brew on the south-west barrel.",
-       "k": "placeSteamforgedBrew",
-       "at": [
-        1464,
-        9568,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56492
-        ]
-       }
-      },
+      {"t": "Place steamforge brew on the south-west barrel.", "s": "Place steamforge brew on the south-west barrel.", "at": [1464, 9568, 0], "hl": {"obj": [56492, 56495]}, "k": "placeSteamforgedBrew"},
       {
        "t": "Search the south-west cabinet for a beer.",
        "s": "Search the south-west cabinet for a beer.",
@@ -205370,21 +204386,7 @@
         ]
        }
       },
-      {
-       "t": "Place beer on the north barrel.",
-       "s": "Place beer on the north barrel.",
-       "k": "placeBeer",
-       "at": [
-        1466,
-        9573,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56491
-        ]
-       }
-      },
+      {"t": "Place beer on the north barrel.", "s": "Place beer on the north barrel.", "at": [1466, 9573, 0], "hl": {"obj": [56491, 56495]}, "k": "placeBeer"},
       {
        "t": "Search the south-west cabinet for wizard's mind bomb.",
        "s": "Search the south-west cabinet for wizard's mind bomb.",
@@ -205400,21 +204402,7 @@
         ]
        }
       },
-      {
-       "t": "Place wizard's mind bomb on the south-east barrel.",
-       "s": "Place wizard's mind bomb on the south-east barrel.",
-       "k": "placeMindBomb",
-       "at": [
-        1471,
-        9567,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56494
-        ]
-       }
-      }
+      {"t": "Place wizard's mind bomb on the south-east barrel.", "s": "Place wizard's mind bomb on the south-east barrel.", "at": [1471, 9567, 0], "hl": {"obj": [56494, 56495]}, "k": "placeMindBomb"}
      ]
     },
     {
@@ -205517,21 +204505,7 @@
        "s": "Drink a beer.",
        "k": "drinkBeer"
       },
-      {
-       "t": "Place empty glass on the east barrel.",
-       "s": "Place empty glass on the east barrel.",
-       "k": "placeEmptyGlass",
-       "at": [
-        1469,
-        9571,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56490
-        ]
-       }
-      },
+      {"t": "Place empty glass on the east barrel.", "s": "Place empty glass on the east barrel.", "at": [1469, 9571, 0], "hl": {"obj": [56490, 56495]}, "k": "placeEmptyGlass"},
       {
        "t": "Search the south-west cabinet for dwarven stout.",
        "s": "Search the south-west cabinet for dwarven stout.",
@@ -205547,21 +204521,7 @@
         ]
        }
       },
-      {
-       "t": "Place dwarven stout on the south barrel.",
-       "s": "Place dwarven stout on the south barrel.",
-       "k": "placeDwarvenStout",
-       "at": [
-        1466,
-        9568,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56493
-        ]
-       }
-      },
+      {"t": "Place dwarven stout on the south barrel.", "s": "Place dwarven stout on the south barrel.", "at": [1466, 9568, 0], "hl": {"obj": [56493, 56495]}, "k": "placeDwarvenStout"},
       {
        "t": "Search the south-west cabinet for steamforge brew.",
        "s": "Search the south-west cabinet for steamforge brew.",
@@ -205577,21 +204537,7 @@
         ]
        }
       },
-      {
-       "t": "Place steamforge brew on the south-west barrel.",
-       "s": "Place steamforge brew on the south-west barrel.",
-       "k": "placeSteamforgedBrew",
-       "at": [
-        1464,
-        9568,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56492
-        ]
-       }
-      },
+      {"t": "Place steamforge brew on the south-west barrel.", "s": "Place steamforge brew on the south-west barrel.", "at": [1464, 9568, 0], "hl": {"obj": [56492, 56495]}, "k": "placeSteamforgedBrew"},
       {
        "t": "Search the south-west cabinet for a beer.",
        "s": "Search the south-west cabinet for a beer.",
@@ -205608,21 +204554,7 @@
         ]
        }
       },
-      {
-       "t": "Place beer on the north barrel.",
-       "s": "Place beer on the north barrel.",
-       "k": "placeBeer",
-       "at": [
-        1466,
-        9573,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56491
-        ]
-       }
-      },
+      {"t": "Place beer on the north barrel.", "s": "Place beer on the north barrel.", "at": [1466, 9573, 0], "hl": {"obj": [56491, 56495]}, "k": "placeBeer"},
       {
        "t": "Search the south-west cabinet for wizard's mind bomb.",
        "s": "Search the south-west cabinet for wizard's mind bomb.",
@@ -205638,21 +204570,7 @@
         ]
        }
       },
-      {
-       "t": "Place wizard's mind bomb on the south-east barrel.",
-       "s": "Place wizard's mind bomb on the south-east barrel.",
-       "k": "placeMindBomb",
-       "at": [
-        1471,
-        9567,
-        0
-       ],
-       "hl": {
-        "obj": [
-         56494
-        ]
-       }
-      }
+      {"t": "Place wizard's mind bomb on the south-east barrel.", "s": "Place wizard's mind bomb on the south-east barrel.", "at": [1471, 9567, 0], "hl": {"obj": [56494, 56495]}, "k": "placeMindBomb"}
      ]
     },
     {
@@ -221557,66 +220475,10 @@
        "s": "Combine the vines together.",
        "k": "combineVines"
       },
-      {
-       "t": "Use the long vine on the nearby branch.",
-       "s": "Use the long vine on the nearby branch.",
-       "k": "useVineOnBranch",
-       "at": [
-        2093,
-        5015,
-        0
-       ],
-       "hl": {
-        "obj": [
-         38004
-        ]
-       }
-      },
-      {
-       "t": "Swing on the vine.",
-       "s": "Swing on the vine.",
-       "k": "swingOnVine",
-       "at": [
-        2093,
-        5015,
-        0
-       ],
-       "hl": {
-        "obj": [
-         38005
-        ]
-       }
-      },
-      {
-       "t": "Continue the trek.",
-       "s": "Continue the trek.",
-       "k": "leaveSwingArea",
-       "at": [
-        2091,
-        5024,
-        0
-       ],
-       "hl": {
-        "obj": [
-         38008
-        ]
-       }
-      },
-      {
-       "t": "Continue the trek.",
-       "s": "Continue the trek.",
-       "k": "leaveNailBeastArea",
-       "at": [
-        2334,
-        5021,
-        0
-       ],
-       "hl": {
-        "obj": [
-         38009
-        ]
-       }
-      },
+      {"t": "Use the long vine on the nearby branch.", "s": "Use the long vine on the nearby branch.", "at": [2093, 5015, 0], "hl": {"obj": [38004, 13845]}, "k": "useVineOnBranch"},
+      {"t": "Swing on the vine.", "s": "Swing on the vine.", "at": [2093, 5015, 0], "hl": {"obj": [38005, 13845]}, "k": "swingOnVine"},
+      {"t": "Continue the trek.", "s": "Continue the trek.", "at": [2091, 5024, 0], "hl": {"obj": [38008, 13832]}, "k": "leaveSwingArea"},
+      {"t": "Continue the trek.", "s": "Continue the trek.", "at": [2334, 5021, 0], "hl": {"obj": [38009, 13832]}, "k": "leaveNailBeastArea"},
       {
        "t": "Kill the nail beasts.",
        "s": "Kill the nail beasts.",
@@ -221717,36 +220579,8 @@
         ]
        }
       },
-      {
-       "t": "Continue the trek.",
-       "s": "Continue the trek.",
-       "k": "leaveBridgeArea",
-       "at": [
-        2103,
-        5038,
-        0
-       ],
-       "hl": {
-        "obj": [
-         38010
-        ]
-       }
-      },
-      {
-       "t": "Continue the trek.",
-       "s": "Continue the trek.",
-       "k": "leaveJuvinateArea",
-       "at": [
-        2397,
-        5023,
-        0
-       ],
-       "hl": {
-        "obj": [
-         38011
-        ]
-       }
-      },
+      {"t": "Continue the trek.", "s": "Continue the trek.", "at": [2103, 5038, 0], "hl": {"obj": [38010, 13832]}, "k": "leaveBridgeArea"},
+      {"t": "Continue the trek.", "s": "Continue the trek.", "at": [2397, 5023, 0], "hl": {"obj": [38011, 13832]}, "k": "leaveJuvinateArea"},
       {
        "t": "Kill the juvinates with the Ivandis Flail. Try to attack the one near Ivan before it can attack him.",
        "s": "Kill both juvinates with the Ivandis flail, the one near Ivan first.",
@@ -222757,21 +221591,7 @@
         ]
        }
       },
-      {
-       "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
-       "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
-       "k": "goDownToVertidaWithLogs",
-       "at": [
-        3605,
-        3215,
-        0
-       ],
-       "hl": {
-        "obj": [
-         32578
-        ]
-       }
-      },
+      {"t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.", "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.", "at": [3605, 3215, 0], "hl": {"obj": [32578, 32577]}, "k": "goDownToVertidaWithLogs"},
       {
        "t": "Go speak to Vertida in Old Man Ral's basement with the 8 Blisterwood logs.",
        "s": "Bring the 8 Blisterwood logs to Vertida in Old Man Ral's basement.",
@@ -228648,152 +227468,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -228824,21 +227518,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -228849,21 +227529,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -229034,152 +227700,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -229210,21 +227750,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -229235,21 +227761,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -229420,152 +227932,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -229596,21 +227982,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -229621,21 +227993,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -229806,152 +228164,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -229982,21 +228214,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -230007,21 +228225,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -230192,152 +228396,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -230368,21 +228446,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -230393,21 +228457,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -230578,152 +228628,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -230754,21 +228678,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -230779,21 +228689,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -230964,152 +228860,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -231140,21 +228910,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -231165,21 +228921,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -231350,152 +229092,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -231526,21 +229142,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -231551,21 +229153,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -231736,152 +229324,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -231912,21 +229374,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -231937,21 +229385,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -232122,152 +229556,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -232298,21 +229606,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -232323,21 +229617,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -232508,152 +229788,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -232684,21 +229838,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -232709,21 +229849,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -232894,152 +230020,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -233070,21 +230070,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -233095,21 +230081,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -233280,152 +230252,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -233456,21 +230302,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -233481,21 +230313,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -233666,152 +230484,26 @@
         ]
        }
       },
-      {
-       "t": "Search the barrel south of the room you fought the assassin.",
-       "s": "Search the barrel south of the room you fought the assassin.",
-       "k": "searchBarrel",
-       "at": [
-        2923,
-        10322,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46609
-        ]
-       }
-      },
-      {
-       "t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.",
-       "k": "openCentreGate",
-       "at": [
-        2924,
-        10329,
-        0
-       ]
-      },
+      {"t": "Search the barrel south of the room you fought the assassin.", "s": "Search the barrel south of the room you fought the assassin.", "at": [2923, 10322, 0], "hl": {"obj": [46609, 46690]}, "k": "searchBarrel"},
+      {"t": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "s": "Enter the centre room. Use the code \"BLOOD\" to unlock the gate.", "at": [2924, 10329, 0], "hl": {"obj": [46660]}, "k": "openCentreGate"},
       {
        "t": "Unlock the gate of the central room with the code BLOOD.",
        "s": "Unlock the gate of the central room with the code BLOOD.",
        "k": "solveCenterGate"
       },
-      {
-       "t": "Open the north chest using the code \"7402\".",
-       "s": "Open the north chest using the code \"7402\".",
-       "k": "openNorthChest",
-       "at": [
-        2919,
-        10331,
-        0
-       ]
-      },
+      {"t": "Open the north chest using the code \"7402\".", "s": "Open the north chest using the code \"7402\".", "at": [2919, 10331, 0], "hl": {"obj": [46680]}, "k": "openNorthChest"},
       {
        "t": "Open the north chest with the code 7402.",
        "s": "Open the north chest with the code 7402.",
        "k": "solveChestPuzzle"
       },
-      {
-       "t": "Get a tinderbox from the crate in the west of the central room.",
-       "s": "Get a tinderbox from the crate in the west of the central room.",
-       "has": "Tinderbox",
-       "k": "getTinderbox",
-       "at": [
-        2916,
-        10329,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46608
-        ]
-       }
-      },
-      {
-       "t": "Light the North West Brazier.",
-       "s": "Light the North West Brazier.",
-       "k": "lightNW",
-       "at": [
-        2916,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South East Brazier.",
-       "s": "Light the South East Brazier.",
-       "k": "lightSE",
-       "at": [
-        2922,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the North East Brazier.",
-       "s": "Light the North East Brazier.",
-       "k": "lightNE",
-       "at": [
-        2922,
-        10331,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Light the South West Brazier.",
-       "s": "Light the South West Brazier.",
-       "k": "lightSW",
-       "at": [
-        2916,
-        10325,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46614
-        ]
-       }
-      },
-      {
-       "t": "Open the western chest.",
-       "s": "Open the western chest.",
-       "k": "openWestChest",
-       "at": [
-        2916,
-        10327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46618
-        ]
-       }
-      },
-      {
-       "t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.",
-       "k": "openNorthGate",
-       "at": [
-        2916,
-        10338,
-        0
-       ]
-      },
+      {"t": "Get a tinderbox from the crate in the west of the central room.", "s": "Get a tinderbox from the crate in the west of the central room.", "has": "Tinderbox", "at": [2916, 10329, 0], "hl": {"obj": [46608, 46688]}, "k": "getTinderbox"},
+      {"t": "Light the North West Brazier.", "s": "Light the North West Brazier.", "at": [2916, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNW"},
+      {"t": "Light the South East Brazier.", "s": "Light the South East Brazier.", "at": [2922, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSE"},
+      {"t": "Light the North East Brazier.", "s": "Light the North East Brazier.", "at": [2922, 10331, 0], "hl": {"obj": [46614, 46691]}, "k": "lightNE"},
+      {"t": "Light the South West Brazier.", "s": "Light the South West Brazier.", "at": [2916, 10325, 0], "hl": {"obj": [46614, 46691]}, "k": "lightSW"},
+      {"t": "Open the western chest.", "s": "Open the western chest.", "at": [2916, 10327, 0], "hl": {"obj": [46618, 46680]}, "k": "openWestChest"},
+      {"t": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "s": "Open the north gate using the code LEFT - UP - LEFT - DOWN.", "at": [2916, 10338, 0], "hl": {"obj": [46660]}, "k": "openNorthGate"},
       {
        "t": "Use the handle on the lever mechanism",
        "s": "Use the handle on the lever mechanism",
@@ -233842,21 +230534,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the south west pillar in the room where you fought the assassin.",
-       "s": "Inspect the south-west pillar where you fought the assassin.",
-       "k": "inspectPillar",
-       "at": [
-        2924,
-        10346,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46613
-        ]
-       }
-      },
+      {"t": "Inspect the south west pillar in the room where you fought the assassin.", "s": "Inspect the south-west pillar where you fought the assassin.", "at": [2924, 10346, 0], "hl": {"obj": [46613, 46629]}, "k": "inspectPillar"},
       {
        "t": "Use the jewel shards on one another.",
        "s": "Use the jewel shards on one another.",
@@ -233867,21 +230545,7 @@
        "s": "Use the ancient jewel on the icy chest.",
        "k": "openIcyChest"
       },
-      {
-       "t": "Open the gate near the barrel you found the lever handle in.",
-       "s": "Open the gate near the barrel you found the lever handle in.",
-       "k": "openSouthGate",
-       "at": [
-        2918,
-        10321,
-        0
-       ],
-       "hl": {
-        "obj": [
-         46603
-        ]
-       }
-      },
+      {"t": "Open the gate near the barrel you found the lever handle in.", "s": "Open the gate near the barrel you found the lever handle in.", "at": [2918, 10321, 0], "hl": {"obj": [46603, 46660]}, "k": "openSouthGate"},
       {
        "t": "Resupply if you haven't already. Prepare yourself for a challenging fight then enter the crevice.",
        "s": "Resupply, then enter the crevice for the Strange Creature.",
@@ -240536,21 +237200,7 @@
         ]
        }
       },
-      {
-       "t": "Enter the Mourner HQ's basement.",
-       "s": "Enter the Mourner HQ's basement.",
-       "k": "mournerBattleGoDownTrapdoor",
-       "at": [
-        2542,
-        3327,
-        0
-       ],
-       "hl": {
-        "obj": [
-         35815
-        ]
-       }
-      },
+      {"t": "Enter the Mourner HQ's basement.", "s": "Enter the Mourner HQ's basement.", "at": [2542, 3327, 0], "hl": {"obj": [35815, 8783]}, "k": "mournerBattleGoDownTrapdoor"},
       {
        "t": "Kill the 11 mourners.",
        "s": "Kill the 11 mourners.",
@@ -248300,21 +244950,7 @@
        "s": "Search the waste-paper basket.",
        "k": "searchWasteBasket"
       },
-      {
-       "t": "Go up the stairs that appeared.",
-       "s": "Go up the stairs that appeared.",
-       "k": "climbUpHiddenStaircase",
-       "at": [
-        4173,
-        4956,
-        1
-       ],
-       "hl": {
-        "obj": [
-         53947
-        ]
-       }
-      },
+      {"t": "Go up the stairs that appeared.", "s": "Go up the stairs that appeared.", "at": [4173, 4956, 1], "hl": {"obj": [53947, 53948]}, "k": "climbUpHiddenStaircase"},
       {
        "t": "Go back downstairs.",
        "s": "Go back downstairs",
@@ -248490,21 +245126,7 @@
        "s": "Search the waste-paper basket.",
        "k": "searchWasteBasket"
       },
-      {
-       "t": "Go up the stairs that appeared.",
-       "s": "Go up the stairs that appeared.",
-       "k": "climbUpHiddenStaircase",
-       "at": [
-        4173,
-        4956,
-        1
-       ],
-       "hl": {
-        "obj": [
-         53947
-        ]
-       }
-      },
+      {"t": "Go up the stairs that appeared.", "s": "Go up the stairs that appeared.", "at": [4173, 4956, 1], "hl": {"obj": [53947, 53948]}, "k": "climbUpHiddenStaircase"},
       {
        "t": "Go back downstairs.",
        "s": "Go back downstairs",
@@ -248680,21 +245302,7 @@
        "s": "Search the waste-paper basket.",
        "k": "searchWasteBasket"
       },
-      {
-       "t": "Go up the stairs that appeared.",
-       "s": "Go up the stairs that appeared.",
-       "k": "climbUpHiddenStaircase",
-       "at": [
-        4173,
-        4956,
-        1
-       ],
-       "hl": {
-        "obj": [
-         53947
-        ]
-       }
-      },
+      {"t": "Go up the stairs that appeared.", "s": "Go up the stairs that appeared.", "at": [4173, 4956, 1], "hl": {"obj": [53947, 53948]}, "k": "climbUpHiddenStaircase"},
       {
        "t": "Go back downstairs.",
        "s": "Go back downstairs",
@@ -248885,21 +245493,7 @@
        "s": "Search the waste-paper basket.",
        "k": "searchWasteBasket"
       },
-      {
-       "t": "Go up the stairs that appeared.",
-       "s": "Go up the stairs that appeared.",
-       "k": "climbUpHiddenStaircase",
-       "at": [
-        4173,
-        4956,
-        1
-       ],
-       "hl": {
-        "obj": [
-         53947
-        ]
-       }
-      },
+      {"t": "Go up the stairs that appeared.", "s": "Go up the stairs that appeared.", "at": [4173, 4956, 1], "hl": {"obj": [53947, 53948]}, "k": "climbUpHiddenStaircase"},
       {
        "t": "Take the second pair of notes from the bed chest.",
        "s": "Take the second pair of notes from the bed chest.",
@@ -249105,21 +245699,7 @@
         ]
        }
       },
-      {
-       "t": "Go up the stairs that appeared.",
-       "s": "Go up the stairs that appeared.",
-       "k": "climbUpHiddenStaircase",
-       "at": [
-        4173,
-        4956,
-        1
-       ],
-       "hl": {
-        "obj": [
-         53947
-        ]
-       }
-      },
+      {"t": "Go up the stairs that appeared.", "s": "Go up the stairs that appeared.", "at": [4173, 4956, 1], "hl": {"obj": [53947, 53948]}, "k": "climbUpHiddenStaircase"},
       {
        "t": "Take the second pair of notes from the bed chest.",
        "s": "Take the second pair of notes from the bed chest.",
@@ -250972,81 +247552,11 @@
         ]
        }
       },
-      {
-       "t": "Search the remains to the north-east for a spade.",
-       "s": "Search the remains to the north-east for a spade.",
-       "k": "searchRemainsForSpade",
-       "at": [
-        4070,
-        4605,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53810
-        ]
-       }
-      },
-      {
-       "t": "Search the remains in the middle of the area for a hammer and chisel.",
-       "s": "Search the remains in the middle of the area for a hammer and chisel.",
-       "k": "searchRemainsForHammerAndChisel",
-       "at": [
-        4067,
-        4600,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53809
-        ]
-       }
-      },
-      {
-       "t": "Use a chisel on the south-east brazier.",
-       "s": "Use a chisel on the south-east brazier.",
-       "k": "useChiselOnWaterBrazier",
-       "at": [
-        4073,
-        4588,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53820
-        ]
-       }
-      },
-      {
-       "t": "Use a chisel on the south-west brazier.",
-       "s": "Use a chisel on the south-west brazier.",
-       "k": "useChiselOnAirBrazier",
-       "at": [
-        4053,
-        4589,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53819
-        ]
-       }
-      },
-      {
-       "t": "Use a chisel on the north-west brazier.",
-       "s": "Use a chisel on the north-west brazier.",
-       "k": "useChiselOnEarthBrazier",
-       "at": [
-        4056,
-        4602,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53732
-        ]
-       }
-      },
+      {"t": "Search the remains to the north-east for a spade.", "s": "Search the remains to the north-east for a spade.", "at": [4070, 4605, 0], "hl": {"obj": [53810, 53812]}, "k": "searchRemainsForSpade"},
+      {"t": "Search the remains in the middle of the area for a hammer and chisel.", "s": "Search the remains in the middle of the area for a hammer and chisel.", "at": [4067, 4600, 0], "hl": {"obj": [53809, 53811]}, "k": "searchRemainsForHammerAndChisel"},
+      {"t": "Use a chisel on the south-east brazier.", "s": "Use a chisel on the south-east brazier.", "at": [4073, 4588, 0], "hl": {"obj": [53820, 53726]}, "k": "useChiselOnWaterBrazier"},
+      {"t": "Use a chisel on the south-west brazier.", "s": "Use a chisel on the south-west brazier.", "at": [4053, 4589, 0], "hl": {"obj": [53819, 53726]}, "k": "useChiselOnAirBrazier"},
+      {"t": "Use a chisel on the north-west brazier.", "s": "Use a chisel on the north-west brazier.", "at": [4056, 4602, 0], "hl": {"obj": [53732, 53734]}, "k": "useChiselOnEarthBrazier"},
       {
        "t": "Use a spade on the rocks in the north-west of the area.",
        "s": "Use a spade on the rocks in the north-west of the area.",
@@ -251062,21 +247572,7 @@
         ]
        }
       },
-      {
-       "t": "Use a chisel on the brazier in the north-east of the area.",
-       "s": "Use a chisel on the brazier in the north-east of the area.",
-       "k": "useChiselOnFireBrazier",
-       "at": [
-        4072,
-        4604,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53728
-        ]
-       }
-      },
+      {"t": "Use a chisel on the brazier in the north-east of the area.", "s": "Use a chisel on the brazier in the north-east of the area.", "at": [4072, 4604, 0], "hl": {"obj": [53728, 53730]}, "k": "useChiselOnFireBrazier"},
       {
        "t": "Use a spade on the rocks in the north-east of the area.",
        "s": "Use a spade on the rocks in the north-east of the area.",
@@ -251272,21 +247768,7 @@
         ]
        }
       },
-      {
-       "t": "Use the water block on the recess.",
-       "s": "Use the water block on the recess.",
-       "k": "useWaterBlockOnRecess",
-       "at": [
-        4137,
-        5071,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53627
-        ]
-       }
-      },
+      {"t": "Use the water block on the recess.", "s": "Use the water block on the recess.", "at": [4137, 5071, 0], "hl": {"obj": [53627, 53628]}, "k": "useWaterBlockOnRecess"},
       {
        "t": "Enter the middle cavity.",
        "s": "Enter the middle cavity.",
@@ -251302,21 +247784,7 @@
         ]
        }
       },
-      {
-       "t": "Use the earth block on the recess.",
-       "s": "Use the earth block on the recess.",
-       "k": "useEarthBlockOnRecess",
-       "at": [
-        4147,
-        5094,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53625
-        ]
-       }
-      },
+      {"t": "Use the earth block on the recess.", "s": "Use the earth block on the recess.", "at": [4147, 5094, 0], "hl": {"obj": [53625, 53626]}, "k": "useEarthBlockOnRecess"},
       {
        "t": "Enter the western cavity.",
        "s": "Enter the western cavity.",
@@ -251332,21 +247800,7 @@
         ]
        }
       },
-      {
-       "t": "Use the air block on the recess.",
-       "s": "Use the air block on the recess.",
-       "k": "useAirBlockOnRecess",
-       "at": [
-        4113,
-        5098,
-        0
-       ],
-       "hl": {
-        "obj": [
-         53629
-        ]
-       }
-      },
+      {"t": "Use the air block on the recess.", "s": "Use the air block on the recess.", "at": [4113, 5098, 0], "hl": {"obj": [53629, 53630]}, "k": "useAirBlockOnRecess"},
       {
        "t": "Use the fire block on the recessed block just to the south, in the skeleton's mouth.",
        "s": "Use the fire block on the block to the south, in the skeleton's mouth.",
@@ -251392,21 +247846,7 @@
         ]
        }
       },
-      {
-       "t": "Inspect the stone cube.",
-       "s": "Inspect the stone cube.",
-       "k": "touchCube",
-       "at": [
-        4063,
-        4552,
-        2
-       ],
-       "hl": {
-        "obj": [
-         53693
-        ]
-       }
-      }
+      {"t": "Inspect the stone cube.", "s": "Inspect the stone cube.", "at": [4063, 4552, 2], "hl": {"obj": [53693, 53677]}, "k": "touchCube"}
      ]
     },
     {
@@ -253999,21 +250439,7 @@
        "s": "Click the lights in the right order",
        "k": "perseriyaSteps.growthPuzzle"
       },
-      {
-       "t": "Enter the south-east room via the southern corridor.",
-       "k": "perseriyaSteps.enterBoatRoom1",
-       "at": [
-        2220,
-        6402,
-        0
-       ],
-       "hl": {
-        "obj": [
-         49418
-        ]
-       },
-       "s": "Enter the south-east room via the southern corridor."
-      },
+      {"t": "Enter the south-east room via the southern corridor.", "at": [2220, 6402, 0], "hl": {"obj": [49418, 49419]}, "s": "Enter the south-east room via the southern corridor.", "k": "perseriyaSteps.enterBoatRoom1"},
       {
        "t": "Head to the south-east room via the blue neural transmitter.",
        "k": "perseriyaSteps.returnThroughBlueNeuralTeleporter",
@@ -254296,21 +250722,7 @@
         0
        ]
       },
-      {
-       "t": "Enter the boat room to the north-east.",
-       "k": "perseriyaSteps.enterBoatRoom2",
-       "at": [
-        1771,
-        6459,
-        0
-       ],
-       "hl": {
-        "obj": [
-         49418
-        ]
-       },
-       "s": "Enter the boat room to the north-east."
-      },
+      {"t": "Enter the boat room to the north-east.", "at": [1771, 6459, 0], "hl": {"obj": [49418, 49419]}, "s": "Enter the boat room to the north-east.", "k": "perseriyaSteps.enterBoatRoom2"},
       {
        "t": "Search the skeleton in the south-east for a slimy key.",
        "k": "perseriyaSteps.getSlimyKey",
@@ -254529,21 +250941,7 @@
        ]
       },
       {"t": "Repair the 3 radiant veins with radiant fibre.", "k": "perseriyaSteps.repairRadiantVeins", "s": "Repair the 3 radiant veins with radiant fibre.", "hl": {"obj": [49536]}},
-      {
-       "t": "Enter the boat room in the north-east.",
-       "k": "perseriyaSteps.enterBoatRoom3",
-       "at": [
-        1899,
-        6456,
-        0
-       ],
-       "hl": {
-        "obj": [
-         49418
-        ]
-       },
-       "s": "Enter the boat room in the north-east."
-      },
+      {"t": "Enter the boat room in the north-east.", "at": [1899, 6456, 0], "hl": {"obj": [49418, 49419]}, "s": "Enter the boat room in the north-east.", "k": "perseriyaSteps.enterBoatRoom3"},
       {
        "t": "Return back through the green portal to the south.",
        "k": "perseriyaSteps.returnThroughGreenPortal",
@@ -255500,16 +251898,7 @@
         0
        ]
       },
-      {
-       "t": "Unlock the door inside the furnace building. Next to the shadow blocker the lost souls leave you alone.",
-       "s": "Unlock the door inside the furnace building",
-       "k": "whispererSteps.unlockDoor",
-       "at": [
-        2350,
-        6360,
-        0
-       ]
-      },
+      {"t": "Unlock the door inside the furnace building. Next to the shadow blocker the lost souls leave you alone.", "s": "Unlock the door inside the furnace building", "at": [2350, 6360, 0], "hl": {"obj": [48289]}, "k": "whispererSteps.unlockDoor"},
       {
        "t": "Take the basic shadow torch schematic.",
        "k": "whispererSteps.takeShadowTorchSchematic",
@@ -255672,16 +252061,7 @@
        ],
        "s": "Enter the puddle south-east of Ketla."
       },
-      {
-       "t": "Open the pub's doors.",
-       "k": "whispererSteps.openPubDoor",
-       "at": [
-        2385,
-        6427,
-        0
-       ],
-       "s": "Open the pub's doors."
-      },
+      {"t": "Open the pub's doors.", "at": [2385, 6427, 0], "s": "Open the pub's doors.", "hl": {"obj": [48289]}, "k": "whispererSteps.openPubDoor"},
       {
        "t": "Take the superior torch schematic.",
        "k": "whispererSteps.takeSuperiorTorchSchematic",
@@ -255692,16 +252072,7 @@
        ],
        "s": "Take the superior torch schematic."
       },
-      {
-       "t": "Enter the pub and claim the superior torch schematic.",
-       "k": "whispererSteps.enterPubRealWorld",
-       "at": [
-        2641,
-        6427,
-        0
-       ],
-       "s": "Enter the pub and claim the superior torch schematic."
-      },
+      {"t": "Enter the pub and claim the superior torch schematic.", "at": [2641, 6427, 0], "s": "Enter the pub and claim the superior torch schematic.", "hl": {"obj": [48289]}, "k": "whispererSteps.enterPubRealWorld"},
       {
        "t": "Take the superior torch schematic.",
        "k": "whispererSteps.takeSuperiorTorchSchematicRealWorld",
@@ -255857,37 +252228,10 @@
        ],
        "s": "Enter the puddle on the Plaza."
       },
-      {
-       "t": "Run to the chest in the Shadow Realm and light the 4 braziers near it. The revitalising idol restores your sanity.",
-       "s": "Light the 4 braziers near the chest in the Shadow Realm",
-       "k": "whispererSteps.lightBraziers",
-       "at": [
-        2319,
-        6448,
-        0
-       ]
-      },
+      {"t": "Run to the chest in the Shadow Realm and light the 4 braziers near it. The revitalising idol restores your sanity.", "s": "Light the 4 braziers near the chest in the Shadow Realm", "at": [2319, 6448, 0], "hl": {"obj": [48252]}, "k": "whispererSteps.lightBraziers"},
       {"t": "Restore sanity with the revitalizing idol.", "k": "whispererSteps.restoreSanity", "s": "Restore sanity with the revitalizing idol.", "hl": {"item": ["Revitalising idol"]}},
-      {
-       "t": "Open the chest in the palace.",
-       "k": "whispererSteps.openFinalChest",
-       "at": [
-        2316,
-        6450,
-        0
-       ],
-       "s": "Open the chest in the palace."
-      },
-      {
-       "t": "Open the chest in the palace.",
-       "k": "whispererSteps.openFinalChestRealWorld",
-       "at": [
-        2572,
-        6450,
-        0
-       ],
-       "s": "Open the chest in the palace."
-      },
+      {"t": "Open the chest in the palace.", "at": [2316, 6450, 0], "s": "Open the chest in the palace.", "hl": {"obj": [48227]}, "k": "whispererSteps.openFinalChest"},
+      {"t": "Open the chest in the palace.", "at": [2572, 6450, 0], "s": "Open the chest in the palace.", "hl": {"obj": [48223]}, "k": "whispererSteps.openFinalChestRealWorld"},
       {
        "t": "Activate the blackstone fragment to leave the Shadow Realm.",
        "k": "whispererSteps.activateBlackstoneFragment7",
@@ -256008,26 +252352,8 @@
        ],
        "s": "Enter the puddle south-east of Ketla again."
       },
-      {
-       "t": "Open the chest in the square building.",
-       "k": "whispererSteps.openRedChest",
-       "at": [
-        2392,
-        6405,
-        0
-       ],
-       "s": "Open the chest in the square building."
-      },
-      {
-       "t": "Open the chest in the square building.",
-       "k": "whispererSteps.openRedChestRealWorld",
-       "at": [
-        2648,
-        6405,
-        0
-       ],
-       "s": "Open the chest in the square building."
-      },
+      {"t": "Open the chest in the square building.", "at": [2392, 6405, 0], "s": "Open the chest in the square building.", "hl": {"obj": [48224]}, "k": "whispererSteps.openRedChest"},
+      {"t": "Open the chest in the square building.", "at": [2648, 6405, 0], "s": "Open the chest in the square building.", "hl": {"obj": [48220]}, "k": "whispererSteps.openRedChestRealWorld"},
       {
        "t": "Activate the blackstone fragment to leave the Shadow Realm.",
        "k": "whispererSteps.activateBlackstoneFragment10",
@@ -256053,31 +252379,13 @@
        ],
        "s": "Destroy the tentacles outside the small house to the south."
       },
-      {
-       "t": "Open the chest in the small house to the south.",
-       "k": "whispererSteps.openGreenChest",
-       "at": [
-        2354,
-        6339,
-        0
-       ],
-       "s": "Open the chest in the small house to the south."
-      },
+      {"t": "Open the chest in the small house to the south.", "at": [2354, 6339, 0], "s": "Open the chest in the small house to the south.", "hl": {"obj": [48224]}, "k": "whispererSteps.openGreenChest"},
       {
        "t": "Activate the blackstone fragment to leave the Shadow Realm.",
        "k": "whispererSteps.activateBlackstoneFragment11",
        "s": "Activate the blackstone fragment to leave the Shadow Realm."
       },
-      {
-       "t": "Open the chest in the small house to the south.",
-       "k": "whispererSteps.openGreenChestRealWorld",
-       "at": [
-        2610,
-        6339,
-        0
-       ],
-       "s": "Open the chest in the small house to the south."
-      },
+      {"t": "Open the chest in the small house to the south.", "at": [2610, 6339, 0], "s": "Open the chest in the small house to the south.", "hl": {"obj": [48220]}, "k": "whispererSteps.openGreenChestRealWorld"},
       {
        "t": "Use one icon segment on the other.",
        "k": "whispererSteps.makeIcon",
@@ -260455,21 +256763,7 @@
     {
      "at": 82,
      "do": [
-      {
-       "t": "Leave Castle Drakan.",
-       "s": "Leave Castle Drakan.",
-       "k": "leaveCastleDrakan",
-       "at": [
-        2332,
-        7370,
-        0
-       ],
-       "hl": {
-        "obj": [
-         61595
-        ]
-       }
-      }
+      {"t": "Leave Castle Drakan.", "s": "Leave Castle Drakan.", "at": [2332, 7370, 0], "hl": {"obj": [61595, 61594]}, "k": "leaveCastleDrakan"}
      ]
     },
     {
@@ -261245,21 +257539,7 @@
         ]
        }
       },
-      {
-       "t": "Swing across the water.",
-       "s": "Swing across the water.",
-       "k": "sotfa6SwingAcrossWater",
-       "at": [
-        3040,
-        7894,
-        0
-       ],
-       "hl": {
-        "obj": [
-         61949
-        ]
-       }
-      }
+      {"t": "Swing across the water.", "s": "Swing across the water.", "at": [3040, 7894, 0], "hl": {"obj": [61949, 61950]}, "k": "sotfa6SwingAcrossWater"}
      ]
     },
     {

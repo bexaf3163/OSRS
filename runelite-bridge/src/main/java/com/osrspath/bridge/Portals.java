@@ -61,6 +61,20 @@ final class Portals
 				: from == 0 && to == 2 ? "Way down" : from == 2 && to == 0 ? "Way up" : from == 0 ? "Way in" : to == 0 ? "Way out" : "Way through";
 			return action == null || action.isEmpty() ? way : way + ": " + action;
 		}
+
+		/** The object of the way: its number nearby, or its name on the spot, because the game gives stairs new numbers. */
+		boolean isObject(int objectId, String name, int ox, int oy, int oplane, boolean instance)
+		{
+			int d = Math.max(Math.abs(ox - x), Math.abs(oy - y));
+			return (id > 0 && id == objectId && (instance || d <= 5)) || (d <= 2 && oplane == plane && isCalled(name));
+		}
+
+		/** "Climb-down Ladder", "Travel Waydar": whether the words after the action are this name. */
+		boolean isCalled(String name)
+		{
+			int space = action == null ? -1 : action.indexOf(' ');
+			return name != null && space > 0 && ActiveTarget.nameKey(name).equals(ActiveTarget.nameKey(action.substring(space + 1)));
+		}
 	}
 
 	private static volatile List<Portal> loaded;
