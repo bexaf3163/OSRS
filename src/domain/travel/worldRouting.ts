@@ -230,6 +230,11 @@ const MAX_CORNERS = 120;
 /** A longer jump is a ladder or a tunnel: the arrow leads to it, and the way goes on from its other end. */
 const JUMP = 12;
 
+const near = (a: { x: number; y: number }, b: { x: number; y: number }, reach: number): boolean => Math.abs(a.x - b.x) <= reach && Math.abs(a.y - b.y) <= reach;
+/** A place where a monster attacks players up to twice its level. */
+export interface Foe { x: number; y: number; level: number; name: string }
+/** The monsters a walk passes, strongest first, and the steps left after the last of them. */
+export interface FoesOnWalk { text: string; left: number }
 /** A monster notices a player this near. At an end of the walk it cannot be avoided. */
 const NOTICE = 4, AT_THE_END = 8;
 /** The way around monsters may be this much longer. */
@@ -254,7 +259,6 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
   };
   let tiles = search();
   if (!tiles) return null;
-  const near = (a: { x: number; y: number }, b: { x: number; y: number }, reach: number) => Math.abs(a.x - b.x) <= reach && Math.abs(a.y - b.y) <= reach;
   const noticed = new Set(foes.filter(foe => !near(foe, from, AT_THE_END) && !near(foe, to, AT_THE_END)).flatMap(foe => {
     const out: number[] = [];
     for (let x = foe.x - NOTICE; x <= foe.x + NOTICE; x++) for (let y = foe.y - NOTICE; y <= foe.y + NOTICE; y++) out.push(topology.index(x, y));
@@ -283,6 +287,22 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
     if (i + 1 === walk.length || !clear(corners[corners.length - 1], walk[i + 1])) corners.push(walk[i]);
   }
   return corners;
+}
+
+/** The monsters beside a walk that the way around could not avoid; null for none. Those at its ends are no surprise. */
+export function foesOnWalk(corners: readonly WorldPoint[], to: WorldPoint, foes: readonly Foe[]): FoesOnWalk | null {
+  const passing = foes.filter(foe => !near(foe, corners[0], AT_THE_END) && !near(foe, to, AT_THE_END)), met = new Map<string, number>();
+  let steps = 0, last = 0;
+  for (let i = 1; i < corners.length; i++) {
+    const a = corners[i - 1], b = corners[i], n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    for (let k = 1; k <= n; k++) {
+      const at = { x: a.x + Math.round((b.x - a.x) * k / n), y: a.y + Math.round((b.y - a.y) * k / n) };
+      steps++;
+      for (const foe of passing) if (near(foe, at, NOTICE)) { met.set(foe.name, Math.max(foe.level, met.get(foe.name) ?? 0)); last = steps; }
+    }
+  }
+  if (!met.size) return null;
+  return { text: [...met].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([name, level]) => `${name} (level ${level})`).join(', '), left: steps - last };
 }
 
 /** Real steps between the way in of a spot and its bank; null in a dungeon or where no walk is known. The stairs to the bank are not counted. */

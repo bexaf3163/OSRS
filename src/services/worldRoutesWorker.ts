@@ -1,22 +1,26 @@
 import { worldRoutingJson } from '../data/worldRouting';
 import { placeRoutes } from '../domain/travel/entrances';
 import { isOverworld } from '../domain/travel/instances';
-import { apartOnFoot, walkCorners, walkingMap } from '../domain/travel/worldRouting';
+import { apartOnFoot, foesOnWalk, walkCorners, walkingMap, type Foe } from '../domain/travel/worldRouting';
 import type { RouteBatch, RouteRequest } from './worldRoutes';
 
 const topology = walkingMap(worldRoutingJson);
 /** Caves and separate areas: only the arrow's walk needs them, so they are unpacked with its first question down there. */
 let below: typeof topology | undefined;
 /** Monsters attack players up to twice their level (npm run build-hostiles). */
-const FOES = Object.entries(worldRoutingJson.hostiles).flatMap(([level, at]) => at.flatMap((x, i) => (i % 2 ? [] : [{ x, y: at[i + 1], level: Number(level) }])));
+const FOES = Object.entries(worldRoutingJson.hostiles as Record<string, number[]>).flatMap(([key, at]) => {
+  const [, level, name] = /^(\d+) (.*)$/.exec(key)!;
+  return at.flatMap((x, i): Foe[] => (i % 2 ? [] : [{ x, y: at[i + 1], level: Number(level), name }]));
+});
 // Bounded geometry cache has no player facts, balances or conditional transport access.
 const cache = new Map<string, RouteBatch['routes']>();
 self.addEventListener('message', async (event: MessageEvent<RouteRequest>) => {
-  const { id, scope, from, targets, corners, level } = event.data;
+  const { id, scope, from, targets, corners: line, level } = event.data;
   try {
-    if (corners) {
+    if (line) {
       const map = await (isOverworld(from) ? topology : below ??= walkingMap({ ...worldRoutingJson.below, source: worldRoutingJson.source }));
-      self.postMessage({ id, result: { scope, from, targets, routes: [], corners: walkCorners(map, from, targets[0], isOverworld(from) && level ? FOES.filter(foe => level <= foe.level * 2) : []), apart: apartOnFoot(map, from, targets[0]) } satisfies RouteBatch });
+      const foes = isOverworld(from) && level ? FOES.filter(foe => level <= foe.level * 2) : [], corners = walkCorners(map, from, targets[0], foes);
+      self.postMessage({ id, result: { scope, from, targets, routes: [], corners, apart: apartOnFoot(map, from, targets[0]), foes: corners ? foesOnWalk(corners, targets[0], foes) : null } satisfies RouteBatch });
       return;
     }
     const key = JSON.stringify([from, targets]);

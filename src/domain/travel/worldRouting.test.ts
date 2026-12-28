@@ -4,7 +4,7 @@ import { allSteps, majorLocationsJson, processingJson, questStagesJson, skilling
 import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
 import { TRANSPORT } from './network';
 import { worldRoutingJson } from '../../data/worldRouting';
-import { apartOnFoot, bankTable, bankWalks, caveRooms, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
+import { apartOnFoot, bankTable, bankWalks, caveRooms, foesOnWalk, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 /** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
@@ -48,6 +48,10 @@ describe('walking on the map', () => {
     const straight = [point(10, 10), point(50, 10)];
     expect(walkCorners(drawn(field(60, 9)), point(10, 4), point(50, 4), [{ x: 30, y: 4 }])).toEqual([point(10, 4), point(50, 4)]);
     expect(walkCorners(open, point(10, 10), point(33, 10), [foe])).toEqual([point(10, 10), point(33, 10)]);
+    // Without a way around the walk names them, until they are behind.
+    const wolf = { x: 30, y: 4, level: 25, name: 'White wolf' };
+    expect(foesOnWalk([point(10, 4), point(50, 4)], point(50, 4), [wolf, { ...wolf, level: 38 }, { ...wolf, x: 12, name: 'Bear' }])).toEqual({ text: 'White wolf (level 38)', left: 16 });
+    expect(foesOnWalk(around, point(50, 10), [{ ...wolf, y: 10 }])).toBeNull();
     // The next walk starts with every tile open again.
     expect(walkCorners(open, point(10, 10), point(50, 10))).toEqual(straight);
   });

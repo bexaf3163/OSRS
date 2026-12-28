@@ -43,6 +43,16 @@ public class WalkLineTest
 	}
 
 	@Test
+	public void theWarningEndsBehindTheMonsters()
+	{
+		WalkLine w = new Gson().fromJson("{\"to\":{\"x\":3100,\"y\":3000,\"plane\":0},\"way\":\"3000,3000,0 3100,3000,0\",\"foes\":\"White wolf (level 25)\",\"foesLeft\":40}", WalkLine.class);
+		assertNull(w.problem());
+		assertTrue(w.foesAhead(new net.runelite.api.coords.WorldPoint(3010, 3000, 0)));
+		assertFalse("behind them", w.foesAhead(new net.runelite.api.coords.WorldPoint(3065, 3000, 0)));
+		assertFalse("off the walk", w.foesAhead(new net.runelite.api.coords.WorldPoint(3010, 3100, 0)));
+	}
+
+	@Test
 	public void noWalkIsAnAnswerToo()
 	{
 		WalkLine none = walk("");

@@ -1,4 +1,4 @@
-// Writes `hostiles` into worldRouting.json: the surface tiles where monsters attack a passing player, by combat level.
+// Writes `hostiles` into worldRouting.json: the surface tiles where monsters attack a passing player, by level and name.
 // A monster attacks players up to twice its level, so the walk in the game goes around the ones that attack this player
 // (walkCorners). Source: the OSRS Wiki's monster table and the {{LocLine}}s of its articles. Run: npm run build-hostiles.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ for (const row of await bucket("bucket('infobox_monster').select('page_name','co
   const { page_name: page, combat_level: level, is_aggressive: aggressive } = row as { page_name: string; combat_level?: number; is_aggressive?: string };
   if (/^yes\s*$/i.test(aggressive ?? '') && level && level >= MIN_LEVEL && !/deadman|historical|league|beta/i.test(page)) levels.set(page, [...(levels.get(page) ?? []), level]);
 }
-const marks = new Map<string, number>();
+const marks = new Map<string, { level: number; name: string }>();
 for (const [page, text] of await wikitexts([...levels.keys()])) for (const line of templates(text, 'LocLine')) {
   const plane = num(line.plane) ?? 0, map = num(line.mapID ?? line.mapid) ?? 0, own = levels.get(page) ?? [];
   if (plane || map > 0) continue;
@@ -23,13 +23,13 @@ for (const [page, text] of await wikitexts([...levels.keys()])) for (const line 
   const level = Math.max(...(here.length ? here : own));
   for (const { x, y } of pointsOf(line, 0)) if (y < 4200) {
     const key = `${Math.round(x / GRID) * GRID},${Math.round(y / GRID) * GRID}`;
-    marks.set(key, Math.max(level, marks.get(key) ?? 0));
+    if (level > (marks.get(key)?.level ?? 0)) marks.set(key, { level, name: page.replace(/ \(.*\)$/, '') });
   }
 }
 const file = `${fileURLToPath(new URL('../..', import.meta.url))}src/data/generated/worldRouting.json`;
-const world = JSON.parse(readFileSync(file, 'utf8')), byLevel: Record<string, number[]> = {};
-for (const [key, level] of [...marks].sort()) (byLevel[level] ??= []).push(...key.split(',').map(Number));
+const world = JSON.parse(readFileSync(file, 'utf8')), byName: Record<string, number[]> = {};
+for (const [key, { level, name }] of [...marks].sort(([a], [b]) => (a < b ? -1 : 1))) (byName[`${level} ${name}`] ??= []).push(...key.split(',').map(Number));
 world.source.monsters = 'OSRS Wiki: https://oldschool.runescape.wiki/w/Bucket:Infobox_monster and the LocLines of the articles';
-world.hostiles = byLevel;
+world.hostiles = byName;
 writeFileSync(file, `${JSON.stringify(world)}\n`);
-console.log(`${levels.size} monsters attack, ${marks.size} marks, ${JSON.stringify(byLevel).length} bytes`);
+console.log(`${levels.size} monsters attack, ${marks.size} marks, ${JSON.stringify(byName).length} bytes`);

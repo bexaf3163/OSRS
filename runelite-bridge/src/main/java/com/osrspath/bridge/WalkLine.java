@@ -18,16 +18,26 @@ class WalkLine
 	private String way;
 	/** No passage joins the player's cave and the place's (since 2.339.0). */
 	private boolean apart;
+	/** "White wolf (level 25)": monsters that attack this player and that no way around avoids (since 2.341.0); null for none. */
+	private String foes;
+	/** The steps left when the last of them is behind. */
+	private int foesLeft;
 	private transient int[][] bends;
 
 	String problem()
 	{
-		if (to == null || way == null)
+		if (to == null || way == null || ActiveTarget.tooLong(foes))
 		{
 			return "invalid walk";
 		}
 		bends = way.isEmpty() ? null : QuestWay.parse(way);
 		return bends == null && !way.isEmpty() ? "invalid walk" : null;
+	}
+
+	/** Whether the player still has them ahead, on the walk. */
+	boolean foesAhead(net.runelite.api.coords.WorldPoint at)
+	{
+		return foes != null && bends != null && QuestWay.left(bends, at.getX(), at.getY(), at.getPlane()) > foesLeft;
 	}
 
 	boolean leadsTo(int x, int y)

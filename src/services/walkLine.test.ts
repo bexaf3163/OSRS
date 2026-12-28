@@ -9,11 +9,11 @@ const transport = () => ({ request: vi.fn(async () => ({ ok: true, status: 200 }
 
 describe('the walk line of the game', () => {
   it('answers the plugin with the bends of the walk', async () => {
-    request.mockResolvedValue({ corners: [from, { x: 3230, y: 3230, plane: 0 }, to] });
+    request.mockResolvedValue({ corners: [from, { x: 3230, y: 3230, plane: 0 }, to], foes: { text: 'White wolf (level 25)', left: 40 } });
     const t = transport();
     await answerWalk({ from, to, level: 3 }, t as never);
     expect(request).toHaveBeenCalledWith(expect.anything(), from, [to], 'corners', 3);
-    expect(t.request).toHaveBeenCalledWith('POST', '/walk', { to, way: '3222,3218,0 3230,3230,0 3213,3424,0' });
+    expect(t.request).toHaveBeenCalledWith('POST', '/walk', { to, way: '3222,3218,0 3230,3230,0 3213,3424,0', foes: 'White wolf (level 25)', foesLeft: 40 });
   });
   it('says so when no walk is known, and stays silent on a bad or replaced question', async () => {
     const t = transport();

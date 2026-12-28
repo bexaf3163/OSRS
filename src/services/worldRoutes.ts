@@ -1,9 +1,9 @@
 // Shared asynchronous route service. Static topology work stays off the renderer thread.
 import type { DecisionScope } from '../domain/planning/contracts';
 import type { WorldPoint } from '../domain/player/playerState';
-import type { WalkRoute } from '../domain/travel/worldRouting';
+import type { FoesOnWalk, WalkRoute } from '../domain/travel/worldRouting';
 
-export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null; /** No passage joins the two. */ apart?: boolean }
+export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; routes: readonly WalkRoute[]; /** The bends of the walk to the first target, when asked for. */ corners?: readonly WorldPoint[] | null; /** No passage joins the two. */ apart?: boolean; /** Monsters the walk cannot avoid. */ foes?: FoesOnWalk | null }
 export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[]; corners?: true; /** The player's combat level, for the monsters that would attack. */ level?: number }
 type Reply = { id: number; result: RouteBatch | null };
 const TIMEOUT_MS = 15_000;

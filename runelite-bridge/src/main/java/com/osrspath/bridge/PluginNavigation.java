@@ -344,6 +344,14 @@ final class PluginNavigation
 		return null;
 	}
 
+	/** Monsters that attack on the way and that no way around avoids ("On the way: White wolf (level 25)"); null once they are behind. */
+	private String foesAhead()
+	{
+		Player me = plugin.client.getLocalPlayer();
+		WorldPoint nav = walk == null || walk.getFoes() == null || me == null || !plugin.config.dangerRadar() ? null : navTarget();
+		return nav == null || !walk.leadsTo(nav.getX(), nav.getY()) || !walk.foesAhead(me.getWorldLocation()) ? null : "On the way: " + walk.getFoes();
+	}
+
 	/** The way of the card's line near the player, tile by tile (null breaks it), and its next bend. Counted when the tile or the line changes. */
 	void followWay()
 	{
@@ -749,7 +757,7 @@ final class PluginNavigation
 			pace = plugin.pacing.hudLine(s);
 			paceGood = s.isAlmost() || s.isDone();
 		}
-		String dangerText = dangerShown ? plugin.danger.getZone().hudText() : null;
+		String dangerText = dangerShown ? plugin.danger.getZone().hudText() : foesAhead();
 		boolean inside = plugin.danger.getLevel() == DangerRadar.Level.INSIDE;
 		int hp = plugin.client.getGameState() == GameState.LOGGED_IN ? plugin.client.getBoostedSkillLevel(Skill.HITPOINTS) : 0;
 		int hpMax = plugin.client.getGameState() == GameState.LOGGED_IN ? plugin.client.getRealSkillLevel(Skill.HITPOINTS) : 0;
