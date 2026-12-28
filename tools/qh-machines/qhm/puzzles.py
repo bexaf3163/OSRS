@@ -178,6 +178,7 @@ def rules(lines):
 
 DT2, BLOOD_MOON = 'Desert Treasure II - The Fallen Empire', 'The Blood Moon Rises'
 GOLD_DOOR = 'grid 420 147.4 ' + '1' * 25 + ' 5'
+ORBS = 'text 218.3 Charge Water Orb|Charge Air Orb|Charge Earth Orb|Charge Fire Orb'
 PUZZLES = {
     ("Icthlarin's Little Helper", 'solveDoorPuzzle'): GOLD_DOOR,
     ("Icthlarin's Little Helper", 'solvePuzzleAgain'): GOLD_DOOR,
@@ -221,6 +222,17 @@ PUZZLES = {
     (BLOOD_MOON, 'castleDrakan.ggkpSolveLockboxPuzzlePW'): rules(lock_dials(2, 3, 7)),
     (BLOOD_MOON, 'castleDrakan.ggkpSolveDoorPuzzlePW'): rules(lock_dials(1, 1, 1, 3, 0)),
     (BLOOD_MOON, 'boltCutterShedCombinationLockPW'): rules(lock_dials(8, 2, 9, 1, 2)),
+    ("Legends' Quest", 'useSpellOnDoor'): ORBS,
+    ("Legends' Quest", 'useSpellOnDoorHolyForce'): ORBS,
+    ('While Guthix Sleeps', 'castChargedOrbOnTile'): ORBS,
+    ('While Guthix Sleeps', 'contactCyrisus'): 'text 218.3 NPC Contact',
+    ('While Guthix Sleeps', 'contactTurael'): 'text 218.3 NPC Contact',
+    ('While Guthix Sleeps', 'contactMazchna'): 'text 218.3 NPC Contact',
+    ('While Guthix Sleeps', 'contactDuradel'): 'text 218.3 NPC Contact',
+    (DT2, 'castOnBloodStatue'): 'text 218.3 Blood Burst|Blood Blitz|Blood Barrage',
+    (DT2, 'castOnShadowStatue'): 'text 218.3 Shadow Burst|Shadow Blitz|Shadow Barrage',
+    (DT2, 'castOnSmokeStatue'): 'text 218.3 Smoke Burst|Smoke Blitz|Smoke Barrage',
+    (DT2, 'castOnIceStatue'): 'text 218.3 Ice Burst|Ice Blitz|Ice Barrage',
     ('Dream Mentor', 'selectEquipment'): "gear 260.42 Dragon med helm|Ahrim's robetop|Ahrim's robeskirt|Ranger boots|Abyssal whip;"
         "Splitbark helm|Karil's leathertop|Torag's platelegs 100|Adamant boots|Magic shortbow;"
         "Robin hood hat|Dragon chainbody|Black d'hide chaps|Infinity boots|Ancient staff",

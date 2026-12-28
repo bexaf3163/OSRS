@@ -49,6 +49,13 @@ def lying(step, line):
     return ' '.join(map(str, list(dict.fromkeys(i for r in step.items if r['o'] == 'item' for i in r['ids']))[:24]))
 
 
+def others(step, hl):
+    """Other numbers of the step's person (n) or object (o) that our line lacks: King Roald has 3."""
+    npc = 'Npc' in (getattr(step, 'typ', None) or '')
+    lack = [i for i in dict.fromkeys(getattr(step, 'alt', [])) if i not in (hl.get('npc' if npc else 'obj') or [])]
+    return {'n' if npc else 'o': ' '.join(map(str, lack[:8]))} if lack else {}
+
+
 def used(step):
     """The numbers of the items that the step uses from the bag, as Quest Helper frames them."""
     return ' '.join(map(str, list(dict.fromkeys(i for r in getattr(step, 'items', []) if r['o'] == 'item' and r.use for i in r['ids'][:12]))[:24]))
@@ -73,7 +80,7 @@ def main():
         B.rename_helpers(stages)
         own, said = {}, {}
         texts = {l.get('k'): l['t'] for stage in quests[sid]['stages'] for l in stage['do']}
-        framed = {l.get('k'): (l.get('hl') or {}).get('item') for stage in quests[sid]['stages'] for l in stage['do']}
+        marked = {l.get('k'): l.get('hl') or {} for stage in quests[sid]['stages'] for l in stage['do']}
         alias = machines[sid].get('alias', {})
         # The quest's own list is framed at every line.
         listed = ' '.join(CHOICES.get(sid) or [])
@@ -87,9 +94,10 @@ def main():
                 if a:
                     said[k] = '|'.join(dict.fromkeys(said[k].split('|') + a.split('|'))) if k in said else a
             i = lying(s, texts.get(s.name, ''))
-            b = '' if framed.get(s.name) else used(s)
-            if ' ' in w or m or u or i or b:
-                own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {}), **({'u': u} if u else {}), **({'i': i} if i else {}), **({'b': b} if b else {})}
+            hl = marked.get(s.name, {})
+            b, more = '' if hl.get('item') else used(s), others(s, hl) if s.name in marked else {}
+            if ' ' in w or m or u or i or b or more:
+                own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {}), **({'u': u} if u else {}), **({'i': i} if i else {}), **({'b': b} if b else {}), **more}
         # A puzzle's real step is the line's; its fake and hidden copies are Quest Helper's own.
         own = {k.removesuffix('RealStep'): w for k, w in sorted(own.items()) if not k.endswith(('FakeStep', 'HiddenStep'))}
         lines = {l.get('k') for stage in quests[sid]['stages'] for l in stage['do']}

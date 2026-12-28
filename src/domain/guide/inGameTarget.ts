@@ -79,7 +79,18 @@ function banksOf(stages: StagePayload['stages'], who: BankAccess) {
   return banksFor(who).map((b) => ({ b, d: far(b) })).sort((a, b) => a.d - b.d).slice(0, 40).map(({ b: { x, y, plane, label } }) => ({ x, y, plane, label }));
 }
 
-const WAYS: Readonly<Record<string, Readonly<Record<string, { w?: string; m?: string; u?: string; g?: string; d?: string; i?: string; b?: string }>>>> = questWaysJson;
+/** From Quest Helper's steps (qhm/ways.py). n and o are other numbers of the line's person and object: they join its highlight. */
+interface Drawn { w?: string; m?: string; u?: string; g?: string; d?: string; i?: string; b?: string; n?: string; o?: string }
+const WAYS: Readonly<Record<string, Readonly<Record<string, Drawn>>>> = questWaysJson;
+const drawnOf = ({ n: _n, o: _o, ...drawn }: Drawn = {}) => drawn;
+
+/** As many of each as the plugin takes (TargetStages.Highlight.MAX). */
+function markOf(hl: QuestStageLine['hl'], { n, o }: Drawn = {}) {
+  const join = (own: readonly number[] = [], more?: string) => [...new Set([...own, ...(more?.split(' ').map(Number) ?? [])])].slice(0, 8);
+  const npc = join(hl?.npc, n), obj = join(hl?.obj, o);
+  if (!hl && !npc.length && !obj.length) return {};
+  return { hl: { ...hl, ...(npc.length ? { npc } : {}), ...(obj.length ? { obj } : {}), ...(hl?.item ? { item: hl.item.slice(0, 8) } : {}) } };
+}
 const tileOf = (at: readonly number[] | undefined) => (at ? { x: at[0], y: at[1], plane: at[2] } : {});
 
 export function stagePayload(step: Step, places: StepGuidePayload['places'], who: BankAccess = {}): StagePayload | undefined {
@@ -110,7 +121,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
       }
     }
     stages.push({
-      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...tileOf(l.at ?? ways[l.k ?? '']?.w?.split(' ').at(-1)!.split(',').map(Number)), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...(l.hl ? { hl: { ...l.hl, ...(l.hl.item ? { item: l.hl.item.slice(0, 8) } : {}) } } : {}), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l), ...(l.f ? { f: l.f.slice(0, 4) } : {}), ...(l.fn ? { fn: l.fn } : {}), ...ways[l.k ?? ''] })), ...(go !== undefined ? { go } : {}),
+      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...tileOf(l.at ?? ways[l.k ?? '']?.w?.split(' ').at(-1)!.split(',').map(Number)), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...markOf(l.hl, ways[l.k ?? '']), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l), ...(l.f ? { f: l.f.slice(0, 4) } : {}), ...(l.fn ? { fn: l.fn } : {}), ...drawnOf(ways[l.k ?? '']) })), ...(go !== undefined ? { go } : {}),
       ...(st.items ? { items: st.items.slice(0, 12).map((i) => ({ ...i })) } : {}),
     });
   }

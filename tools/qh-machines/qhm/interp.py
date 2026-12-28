@@ -914,6 +914,8 @@ class Interp:
         st.typ = typ
         st.wp = next((a for a in args if isinstance(a, WP)), None)
         st.ids = [a for a in args[1:] if isinstance(a, int) and not isinstance(a, bool)]
+        # An array of numbers: several people or objects of one step.
+        st.alt = [a for x in args[1:] if isinstance(x, list) for a in flat(x) if isinstance(a, int) and not isinstance(a, bool)]
         st.text = next((a for a in args if isinstance(a, str)), None)
         st.items = [a for a in flat(args) if isinstance(a, Req)]
         if typ == 'WidgetStep':
@@ -1238,6 +1240,9 @@ class Interp:
             # A skull is a trap or a creaking board; a sword, a shield or a cross is a tile to use.
             kind = 's' if 'Safe' in name else 'd' if 'HEADICONS_PK' in str(getattr(args[-1], 'what', '')) else 't'
             st.marks = getattr(st, 'marks', []) + [(kind, a) for a in flat(args) if isinstance(a, WP)]
+            return st
+        if name in ('addAlternateNpcs', 'addAlternateObjects'):
+            st.alt = getattr(st, 'alt', []) + [a for a in flat(args) if isinstance(a, int)]
             return st
         if name == 'addWidgetHighlight':
             st.buttons = getattr(st, 'buttons', []) + buttons(args)
