@@ -37,11 +37,11 @@ class WalkLine
 		return bends == null && !way.isEmpty() ? "invalid walk" : null;
 	}
 
-	/** "On the way: White wolf (level 25)" on the walk to this target, until they are behind; else null. */
+	/** "White wolf (level 25) on the way" on the walk to this target, until they are behind; else null. */
 	String warning(WorldPoint at, WorldPoint target)
 	{
 		return foes == null || bends == null || at == null || target == null || !leadsTo(target.getX(), target.getY())
-			|| QuestWay.left(bends, at.getX(), at.getY(), at.getPlane()) <= foesLeft ? null : "On the way: " + foes;
+			|| QuestWay.left(bends, at.getX(), at.getY(), at.getPlane()) <= foesLeft ? null : foes + " on the way";
 	}
 
 	boolean leadsTo(int x, int y)
