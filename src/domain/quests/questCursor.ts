@@ -10,16 +10,18 @@ export interface QuestInstruction {
   left?: Readonly<Record<string, number>>;
   /** The items picked for this player (QuestStages.asked). */
   asked?: readonly StepItemRequirement[];
+  /** The words picked for this player, by their place in QuestStages.told. */
+  told?: readonly (string | null)[];
 }
 
 /** What the plugin reads of a started quest: its stage, then what its counts go by. */
-export const questVars = ({ var: [kind, id], counts, asked }: QuestStages): QuestVar[] =>
-  [{ [kind]: id }, ...Object.values(counts ?? {}).flatMap((count) => count.vars), ...(asked ? [asked.said, ...asked.vars] : [])];
+export const questVars = ({ var: [kind, id], counts, told, asked }: QuestStages): QuestVar[] =>
+  [{ [kind]: id }, ...Object.values(counts ?? {}).flatMap((count) => count.vars), ...(told ?? []).flatMap((t) => t.vars), ...(asked ? [asked.said, ...asked.vars] : [])];
 
 /** What the plugin's values of questVars tell beside the stage. */
-export const questValues = (step: Step, values: readonly number[] | undefined): Pick<QuestInstruction, 'left' | 'asked'> => {
-  const left = countsLeft(step, values), asked = itemsAsked(step, values);
-  return { ...(left ? { left } : {}), ...(asked ? { asked } : {}) };
+export const questValues = (step: Step, values: readonly number[] | undefined): Pick<QuestInstruction, 'left' | 'asked' | 'told'> => {
+  const left = countsLeft(step, values), asked = itemsAsked(step, values), told = wordsTold(step, values);
+  return { ...(left ? { left } : {}), ...(asked ? { asked } : {}), ...(told ? { told } : {}) };
 };
 
 function itemsAsked(step: Step, values: readonly number[] | undefined): QuestInstruction['asked'] {
@@ -27,6 +29,16 @@ function itemsAsked(step: Step, values: readonly number[] | undefined): QuestIns
   if (!asked || values?.length !== questVars(step.questStages!).length) return undefined;
   const [said, ...places] = values.slice(-asked.vars.length - 1);
   return said! > 0 ? places.flatMap((place) => asked.items[place] ?? []) : undefined;
+}
+
+function wordsTold(step: Step, values: readonly number[] | undefined): QuestInstruction['told'] {
+  const { told, counts } = step.questStages ?? {};
+  if (!told || values?.length !== questVars(step.questStages!).length) return undefined;
+  let at = 1 + Object.values(counts ?? {}).reduce((n, count) => n + count.vars.length, 0);
+  return told.map(({ vars, words }) => {
+    const read = values.slice(at, at += vars.length), picked = read.map((v) => words[v]);
+    return picked.every(Boolean) && (read.length < 2 || new Set(read).size > 1) ? picked.join(', ') : null;
+  });
 }
 
 /** The step with the items picked for this player, in its list, its stage and its lines. */
@@ -71,7 +83,8 @@ export function placeAt(step: Step, cursor: QuestInstruction | null): { x: numbe
 }
 
 /** A line with the numbers still due, as the plugin shows it (TargetStages.count): after 28 essence Drezel is brought "22 unnoted". */
-export function countedText(text: string, step: Step, left: QuestInstruction['left']): string {
+export function countedText(text: string, step: Step, { left, told }: Pick<QuestInstruction, 'left' | 'told'>): string {
+  told?.forEach((words, i) => { if (words) text = text.replace(step.questStages!.told![i]!.say, words); });
   for (const [key, { from, of = from, say }] of Object.entries(left ? step.questStages?.counts ?? {} : {})) {
     for (const words of say ?? []) text = text.replace(words, words.replace(/\d+/, (n) => String(Math.max(0, Number(n) - of + left![key]))));
   }
@@ -96,7 +109,7 @@ export function parseQuestInstruction(raw: unknown): QuestInstruction | null {
 export function validatedQuestCursor(step: Step, raw: unknown): QuestInstruction | null {
   const cursor = parseQuestInstruction(raw);
   return cursor && !cursor.peeking && cursor.stepId === step.id
-    && step.questStages?.stages.find(stage => stage.at === cursor.stageAt)?.do[cursor.lineIndex] ? { ...cursor, left: (raw as QuestInstruction).left, asked: (raw as QuestInstruction).asked } : null;
+    && step.questStages?.stages.find(stage => stage.at === cursor.stageAt)?.do[cursor.lineIndex] ? { ...cursor, left: (raw as QuestInstruction).left, asked: (raw as QuestInstruction).asked, told: (raw as QuestInstruction).told } : null;
 }
 
 /** Branch-local proof only: a later numeric stage in another branch proves nothing about a partner or other manual requirement. */

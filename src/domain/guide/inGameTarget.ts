@@ -130,7 +130,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
   }
   const guarded = stages.some((s) => s.steps.some((l) => l.pre));
   const counts = Object.entries(qs.counts ?? {}).map(([item, count]) => ({ item, ...count }));
-  return { kind: qs.var[0], id: qs.var[1], stages, ...(counts.length ? { counts } : {}), ...(guarded ? { banks: banksOf(stages, who) } : {}) };
+  return { kind: qs.var[0], id: qs.var[1], stages, ...(counts.length ? { counts } : {}), ...(qs.told ? { told: qs.told } : {}), ...(guarded ? { banks: banksOf(stages, who) } : {}) };
 }
 /** The plugin refuses a longer watch list (ActiveTarget.MAX_LIST). */
 export const WATCH_MAX = 64;

@@ -86,6 +86,26 @@ def lock():
     yield 'b3901-b3894=0 > 588.14'
 
 
+def emotes():
+    """Cold War: the 3 emotes of the bird hide, one after the other."""
+    for i in range(3):
+        for emote in range(1, 9):
+            yield f'b3307={i} b{3300 + i}={emote} > 223.{8 + emote}'
+
+
+def skulls():
+    """Olaf's Quest: the 4 pieces of the picture wall, then its button."""
+    right, bottom, left, top = 'b3541', 'b3542', 'b3543', 'b3544'
+    yield f'{right}!4 > 253.14'
+    yield f'{bottom}=2 {top}=2 {left}=2 > 253.15'
+    yield f'{bottom}=3 {top}=3 {left}=2 > 253.13'
+    yield f'{bottom}=3 {top}=4 {left}=3 > 253.16'
+    yield f'{bottom}!4 > 253.15'
+    yield f'{top}!4 > 253.13'
+    yield f'{left}!4 > 253.16'
+    yield f'{right}=4 > 253.17'
+
+
 # Dragon Slayer II's map: the varbits of each tile's number and turn.
 MAP_TILES = [6156, 6168, 6159, 6178, -1, 6203, 6173, 6167, 6158, 6169, 6208, 6199,
              6204, 6174, 6183, 6176, 6162, -1, -1, 6179, -1, 6180, 6182, 6175,
@@ -112,6 +132,10 @@ PUZZLES = {
     ("King's Ransom", 'solvePuzzle'): rules(lock()),
     ('Dragon Slayer II', 'solveMap'): f"swap {','.join(map(str, MAP_TILES))} {','.join(map(str, MAP_TURNS))} 305.2.0",
     ('Desert Treasure II - The Fallen Empire', 'solveGolemPuzzle'): 'drag 15165 16,10,27,33,52,5,62,47 838.32.0 838.4',
+    ('Cold War', 'emoteAtPenguin'): rules(emotes()),
+    ('Cold War', 'emoteAtPenguinInLumbridge'): rules(emotes()),
+    ('Cold War', 'emoteAtPenguinOutpost'): rules(emotes()),
+    ("Olaf's Quest", 'doPuzzle'): rules(skulls()),
     ('Sins of the Father', 'doDoorPuzzle'): 'sums 665.19 665.26 665.32.0',
     ('Scrambled!', 'puzzleSolver'): 'jigsaw 922.0 922.7 ' + ' '.join(EGG.split()),
 }

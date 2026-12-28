@@ -49,11 +49,6 @@ class OsrsPathWidgetOverlay extends Overlay
 		{
 			return null;
 		}
-		java.util.Set<String> wanted = plugin.debug.dialogKeysNow();
-		if (wanted.isEmpty())
-		{
-			return null;
-		}
 		Widget options = client.getWidget(InterfaceID.Chatmenu.OPTIONS);
 		if (options == null || options.isHidden())
 		{
@@ -64,6 +59,12 @@ class OsrsPathWidgetOverlay extends Overlay
 		{
 			return null;
 		}
+		String next = plugin.quests.nextWord(children);
+		java.util.Set<String> wanted = plugin.debug.dialogKeysNow();
+		if (next == null && wanted.isEmpty())
+		{
+			return null;
+		}
 		Color color = pulse(config.highlightColor());
 		for (Widget option : children)
 		{
@@ -71,7 +72,7 @@ class OsrsPathWidgetOverlay extends Overlay
 			{
 				continue;
 			}
-			if (!wanted.contains(ActiveTarget.dialogKey(option.getText())))
+			if (next == null ? !wanted.contains(ActiveTarget.dialogKey(option.getText())) : !next.equals(option.getText()))
 			{
 				continue;
 			}

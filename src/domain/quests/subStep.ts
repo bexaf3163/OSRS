@@ -69,7 +69,7 @@ export function alternativeAt(action: string): number {
 export function instructionSubStep(step: Step, instruction: QuestInstruction | null): SubStep | null {
   if (!instruction || instruction.stepId !== step.id || !Number.isInteger(instruction.lineIndex) || instruction.lineIndex < 0) return null;
   const stage = withAsked(step, instruction.asked).questStages?.stages.find(s => s.at === instruction.stageAt);
-  const line = stage?.do[instruction.lineIndex], now = (text: string) => countedText(text, step, instruction.left);
+  const line = stage?.do[instruction.lineIndex], now = (text: string) => countedText(text, step, instruction);
   return stage && line ? build(step, stage, { ...line, t: now(line.t), ...(line.s ? { s: now(line.s) } : {}) }, instruction.lineIndex) : null;
 }
 

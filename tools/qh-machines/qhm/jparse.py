@@ -319,6 +319,24 @@ class Parser:
                 self.next()
                 self.skip_statement() if not self.at('{') else (self.next(), self.block(), self.eat('}'))
             return ('varcase', name, cases)
+        if tok == ('id', 'if') and self.peek(2)[0] == 'id' and [self.peek(i)[1] for i in (1, 3, 4, 5, 6, 7, 8)] == ['(', '.', 'check', '(', 'client', ')', ')']:
+            # if (inBlackArmGang.check(client)) {...} else {...}: both sides are built, the condition picks one in the game (Heroes' Quest)
+            name = self.peek(2)[1]
+            for _ in range(9):
+                self.next()
+
+            def side():
+                if not self.at('{'):
+                    return [self.statement()]
+                self.next()
+                out = self.block()
+                self.eat('}')
+                return out
+            then, other = side(), []
+            if self.at('else'):
+                self.next()
+                other = side()
+            return ('checkcase', name, then, other)
         if tok == ('id', 'if') and self.peek(1) == ('op', '(') and self.peek(2) in (('id', 'client'), ('id', 'questHelperPlugin')):
             # if (client.getRealSkillLevel(...) >= n) { x = A; } else { x = B; }: the live client picks one definition,
             # which a generator cannot know; the else one asks the least of the player (Royal Trouble: coal, no

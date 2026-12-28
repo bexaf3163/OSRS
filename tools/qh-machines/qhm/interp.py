@@ -94,6 +94,9 @@ OPS = {'GREATER': '>', 'LESS': '<', 'LESS_EQUAL': '<=', 'EQUAL': '==', 'GREATER_
 
 
 # ---------------------------------------------------------------- values
+# Puzzles whose parts each have a line of ours; any other puzzle is one line.
+OPEN_PUZZLES = {'MissCheeversStep'}
+
 class Enum:
     def __init__(self, cls, name, value=None):
         self.cls, self.name, self.value = cls, name, value
@@ -307,10 +310,6 @@ class Interp:
                 self.shadowed.setdefault(name, self.env[name])
             self.bind(name, val)
         elif k == 'block':
-            # shortcut: blocks run only inside sections; Recruitment Drive's room blocks would add 17 leaves without
-            # stage lines, run them everywhere once S9-70 has its room lines
-            if not self.sections:
-                return
             before = dict(self.env)
             for x in s[1]:
                 self.stmt(x)
@@ -321,6 +320,8 @@ class Interp:
                         self.env[x[1]] = before[x[1]]
                     else:
                         self.env.pop(x[1], None)
+        elif k == 'checkcase':
+            self.check_case(*s[1:])
         elif k == 'multi':
             for x in s[1]:
                 self.stmt(x)
@@ -353,6 +354,33 @@ class Interp:
             self.ev(s[1])
         elif k == 'ret':
             self.ret = self.ev(s[1])
+
+    def check_case(self, name, then, other):
+        """Both sides of `if (x.check(client))`: a step that differs between them becomes a choice by the condition."""
+        cond, before = self.env.get(name), self.env
+        if not isinstance(cond, Req):
+            return
+        sides = []
+        for body in (then, other):
+            self.env = dict(before)
+            for x in body:
+                if x:
+                    self.stmt(x)
+            sides.append(self.env)
+        self.env = before
+        yes, no = sides
+        for n in [*yes, *(n for n in no if n not in yes)]:
+            a, b = yes.get(n), no.get(n)
+            if a is b or not (isinstance(a, Step) or isinstance(b, Step)):
+                continue
+            if not (isinstance(a, Step) and isinstance(b, Step)):
+                self.bind(n, a if isinstance(a, Step) else b)
+                continue
+            both = Step('cond')
+            both.default, both.entries = b, [(cond, a)]
+            if a.lock and b.lock:
+                both.lock = req('or', a=[req('and', a=[cond, a.lock]), req('and', a=[req('nor', a=[cond]), b.lock])])
+            self.bind(n, both)
 
     def bind(self, name, val):
         self.env[name] = val
@@ -421,6 +449,8 @@ class Interp:
                 v = self.env[cls]
                 if isinstance(v, Section):
                     return v.env.get(name, Unk('field')) if v.env is not None else Unk('field')
+                if isinstance(v, Step) and name in getattr(v, 'inner_env', {}):
+                    return v.inner_env[name]
                 if v is QUEST_REF:
                     return self.env.get(name, Unk('field'))
                 return Unk('field')
@@ -811,6 +841,7 @@ class Interp:
         """A helper step class (RumSmugglingStep and so on): we run its constructor in its own environment."""
         cls = self.classes[typ]
         st = Step('cond') if cls.get('extends') == 'ConditionalStep' else Step('leaf')
+        st.helper = typ
         if st.kind == 'cond':
             st.helper = typ
         saved_env, saved_imports = self.env, self.imports
@@ -1061,6 +1092,8 @@ class Interp:
                     st.subs.append(a)
             return None
         if name.startswith('puzzleWrapStep'):
+            if getattr(st, 'helper', None) in OPEN_PUZZLES:
+                return st
             w = Step('leaf')
             w.subs.append(st)
             # The guide shows the puzzle's answer: the wrapper takes the wrapped step's place and text (The Final Dawn).

@@ -714,6 +714,7 @@ final class PluginPlayer
 			if (t == ChatMessageType.DIALOG || t == ChatMessageType.GAMEMESSAGE)
 			{
 				plugin.quests.heard(Text.removeTags(msg));
+				plugin.quests.started(msg);
 			}
 			if (plugin.config.telemetryDetail() && plugin.debug.telBudget("chat", 150))
 			{
@@ -728,6 +729,10 @@ final class PluginPlayer
 
 	public void onWidgetLoaded(WidgetLoaded e)
 	{
+		if (e.getGroupId() == InterfaceID.CHATMENU)
+		{
+			plugin.quests.menuOpened();
+		}
 		if (e.getGroupId() == InterfaceID.QUESTJOURNAL)
 		{
 			plugin.quests.journalReadTick = plugin.debug.tickCount + 2;
@@ -740,6 +745,7 @@ final class PluginPlayer
 
 	public void onMenuOptionClicked(MenuOptionClicked e)
 	{
+		plugin.quests.started(e.getMenuOption());
 		if (plugin.debug.telemetry == null || !plugin.config.telemetryDetail())
 		{
 			return;

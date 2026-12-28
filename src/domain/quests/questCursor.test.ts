@@ -6,6 +6,19 @@ import { countedText, cursorFromValues, parseQuestInstruction, questManualProof,
 import { instructionSubStep } from './subStep';
 
 describe('shared validated quest cursor', () => {
+  it('says the words the game picked for this player', () => {
+    // Demon Slayer's lines told the player to remember what Aris said; Shadow of the Storm needs the words in both orders.
+    const line = (id: string, k: string, ...values: number[]) => {
+      const step = stepById.get(id)!, stage = step.questStages!.stages.find((s) => s.do.some((l) => l.k === k))!;
+      const all = [stage.at, ...questVars(step.questStages!).slice(1).map(() => -1)]; all.splice(all.length - values.length, values.length, ...values);
+      return instructionSubStep(step, { ...cursorFromValues(step, all)!, lineIndex: stage.do.findIndex((l) => l.k === k) })!.title;
+    };
+    expect(line('S3-03', 'killDelrithStep', 2, 0, 4, 1, 3)).toContain('Camerinthum, Carlem, Gabindo, Aber, Purchai');
+    expect(line('S3-03', 'killDelrithStep', 0, 0, 0, 0, 0)).toContain('the words Aris gave you'); // not told yet
+    expect(line('S9-64', 'pwReadIncantation', 4, 3, 2, 1, 0, 0, 1, 2, 3, 4)).toContain('Tarren, Camerinthum, Agrith-Naar, Nahudu, Caldar');
+    expect(line('S9-64', 'pwIncantRitual', 4, 3, 2, 1, 0, 0, 1, 2, 3, 4)).toContain('Caldar, Nahudu, Agrith-Naar, Camerinthum, Tarren');
+    expect(line('S9-70', 'sirRenStep.pwEnterDoorCode', 9, 3, 9)).toContain('Set the lock to RAIN');
+  });
   it('names the items an NPC picked for this player', () => {
     // Fairytale I sent the player to a list of 31 items on the Wiki; the game keeps which 3 Mortifer named.
     const step = stepById.get('S9-02')!, at = (...values: number[]) => stepAtQuestCursor(step, cursorFromValues(step, values));
@@ -34,7 +47,7 @@ describe('shared validated quest cursor', () => {
     expect([due('S8-01', [4, 4], 'Rune essence'), due('S8-01', [10, 10], 'Rune essence'), due('S8-01', [38, 38], 'Rune essence')]).toEqual([50, 25, 22]); // 50 do not fit in one bag
     expect([due('S1-04', [1, 1], 'Ball of wool'), due('S1-04', [13, 13], 'Ball of wool')]).toEqual([20, 8]);
     // Traiborn's bones: nothing said yet, 15 more, and none left.
-    expect([due('S3-03', [2, -1], 'Bones'), due('S3-03', [2, 15], 'Bones'), due('S3-03', [2, 0], 'Bones')]).toEqual([25, 15, undefined]);
+    expect([-1, 15, 0].map((left) => due('S3-03', [2, left, 0, 0, 0, 0, 0], 'Bones'))).toEqual([25, 15, undefined]);
     const priest = stepById.get('S8-01')!;
     expect(instructionSubStep(priest, cursorFromValues(priest, [38, 38]))!.title).toContain('Bring Drezel 22 unnoted essence');
     // Values of an older list are not taken for these counts.

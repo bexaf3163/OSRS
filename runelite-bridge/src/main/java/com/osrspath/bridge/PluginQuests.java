@@ -65,6 +65,54 @@ final class PluginQuests
 		}
 	}
 
+	/** The words of a line of this stage that its dialogue asks for one by one; null for none. */
+	private List<String> incantation()
+	{
+		TargetStages.Stage stage = stageOf(plugin.target);
+		List<TargetStages.StageLine> lines = stage == null || stage.getPicked() == null ? null : plugin.debug.currentLines(stage);
+		for (int i = 0; lines != null && i < stage.getPicked().size(); i++)
+		{
+			QuestTold told = stage.getTold().get(i);
+			if (told.getStart() != null && stage.getPicked().get(i) != null && lines.stream().anyMatch(l -> l.says(told.getSay())))
+			{
+				return stage.getPicked().get(i);
+			}
+		}
+		return null;
+	}
+
+	/** How many words were asked since the start, and whether a menu opened that was not read yet. */
+	private int asked;
+	private boolean menuOpened;
+	private String nextWord;
+
+	void menuOpened()
+	{
+		menuOpened = true;
+	}
+
+	/** The player says or clicks what starts the words. */
+	void started(String text)
+	{
+		TargetStages.Stage stage = stageOf(plugin.target);
+		if (stage != null && ActiveTarget.nonNull(stage.getTold()).stream().anyMatch(w -> w.getStart() != null && text.contains(w.getStart())))
+		{
+			asked = 0;
+		}
+	}
+
+	/** Of a menu with all the words, the one that is next; null for another menu. */
+	String nextWord(net.runelite.api.widgets.Widget[] options)
+	{
+		if (menuOpened)
+		{
+			menuOpened = false;
+			List<String> words = incantation();
+			nextWord = words != null && java.util.Arrays.stream(options).map(o -> o == null ? null : o.getText()).collect(java.util.stream.Collectors.toList()).containsAll(words) ? words.get(asked++ % words.size()) : null;
+		}
+		return nextWord;
+	}
+
 	/** The app starts the same timer; the card does not wait for its answer. */
 	private void startRun(RunHint r)
 	{

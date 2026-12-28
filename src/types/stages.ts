@@ -113,6 +113,13 @@ export interface QuestCount { of?: number; from: number; vars: QuestVar[]; say?:
  */
 export interface QuestAsked { said: QuestVar; vars: QuestVar[]; at: number; say: string; items: StepItemRequirement[] }
 
+/**
+ * Words the game picks for each player (Demon Slayer's incantation): each variable holds the place of one in `words`, and
+ * together they replace the phrase `say` in the quest's lines. Not picked yet while one is empty or while several are the
+ * same. `start` is what the player says or clicks before the words are asked one by one as dialogue options.
+ */
+export interface QuestTold { say: string; vars: QuestVar[]; words: string[]; start?: string }
+
 export interface QuestStages {
   var: ['varp' | 'varbit', number];
   stages: QuestStage[];
@@ -125,6 +132,7 @@ export interface QuestStages {
   /** By item key: what the game itself counts of the hand-ins (Quest Helper's variables). */
   counts?: Readonly<Record<string, QuestCount>>;
   asked?: QuestAsked;
+  told?: QuestTold[];
   /** Items (keys) the quest takes in portions: how many are still due is only known from `counts`. */
   portions?: readonly string[];
   /** By foe: the last line that fights it; a foe without one is never taken as beaten. */

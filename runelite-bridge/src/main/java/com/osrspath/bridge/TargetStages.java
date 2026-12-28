@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import lombok.Data;
 
 import static com.osrspath.bridge.ActiveTarget.MAX_LIST;
@@ -46,17 +47,26 @@ final class TargetStages
 		/** The numbers of the lines that go down with each hand-in (since 2.318.0); null for none. */
 		private List<QuestCount> counts;
 		private transient int[] left;
+		/** Words the game picked for this player (since 2.322.0); null for none. */
+		private List<QuestTold> told;
+		private transient List<List<String>> picked;
 
 		/** Puts the numbers still due into the lines that name them. True when they changed. */
 		boolean count(ToIntFunction<QuestCount.Var> read)
 		{
 			int[] now = nonNull(counts).stream().mapToInt(c -> c.left(read)).toArray();
-			if (Arrays.equals(now, left) || now.length == 0)
+			List<List<String>> words = nonNull(told).stream().map(w -> w.picked(read)).collect(Collectors.toList());
+			if ((Arrays.equals(now, left) && words.equals(picked)) || now.length + words.size() == 0)
 			{
 				return false;
 			}
 			left = now;
-			stages.forEach(s -> s.steps.forEach(line -> line.count(counts, now)));
+			picked = words;
+			stages.forEach(s -> s.steps.forEach(line ->
+			{
+				line.count(counts, now);
+				line.tell(told, words);
+			}));
 			return true;
 		}
 
@@ -165,6 +175,10 @@ final class TargetStages
 			if (id < 0 || id > 100_000 || stages == null || stages.isEmpty() || stages.size() > MAX_STAGES)
 			{
 				return "invalid quest stages";
+			}
+			if (told != null && (told.size() > QuestCount.MAX || told.stream().anyMatch(w -> w == null || w.bad())))
+			{
+				return "invalid words";
 			}
 			if (counts != null && (counts.size() > QuestCount.MAX || counts.stream().anyMatch(c -> c == null || c.bad())))
 			{
@@ -472,6 +486,26 @@ final class TargetStages
 			{
 				t = counts.get(i).text(t, left[i]);
 				s = counts.get(i).text(s, left[i]);
+			}
+		}
+
+		/** Whether the line as the app sent it has these words. */
+		boolean says(String words)
+		{
+			return sent != null && sent[0] != null && sent[0].contains(words);
+		}
+
+		/** After count: the picked words in place of the phrase for them. */
+		void tell(List<QuestTold> told, List<List<String>> picked)
+		{
+			for (int i = 0; i < picked.size(); i++)
+			{
+				if (picked.get(i) != null)
+				{
+					String words = String.join(", ", picked.get(i));
+					t = t.replace(told.get(i).getSay(), words);
+					s = s == null ? null : s.replace(told.get(i).getSay(), words);
+				}
 			}
 		}
 
