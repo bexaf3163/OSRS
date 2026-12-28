@@ -63,7 +63,12 @@ final class PluginTick
 			}
 			return;
 		}
-		if (me == null || e.getActor() != me || plugin.server == null || !plugin.config.shareStats())
+		if (me == null || e.getActor() != me)
+		{
+			return;
+		}
+		plugin.player.grave.died(plugin.player.held(), System.currentTimeMillis());
+		if (plugin.server == null || !plugin.config.shareStats())
 		{
 			return;
 		}
@@ -197,6 +202,7 @@ final class PluginTick
 			plugin.debug.debugTick(me);
 			plugin.player.persistBank();
 			plugin.player.loadChronicle();
+			plugin.player.watchGrave();
 			if (plugin.quests.journalReadTick >= 0 && plugin.debug.tickCount >= plugin.quests.journalReadTick)
 			{
 				plugin.quests.journalReadTick = -1;

@@ -65,12 +65,12 @@ function gearItems(raw: unknown): GearItem[] | null {
   if (!Array.isArray(raw)) return null;
   const out: GearItem[] = [];
   for (const r of raw) {
-    const o = r as { id?: unknown; name?: unknown; count?: unknown; slot?: unknown; noted?: unknown } | null;
+    const o = r as { id?: unknown; name?: unknown; count?: unknown; slot?: unknown; noted?: unknown; value?: unknown } | null;
     const id = int(o?.id, 1);
     if (id === null || typeof o?.name !== 'string') continue;
     const count = int(o.count, 1);
     const slot = typeof o.slot === 'string' && /^[a-z]{2,10}$/.test(o.slot) ? o.slot : undefined;
-    out.push({ id, name: o.name, ...(count !== null ? { count } : {}), ...(slot ? { slot } : {}), ...(o.noted === true ? { noted: true } : {}) });
+    out.push({ id, name: o.name, ...(count !== null ? { count } : {}), ...(slot ? { slot } : {}), ...(o.noted === true ? { noted: true } : {}), ...(int(o.value, 1) !== null ? { value: int(o.value) } : {}) });
   }
   return out;
 }
@@ -87,6 +87,11 @@ export function parseGear(raw: unknown): GearState | null {
     ...(int(o.carriedValue) !== null ? { carriedValue: int(o.carriedValue) } : {}),
     ...(int(o.bankValue) !== null ? { bankValue: int(o.bankValue) } : {}),
   };
+  const grave = o.grave as { at?: unknown; since?: unknown; items?: unknown } | null | undefined, left = gearItems(grave?.items), since = int(grave?.since);
+  if (left?.length && since !== null) {
+    const at = Array.isArray(grave!.at) ? grave!.at.map(v => int(v)) : [];
+    g.grave = { since, items: left, ...(at.length === 3 && !at.includes(null) ? { at: { x: at[0]!, y: at[1]!, plane: at[2]! } } : {}) };
+  }
   return g.equipment || g.inventory || g.coins !== null ? g : null;
 }
 

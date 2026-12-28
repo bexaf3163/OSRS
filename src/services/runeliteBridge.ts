@@ -149,6 +149,8 @@ export interface GearState {
    */
   carriedValue?: number | null;
   bankValue?: number | null;
+  /** What the last death left behind (plugin 2.319.0 and later): in the grave at its place, with Death once no place is given. */
+  grave?: { at?: { x: number; y: number; plane: number }; since: number; items: (GearItem & { value?: number })[] };
 }
 
 /** The training pace of a step from the game (the PACING event). */

@@ -19,6 +19,7 @@ import net.runelite.api.gameval.SoundEffectID;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.RuneLite;
 import net.runelite.client.game.ItemManager;
 
@@ -257,7 +258,35 @@ final class PluginHints
 		// This is not money but what you would get by selling: the app shows it separately from coins, with "~".
 		IntUnaryOperator price = this::itemPrice;
 		g.put("carriedValue", plugin.carried.value(price, ItemID.COINS) + plugin.noted.value(price, ItemID.COINS));
+		g.put("grave", graveReport(plugin.player.grave));
 		g.put("bankValue", plugin.bank == null ? null : ItemCounts.sum(plugin.bank, plugin.exchange).value(price, ItemID.COINS));
+		return g;
+	}
+
+	/** The things of the last death: in the grave at a place, or with Death once its time is over; null means none are missing. */
+	private Map<String, Object> graveReport(Grave grave)
+	{
+		boolean stands = plugin.player.graveStands();
+		int at = plugin.client.getVarpValue(VarPlayerID.GRAVESTONE_CREATION_DEATH_COORD);
+		if (grave.items().isEmpty() || (stands && at <= 0))
+		{
+			return null;
+		}
+		Map<String, Object> g = new LinkedHashMap<>();
+		if (stands)
+		{
+			WorldPoint p = WorldPoint.fromCoord(at);
+			g.put("at", new int[] {p.getX(), p.getY(), p.getPlane()});
+		}
+		g.put("since", grave.since());
+		List<Map<String, Object>> items = new ArrayList<>();
+		grave.items().forEach((id, n) ->
+		{
+			Map<String, Object> row = itemRow(id, n);
+			row.put("value", (long) itemPrice(id) * n);
+			items.add(row);
+		});
+		g.put("items", items);
 		return g;
 	}
 

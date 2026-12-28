@@ -39,8 +39,8 @@ export function DecisionProvider({ children }: { children: ReactNode }) {
   const { intent, readOnly } = usePlanningIntent();
   const levelsKey = Object.entries(bridge.xp ?? {}).map(([skill, xp]) => `${skill}${levelForXp(xp ?? 0)}`).join() + JSON.stringify(progress.levels);
   // Planning is event driven: XP inside a level, walking and item pickups are applied together at most every 2 s, while a
-  // new level, quest, bank read, character or mode replans at once. A RuneLite tick never runs the planner by itself.
-  const structure = `${state.player}|${state.mode}|${state.connected}|${levelsKey}|${state.quests.known ? state.quests.value.join(',') : -1}|${state.owned?.bankSeen}|${state.owned?.bankSavedAt ?? ''}|${state.position.known}`;
+  // new level, quest, bank read, grave, character or mode replans at once. A RuneLite tick never runs the planner by itself.
+  const structure = `${state.player}|${state.mode}|${state.connected}|${levelsKey}|${state.quests.known ? state.quests.value.join(',') : -1}|${state.owned?.bankSeen}|${state.owned?.bankSavedAt ?? ''}|${state.position.known}|${bridge.gear?.grave?.since}`;
   const [reply, setReply] = useState<PlanReply | null>(null), [failure, setFailure] = useState<Error | null>(null);
   const [heldState, heldXp, heldGear, heldStats] = useHeld([state, bridge.xp, bridge.gear, bridge.stats] as const, structure, (reply?.ms ?? 0) * REST);
   const { board, mapping } = useSyncExternalStore(quoteStore.subscribe, quoteStore.getState);

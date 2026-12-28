@@ -226,6 +226,7 @@ export const scenarios = {
   'f2p-next': f2pNext,
   'f2p-next-optional': f2pNextOptional,
   'started-quest': startedQuest,
+  'grave': grave,
   'update-notice': updateNotice,
 };
 
@@ -403,4 +404,24 @@ async function updateNotice(browser: Browser) {
     expect(!errors.length && await noOverflow(page), `update notice at ${width}: no console errors or horizontal overflow`);
     await page.context().close();
   }
+}
+
+async function grave(browser: Browser) {
+  const stats = { attack: 40, strength: 44, defence: 44, hitpoints: 43, ranged: 40, prayer: 8, magic: 25, mining: 18 };
+  const left = { at: [2848, 9640, 0], since: Date.now(), items: [{ id: 1333, name: 'Rune scimitar', count: 1, value: 15000 }, { id: 379, name: 'Lobster', count: 9, value: 1200 }] };
+  const gear = { equipment: [], inventory: [], coins: 0, bankCoins: 0, grave: left };
+  const { page, errors } = await open(browser, 1440, { market: true, progress: progressBefore('S5-01', { gameMode: 'f2p' }),
+    status: { protocol: 9, inGame: true, player: 'Fixture', accountType: 'normal', gear, stats, questStates: questStatesBefore('S5-01'), questPoints: 32, pos: { x: 3222, y: 3218, plane: 0 } },
+    events: [{ type: 'STATS', stats }, { type: 'GEAR', gear }, { type: 'OWNED', bankSeen: true, items: [{ name: 'Lobster', carried: 0, bank: 0, noted: 0 }] }] }, '#/path');
+  await settle(page);
+  const sent = () => page.evaluate(() => (window as unknown as { __posts: { path: string; body?: unknown }[] }).__posts
+    .filter(p => p.path === '/prep-plan').map(p => (p.body as { decision?: { title?: string; first?: { place?: { x: number }; clicks?: { npcs?: string[] } } } }).decision).pop());
+  const now = await sent();
+  expect(now?.title === 'Collect your things from your grave' && now.first?.place?.x === 2848 && now.first.clicks?.npcs?.[0] === 'Grave', `grave: the game leads to it and outlines it (${JSON.stringify(now)})`);
+  expect((await page.locator('body').innerText()).includes('It stands for 15 minutes of play'), 'grave: the page tells how long it stands');
+  await page.getByRole('button', { name: 'Go on without them' }).click();
+  await settle(page);
+  expect(!/grave/.test((await sent())?.title ?? 'grave'), 'grave: the player can go on without the things');
+  expect(!errors.length && await noOverflow(page), 'grave: no console errors or horizontal overflow');
+  await page.context().close();
 }

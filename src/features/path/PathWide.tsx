@@ -25,6 +25,7 @@ import { AfterQuests } from './AfterQuests';
 import { usePlayerState } from '../../state/playerStateContext';
 import { modeQuestsDone, questCatalogue, questEvidence } from '../../domain/planning/catalogue';
 import type { CommittedDecision } from '../../domain/planning/contracts';
+import { collectsGrave } from '../../domain/travel/grave';
 
 /** What the player does before the step itself. */
 const PREPARES: ReadonlySet<string> = new Set(['BUY', 'WITHDRAW', 'EQUIP', 'GATHER', 'EARN', 'TRAIN']);
@@ -34,7 +35,7 @@ const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey: number }) {
   const { progress, mode, maxQp, steps, setStep, notify } = useStore();
   const qp = useQuestPoints();
-  const { advance, navTarget, questInstruction, state, inGame, activeStepId, questStates } = useBridge();
+  const { advance, navTarget, questInstruction, state, inGame, activeStepId, questStates, dismissSetback } = useBridge();
   const { setSuggested } = useWiki();
   const training = useTrackedTraining();
   const activity = useActiveActivity();
@@ -177,9 +178,10 @@ export function PathWide({ focusStep, focusKey }: { focusStep?: string; focusKey
           {decision && action && selected.id === suggested?.id && (execution || PREPARES.has(action.kind)) && <section className="card" aria-label={action.executionStep ? 'Combat strategy' : 'Next action'}>
             {PREPARES.has(action.kind) && (action.kind !== 'TRAIN' || !execution) && <p className="eyebrow">Do this first</p>}
             <strong>{decision.activeAction.title}</strong>
-            {decision.activeAction.executionStep
+            {decision.activeAction.executionStep && !collectsGrave(action)
               ? <details><summary>Compare preparation strategies</summary><ul className="small">{decision.why.map((why, i) => <li key={i}>{why}</li>)}</ul></details>
               : <DecisionReasons decision={decision} />}
+            {collectsGrave(action) && <button type="button" className="btn btn-ghost btn-sm" onClick={dismissSetback}>Go on without them</button>}
           </section>}
           <Welcome />
           <ManualConfirm />

@@ -7,6 +7,7 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { stepById } from '../data';
 import { gateAllows } from '../domain/persistence/profiles';
 import { countsLeft } from '../domain/quests/questCursor';
+import { withGrave } from '../domain/travel/grave';
 import { useBridgeCore } from './bridgeCore';
 import { useCharacter } from './bridgeCharacter';
 import { useLaunch, useLink } from './bridgeLink';
@@ -14,6 +15,7 @@ import { useNavTarget } from './bridgeNav';
 import { useBankTags, useSnapshot } from './bridgeSnapshot';
 import { useStepFollow, useStepSending } from './bridgeSteps';
 import type { BridgeValue } from './bridgeValue';
+import { useDismissal } from './hooks/useDismissal';
 import { useLastGears } from './lastGear';
 
 const BridgeContext = createContext<BridgeValue | null>(null);
@@ -38,23 +40,26 @@ export function BridgeProvider({ children }: { children: ReactNode }) {
     const step = questInstruction && stepById.get(questInstruction.stepId), left = step && countsLeft(step, c.questStates?.values?.[step.id]);
     return left ? { ...questInstruction, left } : questInstruction;
   }, [questInstruction, c.questStates]);
+  const { dismissedAt, dismissSetback } = useDismissal();
+  // Ironman accounts have other rules for their graves.
+  const held = useMemo(() => withGrave(gear, owned, accountType === 'normal' ? dismissedAt : Infinity), [gear, owned, accountType, dismissedAt]);
   const value = useMemo<BridgeValue>(
     () => ({
       enabled, setEnabled, state, inGame, activeStepId, pointInGame, clear, advance,
       canLaunch: Boolean(runelite), launchRuneLite: () => launchRuneLite(), autoLaunch, setAutoLaunch,
-      stats: currentCharacter ? stats : null, owned: currentCharacter ? owned : null,
-      shortestPath, branchChoice, chooseBranch, syncPlan, gear: currentCharacter ? gear : null, lastGear, lastGears,
+      stats: currentCharacter ? stats : null, owned: currentCharacter ? held.owned : null,
+      shortestPath, branchChoice, chooseBranch, syncPlan, gear: currentCharacter ? held.gear : null, lastGear, lastGears,
       pacing: currentCharacter ? pacing : null, navTarget, questInstruction: currentCharacter ? counted : null,
       chronicleCharges: currentCharacter ? chronicleCharges : null, spellbook: currentCharacter ? spellbook : null,
       questPoints: currentCharacter ? questPoints : null, totalLevel: currentCharacter ? totalLevel : null,
       accountType: currentCharacter ? accountType : null, combatLog: currentCharacter ? combatLog : null,
       navigate, clearNav, releaseNav, userClearedAt, plugin,
       xp: currentCharacter ? xp : null, questsDone: currentCharacter ? questsDone : null, questStates: currentCharacter ? c.questStates : null, player,
-      position: currentCharacter ? position : null, gate, xpRate, session, locate, moves, setPrepPart, setTrainingStep,
+      position: currentCharacter ? position : null, gate, xpRate, session, locate, moves, dismissedAt, dismissSetback, setPrepPart, setTrainingStep,
     }),
     [enabled, setEnabled, state, inGame, activeStepId, pointInGame, clear, advance, runelite, launchRuneLite, autoLaunch, setAutoLaunch,
-      stats, owned, shortestPath, branchChoice, chooseBranch, syncPlan, gear, lastGear, lastGears, pacing, navTarget, counted, chronicleCharges, spellbook, questPoints, totalLevel, accountType, combatLog, navigate, clearNav, releaseNav, userClearedAt, plugin,
-      xp, questsDone, c.questStates, player, position, gate, xpRate, session, locate, moves, setPrepPart, setTrainingStep, currentCharacter],
+      stats, held, shortestPath, branchChoice, chooseBranch, syncPlan, lastGear, lastGears, pacing, navTarget, counted, chronicleCharges, spellbook, questPoints, totalLevel, accountType, combatLog, navigate, clearNav, releaseNav, userClearedAt, plugin,
+      xp, questsDone, c.questStates, player, position, gate, xpRate, session, locate, moves, dismissedAt, dismissSetback, setPrepPart, setTrainingStep, currentCharacter],
   );
   return <BridgeContext.Provider value={value}>{children}</BridgeContext.Provider>;
 }

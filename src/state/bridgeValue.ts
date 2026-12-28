@@ -101,6 +101,9 @@ export interface BridgeValue {
   session: SessionBase;
   /** Recent character jumps (death, teleport) — they turn on the recovery mode. */
   moves: MoveEvent[];
+  /** When the player said that a death or a teleport was no setback, ms. */
+  dismissedAt: number;
+  dismissSetback: () => void;
   /** Where the character is now: a fresh request to the plugin (protocol 5); null — no link, not in the game or the plugin does not report. */
   locate: () => Promise<{ x: number; y: number; plane: number } | null>;
 }

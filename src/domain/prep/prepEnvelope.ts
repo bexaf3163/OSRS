@@ -119,7 +119,7 @@ const MAX_FIRST_STEPS = 8;
 /** Purchases and withdrawals are rows of the card itself; coins to earn and an item to fetch lead it. */
 export function firstAction(action: CandidateAction | undefined, stepId: string | undefined, method?: Work): DecisionRefPayload['first'] {
   if (!action || !stepId || (action.kind !== 'EARN' && action.kind !== 'GATHER')) return undefined;
-  const to: { x: number; y: number; plane?: number; label?: string } | undefined = action.destination ?? method?.spot, why = action.kind === 'EARN' && action.reasons[0];
+  const to: { x: number; y: number; plane?: number; label?: string } | undefined = action.destination ?? method?.spot, why = (action.kind === 'EARN' || method) && action.reasons[0];
   // "Get Spade for free: Draynor Manor" ends with its place.
   return { stepId, ...(method?.clicks ? { clicks: method.clicks } : {}), ...(method ? { steps: method.guide.slice(0, MAX_FIRST_STEPS).map((g) => clipText(g.text)) } : {}), ...(why ? { why: clipText(why) } : {}), ...(to ? { place: { label: clipText(to.label ?? action.title.split(': ').at(-1)!), x: to.x, y: to.y, plane: to.plane ?? 0 } } : {}) };
 }

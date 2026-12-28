@@ -34,6 +34,7 @@ import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.events.WidgetLoaded;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.RuneLite;
 import net.runelite.client.util.Text;
 
@@ -125,6 +126,12 @@ final class PluginPlayer
 		if (id == InventoryID.INV || id == InventoryID.WORN)
 		{
 			rebuildCarried();
+			grave.changed(plugin.debug.tickCount);
+		}
+		else if (id == InventoryID.GRAVESTONE || (id == InventoryID.DEATH_PERMANENT && !graveStands()))
+		{
+			grave.opened(idCounts(e.getItemContainer()));
+			saveGrave();
 		}
 		else if (id == InventoryID.BANK)
 		{
@@ -134,6 +141,60 @@ final class PluginPlayer
 			plugin.bankFromSave = false;
 			plugin.bankDirty = true;
 			containersChanged();
+		}
+	}
+
+	/** The things of a death, until they are back. */
+	final Grave grave = new Grave();
+
+	private int graveLoadTicks;
+
+	boolean graveStands()
+	{
+		return plugin.client.getVarbitValue(VarbitID.GRAVESTONE_VISIBLE) != 0;
+	}
+
+	/** The bag and the worn items by the game's own IDs. */
+	Map<Integer, Integer> held()
+	{
+		Map<Integer, Integer> out = new HashMap<>(idCounts(plugin.client.getItemContainer(InventoryID.INV)));
+		idCounts(plugin.client.getItemContainer(InventoryID.WORN)).forEach((id, n) -> out.merge(id, n, ItemCounts::add));
+		return out;
+	}
+
+	private void saveGrave()
+	{
+		ItemCounts c = new ItemCounts();
+		grave.items().forEach((id, n) -> c.add(id, null, n));
+		plugin.configManager.setRSProfileConfiguration(OsrsPathBridgeConfig.GROUP, Grave.KEY, BankSnapshot.write(c, grave.since()));
+		containersChanged();
+	}
+
+	/** Logout: the next character's grave is read from its own profile. */
+	void forgetGrave()
+	{
+		grave.load(Collections.emptyMap(), 0);
+		graveLoadTicks = 0;
+	}
+
+	/** Once per tick: the grave of the last session after a login, and the count a few moments after a death. */
+	void watchGrave()
+	{
+		if (graveLoadTicks < OsrsPathBridgePlugin.BANK_LOAD_TICKS)
+		{
+			graveLoadTicks++;
+			BankSnapshot.Loaded l = BankSnapshot.read(plugin.configManager.getRSProfileConfiguration(OsrsPathBridgeConfig.GROUP, Grave.KEY));
+			if (l != null)
+			{
+				graveLoadTicks = OsrsPathBridgePlugin.BANK_LOAD_TICKS;
+				grave.load(l.items, l.at);
+				grave.changed(plugin.debug.tickCount);
+			}
+		}
+		if (grave.due(plugin.debug.tickCount))
+		{
+			grave.settle(graveStands(), held());
+			saveGrave();
 		}
 	}
 
@@ -681,6 +742,10 @@ final class PluginPlayer
 		if (plugin.completion != null)
 		{
 			plugin.completion.onVarbitChanged(e.getVarbitId(), e.getValue());
+		}
+		if (e.getVarbitId() == VarbitID.GRAVESTONE_VISIBLE)
+		{
+			grave.changed(plugin.debug.tickCount);
 		}
 		TargetStages.Stage st = PluginQuests.stageOf(plugin.target);
 		boolean questVar = st != null && !st.isManual() && (st.isVarp() ? e.getVarpId() == st.getId() : e.getVarbitId() == st.getId());

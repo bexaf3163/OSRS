@@ -424,6 +424,7 @@ final class PluginHighlights
 			plugin.bankLoadTicks = 0;
 			plugin.chronicleLoaded = false;
 			plugin.chronicleLoadTicks = 0;
+			plugin.player.forgetGrave();
 			if (plugin.server != null)
 			{
 				plugin.server.setChronicleCharges(null);

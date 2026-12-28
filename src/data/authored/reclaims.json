@@ -1,5 +1,15 @@
 {
   "note": "Quest items that a player can get again after losing them: who gives them, for which quest and for how many coins (OSRS Wiki, 2026-12-23).",
+  "offices": [
+    {"place":"Lumbridge","x":3238,"y":3194,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"},
+    {"place":"Falador","x":2964,"y":3331,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"},
+    {"place":"Seers' Village","x":2715,"y":3466,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"},
+    {"place":"Edgeville","x":3096,"y":3475,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"},
+    {"place":"Ferox Enclave","x":3127,"y":3630,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"},
+    {"place":"Kourend Castle","x":1622,"y":3663,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"},
+    {"place":"Prifddinas","x":3256,"y":6118,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"},
+    {"place":"Civitas illa Fortis","x":1654,"y":3135,"url":"https://oldschool.runescape.wiki/w/Death%27s_Office"}
+  ],
   "items": [
     {"item":"Ghostspeak amulet","from":"Father Urhney","x":3148,"y":3176,"plane":0,"quest":"The Restless Ghost","state":"started","url":"https://oldschool.runescape.wiki/w/Ghostspeak_amulet"},
     {"item":"Ring of visibility","from":"Rasolo, south of the Baxtorian Falls","x":2535,"y":3431,"plane":0,"quest":"Desert Treasure I","state":"started","url":"https://oldschool.runescape.wiki/w/Ring_of_visibility"},

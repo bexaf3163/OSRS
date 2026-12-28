@@ -26,6 +26,7 @@ import { bankAccess } from '../travel/banks';
 import { walksAfter, withTeleports, type TeleportInput } from './teleportWalk';
 import type { Minutes } from './contracts';
 import { coinsOf, levelOf, type WorldPoint } from '../player/playerState';
+import { graveAction } from '../travel/grave';
 import { EXCHANGE, HERE_TILES } from '../travel/travel';
 import { earnTarget, fullEarningTrip } from './earn';
 import { liquidOf } from '../economy/funding/snapshot';
@@ -385,6 +386,11 @@ function decideRuntime(input: RuntimePlanInput, waiting: boolean): CommittedDeci
   const action = planned && fullEarningTrip(planned, input.previous, liquidOf(snapshot.player).amount);
   const decision = planned && action && { ...planned, lamps, goals: goalsOf(open), ...(action === planned.activeAction ? {} : { activeAction: action, expectedNext: { ...planned.expectedNext, evidenceRequired: action.completionEvidence } }) };
   if (!decision || !origin || ironman !== false) return decision;
+  const grave = snapshot.combat?.gear?.grave;
+  if (grave) {
+    const activeAction = graveAction(decision.activeAction, grave, origin, snapshot.scope.snapshotRevision, walk);
+    return { ...decision, why: [...activeAction.reasons, ...decision.why], expectedNext: { effects: [], evidenceRequired: activeAction.completionEvidence }, activeAction };
+  }
   // The tools of the goal's training, its next stages too: the route went back for a talisman, an axe and a lockpick.
   const trainingTools = (id: string) => {
     const goal = catalogue.find(quest => quest.id === id);
