@@ -2509,7 +2509,8 @@
         "Reldo"
       ],
       "dialogChoices": [
-        "I'm in search of a quest."
+        "I'm in search of a quest.",
+        "I'm here about the Shield of Arrav."
       ],
       "completionTrigger": {
         "type": "QUEST_COMPLETED",
@@ -3885,7 +3886,8 @@
         "Min.",
         "Sadly his wife is no longer with us!",
         "He loves worm holes.",
-        "Anita."
+        "Anita.",
+        "I suppose so."
       ],
       "completionTrigger": {
         "type": "QUEST_COMPLETED",
@@ -4641,7 +4643,8 @@
         "Caroline"
       ],
       "dialogChoices": [
-        "I suppose so, how do I get there?"
+        "I suppose so, how do I get there?",
+        "Okay, let's go back."
       ],
       "highlightItems": [
         "Swamp paste"
@@ -5021,7 +5024,8 @@
         "I seek the Holy Grail.",
         "You don't look too well.",
         "Come with me, I shall make you a king.",
-        "Do you get lonely here on your own?"
+        "Do you get lonely here on your own?",
+        "Okay, have at ye oh evil knight!"
       ],
       "highlightItems": [
         "Excalibur"
@@ -5101,7 +5105,8 @@
         "Yes.",
         "I'll get going.",
         "King Roald sent me to check on Drezel.",
-        "What do we do?"
+        "What do we do?",
+        "About that job you gave me..."
       ],
       "highlightItems": [
         "Rune essence",
@@ -5222,7 +5227,8 @@
         "I'd better get going.",
         "How long have you been a ghost?",
         "How can I help?",
-        "I think I've solved the puzzle!"
+        "I think I've solved the puzzle!",
+        "Enter the swamp."
       ],
       "highlightItems": [
         "Silver sickle",
@@ -6084,7 +6090,8 @@
         "Now that I think about it, you're right!",
         "Are you a member of the Group of Advanced Gardeners?",
         "Where's the Fairy Queen?",
-        "I need help with fighting a Tanglefoot."
+        "I need help with fighting a Tanglefoot.",
+        "Of course I'll help."
       ],
       "highlightItems": [
         "Secateurs",
@@ -6301,7 +6308,8 @@
         "How many bananas did Aunty want?",
         "I've lost that toy you gave me...",
         "Wow - can I borrow it?",
-        "Ok, I promise!"
+        "Ok, I promise!",
+        "Yes, I suppose I do."
       ],
       "completionTrigger": {
         "type": "QUEST_COMPLETED",
@@ -7374,7 +7382,8 @@
         "Umm, yes. What's your point?",
         "Yes.",
         "Yes, I have them here.",
-        "Okay."
+        "Okay.",
+        "Fine, I will."
       ],
       "highlightItems": [
         "Papyrus",
@@ -8283,8 +8292,7 @@
       "dialogChoices": [
         "I want to come through this gate",
         "Looks can be deceiving, I am in fact a barbarian.",
-        "I'm doing Alfred Grimhand's Barcrawl.",
-        "Looks can be deceiving, I am in fact a barbarian."
+        "I'm doing Alfred Grimhand's Barcrawl."
       ],
       "highlightItems": [
         "Coins"
@@ -8621,7 +8629,12 @@
         "Blasidar the sculptor has sent me.",
         "I would support you.",
         "Yes! Long live the <company name>!",
-        "Would you like a redberry pie?"
+        "Would you like a redberry pie?",
+        "I'm ready.",
+        "What do you know about the Imcando dwarves?",
+        "I do NOT want to attend, I don't have time to waste.",
+        "I just have a lot of smithing to do today, I can't attend.",
+        "Skip Cutscene"
       ],
       "highlightItems": [
         "Coins",
@@ -9285,7 +9298,8 @@
         "Do you have any jobs I can do?",
         "Yes, I'd be delighted.",
         "After hearing Velorina's story I will be happy to help out.",
-        "Let any ghost who so wishes pass on into the next world."
+        "Let any ghost who so wishes pass on into the next world.",
+        "Okay, here's 25 ectotokens. Let's go."
       ],
       "highlightItems": [
         "Ecto-token",
@@ -10022,7 +10036,10 @@
         "But I am a friend to ogres...",
         "Okay, I'll pay it.",
         "I seek passage into the skavid caves.",
-        "Okay, okay, I'm not going to hurt you."
+        "Okay, okay, I'm not going to hurt you.",
+        "I'm not scared of the dark!",
+        "I'm not scared",
+        "I want to go in there."
       ],
       "highlightItems": [
         "Coins",
@@ -10425,7 +10442,6 @@
         "I'm looking for Traitorous Ali.",
         "No thanks I'm ok.",
         "Would you sell me that bottle of special kebab sauce?",
-        "No thanks, I'm ok.",
         "Wow, a snake charmer. Can I have a go? Can I have a go? Please?",
         "Ok I'll get to it.",
         "No, I'm really too busy."
@@ -10705,7 +10721,9 @@
         "Yes, I will seriously look for Ah Za Rhoon and I'd appreciate your help.",
         "Yes, I'll wriggle through.",
         "Yes, I'll carefully move the rocks to see what's behind them.",
-        "Yes, I may find something else on the corpse."
+        "Yes, I may find something else on the corpse.",
+        "Yes, I'll follow the path.",
+        "A crude raft"
       ],
       "highlightItems": [
         "Spade",
@@ -11108,7 +11126,9 @@
       "npcNames": [
         "Patzi"
       ],
-      "dialogChoices": [],
+      "dialogChoices": [
+        "Proceed regardless."
+      ],
       "highlightItems": [],
       "completionTrigger": {
         "type": "QUEST_COMPLETED",
@@ -11487,7 +11507,8 @@
         "Ask about the Merchant's trial",
         "Ask about becoming a Fremennik",
         "Ask about anything else",
-        "Other human?"
+        "Other human?",
+        "Bank your equipment"
       ],
       "highlightItems": [
         "Coins",
@@ -13148,7 +13169,8 @@
       "dialogChoices": [
         "I am. What's our plan?",
         "Yes.",
-        "I'll take my chances."
+        "I'll take my chances.",
+        "I can handle it."
       ],
       "highlightItems": [
         "Rope",
@@ -13773,7 +13795,9 @@
       ],
       "dialogChoices": [
         "Tell the truth?",
-        "Maybe I could help."
+        "Maybe I could help.",
+        "I'm ready now.",
+        "I'm ready."
       ],
       "highlightItems": [
         "Glarial's pebble",
@@ -14172,7 +14196,11 @@
       "npcNames": [
         "Lumbridge Guide"
       ],
-      "dialogChoices": [],
+      "dialogChoices": [
+        "Okay. Let's start!",
+        "Okay. I'm ready!",
+        "Quiz me!"
+      ],
       "highlightItems": [
         "Bucket of milk",
         "Egg",
@@ -14386,7 +14414,9 @@
         "Ask about Bob's parents.",
         "So, about Robert the Strong...",
         "Ask the Sphinx for help for Bob.",
-        "Talk about A Tail of Two Cats."
+        "Talk about A Tail of Two Cats.",
+        "Yes, teleport me to Unferth's house.",
+        "Skip cutscene and view summary."
       ],
       "highlightItems": [
         "Pet kitten",
@@ -14781,7 +14811,9 @@
       "npcNames": [
         "King Vargas"
       ],
-      "dialogChoices": [],
+      "dialogChoices": [
+        "Yes, Your Majesty."
+      ],
       "highlightItems": [
         "Coins",
         "Gold ring",
@@ -15317,7 +15349,8 @@
         "How do I get rid of the undead ogres",
         "How do I get rid of the disease",
         "Sorry, I have to go.",
-        "I found who's responsible for the Zogres being here."
+        "I found who's responsible for the Zogres being here.",
+        "No, I won't take the money, I'm going to bring you to justice!"
       ],
       "highlightItems": [
         "Knife",
@@ -15689,7 +15722,6 @@
       ],
       "dialogChoices": [
         "Is there anything else interesting to do around here?",
-        "Ok, see you in a tick!",
         "I'll get going then!",
         "I need to talk to you about red mahogany.",
         "Ok, I'll take your axe to get it sharpened.",
@@ -15723,7 +15755,6 @@
         "What can I do to help?",
         "I need to talk to you about a girl stuck in some rock!",
         "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!",
-        "Ask about iron oxide.",
         "Ok, I'll do it!",
         "I need to talk to you about a mattress.",
         "Can you fill this mattress with feathers?",
@@ -15751,7 +15782,9 @@
         "I've returned with good news.",
         "Good news, I have your sharpened axe!",
         "Here's the red mahogany you asked for.",
-        "Oh, ok! I guess it's not that much further to Varrock!"
+        "Oh, ok! I guess it's not that much further to Varrock!",
+        "Actually I have a favour to ask.",
+        "Chat about Antiques store."
       ],
       "highlightItems": [
         "Steel bar",
@@ -15861,7 +15894,8 @@
         "I'd love to help!",
         "One of you wait here",
         "Wait here",
-        "Follow me"
+        "Follow me",
+        "Fair enough. Here you go."
       ],
       "highlightItems": [
         "Bullseye lantern",
@@ -15982,7 +16016,9 @@
         "Gossip"
       ],
       "dialogChoices": [
-        "What do we do now?"
+        "What do we do now?",
+        "Tell him.",
+        "Let's talk about our plan."
       ],
       "highlightItems": [
         "Granite (500g)",
@@ -16161,7 +16197,8 @@
         "Yes, I should go see him now.",
         "Steal the soap.",
         "Do you mend clothes?",
-        "You said about toad crunchies and being tickled."
+        "You said about toad crunchies and being tickled.",
+        "Let's skip the backstory."
       ],
       "highlightItems": [
         "Bear fur",
@@ -16755,7 +16792,9 @@
         "Yes.",
         "Let's do it.",
         "I need your help with a shield.",
-        "I need your help with the zombie invasion."
+        "I need your help with the zombie invasion.",
+        "Here you go.",
+        "Let's get going"
       ],
       "highlightItems": [
         "Chaos core",
@@ -16856,7 +16895,8 @@
       "dialogChoices": [
         "Yes!",
         "Of course, I fear no demon!",
-        "Nonsense! Keep the money!"
+        "Nonsense! Keep the money!",
+        "Because I came to offer to help."
       ],
       "highlightItems": [
         "Rake",
@@ -17213,7 +17253,9 @@
       "npcNames": [
         "Farmer Bea"
       ],
-      "dialogChoices": [],
+      "dialogChoices": [
+        "I'd love one."
+      ],
       "highlightItems": [
         "Insect repellent",
         "Beekeeper's hat",
@@ -17943,7 +17985,8 @@
         "Who are the important people in Witchaven?",
         "Translations",
         "Slug Menace.",
-        "I'm here to relax."
+        "I'm here to relax.",
+        "Okay, let's go back."
       ],
       "highlightItems": [
         "Commorb",
@@ -19450,7 +19493,9 @@
         "Yes, I am.",
         "They are in a secluded bay, near Etceteria.",
         "They will be given some potions.",
-        "I have been helping Neitiznot."
+        "I have been helping Neitiznot.",
+        "Cure my yak-hide, please.",
+        "Yes please, I've forgotten how to make the armour."
       ],
       "highlightItems": [
         "Raw tuna",
@@ -19939,7 +19984,8 @@
       ],
       "dialogChoices": [
         "Yes.",
-        "I'm here about a missing delivery."
+        "I'm here about a missing delivery.",
+        "Sounds good to me."
       ],
       "highlightItems": [
         "Lobster"
@@ -20781,7 +20827,6 @@
         "Wolfbone said we should go by sea.",
         "Can I transport My Arm in your boat?",
         "My Arm is a troll.",
-        "Can I transport My Arm in your boat?",
         "Wolfbone's sent My Arm from the Troll Stronghold.",
         "I'll be back!",
         "Let's move on with the chat.",
@@ -21850,7 +21895,8 @@
         "What if I offered you some money?",
         "Forget about it. I don't care that much.",
         "Walk away slowly",
-        "Stop"
+        "Stop",
+        "Yes, let's get out of here!"
       ],
       "highlightItems": [
         "Pet kitten",
@@ -22075,7 +22121,9 @@
         "Do you have any spare ale yeast?",
         "That's a good deal - please fill my pot with ale yeast for 25GP.",
         "Ask about closed off tunnel.",
-        "Can you help me with a boarded up tunnel?"
+        "Can you help me with a boarded up tunnel?",
+        "Alright, I'll deliver that letter for you.",
+        "Talk about Kelda hop seeds."
       ],
       "highlightItems": [
         "Beer",
@@ -22143,7 +22191,9 @@
         "Yes",
         "I guess I'm ready...",
         "About Will and Anne...",
-        "Do you have any idea where Will and Anne might have gone?"
+        "Do you have any idea where Will and Anne might have gone?",
+        "I guess so...",
+        "Okay, I'll get to it."
       ],
       "highlightItems": [
         "Hammer",
@@ -22544,7 +22594,8 @@
       "dialogChoices": [
         "Yes.",
         "I need your help with a device.",
-        "I need your help finding a certain gnome."
+        "I need your help finding a certain gnome.",
+        "I'm ready to take an order now..."
       ],
       "highlightItems": [
         "Key (Tree Gnome Village Dungeon)",
@@ -23156,7 +23207,8 @@
         "Can we talk about sprout spies?",
         "Is there anything else you need help with?",
         "I can do that. Let's get to it.",
-        "I've defeated the chefs and farmers."
+        "I've defeated the chefs and farmers.",
+        "I'm ready to fight the attacking chefs and farmers."
       ],
       "highlightItems": [
         "Cabbage",
@@ -23901,7 +23953,8 @@
         "Where could she have been taken to?",
         "Yes, okay.",
         "The fairy rings.",
-        "Why are you carrying that toolbox?"
+        "Why are you carrying that toolbox?",
+        "Oh, okay then."
       ],
       "highlightItems": [
         "Dramen staff",
@@ -24395,7 +24448,10 @@
       ],
       "dialogChoices": [
         "Yes.",
-        "Yes, let's go."
+        "Yes, let's go.",
+        "Enter the passage.",
+        "Try to move it.",
+        "Let's get to it."
       ],
       "highlightItems": [
         "Bones",
@@ -24515,7 +24571,9 @@
       "npcNames": [
         "Hopespear"
       ],
-      "dialogChoices": [],
+      "dialogChoices": [
+        "I'll do that."
+      ],
       "highlightItems": [
         "Ghostspeak amulet",
         "Ring of visibility",
@@ -25040,7 +25098,9 @@
         "How do I make V's Sigil?",
         "Ask about V's Sigil.",
         "It's for the good of the Province!",
-        "Ask about a Seal of Passage."
+        "Ask about a Seal of Passage.",
+        "Please, I must get to Miscellania.",
+        "Let's go!"
       ],
       "highlightItems": [
         "Mirror shield",
@@ -28947,7 +29007,14 @@
         "Both.",
         "Lead the way.",
         "Could I have those supplies you found?",
-        "I'll go now."
+        "I'll go now.",
+        "Let's get going.",
+        "Let's head over to the pub.",
+        "Let's head over to Crombwick Manor.",
+        "Let's go and deal with those Zamorakians.",
+        "Agreed. Let's go.",
+        "Let's go.",
+        "So you're ready to go to Darkmeyer?"
       ],
       "highlightItems": [
         "Blisterwood flail",

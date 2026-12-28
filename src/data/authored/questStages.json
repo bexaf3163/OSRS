@@ -8242,8 +8242,8 @@
        "k": "combineCertificate"
       },
       {
-       "t": "Give the Certificate to King Roald in Varrock Palace to finish the quest.",
-       "s": "Give King Roald the Certificate",
+       "t": "Give the Certificate to King Roald in Varrock Palace to finish the quest. Dialogue: “I'm here about the Shield of Arrav.”",
+       "s": "Give the Certificate to King Roald",
        "at": [
         3222,
         3473,
@@ -8443,8 +8443,8 @@
        "k": "combineCertificate"
       },
       {
-       "t": "Give the Certificate to King Roald in Varrock Palace to finish the quest.",
-       "s": "Give King Roald the Certificate",
+       "t": "Give the Certificate to King Roald in Varrock Palace to finish the quest. Dialogue: “I'm here about the Shield of Arrav.”",
+       "s": "Give the Certificate to King Roald",
        "at": [
         3222,
         3473,
@@ -46276,8 +46276,8 @@
      "at": 40,
      "do": [
       {
-       "t": "Talk to Commander Veldaban.",
-       "s": "Talk to Commander Veldaban.",
+       "t": "Talk to Commander Veldaban and refuse the meeting: its scene takes 4 minutes. Dialogue: “I do NOT want to attend, I don't have time to waste.” → “I just have a lot of smithing to do today, I can't attend.”",
+       "s": "Talk to Commander Veldaban and refuse the meeting",
        "k": "talkToVeldabanAfterJoining",
        "at": [
         2827,
