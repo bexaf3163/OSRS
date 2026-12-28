@@ -20,6 +20,7 @@ LINES = {
 }
 
 
+USES = re.compile(r'(Use|Give|Put|Place|Pour|Wear|Equip|Read|Show|Add|Light|Drink|Eat|Hand|Dig|Bring|Return|Take) ')
 CHOICES = {x['id']: x.get('inGame', {}).get('dialogChoices') for x in B.STEPS}
 
 
@@ -56,10 +57,21 @@ def others(step, hl):
     return {'n' if npc else 'o': ' '.join(map(str, lack[:8]))} if lack else {}
 
 
-def used(step):
+def in_words(item, line):
+    """Whether the line names this item: "Give the professor the lens mould"."""
+    word = re.sub(r'e?s$', '', re.sub(r"[^a-z' ]", '', (item.get('nm') or '').lower()).strip().split(' ')[-1])
+    return len(word) > 2 and re.search(r'\b' + re.escape(word), line.lower()) is not None
+
+
+def used(step, line):
     """The numbers of the items that the step uses from the bag, as Quest Helper frames them; else the one it draws over the target."""
-    ids = list(dict.fromkeys(i for r in getattr(step, 'items', []) if r['o'] == 'item' and r.use for i in r['ids'][:12]))
-    return ' '.join(map(str, ids[:24] or ([step.icon] if hasattr(step, 'icon') else [])))
+    items = [r for r in getattr(step, 'items', []) if r['o'] == 'item']
+    # An item the step only asks for counts when the line tells to use it.
+    told = [r for r in items if in_words(r, line)] if USES.match(line) else []
+    ids = list(dict.fromkeys(i for r in [r for r in items if r.use] or told for i in r['ids'][:12]))
+    # Quest Helper adds the spade of a digging step on its own.
+    ids += [952] if getattr(step, 'typ', None) == 'DigStep' else []
+    return ' '.join(map(str, ids[-24:] or ([step.icon] if hasattr(step, 'icon') else [])))
 
 
 def answers(step, line):
@@ -96,7 +108,7 @@ def main():
                     said[k] = '|'.join(dict.fromkeys(said[k].split('|') + a.split('|'))) if k in said else a
             i = lying(s, texts.get(s.name, ''))
             hl = marked.get(s.name, {})
-            b, more = '' if hl.get('item') else used(s), others(s, hl) if s.name in marked else {}
+            b, more = '' if hl.get('item') else used(s, texts.get(s.name, '')), others(s, hl) if s.name in marked else {}
             if ' ' in w or m or u or i or b or more:
                 own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {}), **({'u': u} if u else {}), **({'i': i} if i else {}), **({'b': b} if b else {}), **more}
         # A puzzle's real step is the line's; its fake and hidden copies are Quest Helper's own.

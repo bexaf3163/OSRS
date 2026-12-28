@@ -1099,6 +1099,8 @@ class Interp:
             return flat([self.ev(a) for a in rawargs])
         if obj[0] == 'name' and obj[1] == 'LogicHelper':
             return self.ev_call(('call', None, name, rawargs))
+        if name == 'withCustomSpadeRequirement':
+            return self.make_step('DigStep', [self.ev(a) for a in rawargs], e)
         # a static step factory: DigStep.withCustomSpadeRequirement(...) and so on
         if obj[0] == 'name' and obj[1].endswith('Step') and obj[1] not in self.env:
             for a in rawargs:

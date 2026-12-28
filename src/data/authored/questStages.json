@@ -89628,8 +89628,8 @@
      "at": 10,
      "do": [
       {
-       "t": "Talk to the Wise Old Man in Draynor Village.",
-       "s": "Talk to the Wise Old Man in Draynor Village.",
+       "t": "Talk to the Wise Old Man in Draynor Village with the ring of charos. In his test show the goblins colours, take the kebab, love Farming, jump into the cannon, praise Pkmaster0036 and love the monarchy.",
+       "s": "Pass the Wise Old Man's test in Draynor Village",
        "k": "talkToWom",
        "at": [
         3089,

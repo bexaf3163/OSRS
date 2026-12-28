@@ -233,6 +233,8 @@ PUZZLES = {
     (DT2, 'castOnShadowStatue'): 'text 218.3 Shadow Burst|Shadow Blitz|Shadow Barrage',
     (DT2, 'castOnSmokeStatue'): 'text 218.3 Smoke Burst|Smoke Blitz|Smoke Barrage',
     (DT2, 'castOnIceStatue'): 'text 218.3 Ice Burst|Ice Blitz|Ice Barrage',
+    ('Garden of Tranquillity', 'talkToWom'): 'text 162.566,133.566 Show them a range of colours|Take his generous gift|It\'s absolutely, unquestionably'
+        '|Put on the silly helmet|You of course Pkmaster0036|I\'ll do whatever you ask|No, especially not that wise old man',
     ('Dream Mentor', 'selectEquipment'): "gear 260.42 Dragon med helm|Ahrim's robetop|Ahrim's robeskirt|Ranger boots|Abyssal whip;"
         "Splitbark helm|Karil's leathertop|Torag's platelegs 100|Adamant boots|Magic shortbow;"
         "Robin hood hat|Dragon chainbody|Black d'hide chaps|Infinity boots|Ancient staff",
