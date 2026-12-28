@@ -236669,7 +236669,7 @@
        }
       },
       {
-       "t": "Inspect the 6 pillars, then use the items on them: 1 nature rune, 2 irit leaf, 3 black knife, 4 Zamorak wine, 5 adamant chainbody, 6 cabbage. South-west tells its own number, and east the one that goes on itself. The number of west goes on south-east, of north-west on west, of north-east on north-west, of south-east on north-east.",
+       "t": "Inspect each pillar for a number: 1 nature rune, 2 irit leaf, 3 black knife, 4 Zamorak wine, 5 adamant chainbody, 6 cabbage. SW and E tell their own item, W the one for SE, NW for W, NE for NW, and SE for NE.",
        "s": "Use the right item on each of the 6 pillars",
        "k": "pillarPuzzle"
       }
@@ -249100,7 +249100,7 @@
        "s": "Hide away in the Entry in the north-west of the room."
       },
       {
-       "t": "Keep the Strangled off Kasonde for 3 minutes. Pick the 4 locked chests for barricades and satchels, and block the hallways. Freeze the Strangled with ice spells, and kill first the ones that attack him. Failing only starts it again.",
+       "t": "Keep the Strangled off Kasonde for 3 minutes. Pick the 4 locked chests for barricades and satchels, and block the hallways. Freeze the Strangled with ice spells, and kill those at him first. Failing only starts it again.",
        "s": "Defend Kasonde from the Strangled for 3 minutes",
        "k": "vardorvisSteps.defendKasonde"
       },
