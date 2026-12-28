@@ -4417,7 +4417,7 @@
        "k": "smuggleRum.goToKaramja"
       },
       {
-       "t": "Talk to Zembo in the Karamja Wines, Spirits and Beers bar. Buy one Karamjan rum. Dialogue: “Yes please”.",
+       "t": "Talk to Zembo in the Karamja Wines, Spirits and Beers bar. Buy one Karamjan rum. Do not teleport with the rum: it is lost. Dialogue: “Yes please”.",
        "s": "Buy a Karamjan rum from Zembo (30 gp)",
        "at": [
         2929,
@@ -4542,7 +4542,7 @@
        "k": "smuggleRum.getRumFromCrate"
       },
       {
-       "t": "Bring the Karamjan rum to Redbeard Frank in Port Sarim.",
+       "t": "Bring the Karamjan rum to Redbeard Frank in Port Sarim. Walk: a teleport takes the rum away.",
        "s": "Bring the Karamjan rum to Redbeard Frank for a key",
        "at": [
         3053,
@@ -9692,7 +9692,7 @@
      "at": 2,
      "do": [
       {
-       "t": "Use a rope on the rock to the south.",
+       "t": "Use a rope on the rock to the south. Do not swim: the river washes you away.",
        "s": "Use a rope on the rock to the south",
        "at": [
         2512,
@@ -9940,7 +9940,7 @@
        ]
       },
       {
-       "t": "Use a rope on the rock to the south.",
+       "t": "Use a rope on the rock to the south. Do not swim: the river washes you away.",
        "s": "Use a rope on the rock to the south",
        "at": [
         2512,
@@ -10025,7 +10025,7 @@
        "k": "useKeyOnFallsDoor"
       },
       {
-       "t": "Use 1 earth, water and air rune on each of the 6 pillars in the room. Afterwards, use Glarial's amulet on the statue of Glarial.",
+       "t": "Use 1 earth, water and air rune on each of the 6 pillars in the room. Afterwards, use Glarial's amulet on the statue of Glarial. What you drop in this room is lost once you use the amulet.",
        "s": "Use earth, water, air runes on the 6 pillars; amulet on the statue",
        "k": "useRunes"
       },
@@ -10128,7 +10128,7 @@
        ]
       },
       {
-       "t": "Use a rope on the rock to the south.",
+       "t": "Use a rope on the rock to the south. Do not swim: the river washes you away.",
        "s": "Use a rope on the rock to the south",
        "at": [
         2512,
@@ -10213,7 +10213,7 @@
        "k": "useKeyOnFallsDoor"
       },
       {
-       "t": "Use 1 earth, water and air rune on each of the 6 pillars in the room. Afterwards, use Glarial's amulet on the statue of Glarial.",
+       "t": "Use 1 earth, water and air rune on each of the 6 pillars in the room. Afterwards, use Glarial's amulet on the statue of Glarial. What you drop in this room is lost once you use the amulet.",
        "s": "Use earth, water, air runes on the 6 pillars; amulet on the statue",
        "k": "useRunes"
       },
@@ -14265,7 +14265,7 @@
        "has": "Chocolatey milk"
       },
       {
-       "t": "Use the snape grass on the chocolatey milk",
+       "t": "Use the snape grass on the chocolatey milk. Do not left-click the milk, or you drink it.",
        "s": "Use the snape grass on the chocolatey milk",
        "k": "useSnapeGrassOnChocolateMilk",
        "has": "Hangover cure"
@@ -18226,7 +18226,7 @@
        }
       },
       {
-       "t": "Mix the nitroglycerin and ammonium nitrate together.",
+       "t": "Mix the nitroglycerin and ammonium nitrate together. Do not drop it: it blows up for 25 damage.",
        "s": "Mix the nitroglycerin and ammonium nitrate together.",
        "k": "mixNitroWithNitrate"
       },
@@ -18743,7 +18743,7 @@
        }
       },
       {
-       "t": "Talk to The Fisher King.",
+       "t": "Talk to The Fisher King. Finish the whole talk before you leave, or you may have to kill the titan again.",
        "s": "Talk to The Fisher King.",
        "k": "talkToFisherKing",
        "hl": {
@@ -18933,7 +18933,7 @@
        }
       },
       {
-       "t": "Talk to The Fisher King.",
+       "t": "Talk to The Fisher King. Finish the whole talk before you leave, or you may have to kill the titan again.",
        "s": "Talk to The Fisher King.",
        "k": "talkToFisherKing",
        "hl": {
@@ -24652,7 +24652,7 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Martin in the Draynor Market. Dialogue: “Ask about the quest” → “Anything I can help with?” → “Now that I think about it, ” → “you're right!”.",
+       "t": "Talk to Martin in the Draynor Market. Do not pickpocket him: he then does not talk to you for 10 minutes. Dialogue: “Ask about the quest” → “Anything I can help with?” → “Now that I think about it, ” → “you're right!”.",
        "s": "Talk to Martin (Draynor Market)",
        "at": [
         3078,
@@ -31151,7 +31151,7 @@
        "k": "readBook"
       },
       {
-       "t": "Use a knife on the battered book.",
+       "t": "Use a knife on the battered book. Keep the slashed book.",
        "s": "Use a knife on the battered book.",
        "k": "useKnifeOnBook"
       },
@@ -32781,7 +32781,7 @@
        "k": "usePapyrusOnWool"
       },
       {
-       "t": "Use a candle on the balloon.",
+       "t": "Use a candle on the balloon. Do not light the balloon, or you need the items again.",
        "s": "Use a candle on the balloon.",
        "hl": {
         "item": [
@@ -34629,7 +34629,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMine",
        "at": [
@@ -34739,7 +34739,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMine",
        "at": [
@@ -35617,7 +35617,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineWithPineapple",
        "at": [
@@ -35727,7 +35727,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -36082,7 +36082,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -36437,7 +36437,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -36792,7 +36792,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -37147,7 +37147,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -37502,7 +37502,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -37857,7 +37857,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -38212,7 +38212,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -38567,7 +38567,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -38922,7 +38922,7 @@
        }
       },
       {
-       "t": "Wear the slave clothes, enter the mine door in the north-east",
+       "t": "Wear the slave clothes, enter the mine door in the north-east. Do not talk to the rowdy slaves: they attack.",
        "s": "Wear the slave clothes, enter the mine door in the north-east",
        "k": "enterMineAfterPineapple",
        "at": [
@@ -43879,7 +43879,7 @@
        }
       },
       {
-       "t": "Talk to the Sphinx in Sophanem with your cat, and answer its riddle with '9.'.",
+       "t": "Talk to the Sphinx in Sophanem with your cat, and answer its riddle with '9.'. With a wrong answer you lose the cat.",
        "s": "Talk to the Sphinx in Sophanem with your cat; answer the riddle '9'",
        "k": "talkToSphinx",
        "at": [
@@ -49842,7 +49842,7 @@
        "k": "useVodkaOnChunks"
       },
       {
-       "t": "Use the alco-chunks on the aviary hatch of the parrot cage.",
+       "t": "Use the alco-chunks on the aviary hatch of the parrot cage. Do not drop the parrot: it flies away.",
        "s": "Use the alco-chunks on the aviary hatch of the parrot cage.",
        "k": "useChunksOnParrot",
        "at": [
@@ -54325,7 +54325,7 @@
      "at": 5,
      "do": [
       {
-       "t": "Speak to Kovac.",
+       "t": "Speak to Kovac. Pick up what you dropped here first, or it is lost.",
        "s": "Speak to Kovac.",
        "k": "speakToKovac",
        "at": [
@@ -56724,7 +56724,7 @@
      "at": 4,
      "do": [
       {
-       "t": "Steal a rock cake from Gu'Tanoth's market.",
+       "t": "Steal a rock cake from Gu'Tanoth's market. Do not eat it: use it on the guard.",
        "s": "Steal a rock cake from Gu'Tanoth's market.",
        "k": "stealRockCake",
        "at": [
@@ -56819,7 +56819,7 @@
      "at": 5,
      "do": [
       {
-       "t": "Steal a rock cake from Gu'Tanoth's market.",
+       "t": "Steal a rock cake from Gu'Tanoth's market. Do not eat it: use it on the guard.",
        "s": "Steal a rock cake from Gu'Tanoth's market.",
        "k": "stealRockCake",
        "at": [
@@ -57200,7 +57200,7 @@
        }
       },
       {
-       "t": "Pick up 2 cave nightshade. You can world hop to get a second one.",
+       "t": "Pick up 2 cave nightshade. You can world hop to get a second one. Do not eat it: it hurts you.",
        "s": "Pick up 2 cave nightshade. You can world hop to get a second one.",
        "k": "pickUp2Nightshade",
        "at": [
@@ -57305,7 +57305,7 @@
        }
       },
       {
-       "t": "Pick up 2 cave nightshade. You can world hop to get a second one.",
+       "t": "Pick up 2 cave nightshade. You can world hop to get a second one. Do not eat it: it hurts you.",
        "s": "Pick up 2 cave nightshade. You can world hop to get a second one.",
        "k": "pickUp2Nightshade",
        "at": [
@@ -59158,7 +59158,7 @@
      "at": 1,
      "do": [
       {
-       "t": "Read the beaten book.",
+       "t": "Read the beaten book. Keep the book: the mind helmet needs it.",
        "s": "Read the beaten book.",
        "k": "readBook"
       }
@@ -60048,7 +60048,7 @@
        }
       },
       {
-       "t": "Pick up the primed bar.",
+       "t": "Pick up the primed bar. Do not make a helmet yet.",
        "s": "Pick up the primed bar.",
        "k": "pickUpBar",
        "at": [
@@ -60853,7 +60853,7 @@
        }
       },
       {
-       "t": "Pick up the primed bar.",
+       "t": "Pick up the primed bar. Do not make a helmet yet.",
        "s": "Pick up the primed bar.",
        "k": "pickUpBar",
        "at": [
@@ -61658,7 +61658,7 @@
        }
       },
       {
-       "t": "Pick up the primed bar.",
+       "t": "Pick up the primed bar. Do not make a helmet yet.",
        "s": "Pick up the primed bar.",
        "k": "pickUpBar",
        "at": [
@@ -62463,7 +62463,7 @@
        }
       },
       {
-       "t": "Pick up the primed bar.",
+       "t": "Pick up the primed bar. Do not make a helmet yet.",
        "s": "Pick up the primed bar.",
        "k": "pickUpBar",
        "at": [
@@ -63268,7 +63268,7 @@
        }
       },
       {
-       "t": "Pick up the primed bar.",
+       "t": "Pick up the primed bar. Do not make a helmet yet.",
        "s": "Pick up the primed bar.",
        "k": "pickUpBar",
        "at": [
@@ -64073,7 +64073,7 @@
        }
       },
       {
-       "t": "Pick up the primed bar.",
+       "t": "Pick up the primed bar. Do not make a helmet yet.",
        "s": "Pick up the primed bar.",
        "k": "pickUpBar",
        "at": [
@@ -66524,7 +66524,7 @@
        }
       },
       {
-       "t": "Use a chisel on the pommel.",
+       "t": "Use a chisel on the pommel. Do not drop the pommel or the beads: they turn to dust.",
        "s": "Use a chisel on the pommel.",
        "k": "useChiselOnPommel"
       },
@@ -66729,7 +66729,7 @@
        }
       },
       {
-       "t": "Use a chisel on the pommel.",
+       "t": "Use a chisel on the pommel. Do not drop the pommel or the beads: they turn to dust.",
        "s": "Use a chisel on the pommel.",
        "k": "useChiselOnPommel"
       },
@@ -66934,7 +66934,7 @@
        }
       },
       {
-       "t": "Use a chisel on the pommel.",
+       "t": "Use a chisel on the pommel. Do not drop the pommel or the beads: they turn to dust.",
        "s": "Use a chisel on the pommel.",
        "k": "useChiselOnPommel"
       },
@@ -67139,7 +67139,7 @@
        }
       },
       {
-       "t": "Use a chisel on the pommel.",
+       "t": "Use a chisel on the pommel. Do not drop the pommel or the beads: they turn to dust.",
        "s": "Use a chisel on the pommel.",
        "k": "useChiselOnPommel"
       },
@@ -68087,7 +68087,7 @@
       {"t": "Give Hops the sulphuric broline, outside the chemist's house in Rimmington. Dialogue: “You give him the vial of sulphuric broline...”", "s": "Give Hops the sulphuric broline", "k": "giveChemicals.giveHopsBroline", "at": [2930, 3220, 0], "hl": {"npc": [1107]}},
       {"t": "Give Chancy the liquid honey. Dialogue: “You give him the vial of liquid honey...”", "s": "Give Chancy the liquid honey", "k": "giveChemicals.giveChancyHoney", "at": [2930, 3220, 0], "hl": {"npc": [1105]}},
       {"t": "Give Da Vinci the ethenea. Dialogue: “You give him the vial of ethenea...”", "s": "Give Da Vinci the ethenea", "k": "giveChemicals.giveVinciEthenea", "at": [2930, 3220, 0], "hl": {"npc": [1103]}},
-      {"t": "Go speak to Hops, Da Vinci and Chancy in the pub in the south east of Varrock. If you lost any of the chemicals, return to Elena to get more.", "s": "Ask Hops, Da Vinci and Chancy in the south-east Varrock pub.", "k": "goToVarrock", "at": [3270, 3390, 0]},
+      {"t": "Talk to Hops, Da Vinci and Chancy in the pub in the south-east of Varrock, with the plague sample and 3 free slots. Do not leave the fenced area with the vials. Elena replaces lost ones.", "s": "Ask Hops, Da Vinci and Chancy in the south-east Varrock pub.", "k": "goToVarrock", "at": [3270, 3390, 0]},
       {
        "t": "Talk to Chancy for the Liquid honey.",
        "s": "Talk to Chancy for the Liquid honey.",
@@ -78910,7 +78910,7 @@
        }
       },
       {
-       "t": "Bring the promissory note to Thora the Barkeep in the longhall.",
+       "t": "Bring the promissory note to Thora the Barkeep in the longhall. If you lose an item of the chain, start again with Askeladden.",
        "s": "Bring the promissory note to Thora the Barkeep in the longhall.",
        "k": "bringNoteToThora",
        "at": [
@@ -80778,7 +80778,7 @@
        }
       },
       {
-       "t": "Mine all the rubble in the room, and then clean it up with a spade. You'll need an empty bucket when using the spade. You can empty the buckets outside on the rubble pile.",
+       "t": "Mine all the rubble in the room, and then clean it up with a spade. You'll need an empty bucket when using the spade. You can empty the buckets outside on the rubble pile. What you drop here is gone when you leave.",
        "s": "Mine the rubble with a pickaxe, then clear it up with a spade.",
        "k": "clearBasementRubble",
        "hl": {
@@ -85113,7 +85113,7 @@
        "k": "equipSled"
       },
       {
-       "t": "Sled to the south.",
+       "t": "Sled to the south. Do not stand still in the snow: it lowers your stats.",
        "s": "Sled to the south.",
        "k": "sledSouth",
        "at": [
@@ -95476,7 +95476,7 @@
      "at": 11,
      "do": [
       {
-       "t": "Read the big book of bangs.",
+       "t": "Read the big book of bangs. Keep the book: you need it in Rimmington.",
        "s": "Read the big book of bangs.",
        "k": "readBigBookOfBangs"
       },
@@ -98106,7 +98106,7 @@
        }
       },
       {
-       "t": "Talk to the Mage of Zamorak in the wilderness just north of Edgeville.",
+       "t": "Talk to the Mage of Zamorak in the wilderness just north of Edgeville. Wear nothing of Saradomin or Guthix, or he does not talk to you.",
        "s": "Talk to the Mage of Zamorak in the wilderness just north of Edgeville.",
        "k": "talkToMageOfZamorakInWilderness",
        "at": [
@@ -101639,7 +101639,7 @@
      "at": 4,
      "do": [
       {
-       "t": "Go use the stew on Evil Dave in the Lumbridge Banquet room.",
+       "t": "Go use the stew on Evil Dave in the Lumbridge Banquet room. Do not eat the stew, or you gather the spices again.",
        "s": "Go use the stew on Evil Dave in the Lumbridge Banquet room.",
        "k": "enterDiningRoomAgain",
        "at": [
@@ -147807,7 +147807,7 @@
        }
       },
       {
-       "t": "Go through the strange wall, ready for fighting.",
+       "t": "Go through the strange wall, ready for fighting. What you drop inside is gone after the fight.",
        "s": "Go through the strange wall, ready for fighting.",
        "k": "goThroughDoor",
        "at": [
@@ -147887,7 +147887,7 @@
        }
       },
       {
-       "t": "Go through the strange wall, ready for fighting.",
+       "t": "Go through the strange wall, ready for fighting. What you drop inside is gone after the fight.",
        "s": "Go through the strange wall, ready for fighting.",
        "k": "goThroughDoor",
        "at": [
@@ -163727,7 +163727,7 @@
        }
       },
       {
-       "t": "Stand in the south room and drink the shrink-me-quick potion.",
+       "t": "Stand in the south room and drink the shrink-me-quick potion. Do not enter the north-east grate: you grow back and need another potion.",
        "s": "Stand in the south room and drink the shrink-me-quick potion.",
        "k": "drinkPotion",
        "at": [
@@ -173175,7 +173175,7 @@
          12354
         ]
        },
-       "t": "Enter the portal in Lumbridge Castle once every other Recipe for Disaster part is done.",
+       "t": "Enter the portal in Lumbridge Castle once every other Recipe for Disaster part is done. Aris warns: a death in there loses your items for good.",
        "s": "Enter the Lumbridge Castle portal once every other part is done."
       }
      ]
@@ -173214,7 +173214,7 @@
        }
       },
       {
-       "t": "Enter the portal in Lumbridge Castle to fight Flambeed. Wear ice gloves or keep the inventory full, or he makes you drop your weapon; water spells work well.",
+       "t": "Enter the portal in Lumbridge Castle to fight Flambeed. Wear ice gloves or keep the inventory full, or he makes you drop your weapon; water spells work well. Aris warns: a death in there loses your items for good.",
        "s": "Enter the portal in Lumbridge Castle to fight Flambeed.",
        "k": "enterPortalFlambeed",
        "at": [
@@ -197933,7 +197933,7 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Martin in the Draynor Market.",
+       "t": "Talk to Martin in the Draynor Market. Do not pickpocket him: he then does not talk to you for 10 minutes.",
        "s": "Talk to Martin in the Draynor Market.",
        "k": "talkToMartin",
        "at": [
@@ -198073,7 +198073,7 @@
        }
       },
       {
-       "t": "Talk to Fairy Nuff.",
+       "t": "Talk to Fairy Nuff. Give her the secateurs before you mix the magic essence.",
        "s": "Talk to Fairy Nuff.",
        "k": "talkToNuff",
        "at": [
@@ -198183,7 +198183,7 @@
        }
       },
       {
-       "t": "Talk to Fairy Nuff.",
+       "t": "Talk to Fairy Nuff. Give her the secateurs before you mix the magic essence.",
        "s": "Talk to Fairy Nuff.",
        "k": "talkToNuff",
        "at": [
@@ -198293,7 +198293,7 @@
        }
       },
       {
-       "t": "Talk to Fairy Nuff.",
+       "t": "Talk to Fairy Nuff. Give her the secateurs before you mix the magic essence.",
        "s": "Talk to Fairy Nuff.",
        "k": "talkToNuff",
        "at": [
@@ -198403,7 +198403,7 @@
        }
       },
       {
-       "t": "Talk to Fairy Nuff.",
+       "t": "Talk to Fairy Nuff. Give her the secateurs before you mix the magic essence.",
        "s": "Talk to Fairy Nuff.",
        "k": "talkToNuff",
        "at": [
@@ -198628,7 +198628,7 @@
        }
       },
       {
-       "t": "Talk to Fairy Nuff.",
+       "t": "Talk to Fairy Nuff. Give her the secateurs before you mix the magic essence.",
        "s": "Talk to Fairy Nuff.",
        "k": "talkToNuffAfterSec",
        "at": [
@@ -213880,7 +213880,7 @@
      "at": 25,
      "do": [
       {
-       "t": "Enter the cave south east of the Fishing Guild. Be prepared to fight Bouncer (level 160).",
+       "t": "Enter the cave south east of the Fishing Guild. Be prepared to fight Bouncer (level 160). What you drop inside is lost when Bouncer dies.",
        "s": "Enter the cave south-east of the Fishing Guild to fight Bouncer.",
        "k": "enterCave",
        "at": [
@@ -222066,7 +222066,7 @@
      "at": 42,
      "do": [
       {
-       "t": "Get into the boat to the Icyene Graveyard.",
+       "t": "Get into the boat to the Icyene Graveyard. Talk to Ivan Strom or Veliaf first, or the boat does not go there.",
        "s": "Get into the boat to the Icyene Graveyard.",
        "k": "travelToGraveyard",
        "at": [
