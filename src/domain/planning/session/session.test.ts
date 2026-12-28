@@ -37,4 +37,17 @@ describe('the planner between plans', () => {
     expect(next.again).toBe(false);
     expect(next.decision!.snapshotRevision).toBe(last.decision!.snapshotRevision + 1);
   });
+
+  it('decides freely once the plugin has read where the started quests stopped', () => {
+    const settled = (plan: ReturnType<typeof createPlanner>, input: PlanFacts) => {
+      let last = plan(input);
+      for (let i = 0; last.again && i < 5; i++) last = plan(input);
+      return last.decision!.objectiveId;
+    };
+    const quest = { player: 'P', sessionId: 'login', revision: 1, states: { "Sheep Shearer": 'IN_PROGRESS' as const } };
+    const blind = facts({ questStates: quest }), read = facts({ questStates: { ...quest, revision: 2, values: { 'S1-04': [13, 13] } } });
+    const plan = createPlanner(() => minute), held = settled(plan, blind);
+    expect(settled(createPlanner(() => minute), read)).not.toBe(held);
+    expect(settled(plan, read)).not.toBe(held);
+  });
 });

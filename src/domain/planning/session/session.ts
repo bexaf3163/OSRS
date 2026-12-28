@@ -87,7 +87,11 @@ export function createPlanner(minutesOf: (leg: Leg) => Minutes | null | undefine
     };
   }
 
+  let staged: string | undefined;
   return facts => {
+    // The plan before the plugin read where the started quests stopped was half blind, so its goal does not hold the next one.
+    const read = facts.questStates?.values && facts.questStates.sessionId;
+    if (read && read !== staged) { staged = read; previous = undefined; }
     const { state, mode, progress, gear, stats, xp, questStates, questInstruction } = facts;
     const steps = keepSteps([mode, facts.foodPicks], () => stepsFor(mode).map(step => withFoodPlan(step, facts.foodPicks[step.id])));
     const prices = keepPrices([facts.board, facts.mapping], () => buildPriceView({ board: facts.board, mapping: facts.mapping, baked: new Map(), now: Date.now() }));
