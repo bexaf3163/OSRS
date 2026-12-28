@@ -83,7 +83,7 @@ public class QuestToldTest
 	{
 		TargetStages.Stage stage = ActiveStepsTest.all().stream().filter(s -> "S7-03".equals(s.target.getStepId())).findFirst().get().target.getGuide().getStage();
 		stage.count(v -> v.getVarbit() != null && v.getVarbit() == 602 ? 2 : 0);
-		TargetStages.StageLine line = stage.getStages().stream().flatMap(s -> s.getSteps().stream()).filter(l -> "fireBalistaConditional".equals(l.getK())).findFirst().get();
+		TargetStages.StageLine line = stage.getStages().stream().flatMap(s -> s.getSteps().stream()).filter(l -> "fireBallista".equals(l.getK())).findFirst().get();
 		assertTrue(line.getT(), ActiveTarget.dialogKeysOf(line.getT()).contains("0003"));
 	}
 
