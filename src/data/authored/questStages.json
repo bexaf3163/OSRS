@@ -70362,8 +70362,8 @@
        }
       },
       {
-       "t": "Search the bushes to the south for some Builder's Trousers.",
-       "s": "Search the bushes to the south for some Builder's Trousers.",
+       "t": "Search the bushes to the south for some Builder's Trousers, the south-east ones first.",
+       "s": "Search the bushes to the south for some Builder's Trousers",
        "k": "getTrousers",
        "hl": {
         "obj": [
@@ -95733,8 +95733,8 @@
        }
       },
       {
-       "t": "Operate the still: add coal while the heat is below the green region, wait while it is above, and close it when the bottom bar is full.",
-       "s": "Operate the still: keep the heat in the green until the bar fills.",
+       "t": "Turn the right valve of the still fully to the right. When the pressure is green, set the left valve to the middle. Add 2 coal, then 1 more whenever the heat falls below green. Close it when the bottom bar is full.",
+       "s": "Right valve full, left valve to the middle at green, then coal",
        "k": "operateStill",
        "at": [
         2927,
@@ -123617,8 +123617,8 @@
        }
       },
       {
-       "t": "Make some Naphtha. Grab another barrel, fill it on the swamp south of the elven lands, then refine it on the fractionalising still at the Chemist in Rimmington with 10-20 coal.",
-       "s": "Fill a barrel at the swamp, then refine it at the Rimmington chemist.",
+       "t": "Fill a barrel at the swamp south of the elven lands. Refine it at the Chemist in Rimmington: right valve full, left valve to the middle at green pressure, then 2 coal and 1 more whenever the heat falls below green.",
+       "s": "Fill a barrel at the swamp, then refine it at the Rimmington chemist",
        "k": "getNaphtha",
        "at": [
         2927,
@@ -168807,8 +168807,8 @@
      "at": 9,
      "do": [
       {
-       "t": "Use the 650 coins, ashes, blood rune, bones, 6 molten glass, 12 magic logs, charcoal and 6 steel bars on Eblis, then talk to him.",
-       "s": "Use the supplies on Eblis, then talk to him.",
+       "t": "Use the 650 coins, ashes, blood rune, bones, 6 molten glass, 12 magic logs, charcoal and 6 steel bars on Eblis, then talk to him. Wear no Zamorak item, or he makes no glasses.",
+       "s": "Use the supplies on Eblis, then talk to him; wear no Zamorak item",
        "k": "bringItemsToEblis"
       }
      ]
@@ -225792,8 +225792,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226057,8 +226057,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226322,8 +226322,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226587,8 +226587,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -226852,8 +226852,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227117,8 +227117,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227382,8 +227382,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227647,8 +227647,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -227912,8 +227912,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -228177,8 +228177,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -228442,8 +228442,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -228707,8 +228707,8 @@
        }
       },
       {
-       "t": "Picklock the chest.",
-       "s": "Picklock the chest.",
+       "t": "Picklock the chest: set every pin to 1 and confirm. Green pins are right, so raise all others by 1 and confirm again. It takes 6 tries at most.",
+       "s": "Picklock: every pin at 1, then raise each pin that is not green",
        "k": "lockpickChest",
        "at": [
         2535,
@@ -256635,8 +256635,8 @@
        "s": "Search the bed for a hairclip."
       },
       {
-       "t": "Guess the code of the cell door. Green numbers are right, and blue ones belong in another place.",
-       "s": "Guess the code of the cell door",
+       "t": "Guess the code of the cell door: set every pin to the lowest number and confirm. Green pins are right, so raise all others by 1 and confirm again.",
+       "s": "Guess the code: lowest numbers first, then raise pins not green",
        "k": "unlockCell",
        "at": [
         3107,
