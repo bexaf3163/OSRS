@@ -117,6 +117,8 @@ public class PrepPlan
 		private String price;
 		/** Units physically held as notes, requiring a bank action before use; absent in older clients. */
 		private Integer unnote;
+		/** Where the plan gets it: a click on the line points the arrow there (since 2.317.0); null when it has no place. */
+		private NavTarget at;
 		/** How many to hold for the rest of the training goal when the coins cover more than this trip (app 2.230+): the shopping card asks for that many. */
 		private Integer stock;
 
@@ -371,6 +373,8 @@ public class PrepPlan
 				{
 					return "invalid plan row";
 				}
+				// A bad place costs the link, not the plan.
+				l.at = l.at == null || l.at.isClear() || l.at.prepare() != null ? null : l.at;
 				index.putIfAbsent(ActiveTarget.nameKey(l.name), l);
 			}
 			byName = index;

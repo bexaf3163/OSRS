@@ -25,8 +25,8 @@ const buys = (x: number, y: number) => {
 
 describe('one exchange stop for several shop purchases', () => {
   it('buys at the exchange together when its walk beats the shops chained, and keeps shops that chain shorter', () => {
-    // South of Edgeville the Dwarven Mine and Edgeville shops are each nearer than the exchange, but not both in one walk.
-    expect(buys(3060, 3400)).toEqual(['Bucket: Buy: Grand Exchange, 20 gp', 'Knife: Buy: Grand Exchange, 20 gp']);
-    expect(buys(3030, 3480)).toEqual(['Bucket: Buy: Dwarven shopping store — Dwarven Mine, 2 gp', 'Knife: Buy: Edgeville General Store — Edgeville, 7 gp']);
+    // South of Edgeville the exchange is one walk for both. By the way down to the Dwarven Mine its shop comes first.
+    expect(buys(3080, 3420)).toEqual(['Bucket: Buy: Grand Exchange, 20 gp', 'Knife: Buy: Grand Exchange, 20 gp']);
+    expect(buys(3015, 3445)).toEqual(['Bucket: Buy: Dwarven shopping store — Dwarven Mine, 2 gp', 'Knife: Buy: Edgeville General Store — Edgeville, 7 gp']);
   });
 });

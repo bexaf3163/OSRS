@@ -34,6 +34,8 @@ final class GuideList
 		TRANSPORT,
 		/** The place of what comes before the step. */
 		FIRST,
+		/** The shop, exchange or spawn of a plan line: the line's number in place. */
+		SOURCE,
 		/** A run's nearest place left, and "Planted": the run's number in place. */
 		RUN,
 		PLANTED,
@@ -61,6 +63,11 @@ final class GuideList
 		static Action place(int index)
 		{
 			return new Action(Kind.PLACE, index);
+		}
+
+		static Action source(int line)
+		{
+			return new Action(Kind.SOURCE, line);
 		}
 
 		static Action run(int index)

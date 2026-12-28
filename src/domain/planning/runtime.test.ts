@@ -476,7 +476,9 @@ describe('different characters through the integrated runtime (brief 39 counterf
   });
 
   it('extra GP gives a different plan', () => {
-    expect(plan(counted(lumbridge, [], { coins: 100_000 }))).not.toBe(plan(counted(lumbridge)));
+    // Its ores are bought with coins and earned without them.
+    const done = questCatalogue.filter(quest => quest.id !== "Doric's Quest").map(quest => quest.id);
+    expect(plan(counted(lumbridge, done, { coins: 100_000 }))).not.toBe(plan(counted(lumbridge, done, { coins: 0 })));
   });
   it('a banked tool changes the next action for the remaining quest', () => {
     // The remaining quest actually needs this tool; unrelated cheaper quests must not determine this counterfactual.

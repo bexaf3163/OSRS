@@ -5,7 +5,8 @@
 
 import type { WikiItemDetail } from '../../types';
 import { matchStrict } from '../travel/locations';
-import { bankAccess, nearestBank } from '../travel/banks';
+import { shopPlace } from '../travel/shops';
+import { bankAccess, nearestBank, dist } from '../travel/banks';
 import { TILES_PER_SECOND } from '../travel/travel';
 import { heldOf, levelOf, questOf, type PlayerState, type WorldPoint } from '../player/playerState';
 import { SHOP_TOWN, accessSuffix, shopAccess, shopKey, spawnAccess, type AccessState } from '../market/shopAccess';
@@ -39,6 +40,8 @@ export interface SourceOption {
   /** Tiles from the player; undefined means the position is unknown. */
   distance?: number;
   point?: WorldPoint & { label: string };
+  /** Who sells there: the game outlines them. */
+  sellers?: string[];
   note?: string;
   /** A shop: whether the player may walk in (shopAccess.ts). Only an open shop is ever the primary source. */
   access?: AccessState;
@@ -63,7 +66,6 @@ export interface SourcePlan {
 /** A free one farther than this counts as "not nearby". */
 export const FREE_NEAR = 150;
 
-const dist = (a: WorldPoint, b: WorldPoint) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
 
 
@@ -188,7 +190,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
     const access = shopAccess(b.shopName, town, ctx);
     if (access.state === 'blocked') continue;
     // The shop's own tile when the place dictionary has it; the town it stands in otherwise.
-    const p = matchStrict(b.shopName) ?? (town ? matchStrict(town) : null);
+    const p = shopPlace(b.shopName, town);
     const toll = town === 'Al Kharid' && !freeToll ? 10 : 0;
     // Some shops in the item data have no town: the name alone, not "Silk trader — ".
     const name = b.shopName.replace(/\.$/, '');
@@ -197,7 +199,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
       kind: 'shop', label: `${town ? `${name} — ${town}` : name}${accessSuffix(access)}`, price: b.price, access: access.state,
       ...(toll ? { fee: { key: 'al-kharid-toll', coins: toll, label: 'gate toll allowance' } }
         : access.fare ? { fee: { key: 'karamja-boat', coins: access.fare, label: 'standard Karamja boat fare allowance' } } : {}),
-      ...(p ? { point: { x: p.x, y: p.y, plane: p.plane, label: p.label }, distance: here ? dist(p, here) : undefined } : {}),
+      ...(p ? { point: { x: p.x, y: p.y, plane: p.plane, label: p.label }, distance: here ? dist(p, here) : undefined } : {}), ...(p?.sellers ? { sellers: p.sellers } : {}),
       ...(notes.length ? { note: notes.join('; ') } : {}),
     });
   }

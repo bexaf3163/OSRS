@@ -31,6 +31,7 @@
     "dist:win": "npm run build && npm run bridge:jar && electron-builder --win portable --publish never",
     "build-items": "node scripts/data/build-items.ts",
     "build-locations": "node scripts/data/build-locations.ts",
+    "build-shops": "node scripts/data/build-shops.ts",
     "build-transport-net": "node scripts/data/build-transport-net.ts",
     "build-gear": "node scripts/data/build-gear.ts",
     "build-money": "node scripts/data/build-money.ts",

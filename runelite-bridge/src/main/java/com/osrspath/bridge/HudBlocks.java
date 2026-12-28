@@ -89,9 +89,9 @@ final class HudBlocks
 					l = new Line(Icon.GO, how, null, Tone.LINK, true, GuideList.Action.DETOUR,
 						prep.getActiveDetour().getText() + ". Click to point the arrow there. The app only suggests it: it buys and withdraws nothing.");
 				}
-				else if (i.getPlace() >= 0 && i.getHave() != StepGuide.Have.BANK)
+				else if (way(i, prep, plan).isClickable() && i.getHave() != StepGuide.Have.BANK)
 				{
-					l = new Line(Icon.GO, how, null, Tone.LINK, true, GuideList.Action.place(i.getPlace()), how + ". Click for the arrow and path there.");
+					l = new Line(Icon.GO, how, null, Tone.LINK, true, way(i, prep, plan), how + ". Click for the arrow and path there.");
 				}
 				b.now.add(l);
 			}
@@ -158,14 +158,22 @@ final class HudBlocks
 			else if (i != first)
 			{
 				b.alsoKeys.add(ActiveTarget.nameKey(name));
-				GuideList.Action action = i.getPlace() >= 0 ? GuideList.Action.place(i.getPlace()) : GuideList.Action.NONE;
-				String where = i.getWhere() == null || i.getWhere().isEmpty() ? whereWord(i, in) : i.getWhere();
+				GuideList.Action action = way(i, prep, plan);
+				String where = plan != null && plan.getAction() != null && !plan.getAction().isEmpty() ? plan.getAction()
+					: i.getWhere() == null || i.getWhere().isEmpty() ? whereWord(i, in) : i.getWhere();
 				b.now.add(new Line(Icon.MISSING, own + where, amount(i), Tone.CAUTION, true, action,
 					name + ": " + where + (action.isClickable() ? " Click for the arrow and path there." : "")));
 			}
 		}
 		b.headline = "Buy " + buys.size() + " items";
 		b.status = String.join(", ", names);
+	}
+
+	/** Where a click on an item leads: its place in the step, else the shop, exchange or spawn the app's plan chose. */
+	static GuideList.Action way(StepGuide.ItemLine i, PrepPlan prep, PrepPlan.Line plan)
+	{
+		return i.getPlace() >= 0 ? GuideList.Action.place(i.getPlace())
+			: plan != null && plan.getAt() != null ? GuideList.Action.source(prep.getLines().indexOf(plan)) : GuideList.Action.NONE;
 	}
 
 	/** Whether a required item stops the activity now. */

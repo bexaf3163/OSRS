@@ -55,6 +55,23 @@ public class HudModelTest
 			HudAdvice.prepareLines(in, b).stream().noneMatch(l -> l.getText().startsWith("Coif") || l.getText().startsWith("Mithril")));
 	}
 
+	/** The app's plan chose the shop: the row says so, and a click points the arrow there with the seller outlined. */
+	@Test
+	public void aPurchaseRowLeadsToItsShop()
+	{
+		PrepPlan p = plan(line("Willow shortbow", 1, "MISSING", "CRITICAL", "NOW", null, "Buy: Lowe's Archery Emporium").replaceFirst("\\{",
+			"{\"at\":{\"label\":\"Lowe's Archery Emporium: Willow shortbow\",\"x\":3236,\"y\":3425,\"plane\":0,\"itemName\":\"Willow shortbow\",\"npcNames\":[\"Lowe\"]},"),
+			line("Coif", 1, "MISSING", "CRITICAL", "NOW", null, null).replaceFirst("\\{", "{\"at\":{\"label\":\"\",\"x\":0,\"y\":0,\"plane\":0},"));
+		assertNull("a bad place costs the link only", p.line("Coif").getAt());
+		StepGuide.ItemLine bow = item("Willow shortbow", StepGuide.Have.NONE, 0, 1, 0, 0, null, false), coif = item("Coif", StepGuide.Have.NONE, 0, 1, 0, 0, null, false);
+		HudBlocks.Block b = HudBlocks.block(input(view(S403, p, coif, bow), quiet(), null));
+		HudModel.Line row = b.now.stream().filter(l -> l.getText().startsWith("Willow shortbow")).findFirst().get();
+		assertEquals("Willow shortbow · Buy: Lowe's Archery Emporium", row.getText());
+		assertEquals(GuideList.Kind.SOURCE, row.getAction().getKind());
+		assertEquals("Lowe", p.getLines().get(row.getAction().getPlace()).getAt().getNpcNames().get(0));
+		assertFalse(b.now.get(0).getAction().isClickable());
+	}
+
 	@Test
 	public void coinsAndFreeItemsComeBeforeTheStep()
 	{

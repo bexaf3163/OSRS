@@ -18,6 +18,7 @@
 import { cleanWikiText } from '../domain/text/md';
 import { pageFromUrl, type PlaceQuery } from '../domain/travel/places';
 import { matchLoose, matchStrict, type ResolveContext, type ResolvedLocation, type ResolvedPoint } from '../domain/travel/locations';
+import { shopPlace } from '../domain/travel/shops';
 import { articleMapPoint, fetchWikitext, spawnPoint, WIKI_ORIGIN, type FetchFn, type WikiPoint } from './wikiApi';
 import { STORAGE_KEYS } from '../domain/persistence/storageKeys';
 
@@ -173,7 +174,7 @@ export async function resolveLocationCoordinates(
   }
   // 1. The dictionary, exact: a shop and seller are more exact than a town.
   for (const name of [ctx.shopName, npcName, locationName]) {
-    const hit = name ? matchStrict(name) : null;
+    const hit = name ? (name === ctx.shopName ? shopPlace(name, locationName) : matchStrict(name)) : null;
     if (hit) return hit;
   }
   // 2. The wiki: the articles of the shop, NPC, place.

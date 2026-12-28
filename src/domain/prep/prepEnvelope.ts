@@ -7,7 +7,7 @@
 // The snapshot is complete: what is not in it (null) is cleared. The seq number grows; the plugin drops a late one. Pure functions:
 // sending and retries are handled by bridge.tsx.
 
-import type { ActiveStepPayload, GearHintPayload, ShoppingPlanPayload } from '../../services/runeliteBridge';
+import type { ActiveStepPayload, GearHintPayload, NavTargetPayload, ShoppingPlanPayload } from '../../services/runeliteBridge';
 import { kgText } from '../items/weight';
 import type { PrepLine, PrepPlan, PrepPriority, PrepTiming, PrepWhere, Supply } from './prepPlan';
 import type { Detour } from '../travel/detours';
@@ -34,7 +34,7 @@ export const MAX_BUYS = 8;
 export interface PrepPlanPayload {
   stepId: string;
   score: { percent: number | null; verdict: 'READY' | 'NOT_READY' | 'UNKNOWN'; critical: number; important: number; optimizations: number; unknown: number };
-  lines: { name: string; need: number; where: PrepWhere; priority: PrepPriority; timing: PrepTiming; supply?: Exclude<Supply, 'ENOUGH'>; action?: string; price?: string; unnote?: number; equip?: boolean; stock?: number }[];
+  lines: { name: string; need: number; where: PrepWhere; priority: PrepPriority; timing: PrepTiming; supply?: Exclude<Supply, 'ENOUGH'>; action?: string; price?: string; unnote?: number; equip?: boolean; stock?: number; /** The shop, exchange or spawn the plan chose: a click on the line points there (plugin 2.317.0 and later). */ at?: NavTargetPayload }[];
   /** "Do not take now": what will be needed later. */
   later: string[];
   recovery?: { title: string; steps: string[] };
@@ -235,6 +235,7 @@ export function planPayload(plan: PrepPlan, extras: PlanExtras = {}): PrepPlanPa
       ...(l.marketPrice ? { price: clipText(l.marketPrice.text, 120) } : {}),
       ...(l.unnote ? { unnote: l.unnote } : {}),
       ...(l.stock ? { stock: Math.min(l.stock, 10_000_000) } : {}),
+      ...(l.where !== 'BANK' && l.action?.nav ? { at: l.action.nav } : {}),
     }));
   const weight = weightText(plan);
   const slots = slotsText(plan);

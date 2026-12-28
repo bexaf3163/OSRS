@@ -13,6 +13,7 @@
     "questMachines.json": "python tools/qh-machines/qhm/build_machines.py",
     "questWays.json": "python tools/qh-machines/qhm/ways.py",
     "rangedGear.json": "npm run build-ranged-gear",
+    "shops.json": "npm run build-shops",
     "skilling.json": "npm run build-skilling",
     "slayer.json": "npm run build-slayer",
     "stageItems.json": "npm run build-stage-items",

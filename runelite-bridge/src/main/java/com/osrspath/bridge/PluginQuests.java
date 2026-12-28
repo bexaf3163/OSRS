@@ -621,6 +621,16 @@ final class PluginQuests
 				}
 				break;
 			}
+			case SOURCE:
+			{
+				PrepPlan p = plugin.snapshot.prep;
+				NavTarget n = p != null && a.getPlace() < p.getLines().size() ? p.getLines().get(a.getPlace()).getAt() : null;
+				if (n != null)
+				{
+					arrowTo(n);
+				}
+				break;
+			}
 			case FIRST:
 			{
 				PrepEnvelope.DecisionRef.First f = plugin.snapshot.first();

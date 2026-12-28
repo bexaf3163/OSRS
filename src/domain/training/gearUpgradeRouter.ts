@@ -10,6 +10,7 @@
 import type { GameMode, Step, WikiItemDetail } from '../../types';
 import { itemById, toolProgressionJson } from '../../data';
 import { matchStrict } from '../travel/locations';
+import { shopPlace } from '../travel/shops';
 import type { GearState, NavTargetPayload } from '../../services/runeliteBridge';
 
 export type UpgradeCategory = 'woodcutting' | 'mining';
@@ -144,7 +145,7 @@ export function recommendFor(category: UpgradeCategory, input: RouterInput): Upg
   if (input.dismissed?.includes(input.step.id)) return { ...rec, status: 'SKIPPED' };
 
   if (target.shop && !target.geOnly) {
-    const place = matchStrict(target.shop.store);
+    const place = shopPlace(target.shop.store, target.shop.city);
     rec.npc = target.shop.npc;
     rec.shop = target.shop.store;
     rec.city = target.shop.city;

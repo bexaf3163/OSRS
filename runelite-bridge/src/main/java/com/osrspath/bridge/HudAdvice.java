@@ -60,7 +60,7 @@ final class HudAdvice
 			{
 				how = (how == null ? "" : how + ". ") + plan.getPrice();
 			}
-			GuideList.Action action = i.getPlace() >= 0 && h != StepGuide.Have.BANK ? GuideList.Action.place(i.getPlace()) : GuideList.Action.NONE;
+			GuideList.Action action = h == StepGuide.Have.BANK ? GuideList.Action.NONE : HudBlocks.way(i, prep, plan);
 			todo.add(new Line(icon, text, right, tone, true, action, (how == null ? text : text + ". " + how)
 				+ (action.isClickable() ? " Click for the arrow and path there." : "")));
 		}

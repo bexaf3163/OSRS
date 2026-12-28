@@ -99,6 +99,13 @@ describe('the state snapshot for the game (protocol 6)', () => {
     expect(missingWithPlugin(9)).toEqual([]);
   });
 
+  it('names the place of what is missing, so a click in the game leads to the shop and its seller', () => {
+    const plan = planOf('S2-07', {}), nav = { label: "Gerrant's Fishy Business: Iron bar", x: 3015, y: 3225, plane: 0, itemName: 'Iron bar', npcNames: ['Gerrant'] };
+    const lines = plan.lines.map((l) => ({ ...l, where: 'MISSING' as const, action: { kind: 'BUY' as const, label: 'Buy', nav } }));
+    expect(planPayload({ ...plan, lines }).lines[0].at).toEqual(nav);
+    expect(planPayload({ ...plan, lines: lines.map((l) => ({ ...l, where: 'BANK' as const })) }).lines[0]).not.toHaveProperty('at');
+  });
+
   it('the plan in the game: percent, lines with importance, "do not take now", within the plugin checks', () => {
     const p = planPayload(planOf('S2-07', { 'Bronze pickaxe': { carried: 1 }, 'Iron bar': { carried: 0, bank: 2 } }));
     expect(p.stepId).toBe('S2-07');
