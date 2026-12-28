@@ -26,7 +26,7 @@ export interface InGameTarget {
    */
   completionTrigger?: CompletionTrigger;
   /** Gathering: the bank or deposit box a full bag goes to. Without a place the label says what to drop. */
-  bagFull?: { label: string; x?: number; y?: number; plane?: number };
+  bagFull?: { label: string; x?: number; y?: number; plane?: number; /** The dock of a boat on the way. */ via?: { label: string; x: number; y: number; plane: number } };
 }
 
 export interface CompletionTrigger {

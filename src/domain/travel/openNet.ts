@@ -2,7 +2,7 @@
 // The planner asks it for the quickest trip, so a plan never runs across the sea when a ring is open. Solved once for a set of open ways.
 
 import { STAIRS_TILES_PER_FLOOR, dist } from './banks';
-import { NET, TRANSPORT, type Point, type StopCondition } from './network';
+import { BOAT_SECONDS, NET, TRANSPORT, type Point, type StopCondition } from './network';
 import { TILES_PER_SECOND, readyTeleports, type TravelInput } from './travel';
 
 /** Seconds of a trip: on foot at a run along the straight line, and riding or casting. */
@@ -10,7 +10,7 @@ export interface Trip { foot: number; ride: number; via: string }
 type Edge = [from: number, to: number, ride: number, via: string];
 
 /** Seconds to use a ring, a boat or a teleport, with its menu. */
-const RIDE = { ring: 6, boat: 8, cast: 4 };
+const RIDE = { ring: 6, boat: BOAT_SECONDS, cast: 4 };
 const seconds = (a: Point, b: Point) => (dist(a, b) + Math.abs(a.plane - b.plane) * STAIRS_TILES_PER_FLOOR) / TILES_PER_SECOND;
 /** Straight lines hide the way around walls and water: the walk counts twice, as everywhere off the walking map (planning/trip.ts). */
 const DETOUR = 2;

@@ -74,6 +74,8 @@ export interface OneTimeWay {
   note?: string;
 }
 
+/** Seconds of a boat ride with its menu. */
+export const BOAT_SECONDS = 8;
 export const TRANSPORT = transportJson as unknown as {
   checked: string;
   teleports: Teleport[];

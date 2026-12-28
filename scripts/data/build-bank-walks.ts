@@ -11,7 +11,7 @@ const read = (file: string) => JSON.parse(readFileSync(dir + file, 'utf8'));
 const map = await walkingMap(read('worldRouting.json')), major = read('majorLocations.json'), { locations } = major;
 for (const [file, list] of [['skilling.json', 'spots'], ['trainers.json', 'trainers'], ['processing.json', 'stations']] as const) {
   const data = read(file);
-  const walks = bankWalks(map, data[list], locations);
+  const walks = bankWalks(map, data[list], locations, read('../authored/transport.json').boats);
   data[list] = data[list].map(({ walk: _, ...spot }: { walk?: number }, i: number) => (walks[i] === null ? spot : { ...spot, walk: walks[i] }));
   writeFileSync(dir + file, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`${file}: ${walks.filter((w) => w !== null).length} of ${walks.length} spots have a walk to their bank`);

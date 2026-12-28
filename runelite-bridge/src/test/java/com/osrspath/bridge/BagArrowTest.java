@@ -42,6 +42,19 @@ public class BagArrowTest
 	}
 
 	@Test
+	public void aBoatOnTheWayIsTheFirstStop()
+	{
+		BagArrow a = new BagArrow();
+		TargetNeeds.BagFull box = full("{\"label\":\"Port Sarim Deposit Box\",\"x\":3029,\"y\":3210,\"plane\":0,\"via\":{\"label\":\"Musa Point, Karamja\",\"x\":2950,\"y\":3151,\"plane\":0}}");
+		assertNull(box.problem());
+		NavTarget dock = a.update(box, 28, null);
+		assertEquals("Musa Point, Karamja (bag full)", dock.getLabel());
+		assertSame(dock, a.update(box, 28, dock));
+		assertEquals("at the dock", "Port Sarim Deposit Box (bag full)", a.update(box, 28, null).getLabel());
+		assertNull(a.update(box, 28, null));
+	}
+
+	@Test
 	public void aPlaceThePlayerChoseStays()
 	{
 		BagArrow a = new BagArrow();

@@ -1486,7 +1486,9 @@
       },
       "count": 3,
       "members": false,
-      "why": "No bank on foot from Karamja: the boat and the Port Sarim deposit box are not modelled yet, so the catch is dropped."
+      "bank": "Port Sarim Deposit Box",
+      "ferry": "port-sarim-boat",
+      "walk": 72
     },
     {
       "resource": "harpoon",
@@ -1499,7 +1501,9 @@
       },
       "count": 3,
       "members": false,
-      "why": "No bank on foot from Karamja: the boat and the Port Sarim deposit box are not modelled yet, so the catch is dropped."
+      "bank": "Port Sarim Deposit Box",
+      "ferry": "port-sarim-boat",
+      "walk": 72
     },
     {
       "resource": "maple",

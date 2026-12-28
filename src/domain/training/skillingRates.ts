@@ -46,6 +46,8 @@ interface SkillSpot {
   quests?: string[];
   /** A spot under the ground: its way in (a dungeon entrance of the place data), then the spot. */
   waypoints?: (Point & { label?: string })[]; /** The real steps from the way in to the bank. */ walk?: number;
+  /** The boat on the way to the bank, by its id in transport.json. */
+  ferry?: string;
   /** Aggressive NPCs standing at the spot (their own wiki spawn lines), with their levels. */
   hostiles?: { npc: string; levels: number[]; count: number }[];
 }
@@ -163,24 +165,25 @@ function spotRate(r: Resource, spot: SkillSpot, level: number, state: PlayerStat
   const xpEach = r.products.reduce((a, p, i) => a + chances[i] * p.xp, 0) / any;
   const values = r.products.map((p) => dropValue(p.name, market.prices, market.restriction) ?? 0);
   const valueEach = r.products.reduce((a, _p, i) => a + chances[i] * values[i], 0) / any;
-  const slots = BAG - (tool.wielded ? 0 : 1) - (r.bait ? 1 : 0);
-  const trip = spot.bank ? bankTrip(spot) : null;
+  const trip = spot.bank ? bankTrip(spot) : null, fare = trip?.fare ?? 0;
+  // The coins for a boat fill a slot, and each banked item pays its share of the fare.
+  const slots = BAG - (tool.wielded ? 0 : 1) - (r.bait ? 1 : 0) - (fare ? 1 : 0), fareEach = fare / slots;
   const bankPer = (i: 0 | 1) => (trip ? (trip.minutes[i] * 60) / slots : Infinity);
   const mid = (f: (i: 0 | 1) => number) => (f(0) + f(1)) / 2;
   const dropAt = (i: 0 | 1) => (spot.triangle ? 0 : DROP[i]);
   // F2P never trains at a loss (owner, 2026-11-23): bait thrown away with a dropped catch is a loss the banked catch pays back.
   const baitEach = r.bait && market.prices ? supplyPrice(r.bait, market.prices, state.mode) : null;
-  const repays = state.mode === 'f2p' && baitEach !== null && baitEach > 0 && valueEach >= baitEach;
-  const banks = !drop && trip !== null && (repays || bankingPays(valueEach, mid(bankPer) - mid(dropAt), coinRate));
+  const repays = state.mode === 'f2p' && baitEach !== null && baitEach > 0 && valueEach - fareEach >= baitEach;
+  const banks = !drop && trip !== null && (repays || bankingPays(valueEach - fareEach, mid(bankPer) - mid(dropAt), coinRate));
   const perItem = (i: 0 | 1) => atSpot(i) + (banks ? bankPer(i) : dropAt(i));
   const perHour = (i: 0 | 1) => 3600 / perItem(i);
   const xph: [number, number] = [(xpEach * perHour(1)) / (1 + MARGIN), xpEach * perHour(0)];
   const items = mid(perHour);
   const baitPrice = r.bait ? supplyPrice(r.bait, market.prices, state.mode) : null;
-  const lootPerHour = banks ? valueEach * items : 0;
+  const lootPerHour = banks ? (valueEach - fareEach) * items : 0;
   const main = r.products.find((_p, i) => chances[i] > 0)!;
   const where: RateSpot = {
-    label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? { bank: trip.bank.label, bankAt: { x: trip.bank.x, y: trip.bank.y, plane: trip.bank.plane } } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}),
+    label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? bankOf(trip) : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}),
   };
   const rate: ModelRate = {
     xph, costPerHour: r.bait ? (baitPrice === null ? null : items * baitPrice) : 0, basis: tool.name, selectedTool: tool.name,
@@ -194,7 +197,7 @@ function spotRate(r: Resource, spot: SkillSpot, level: number, state: PlayerStat
   const ref = market.prices && marketView(market.prices);
   const refBait = r.bait ? supplyPrice(r.bait, ref, state.mode) : 0;
   const refEach = r.products.reduce((a, p, i) => a + chances[i] * (dropValue(p.name, ref, market.restriction) ?? 0), 0) / any;
-  const marketNet = refBait === null ? null : (banks ? refEach * items : 0) - (r.bait ? items * refBait : 0);
+  const marketNet = refBait === null ? null : (banks ? (refEach - fareEach) * items : 0) - (r.bait ? items * refBait : 0);
   if (marketNet !== null) rate.marketNetPerHour = marketNet;
   const saved = marketNet === null ? 0 : coinTimeShare(marketNet, coinRate);
   const combat = combatLevel(Object.fromEntries(Object.keys(state.levels).map((k) => [k, levelOf(state, k)])) as never);
@@ -203,6 +206,10 @@ function spotRate(r: Resource, spot: SkillSpot, level: number, state: PlayerStat
 }
 
 const opened = (spot: SkillSpot, state: PlayerState) => (spot.quests ?? []).every((q) => questOf(state, q) === 'DONE');
+
+type Trip = NonNullable<ReturnType<typeof bankTrip>>;
+const pointOf = ({ x, y, plane }: Point): Point => ({ x, y, plane });
+const bankOf = ({ bank, via }: Trip): Pick<RateSpot, 'bank' | 'bankAt' | 'bankVia'> => ({ bank: bank.label, bankAt: pointOf(bank), ...(via ? { bankVia: { ...pointOf(via), label: via.label } } : {}) });
 
 /** The rate of a gathering method for this player, at the best of its spots, or null: not a gathering method, or the level is not known. */
 export function gatherRate(m: TrainingMethod, skill: string, state: PlayerState, market: Market = {}, reg: SkillingRegistry = SKILLING): ModelRate | null {
@@ -363,16 +370,16 @@ export function alongRate(m: TrainingMethod, gatherSkill: string, processSkill: 
       const work = sum((k) => (recipes[k] ? recipes[k]!.ticks * TICK : 0));
       const valueEach = sum((k) => (recipes[k] ? success[k] * (dropValue(recipes[k]!.output!.name, market.prices, market.restriction) ?? 0)
         : dropValue(r.products[k].name, market.prices, market.restriction) ?? 0));
-      const slots = BAG - (tool.wielded ? 0 : 1) - (r.bait ? 1 : 0);
+      const trip = spot.bank ? bankTrip(spot) : null, fare = trip?.fare ?? 0;
+      const slots = BAG - (tool.wielded ? 0 : 1) - (r.bait ? 1 : 0) - (fare ? 1 : 0);
       const walk = (2 * near.far) / TILES_PER_SECOND / slots;
-      const trip = spot.bank ? bankTrip(spot) : null;
       const bankPer = (i: 0 | 1) => (trip ? (trip.minutes[i] * 60) / slots : Infinity);
-      const banks = trip !== null && bankingPays(valueEach, (bankPer(0) + bankPer(1)) / 2 - (DROP[0] + DROP[1]) / 2, coinRate);
+      const banks = trip !== null && bankingPays(valueEach - fare / slots, (bankPer(0) + bankPer(1)) / 2 - (DROP[0] + DROP[1]) / 2, coinRate);
       const perItem = (i: 0 | 1) => pace.atSpot(i) + work + walk + (banks ? bankPer(i) : DROP[i]);
       const rate = (xp: number): [number, number] => [(xp * 3600) / perItem(1) / (1 + MARGIN), (xp * 3600) / perItem(0)];
       const option: AlongRate = {
         gather: rate(gatherXp), process: rate(processXp),
-        spot: { label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? { bank: trip.bank.label, bankAt: { x: trip.bank.x, y: trip.bank.y, plane: trip.bank.plane } } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}) },
+        spot: { label: spot.label, place: spot.place, how: banks ? 'bank' : 'drop', ...(banks && trip ? bankOf(trip) : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}) },
         station: near.s.place, products: recipes.flatMap((x) => (x?.output ? [x.output.name] : [])),
       };
       if (!best || option.gather[0] + option.gather[1] > best.gather[0] + best.gather[1]) best = option;

@@ -28,6 +28,8 @@ export interface RateSpot {
   bank?: string;
   /** Where that bank stands: the game leads there with a full bag. */
   bankAt?: Point;
+  /** The dock of the boat to that bank. */
+  bankVia?: Point & { label: string };
 }
 
 export interface ModelRate {

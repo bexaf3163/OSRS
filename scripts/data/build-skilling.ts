@@ -18,7 +18,7 @@ const OUT = `${root}src/data/generated/skilling.json`;
 interface ToolDef { skill: string; page: string; tiers: string[] }
 interface ResourceDef { id: string; skill: string; object: string; chart: string; products: string[]; tool: string; bait?: string; ticks?: string; /** One tree at a time: the mean cuts, stated in its evidence, and the walk to the next (seconds). */ fall?: Said & { cuts: number; walk: [number, number] } }
 interface Said { page: string; evidence: string }
-interface SpotDef { triangle?: Said; halvedRespawn?: Said; /** The level the place needs, stated in its evidence. */ guild?: Said & { level: number }; resource: string; location?: string; near?: string; members?: boolean; bank?: string; why?: string; /** The quests that open the place and its bank. */ quests?: string[]; /** The way in of a spot under the ground: a dungeon of majorLocations.json. */ entrance?: string }
+interface SpotDef { triangle?: Said; halvedRespawn?: Said; /** The level the place needs, stated in its evidence. */ guild?: Said & { level: number }; resource: string; /** The boat to the bank, an id of transport.json. */ ferry?: string; location?: string; near?: string; members?: boolean; bank?: string; why?: string; /** The quests that open the place and its bank. */ quests?: string[]; /** The way in of a spot under the ground: a dungeon of majorLocations.json. */ entrance?: string }
 interface Defs {
   reach: number;
   hostiles: { range: number; pages: string[] };
@@ -160,7 +160,7 @@ for (const s of defs.spots) {
   } else if (mid.y >= UNDERGROUND) { fail(what, 'the spawns are under the ground: name the way in (entrance)'); continue; }
   spots.push({
     resource: s.resource, label, place: { ...mid, label }, count: line.pts.length, members: line.members,
-    ...(waypoints ? { waypoints } : {}), ...(s.bank ? { bank: s.bank } : {}), ...(s.why ? { why: s.why } : {}),
+    ...(waypoints ? { waypoints } : {}), ...(s.bank ? { bank: s.bank } : {}), ...(s.ferry ? { ferry: s.ferry } : {}), ...(s.why ? { why: s.why } : {}),
     ...(s.triangle ? { triangle: true } : {}), ...(s.halvedRespawn ? { halvedRespawn: true } : {}), ...(s.guild ? { level: s.guild.level } : {}), ...(s.quests ? { quests: s.quests } : {}),
   });
 }

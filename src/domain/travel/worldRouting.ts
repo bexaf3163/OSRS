@@ -162,12 +162,19 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
 }
 
 /** Real steps between the way in of a spot and its bank; null in a dungeon or where no walk is known. The stairs to the bank are not counted. */
-export function bankWalks(topology: SurfaceTopology, spots: readonly { place: WorldPoint; entry?: WorldPoint; waypoints?: readonly WorldPoint[]; bank?: string }[], places: Readonly<Record<string, WorldPoint>>): (number | null)[] {
+export function bankWalks(topology: SurfaceTopology, spots: readonly { place: WorldPoint; entry?: WorldPoint; waypoints?: readonly WorldPoint[]; bank?: string; ferry?: string }[], places: Readonly<Record<string, WorldPoint>>, boats: readonly { id: string; from: WorldPoint; to: WorldPoint }[]): (number | null)[] {
+  const steps = (a: WorldPoint, b: WorldPoint) => {
+    if (![a, b].every(p => topology.covers({ ...p, plane: 0 }))) return null;
+    const [route] = walkRoutes(topology, a, [b]);
+    return route.tiles ?? (route.nearest ? route.nearest.tiles + route.nearest.gap : null);
+  };
   return spots.map(spot => {
     const way = spot.waypoints?.[0] ?? spot.entry ?? spot.place, bank = spot.bank ? places[spot.bank] : undefined;
-    if (!bank || ![way, bank].every(p => topology.covers({ ...p, plane: 0 }))) return null;
-    const [route] = walkRoutes(topology, way, [bank]);
-    return route.tiles ?? (route.nearest ? route.nearest.tiles + route.nearest.gap : null);
+    const boat = spot.ferry ? boats.find(b => b.id === spot.ferry) : undefined;
+    if (!bank) return null;
+    if (!boat) return steps(way, bank);
+    const there = steps(way, boat.from), on = steps(boat.to, bank);
+    return there === null || on === null ? null : there + on;
   });
 }
 

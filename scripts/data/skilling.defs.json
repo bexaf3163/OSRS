@@ -437,12 +437,14 @@
     {
       "resource": "cage",
       "location": "[[Musa Point]]",
-      "why": "No bank on foot from Karamja: the boat and the Port Sarim deposit box are not modelled yet, so the catch is dropped."
+      "bank": "Port Sarim Deposit Box",
+      "ferry": "port-sarim-boat"
     },
     {
       "resource": "harpoon",
       "location": "[[Musa Point]]",
-      "why": "No bank on foot from Karamja: the boat and the Port Sarim deposit box are not modelled yet, so the catch is dropped."
+      "bank": "Port Sarim Deposit Box",
+      "ferry": "port-sarim-boat"
     },
     {
       "resource": "maple",

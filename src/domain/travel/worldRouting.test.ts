@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { appendFileSync } from 'node:fs';
 import { allSteps, majorLocationsJson, processingJson, questStagesJson, skillingJson, trainersJson } from '../../data';
 import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
+import { TRANSPORT } from './network';
 import { worldRoutingJson } from '../../data/worldRouting';
 import { bankTable, bankWalks, collisionSubset, questPlaces, walkingMap, walkRoutes, type CollisionSubset } from './worldRouting';
 
@@ -83,7 +84,7 @@ describe('the shipped map', async () => {
   });
   it('gives the training spots their real walk to the bank (npm run build-bank-walks)', () => {
     const spots = [...skillingJson.spots, ...trainersJson.trainers, ...processingJson.stations] as Parameters<typeof bankWalks>[1];
-    expect(spots.map(spot => (spot as { walk?: number }).walk ?? null)).toEqual(bankWalks(map, spots, majorLocationsJson.locations));
+    expect(spots.map(spot => (spot as { walk?: number }).walk ?? null)).toEqual(bankWalks(map, spots, majorLocationsJson.locations, TRANSPORT.boats));
     // The willows of Port Sarim: 67 tiles in a straight line, but the walk goes around the bay.
     expect(walkRoutes(map, point(3027, 3176), [point(3093, 3243)])[0].nearest?.tiles).toBeGreaterThan(140);
   });

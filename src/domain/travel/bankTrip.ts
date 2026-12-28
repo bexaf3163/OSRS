@@ -4,9 +4,10 @@
 import { majorLocationsJson as locationsJson } from '../../data';
 import { layerOf } from './portals';
 import { STAIRS_TILES_PER_FLOOR, bankTiles, dist, nearestBank, TILES_PER_SECOND, type BankAccess, type Point } from './travel';
+import { BOAT_SECONDS, TRANSPORT } from './network';
 
 /** A spot as the bank trip needs it: where it is, the way in (ladders into a dungeon) and the named bank of majorLocations.json. */
-export interface BankedSpot { place: Point; waypoints?: Point[]; bank?: string; /** The real steps from the way in to the bank (npm run build-bank-walks); absent: a straight line. */ walk?: number }
+export interface BankedSpot { place: Point; waypoints?: Point[]; bank?: string; /** The real steps from the way in to the bank (npm run build-bank-walks); absent: a straight line. */ walk?: number; /** The boat to the bank's side, by its id in transport.json. */ ferry?: string }
 
 const LOCATIONS = (locationsJson as unknown as { locations: Record<string, Point & { label: string; kind: string }> }).locations;
 
@@ -27,7 +28,7 @@ function legTiles(a: Point, b: Point): number | null {
  * The spot's nearest bank and the minutes of one trip there and back, banking included: the straight line at running pace at the fast end, a winding path
  * at walking pace at the slow end, and the ladders on the way. A leg the map data cannot measure (a ladder into a separate area) counts only its climb.
  */
-export function bankTrip(spot: BankedSpot, bankSeconds: readonly [number, number] = BANK_SECONDS, who: BankAccess = {}): { bank: Point & { label: string }; tiles: number; minutes: [number, number] } | null {
+export function bankTrip(spot: BankedSpot, bankSeconds: readonly [number, number] = BANK_SECONDS, who: BankAccess = {}): { bank: Point & { label: string }; tiles: number; minutes: [number, number]; /** Coins of the boat there and back. */ fare: number; /** The dock on the spot's side. */ via?: Point & { label: string } } | null {
   const named = spot.bank ? LOCATIONS[spot.bank] : undefined;
   // A bank down there (the Mining Guild's chest) needs no way out.
   const inside = named !== undefined && layerOf(named.y) !== 0 && layerOf(named.y) === layerOf(spot.place.y);
@@ -42,7 +43,9 @@ export function bankTrip(spot: BankedSpot, bankSeconds: readonly [number, number
     if (leg === null || leg !== dist(way[i - 1], way[i])) climbs++;
     tiles += leg ?? 0;
   }
-  return { bank, tiles, minutes: tripMinutes(tiles, climbs, bankSeconds, spot.walk === undefined ? WINDING : 1) };
+  const boat = spot.ferry ? TRANSPORT.boats.find((b) => b.id === spot.ferry) : undefined, ride = boat ? (2 * BOAT_SECONDS) / 60 : 0;
+  const [fast, slow] = tripMinutes(tiles, climbs, bankSeconds, spot.walk === undefined ? WINDING : 1);
+  return { bank, tiles, minutes: [fast + ride, slow + ride], fare: 2 * (boat?.cost ?? 0), ...(boat ? { via: boat.from } : {}) };
 }
 
 /**

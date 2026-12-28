@@ -12,7 +12,7 @@ const FIELDS = [
   'worldPoint', 'worldPoint.x', 'worldPoint.y', 'worldPoint.plane', 'worldPoint.label',
   'pathWaypoints', 'pathWaypoints[].x', 'pathWaypoints[].y', 'pathWaypoints[].plane', 'pathWaypoints[].label',
   'groundTiles', 'groundTiles[].x', 'groundTiles[].y', 'groundTiles[].plane', 'groundTiles[].label', 'groundTiles[].color',
-  'bagFull', 'bagFull.label', 'bagFull.x', 'bagFull.y', 'bagFull.plane',
+  'bagFull', 'bagFull.label', 'bagFull.x', 'bagFull.y', 'bagFull.plane', 'bagFull.via', 'bagFull.via.label', 'bagFull.via.x', 'bagFull.via.y', 'bagFull.via.plane',
   'completionTrigger', 'completionTrigger.type', 'completionTrigger.questName', 'completionTrigger.anyOf', 'completionTrigger.chatPattern',
   'completionTrigger.varbitId', 'completionTrigger.varpId', 'completionTrigger.bitMask', 'completionTrigger.targetValue', 'completionTrigger.atLeast',
   'completionTrigger.levels', 'completionTrigger.levels[].skill', 'completionTrigger.levels[].level',

@@ -28,7 +28,7 @@ export type TrainingPick = string | {
   xph?: number;
   /** The spot the engine picked; waypoints - the way in of a spot under the ground, entrance first. */
   spot?: { label: string; x: number; y: number; plane: number; objectNames?: string[]; waypoints?: { x: number; y: number; plane: number; label?: string }[];
-    /** The engine's choice at the spot: bank the products (at this bank) or drop them. */ how?: 'bank' | 'drop'; bank?: string; bankAt?: { x: number; y: number; plane: number } };
+    /** The engine's choice at the spot: bank the products (at this bank) or drop them. */ how?: 'bank' | 'drop'; bank?: string; bankAt?: { x: number; y: number; plane: number }; bankVia?: { x: number; y: number; plane: number; label: string } };
   /** The step's next skill trained on the same catches at a station beside the spot (fish cooked on the fire there), and what is done with them. */
   along?: { skill: string; station: { label: string; x: number; y: number; plane: number }; products: string[]; how: 'bank' | 'drop' };
 };
@@ -36,7 +36,7 @@ export type TrainingPick = string | {
 const CATCH: Readonly<Record<string, string>> = { mining: 'ore', woodcutting: 'logs', fishing: 'fish' };
 /** Where the game leads a full bag of a gathering spot: its bank, or the words to drop the catch. */
 function bagFullOf(skill: string, spot: Exclude<TrainingPick, string>['spot']): Pick<InGameTarget, 'bagFull'> {
-  if (spot?.bankAt) return { bagFull: { label: spot.bank ?? 'the nearest bank', ...spot.bankAt } };
+  if (spot?.bankAt) return { bagFull: { label: spot.bank ?? 'the nearest bank', ...spot.bankAt, ...(spot.bankVia ? { via: spot.bankVia } : {}) } };
   return spot?.how === 'drop' && CATCH[skill] ? { bagFull: { label: `drop the ${CATCH[skill]}` } } : {};
 }
 
@@ -204,7 +204,7 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
       // Where the engine chose the spot, the game line states its decision in a few words and the method's note stays in the app's description;
       // without a modelled spot the note is the procedure itself (Camdozaal) and stays in the line.
       quickSteps: [`Bank what you do not need for ${m.name}${itemsRequired.length ? ' and take its supplies' : ''}.`,
-        [chosen?.how ? `${train}, ${chosen.how === 'bank' ? `bank at ${chosen.bank ?? 'the nearest bank'}` : 'drop as you go'}.` : `${train}.${place} ${doing(m.note)}`.trim(), alongLine].filter(Boolean).join(' ')],
+        [chosen?.how ? `${train}, ${chosen.how === 'bank' ? `bank at ${chosen.bank ?? 'the nearest bank'}${chosen.bankVia ? `, by boat from ${chosen.bankVia.label}` : ''}` : 'drop as you go'}.` : `${train}.${place} ${doing(m.note)}`.trim(), alongLine].filter(Boolean).join(' ')],
     } : {}),
     ...(alongLine && !phased ? { quickSteps: [...(step.quickSteps ?? []), alongLine] } : {}),
     // The engine's one safety line for its spot (aggressive NPCs that attack this player) joins the step's own warning.

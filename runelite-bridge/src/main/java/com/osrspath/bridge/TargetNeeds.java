@@ -26,13 +26,20 @@ final class TargetNeeds
 		private Integer x;
 		private Integer y;
 		private Integer plane;
+		/** The dock of a boat on the way (Karamja); null for a walk. */
+		private TargetStages.Spot via;
 
-		/** The arrow to the bank or the deposit box; null when the catch is dropped. */
-		NavTarget navTarget()
+		/** The arrows to the bank or the deposit box, a dock first; empty when the catch is dropped. */
+		List<NavTarget> stops()
 		{
+			List<NavTarget> out = new java.util.ArrayList<>();
 			if (x == null || y == null)
 			{
-				return null;
+				return out;
+			}
+			if (via != null)
+			{
+				out.add(via.navTarget(via.getLabel() + " (bag full)"));
 			}
 			NavTarget n = new NavTarget();
 			n.setLabel(label + " (bag full)");
@@ -40,13 +47,14 @@ final class TargetNeeds
 			n.setY(y);
 			n.setPlane(plane == null ? 0 : plane);
 			n.setObjectNames(java.util.Arrays.asList("Bank booth", "Bank chest", "Bank Deposit Box"));
-			return n;
+			out.add(n);
+			return out;
 		}
 
 		String problem()
 		{
-			NavTarget n = label == null || label.isEmpty() || ActiveTarget.tooLong(label) ? null : navTarget();
-			return label == null || label.isEmpty() || ActiveTarget.tooLong(label) || n != null && n.prepare() != null ? "invalid full bag" : null;
+			return label == null || label.isEmpty() || ActiveTarget.tooLong(label) || via != null && via.problem() != null
+				|| stops().stream().anyMatch(n -> n.prepare() != null) ? "invalid full bag" : null;
 		}
 	}
 

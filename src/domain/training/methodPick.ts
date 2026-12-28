@@ -36,7 +36,7 @@ export function pickTraining(step: Step, state: PlayerState, mode: GameMode,
     needs: preparationNeeds(advice, state, market.prices), name: best.method.name, ...(best.method.makes ? { makes: best.method.makes } : {}), ...(best.method.drops ? { drops: best.method.drops } : {}),
     ...(spot ? { spot: { label: spot.label, x: spot.place.x, y: spot.place.y, plane: spot.place.plane,
       ...(spot.objectNames ? { objectNames: [...spot.objectNames] } : {}), ...(spot.waypoints ? { waypoints: spot.waypoints } : {}),
-      how: spot.how, ...(spot.bank ? { bank: spot.bank } : {}), ...(spot.bankAt ? { bankAt: spot.bankAt } : {}) }, where: best.method.where } : {}),
+      how: spot.how, ...(spot.bank ? { bank: spot.bank } : {}), ...(spot.bankAt ? { bankAt: spot.bankAt } : {}), ...(spot.bankVia ? { bankVia: spot.bankVia } : {}) }, where: best.method.where } : {}),
     ...(best.method.rateWarning ? { warning: best.method.rateWarning } : {}),
     ...(along ? { along: { skill: along.skill, station: along.station, products: along.products, how: along.spot.how } } : {}),
   } : best.method.id;
