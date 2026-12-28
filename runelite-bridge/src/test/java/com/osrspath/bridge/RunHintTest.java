@@ -92,7 +92,7 @@ public class RunHintTest
 		assertTrue(r.leadsTo(to));
 		assertNull("an older app", r.titleAt(to));
 		r.setHere("harvest, compost, plant");
-		assertEquals("Catherby: harvest, compost, plant (Ranarr)", r.titleAt(to));
+		assertEquals("Falador: harvest, compost, plant (Ranarr)", r.titleAt(to));
 		to.setLabel("Falador");
 		assertFalse("another trip", r.leadsTo(to));
 		r.plant(3057, 3310, 1);

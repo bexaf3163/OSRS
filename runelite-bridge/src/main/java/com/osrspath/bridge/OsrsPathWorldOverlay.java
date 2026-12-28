@@ -11,9 +11,11 @@ import net.runelite.api.Client;
 import net.runelite.api.NPC;
 import net.runelite.api.Perspective;
 import net.runelite.api.Point;
+import net.runelite.api.Tile;
 import net.runelite.api.TileObject;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
+import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayLayer;
 import net.runelite.client.ui.overlay.OverlayPosition;
@@ -71,6 +73,14 @@ class OsrsPathWorldOverlay extends Overlay
 		{
 			drawWay(g, wv, plugin.navigation.getWayTiles());
 			renderNav(g, wv, nav);
+		}
+		for (Map.Entry<Tile, String> e : plugin.ground.found.entrySet())
+		{
+			if (wv != null && plugin.ground.isShown(e.getKey()))
+			{
+				WorldPoint at = e.getKey().getWorldLocation();
+				drawTile(g, wv, at.getX(), at.getY(), at.getPlane(), e.getValue(), config.highlightColor());
+			}
 		}
 		ActiveTarget target = plugin.getTarget();
 		if (wv == null || (target == null && plugin.highlights.work == Clicks.NONE))

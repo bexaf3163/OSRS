@@ -91,7 +91,7 @@ final class PluginNavigation
 		plugin.near = false;
 		plugin.lastPosition = null;
 		scanNavNpcs();
-		if (!t.getObjectNameSet().isEmpty())
+		if (t.isInScene())
 		{
 			plugin.highlights.rescan();
 		}
@@ -114,7 +114,7 @@ final class PluginNavigation
 		plugin.quests.updateRun();
 		plugin.navNpcs.clear();
 		plugin.snapshot.navViaTransport = false;
-		if (done != null && !done.getObjectNameSet().isEmpty())
+		if (done != null && done.isInScene())
 		{
 			plugin.highlights.rescan();
 		}

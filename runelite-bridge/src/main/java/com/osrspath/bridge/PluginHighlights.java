@@ -45,8 +45,8 @@ final class PluginHighlights
 	}
 
 	/** Dozens of ore veins in one hall: more than this many, and only those within reach get an outline, for the eye and the frame rate. */
-	private static final int CROWD = 12;
-	private static final int CROWD_REACH = 8;
+	static final int CROWD = 12;
+	static final int CROWD_REACH = 8;
 	/** The player's tile, set when it changes. */
 	int[] at;
 	/** What the running money method clicks, set by {@link PluginSnapshot#updateWork}. Client thread. */
@@ -56,7 +56,8 @@ final class PluginHighlights
 	{
 		plugin.npcs.clear();
 		plugin.objects.clear();
-		boolean navObjects = plugin.quests.run != null || (plugin.navTarget != null && !plugin.navTarget.getObjectNameSet().isEmpty());
+		plugin.ground.found.clear();
+		boolean navObjects = plugin.quests.run != null || (plugin.navTarget != null && plugin.navTarget.isInScene());
 		if ((plugin.target == null && !navObjects && work == Clicks.NONE) || plugin.client.getGameState() != GameState.LOGGED_IN)
 		{
 			return;
@@ -92,6 +93,7 @@ final class PluginHighlights
 					track(tile.getWallObject());
 					track(tile.getDecorativeObject());
 					track(tile.getGroundObject());
+					plugin.ground.look(tile, null);
 				}
 			}
 		}
@@ -376,6 +378,7 @@ final class PluginHighlights
 		{
 			// A new area: objects will arrive again via spawn events.
 			plugin.objects.clear();
+			plugin.ground.found.clear();
 		}
 		if (plugin.server != null && state != GameState.LOADING)
 		{
@@ -399,6 +402,7 @@ final class PluginHighlights
 			plugin.navNpcs.clear();
 			plugin.dangerNpcs.clear();
 			plugin.objects.clear();
+			plugin.ground.found.clear();
 			plugin.arrowSet = false;
 			plugin.pathSent = null;
 		}

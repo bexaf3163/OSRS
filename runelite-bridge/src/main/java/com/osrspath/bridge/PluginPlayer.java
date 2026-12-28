@@ -447,7 +447,7 @@ final class PluginPlayer
 		}
 	}
 
-	private String itemName(int id)
+	String itemName(int id)
 	{
 		return itemNames.computeIfAbsent(id, k -> ActiveTarget.nameKey(plugin.itemManager.getItemComposition(k).getName()));
 	}

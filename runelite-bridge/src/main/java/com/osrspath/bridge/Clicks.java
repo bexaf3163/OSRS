@@ -14,15 +14,22 @@ public class Clicks
 
 	private List<String> npcs;
 	private List<String> objects;
+	/** What the work takes from the bag, and what it picks up from the ground (since 2.326.0). */
+	private List<String> items;
+	private List<String> loot;
 
 	private transient Set<String> npcKeys = Collections.emptySet();
 	private transient Set<String> objectKeys = Collections.emptySet();
+	private transient Set<String> itemKeys = Collections.emptySet();
+	private transient Set<String> lootKeys = Collections.emptySet();
 
 	String prepare()
 	{
 		npcKeys = keys(npcs);
 		objectKeys = keys(objects);
-		return npcKeys == null || objectKeys == null ? "invalid clicks" : null;
+		itemKeys = keys(items);
+		lootKeys = keys(loot);
+		return npcKeys == null || objectKeys == null || itemKeys == null || lootKeys == null ? "invalid clicks" : null;
 	}
 
 	private static Set<String> keys(List<String> names)

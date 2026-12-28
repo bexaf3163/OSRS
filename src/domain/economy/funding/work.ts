@@ -1,8 +1,8 @@
 import { methodById } from './methods';
 import { GRAND_EXCHANGE } from './plan';
-import type { FundingMethod, Place } from './types';
+import type { Flow, FundingMethod, Place } from './types';
 
-export type Work = Pick<FundingMethod, 'guide' | 'clicks'> & Partial<Pick<FundingMethod, 'family' | 'outputs'>> & { spot?: Place };
+export type Work = Pick<FundingMethod, 'guide' | 'clicks'> & Partial<Pick<FundingMethod, 'family' | 'inputs' | 'outputs'>> & { spot?: Place };
 /** Coins the planner finds outside the catalogue (planning/earn.ts), by their source. */
 const OTHER_WORK: Record<string, Work> = {
   grave: { guide: [
@@ -19,5 +19,16 @@ const OTHER_WORK: Record<string, Work> = {
     { kind: 'sell', text: 'Sell the herbs at the Grand Exchange.' },
   ] },
 };
+/** What the work clicks: people and objects, what it takes from the bag, and what it picks up from the ground (plugin 2.326.0 and later). */
+export type WorkClicks = NonNullable<FundingMethod['clicks']> & { items?: string[]; loot?: string[] };
+
+export function workClicks(work: Work | undefined): WorkClicks | undefined {
+  // As many names as Clicks.java takes.
+  const names = (flows: readonly Flow[] = []) => [...new Set(flows.map((f) => f.item.name))].slice(0, 8);
+  const items = names(work?.inputs), loot = work?.family === 'collecting' || work?.family === 'combat' ? names(work.outputs) : [];
+  const clicks = { ...work?.clicks, ...(items.length ? { items } : {}), ...(loot.length ? { loot } : {}) };
+  return Object.keys(clicks).length ? clicks : undefined;
+}
+
 /** How a planned action earns its coins: a money method's source is `funding:<method>`. */
 export const methodOf = (sourceIds: readonly string[] = []): Work | undefined => OTHER_WORK[sourceIds[0]] ?? methodById(sourceIds.find((id) => id.startsWith('funding:'))?.slice(8) ?? '');

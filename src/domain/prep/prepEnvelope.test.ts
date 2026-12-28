@@ -55,13 +55,16 @@ describe('the state snapshot for the game (protocol 6)', () => {
     expect('decision' in buildEnvelope({ ...EMPTY_PARTS, decision: null }, 2)).toBe(false);
     expect(buildEnvelope({ ...EMPTY_PARTS, runs: [] }, 3)).not.toHaveProperty('runs');
     // Coins to earn and an item to fetch lead the card in the game; a purchase is a row of the card itself.
-    const act = { title: 'Get Spade for free: Draynor Manor', reasons: ['one for all the steps'], destination: { x: 3104, y: 3355, plane: 0 } } as unknown as CandidateAction;
+    const act = { completionEvidence: [], title: 'Get Spade for free: Draynor Manor', reasons: ['one for all the steps'], destination: { x: 3104, y: 3355, plane: 0 } } as unknown as CandidateAction;
     expect(firstAction({ ...act, kind: 'GATHER' }, 'S1-05')).toEqual({ stepId: 'S1-05', place: { label: 'Draynor Manor', x: 3104, y: 3355, plane: 0 } });
     expect(firstAction({ ...act, kind: 'EARN', reasons: ["Short of 230 gp for Doric's Quest"], destination: undefined }, 'S3-01')).toEqual({ stepId: 'S3-01', why: "Short of 230 gp for Doric's Quest" });
     expect(firstAction({ ...act, kind: 'BUY' }, 'S1-05')).toBeUndefined();
     // Money work has its place, its steps and its outlines in the game, as training has.
     const earn = firstAction({ ...act, kind: 'EARN', destination: undefined }, 'S1-05', methodOf(['funding:hill-giants']))!;
-    expect(earn.clicks).toEqual({ npcs: ['Hill Giant'] });
+    expect(earn.clicks).toMatchObject({ npcs: ['Hill Giant'], loot: expect.arrayContaining(['Big bones', 'Limpwurt root']) });
+    // The bag and the bank frame what the work takes; an item to fetch is marked on the ground.
+    expect(firstAction({ ...act, kind: 'EARN' }, 'S1-05', methodOf(['funding:clean-grimy-guam']))!.clicks).toEqual({ items: ['Grimy guam leaf'] });
+    expect(firstAction({ ...act, kind: 'GATHER', completionEvidence: [{ source: '', snapshotRevision: 0, predicate: 'Spade, Rake in your bag' }] }, 'S1-05')!.clicks).toEqual({ loot: ['Spade', 'Rake'] });
     expect(earn.place).toMatchObject({ label: 'Hill Giants, Edgeville Dungeon' });
     expect(earn.window).toBeUndefined();
     expect(firstAction({ ...act, kind: 'EARN' }, 'S1-05', methodOf(['funding:smelt-steel-bars']))!.window).toMatch(/^make .* Steel bar$/);

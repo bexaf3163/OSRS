@@ -29,6 +29,8 @@ import net.runelite.api.events.PostMenuSort;
 import net.runelite.api.events.DecorativeObjectDespawned;
 import net.runelite.api.events.DecorativeObjectSpawned;
 import net.runelite.api.events.GameObjectDespawned;
+import net.runelite.api.events.ItemDespawned;
+import net.runelite.api.events.ItemSpawned;
 import net.runelite.api.events.GameObjectSpawned;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
@@ -191,6 +193,7 @@ public class OsrsPathBridgePlugin extends Plugin implements BridgeServer.Listene
 
 	@Getter
 	final Map<TileObject, String> objects = new HashMap<>();
+	final GroundItems ground = new GroundItems(this);
 
 	/** The per-tick state the in-game guide is built from: recomputed once per tick and when the target or bag changes. */
 	@Getter
@@ -676,6 +679,18 @@ public class OsrsPathBridgePlugin extends Plugin implements BridgeServer.Listene
 	public void onNpcDespawned(NpcDespawned e)
 	{
 		highlights.onNpcDespawned(e);
+	}
+
+	@Subscribe
+	public void onItemSpawned(ItemSpawned e)
+	{
+		ground.look(e.getTile(), null);
+	}
+
+	@Subscribe
+	public void onItemDespawned(ItemDespawned e)
+	{
+		ground.look(e.getTile(), e.getItem());
 	}
 
 	@Subscribe

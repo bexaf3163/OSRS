@@ -37,6 +37,12 @@ public class NavTarget
 	private transient Set<String> npcNameSet = Collections.emptySet();
 	private transient Set<String> objectNameSet = Collections.emptySet();
 
+	/** Whether something of it is marked in the scene: an object, or its item on the ground. */
+	boolean isInScene()
+	{
+		return !objectNameSet.isEmpty() || itemName != null;
+	}
+
 	String prepare()
 	{
 		if (clear)

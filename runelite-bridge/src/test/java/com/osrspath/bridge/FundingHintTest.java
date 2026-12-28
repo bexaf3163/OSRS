@@ -41,10 +41,11 @@ public class FundingHintTest
 	@Test
 	public void whatTheWorkClicksIsKnownByNameAndBadNamesAreRefused()
 	{
-		FundingHint h = hint(JSON.replace("\"stepIndex\"", "\"clicks\":{\"npcs\":[\"Cow\"],\"objects\":[\"Iron rocks\"]},\"stepIndex\""));
+		FundingHint h = hint(JSON.replace("\"stepIndex\"", "\"clicks\":{\"npcs\":[\"Cow\"],\"objects\":[\"Iron rocks\"],\"loot\":[\"Cowhide\"]},\"stepIndex\""));
 		assertNull(h.prepare());
 		assertTrue(h.getClicks().getNpcKeys().contains(ActiveTarget.nameKey("Cow")));
 		assertTrue(h.getClicks().getObjectKeys().contains(ActiveTarget.nameKey("Iron rocks")));
+		assertTrue(h.getClicks().getLootKeys().contains(ActiveTarget.nameKey("Cowhide")));
 		assertEquals("invalid clicks", hint(JSON.replace("\"stepIndex\"", "\"clicks\":{\"npcs\":[\"\"]},\"stepIndex\"")).prepare());
 	}
 

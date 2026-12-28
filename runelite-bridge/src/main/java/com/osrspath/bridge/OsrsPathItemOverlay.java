@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import javax.inject.Inject;
 import net.runelite.api.ItemComposition;
 import net.runelite.api.gameval.InterfaceID;
@@ -56,14 +57,15 @@ class OsrsPathItemOverlay extends WidgetItemOverlay
 		boolean upgrades = plugin.snapshot.hasUpgradeItems();
 		// The cleanup names bag stacks only, never the bank's.
 		Color clean = inBank ? null : plugin.snapshot.cleanupFrame(itemId);
-		if (target == null && !tagged && !upgrades && clean == null)
+		Set<String> used = plugin.highlights.work.getItemKeys();
+		if (target == null && !tagged && !upgrades && clean == null && used.isEmpty())
 		{
 			return;
 		}
 		boolean checklist = target != null && inBank && config.showChecklist();
 		boolean wanted = checklist && plugin.player.isWantedFromBank(itemId);
 		boolean transport = target != null && !inBank && plugin.player.hasTransportFrame();
-		boolean named = target != null && (!target.getItemNameSet().isEmpty() || plugin.highlights.hasLineItems());
+		boolean named = !used.isEmpty() || target != null && (!target.getItemNameSet().isEmpty() || plugin.highlights.hasLineItems());
 		boolean stepItem = false;
 		boolean upgrade = false;
 		if (!wanted && (named || checklist || upgrades || transport))
@@ -74,7 +76,7 @@ class OsrsPathItemOverlay extends WidgetItemOverlay
 				return c == null ? "" : ActiveTarget.nameKey(c.getName());
 			});
 			wanted = checklist && plugin.player.isWantedFromBank(name);
-			stepItem = (named && (target.getItemNameSet().contains(name) || plugin.highlights.isLineItem(name))) || (transport && plugin.player.isTransportItem(name));
+			stepItem = used.contains(name) || (named && target != null && (target.getItemNameSet().contains(name) || plugin.highlights.isLineItem(name))) || (transport && plugin.player.isTransportItem(name));
 			upgrade = upgrades && plugin.snapshot.isUpgradeItem(name);
 		}
 		if (!wanted && !stepItem && !tagged && !upgrade && clean == null)

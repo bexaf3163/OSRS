@@ -4,7 +4,7 @@
 
 import { clipText } from '../text/format';
 import { methodById } from './funding/methods';
-import type { FundingMethod } from './funding/types';
+import { workClicks, type WorkClicks } from './funding/work';
 import type { FundingPlanState, FundingView } from './funding/plan';
 
 export interface FundingHintPayload {
@@ -27,7 +27,7 @@ export interface FundingHintPayload {
   /** Only the player can say this sub-step is done (a sale at the exchange): the app shows the button, the game just says so. */
   needsConfirm?: boolean;
   /** What the work clicks, outlined in the game (plugin 2.315.0 and later). */
-  clicks?: FundingMethod['clicks'];
+  clicks?: WorkClicks;
 }
 
 /** As FundingHint.MAX_TEXT in the plugin. */
@@ -47,7 +47,7 @@ export function briefOf(view: Pick<FundingView, 'kind' | 'title' | 'action'>): s
  */
 export function fundingHintPayload(plan: FundingPlanState | null, view: FundingView | null, player: string | null): FundingHintPayload | null {
   if (!plan || !view || plan.status !== 'ACTIVE' || view.status !== 'ACTIVE' || !player || plan.character !== player) return null;
-  const clicks = plan.methodId ? methodById(plan.methodId)?.clicks : undefined;
+  const clicks = workClicks(plan.methodId ? methodById(plan.methodId) : undefined);
   return {
     player,
     planId: clipText(plan.id, 80),
