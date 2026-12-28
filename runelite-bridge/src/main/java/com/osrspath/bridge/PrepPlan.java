@@ -458,6 +458,12 @@ public class PrepPlan
 		return activeDetour != null && activeDetour.valid();
 	}
 
+	/** The recommended way starts at a place (a dock, a station, a ring) and needs nothing first. */
+	boolean ridesFromAPlace()
+	{
+		return hasTransport() && recommendedTransport.getTile() != null && !recommendedTransport.needsPreparation();
+	}
+
 	boolean hasTransport()
 	{
 		return recommendedTransport != null && recommendedTransport.valid();

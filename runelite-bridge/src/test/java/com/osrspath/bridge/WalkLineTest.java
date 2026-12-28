@@ -7,10 +7,16 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import com.google.gson.Gson;
+import net.runelite.api.coords.WorldPoint;
 import org.junit.Test;
 
 public class WalkLineTest
 {
+	private static WorldPoint at(int x, int y)
+	{
+		return new WorldPoint(x, y, 0);
+	}
+
 	private static WalkLine walk(String way)
 	{
 		return new Gson().fromJson("{\"to\":{\"x\":3213,\"y\":3424,\"plane\":0},\"way\":\"" + way + "\"}", WalkLine.class);
@@ -47,9 +53,11 @@ public class WalkLineTest
 	{
 		WalkLine w = new Gson().fromJson("{\"to\":{\"x\":3100,\"y\":3000,\"plane\":0},\"way\":\"3000,3000,0 3100,3000,0\",\"foes\":\"White wolf (level 25)\",\"foesLeft\":40}", WalkLine.class);
 		assertNull(w.problem());
-		assertTrue(w.foesAhead(new net.runelite.api.coords.WorldPoint(3010, 3000, 0)));
-		assertFalse("behind them", w.foesAhead(new net.runelite.api.coords.WorldPoint(3065, 3000, 0)));
-		assertFalse("off the walk", w.foesAhead(new net.runelite.api.coords.WorldPoint(3010, 3100, 0)));
+		WorldPoint target = at(3100, 3000);
+		assertEquals("On the way: White wolf (level 25)", w.warning(at(3010, 3000), target));
+		assertNull("another target", w.warning(at(3010, 3000), at(3101, 3000)));
+		assertNull("behind them", w.warning(at(3065, 3000), target));
+		assertNull("off the walk", w.warning(at(3010, 3100), target));
 	}
 
 	@Test

@@ -143,10 +143,9 @@ public class TransportChipTest
 	{
 		String way = "{\"type\":\"ferry\",\"destination\":\"Musa Point\",\"text\":\"Take the boat\"";
 		String dock = ",\"tile\":{\"x\":3027,\"y\":3218,\"plane\":0}";
-		assertTrue(PluginNavigation.ridesFrom(plan(transport(way + dock + "}"))));
-		assertFalse("a spell starts anywhere", PluginNavigation.ridesFrom(plan(transport(way + "}"))));
-		assertFalse("the fare is missing", PluginNavigation.ridesFrom(plan(transport(way + dock + ",\"state\":\"prepare\"}"))));
-		assertFalse(PluginNavigation.ridesFrom(null));
+		assertTrue(plan(transport(way + dock + "}")).ridesFromAPlace());
+		assertFalse("a spell starts anywhere", plan(transport(way + "}")).ridesFromAPlace());
+		assertFalse("the fare is missing", plan(transport(way + dock + ",\"state\":\"prepare\"}")).ridesFromAPlace());
 	}
 
 	@Test

@@ -1,6 +1,7 @@
 package com.osrspath.bridge;
 
 import lombok.Data;
+import net.runelite.api.coords.WorldPoint;
 
 /**
  * The real walk to the arrow's place (POST /walk, since 2.337.0): the app knows rivers, walls and bridges, so it answers the
@@ -34,10 +35,11 @@ class WalkLine
 		return bends == null && !way.isEmpty() ? "invalid walk" : null;
 	}
 
-	/** Whether the player still has them ahead, on the walk. */
-	boolean foesAhead(net.runelite.api.coords.WorldPoint at)
+	/** "On the way: White wolf (level 25)" on the walk to this target, until they are behind; else null. */
+	String warning(WorldPoint at, WorldPoint target)
 	{
-		return foes != null && bends != null && QuestWay.left(bends, at.getX(), at.getY(), at.getPlane()) > foesLeft;
+		return foes == null || bends == null || at == null || target == null || !leadsTo(target.getX(), target.getY())
+			|| QuestWay.left(bends, at.getX(), at.getY(), at.getPlane()) <= foesLeft ? null : "On the way: " + foes;
 	}
 
 	boolean leadsTo(int x, int y)
