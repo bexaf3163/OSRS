@@ -170,5 +170,7 @@ out = {'source': {'game': 'Map files of the installed game, two walking bits a t
        'coverage': 'Ground floor of the surface and, in `below`, of the caves and separate areas; doors count as open; passages with a requirement are listed apart, instances are left out',
        **build(*SURFACE, True), 'below': build(*BELOW, False)}
 target = ROOT / 'src/data/generated/worldRouting.json'
+# The monsters come from the Wiki (npm run build-hostiles).
+out['hostiles'] = json.loads(target.read_text(encoding='utf-8'))['hostiles']
 target.write_text(json.dumps(out, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 print(f'{target.stat().st_size // 1024} KB, map revision {revision}')

@@ -379,12 +379,14 @@ final class BridgeReports
 		broadcast(e);
 	}
 
-	void walkWanted(int[] from, int[] to)
+	void walkWanted(int[] from, int[] to, int level)
 	{
 		Map<String, Object> e = new LinkedHashMap<>();
 		e.put("type", "WALK");
 		e.put("from", point(from));
 		e.put("to", point(to));
+		// The app leads around monsters that attack this level.
+		e.put("level", level);
 		sendAll("data: " + bridge.gson.toJson(e) + "\n\n");
 	}
 

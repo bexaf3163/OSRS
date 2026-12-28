@@ -241,7 +241,7 @@ export function useLink({ enabled, setEnabledState, setState, setInGame, setStat
       else if (e.type === 'NAV_SET') setNavFromPlugin(parseNavTarget((e as { target?: unknown }).target));
       else if (e.type === 'NAV_DONE') onNavDone(e);
       else if (e.type === 'STEP_AUTO_COMPLETED' && typeof (e as { stepId?: unknown }).stepId === 'string') onCompleted((e as { stepId: string }).stepId);
-      else if (e.type === 'WALK') void answerWalk(e as { from?: unknown; to?: unknown });
+      else if (e.type === 'WALK') void answerWalk(e as { from?: unknown; to?: unknown; level?: unknown });
       else if (e.type === 'RUN_PLANTED' && typeof (e as { id?: unknown }).id === 'string') onPlanted((e as { id: string }).id);
     };
     const handle = connectEvents(onEvent, (online) => {

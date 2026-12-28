@@ -36,6 +36,21 @@ describe('walking on the map', () => {
     expect(caveRooms(caves, [{ ...way, x: 2, y: 6400 }, { ...way, x: 9, y: 3400, toY: 6400 }, { ...way, x: 40, y: 6400 }, { ...way, x: 45, y: 6400, plane: 1 }]))
       .toEqual([[[0], [400, 1424]], [[2, 3], [2448, 3472]]]);
   });
+  it('leads around monsters that attack, unless the way around is long or they stand at its end', () => {
+    // The dark wizards stand beside the road from Lumbridge to Varrock.
+    const open = drawn(field(60, 40)), foe = { x: 30, y: 10 };
+    const around = walkCorners(open, point(10, 10), point(50, 10), [foe])!;
+    expect(around.length).toBeGreaterThan(2);
+    for (let i = 1; i < around.length; i++) {
+      const [a, b] = [around[i - 1], around[i]], n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+      for (let k = 0; k <= n; k++) expect(Math.max(Math.abs(a.x + Math.round((b.x - a.x) * k / n) - 30), Math.abs(a.y + Math.round((b.y - a.y) * k / n) - 10))).toBeGreaterThan(4);
+    }
+    const straight = [point(10, 10), point(50, 10)];
+    expect(walkCorners(drawn(field(60, 9)), point(10, 4), point(50, 4), [{ x: 30, y: 4 }])).toEqual([point(10, 4), point(50, 4)]);
+    expect(walkCorners(open, point(10, 10), point(33, 10), [foe])).toEqual([point(10, 10), point(33, 10)]);
+    // The next walk starts with every tile open again.
+    expect(walkCorners(open, point(10, 10), point(50, 10))).toEqual(straight);
+  });
   it('tells two caves apart, unless a locked passage joins them', () => {
     const rows = ['xxx..xxx'];
     expect(apartOnFoot(drawn(rows), point(0, 0), point(7, 0))).toBe(true);

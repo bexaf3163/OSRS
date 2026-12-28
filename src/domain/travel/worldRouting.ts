@@ -74,12 +74,17 @@ export function collisionSubset(data: CollisionSubset) {
   }
   const queue = new Int32Array(open + 2 * links.size + 512), depth = new Uint16Array(size);
   let reached = 0;
-  /** Walks from the open tiles in `starts` until every goal tile is `found`, or everywhere without goals. Depth is 1 at a start, 0 where nobody came. */
-  function flood(starts: readonly number[], goals: Iterable<number> = [], found: (tile: number) => boolean = () => false) {
+  let shut: Iterable<number> = [];
+  /** Walks from the open tiles in `starts` until every goal tile is `found`, or everywhere without goals. Depth is 1 at a start, 0 where nobody came.
+   * Nobody enters the tiles in `closed`. */
+  function flood(starts: readonly number[], goals: Iterable<number> = [], found: (tile: number) => boolean = () => false, closed: Iterable<number> = []) {
     // The planner runs this over the whole mainland for each new position, so the loop works on locals and spells out open ground.
     const [up, upRight, right, downRight, down, downLeft, left, upLeft] = moves;
     let tail = 0;
     for (let i = 0; i < reached; i++) depth[queue[i]] = 0;
+    for (const tile of shut) depth[tile] = 0;
+    shut = closed;
+    for (const tile of closed) depth[tile] = 65_535;
     for (const tile of starts) { depth[tile] = 1; queue[tail++] = tile; }
     for (const tile of goals) edges[tile] |= GOAL;
     for (let at = 0; at < tail; at++) {
@@ -225,26 +230,48 @@ const MAX_CORNERS = 120;
 /** A longer jump is a ladder or a tunnel: the arrow leads to it, and the way goes on from its other end. */
 const JUMP = 12;
 
-/** The corners of the walk between two places of one map, for the arrow in the game; null where no walk is known. */
-export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: WorldPoint): WorldPoint[] | null {
+/** A monster notices a player this near. At an end of the walk it cannot be avoided. */
+const NOTICE = 4, AT_THE_END = 8;
+/** The way around monsters may be this much longer. */
+const DETOUR = 1.5, DETOUR_TILES = 15;
+
+/** The corners of the walk between two places of one map, for the arrow in the game; null where no walk is known.
+ * It goes around `foes`, the marks of monsters that would attack, where the way around is not much longer. */
+export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: WorldPoint, foes: readonly { x: number; y: number }[] = []): WorldPoint[] | null {
   if (!topology.covers(from) || !topology.covers(to)) return null;
   const start = around(topology, from), goal = around(topology, to);
   if (!start || !goal) return null;
-  let end = -1;
-  topology.flood(start.ring, goal.ring, tile => { end = tile; return true; });
-  if (end < 0) return null;
-  const tiles = [end];
-  for (let tile = end, direction = -1; topology.depth[tile] > 1;) {
-    [tile, direction] = topology.back(tile, direction);
-    tiles.push(tile);
+  const search = (closed?: ReadonlySet<number>): number[] | null => {
+    let end = -1;
+    topology.flood(start.ring, goal.ring, tile => { end = tile; return true; }, closed);
+    if (end < 0) return null;
+    const tiles = [end];
+    for (let tile = end, direction = -1; topology.depth[tile] > 1;) {
+      [tile, direction] = topology.back(tile, direction);
+      tiles.push(tile);
+    }
+    return tiles.reverse();
+  };
+  let tiles = search();
+  if (!tiles) return null;
+  const near = (a: { x: number; y: number }, b: { x: number; y: number }, reach: number) => Math.abs(a.x - b.x) <= reach && Math.abs(a.y - b.y) <= reach;
+  const noticed = new Set(foes.filter(foe => !near(foe, from, AT_THE_END) && !near(foe, to, AT_THE_END)).flatMap(foe => {
+    const out: number[] = [];
+    for (let x = foe.x - NOTICE; x <= foe.x + NOTICE; x++) for (let y = foe.y - NOTICE; y <= foe.y + NOTICE; y++) out.push(topology.index(x, y));
+    return out.filter(tile => tile >= 0);
+  }));
+  if (tiles.some(tile => noticed.has(tile))) {
+    const around = search(noticed);
+    if (around && around.length <= tiles.length * DETOUR + DETOUR_TILES) tiles = around;
+    else noticed.clear();
   }
-  const walk = tiles.reverse().map(topology.pointOf);
+  const walk = tiles.map(topology.pointOf);
   /** Whether the straight line the game draws between two tiles crosses no wall. */
   const clear = (a: WorldPoint, b: WorldPoint) => {
     const dx = b.x - a.x, dy = b.y - a.y, n = Math.max(Math.abs(dx), Math.abs(dy));
     for (let k = 0, x = a.x, y = a.y; k < n; k++) {
       const nx = a.x + Math.round(dx * (k + 1) / n), ny = a.y + Math.round(dy * (k + 1) / n);
-      if (!topology.canStep(x, y, nx - x, ny - y)) return false;
+      if (!topology.canStep(x, y, nx - x, ny - y) || noticed.has(topology.index(nx, ny))) return false;
       x = nx; y = ny;
     }
     return true;

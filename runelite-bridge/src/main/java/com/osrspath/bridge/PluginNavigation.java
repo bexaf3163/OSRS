@@ -338,7 +338,8 @@ final class PluginNavigation
 		{
 			walkAskedTo = nav;
 			walkAskedFrom = at;
-			plugin.server.walkWanted(new int[] {at.getX(), at.getY(), at.getPlane()}, new int[] {nav.getX(), nav.getY(), nav.getPlane()});
+			plugin.server.walkWanted(new int[] {at.getX(), at.getY(), at.getPlane()}, new int[] {nav.getX(), nav.getY(), nav.getPlane()},
+				plugin.client.getLocalPlayer().getCombatLevel());
 		}
 		return null;
 	}
