@@ -172,11 +172,8 @@ public class QuestWalkTest
 		System.out.println("quest walk: " + picks + " Quest Helper picks in " + QhMachine.all().size() + " quests; steps with no line or tile: " + nothingToShow.size()
 			+ "; places with no way in: " + noWayIn.size());
 		assertTrue("picks walked: " + picks, picks > 500);
-		// Known: The Grand Tree's way back into the tunnels after the Black demon (Quest Helper's object steps there have no tile). The line stays on King
-		// Narnode, whose cave the arrow reaches through the trapdoor at the foot of the Grand Tree (checked below).
-		TreeSet<String> known = new TreeSet<>(java.util.Arrays.asList(
-			"S7-05@130 climbUpToWatchtower", "S7-05@140 climbUpToWatchtower", "S7-05@150 climbDownTrapDoorAfterFight", "S7-05@150 climbUpToWatchtower"));
-		assertEquals("Quest Helper steps with neither a line nor a tile", known, nothingToShow);
+		assertEquals("Quest Helper steps with neither a line nor a tile", new TreeSet<String>(), nothingToShow);
+		// The arrow to King Narnode after the Black demon leads through the trapdoor at the foot of the Grand Tree.
 		Portals.Portal king = Portals.pick(2476, 3463, 2465, 9895);
 		assertTrue("King Narnode's cave has a way in: " + king, king != null && Math.abs(king.getX() - 2464) <= 3 && Math.abs(king.getY() - 3497) <= 3);
 		assertEquals("places in a dungeon or area with no known way in", new TreeSet<String>(), noWayIn);

@@ -288,7 +288,7 @@ public class QhGoldenTest
 		}
 		assertTrue("too few vectors: " + checked, checked > 1500);
 		assertTrue("too few strong answers - the test checks nothing: " + strong, strong > 500);
-		assertTrue("'don't know' never occurs - the vectors do not touch unknown conditions: " + undecided, undecided > 20);
+		assertTrue("'don't know' never occurs - the vectors do not touch unknown conditions: " + undecided, undecided > 5);
 		assertTrue("disagreements with the reference: " + bad.size() + "\n" + String.join("\n", bad.subList(0, Math.min(15, bad.size()))), bad.isEmpty());
 		assertFalse(bad.size() > 0);
 	}

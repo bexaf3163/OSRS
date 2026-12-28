@@ -84,8 +84,8 @@ public class QhScenarioTest
 	public void allStageLinesHaveAQuestHelperStepKey()
 	{
 		List<TargetStages.StageLine> lines = lines();
-		assertEquals(10, lines.size());
-		String[] keys = {"smuggleRum.goToKaramja", "smuggleRum.talkToZambo", "smuggleRum.talkToLuthas", "smuggleRum.addRumToCrate",
+		assertEquals(11, lines.size());
+		String[] keys = {"smuggleRum.syncStep", "smuggleRum.goToKaramja", "smuggleRum.talkToZambo", "smuggleRum.talkToLuthas", "smuggleRum.addRumToCrate",
 			"smuggleRum.addBananasToCrate", "smuggleRum.talkToLuthasAgain", "smuggleRum.talkToCustomsOfficer", "smuggleRum.getWhiteApron",
 			"smuggleRum.getRumFromCrate", "smuggleRum.bringRumToRedbeard"};
 		for (int i = 0; i < keys.length; i++)
@@ -101,32 +101,32 @@ public class QhScenarioTest
 		QhFakeGame g = new QhFakeGame();
 		// Talked to Redbeard Frank: "Ok, I will bring you some rum." Stands on the Port Sarim quay.
 		g.say("Redbeard Frank", "Ok, I will bring you some rum.");
-		assertEquals("to the boat: the first line", 1, pick(s, g));
+		assertEquals("to the boat", 2, pick(s, g));
 		// Arrived on Karamja: no rum yet, to Zembo.
 		g.at(2955, 3146);
-		assertEquals("on Karamja without rum: 'buy rum from Zembo'", 2, pick(s, g));
+		assertEquals("on Karamja without rum: 'buy rum from Zembo'", 3, pick(s, g));
 		// Bought the rum.
 		g.give(RUM, 1);
-		assertEquals("rum bought: 'pick bananas, talk to Luthas'", 3, pick(s, g));
+		assertEquals("rum bought: 'pick bananas, talk to Luthas'", 4, pick(s, g));
 		// Luthas hired them and offered to fill the crate.
 		g.at(2938, 3154).say("Luthas", "If you could fill it up with bananas, I'll pay you 30 gold.");
-		assertEquals("hired, rum on hand: 'put the rum in the crate'", 4, pick(s, g));
+		assertEquals("hired, rum on hand: 'put the rum in the crate'", 5, pick(s, g));
 		// Put the rum in the crate: the rum left the bag, the game wrote a message in the window.
 		g.take(RUM).mes("You stash the rum in the crate.");
-		assertEquals("rum in the crate: 'fill the crate with bananas'", 5, pick(s, g));
+		assertEquals("rum in the crate: 'fill the crate with bananas'", 6, pick(s, g));
 		// Filled the crate.
 		g.mes("You fill the crate with bananas.");
-		assertEquals("the crate is full: 'tell Luthas'", 6, pick(s, g));
+		assertEquals("the crate is full: 'tell Luthas'", 7, pick(s, g));
 		// Told Luthas - the live-game case: the list must move at once, not when the player reaches the Customs officer.
 		g.chat("Luthas hands you 30 coins.");
-		assertEquals("Luthas paid: 'return to Port Sarim, pay the Customs officer'", 7, pick(s, g));
+		assertEquals("Luthas paid: 'return to Port Sarim, pay the Customs officer'", 8, pick(s, g));
 		// Returned to Port Sarim.
 		g.at(3020, 3230);
-		assertEquals("in Port Sarim: 'take the White apron'", 8, pick(s, g));
+		assertEquals("in Port Sarim: 'take the White apron'", 9, pick(s, g));
 		g.give(WHITE_APRON, 1);
-		assertEquals("apron taken: 'rum in Wydin's back-room crate'", 9, pick(s, g));
+		assertEquals("apron taken: 'rum in Wydin's back-room crate'", 10, pick(s, g));
 		g.give(RUM, 1);
-		assertEquals("rum taken out of the crate: 'bring it to Redbeard Frank'", 10, pick(s, g));
+		assertEquals("rum taken out of the crate: 'bring it to Redbeard Frank'", 11, pick(s, g));
 	}
 
 	@Test
@@ -138,10 +138,10 @@ public class QhScenarioTest
 		assertEquals("no evidence: the previous logic decides", 0, pick(s, g));
 		// The player opened the quest journal: Quest Helper checks the step by it.
 		g.journal("Pirate's Treasure", "I have taken employment on Luthas's banana plantation.");
-		assertEquals("journal: 'I have taken employment' + rum on hand: 'put the rum in the crate'", 4, pick(s, g));
+		assertEquals("journal: 'I have taken employment' + rum on hand: 'put the rum in the crate'", 5, pick(s, g));
 		// The journal was closed: the latch stayed, the step holds.
 		g.closeJournal();
-		assertEquals("journal closed: the step holds by the latch", 4, pick(s, g));
+		assertEquals("journal closed: the step holds by the latch", 5, pick(s, g));
 	}
 
 	@Test
@@ -150,9 +150,9 @@ public class QhScenarioTest
 		QhMachine.Session s = new QhMachine.Session();
 		QhFakeGame g = new QhFakeGame().at(2955, 3146);
 		g.say("Redbeard Frank", "Ok, I will bring you some rum.");
-		assertEquals(2, pick(s, g));
+		assertEquals(3, pick(s, g));
 		g.events.clear();
-		assertEquals("the message is forgotten, the latch remembers", 2, pick(s, g));
+		assertEquals("the message is forgotten, the latch remembers", 3, pick(s, g));
 		s.reset();
 		assertEquals("after a reset (another quest, leaving the game): no evidence", 0, pick(s, g));
 	}
@@ -164,7 +164,7 @@ public class QhScenarioTest
 		QhFakeGame g = new QhFakeGame().at(2955, 3146);
 		g.say("Redbeard Frank", "Ok, I will bring you some rum.");
 		g.chat("You eat the banana.").chat("Luthas hands you 30 coins");
-		assertEquals("without the full stop and without the crate: not that message", 2, pick(s, g));
+		assertEquals("without the full stop and without the crate: not that message", 3, pick(s, g));
 	}
 
 	@Test
@@ -176,7 +176,7 @@ public class QhScenarioTest
 		g.mes("<col=0000ff>You stash the rum in the crate.</col>");
 		g.mes("You fill the crate with bananas.");
 		g.chat("<col=ff0000>Luthas hands you 30 coins.</col>");
-		assertEquals(7, pick(s, g));
+		assertEquals(8, pick(s, g));
 	}
 
 	@Test

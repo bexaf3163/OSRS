@@ -37,16 +37,16 @@ public class StageTravelTest
 	public void s209_sailedToMusaPoint_cursorOnZembo_notBackToTheQuay()
 	{
 		List<TargetStages.StageLine> lines = stage("S2-09", 1);
-		assertTrue("the 'sail' step is a transition: " + lines.get(0).shown(), StageTracker.isMove(lines.get(0)));
+		assertTrue("the 'sail' step is a transition: " + lines.get(1).shown(), StageTracker.isMove(lines.get(1)));
 		StageTracker t = new StageTracker();
-		assertEquals("far from the quay: the first step", 0, at(t, "S2-09", 1, lines, 3040, 3235));
-		assertEquals("at the quay, talked to the sailor: the first step", 0, at(t, "S2-09", 1, lines, 3028, 3220));
+		assertEquals("far from the quay: the journal line", 0, at(t, "S2-09", 1, lines, 3040, 3235));
+		assertEquals("at the quay, talked to the sailor: the boat", 1, at(t, "S2-09", 1, lines, 3028, 3220));
 		// The boat: in one tick to Karamja, to Musa Point (the point of the step "Return to Port Sarim" is there too - the cursor does not reach it).
-		assertEquals("arrived: 'buy rum from Zembo'", 1, at(t, "S2-09", 1, lines, 2956, 3146));
+		assertEquals("arrived: 'buy rum from Zembo'", 2, at(t, "S2-09", 1, lines, 2956, 3146));
 		assertTrue(t.reason(), t.reason().startsWith("LEFT"));
 		for (int i = 0; i < 100; i++)
 		{
-			assertEquals("on the shore the cursor does not return to the boat", 1, at(t, "S2-09", 1, lines, 2954 + i % 3, 3150));
+			assertEquals("on the shore the cursor does not return to the boat", 2, at(t, "S2-09", 1, lines, 2954 + i % 3, 3150));
 		}
 	}
 
@@ -58,18 +58,18 @@ public class StageTravelTest
 		StageTracker t = new StageTracker();
 		at(t, "S2-09", 1, lines, 3040, 3235);
 		at(t, "S2-09", 1, lines, 3028, 3220);
-		assertEquals("arrived: 'buy rum'", 1, at(t, "S2-09", 1, lines, 2956, 3146));
-		assertEquals("13 tiles from Zembo: still 'buy rum'", 1, at(t, "S2-09", 1, lines, 2942, 3146));
-		assertEquals("seven from Zembo, past: the rum is not bought, the cursor is on it", 1, at(t, "S2-09", 1, lines, 2936, 3146));
+		assertEquals("arrived: 'buy rum'", 2, at(t, "S2-09", 1, lines, 2956, 3146));
+		assertEquals("13 tiles from Zembo: still 'buy rum'", 2, at(t, "S2-09", 1, lines, 2942, 3146));
+		assertEquals("seven from Zembo, past: the rum is not bought, the cursor is on it", 2, at(t, "S2-09", 1, lines, 2936, 3146));
 		assertTrue(t.reason(), t.reason().startsWith("BLOCK"));
-		assertEquals("went to Zembo: the step stays, waits for the purchase", 1, at(t, "S2-09", 1, lines, 2930, 3145));
-		assertEquals("rum not bought, to Luthas: the cursor stays on 'buy rum'", 1, at(t, "S2-09", 1, lines, 2938, 3154));
+		assertEquals("went to Zembo: the step stays, waits for the purchase", 2, at(t, "S2-09", 1, lines, 2930, 3145));
+		assertEquals("rum not bought, to Luthas: the cursor stays on 'buy rum'", 2, at(t, "S2-09", 1, lines, 2938, 3154));
 		ItemCounts rum = new ItemCounts();
 		rum.add(431, ActiveTarget.nameKey("Karamjan rum"), 1);
-		assertEquals("rum bought: 'pick bananas, talk to Luthas'", 2, t.update("S2-09", 1, lines, 2938, 3154, 0, rum));
+		assertEquals("rum bought: 'pick bananas, talk to Luthas'", 3, t.update("S2-09", 1, lines, 2938, 3154, 0, rum));
 		// Put the rum in the crate (the rum left the bag at the crate): the step is handed in by itself, the "done" button is not needed.
-		assertEquals("at the crate with the rum in the bag: 'put the rum in the crate'", 3, t.update("S2-09", 1, lines, 2939, 3149, 0, rum));
-		assertEquals("the rum lies in the crate: 'fill the crate'", 4, t.update("S2-09", 1, lines, 2939, 3149, 0, new ItemCounts()));
+		assertEquals("at the crate with the rum in the bag: 'put the rum in the crate'", 4, t.update("S2-09", 1, lines, 2939, 3149, 0, rum));
+		assertEquals("the rum lies in the crate: 'fill the crate'", 5, t.update("S2-09", 1, lines, 2939, 3149, 0, new ItemCounts()));
 	}
 
 	@Test

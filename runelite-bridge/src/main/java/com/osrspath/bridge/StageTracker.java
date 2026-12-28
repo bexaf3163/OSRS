@@ -46,7 +46,7 @@ final class StageTracker
 	 */
 	private static final java.util.regex.Pattern MOVE = java.util.regex.Pattern.compile(
 		"^(?:[^:]{1,60}:\\s*)?(?:(?:Prepare for combat and|With [^,:]{1,40} in hand,?)\\s+)?"
-			+ "(?:Go|Walk|Run|Head|Travel|Enter|Exit|Leave|Climb|Descend|Ascend|Sail|Swim|Row|Return|Teleport|Fly|Jump|Cross|Follow|Board|Get out|Get to)"
+			+ "(?:Go|Walk|Run|Head|Travel|Enter|Exit|Leave|Climb|Descend|Ascend|Sail|Swim|Row|Return|Teleport|Fly|Jump|Cross|Follow|Board|Get out|Get to|Open the journal of this quest)"
 			+ "(?![\\p{L}])",
 		java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
 
@@ -233,7 +233,8 @@ final class StageTracker
 			// on "done" (the game will not show it) or going back to its place (not visited yet).
 			for (int g = c1; g < cursor; g++)
 			{
-				boolean gate = needsManualStep(lines, g);
+				// A move without a tile ("Go down the ladder") is proven by the place reached after it.
+				boolean gate = needsManualStep(lines, g) && (lines.get(g).hasPoint() || !isMove(lines.get(g)));
 				if (gate || !passable(lines, g, bag))
 				{
 					cursor = g;

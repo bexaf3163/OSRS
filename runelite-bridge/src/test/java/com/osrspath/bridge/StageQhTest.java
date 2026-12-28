@@ -42,13 +42,13 @@ public class StageQhTest
 	{
 		List<TargetStages.StageLine> lines = lines();
 		StageTracker t = new StageTracker();
-		assertEquals("without the machine, on the quay: the first line", 0, update(t, lines, 3028, 3220, null));
+		assertEquals("without the machine, on the quay: the boat, past the journal line", 1, update(t, lines, 3028, 3220, null));
 		assertFalse(t.qhStrong());
 		// Luthas paid 30 coins: the line "pay the Customs officer" cannot be seen by place, the player stands at Luthas.
-		assertEquals(6, update(t, lines, 2938, 3154, pick(6)));
+		assertEquals(7, update(t, lines, 2938, 3154, pick(7)));
 		assertTrue(t.qhStrong());
 		assertTrue(t.reason(), t.reason().startsWith("QH"));
-		assertEquals("a tick later the cursor is in the same place", 6, update(t, lines, 2938, 3154, pick(6)));
+		assertEquals("a tick later the cursor is in the same place", 7, update(t, lines, 2938, 3154, pick(7)));
 	}
 
 	@Test
@@ -58,7 +58,7 @@ public class StageQhTest
 		StageTracker t = new StageTracker();
 		update(t, lines, 3040, 3235, null);
 		update(t, lines, 3028, 3220, null);
-		assertEquals("arrived: 'buy rum'", 1, update(t, lines, 2956, 3146, null));
+		assertEquals("arrived: 'buy rum'", 2, update(t, lines, 2956, 3146, null));
 		assertFalse(t.qhStrong());
 		assertTrue(t.reason(), t.reason().startsWith("LEFT"));
 	}
@@ -68,9 +68,9 @@ public class StageQhTest
 	{
 		List<TargetStages.StageLine> lines = lines();
 		StageTracker t = new StageTracker();
-		update(t, lines, 2938, 3154, pick(6));
+		update(t, lines, 2938, 3154, pick(7));
 		// The journal and the latches were recounted: now Quest Helper thinks the crate is not yet filled.
-		assertEquals(4, update(t, lines, 2938, 3154, pick(4)));
+		assertEquals(5, update(t, lines, 2938, 3154, pick(5)));
 	}
 
 	@Test
@@ -78,8 +78,8 @@ public class StageQhTest
 	{
 		List<TargetStages.StageLine> lines = lines();
 		StageTracker t = new StageTracker();
-		assertEquals(0, update(t, lines, 3028, 3220, pick(lines.size())));
-		assertEquals(0, update(t, lines, 3028, 3220, pick(-1)));
+		assertEquals(1, update(t, lines, 3028, 3220, pick(lines.size())));
+		assertEquals(1, update(t, lines, 3028, 3220, pick(-1)));
 		assertFalse(t.qhStrong());
 	}
 
@@ -89,13 +89,13 @@ public class StageQhTest
 		List<TargetStages.StageLine> lines = lines();
 		StageTracker t = new StageTracker();
 		// "Put the rum in the crate" and "fill the crate" stand at the crate in a row: the game tells them apart only by the message.
-		assertEquals(3, update(t, lines, 2939, 3149, pick(3)));
+		assertEquals(4, update(t, lines, 2939, 3149, pick(4)));
 		assertTrue("the message may not have arrived - the button is needed", t.canStepForward(lines));
 		assertTrue(t.forward(lines));
-		assertEquals(4, t.cursor());
-		assertEquals("the machine still thinks the rum is not put in - the player answers for their own mark", 4, update(t, lines, 2939, 3149, pick(3)));
+		assertEquals(5, t.cursor());
+		assertEquals("the machine still thinks the rum is not put in - the player answers for their own mark", 5, update(t, lines, 2939, 3149, pick(4)));
 		assertFalse(t.qhStrong());
-		assertEquals("and when the machine reached a line no earlier than the mark, it leads", 5, update(t, lines, 2938, 3154, pick(5)));
+		assertEquals("and when the machine reached a line no earlier than the mark, it leads", 6, update(t, lines, 2938, 3154, pick(6)));
 		assertTrue(t.qhStrong());
 	}
 
@@ -104,13 +104,13 @@ public class StageQhTest
 	{
 		List<TargetStages.StageLine> lines = lines();
 		StageTracker t = new StageTracker();
-		update(t, lines, 2938, 3154, pick(6));
+		update(t, lines, 2938, 3154, pick(7));
 		t.back();
 		assertTrue(t.peeking());
-		assertEquals(5, update(t, lines, 2938, 3154, pick(6)));
+		assertEquals(6, update(t, lines, 2938, 3154, pick(7)));
 		assertFalse(t.qhStrong());
 		t.resume();
-		assertEquals(6, update(t, lines, 2938, 3154, pick(6)));
+		assertEquals(7, update(t, lines, 2938, 3154, pick(7)));
 		assertTrue(t.qhStrong());
 	}
 
@@ -119,7 +119,7 @@ public class StageQhTest
 	{
 		List<TargetStages.StageLine> lines = lines();
 		StageTracker t = new StageTracker();
-		update(t, lines, 2939, 3149, pick(3));
+		update(t, lines, 2939, 3149, pick(4));
 		assertTrue(t.forward(lines));
 		// The game moved the quest to another stage: the previous stage's mark means nothing.
 		assertEquals(2, t.update(ID, 2, lines, 2939, 3149, 0, new ItemCounts(), pick(2)));
