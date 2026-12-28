@@ -1,7 +1,9 @@
 // The surface tile above every cave and separate area: where its way in starts. The world map draws both thousands of tiles away.
 import { portalsJson } from '../../data';
+import type { WorldPoint } from '../player/playerState';
 import { isInstancedPoint, isOverworld } from './instances';
-import { AREA_REACH, DUNGEON_REACH, fromRow, layerOf, type Portal, type PortalRow } from './portals';
+import { AREA_REACH, DUNGEON_REACH, fromRow, layerOf, squareOf, type Portal, type PortalRow } from './portals';
+import { walkRoutes, type SurfaceTopology, type WalkRoute } from './worldRouting';
 
 /** A way the transport table lacks: Puro-Puro through Zanaris (its shed in Lumbridge Swamp). */
 const MORE_WAYS: PortalRow[] = [[3202, 3169, 0, 2592, 4320, 0, 0, '', '']];
@@ -9,11 +11,18 @@ const WAYS = [...portalsJson.portals as unknown as PortalRow[], ...MORE_WAYS].ma
 const tilesTo = (w: Portal, p: { x: number; y: number }) => Math.max(Math.abs(w.toX - p.x), Math.abs(w.toY - p.y));
 type Surface = { x: number; y: number; inside: number; /** The way in is in the table, not guessed. */ known: boolean };
 const surfaces = new Map<number, Surface>();
+/** The way in by the walk through the cave, for each square of it (npm run build-ways-in). */
+const WALKED = new Map(Object.entries((portalsJson as unknown as { waysIn: Record<string, number[]> }).waysIn).flatMap(([hole, squares]) => {
+  const [x, y] = hole.split(',').map(Number);
+  return squares.flatMap((square, i): [number, Surface][] => (i % 2 ? [] : [[square, { x, y, inside: squares[i + 1], known: true }]]));
+}));
 
 /** Where the way down to a cave or a separate area starts above ground, and the tiles from its end to the point. The Motherlode Mine starts in a cave itself. */
 export function surfaceOf(p: { x: number; y: number }, nested = true): Surface {
   const layer = layerOf(p.y);
   if (!layer) return { x: p.x, y: p.y, inside: 0, known: true };
+  const walked = WALKED.get(squareOf(p));
+  if (walked) return walked;
   const key = (p.x * 20_000 + p.y) * 2 + Number(nested), known = surfaces.get(key);
   if (known) return known;
   const nearest = (fits: (w: Portal) => boolean) => WAYS.filter((w) => layerOf(w.toY) === layer && fits(w) && tilesTo(w, p) <= (layer === 1 ? AREA_REACH : DUNGEON_REACH))
@@ -31,4 +40,25 @@ export function tripEnd<P extends { x: number; y: number; plane: number }>(p: P)
   if (isOverworld(p) || isInstancedPoint(p)) return p;
   const up = surfaceOf(p);
   return up.known ? { ...p, x: up.x, y: up.y, plane: 0 } : p;
+}
+
+/** A cave is this wide at most: places further apart below are two caves. */
+const ONE_CAVE = 200;
+/** The part of a trip above ground and the steps below it; null inside one cave. */
+export function overground(from: WorldPoint, to: WorldPoint): { from: WorldPoint; to: WorldPoint; inside: number } | null {
+  if (layerOf(from.y) && layerOf(from.y) === layerOf(to.y) && Math.max(Math.abs(from.x - to.x), Math.abs(from.y - to.y)) <= ONE_CAVE) return null;
+  const end = (p: WorldPoint) => (layerOf(p.y) ? { x: surfaceOf(p).x, y: surfaceOf(p).y, plane: 0 } : p);
+  return { from: end(from), to: end(to), inside: surfaceOf(from).inside + surfaceOf(to).inside };
+}
+
+/** The walks from a place to others, each through the way into its cave. Inside one cave no walk is known. */
+export function placeRoutes(topology: SurfaceTopology, from: WorldPoint, targets: readonly WorldPoint[]): WalkRoute[] {
+  const trips = targets.map((to) => overground(from, to)), out = trips.find((t) => t !== null);
+  const routes = out ? walkRoutes(topology, out.from, trips.map((t) => t?.to ?? out.from)) : [];
+  return trips.map((trip, i): WalkRoute => {
+    if (!trip) return { status: 'UNKNOWN', source: topology.source, tiles: null, reason: 'Both places are in one cave' };
+    const route = routes[i], known = route.nearest ?? (route.tiles === null ? null : { tiles: route.tiles, gap: 0 });
+    if (!trip.inside || !known) return route;
+    return { status: 'UNKNOWN', source: route.source, tiles: null, reason: 'The last tiles lead through a cave', nearest: { ...known, tiles: known.tiles + trip.inside } };
+  });
 }

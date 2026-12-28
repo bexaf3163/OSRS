@@ -1,0 +1,17 @@
+// Writes `waysIn` into portals.json: which hole above ground leads to each 16 by 16 square of the caves by the
+// shortest walk on the cave map (worldRouting.json). It needs no network.
+// Run after the map or the portals changed: npm run build-ways-in.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { fromRow } from '../../src/domain/travel/portals.ts';
+import { walkingMap, waysIn } from '../../src/domain/travel/worldRouting.ts';
+
+const dir = `${fileURLToPath(new URL('../..', import.meta.url))}src/data/generated/`;
+const read = (file: string) => JSON.parse(readFileSync(dir + file, 'utf8'));
+const { below, ...world } = read('worldRouting.json'), file = read('portals.json');
+// The rifts of the Abyss lead to every altar, but nobody goes to an altar through the Wilderness mage.
+const walks = (rows: number[][]) => rows.filter(([x, y]) => !(x >= 3008 && x < 3072 && y >= 4800 && y < 4864));
+const caves = { ...below, links: walks(below.links), source: world.source };
+file.waysIn = waysIn(await walkingMap(world), await walkingMap(caves), await walkingMap({ ...caves, links: walks([...below.links, ...below.gated]) }), file.portals.map(fromRow));
+writeFileSync(`${dir}portals.json`, `${JSON.stringify(file, null, 0).replace(/\],\[/g, '],\n[')}\n`);
+console.log(`ways in: ${Object.keys(file.waysIn).length} holes, ${Object.values<number[]>(file.waysIn).flat().length / 2} squares`);

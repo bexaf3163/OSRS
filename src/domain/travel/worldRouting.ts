@@ -1,5 +1,6 @@
 import type { WorldPoint } from '../player/playerState';
 import { isUnderground } from './map.ts';
+import { layerOf, squareOf, type Portal } from './portals.ts';
 
 /** The walking map: 2 bits a tile (north open, east open), 1,024 bytes a region of 64 by 64 tiles. */
 export interface CollisionSubset {
@@ -7,7 +8,7 @@ export interface CollisionSubset {
   /** Region numbers (x * 256 + y), in the order of `bits`. */
   regions: readonly number[];
   bits: Uint8Array;
-  /** Free passages that are no plain step: stiles, rope bridges, the Shantay Pass. [x, y, x, y], both ways. */
+  /** Free passages that are no plain step: stiles, rope bridges, the Shantay Pass. [x, y, x, y], both ways; a 1 at the end is one way (a slide). */
   links?: readonly (readonly number[])[];
   /** Passages with a requirement (a quest, a level, an item): never walked, but they keep two lands from counting as apart. */
   gated?: readonly (readonly number[])[];
@@ -121,6 +122,12 @@ export function collisionSubset(data: CollisionSubset) {
     for (let i = 0; i < reached; i++) land[queue[i]] = id;
     group.push(id);
   }
+  // Both ways while the lands are counted; from here on nobody climbs a slide.
+  const into = new Map(links), cut = (ways: Map<number, number[]>, a: number, b: number) => ways.set(a, ways.get(a)!.filter(tile => tile !== b));
+  for (const [ax, ay, bx, by, oneWay] of data.links ?? []) if (oneWay) {
+    const a = index(ax, ay), b = index(bx, by);
+    cut(links, b, a); cut(into, a, b);
+  }
   /** Lands joined by passages with a requirement carry one group number. */
   for (const [ax, ay, bx, by] of data.gated ?? []) {
     const a = group[land[index(ax, ay)]], b = group[land[index(bx, by)]];
@@ -134,7 +141,7 @@ export function collisionSubset(data: CollisionSubset) {
     back(tile: number, before: number): [tile: number, direction: number] {
       const nearer = (next: number) => depth[next] === depth[tile] - 1;
       for (const i of [before, 0, 1, 2, 3, 4, 5, 6, 7]) if (i >= 0 && steps[tile] & (1 << i) && nearer(beside(tile, i))) return [beside(tile, i), i];
-      return [(links.get(tile) ?? []).find(nearer) ?? tile, -1];
+      return [(into.get(tile) ?? []).find(nearer) ?? tile, -1];
     },
     groupOf: (tile: number) => group[land[tile]],
     canStep(x: number, y: number, dx: number, dy: number): boolean {
@@ -154,7 +161,7 @@ export async function walkingMap(file: Omit<CollisionSubset, 'bits'> & { bits: s
 }
 
 /** The tile outdoors that a place is reached from: the ground floor below it, or the ground above a dungeon. */
-export const surfaceTile = (p: WorldPoint): WorldPoint => ({ x: p.x, y: isUnderground(p) ? p.y - 6400 : p.y, plane: 0 });
+const surfaceTile = (p: WorldPoint): WorldPoint => ({ x: p.x, y: isUnderground(p) ? p.y - 6400 : p.y, plane: 0 });
 
 /** The open tiles nearest to a place, all at one distance. */
 function around(topology: SurfaceTopology, p: WorldPoint) {
@@ -291,4 +298,48 @@ export function bankTable(topology: SurfaceTopology, places: readonly WorldPoint
 export function questPlaces(steps: readonly { mapLocation?: WorldPoint | null }[], quests: Readonly<Record<string, { stages: readonly { do: readonly { at?: readonly number[] }[] }[] }>>): WorldPoint[] {
   const lines = Object.values(quests).flatMap(quest => quest.stages.flatMap(stage => stage.do.flatMap(line => (line.at ? [{ x: line.at[0], y: line.at[1], plane: line.at[2] }] : []))));
   return [...steps.flatMap(step => (step.mapLocation ? [step.mapLocation] : [])), ...lines];
+}
+
+/** Ground smaller than this is an islet that only a cave leads to. */
+const MIN_GROUND = 1_500;
+/** A hole in the Wilderness is taken only when no other one leads to the cave. */
+const inWilderness = (p: { x: number; y: number }) => p.x >= 2944 && p.x < 3392 && p.y >= 3520 && p.y < 3968;
+const LAST_CHOICE = 5_000;
+
+/** The hole above ground that leads to each square of the caves by the shortest walk: "x,y" -> square, steps, square, steps.
+ * `gated` is the same cave map with the passages that need something: used where nothing else leads. */
+export function waysIn(surface: SurfaceTopology, caves: SurfaceTopology, gated: SurfaceTopology, portals: readonly Portal[]): Record<string, number[]> {
+  const ground = new Map<number, number>();
+  for (const land of surface.land) ground.set(land, (ground.get(land) ?? 0) + 1);
+  const holes = portals.filter(way => {
+    const from = !layerOf(way.y) && layerOf(way.toY) && way.toPlane === 0 ? around(surface, { ...way, plane: 0 }) : null;
+    return from && ground.get(surface.land[from.ring[0]])! >= MIN_GROUND;
+  });
+  const hole = new Int16Array(caves.depth.length).fill(-1), walk = new Uint16Array(hole.length).fill(65_535);
+  for (const [map, open] of [[caves, holes.filter(way => !way.req)], [gated, holes]] as const) {
+    const known = hole.slice();
+    for (const way of open) {
+      const to = around(map, { x: way.toX, y: way.toY, plane: 0 });
+      if (!to) continue;
+      map.flood(to.ring);
+      const extra = inWilderness(way) ? LAST_CHOICE : 0, at = holes.indexOf(way);
+      for (let tile = 0; tile < hole.length; tile++) if (known[tile] < 0 && map.depth[tile] && map.depth[tile] + extra < walk[tile]) {
+        walk[tile] = map.depth[tile] + extra;
+        hole[tile] = at;
+      }
+    }
+  }
+  const squares = new Map<number, Map<number, { tiles: number; steps: number }>>();
+  hole.forEach((at, tile) => {
+    if (at < 0) return;
+    const square = squareOf(caves.pointOf(tile)), votes = squares.get(square) ?? new Map<number, { tiles: number; steps: number }>();
+    const { tiles, steps } = votes.get(at) ?? { tiles: 0, steps: 0 };
+    squares.set(square, votes.set(at, { tiles: tiles + 1, steps: steps + walk[tile] % LAST_CHOICE }));
+  });
+  const out: Record<string, number[]> = {};
+  for (const [square, votes] of [...squares].sort((a, b) => a[0] - b[0])) {
+    const [at, { tiles, steps }] = [...votes].sort((a, b) => b[1].tiles - a[1].tiles)[0];
+    (out[`${holes[at].x},${holes[at].y}`] ??= []).push(square, Math.round(steps / tiles));
+  }
+  return out;
 }

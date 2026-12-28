@@ -206,6 +206,12 @@ def pack(data):
     return base64.b64encode(packed.compress(bytes(data)) + packed.flush()).decode('ascii')
 
 
+def directed(rows):
+    """One row a passage. Slides and rope swings, which no row leads back through, end with a 1."""
+    back = lambda r: any(max(abs(r[k] - q[(k + 2) % 4]) for k in range(4)) <= 3 for q in rows)
+    return sorted({min(r, r[2:] + r[:2]) if back(r) else r + (1,) for r in rows})
+
+
 def build(SOUTH, NORTH, surface):
     """The walking bits and passages of a band of regions."""
     HEIGHT = (NORTH - SOUTH) * 64
@@ -287,7 +293,7 @@ def build(SOUTH, NORTH, surface):
         # Ladders and tunnels between two caves lead as far as they like.
         if surface and max(abs(ax - bx), abs(ay - by)) > MAX_PASSAGE and not cells[2].startswith('Follow '): continue
         a, b = standing(ax, ay), standing(bx, by)
-        if a and b and a != b: (gated if any(cells[3:8]) and 'Elkoy' not in cells[2] else links).add(min(a + b, b + a))
+        if a and b and a != b: (gated if any(cells[3:8]) and 'Elkoy' not in cells[2] else links).add(a + b)
 
 
     def number(x, y):
@@ -327,7 +333,7 @@ def build(SOUTH, NORTH, surface):
                 regions.append(rx << 8 | ry)
                 bits += out
     print(f'{len(regions)} regions, {len(links)} passages, {len(gated)} with a requirement')
-    return {'regions': regions, 'links': sorted(links), 'gated': sorted(gated), 'bits': pack(bits)}
+    return {'regions': regions, 'links': directed(links), 'gated': directed(gated), 'bits': pack(bits)}
 
 
 out = {'source': {'game': 'Map files of the installed game, two walking bits a tile', 'revision': str(revision),

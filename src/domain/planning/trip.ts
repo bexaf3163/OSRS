@@ -1,7 +1,7 @@
 import type { RouteBatch } from '../../services/worldRoutes';
 import type { WorldPoint } from '../player/playerState';
 import { TILES_PER_SECOND } from '../travel/travel';
-import { surfaceTile } from '../travel/worldRouting';
+import { dist } from '../travel/banks';
 import { acceptsDecision } from './scope';
 import type { ActionCost, DecisionScope, Minutes } from './contracts';
 import { noTime, sumMinutes } from './cost';
@@ -29,7 +29,7 @@ export function createWalkingCosts(scope: DecisionScope, batches: readonly Route
       // In a dungeon, across water or behind a passage with a requirement the search has no answer. A labelled straight line stands in,
       // as on the travel card: without it no Members plan had a time, and the quests were not chosen by time.
       if (validPoint(target) && route.status === 'UNKNOWN') {
-        const a = surfaceTile(batch.from), b = surfaceTile(target), fast = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / TILES_PER_SECOND / 60;
+        const fast = dist(batch.from, target) / TILES_PER_SECOND / 60;
         costs.set(key, { fast, typical: fast * 2, slow: fast * 4, source: `${route.source}; no known path, so a straight line with a wide range` });
         return;
       }

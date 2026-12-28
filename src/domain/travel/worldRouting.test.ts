@@ -4,7 +4,7 @@ import { allSteps, majorLocationsJson, processingJson, questStagesJson, skilling
 import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
 import { TRANSPORT } from './network';
 import { worldRoutingJson } from '../../data/worldRouting';
-import { bankTable, bankWalks, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, type CollisionSubset } from './worldRouting';
+import { bankTable, bankWalks, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 /** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
@@ -23,6 +23,18 @@ describe('walking on the map', () => {
     expect(map.canStep(0, 0, 1, 0)).toBe(false);
     expect(map.canStep(0, 1, 1, 1)).toBe(false);
     expect(walkRoutes(map, point(0, 0), [point(2, 0)])).toEqual([expect.objectContaining({ status: 'ESTIMATED', tiles: 6 })]);
+  });
+  it('takes a slide down and never up', () => {
+    const map = drawn(['xxxx', '....', 'xxxx'], { links: [[3, 2, 3, 0, 1]] });
+    expect(walkRoutes(map, point(0, 2), [point(0, 0)])[0]).toMatchObject({ status: 'ESTIMATED', tiles: 7 });
+    expect(walkRoutes(map, point(0, 0), [point(0, 2)])[0].status).toBe('UNKNOWN');
+    expect(walkCorners(map, point(0, 2), point(0, 0))).toEqual([point(0, 2), point(3, 2), point(3, 0), point(0, 0)]);
+  });
+  it('names the hole whose cave reaches the place, not the nearest one', () => {
+    // The wall at 5 keeps the first hole's room apart from the long cave.
+    const caves = drawn(['x'.repeat(5) + '.' + 'x'.repeat(40)], { regions: [100] }), hole = { plane: 0, toY: 6400, toPlane: 0, id: 1, action: 'Climb-down Ladder', req: '' };
+    const found = waysIn(drawn(field(40, 40)), caves, caves, [{ ...hole, x: 5, y: 5, toX: 1 }, { ...hole, x: 20, y: 5, toX: 38 }]);
+    expect(found).toEqual({ '20,5': [400, 29, 1424, 16, 2448, 5] });
   });
   it('ends next to a counter or a closed room, as an allowance only', () => {
     const map = drawn(['xxxx.x']);

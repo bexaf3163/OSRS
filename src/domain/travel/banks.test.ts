@@ -31,7 +31,7 @@ describe('the banks an account can open', () => {
     // Varrock Sewers: the bank above, not the one furthest north.
     const sewers = at(3237, 9858), east = BANKS.find((b) => b.label === 'Varrock East Bank')!;
     expect(nearestBank(sewers, {})!.label).toBe('Varrock East Bank');
-    expect(bankTiles(sewers, east)).toBe(bankTiles(at(3237, 3458), east) + 15);
+    expect(bankTiles(sewers, east) - bankTiles(at(3237, 3458), east)).toBe(27);
   });
 
   it('never sends a player on the surface to a separate area such as Zanaris', () => {

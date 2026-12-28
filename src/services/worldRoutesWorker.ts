@@ -1,6 +1,7 @@
 import { worldRoutingJson } from '../data/worldRouting';
+import { placeRoutes } from '../domain/travel/entrances';
 import { isOverworld } from '../domain/travel/instances';
-import { walkCorners, walkingMap, walkRoutes } from '../domain/travel/worldRouting';
+import { walkCorners, walkingMap } from '../domain/travel/worldRouting';
 import type { RouteBatch, RouteRequest } from './worldRoutes';
 
 const topology = walkingMap(worldRoutingJson);
@@ -18,7 +19,7 @@ self.addEventListener('message', async (event: MessageEvent<RouteRequest>) => {
     const key = JSON.stringify([from, targets]);
     let routes = cache.get(key);
     if (!routes) {
-      routes = walkRoutes(await topology, from, targets);
+      routes = placeRoutes(await topology, from, targets);
       if (cache.size >= 8) cache.delete(cache.keys().next().value!);
       cache.set(key, routes);
     }

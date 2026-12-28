@@ -189,4 +189,16 @@ public class PortalsTest
 		assertNull(Portals.pickFloor(3222, 3218, 0, 3208, 3220, 0));
 		assertNull("another layer is a way, not a staircase", Portals.pickFloor(3222, 3218, 0, 3104, 9571, 0));
 	}
+
+	@Test
+	public void aCaveIsEnteredWhereItsWalkStarts()
+	{
+		// Straight above lies another hole: the Ravine under the desert, the Underground Pass, the Dorgeshuun mine.
+		int[][] rows = {{3364, 9589, 3371, 3129}, {2369, 9720, 2433, 3312}, {3319, 9615, 3210, 3216}, {3087, 9936, 3096, 3468}};
+		for (int[] r : rows)
+		{
+			Portals.Portal p = Portals.pick(3222, 3218, r[0], r[1]);
+			assertEquals(r[0] + "," + r[1], r[2] + "," + r[3], p.getX() + "," + p.getY());
+		}
+	}
 }

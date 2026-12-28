@@ -3,7 +3,8 @@
 import type { Minutes } from './contracts';
 import type { WorldPoint } from '../player/playerState';
 import { NET_QUESTS, RING_QUESTS, openNet, type NetInput } from '../travel/openNet';
-import { surfaceTile } from '../travel/worldRouting';
+import { overground } from '../travel/entrances';
+import { TILES_PER_SECOND } from '../travel/travel';
 
 type Walk = (from: WorldPoint | null, to: WorldPoint) => Minutes | null;
 export type TeleportInput = NetInput;
@@ -13,10 +14,12 @@ export function withTeleports(walk: Walk, input: TeleportInput | null): Walk {
   const net = openNet(input);
   return (from, to) => {
     const foot = walk(from, to);
-    const trip = from && foot && net(surfaceTile(from), surfaceTile(to));
+    const ground = from && foot && overground(from, to), trip = ground && net(ground.from, ground.to);
     if (!trip) return foot;
+    // Steps inside a cave are real ones.
+    const inside = ground.inside / TILES_PER_SECOND;
     // The walks of a trip are straight lines, with the same wide range as a walk off the map (trip.ts).
-    const way = { fast: (trip.foot + trip.ride) / 60, typical: (trip.foot * 2 + trip.ride) / 60, slow: (trip.foot * 4 + trip.ride * 2) / 60, source: `${trip.via}, straight lines between` };
+    const way = { fast: (trip.foot + inside + trip.ride) / 60, typical: (trip.foot * 2 + inside * 1.5 + trip.ride) / 60, slow: (trip.foot * 4 + inside * 2 + trip.ride * 2) / 60, source: `${trip.via}, straight lines between` };
     return foot.typical <= way.typical ? foot : way;
   };
 }

@@ -9,7 +9,9 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 
@@ -18,7 +20,7 @@ import lombok.extern.slf4j.Slf4j;
  * A target in another layer than the player used to give only "Target is underground - find the way down" (The Corsair Curse, 2026-10-17): the cave
  * of Chief Tess is entered by a hole on the beach, nowhere near the cave's own coordinates. Now the arrow points at the way in or out.
  *
- * The same rules as src/domain/travel/portals.ts (pickPortal), checked by PortalsTest on the real file.
+ * PortalsTest checks it on the real file.
  */
 @Slf4j
 final class Portals
@@ -82,6 +84,61 @@ final class Portals
 
 	private Portals()
 	{
+	}
+
+	/** The hole of each 16 by 16 square of the caves, by the shortest walk inside (`waysIn` in portals.json). */
+	private static volatile Map<Integer, int[]> loadedHoles;
+
+	private static Map<Integer, int[]> holes()
+	{
+		Map<Integer, int[]> m = loadedHoles;
+		if (m == null)
+		{
+			m = parseHoles(Portals.class.getResourceAsStream("portals.json"));
+			loadedHoles = m;
+		}
+		return m;
+	}
+
+	private static Map<Integer, int[]> parseHoles(InputStream in)
+	{
+		Map<Integer, int[]> out = new HashMap<>();
+		if (in == null)
+		{
+			return out;
+		}
+		try (InputStreamReader r = new InputStreamReader(in, StandardCharsets.UTF_8))
+		{
+			for (Map.Entry<String, JsonElement> e : new JsonParser().parse(r).getAsJsonObject().getAsJsonObject("waysIn").entrySet())
+			{
+				String[] at = e.getKey().split(",");
+				JsonArray squares = e.getValue().getAsJsonArray();
+				// Square, steps, square, steps.
+				for (int i = 0; i < squares.size(); i += 2)
+				{
+					out.put(squares.get(i).getAsInt(), new int[]{Integer.parseInt(at[0]), Integer.parseInt(at[1])});
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			log.warn("ways in not read: {}", ex.toString());
+		}
+		return out;
+	}
+
+	/** The hole above ground whose cave leads to the target; null where no walk is known. */
+	private static Portal hole(List<Portal> portals, int tx, int ty)
+	{
+		int[] at = holes().get((tx >> 4) * 1024 + (ty >> 4));
+		for (Portal p : at == null ? Collections.<Portal>emptyList() : portals)
+		{
+			if (p.getX() == at[0] && p.getY() == at[1] && Navigation.layer(p.getToY()) != 0)
+			{
+				return p;
+			}
+		}
+		return null;
 	}
 
 	static List<Portal> all()
@@ -272,7 +329,8 @@ final class Portals
 
 	static Portal pick(int px, int py, int tx, int ty)
 	{
-		return pick(all(), px, py, tx, ty);
+		Portal hole = Navigation.layer(py) == 0 && Navigation.layer(ty) != 0 ? hole(all(), tx, ty) : null;
+		return hole != null ? hole : pick(all(), px, py, tx, ty);
 	}
 
 	/**

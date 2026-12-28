@@ -37,7 +37,8 @@ import { createPriceService } from '../../src/services/pricesApi';
 import { buildPriceView } from '../../src/domain/market/quotes';
 import { SKILL_NAMES } from '../../src/domain/training/skillTrack';
 import { scopeCheck } from '../../src/domain/training/methodRates';
-import { walkingMap, walkRoutes } from '../../src/domain/travel/worldRouting';
+import { placeRoutes } from '../../src/domain/travel/entrances';
+import { walkingMap } from '../../src/domain/travel/worldRouting';
 import { travelInputOf } from '../../src/domain/travel/travelInput';
 import { withGrave } from '../../src/domain/travel/grave';
 import { slayerJson } from '../../src/data';
@@ -80,7 +81,7 @@ const walk = (from: WorldPoint | null, to: WorldPoint): Minutes | null => {
   if (!legs.has(key)) {
     const started = performance.now();
     places.set(tile(to), to);
-    const targets = [...places.values()], cost = createWalkingCosts(scope, [{ scope, from, targets, routes: walkRoutes(surface, from, targets) }]);
+    const targets = [...places.values()], cost = createWalkingCosts(scope, [{ scope, from, targets, routes: placeRoutes(surface, from, targets) }]);
     for (const target of targets) legs.set(`${tile(from)}>${tile(target)}`, cost(from, target));
     searchMs += performance.now() - started;
   }
