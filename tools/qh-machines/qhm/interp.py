@@ -966,7 +966,7 @@ class Interp:
         st.default, st.entries = self.env['placeDolmens'], []
         for i, contents, x, y in STATUES:
             step = self.env['statue%d' % i] = Step('leaf', 'statue%d' % i)
-            step.typ, step.wp, step.ids, step.text, step.items = 'ObjectStep', WP(x, y, 0), list(range(53640, 53666, 2)), None, []
+            step.typ, step.wp, step.ids, step.text, step.items = 'ObjectStep', WP(x, y, 0), [], None, []  # 13 kinds of statue, and a line outlines 8 at most
             vb = lambda id, v: req('vb', id=id, v=v)
             done = [vb(contents, 35), vb(contents, 15), req('and', a=[vb(contents, 3), req('nor', a=[vb(10859 + i, 13)])])]
             st.entries.append((req('nor', a=done), step))
