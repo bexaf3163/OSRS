@@ -67,9 +67,9 @@ final class PluginNavigation
 	private List<ActiveTarget.GroundTile> marks = java.util.Collections.emptyList();
 	/** The buttons of the card's line: a puzzle's next piece, a tab. */
 	private List<int[]> buttons = java.util.Collections.emptyList();
-	/** The line's puzzle; its buttons are counted again after one of its tiles changed. */
-	private GridPuzzle grid;
-	private boolean gridMoved;
+	/** The line's puzzle; its buttons are counted again once per tick. */
+	private Puzzle puzzle;
+	private boolean puzzleMoved;
 	private long shownMinute;
 
 	void applyNav(NavTarget t)
@@ -212,17 +212,17 @@ final class PluginNavigation
 
 	List<int[]> getButtons()
 	{
-		if (gridMoved)
+		if (puzzleMoved)
 		{
-			gridMoved = false;
-			buttons = grid.buttons(plugin.client::getVarbitValue);
+			puzzleMoved = false;
+			buttons = puzzle.buttons(new PuzzleWindow(plugin.client));
 		}
 		return buttons;
 	}
 
-	void varbitChanged(int id)
+	void onGameTick()
 	{
-		gridMoved |= grid != null && grid.reads(id);
+		puzzleMoved = puzzle != null;
 	}
 
 	/** The way of the card's line near the player, tile by tile (null breaks it), and its next bend. Counted when the tile or the line changes. */
@@ -231,8 +231,8 @@ final class PluginNavigation
 		TargetStages.StageLine l = cardLine();
 		marks = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getMarks());
 		buttons = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getButtons());
-		grid = l == null ? null : l.getGrid();
-		gridMoved = grid != null;
+		puzzle = l == null ? null : l.getPuzzle();
+		puzzleMoved = puzzle != null;
 		NavTarget n = plugin.navTarget;
 		Player me = plugin.client.getLocalPlayer();
 		int[][] way = l == null || n == null || me == null || !l.hasPoint() || l.getX() != n.getX() || l.getY() != n.getY() ? null : l.getWay();

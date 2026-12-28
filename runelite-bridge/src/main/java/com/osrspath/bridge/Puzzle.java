@@ -1,0 +1,351 @@
+package com.osrspath.bridge;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
+/**
+ * A puzzle window of a quest line (since 2.321.0): what to click next, by what the window shows now. The first word of the
+ * text names the kind, and a kind this plugin does not know draws nothing. tools/qh-machines/qhm/puzzles.py writes them.
+ */
+abstract class Puzzle
+{
+	/** What the game shows: b a varbit, p a varp; of a widget x and y its place, m its model, a its animation, r its turn, t its number, v 1 if seen. */
+	interface Window
+	{
+		int MISSING = Integer.MIN_VALUE;
+
+		int read(char kind, int... id);
+
+		/** The place of the child with this model in a widget's list; -1 without one. */
+		int child(int model, int... id);
+	}
+
+	/** The buttons to frame: group.child, a number in its list, or a spot in a widget as x, y, width and height. */
+	abstract List<int[]> buttons(Window w);
+
+	/** null for a text this plugin cannot read. */
+	static Puzzle parse(String g)
+	{
+		int at = g.indexOf(' ');
+		String rest = g.substring(at + 1);
+		try
+		{
+			switch (at < 0 ? "" : g.substring(0, at))
+			{
+				case "grid":
+					return new Grid(rest.split(" "));
+				case "rules":
+					return new Rules(rest);
+				case "sums":
+					return new Sums(rest.split(" "));
+				case "jigsaw":
+					return new Jigsaw(rest.split(" "));
+				default:
+					return null;
+			}
+		}
+		catch (IllegalArgumentException | IndexOutOfBoundsException bad)
+		{
+			return null;
+		}
+	}
+
+	private static int[] numbers(String text, String between)
+	{
+		return Arrays.stream(text.split(between)).mapToInt(Integer::parseInt).toArray();
+	}
+
+	private static int[] shifted(int[] button, int by)
+	{
+		int[] b = button.clone();
+		b[b.length - 1] += by;
+		return b;
+	}
+
+	private static List<int[]> marked(long bits, int size, int[] first)
+	{
+		List<int[]> out = new ArrayList<>();
+		for (int i = 0; i < size; i++)
+		{
+			if ((bits >> i & 1) == 1)
+			{
+				out.add(shifted(first, i));
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * Tiles in varbits side by side. "7811 624.2.0 0010..." is the first varbit, the first button and the wanted value of
+	 * each tile (4: 0 or 2, a straight pipe). A number at the end, "420 147.4 111... 5", is the columns of a board where
+	 * one click flips the 3 by 3 block.
+	 */
+	private static final class Grid extends Puzzle
+	{
+		private final int first;
+		private final int[] button;
+		private final int[] wanted;
+		private final int columns;
+
+		Grid(String[] p)
+		{
+			first = Integer.parseInt(p[0]);
+			button = numbers(p[1], "\\.");
+			wanted = numbers(p[2], "");
+			columns = p.length > 3 ? Integer.parseInt(p[3]) : 0;
+			if (wanted.length > 36 || columns < 0)
+			{
+				throw new IllegalArgumentException();
+			}
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			long wrong = 0;
+			for (int i = 0; i < wanted.length; i++)
+			{
+				int has = w.read('b', first + i);
+				wrong |= (wanted[i] == 4 ? has % 2 == 0 : has == wanted[i]) ? 0 : 1L << i;
+			}
+			return marked(columns == 0 ? wrong : clicks(wrong, wanted.length, columns), wanted.length, button);
+		}
+	}
+
+	/** The fewest clicks that turn exactly these tiles, as bits; 0 when no clicks do. One equation per tile, modulo 2. */
+	static long clicks(long wrong, int size, int columns)
+	{
+		long[] rows = new long[size];
+		for (int i = 0; i < size; i++)
+		{
+			rows[i] = (wrong >> i & 1) << size;
+			for (int j = 0; j < size; j++)
+			{
+				boolean near = Math.abs(i % columns - j % columns) <= 1 && Math.abs(i / columns - j / columns) <= 1;
+				rows[i] |= near ? 1L << j : 0;
+			}
+		}
+		int[] pivot = new int[size];
+		List<Integer> free = new ArrayList<>();
+		int used = 0;
+		for (int c = 0; c < size; c++)
+		{
+			int at = used;
+			while (at < size && (rows[at] >> c & 1) == 0)
+			{
+				at++;
+			}
+			if (at == size)
+			{
+				free.add(c);
+				continue;
+			}
+			long row = rows[at];
+			rows[at] = rows[used];
+			rows[used] = row;
+			for (int i = 0; i < size; i++)
+			{
+				rows[i] ^= i != used && (rows[i] >> c & 1) == 1 ? row : 0;
+			}
+			pivot[used++] = c;
+		}
+		for (int i = used; i < size; i++)
+		{
+			if (rows[i] != 0)
+			{
+				return 0;
+			}
+		}
+		// Tiles without an equation of their own are tried both ways: 9 of them on the 5 by 5 door, 512 boards.
+		long best = -1;
+		for (int pick = 0; pick < 1 << free.size(); pick++)
+		{
+			long x = 0;
+			for (int f = 0; f < free.size(); f++)
+			{
+				x |= (long) (pick >> f & 1) << free.get(f);
+			}
+			long all = x;
+			for (int i = 0; i < used; i++)
+			{
+				all |= (long) (Long.bitCount(rows[i] & (x | 1L << size)) & 1) << pivot[i];
+			}
+			best = Long.bitCount(all) < Long.bitCount(best) ? all : best;
+		}
+		return best;
+	}
+
+	/** "b3356!0 x511.9-x511.10<4 > 510.136; ...": the first line whose values all hold names the button. */
+	private static final class Rules extends Puzzle
+	{
+		private static final String VALUE = "([bpxymartv])(\\d+(?:\\.\\d+)*)";
+		private static final Pattern CONDITION = Pattern.compile(VALUE + "(?:-" + VALUE + ")?([=!<>])(-?\\d+)");
+
+		private static final class Condition
+		{
+			private char kind;
+			private int[] id;
+			/** Taken from the first value; null for none. */
+			private int[] less;
+			private char test;
+			private int than;
+
+			boolean holds(Window w)
+			{
+				int a = w.read(kind, id);
+				int b = less == null ? 0 : w.read(kind, less);
+				if (a == Window.MISSING || b == Window.MISSING)
+				{
+					return false;
+				}
+				int d = a - b;
+				return test == '=' ? d == than : test == '!' ? d != than : test == '<' ? d < than : d > than;
+			}
+		}
+
+		private final List<List<Condition>> when = new ArrayList<>();
+		private final List<int[]> button = new ArrayList<>();
+
+		Rules(String text)
+		{
+			for (String line : text.split("; "))
+			{
+				String[] p = line.split(" > ");
+				List<Condition> all = new ArrayList<>();
+				for (String part : p[0].split(" "))
+				{
+					Matcher m = CONDITION.matcher(part);
+					if (!m.matches() || (m.group(3) != null && !m.group(3).equals(m.group(1))))
+					{
+						throw new IllegalArgumentException(part);
+					}
+					Condition c = new Condition();
+					c.kind = m.group(1).charAt(0);
+					c.id = numbers(m.group(2), "\\.");
+					c.less = m.group(4) == null ? null : numbers(m.group(4), "\\.");
+					c.test = m.group(5).charAt(0);
+					c.than = Integer.parseInt(m.group(6));
+					all.add(c);
+				}
+				when.add(all);
+				button.add(numbers(p[1], "\\."));
+			}
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			for (int i = 0; i < when.size(); i++)
+			{
+				if (when.get(i).stream().allMatch(c -> c.holds(w)))
+				{
+					return Collections.singletonList(button.get(i));
+				}
+			}
+			return Collections.emptyList();
+		}
+	}
+
+	/**
+	 * "665.19 665.26 665.32.0": the first sum over the columns, the first beside the rows, the first square. A marked square
+	 * counts the number of its column in its row, and the number of its row in its column.
+	 */
+	private static final class Sums extends Puzzle
+	{
+		private static final int SIZE = 5;
+		private final int[] columns;
+		private final int[] rows;
+		private final int[] square;
+		private int[] asked;
+		private List<int[]> answer = Collections.emptyList();
+
+		Sums(String[] p)
+		{
+			columns = numbers(p[0], "\\.");
+			rows = numbers(p[1], "\\.");
+			square = numbers(p[2], "\\.");
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			int[] sums = new int[2 * SIZE];
+			for (int i = 0; i < SIZE; i++)
+			{
+				sums[i] = w.read('t', shifted(rows, i));
+				sums[SIZE + i] = w.read('t', shifted(columns, i));
+			}
+			if (!Arrays.equals(sums, asked))
+			{
+				asked = sums;
+				answer = marked(Math.max(0, from(0, sums.clone())), SIZE * SIZE, square);
+			}
+			return answer;
+		}
+
+		/** The squares from this row on, as bits; -1 when the sums left cannot be met. */
+		private static long from(int row, int[] left)
+		{
+			if (row == SIZE)
+			{
+				return Arrays.stream(left).allMatch(n -> n == 0) ? 0 : -1;
+			}
+			for (int mask = 0; mask < 1 << SIZE; mask++)
+			{
+				int[] now = left.clone();
+				for (int c = 0; c < SIZE; c++)
+				{
+					now[row] -= (mask >> c & 1) * (c + 1);
+					now[SIZE + c] -= (mask >> c & 1) * (row + 1);
+				}
+				long rest = now[row] != 0 || Arrays.stream(now).anyMatch(n -> n < 0) ? -1 : from(row + 1, now);
+				if (rest >= 0)
+				{
+					return rest | (long) mask << row * SIZE;
+				}
+			}
+			return -1;
+		}
+	}
+
+	/** "922.0 922.7 57106,194,121 ...": the window, its loose pieces, and each piece's model with its spot in the window. */
+	private static final class Jigsaw extends Puzzle
+	{
+		private static final int SPOT = 50;
+		private final int[] window;
+		private final int[] loose;
+		private final List<int[]> pieces;
+
+		Jigsaw(String[] p)
+		{
+			window = numbers(p[0], "\\.");
+			loose = numbers(p[1], "\\.");
+			pieces = Arrays.stream(p).skip(2).map(x -> numbers(x, ",")).collect(Collectors.toList());
+			if (pieces.stream().anyMatch(x -> x.length != 3))
+			{
+				throw new IllegalArgumentException();
+			}
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			for (int[] piece : pieces)
+			{
+				int at = w.child(piece[0], loose);
+				if (at >= 0)
+				{
+					int[] button = {loose[0], loose[1], at};
+					return w.read('r', button) != 0 ? Collections.singletonList(button)
+						: Arrays.asList(button, new int[]{window[0], window[1], piece[1], piece[2], SPOT, SPOT});
+				}
+			}
+			return Collections.emptyList();
+		}
+	}
+}

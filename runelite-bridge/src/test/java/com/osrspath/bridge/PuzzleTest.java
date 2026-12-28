@@ -1,0 +1,188 @@
+package com.osrspath.bridge;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.stream.Collectors;
+import org.junit.Test;
+
+/** What a puzzle window frames, by what it shows. */
+public class PuzzleTest
+{
+	/** The values of a window by name: "b420", "x511.9". */
+	private static final class Screen implements Puzzle.Window
+	{
+		private final Map<String, Integer> values = new HashMap<>();
+		private final List<Integer> models;
+
+		Screen(Integer... models)
+		{
+			this.models = Arrays.asList(models);
+		}
+
+		Screen set(String name, int value)
+		{
+			values.put(name, value);
+			return this;
+		}
+
+		@Override
+		public int read(char kind, int... id)
+		{
+			String name = kind + Arrays.stream(id).mapToObj(String::valueOf).collect(Collectors.joining("."));
+			return values.getOrDefault(name, kind == 'b' || kind == 'p' || kind == 'v' ? 0 : MISSING);
+		}
+
+		@Override
+		public int child(int model, int... id)
+		{
+			return models.indexOf(model);
+		}
+	}
+
+	private static String framed(Puzzle p, Screen s)
+	{
+		return p.buttons(s).stream().map(b -> Arrays.stream(b).mapToObj(String::valueOf).collect(Collectors.joining("."))).collect(Collectors.joining(" "));
+	}
+
+	private static final Puzzle DOOR = Puzzle.parse("grid 420 147.4 1111111111111111111111111 5");
+
+	private static Screen board(int[] tiles)
+	{
+		Screen s = new Screen();
+		for (int i = 0; i < tiles.length; i++)
+		{
+			s.set("b" + (420 + i), tiles[i]);
+		}
+		return s;
+	}
+
+	private static void click(int[] board, int at)
+	{
+		for (int i = 0; i < 25; i++)
+		{
+			if (Math.abs(i % 5 - at % 5) <= 1 && Math.abs(i / 5 - at / 5) <= 1)
+			{
+				board[i] ^= 1;
+			}
+		}
+	}
+
+	@Test
+	public void theFramedTilesTurnTheWholeDoorToGold()
+	{
+		Random random = new Random(7);
+		for (int round = 0; round < 200; round++)
+		{
+			int[] board = new int[25];
+			Arrays.fill(board, 1);
+			int made = random.nextInt(12);
+			for (int i = 0; i < made; i++)
+			{
+				click(board, random.nextInt(25));
+			}
+			List<int[]> todo = DOOR.buttons(board(board));
+			assertTrue(todo.size() + " clicks for " + made, todo.size() <= made);
+			for (int[] b : todo)
+			{
+				int left = DOOR.buttons(board(board)).size();
+				click(board, b[1] - 4);
+				assertEquals("one frame less with each click", left - 1, DOOR.buttons(board(board)).size());
+			}
+			assertEquals(25, Arrays.stream(board).sum());
+		}
+		int[] odd = new int[25];
+		Arrays.fill(odd, 1, 25, 1);
+		assertEquals("no clicks turn one corner alone", "", framed(DOOR, board(odd)));
+	}
+
+	@Test
+	public void thePowerGridFramesItsWrongTiles()
+	{
+		Puzzle grid = Puzzle.parse("grid 7811 624.2.0 0144");
+		assertEquals("a straight pipe fits both ways", "624.2.1 624.2.3",
+			framed(grid, new Screen().set("b7811", 0).set("b7812", 3).set("b7813", 2).set("b7814", 1)));
+	}
+
+	@Test
+	public void theFirstRuleThatHoldsNamesTheButton()
+	{
+		Puzzle pipes = Puzzle.parse("rules b3343=1 m511.9!22547 > 511.15; b3343=1 x511.9-x511.10<-2 > 511.19; m511.9!22547 > 511.9");
+		Screen s = new Screen().set("m511.9", 1).set("x511.9", 10).set("x511.10", 20);
+		assertEquals("not selected yet", "511.9", framed(pipes, s));
+		assertEquals("turn it", "511.15", framed(pipes, s.set("b3343", 1)));
+		assertEquals("then move it", "511.19", framed(pipes, s.set("m511.9", 22547)));
+		assertEquals("in place", "", framed(pipes, s.set("x511.9", 19)));
+		assertEquals("a closed window has no values", "", framed(pipes, new Screen()));
+	}
+
+	@Test
+	public void theFramedSquaresAddUpToEverySum()
+	{
+		Puzzle door = Puzzle.parse("sums 665.19 665.26 665.32.0");
+		Random random = new Random(3);
+		for (int round = 0; round < 300; round++)
+		{
+			int[] sums = new int[10];
+			for (int i = 0; i < 25; i++)
+			{
+				boolean marked = random.nextBoolean();
+				sums[i / 5] += marked ? i % 5 + 1 : 0;
+				sums[5 + i % 5] += marked ? i / 5 + 1 : 0;
+			}
+			Screen s = new Screen();
+			for (int i = 0; i < 5; i++)
+			{
+				s.set("t665." + (26 + i), sums[i]).set("t665." + (19 + i), sums[5 + i]);
+			}
+			int[] left = sums.clone();
+			for (int[] b : door.buttons(s))
+			{
+				left[b[2] / 5] -= b[2] % 5 + 1;
+				left[5 + b[2] % 5] -= b[2] / 5 + 1;
+			}
+			assertArrayEquals(new int[10], left);
+		}
+		assertEquals("no window", "", framed(door, new Screen()));
+	}
+
+	@Test
+	public void anEggPieceIsTurnedAndThenGetsItsSpot()
+	{
+		Puzzle egg = Puzzle.parse("jigsaw 922.0 922.7 57106,194,121 57109,217,27");
+		Screen s = new Screen(5, 57109).set("r922.7.1", 256);
+		assertEquals("922.7.1", framed(egg, s));
+		assertEquals("922.7.1 922.0.217.27.50.50", framed(egg, s.set("r922.7.1", 0)));
+	}
+
+	@Test
+	public void aTextOfALaterPluginDrawsNothing()
+	{
+		for (String g : new String[]{"", "maze 1 2", "grid 420 147.4", "grid x 147.4 11", "rules b1=1", "rules q1=1 > 1.2", "sums 1.2", "jigsaw 1.2 1.3 7,8"})
+		{
+			assertNull(g, Puzzle.parse(g));
+		}
+	}
+
+	/** Every puzzle the app sends is one this plugin reads. */
+	@Test
+	public void theAppsPuzzlesAreRead() throws Exception
+	{
+		String all = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("../src/data/generated/questWays.json")), java.nio.charset.StandardCharsets.UTF_8);
+		java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"g\":\"([^\"]+)\"").matcher(all);
+		int found = 0;
+		while (m.find())
+		{
+			assertTrue(m.group(1), Puzzle.parse(m.group(1)) != null);
+			found++;
+		}
+		assertEquals(10, found);
+	}
+}

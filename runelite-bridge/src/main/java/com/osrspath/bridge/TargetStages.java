@@ -203,10 +203,7 @@ final class TargetStages
 					{
 						return "invalid buttons";
 					}
-					if (line.g != null && (line.grid = GridPuzzle.parse(line.g)) == null)
-					{
-						return "invalid puzzle";
-					}
+					line.puzzle = line.g == null ? null : Puzzle.parse(line.g);
 				}
 				last = s.at;
 				if (s.items != null && s.items.size() > MAX_LIST)
@@ -458,9 +455,9 @@ final class TargetStages
 		/** Buttons to click (since 2.314.0): "247.68 718.12.9", group.child and the number in a list; null for none. */
 		private String u;
 		private transient List<int[]> buttons;
-		/** A window of tiles to turn (since 2.321.0), see {@link GridPuzzle}; null for none. */
+		/** A puzzle window (since 2.321.0), see {@link Puzzle}; null for none. */
 		private String g;
-		private transient GridPuzzle grid;
+		private transient Puzzle puzzle;
 		/** A repeat (protocol 7): the line with this k in stage r, an earlier stage; the app sends it for long quests to fit the body limit. */
 		private Integer r;
 		/** t and s as the app sent them, before the counts. */

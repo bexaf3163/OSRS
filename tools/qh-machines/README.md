@@ -21,6 +21,7 @@ The Quest Helper license (BSD 2-Clause) is in `THIRD_PARTY_NOTICES.md` in the re
 | `qhm/golden.py` | Random and hand-picked sets of facts → the reference answers → `runelite-bridge/src/test/resources/qh-golden.json` |
 | `qhm/steps_info.py`, `qhm/export_fixture.py` | The tile, type and id of each Quest Helper step → `tests/fixtures/qh-steps.json` |
 | `qhm/stage_items.py` | The items each Quest Helper step needs → `work/stage_items.json`, read by `npm run build-stage-items` |
+| `qhm/puzzles.py` | The puzzle windows for the plugin's `Puzzle.java`; `ways.py` adds them |
 | `qhm/ways.py` | The walk drawn for a step (a maze, a stealth path) → `src/data/generated/questWays.json` |
 | `qhm/reach.py`, `qhm/gaps.py`, `qhm/compare_pos.py`, `qhm/compare_hl.py` | Checking our data against Quest Helper: unreachable lines, steps without a line, tiles, highlights |
 | `qhm/pretty.py` | A quest machine as a readable tree: `python qhm/pretty.py S2-09 1` |

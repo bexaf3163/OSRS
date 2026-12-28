@@ -1,0 +1,68 @@
+package com.osrspath.bridge;
+
+import lombok.RequiredArgsConstructor;
+import net.runelite.api.Client;
+import net.runelite.api.widgets.Widget;
+
+/** What a {@link Puzzle} reads of the game. */
+@RequiredArgsConstructor
+final class PuzzleWindow implements Puzzle.Window
+{
+	private final Client client;
+
+	/** group.child, and the number in its list. */
+	static Widget widget(Client client, int... id)
+	{
+		Widget w = client.getWidget(id[0], id[1]);
+		return w == null || id.length != 3 ? w : w.getChild(id[2]);
+	}
+
+	@Override
+	public int read(char kind, int... id)
+	{
+		if (kind == 'b' || kind == 'p')
+		{
+			return kind == 'b' ? client.getVarbitValue(id[0]) : client.getVarpValue(id[0]);
+		}
+		Widget w = widget(client, id);
+		if (kind == 'v')
+		{
+			return w == null || w.isHidden() ? 0 : 1;
+		}
+		if (w == null)
+		{
+			return MISSING;
+		}
+		switch (kind)
+		{
+			case 'x':
+				return w.getOriginalX();
+			case 'y':
+				return w.getOriginalY();
+			case 'm':
+				return w.getModelId();
+			case 'a':
+				return w.getAnimationId();
+			case 'r':
+				return w.getRotationY();
+			default:
+				String text = w.getText();
+				return text != null && text.matches("\\d{1,6}") ? Integer.parseInt(text) : MISSING;
+		}
+	}
+
+	@Override
+	public int child(int model, int... id)
+	{
+		Widget list = widget(client, id);
+		Widget[] all = list == null ? null : list.getChildren();
+		for (int i = 0; all != null && i < all.length; i++)
+		{
+			if (all[i] != null && all[i].getModelId() == model)
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+}

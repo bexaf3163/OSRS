@@ -24,8 +24,7 @@ class QuestCount
 
 		static boolean bad(List<? extends Var> vars)
 		{
-			return vars == null || vars.isEmpty() || vars.size() > MAX || vars.stream().anyMatch(v -> v == null || (v.varp == null && v.varbit == null && v.said == null)
-				|| outside(v.varp) || outside(v.varbit) || (v.said != null && (v.said.isEmpty() || ActiveTarget.tooLong(v.said))) || v.badNames());
+			return vars == null || vars.isEmpty() || vars.size() > MAX || vars.stream().anyMatch(v -> v == null || v.bad());
 		}
 
 		private static boolean outside(Integer id)
@@ -46,9 +45,9 @@ class QuestCount
 			return m.find() ? Integer.valueOf(m.group(1)) : null;
 		}
 
-		boolean badNames()
+		boolean bad()
 		{
-			return false;
+			return (varp == null && varbit == null && said == null) || outside(varp) || outside(varbit) || (said != null && (said.isEmpty() || ActiveTarget.tooLong(said)));
 		}
 	}
 
@@ -82,9 +81,9 @@ class QuestCount
 		}
 
 		@Override
-		boolean badNames()
+		boolean bad()
 		{
-			return ActiveTarget.nonNull(names).size() > MAX || ActiveTarget.nonNull(names).stream().anyMatch(n -> n == null || n.isEmpty());
+			return super.bad() || ActiveTarget.nonNull(names).size() > MAX || ActiveTarget.nonNull(names).stream().anyMatch(n -> n == null || n.isEmpty());
 		}
 	}
 

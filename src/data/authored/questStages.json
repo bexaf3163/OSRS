@@ -25035,7 +25035,7 @@
        "k": "talkToDaeroInHangar"
       },
       {
-       "t": "Operate the reinitialisation panel and solve the puzzle.",
+       "t": "Operate the reinitialisation panel and slide the tiles into place. RuneLite's own Puzzle Solver plugin draws the moves. Glough skips the puzzle for 200,000 coins.",
        "s": "Reinitialisation panel: solve the puzzle",
        "at": [
         2394,
@@ -70103,7 +70103,7 @@
        }
       },
       {
-       "t": "Fix the pressure machine: turn the valves and pull the levers until every hole is plugged, then turn them until every pipe fills with water.",
+       "t": "Fix the pressure machine: click the framed lever or wheel. First a ball plugs the hole of each pipe, then the pipe fills with water.",
        "s": "Fix the pressure machine: plug every hole, then fill every pipe.",
        "k": "solvePressureMachinePuzzle"
       },
@@ -70183,7 +70183,7 @@
        }
       },
       {
-       "t": "Fix the pipe machine on the south side of the room: connect the pipes until 'The machine is working!' appears.",
+       "t": "Fix the pipe machine on the south side of the room: click the framed pipe or arrow until 'The machine is working!' appears.",
        "s": "Connect the pipe machine until the machine is working.",
        "k": "solvePipeMachinePuzzle"
       },
@@ -70248,7 +70248,7 @@
        }
       },
       {
-       "t": "Build the cage on the top floor from the bars until 'The cage is complete!' appears.",
+       "t": "Build the cage on the top floor: click the framed button until 'The cage is complete!' appears.",
        "s": "Build the cage on the top floor.",
        "k": "solveCagePuzzle"
       },
@@ -77664,7 +77664,7 @@
        }
       },
       {
-       "t": "Fit the pieces of the broken egg back together.",
+       "t": "Put the egg back together: click the framed piece until it stands upright, then drag it to the framed spot.",
        "s": "Fit the pieces of the broken egg back together.",
        "k": "puzzleSolver"
       }
@@ -138103,7 +138103,7 @@
        "k": "useGlueOnFragment"
       },
       {
-       "t": "Combine the fragments.",
+       "t": "Combine the 3 fragments: click the framed button until they fit together.",
        "s": "Combine the fragments.",
        "k": "solvePuzzle"
       },
@@ -152020,7 +152020,7 @@
        }
       },
       {
-       "t": "Show the schematics one by one, and turn and move each until it fits the first one. The legs, body and head of the figure help. Then move all of them to the right place on the screen.",
+       "t": "Put the 3 schematics on top of each other: click the framed button until they show one figure.",
        "s": "Assemble the schematics.",
        "k": "assembleSchematic"
       },
@@ -217568,7 +217568,7 @@
        }
       },
       {
-       "t": "Mark squares so that the marked numbers of each row and column add up to its sum. Start with sums below 5. For example, 11 is 5, 4 and 2, or 5, 3, 2 and 1.",
+       "t": "Mark each framed square and no other. Then the marked numbers of each row and column add up to its sum.",
        "s": "Open the mausoleum's door",
        "k": "doDoorPuzzle"
       }

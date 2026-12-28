@@ -96,16 +96,16 @@ class OsrsPathWidgetOverlay extends Overlay
 	{
 		for (int[] b : plugin.navigation.getButtons())
 		{
-			Widget w = client.getWidget(b[0], b[1]);
-			if (w != null && b.length > 2)
-			{
-				w = w.getChild(b[2]);
-			}
+			Widget w = PuzzleWindow.widget(client, b);
 			if (w == null || w.isHidden())
 			{
 				continue;
 			}
 			Rectangle r = w.getBounds();
+			if (b.length == 6)
+			{
+				r = new Rectangle(r.x + b[2], r.y + b[3], b[4], b[5]);
+			}
 			g.setColor(pulse(config.highlightColor()));
 			g.setStroke(new BasicStroke(2f));
 			g.drawRoundRect(r.x - 1, r.y - 1, r.width + 2, r.height + 2, 6, 6);
