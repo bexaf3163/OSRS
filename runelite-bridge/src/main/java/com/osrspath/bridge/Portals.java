@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.coords.WorldPoint;
 
 /**
  * The ways between the surface, the separate areas and the dungeons (src/data/generated/portals.json, built from the Shortest Path plugin's transport table).
@@ -481,5 +482,12 @@ final class Portals
 			.min(java.util.Comparator.comparing((Portal p) -> !p.getReq().isEmpty()).thenComparing(p -> Math.hypot(p.getX() - px, p.getY() - py)))
 			.orElse(null);
 		return own != null ? own : pickFloor(floors(), px, py, pplane, tx, ty, tplane);
+	}
+
+	/** The same for the player, who goes down where they came up: the nearest staircase can be behind a wall. */
+	static Portal pickFloor(int[] cameUp, WorldPoint at, WorldPoint to)
+	{
+		boolean back = cameUp != null && cameUp[2] == at.getPlane() && to.getPlane() < at.getPlane() && Math.hypot(cameUp[0] - at.getX(), cameUp[1] - at.getY()) <= FLOOR_NEAR;
+		return pickFloor(back ? cameUp[0] : at.getX(), back ? cameUp[1] : at.getY(), at.getPlane(), to.getX(), to.getY(), to.getPlane());
 	}
 }

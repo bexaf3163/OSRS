@@ -8,6 +8,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
 import java.util.List;
+import net.runelite.api.coords.WorldPoint;
 import org.junit.Test;
 
 /** The ways in and out on the real table (src/data/generated/portals.json, from the Shortest Path plugin's transports). */
@@ -223,5 +224,15 @@ public class PortalsTest
 		// Gianne jnr stands 26 tiles from the ladders of the Grand Tree.
 		assertEquals(2466, Portals.pickFloor(2465, 3490, 0, 2439, 3502, 1).getX(), 1);
 		assertEquals("the second flight", 2, Portals.pickFloor(3206, 3210, 1, 3208, 3220, 2).getToPlane());
+	}
+
+	@Test
+	public void theWayDownIsWhereThePlayerCameUp()
+	{
+		// East Varrock: the staircase of the next house is nearer than the one of the room.
+		WorldPoint at = new WorldPoint(3219, 3396, 1), to = new WorldPoint(3213, 3424, 0);
+		assertEquals(3222, Portals.pickFloor(null, at, to).getX(), 1);
+		assertEquals(3230, Portals.pickFloor(new int[] {3230, 3393, 1}, at, to).getX(), 1);
+		assertEquals("another floor", 3222, Portals.pickFloor(new int[] {3230, 3393, 2}, at, to).getX(), 1);
 	}
 }

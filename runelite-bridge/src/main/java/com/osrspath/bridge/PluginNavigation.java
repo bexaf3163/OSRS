@@ -427,7 +427,7 @@ final class PluginNavigation
 		Portals.Portal p = Navigation.isInstanced(base.getX(), base.getY()) ? null : Navigation.layer(pos.getY()) != Navigation.layer(base.getY()) ? Portals.pick(pos.getX(), pos.getY(), base.getX(), base.getY())
 			// Another floor of the same place: the staircase or ladder, not "a floor up" with nothing to climb.
 			: crossing != null && crossing.leadsTo(base.getX(), base.getY()) ? crossing.portal(pos.getX(), pos.getY())
-			: pos.getPlane() != base.getPlane() ? Portals.pickFloor(pos.getX(), pos.getY(), pos.getPlane(), base.getX(), base.getY(), base.getPlane()) : null;
+			: pos.getPlane() != base.getPlane() ? Portals.pickFloor(cameUp, pos, base) : null;
 		if (p == null && !Navigation.isInstanced(base.getX(), base.getY()))
 		{
 			p = Portals.back(cameIn, pos.getX(), pos.getY(), base.getX(), base.getY(), base.getPlane());
@@ -453,6 +453,8 @@ final class PluginNavigation
 
 	/** Where the player came into this area, x, y, plane; null when unknown (login). Set each tick. */
 	int[] cameIn;
+	/** Where the player came onto this floor; null when unknown (login). */
+	int[] cameUp;
 	/** The app's walk to a target behind a cave or in another one. Forgotten with the next ladder or tunnel. */
 	WalkLine crossing;
 	/** The place no walk leads to, for which the arrow went to the dock. */

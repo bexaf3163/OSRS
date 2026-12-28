@@ -165,6 +165,10 @@ final class PluginTick
 					plugin.navigation.cameIn = at;
 					plugin.navigation.crossing = null;
 				}
+				if (plugin.highlights.at != null && plugin.highlights.at[2] != at[2])
+				{
+					plugin.navigation.cameUp = at;
+				}
 				plugin.highlights.at = at;
 				// A jump of 20+ tiles in a tick is a teleport or respawn: the app turns on recovery mode.
 				if (before != null && plugin.server != null && plugin.config.shareStats()
