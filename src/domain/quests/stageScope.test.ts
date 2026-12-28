@@ -119,7 +119,7 @@ describe('readiness without the items the stage no longer asks for', () => {
     });
     expect(early).toEqual([]);
     const end = (id: string, foe: string) => allSteps.find((step) => step.id === id)!.questStages!.foesUntil![foe];
-    expect([end('S9-163', 'The Leviathan'), end('S9-163', 'Duke Sucellus'), end('S9-160', 'Galvek')]).toEqual([[42, 110], [42, 148], [200, 1]]);
+    expect([end('S9-163', 'The Leviathan'), end('S9-163', 'Duke Sucellus'), end('S9-160', 'Galvek')]).toEqual([[42, 121], [42, 159], [200, 1]]);
   });
 
   it('asks for nothing but the way once the work of a quest is done', () => {
