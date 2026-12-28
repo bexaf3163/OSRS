@@ -281,7 +281,7 @@ public class BridgeServerTest
 		ActiveTarget t = targets.get(0);
 		assertEquals("S1-03", t.getStepId());
 		assertTrue(t.getNpcNameSet().contains("cook"));
-		assertTrue(t.getDialogSet().contains("what's wrong"));
+		assertTrue(t.getDialogSet().contains("whats wrong"));
 		assertTrue(t.getItemNameSet().contains("egg"));
 		assertTrue(get("/status").body().contains("\"activeStepId\":\"S1-03\""));
 

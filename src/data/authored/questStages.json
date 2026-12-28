@@ -6177,9 +6177,9 @@
     {
      "title": "Show the armour",
      "steps": [
-      "Talk to one of the Goblin Generals in Goblin Village and show them the orange armour. Dialogue: “Do you want me to pick an armour colour for you?” → “What about a different colour?” → “Yes” → “So how is life for the goblins?” → “Yes, Wartface looks fat” → “I have some orange armour here”.",
+      "Talk to one of the Goblin Generals in Goblin Village and show them the orange armour. Dialogue: “Do you want me to pick an armour colour for you?” → “What about a different colour?” → “Yes” → “So how is life for the goblins?” → “Yes, he looks fat” → “I have some orange armour here”.",
       "Talk to one of the Goblin Generals again and show them the blue armour. Dialogue: “So how is life for the goblins?” → “I have some blue armour here”.",
-      "Talk to one of the Goblin Generals once more and show them the plain (brown) armour to finish the quest. Dialogue: “So how is life for the goblins?” → “Yes, Wartface looks fat” → “I have some brown armour here”."
+      "Talk to one of the Goblin Generals once more and show them the plain (brown) armour to finish the quest. Dialogue: “So how is life for the goblins?” → “Yes, he looks fat” → “I have some brown armour here”."
      ]
     }
    ],
@@ -6267,7 +6267,7 @@
        "k": "dyeOrange"
       },
       {
-       "t": "Talk to one of the Goblin Generals in Goblin Village. Dialogue: “Do you want me to pick an armour colour for you?” → “What about a different colour?” → “Yes” → “So how is life for the goblins?” → “Yes, Wartface looks fat” → “I have some orange armour here”.",
+       "t": "Talk to one of the Goblin Generals in Goblin Village. Dialogue: “Do you want me to pick an armour colour for you?” → “What about a different colour?” → “Yes” → “So how is life for the goblins?” → “Yes, he looks fat” → “I have some orange armour here”.",
        "s": "Show a Goblin General the orange armour",
        "at": [
         2958,
@@ -6372,7 +6372,7 @@
        "k": "dyeOrange"
       },
       {
-       "t": "Talk to one of the Goblin Generals in Goblin Village. Dialogue: “Do you want me to pick an armour colour for you?” → “What about a different colour?” → “Yes” → “So how is life for the goblins?” → “Yes, Wartface looks fat” → “I have some orange armour here”.",
+       "t": "Talk to one of the Goblin Generals in Goblin Village. Dialogue: “Do you want me to pick an armour colour for you?” → “What about a different colour?” → “Yes” → “So how is life for the goblins?” → “Yes, he looks fat” → “I have some orange armour here”.",
        "s": "Show a Goblin General the orange armour",
        "at": [
         2958,
@@ -6594,7 +6594,7 @@
        "k": "searchBehindGenerals"
       },
       {
-       "t": "Talk to one of the Goblin Generals in Goblin Village once more. Dialogue: “So how is life for the goblins?” → “Yes, Wartface looks fat” → “I have some brown armour here”.",
+       "t": "Talk to one of the Goblin Generals in Goblin Village once more. Dialogue: “So how is life for the goblins?” → “Yes, he looks fat” → “I have some brown armour here”.",
        "s": "Show a general the plain (brown) armour",
        "at": [
         2958,
@@ -6636,7 +6636,7 @@
     {
      "title": "Help Doric",
      "steps": [
-      "Bring Doric north of Falador 6 clay, 4 copper ore and 2 iron ore; afterwards he lets you use his anvils. You can mine them all in the Dwarven Mine, or buy them from the Grand Exchange. Dialogue: “I wanted to use your anvils” → “Yes” → “Yes, I will get you the materials”."
+      "Bring Doric north of Falador 6 clay, 4 copper ore and 2 iron ore; afterwards he lets you use his anvils. You can mine them all in the Dwarven Mine, or buy them from the Grand Exchange. Dialogue: “I wanted to use your anvils” → “Yes” → “Yes, I will get you materials.”."
      ]
     }
    ],
@@ -6645,7 +6645,7 @@
      "at": 0,
      "do": [
       {
-       "t": "Bring Doric north of Falador all the required items. You can mine them all in the Dwarven Mines, or buy them from the Grand Exchange. Dialogue: “I wanted to use your anvils” → “Yes” → “Yes, I will get you the materials”.",
+       "t": "Bring Doric north of Falador all the required items. You can mine them all in the Dwarven Mines, or buy them from the Grand Exchange. Dialogue: “I wanted to use your anvils” → “Yes” → “Yes, I will get you materials.”.",
        "s": "Bring Doric 6 clay, 4 copper ore, 2 iron ore (north of Falador)",
        "at": [
         2951,
@@ -6672,7 +6672,7 @@
      "at": 10,
      "do": [
       {
-       "t": "Bring Doric north of Falador all the required items. You can mine them all in the Dwarven Mines, or buy them from the Grand Exchange. Dialogue: “I wanted to use your anvils” → “Yes” → “Yes, I will get you the materials”.",
+       "t": "Bring Doric north of Falador all the required items. You can mine them all in the Dwarven Mines, or buy them from the Grand Exchange. Dialogue: “I wanted to use your anvils” → “Yes” → “Yes, I will get you materials.”.",
        "s": "Bring Doric 6 clay, 4 copper ore, 2 iron ore (north of Falador)",
        "at": [
         2951,
@@ -18444,7 +18444,7 @@
       "Travel north-west of Brimhaven to the north-western peninsula (see the minimap image on the Wiki).",
       "Stand under the tower and blow a magic whistle to be teleported to the Fisher Realm.",
       "Fight the Black Knight Titan nearby on the bridge and kill the titan with Excalibur. See the in-depth quest guide for details.",
-      "Head south along the river and talk to the fisherman. Dialogue: \"Any ideas how to get into the castle?\"",
+      "Head south along the river and talk to the fisherman. Dialogue: \"Any idea how to get into the castle?\"",
       "Head to the castle, south-west of the fisherman, pick up the Grail bell from the ground and ring it. (You must stand in front of the bricks to gain access to the castle. Make sure NOT to use the Magic Whistle or you will be teleported outside and you will have to fight the Black Knight Titan again.)",
       "Take the stairs to the south, and talk to the Fisher King. Dialogue: \"I seek the Holy Grail.\", \"You don't look too well.\" (Make sure to talk to him about both options or you will have to kill the Black Knight Titan again if you leave.)"
      ]
@@ -19091,7 +19091,7 @@
     {
      "title": "Go to the temple",
      "steps": [
-      "Go to the temple east of Varrock by the river and click on the large door. Dialogue: “I'll get going” → “Roald sent me to check on Drezel” → “Sure. I'm a helpful person!”.",
+      "Go to the temple east of Varrock by the river and click on the large door. Dialogue: “I'll get going” → “King Roald sent me to check on Drezel.” → “Sure. I'm a helpful person!”.",
       "Kill the Temple Guardian (level 30) in the dungeon. It is immune to magic, so use ranged or melee.",
       "Return to King Roald. Dialogue: “About that job I'm doing”."
      ]
@@ -19157,7 +19157,7 @@
      "at": 1,
      "do": [
       {
-       "t": "Go to the temple east of Varrock by the river and click on the large door. Dialogue: “I'll get going” → “Roald sent me to check on Drezel” → “Sure. I'm a helpful person!”.",
+       "t": "Go to the temple east of Varrock by the river and click on the large door. Dialogue: “I'll get going” → “King Roald sent me to check on Drezel.” → “Sure. I'm a helpful person!”.",
        "s": "Temple east of Varrock: click the large door",
        "at": [
         3408,
@@ -22276,7 +22276,7 @@
       "Talk to Vanstrom Klause in the Canifis pub (near the staircase). CKS. Dialogue: \"Why do they need help? Are they in trouble?\", \"Perhaps I could help you out here.\"",
       "Grab the 6 wooden planks, 10 coins, a hammer, all the steel weapons and nails, and fill your Druid Pouch if you haven't done so already before teleporting!",
       "Travel to Mort'ton (Mort'ton teleport, Minigame teleport to Shades of Mort'ton, Barrows teleport, BIP with 50 Agility, BKR and get Swamp Boaty, or run from Canifis)",
-      "Talk to Cyreg Paddlehorn (east, by the boat). Dialogue: \"Well, I guess they'll just die without weapons.\", \"Resourceful enough to get their own steel weapons?\", \"If you don't tell me, their deaths are on your head!\", \"What kind of man are you to say that you don't care?\", \"Give wooden planks to Cyreg\"",
+      "Talk to Cyreg Paddlehorn (east, by the boat). Dialogue: \"Well, I guess they'll just die without weapons.\", \"Resourceful enough to get their own steel weapons?\", \"If you don't tell me, their deaths are on your head!\", \"What kind of a man are you to say that you don't care?\", \"Give wooden planks to Cyreg\"",
       "Board the boat. (Be sure to have filled your Druid Pouch before attempting to board the boat!)",
       "Go north and climb the tree rope bridge.",
       "Repair the bridge.",
@@ -22287,7 +22287,7 @@
       "Talk to everyone else (no chat options needed).",
       "Talk to Veliaf (talk to him and give him your steel weapons).",
       "Kill the level 97 Skeleton Hellhound (you can safespot the hellhound by luring it to the north-east side of the room, to the right of the north barrel or below the north-east bed shown in the picture on the Wiki).",
-      "Talk to Veliaf, ask how to get out. Dialogue: \"How do I get out of here?\", \"Ok, thanks.\"",
+      "Talk to Veliaf, ask how to get out. Dialogue: \"How do I get out of here again?\", \"Ok, thanks.\"",
       "Go back by entering the cave entrance and search the wall to the north.",
       "Climb up the ladder in the north side of the room.",
       "Talk to the Stranger in the Canifis pub (the one sitting in the chair where Vanstrom Klause was).",
@@ -24571,7 +24571,7 @@
     {
      "title": "Investigation",
      "steps": [
-      "Talk to Martin in the Draynor Market. Dialogue: “Ask about the quest” → “Anything I can help with?” → “Now that I think about it, ” → “you're right!”.",
+      "Talk to Martin in the Draynor Market. Dialogue: “Ask about the quest” → “Anything I can help with?” → “Now that I think about it, you're right!” → “you're right!”.",
       "Talk to 5 farmers: Frizzy Skernip in Port Sarim, Elstan north-west of Draynor, Heskel in Falador Park, Treznor south of Varrock Castle and Dreven south of Varrock by the Champions' Guild. You can buy secateurs from Sarah at the farm south of Falador. Dialogue: “Are you a member of the Group of Advanced Gardeners?”.",
       "Return to Martin in the Draynor Market. Dialogue: “Ask about the quest”."
      ],
@@ -24652,7 +24652,7 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Martin in the Draynor Market. Do not pickpocket him: he then does not talk to you for 10 minutes. Dialogue: “Ask about the quest” → “Anything I can help with?” → “Now that I think about it, ” → “you're right!”.",
+       "t": "Talk to Martin in the Draynor Market. Do not pickpocket him: he then does not talk to you for 10 minutes. Dialogue: “Ask about the quest” → “Anything I can help with?” → “Now that I think about it, you're right!” → “you're right!”.",
        "s": "Talk to Martin (Draynor Market)",
        "at": [
         3078,
@@ -31435,7 +31435,7 @@
     {
      "title": "Bloated toads",
      "steps": [
-      "Ask Rantz all possible questions. Dialogue: \"How do we make the chompies come?\", \"What are 'fatsy toadies'?\", \"Where do we put the fatsy toadies?\", \"What do you mean 'sneaky..sneaky, stick da chompy?'\", \"Ok, thanks.\"",
+      "Ask Rantz all possible questions. Dialogue: \"How do we make the chompys come?\", \"What are 'fatsy toadies'?\", \"Where do we put the fatsy toadies?\", \"What do you mean 'sneaky..sneaky, stick da chompy?'\", \"Ok, thanks.\"",
       "Enter the cave north of Rantz.",
       "Attempt to unlock the chest until it opens and search it to obtain ogre bellows.",
       "At the nearby swamp (south-west), look for swamp bubbles and click on them to fill up the ogre bellow.",
@@ -42756,7 +42756,7 @@
     {
      "title": "Walkthrough",
      "steps": [
-      "Talk to a Barbarian Guard outside of the Barbarian Outpost. Dialogue: \"I want to come through this gate\", \"Looks can be deceiving, I am in face a barbarian\"",
+      "Talk to a Barbarian Guard outside of the Barbarian Outpost. Dialogue: \"I want to come through this gate\", \"Looks can be deceiving, I am in fact a barbarian.\"",
       "Talk to the Bartender at Blue Moon Inn in Varrock. Dialogue: \"I'm doing Alfred Grimhand's Barcrawl.\"",
       "Talk to the Bartender at Jolly Boar Inn in Varrock, near the Lumber Yard. Dialogue: \"I'm doing Alfred Grimhand's Barcrawl.\"",
       "Talk to Kaylee or Emily at Rising Sun Inn in Falador. Dialogue: \"I'm doing Alfred Grimhand's Barcrawl.\"",
@@ -51911,7 +51911,7 @@
      "title": "The robes",
      "items": "ghostspeak amulet, bucket of slime (can be purchased during quest)",
      "steps": [
-      "Ask the ghost innkeeper if he has any jobs for you. He'll give you a bedsheet. Dialogue: \"Do you have any job I can do?\", \"Yes, I'd be delighted.\"",
+      "Ask the ghost innkeeper if he has any jobs for you. He'll give you a bedsheet. Dialogue: \"Do you have any jobs I can do?\", \"Yes, I'd be delighted.\"",
       "Use bucket of slime on the bedsheet to dye it (can be bought from trader crewmembers at the docks to the east) and Wear it.",
       "Talk to Gravingas, the ghost activist protesting just inside the town's gate. He'll ask you for 10 signatures. Dialogue: \"After hearing Velorina's story I will be happy to help out.\"",
       "Ask ghost villagers around town for signatures with the bedsheet equipped. You can alternate between just two ghosts for all the signatures. If one asks you for ecto-tokens, you can ignore them and ask the other, or you can pay if you have tokens to spare.",
@@ -64251,7 +64251,7 @@
       "Talk to a Menaphite Thug.",
       "Talk to Ali the Operator. Dialogue: \"No thanks.\"",
       "Talk to Ali the barman. Dialogue: \"I'm looking for Traitorous Ali.\", \"No thanks I'm ok.\"",
-      "Buy special sauce from the kebab seller. He can be found north-west of the well in the middle of the town. Dialogue: \"Would you sell me that bottle of special kebab sauce?\", \"No thanks, I'm good.\"",
+      "Buy special sauce from the kebab seller. He can be found north-west of the well in the middle of the town. Dialogue: \"Would you sell me that bottle of special kebab sauce?\", \"No thanks, I'm ok.\"",
       "Use it on a trough behind the camel shop.",
       "Use a bucket on the dung if it is brown. Obtain three more buckets of dung if you plan to complete My Arm's Big Adventure.",
       "Use a coin on the snake charmer's money pot, sitting south of the bar. Dialogue: \"Wow, a snake charmer. Can I have a go? Can I have a go? Please?\" with 2 free inventory spaces to get a snake charm and a snake basket.",
@@ -68251,7 +68251,7 @@
     {
      "title": "Starting out",
      "steps": [
-      "Talk to the Zealot outside the mine. Dialogue: \"I follow the path of Saradomin.\", \"I come seeking challenges and quests.\", \"What quest is that then?\", \"Why was everyone in the mines slaughtered?\", \"Is there any other way into the mine?\", \"Where is the second entrance to the mines?\", \"Can I borrow your key?\"",
+      "Talk to the Zealot outside the mine. Dialogue: \"I follow the path of Saradomin.\", \"I come seeking challenges and quests.\", \"What quest is that then?\", \"Why was everyone in the mines slaughtered?\", \"Is there any other way into the mines?\", \"Where is the second entrance to the mines?\", \"Can I borrow your key?\"",
       "Pickpocket him for the zealot's key.",
       "Climb over the cart to the south and crawl-down the cart tunnel."
      ]
@@ -77069,7 +77069,7 @@
       "Talk to Alan, Tal Teok Temple north of Tal Teklan. Dialogue: \"Yes.\"",
       "Talk to Alan again. Dialogue: \"Of course!.\"",
       "Inspect the egg",
-      "Talk to King, the bartender in The King's Inn west of the bank. Dialogue: \"Scrumpty Rumpty fell off a wall!.\"",
+      "Talk to King, the bartender in The King's Inn west of the bank. Dialogue: \"Scrumpty Numpty fell off a wall!\"",
       "Talk to Acatzin in the inn. Dialogue: \"I can talk to the blacksmith!.\"",
       "Fill the bowl with water at the fountain outside.",
       "Talk to Nezketi at the temple directly south of the inn for an empty cup. Dialogue: \"I can get you some tea!.\"",
@@ -80471,7 +80471,7 @@
      "steps": [
       "Talk to Florin through the gate to Burgh de Rott.",
       "Put a piece of food into the open chest, then open the gate.",
-      "Talk to Razvan near the pub. Dialogue: \"Are there any 'out of the way' places in here?\"",
+      "Talk to Razvan near the pub. Dialogue: \"Are there any 'out of the way' places here?\"",
       "Enter the pub, climb over the broken wall, then use your pickaxe on the rubble blocking the trapdoor.",
       "Climb down and mine the rest of the rubble. Anything you drop in the basement will be lost upon leaving.",
       "Use your spade on the remnants to fill the buckets. There is enough here to fill five buckets.",
@@ -80520,7 +80520,7 @@
       "Talk to Polmafi Ferdygris.",
       "Talk to Ivan Strom to go on a simplified version of Temple Trekking and take either the short or long route. (you can't bring a pet - it must be banked!)",
       "Kill the Vampyre Juvinates before they can kill Ivan Strom.",
-      "After you're done escorting Ivan, talk to Drezel in the underground temple for a key. Dialogue: \"Veliaf told me about Ivandis.\", \"Is there somewhere that I might get more information about Ivandis?\", \"The lives of those pitiful few left in Morytania could rest on this!\"",
+      "After you're done escorting Ivan, talk to Drezel in the underground temple for a key. Dialogue: \"Veliaf told me about Ivandis.\", \"Is there somewhere that I might get more information on Ivandis?\", \"The lives of those pitiful few left in Morytania could rest on this!\"",
       "Use the key on the keyhole on the eastern wall and climb down the trapdoor.",
       "Search the bookcases in the hidden room until you find The sleeping seven (The title of the book at the top when reading it is \"The Sleeping Seven\"). Read it."
      ],
@@ -82182,7 +82182,7 @@
      "steps": [
       "Inspect Pirate Pete.",
       "Talk to the cook in the next room about protecting the pirate. Dialogue: \"Protecting the Pirate\"",
-      "Go through all 5 chat options. Dialogue: \"Where do I get Ground Cod?\", \"Where do I get Ground Kelp?\", \"Where do I get Ground Giant Crab Meat?3\", \"Where do I get Breadcrumbs?\", \"What do I do with all of it?\", \"Thanks!\"",
+      "Go through all 5 chat options. Dialogue: \"Where do I get Ground Cod?\", \"Where do I get Ground Kelp?\", \"Where do I get Ground Giant Crab Meat?\", \"Where do I get Breadcrumbs?\", \"What do I do with all of it?\", \"Thanks!\"",
       "Use your pestle and mortar on the raw cod.",
       "Use your knife on the bread to make breadcrumbs.",
       "Talk to Murphy in Port Khazard. Dialogue: \"Talk about Recipe for Disaster.\" (Fishing Trawler minigame teleport is the easiest way to get there - requires 15 Fishing)",
@@ -84879,7 +84879,7 @@
      "title": "Hitch",
      "items": "Climbing boots.",
      "steps": [
-      "Talk to Ug in the south-west corner of the Troll Stronghold's middle level. Offer him your help. Dialogue: \"Aww, you poor troll. What seems to be the problem?\", \"Don't worry now, I'll see what I can do.\"",
+      "Talk to Ug in the south-west corner of the Troll Stronghold's middle level. Offer him your help. Dialogue: \"Awww, you poor troll. What seems to be the problem?\", \"Don't worry now, I'll see what I can do.\"",
       "Talk to Aga in the room to the north. Dialogue: \"So... how's your... um... love life?\", \"Errr... I've got to go.\"",
       "Talk to Ug again."
      ]
@@ -100445,7 +100445,7 @@
      "title": "Strong lineage",
      "steps": [
       "Talk to Gertrude in her house west of Varrock. Dialogue: \"Ask about Bob's parents.\"",
-      "Speak to Reldo in the Varrock Palace library. Dialogue: \"Ask about Robert the Strong.\"",
+      "Speak to Reldo in the Varrock Palace library. Dialogue: \"So, about Robert the Strong...\"",
       "Find and speak to Bob the cat again."
      ],
      "notes": {
@@ -100906,7 +100906,7 @@
      "title": "Walkthrough",
      "steps": [
       "Talk to the High Priest in Sophanem. Dialogue: \"Sounds like a quest for me; I can't turn that down!\", \"Is there any way into Menaphos from below?\"",
-      "Go to the most north-eastern building in Sophanem and talk to Jex. Dialogue: \"Better get down there.\"",
+      "Go to the most north-eastern building in Sophanem and talk to Jex. Dialogue: \"I'd better get down there.\"",
       "Climb-down the ladder in the building, then the trapdoor.",
       "Follow the red line on the map to the ladder and/or use the provided tile markers for guidance. Protection from magic is recommended. It is also recommended to turn off auto-retaliate in the combat tab.",
       "You will encounter one scarab trap via this path. BE HIGHLY CAUTIOUS as triggering it would drop you to a multi combat lower level.",
@@ -100916,7 +100916,7 @@
       "Search Kaleef's body.",
       "Read the parchment.",
       "Talk to Maisa to the west. Dialogue: \"Draynor Village\", \"Leela\"",
-      "Speak to Osman in front of the Al Kharid palace. Dialogue: \"I want to talk to you about Sophanem\", \"It would drive a wedge between the Menaphite cities.\"",
+      "Speak to Osman in front of the Al Kharid palace. Dialogue: \"I want to talk to you about Sophanem\", \"It could drive a wedge between the Menaphite cities.\"",
       "Travel to Sophanem and speak to Osman again outside the gates. Dialogue: \"I know of a secret entrance to the north.\"",
       "Navigate the tunnels to the ladder again.",
       "Kill the level 191 Giant scarab.",
@@ -118476,13 +118476,13 @@
       "Talk to a Jungle forester south of Shilo at the tree line (make sure to have 1 free inventory space to receive blunt axe). Dialogue: \"I need to talk to you about red mahogany.\", \"Ok, I'll take your axe to get it sharpened.\"",
       "Travel tip: Use the minigames teleport to Pest Control, then leave by talking to the Squire to the north and you'll be at Port Sarim. Or you Can use the Rat Pits teleport to Port Sarim, if you have completed Rat Catchers.",
       "Talk to Brian in the Port Sarim axe shop. Dialogue: \"Do you sharpen axes?\", \"Look, can you sharpen this cursed axe or what?\", \"Ok, ok, I'll do it! I'll go and see Aggie.\"",
-      "Talk to Aggie in Draynor Village. Dialogue: \"Can I ask you about being a character witness?\", \"Let me guess, you're going to ask me to do you a favour?\", \"Oh, Ok, I'll see if I can find Jimmy.\"",
+      "Talk to Aggie in Draynor Village. Dialogue: \"Could I ask you about being a character witness?\", \"Let me guess, you're going to ask me to do you a favour?\", \"Oh, Ok, I'll see if I can find Jimmy.\"",
       "Talk to Johanhus Ulsbrecht near the prison inside of the H.A.M. Hideout. Dialogue: \"I'm looking for Jimmy the Chisel.\", \"And I suppose you need me to do you a favour?\", \"Ok, Jimmy has to be worth more than a few scrawny chickens!\"",
       "Talk to Fred the Farmer NE of the H.A.M. Hideout at the Sheep Shearer quest start point. Dialogue: \"I need to talk to you about Jimmy.\" (4 if you haven't done Sheep Shearer)",
       "Prepare a bowl of hot water and take a pot in the Lumbridge Castle kitchen if needed. Gather 3 steel bars if not already carrying.",
       "Talk to Seth Groats in the chicken farm east of River Lum. Dialogue: \"Oh, ok! I guess it's not that much further to Varrock!\"",
       "Talk to Horvik at the armour shop in Varrock. Give him 3 steel bars. Dialogue: \"Hi, I need to talk to you about chicken cages!\", \"Ok, I guess one good turn deserves another.\"",
-      "Talk to the Apothecary in Varrock south of the western bank. Dialogue: \"Talk about One Small Favour.\", \"I guess I can go to Barbarian Village.\"",
+      "Talk to the Apothecary in Varrock south of the western bank. Dialogue: \"Talk about One Small Favour.\", \"I guess I can go to the Barbarian Village.\"",
       "Travel tip: amulet of glory to Edgeville, run south or use a skull sceptre.",
       "Talk to Tassie Slipcast in the Barbarian Village at the pottery icon on the minimap. Dialogue: \"Ok, I'll deal with Hammerspike!\"",
       "Travel tip: teleport to the Mining Guild using a skills necklace.",
@@ -118522,7 +118522,7 @@
       "Return to the fishing guild cave, stand in front of the sculpture and read the animate rock scroll.",
       "Kill the level 92 Slagilith.",
       "Read the scroll again to free Petra. Make sure you finish the dialogue with her, or else you won't be able to make progress.",
-      "Talk to Phantuwti Fanstuwi Farsight in Seers' Village. Dialogue: \"I've released Petra, she should have returned.\", \"I'll run through you if you don't give me that weather report.\", \"Why can't you get a clear picture?\", \"Which special Seers tools do you mean?\", \"You're talking in riddles, just give me a straight answer!\", \"What do you mean, 'special combination of items'?\"",
+      "Talk to Phantuwti Fanstuwi Farsight in Seers' Village. Dialogue: \"I've released Petra, she should have returned.\", \"I'll run you through if you don't give me that weather report.\", \"Why can't you get a clear picture?\", \"Which special Seers tools do you mean?\", \"You're talking in riddles, just give me a straight answer!\", \"What do you mean, 'special combination of items'?\"",
       "Climb to the roof of his house search the weather vane, use a hammer on it and search it again for 3 parts.",
       "Use each part on an anvil while holding a bronze, iron, and steel bar. There is an anvil north of his house.",
       "Put each part back on the vane.",
@@ -118538,10 +118538,10 @@
       "Use the pot lid on an empty pot. This is found in the house to the north.",
       "Talk to the Apothecary with the pot lid and a pot. Dialogue: \"Talk about One Small Favour.\" (Dialogue: \"Talk about One Small Favour)\" if you have completed A Tail of Two Cats)",
       "Bring 5 pigeon cages for the next step.",
-      "Talk to Horvik in the Varrock Armour shop. Dialogue: \"I have the tincture and breathing salts.\"",
+      "Talk to Horvik in the Varrock Armour shop. Dialogue: \"I have the tincture and the breathing salts.\"",
       "Talk to Horvik again. Dialogue: \"I have the five pigeon cages you asked for!\"",
       "Talk to Seth Groats at the Lumbridge chicken farm.",
-      "Talk to Johanhus in the H.A.M. camp. Dialogue: \"You're in luck, I managed to swing that chicken deal for you.\"",
+      "Talk to Johanhus in the H.A.M. camp. Dialogue: \"You're in luck, I've managed to swing that chicken deal for you.\"",
       "Talk to Aggie in Draynor. Dialogue: \"Good news! Jimmy has been released!\"",
       "Talk to Brian in Port Sarim. Dialogue: \"I've returned with good news.\"",
       "Talk to a Jungle forester south of Shilo Village. Dialogue: \"Good news, I have your sharpened axe!\"",
@@ -145590,7 +145590,7 @@
       "After reading the book he gave you, talk to him again.",
       "Use three buckets of Ugthanki dung and seven buckets of supercompost on the soil patch.",
       "Talk to My Arm.",
-      "Talk to Captain Barnaby. Dialogue: \"This is My Arm. We'd like to go to Karamja.\""
+      "Talk to Captain Barnaby. Dialogue: \"That is My Arm. We'd like to go to Karamja.\""
      ],
      "notes": {
       "1": [
@@ -147952,7 +147952,7 @@
      "items": "2 planks, 8 nails and a hammer",
      "steps": [
       "Travel to Burgh de Rott.",
-      "Talk to Veliaf Hurtz in the pub basement. Dialogue: \"Is there something I can do to help out?\", \"Yes, please tell me more.\", \"What is the Sanguinesti region?\", \"How can I search for the Sanguinesti order of the Myreque?\", \"Can you tell me about the Sanguinesti Myreque?\", \"How should I get into the Sanguinesti region?\", \"Okay, thanks.\"",
+      "Talk to Veliaf Hurtz in the pub basement. Dialogue: \"Is there something I can do to help out?\", \"Yes, please tell me more.\", \"What is the Sanguinesti region?\", \"How can I search for the Sanguinesti order of the Myreque?\", \"Can you tell me more about the Sanguinesti Myreque?\", \"How do I get into the Sanguinesti region?\", \"Okay, thanks.\"",
       "Go south-east to the docks where there's a hut with a boat in it.",
       "Use a plank on the boat.",
       "Use a plank on the boat chute.",
@@ -162199,7 +162199,7 @@
       "Exit the penguin suit by talking to Larry.",
       "Talk to Larry again so he teleports you to the Zoo. Dialogue: \"Yes\"",
       "Use the tuxedo-time option on Larry.",
-      "Enter the penguin pen and talk to penguin. If using Ring of Charos(a), make sure it is equipped. Dialogue: \"The penguins in Lumbridge refuse to talk to me.\", \"I must have left the outpost before they gave out the phrase.\", \"Sure!\" Otherwise, use raw cod on Penguin. Dialogue: \"The penguins in Lumbridge refuse to talk to me.\", \"Uh, I forgot what the phase was.\", \"Sure!\"",
+      "Enter the penguin pen and talk to penguin. If using Ring of Charos(a), make sure it is equipped. Dialogue: \"The penguins in Lumbridge refuse to talk to me.\", \"I must have left the outpost before they gave out the phrase.\", \"Sure!\" Otherwise, use raw cod on Penguin. Dialogue: \"The penguins in Lumbridge refuse to talk to me.\", \"Uh, I forgot what the phrase was.\", \"Sure!\"",
       "Exit the suit by talking to Larry.",
       "Talk to Larry again."
      ]
@@ -164195,7 +164195,7 @@
      "steps": [
       "Talk to Burntmeat located in the Troll Stronghold kitchen (stairs to the south after entering). Dialogue: \"Yes, I'll take your quest.\", \"Okay.\", or \"Carry on\", \"Yes, I'll take your quest.\", \"Okay.\" if boosts are being used.",
       "Talk to My Arm located by the herb patch on the roof of the Troll Stronghold (ladder up to the west or Agility shortcut). Dialogue: \"I'm doing another quest for Burntmeat.\", \"Wolfbone said we should go by sea.\"",
-      "Talk to Larry (Fairy ring code DKS then run to the transportation symbol on the coast to the north, east of Rellekka). Dialogue: \"Could I transport My Arm in your boat?\", \"My Arm is a troll.\", or \"Can I transport My Arm in your boat?\", \"My Arm is a troll.\" if you no longer have the clockwork book",
+      "Talk to Larry (Fairy ring code DKS then run to the transportation symbol on the coast to the north, east of Rellekka). Dialogue: \"Can I transport My Arm in your boat?\", \"My Arm is a troll.\", or \"Can I transport My Arm in your boat?\", \"My Arm is a troll.\" if you no longer have the clockwork book",
       "Talk to Larry again. Dialogue: \"Can I transport My Arm in your boat?\", or \"Can I transport My Arm in your boat?\" if you no longer have the clockwork book",
       "Board the boat."
      ]
@@ -173473,7 +173473,7 @@
      "items": "a snake charm, and 101 coins (51 coins with the Ring of Charos(a).) Note: If you have more than 101 coins in your inventory Ali will ask for all of your money unless you have the Ring of Charos(a)",
      "steps": [
       "Head to Ali (or Badir) the Snake Charmer in Pollnivneach (just south of the pub).",
-      "Put a coin in his pot and talk to him. must ask about charming. Dialogue: \"I want to talk to you about animal charming.\", \"What if I offered you some money?\", \"Forget about it, I don't care.\", \"Walk away slowly\", \"Stop\"",
+      "Put a coin in his pot and talk to him. must ask about charming. Dialogue: \"I want to talk to you about animal charming.\", \"What if I offered you some money?\", \"Forget about it. I don't care that much.\", \"Walk away slowly\", \"Stop\"",
       "Return to the Port Sarim manhole. Don't go down.",
       "Remove items from your hand slots",
       "Click the Snake charm to open the interface.",
@@ -193244,13 +193244,13 @@
       "Head to the Kharazi Jungle, south of Shilo Village (fairy ring CKR or gnome glider to Karamja (aka Gandius) then cross the stepping stones towards the south-west). You will need to chop through the jungle bush. (You can get papyrus and charcoal from Shilo village General store, if needed)",
       "Note: The vanilla pod needed for Recipe for Disaster/Freeing Sir Amik Varze is accessible at this point. It is on the southern coast between the West and Middle sections of the jungle. Finish the mapping before leaving to save yourself a trip. You do not need to have started the subquest in order to pick the vanilla pod.",
       "Start mapping on either the east or west to save having to backtrack. For each part of the jungle (west, middle, and east), right-click Radimus notes and select the 'complete' option. Make sure you successfully map a section before moving to the next.",
-      "Use the notes on a Jungle forester south of Shilo to obtain the bullroarer. (If they don't want it, read the map first). Dialogue: \"Yes, go ahead make a copy!\"",
+      "Use the notes on a Jungle forester south of Shilo to obtain the bullroarer. (If they don't want it, read the map first). Dialogue: \"Go ahead, make a copy!\"",
       "Cut your way back into the Kharazi Jungle.",
       "Swing the bullroarer by a totem pole to summon Gujuo (if it doesn't work, try another totem pole).",
-      "Talk to Gujuo. Dialogue: \"I was hoping to attract the attention of a native.\", \"I want to develop friendly relations with your people.\", \"Can you get your people together?\", \"What can we do instead then?\", \"How do we make the totem pole?\", \"I will release Ungadulu...\"",
+      "Talk to Gujuo. Dialogue: \"I was hoping to attract the attention of a Kharazi tribe member.\", \"I want to develop friendly relations with your people.\", \"Can we still get your people together?\", \"What can we do instead then?\", \"How do we make the totem pole?\", \"I will release Ungadulu...\"",
       "Search the Mossy rock at the north-western section of the jungle and crawl inside. (50 Agility required)",
       "Investigate the Fire Wall. Dialogue: \"How can I extinguish the flames?\", \"Where do I get pure water from?\"",
-      "Leave the cave and use the bullroarer again. Dialogue: \"I need some pure water to douse some magic flames.\", \"Where is the pool of sacred water?\", \"What kind of a vessel?\""
+      "Leave the cave and use the bullroarer again. Dialogue: \"I need some pure water to douse some magic flames.\", \"Where is the pool of sacred water?\", \"What kind of vessel?\""
      ]
     },
     {
@@ -193258,7 +193258,7 @@
      "items": "Radimus notes, lockpick, soul rune, mind rune, earth rune, 2 law runes (bring extra runes to avoid an extra trip if lost), opal, jade, red topaz, sapphire, emerald, ruby, diamond, 2 gold bars, hammer, at least 42 prayer points, sketch, a pickaxe, an axe, machete, bullroarer. You need at least 42 prayer points to attempt to enchant the golden bowl, so you may need to boost as failing causes you to lose prayer points. (If you are boosting mining with a Dwarven stout(m) bring a restore for the next gate - requiring 50 strength)",
      "steps": [
       "Use 2 gold bars on an anvil (barbarian anvils do not work) with a hammer to smith a golden bowl. You can fail this. You no longer need a hammer nor the sketch after this step.",
-      "Use the bullroarer in Kharazi Jungle and have Gujuo enchant the bowl. Dialogue: \"Yes, I'd like you to bless my gold bowl.\"",
+      "Use the bullroarer in Kharazi Jungle and have Gujuo enchant the bowl. Dialogue: \"Yes, I'd like to bless my golden bowl.\"",
       "Go to the Water Pool (west of the centre of the jungle), use your machete on the nearby reeds, and use the reeds on the pool.",
       "Enter the cave to the north-west again and search the eastern bookcase to squeeze through the crevice behind it.",
       "Use your lockpick on the gate, then smash the three boulders (failing to smash a boulder can reduce your Mining level by 1, bring a restore potion if needed).",
@@ -193283,11 +193283,11 @@
       "Use the golden bowl (be sure it is filled with sacred water) on the fire surrounding Ungadulu.",
       "Use the binding book on Ungadulu (careful not to left-click attack him).",
       "Defeat Nezikchened. (Lvl-187).",
-      "Talk to Ungadulu (careful not to left-click attack). Dialogue: \"I need to collect some Yommi tree seeds for Gujuo.\", \"How do I grow the Yommi tree?\", \"What will you do now?\", \"How do I get out of here?\", \"Ok, thanks...\"",
+      "Talk to Ungadulu (careful not to left-click attack). Dialogue: \"I need to collect some Yommi tree seeds for Gujuo.\", \"How do I grow the Yommi tree?\", \"What will you do now?\", \"How do I get out of here again?\", \"Ok, thanks...\"",
       "Exit, then summon and speak with Gujuo. Dialogue: \"Ungadulu is free, he was possessed by a demon and I killed it.\", \"What do I do now?\", \"Ok thanks for your help.\"",
       "Use your bowl of water on the seeds.",
       "Cut some more reeds and attempt to refill the bowl.",
-      "Call and talk with Gujuo. Dialogue: \"The water pool has dried up and I need more water.\", \"Where is the source of the spring of pure water?\", \"If I went, could you help me?\", \"Ok thanks for your help.\""
+      "Call and talk with Gujuo. Dialogue: \"The water pool has dried up, but I need more water.\", \"Where's the source of the pure water?\", \"If I went, could you help me?\", \"Ok thanks for your help.\""
      ],
      "notes": {
       "4": [
@@ -239870,7 +239870,7 @@
      "steps": [
       "Return to Lletya.",
       "Talk to Arianwyn.",
-      "Talk to Elena near the pond. Dialogue: \"Now's not the time for stories.\"",
+      "Talk to Elena near the pond. Dialogue: \"Now's not the time for stories, Elena.\"",
       "Plant the Cadantine seed in the nearby farming patch. (Note: if you have unlocked Barbarian Farming, you do not need a Seed dibber.)",
       "Speak with Baxtorian in the central building, north of the bank, and ask how to find Lord Amlodd to get a crystal seed. Dialogue: \"How do I find Lord Amlodd?\", \"How do I find Lady Trahaearn?\", \"I'll be back later.\"",
       "Ask how to find Lady Trahaearn to receive her clue. Dialogue: \"How do I find Lady Trahaearn?\", \"I'll be back later.\"",

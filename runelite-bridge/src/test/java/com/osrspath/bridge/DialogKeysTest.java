@@ -17,7 +17,7 @@ public class DialogKeysTest
 	{
 		Set<String> keys = ActiveTarget.dialogKeysOf("Talk to Baraek in Varrock Square: ask about the Phoenix Gang, not furs. Dialogue: “Can you tell me where I can find the Phoenix Gang?”"
 			+ " → “Okay. Have 20 gold coins.”.");
-		assertEquals(Set.of("can you tell me where i can find the phoenix gang", "okay. have 20 gold coins"), keys);
+		assertEquals(Set.of("can you tell me where i can find the phoenix gang", "ok have 20 gold coins"), keys);
 	}
 
 	@Test public void quotesBeforeTheWordDialogueAreNotAnswers_andNoDialogueIsNoKeys()
@@ -34,7 +34,16 @@ public class DialogKeysTest
 		assertTrue(keys.contains(ActiveTarget.dialogKey("I'm in search of a quest.")));
 		assertTrue(keys.contains(ActiveTarget.dialogKey("<col=ffffff>I’m in search of a quest</col>")));
 		assertTrue(keys.contains(ActiveTarget.dialogKey("Yes")));
+        assertEquals("punctuation and okay do not count", ActiveTarget.dialogKey("Ok, I'm ready... go on!"), ActiveTarget.dialogKey("Okay. I’m ready, go on"));
 	}
+
+    @Test public void theQuestOfTheStepIsStartedWithYes()
+    {
+        ActiveTarget tree = ActiveStepsTest.all().stream().filter(s -> "S7-05".equals(s.target.getStepId())).findFirst().get().target;
+        assertTrue(OsrsPathWidgetOverlay.asksToStart("Start The Grand Tree quest?", tree));
+        assertTrue("another quest is the player's own choice", !OsrsPathWidgetOverlay.asksToStart("Start the Watchtower quest?", tree));
+        assertTrue(!OsrsPathWidgetOverlay.asksToStart("Select an Option", tree));
+    }
 
 	@Test public void everyDialogueLineOfTheRouteYieldsItsAnswers_andShieldOfArravNamesBaraeksOption()
 	{

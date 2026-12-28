@@ -61,7 +61,8 @@ class OsrsPathWidgetOverlay extends Overlay
 		}
 		String next = plugin.quests.nextWord(children);
 		java.util.Set<String> wanted = plugin.debug.dialogKeysNow();
-		if (next == null && wanted.isEmpty())
+		boolean start = children.length > 0 && children[0] != null && asksToStart(children[0].getText(), target);
+		if (next == null && wanted.isEmpty() && !start)
 		{
 			return null;
 		}
@@ -72,7 +73,8 @@ class OsrsPathWidgetOverlay extends Overlay
 			{
 				continue;
 			}
-			if (next == null ? !wanted.contains(ActiveTarget.dialogKey(option.getText())) : !next.equals(option.getText()))
+			String key = ActiveTarget.dialogKey(option.getText());
+			if (next == null ? !wanted.contains(key) && !(start && key.equals("yes")) : !next.equals(option.getText()))
 			{
 				continue;
 			}
@@ -90,6 +92,14 @@ class OsrsPathWidgetOverlay extends Overlay
 			g.fillPolygon(arrow);
 		}
 		return null;
+	}
+
+	/** "Start The Grand Tree quest?": the game asks this before a quest, and the guides leave the "Yes." out. */
+	static boolean asksToStart(String title, ActiveTarget target)
+	{
+		String quest = target.getCompletionTrigger() == null ? null : target.getCompletionTrigger().getQuestName();
+		String key = ActiveTarget.dialogKey(title);
+		return quest != null && key.startsWith("start ") && key.contains(ActiveTarget.dialogKey(quest));
 	}
 
 	/** The buttons the quest line is about, while their window is open. */

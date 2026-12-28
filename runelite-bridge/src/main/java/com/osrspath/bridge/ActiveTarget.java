@@ -26,7 +26,7 @@ public class ActiveTarget
 
 	private static final Pattern TAGS = Pattern.compile("<[^>]*>");
 	private static final Pattern SPACES = Pattern.compile("\\s+");
-	private static final Pattern TRAILING_PUNCT = Pattern.compile("[.!?…]+$");
+	private static final Pattern PUNCT = Pattern.compile("[^\\p{L}\\p{N}]+");
 
 	private String stepId;
 	private String title;
@@ -278,11 +278,11 @@ public class ActiveTarget
 		return key.endsWith(" (tablet)") ? key.substring(0, key.length() - 9) : key;
 	}
 
-	/** A dialogue option as a key: also without a trailing full stop or exclamation mark, which the wiki writes inconsistently. */
+	/** A dialogue option as a key: its words only, because guides write punctuation and "okay" their own way. */
 	static String dialogKey(String s)
 	{
-		String t = nameKey(s).replace('’', '\'');
-		return TRAILING_PUNCT.matcher(t).replaceAll("").trim();
+		String t = nameKey(s).replaceAll("['’]", "");
+		return PUNCT.matcher(t).replaceAll(" ").trim().replaceAll("\\bokay\\b", "ok");
 	}
 
 	static Set<String> names(List<String> list)

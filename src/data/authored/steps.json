@@ -331,7 +331,7 @@
       ],
       "dialogChoices": [
         "I'm looking for a quest.",
-        "Sounds good, what do I do?"
+        "Sounds good, what should I do?"
       ],
       "highlightItems": [
         "Spade",
@@ -1285,7 +1285,7 @@
         "I can make a new sword if you like...",
         "So would these dwarves make another one?",
         "Ok, I'll give it a go.",
-        "What do you know about the Imcando dwarfs?",
+        "What do you know about the Imcando dwarves?",
         "Would you like a redberry pie?",
         "Something else.",
         "About that sword...",
@@ -1695,7 +1695,7 @@
         "Can you make skin paste?",
         "Yes please. Mix me some skin paste.",
         "Heard of you? You're famous in Gielinor!",
-        "What is your latest plan then?",
+        "What's your latest plan then?",
         "How do you know someone won't try to free him?",
         "Could I see the key please?",
         "Could I touch the key for a moment please?",
@@ -1917,7 +1917,7 @@
       ],
       "dialogChoices": [
         "I wanted to use your anvils.",
-        "Yes, I will get you the materials."
+        "Yes, I will get you materials."
       ],
       "highlightItems": [
         "Clay",
@@ -2599,7 +2599,7 @@
       "dialogChoices": [
         "What kind of help do you need?",
         "Sure, I'll try to help with your curse.",
-        "Okay, I'm ready to go to Corsair Cove.",
+        "Okay, I'm ready go to Corsair Cove.",
         "I hear you've been cursed.",
         "Arsen says he gave you a sacred ogre relic.",
         "I've come to return what Arsen stole.",
@@ -5017,7 +5017,7 @@
         "Thank you for the advice.",
         "Ok, I will go searching.",
         "I seek an item from the realm of the Fisher King.",
-        "Any ideas how to get into the castle?",
+        "Any idea how to get into the castle?",
         "I seek the Holy Grail.",
         "You don't look too well.",
         "Come with me, I shall make you a king.",
@@ -5377,8 +5377,8 @@
         "I'm here about a quest.",
         "I'm here about the farmers east of here.",
         "Okay, you need it more than I do, I suppose.",
-        "Could I buy those chickens now?",
-        "Could I buy two chickens?",
+        "Could I buy those chickens now, then?",
+        "Could I buy 2 chickens?",
         "Hello, I'm here about those trees again.",
         "I'd love one, thanks."
       ],
@@ -5793,10 +5793,10 @@
         "Well, I guess they'll just die without weapons.",
         "Resourceful enough to get their own steel weapons?",
         "If you don't tell me, their deaths are on your head!",
-        "What kind of man are you to say that you don't care?",
+        "What kind of a man are you to say that you don't care?",
         "Give wooden planks to Cyreg",
         "I've come to help the Myreque, I've brought weapons.",
-        "How do I get out of here?",
+        "How do I get out of here again?",
         "Ok, thanks."
       ],
       "highlightItems": [
@@ -5934,7 +5934,7 @@
         "Tree spirit"
       ],
       "dialogChoices": [
-        "What are you camped here for?",
+        "What are you camped out here for?",
         "Who's Zanaris?",
         "If it's hidden how are you planning to find it?",
         "Looks like you don't know either.",
@@ -6291,7 +6291,7 @@
         "Yes",
         "Talk about the journey...",
         "Return to previous menu",
-        "Talk about the 1-th squad...",
+        "Talk about the 10th squad...",
         "Talk about Caranock...",
         "Leave...",
         "Who is it?",
@@ -7116,7 +7116,7 @@
       ],
       "dialogChoices": [
         "Yes.",
-        "How do we make the chompies come?",
+        "How do we make the chompys come?",
         "What are 'fatsy toadies'?",
         "Where do we put the fatsy toadies?",
         "What do you mean 'sneaky..sneaky, stick da chompy?'",
@@ -8282,7 +8282,7 @@
       ],
       "dialogChoices": [
         "I want to come through this gate",
-        "Looks can be deceiving, I am in face a barbarian",
+        "Looks can be deceiving, I am in fact a barbarian.",
         "I'm doing Alfred Grimhand's Barcrawl.",
         "Looks can be deceiving, I am in fact a barbarian."
       ],
@@ -9282,7 +9282,7 @@
         "You are doing so much for me - is there anything I can do for you?",
         "Is this your toy boat?",
         "Okay, wait here - I'll get you your bow.",
-        "Do you have any job I can do?",
+        "Do you have any jobs I can do?",
         "Yes, I'd be delighted.",
         "After hearing Velorina's story I will be happy to help out.",
         "Let any ghost who so wishes pass on into the next world."
@@ -10425,7 +10425,7 @@
         "I'm looking for Traitorous Ali.",
         "No thanks I'm ok.",
         "Would you sell me that bottle of special kebab sauce?",
-        "No thanks, I'm good.",
+        "No thanks, I'm ok.",
         "Wow, a snake charmer. Can I have a go? Can I have a go? Please?",
         "Ok I'll get to it.",
         "No, I'm really too busy."
@@ -10869,7 +10869,7 @@
         "I come seeking challenges and quests.",
         "What quest is that then?",
         "Why was everyone in the mines slaughtered?",
-        "Is there any other way into the mine?",
+        "Is there any other way into the mines?",
         "Where is the second entrance to the mines?",
         "Can I borrow your key?"
       ],
@@ -11386,7 +11386,7 @@
       "dialogChoices": [
         "Yes.",
         "Of course!.",
-        "Scrumpty Rumpty fell off a wall!.",
+        "Scrumpty Numpty fell off a wall!",
         "I can talk to the blacksmith!.",
         "I can get you some tea!.",
         "I see. Well, maybe I can help out with that?"
@@ -11790,11 +11790,11 @@
       ],
       "dialogChoices": [
         "I want to join your organisation.",
-        "Are there any 'out of the way' places in here?",
+        "Are there any 'out of the way' places here?",
         "I'd like to help fix up the town.",
         "What should I do now?",
         "Veliaf told me about Ivandis.",
-        "Is there somewhere that I might get more information about Ivandis?",
+        "Is there somewhere that I might get more information on Ivandis?",
         "The lives of those pitiful few left in Morytania could rest on this!",
         "I have brought you the Rod of Ivandis!",
         "Yes, I've come to give the Rod of Ivandis to you!"
@@ -12264,7 +12264,7 @@
         "Protecting the Pirate",
         "Where do I get Ground Cod?",
         "Where do I get Ground Kelp?",
-        "Where do I get Ground Giant Crab Meat?3",
+        "Where do I get Ground Giant Crab Meat?",
         "Where do I get Breadcrumbs?",
         "What do I do with all of it?",
         "Thanks!",
@@ -12921,7 +12921,7 @@
         "Ug"
       ],
       "dialogChoices": [
-        "Aww, you poor troll. What seems to be the problem?",
+        "Awww, you poor troll. What seems to be the problem?",
         "Don't worry now, I'll see what I can do.",
         "So... how's your... um... love life?",
         "Errr... I've got to go.",
@@ -14384,7 +14384,7 @@
       "dialogChoices": [
         "I'll help you.",
         "Ask about Bob's parents.",
-        "Ask about Robert the Strong.",
+        "So, about Robert the Strong...",
         "Ask the Sphinx for help for Bob.",
         "Talk about A Tail of Two Cats."
       ],
@@ -14476,11 +14476,11 @@
       "dialogChoices": [
         "Sounds like a quest for me; I can't turn that down!",
         "Is there any way into Menaphos from below?",
-        "Better get down there.",
+        "I'd better get down there.",
         "Draynor Village",
         "Leela",
         "I want to talk to you about Sophanem",
-        "It would drive a wedge between the Menaphite cities.",
+        "It could drive a wedge between the Menaphite cities.",
         "I know of a secret entrance to the north."
       ],
       "highlightItems": [
@@ -15696,7 +15696,7 @@
         "Do you sharpen axes?",
         "Look, can you sharpen this cursed axe or what?",
         "Ok, ok, I'll do it! I'll go and see Aggie.",
-        "Can I ask you about being a character witness?",
+        "Could I ask you about being a character witness?",
         "Let me guess, you're going to ask me to do you a favour?",
         "Oh, Ok, I'll see if I can find Jimmy.",
         "I'm looking for Jimmy the Chisel.",
@@ -15706,7 +15706,7 @@
         "Hi, I need to talk to you about chicken cages!",
         "Ok, I guess one good turn deserves another.",
         "Talk about One Small Favour.",
-        "I guess I can go to Barbarian Village.",
+        "I guess I can go to the Barbarian Village.",
         "Ok, I'll deal with Hammerspike!",
         "Oh, come on...do something nice for Tassie.",
         "Have you always been a gangster?",
@@ -15735,7 +15735,7 @@
         "I have the mattress.",
         "I have that iron oxide you asked for!",
         "I've released Petra, she should have returned.",
-        "I'll run through you if you don't give me that weather report.",
+        "I'll run you through if you don't give me that weather report.",
         "Why can't you get a clear picture?",
         "Which special Seers tools do you mean?",
         "You're talking in riddles, just give me a straight answer!",
@@ -15744,9 +15744,9 @@
         "I have the weather report for you.",
         "Hey there, did you get your T.R.A.S.H?",
         "Hi there, the Gnome Pilot has agreed to take you to see the ogres!",
-        "I have the tincture and breathing salts.",
+        "I have the tincture and the breathing salts.",
         "I have the five pigeon cages you asked for!",
-        "You're in luck, I managed to swing that chicken deal for you.",
+        "You're in luck, I've managed to swing that chicken deal for you.",
         "Good news! Jimmy has been released!",
         "I've returned with good news.",
         "Good news, I have your sharpened axe!",
@@ -18276,7 +18276,7 @@
       "dialogChoices": [
         "What do you want now?",
         "Alright, I'll lend him a hand.",
-        "This is My Arm. We'd like to go to Karamja.",
+        "That is My Arm. We'd like to go to Karamja.",
         "A troll called My Arm wants a favour..."
       ],
       "highlightItems": [
@@ -18891,8 +18891,8 @@
         "Yes, please tell me more.",
         "What is the Sanguinesti region?",
         "How can I search for the Sanguinesti order of the Myreque?",
-        "Can you tell me about the Sanguinesti Myreque?",
-        "How should I get into the Sanguinesti region?",
+        "Can you tell me more about the Sanguinesti Myreque?",
+        "How do I get into the Sanguinesti region?",
         "Okay, thanks.",
         "(whisper) Do you know about the Myreque?",
         "(whisper) I really need to meet the Myreque.",
@@ -20390,7 +20390,7 @@
         "Bully Fred",
         "The Farmer is harmless.",
         "Yeah, I got it.",
-        "Uh, I forgot what the phase was."
+        "Uh, I forgot what the phrase was."
       ],
       "highlightItems": [
         "Oak plank",
@@ -20779,7 +20779,7 @@
         "Okay.",
         "I'm doing another quest for Burntmeat.",
         "Wolfbone said we should go by sea.",
-        "Could I transport My Arm in your boat?",
+        "Can I transport My Arm in your boat?",
         "My Arm is a troll.",
         "Can I transport My Arm in your boat?",
         "Wolfbone's sent My Arm from the Troll Stronghold.",
@@ -21848,7 +21848,7 @@
         "I could help you.",
         "I want to talk to you about animal charming.",
         "What if I offered you some money?",
-        "Forget about it, I don't care.",
+        "Forget about it. I don't care that much.",
         "Walk away slowly",
         "Stop"
       ],
@@ -23565,10 +23565,10 @@
         "Yes, I'd like to talk to Grand Vizier Erkle.",
         "Yes actually, what's involved?",
         "Yes, it sounds great!",
-        "Yes, go ahead make a copy!",
-        "I was hoping to attract the attention of a native.",
+        "Go ahead, make a copy!",
+        "I was hoping to attract the attention of a Kharazi tribe member.",
         "I want to develop friendly relations with your people.",
-        "Can you get your people together?",
+        "Can we still get your people together?",
         "What can we do instead then?",
         "How do we make the totem pole?",
         "I will release Ungadulu...",
@@ -23576,8 +23576,8 @@
         "Where do I get pure water from?",
         "I need some pure water to douse some magic flames.",
         "Where is the pool of sacred water?",
-        "What kind of a vessel?",
-        "Yes, I'd like you to bless my gold bowl.",
+        "What kind of vessel?",
+        "Yes, I'd like to bless my golden bowl.",
         "I need to collect some Yommi tree seeds for Gujuo.",
         "How do I grow the Yommi tree?",
         "What will you do now?",
@@ -23586,8 +23586,8 @@
         "Ungadulu is free, he was possessed by a demon and I killed it.",
         "What do I do now?",
         "Ok thanks for your help.",
-        "The water pool has dried up and I need more water.",
-        "Where is the source of the spring of pure water?",
+        "The water pool has dried up, but I need more water.",
+        "Where's the source of the pure water?",
         "If I went, could you help me?",
         "Who's asking?",
         "What can I do about that?",
@@ -27044,7 +27044,7 @@
         "Go ahead.",
         "I don't know",
         "Let's just crack on.",
-        "Now's not the time for stories.",
+        "Now's not the time for stories, Elena.",
         "How do I find Lord Amlodd?",
         "How do I find Lady Trahaearn?",
         "I'll be back later.",
@@ -28118,7 +28118,7 @@
         "Yes.",
         "Any thoughts on Vardorvis?",
         "Any thoughts on Perseriya?",
-        "Any thoughts on Whisperer?",
+        "Any thoughts on the Whisperer?",
         "I hear you visited Lovakengj recently.",
         "I'll be alright.",
         "Attempt to open the chest.",
