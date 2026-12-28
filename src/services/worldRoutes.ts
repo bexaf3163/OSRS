@@ -7,7 +7,7 @@ export interface RouteBatch { scope: DecisionScope; from: WorldPoint; targets: r
 export interface RouteRequest { id: number; scope: DecisionScope; from: WorldPoint; targets: readonly WorldPoint[] }
 type Reply = { id: number; result: RouteBatch | null };
 const TIMEOUT_MS = 15_000;
-export const WORLD_ROUTE_TARGET_LIMIT = 128;
+export const WORLD_ROUTE_TARGET_LIMIT = 256;
 let worker: Worker | null = null, sequence = 0;
 let inFlight: number | null = null;
 let queued: RouteRequest | null = null;

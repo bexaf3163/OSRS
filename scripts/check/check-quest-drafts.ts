@@ -4,13 +4,13 @@
 // fact.   npm run check-drafts
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { collisionSubset } from '../../src/domain/travel/worldRouting.ts';
+import { walkingMap } from '../../src/domain/travel/worldRouting.ts';
 import { checkDraft, replayStages, type QhFacts, type QuestDraft } from '../data/quest-draft.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dir = `${root}src/data/drafts/`;
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
-const topology = collisionSubset(read(`${root}src/data/generated/worldRouting.json`));
+const topology = await walkingMap(read(`${root}src/data/generated/worldRouting.json`));
 let failed = 0;
 for (const name of (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json') && !f.endsWith('.qh.json')).sort()) {
   const draft = read(`${dir}${name}`) as QuestDraft;

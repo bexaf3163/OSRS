@@ -73,14 +73,16 @@ describe('quest drafts hold only what a source gives', () => {
 describe('shipped quest stages', () => {
   it('put no line off the ground in the walking data', async () => {
     const { readFileSync } = await import('node:fs');
-    const { collisionSubset } = await import('../src/domain/travel/worldRouting');
+    const { walkingMap } = await import('../src/domain/travel/worldRouting');
     const { replayStages } = await import('../scripts/data/quest-draft');
     const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
-    const topology = collisionSubset(read('src/data/generated/worldRouting.json'));
+    const topology = await walkingMap(read('src/data/generated/worldRouting.json'));
     const steps = read('src/data/authored/steps.json') as { id: string; mapLocation?: { x: number; y: number; plane: number } }[];
     const quests = read('src/data/authored/questStages.json').quests as Record<string, { stages: never }>;
     const fails = Object.entries(quests).flatMap(([id, q]) =>
       replayStages(q.stages, steps.find((s) => s.id === id)?.mapLocation ?? null, topology, false).fails.map((f) => `${id} ${f}`));
-    expect(fails).toEqual([]);
+    // On your ship at sea (the Sailing quest), and the tree in the river to grapple.
+    const afloat = /^S9-128 stage \d+ "(explainJob2?|navigateShip)"|^S9-132 stage \d+ "findLongramble\.goToLongramble"/;
+    expect(fails.filter((f) => !afloat.test(f))).toEqual([]);
   });
 });

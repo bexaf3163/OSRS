@@ -44,6 +44,8 @@ export const OPPORTUNISTIC_MAX_DETOUR_TILES = 300;
 export const OPPORTUNISTIC_MAX_EXCHANGE_TILES = 500;
 export const OPPORTUNISTIC_MAX_COST = 3000;
 
+/** Tiles of a leg between two lands that no walk joins: more than any way that arrives. */
+export const NO_WALK = 100_000;
 /** A walking leg from the player or to the target: its real route when known, else the straight line. */
 const leg = (inp: Pick<TravelInput, 'walk'>, a: Point, b: Point): number => inp.walk?.(a, b) ?? dist(a, b);
 
@@ -307,8 +309,8 @@ function fairyOption(inp: TravelInput): TravelOption | null {
 const questNeed = (inp: Pick<TravelInput, 'questsDone'>, quest: string, what = `${quest} completed`): Need =>
   ({ text: what, ok: inp.questsDone === null || inp.questsDone === undefined ? null : inp.questsDone.includes(quest) });
 
-/** The walk to or from a network node: the straight line, the stairs between floors and a walk the line does not see. */
-const nodeTiles = (a: Point, n: NetNode): number => dist(a, n) + Math.abs(a.plane - n.plane) * STAIRS_TILES_PER_FLOOR + (n.extraTiles ?? 0);
+/** The walk to or from a network node: the real one, else the straight line, the stairs between floors and a walk the line does not see. */
+const nodeTiles = (inp: Pick<TravelInput, 'walk'>, a: Point, b: Point, n: NetNode): number => inp.walk?.(a, b) ?? dist(a, b) + Math.abs(a.plane - b.plane) * STAIRS_TILES_PER_FLOOR + (n.extraTiles ?? 0);
 
 const availabilityOf = (needs: readonly Need[]): Availability => (needs.some((n) => n.ok === false) ? 'locked' : needs.some((n) => n.ok === null) ? 'maybe' : 'ready');
 
@@ -323,7 +325,7 @@ function stopsOption(inp: TravelInput, net: SpiritTreeNet | undefined, id: strin
   for (const a of net.trees) {
     for (const b of net.trees) {
       if (a.id === b.id || a.arriveOnly) continue;
-      const tiles = nodeTiles(inp.from, a) + nodeTiles(inp.to, b);
+      const tiles = nodeTiles(inp, inp.from, a, a) + nodeTiles(inp, b, inp.to, b);
       if (!best || tiles < best.tiles) best = { a, b, tiles };
     }
   }
@@ -335,9 +337,9 @@ function stopsOption(inp: TravelInput, net: SpiritTreeNet | undefined, id: strin
   return {
     id, title: `${what} ${a.name} → ${b.name}`,
     legs: [
-      { kind: 'walk', label: `to the ${what.toLowerCase()} at ${a.name}${a.note ? ` (${a.note})` : ''}`, tiles: nodeTiles(inp.from, a) },
+      { kind: 'walk', label: `to the ${what.toLowerCase()} at ${a.name}${a.note ? ` (${a.note})` : ''}`, tiles: nodeTiles(inp, inp.from, a, a) },
       { kind: 'spirit', label: `${what.toLowerCase()} → ${b.name}`, tiles: 0 },
-      { kind: 'walk', label: `from ${b.name} to the target${b.note ? ` (${b.note})` : ''}`, tiles: nodeTiles(inp.to, b) },
+      { kind: 'walk', label: `from ${b.name} to the target${b.note ? ` (${b.note})` : ''}`, tiles: nodeTiles(inp, b, inp.to, b) },
     ],
     walkTiles: best.tiles, overheadTiles: overhead, availability: availabilityOf(needs), needs,
     ...(net.note ? { note: net.note } : {}),
@@ -358,7 +360,7 @@ function gliderOption(inp: TravelInput): TravelOption | null {
     for (const b of net.stations) {
       if (a.id === b.id) continue;
       const flights = a.id === hub.id || b.id === hub.id ? 1 : 2;
-      const tiles = nodeTiles(inp.from, a) + nodeTiles(inp.to, b);
+      const tiles = nodeTiles(inp, inp.from, a, a) + nodeTiles(inp, b, inp.to, b);
       if (!best || tiles + flights * perFlight < best.tiles + best.flights * perFlight) best = { a, b, tiles, flights };
     }
   }
@@ -373,9 +375,9 @@ function gliderOption(inp: TravelInput): TravelOption | null {
   return {
     id: 'glider', title: `Glider ${a.name} → ${b.name}`,
     legs: [
-      { kind: 'walk', label: `to ${a.npc ?? 'the glider'} at ${a.name}`, tiles: nodeTiles(inp.from, a) },
+      { kind: 'walk', label: `to ${a.npc ?? 'the glider'} at ${a.name}`, tiles: nodeTiles(inp, inp.from, a, a) },
       { kind: 'glider', label: `glider → ${b.name}${via}`, tiles: 0 },
-      { kind: 'walk', label: `from ${b.name} to the target`, tiles: nodeTiles(inp.to, b) },
+      { kind: 'walk', label: `from ${b.name} to the target`, tiles: nodeTiles(inp, b, inp.to, b) },
     ],
     walkTiles: best.tiles, overheadTiles: flights * perFlight, availability: availabilityOf(needs), needs,
     ...(net.note ? { note: net.note } : {}),
@@ -725,7 +727,7 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   if (isInstancedPoint(inp.from) || isInstancedPoint(inp.to) || !isOverworld(inp.from) || !isOverworld(inp.to)) return [];
   const out: TravelOption[] = [];
   const direct = leg(inp, inp.from, inp.to);
-  out.push({ id: 'walk', title: 'On foot', legs: [{ kind: 'walk', label: inp.walk?.(inp.from, inp.to) != null ? 'running by the shortest known path' : 'running in a straight line', tiles: direct }], walkTiles: direct, availability: 'ready', needs: [] });
+  out.push({ id: 'walk', title: 'On foot', legs: [{ kind: 'walk', label: direct >= NO_WALK ? 'no way on foot' : inp.walk?.(inp.from, inp.to) != null ? 'running by the shortest known path' : 'running in a straight line', tiles: direct }], walkTiles: direct, availability: 'ready', needs: [] });
 
   for (const t of teleportsFor(inp.members)) {
     const tail = leg(inp, t.dest, inp.to);
@@ -889,13 +891,16 @@ export function travelOptions(inp: TravelInput): TravelOption[] {
   }
   out.push(...itemTeleportOptions(inp, direct));
 
+  // When every way ends behind water or a wall, the map lacks a passage: the straight lines stand in.
+  if (inp.walk && out.every((o) => o.walkTiles >= NO_WALK)) return travelOptions({ ...inp, walk: undefined });
   const rank = (o: TravelOption) => (o.availability === 'ready' ? 0 : o.availability === 'maybe' ? 1 : 2);
-  return out.filter((o) => o.id === 'walk' || effectiveTiles(o) + MIN_SAVING_TILES <= direct).sort((x, y) => rank(x) - rank(y) || effectiveTiles(x) - effectiveTiles(y));
+  return out.filter((o) => o.id === 'walk' || (o.walkTiles < NO_WALK && effectiveTiles(o) + MIN_SAVING_TILES <= direct)).sort((x, y) => rank(x) - rank(y) || effectiveTiles(x) - effectiveTiles(y));
 }
 
 /** "40 tiles · running at least 12 s": the lower bound — obstacles, combat and energy make it longer. */
 export function walkText(tiles: number): string {
   if (tiles <= 0) return 'on the spot';
+  if (tiles >= NO_WALK) return 'no way on foot';
   const sec = Math.ceil(tiles / TILES_PER_SECOND);
   return `${tiles} tiles · running at least ${sec < 90 ? `${sec} s` : `${Math.round(sec / 60)} min`}`;
 }

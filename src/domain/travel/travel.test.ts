@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dist, travelOptions, TRANSPORT, walkText, type TravelInput } from './travel';
+import { dist, NO_WALK, travelOptions, TRANSPORT, walkText, type TravelInput } from './travel';
 import type { GearItem } from '../../services/runeliteBridge';
 
 const at = (x: number, y: number, plane = 0) => ({ x, y, plane });
@@ -24,6 +24,20 @@ describe('how to get there', () => {
     expect(TRANSPORT.teleports.map((t) => t.id)).toEqual(['lumbridge-home', 'lumbridge-teleport', 'varrock-teleport', 'falador-teleport', 'chronicle']);
     expect(TRANSPORT.canoe.stations.map((s) => s.name)).toEqual(["Lumbridge", "Champions' Guild", 'Barbarian Village', 'Edgeville', 'Ferox Enclave']);
     expect(TRANSPORT.teleports.find((t) => t.id === 'varrock-teleport')).toMatchObject({ magic: 25, runes: { law: 1, air: 3, fire: 1 } });
+  });
+
+  it('leaves out a teleport that lands across the water, and says when no walk exists', () => {
+    const base = input({ levels: { magic: 45 }, members: true, carried: bag(['Law rune', 5], ['Air rune', 50], ['Fire rune', 5], ['Water rune', 5]) });
+    const varrock = TRANSPORT.teleports.find((t) => t.id === 'varrock-teleport')!.dest;
+    // Only the walk from the Varrock landing arrives.
+    const onlyVarrock: TravelInput['walk'] = (a) => (a.x === varrock.x && a.y === varrock.y ? 20 : NO_WALK);
+    const options = travelOptions({ ...base, walk: onlyVarrock });
+    expect(options.map((o) => o.id)).toEqual(expect.arrayContaining(['varrock-teleport', 'walk']));
+    expect(options.filter((o) => o.id !== 'walk' && o.walkTiles >= 1_000).map((o) => `${o.id} ${o.walkTiles}`)).toEqual([]);
+    expect(walkText(options.find((o) => o.id === 'walk')!.walkTiles)).toBe('no way on foot');
+    expect(recommendedTransport(options)?.summary).toMatch(/Varrock Teleport.* · no way on foot/);
+    // No way arrives at all: the map lacks a passage, so the straight lines are back.
+    expect(travelOptions({ ...base, walk: () => NO_WALK })).toEqual(travelOptions(base));
   });
 
   it('a known route replaces the straight line for the walk and for a teleport\'s walk to the target', () => {

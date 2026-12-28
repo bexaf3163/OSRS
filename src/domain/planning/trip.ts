@@ -26,7 +26,7 @@ export function createWalkingCosts(scope: DecisionScope, batches: readonly Route
         costs.set(key, { fast, typical: (fast + slow) / 2, slow, source: `${route.source}; the last ${near.gap} tiles (door or stairs) are an allowance, not a checked path` });
         return;
       }
-      // Off the walking map (most Members places) or across water the search has no answer. A labelled straight line stands in,
+      // In a dungeon, across water or behind a passage with a requirement the search has no answer. A labelled straight line stands in,
       // as on the travel card: without it no Members plan had a time, and the quests were not chosen by time.
       if (validPoint(target) && route.status === 'UNKNOWN') {
         const a = surfaceTile(batch.from), b = surfaceTile(target), fast = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / TILES_PER_SECOND / 60;
@@ -34,10 +34,7 @@ export function createWalkingCosts(scope: DecisionScope, batches: readonly Route
         return;
       }
       if (!validPoint(target) || route.status !== 'ESTIMATED' || route.tiles === null || !Number.isSafeInteger(route.tiles) || route.tiles < 0
-        || route.path.length !== route.tiles + 1 || !route.source.trim() || !samePoint(route.path[0], batch.from)
-        || !samePoint(route.path[route.path.length - 1], target) || batch.from.plane !== target.plane
-        || route.path.some((point, i, path) => !validPoint(point) || point.plane !== batch.from.plane
-          || (i > 0 && Math.max(Math.abs(point.x - path[i - 1].x), Math.abs(point.y - path[i - 1].y)) !== 1))) {
+        || !route.source.trim()) {
         costs.set(key, null);
         return;
       }

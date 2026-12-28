@@ -4,12 +4,12 @@ import type { CommittedDecision } from '../domain/planning/contracts';
 import { worldRoutingJson } from '../data/worldRouting';
 import { createLegTimes } from '../domain/planning/session/legTimes';
 import { createPlanner, type PlanFacts } from '../domain/planning/session/session';
-import { collisionSubset, walkRoutes } from '../domain/travel/worldRouting';
+import { walkingMap, walkRoutes } from '../domain/travel/worldRouting';
 
 export interface PlanReply { decision: CommittedDecision | null; window: readonly Step[]; /** How long the plan took. */ ms: number }
 
-const topology = collisionSubset(worldRoutingJson);
-const legs = createLegTimes(async (scope, from, targets) => ({ scope, from, targets, routes: walkRoutes(topology, from, targets) }));
+const topology = walkingMap(worldRoutingJson);
+const legs = createLegTimes(async (scope, from, targets) => ({ scope, from, targets, routes: walkRoutes(await topology, from, targets) }));
 const plan = createPlanner(leg => legs.get(leg));
 let facts = {} as PlanFacts, timer: ReturnType<typeof setTimeout> | undefined, ms = 0;
 

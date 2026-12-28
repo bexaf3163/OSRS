@@ -5,7 +5,7 @@
 //   npm run quest-promote -- DruidicRitual S7-06
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { collisionSubset } from '../../src/domain/travel/worldRouting.ts';
+import { walkingMap } from '../../src/domain/travel/worldRouting.ts';
 import { checkDraft, plain, replayStages, type QhFacts, type QuestDraft } from './quest-draft.ts';
 import { deriveQuests } from '../../src/data/quests.ts';
 
@@ -15,7 +15,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = (path: string) => readFileSync(`${root}${path}`, 'utf8');
 const draft = JSON.parse(read(`src/data/drafts/${slug}.json`)) as QuestDraft;
 const qh = JSON.parse(read(`src/data/drafts/${slug}.qh.json`)) as QhFacts;
-const topology = collisionSubset(JSON.parse(read('src/data/generated/worldRouting.json')));
+const topology = await walkingMap(JSON.parse(read('src/data/generated/worldRouting.json')));
 const blocking = [
   ...checkDraft(draft, qh),
   ...replayStages(draft.stages.stages, draft.step.mapLocation, topology, false).fails,

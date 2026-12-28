@@ -1,82 +1,94 @@
 import { describe, expect, it } from 'vitest';
 import { appendFileSync } from 'node:fs';
-import { collisionSubset, walkRoutes } from './worldRouting';
 import { worldRoutingJson } from '../../data/worldRouting';
+import { collisionSubset, walkingMap, walkRoutes, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
-const synthetic = () => {
-  const bytes = new Uint8Array(2048);
-  return { set(x: number, y: number, flags: number) { const tile = y * 64 + x; bytes[tile >> 1] |= flags << ((tile & 1) * 4); },
-    topology: () => collisionSubset({ source: { revision: 'fixture' }, regions: [{ x: 0, y: 0, bits: btoa(String.fromCharCode(...bytes)) }] }) };
-};
-describe('verified surface subset routing', () => {
+/** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
+function drawn(rows: string[], extra: Partial<CollisionSubset> = {}) {
+  const bits = new Uint8Array(1024), open = (x: number, y: number) => (rows[y]?.[x] ?? '.') !== '.';
+  rows.forEach((row, y) => [...row].forEach((_, x) => {
+    if (open(x, y)) bits[(y * 64 + x) >> 2] |= ((open(x, y + 1) ? 1 : 0) | (open(x + 1, y) ? 2 : 0)) << (((y * 64 + x) & 3) * 2);
+  }));
+  return collisionSubset({ source: { revision: 'fixture' }, regions: [0], bits, ...extra });
+}
+const field = (width: number, height: number) => Array.from({ length: height }, () => 'x'.repeat(width));
+
+describe('walking on the map', () => {
   it('walks a real detour instead of passing through a wall or cutting its corner', () => {
-    const grid = synthetic();
-    // Route (1,1)->(1,2)->(2,2)->(3,2)->(3,1), with the direct edge walled.
-    grid.set(1, 1, 1 | 2 | 8); grid.set(1, 2, 2); grid.set(2, 2, 2); grid.set(3, 1, 1);
-    const topology = grid.topology();
-    expect(topology.canStep(1, 1, 1, 0)).toBe(false);
-    expect(topology.canStep(1, 1, 1, 1)).toBe(false);
-    const route = walkRoutes(topology, point(1, 1), [point(3, 1)])[0];
-    expect(route.status).toBe('ESTIMATED');
-    expect(route.tiles).toBe(4);
-    expect(route.path).toEqual([point(1, 1), point(1, 2), point(2, 2), point(3, 2), point(3, 1)]);
+    const map = drawn(['x.x', 'x.x', 'xxx']);
+    expect(map.canStep(0, 0, 1, 0)).toBe(false);
+    expect(map.canStep(0, 1, 1, 1)).toBe(false);
+    expect(walkRoutes(map, point(0, 0), [point(2, 0)])).toEqual([expect.objectContaining({ status: 'ESTIMATED', tiles: 6 })]);
   });
-  it('reports the nearest reached tile for a destination behind a door, without inventing a path', () => {
-    const grid = synthetic();
-    for (const x of [0, 1, 2]) grid.set(x, 0, 2); // east along a corridor; tile 3 has no way east (a closed door)
-    const [route] = walkRoutes(grid.topology(), point(0, 0), [point(5, 0)]);
-    expect(route).toMatchObject({ status: 'UNKNOWN', tiles: null, path: [], nearest: { tiles: 3, gap: 2 } });
-    // Too far from anything reached: no allowance at all.
-    expect(walkRoutes(grid.topology(), point(0, 0), [point(30, 0)])[0].nearest).toBeUndefined();
+  it('ends next to a counter or a closed room, as an allowance only', () => {
+    const map = drawn(['xxxx.x']);
+    expect(walkRoutes(map, point(0, 0), [point(4, 0)])[0]).toMatchObject({ status: 'UNKNOWN', tiles: null, nearest: { tiles: 3, gap: 1 } });
+    expect(walkRoutes(map, point(0, 0), [point(5, 0)])[0]).toMatchObject({ status: 'UNKNOWN', nearest: { tiles: 3, gap: 2 } });
+    expect(walkRoutes(map, point(0, 0), [point(30, 0)])[0].nearest).toBeUndefined();
   });
-
-  it('starts from the nearest open tile when the origin is enclosed (the Grand Exchange centre), as an allowance only', () => {
-    const grid = synthetic();
-    grid.set(11, 10, 2);
-    grid.set(12, 10, 2);
-    const [route] = walkRoutes(grid.topology(), point(10, 10), [point(13, 10)]);
-    expect(route).toMatchObject({ status: 'UNKNOWN', tiles: null, path: [], nearest: { tiles: 3, gap: 0 } });
+  it('starts from the nearest open tile when the origin is enclosed (the Grand Exchange centre)', () => {
+    expect(walkRoutes(drawn(['.xxxx']), point(0, 0), [point(4, 0)])[0]).toMatchObject({ status: 'UNKNOWN', nearest: { tiles: 3, gap: 1 } });
   });
-
-  it('starts below an upper floor and above a dungeon, as an allowance only', () => {
+  it('starts below an upper floor and above a dungeon', () => {
     // After a quest that ended upstairs in Lumbridge Castle no place had a walking time.
-    const grid = synthetic();
-    for (const x of [0, 1, 2]) grid.set(x, 1, 2);
-    const topology = grid.topology(), [upstairs] = walkRoutes(topology, { ...point(0, 1), plane: 1 }, [point(3, 1)]);
-    expect(upstairs).toMatchObject({ status: 'UNKNOWN', tiles: null, path: [], nearest: { tiles: 3, gap: 0 } });
-    expect(walkRoutes(topology, point(0, 6401), [point(3, 6401)])[0].nearest).toEqual({ tiles: 3, gap: 0 });
+    const map = drawn(['', 'xxxx']);
+    expect(walkRoutes(map, { ...point(0, 1), plane: 1 }, [point(3, 1)])[0]).toMatchObject({ status: 'UNKNOWN', nearest: { tiles: 3, gap: 0 } });
+    expect(walkRoutes(map, point(0, 6401), [point(3, 6401)])[0].nearest).toEqual({ tiles: 3, gap: 0 });
   });
-  it('does not fabricate entrances, transports, paths across unknown regions or unreachable elapsed time', () => {
-    const grid = synthetic(), topology = grid.topology();
-    const routes = walkRoutes(topology, point(1, 1), [point(2, 1), point(70, 1), { ...point(1, 1), plane: 1 }]);
-    expect(routes.every(route => route.status === 'UNKNOWN' && route.tiles === null && route.path.length === 0)).toBe(true);
-    expect(walkRoutes(topology, point(70, 1), [point(1, 1)])[0].status).toBe('UNKNOWN');
+  it('knows when water lies between two lands, and does not end on the wrong bank', () => {
+    const rows = field(53, 20).map(row => `${row.slice(0, 25)}...${row.slice(28)}`);
+    const [route] = walkRoutes(drawn(rows), point(20, 5), [point(30, 5)]);
+    expect(route).toMatchObject({ status: 'UNKNOWN', apart: true });
+    expect(route.nearest).toBeUndefined();
+    // A stile or a rope bridge joins them. One that needs a quest is no walk, but the app cannot say that none exists.
+    expect(walkRoutes(drawn(rows, { links: [[24, 5, 28, 5]] }), point(20, 5), [point(30, 5)])[0]).toMatchObject({ status: 'ESTIMATED', tiles: 7 });
+    const [gated] = walkRoutes(drawn(rows, { gated: [[24, 5, 28, 5]] }), point(20, 5), [point(30, 5)]);
+    expect(gated.status).toBe('UNKNOWN');
+    expect(gated.apart).toBeUndefined();
   });
-  it('keeps the source revision, limited coverage and work bound explicit', () => {
-    const topology = collisionSubset(worldRoutingJson);
-    expect(topology.covers(point(3208, 3214))).toBe(true);
-    expect(topology.covers(point(3208, 3700))).toBe(false);
-    expect(topology.covers({ ...point(3208, 3214), plane: 2 })).toBe(false);
-    const result = walkRoutes(topology, point(3208, 3214), [point(3000, 3400)], 1)[0];
-    expect(result.status).toBe('UNKNOWN');
-    expect(result.source).toContain(worldRoutingJson.source.revision);
+  it('invents nothing off the map', () => {
+    const map = drawn(['xx']);
+    expect(walkRoutes(map, point(0, 0), [point(70, 1)])[0]).toMatchObject({ status: 'UNKNOWN', tiles: null });
+    expect(walkRoutes(map, point(70, 1), [point(0, 0)])[0]).toMatchObject({ status: 'UNKNOWN', tiles: null });
   });
 });
 
-describe('S52: worker route latency on the real surface', () => {
-  it('a long-distance batch from Lumbridge stays bounded (p50 under 1.5 s, p95 under 3 s; the guard has load margin)', () => {
-    const topology = collisionSubset(worldRoutingJson);
-    // Varrock square, Falador park, Draynor bank, Al Kharid bank, Edgeville bank, Port Sarim docks.
-    const targets = [point(3213, 3424), point(2994, 3376), point(3092, 3245), point(3269, 3167), point(3094, 3493), point(3029, 3217)];
+describe('the shipped map', async () => {
+  const map = await walkingMap(worldRoutingJson);
+  const tiles = (from: ReturnType<typeof point>, to: ReturnType<typeof point>) => {
+    const [route] = walkRoutes(map, from, [to]);
+    return route.apart ? 'apart' : route.tiles ?? (route.nearest ? route.nearest.tiles + route.nearest.gap : null);
+  };
+  it('reaches Members lands through their gates and passes', () => {
+    expect(map.covers(point(3208, 3214))).toBe(true);
+    expect(map.covers({ ...point(3208, 3214), plane: 2 })).toBe(false);
+    const near = (a: ReturnType<typeof point>, b: ReturnType<typeof point>, most: number) => {
+      const walked = tiles(a, b);
+      expect(typeof walked).toBe('number');
+      expect(walked as number).toBeGreaterThanOrEqual(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) - 10);
+      expect(walked as number).toBeLessThan(most);
+    };
+    near(point(3222, 3218), point(3213, 3424), 330); // Lumbridge to Varrock
+    near(point(2965, 3380), point(2895, 3455), 250); // Falador to Taverley, through the gate
+    near(point(3304, 3190), point(3311, 3109), 140); // Al Kharid to the desert, through the Shantay Pass
+    near(point(2660, 3300), point(2461, 3440), 400); // East Ardougne to the Gnome Stronghold
+  });
+  it('tells islands from the mainland, and a cliff from a short walk', () => {
+    expect(tiles(point(3222, 3218), point(2540, 2850))).toBe('apart'); // Corsair Cove
+    expect(tiles(point(3045, 3235), point(2925, 3150))).toBe('apart'); // Karamja: a ship goes there
+    expect(tiles(point(3405, 3157), point(3361, 3147))).toBeGreaterThan(250); // down from the Eagles' Eyrie, where the necklace of passage lands: 44 tiles in a straight line
+  });
+  it('answers a batch over the whole mainland in time (p50 under 0.5 s, p95 under 1 s; the guard has load margin)', () => {
+    // Varrock square, Falador park, Draynor bank, Al Kharid bank, Edgeville bank, Port Sarim docks, the Gnome Stronghold.
+    const targets = [point(3213, 3424), point(2994, 3376), point(3092, 3245), point(3269, 3167), point(3094, 3493), point(3029, 3217), point(2461, 3440)];
     const times = Array.from({ length: 9 }, () => {
       const start = performance.now();
-      const routes = walkRoutes(topology, point(3222, 3218), targets);
-      expect(routes.filter(route => route.status === 'ESTIMATED').length).toBeGreaterThan(0);
+      expect(walkRoutes(map, point(3222, 3218), targets).every(route => route.status === 'ESTIMATED' || route.nearest)).toBe(true);
       return performance.now() - start;
     }).sort((a, b) => a - b);
     if (process.env.PROBE) appendFileSync(process.env.PROBE, `routes p50=${times[4].toFixed(0)} p95=${times[8].toFixed(0)} ms\n`);
-    expect(times[4]).toBeLessThan(1_500);
-    expect(times[8]).toBeLessThan(3_000);
+    expect(times[4]).toBeLessThan(500);
+    expect(times[8]).toBeLessThan(1_000);
   }, 60_000);
 });

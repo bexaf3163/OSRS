@@ -37,7 +37,7 @@ import { createPriceService } from '../../src/services/pricesApi';
 import { buildPriceView } from '../../src/domain/market/quotes';
 import { SKILL_NAMES } from '../../src/domain/training/skillTrack';
 import { scopeCheck } from '../../src/domain/training/methodRates';
-import { collisionSubset, walkRoutes } from '../../src/domain/travel/worldRouting';
+import { walkingMap, walkRoutes } from '../../src/domain/travel/worldRouting';
 import { travelInputOf } from '../../src/domain/travel/travelInput';
 import { withGrave } from '../../src/domain/travel/grave';
 import { slayerJson } from '../../src/data';
@@ -69,7 +69,7 @@ const recipeItems = (Object.values(JSON.parse(readFileSync('src/data/generated/p
     .flatMap(m => (m.needs ?? []).flatMap(n => (n.type === 'item' && n.name ? [n.name, ...n.anyOf ?? []] : []))));
 const rate = { methodId: 'cowhides', title: 'Collect cowhides', netPerHour: { fast: 25_000, typical: 18_000, slow: 12_000 } };
 // The app's own route search and prices. Straight lines hid until 2.292.0 that the app had no time for most Members places.
-const surface = collisionSubset(worldRoutingJson), scope: DecisionScope = { characterId: 'Gate', mode: 'f2p', gameSessionId: 'gate', snapshotRevision: 1 };
+const surface = await walkingMap(worldRoutingJson), scope: DecisionScope = { characterId: 'Gate', mode: 'f2p', gameSessionId: 'gate', snapshotRevision: 1 };
 const tile = (p: WorldPoint) => `${p.x},${p.y},${p.plane}`;
 const places = new Map<string, WorldPoint>(allSteps.flatMap(s => s.mapLocation ? [[tile(s.mapLocation), s.mapLocation]] : []));
 const legs = new Map<string, Minutes | null>();

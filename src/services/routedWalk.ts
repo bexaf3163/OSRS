@@ -2,8 +2,9 @@
 // the shared route worker, so a teleport is not judged against a straight line through rivers and walls. The legs are
 // listed by running the options once with a recording walk; one search from the player and one from the target answer
 // them (walking is taken as the same both ways). A leg without a route keeps the straight line, which its option names.
+// A leg between two lands that no walk joins counts as NO_WALK, so a teleport across the water is not offered.
 import { requestWorldRoutes, WORLD_ROUTE_TARGET_LIMIT, type RouteBatch } from './worldRoutes';
-import { STAIRS_TILES_PER_FLOOR, type Point, type TravelInput } from '../domain/travel/travel';
+import { NO_WALK, STAIRS_TILES_PER_FLOOR, type Point, type TravelInput } from '../domain/travel/travel';
 import type { DecisionScope } from '../domain/planning/contracts';
 
 type Walk = NonNullable<TravelInput['walk']>;
@@ -15,7 +16,7 @@ function tilesOf(batch: RouteBatch | null, from: Point): Map<string, number> {
   batch?.targets.forEach((target, index) => {
     const route = batch.routes[index];
     const tiles = route?.status === 'ESTIMATED' ? route.tiles
-      : route?.nearest ? route.nearest.tiles + route.nearest.gap + STAIRS_TILES_PER_FLOOR * Math.abs(target.plane - from.plane) : null;
+      : route?.nearest ? route.nearest.tiles + route.nearest.gap + STAIRS_TILES_PER_FLOOR * Math.abs(target.plane - from.plane) : route?.apart ? NO_WALK : null;
     if (tiles !== null && tiles !== undefined) out.set(key(target), tiles);
   });
   return out;

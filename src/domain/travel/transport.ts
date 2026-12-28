@@ -5,7 +5,7 @@
 // The data has no game object or NPC ids for the transports (the wiki tables give names and tiles), so interactionId is 0 (unknown) and the NAME is what
 // the game highlights: the plugin already finds NPCs and objects by name. An id is added only where it is known.
 
-import { TILES_PER_SECOND, NET, TELEPORTS, TRANSPORT, effectiveTiles, shortOnHand, stopText, type Point, type PrepStop, type TravelOption } from './travel';
+import { NO_WALK, TILES_PER_SECOND, NET, TELEPORTS, TRANSPORT, effectiveTiles, shortOnHand, stopText, type Point, type PrepStop, type TravelOption } from './travel';
 import { canoeWindow, gliderWindow, listWindow, ringWindow, spellWindow, talkWindow } from './windows';
 
 /** A way shorter than walking by at least this many tiles (about half a minute of running) earns a tip. */
@@ -179,8 +179,8 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
   const state = transportStateOf(best);
   const prepare = preparationOf(best);
   const first = best.prepare?.stops[0];
-  const time = sec(saved);
-  const tail = `(saves ~${saved} tiles, about ${time})`;
+  const time = sec(saved), noWalk = walk.walkTiles >= NO_WALK;
+  const tail = noWalk ? '(no way there on foot)' : `(saves ~${saved} tiles, about ${time})`;
   const check = state === 'check' ? checkOf(best) : undefined;
   // On-the-spot steps with what is already on hand (wield a staff, charge the book with a card in the bag).
   const actions = [...new Set(best.needs.flatMap((n) => (n.action && n.ok === true ? [n.action] : [])))];
@@ -189,8 +189,8 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
   const id = best.id.replace(/-(prepare|acquire)$/, '');
   const finish = (r: Omit<RecommendedTransport, 'state' | 'summary' | 'savedTiles' | 'interactionId'>, use: string, name: string): RecommendedTransport => {
     const summary = state === 'prepare' && first
-      ? `${name} saves ~${time}: ${stopText(first)}${best.prepare!.stops.length > 1 ? `, then ${best.prepare!.stops.slice(1).map((s) => stopText(s)).join(', then ')}` : ''}`
-      : `${use} · saves ~${time}${doFirst}${check ? ` · ${check}` : ''}`;
+      ? `${name}${noWalk ? '' : ` saves ~${time}`}: ${stopText(first)}${best.prepare!.stops.length > 1 ? `, then ${best.prepare!.stops.slice(1).map((s) => stopText(s)).join(', then ')}` : ''}`
+      : `${use} · ${noWalk ? 'no way on foot' : `saves ~${time}`}${doFirst}${check ? ` · ${check}` : ''}`;
     return {
       ...r, interactionId: 0, state, summary, savedTiles: saved,
       ...(check ? { check } : {}),

@@ -94,9 +94,9 @@ The RuneLite BSD 2-Clause notice is included in `public/skill-icons/LICENSE.txt`
 
 The bundled item icons in `public/item-icons` are copies of the image URLs already referenced by the item catalog, downloaded from https://oldschool.runescape.wiki/ . They display the same game items when the app is offline. The artwork belongs to Jagex; caching these files does not change ownership. `src/data/authored/iconAssets.json` records each source URL.
 
-## Shortest Path collision topology subset
+## Walking map
 
-The limited mainland surface topology in `src/data/generated/worldRouting.json` is derived from the collision-map resource in [Skretzo/shortest-path](https://github.com/Skretzo/shortest-path/tree/375ce2c061df5c3961116dda6443f307df3223f1), revision `375ce2c061df5c3961116dda6443f307df3223f1`. Its manifest records the input SHA256, format and unsupported edges. This is movement topology, not game artwork, models or animation. Upstream repository license (retained verbatim):
+The walking bits in `src/data/generated/worldRouting.json` (can you step north, can you step east) are read from the map files of the installed game by `scripts/data/build-world-routing.py`. The map belongs to Jagex. No game artwork, model, name or animation is stored. The passages in that file (stiles, gates, bridges) are rows of the transport table of [Skretzo/shortest-path](https://github.com/Skretzo/shortest-path/tree/ede6ea3ada70bd5b19c54fa6c69afe6836ed0524). Upstream repository license (retained verbatim):
 
 ```text
 BSD 2-Clause License

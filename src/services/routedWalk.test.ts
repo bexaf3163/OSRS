@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { NO_WALK } from '../domain/travel/travel';
 import type { RouteBatch } from './worldRoutes';
 
 const request = vi.fn();
@@ -15,16 +16,16 @@ describe('real walks for the live travel advice', () => {
       return {
         scope, from: origin, targets,
         routes: targets.map((t) => t === island
-          ? { status: 'UNKNOWN', source: 'test', tiles: null, path: [], reason: 'water' }
-          : t.x === landing.x ? { status: 'UNKNOWN', source: 'test', tiles: null, path: [], reason: 'door', nearest: { tiles: 30, gap: 4 } }
-            : { status: 'ESTIMATED', source: 'test', tiles: 180, path: [], reason: 'route' }),
+          ? { status: 'UNKNOWN', source: 'test', tiles: null, reason: 'water', apart: true }
+          : t.x === landing.x ? { status: 'UNKNOWN', source: 'test', tiles: null, reason: 'door', nearest: { tiles: 30, gap: 4 } }
+            : { status: 'ESTIMATED', source: 'test', tiles: 180, reason: 'route' }),
       };
     });
     const walk = await routedWalk(scope, from, to, (w) => { w(from, to); w(landing, to); w(island, to); });
     expect(request).toHaveBeenCalledTimes(2);
     expect(walk(from, to)).toBe(180);
     expect(walk(landing, to)).toBe(34);
-    expect(walk(island, to)).toBeNull();
+    expect(walk(island, to)).toBe(NO_WALK); // no teleport to the other side of the water
     expect(walk(at(1, 1), at(2, 2))).toBeNull();
   });
 });
