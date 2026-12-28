@@ -16,7 +16,9 @@ import net.runelite.api.Skill;
  */
 abstract class Puzzle
 {
-	/** What the game shows: b a varbit, p a varp, l the level of a skill (since 2.325.0), c a value of the client (since 2.323.0); of a widget x and y its place, m its model, a its animation, r its turn, t its number, v 1 if seen. */
+	/**
+	 * What the game shows: b a varbit, p a varp, l the level of a skill (since 2.325.0), c a value of the client (since 2.323.0); of a widget x and y its place, m its model, a its animation, r its turn, t its number, g its picture, v 1 if seen. Since 2.329.0 t is also the
+	 * place of a single letter in the alphabet, and k the word the game picked: the told entry of the stage, then which of its words. */
 	interface Window
 	{
 		int MISSING = Integer.MIN_VALUE;
@@ -67,6 +69,8 @@ abstract class Puzzle
 					return new Gear(rest);
 				case "drag":
 					return new Drag(rest.split(" "));
+				case "code":
+					return new Code(rest.split(" "));
 				default:
 					return null;
 			}
@@ -205,7 +209,7 @@ abstract class Puzzle
 	/** "b3356!0 x511.9-x511.10<4 > 510.136; ...": the first line whose values all hold names the button. */
 	private static final class Rules extends Puzzle
 	{
-		private static final String VALUE = "([bcpxymartv])(\\d+(?:\\.\\d+)*)";
+		private static final String VALUE = "([bcpxymartvk])(\\d+(?:\\.\\d+)*)";
 		private static final Pattern CONDITION = Pattern.compile(VALUE + "(?:-" + VALUE + ")?([=!<>])(-?\\d+)");
 
 		private static final class Condition
@@ -214,13 +218,14 @@ abstract class Puzzle
 			private int[] id;
 			/** Taken from the first value; null for none. */
 			private int[] less;
+			private char lessKind;
 			private char test;
 			private int than;
 
 			boolean holds(Window w)
 			{
 				int a = w.read(kind, id);
-				int b = less == null ? 0 : w.read(kind, less);
+				int b = less == null ? 0 : w.read(lessKind, less);
 				if (a == Window.MISSING || b == Window.MISSING)
 				{
 					return false;
@@ -242,7 +247,7 @@ abstract class Puzzle
 				for (String part : p[0].split(" "))
 				{
 					Matcher m = CONDITION.matcher(part);
-					if (!m.matches() || (m.group(3) != null && !m.group(3).equals(m.group(1))))
+					if (!m.matches())
 					{
 						throw new IllegalArgumentException(part);
 					}
@@ -250,6 +255,7 @@ abstract class Puzzle
 					c.kind = m.group(1).charAt(0);
 					c.id = numbers(m.group(2), "\\.");
 					c.less = m.group(4) == null ? null : numbers(m.group(4), "\\.");
+					c.lessKind = c.less == null ? 0 : m.group(3).charAt(0);
 					c.test = m.group(5).charAt(0);
 					c.than = Integer.parseInt(m.group(6));
 					all.add(c);
@@ -348,7 +354,7 @@ abstract class Puzzle
 		Swap(String[] p)
 		{
 			number = numbers(p[0], ",");
-			turn = numbers(p[1], ",");
+			turn = "-".equals(p[1]) ? new int[number.length] : numbers(p[1], ",");
 			tile = numbers(p[2], "\\.");
 			if (number.length != turn.length)
 			{
@@ -379,7 +385,7 @@ abstract class Puzzle
 					wrong = i;
 					wants = n;
 				}
-				if (w.read('b', turn[i]) != 0)
+				if (turn[i] > 0 && w.read('b', turn[i]) != 0)
 				{
 					turned.add(shifted(tile, i));
 				}
@@ -416,6 +422,109 @@ abstract class Puzzle
 				}
 			}
 			return Collections.singletonList(button);
+		}
+	}
+
+	/**
+	 * Mastermind: "9481 9477 622.38 9 622.8 7 622.33 2264 2265 2244,2259,...": the varbit of the guesses made and of the first place, the row of the
+	 * first guess and the step to the next one, the button of the first place and its step, the button that tries the code, the picture of a right
+	 * place and of a wrong place, and the pictures of the symbols. Row children: the 4 symbols, then their 4 ticks.
+	 */
+	private static final class Code extends Puzzle
+	{
+		private static final int PLACES = 4;
+		private final int guesses;
+		private final int first;
+		private final int[] row;
+		private final int rowStep;
+		private final int[] button;
+		private final int buttonStep;
+		private final int[] go;
+		private final int right;
+		private final int near;
+		private final List<Integer> symbols;
+
+		Code(String[] p)
+		{
+			guesses = Integer.parseInt(p[0]);
+			first = Integer.parseInt(p[1]);
+			row = numbers(p[2], "\\.");
+			rowStep = Integer.parseInt(p[3]);
+			button = numbers(p[4], "\\.");
+			buttonStep = Integer.parseInt(p[5]);
+			go = numbers(p[6], "\\.");
+			right = Integer.parseInt(p[7]);
+			near = Integer.parseInt(p[8]);
+			symbols = Arrays.stream(numbers(p[9], ",")).boxed().collect(Collectors.toList());
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			List<int[]> tried = new ArrayList<>(), out = new ArrayList<>();
+			for (int i = 0; i < Math.min(8, w.read('b', guesses)); i++)
+			{
+				int[] at = shifted(row, i * rowStep), guess = new int[PLACES + 2];
+				for (int j = 0; j < PLACES; j++)
+				{
+					guess[j] = symbols.indexOf(w.read('g', at[0], at[1], j));
+					int tick = w.read('g', at[0], at[1], PLACES + j);
+					guess[PLACES] += tick == right ? 1 : 0;
+					guess[PLACES + 1] += tick == near ? 1 : 0;
+				}
+				if (Arrays.stream(guess).anyMatch(x -> x < 0))
+				{
+					return out; // the row is not drawn yet
+				}
+				tried.add(guess);
+			}
+			int[] next = next(tried, symbols.size());
+			for (int j = 0; next != null && j < PLACES; j++)
+			{
+				if (w.read('b', first + j) != next[j] + 1)
+				{
+					out.add(shifted(button, j * buttonStep));
+				}
+			}
+			return next == null || !out.isEmpty() ? out : Collections.singletonList(go);
+		}
+
+		/** The first code that fits every answer, two pairs at the start: at most 8 guesses. Null when nothing fits. */
+		private static int[] next(List<int[]> tried, int symbols)
+		{
+			for (int n = 0; n < Math.pow(symbols, PLACES); n++)
+			{
+				int[] code = tried.isEmpty() ? new int[] {0, 0, 1, 1} : new int[PLACES];
+				for (int j = PLACES - 1, rest = n; !tried.isEmpty() && j >= 0; j--, rest /= symbols)
+				{
+					code[j] = rest % symbols;
+				}
+				if (tried.stream().allMatch(g -> answers(code, g)))
+				{
+					return code;
+				}
+			}
+			return null;
+		}
+
+		private static boolean answers(int[] code, int[] guess)
+		{
+			int same = 0, both = 0;
+			int[] left = guess.clone();
+			for (int j = 0; j < PLACES; j++)
+			{
+				same += code[j] == guess[j] ? 1 : 0;
+				for (int k = 0; k < PLACES; k++)
+				{
+					if (left[k] == code[j])
+					{
+						left[k] = -1;
+						both++;
+						break;
+					}
+				}
+			}
+			return same == guess[PLACES] && both - same == guess[PLACES + 1];
 		}
 	}
 

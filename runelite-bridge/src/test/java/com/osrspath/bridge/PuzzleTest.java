@@ -2,6 +2,7 @@ package com.osrspath.bridge;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.junit.Test;
 
 /** What a puzzle window frames, by what it shows. */
@@ -198,6 +200,50 @@ public class PuzzleTest
 		assertEquals("838.4", framed(golem, s.set("b15166", 10)));
 	}
 
+	/** The rune door of The Fremennik Exiles: 9 guesses are allowed. */
+	@Test
+	public void theCodeOfSymbolsIsFoundInEightGuesses()
+	{
+		int[] pictures = {2244, 2259, 2260, 2261, 2262, 2263};
+		Puzzle door = Puzzle.parse("code 9481 9477 622.38 9 622.8 7 622.33 2264 2265 2244,2259,2260,2261,2262,2263");
+		for (int n = 0; n < 1296; n++)
+		{
+			int[] code = {n / 216, n / 36 % 6, n / 6 % 6, n % 6}, now = {-1, -1, -1, -1};
+			Screen s = new Screen();
+			int guesses = 0;
+			while (!Arrays.equals(code, now))
+			{
+				for (String todo = framed(door, s); !todo.equals("622.33"); todo = framed(door, s))
+				{
+					assertFalse("nothing to click for " + n, todo.isEmpty());
+					int place = (Integer.parseInt(todo.split(" ")[0].substring(4)) - 8) / 7;
+					now[place] = (now[place] + 1) % 6;
+					s.set("b" + (9477 + place), now[place] + 1);
+				}
+				int[] left = code.clone();
+				int right = 0, near = 0;
+				for (int j = 0; j < 4; j++)
+				{
+					s.set("g622." + (38 + 9 * guesses) + "." + j, pictures[now[j]]);
+					right += now[j] == code[j] ? 1 : 0;
+					int symbol = now[j], at = IntStream.range(0, 4).filter(k -> left[k] == symbol).findFirst().orElse(-1);
+					near += at < 0 ? 0 : 1;
+					if (at >= 0)
+					{
+						left[at] = -1;
+					}
+				}
+				for (int j = 0; j < near; j++)
+				{
+					s.set("g622." + (38 + 9 * guesses) + "." + (4 + j), j < right ? 2264 : 2265);
+				}
+				s.set("b9481", ++guesses);
+			}
+			assertTrue(n + " takes " + guesses, guesses <= 8);
+		}
+		assertEquals("a row that is not drawn yet", "", framed(door, new Screen().set("b9481", 1)));
+	}
+
 	@Test
 	public void aTextOfALaterPluginDrawsNothing()
 	{
@@ -319,6 +365,123 @@ public class PuzzleTest
 		}
 	}
 
+	@Test
+	public void theLettersOfAnOldLockAreSet() throws Exception
+	{
+		Puzzle door = ofLine("S9-70", "sirRenStep.pwEnterDoorCode");
+		int[] letters = {1, 1, 1, 1};
+		Screen s = new Screen().set("b666", 3);
+		String next = "";
+		for (int clicks = 0; clicks < 60 && !next.equals("285.56"); clicks++)
+		{
+			for (int i = 0; i < 4; i++)
+			{
+				s.set("t285." + (43 + i), letters[i]);
+			}
+			next = framed(door, s);
+			int button = Integer.parseInt(next.substring(4)) - 47;
+			if (button < 8)
+			{
+				letters[button / 2] = Math.floorMod(letters[button / 2] - 1 + (button % 2 == 0 ? -1 : 1), 26) + 1;
+			}
+		}
+		assertArrayEquals("RAIN", new int[] {18, 1, 9, 14}, letters);
+		assertEquals("no word yet", "", framed(door, s.set("b666", 0)));
+	}
+
+	@Test
+	public void theFluteGetsItsTune() throws Exception
+	{
+		Puzzle flute = ofLine("S9-125", "playSnakeCharm");
+		int[] notes = new int[8], fingers = {63, 62, 60, 56, 48, 32, 1};
+		int page = 3;
+		Screen s = new Screen().set("v282.20", 1);
+		for (int clicks = 0; clicks < 40; clicks++)
+		{
+			for (int i = 0; i < 8; i++)
+			{
+				s.set("b" + (1395 + i), i == page ? 0 : notes[i]); // the shown page is kept when it is left
+			}
+			String next = framed(flute, s.set("b1420", page).set("b1411", notes[page]).set("b1413", notes[page] >> 6));
+			int button = Integer.parseInt(next.substring(4));
+			if (button == 20)
+			{
+				break;
+			}
+			page += button == 21 ? 1 : button == 22 ? -1 : 0;
+			notes[page] = button == 11 ? notes[page] ^ 64 : button < 19 ? notes[page] & 64 | fingers[button - 12] : notes[page];
+		}
+		assertArrayEquals(new int[] {63, 56, 62, 60, 127, 32, 1, 48}, notes);
+	}
+
+	@Test
+	public void theDecoderTakesTheDigitsOfTheKey() throws Exception
+	{
+		Puzzle panel = ofLine("S9-122", "metalDoorSolver");
+		int[] models = {50567, 50542, 50540, 50557, 50562, 50555, 50568, 50566, 50575, 50553}, code = {9, 0, 4, 4};
+		Screen s = new Screen();
+		assertEquals("the key was not read", "", framed(panel, s.set("m903.25", models[0])));
+		for (int i = 0; i < 4; i++)
+		{
+			s.set("k0." + i, code[i] + 1);
+		}
+		assertEquals("a wrong digit goes back", "903.24", framed(panel, s.set("t903.26", 3)));
+		s.set("t903.26", Puzzle.Window.MISSING);
+		for (int entered = 0, dial = 7; entered < 4; )
+		{
+			String next = framed(panel, s.set("m903.25", models[dial]));
+			if (next.equals("903.23"))
+			{
+				assertEquals(code[entered], dial);
+				s.set("t903." + (26 + entered++), dial);
+				continue;
+			}
+			assertEquals("903.21", next);
+			dial = (dial + 1) % 10;
+		}
+		assertEquals("all 4 are in", "903.23", framed(panel, s));
+	}
+
+	@Test
+	public void theClockHandsTurnTheShortWay() throws Exception
+	{
+		Puzzle clock = ofLine("S9-165", "castleDrakan.solveWesternClockPW");
+		assertEquals("11 is 1 back from 12", "963.11", framed(clock, new Screen()));
+		assertEquals("963.10", framed(clock, new Screen().set("b15514", 7)));
+		assertEquals("the small hand is next", "963.15", framed(clock, new Screen().set("b15514", 11).set("b15513", 11)));
+		assertEquals("", framed(clock, new Screen().set("b15514", 11).set("b15513", 9)));
+	}
+
+	@Test
+	public void booksSwapPlacesWithoutTurns() throws Exception
+	{
+		Puzzle shelf = ofLine("S9-165", "castleDrakan.fmkGildedBookPuzzlePW");
+		Screen s = new Screen();
+		for (int i = 0; i < 8; i++)
+		{
+			s.set("b" + (15550 + i), i == 1 ? 6 : i == 5 ? 2 : i + 1);
+		}
+		assertEquals("962.5.1 962.5.5", framed(shelf, s));
+		assertEquals("", framed(shelf, s.set("b15551", 2).set("b15555", 6)));
+	}
+
+	@Test
+	public void toolsAndPipesGoToTheirParts() throws Exception
+	{
+		Puzzle cannon = ofLine("S7-08", "pwFixMulticannon"), pipes = ofLine("S9-41", "connectPipes"), gems = ofLine("S1-07", "pwSolveFireplacePuzzle");
+		Screen s = new Screen().set("v409.1", 1);
+		assertEquals("pliers", "409.2", framed(cannon, s));
+		assertEquals("safety switch", "409.7", framed(cannon, s.set("b2236", 1)));
+		assertEquals("hook", "409.3", framed(cannon, s.set("b2238", 1)));
+		assertEquals("gear", "409.9", framed(cannon, s.set("b2239", 1).set("b2235", 1)));
+		assertEquals("A", "262.41", framed(pipes, s));
+		assertEquals("A in hand goes to 3", "262.40", framed(pipes, s.set("p261", 1)));
+		assertEquals("then B", "262.42", framed(pipes, s.set("p261", 0).set("v262.22", 1)));
+		assertEquals("sapphire", "555.19", framed(gems, s));
+		assertEquals("zenyte after diamond", "555.11", framed(gems, s.set("b4057", 3)));
+		assertEquals("a wrong order", "", framed(gems, s.set("b4057", 2)));
+	}
+
 	/** Every puzzle the app sends is one this plugin reads. */
 	@Test
 	public void theAppsPuzzlesAreRead() throws Exception
@@ -331,7 +494,7 @@ public class PuzzleTest
 			assertTrue(m.group(1), Puzzle.parse(m.group(1)) != null);
 			found++;
 		}
-		assertTrue(found + " puzzles", found >= 42);
+		assertTrue(found + " puzzles", found >= 60);
 	}
 
 	@Test

@@ -148,6 +148,104 @@ def lock_arrows(*order):
     yield 'c1120>0 > 810.14'
 
 
+def letters(code, first, turns, enter, when=''):
+    """An old lock of 4 letters that all start at A: left goes back, right goes on. first is the first letter's text, turns the (left, right) buttons."""
+    window = first.split('.')[0]
+    texts = [f't{window}.{int(first.split(".")[1]) + i}' for i in range(4)]
+    goal = [ord(c) - 64 for c in code]
+    for text, letter, (left, right) in zip(texts, goal, turns):
+        yield f'{when}{text}!{letter} > {window}.{right if letter <= 14 else left}'
+    yield when + ' '.join(f'{t}={v}' for t, v in zip(texts, goal)) + f' > {window}.{enter}'
+
+
+def hand(var, goal, on, back, size=12):
+    """A clock hand turns the short way to its hour."""
+    turn = [0 if v == goal else on if (goal - v) % size < (v - goal) % size else back for v in range(size)]
+    for first, last, button in runs(turn):
+        if button:
+            yield f'{between(f"b{var}", first, last)} > 963.{button}'
+
+
+def flute():
+    """Ratcatchers: the 8 fingerings of the tune, one per page; note 5 is the low D an octave up. A page is right when it shows or has kept its note."""
+    keys = {63: 12, 62: 13, 60: 14, 56: 15, 48: 16, 32: 17, 1: 18}
+    for i, note in enumerate((63, 56, 62, 60, 127, 32, 1, 48)):
+        yield f'b{1395 + i}!{note} b1420<{i} > 282.21'
+        yield f'b{1395 + i}!{note} b1420>{i} > 282.22'
+        if note > 63:
+            yield f'b{1395 + i}!{note} b1420={i} b1413=0 > 282.11'
+        yield f'b{1395 + i}!{note} b1420={i} b1411!{note} > 282.{keys[note & 63]}'
+    yield 'v282.20=1 > 282.20'
+
+
+def switches():
+    """Animal Magnetism: of 9 switches only 2, 5 and 9 stay on. Each has a part that shows while it is on and one while it is off."""
+    on, off = (26, 28, 31, 34, 37, 40, 43, 46, 49), range(50, 59)
+    for i in range(9):
+        part = off[i] if i + 1 in (2, 5, 9) else on[i]
+        yield f'v480.{part}=1 > 480.{part}'
+
+
+def plumbing():
+    """Elemental Workshop II: pipes join A to 3, B to C and 1 to 2. A join shows its part; p261 is the end in the player's hand."""
+    joins = ((22, (1, 41), (6, 40)), (32, (2, 42), (3, 37)), (14, (4, 38), (5, 39)))
+    for joined, (a, first), (b, second) in joins:
+        yield f'v262.{joined}=0 p261={a} > 262.{second}'
+        yield f'v262.{joined}=0 p261={b} > 262.{first}'
+    for joined, (_, first), _ in joins:
+        yield f'v262.{joined}=0 > 262.{first}'
+
+
+def cannon():
+    """Dwarf Cannon: pliers on the safety switch, the hook on the spring, then the toothed tool on the gear."""
+    for fixed, held, tool, part in ((2238, 2236, 2, 7), (2239, 2237, 3, 8)):
+        yield f'b{fixed}=0 b{held}=1 > 409.{part}'
+        yield f'b{fixed}=0 > 409.{tool}'
+    yield 'b2235=1 > 409.9'
+    yield 'v409.1=1 > 409.1'
+
+
+def piano():
+    """Misthalin Mystery: D, E, A, D. A wrong key leaves the last note unset, and no key is framed until the tune starts over."""
+    return ['b4049=0 > 554.21', 'b4049=1 b4044=1 > 554.22', 'b4049=2 b4045=1 > 554.25', 'b4049=3 b4046=1 > 554.21']
+
+
+def gems():
+    """Misthalin Mystery: b4057 holds one bit for each switched gem, in the right order."""
+    return [f'b4057={2 ** i - 1} > 555.{gem}' for i, gem in enumerate((19, 3, 11, 23, 7, 15))]
+
+
+def decoder():
+    """The Curse of Arrav: k0 are the 4 digits + 1 that the code key gives, 903.25 the dial, 903.26 to 903.29 the digits entered."""
+    models = (50567, 50542, 50540, 50557, 50562, 50555, 50568, 50566, 50575, 50553)
+    for i in range(4):
+        yield f't903.{26 + i}-k0.{i}!-1 > 903.24'
+    yield 't903.29>-1 > 903.23'
+    for i in (3, 2, 1, 0):
+        before = f't903.{25 + i}>-1 ' if i else ''
+        for digit, model in enumerate(models):
+            yield f'{before}k0.{i}={digit + 1} m903.25!{model} > 903.21'
+        yield f'{before}k0.{i}>0 > 903.23'
+
+
+def keyword():
+    """The Heart of Darkness: k0 are the letters of the keyword, by their place in the told words. Dials turn on to their letter."""
+    words, dials = 'ADEILNOPRTW', ('LWABPEMDTR', 'APORILCETN', 'WERILANUTO', 'EIDAOWKNRU')
+    for i, dial in enumerate(dials):
+        for n, letter in enumerate(words):
+            if letter in dial:
+                yield f'k0.{i}={n + 1} c{1113 + i}!{dial.index(letter)} > 809.{4 + 7 * i}'
+    yield 'k0.0>0 > 809.5'
+
+
+def poem():
+    """The Heart of Darkness: k1 are the arrows of the poem, 1 up, 2 right, 3 down, 4 left."""
+    for i in range(4):
+        for arrow, button in enumerate((6, 9, 7, 8)):
+            yield f'c1120={i} k1.{i}={arrow + 1} > 810.{button}'
+    yield 'c1120=4 > 810.15'
+
+
 def spices():
     """Meat and Greet: the pad of the spice box, 2546. A dash is no number, so an empty place meets no rule."""
     code, keys = (2, 5, 4, 6), (2, 8, 6, 10)
@@ -179,6 +277,8 @@ def rules(lines):
 DT2, BLOOD_MOON = 'Desert Treasure II - The Fallen Empire', 'The Blood Moon Rises'
 GOLD_DOOR = 'grid 420 147.4 ' + '1' * 25 + ' 5'
 ORBS = 'text 218.3 Charge Water Orb|Charge Air Orb|Charge Earth Orb|Charge Fire Orb'
+OLD_LOCK = ((47, 48), (49, 50), (51, 52), (53, 54))
+JESTER = rules(f'k0.0={i + 1} > 506.{button}' for i, button in enumerate((5, 9, 12, 15, 18, 21, 24)))
 PUZZLES = {
     ("Icthlarin's Little Helper", 'solveDoorPuzzle'): GOLD_DOOR,
     ("Icthlarin's Little Helper", 'solvePuzzleAgain'): GOLD_DOOR,
@@ -195,6 +295,31 @@ PUZZLES = {
     ('Cold War', 'emoteAtPenguinInLumbridge'): rules(emotes()),
     ('Cold War', 'emoteAtPenguinOutpost'): rules(emotes()),
     ("Olaf's Quest", 'doPuzzle'): rules(skulls()),
+    # Mastermind of 6 runes: the variables, rows, buttons and pictures of window 622.
+    ('The Fremennik Exiles', 'solvePuzzle'): 'code 9481 9477 622.38 9 622.8 7 622.33 2264 2265 2244,2259,2260,2261,2262,2263',
+    ('Animal Magnetism', 'translateNotes'): rules(switches()),
+    ('Elemental Workshop II', 'connectPipes'): rules(plumbing()),
+    ('Dwarf Cannon', 'pwFixMulticannon'): rules(cannon()),
+    ('Misthalin Mystery', 'pwPlayPiano'): rules(piano()),
+    ('Misthalin Mystery', 'pwSolveFireplacePuzzle'): rules(gems()),
+    ('Ratcatchers', 'clickSnakeCharm'): rules(flute()),
+    ('Ratcatchers', 'playSnakeCharm'): rules(flute()),
+    ('Tribal Totem', 'solvePassword'): rules(letters('KURT', '369.12', ((60, 72), (73, 74), (75, 76), (77, 78)), 59)),
+    ('The Fremennik Trials', 'inputLife'): rules(letters('LIFE', '298.43', OLD_LOCK, 56)),
+    ('Recruitment Drive', 'sirRenStep.pwEnterDoorCode'): rules(
+        line for i, code in enumerate(('TIME', 'FISH', 'RAIN', 'BITE', 'MEAT', 'LAST'))
+        for line in letters(code, '285.43', OLD_LOCK, 56, f'b666={i + 1} ')),
+    # b325 counts the digits entered.
+    ('The Feud', 'crackTheSafe'): rules(f'b325={i} > 330.{digit + 2}' for i, digit in enumerate((1, 1, 2, 3, 5, 8))),
+    ('The Curse of Arrav', 'metalDoorSolver'): rules(decoder()),
+    ('The Heart of Darkness', 'openKeywordChestSouthWest'): rules(keyword()),
+    ('The Heart of Darkness', 'inputArrows'): rules(poem()),
+    (BLOOD_MOON, 'castleDrakan.solveWesternClockPW'): rules([*hand(15514, 11, 10, 11), *hand(15513, 9, 14, 15)]),
+    (BLOOD_MOON, 'castleDrakan.solveEasternClockPW'): rules([*hand(15517, 0, 10, 11), *hand(15515, 4, 14, 15)]),
+    (BLOOD_MOON, 'castleDrakan.fmkGildedBookPuzzlePW'): 'swap 15550,15551,15552,15553,15554,15555,15556,15557 - 962.5.0',
+    # k0.0 is the act Mawnis called last: talk, dance, juggle, skip, pie, jig, bow.
+    ('The Fremennik Isles', 'performForMawnis'): JESTER,
+    ('The Fremennik Isles', 'performForMawnisAgain'): JESTER,
     ('Sins of the Father', 'doDoorPuzzle'): 'sums 665.19 665.26 665.32.0',
     ('Scrambled!', 'puzzleSolver'): 'jigsaw 922.0 922.7 ' + ' '.join(EGG.split()),
     # The picture of the emote's button, or the variable that chooses one.

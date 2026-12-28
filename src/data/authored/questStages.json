@@ -153368,6 +153368,9 @@
    ]
   },
   "S9-111": {
+   "told": [
+    {"say": "the act that Mawnis calls above his head", "vars": [{"said": "Mawnis Burowgar|", "names": ["Talk", "Dance", "Juggle", "Skip", "Pie", "Jig", "Bow"]}], "words": ["", "talk", "dance", "juggle", "skip", "pie", "jig", "bow"]}
+   ],
     "encounters": [{ "foe": "Ice troll female", "throughLine": "killTrolls" }],
    "var": [
     "varbit",
@@ -153772,7 +153775,7 @@
        }
       },
       {
-       "t": "Mawnis calls the next act above his head: talk, dance, juggle, skip, pie, jig or bow. Click its button in the panel each time, until the scene ends.",
+       "t": "Click the act that Mawnis calls above his head in the panel: talk, dance, juggle, skip, pie, jig or bow. Go on until the scene ends.",
        "s": "Click the act that Mawnis calls above his head",
        "k": "performForMawnis"
       }
@@ -153857,7 +153860,7 @@
        }
       },
       {
-       "t": "Mawnis calls the next act above his head: talk, dance, juggle, skip, pie, jig or bow. Click its button in the panel each time, until the scene ends.",
+       "t": "Click the act that Mawnis calls above his head in the panel: talk, dance, juggle, skip, pie, jig or bow. Go on until the scene ends.",
        "s": "Click the act that Mawnis calls above his head",
        "k": "performForMawnis"
       }
@@ -154852,7 +154855,7 @@
        }
       },
       {
-       "t": "Mawnis calls the next act above his head: talk, dance, juggle, skip, pie, jig or bow. Click its button in the panel each time, until the scene ends.",
+       "t": "Click the act that Mawnis calls above his head in the panel: talk, dance, juggle, skip, pie, jig or bow. Go on until the scene ends.",
        "s": "Click the act that Mawnis calls above his head",
        "k": "performForMawnisAgain"
       }
@@ -215255,8 +215258,8 @@
        }
       },
       {
-       "t": "Attempt to open the door and solve the puzzle. It's Mastermind, where a red tick means you have one of the correct runes in the wrong position, and a green tick means a correct rune in the correct position.",
-       "s": "Solve the Mastermind rune puzzle on the cave door.",
+       "t": "Open the cave door and find its code of 4 runes. A green tick is a right rune in its place, a red tick a right rune in a wrong place. In the game, click each framed rune until its frame goes, then Go.",
+       "s": "Find the 4 runes of the cave door",
        "k": "solvePuzzle",
        "at": [
         2465,

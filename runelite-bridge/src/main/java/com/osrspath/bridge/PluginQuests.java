@@ -49,6 +49,14 @@ final class PluginQuests
 		return n == null ? -1 : n;
 	}
 
+	/** The place of the n-th word the game picked in a told entry of the current stage; -1 when it is not known. */
+	int told(int entry, int n)
+	{
+		TargetStages.Stage stage = stageOf(plugin.target);
+		List<QuestTold> told = stage == null ? null : stage.getTold();
+		return told == null || entry >= told.size() || n >= told.get(entry).getVars().size() ? -1 : read(told.get(entry).getVars().get(n));
+	}
+
 	/** An NPC's line may tell how many more he needs: no variable counts Traiborn's bones (Demon Slayer). */
 	void heard(String line)
 	{

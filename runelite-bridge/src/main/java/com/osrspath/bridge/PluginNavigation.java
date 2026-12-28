@@ -227,7 +227,7 @@ final class PluginNavigation
 		if (windowMoved)
 		{
 			windowMoved = false;
-			PuzzleWindow window = new PuzzleWindow(plugin.client);
+			PuzzleWindow window = new PuzzleWindow(plugin.client, plugin.quests::told);
 			PrepPlan prep = plugin.snapshot.prep;
 			PrepEnvelope.DecisionRef.First first = plugin.snapshot.first();
 			List<int[]> shown = new ArrayList<>(puzzle == null ? lineButtons : puzzle.buttons(window));

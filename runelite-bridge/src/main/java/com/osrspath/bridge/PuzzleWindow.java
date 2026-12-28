@@ -1,5 +1,6 @@
 package com.osrspath.bridge;
 
+import java.util.function.IntBinaryOperator;
 import lombok.RequiredArgsConstructor;
 import net.runelite.api.Client;
 import net.runelite.api.Skill;
@@ -10,6 +11,8 @@ import net.runelite.api.widgets.Widget;
 final class PuzzleWindow implements Puzzle.Window
 {
 	private final Client client;
+	/** The place of a word the game picked, by the told entry of the stage and which of its words; below 1 when it is not known. */
+	private final IntBinaryOperator told;
 
 	/** group.child, and the number in its list. */
 	static Widget widget(Client client, int... id)
@@ -28,6 +31,10 @@ final class PuzzleWindow implements Puzzle.Window
 		if (kind == 'l')
 		{
 			return client.getRealSkillLevel(Skill.values()[id[0]]);
+		}
+		if (kind == 'k')
+		{
+			return told.applyAsInt(id[0], id[1]);
 		}
 		if (kind == 'b' || kind == 'p')
 		{
@@ -54,9 +61,11 @@ final class PuzzleWindow implements Puzzle.Window
 				return w.getAnimationId();
 			case 'r':
 				return w.getRotationY();
+			case 'g':
+				return w.getSpriteId();
 			default:
 				String text = w.getText();
-				return text != null && text.matches("\\d{1,6}") ? Integer.parseInt(text) : MISSING;
+				return text == null ? MISSING : text.matches("\\d{1,6}") ? Integer.parseInt(text) : text.matches("[A-Z]") ? text.charAt(0) - 'A' + 1 : MISSING;
 		}
 	}
 

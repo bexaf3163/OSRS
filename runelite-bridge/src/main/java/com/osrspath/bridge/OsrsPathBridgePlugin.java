@@ -25,6 +25,7 @@ import net.runelite.api.TileObject;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.ActorDeath;
 import net.runelite.api.events.ChatMessage;
+import net.runelite.api.events.OverheadTextChanged;
 import net.runelite.api.events.PostMenuSort;
 import net.runelite.api.events.DecorativeObjectDespawned;
 import net.runelite.api.events.DecorativeObjectSpawned;
@@ -790,6 +791,16 @@ public class OsrsPathBridgePlugin extends Plugin implements BridgeServer.Listene
 	public void onChatMessage(ChatMessage e)
 	{
 		player.onChatMessage(e);
+	}
+
+	/** An order above an NPC's head counts like his dialogue line (the jester scene of The Fremennik Isles). */
+	@Subscribe
+	public void onOverheadTextChanged(OverheadTextChanged e)
+	{
+		if (e.getActor() instanceof NPC)
+		{
+			quests.heard(e.getActor().getName() + "|" + e.getOverheadText());
+		}
 	}
 
 	@Subscribe
