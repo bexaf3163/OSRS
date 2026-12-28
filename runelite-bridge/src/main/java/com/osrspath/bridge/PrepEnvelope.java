@@ -70,6 +70,9 @@ public class PrepEnvelope
 			/** How the money method goes, in order; null for an item to fetch. */
 			private java.util.List<String> steps;
 			private Clicks clicks;
+			/** What to click in the window the work opens (app 2.324.0+), see {@link Puzzle}; null for none. */
+			private String window;
+			private transient Puzzle puzzle;
 		}
 
 		String prepare()
@@ -85,6 +88,10 @@ public class PrepEnvelope
 			if (quests != null && (quests.size() > MAX_QUESTS || quests.entrySet().stream().anyMatch(q -> ActiveTarget.tooLong(q.getKey()) || QuestCount.Var.bad(q.getValue()))))
 			{
 				return "invalid quest variables";
+			}
+			if (first != null)
+			{
+				first.puzzle = Puzzle.of(first.window);
 			}
 			if (first != null && (title == null || first.stepId == null || ActiveTarget.tooLong(first.stepId) || ActiveTarget.tooLong(first.why)
 				|| (first.place != null && first.place.problem() != null) || (first.clicks != null && first.clicks.prepare() != null)

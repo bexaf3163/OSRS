@@ -2,7 +2,7 @@ import { methodById } from './methods';
 import { GRAND_EXCHANGE } from './plan';
 import type { FundingMethod, Place } from './types';
 
-export type Work = Pick<FundingMethod, 'guide' | 'clicks'> & { spot?: Place };
+export type Work = Pick<FundingMethod, 'guide' | 'clicks'> & Partial<Pick<FundingMethod, 'family' | 'outputs'>> & { spot?: Place };
 /** Coins the planner finds outside the catalogue (planning/earn.ts), by their source. */
 const OTHER_WORK: Record<string, Work> = {
   grave: { guide: [

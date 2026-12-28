@@ -198,7 +198,7 @@ public class ActiveTarget
 			}
 		}
 		npcNameSet = names(npcNames);
-		puzzle = window == null ? null : Puzzle.parse(window);
+		puzzle = Puzzle.of(window);
 		objectNameSet = names(objectNames);
 		itemNameSet = names(highlightItems);
 		// The target and item of the "use" action are highlighted like everything else from the step.

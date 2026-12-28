@@ -31,6 +31,12 @@ abstract class Puzzle
 	/** The buttons to frame: group.child, a number in its list, or a spot in a widget as x, y, width and height. */
 	abstract List<int[]> buttons(Window w);
 
+	/** The same for a field the app may leave out. */
+	static Puzzle of(String g)
+	{
+		return g == null ? null : parse(g);
+	}
+
 	/** null for a text this plugin cannot read. */
 	static Puzzle parse(String g)
 	{

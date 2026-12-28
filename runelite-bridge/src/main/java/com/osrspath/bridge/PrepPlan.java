@@ -237,16 +237,6 @@ public class PrepPlan
 				&& (buy == null || buy.size() <= MAX_BUYS && buy.stream().allMatch(b -> b != null && b.valid()));
 		}
 
-		Puzzle puzzle()
-		{
-			if (puzzle == null && window != null)
-			{
-				puzzle = Puzzle.parse(window);
-				window = null;
-			}
-			return puzzle;
-		}
-
 		/** The purchases listed in this kind of window: the exchange's at the exchange, a shop's at the shop the arrow leads to. */
 		List<String> buysFor(boolean exchange)
 		{
@@ -400,6 +390,10 @@ public class PrepPlan
 		{
 			// A verdict the plugin cannot read is left out; the plan itself still stands.
 			readiness = null;
+		}
+		if (recommendedTransport != null)
+		{
+			recommendedTransport.puzzle = Puzzle.of(recommendedTransport.window);
 		}
 		if (recommendedTransport != null && !recommendedTransport.valid())
 		{

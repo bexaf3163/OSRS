@@ -226,11 +226,13 @@ final class PluginNavigation
 			windowMoved = false;
 			PuzzleWindow window = new PuzzleWindow(plugin.client);
 			PrepPlan prep = plugin.snapshot.prep;
-			Puzzle travel = prep != null && prep.hasTransport() ? prep.getRecommendedTransport().puzzle() : null;
-			Puzzle work = plugin.target == null ? null : plugin.target.getPuzzle();
+			PrepEnvelope.DecisionRef.First first = plugin.snapshot.first();
 			List<int[]> shown = new ArrayList<>(puzzle == null ? lineButtons : puzzle.buttons(window));
-			shown.addAll(travel == null ? java.util.Collections.emptyList() : travel.buttons(window));
-			shown.addAll(work == null ? java.util.Collections.emptyList() : work.buttons(window));
+			for (Puzzle p : new Puzzle[] {prep != null && prep.hasTransport() ? prep.getRecommendedTransport().getPuzzle() : null,
+				first == null ? null : first.getPuzzle(), plugin.target == null ? null : plugin.target.getPuzzle()})
+			{
+				shown.addAll(p == null ? java.util.Collections.emptyList() : p.buttons(window));
+			}
 			int[] skill = plugin.client.getWidget(InterfaceID.Xpreward.UNIVERSE) == null ? null : rewardSkill();
 			if (skill != null)
 			{

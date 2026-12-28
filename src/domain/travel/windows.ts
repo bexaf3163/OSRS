@@ -1,4 +1,4 @@
-// What to click in the open window of a transport, as a text for the plugin's Puzzle.java (plugin 2.324.0 and later).
+// What to click in the open window of a transport or a craft, as a text for the plugin's Puzzle.java (plugin 2.324.0 and later).
 import { TRANSPORT } from './network';
 
 const W = TRANSPORT.windows;
@@ -26,4 +26,6 @@ export const gliderWindow = (station: string | undefined) => rules(click(W.glide
 export const canoeWindow = (type: string, to: string) => rules([...click(W.canoeTypes[type]), ...click(W.canoe[to])]);
 /** The row with this name in a list of places: spirit trees, ships, quetzals, the options of a ring or necklace. */
 export const listWindow = (to: string) => `text ${W.lists} ${W.names[to] ?? to}`;
+/** One of these products or spells in the "make" window, the anvil, gold and silver jewellery or the spellbook. */
+export const makeWindow = (names: string) => `make 270.14,312.0,446.0,6.4,218.3 ${names}`;
 export const spellWindow = (spell: string) => `text 218.3 ${spell}`;

@@ -63,6 +63,8 @@ describe('the state snapshot for the game (protocol 6)', () => {
     const earn = firstAction({ ...act, kind: 'EARN', destination: undefined }, 'S1-05', methodOf(['funding:hill-giants']))!;
     expect(earn.clicks).toEqual({ npcs: ['Hill Giant'] });
     expect(earn.place).toMatchObject({ label: 'Hill Giants, Edgeville Dungeon' });
+    expect(earn.window).toBeUndefined();
+    expect(firstAction({ ...act, kind: 'EARN' }, 'S1-05', methodOf(['funding:smelt-steel-bars']))!.window).toMatch(/^make .* Steel bar$/);
     expect(earn.steps!.length).toBeGreaterThan(2);
     expect(firstAction({ ...act, kind: 'EARN', destination: undefined }, 'S1-05', methodOf(['heldProducts']))).toMatchObject({ place: { label: 'Grand Exchange' }, steps: [expect.stringContaining('sell')] });
   });
