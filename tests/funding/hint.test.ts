@@ -28,7 +28,7 @@ describe('the funding line for the game says what the app says', () => {
   it('names what the work clicks only while the work goes on, so the game outlines it', () => {
     const { plan, snap } = running();
     const view = viewOf(plan, snap);
-    expect(fundingHintPayload(plan, { ...view, kind: 'perform' }, 'Tester')!.clicks).toEqual({ npcs: ['Cow'] });
+    expect(fundingHintPayload(plan, { ...view, kind: 'perform' }, 'Tester')!.clicks).toEqual({ npcs: ['Cow'], loot: ['Cowhide'] });
     expect(fundingHintPayload(plan, { ...view, kind: 'travel' }, 'Tester')).not.toHaveProperty('clicks');
   });
 
