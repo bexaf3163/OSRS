@@ -1,6 +1,6 @@
 {
   "source": "OSRS Wiki Slayer master assignment tables and Slayer training task summary (melee XP an hour), scripts/data/build-slayer.ts",
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-28",
   "masters": {
     "sl-mazchna": {
       "name": "Mazchna",
@@ -2413,5 +2413,2837 @@
       15000,
       15000
     ]
+  },
+  "tasks": {
+    "Aberrant Spectres": {
+      "places": [
+        {
+          "label": "Stronghold Slayer Cave",
+          "x": 2458,
+          "y": 9780,
+          "plane": 0,
+          "npcs": [
+            "Aberrant spectre"
+          ],
+          "level": 96
+        },
+        {
+          "label": "Slayer Tower",
+          "x": 3428,
+          "y": 3543,
+          "plane": 1,
+          "npcs": [
+            "Aberrant spectre"
+          ],
+          "level": 96,
+          "quests": [
+            "Priest in Peril"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1621,
+          "y": 10004,
+          "plane": 0,
+          "npcs": [
+            "Deviant spectre"
+          ],
+          "level": 169
+        }
+      ],
+      "items": [
+        [
+          "Nose peg",
+          "Slayer helmet",
+          "Slayer helmet (i)"
+        ]
+      ]
+    },
+    "Abyssal Demons": {
+      "places": [
+        {
+          "label": "Slayer Tower",
+          "x": 3436,
+          "y": 9964,
+          "plane": 0,
+          "npcs": [
+            "Abyssal demon"
+          ],
+          "level": 124,
+          "quests": [
+            "Priest in Peril"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1673,
+          "y": 10084,
+          "plane": 0,
+          "npcs": [
+            "Abyssal demon"
+          ],
+          "level": 124
+        }
+      ]
+    },
+    "Ankou": {
+      "places": [
+        {
+          "label": "Stronghold Slayer Cave",
+          "x": 2475,
+          "y": 9798,
+          "plane": 0,
+          "npcs": [
+            "Ankou"
+          ],
+          "level": 75
+        },
+        {
+          "label": "Stronghold of Security",
+          "x": 1970,
+          "y": 4934,
+          "plane": 0,
+          "npcs": [
+            "Ankou"
+          ],
+          "level": 82
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1643,
+          "y": 9996,
+          "plane": 0,
+          "npcs": [
+            "Ankou"
+          ],
+          "level": 95
+        }
+      ]
+    },
+    "Araxytes": {
+      "places": [
+        {
+          "label": "Morytania Spider Cave",
+          "x": 3681,
+          "y": 9853,
+          "plane": 0,
+          "npcs": [
+            "Araxyte"
+          ],
+          "level": 146,
+          "quests": [
+            "Priest in Peril"
+          ]
+        }
+      ]
+    },
+    "Banshees": {
+      "places": [
+        {
+          "label": "Slayer Tower",
+          "x": 3433,
+          "y": 3552,
+          "plane": 0,
+          "npcs": [
+            "Banshee"
+          ],
+          "level": 23,
+          "quests": [
+            "Priest in Peril"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1620,
+          "y": 9992,
+          "plane": 0,
+          "npcs": [
+            "Twisted Banshee"
+          ],
+          "level": 89
+        }
+      ],
+      "items": [
+        [
+          "Earmuffs",
+          "Slayer helmet",
+          "Slayer helmet (i)"
+        ]
+      ]
+    },
+    "Basilisks": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2742,
+          "y": 10008,
+          "plane": 0,
+          "npcs": [
+            "Basilisk"
+          ],
+          "level": 61
+        },
+        {
+          "label": "Jormungand's Prison",
+          "x": 2434,
+          "y": 10387,
+          "plane": 0,
+          "npcs": [
+            "Basilisk",
+            "Basilisk Knight"
+          ],
+          "level": 204,
+          "quests": [
+            "The Fremennik Exiles"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Mirror shield",
+          "V's shield"
+        ]
+      ]
+    },
+    "Bats": {
+      "places": [
+        {
+          "label": "Silvarea",
+          "x": 3364,
+          "y": 3489,
+          "plane": 0,
+          "npcs": [
+            "Bat"
+          ],
+          "level": 6
+        },
+        {
+          "label": "Taverley Dungeon",
+          "x": 2919,
+          "y": 9831,
+          "plane": 0,
+          "npcs": [
+            "Giant bat"
+          ],
+          "level": 27,
+          "skills": {
+            "agility": 70
+          }
+        }
+      ]
+    },
+    "Bears": {
+      "places": [
+        {
+          "label": "Ardougne",
+          "x": 2708,
+          "y": 3336,
+          "plane": 0,
+          "npcs": [
+            "Grizzly bear"
+          ],
+          "level": 21
+        },
+        {
+          "label": "Rellekka",
+          "x": 2721,
+          "y": 3641,
+          "plane": 0,
+          "npcs": [
+            "Grizzly bear",
+            "Bear Cub"
+          ],
+          "level": 15
+        }
+      ]
+    },
+    "Birds": {
+      "places": [
+        {
+          "label": "Lumbridge",
+          "x": 3178,
+          "y": 3295,
+          "plane": 0,
+          "npcs": [
+            "Chicken",
+            "Duckling"
+          ],
+          "level": 1
+        }
+      ]
+    },
+    "Black Demons": {
+      "places": [
+        {
+          "label": "Chasm of Fire",
+          "x": 1441,
+          "y": 10086,
+          "plane": 0,
+          "npcs": [
+            "Black demon"
+          ],
+          "level": 172
+        },
+        {
+          "label": "Taverley Dungeon",
+          "x": 2853,
+          "y": 9786,
+          "plane": 0,
+          "npcs": [
+            "Black demon"
+          ],
+          "level": 172,
+          "skills": {
+            "agility": 70
+          }
+        },
+        {
+          "label": "Brimhaven Dungeon",
+          "x": 2703,
+          "y": 9483,
+          "plane": 0,
+          "npcs": [
+            "Black demon"
+          ],
+          "level": 172,
+          "skills": {
+            "woodcutting": 10
+          },
+          "items": [
+            [
+              "Bronze axe",
+              "Iron axe",
+              "Steel axe",
+              "Black axe",
+              "Mithril axe",
+              "Adamant axe",
+              "Rune axe",
+              "Dragon axe"
+            ]
+          ],
+          "note": "Saniboch asks 875 coins at the entrance."
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1718,
+          "y": 10086,
+          "plane": 0,
+          "npcs": [
+            "Black demon",
+            "Skotizo"
+          ],
+          "level": 178
+        }
+      ]
+    },
+    "Black Dragons": {
+      "places": [
+        {
+          "label": "Taverley Dungeon",
+          "x": 2785,
+          "y": 9631,
+          "plane": 0,
+          "npcs": [
+            "Black dragon"
+          ],
+          "level": 227,
+          "skills": {
+            "agility": 70
+          }
+        },
+        {
+          "label": "Corsair Cove Dungeon",
+          "x": 1942,
+          "y": 8967,
+          "plane": 0,
+          "npcs": [
+            "Black dragon"
+          ],
+          "level": 227,
+          "quests": [
+            "The Corsair Curse"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1617,
+          "y": 10091,
+          "plane": 0,
+          "npcs": [
+            "Brutal black dragon"
+          ],
+          "level": 318
+        }
+      ],
+      "items": [
+        [
+          "Anti-dragon shield",
+          "Dragonfire shield",
+          "Dragonfire ward"
+        ]
+      ]
+    },
+    "Bloodveld": {
+      "places": [
+        {
+          "label": "Stronghold Slayer Cave",
+          "x": 2465,
+          "y": 9830,
+          "plane": 0,
+          "npcs": [
+            "Bloodveld"
+          ],
+          "level": 76
+        },
+        {
+          "label": "Slayer Tower",
+          "x": 3412,
+          "y": 9935,
+          "plane": 0,
+          "npcs": [
+            "Bloodveld"
+          ],
+          "level": 76,
+          "quests": [
+            "Priest in Peril"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1672,
+          "y": 10071,
+          "plane": 0,
+          "npcs": [
+            "Mutated Bloodveld"
+          ],
+          "level": 123
+        },
+        {
+          "label": "God Wars Dungeon",
+          "x": 2894,
+          "y": 5350,
+          "plane": 0,
+          "npcs": [
+            "Bloodveld"
+          ],
+          "level": 81,
+          "quests": [
+            "Troll Stronghold"
+          ],
+          "skills": {
+            "strength": 60
+          },
+          "items": [
+            [
+              "Climbing boots"
+            ]
+          ],
+          "note": "The first visit needs a rope."
+        },
+        {
+          "label": "Iorwerth Dungeon",
+          "x": 3239,
+          "y": 12433,
+          "plane": 0,
+          "npcs": [
+            "Mutated Bloodveld"
+          ],
+          "level": 123,
+          "quests": [
+            "Song of the Elves"
+          ]
+        },
+        {
+          "label": "Meiyerditch Laboratories",
+          "x": 3594,
+          "y": 9742,
+          "plane": 0,
+          "npcs": [
+            "Bloodveld",
+            "Mutated Bloodveld"
+          ],
+          "level": 123,
+          "quests": [
+            "Sins of the Father"
+          ]
+        }
+      ]
+    },
+    "Blue Dragons": {
+      "places": [
+        {
+          "label": "Taverley Dungeon",
+          "x": 2904,
+          "y": 9796,
+          "plane": 0,
+          "npcs": [
+            "Blue dragon",
+            "Baby blue dragon"
+          ],
+          "level": 48,
+          "skills": {
+            "agility": 70
+          }
+        },
+        {
+          "label": "Isle of Souls Dungeon",
+          "x": 2122,
+          "y": 9300,
+          "plane": 0,
+          "npcs": [
+            "Blue dragon",
+            "Baby blue dragon"
+          ],
+          "level": 111
+        },
+        {
+          "label": "Corsair Cove Dungeon",
+          "x": 1928,
+          "y": 8973,
+          "plane": 1,
+          "npcs": [
+            "Blue dragon",
+            "Baby blue dragon"
+          ],
+          "level": 111,
+          "quests": [
+            "The Corsair Curse"
+          ]
+        },
+        {
+          "label": "Ruins of Tapoyauik",
+          "x": 1588,
+          "y": 9611,
+          "plane": 0,
+          "npcs": [
+            "Blue dragon",
+            "Baby blue dragon",
+            "Brutal blue dragon"
+          ],
+          "level": 111,
+          "quests": [
+            "The Heart of Darkness"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1629,
+          "y": 10071,
+          "plane": 0,
+          "npcs": [
+            "Brutal blue dragon"
+          ],
+          "level": 271
+        }
+      ],
+      "items": [
+        [
+          "Anti-dragon shield",
+          "Dragonfire shield",
+          "Dragonfire ward"
+        ]
+      ]
+    },
+    "Brine Rats": {
+      "places": [
+        {
+          "label": "Brine Rat Cavern",
+          "x": 2705,
+          "y": 10133,
+          "plane": 0,
+          "npcs": [
+            "Brine rat"
+          ],
+          "level": 70,
+          "quests": [
+            "Olaf's Quest"
+          ],
+          "items": [
+            [
+              "Spade"
+            ]
+          ]
+        }
+      ]
+    },
+    "Catablepon": {
+      "places": [
+        {
+          "label": "Stronghold of Security",
+          "x": 1938,
+          "y": 5042,
+          "plane": 0,
+          "npcs": [
+            "Catablepon"
+          ],
+          "level": 68
+        }
+      ]
+    },
+    "Cave Bugs": {
+      "places": [
+        {
+          "label": "Lumbridge Swamp Caves",
+          "x": 3191,
+          "y": 9571,
+          "plane": 0,
+          "npcs": [
+            "Cave bug"
+          ],
+          "level": 6,
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ],
+          "note": "The first visit needs a rope."
+        },
+        {
+          "label": "Dorgesh-Kaan South Dungeon",
+          "x": 2717,
+          "y": 5222,
+          "plane": 0,
+          "npcs": [
+            "Cave bug"
+          ],
+          "level": 6,
+          "quests": [
+            "Death to the Dorgeshuun"
+          ],
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ]
+        }
+      ]
+    },
+    "Cave Crawlers": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2787,
+          "y": 9996,
+          "plane": 0,
+          "npcs": [
+            "Cave crawler"
+          ],
+          "level": 23
+        },
+        {
+          "label": "Lumbridge Swamp Caves",
+          "x": 3189,
+          "y": 9574,
+          "plane": 0,
+          "npcs": [
+            "Cave crawler"
+          ],
+          "level": 23,
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ],
+          "note": "The first visit needs a rope."
+        }
+      ]
+    },
+    "Cave Horrors": {
+      "places": [
+        {
+          "label": "Mos Le'Harmless Cave",
+          "x": 3764,
+          "y": 9424,
+          "plane": 0,
+          "npcs": [
+            "Cave horror"
+          ],
+          "level": 80,
+          "quests": [
+            "Cabin Fever"
+          ],
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Witchwood icon",
+          "Slayer helmet",
+          "Slayer helmet (i)"
+        ]
+      ]
+    },
+    "Cave Kraken": {
+      "places": [
+        {
+          "label": "Kraken Cove",
+          "x": 2274,
+          "y": 10009,
+          "plane": 0,
+          "npcs": [
+            "Kraken"
+          ],
+          "level": 127
+        }
+      ]
+    },
+    "Cave Slimes": {
+      "places": [
+        {
+          "label": "Lumbridge Swamp Caves",
+          "x": 3178,
+          "y": 9548,
+          "plane": 0,
+          "npcs": [
+            "Cave slime"
+          ],
+          "level": 23,
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ],
+          "note": "The first visit needs a rope."
+        },
+        {
+          "label": "Dorgesh-Kaan South Dungeon",
+          "x": 2700,
+          "y": 5235,
+          "plane": 0,
+          "npcs": [
+            "Cave slime"
+          ],
+          "level": 23,
+          "quests": [
+            "Death to the Dorgeshuun"
+          ],
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ]
+        }
+      ]
+    },
+    "Cockatrice": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2791,
+          "y": 10036,
+          "plane": 0,
+          "npcs": [
+            "Cockatrice"
+          ],
+          "level": 37
+        }
+      ],
+      "items": [
+        [
+          "Mirror shield",
+          "V's shield"
+        ]
+      ]
+    },
+    "Cows": {
+      "places": [
+        {
+          "label": "Lumbridge cow field",
+          "x": 3255,
+          "y": 3278,
+          "plane": 0,
+          "npcs": [
+            "Cow",
+            "Cow calf",
+            "Brutus"
+          ],
+          "level": 2
+        }
+      ]
+    },
+    "Crabs": {
+      "places": [
+        {
+          "label": "Rellekka",
+          "x": 2687,
+          "y": 3724,
+          "plane": 0,
+          "npcs": [
+            "Rock Crab"
+          ],
+          "level": 13
+        },
+        {
+          "label": "Hosidius",
+          "x": 1750,
+          "y": 3470,
+          "plane": 0,
+          "npcs": [
+            "Sand Crab"
+          ],
+          "level": 15
+        }
+      ]
+    },
+    "Crawling Hands": {
+      "places": [
+        {
+          "label": "Slayer Tower",
+          "x": 3424,
+          "y": 3558,
+          "plane": 0,
+          "npcs": [
+            "Crawling Hand"
+          ],
+          "level": 8,
+          "quests": [
+            "Priest in Peril"
+          ]
+        }
+      ]
+    },
+    "Crocodiles": {
+      "places": [
+        {
+          "label": "Pollnivneach",
+          "x": 3347,
+          "y": 2927,
+          "plane": 0,
+          "npcs": [
+            "Crocodile"
+          ],
+          "level": 63
+        }
+      ]
+    },
+    "Dagannoth": {
+      "places": [
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1666,
+          "y": 9997,
+          "plane": 0,
+          "npcs": [
+            "Dagannoth"
+          ],
+          "level": 74
+        },
+        {
+          "label": "Lighthouse",
+          "x": 2522,
+          "y": 10023,
+          "plane": 0,
+          "npcs": [
+            "Dagannoth"
+          ],
+          "level": 74,
+          "quests": [
+            "Horror from the Deep"
+          ]
+        },
+        {
+          "label": "Jormungand's Prison",
+          "x": 2443,
+          "y": 10436,
+          "plane": 0,
+          "npcs": [
+            "Dagannoth"
+          ],
+          "level": 74,
+          "quests": [
+            "The Fremennik Exiles"
+          ]
+        }
+      ]
+    },
+    "Dark Beasts": {
+      "places": [
+        {
+          "label": "Mourner Tunnels",
+          "x": 2000,
+          "y": 4645,
+          "plane": 0,
+          "npcs": [
+            "Dark beast"
+          ],
+          "level": 182,
+          "quests": [
+            "Mourning's End Part II"
+          ]
+        },
+        {
+          "label": "Iorwerth Dungeon",
+          "x": 3219,
+          "y": 12391,
+          "plane": 0,
+          "npcs": [
+            "Dark beast"
+          ],
+          "level": 182,
+          "quests": [
+            "Song of the Elves"
+          ]
+        }
+      ]
+    },
+    "Dogs": {
+      "places": [
+        {
+          "label": "McGrubor's Wood",
+          "x": 2645,
+          "y": 3488,
+          "plane": 0,
+          "npcs": [
+            "Guard dog"
+          ],
+          "level": 44
+        },
+        {
+          "label": "Brimhaven Dungeon",
+          "x": 2672,
+          "y": 9515,
+          "plane": 0,
+          "npcs": [
+            "Wild dog"
+          ],
+          "level": 63,
+          "skills": {
+            "woodcutting": 10
+          },
+          "items": [
+            [
+              "Bronze axe",
+              "Iron axe",
+              "Steel axe",
+              "Black axe",
+              "Mithril axe",
+              "Adamant axe",
+              "Rune axe",
+              "Dragon axe"
+            ]
+          ],
+          "note": "Saniboch asks 875 coins at the entrance."
+        }
+      ]
+    },
+    "Drakes": {
+      "places": [
+        {
+          "label": "Karuulm Slayer Dungeon",
+          "x": 1167,
+          "y": 10201,
+          "plane": 0,
+          "npcs": [
+            "Drake"
+          ],
+          "level": 192,
+          "items": [
+            [
+              "Boots of stone",
+              "Boots of brimstone",
+              "Granite boots"
+            ]
+          ]
+        }
+      ]
+    },
+    "Dust Devils": {
+      "places": [
+        {
+          "label": "Smoke Dungeon",
+          "x": 3218,
+          "y": 9373,
+          "plane": 0,
+          "npcs": [
+            "Dust devil"
+          ],
+          "level": 93,
+          "quests": [
+            "Desert Treasure I"
+          ],
+          "items": [
+            [
+              "Facemask",
+              "Slayer helmet",
+              "Slayer helmet (i)"
+            ]
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1713,
+          "y": 10020,
+          "plane": 0,
+          "npcs": [
+            "Dust devil"
+          ],
+          "level": 110
+        }
+      ],
+      "items": [
+        [
+          "Facemask",
+          "Slayer helmet",
+          "Slayer helmet (i)"
+        ]
+      ]
+    },
+    "Dwarves": {
+      "places": [
+        {
+          "label": "Dwarven Mine",
+          "x": 3017,
+          "y": 9819,
+          "plane": 0,
+          "npcs": [
+            "Dwarf",
+            "Guard",
+            "Dwarf gang member"
+          ],
+          "level": 10
+        }
+      ]
+    },
+    "Elves": {
+      "places": [
+        {
+          "label": "Iorwerth Camp",
+          "x": 2197,
+          "y": 3251,
+          "plane": 0,
+          "npcs": [
+            "Iorwerth Warrior",
+            "Iorwerth Archer"
+          ],
+          "level": 108,
+          "quests": [
+            "Regicide"
+          ]
+        },
+        {
+          "label": "Iorwerth Dungeon",
+          "x": 3187,
+          "y": 12407,
+          "plane": 0,
+          "npcs": [
+            "Iorwerth Warrior"
+          ],
+          "level": 108,
+          "quests": [
+            "Song of the Elves"
+          ]
+        }
+      ]
+    },
+    "Fever Spiders": {
+      "places": [
+        {
+          "label": "Braindeath Island",
+          "x": 2146,
+          "y": 5098,
+          "plane": 0,
+          "npcs": [
+            "Fever spider"
+          ],
+          "level": 49,
+          "quests": [
+            "Rum Deal"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Slayer gloves"
+        ]
+      ]
+    },
+    "Fire Giants": {
+      "places": [
+        {
+          "label": "Stronghold Slayer Cave",
+          "x": 2400,
+          "y": 9777,
+          "plane": 0,
+          "npcs": [
+            "Fire giant"
+          ],
+          "level": 86
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1629,
+          "y": 10056,
+          "plane": 0,
+          "npcs": [
+            "Fire giant"
+          ],
+          "level": 104
+        },
+        {
+          "label": "Waterfall Dungeon",
+          "x": 2575,
+          "y": 9891,
+          "plane": 0,
+          "npcs": [
+            "Fire giant"
+          ],
+          "level": 86,
+          "quests": [
+            "Waterfall Quest"
+          ],
+          "items": [
+            [
+              "Rope"
+            ]
+          ]
+        },
+        {
+          "label": "Brimhaven Dungeon",
+          "x": 2664,
+          "y": 9482,
+          "plane": 0,
+          "npcs": [
+            "Fire giant"
+          ],
+          "level": 86,
+          "skills": {
+            "woodcutting": 10
+          },
+          "items": [
+            [
+              "Bronze axe",
+              "Iron axe",
+              "Steel axe",
+              "Black axe",
+              "Mithril axe",
+              "Adamant axe",
+              "Rune axe",
+              "Dragon axe"
+            ]
+          ],
+          "note": "Saniboch asks 875 coins at the entrance."
+        },
+        {
+          "label": "Karuulm Slayer Dungeon",
+          "x": 1137,
+          "y": 10269,
+          "plane": 0,
+          "npcs": [
+            "Fire giant"
+          ],
+          "level": 86,
+          "items": [
+            [
+              "Boots of stone",
+              "Boots of brimstone",
+              "Granite boots"
+            ]
+          ]
+        },
+        {
+          "label": "Isle of Souls Dungeon",
+          "x": 2119,
+          "y": 9327,
+          "plane": 0,
+          "npcs": [
+            "Fire giant"
+          ],
+          "level": 86
+        },
+        {
+          "label": "Giants' Den",
+          "x": 1455,
+          "y": 9902,
+          "plane": 0,
+          "npcs": [
+            "Fire giant"
+          ],
+          "level": 104
+        }
+      ]
+    },
+    "Flesh Crawlers": {
+      "places": [
+        {
+          "label": "Stronghold of Security",
+          "x": 1945,
+          "y": 5094,
+          "plane": 0,
+          "npcs": [
+            "Flesh Crawler"
+          ],
+          "level": 35
+        }
+      ]
+    },
+    "Fossil Island Wyverns": {
+      "places": [
+        {
+          "label": "Wyvern Cave",
+          "x": 3623,
+          "y": 10189,
+          "plane": 0,
+          "npcs": [
+            "Spitting Wyvern",
+            "Ancient Wyvern",
+            "Taloned Wyvern",
+            "Long-tailed Wyvern"
+          ],
+          "level": 139,
+          "quests": [
+            "Bone Voyage"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Elemental shield",
+          "Mind shield",
+          "Dragonfire shield",
+          "Dragonfire ward",
+          "Ancient wyvern shield"
+        ]
+      ]
+    },
+    "Gargoyles": {
+      "places": [
+        {
+          "label": "Slayer Tower",
+          "x": 3432,
+          "y": 9937,
+          "plane": 0,
+          "npcs": [
+            "Gargoyle"
+          ],
+          "level": 111,
+          "quests": [
+            "Priest in Peril"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Rock hammer",
+          "Granite hammer"
+        ]
+      ]
+    },
+    "Ghosts": {
+      "places": [
+        {
+          "label": "Stronghold of Security",
+          "x": 1972,
+          "y": 4936,
+          "plane": 0,
+          "npcs": [
+            "Ghost"
+          ],
+          "level": 76
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1687,
+          "y": 10060,
+          "plane": 0,
+          "npcs": [
+            "Ghost"
+          ],
+          "level": 19
+        }
+      ]
+    },
+    "Ghouls": {
+      "places": [
+        {
+          "label": "Slayer Tower",
+          "x": 3414,
+          "y": 3512,
+          "plane": 0,
+          "npcs": [
+            "Ghoul"
+          ],
+          "level": 42,
+          "quests": [
+            "Priest in Peril"
+          ]
+        }
+      ]
+    },
+    "Goblins": {
+      "places": [
+        {
+          "label": "Lumbridge",
+          "x": 3198,
+          "y": 3255,
+          "plane": 0,
+          "npcs": [
+            "Goblin"
+          ],
+          "level": 2
+        }
+      ]
+    },
+    "Greater Demons": {
+      "places": [
+        {
+          "label": "Chasm of Fire",
+          "x": 1375,
+          "y": 9992,
+          "plane": 0,
+          "npcs": [
+            "Greater demon"
+          ],
+          "level": 92
+        },
+        {
+          "label": "Isle of Souls Dungeon",
+          "x": 2165,
+          "y": 9333,
+          "plane": 0,
+          "npcs": [
+            "Greater demon"
+          ],
+          "level": 92
+        },
+        {
+          "label": "Brimhaven Dungeon",
+          "x": 2633,
+          "y": 9491,
+          "plane": 1,
+          "npcs": [
+            "Greater demon"
+          ],
+          "level": 92,
+          "skills": {
+            "woodcutting": 10
+          },
+          "items": [
+            [
+              "Bronze axe",
+              "Iron axe",
+              "Steel axe",
+              "Black axe",
+              "Mithril axe",
+              "Adamant axe",
+              "Rune axe",
+              "Dragon axe"
+            ]
+          ],
+          "note": "Saniboch asks 875 coins at the entrance."
+        },
+        {
+          "label": "Karuulm Slayer Dungeon",
+          "x": 1126,
+          "y": 10167,
+          "plane": 0,
+          "npcs": [
+            "Greater demon"
+          ],
+          "level": 92,
+          "items": [
+            [
+              "Boots of stone",
+              "Boots of brimstone",
+              "Granite boots"
+            ]
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1691,
+          "y": 10096,
+          "plane": 0,
+          "npcs": [
+            "Greater demon",
+            "Skotizo"
+          ],
+          "level": 100
+        }
+      ]
+    },
+    "Harpie Bug Swarms": {
+      "places": [
+        {
+          "label": "Tai Bwo Wannai",
+          "x": 2870,
+          "y": 3112,
+          "plane": 0,
+          "npcs": [
+            "Harpie Bug Swarm"
+          ],
+          "level": 46
+        }
+      ],
+      "items": [
+        [
+          "Unlit bug lantern",
+          "Lit bug lantern"
+        ]
+      ]
+    },
+    "Hellhounds": {
+      "places": [
+        {
+          "label": "Stronghold Slayer Cave",
+          "x": 2426,
+          "y": 9782,
+          "plane": 0,
+          "npcs": [
+            "Hellhound"
+          ],
+          "level": 122
+        },
+        {
+          "label": "Taverley Dungeon",
+          "x": 2861,
+          "y": 9837,
+          "plane": 0,
+          "npcs": [
+            "Hellhound"
+          ],
+          "level": 122,
+          "skills": {
+            "agility": 70
+          }
+        },
+        {
+          "label": "Karuulm Slayer Dungeon",
+          "x": 1196,
+          "y": 10262,
+          "plane": 0,
+          "npcs": [
+            "Hellhound"
+          ],
+          "level": 122,
+          "items": [
+            [
+              "Boots of stone",
+              "Boots of brimstone",
+              "Granite boots"
+            ]
+          ]
+        },
+        {
+          "label": "Witchaven Dungeon",
+          "x": 2740,
+          "y": 9688,
+          "plane": 0,
+          "npcs": [
+            "Hellhound"
+          ],
+          "level": 122
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1643,
+          "y": 10063,
+          "plane": 0,
+          "npcs": [
+            "Hellhound"
+          ],
+          "level": 122
+        }
+      ]
+    },
+    "Hill Giants": {
+      "places": [
+        {
+          "label": "Edgeville Dungeon",
+          "x": 3111,
+          "y": 9841,
+          "plane": 0,
+          "npcs": [
+            "Hill Giant"
+          ],
+          "level": 28
+        },
+        {
+          "label": "Giants' Den",
+          "x": 1436,
+          "y": 9883,
+          "plane": 0,
+          "npcs": [
+            "Hill Giant"
+          ],
+          "level": 28
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1650,
+          "y": 10038,
+          "plane": 0,
+          "npcs": [
+            "Hill Giant",
+            "Cyclops"
+          ],
+          "level": 28
+        }
+      ]
+    },
+    "Hobgoblins": {
+      "places": [
+        {
+          "label": "Hobgoblin Peninsula",
+          "x": 2909,
+          "y": 3282,
+          "plane": 0,
+          "npcs": [
+            "Hobgoblin"
+          ],
+          "level": 28
+        },
+        {
+          "label": "Asgarnian Ice Dungeon",
+          "x": 3010,
+          "y": 9593,
+          "plane": 0,
+          "npcs": [
+            "Hobgoblin"
+          ],
+          "level": 28
+        }
+      ]
+    },
+    "Hydras": {
+      "places": [
+        {
+          "label": "Karuulm Slayer Dungeon",
+          "x": 1311,
+          "y": 10246,
+          "plane": 0,
+          "npcs": [
+            "Hydra"
+          ],
+          "level": 194,
+          "items": [
+            [
+              "Boots of stone",
+              "Boots of brimstone",
+              "Granite boots"
+            ]
+          ]
+        }
+      ]
+    },
+    "Ice Giants": {
+      "places": [
+        {
+          "label": "Asgarnian Ice Dungeon",
+          "x": 2966,
+          "y": 9565,
+          "plane": 0,
+          "npcs": [
+            "Ice giant"
+          ],
+          "level": 53
+        }
+      ]
+    },
+    "Ice Warriors": {
+      "places": [
+        {
+          "label": "Asgarnian Ice Dungeon",
+          "x": 3053,
+          "y": 9576,
+          "plane": 0,
+          "npcs": [
+            "Ice warrior"
+          ],
+          "level": 57
+        }
+      ]
+    },
+    "Icefiends": {
+      "places": [
+        {
+          "label": "Ice Mountain",
+          "x": 3005,
+          "y": 3480,
+          "plane": 0,
+          "npcs": [
+            "Icefiend"
+          ],
+          "level": 13
+        }
+      ]
+    },
+    "Infernal Mages": {
+      "places": [
+        {
+          "label": "Slayer Tower",
+          "x": 3440,
+          "y": 3564,
+          "plane": 1,
+          "npcs": [
+            "Infernal Mage"
+          ],
+          "level": 66,
+          "quests": [
+            "Priest in Peril"
+          ]
+        }
+      ]
+    },
+    "Jellies": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2704,
+          "y": 10028,
+          "plane": 0,
+          "npcs": [
+            "Jelly"
+          ],
+          "level": 78
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1716,
+          "y": 10044,
+          "plane": 0,
+          "npcs": [
+            "Warped Jelly"
+          ],
+          "level": 112
+        },
+        {
+          "label": "Ruins of Tapoyauik",
+          "x": 1654,
+          "y": 9654,
+          "plane": 0,
+          "npcs": [
+            "Chilled jelly"
+          ],
+          "level": 112,
+          "quests": [
+            "The Heart of Darkness"
+          ]
+        }
+      ]
+    },
+    "Jungle Horrors": {
+      "places": [
+        {
+          "label": "Mos Le'Harmless",
+          "x": 3728,
+          "y": 3021,
+          "plane": 0,
+          "npcs": [
+            "Jungle horror"
+          ],
+          "level": 70,
+          "quests": [
+            "Cabin Fever"
+          ]
+        }
+      ]
+    },
+    "Kalphite": {
+      "places": [
+        {
+          "label": "Kalphite Cave",
+          "x": 3369,
+          "y": 9516,
+          "plane": 0,
+          "npcs": [
+            "Kalphite Worker",
+            "Kalphite Guardian",
+            "Kalphite Soldier"
+          ],
+          "level": 85
+        },
+        {
+          "label": "Kalphite Lair",
+          "x": 3205,
+          "y": 9510,
+          "plane": 0,
+          "npcs": [
+            "Kalphite Worker",
+            "Kalphite Guardian",
+            "Kalphite Soldier"
+          ],
+          "level": 28,
+          "items": [
+            [
+              "Rope"
+            ]
+          ]
+        }
+      ]
+    },
+    "Killerwatts": {
+      "places": [
+        {
+          "label": "Killerwatt plane",
+          "x": 2656,
+          "y": 5210,
+          "plane": 0,
+          "npcs": [
+            "Killerwatt"
+          ],
+          "level": 55,
+          "quests": [
+            "Ernest the Chicken"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Insulated boots"
+        ]
+      ]
+    },
+    "Kurask": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2705,
+          "y": 9969,
+          "plane": 0,
+          "npcs": [
+            "Kurask"
+          ],
+          "level": 106
+        },
+        {
+          "label": "Iorwerth Dungeon",
+          "x": 3225,
+          "y": 12367,
+          "plane": 0,
+          "npcs": [
+            "Kurask"
+          ],
+          "level": 106,
+          "quests": [
+            "Song of the Elves"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Leaf-bladed battleaxe",
+          "Leaf-bladed sword",
+          "Leaf-bladed spear",
+          "Broad arrows",
+          "Broad bolts"
+        ]
+      ]
+    },
+    "Lesser Demons": {
+      "places": [
+        {
+          "label": "Chasm of Fire",
+          "x": 1373,
+          "y": 10081,
+          "plane": 0,
+          "npcs": [
+            "Lesser demon"
+          ],
+          "level": 82
+        },
+        {
+          "label": "Taverley Dungeon",
+          "x": 2931,
+          "y": 9798,
+          "plane": 0,
+          "npcs": [
+            "Lesser demon"
+          ],
+          "level": 82,
+          "skills": {
+            "agility": 70
+          }
+        },
+        {
+          "label": "Isle of Souls Dungeon",
+          "x": 2152,
+          "y": 9332,
+          "plane": 0,
+          "npcs": [
+            "Lesser demon"
+          ],
+          "level": 82
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1716,
+          "y": 10067,
+          "plane": 0,
+          "npcs": [
+            "Lesser demon"
+          ],
+          "level": 87
+        }
+      ]
+    },
+    "Lesser Nagua": {
+      "places": [
+        {
+          "label": "Neypotzli",
+          "x": 1359,
+          "y": 9567,
+          "plane": 0,
+          "npcs": [
+            "Sulphur Nagua"
+          ],
+          "level": 98,
+          "quests": [
+            "Perilous Moons"
+          ]
+        },
+        {
+          "label": "Ruins of Tapoyauik",
+          "x": 1638,
+          "y": 9630,
+          "plane": 0,
+          "npcs": [
+            "Frost Nagua"
+          ],
+          "level": 104,
+          "quests": [
+            "The Heart of Darkness"
+          ]
+        }
+      ]
+    },
+    "Lizards": {
+      "places": [
+        {
+          "label": "Shantay Pass",
+          "x": 3414,
+          "y": 3032,
+          "plane": 0,
+          "npcs": [
+            "Desert Lizard"
+          ],
+          "level": 24
+        }
+      ],
+      "items": [
+        [
+          "Ice cooler"
+        ]
+      ],
+      "per": 1
+    },
+    "Metal Dragons": {
+      "places": [
+        {
+          "label": "Brimhaven Dungeon",
+          "x": 2724,
+          "y": 9435,
+          "plane": 0,
+          "npcs": [
+            "Bronze dragon",
+            "Steel dragon",
+            "Iron dragon"
+          ],
+          "level": 189,
+          "skills": {
+            "woodcutting": 10
+          },
+          "items": [
+            [
+              "Bronze axe",
+              "Iron axe",
+              "Steel axe",
+              "Black axe",
+              "Mithril axe",
+              "Adamant axe",
+              "Rune axe",
+              "Dragon axe"
+            ]
+          ],
+          "note": "Saniboch asks 875 coins at the entrance."
+        },
+        {
+          "label": "Isle of Souls Dungeon",
+          "x": 2153,
+          "y": 9290,
+          "plane": 0,
+          "npcs": [
+            "Iron dragon"
+          ],
+          "level": 189
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1645,
+          "y": 10095,
+          "plane": 0,
+          "npcs": [
+            "Bronze dragon",
+            "Steel dragon",
+            "Iron dragon"
+          ],
+          "level": 143
+        },
+        {
+          "label": "Lithkren Vault",
+          "x": 1581,
+          "y": 5072,
+          "plane": 0,
+          "npcs": [
+            "Rune dragon",
+            "Adamant dragon"
+          ],
+          "level": 380,
+          "quests": [
+            "Dragon Slayer II"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Anti-dragon shield",
+          "Dragonfire shield",
+          "Dragonfire ward"
+        ]
+      ]
+    },
+    "Minotaurs": {
+      "places": [
+        {
+          "label": "Stronghold of Security",
+          "x": 1900,
+          "y": 5210,
+          "plane": 0,
+          "npcs": [
+            "Minotaur"
+          ],
+          "level": 27
+        }
+      ]
+    },
+    "Mogres": {
+      "places": [
+        {
+          "label": "Mudskipper Point",
+          "x": 2996,
+          "y": 3106,
+          "plane": 0,
+          "npcs": [
+            "Mogre"
+          ],
+          "level": 60,
+          "quests": [
+            "Skippy and the Mogres"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Fishing explosive"
+        ]
+      ],
+      "per": 1
+    },
+    "Molanisks": {
+      "places": [
+        {
+          "label": "Dorgesh-Kaan South Dungeon",
+          "x": 2732,
+          "y": 5221,
+          "plane": 0,
+          "npcs": [
+            "Molanisk"
+          ],
+          "level": 51,
+          "quests": [
+            "Death to the Dorgeshuun"
+          ],
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Slayer bell"
+        ]
+      ]
+    },
+    "Monkeys": {
+      "places": [
+        {
+          "label": "Karamja",
+          "x": 2953,
+          "y": 2965,
+          "plane": 0,
+          "npcs": [
+            "Monkey"
+          ],
+          "level": 3
+        }
+      ]
+    },
+    "Moss Giants": {
+      "places": [
+        {
+          "label": "Varrock Sewers",
+          "x": 3158,
+          "y": 9895,
+          "plane": 0,
+          "npcs": [
+            "Moss giant",
+            "Bryophyta"
+          ],
+          "level": 42
+        },
+        {
+          "label": "Brimhaven Dungeon",
+          "x": 2659,
+          "y": 9548,
+          "plane": 0,
+          "npcs": [
+            "Moss giant"
+          ],
+          "level": 42,
+          "skills": {
+            "woodcutting": 10
+          },
+          "items": [
+            [
+              "Bronze axe",
+              "Iron axe",
+              "Steel axe",
+              "Black axe",
+              "Mithril axe",
+              "Adamant axe",
+              "Rune axe",
+              "Dragon axe"
+            ]
+          ],
+          "note": "Saniboch asks 875 coins at the entrance."
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1686,
+          "y": 10030,
+          "plane": 0,
+          "npcs": [
+            "Moss giant"
+          ],
+          "level": 42
+        }
+      ]
+    },
+    "Mutated Zygomites": {
+      "places": [
+        {
+          "label": "Zanaris",
+          "x": 2412,
+          "y": 4470,
+          "plane": 0,
+          "npcs": [
+            "Zygomite"
+          ],
+          "level": 74,
+          "quests": [
+            "Lost City"
+          ]
+        },
+        {
+          "label": "Fossil Island",
+          "x": 3689,
+          "y": 3857,
+          "plane": 0,
+          "npcs": [
+            "Ancient Zygomite"
+          ],
+          "level": 109,
+          "quests": [
+            "Bone Voyage"
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Fungicide spray 10",
+          "Fungicide spray"
+        ]
+      ],
+      "per": 10
+    },
+    "Nechryael": {
+      "places": [
+        {
+          "label": "Slayer Tower",
+          "x": 3413,
+          "y": 9965,
+          "plane": 0,
+          "npcs": [
+            "Nechryael"
+          ],
+          "level": 115,
+          "quests": [
+            "Priest in Peril"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1704,
+          "y": 10081,
+          "plane": 0,
+          "npcs": [
+            "Greater Nechryael"
+          ],
+          "level": 200
+        },
+        {
+          "label": "Iorwerth Dungeon",
+          "x": 3223,
+          "y": 12427,
+          "plane": 0,
+          "npcs": [
+            "Greater Nechryael"
+          ],
+          "level": 200,
+          "quests": [
+            "Song of the Elves"
+          ]
+        }
+      ]
+    },
+    "Ogres": {
+      "places": [
+        {
+          "label": "Corsair Cove Dungeon",
+          "x": 1977,
+          "y": 9023,
+          "plane": 0,
+          "npcs": [
+            "Ogress Shaman",
+            "Ogress Warrior"
+          ],
+          "level": 82,
+          "quests": [
+            "The Corsair Curse"
+          ]
+        },
+        {
+          "label": "Yanille",
+          "x": 2503,
+          "y": 3095,
+          "plane": 0,
+          "npcs": [
+            "Ogre"
+          ],
+          "level": 53
+        }
+      ]
+    },
+    "Otherworldly Beings": {
+      "places": [
+        {
+          "label": "Zanaris",
+          "x": 2381,
+          "y": 4425,
+          "plane": 0,
+          "npcs": [
+            "Otherworldly being"
+          ],
+          "level": 64,
+          "quests": [
+            "Lost City"
+          ]
+        }
+      ]
+    },
+    "Pyrefiends": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2761,
+          "y": 10003,
+          "plane": 0,
+          "npcs": [
+            "Pyrefiend"
+          ],
+          "level": 43
+        },
+        {
+          "label": "Smoke Dungeon",
+          "x": 3279,
+          "y": 9377,
+          "plane": 0,
+          "npcs": [
+            "Pyrefiend"
+          ],
+          "level": 43,
+          "quests": [
+            "Desert Treasure I"
+          ],
+          "items": [
+            [
+              "Facemask",
+              "Slayer helmet",
+              "Slayer helmet (i)"
+            ]
+          ]
+        }
+      ]
+    },
+    "Rats": {
+      "places": [
+        {
+          "label": "Varrock Sewers",
+          "x": 3244,
+          "y": 9875,
+          "plane": 0,
+          "npcs": [
+            "Rat",
+            "Giant rat",
+            "Scurrius"
+          ],
+          "level": 1
+        }
+      ]
+    },
+    "Rockslugs": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2798,
+          "y": 10018,
+          "plane": 0,
+          "npcs": [
+            "Rockslug"
+          ],
+          "level": 29
+        },
+        {
+          "label": "Lumbridge Swamp Caves",
+          "x": 3225,
+          "y": 9577,
+          "plane": 0,
+          "npcs": [
+            "Rockslug"
+          ],
+          "level": 29,
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ],
+          "note": "The first visit needs a rope."
+        }
+      ],
+      "items": [
+        [
+          "Bag of salt"
+        ]
+      ],
+      "per": 1
+    },
+    "Scabarites": {
+      "places": [
+        {
+          "label": "Sophanem Dungeon",
+          "x": 2388,
+          "y": 4255,
+          "plane": 0,
+          "npcs": [
+            "Locust rider",
+            "Scarab Mage"
+          ],
+          "level": 98,
+          "quests": [
+            "Contact!"
+          ],
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ]
+        }
+      ]
+    },
+    "Scorpions": {
+      "places": [
+        {
+          "label": "Al Kharid mine",
+          "x": 3298,
+          "y": 3299,
+          "plane": 0,
+          "npcs": [
+            "Scorpion"
+          ],
+          "level": 14
+        },
+        {
+          "label": "Dwarven Mine",
+          "x": 3047,
+          "y": 9784,
+          "plane": 0,
+          "npcs": [
+            "Scorpion",
+            "King Scorpion"
+          ],
+          "level": 14
+        }
+      ]
+    },
+    "Sea Snakes": {
+      "places": [
+        {
+          "label": "Miscellania and Etceteria dungeon",
+          "x": 2597,
+          "y": 10263,
+          "plane": 0,
+          "npcs": [
+            "Sea Snake Hatchling",
+            "Sea Snake Young"
+          ],
+          "level": 90,
+          "quests": [
+            "Royal Trouble"
+          ]
+        }
+      ]
+    },
+    "Shades": {
+      "places": [
+        {
+          "label": "Mort'ton",
+          "x": 3493,
+          "y": 3293,
+          "plane": 0,
+          "npcs": [
+            "Loar Shade"
+          ],
+          "level": 40,
+          "quests": [
+            "Nature Spirit"
+          ]
+        },
+        {
+          "label": "Catacombs of Kourend",
+          "x": 1605,
+          "y": 10032,
+          "plane": 0,
+          "npcs": [
+            "Shade"
+          ],
+          "level": 140
+        }
+      ]
+    },
+    "Shadow Warriors": {
+      "places": [
+        {
+          "label": "Legends' Guild",
+          "x": 2703,
+          "y": 9770,
+          "plane": 0,
+          "npcs": [
+            "Shadow warrior"
+          ],
+          "level": 48,
+          "quests": [
+            "Legends' Quest"
+          ]
+        }
+      ]
+    },
+    "Skeletal Wyverns": {
+      "places": [
+        {
+          "label": "Asgarnian Ice Dungeon",
+          "x": 3066,
+          "y": 9562,
+          "plane": 0,
+          "npcs": [
+            "Skeletal Wyvern"
+          ],
+          "level": 140
+        }
+      ],
+      "items": [
+        [
+          "Elemental shield",
+          "Mind shield",
+          "Dragonfire shield",
+          "Dragonfire ward",
+          "Ancient wyvern shield"
+        ]
+      ]
+    },
+    "Skeletons": {
+      "places": [
+        {
+          "label": "Crandor and Karamja Dungeon",
+          "x": 2844,
+          "y": 9628,
+          "plane": 0,
+          "npcs": [
+            "Skeleton"
+          ],
+          "level": 22
+        },
+        {
+          "label": "Edgeville Dungeon",
+          "x": 3121,
+          "y": 9908,
+          "plane": 0,
+          "npcs": [
+            "Skeleton"
+          ],
+          "level": 21
+        },
+        {
+          "label": "Stronghold of Security",
+          "x": 1981,
+          "y": 4914,
+          "plane": 0,
+          "npcs": [
+            "Skeleton"
+          ],
+          "level": 60
+        }
+      ]
+    },
+    "Smoke Devils": {
+      "places": [
+        {
+          "label": "Smoke Devil Dungeon",
+          "x": 2391,
+          "y": 9443,
+          "plane": 0,
+          "npcs": [
+            "Smoke devil"
+          ],
+          "level": 160,
+          "items": [
+            [
+              "Facemask",
+              "Slayer helmet",
+              "Slayer helmet (i)"
+            ]
+          ]
+        }
+      ],
+      "items": [
+        [
+          "Facemask",
+          "Slayer helmet",
+          "Slayer helmet (i)"
+        ]
+      ]
+    },
+    "Spiders": {
+      "places": [
+        {
+          "label": "Varrock Sewers",
+          "x": 3178,
+          "y": 9888,
+          "plane": 0,
+          "npcs": [
+            "Giant spider",
+            "Deadly red spider",
+            "Spider"
+          ],
+          "level": 34
+        },
+        {
+          "label": "Stronghold of Security",
+          "x": 1962,
+          "y": 5017,
+          "plane": 0,
+          "npcs": [
+            "Giant spider",
+            "Spider"
+          ],
+          "level": 50
+        }
+      ]
+    },
+    "Spiritual Creatures": {
+      "places": [
+        {
+          "label": "God Wars Dungeon",
+          "x": 2873,
+          "y": 5218,
+          "plane": 0,
+          "npcs": [
+            "Spiritual mage",
+            "Spiritual Mage",
+            "Spiritual ranger",
+            "Spiritual warrior",
+            "Spiritual Warrior"
+          ],
+          "level": 158,
+          "quests": [
+            "Troll Stronghold"
+          ],
+          "skills": {
+            "strength": 60
+          },
+          "items": [
+            [
+              "Climbing boots"
+            ]
+          ],
+          "note": "The first visit needs a rope."
+        }
+      ]
+    },
+    "Suqahs": {
+      "places": [
+        {
+          "label": "Lunar Isle",
+          "x": 2133,
+          "y": 3942,
+          "plane": 0,
+          "npcs": [
+            "Suqah"
+          ],
+          "level": 111,
+          "quests": [
+            "Lunar Diplomacy"
+          ],
+          "items": [
+            [
+              "Seal of passage"
+            ]
+          ]
+        }
+      ]
+    },
+    "Terror Dogs": {
+      "places": [
+        {
+          "label": "Tarn's Lair",
+          "x": 3178,
+          "y": 4616,
+          "plane": 0,
+          "npcs": [
+            "Terror dog"
+          ],
+          "level": 100,
+          "quests": [
+            "Haunted Mine"
+          ]
+        }
+      ]
+    },
+    "Trolls": {
+      "places": [
+        {
+          "label": "Mount Quidamortem",
+          "x": 1228,
+          "y": 3500,
+          "plane": 0,
+          "npcs": [
+            "Mountain troll"
+          ],
+          "level": 69
+        },
+        {
+          "label": "Death Plateau",
+          "x": 2867,
+          "y": 3595,
+          "plane": 0,
+          "npcs": [
+            "Mountain troll",
+            "Kraka",
+            "Stick",
+            "Rock",
+            "Pee Hat",
+            "Thrower Troll"
+          ],
+          "level": 69,
+          "quests": [
+            "Death Plateau"
+          ],
+          "items": [
+            [
+              "Climbing boots"
+            ]
+          ]
+        },
+        {
+          "label": "Troll Stronghold",
+          "x": 2903,
+          "y": 10133,
+          "plane": 0,
+          "npcs": [
+            "Mountain troll",
+            "Troll general",
+            "Arrg",
+            "Twig",
+            "Berry"
+          ],
+          "level": 69,
+          "quests": [
+            "Troll Stronghold"
+          ],
+          "items": [
+            [
+              "Climbing boots"
+            ]
+          ]
+        }
+      ]
+    },
+    "Turoth": {
+      "places": [
+        {
+          "label": "Fremennik Slayer Dungeon",
+          "x": 2721,
+          "y": 10003,
+          "plane": 0,
+          "npcs": [
+            "Turoth"
+          ],
+          "level": 83
+        }
+      ],
+      "items": [
+        [
+          "Leaf-bladed battleaxe",
+          "Leaf-bladed sword",
+          "Leaf-bladed spear",
+          "Broad arrows",
+          "Broad bolts"
+        ]
+      ]
+    },
+    "Vampyres": {
+      "places": [
+        {
+          "label": "Haunted Woods",
+          "x": 3617,
+          "y": 3477,
+          "plane": 0,
+          "npcs": [
+            "Feral Vampyre"
+          ],
+          "level": 61,
+          "quests": [
+            "Priest in Peril"
+          ]
+        },
+        {
+          "label": "Darkmeyer",
+          "x": 3605,
+          "y": 3360,
+          "plane": 0,
+          "npcs": [
+            "Vyrewatch",
+            "Vampyre Juvinate",
+            "Vampyre Juvenile",
+            "Vyrewatch Sentinel"
+          ],
+          "level": 151,
+          "quests": [
+            "Sins of the Father"
+          ]
+        }
+      ]
+    },
+    "Wall Beasts": {
+      "places": [
+        {
+          "label": "Lumbridge Swamp Caves",
+          "x": 3198,
+          "y": 9572,
+          "plane": 0,
+          "npcs": [
+            "Wall beast"
+          ],
+          "level": 49,
+          "items": [
+            [
+              "Bullseye lantern",
+              "Oil lantern",
+              "Candle lantern",
+              "Lit torch",
+              "Lit candle"
+            ]
+          ],
+          "note": "The first visit needs a rope."
+        }
+      ],
+      "items": [
+        [
+          "Spiny helmet",
+          "Slayer helmet",
+          "Slayer helmet (i)"
+        ]
+      ]
+    },
+    "Waterfiends": {
+      "places": [
+        {
+          "label": "Kraken Cove",
+          "x": 2264,
+          "y": 9988,
+          "plane": 0,
+          "npcs": [
+            "Waterfiend"
+          ],
+          "level": 115
+        },
+        {
+          "label": "Ancient Cavern",
+          "x": 1752,
+          "y": 5351,
+          "plane": 0,
+          "npcs": [
+            "Waterfiend"
+          ],
+          "level": 115,
+          "quests": [
+            "Barbarian Training"
+          ]
+        },
+        {
+          "label": "Iorwerth Dungeon",
+          "x": 3178,
+          "y": 12469,
+          "plane": 0,
+          "npcs": [
+            "Waterfiend"
+          ],
+          "level": 115,
+          "quests": [
+            "Song of the Elves"
+          ]
+        }
+      ]
+    },
+    "Werewolves": {
+      "places": [
+        {
+          "label": "Canifis",
+          "x": 3494,
+          "y": 3488,
+          "plane": 0,
+          "npcs": [],
+          "level": 88,
+          "quests": [
+            "Priest in Peril"
+          ],
+          "note": "Attack the villagers: they turn into werewolves."
+        }
+      ]
+    },
+    "Wolves": {
+      "places": [
+        {
+          "label": "White Wolf Mountain",
+          "x": 2850,
+          "y": 3484,
+          "plane": 0,
+          "npcs": [
+            "Big Wolf",
+            "Wolf",
+            "White wolf"
+          ],
+          "level": 25
+        }
+      ]
+    },
+    "Wyrms": {
+      "places": [
+        {
+          "label": "Karuulm Slayer Dungeon",
+          "x": 1270,
+          "y": 10186,
+          "plane": 0,
+          "npcs": [
+            "Wyrm"
+          ],
+          "level": 97,
+          "items": [
+            [
+              "Boots of stone",
+              "Boots of brimstone",
+              "Granite boots"
+            ]
+          ]
+        },
+        {
+          "label": "Neypotzli",
+          "x": 1366,
+          "y": 9704,
+          "plane": 0,
+          "npcs": [
+            "Wyrmling"
+          ],
+          "level": 55,
+          "quests": [
+            "Perilous Moons"
+          ]
+        }
+      ]
+    },
+    "Zombies": {
+      "places": [
+        {
+          "label": "Edgeville Dungeon",
+          "x": 3146,
+          "y": 9892,
+          "plane": 0,
+          "npcs": [
+            "Zombie"
+          ],
+          "level": 18
+        },
+        {
+          "label": "Varrock Sewers",
+          "x": 3226,
+          "y": 9903,
+          "plane": 0,
+          "npcs": [
+            "Zombie"
+          ],
+          "level": 24
+        }
+      ]
+    }
   }
 }

@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.IntUnaryOperator;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.api.Client;
 import net.runelite.api.EquipmentInventorySlot;
 import net.runelite.api.GameState;
 import net.runelite.api.Item;
@@ -17,9 +18,11 @@ import net.runelite.api.NPCComposition;
 import net.runelite.api.Player;
 import net.runelite.api.gameval.SoundEffectID;
 import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.VarPlayerID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.RuneLite;
 import net.runelite.client.game.ItemManager;
 
@@ -263,8 +266,42 @@ final class PluginHints
 		IntUnaryOperator price = this::itemPrice;
 		g.put("carriedValue", plugin.carried.value(price, ItemID.COINS) + plugin.noted.value(price, ItemID.COINS));
 		g.put("grave", graveReport(plugin.player.grave));
+		g.put("slayer", slayerReport());
 		g.put("bankValue", plugin.bank == null ? null : ItemCounts.sum(plugin.bank, plugin.exchange).value(price, ItemID.COINS));
 		return g;
+	}
+
+	/** The Slayer task as the game names it; null means none. Kills left go up to the next ten, so one kill is no news for the plan. */
+	private Map<String, Object> slayerReport()
+	{
+		Client c = plugin.client;
+		int left = c.getVarpValue(VarPlayerID.SLAYER_COUNT);
+		if (left <= 0)
+		{
+			return null;
+		}
+		try
+		{
+			int target = c.getVarpValue(VarPlayerID.SLAYER_TARGET);
+			// Bosses share one task number and have a table of their own.
+			int row = target == SLAYER_BOSSES
+				? (Integer) c.getDBTableField(c.getDBRowsByValue(DBTableID.SlayerTaskSublist.ID, DBTableID.SlayerTaskSublist.COL_TASK_SUBTABLE_ID, 0, c.getVarbitValue(VarbitID.SLAYER_TARGET_BOSSID)).get(0), DBTableID.SlayerTaskSublist.COL_TASK, 0)[0]
+				: c.getDBRowsByValue(DBTableID.SlayerTask.ID, DBTableID.SlayerTask.COL_ID, 0, target).get(0);
+			Map<String, Object> s = new LinkedHashMap<>();
+			s.put("task", c.getDBTableField(row, DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0)[0]);
+			s.put("left", (left + 9) / 10 * 10);
+			int area = c.getVarpValue(VarPlayerID.SLAYER_AREA);
+			if (area > 0)
+			{
+				s.put("area", c.getDBTableField(c.getDBRowsByValue(DBTableID.SlayerArea.ID, DBTableID.SlayerArea.COL_AREA_ID, 0, area).get(0), DBTableID.SlayerArea.COL_AREA_NAME_IN_HELPER, 0)[0]);
+			}
+			return s;
+		}
+		catch (RuntimeException ex)
+		{
+			log.debug("The Slayer task was not read: {}", ex.toString());
+			return null;
+		}
 	}
 
 	/** The things of the last death: in the grave at a place, or with Death once its time is over; null means none are missing. */
@@ -293,6 +330,9 @@ final class PluginHints
 		g.put("items", items);
 		return g;
 	}
+
+	/** From the game's own [proc,helper_slayer_current_assignment]. */
+	private static final int SLAYER_BOSSES = 98;
 
 	private java.lang.reflect.Method priceMethod;
 

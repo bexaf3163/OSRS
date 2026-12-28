@@ -45,5 +45,7 @@ for (let i = 0; i < all.length; i += 40) {
     out[name] = { ...at, ...(who.length ? { sellers: who } : {}), page };
   }
 }
+// Every Slayer master sells the same: Krystilia stands nearest to the exchange (build-items.ts names her too).
+out['Slayer Equipment (shop)'] = { x: 3109, y: 3516, plane: 0, sellers: ['Krystilia'], page: 'Krystilia' };
 writeFileSync(OUT, `{\n  "source": "OSRS Wiki shop pages, the {{Map}} and the owner of the card",\n  "shops": {\n${Object.entries(out).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n  }\n}\n`);
 console.log(`Shops: ${Object.keys(out).length} of ${all.length}. Without a tile: ${missing.join('; ') || 'none'}`);

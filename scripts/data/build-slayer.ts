@@ -5,7 +5,7 @@
 // Run: npm run build-slayer
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { num, wikiArticle, wikitables, wikitext } from './wiki.ts';
+import { bucket, num, templates, wikiArticle, wikitables, wikitext, wikitexts } from './wiki.ts';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const OUT = `${root}src/data/generated/slayer.json`;
@@ -78,6 +78,32 @@ for (const t of Object.values(masters).flatMap(m => m.tasks)) {
   const foe = foes.get(k);
   if (foe) t.foe = foe;
 }
+// Where each task is killed: the reviewed places of slayer.defs.json, with the tile and the monsters of the Wiki's own location rows.
+interface Place { url: string; also?: string[]; quests?: string[]; skills?: Record<string, number>; items?: string[][]; note?: string; /** Where the Wiki has no location row. */ spot?: { x: number; y: number; plane: number; npcs: string[]; level: number } }
+const defs = JSON.parse(readFileSync(`${root}scripts/data/slayer.defs.json`, 'utf8')) as { places: Record<string, Place>; tasks: Record<string, { at: string[]; items?: string[][]; per?: number }> };
+const kinds = await bucket("bucket('infobox_monster').select('page_name','slayer_category')") as { page_name: string; slayer_category?: string[] }[];
+// A boss counts for its task too, but the task is not to fight it.
+const bosses = new Set(kinds.filter((k) => k.slayer_category?.includes('Bosses')).map((k) => k.page_name));
+const pagesOf = (task: string) => [...new Set(kinds.filter((k) => k.slayer_category?.includes(task) && !bosses.has(k.page_name)).map((k) => k.page_name))];
+const texts = await wikitexts([...new Set(Object.keys(defs.tasks).flatMap(pagesOf))]);
+const levelsOf = (text = '') => [...text.matchAll(/\d+/g)].map((m) => Number(m[0]));
+const tasks = Object.fromEntries(Object.entries(defs.tasks).map(([task, { at, ...needs }]) => {
+  const rows = pagesOf(task).flatMap((page) => templates(texts.get(page) ?? '', 'LocLine').map((line) => ({ line, page })));
+  const places = at.flatMap((name) => {
+    const { also = [], spot, url: _url, ...rule } = defs.places[name];
+    if (spot) return [{ label: name, ...spot, ...rule }];
+    const here = rows.filter(({ line }) => [name, ...also].includes(/\[\[([^\]|#]+)/.exec(line.location ?? '')?.[1].trim() ?? ''))
+      .map(({ line, page }) => ({ name: shown(line.name ?? page).replace(/ \(.*\)$/, ''), levels: levelsOf(line.levels), plane: Number(line.plane) || 0, tiles: [...Object.values(line).join('|').matchAll(/x:(\d+),y:(\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]) }))
+      .filter((r) => r.tiles.length > 0);
+    if (!here.length) { problems.push(`${task}: no monster at ${name}`); return []; }
+    // The largest group, without stairs when there is one, at its spawn nearest to the middle.
+    const low = here.filter((r) => r.plane === 0 && r.tiles.length > 3);
+    const main = (low.length ? low : here).reduce((a, b) => (b.tiles.length > a.tiles.length ? b : a)), mid = [0, 1].map((i) => main.tiles.reduce((sum, t) => sum + t[i], 0) / main.tiles.length);
+    const [x, y] = main.tiles.reduce((a, b) => (Math.hypot(b[0] - mid[0], b[1] - mid[1]) < Math.hypot(a[0] - mid[0], a[1] - mid[1]) ? b : a));
+    return [{ label: name.replace(/ \(location\)$/, ''), x, y, plane: main.plane, npcs: [...new Set(here.map((r) => r.name))], level: Math.min(...main.levels), ...rule }];
+  });
+  return [task, { places, ...needs }];
+}));
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 writeFileSync(OUT, JSON.stringify({
@@ -85,6 +111,7 @@ writeFileSync(OUT, JSON.stringify({
   generatedAt: new Date().toISOString().slice(0, 10),
   masters,
   rates,
+  tasks,
 }, null, 2) + '\n');
 for (const [id, m] of Object.entries(masters)) {
   const all = m.tasks.reduce((a, t) => a + t.weight, 0), known = m.tasks.reduce((a, t) => a + (rates[key(t.monster)] ? t.weight : 0), 0);

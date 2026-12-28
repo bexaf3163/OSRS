@@ -97,6 +97,9 @@ for (const it of stepItems) wanted.add(it.nameEn);
 // Recipe tools, materials and products too: a gem only a recipe names (Diamond for necklaces) still needs its ID and icon.
 const processing = JSON.parse(readFileSync(`${root}src/data/generated/processing.json`, 'utf8')) as { recipes: { tools?: string[]; inputs: { name: string }[]; output?: { name: string } | null }[] };
 for (const r of processing.recipes) for (const name of [...(r.tools ?? []), ...r.inputs.map((i) => i.name), ...(r.output ? [r.output.name] : [])]) wanted.add(name);
+// What a Slayer monster cannot be fought without; the other names of a row only count when the player has them.
+const slayer = JSON.parse(readFileSync(`${root}scripts/data/slayer.defs.json`, 'utf8')) as Record<'places' | 'tasks', Record<string, { items?: string[][] }>>;
+for (const v of [slayer.places, slayer.tasks].flatMap(Object.values)) for (const [name] of v.items ?? []) wanted.add(name);
 // Advised melee gear sold only in a shop (Barrows gloves): without its shop row the planner cannot price or time the purchase.
 const shopGear = (JSON.parse(readFileSync(`${root}src/data/generated/gear.json`, 'utf8')) as { items: { name: string; kind: string; tradeable: boolean; shops?: { price: number }[] }[] }).items
   .filter((g) => !g.tradeable && g.shops && !['quest', 'tool'].includes(g.kind));
@@ -142,6 +145,8 @@ if (missing.length) {
 
 // gear.json has the article's full price; the store data gives the diary's discount.
 const full = new Map(shopGear.map((g) => [g.name, g.shops![0].price]));
+// Every Slayer master sells the same goods, and Krystilia stands nearest to the exchange.
+for (const b of [...results.values()].flatMap((d) => d.buyLocations ?? [])) if (b.shopName === 'Slayer Equipment (shop)') Object.assign(b, { location: 'Edgeville', owner: 'Krystilia' });
 const items = [...results.values()].map((d) => (full.has(d.nameEn) ? { ...d, buyLocations: d.buyLocations?.map((b) => ({ ...b, price: full.get(d.nameEn)! })) } : d))
   .sort((a, b) => a.nameEn.localeCompare(b.nameEn));
 writeFileSync(OUT, JSON.stringify(items, null, 2) + '\n');

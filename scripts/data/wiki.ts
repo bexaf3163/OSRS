@@ -34,6 +34,37 @@ export async function wikitext(page: string): Promise<string> {
   return (await wikiArticle(page)).wikitext;
 }
 
+async function query(params: Record<string, string>): Promise<Record<string, any>> {
+  const wait = last + GAP_MS - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  last = Date.now();
+  const res = await fetch(`${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`, { headers: { 'User-Agent': UA } });
+  if (!res.ok) throw new Error(`Wiki API ${res.status}`);
+  const json = await res.json() as Record<string, any>;
+  if (json.error) throw new Error(String(json.error.info ?? json.error));
+  return json;
+}
+
+/** Every row of a Wiki table ("bucket"), for example bucket('infobox_monster').select('page_name'). */
+export async function bucket(select: string): Promise<Record<string, unknown>[]> {
+  const out: Record<string, unknown>[] = [];
+  for (;;) {
+    const { bucket: rows } = await query({ action: 'bucket', query: `${select}.limit(500).offset(${out.length}).run()` });
+    out.push(...rows);
+    if (rows.length < 500) return out;
+  }
+}
+
+/** The wikitext of many articles by title, 50 a request. */
+export async function wikitexts(titles: readonly string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  for (let i = 0; i < titles.length; i += 50) {
+    const { query: { pages } } = await query({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', titles: titles.slice(i, i + 50).join('|') });
+    for (const page of pages) if (page.revisions) out.set(page.title, page.revisions[0].slots.main.content);
+  }
+  return out;
+}
+
 /** Every {{Name ...}} of the text with its parameters (named ones by name, positional ones by 1, 2, ...); nested templates stay as text inside. */
 export function templates(text: string, name: string): Record<string, string>[] {
   const out: Record<string, string>[] = [];

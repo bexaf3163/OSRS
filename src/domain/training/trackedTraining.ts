@@ -11,13 +11,14 @@ import { pickTraining } from './methodPick';
 import { atExchange } from './toolUpgrade';
 import { netCoinsPerHour, practicalRate } from './trainingGoal';
 import { withTrainingMethod } from './methodStep';
+import { slayerTitle, withSlayerTask } from './slayerTask';
 import { scopedMemo, scopedRateKeyOf, type Market } from './methodRates';
 import { needsRate } from '../combat/combatRates';
 import { requirementCost } from '../market/needPrice';
 import { ABSORB_SHARE, absorbs } from '../market/quotes';
 import { itemRequirement } from '../player/requirements';
 
-export interface TrackedTraining { step: Step; target: number; complete: boolean; advice?: TrainingAdvice | null }
+export interface TrackedTraining { step: Step; target: number; complete: boolean; advice?: TrainingAdvice | null; /** The Slayer task the step stands for. */ task?: string }
 
 // Every observation asks again for each quest's skill requirements; a chopped log or another quest's item changes nothing here.
 // Whole advice is large, so at most 2,000 are kept.
@@ -27,7 +28,10 @@ export function trackedTraining(tracked: TrackedSkill | null, observed: PlayerSt
   if (!tracked || !methodsFor(tracked.skill).length) return null;
   const key = [JSON.stringify(tracked), scopedRateKeyOf(observed, trainingItemScope(tracked.skill)), observed.connected ? 1 : 0, mode,
     priceKeyOf(market.prices), market.restriction ?? '-', xp ? JSON.stringify(xp) : '-', atExchange(observed)].join('|');
-  return scopedMemo(tracks, key, observed, `${tracked.skill} followed`, () => trackedTrainingFresh(tracked, observed, mode, market, xp), 2_000);
+  const out = scopedMemo(tracks, key, observed, `${tracked.skill} followed`, () => trackedTrainingFresh(tracked, observed, mode, market, xp), 2_000);
+  // Outside the memo: the task changes no rate.
+  return out && observed.slayer && out.advice?.best?.method.id.startsWith('sl-')
+    ? { ...out, step: withSlayerTask(out.step, observed.slayer, observed, market), task: slayerTitle(observed.slayer) } : out;
 }
 function trackedTrainingFresh(tracked: TrackedSkill, observed: PlayerState, mode: GameMode,
   market: Market, xp?: Readonly<Record<string, number>>): TrackedTraining | null {

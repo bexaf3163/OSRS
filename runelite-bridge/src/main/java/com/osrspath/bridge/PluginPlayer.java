@@ -35,6 +35,7 @@ import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.events.WidgetLoaded;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.RuneLite;
 import net.runelite.client.util.Text;
@@ -756,6 +757,10 @@ final class PluginPlayer
 		if (plugin.completion != null)
 		{
 			plugin.completion.onVarbitChanged(e.getVarbitId(), e.getValue());
+		}
+		if (e.getVarpId() == VarPlayerID.SLAYER_COUNT || e.getVarpId() == VarPlayerID.SLAYER_TARGET || e.getVarpId() == VarPlayerID.SLAYER_AREA)
+		{
+			containersChanged();
 		}
 		if (RunePouch.reads(e.getVarbitId()))
 		{

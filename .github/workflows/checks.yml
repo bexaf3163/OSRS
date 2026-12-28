@@ -55,6 +55,7 @@ jobs:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       GATE_SEGMENT: ${{ matrix.segment }}
       FIGHTS: ${{ matrix.fights }}
+      SLAYER: ${{ matrix.fights }}
       # Recheck every 100th reused training forecast against a fresh one (src/domain/training/methodRates.ts scopedMemo); a scope gap
       # recurs thousands of times a run, and denser checks slow the decisions the budget measures.
       TRAINING_SCOPE_VERIFY: '100'

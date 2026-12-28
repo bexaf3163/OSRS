@@ -149,6 +149,8 @@ export interface GearState {
    */
   carriedValue?: number | null;
   bankValue?: number | null;
+  /** The Slayer task (plugin 2.320.0 and later); kills left go up to the next ten. Absent means none. */
+  slayer?: { task: string; left: number; area?: string };
   /** What the last death left behind (plugin 2.319.0 and later): in the grave at its place, with Death once no place is given. */
   grave?: { at?: { x: number; y: number; plane: number }; since: number; items: (GearItem & { value?: number })[] };
 }

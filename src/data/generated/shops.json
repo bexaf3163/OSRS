@@ -283,7 +283,7 @@
     "Silk trader": {"x":3298,"y":3202,"plane":0,"sellers":["Silk trader"],"page":"Silk trader"},
     "Silver Cog Silver Stall": {"x":2888,"y":10196,"plane":0,"sellers":["Gulldamar"],"page":"Silver Cog Silver Stall"},
     "Skulgrimen's Battle Gear": {"x":2665,"y":3693,"plane":0,"sellers":["Skulgrimen"],"page":"Skulgrimen's Battle Gear"},
-    "Slayer Equipment (shop)": {"x":2931,"y":3537,"plane":0,"page":"Slayer Equipment (shop)"},
+    "Slayer Equipment (shop)": {"x":3109,"y":3516,"plane":0,"sellers":["Krystilia"],"page":"Krystilia"},
     "Smithing Smith's Shop.": {"x":3689,"y":2954,"plane":0,"sellers":["Smith"],"page":"Smithing Smith's Shop."},
     "Spike's Spikes": {"x":1776,"y":3059,"plane":0,"sellers":["Spike"],"page":"Spike's Spikes"},
     "Stick Your Ore Inn": {"x":1390,"y":2857,"plane":0,"sellers":["Bartender"],"page":"Stick Your Ore Inn"},

@@ -107,7 +107,7 @@ function purposeOf(method: string): string {
 /** What the player does. Rates and sources stay in the app's description, off the card in the game. */
 const doing = (note = '') => note.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((s) => !/\bWiki\b|\b(rates?|model|counted)\b|XP (an|per) hour|XP\/h/i.test(s)).join(' ');
 
-function requirement(n: MethodNeed, m: RawMethod): StepItemRequirement | null {
+export function requirement(n: MethodNeed, m: Pick<RawMethod, 'name'>): StepItemRequirement | null {
   const names = needNames(n);
   const name = names[0];
   if (!name) return null;

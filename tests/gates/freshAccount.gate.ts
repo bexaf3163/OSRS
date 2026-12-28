@@ -40,6 +40,7 @@ import { scopeCheck } from '../../src/domain/training/methodRates';
 import { collisionSubset, walkRoutes } from '../../src/domain/travel/worldRouting';
 import { travelInputOf } from '../../src/domain/travel/travelInput';
 import { withGrave } from '../../src/domain/travel/grave';
+import { slayerJson } from '../../src/data';
 import { RING_QUESTS } from '../../src/domain/travel/openNet';
 import { withTeleports } from '../../src/domain/planning/teleportWalk';
 import { createWalkingCosts } from '../../src/domain/planning/trip';
@@ -118,7 +119,7 @@ interface Checkpoint {
 }
 
 /** An account that did not start fresh: levels (1, Hitpoints 10 where absent), coins and gear. */
-interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][]; quests?: Checkpoint['quests']; position?: Checkpoint['position']; /** Everything carried lies in a grave. */ died?: boolean }
+interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][]; quests?: Checkpoint['quests']; position?: Checkpoint['position']; /** Everything carried lies in a grave. */ died?: boolean; /** The plan is to train Slayer with this task, until the training starts. */ slayer?: string }
 
 // One fresh account played through the route of a mode; it stops at the first check and returns what is left.
 function play(mode: GameMode, start?: Start) {
@@ -197,9 +198,10 @@ function play(mode: GameMode, start?: Start) {
     const held = { bankSeen: true, complete: true as const, items: new Map([...new Set([...bag.keys(), ...bank.keys(), ...worn])].map(n => [n.toLowerCase(), { name: n, carried: died ? 0 : (bag.get(n) ?? 0) + (worn.includes(n) ? isAmmo(n) ? quiver : 1 : 0), bank: bank.get(n) ?? 0, noted: 0 }])) };
     const equipment = worn.map(n => ({ id: gearPieceByName(n)?.id ?? 1, name: n, slot: slotOf(n), count: isAmmo(n) ? quiver : 1 }));
     const inventory = [...bag].filter(([, c]) => c > 0).map(([name, count]) => ({ id: 1, name, count }));
+    const slayer = start?.slayer ? { slayer: { task: start.slayer, left: 40 } } : {};
     const { gear, owned } = died
       ? withGrave({ equipment: [], inventory: [], coins, bankCoins: 0, grave: { at: { x: 2848, y: 9640, plane: 0 }, since: 1, items: [...equipment, ...inventory] } }, held, 0)
-      : { gear: { equipment, inventory, coins, bankCoins: 0 }, owned: held };
+      : { gear: { equipment, inventory, coins, bankCoins: 0, ...slayer }, owned: held };
     const player = buildPlayerState({ mode, connected: true, player: 'Gate', stats, progress: emptyProgress(), questsDone: done, owned, gear, position });
     const qp = questCatalogue.filter(q => done.includes(q.id)).reduce((s, q) => s + (q.rewards.questPoints ?? 0), 0);
     const snapshot = { scope: { characterId: 'Gate', mode, gameSessionId: 'gate', snapshotRevision: turn + 1 }, player, combat: { stats, gear },
@@ -219,7 +221,7 @@ function play(mode: GameMode, start?: Start) {
     // The ways this account has open: rings, trees, gliders, ships, quetzals and the teleports in its bag.
     const { from: _from, to: _to, ...teleports } = travelInputOf({ from: position, to: position, levels: stats, stats, gear, owned, mode, questsDone: done, spellbook: 0, fairyRings: RING_QUESTS.some(q => done.includes(q)) });
     const started = performance.now(), searched = searchMs;
-    const d = runtimeDecision({ snapshot, intent: { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
+    const d = runtimeDecision({ snapshot, intent: start?.slayer ? { kind: 'training', training: { skill: 'slayer', mode: 'fast', target: 81 } } : { kind: 'auto' }, previous, progress: emptyProgress(), prices, steps,
       detail: id => itemById.get(id), ironman: false, earn, walk, teleports, gather: gatherFor(stats, done, coins), waits: waits() });
     decisionMs.push(performance.now() - started - (searchMs - searched));
     if (!d) break;
@@ -241,6 +243,7 @@ function play(mode: GameMode, start?: Start) {
     log.push(`${turn}: ${d.objectiveId} | ${a.kind} | ${a.title} | cb ${stats.attack}/${stats.strength}/${stats.defence}/${stats.hitpoints} | ${coins} gp | ${Math.round(decisionMs.at(-1)!)} ms | h ${(routeMinutes / 60).toFixed(1)}${d.estimatedRemaining ? '' : ` | time unknown: ${[...d.candidates?.[0]?.unknown ?? [], ...d.candidates?.[0]?.laterUnknown ?? []].slice(0, 4).join(', ')}`}`);
     // CI shows only the console, so an untimed turn names itself and its unknown parts there.
     if (!d.estimatedRemaining) console.log(`Untimed turn ${log.at(-1)} | ${JSON.stringify(d.candidates?.[0]?.unknown ?? [])} ${JSON.stringify(d.candidates?.[0]?.laterUnknown?.slice(0, 3) ?? [])}`);
+    if (start?.slayer && a.kind === 'TRAIN') break;
     if (a.kind === 'VERIFY' || a.kind === 'MANUAL_WAIT') { blocked = `turn ${turn}: ${a.kind} ${a.title}\n${log.slice(-8).join('\n')}`; break; }
     const execution: Step | undefined = a.executionStep ?? (a.stepId ? stepOf.get(a.stepId) : undefined);
     const countOf = (name: string) => {
@@ -473,4 +476,13 @@ it.runIf(stageMode).each(halfDone)('%s goes on from stage %i', (id, at, stepId, 
   expect(run.blocked ?? null).toBeNull();
   expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
   expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
+}, 600_000);
+
+// SLAYER=1 [LEVEL=55] [COINS=500] prepares each Slayer task until its training starts: an item nobody sells would stop the plan there.
+// Example: SLAYER=1 LIVE=1 npm run gate:f2p -- -t "Slayer task"
+it.runIf(process.env.SLAYER).each(Object.keys(slayerJson.tasks))('the Slayer task %s is prepared to its end', (task) => {
+  const run = play('members', { name: `slayer-${task.replace(/\W+/g, '-')}`, slayer: task, levels: Object.fromEntries(SKILL_NAMES.map(s => [s, Number(process.env.LEVEL) || 80])), coins: Number(process.env.COINS) || 3_000_000, worn: [], bag: [],
+    quests: Object.fromEntries(questCatalogue.map(q => [q.id, { state: 'COMPLETED' as const }])) });
+  expect(run.blocked ?? null).toBeNull();
+  expect(run.log.at(-1)).toContain(`TRAIN | Slayer task, ${task}`);
 }, 600_000);

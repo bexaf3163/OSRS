@@ -52,6 +52,8 @@ export interface PlayerState {
   /** The player's training goal per skill from the saved progress (absent: balanced); only the method choice reads it. */
   goals?: Partial<Record<string, TrainingGoal>>;
   owned: OwnedState | null;
+  /** The Slayer task the game has given (plugin 2.320.0 and later). */
+  slayer?: GearState['slayer'];
   /** A short fingerprint for memoisation: it changes only when what affects the calculations changed. */
   fingerprint: string;
 }
@@ -106,6 +108,7 @@ export function buildPlayerState(i: PlayerStateInput): PlayerState {
     equipmentKnown: Array.isArray(gear?.equipment),
     manual,
     owned,
+    ...(gear?.slayer ? { slayer: gear.slayer } : {}),
     fingerprint: '',
     ...(i.progress.trainingGoals ? { goals: i.progress.trainingGoals } : {}),
   };
@@ -139,7 +142,7 @@ function fingerprintOf(s: PlayerState): string {
   const eqCounts = s.equipmentItems?.map(i => `${nameKey(i.name)}:${i.count ?? '?'}`).sort().join(',') ?? '?';
   const man = Object.entries(s.manual).map(([k, v]) => `${k}=${v}`).sort().join(',');
   const pos = s.position.known ? `${s.position.value.x},${s.position.value.y},${s.position.value.plane}` : '?';
-  return [s.mode, s.connected ? 1 : 0, s.bankSeen ? 1 : 0, s.owned?.bankSavedAt ?? '-', JSON.stringify(s.player), s.equipmentKnown ? 1 : 0, pos, lv, c(s.coins.bag), c(s.coins.bank), c(s.bagSlots), c(s.weight), s.bagItems.known ? s.bagItems.value.map((b) => `${b.name}:${b.count}`).sort().join(',') : '?', q, eq, eqCounts, man, items, JSON.stringify(s.goals ?? {})].join('|');
+  return [s.mode, JSON.stringify(s.slayer ?? 0), s.connected ? 1 : 0, s.bankSeen ? 1 : 0, s.owned?.bankSavedAt ?? '-', JSON.stringify(s.player), s.equipmentKnown ? 1 : 0, pos, lv, c(s.coins.bag), c(s.coins.bank), c(s.bagSlots), c(s.weight), s.bagItems.known ? s.bagItems.value.map((b) => `${b.name}:${b.count}`).sort().join(',') : '?', q, eq, eqCounts, man, items, JSON.stringify(s.goals ?? {})].join('|');
 }
 
 // A Slayer master asks for the combat level of one state about 40 times.

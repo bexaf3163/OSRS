@@ -2105,8 +2105,8 @@
     "buyLocations": [
       {
         "shopName": "Slayer Equipment (shop)",
-        "location": "Mount Karuulm",
-        "owner": "Konar quo Maten",
+        "location": "Edgeville",
+        "owner": "Krystilia",
         "price": 10,
         "stock": 5000,
         "members": true
@@ -3939,6 +3939,27 @@
       "Temple of Ikov basement (members only)"
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Boots_of_lightness"
+  },
+  {
+    "id": 23037,
+    "nameEn": "Boots of stone",
+    "examine": "A pair of heat resistant boots with rocky soles.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Boots_of_stone.png",
+    "value": 200,
+    "highAlch": 120,
+    "lowAlch": 80,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 200,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Boots_of_stone"
   },
   {
     "id": 1777,
@@ -9635,6 +9656,27 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Dwellberries"
   },
   {
+    "id": 4166,
+    "nameEn": "Earmuffs",
+    "examine": "These will protect my ears from loud noise.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Earmuffs.png",
+    "value": 200,
+    "highAlch": 120,
+    "lowAlch": 80,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 200,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Earmuffs"
+  },
+  {
     "id": 1399,
     "nameEn": "Earth battlestaff",
     "examine": "It's a slightly magical stick.",
@@ -9990,6 +10032,17 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Egg"
+  },
+  {
+    "id": 2890,
+    "nameEn": "Elemental shield",
+    "examine": "A magic shield.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Elemental_shield.png",
+    "value": 20,
+    "highAlch": 12,
+    "lowAlch": 8,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Elemental_shield"
   },
   {
     "id": 5516,
@@ -11029,8 +11082,8 @@
     "buyLocations": [
       {
         "shopName": "Slayer Equipment (shop)",
-        "location": "Mount Karuulm",
-        "owner": "Konar quo Maten",
+        "location": "Edgeville",
+        "owner": "Krystilia",
         "price": 200,
         "stock": 50,
         "members": true
@@ -11827,8 +11880,8 @@
     "buyLocations": [
       {
         "shopName": "Slayer Equipment (shop)",
-        "location": "Mount Karuulm",
-        "owner": "Konar quo Maten",
+        "location": "Edgeville",
+        "owner": "Krystilia",
         "price": 60,
         "stock": 5000,
         "members": true
@@ -12116,6 +12169,26 @@
     "highAlch": 18,
     "lowAlch": 12,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fruit_blast"
+  },
+  {
+    "id": 7421,
+    "nameEn": "Fungicide spray 10",
+    "examine": "Pumps fungicide.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Fungicide_spray.png",
+    "value": 300,
+    "highAlch": 180,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fungicide_spray",
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 300,
+        "stock": 50,
+        "members": true
+      }
+    ]
   },
   {
     "id": 3853,
@@ -14648,8 +14721,8 @@
     "buyLocations": [
       {
         "shopName": "Slayer Equipment (shop)",
-        "location": "Mount Karuulm",
-        "owner": "Konar quo Maten",
+        "location": "Edgeville",
+        "owner": "Krystilia",
         "price": 1,
         "stock": 5000,
         "members": true
@@ -14762,8 +14835,8 @@
     "buyLocations": [
       {
         "shopName": "Slayer Equipment (shop)",
-        "location": "Mount Karuulm",
-        "owner": "Konar quo Maten",
+        "location": "Edgeville",
+        "owner": "Krystilia",
         "price": 200,
         "stock": 50,
         "members": true
@@ -17044,6 +17117,29 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Law_rune"
   },
   {
+    "id": 20727,
+    "nameEn": "Leaf-bladed battleaxe",
+    "examine": "A razor-sharp battleaxe.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Leaf-bladed_battleaxe.png",
+    "value": 96000,
+    "highAlch": 57600,
+    "lowAlch": 38400,
+    "dropSources": [
+      {
+        "monster": "Kurask",
+        "combatLevel": 106,
+        "rate": "1/1,026"
+      },
+      {
+        "monster": "King kurask",
+        "combatLevel": 295,
+        "rate": "1/1,026"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Leaf-bladed_battleaxe"
+  },
+  {
     "id": 1741,
     "nameEn": "Leather",
     "examine": "It's a piece of leather.",
@@ -18600,8 +18696,8 @@
     "buyLocations": [
       {
         "shopName": "Slayer Equipment (shop)",
-        "location": "Mount Karuulm",
-        "owner": "Konar quo Maten",
+        "location": "Edgeville",
+        "owner": "Krystilia",
         "price": 5000,
         "stock": 100,
         "members": true
@@ -20466,6 +20562,27 @@
       "Stalker Den (1st floor) (members only)"
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Noose_wand"
+  },
+  {
+    "id": 4168,
+    "nameEn": "Nose peg",
+    "examine": "Protects me from any bad smells.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Nose_peg.png",
+    "value": 200,
+    "highAlch": 120,
+    "lowAlch": 80,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 200,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nose_peg"
   },
   {
     "id": 9025,
@@ -25438,6 +25555,27 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ring_of_visibility"
   },
   {
+    "id": 4162,
+    "nameEn": "Rock hammer",
+    "examine": "I can even smash stone with this.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Rock_hammer.png",
+    "value": 500,
+    "highAlch": 300,
+    "lowAlch": 200,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 500,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Rock_hammer"
+  },
+  {
     "id": 7646,
     "nameEn": "Rod of Ivandis",
     "examine": "A partially charged rod.",
@@ -28634,6 +28772,47 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Skills_necklace"
   },
   {
+    "id": 10952,
+    "nameEn": "Slayer bell",
+    "examine": "Don't make anyone jump when you ring this!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Slayer_bell.png",
+    "value": 150,
+    "highAlch": 90,
+    "lowAlch": 60,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 150,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer_bell"
+  },
+  {
+    "id": 6720,
+    "nameEn": "Slayer gloves",
+    "examine": "Especially good against diseased arachnids.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Slayer_gloves.png",
+    "value": 200,
+    "highAlch": 120,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 200,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Slayer_gloves"
+  },
+  {
     "id": 3162,
     "nameEn": "Sliced banana",
     "examine": "You swear you had more than three slices before.",
@@ -29238,6 +29417,27 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Spice"
+  },
+  {
+    "id": 4551,
+    "nameEn": "Spiny helmet",
+    "examine": "You don't want to wear it inside-out.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Spiny_helmet.png",
+    "value": 650,
+    "highAlch": 390,
+    "lowAlch": 260,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 650,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Spiny_helmet"
   },
   {
     "id": 10812,
@@ -33643,6 +33843,30 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Unicorn_horn_dust"
   },
   {
+    "id": 7051,
+    "nameEn": "Unlit bug lantern",
+    "examine": "A lantern to aid attacking Harpie bugs.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Unlit_bug_lantern.png",
+    "value": 130,
+    "highAlch": 78,
+    "lowAlch": 52,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 130,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Ruins of Tapoyauik (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Bug_lantern"
+  },
+  {
     "id": 567,
     "nameEn": "Unpowered orb",
     "examine": "I'd prefer it if it was powered.",
@@ -35117,6 +35341,26 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Wine_of_Zamorak"
+  },
+  {
+    "id": 8923,
+    "nameEn": "Witchwood icon",
+    "examine": "A stick on a string... pure style.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Witchwood_icon.png",
+    "value": 900,
+    "highAlch": 540,
+    "buyLocations": [
+      {
+        "shopName": "Slayer Equipment (shop)",
+        "location": "Edgeville",
+        "owner": "Krystilia",
+        "price": 900,
+        "stock": 50,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Witchwood_icon"
   },
   {
     "id": 1017,
