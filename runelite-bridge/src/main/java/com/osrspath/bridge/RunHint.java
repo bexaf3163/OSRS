@@ -4,17 +4,31 @@ import com.osrspath.bridge.HudModel.Icon;
 import com.osrspath.bridge.HudModel.Line;
 import com.osrspath.bridge.HudModel.Tone;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.IntUnaryOperator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import lombok.Data;
+import net.runelite.api.gameval.VarbitID;
 
 /** A run that grows on its own (snapshot part "runs", since 2.312.0): herbs, trees, bird houses. The Advice tab shows it; nothing is planted. */
 @Data
 class RunHint
 {
 	static final int MAX = 8;
+	private static final Pattern PATCH = Pattern.compile("in the (allotment|herb|flower|hops|bush|cactus|belladonna|mushroom|seaweed|(?:[a-z]+ )?tree)\\b");
+	/** The tool leprechaun's store by name key. */
+	private static final Map<String, int[]> LEPRECHAUN = Map.of(
+		"rake", new int[] {VarbitID.FARMING_TOOLS_RAKE, VarbitID.FARMING_TOOLS_EXTRARAKES},
+		"seed dibber", new int[] {VarbitID.FARMING_TOOLS_DIBBER, VarbitID.FARMING_TOOLS_EXTRADIBBERS},
+		"spade", new int[] {VarbitID.FARMING_TOOLS_SPADE, VarbitID.FARMING_TOOLS_EXTRASPADES},
+		"magic secateurs", new int[] {VarbitID.FARMING_TOOLS_SECATEURS, VarbitID.FARMING_TOOLS_EXTRASECATEURS},
+		"ultracompost", new int[] {VarbitID.FARMING_TOOLS_ULTRACOMPOST});
 	/** Tiles around a patch that count as having been there. */
 	private static final int NEAR = 15;
 
@@ -27,6 +41,11 @@ class RunHint
 	/** When it is ready, in ms; null means its timer never ran. */
 	private Long readyAt;
 	private List<TargetStages.Spot> places;
+	/** The bag (since 2.325.0): the items of one place, and the tools of the whole run. */
+	private List<TargetGuide.ChecklistItem> each;
+	private List<String> tools;
+	/** The patches: outlined while the arrow of the run is on. */
+	private List<Integer> objects;
 	/** The places passed on this run: the arrow goes on to the others. */
 	private transient Set<String> passed = new HashSet<>();
 	/** The places the game told a planting at, and when the last one was, in ms. */
@@ -48,6 +67,62 @@ class RunHint
 		planted.add(at.getLabel());
 		plantedAt = now;
 		return planted.size() >= places.size();
+	}
+
+	/** What the places left take, without what waits at the tool leprechaun next to them. */
+	List<TargetGuide.ChecklistItem> bag(IntUnaryOperator varbit)
+	{
+		List<TargetGuide.ChecklistItem> out = new ArrayList<>();
+		int left = places.size() - planted.size();
+		ActiveTarget.nonNull(each).forEach(i -> add(out, i.name, i.count * left - stored(i.name, varbit)));
+		ActiveTarget.nonNull(tools).forEach(t -> add(out, t, 1 - stored(t, varbit)));
+		return out;
+	}
+
+	private static void add(List<TargetGuide.ChecklistItem> out, String name, int count)
+	{
+		if (count > 0)
+		{
+			TargetGuide.ChecklistItem i = new TargetGuide.ChecklistItem();
+			i.name = name;
+			i.count = count;
+			out.add(i);
+		}
+	}
+
+	private static int stored(String name, IntUnaryOperator varbit)
+	{
+		int n = Arrays.stream(LEPRECHAUN.getOrDefault(ActiveTarget.nameKey(name), new int[0])).map(varbit).sum();
+		return name.equals("Magic secateurs") && varbit.applyAsInt(VarbitID.FARMING_TOOLS_FAIRYSECATEURS) == 0 ? 0 : n;
+	}
+
+	/** "You plant a marigold seed in the flower patch." beside the herbs is not this run's. Words without a patch count, as a bird house (null) does. */
+	boolean isAbout(String planted)
+	{
+		Matcher m = PATCH.matcher(planted == null ? "" : planted);
+		return !m.find() || title.equalsIgnoreCase(m.group(1) + " run");
+	}
+
+	static boolean reads(int varbit)
+	{
+		return LEPRECHAUN.values().stream().anyMatch(ids -> Arrays.stream(ids).anyMatch(id -> id == varbit));
+	}
+
+	/** Whether this patch was planted on this run: its outline goes. */
+	boolean isPlanted(int x, int y)
+	{
+		return places.stream().anyMatch(p -> planted.contains(p.getLabel()) && Math.abs(p.getX() - x) <= NEAR && Math.abs(p.getY() - y) <= NEAR);
+	}
+
+	/** Whether the arrow leads to a place of this run. */
+	boolean leadsTo(NavTarget n)
+	{
+		return places.stream().anyMatch(p -> label(p).equals(n.getLabel()));
+	}
+
+	private String label(TargetStages.Spot place)
+	{
+		return place.getLabel() + ": " + title.toLowerCase(java.util.Locale.ROOT);
 	}
 
 	/** A bird house's value is a multiple of 3 once its seeds are in (RuneLite). Only the filling is a planting, not the first sight of it. */
@@ -86,7 +161,19 @@ class RunHint
 		}
 		return runs.size() > MAX || runs.stream().anyMatch(r -> r == null || r.id == null || r.title == null || r.crop == null || r.text == null || r.every <= 0
 			|| ActiveTarget.tooLong(r.id) || ActiveTarget.tooLong(r.title) || ActiveTarget.tooLong(r.crop) || ActiveTarget.tooLong(r.text) || r.places == null || r.places.isEmpty()
-			|| r.places.size() > TargetStages.Stage.MAX_BANKS || r.places.stream().anyMatch(p -> p == null || p.problem() != null)) ? "invalid run" : null;
+			|| r.places.size() > TargetStages.Stage.MAX_BANKS || r.places.stream().anyMatch(p -> p == null || p.problem() != null) || r.badBag()) ? "invalid run" : null;
+	}
+
+	private boolean badBag()
+	{
+		return ActiveTarget.nonNull(each).size() > MAX || ActiveTarget.nonNull(tools).size() > MAX || ActiveTarget.nonNull(objects).size() > 32
+			|| ActiveTarget.nonNull(each).stream().anyMatch(i -> i == null || badName(i.name) || i.count < 1 || i.count > TargetStages.Pre.MAX_COUNT)
+			|| ActiveTarget.nonNull(tools).stream().anyMatch(RunHint::badName) || ActiveTarget.nonNull(objects).contains(null);
+	}
+
+	private static boolean badName(String name)
+	{
+		return name == null || name.isEmpty() || ActiveTarget.tooLong(name);
 	}
 
 	/** Ready runs with their two buttons first, then the timers. */
@@ -120,8 +207,8 @@ class RunHint
 		if (to == null)
 		{
 			passed.clear();
-			to = places.stream().min(near).orElseThrow();
+			to = places.stream().filter(p -> !planted.contains(p.getLabel())).min(near).orElseGet(() -> places.get(0));
 		}
-		return to.navTarget(to.getLabel() + ": " + title.toLowerCase(java.util.Locale.ROOT));
+		return to.navTarget(label(to));
 	}
 }

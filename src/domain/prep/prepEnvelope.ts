@@ -98,6 +98,8 @@ export interface RunHintPayload {
   text: string;
   readyAt?: number;
   places: { label: string; x: number; y: number; plane: number }[];
+  /** The bag of the run and the patches to outline (plugin 2.325.0 and later). */
+  each?: { name: string; count: number }[]; tools?: string[]; objects?: number[];
 }
 
 /** Which committed Decision the snapshot belongs to: its action and objective. Freshness stays with `seq`. */

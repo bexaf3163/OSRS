@@ -146,9 +146,29 @@ final class PluginQuests
 		return nextWord;
 	}
 
+	/** The run whose place the arrow leads to; null when none. Its bag replaces the step's in the departure check. */
+	RunHint run;
+
+	/** After the arrow or the runs changed. */
+	void updateRun()
+	{
+		NavTarget n = plugin.navTarget;
+		RunHint was = run;
+		run = n == null ? null : plugin.snapshot.runs().stream().filter(r -> r.leadsTo(n)).findFirst().orElse(null);
+		if (run != was)
+		{
+			plugin.player.recomputeChecklist();
+			plugin.highlights.rescan();
+		}
+	}
+
 	/** The app starts the same timer; the card does not wait for its answer. */
 	private void startRun(RunHint r)
 	{
+		if (r == run)
+		{
+			plugin.navigation.applyNav(null);
+		}
 		r.start(System.currentTimeMillis());
 		if (plugin.server != null)
 		{
@@ -158,14 +178,23 @@ final class PluginQuests
 	}
 
 	/** "You plant a ranarr seed in the herb patch.": the place counts for its run, and the last one starts the timer. */
-	void planted()
+	void planted(String message)
 	{
 		Player me = plugin.client.getLocalPlayer();
 		for (RunHint r : me == null ? List.<RunHint>of() : plugin.snapshot.runs())
 		{
+			if (!r.isAbout(message))
+			{
+				continue;
+			}
 			if (r.plant(me.getWorldLocation().getX(), me.getWorldLocation().getY(), System.currentTimeMillis()))
 			{
 				startRun(r);
+			}
+			else if (r == run && r.isPlanted(me.getWorldLocation().getX(), me.getWorldLocation().getY()))
+			{
+				plugin.navigation.applyNav(r.next(me.getWorldLocation().getX(), me.getWorldLocation().getY()));
+				plugin.player.recomputeChecklist();
 			}
 		}
 		plugin.navigation.updateHud();
@@ -174,7 +203,7 @@ final class PluginQuests
 	/** Runs whose other places the player left out. */
 	void endRuns()
 	{
-		plugin.snapshot.runs().stream().filter(r -> r.leftOut(System.currentTimeMillis())).findFirst().ifPresent(this::startRun);
+		plugin.snapshot.runs().stream().filter(r -> r != run && r.leftOut(System.currentTimeMillis())).findFirst().ifPresent(this::startRun);
 	}
 
 	/** Whether a started quest's stage or count goes by this variable. */

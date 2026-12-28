@@ -2,6 +2,7 @@ package com.osrspath.bridge;
 
 import java.util.Collections;
 import java.util.Objects;
+import java.util.List;
 import java.util.Set;
 import net.runelite.api.Client;
 import net.runelite.api.GameObject;
@@ -55,7 +56,7 @@ final class PluginHighlights
 	{
 		plugin.npcs.clear();
 		plugin.objects.clear();
-		boolean navObjects = plugin.navTarget != null && !plugin.navTarget.getObjectNameSet().isEmpty();
+		boolean navObjects = plugin.quests.run != null || (plugin.navTarget != null && !plugin.navTarget.getObjectNameSet().isEmpty());
 		if ((plugin.target == null && !navObjects && work == Clicks.NONE) || plugin.client.getGameState() != GameState.LOGGED_IN)
 		{
 			return;
@@ -166,21 +167,22 @@ final class PluginHighlights
 		ActiveTarget step = plugin.target;
 		NavTarget nav = plugin.navTarget;
 		Set<String> navObjects = nav == null ? Collections.emptySet() : nav.getObjectNameSet();
-		if (o == null || (step == null && navObjects.isEmpty() && work == Clicks.NONE))
+		List<Integer> patches = plugin.quests.run == null ? Collections.emptyList() : ActiveTarget.nonNull(plugin.quests.run.getObjects());
+		if (o == null || (step == null && navObjects.isEmpty() && patches.isEmpty() && work == Clicks.NONE))
 		{
 			return;
 		}
 		TargetStages.LineHighlight line = lineHl;
 		Set<Integer> stepIds = step == null ? Collections.emptySet() : step.getObjectIdSet();
 		Set<String> stepNames = step == null ? Collections.emptySet() : step.getObjectNameSet();
-		if (stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty()
+		if (stepIds.isEmpty() && stepNames.isEmpty() && line.objectIds.isEmpty() && line.objectNames.isEmpty() && navObjects.isEmpty() && patches.isEmpty()
 			&& work.getObjectKeys().isEmpty())
 		{
 			return;
 		}
 		String name = objectName(o);
 		Portals.Portal portal = plugin.portalShown;
-		boolean byId = stepIds.contains(o.getId()) || line.objectIds.contains(o.getId()) || (portal != null && portal.getId() > 0 && portal.getId() == o.getId());
+		boolean byId = patches.contains(o.getId()) || stepIds.contains(o.getId()) || line.objectIds.contains(o.getId()) || (portal != null && portal.getId() > 0 && portal.getId() == o.getId());
 		boolean byName = name != null && (stepNames.contains(ActiveTarget.nameKey(name)) || line.objectNames.contains(ActiveTarget.nameKey(name))
 			|| navObjects.contains(ActiveTarget.nameKey(name)) || work.getObjectKeys().contains(ActiveTarget.nameKey(name)));
 		if (byId || byName)
@@ -204,6 +206,11 @@ final class PluginHighlights
 	boolean objectShown(TileObject o)
 	{
 		if (tooFar(o, plugin.objects.size(), at))
+		{
+			return false;
+		}
+		RunHint run = plugin.quests.run;
+		if (run != null && ActiveTarget.nonNull(run.getObjects()).contains(o.getId()) && run.isPlanted(o.getWorldLocation().getX(), o.getWorldLocation().getY()))
 		{
 			return false;
 		}
@@ -420,6 +427,7 @@ final class PluginHighlights
 			plugin.carried = ItemCounts.EMPTY;
 			plugin.noted = ItemCounts.EMPTY;
 			plugin.bank = null;
+			plugin.player.potions = java.util.Collections.emptyMap();
 			plugin.bankFromSave = false;
 			plugin.bankDirty = false;
 			plugin.bankLoadTicks = 0;

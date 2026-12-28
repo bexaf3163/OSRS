@@ -37,6 +37,7 @@ import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
+import net.runelite.api.widgets.Widget;
 import net.runelite.client.RuneLite;
 import net.runelite.client.util.Text;
 
@@ -137,13 +138,59 @@ final class PluginPlayer
 		}
 		else if (id == InventoryID.BANK)
 		{
-			ItemCounts b = new ItemCounts();
-			count(e.getItemContainer(), b, null);
-			plugin.bank = b;
-			plugin.bankFromSave = false;
-			plugin.bankDirty = true;
-			containersChanged();
+			countBank(e.getItemContainer());
 		}
+		potionsMoved |= id == InventoryID.INV || id == InventoryID.BANK;
+	}
+
+	private void countBank(ItemContainer bank)
+	{
+		ItemCounts b = new ItemCounts();
+		count(bank, b, null);
+		potions.forEach((item, n) -> b.add(item, itemName(item), n));
+		plugin.bank = b;
+		plugin.bankFromSave = false;
+		plugin.bankDirty = true;
+		containersChanged();
+	}
+
+	/** The bank's potion storage as last read. */
+	Map<Integer, Integer> potions = Collections.emptyMap();
+	private boolean potionsMoved;
+
+	/** Once after the bag or the bank changed, while the bank is open: the game's scripts count the doses. */
+	void readPotions()
+	{
+		ItemContainer bank = plugin.client.getItemContainer(InventoryID.BANK);
+		if (!potionsMoved || bank == null || !InventoryCheckOverlay.visible(plugin.client.getWidget(InterfaceID.Bankmain.UNIVERSE)))
+		{
+			return;
+		}
+		potionsMoved = false;
+		Map<Integer, Integer> now;
+		try
+		{
+			now = PotionStorage.contents(plugin.client);
+		}
+		catch (LinkageError | RuntimeException err)
+		{
+			// A client whose scripts differ only loses this count.
+			return;
+		}
+		if (!now.equals(potions))
+		{
+			potions = now;
+			countBank(bank);
+		}
+	}
+
+	/** The button of the potion storage while the plan wants a potion from there and another part of the bank is open; null otherwise. */
+	int[] potionButton()
+	{
+		Widget button = plugin.client.getWidget(InterfaceID.Bankmain.POTIONSTORE_BUTTON);
+		boolean open = InventoryCheckOverlay.visible(plugin.client.getWidget(InterfaceID.Bankmain.POTIONSTORE_CONTAINER));
+		return button == null || button.isHidden() || open || potions.keySet().stream().noneMatch(id -> isWantedFromBank(id) || isWantedFromBank(itemName(id))) ? null
+			: new int[] {InterfaceID.BANKMAIN, InterfaceID.Bankmain.POTIONSTORE_BUTTON & 0xFFFF};
 	}
 
 	/** The four bird houses of Fossil Island as last seen. */
@@ -438,8 +485,9 @@ final class PluginPlayer
 	void recomputeChecklist()
 	{
 		// The quest was handed in: items were spent or given away, "missing" no longer says anything: the departure check empties.
-		List<TargetGuide.ChecklistItem> items = plugin.target == null || plugin.quests.questDone(plugin.target) ? null : plugin.target.getChecklist();
-		List<TargetGuide.GuideItem> forStage = items == null ? null : stageItems();
+		RunHint run = plugin.quests.run;
+		List<TargetGuide.ChecklistItem> items = run != null ? run.bag(plugin.client::getVarbitValue) : plugin.target == null || plugin.quests.questDone(plugin.target) ? null : plugin.target.getChecklist();
+		List<TargetGuide.GuideItem> forStage = items == null || run != null ? null : stageItems();
 		if (forStage != null)
 		{
 			// Needed now is only what the stage names: yesterday's items (the pie, the pickaxe) no longer wait.
@@ -708,7 +756,7 @@ final class PluginPlayer
 			plugin.quests.qhFacts().add(t.name(), msg);
 			if (msg.startsWith("You plant "))
 			{
-				plugin.quests.planted();
+				plugin.quests.planted(msg);
 			}
 			// A finished contract is told in the chat box, the colours of a flag in a message box.
 			if (t == ChatMessageType.DIALOG || t == ChatMessageType.GAMEMESSAGE || t == ChatMessageType.MESBOX)
@@ -786,13 +834,17 @@ final class PluginPlayer
 		{
 			if (RunHint.seeded(birdHouses[house], e.getValue()))
 			{
-				plugin.quests.planted();
+				plugin.quests.planted(null);
 			}
 			birdHouses[house] = e.getValue();
 		}
 		if (RunePouch.reads(e.getVarbitId()))
 		{
 			rebuildCarried();
+		}
+		if (plugin.quests.run != null && RunHint.reads(e.getVarbitId()))
+		{
+			recomputeChecklist();
 		}
 		if (e.getVarbitId() == VarbitID.GRAVESTONE_VISIBLE)
 		{

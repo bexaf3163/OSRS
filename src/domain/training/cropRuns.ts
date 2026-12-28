@@ -8,9 +8,9 @@ import type { PriceView } from '../market/quotes';
 interface Unlock { quest?: string; skill?: string; level?: number; diary?: string }
 interface Patch { name: string; unlock: Unlock | null; tile: { x: number; y: number; plane: number }; url: string }
 interface Crop { name: string; level: number; xp: number; growMinutes: number; kit: { name: string; count: number }[]; url: string }
-interface XpRunData { id: string; title: string; skill: string; unlock: Unlock | null; tools: string[]; coins: number; minutes: [number, number]; note: string; crops: Crop[]; places: Patch[] }
+interface XpRunData { id: string; title: string; skill: string; unlock: Unlock | null; tools: string[]; objects: number[]; coins: number; minutes: [number, number]; note: string; crops: Crop[]; places: Patch[] }
 interface Herb { seed: string; level: number; product: string; plantXp: number; harvestXp: number; url: string }
-const DATA = cropRunsJson as unknown as { growMinutes: number; runMinutes: [number, number]; herbsPerSeed: number; herbs: Herb[]; patches: Patch[]; xpRuns: XpRunData[] };
+const DATA = cropRunsJson as unknown as { growMinutes: number; runMinutes: [number, number]; herbsPerSeed: number; herbs: Herb[]; herbTools: string[]; herbObjects: number[]; patches: Patch[]; xpRuns: XpRunData[] };
 
 export interface HerbRun {
   herb: Herb;
@@ -35,6 +35,20 @@ function unlocked(farming: number, questsDone: ReadonlySet<string>): (place: { u
   return ({ unlock: u }) => !u || (u.quest ? done.has(key(u.quest)) : u.skill === 'farming' && farming >= (u.level ?? Infinity));
 }
 
+/** What a run takes from the bank: the kit of a place once per place, the tools once; and the patches to outline in the game. */
+export interface RunKit { each: { name: string; count: number }[]; tools: string[]; objects: number[] }
+
+const hasSecateurs = (questsDone: ReadonlySet<string>) => [...questsDone].some((q) => key(q) === key('Fairytale I - Growing Pains'));
+
+export const herbKit = (seed: string, questsDone: ReadonlySet<string>): RunKit => ({
+  each: [{ name: seed, count: 1 }, { name: 'Ultracompost', count: 1 }],
+  tools: [...DATA.herbTools, ...(hasSecateurs(questsDone) ? ['Magic secateurs'] : [])], objects: DATA.herbObjects,
+});
+
+export const xpKit = ({ run, crop }: Pick<XpRun, 'run' | 'crop'>): RunKit => ({
+  each: [...crop.kit, ...(run.coins ? [{ name: 'Coins', count: run.coins }] : [])], tools: run.tools, objects: run.objects,
+});
+
 export const openPatches = (farming: number, questsDone: ReadonlySet<string>): Patch[] => DATA.patches.filter(unlocked(farming, questsDone));
 
 export interface XpRun { run: XpRunData; crop: Crop; places: readonly Patch[]; xp: number; cost: number }
@@ -55,7 +69,7 @@ export function xpRuns(skill: string, level: number, questsDone: ReadonlySet<str
 
 // shortcut: the Wiki's 8.8 herbs a seed include magic secateurs (+10%) and the Farming cape (+5%), which act on the chance to save a
 // harvest life; dividing the average out is an approximation, replace with the Wiki farming calculator's yield model.
-const herbsPerSeed = (questsDone: ReadonlySet<string>) => DATA.herbsPerSeed / 1.05 / ([...questsDone].some((q) => key(q) === key('Fairytale I - Growing Pains')) ? 1 : 1.1);
+const herbsPerSeed = (questsDone: ReadonlySet<string>) => DATA.herbsPerSeed / 1.05 / (hasSecateurs(questsDone) ? 1 : 1.1);
 
 export function herbRun(farming: number, questsDone: ReadonlySet<string>, prices: PriceView): HerbRun | null {
   const patches = openPatches(farming, questsDone), compost = prices.buy('Ultracompost')?.price;

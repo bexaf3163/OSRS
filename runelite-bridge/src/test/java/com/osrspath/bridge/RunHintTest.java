@@ -11,6 +11,9 @@ import com.osrspath.bridge.HudModel.Line;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import net.runelite.api.gameval.VarbitID;
 import org.junit.Test;
 
 /** The runs on the Advice tab: ready ones with their buttons, the others with the time left. */
@@ -60,6 +63,50 @@ public class RunHintTest
 		assertFalse("the next run starts empty", again.plant(2813, 3463, 3));
 		assertFalse(again.leftOut(3));
 		assertTrue("Falador was left out", again.leftOut(11 * 60_000L));
+	}
+
+	private static String bag(RunHint r, Map<Integer, Integer> stored)
+	{
+		return r.bag(id -> stored.getOrDefault(id, 0)).stream().map(i -> i.count + " " + i.name).collect(Collectors.joining(", "));
+	}
+
+	@Test
+	public void theBagHoldsWhatThePlacesLeftTake()
+	{
+		RunHint r = run(",\"each\":[{\"name\":\"Ranarr seed\",\"count\":1},{\"name\":\"Ultracompost\",\"count\":1}],\"tools\":[\"Spade\",\"Magic secateurs\"],\"objects\":[8150]");
+		assertNull(RunHint.problem(Collections.singletonList(r)));
+		assertEquals("2 Ranarr seed, 2 Ultracompost, 1 Spade, 1 Magic secateurs", bag(r, Collections.emptyMap()));
+		assertEquals("the leprechaun's store stays there; its secateurs are plain ones", "2 Ranarr seed, 1 Ultracompost, 1 Magic secateurs",
+			bag(r, Map.of(VarbitID.FARMING_TOOLS_SPADE, 1, VarbitID.FARMING_TOOLS_SECATEURS, 1, VarbitID.FARMING_TOOLS_ULTRACOMPOST, 1)));
+		r.plant(3057, 3310, 1);
+		assertTrue(r.isPlanted(3055, 3308));
+		assertFalse(r.isPlanted(2813, 3463));
+		assertEquals("1 Ranarr seed, 1 Ultracompost, 1 Spade, 1 Magic secateurs", bag(r, Collections.emptyMap()));
+	}
+
+	@Test
+	public void theArrowDoesNotReturnToAPlantedPlace()
+	{
+		RunHint r = run("");
+		NavTarget to = r.next(2813, 3460);
+		assertTrue(r.leadsTo(to));
+		to.setLabel("Falador");
+		assertFalse("another trip", r.leadsTo(to));
+		r.plant(3057, 3310, 1);
+		assertEquals("Catherby was passed without a planting", "Catherby: herb run", r.next(3057, 3310).getLabel());
+	}
+
+	@Test
+	public void onlyItsOwnPatchCounts()
+	{
+		RunHint r = run("");
+		assertTrue(r.isAbout("You plant a ranarr seed in the herb patch."));
+		assertFalse(r.isAbout("You plant a marigold seed in the flower patch."));
+		assertFalse(r.isAbout("You plant 3 potato seeds in the allotment."));
+		assertTrue("a bird house has no words", r.isAbout(null));
+		r.setTitle("Tree run");
+		assertTrue(r.isAbout("You plant the oak sapling in the tree patch."));
+		assertFalse(r.isAbout("You plant the apple sapling in the fruit tree patch."));
 	}
 
 	@Test

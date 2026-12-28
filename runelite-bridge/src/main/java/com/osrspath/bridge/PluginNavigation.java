@@ -85,6 +85,7 @@ final class PluginNavigation
 			return;
 		}
 		plugin.navTarget = t;
+		plugin.quests.updateRun();
 		plugin.snapshot.navViaTransport = false;
 		plugin.debug.tel("nav", "event", "set", "label", t.getLabel(), "x", t.getX(), "y", t.getY(), "plane", t.getPlane(), "purchase", t.isPurchase());
 		plugin.near = false;
@@ -110,6 +111,7 @@ final class PluginNavigation
 		plugin.debug.tel("nav", "event", "done", "reason", reason, "label", done == null ? null : done.getLabel());
 		plugin.quests.navSticky = false;
 		plugin.navTarget = null;
+		plugin.quests.updateRun();
 		plugin.navNpcs.clear();
 		plugin.snapshot.navViaTransport = false;
 		if (done != null && !done.getObjectNameSet().isEmpty())
@@ -167,7 +169,8 @@ final class PluginNavigation
 	boolean arrived(WorldPoint pos)
 	{
 		NavTarget t = plugin.navTarget;
-		return t != null && !plugin.quests.navSticky && !t.isPurchase() && pos.getPlane() == t.getPlane()
+		// A place of a run is done once it is planted.
+		return t != null && plugin.quests.run == null && !plugin.quests.navSticky && !t.isPurchase() && pos.getPlane() == t.getPlane()
 			&& DangerRadar.distanceSq(pos.getX(), pos.getY(), t.getX(), t.getY()) <= NAV_ARRIVED * NAV_ARRIVED;
 	}
 
@@ -232,6 +235,11 @@ final class PluginNavigation
 				first == null ? null : first.getPuzzle(), plugin.target == null ? null : plugin.target.getPuzzle()})
 			{
 				shown.addAll(p == null ? java.util.Collections.emptyList() : p.buttons(window));
+			}
+			int[] potions = plugin.player.potionButton();
+			if (potions != null)
+			{
+				shown.add(potions);
 			}
 			int[] skill = plugin.client.getWidget(InterfaceID.Xpreward.UNIVERSE) == null ? null : rewardSkill();
 			if (skill != null)

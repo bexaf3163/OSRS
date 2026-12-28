@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { herbRun, openPatches, xpRuns } from './cropRuns';
+import { herbKit, herbRun, openPatches, xpKit, xpRuns } from './cropRuns';
 import { fakePrices } from '../../../tests/funding/helpers';
 
 describe('herb runs', () => {
@@ -35,6 +35,13 @@ describe('runs that give XP', () => {
     expect(rest).toEqual([]);
     expect([tree!.crop.name, tree!.places.length, tree!.xp, tree!.cost]).toEqual(['Willow tree', 5, 7408, 9000]);
     expect(xpRuns('farming', 65, new Set(['Children of the Sun']), prices, 2000)[0]!.places.map(p => p.name)).toEqual(expect.arrayContaining(['Farming Guild', 'Nemus Retreat']));
+  });
+  it('takes the kit of a place, the gardener\'s coins and the tools', () => {
+    const [tree] = xpRuns('farming', 45, new Set(), prices, 2000);
+    expect(xpKit(tree!).each).toEqual([{ name: 'Willow sapling', count: 1 }, { name: 'Apples(5)', count: 1 }, { name: 'Coins', count: 200 }]);
+    expect(xpKit(tree!).tools).toEqual(['Spade', 'Rake']);
+    expect(herbKit('Ranarr seed', new Set()).tools).not.toContain('Magic secateurs');
+    expect(herbKit('Ranarr seed', new Set(['Fairytale I - Growing Pains'])).tools).toContain('Magic secateurs');
   });
   it('opens the bird houses after Bone Voyage', () => {
     expect(xpRuns('hunter', 50, new Set(), prices, 2000)).toEqual([]);

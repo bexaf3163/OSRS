@@ -12,7 +12,9 @@
     "trees": "https://oldschool.runescape.wiki/w/Tree_patch/Seeds (revision 15427954) and Fruit_tree_patch/Seeds (revision 15397775): level, XP with 6 fruits, growth time and payment",
     "treePlaces": "https://oldschool.runescape.wiki/w/Tree_patch/Patches (revision 15394695) and Fruit_tree_patch/Patches (revision 15319402): map marker centres",
     "treeMinutes": "https://oldschool.runescape.wiki/w/Pay-to-play_Farming_training (revision 15435034): a tree run takes about 5 minutes with every teleport; 10 is the slow end of a herb run",
-    "birds": "https://oldschool.runescape.wiki/w/Bird_house_trapping/Table (revision 15315496): levels and XP; 70 to 80 seconds a run, full after about 50 minutes, 10 low-level seeds each"
+    "birds": "https://oldschool.runescape.wiki/w/Bird_house_trapping/Table (revision 15315496): levels and XP; 70 to 80 seconds a run, full after about 50 minutes, 10 low-level seeds each",
+    "objects": "RuneLite 1.13.8 gameval ObjectID (FARMING_HERB_PATCH_*, FARMING_TREE_PATCH_*, FARMING_FRUIT_TREE_PATCH_*, BIRDHOUSE_*, MYARM_HERBPATCH, MY2ARM_HERBPATCH): one number a patch, whatever grows in it",
+    "tools": "https://oldschool.runescape.wiki/w/Farming#Tools: seed dibber to plant, spade to clear, rake for weeds"
   },
   "herbs": [
     {
@@ -135,6 +137,23 @@
       "harvestXp": 224.5,
       "url": "https://oldschool.runescape.wiki/w/Torstol_seed"
     }
+  ],
+  "herbTools": [
+    "Seed dibber",
+    "Spade",
+    "Rake"
+  ],
+  "herbObjects": [
+    8150,
+    8151,
+    8152,
+    8153,
+    9372,
+    18816,
+    27115,
+    33176,
+    33979,
+    50697
   ],
   "patches": [
     {
@@ -260,6 +279,15 @@
       "tools": [
         "Spade",
         "Rake"
+      ],
+      "objects": [
+        8388,
+        8389,
+        8390,
+        8391,
+        19147,
+        33732,
+        56953
       ],
       "coins": 200,
       "minutes": [
@@ -440,6 +468,15 @@
       "tools": [
         "Spade",
         "Rake"
+      ],
+      "objects": [
+        7962,
+        7963,
+        7964,
+        7965,
+        26579,
+        34007,
+        56955
       ],
       "coins": 200,
       "minutes": [
@@ -673,6 +710,12 @@
         "quest": "Bone Voyage"
       },
       "tools": [],
+      "objects": [
+        30565,
+        30566,
+        30567,
+        30568
+      ],
       "coins": 0,
       "minutes": [
         1.2,

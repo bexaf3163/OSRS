@@ -10,8 +10,8 @@ export function RunSync() {
   const { state, plugin, gate, setPrepPart } = useBridge();
   const runs = useRuns();
   const snapshot = supportsSnapshot(plugin?.protocol ?? null);
-  const payload = gateAllows(gate) ? runs.map(({ id, title, crop, places, everyMinutes, text, readyAt }) => ({
-    id, title, crop, every: everyMinutes, text: clipText(text), places: places.map(({ name, tile }) => ({ label: name, x: tile.x, y: tile.y, plane: tile.plane })),
+  const payload = gateAllows(gate) ? runs.map(({ id, title, crop, places, everyMinutes, text, kit, readyAt }) => ({
+    id, title, crop, every: everyMinutes, text: clipText(text), places: places.map(({ name, tile }) => ({ label: name, x: tile.x, y: tile.y, plane: tile.plane })), ...kit,
     ...(readyAt ? { readyAt: Date.parse(readyAt) } : {}),
   })) : [];
   const key = JSON.stringify(payload);

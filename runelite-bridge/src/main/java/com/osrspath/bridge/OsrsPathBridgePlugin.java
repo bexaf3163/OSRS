@@ -422,6 +422,7 @@ public class OsrsPathBridgePlugin extends Plugin implements BridgeServer.Listene
 		clientThread.invoke(() ->
 		{
 			navTarget = null;
+			quests.run = null;
 			navNpcs.clear();
 			danger = DangerRadar.QUIET;
 			dangerNpcs.clear();

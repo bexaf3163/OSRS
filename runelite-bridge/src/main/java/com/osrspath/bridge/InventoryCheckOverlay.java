@@ -55,7 +55,7 @@ class InventoryCheckOverlay extends Overlay
 	public Dimension render(Graphics2D g)
 	{
 		Checklist.Result r = plugin.getChecklist();
-		if (plugin.isShopShown() || !config.showChecklist() || plugin.getTarget() == null || r.getRows().isEmpty()
+		if (plugin.isShopShown() || !config.showChecklist() || (plugin.getTarget() == null && plugin.quests.run == null) || r.getRows().isEmpty()
 			|| !visible(client.getWidget(InterfaceID.Bankmain.ITEMS_CONTAINER)))
 		{
 			return null;

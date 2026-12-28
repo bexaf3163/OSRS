@@ -153,6 +153,7 @@ final class PluginSnapshot
 			next.forEach(r -> runs.stream().filter(old -> old.getId().equals(r.getId())).forEach(r::keep));
 			runs = next;
 			runsFor = playerName();
+			plugin.quests.updateRun();
 		}
 		if (!bad.containsKey(PrepEnvelope.FUNDING))
 		{
