@@ -139775,7 +139775,7 @@
       },
       {"t": "You need a death talisman: buy one, or help Thorgel at the Death Altar collect 50 items for one.", "s": "Get a death talisman: buy one, or collect Thorgel's 50 items.", "k": "getDeathTalisman", "at": [1865, 4639, 0], "hl": {"npc": [4010]}},
       {
-       "t": "You didn't unlock the light door from the Mourner entrance, so you'll need to return to the Death Altar via the Underground Pass. Enter from the Elven Lands entrance. Bring a Death Talisman, or items for Thorgel for his Death Talisman.",
+       "t": "The light door from the Mourner entrance is still locked. Enter the Underground Pass from the elf side to reach the Death Altar. Have a Death Talisman, or the items for Thorgel, in your bag.",
        "s": "Reach the Death Altar through the Underground Pass from the elf side.",
        "k": "enterUndergroundPass",
        "at": [
