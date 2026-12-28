@@ -472,6 +472,8 @@ final class TargetStages
 		/** A puzzle window (since 2.321.0), see {@link Puzzle}; null for none. */
 		private String g;
 		private transient Puzzle puzzle;
+		/** Dialogue answers to frame while the player is at this line (since 2.323.0): "Yes.|I'll take it."; null for none. */
+		private String d;
 		/** A repeat (protocol 7): the line with this k in stage r, an earlier stage; the app sends it for long quests to fit the body limit. */
 		private Integer r;
 		/** t and s as the app sent them, before the counts. */

@@ -28,6 +28,19 @@ public class QuestToldTest
 		assertTrue("the same words again change nothing", !stage.count(v -> v.getVarbit() == 1 ? 1 : 0));
 	}
 
+	@Test
+	public void theAnswersOfALineAreFramedAtThatLine()
+	{
+		ActiveTarget t = ActiveStepsTest.all().stream().filter(s -> "S9-80".equals(s.target.getStepId())).findFirst().get().target;
+		assertTrue(t.getGuide().getStage().expandRepeats());
+		List<TargetStages.StageLine> lines = t.getGuide().getStage().getStages().stream().map(TargetStages.StageStep::getSteps)
+			.filter(steps -> steps.stream().anyMatch(l -> "talkAstrid1".equals(l.getK()))).findFirst().get();
+		TargetStages.StageLine astrid = lines.stream().filter(l -> "talkAstrid1".equals(l.getK())).findFirst().get();
+		TargetStages.StageLine other = lines.stream().filter(l -> l.getD() == null).findFirst().get();
+		assertTrue(PluginDebug.dialogKeys(t, lines, astrid).contains(ActiveTarget.dialogKey("Archery is a noble art!")));
+		assertTrue(!PluginDebug.dialogKeys(t, lines, other).contains(ActiveTarget.dialogKey("Archery is a noble art!")));
+	}
+
 	/** What the card says once the game showed the text. */
 	private static String after(String step, String key, String... texts)
 	{
@@ -66,6 +79,15 @@ public class QuestToldTest
 	}
 
 	@Test
+	public void anAnswerTheVariableHoldsIsFramed()
+	{
+		TargetStages.Stage stage = ActiveStepsTest.all().stream().filter(s -> "S7-03".equals(s.target.getStepId())).findFirst().get().target.getGuide().getStage();
+		stage.count(v -> v.getVarbit() != null && v.getVarbit() == 602 ? 2 : 0);
+		TargetStages.StageLine line = stage.getStages().stream().flatMap(s -> s.getSteps().stream()).filter(l -> "fireBalistaConditional".equals(l.getK())).findFirst().get();
+		assertTrue(line.getT(), ActiveTarget.dialogKeysOf(line.getT()).contains("0003"));
+	}
+
+	@Test
 	public void theRiddleNamesTheFluid()
 	{
 		String[] riddle = {"A", "B", "B", "C", "D", "E"};
@@ -94,6 +116,8 @@ public class QuestToldTest
 	@Test
 	public void plaquesNameTheOrder()
 	{
+		String chompy = after("S9-12", "cookChompy", "Rantz|Me wants Onion wiv mine!", "Bugs|Me has to have equa leaves wiv mine!", "Fycie|Me's wants tomato wiv mine!");
+		assertTrue(chompy, chompy.contains("with onion, equa leaves, tomato."));
 		String tomb = after("S9-160", "solveCryptPuzzle", "Four friends met. The one from Karville sat at the north of the table opposite the one with the axe. The one with a crossbow asked the others.");
 		assertTrue(tomb, tomb.contains("Tristan north, Camorra south, Aivas west, the last one east."));
 		String urns = after("S9-103", "solveTombRiddle", "The goddess of companionship arrived just before the god of health. To the one that arrived first, he offered a necklace. The one that was offered a carving came from just south.");

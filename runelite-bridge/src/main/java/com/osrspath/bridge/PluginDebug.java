@@ -343,7 +343,8 @@ final class PluginDebug
 	}
 
 	/** The lines of the stage the dialogue keys below were built for (compared by identity), and the keys. */
-	private List<TargetStages.StageLine> dialogLines;
+	List<TargetStages.StageLine> dialogLines;
+	private TargetStages.StageLine dialogLine;
 
 	private Set<String> dialogKeys = Collections.emptySet();
 
@@ -364,17 +365,29 @@ final class PluginDebug
 		{
 			return t.getDialogSet();
 		}
-		if (lines != dialogLines)
+		TargetStages.StageLine now = lines.get(Math.max(0, Math.min(plugin.quests.stageTracker.cursor(), lines.size() - 1)));
+		if (lines != dialogLines || now != dialogLine)
 		{
-			Set<String> keys = new HashSet<>(t.getDialogSet());
-			for (TargetStages.StageLine l : lines)
-			{
-				keys.addAll(ActiveTarget.dialogKeysOf(l.getT()));
-			}
+			dialogKeys = dialogKeys(t, lines, now);
 			dialogLines = lines;
-			dialogKeys = keys;
+			dialogLine = now;
 		}
 		return dialogKeys;
+	}
+
+	/** The answers of the step, of every line of the stage, and those that only count at the line the player is at (a lost item). */
+	static Set<String> dialogKeys(ActiveTarget t, List<TargetStages.StageLine> lines, TargetStages.StageLine now)
+	{
+		Set<String> keys = new HashSet<>(t.getDialogSet());
+		for (TargetStages.StageLine l : lines)
+		{
+			keys.addAll(ActiveTarget.dialogKeysOf(l.getT()));
+		}
+		for (String answer : now.getD() == null ? new String[0] : now.getD().split("\\|"))
+		{
+			keys.add(ActiveTarget.dialogKey(answer));
+		}
+		return keys;
 	}
 
 	List<TargetStages.StageLine> currentLines(TargetStages.Stage st)

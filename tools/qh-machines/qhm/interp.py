@@ -1208,6 +1208,11 @@ class Interp:
                 if hasattr(st, attr):
                     setattr(c, attr, getattr(st, attr))
             return c
+        if name in ('addDialogStep', 'addDialogSteps', 'addDialogStepWithExclusion', 'addDialogStepWithExclusions'):
+            # The words after the first of an exclusion are those of the menu where the answer does not count.
+            words = [a for a in flat(args) if isinstance(a, str)]
+            st.say = getattr(st, 'say', []) + (words[:1] if 'Exclusion' in name else words)
+            return st
         if name in ('addRequirement', 'addItemRequirements', 'setRequirements'):
             st.items = getattr(st, 'items', []) + [a for a in flat(args) if isinstance(a, Req)]
             return st

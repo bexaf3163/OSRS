@@ -10755,6 +10755,9 @@
    ]
   },
   "S7-03": {
+   "told": [
+    {"say": "the coordinate of the third tracker", "vars": [{"varbit": 602}], "words": ["0001", "0002", "0003", "0004"]}
+   ],
    "var": [
     "varp",
     111
@@ -10775,7 +10778,7 @@
       "Talk to the first tracker gnome to the north-west of the battlefield for the height coordinate.",
       "Talk to the second tracker gnome inside the jail for the y coordinate.",
       "Talk to the third tracker gnome to the south-west of the jail.",
-      "Fire the balista at the tower, entering the coordinates you collected."
+      "Fire the ballista at the tower, entering the coordinates you collected."
      ]
     },
     {
@@ -10862,7 +10865,7 @@
       {
        "name": "Logs",
        "id": 1511,
-       "where": "For the gnome balista. Chop them near the maze.",
+       "where": "For the gnome ballista. Chop them near the maze.",
        "count": 6
       }
      ]
@@ -10943,8 +10946,8 @@
        "k": "thirdTracker"
       },
       {
-       "t": "Fire the balista at the tower, entering the coordinates you collected.",
-       "s": "Fire the balista at the tower, enter the coordinates",
+       "t": "Fire the ballista at the tower. The third tracker's hint stands for a number: hands 1, head or fingers 2, feet 3, legs 4. Dialogue: “the coordinate of the third tracker”",
+       "s": "Fire the ballista: the coordinate of the third tracker",
        "hl": {
         "obj": [
          2181
@@ -31416,6 +31419,9 @@
    ]
   },
   "S9-12": {
+   "told": [
+    {"say": "the three ingredients the family asked for", "vars": [{"said": "wants ", "names": ["(?i)onion wiv", "(?i)potato wiv"]}, {"said": "has to have ", "names": ["(?!)", "(?!)", "(?i)cabbage wiv", "(?i)equa leaves wiv"]}, {"said": "Me's wants ", "names": ["(?!)", "(?!)", "(?!)", "(?!)", "(?i)tomato wiv", "(?i)doogle leaves wiv"]}], "words": ["", "onion", "potato", "cabbage", "equa leaves", "tomato", "doogle leaves"]}
+   ],
    "var": [
     "varp",
     293
@@ -31996,7 +32002,7 @@
       },
       {
        "t": "Cook the chompy on Rantz's spit-roast with the three ingredients the family asked for.",
-       "s": "Cook the chompy on Rantz's spit-roast.",
+       "s": "Cook the chompy with the three ingredients the family asked for",
        "k": "cookChompy",
        "at": [
         2631,

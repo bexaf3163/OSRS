@@ -1,6 +1,7 @@
-"""What Quest Helper draws for a step: the walk (a maze), tiles (a safespot, a trap) and buttons (a puzzle) -> src/data/generated/questWays.json."""
+"""What Quest Helper draws for a step: the walk (a maze), tiles (a safespot, a trap), buttons (a puzzle) and answers in a dialogue -> src/data/generated/questWays.json."""
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +18,9 @@ LINES = {
     ('S7-03', 'goThroughMaze'): ('talkToBolrenAtCentreOfMaze', 'returnFirstOrb', 'cReturnOrbs'),
     ('S9-18', 'followGuard'): ('followGuardPuzzleWrapper',),
 }
+
+
+CHOICES = {x['id']: x.get('inGame', {}).get('dialogChoices') for x in B.STEPS}
 
 
 def text(way, to):
@@ -37,20 +41,37 @@ def marks(step):
     return ' '.join(dict.fromkeys('%s%d,%d,%d' % (k, p.x, p.y, p.p) for k, p in getattr(step, 'marks', [])))
 
 
+def answers(step, line):
+    """"Yes.|I'll take it.": the dialogue answers of the step that the line itself does not name."""
+    plain = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())  # noqa: E731
+    return '|'.join(a for a in dict.fromkeys(getattr(step, 'say', [])) if plain(a) and plain(a) not in plain(line))
+
+
 def main():
     ways = {}
     quests = json.load(open(os.path.join(DATA, 'authored', 'questStages.json'), encoding='utf-8'))['quests']
+    machines = json.load(open(os.path.join(DATA, 'generated', 'questMachines.json'), encoding='utf-8'))
+    machines = machines.get('quests', machines)
     for sid in B.C.QUESTS:
         cls = B.C.QUESTS[sid][0]
         it = Interp(cls, collect_classes(cls, B.cls_dir(cls)))
         it.quest_name = B.QUEST_NAMES.get(sid, '')
         stages = it.run()
         B.rename_helpers(stages)
-        own = {}
+        own, said = {}, {}
+        texts = {l.get('k'): l['t'] for stage in quests[sid]['stages'] for l in stage['do']}
+        alias = machines[sid].get('alias', {})
+        # The quest's own list is framed at every line.
+        listed = ' '.join(CHOICES.get(sid) or [])
         for s in (s for root in stages.values() for s in B.all_steps(root) if s.name):
             w, m = text(getattr(s, 'way', None) or [], getattr(s, 'wp', None)), marks(s)
             # "247.68 718.12.9": the buttons to click, group.child and the number in a list.
             u = ' '.join(dict.fromkeys('.'.join(map(str, b)) for b in getattr(s, 'buttons', None) or []))
+            # A step without a line shows the line of the step it belongs to.
+            for k in [s.name] if s.name in texts else alias.get(s.name, []):
+                a = answers(s, texts[k] + ' ' + listed) if k in texts else ''
+                if a:
+                    said[k] = '|'.join(dict.fromkeys(said[k].split('|') + a.split('|'))) if k in said else a
             if ' ' in w or m or u:
                 own[s.name] = {**({'w': w} if ' ' in w else {}), **({'m': m} if m else {}), **({'u': u} if u else {})}
         # A puzzle's real step is the line's; its fake and hidden copies are Quest Helper's own.
@@ -60,6 +81,8 @@ def main():
         for (quest, k), g in PUZZLES.items():
             if quest == it.quest_name:
                 own[k] = {**own.get(k, {}), 'g': g}
+        for k, a in said.items():
+            own[k] = {**own.get(k, {}), 'd': a}
         if own:
             ways[sid] = own
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
