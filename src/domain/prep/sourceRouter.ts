@@ -5,7 +5,7 @@
 
 import type { WikiItemDetail } from '../../types';
 import { matchStrict } from '../travel/locations';
-import { shopPlace } from '../travel/shops';
+import { shopPlace, spawnPlace } from '../travel/shops';
 import { bankAccess, nearestBank, dist } from '../travel/banks';
 import { TILES_PER_SECOND } from '../travel/travel';
 import { heldOf, levelOf, questOf, type PlayerState, type WorldPoint } from '../player/playerState';
@@ -170,7 +170,7 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
     // A free item is free only where the player may stand: the Crafting Guild's hammer needs Crafting 40, Crandor's planks Dragon Slayer I.
     const access = spawnAccess(spawn, ctx);
     if (access.state === 'blocked') continue;
-    const p = matchStrict(spawn);
+    const p = spawnPlace(d?.nameEn ?? input.name, spawn);
     out.push({
       kind: 'free', label: `Free: ${spawn}${accessSuffix(access)}`, price: 0, access: access.state,
       ...(p ? { point: { x: p.x, y: p.y, plane: p.plane, label: p.label }, distance: here ? dist(p, here) : undefined } : {}),
@@ -244,7 +244,8 @@ export function planSources(input: SourceInput, s: PlayerState): SourcePlan {
   const ordered = out
     .filter((o) => !input.kinds || input.kinds.includes(o.kind))
     .map((o, i) => ({ o, i }))
-    .sort((a, b) => rank(a.o) - rank(b.o) || a.i - b.i)
+    // Of several spawns the nearest: the item page lists them by name.
+    .sort((a, b) => rank(a.o) - rank(b.o) || (a.o.kind === 'free' && b.o.kind === 'free' ? (a.o.distance ?? 0) - (b.o.distance ?? 0) : 0) || a.i - b.i)
     .map((x) => x.o);
   // The primary source is always one the player can use: a shop that needs an unconfirmed unlock (or that this app has not checked) is only ever an
   // alternative, labelled with its condition.

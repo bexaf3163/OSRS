@@ -116,6 +116,7 @@ export { default as geTaxExemptJson } from './authored/geTaxExempt.json';
 export { default as iconAssetsJson } from './authored/iconAssets.json';
 export { default as majorLocationsJson } from './generated/majorLocations.json';
 export { default as shopsJson } from './generated/shops.json';
+export { default as spawnsJson } from './generated/spawns.json';
 export { default as npcLocationsJson } from './authored/npcLocations.json';
 export { default as portalsJson } from './generated/portals.json';
 export { default as processingJson } from './generated/processing.json';

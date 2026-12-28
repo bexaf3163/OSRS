@@ -341,7 +341,8 @@ function templateParams(body: string): string[] {
   return out;
 }
 
-const PAIR = /^(\d{3,5})\s*,\s*(\d{3,5})(?:\s*,\s*(\d))?$/;
+/** "3211,3212", with a plane, or with named values after it: "3211,3212,qty:1" (spawn lines). */
+const PAIR = /^(\d{3,5})\s*,\s*(\d{3,5})(?:\s*,\s*(\d))?((?:\s*,\s*[a-z]+\s*:[^,]*)*)$/i;
 const COLON = /x:\s*(\d{3,5})\s*,\s*y:\s*(\d{3,5})(?:\s*,\s*plane:\s*(\d))?/gi;
 
 /**
@@ -371,7 +372,7 @@ function paramPoints(params: string[], plane: number): WikiPoint[] {
   const pts: WikiPoint[] = [];
   for (const p of params) {
     const m = p.match(PAIR);
-    if (m) { pts.push({ x: Number(m[1]), y: Number(m[2]), plane: m[3] ? Number(m[3]) : plane }); continue; }
+    if (m) { pts.push({ x: Number(m[1]), y: Number(m[2]), plane: Number(m[3] ?? /plane\s*:\s*(\d)/i.exec(m[4])?.[1] ?? plane) }); continue; }
     for (const c of p.matchAll(COLON)) pts.push({ x: Number(c[1]), y: Number(c[2]), plane: c[3] ? Number(c[3]) : plane });
   }
   return pts;
@@ -408,7 +409,10 @@ export function spawnPoint(wikitext: string, itemName: string, location: string)
     const name = get('name');
     if (name && name !== itemName) continue;
     if (cleanWikiText(get('location')).toLowerCase() !== want) continue;
-    const point = representativePoint(paramPoints(params, Number(get('plane')) || 0));
+    // One of the spawns, the one nearest their middle: the middle itself can be an empty field between two farms.
+    const points = paramPoints(params, Number(get('plane')) || 0), mid = representativePoint(points);
+    const off = (p: WikiPoint) => Math.hypot(p.x - mid!.x, p.y - mid!.y);
+    const point = mid && [...points].sort((a, b) => off(a) - off(b))[0];
     if (point) return point;
   }
   return null;

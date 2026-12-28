@@ -1,5 +1,5 @@
-// Where a shop stands and who sells there (generated/shops.json, npm run build-shops).
-import { shopsJson } from '../../data';
+// Where a shop stands and who sells there (generated/shops.json, npm run build-shops), and where a free item lies (generated/spawns.json).
+import { shopsJson, spawnsJson } from '../../data';
 import { nameKey } from '../items/itemKey';
 import { matchStrict, type ResolvedPoint } from './locations';
 
@@ -19,4 +19,12 @@ export function shopPlace(name: string, town = ''): (ResolvedPoint & { sellers?:
     return { x, y, plane, label: known.name, source: 'dictionary', match: 'exact', page, ...(sellers ? { sellers } : {}) };
   }
   return matchStrict(name) ?? at;
+}
+
+const SPAWNS = spawnsJson.spawns as unknown as Record<string, Record<string, [number, number, number]>>;
+
+/** The tile of a free item on the ground: its own spawn in the free-to-play world, else a place the line names in full. */
+export function spawnPlace(item: string, spawn: string): ResolvedPoint | null {
+  const at = SPAWNS[item]?.[spawn];
+  return at ? { x: at[0], y: at[1], plane: at[2], label: spawn, source: 'dictionary', match: 'spawn' } : matchStrict(spawn);
 }

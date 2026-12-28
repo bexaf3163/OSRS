@@ -146,7 +146,7 @@ const SPAWN_RULES: SpawnRule[] = [
   { re: /lesser demon area|frozen waste plateau|ferox enclave/i, rule: { wilderness: true } },
   { re: /bryophyta/i, rule: { blocked: 'behind a door that needs a mossy key' } },
   { re: /tutorial island/i, rule: { blocked: 'Tutorial Island cannot be visited again' } },
-  { re: /emir's arena|citharede abbey|castle wars/i, rule: { members: true } },
+  { re: /castle wars/i, rule: { members: true } },
 ];
 /** The quests and skills any shop or spawn rule asks for: training forecasts that buy supplies read them. */
 export const ACCESS_RULE_QUESTS = [...Object.values(RULES), ...SPAWN_RULES.map(r => r.rule)].flatMap(r => (r.quest ? [r.quest] : []));

@@ -106,7 +106,7 @@ describe('resolveLocationCoordinates', () => {
     });
     const r = await resolveLocationCoordinates('Lumbridge Castle kitchen', undefined, { itemPage: 'Bucket', itemName: 'Bucket' },
       createWikiLocator(fetchFn, Date.now, false));
-    expect(r).toMatchObject({ x: 3209, y: 3214, plane: 0, source: 'wiki', match: 'spawn' });
+    expect(r).toMatchObject({ x: 3208, y: 3214, plane: 0, source: 'wiki', match: 'spawn' });
   });
 
   it('a spawn in a town from the dictionary — the spawn tile, without a network — the town centre', async () => {
@@ -187,7 +187,7 @@ describe('parsing wiki maps', () => {
 
   it('a spawn with points without "x:" — as with the Small fishing net on the wiki', () => {
     const text = '{{ItemSpawnLine|name=Small fishing net|location=[[Lumbridge Swamp]] - by the [[Fishing tutor]]|members=No|3244,3159|3245,3156|leagueRegion = Misthalin}}';
-    expect(spawnPoint(text, 'Small fishing net', 'Lumbridge Swamp - by the Fishing tutor')).toEqual({ x: 3245, y: 3158, plane: 0 });
+    expect(spawnPoint(text, 'Small fishing net', 'Lumbridge Swamp - by the Fishing tutor')).toEqual({ x: 3244, y: 3159, plane: 0 });
   });
 
   it('the dossier row "Lumbridge Swamp - by the Fishing tutor" without a network — from the dictionary', async () => {
