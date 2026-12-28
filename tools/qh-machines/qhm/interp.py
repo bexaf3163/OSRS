@@ -929,6 +929,7 @@ class Interp:
             if sol:
                 st.wp, st.ids, st.text = sol.wp, sol.ids or st.ids, sol.text or st.text
                 st.buttons = getattr(sol, 'buttons', [])
+                st.items, st.alt = getattr(sol, 'items', []), getattr(sol, 'alt', [])
         return st
 
     def make_helper_step(self, typ, args):
@@ -1269,7 +1270,7 @@ class Interp:
             w = Step('leaf')
             w.subs.append(st)
             # The guide shows the puzzle's answer: the wrapper takes the wrapped step's place and text (The Final Dawn).
-            for attr in ('typ', 'wp', 'ids', 'text', 'items'):
+            for attr in ('typ', 'wp', 'ids', 'text', 'items', 'alt', 'icon'):
                 if getattr(st, attr, None) is not None:
                     setattr(w, attr, getattr(st, attr))
             for a in flat(args):

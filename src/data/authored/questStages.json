@@ -21502,21 +21502,7 @@
         ]
        }
       },
-      {
-       "t": "Use the Tower Key on the door.",
-       "s": "Use the Tower Key on the door.",
-       "k": "openLockedDoor",
-       "at": [
-        3548,
-        3551,
-        1
-       ],
-       "hl": {
-        "obj": [
-         5172
-        ]
-       }
-      },
+      {"t": "Use the Tower Key on the door.", "s": "Use the Tower Key on the door.", "k": "openLockedDoor", "at": [3548, 3551, 1], "hl": {"obj": [5172], "item": ["Tower key"]}},
       {
        "t": "Go up the ladder.",
        "s": "Go up the ladder.",
@@ -53902,11 +53888,7 @@
         ]
        }
       },
-      {
-       "t": "Use flour on the suspect's item.",
-       "s": "Use flour on the suspect's item.",
-       "k": "useFlourFallback"
-      },
+      {"t": "Use flour on the suspect's item.", "s": "Use flour on the suspect's item.", "k": "useFlourFallback", "hl": {"item": ["Pot of flour"]}},
       {
        "t": "Use flour on the silver cup.",
        "s": "Use flour on the silver cup.",
@@ -132218,11 +132200,7 @@
         ]
        }
       },
-      {
-       "t": "Use the iron sheets on the broken western walls of the colony; Franklin gives you a hammer.",
-       "s": "Repair the broken western walls with the iron sheets.",
-       "k": "repairWall"
-      },
+      {"t": "Use the iron sheets on the broken western walls of the colony; Franklin gives you a hammer.", "s": "Repair the broken western walls with the iron sheets.", "k": "repairWall", "hl": {"item": ["Iron sheet"]}},
       {
        "t": "Talk to Franklin again.",
        "s": "Talk to Franklin again.",
@@ -253935,21 +253913,7 @@
         ]
        }
       },
-      {
-       "t": "Give Kasonde the temple key. He attacks after the talk.",
-       "k": "vardorvisSteps.giveKasondeKey",
-       "at": [
-        1183,
-        9824,
-        0
-       ],
-       "hl": {
-        "npc": [
-         12258
-        ]
-       },
-       "s": "Give Kasonde the temple key. He attacks after the talk."
-      },
+      {"t": "Give Kasonde the temple key. He attacks after the talk.", "k": "vardorvisSteps.giveKasondeKey", "at": [1183, 9824, 0], "hl": {"npc": [12258], "item": ["Temple key"]}, "s": "Give Kasonde the temple key. He attacks after the talk."},
       {
        "t": "Kill Kasonde with a crossbow and Protect from Missiles. Stay out of his reach, off the potion pools, and behind a pillar when he raises his hands.",
        "s": "Kill Kasonde: crossbow, Protect from Missiles",
