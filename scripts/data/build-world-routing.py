@@ -171,6 +171,7 @@ out = {'source': {'game': 'Map files of the installed game, two walking bits a t
        **build(*SURFACE, True), 'below': build(*BELOW, False)}
 target = ROOT / 'src/data/generated/worldRouting.json'
 # The monsters come from the Wiki (npm run build-hostiles).
-out['hostiles'] = json.loads(target.read_text(encoding='utf-8'))['hostiles']
+old = json.loads(target.read_text(encoding='utf-8'))
+out['source']['monsters'], out['hostiles'] = old['source']['monsters'], old['hostiles']
 target.write_text(json.dumps(out, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
 print(f'{target.stat().st_size // 1024} KB, map revision {revision}')

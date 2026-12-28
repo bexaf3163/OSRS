@@ -29,6 +29,7 @@ for (const [page, text] of await wikitexts([...levels.keys()])) for (const line 
 const file = `${fileURLToPath(new URL('../..', import.meta.url))}src/data/generated/worldRouting.json`;
 const world = JSON.parse(readFileSync(file, 'utf8')), byLevel: Record<string, number[]> = {};
 for (const [key, level] of [...marks].sort()) (byLevel[level] ??= []).push(...key.split(',').map(Number));
+world.source.monsters = 'OSRS Wiki: https://oldschool.runescape.wiki/w/Bucket:Infobox_monster and the LocLines of the articles';
 world.hostiles = byLevel;
 writeFileSync(file, `${JSON.stringify(world)}\n`);
 console.log(`${levels.size} monsters attack, ${marks.size} marks, ${JSON.stringify(byLevel).length} bytes`);
