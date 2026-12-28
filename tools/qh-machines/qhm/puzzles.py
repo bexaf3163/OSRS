@@ -76,6 +76,25 @@ EGG = '''57106,194,121 57109,217,27 57111,260,22 57107,250,41 57123,175,58 57125
 57112,199,248 57121,222,199 57119,187,210 57105,149,179 57108,209,160 57101,165,141 57110,157,103 57117,196,105'''
 
 
+def lock():
+    """King's Ransom: each tumbler goes to its height, then the lock is tried."""
+    for i in range(4):
+        height = f'b{3901 + i}-b{3894 + i}'
+        yield f'{height}!0 b3905!{i + 1} > 588.{20 + i}'
+        yield f'{height}>0 > 588.13'
+        yield f'{height}<0 > 588.12'
+    yield 'b3901-b3894=0 > 588.14'
+
+
+# Dragon Slayer II's map: the varbits of each tile's number and turn.
+MAP_TILES = [6156, 6168, 6159, 6178, -1, 6203, 6173, 6167, 6158, 6169, 6208, 6199,
+             6204, 6174, 6183, 6176, 6162, -1, -1, 6179, -1, 6180, 6182, 6175,
+             6184, 6170, 6209, 6190, 6191, 6216, -1, 6217, 6198, 6171, 6200, 6211]
+MAP_TURNS = [6166, 6172, 6177, 6181, -1, 6197, 6201, 6202, 6160, 6161, 6163, 6164,
+             6165, 6205, 6206, 6207, 6185, -1, -1, 6186, -1, 6187, 6188, 6189,
+             6210, 6212, 6213, 6214, 6215, 6192, -1, 6193, 6194, 6195, 6196, 6218]
+
+
 def rules(lines):
     return 'rules ' + '; '.join(lines)
 
@@ -90,6 +109,9 @@ PUZZLES = {
     ('Tower of Life', 'solvePressureMachinePuzzle'): rules(pressure()),
     ('Tower of Life', 'solvePipeMachinePuzzle'): rules(pipes()),
     ('Tower of Life', 'solveCagePuzzle'): rules(cage()),
+    ("King's Ransom", 'solvePuzzle'): rules(lock()),
+    ('Dragon Slayer II', 'solveMap'): f"swap {','.join(map(str, MAP_TILES))} {','.join(map(str, MAP_TURNS))} 305.2.0",
+    ('Desert Treasure II - The Fallen Empire', 'solveGolemPuzzle'): 'drag 15165 16,10,27,33,52,5,62,47 838.32.0 838.4',
     ('Sins of the Father', 'doDoorPuzzle'): 'sums 665.19 665.26 665.32.0',
     ('Scrambled!', 'puzzleSolver'): 'jigsaw 922.0 922.7 ' + ' '.join(EGG.split()),
 }

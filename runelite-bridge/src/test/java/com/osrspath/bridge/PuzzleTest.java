@@ -163,9 +163,28 @@ public class PuzzleTest
 	}
 
 	@Test
+	public void twoTilesChangePlacesBeforeAnyIsTurned()
+	{
+		Puzzle map = Puzzle.parse("swap 61,-1,62,63 71,-1,72,73 305.2.0");
+		Screen s = new Screen().set("b61", 3).set("b62", 2).set("b63", 1).set("b72", 1);
+		assertEquals("305.2.0 305.2.3", framed(map, s));
+		assertEquals("305.2.2", framed(map, s.set("b61", 1).set("b63", 3)));
+		assertEquals("", framed(map, s.set("b72", 0)));
+	}
+
+	@Test
+	public void aChargeIsDraggedToItsSquareThenTheButton()
+	{
+		Puzzle golem = Puzzle.parse("drag 15165 16,10 838.32.0 838.4");
+		Screen s = new Screen().set("b15165", 16).set("b15166", 3);
+		assertEquals("838.32.3 838.32.10", framed(golem, s));
+		assertEquals("838.4", framed(golem, s.set("b15166", 10)));
+	}
+
+	@Test
 	public void aTextOfALaterPluginDrawsNothing()
 	{
-		for (String g : new String[]{"", "maze 1 2", "grid 420 147.4", "grid x 147.4 11", "rules b1=1", "rules q1=1 > 1.2", "sums 1.2", "jigsaw 1.2 1.3 7,8"})
+		for (String g : new String[]{"", "maze 1 2", "grid 420 147.4", "grid x 147.4 11", "rules b1=1", "rules q1=1 > 1.2", "sums 1.2", "jigsaw 1.2 1.3 7,8", "swap 1,2 3 1.2.0"})
 		{
 			assertNull(g, Puzzle.parse(g));
 		}
@@ -183,6 +202,6 @@ public class PuzzleTest
 			assertTrue(m.group(1), Puzzle.parse(m.group(1)) != null);
 			found++;
 		}
-		assertEquals(10, found);
+		assertEquals(13, found);
 	}
 }

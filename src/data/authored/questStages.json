@@ -118035,7 +118035,7 @@
        }
       },
       {
-       "t": "Pick the lock: set all 4 tumblers to the lowest height and try. Keep those with a green circle, raise the others by 1 and try again, 6 times at most.",
+       "t": "Pick the lock: click the framed tumbler, arrow or button until the door opens.",
        "s": "Pick the door's lock.",
        "k": "solvePuzzle"
       }
@@ -118095,7 +118095,7 @@
        }
       },
       {
-       "t": "Pick the lock: set all 4 tumblers to the lowest height and try. Keep those with a green circle, raise the others by 1 and try again, 6 times at most.",
+       "t": "Pick the lock: click the framed tumbler, arrow or button until the door opens.",
        "s": "Pick the door's lock.",
        "k": "solvePuzzle"
       }
@@ -233427,7 +233427,7 @@
        }
       },
       {
-       "t": "Put the map together: drag a tile to swap it, and click it to turn it.",
+       "t": "Put the map together: drag one framed tile onto the other. Then click each framed tile until its frame is gone.",
        "s": "Put the map together: drag and turn its tiles",
        "k": "solveMap"
       }
@@ -248710,7 +248710,7 @@
        "s": "Inspect the golem again."
       },
       {
-       "t": "Drag the charges to the right tiles.",
+       "t": "Drag the charge in the first frame to the other frame, 8 times at most. Then click the framed button.",
        "k": "solveGolemPuzzle",
        "s": "Drag the charges to the right tiles."
       }

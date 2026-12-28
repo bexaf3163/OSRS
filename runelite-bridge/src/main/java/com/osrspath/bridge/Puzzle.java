@@ -45,6 +45,10 @@ abstract class Puzzle
 					return new Sums(rest.split(" "));
 				case "jigsaw":
 					return new Jigsaw(rest.split(" "));
+				case "swap":
+					return new Swap(rest.split(" "));
+				case "drag":
+					return new Drag(rest.split(" "));
 				default:
 					return null;
 			}
@@ -310,6 +314,90 @@ abstract class Puzzle
 				}
 			}
 			return -1;
+		}
+	}
+
+	/**
+	 * "6156,-1,... 6166,-1,... 305.2.0": the varbit with the number of each tile (-1: no tile there), the varbit of its turn,
+	 * and the first tile. In a finished picture the numbers run from 1. Two tiles change places first, then all are turned.
+	 */
+	private static final class Swap extends Puzzle
+	{
+		private final int[] number;
+		private final int[] turn;
+		private final int[] tile;
+
+		Swap(String[] p)
+		{
+			number = numbers(p[0], ",");
+			turn = numbers(p[1], ",");
+			tile = numbers(p[2], "\\.");
+			if (number.length != turn.length)
+			{
+				throw new IllegalArgumentException();
+			}
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			List<int[]> turned = new ArrayList<>();
+			int wrong = -1;
+			int wants = 0;
+			for (int i = 0, n = 0; i < number.length; i++)
+			{
+				if (number[i] < 0)
+				{
+					continue;
+				}
+				n++;
+				int has = w.read('b', number[i]);
+				if (wrong >= 0 && has == wants)
+				{
+					return Arrays.asList(shifted(tile, wrong), shifted(tile, i));
+				}
+				if (wrong < 0 && has != n)
+				{
+					wrong = i;
+					wants = n;
+				}
+				if (w.read('b', turn[i]) != 0)
+				{
+					turned.add(shifted(tile, i));
+				}
+			}
+			return wrong < 0 ? turned : Collections.emptyList();
+		}
+	}
+
+	/** "15165 16,10,... 838.32.0 838.4": varbits with the squares of the charges, where each belongs, the first square, the button at the end. */
+	private static final class Drag extends Puzzle
+	{
+		private final int first;
+		private final int[] goal;
+		private final int[] square;
+		private final int[] button;
+
+		Drag(String[] p)
+		{
+			first = Integer.parseInt(p[0]);
+			goal = numbers(p[1], ",");
+			square = numbers(p[2], "\\.");
+			button = numbers(p[3], "\\.");
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			for (int i = 0; i < goal.length; i++)
+			{
+				int at = w.read('b', first + i);
+				if (at != goal[i])
+				{
+					return Arrays.asList(shifted(square, at), shifted(square, goal[i]));
+				}
+			}
+			return Collections.singletonList(button);
 		}
 	}
 
