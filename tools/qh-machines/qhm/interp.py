@@ -97,6 +97,9 @@ OPS = {'GREATER': '>', 'LESS': '<', 'LESS_EQUAL': '<=', 'EQUAL': '==', 'GREATER_
 # Puzzles whose parts each have a line of ours; any other puzzle is one line.
 OPEN_PUZZLES = {'MissCheeversStep'}
 # Steps that choose their own part in updateSteps(), where each part has a line of ours; any other such step is one line.
+# While Guthix Sleeps: number, contents varbit and tile of each statue, in the order Quest Helper walks them (HerblorePuzzle, StatueLocation).
+STATUES = [(4, 10924, 4091, 4374), (1, 10868, 4041, 4454), (7, 10927, 4153, 4450), (2, 10869, 4037, 4419),
+           (8, 10928, 4151, 4421), (5, 10925, 4101, 4468), (3, 10913, 4040, 4375), (6, 10926, 4142, 4469)]
 OPEN_OWNERS = {'HazeelValves', 'GiveIngredientsToHelpersStep', 'AgilityDungeonSteps'}
 
 
@@ -110,12 +113,27 @@ def valve(x1, y1, x2, y2, side):
 
 
 # Facts a helper's own code writes down for good, by the name it gives them.
+def markings(element, x1, y1, x2, y2):
+    """The Heart of Darkness: the wall of this element told its word, and the word stays the same."""
+    return lambda: req('or', keep='markings ' + element, a=[req('and', a=[
+        req('mes', m=['Zema', 'Oma', 'Yeya', 'Naui']), req('zone', z=[Zone(x1, x2, y1, y2, 0, 0).json()])])])
+
+
 WRITTEN = {
     'hazeelvalves1': lambda: valve(2560, 3245, 2565, 3251, 'right'),
     'hazeelvalves2': lambda: valve(2567, 3262, 2575, 3264, 'right'),
     'hazeelvalves3': lambda: valve(2581, 3242, 2589, 3248, 'left'),
     'hazeelvalves4': lambda: valve(2594, 3261, 2600, 3266, 'right'),
     'hazeelvalves5': lambda: valve(2607, 3239, 2615, 3245, 'right'),
+    'inspectedEarthMarkings': markings('earth', 1648, 9620, 1653, 9624), 'inspectedFireMarkings': markings('fire', 1610, 9639, 1615, 9643),
+    'inspectedWaterMarkings': markings('water', 1610, 9619, 1616, 9624), 'inspectedAirMarkings': markings('air', 1648, 9639, 1653, 9642),
+    # The Heart of Darkness: the poem's white words and the 3 words of the finished note were on the open scroll.
+    'knowPoemSolution': lambda: req('or', keep='poem', a=[req('wt', g=808, c=c, m=['<col=faf9f6>', '<col=FAF9F6>']) for c in range(8, 19)]),
+    'hasReadCompletedNote': lambda: req('or', keep='note', a=[req('wt', g=808, c=11, m=[' - '])]),
+    'skipIfFullInventory': lambda: req('self', w='free', op='==', v=0),  # Sheep Shearer
+    # Dream Mentor: the 5 parts of the melee, the ranged or the magic set were chosen for Cyrisus.
+    'gotItems': lambda: req('or', a=[req('and', a=[req('vb', id=3627 + i, v=v) for i, v in enumerate(parts)])
+                                     for parts in ((15, 2, 27, 30, 19), (16, 3, 26, 31, 21), (17, 1, 28, 29, 20))]),
 }
 
 class Enum:
@@ -158,6 +176,21 @@ class Zone:
 
     def json(self):
         return [self.x1, self.y1, self.x2, self.y2, self.p1, self.p2]
+
+
+def poly_zones(points, plane):
+    """The tiles inside a polygon as one zone per row, rows of the same width together."""
+    rows = []
+    for y in range(min(p[1] for p in points), max(p[1] for p in points) + 1):
+        xs = [p[0] for p in points if p[1] == y]
+        for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+            if min(ay, by) < y < max(ay, by):
+                xs.append(round(ax + (bx - ax) * (y - ay) / (by - ay)))
+        if rows and (rows[-1].x1, rows[-1].x2) == (min(xs), max(xs)):
+            rows[-1].y2 = y
+        else:
+            rows.append(Zone(min(xs), max(xs), y, y, plane, plane))
+    return rows
 
 
 class Coll:
@@ -406,6 +439,8 @@ class Interp:
             self.bind(n, both)
 
     def bind(self, name, val):
+        if name in WRITTEN:
+            val = WRITTEN[name]()
         self.env[name] = val
         if isinstance(val, Step) and val.name is None:
             # a section's step is named after its section: two sections may each have a `talk`
@@ -480,7 +515,7 @@ class Interp:
             if cls == 'ItemCollections':
                 ids = [self.const_item(n) for n in COLLECTIONS.get(name, [])]
                 return Coll(name, [i for i in ids if i is not None])
-            if cls in ('LogicType', 'Operation'):
+            if cls in ('LogicType', 'Operation', 'Spellbook'):
                 return Enum(cls, name)
             if cls == 'QuestVarbits':
                 v = QUEST_VARBITS.get(name)
@@ -517,6 +552,8 @@ class Interp:
             return Unk('WorldPoint')
         if typ == 'Zone':
             return self.make_zone(args)
+        if typ == 'PolyZone':
+            return poly_zones([(p.x, p.y) for p in flat(args)], args[0][0].p)
         if typ in ('ArrayList', 'LinkedList', 'HashSet'):
             return list(flat(args[:1])) if args and isinstance(args[0], list) else []
         if typ in ('HashMap', 'LinkedHashMap', 'TreeMap', 'Builder'):
@@ -904,6 +941,8 @@ class Interp:
                 self.stmt(f)
             for s in cls['ctor']:
                 self.ctor_stmt(cls, s, st)
+            if typ == 'HerblorePuzzle':
+                self.statues(st)
             if typ in OPEN_OWNERS:
                 self.open_owner(cls, st)
         finally:
@@ -920,6 +959,17 @@ class Interp:
         # the names of the inner steps get the owner's prefix (we learn it on assignment)
         st.inner_env = inner
         return st
+
+    def statues(self, st):
+        """While Guthix Sleeps: the helper fills in its 8 steps in the game, by the potion of each statue. The last herbs make 3 or 35;
+        balance takes 4 and ends at 15."""
+        st.default, st.entries = self.env['placeDolmens'], []
+        for i, contents, x, y in STATUES:
+            step = self.env['statue%d' % i] = Step('leaf', 'statue%d' % i)
+            step.typ, step.wp, step.ids, step.text, step.items = 'ObjectStep', WP(x, y, 0), list(range(53640, 53666, 2)), None, []
+            vb = lambda id, v: req('vb', id=id, v=v)
+            done = [vb(contents, 35), vb(contents, 15), req('and', a=[vb(contents, 3), req('nor', a=[vb(10859 + i, 13)])])]
+            st.entries.append((req('nor', a=done), step))
 
     def open_owner(self, cls, st):
         """updateSteps() as a choice: if (a.check(client) && !b.check(client)) startUpStep(x), nested, the first that holds."""
@@ -986,6 +1036,9 @@ class Interp:
         if name == 'getVarbitValue' and obj == ('name', 'client') and rawargs:
             vid = self.ev(rawargs[0])
             return VarbitOf(vid) if isinstance(vid, int) else Unk('varbit')
+        if name == 'fromRegion' and obj == ('name', 'WorldPoint'):
+            region, x, y, plane = [self.ev(a) for a in rawargs]
+            return WP(((region >> 8) << 6) + x, ((region & 255) << 6) + y, plane)
         # static logic helpers
         if obj is None:
             if name in ('and', 'or', 'nor', 'nand', 'not'):
@@ -1059,6 +1112,7 @@ class Interp:
             return Unk('call ' + name)
         saved = self.env
         self.env = sec.env if sec.env is not None else dict(saved)
+        self.env.setdefault('quest', QUEST_REF)  # Castle Drakan keeps it from its constructor
         for param, arg in zip(cls.get('params', {}).get(name, []), args):
             self.env[param] = QUEST_REF if arg is None else arg
         self.sections.append(sec)

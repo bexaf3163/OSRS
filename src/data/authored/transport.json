@@ -562,6 +562,14 @@
       "lemantolly-undri": "138.21",
       "ookookolly-undri": "138.25"
     },
+    "tanner": {
+      "Leather": "324.124",
+      "Hard leather": "324.125",
+      "Green dragon leather": "324.128",
+      "Blue dragon leather": "324.129",
+      "Red dragon leather": "324.130",
+      "Black dragon leather": "324.131"
+    },
     "canoeTypes": {
       "Log": "416.20",
       "Dugout": "416.18",

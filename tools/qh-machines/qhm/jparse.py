@@ -371,7 +371,12 @@ class Parser:
             self.next()
             e = self.expr()
             self.eat(';')
-            return ('expr', e)
+            return ('ret' if e[0] == 'new' and str(e[1]).endswith('Requirement') else 'expr', e)
+        if tok == ('id', 'return') and self.peek(1)[0] == 'id' and self.peek(1)[1] in ('and', 'or', 'nor', 'nand', 'not') and self.peek(2) == ('op', '('):
+            self.next()
+            e = self.expr()
+            self.eat(';')
+            return ('ret', e)
         if tok == ('id', 'return') and self.peek(1)[0] == 'id' and self.peek(2) == ('op', ';'):
             # return quest;  (ComplexStateQuestHelper.loadStep hands back its root step)
             self.next()

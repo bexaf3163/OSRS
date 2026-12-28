@@ -17,6 +17,8 @@ final class QhFakeGame implements QhMachine.Facts
 	final Map<Integer, Integer> bank = new HashMap<>();
 	final Map<Integer, Integer> varbits = new HashMap<>();
 	final Map<Integer, Integer> varps = new HashMap<>();
+	/** The player: free slots, kg, prayer. */
+	final Map<String, Integer> self = new HashMap<>();
 	final Map<String, List<String>> widgets = new HashMap<>();
 	final Map<String, Integer> skills = new HashMap<>();
 	final Map<String, String> quests = new HashMap<>();
@@ -128,7 +130,7 @@ final class QhFakeGame implements QhMachine.Facts
 	@Override
 	public int self(String what)
 	{
-		return 0;
+		return self.getOrDefault(what, 0);
 	}
 
 	@Override

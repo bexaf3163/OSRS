@@ -247275,6 +247275,16 @@
    ]
   },
   "S9-162": {
+   "told": [
+    {"say": "the ingredients of statue 1", "vars": [{"varbit": 10860}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]},
+    {"say": "the ingredients of statue 2", "vars": [{"varbit": 10861}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]},
+    {"say": "the ingredients of statue 3", "vars": [{"varbit": 10862}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]},
+    {"say": "the ingredients of statue 4", "vars": [{"varbit": 10863}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]},
+    {"say": "the ingredients of statue 5", "vars": [{"varbit": 10864}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]},
+    {"say": "the ingredients of statue 6", "vars": [{"varbit": 10865}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]},
+    {"say": "the ingredients of statue 7", "vars": [{"varbit": 10866}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]},
+    {"say": "the ingredients of statue 8", "vars": [{"varbit": 10867}], "words": ["", "toadflax and toad's legs", "harralander and chocolate dust", "harralander and red spiders' eggs", "guam leaf and eye of newt", "tarromin and limpwurt root", "ranarr weed and white berries", "harralander and goat horn dust", "dwarf weed and wine of zamorak", "ranarr weed and snape grass", "avantoe and kebbit teeth dust", "avantoe and snape grass", "lantadyme and potato cactus", "harralander, red spiders' eggs, garlic and silver dust"]}
+   ],
     "encounters": [{ "foe": "Mercenary axeman", "throughLine": "killMercenaries" }],
    "var": [
     "varbit",
@@ -251854,21 +251864,15 @@
         0
        ]
       },
-      {
-       "t": "Free the druid spirits with the pouch for ingredients. Use them on the statues, which are named after potions, then put the 8 dolmens on the stone table.",
-       "s": "Give each statue its potion ingredients; put 8 dolmens on the table.",
-       "k": "herblorePuzzle.placeDolmens",
-       "at": [
-        4076,
-        4437,
-        0
-       ],
-       "hl": {
-        "obj": [
-         54083
-        ]
-       }
-      }
+      {"t": "From the stone table take the south-west path, then its south branch to its statue and use the ingredients of statue 4 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "South-west path, south branch: use the ingredients of statue 4", "k": "herblorePuzzle.statue4", "at": [4091, 4374, 0]},
+      {"t": "From the stone table take the north-west path to its statue and use the ingredients of statue 1 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "North-west path: use the ingredients of statue 1", "k": "herblorePuzzle.statue1", "at": [4041, 4454, 0]},
+      {"t": "From the stone table take the south-east path, then its north branch to its statue and use the ingredients of statue 7 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "South-east path, north branch: use the ingredients of statue 7", "k": "herblorePuzzle.statue7", "at": [4153, 4450, 0]},
+      {"t": "From the stone table take the west path to its statue and use the ingredients of statue 2 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "West path: use the ingredients of statue 2", "k": "herblorePuzzle.statue2", "at": [4037, 4419, 0]},
+      {"t": "From the stone table take the south-east path, then its south branch to its statue and use the ingredients of statue 8 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "South-east path, south branch: use the ingredients of statue 8", "k": "herblorePuzzle.statue8", "at": [4151, 4421, 0]},
+      {"t": "From the stone table take the north-east path to its statue and use the ingredients of statue 5 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "North-east path: use the ingredients of statue 5", "k": "herblorePuzzle.statue5", "at": [4101, 4468, 0]},
+      {"t": "From the stone table take the south-west path, then its north branch to its statue and use the ingredients of statue 3 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "South-west path, north branch: use the ingredients of statue 3", "k": "herblorePuzzle.statue3", "at": [4040, 4375, 0]},
+      {"t": "From the stone table take the east path to its statue and use the ingredients of statue 6 on it. Druid spirits drop them when you use the druid pouch on one.", "s": "East path: use the ingredients of statue 6", "k": "herblorePuzzle.statue6", "at": [4142, 4469, 0]},
+      {"t": "Put the 8 dolmens on the stone table in the middle.", "s": "Put the 8 dolmens on the stone table", "k": "herblorePuzzle.placeDolmens", "at": [4076, 4437, 0], "hl": {"obj": [54083]}}
      ]
     },
     {

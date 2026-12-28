@@ -4,9 +4,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import net.runelite.api.Skill;
 
 /**
  * A puzzle window of a quest line (since 2.321.0): what to click next, by what the window shows now. The first word of the
@@ -14,7 +16,7 @@ import java.util.stream.Collectors;
  */
 abstract class Puzzle
 {
-	/** What the game shows: b a varbit, p a varp, c a value of the client (since 2.323.0); of a widget x and y its place, m its model, a its animation, r its turn, t its number, v 1 if seen. */
+	/** What the game shows: b a varbit, p a varp, l the level of a skill (since 2.325.0), c a value of the client (since 2.323.0); of a widget x and y its place, m its model, a its animation, r its turn, t its number, v 1 if seen. */
 	interface Window
 	{
 		int MISSING = Integer.MIN_VALUE;
@@ -61,6 +63,8 @@ abstract class Puzzle
 				case "text":
 				case "make":
 					return new Text(rest, g.startsWith("make"));
+				case "gear":
+					return new Gear(rest);
 				case "drag":
 					return new Drag(rest.split(" "));
 				default:
@@ -500,6 +504,34 @@ abstract class Puzzle
 				}
 			}
 			return Collections.emptyList();
+		}
+	}
+
+	/** The items of the player's best style in a list: "gear 260.42 melee items;ranged items;magic items", with | between the items. */
+	private static final class Gear extends Puzzle
+	{
+		private final int[] list;
+		private final String[][] sets;
+
+		Gear(String text)
+		{
+			int space = text.indexOf(' ');
+			list = numbers(text.substring(0, space), "\\.");
+			sets = Arrays.stream(text.substring(space + 1).split(";")).map(set -> set.split("\\|")).toArray(String[][]::new);
+			if (sets.length != 3)
+			{
+				throw new IllegalArgumentException();
+			}
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			int melee = 2 * (w.read('l', Skill.ATTACK.ordinal()) + w.read('l', Skill.STRENGTH.ordinal()));
+			int ranged = 3 * w.read('l', Skill.RANGED.ordinal());
+			int magic = 3 * w.read('l', Skill.MAGIC.ordinal());
+			String[] best = sets[melee >= Math.max(ranged, magic) ? 0 : ranged > magic ? 1 : 2];
+			return Arrays.stream(best).map(item -> w.find(item, true, list[0], list[1])).filter(Objects::nonNull).collect(Collectors.toList());
 		}
 	}
 }

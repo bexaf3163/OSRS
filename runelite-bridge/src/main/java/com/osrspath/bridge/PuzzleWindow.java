@@ -2,6 +2,7 @@ package com.osrspath.bridge;
 
 import lombok.RequiredArgsConstructor;
 import net.runelite.api.Client;
+import net.runelite.api.Skill;
 import net.runelite.api.widgets.Widget;
 
 /** What a {@link Puzzle} reads of the game. */
@@ -23,6 +24,10 @@ final class PuzzleWindow implements Puzzle.Window
 		if (kind == 'c')
 		{
 			return client.getVarcIntValue(id[0]);
+		}
+		if (kind == 'l')
+		{
+			return client.getRealSkillLevel(Skill.values()[id[0]]);
 		}
 		if (kind == 'b' || kind == 'p')
 		{

@@ -221,5 +221,8 @@ PUZZLES = {
     (BLOOD_MOON, 'castleDrakan.ggkpSolveLockboxPuzzlePW'): rules(lock_dials(2, 3, 7)),
     (BLOOD_MOON, 'castleDrakan.ggkpSolveDoorPuzzlePW'): rules(lock_dials(1, 1, 1, 3, 0)),
     (BLOOD_MOON, 'boltCutterShedCombinationLockPW'): rules(lock_dials(8, 2, 9, 1, 2)),
+    ('Dream Mentor', 'selectEquipment'): "gear 260.42 Dragon med helm|Ahrim's robetop|Ahrim's robeskirt|Ranger boots|Abyssal whip;"
+        "Splitbark helm|Karil's leathertop|Torag's platelegs 100|Adamant boots|Magic shortbow;"
+        "Robin hood hat|Dragon chainbody|Black d'hide chaps|Infinity boots|Ancient staff",
     (BLOOD_MOON, 'solveAltarChestLockPW'): rules(lock_dials(3, 5, 1, 5, 8)),
 }

@@ -104,7 +104,7 @@ import { emptyProgress } from '../persistence/progress';
 import { planPayload, buildEnvelope, EMPTY_PARTS } from '../prep/prepEnvelope';
 import { recommendedTransport, type RecommendedTransport } from './transport';
 import { NET, TRANSPORT, travelOptions, type TravelInput } from './travel';
-import { canoeWindow, gliderWindow, listWindow, ringWindow } from './windows';
+import { canoeWindow, gliderWindow, listWindow, makeWindow, ringWindow } from './windows';
 import type { GearItem } from '../../services/runeliteBridge';
 
 describe('bridge serialization: the transport carries its kind, its stop, its interaction and a short chip', () => {
@@ -157,6 +157,8 @@ describe('bridge serialization: the transport carries its kind, its stop, its in
     expect(ringWindow('AJR')).toBe('rules b3997=1 v381.24=1 b3985!0 > 381.24; b3997=1 v381.24=1 b3986!3 > 381.24; b3997=1 v381.24=1 b3987!2 > 381.24; '
       + 'v398.19=1 b3985!0 > 398.19; v398.21=1 b3986!3 > 398.21; v398.23=1 b3987!2 > 398.23; v398.26=1 > 398.26');
     for (const ring of NET.fairyRings) expect(ringWindow(ring.code), ring.code).toMatch(/^rules /);
+    expect(makeWindow('Green dragon leather')).toBe('rules v324.128=1 > 324.128');
+    expect(makeWindow('Bronze bar')).toMatch(/^make .* Bronze bar$/);
     for (const s of TRANSPORT.gliders!.stations) expect(gliderWindow(s.id), s.name).toMatch(/^rules v138/);
     for (const s of [...TRANSPORT.canoe.stations, ...TRANSPORT.dougne!.stations]) for (const t of TRANSPORT.canoe.types) expect(canoeWindow(t.name, s.name), s.name).toMatch(/^rules v416.*; v95[23]/);
     expect(listWindow('Grand Exchange entrance')).toMatch(/^text [\d.,]+ Grand Exchange$/);

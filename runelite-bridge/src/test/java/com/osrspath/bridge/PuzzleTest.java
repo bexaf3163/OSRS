@@ -333,4 +333,19 @@ public class PuzzleTest
 		}
 		assertTrue(found + " puzzles", found >= 42);
 	}
+
+	@Test
+	public void theBestStylePicksTheGear()
+	{
+		Puzzle gear = Puzzle.parse("gear 260.42 Whip|Helm;Bow;Staff");
+		Screen w = new Screen().rows(260, 42, "Staff", "Helm", "Bow", "Whip").set("l0", 60).set("l2", 60).set("l4", 80).set("l6", 70);
+		assertEquals("melee 120 ties ranged 80 x 1.5", "260.42.3 260.42.1", text(gear.buttons(w)));
+		assertEquals("260.42.0", text(gear.buttons(w.set("l6", 90))));
+		assertEquals("260.42.2", text(gear.buttons(w.set("l4", 95))));
+	}
+
+	private static String text(List<int[]> buttons)
+	{
+		return buttons.stream().map(b -> b[0] + "." + b[1] + "." + b[2]).collect(java.util.stream.Collectors.joining(" "));
+	}
 }

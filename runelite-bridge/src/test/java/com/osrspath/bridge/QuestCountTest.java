@@ -77,8 +77,9 @@ public class QuestCountTest
 		QhMachine machine = QhMachine.all().get("S1-04");
 		QhFakeGame game = new QhFakeGame().give(shears, 1).give(wool, 8);
 		game.varps.put(179, 1);
-		// With 20 due a full bag also counts, which the machine cannot see.
-		assertTrue(machine.resolve(1, game, new QhMachine.Session()).isUndecided());
+		assertEquals("a full bag is spun first", "climbStairsUp", machine.resolve(1, game, new QhMachine.Session()).getLeaf());
+		game.self.put("free", 5);
+		assertEquals("shearSheep", machine.resolve(1, game, new QhMachine.Session()).getLeaf());
 		game.varps.put(179, 13);
 		assertEquals("climbStairsUp", machine.resolve(13, game, new QhMachine.Session()).getLeaf());
 		assertEquals("turnInBalls", machine.resolve(13, new QhFakeGame().give(ball, 8), new QhMachine.Session()).getLeaf());
