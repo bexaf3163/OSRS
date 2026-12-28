@@ -64,6 +64,7 @@ describe('walking on the map', () => {
     // Without a way around the walk names them, until they are behind.
     const wolf = { x: 30, y: 4, level: 25, name: 'White wolf' };
     expect(foesOnWalk([point(10, 4), point(50, 4)], point(50, 4), [wolf, { ...wolf, level: 38 }, { ...wolf, x: 12, name: 'Bear' }])).toEqual({ text: 'White wolf (level 38)', left: 16 });
+    expect(foesOnWalk([point(10, 4), point(50, 4)], point(50, 4), [wolf, { ...wolf, x: 52 }])).toBeNull(); // to the wolves
     expect(foesOnWalk(around, point(50, 10), [{ ...wolf, y: 10 }])).toBeNull();
     // The next walk starts with every tile open again.
     expect(walkCorners(open, point(10, 10), point(50, 10))).toEqual(straight);
