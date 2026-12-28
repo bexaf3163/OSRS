@@ -119,13 +119,13 @@ const ON_THE_WAY = /speak amulet|shantay|waterskin|climbing boots|dramen|lantern
 function foesOf(step: Step, { stages, encounters }: QuestStages): Record<string, Spot> {
   const foes = [...new Set([...(step.foes ?? []), ...(step.threats ?? [])])].map(foe => ({ foe, name: foe.toLowerCase().replace(/^the |\s*\(.*\)|,.*/g, '') }));
   const all = linesOf(stages);
-  const lines = all.filter(line => FIGHT.test(line.text)), names = (text: string) => foes.some(({ name }) => text.includes(name));
+  const lines = all.filter(line => FIGHT.test(line.text)), names = (text: string) => foes.some(({ name }) => ` ${text}`.includes(` ${name}`));
   const end = lines.at(-1), unnamed = end && !names(end.text) ? end.at : undefined;
   const busy = lastWork(stages);
   return Object.fromEntries(foes.flatMap(({ foe, name }) => {
     const through = encounters?.find(encounter => encounter.foe === foe)?.throughLine;
     // Fight lines that follow at once without a name are still this foe's: "Hit him after each slam" (Duke Sucellus).
-    let at = lines.map(line => line.text.includes(name)).lastIndexOf(true);
+    let at = lines.map(line => ` ${line.text}`.includes(` ${name}`)).lastIndexOf(true);
     while (at >= 0 && lines[at + 1] && !names(lines[at + 1].text) && lines[at + 1].at[0] === lines[at].at[0] && lines[at + 1].at[1] - lines[at].at[1] < 4) at++;
     const own = through ? all.filter(({ line }) => line.k === through).at(-1)?.at : later(lines[at]?.at, unnamed);
     return own ?? busy ? [[foe, (own ?? busy)!]] : [];
