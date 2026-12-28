@@ -51,7 +51,7 @@ const FIGHT_SUPPLY = /( rune| arrow|bolts( \(e\))?|potion\(4\))$/;
 
 const singular = (text: string) => text.toLowerCase().replace(/s\b/g, '');
 const names = (line: { t: string; s?: string }, item: StepItemRequirement) => [item.nameEn, ...(item.anyOf ?? [])]
-  .some(name => singular(`${line.t} ${line.s ?? ''}`).includes(singular(name.replace(/\s*\(.*\)/, ''))));
+  .some(name => ` ${singular(`${line.t.replace(/ Dialogue:.*/, '')} ${line.s ?? ''}`)}`.includes(` ${singular(name.replace(/\s*\(.*\)/, ''))}`));
 
 const amountOf = (item: StepItemRequirement) => parseInt(String(item.amount), 10) || 1;
 
