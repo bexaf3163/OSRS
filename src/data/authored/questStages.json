@@ -16867,11 +16867,19 @@
        "s": "Watch the cutscene.",
        "k": "watchCutscene"
       },
-      {
-       "t": "Tell the professor which constellation you saw through the telescope.",
-       "s": "Tell the professor the constellation you saw",
-       "k": "pwTellProfessorConstellation"
-      }
+      {"t": "Tell the professor upstairs that you saw Aquarius.", "s": "Tell the professor upstairs that you saw Aquarius.", "k": "tellAquarius", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Capricorn.", "s": "Tell the professor upstairs that you saw Capricorn.", "k": "tellCapricorn", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Sagittarius.", "s": "Tell the professor upstairs that you saw Sagittarius.", "k": "tellSagittarius", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Scorpio.", "s": "Tell the professor upstairs that you saw Scorpio.", "k": "tellScorpio", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Libra.", "s": "Tell the professor upstairs that you saw Libra.", "k": "tellLibra", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Virgo.", "s": "Tell the professor upstairs that you saw Virgo.", "k": "tellVirgo", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Leo.", "s": "Tell the professor upstairs that you saw Leo.", "k": "tellLeo", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Cancer.", "s": "Tell the professor upstairs that you saw Cancer.", "k": "tellCancer", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Gemini.", "s": "Tell the professor upstairs that you saw Gemini.", "k": "tellGemini", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Taurus.", "s": "Tell the professor upstairs that you saw Taurus.", "k": "tellTaurus", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Aries.", "s": "Tell the professor upstairs that you saw Aries.", "k": "tellAries", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor upstairs that you saw Pisces.", "s": "Tell the professor upstairs that you saw Pisces.", "k": "tellPisces", "at": [2440, 3159, 1], "hl": {"npc": [5366]}},
+      {"t": "Tell the professor which constellation you saw through the telescope.", "s": "Tell the professor the constellation you saw", "k": "tellProfessorConstellationBase", "at": [2440, 3159, 1], "hl": {"npc": [5366]}}
      ]
     }
    ]
@@ -17211,11 +17219,7 @@
         ]
        }
       },
-      {
-       "t": "Return to Catherby.",
-       "s": "Return to Catherby.",
-       "k": "goToCatherbyAfterFortress"
-      },
+      {"t": "Return to Catherby.", "s": "Return to Catherby.", "k": "goToCatherbyAfterFortress", "at": [2797, 3440, 0]},
       {
        "t": "Talk to the Lady of the Lake in Taverley.",
        "s": "Talk to the Lady of the Lake in Taverley.",
@@ -21417,11 +21421,7 @@
         ]
        }
       },
-      {
-       "t": "Go to any furnace make a lightning rod.",
-       "s": "Go to any furnace make a lightning rod.",
-       "k": "makeLightningRod"
-      },
+      {"t": "Go to any furnace make a lightning rod.", "s": "Go to any furnace make a lightning rod.", "k": "makeLightningRod", "hl": {"obj": [16469, 24009, 2030, 4304, 6189, 36555, 12809, 11010]}},
       {
        "t": "Go up to the 2nd floor using the ladder in the middle of the castle.",
        "s": "Go up to the 2nd floor using the ladder in the middle of the castle.",
@@ -26421,11 +26421,7 @@
        ],
        "k": "prepareForBattle"
       },
-      {
-       "t": "Kill the Jungle Demon with Ranged: stand still at the start (it waits until you move), turn on Protect from Magic and shoot from three or more squares. Land the last hit yourself: a gnome's killing blow heals it.",
-       "s": "Jungle Demon: Protect from Magic, stay 3+ squares away, shoot it",
-       "k": "killDemon"
-      }
+      {"t": "Kill the Jungle Demon with Ranged: stand still at the start (it waits until you move), turn on Protect from Magic and shoot from three or more squares. Land the last hit yourself: a gnome's killing blow heals it.", "s": "Jungle Demon: Protect from Magic, stay 3+ squares away, shoot it", "k": "killDemon", "hl": {"npc": [1443]}}
      ],
      "go": {
       "x": 2807,
@@ -65021,11 +65017,7 @@
         ]
        }
       },
-      {
-       "t": "Kill the Menaphite Thug. You can safespot him inside the tent by using a chair, if he's not spawned then talk to the Menaphite Leader again.",
-       "s": "Kill the Tough Guy (safespot in the tent behind a chair).",
-       "k": "killMenaphiteThug"
-      }
+      {"t": "Kill the Menaphite Thug. You can safespot him inside the tent by using a chair, if he's not spawned then talk to the Menaphite Leader again.", "s": "Kill the Tough Guy (safespot in the tent behind a chair).", "k": "killMenaphiteThug", "hl": {"npc": [3551]}}
      ]
     },
     {
@@ -65056,11 +65048,7 @@
         ]
        }
       },
-      {
-       "t": "Kill the Bandit Champion, you can safe spot him with the stool. If he's not spawned then talk to the Bandit Leader again.",
-       "s": "Kill the Bandit champion (safespot with the stool).",
-       "k": "killBanditChampion"
-      }
+      {"t": "Kill the Bandit Champion, you can safe spot him with the stool. If he's not spawned then talk to the Bandit Leader again.", "s": "Kill the Bandit champion (safespot with the stool).", "k": "killBanditChampion", "hl": {"npc": [738]}}
      ]
     },
     {
@@ -78474,11 +78462,7 @@
        "s": "Use a knife on the branch to make an unstrung lyre",
        "k": "fletchLyre"
       },
-      {
-       "t": "Spin the golden fleece into wool using a spinning wheel. The closest wheel is in Seers' Village.",
-       "s": "Spin the golden fleece into golden wool at a spinning wheel.",
-       "k": "spinWool"
-      },
+      {"t": "Spin the golden fleece into wool using a spinning wheel. The closest wheel is in Seers' Village.", "s": "Spin the golden fleece into golden wool at a spinning wheel.", "k": "spinWool", "hl": {"obj": [14889, 25824, 4309, 8748, 40735, 58649, 30934, 21304]}},
       {
        "t": "Use the golden wool on your unstrung lyre.",
        "s": "Use the golden wool on your unstrung lyre.",
@@ -79139,11 +79123,7 @@
         ]
        }
       },
-      {
-       "t": "Wait for Koschei the Deathless to spawn. If you brought a dramen branch you should now fletch it and equip the staff.",
-       "s": "Wait for Koschei the Deathless to appear.",
-       "k": "waitForKoschei"
-      },
+      {"t": "Wait for Koschei the Deathless to spawn. If you brought a dramen branch you should now fletch it and equip the staff.", "s": "Wait for Koschei the Deathless to appear.", "k": "waitForKoschei", "at": [2660, 10080, 2]},
       {
        "t": "Fight Koschei the Deathless and 'kill' him at least 3 times. Dying to his fourth phase is a SAFE death.",
        "s": "Defeat Koschei 3 times; dying to his fourth form is safe.",
@@ -79389,36 +79369,16 @@
         ]
        }
       },
-      {
-       "t": "Click the door again and set its lock to MIND.",
-       "s": "Set the door's lock to MIND",
-       "k": "inputMind"
-      },
-      {
-       "t": "Click the door again and set its lock to TREE.",
-       "s": "Set the door's lock to TREE",
-       "k": "inputTree"
-      },
+      {"t": "Click the door again and set its lock to MIND.", "s": "Set the door's lock to MIND", "k": "inputMind", "at": [2631, 3667, 0], "hl": {"obj": [4165]}},
+      {"t": "Click the door again and set its lock to TREE.", "s": "Set the door's lock to TREE", "k": "inputTree", "at": [2631, 3667, 0], "hl": {"obj": [4165]}},
       {
        "t": "Click the door again and set its lock to LIFE.",
        "s": "Set the door's lock to LIFE",
        "k": "inputLife"
       },
-      {
-       "t": "Click the door again and set its lock to FIRE.",
-       "s": "Set the door's lock to FIRE",
-       "k": "inputFire"
-      },
-      {
-       "t": "Click the door again and set its lock to TIME.",
-       "s": "Set the door's lock to TIME",
-       "k": "inputTime"
-      },
-      {
-       "t": "Click the door again and set its lock to WIND.",
-       "s": "Set the door's lock to WIND",
-       "k": "inputWind"
-      },
+      {"t": "Click the door again and set its lock to FIRE.", "s": "Set the door's lock to FIRE", "k": "inputFire", "at": [2631, 3667, 0], "hl": {"obj": [4165]}},
+      {"t": "Click the door again and set its lock to TIME.", "s": "Set the door's lock to TIME", "k": "inputTime", "at": [2631, 3667, 0], "hl": {"obj": [4165]}},
+      {"t": "Click the door again and set its lock to WIND.", "s": "Set the door's lock to WIND", "k": "inputWind", "at": [2631, 3667, 0], "hl": {"obj": [4165]}},
       {
        "t": "Go up the ladder.",
        "s": "Go up the ladder.",
@@ -80922,11 +80882,7 @@
     {
      "at": 165,
      "do": [
-      {
-       "t": "Fill the crate in Aurel's shop with the 10 food he asks for, 10 bronze axes and 3 tinderboxes.",
-       "s": "Fill the crate: the 10 food he asks for, 10 axes, 3 tinderboxes",
-       "k": "fillCrate"
-      },
+      {"t": "Fill the crate in Aurel's shop with the 10 food he asks for, 10 bronze axes and 3 tinderboxes.", "s": "Fill the crate: the 10 food he asks for, 10 axes, 3 tinderboxes", "k": "fillCrate", "at": [3515, 3241, 0], "hl": {"item": ["Crate"]}},
       {
        "t": "Return to Aurel with the filled crate.",
        "s": "Return to Aurel with the filled crate.",
@@ -81567,11 +81523,7 @@
         ]
        }
       },
-      {
-       "t": "Make a silvthrill rod at any furnace.",
-       "s": "Make a silvthrill rod at any furnace.",
-       "k": "makeRod"
-      },
+      {"t": "Make a silvthrill rod at any furnace.", "s": "Make a silvthrill rod at any furnace.", "k": "makeRod", "hl": {"obj": [16469, 24009, 2030, 4304, 6189, 36555, 12809, 11010]}},
       {
        "t": "Cast Lvl-1 enchant on the rod.",
        "s": "Cast Lvl-1 enchant on the rod.",
@@ -84390,11 +84342,7 @@
         ]
        }
       },
-      {
-       "t": "Travel to any furnace with the sigil mould and silver bar and smelt a sigil.",
-       "s": "Smelt a demonic sigil at a furnace from the mould and a silver bar.",
-       "k": "smeltSigil"
-      },
+      {"t": "Travel to any furnace with the sigil mould and silver bar and smelt a sigil.", "s": "Smelt a demonic sigil at a furnace from the mould and a silver bar.", "k": "smeltSigil", "hl": {"obj": [16469, 24009, 2030, 4304, 6189, 36555, 12809, 11010]}},
       {
        "t": "Talk to the Golem in Uzer.",
        "s": "Talk to the Golem in Uzer.",
@@ -84410,11 +84358,10 @@
         ]
        }
       },
-      {
-       "t": "Search the kilns around the Ruins of Uzer for a book: there are four, the last two east of the ruin and by the magic carpet.",
-       "s": "Search the kilns around the Ruins of Uzer for the book.",
-       "k": "pwSearchKilns"
-      },
+      {"t": "Search the kiln north of the Ruins of Uzer for the book.", "s": "Search the kiln north of the ruins", "k": "searchKiln1", "at": [3468, 3124, 0], "hl": {"obj": [10242]}},
+      {"t": "Search the kiln south of the Ruins of Uzer for the book.", "s": "Search the kiln south of the ruins", "k": "searchKiln2", "at": [3479, 3083, 0], "hl": {"obj": [10243]}},
+      {"t": "Search the kiln west of the Ruins of Uzer for the book.", "s": "Search the kiln west of the ruins", "k": "searchKiln3", "at": [3473, 3093, 0], "hl": {"obj": [10244]}},
+      {"t": "Search the kiln south-east of the Ruins of Uzer for the book.", "s": "Search the kiln south-east of the ruins", "k": "searchKiln4", "at": [3501, 3085, 0], "hl": {"obj": [10245]}},
       {
        "t": "Enter the Uzer ruins.",
        "s": "Enter the Uzer ruins.",
@@ -84555,11 +84502,7 @@
         2
        ]
       },
-      {
-       "t": "Click the demonic sigil in your inventory to chant, and say the words Denath gave you. Unequip Silverlight if nothing happens.",
-       "s": "Click the sigil and say the words Denath gave you",
-       "k": "pwReadIncantation"
-      }
+      {"t": "Click the demonic sigil in your inventory to chant, and say the words Denath gave you. Unequip Silverlight if nothing happens.", "s": "Click the sigil and say the words Denath gave you", "k": "pwReadIncantation", "hl": {"item": ["Demonic sigil"]}}
      ]
     },
     {
@@ -84805,11 +84748,7 @@
         2
        ]
       },
-      {
-       "t": "Close the circle, click the sigil to chant, and say the words backwards. Unequip Silverlight if nothing happens.",
-       "s": "Click the sigil and say the words backwards",
-       "k": "pwIncantRitual"
-      }
+      {"t": "Close the circle, click the sigil to chant, and say the words backwards. Unequip Silverlight if nothing happens.", "s": "Click the sigil and say the words backwards", "k": "pwIncantRitual", "hl": {"item": ["Demonic sigil"]}}
      ]
     },
     {
@@ -86000,11 +85939,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.",
-       "s": "Cross the grid by trial and error; keep your health above 15.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -86345,11 +86280,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.",
-       "s": "Cross the grid by trial and error; keep your health above 15.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -86785,11 +86716,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.",
-       "s": "Cross the grid by trial and error; keep your health above 15.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -87385,11 +87312,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.",
-       "s": "Cross the grid by trial and error; keep your health above 15.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -87885,11 +87808,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.",
-       "s": "Cross the grid by trial and error; keep your health above 15.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -88440,11 +88359,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.",
-       "s": "Cross the grid by trial and error; keep your health above 15.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -89182,11 +89097,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.",
-       "s": "Cross the grid by trial and error; keep your health above 15.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. Keep health above 15, and remember the path for Regicide.", "s": "Cross the grid by trial and error; keep your health above 15.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -90720,11 +90631,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -91285,11 +91192,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -91850,11 +91753,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -92360,11 +92259,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -92945,11 +92840,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -93455,11 +93346,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -93965,11 +93852,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -94525,11 +94408,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -95060,11 +94939,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -95955,11 +95830,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -96475,11 +96346,7 @@
         ]
        }
       },
-      {
-       "t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.",
-       "s": "Cross the grid; the safe path is the one from Underground Pass.",
-       "k": "crossTheGrid"
-      },
+      {"t": "Cross the grid by trial and error. The correct path is the same as it was during Underground Pass.", "s": "Cross the grid; the safe path is the one from Underground Pass.", "k": "crossTheGrid", "hl": {"obj": [3337]}},
       {
        "t": "Climb-over rockslide",
        "s": "Climb-over rockslide",
@@ -97377,11 +97244,23 @@
         ]
        }
       },
-      {
-       "t": "Carry one at a time and drop it on the far side: the chicken over, the grain over, the chicken back, the fox over, and the chicken over again.",
-       "s": "Chicken over, grain over, chicken back, fox over, chicken over",
-       "k": "pwSirSpishyusStep"
-      },
+      {"t": "Pick up the chicken.", "s": "Pick up the chicken.", "k": "moveChickenOnRightToLeft", "at": [2487, 4974, 0], "hl": {"obj": [7279]}},
+      {"t": "Cross the bridge to the west side with the chicken.", "s": "Cross the bridge to the west side with the chicken.", "k": "moveChickenToLeft", "at": [2483, 4972, 0], "hl": {"obj": [7286]}},
+      {"t": "Take the chicken off in your worn items to drop it on the west side.", "s": "Drop the chicken on the west side", "k": "dropChickenWest"},
+      {"t": "Cross the bridge to the east side with empty hands.", "s": "Cross the bridge to the east side with empty hands.", "k": "moveToEastSide1", "at": [2477, 4972, 0], "hl": {"obj": [7287]}},
+      {"t": "Pick up the fox.", "s": "Pick up the fox.", "k": "moveFoxOnRightToLeft", "at": [2485, 4974, 0], "hl": {"obj": [7275]}},
+      {"t": "Cross the bridge to the west side with the fox.", "s": "Cross the bridge to the west side with the fox.", "k": "moveFoxToWest", "at": [2483, 4972, 0], "hl": {"obj": [7286]}},
+      {"t": "Take the fox off in your worn items to drop it on the west side.", "s": "Drop the fox on the west side", "k": "dropFoxWest"},
+      {"t": "Pick up the chicken.", "s": "Pick up the chicken.", "k": "moveChickenOnLeftToRight", "at": [2473, 4970, 0], "hl": {"obj": [7280]}},
+      {"t": "Cross the bridge to the east side with the chicken.", "s": "Cross the bridge to the east side with the chicken.", "k": "moveChickenToRight", "at": [2477, 4972, 0], "hl": {"obj": [7287]}},
+      {"t": "Take the chicken off in your worn items to drop it on the east side.", "s": "Drop the chicken on the east side", "k": "dropChickenEast"},
+      {"t": "Pick up the grain.", "s": "Pick up the grain.", "k": "moveGrainOnRightToLeft", "at": [2486, 4974, 0], "hl": {"obj": [7282]}},
+      {"t": "Cross the bridge to the west side with the grain.", "s": "Cross the bridge to the west side with the grain.", "k": "moveGrainToLeft", "at": [2483, 4972, 0], "hl": {"obj": [7286]}},
+      {"t": "Take the grain off in your worn items to drop it on the west side.", "s": "Drop the grain on the west side", "k": "dropGrainWest"},
+      {"t": "Cross the bridge to the east side with empty hands.", "s": "Cross the bridge to the east side with empty hands.", "k": "moveToEastSide2", "at": [2477, 4972, 0], "hl": {"obj": [7287]}},
+      {"t": "Pick up the chicken.", "s": "Pick up the chicken.", "k": "moveChickenOnRightToLeftAgain", "at": [2487, 4974, 0], "hl": {"obj": [7279]}},
+      {"t": "Cross the bridge to the west side with the chicken.", "s": "Cross the bridge to the west side with the chicken.", "k": "moveChickenToLeftAgain", "at": [2483, 4972, 0], "hl": {"obj": [7286]}},
+      {"t": "Take the chicken off in your worn items to drop it on the west side.", "s": "Drop the chicken on the west side", "k": "dropChickenWest2"},
       {
        "t": "Leave through the portal.",
        "s": "Leave through the portal",
@@ -99548,11 +99427,7 @@
         ]
        }
       },
-      {
-       "t": "Debrief with Wizard Persten and the apprentices.",
-       "s": "Debrief with Wizard Persten and the apprentices.",
-       "k": "debrief"
-      },
+      {"t": "Debrief with Wizard Persten and the apprentices.", "s": "Debrief with Wizard Persten and the apprentices.", "k": "debrief", "hl": {"npc": [11439, 11442, 11445, 11448]}},
       {
        "t": "Enter the portal to the Temple of the Eye.",
        "s": "Enter the portal to the Temple of the Eye.",
@@ -99588,11 +99463,7 @@
         ]
        }
       },
-      {
-       "t": "Complete the Guardians of the Rift tutorial.",
-       "s": "Complete the Guardians of the Rift tutorial.",
-       "k": "guardiansTutorial"
-      },
+      {"t": "Complete the Guardians of the Rift tutorial.", "s": "Complete the Guardians of the Rift tutorial.", "k": "guardiansTutorial", "hl": {"npc": [11439, 11442, 11445, 11448]}},
       {
        "t": "Enter the portal to the Temple of the Eye.",
        "s": "Enter the portal to the Temple of the Eye.",
@@ -99747,11 +99618,7 @@
         ]
        }
       },
-      {
-       "t": "Talk to Wizard Traiborn on the 1st floor of the Wizards' Tower for the enchanted ingredients.",
-       "s": "Ask Traiborn, 1st floor of the Wizards' Tower, for the ingredients.",
-       "k": "talkToTraiborn"
-      }
+      {"t": "Talk to Wizard Traiborn on the 1st floor of the Wizards' Tower for the enchanted ingredients.", "s": "Ask Traiborn, 1st floor of the Wizards' Tower, for the ingredients.", "k": "talkToTraiborn", "at": [3114, 3163, 1], "hl": {"npc": [5081]}}
      ]
     },
     {
@@ -99772,11 +99639,7 @@
         ]
        }
       },
-      {
-       "t": "Talk to Wizard Traiborn on the 1st floor of the Wizards' Tower for the enchanted ingredients.",
-       "s": "Ask Traiborn, 1st floor of the Wizards' Tower, for the ingredients.",
-       "k": "talkToTraiborn"
-      }
+      {"t": "Talk to Wizard Traiborn on the 1st floor of the Wizards' Tower for the enchanted ingredients.", "s": "Ask Traiborn, 1st floor of the Wizards' Tower, for the ingredients.", "k": "talkToTraiborn", "at": [3114, 3163, 1], "hl": {"npc": [5081]}}
      ]
     },
     {
@@ -105213,11 +105076,7 @@
         ]
        }
       },
-      {
-       "t": "Smelt the ore at a furnace.",
-       "s": "Smelt the ore at a furnace.",
-       "k": "smeltBar"
-      },
+      {"t": "Smelt the ore at a furnace.", "s": "Smelt the ore at a furnace.", "k": "smeltBar", "hl": {"obj": [16469, 24009, 2030, 4304, 6189, 36555, 12809, 11010]}},
       {
        "t": "Make the lunar helmet on an anvil.",
        "s": "Make the lunar helmet on an anvil.",
@@ -105628,11 +105487,7 @@
        "s": "Chop 20 logs and deposit them in the log pile.",
        "k": "doTreeChallenge"
       },
-      {
-       "t": "Find the way over the cloud tiles by trying: a wrong tile sends you back, and the right ones stay the same.",
-       "s": "Find the way over the cloud tiles",
-       "k": "doMemoryChallenge"
-      },
+      {"t": "Find the way over the cloud tiles by trying: a wrong tile sends you back, and the right ones stay the same.", "s": "Find the way over the cloud tiles", "k": "doMemoryChallenge", "at": [1737, 5083, 2]},
       {
        "t": "He calls out a number: roll the dice that do not fit until all of them add up to it. For 12, roll every 4, 5 and 6.",
        "s": "Roll the dice until they add up to his number",
@@ -116310,11 +116165,7 @@
     {
      "at": 90,
      "do": [
-      {
-       "t": "Raise the kingdom's support from 25% to 75%. Buying mixed flowers from the Flower Girl is fastest, about 1,875 gp; raking, mining coal, chopping maples or fishing on the island also count.",
-       "s": "Raise support to 75%: buy mixed flowers from the Flower Girl.",
-       "k": "get75Support"
-      },
+      {"t": "Raise the kingdom's support from 25% to 75%. Buying mixed flowers from the Flower Girl is fastest, about 1,875 gp; raking, mining coal, chopping maples or fishing on the island also count.", "s": "Raise support to 75%: buy mixed flowers from the Flower Girl.", "k": "get75Support", "at": [2511, 3865, 0], "hl": {"npc": [3673]}},
       {
        "t": "Go downstairs and get support from the subjects.",
        "s": "Go downstairs and get support from the subjects.",
@@ -130667,11 +130518,7 @@
     {
      "at": 11,
      "do": [
-      {
-       "t": "Catch sluglings at the fishing spots near the farming patch with the fishbowl and net.",
-       "s": "Catch sluglings at the fishing spots near the farming patch.",
-       "k": "getSlugs"
-      },
+      {"t": "Catch sluglings at the fishing spots near the farming patch with the fishbowl and net.", "s": "Catch sluglings at the fishing spots near the farming patch.", "k": "getSlugs", "hl": {"npc": [635]}},
       {
        "t": "Go up the ladder.",
        "s": "Go up the ladder.",
@@ -139919,11 +139766,7 @@
         ]
        }
       },
-      {
-       "t": "You need a death talisman: buy one, or help Thorgel at the Death Altar collect 50 items for one.",
-       "s": "Get a death talisman: buy one, or collect Thorgel's 50 items.",
-       "k": "getDeathTalisman"
-      },
+      {"t": "You need a death talisman: buy one, or help Thorgel at the Death Altar collect 50 items for one.", "s": "Get a death talisman: buy one, or collect Thorgel's 50 items.", "k": "getDeathTalisman", "at": [1865, 4639, 0], "hl": {"npc": [4010]}},
       {
        "t": "You didn't unlock the light door from the Mourner entrance, so you'll need to return to the Death Altar via the Underground Pass. Enter from the Elven Lands entrance. Bring a Death Talisman, or items for Thorgel for his Death Talisman.",
        "s": "Reach the Death Altar through the Underground Pass from the elf side.",
@@ -151864,11 +151707,7 @@
         ]
        }
       },
-      {
-       "t": "Travel to Zanaris.",
-       "s": "Go to Zanaris",
-       "k": "enterZanaris"
-      },
+      {"t": "Travel to Zanaris.", "s": "Go to Zanaris", "k": "enterZanaris", "at": [3202, 3169, 0], "hl": {"obj": [2406]}},
       {
        "t": "Use a raw chicken on the Chicken Shrine in the north east of Zanaris.",
        "s": "Use a raw chicken on the Chicken Shrine in the north east of Zanaris.",
@@ -152699,11 +152538,7 @@
         ]
        }
       },
-      {
-       "t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills). Each anger weapon hurts only its own creature.",
-       "s": "Kill angry unicorns with the anger sword until the rage meter fills.",
-       "k": "killAnimals"
-      },
+      {"t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills). Each anger weapon hurts only its own creature.", "s": "Kill angry unicorns with the anger sword until the rage meter fills.", "k": "killAnimals", "at": [3027, 5232, 0], "hl": {"npc": [1061]}},
       {
        "t": "Kill angry giant rats with the anger mace until the rage meter fills.",
        "s": "Kill angry giant rats with the anger mace.",
@@ -152814,11 +152649,7 @@
         ]
        }
       },
-      {
-       "t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills). Each anger weapon hurts only its own creature.",
-       "s": "Kill angry unicorns with the anger sword until the rage meter fills.",
-       "k": "killAnimals"
-      },
+      {"t": "Kill angry unicorns with the anger sword until the rage meter fills (about 8 kills). Each anger weapon hurts only its own creature.", "s": "Kill angry unicorns with the anger sword until the rage meter fills.", "k": "killAnimals", "at": [3027, 5232, 0], "hl": {"npc": [1061]}},
       {
        "t": "Kill angry giant rats with the anger mace until the rage meter fills.",
        "s": "Kill angry giant rats with the anger mace.",
@@ -156497,11 +156328,7 @@
        "s": "Read the lore book's last page again for the base schematic.",
        "k": "readBookAgain"
       },
-      {
-       "t": "Talk to the Dwarven Engineer in west Keldagrim.",
-       "s": "Talk to the Dwarven Engineer in west Keldagrim.",
-       "k": "travelToKeldagrimAgain"
-      },
+      {"t": "Talk to the Dwarven Engineer in west Keldagrim.", "s": "Talk to the Dwarven Engineer in west Keldagrim.", "k": "travelToKeldagrimAgain", "at": [2870, 10199, 0], "hl": {"npc": [4893]}},
       {
        "t": "Pay the Dwarven Ferryman 2 coins to cross back.",
        "s": "Pay the Dwarven Ferryman 2 coins to cross back",
@@ -168778,11 +168605,7 @@
     {
      "at": 9,
      "do": [
-      {
-       "t": "Use the 650 coins, ashes, blood rune, bones, 6 molten glass, 12 magic logs, charcoal and 6 steel bars on Eblis, then talk to him. Wear no Zamorak item, or he makes no glasses.",
-       "s": "Use the supplies on Eblis, then talk to him; wear no Zamorak item",
-       "k": "bringItemsToEblis"
-      }
+      {"t": "Use the 650 coins, ashes, blood rune, bones, 6 molten glass, 12 magic logs, charcoal and 6 steel bars on Eblis, then talk to him. Wear no Zamorak item, or he makes no glasses.", "s": "Use the supplies on Eblis, then talk to him; wear no Zamorak item", "k": "bringItemsToEblis", "at": [3184, 2989, 0], "hl": {"npc": [688]}}
      ]
     },
     {
@@ -190169,11 +189992,7 @@
     {
      "at": 90,
      "do": [
-      {
-       "t": "Return to Kaht B'alam with the Lizardman egg.",
-       "s": "Return to Kaht B'alam with the Lizardman egg.",
-       "k": "returntoKahtBalam"
-      },
+      {"t": "Return to Kaht B'alam with the Lizardman egg.", "s": "Return to Kaht B'alam with the Lizardman egg.", "k": "returntoKahtBalam", "at": [1330, 10084, 0], "hl": {"npc": [11039]}},
       {
        "t": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
        "s": "Talk to Kaht B'alam located on the east side of the middle tunnel.",
@@ -214906,11 +214725,7 @@
         ]
        }
       },
-      {
-       "t": "Smelt the lunar ore into bars at any furnace.",
-       "s": "Smelt the lunar ore into bars at any furnace.",
-       "k": "smeltLunarBars"
-      },
+      {"t": "Smelt the lunar ore into bars at any furnace.", "s": "Smelt the lunar ore into bars at any furnace.", "k": "smeltLunarBars", "hl": {"obj": [16469, 24009, 2030, 4304, 6189, 36555, 12809, 11010]}},
       {
        "t": "Make the V sigil on any anvil.",
        "s": "Make the V sigil on any anvil.",
@@ -235978,11 +235793,7 @@
     {
      "at": 66,
      "do": [
-      {
-       "t": "Search around the various rooftops in Ape Atoll for Assistant Le Smith.",
-       "s": "Search the rooftops of Ape Atoll for Assistant Le Smith.",
-       "k": "findSmith"
-      },
+      {"t": "Search around the various rooftops in Ape Atoll for Assistant Le Smith.", "s": "Search the rooftops of Ape Atoll for Assistant Le Smith.", "k": "findSmith", "hl": {"npc": [6806]}},
       {
        "t": "Talk to Assistant Le Smith.",
        "s": "Talk to Assistant Le Smith.",
@@ -236768,11 +236579,7 @@
     {
      "at": 140,
      "do": [
-      {
-       "t": "Roam around with Nieve killing the gorillas within the Gnome Stronghold. If you lose Nieve, you can get her again from the Grand Tree.",
-       "s": "Kill gorillas with Nieve; find her at the Grand Tree if lost.",
-       "k": "killGorillasInStronghold"
-      }
+      {"t": "Roam around with Nieve killing the gorillas within the Gnome Stronghold. If you lose Nieve, you can get her again from the Grand Tree.", "s": "Kill gorillas with Nieve; find her at the Grand Tree if lost.", "k": "killGorillasInStronghold", "hl": {"npc": [7097]}}
      ]
     },
     {
@@ -254271,16 +254078,8 @@
        },
        "s": "Enter the damage growth room to the south."
       },
-      {
-       "t": "Take a lure from a light leech. Protect from Melee stops it.",
-       "k": "perseriyaSteps.getLureBonus",
-       "s": "Take a lure from a light leech. Protect from Melee stops it."
-      },
-      {
-       "t": "Use the lures on the 4 damaged growths. Protect from Melee stops the leeches.",
-       "s": "Use the lures on the 4 damaged growths",
-       "k": "perseriyaSteps.repairGrowths"
-      },
+      {"t": "Take a lure from a light leech. Protect from Melee stops it.", "k": "perseriyaSteps.getLureBonus", "s": "Take a lure from a light leech. Protect from Melee stops it.", "hl": {"npc": [12367]}},
+      {"t": "Use the lures on the 4 damaged growths. Protect from Melee stops the leeches.", "s": "Use the lures on the 4 damaged growths", "k": "perseriyaSteps.repairGrowths", "hl": {"obj": [49436]}},
       {
        "t": "Click the lights in the right order, found by trial and error, until all are white.",
        "s": "Click the lights in the right order",
@@ -254793,11 +254592,7 @@
        ],
        "s": "Take a lure from a light leech."
       },
-      {
-       "t": "Use the lures on the 4 growths. Protect from Melee stops the leeches.",
-       "k": "perseriyaSteps.repairGrowthsRoom3",
-       "s": "Use the lures on the 4 growths. Protect from Melee stops the leeches."
-      },
+      {"t": "Use the lures on the 4 growths. Protect from Melee stops the leeches.", "k": "perseriyaSteps.repairGrowthsRoom3", "s": "Use the lures on the 4 growths. Protect from Melee stops the leeches.", "hl": {"obj": [49436]}},
       {
        "t": "Kill crimson sanguisphera for crimson fibre. Protect from Magic stops their damage.",
        "s": "Kill crimson sanguisphera for crimson fibre",
@@ -254808,11 +254603,7 @@
         0
        ]
       },
-      {
-       "t": "Repair the 3 crimson veins with crimson fibre.",
-       "k": "perseriyaSteps.repairCrimsonVeins",
-       "s": "Repair the 3 crimson veins with crimson fibre."
-      },
+      {"t": "Repair the 3 crimson veins with crimson fibre.", "k": "perseriyaSteps.repairCrimsonVeins", "s": "Repair the 3 crimson veins with crimson fibre.", "hl": {"obj": [49537]}},
       {
        "t": "Kill radiant sanguisphera for radiant fibre. Protect from Magic stops their damage.",
        "s": "Kill radiant sanguisphera for radiant fibre",
@@ -254823,11 +254614,7 @@
         0
        ]
       },
-      {
-       "t": "Repair the 3 radiant veins with radiant fibre.",
-       "k": "perseriyaSteps.repairRadiantVeins",
-       "s": "Repair the 3 radiant veins with radiant fibre."
-      },
+      {"t": "Repair the 3 radiant veins with radiant fibre.", "k": "perseriyaSteps.repairRadiantVeins", "s": "Repair the 3 radiant veins with radiant fibre.", "hl": {"obj": [49536]}},
       {
        "t": "Enter the boat room in the north-east.",
        "k": "perseriyaSteps.enterBoatRoom3",
@@ -256166,11 +255953,7 @@
         0
        ]
       },
-      {
-       "t": "Restore sanity with the revitalizing idol.",
-       "k": "whispererSteps.restoreSanity",
-       "s": "Restore sanity with the revitalizing idol."
-      },
+      {"t": "Restore sanity with the revitalizing idol.", "k": "whispererSteps.restoreSanity", "s": "Restore sanity with the revitalizing idol.", "hl": {"item": ["Revitalising idol"]}},
       {
        "t": "Open the chest in the palace.",
        "k": "whispererSteps.openFinalChest",
@@ -258293,19 +258076,48 @@
     {
      "at": 38,
      "do": [
-      {
-       "t": "Put the 6 books from the bookcases on the plinths, north to south: Pious Proceedings, The Life of Friar, Scruffy notebook, From Misthalin to Morytania, Sarl's journal, Essiandar's notes.",
-       "s": "Put the 6 books on the plinths in the right order",
-       "k": "cFindTheWritingsPW",
-       "hl": {
-        "obj": [
-         61302,
-         61304,
-         61305,
-         61306
-        ]
-       }
-      }
+      {"t": "Climb the stairs of the temple to the 6 plinths.", "s": "Climb the stairs of the temple to the 6 plinths.", "k": "climbUpTempleForWritings", "at": [3417, 3492, 0], "hl": {"obj": [61189]}},
+      {"t": "Take the Scruffy notebook and Essiandar's notes from this bookcase.", "s": "Take the Scruffy notebook and Essiandar's notes from this bookcase.", "k": "getScruffyNotebookAndEssiandarsNotes", "at": [3409, 3488, 1], "hl": {"obj": [61306]}},
+      {"t": "Take Sarl's journal and The Life of Friar from this bookcase.", "s": "Take Sarl's journal and The Life of Friar from this bookcase.", "k": "getSarlsJournalAndTheLifeOfFriar", "at": [3414, 3491, 1], "hl": {"obj": [61304]}},
+      {"t": "Take From Misthalin to Morytania from this bookcase.", "s": "Take From Misthalin to Morytania from this bookcase.", "k": "getFromMisthalinToMorytania", "at": [3411, 3492, 1], "hl": {"obj": [61302]}},
+      {"t": "Take Pious Proceedings from this bookcase.", "s": "Take Pious Proceedings from this bookcase.", "k": "getPiousProceedings", "at": [3411, 3491, 1], "hl": {"obj": [61305]}},
+      {"t": "Put Essiandar's notes on the southernmost plinth.", "s": "Put Essiandar's notes on the southernmost plinth.", "k": "essiandarsNotesS1Put", "at": [3409, 3483, 1], "hl": {"obj": [61295]}},
+      {"t": "Take Essiandar's notes off the 2nd plinth from the south: it belongs on the southernmost plinth.", "s": "Take Essiandar's notes off this plinth", "k": "essiandarsNotesS2Take", "at": [3408, 3485, 1], "hl": {"obj": [61301]}},
+      {"t": "Take Essiandar's notes off the 3rd plinth from the south: it belongs on the southernmost plinth.", "s": "Take Essiandar's notes off this plinth", "k": "essiandarsNotesS3Take", "at": [3409, 3487, 1], "hl": {"obj": [61301]}},
+      {"t": "Take Essiandar's notes off the 4th plinth from the south: it belongs on the southernmost plinth.", "s": "Take Essiandar's notes off this plinth", "k": "essiandarsNotesS4Take", "at": [3409, 3490, 1], "hl": {"obj": [61301]}},
+      {"t": "Take Essiandar's notes off the 5th plinth from the south: it belongs on the southernmost plinth.", "s": "Take Essiandar's notes off this plinth", "k": "essiandarsNotesS5Take", "at": [3408, 3492, 1], "hl": {"obj": [61301]}},
+      {"t": "Take Essiandar's notes off the northernmost plinth: it belongs on the southernmost plinth.", "s": "Take Essiandar's notes off this plinth", "k": "essiandarsNotesS6Take", "at": [3409, 3494, 1], "hl": {"obj": [61301]}},
+      {"t": "Put Sarl's journal on the 2nd plinth from the south.", "s": "Put Sarl's journal on the 2nd plinth from the south.", "k": "sarlsJournalS2Put", "at": [3408, 3485, 1], "hl": {"obj": [61295]}},
+      {"t": "Take Sarl's journal off the southernmost plinth: it belongs on the 2nd plinth.", "s": "Take Sarl's journal off this plinth", "k": "sarlsJournalS1Take", "at": [3409, 3483, 1], "hl": {"obj": [61297]}},
+      {"t": "Take Sarl's journal off the 3rd plinth from the south: it belongs on the 2nd plinth.", "s": "Take Sarl's journal off this plinth", "k": "sarlsJournalS3Take", "at": [3409, 3487, 1], "hl": {"obj": [61297]}},
+      {"t": "Take Sarl's journal off the 4th plinth from the south: it belongs on the 2nd plinth.", "s": "Take Sarl's journal off this plinth", "k": "sarlsJournalS4Take", "at": [3409, 3490, 1], "hl": {"obj": [61297]}},
+      {"t": "Take Sarl's journal off the 5th plinth from the south: it belongs on the 2nd plinth.", "s": "Take Sarl's journal off this plinth", "k": "sarlsJournalS5Take", "at": [3408, 3492, 1], "hl": {"obj": [61297]}},
+      {"t": "Take Sarl's journal off the northernmost plinth: it belongs on the 2nd plinth.", "s": "Take Sarl's journal off this plinth", "k": "sarlsJournalS6Take", "at": [3409, 3494, 1], "hl": {"obj": [61297]}},
+      {"t": "Put From Misthalin to Morytania on the 3rd plinth from the south.", "s": "Put From Misthalin to Morytania on the 3rd plinth from the south.", "k": "fromMisthalinToMorytaniaS3Put", "at": [3409, 3487, 1], "hl": {"obj": [61295]}},
+      {"t": "Take From Misthalin to Morytania off the southernmost plinth: it belongs on the 3rd plinth.", "s": "Take From Misthalin to Morytania off this plinth", "k": "fromMisthalinToMorytaniaS1Take", "at": [3409, 3483, 1], "hl": {"obj": [61296]}},
+      {"t": "Take From Misthalin to Morytania off the 2nd plinth from the south: it belongs on the 3rd plinth.", "s": "Take From Misthalin to Morytania off this plinth", "k": "fromMisthalinToMorytaniaS2Take", "at": [3408, 3485, 1], "hl": {"obj": [61296]}},
+      {"t": "Take From Misthalin to Morytania off the 4th plinth from the south: it belongs on the 3rd plinth.", "s": "Take From Misthalin to Morytania off this plinth", "k": "fromMisthalinToMorytaniaS4Take", "at": [3409, 3490, 1], "hl": {"obj": [61296]}},
+      {"t": "Take From Misthalin to Morytania off the 5th plinth from the south: it belongs on the 3rd plinth.", "s": "Take From Misthalin to Morytania off this plinth", "k": "fromMisthalinToMorytaniaS5Take", "at": [3408, 3492, 1], "hl": {"obj": [61296]}},
+      {"t": "Take From Misthalin to Morytania off the northernmost plinth: it belongs on the 3rd plinth.", "s": "Take From Misthalin to Morytania off this plinth", "k": "fromMisthalinToMorytaniaS6Take", "at": [3409, 3494, 1], "hl": {"obj": [61296]}},
+      {"t": "Put the Scruffy notebook on the 4th plinth from the south.", "s": "Put the Scruffy notebook on the 4th plinth from the south.", "k": "scruffyNotebookS4Put", "at": [3409, 3490, 1], "hl": {"obj": [61295]}},
+      {"t": "Take the Scruffy notebook off the southernmost plinth: it belongs on the 4th plinth.", "s": "Take the Scruffy notebook off this plinth", "k": "scruffyNotebookS1Take", "at": [3409, 3483, 1], "hl": {"obj": [61298]}},
+      {"t": "Take the Scruffy notebook off the 2nd plinth from the south: it belongs on the 4th plinth.", "s": "Take the Scruffy notebook off this plinth", "k": "scruffyNotebookS2Take", "at": [3408, 3485, 1], "hl": {"obj": [61298]}},
+      {"t": "Take the Scruffy notebook off the 3rd plinth from the south: it belongs on the 4th plinth.", "s": "Take the Scruffy notebook off this plinth", "k": "scruffyNotebookS3Take", "at": [3409, 3487, 1], "hl": {"obj": [61298]}},
+      {"t": "Take the Scruffy notebook off the 5th plinth from the south: it belongs on the 4th plinth.", "s": "Take the Scruffy notebook off this plinth", "k": "scruffyNotebookS5Take", "at": [3408, 3492, 1], "hl": {"obj": [61298]}},
+      {"t": "Take the Scruffy notebook off the northernmost plinth: it belongs on the 4th plinth.", "s": "Take the Scruffy notebook off this plinth", "k": "scruffyNotebookS6Take", "at": [3409, 3494, 1], "hl": {"obj": [61298]}},
+      {"t": "Put The Life of Friar on the 5th plinth from the south.", "s": "Put The Life of Friar on the 5th plinth from the south.", "k": "theLifeOfFriarS5Put", "at": [3408, 3492, 1], "hl": {"obj": [61295]}},
+      {"t": "Take The Life of Friar off the southernmost plinth: it belongs on the 5th plinth.", "s": "Take The Life of Friar off this plinth", "k": "theLifeOfFriarS1Take", "at": [3409, 3483, 1], "hl": {"obj": [61300]}},
+      {"t": "Take The Life of Friar off the 2nd plinth from the south: it belongs on the 5th plinth.", "s": "Take The Life of Friar off this plinth", "k": "theLifeOfFriarS2Take", "at": [3408, 3485, 1], "hl": {"obj": [61300]}},
+      {"t": "Take The Life of Friar off the 3rd plinth from the south: it belongs on the 5th plinth.", "s": "Take The Life of Friar off this plinth", "k": "theLifeOfFriarS3Take", "at": [3409, 3487, 1], "hl": {"obj": [61300]}},
+      {"t": "Take The Life of Friar off the 4th plinth from the south: it belongs on the 5th plinth.", "s": "Take The Life of Friar off this plinth", "k": "theLifeOfFriarS4Take", "at": [3409, 3490, 1], "hl": {"obj": [61300]}},
+      {"t": "Take The Life of Friar off the northernmost plinth: it belongs on the 5th plinth.", "s": "Take The Life of Friar off this plinth", "k": "theLifeOfFriarS6Take", "at": [3409, 3494, 1], "hl": {"obj": [61300]}},
+      {"t": "Put Pious Proceedings on the northernmost plinth.", "s": "Put Pious Proceedings on the northernmost plinth.", "k": "piousProceedingsS6Put", "at": [3409, 3494, 1], "hl": {"obj": [61295]}},
+      {"t": "Take Pious Proceedings off the southernmost plinth: it belongs on the northernmost plinth.", "s": "Take Pious Proceedings off this plinth", "k": "piousProceedingsS1Take", "at": [3409, 3483, 1], "hl": {"obj": [61299]}},
+      {"t": "Take Pious Proceedings off the 2nd plinth from the south: it belongs on the northernmost plinth.", "s": "Take Pious Proceedings off this plinth", "k": "piousProceedingsS2Take", "at": [3408, 3485, 1], "hl": {"obj": [61299]}},
+      {"t": "Take Pious Proceedings off the 3rd plinth from the south: it belongs on the northernmost plinth.", "s": "Take Pious Proceedings off this plinth", "k": "piousProceedingsS3Take", "at": [3409, 3487, 1], "hl": {"obj": [61299]}},
+      {"t": "Take Pious Proceedings off the 4th plinth from the south: it belongs on the northernmost plinth.", "s": "Take Pious Proceedings off this plinth", "k": "piousProceedingsS4Take", "at": [3409, 3490, 1], "hl": {"obj": [61299]}},
+      {"t": "Take Pious Proceedings off the 5th plinth from the south: it belongs on the northernmost plinth.", "s": "Take Pious Proceedings off this plinth", "k": "piousProceedingsS5Take", "at": [3408, 3492, 1], "hl": {"obj": [61299]}},
+      {"t": "All 6 books are in place. Read what follows.", "s": "All 6 books are in place", "k": "doneWithPuzzleStepNowReadTheDialog"}
      ]
     },
     {
@@ -259271,11 +259083,10 @@
         ]
        }
       },
-      {
-       "t": "Pull the busts east of the throne in this order, counted from the north: 3rd, 4th, 1st, 2nd.",
-       "s": "Pull the busts from the north: 3rd, 4th, 1st, 2nd",
-       "k": "castleDrakan.hmkPullBustsPW"
-      },
+      {"t": "Pull the 3rd bust east of the throne.", "s": "Pull the 3rd bust east of the throne.", "k": "castleDrakan.pullBust3", "at": [2317, 7391, 0], "hl": {"obj": [61651]}},
+      {"t": "Pull the southernmost bust east of the throne.", "s": "Pull the southernmost bust east of the throne.", "k": "castleDrakan.pullBust4", "at": [2317, 7390, 0], "hl": {"obj": [61654]}},
+      {"t": "Pull the northernmost bust east of the throne.", "s": "Pull the northernmost bust east of the throne.", "k": "castleDrakan.pullBust1", "at": [2317, 7393, 0], "hl": {"obj": [61645]}},
+      {"t": "Pull the 2nd bust east of the throne.", "s": "Pull the 2nd bust east of the throne.", "k": "castleDrakan.pullBust2", "at": [2317, 7392, 0], "hl": {"obj": [61648]}},
       {
        "t": "Search the throne again.",
        "s": "Search the throne again.",
@@ -260616,18 +260427,23 @@
         ]
        }
       },
-      {
-       "t": "Take 2 vials of water, 3 vials of blood and 3 essence from the shelves. Refine blood with essence twice, blood with water once and essence with water once. Pour all 4 vials into the basin.",
-       "s": "Make 4 vials on the refiner and fill the basin to 53",
-       "k": "castleDrakan.cDestroyingTheStockpileLaboratoryStepPW",
-       "hl": {
-        "obj": [
-         61708,
-         61709,
-         61707
-        ]
-       }
-      },
+      {"t": "Search the shelves for 2 vials of water, 3 vials of blood and 3 pure essence. Destroy keys, the tinderbox or the pickaxe if your bag is full.", "s": "Take 2 water, 3 blood and 3 pure essence", "k": "castleDrakan.dtsSearchShelvesForSupplies", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Take vials of water from the shelves until you have 2.", "s": "Take vials of water from the shelves until you have 2.", "k": "castleDrakan.dtsSearchShelvesForSuppliesWater", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Take vials of blood from the shelves until you have 3.", "s": "Take vials of blood from the shelves until you have 3.", "k": "castleDrakan.dtsSearchShelvesForSuppliesBlood", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Take pure essence from the shelves until you have 3.", "s": "Take pure essence from the shelves until you have 3.", "k": "castleDrakan.dtsSearchShelvesForSuppliesEssence", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Use a vial of blood and pure essence on the refiner for the 1st chemical vial.", "s": "Refine a vial of blood with pure essence", "k": "castleDrakan.makeFirstVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of blood to the refiner for the 1st chemical vial.", "s": "Add a vial of blood to the refiner for the 1st chemical vial.", "k": "castleDrakan.makeFirstVialBlood", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add pure essence to the refiner for the 1st chemical vial.", "s": "Add pure essence to the refiner for the 1st chemical vial.", "k": "castleDrakan.makeFirstVialEssence", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Use a vial of blood and pure essence on the refiner for the 2nd chemical vial.", "s": "Refine a vial of blood with pure essence", "k": "castleDrakan.makeSecondVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of blood to the refiner for the 2nd chemical vial.", "s": "Add a vial of blood to the refiner for the 2nd chemical vial.", "k": "castleDrakan.makeSecondVialBlood", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add pure essence to the refiner for the 2nd chemical vial.", "s": "Add pure essence to the refiner for the 2nd chemical vial.", "k": "castleDrakan.makeSecondVialEssence", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Use a vial of blood and a vial of water on the refiner for the 3rd chemical vial.", "s": "Refine a vial of blood with a vial of water", "k": "castleDrakan.makeThirdVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of blood to the refiner for the 3rd chemical vial.", "s": "Add a vial of blood to the refiner for the 3rd chemical vial.", "k": "castleDrakan.makeThirdVialBlood", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of water to the refiner for the 3rd chemical vial.", "s": "Add a vial of water to the refiner for the 3rd chemical vial.", "k": "castleDrakan.makeThirdVialWater", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Use pure essence and a vial of water on the refiner for the 4th chemical vial.", "s": "Refine pure essence with a vial of water", "k": "castleDrakan.makeFourthVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add pure essence to the refiner for the 4th chemical vial.", "s": "Add pure essence to the refiner for the 4th chemical vial.", "k": "castleDrakan.makeFourthVialEssence", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of water to the refiner for the 4th chemical vial.", "s": "Add a vial of water to the refiner for the 4th chemical vial.", "k": "castleDrakan.makeFourthVialWater", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Pour all 4 chemical vials into the basin.", "s": "Pour all 4 chemical vials into the basin.", "k": "castleDrakan.pourAllVialsIntoTheBasin", "at": [2518, 7389, 0], "hl": {"obj": [61707]}},
       {
        "t": "Go through the north door and destroy the blood stockpile.",
        "s": "Go through the north door and destroy the blood stockpile.",
@@ -260668,18 +260484,23 @@
     {
      "at": 80,
      "do": [
-      {
-       "t": "Take 2 vials of water, 3 vials of blood and 3 essence from the shelves. Refine blood with essence twice, blood with water once and essence with water once. Pour all 4 vials into the basin.",
-       "s": "Make 4 vials on the refiner and fill the basin to 53",
-       "k": "castleDrakan.cDestroyingTheStockpileLaboratoryStepPW",
-       "hl": {
-        "obj": [
-         61708,
-         61709,
-         61707
-        ]
-       }
-      },
+      {"t": "Search the shelves for 2 vials of water, 3 vials of blood and 3 pure essence. Destroy keys, the tinderbox or the pickaxe if your bag is full.", "s": "Take 2 water, 3 blood and 3 pure essence", "k": "castleDrakan.dtsSearchShelvesForSupplies", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Take vials of water from the shelves until you have 2.", "s": "Take vials of water from the shelves until you have 2.", "k": "castleDrakan.dtsSearchShelvesForSuppliesWater", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Take vials of blood from the shelves until you have 3.", "s": "Take vials of blood from the shelves until you have 3.", "k": "castleDrakan.dtsSearchShelvesForSuppliesBlood", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Take pure essence from the shelves until you have 3.", "s": "Take pure essence from the shelves until you have 3.", "k": "castleDrakan.dtsSearchShelvesForSuppliesEssence", "at": [2513, 7387, 0], "hl": {"obj": [61708]}},
+      {"t": "Use a vial of blood and pure essence on the refiner for the 1st chemical vial.", "s": "Refine a vial of blood with pure essence", "k": "castleDrakan.makeFirstVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of blood to the refiner for the 1st chemical vial.", "s": "Add a vial of blood to the refiner for the 1st chemical vial.", "k": "castleDrakan.makeFirstVialBlood", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add pure essence to the refiner for the 1st chemical vial.", "s": "Add pure essence to the refiner for the 1st chemical vial.", "k": "castleDrakan.makeFirstVialEssence", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Use a vial of blood and pure essence on the refiner for the 2nd chemical vial.", "s": "Refine a vial of blood with pure essence", "k": "castleDrakan.makeSecondVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of blood to the refiner for the 2nd chemical vial.", "s": "Add a vial of blood to the refiner for the 2nd chemical vial.", "k": "castleDrakan.makeSecondVialBlood", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add pure essence to the refiner for the 2nd chemical vial.", "s": "Add pure essence to the refiner for the 2nd chemical vial.", "k": "castleDrakan.makeSecondVialEssence", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Use a vial of blood and a vial of water on the refiner for the 3rd chemical vial.", "s": "Refine a vial of blood with a vial of water", "k": "castleDrakan.makeThirdVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of blood to the refiner for the 3rd chemical vial.", "s": "Add a vial of blood to the refiner for the 3rd chemical vial.", "k": "castleDrakan.makeThirdVialBlood", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of water to the refiner for the 3rd chemical vial.", "s": "Add a vial of water to the refiner for the 3rd chemical vial.", "k": "castleDrakan.makeThirdVialWater", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Use pure essence and a vial of water on the refiner for the 4th chemical vial.", "s": "Refine pure essence with a vial of water", "k": "castleDrakan.makeFourthVial", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add pure essence to the refiner for the 4th chemical vial.", "s": "Add pure essence to the refiner for the 4th chemical vial.", "k": "castleDrakan.makeFourthVialEssence", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Add a vial of water to the refiner for the 4th chemical vial.", "s": "Add a vial of water to the refiner for the 4th chemical vial.", "k": "castleDrakan.makeFourthVialWater", "at": [2520, 7385, 0], "hl": {"obj": [61709]}},
+      {"t": "Pour all 4 chemical vials into the basin.", "s": "Pour all 4 chemical vials into the basin.", "k": "castleDrakan.pourAllVialsIntoTheBasin", "at": [2518, 7389, 0], "hl": {"obj": [61707]}},
       {
        "t": "Go through the north door and destroy the blood stockpile.",
        "s": "Go through the north door and destroy the blood stockpile.",

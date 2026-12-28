@@ -96,7 +96,8 @@ OPS = {'GREATER': '>', 'LESS': '<', 'LESS_EQUAL': '<=', 'EQUAL': '==', 'GREATER_
 # ---------------------------------------------------------------- values
 # Puzzles whose parts each have a line of ours; any other puzzle is one line.
 OPEN_PUZZLES = {'MissCheeversStep'}
-OPEN_WRAPPERS = {'chemistryPuzzleWrapped', 'recipeStepWrapper', 'makeMatchingNerves'}
+OPEN_WRAPPERS = {'chemistryPuzzleWrapped', 'recipeStepWrapper', 'makeMatchingNerves', 'pwTellProfessorConstellation', 'pwSearchKilns', 'pwSirSpishyusStep',
+                 'cFindTheWritingsPW', 'cDestroyingTheStockpileLaboratoryStepPW', 'hmkPullBustsPW'}
 # Steps that choose their own part in updateSteps(), where each part has a line of ours; any other such step is one line.
 # While Guthix Sleeps: number, contents varbit and tile of each statue, in the order Quest Helper walks them (HerblorePuzzle, StatueLocation).
 STATUES = [(4, 10924, 4091, 4374), (1, 10868, 4041, 4454), (7, 10927, 4153, 4450), (2, 10869, 4037, 4419),
@@ -319,7 +320,7 @@ class Interp:
             st.kind, st.default, st.subs = 'cond', base, []
             st.entries = [(req('vb', id=vid, v=n), c) for (vid, n), c in st.variants.items()]
         for w in self.wrapped:
-            if w.name in OPEN_WRAPPERS:
+            if (w.name or '').split('.')[-1] in OPEN_WRAPPERS:
                 w.kind, w.default, w.entries, w.subs = 'cond', w.subs[0].default, w.subs[0].entries, w.subs[0].subs
         return self.stages
 
@@ -1275,6 +1276,7 @@ class Interp:
                 return st
             w = Step('leaf')
             w.subs.append(st)
+            self.wrapped.append(w)
             # The guide shows the puzzle's answer: the wrapper takes the wrapped step's place and text (The Final Dawn).
             for attr in ('typ', 'wp', 'ids', 'text', 'items', 'alt', 'icon'):
                 if getattr(st, attr, None) is not None:

@@ -121,7 +121,7 @@ export function stagePayload(step: Step, places: StepGuidePayload['places'], who
       }
     }
     stages.push({
-      at: st.at, steps: st.do.slice(0, 120).map((l) => ({ t: l.t, ...shortOf(l), ...tileOf(l.at ?? ways[l.k ?? '']?.w?.split(' ').at(-1)!.split(',').map(Number)), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...markOf(l.hl, ways[l.k ?? '']), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l), ...(l.f ? { f: l.f.slice(0, 4) } : {}), ...(l.fn ? { fn: l.fn } : {}), ...drawnOf(ways[l.k ?? '']) })), ...(go !== undefined ? { go } : {}),
+      at: st.at, steps: st.do.slice(0, 280).map((l) => ({ t: l.t, ...shortOf(l), ...tileOf(l.at ?? ways[l.k ?? '']?.w?.split(' ').at(-1)!.split(',').map(Number)), ...(l.has ? { has: l.has } : {}), ...(l.need ? { need: l.need } : {}), ...markOf(l.hl, ways[l.k ?? '']), ...(l.k ? { k: l.k } : {}), ...(l.pre?.length ? { pre: l.pre.slice(0, 8) } : {}), ...hitOf(l), ...(l.f ? { f: l.f.slice(0, 4) } : {}), ...(l.fn ? { fn: l.fn } : {}), ...drawnOf(ways[l.k ?? '']) })), ...(go !== undefined ? { go } : {}),
       ...(st.items ? { items: st.items.slice(0, 12).map((i) => ({ ...i })) } : {}),
     });
   }
