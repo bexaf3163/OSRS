@@ -11,8 +11,9 @@ import base64
 import json
 import re
 import zlib
+from collections import Counter
 from pathlib import Path
-from game_map import OBJECTS, blocked_ground, maps, objects, raw, revision, split
+from game_map import OBJECTS, UNDERLAY, blocked_ground, maps, objects, raw, revision, split
 
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
@@ -26,6 +27,8 @@ SURFACE, BELOW = (32, 66), (66, 200)
 ROOM, WALL = 400, 2
 # A smaller patch that nothing joins has no place on it: roofs, the inside of a counter.
 MIN_LAND = 2
+# A region of the sea has this many open painted tiles of its 4,096, and a paint of the sea this many of them.
+SEA, SEA_PAINT = 4000, 100
 # A longer passage is a ride (a boat, a cart), which the travel options price themselves. A guide you follow is a walk:
 # Elkoy through the Gnome Maze (everybody who has a reason to go in has met him) and the Mountain Guide of Varlamore.
 MAX_PASSAGE = 12
@@ -56,17 +59,24 @@ def build(SOUTH, NORTH, surface):
             (north if side & 1 else east)[x * HEIGHT + y] = 1
 
 
+    bands = {group: split(raw(5, group), maps[group]) for rx in range(WEST, EAST) for ry in range(SOUTH, NORTH) if (group := rx << 8 | ry) in maps}
+    grounds = {group: blocked_ground(files[0]) for group, files in bands.items() if files.get(0)}
+    # Ships sail on the sea, so its tiles are open. Its paints fill whole regions, which no land does.
+    water = set()
+    for ground, painted in grounds.values() if surface else ():
+        paints = Counter(paint for paint, closed in zip(painted[0], ground[0]) if paint not in (0, UNDERLAY) and not closed & 1)
+        if paints.total() >= SEA: water |= {paint for paint, tiles in paints.items() if tiles >= SEA_PAINT}
+    if surface: print('paints of the sea', sorted(water))
     for rx in range(WEST, EAST):
         for ry in range(SOUTH, NORTH):
             group = rx << 8 | ry
-            if group not in maps: continue
-            files = split(raw(5, group), maps[group])
-            if not files.get(0): continue
-            (ground, _), bx, by = blocked_ground(files[0]), (rx - WEST) * 64, (ry - SOUTH) * 64
+            if group not in grounds: continue
+            files, (ground, painted), bx, by = bands[group], grounds[group], (rx - WEST) * 64, (ry - SOUTH) * 64
             for tile in range(4096):
                 at = (bx + (tile >> 6)) * HEIGHT + by + (tile & 63)
                 known[at] = 1
-                block[at] |= (ground[1] if ground[1][tile] & 2 else ground[0])[tile] & 1
+                bridge = ground[1][tile] & 2
+                block[at] |= ground[1][tile] & 1 if bridge else ground[0][tile] & 1 or painted[0][tile] in water
             for number, x, y, plane, shape, turn in objects(files[1]) if files.get(1) else ():
                 if plane != (1 if ground[1][x << 6 | y] & 2 else 0): continue
                 width, length, blocks, door = OBJECTS[number]
@@ -88,7 +98,7 @@ def build(SOUTH, NORTH, surface):
         if free[i]:
             edges[i] = (1 if i % HEIGHT < HEIGHT - 1 and free[i + 1] and not north[i] else 0) | (2 if i + HEIGHT < SIZE and free[i + HEIGHT] and not east[i] else 0)
 
-    # The lands: the sea (ships sail on it) and tiny patches leave the map.
+    # The lands: tiny patches leave the map.
     land, lands = [0] * SIZE, [[]]
     for start in range(SIZE):
         if land[start] or not free[start]: continue
@@ -100,14 +110,13 @@ def build(SOUTH, NORTH, surface):
                     land[j] = len(lands)
                     tiles.append(j)
         lands.append(tiles)
-    sea = max(range(1, len(lands)), key=lambda n: len(lands[n])) if surface else -1
 
 
     def standing(x, y):
         """The open tile of a passage's end, or the one next to it."""
         for dx, dy in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
             a, c = x + dx - WEST * 64, y + dy - SOUTH * 64
-            if 0 <= a * HEIGHT + c < SIZE and 0 <= c < HEIGHT and land[a * HEIGHT + c] not in (0, sea):
+            if 0 <= a * HEIGHT + c < SIZE and 0 <= c < HEIGHT and land[a * HEIGHT + c]:
                 return x + dx, y + dy
         return None
 
@@ -136,7 +145,7 @@ def build(SOUTH, NORTH, surface):
             for step in (1, -1, HEIGHT, -HEIGHT):
                 for far in range(1, WALL + 1):
                     j = i + step * far
-                    if 0 <= j < SIZE and land[j] not in (0, n, sea) and len(lands[land[j]]) > len(tiles):
+                    if 0 <= j < SIZE and land[j] not in (0, n) and len(lands[land[j]]) > len(tiles):
                         best = max(best or (0,), (len(lands[land[j]]), -far, i, step))
         if not best: return False
         _, far, i, step = best
@@ -147,9 +156,9 @@ def build(SOUTH, NORTH, surface):
 
 
     joined = {n for ax, ay, bx, by in links | gated for n in (number(ax, ay), number(bx, by))}
-    joined |= {n for n, tiles in enumerate(lands) if n != sea and 0 < len(tiles) < ROOM and n not in joined and unseen_door(n, tiles)}
+    joined |= {n for n, tiles in enumerate(lands) if 0 < len(tiles) < ROOM and n not in joined and unseen_door(n, tiles)}
     for n, tiles in enumerate(lands):
-        if n == sea or (len(tiles) < MIN_LAND and n not in joined):
+        if len(tiles) < MIN_LAND and n not in joined:
             for i in tiles: edges[i] = 0
 
     regions, bits = [], bytearray()

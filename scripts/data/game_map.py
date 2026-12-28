@@ -131,9 +131,12 @@ def definition(b):
     return width, length, 0 if first == b'Slash' else blocks, first == b'Open'
 
 
+UNDERLAY = 65535
+
+
 def blocked_ground(b):
-    """The tiles of 4 floors: bit 1 blocks, bit 2 on floor 1 marks a bridge. And which of them have a floor at all."""
-    out, painted, p = [bytearray(4096) for _ in range(4)], [bytearray(4096) for _ in range(4)], 0
+    """The tiles of 4 floors: bit 1 blocks, bit 2 on floor 1 marks a bridge. And the paint of each: 0 for no floor, UNDERLAY for plain ground."""
+    out, painted, p = [bytearray(4096) for _ in range(4)], [[0] * 4096 for _ in range(4)], 0
     for floor, paint in zip(out, painted):
         for tile in range(4096):
             while True:
@@ -144,10 +147,10 @@ def blocked_ground(b):
                     p += 1
                     break
                 if a <= 49:
-                    paint[tile] |= any(b[p:p + 2])
+                    paint[tile] = b[p] << 8 | b[p + 1] or paint[tile]
                     p += 2
                 elif a <= 81: floor[tile] = a - 49
-                else: paint[tile] = 1
+                else: paint[tile] = paint[tile] or UNDERLAY
     return out, painted
 
 
