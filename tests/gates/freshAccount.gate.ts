@@ -384,6 +384,9 @@ it('a fresh Members account finishes every quest through planned actions, withou
   withinBudget('members', run.decisionMs);
 }, 5_400_000);
 
+/** What a quest has made by this stage for its own later fights: nobody sells V's shield. */
+const madeIn = (id: string, at: number): [string, number][] => (id === 'The Fremennik Exiles' && at > 50 ? [["V's shield", 1]] : []);
+
 // RAND=<count> [SEED=<first>] plays accounts made up by chance from the middle of the game: levels, finished quests, coins and items.
 // GATE_MAX_TURNS=150 keeps a Members account to a few minutes. Example: RAND=20 LIVE=1 npm run gate:f2p -- -t "made-up f2p"
 function madeUp(mode: GameMode, k: number): Start {
@@ -421,7 +424,7 @@ function madeUp(mode: GameMode, k: number): Start {
   const spots = [[3222, 3218], [3185, 3440], [2964, 3378], [3274, 3170], [3116, 9850], [2925, 3180], ...(members ? [[2662, 3305], [2809, 3440], [3493, 3488], [2660, 3657], [2444, 4431], [1640, 3673]] : [])];
   const [x, y] = spots[Math.floor(luck() * spots.length)];
   return { name: `${mode} ${k}`, position: { x, y, plane: 0 }, levels, quests, coins: pick(members ? [1, 3000, 80_000, 2_000_000] : [1, 300, 5000, 80_000]),
-    worn: chance() < .7 && wearable.length ? [pick(wearable)] : [], bag: items.filter((_, i) => i % 2 === 0), bank: items.filter((_, i) => i % 2 === 1) };
+    worn: chance() < .7 && wearable.length ? [pick(wearable)] : [], bag: [...items.filter((_, i) => i % 2 === 0), ...Object.entries(quests).flatMap(([id, q]) => (q.cursor ? madeIn(id, q.cursor.stageAt) : []))], bank: items.filter((_, i) => i % 2 === 1) };
 }
 const MADE_UP = Array.from({ length: Number(process.env.RAND) || 0 }, (_, i) => (Number(process.env.SEED) || 1) + i);
 it.runIf(MADE_UP.length).each((['f2p', 'members'] as const).flatMap(mode => MADE_UP.map(k => [mode, k] as const)))('made-up %s account %i has a plan and a time on every turn', (mode, k) => {
@@ -447,7 +450,7 @@ it.runIf(fightMode).each(fightQuests.map((q) => [q.id, q] as const))('%s is plan
   expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
 }, 600_000);
 
-// STAGES=members|f2p [LEVEL=80] plays each quest as the only open one from its middle and its last stage, as the plugin reads them.
+// STAGES=members|f2p [LEVEL=80] [COINS=20000000] plays each quest as the only open one from its middle and its last stage, as the plugin reads them.
 // Example: STAGES=f2p npm run gate:f2p -- -t "goes on from stage"
 const stageMode = process.env.STAGES as GameMode | undefined;
 const halfDone = questCatalogue.filter((q) => stageMode === 'members' || !q.members).flatMap((q) => q.stepIds.slice(-1).flatMap((id) => {
@@ -459,7 +462,7 @@ it.runIf(stageMode).each(halfDone)('%s goes on from stage %i', (id, at, stepId, 
   const levels = Object.fromEntries((stageMode === 'members' ? SKILL_NAMES : F2P_SKILLS).map((s) => [s, Math.max(level, quest.requirements.skills[s] ?? 1)]));
   const others = questCatalogue.filter((q) => q.id !== id && (stageMode === 'members' || !q.members)).map((q) => [q.id, { state: 'COMPLETED' as const }]);
   const run = play(stageMode!, { name: `${id.replace(/\W+/g, '-')}-${at}`, levels, quests: { ...Object.fromEntries(others), [id]: { state: 'IN_PROGRESS', stepId, cursor: cursorFromValues(step, read) ?? undefined } },
-    coins: 20_000_000, worn: [], bag: id === 'The Fremennik Exiles' && at > 50 ? [["V's shield", 1]] : [] }); // Made in the quest at 50.
+    coins: Number(process.env.COINS) || 20_000_000, worn: [], bag: madeIn(id, at) });
   expect(run.blocked ?? null).toBeNull();
   expect(run.open, run.log.slice(-8).join('\n')).toEqual([]);
   expect(run.unknownTime, 'turns with an unknown remaining time').toBe(0);
