@@ -82341,8 +82341,8 @@
      "at": 40,
      "do": [
       {
-       "t": "Talk to Murphy again to go diving.",
-       "s": "Talk to Murphy again to go diving.",
+       "t": "Talk to Murphy again to go diving. Your weight must be under 28 kg, and you need 5 free slots in your bag.",
+       "s": "Dive with Murphy: under 28 kg, 5 free slots",
        "k": "goDiving",
        "at": [
         2664,
@@ -82391,8 +82391,8 @@
      "at": 50,
      "do": [
       {
-       "t": "Talk to Murphy again to go diving.",
-       "s": "Talk to Murphy again to go diving.",
+       "t": "Talk to Murphy again to go diving. Your weight must be under 28 kg, and you need 5 free slots in your bag.",
+       "s": "Dive with Murphy: under 28 kg, 5 free slots",
        "k": "goDiving",
        "at": [
         2664,
@@ -82481,8 +82481,8 @@
      "at": 60,
      "do": [
       {
-       "t": "Talk to Murphy again to go diving.",
-       "s": "Talk to Murphy again to go diving.",
+       "t": "Talk to Murphy again to go diving. Your weight must be under 28 kg, and you need 5 free slots in your bag.",
+       "s": "Dive with Murphy: under 28 kg, 5 free slots",
        "k": "goDiving",
        "at": [
         2664,
@@ -82531,8 +82531,8 @@
      "at": 70,
      "do": [
       {
-       "t": "Talk to Murphy again to go diving.",
-       "s": "Talk to Murphy again to go diving.",
+       "t": "Talk to Murphy again to go diving. Your weight must be under 28 kg, and you need 5 free slots in your bag.",
+       "s": "Dive with Murphy: under 28 kg, 5 free slots",
        "k": "goDiving",
        "at": [
         2664,
@@ -82582,8 +82582,8 @@
      "at": 80,
      "do": [
       {
-       "t": "Talk to Murphy again to go diving.",
-       "s": "Talk to Murphy again to go diving.",
+       "t": "Talk to Murphy again to go diving. Your weight must be under 28 kg, and you need 5 free slots in your bag.",
+       "s": "Dive with Murphy: under 28 kg, 5 free slots",
        "k": "goDivingAgain",
        "at": [
         2664,
@@ -82727,8 +82727,8 @@
      "at": 90,
      "do": [
       {
-       "t": "Talk to Murphy again to go diving.",
-       "s": "Talk to Murphy again to go diving.",
+       "t": "Talk to Murphy again to go diving. Your weight must be under 28 kg, and you need 5 free slots in your bag.",
+       "s": "Dive with Murphy: under 28 kg, 5 free slots",
        "k": "goDivingAgain",
        "at": [
         2664,
@@ -98191,8 +98191,8 @@
        "k": "scanWithCommorb"
       },
       {
-       "t": "Enter the Lumbridge Swamp Caves. Use a Games Necklace teleport to Tears of Guthix for a faster route.",
-       "s": "Enter the Lumbridge Swamp Caves with your lit lantern.",
+       "t": "Enter the Lumbridge Swamp Caves. A first visit takes a rope, and a spiny helmet stops the wall beasts. A games necklace to the Tears of Guthix is faster.",
+       "s": "Enter the Lumbridge Swamp Caves (first visit: rope)",
        "k": "goDownToLumbridgeSwampCaves",
        "at": [
         3169,
@@ -98206,8 +98206,8 @@
        }
       },
       {
-       "t": "Enter the Lumbridge Swamp Caves. Use a Games Necklace teleport to Tears of Guthix for a faster route.",
-       "s": "Enter the Lumbridge Swamp Caves with your lit lantern.",
+       "t": "Enter the Lumbridge Swamp Caves. A first visit takes a rope, and a spiny helmet stops the wall beasts. A games necklace to the Tears of Guthix is faster.",
+       "s": "Enter the Lumbridge Swamp Caves (first visit: rope)",
        "k": "goDownToLumbridgeSwampCavesPlacedRope",
        "at": [
         3169,
@@ -98232,7 +98232,7 @@
       },
       {
        "t": "Enter the Lumbridge Swamp caves.",
-       "s": "Enter the Lumbridge Swamp caves.",
+       "s": "Enter the Lumbridge Swamp caves",
        "k": "enterLumbridgeSwampCavesFromTears",
        "at": [
         3219,

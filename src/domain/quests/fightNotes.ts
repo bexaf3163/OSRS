@@ -1,5 +1,6 @@
 // How the chosen kit fights each boss, on the quest's own line about it: "Kill the Giant Scarab. Cast Fire Blast."
 import type { QuestStageLine, StageFight, Step } from '../../types';
+import { hazardsOf, PROTECTION } from '../../data';
 import { FIGHT_MECHANICS } from '../../data/fightMechanics';
 import type { FightEstimate } from '../combat/fightEstimate';
 import { shortLine } from './shortText';
@@ -29,7 +30,7 @@ const LISTED: ReadonlySet<string> = new Set(['Requirement', 'Requirements', 'Rec
 /** The step's other notes for the Advice tab of the game's card: "Important: ...". */
 export function stepNotes(step: Step): string[] {
   const fields = (step.fields ?? []).filter(({ label }) => !FIGHT_LABELS.has(label) && !LISTED.has(label));
-  return [step.warning, step.poison && `Take an antipoison. ${step.poison}`, step.venom && `Take an anti-venom. ${step.venom}`, ...fields.map(({ label, text }) => (label === 'Notes' ? text : `${label}: ${text}`)), step.proTip].flatMap((note) => (note ? [clipText(stripMd(note), 480)] : [])).slice(0, 8);
+  return [step.warning, ...hazardsOf(step).map(([kind, why]) => `Take ${PROTECTION[kind].nameEn}. ${why}`), ...fields.map(({ label, text }) => (label === 'Notes' ? text : `${label}: ${text}`)), step.proTip].flatMap((note) => (note ? [clipText(stripMd(note), 480)] : [])).slice(0, 8);
 }
 
 /** What each boss does, from the Wiki; the name leads where one text covers several. A safespot is no use to a sword. */

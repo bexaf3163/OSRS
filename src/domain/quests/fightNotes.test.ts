@@ -47,7 +47,7 @@ it('a safespot is told first to a bow, last to a sword, and a boss keeps its own
   expect(stepNotes(stepById.get('S3-02')!)).toEqual([expect.stringMatching(/^Disguise: Wear the iron chainbody/)]);
     // Jungle Potion's tribesmen poison: the cure is a note in the game and a recommended item in the app.
     const jungle = stepById.get('S7-14')!;
-    expect(stepNotes(jungle)[0]).toMatch(/^Take an antipoison\. Jungle tribesmen/);
+    expect(stepNotes(jungle)[0]).toMatch(/^Take Antipoison\(4\)\. Jungle tribesmen/);
     expect(jungle.itemsRecommended?.at(-1)).toMatchObject({ nameEn: 'Antipoison(4)', wikiItemId: 2446 });
 });
 

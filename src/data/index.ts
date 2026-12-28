@@ -3,7 +3,7 @@
 // Skills, experience, plugins and the reference — the JSON files in authored/.
 // The item database — f2p-items.json from the OSRS Wiki (npm run build-items).
 
-import type {
+import type { Hazard, StepItemRequirement,
   GameMode, LevelSkill, MembersSkillsData, PluginsData, ReferenceData, Skill, Step, WikiItemDetail, XpData,
 } from '../types';
 import { deriveQuests } from './quests';
@@ -34,18 +34,20 @@ function routeSteps(q: Step['questStages']): string[] | undefined {
   return flat.length ? flat : undefined;
 }
 
-const CURES = {
+/** The protection of each hazard, as the shop and the bank name it. */
+export const PROTECTION: Record<Hazard, Pick<StepItemRequirement, 'nameEn' | 'wikiItemId' | 'anyOf'>> = {
   poison: { nameEn: 'Antipoison(4)', wikiItemId: 2446, anyOf: ['Superantipoison(4)', 'Antidote+(4)', 'Antidote++(4)', 'Anti-venom(4)', 'Serpentine helm'] },
-  venom: { nameEn: 'Anti-venom(4)', wikiItemId: 12913, anyOf: ['Anti-venom+(4)', 'Serpentine helm'] },
-} as const;
-/** The cure of a step's poison or venom, with its reason. */
-const curesOf = (s: Step) => (['poison', 'venom'] as const).flatMap((kind) => s[kind] ? [{
-  ...CURES[kind], anyOf: [...CURES[kind].anyOf], amount: 1, howToGet: `On the Grand Exchange. ${s[kind]}`,
-  iconUrl: `https://oldschool.runescape.wiki/images/${CURES[kind].nameEn}.png`,
-}] : []);
+  venom: { nameEn: 'Anti-venom(4)', wikiItemId: 12905, anyOf: ['Anti-venom+(4)', 'Serpentine helm'] },
+  dragonfire: { nameEn: 'Anti-dragon shield', wikiItemId: 1540, anyOf: ['Dragonfire shield', 'Dragonfire ward', 'Ancient wyvern shield'] },
+  heat: { nameEn: 'Waterskin(4)', wikiItemId: 1823, anyOf: ['Circlet of water', 'Desert amulet 4'] },
+};
+export const hazardsOf = (s: Pick<Step, 'hazards'>) => Object.entries(s.hazards ?? {}) as [Hazard, string][];
+const protectionsOf = (s: Step): StepItemRequirement[] => hazardsOf(s).map(([kind, why]) => ({
+  ...PROTECTION[kind], amount: 1, howToGet: `On the Grand Exchange. ${why}`, iconUrl: `https://oldschool.runescape.wiki/images/${PROTECTION[kind].nameEn.replaceAll(' ', '_')}.png`,
+}));
 
 export const allSteps: Step[] = (stepsJson as Step[]).map((raw) => {
-  const cures = curesOf(raw), s0 = cures.length ? { ...raw, itemsRecommended: [...(raw.itemsRecommended ?? []), ...cures] } : raw;
+  const protections = protectionsOf(raw), s0 = protections.length ? { ...raw, itemsRecommended: [...(raw.itemsRecommended ?? []), ...protections] } : raw;
   const q = stagesByStep[s0.id];
   // For a quest with a full "Walkthrough" route it is taken from there: the earlier points skipped moves (climb the stairs and so on).
   const s: Step = q ? { ...s0, questStages: { ...lastUses[s0.id], ...q }, ...(routeSteps(q) ? { quickSteps: routeSteps(q) } : {}) } : s0;

@@ -4528,7 +4528,9 @@
     "type": "quest",
     "title": "Jungle Potion",
     "qp": 1,
-    "poison": "Jungle tribesmen are aggressive and poison you for 11 damage.",
+    "hazards": {
+      "poison": "Jungle tribesmen are aggressive and poison you for 11 damage."
+    },
     "requires": [
       "S7-06"
     ],
@@ -4642,7 +4644,9 @@
     "type": "quest",
     "title": "Observatory Quest",
     "qp": 2,
-    "poison": "A chest in the dungeon can hold a poisonous spider. One dose also lies in the house by the dungeon entrance.",
+    "hazards": {
+      "poison": "A chest in the dungeon can hold a poisonous spider. One dose also lies in the house by the dungeon entrance."
+    },
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Observatory_Quest",
@@ -4939,7 +4943,9 @@
     "type": "quest",
     "title": "Holy Grail",
     "qp": 2,
-    "poison": "Below combat level 41 the scorpions near the goldmine attack and poison you.",
+    "hazards": {
+      "poison": "Below combat level 41 the scorpions near the goldmine attack and poison you."
+    },
     "requires": [
       "S7-17"
     ],
@@ -7730,7 +7736,9 @@
     "type": "quest",
     "title": "Tale of the Righteous",
     "qp": 1,
-    "poison": "The lizardmen on the way and the corrupt lizardman poison you.",
+    "hazards": {
+      "poison": "The lizardmen on the way and the corrupt lizardman poison you."
+    },
     "requires": [
       "S1-05",
       "S9-07"
@@ -8257,7 +8265,10 @@
     "type": "quest",
     "title": "Scorpion Catcher",
     "qp": 1,
-    "poison": "Level 64 poison spiders stand on the way, unless you have 70 Agility.",
+    "hazards": {
+      "poison": "Level 64 poison spiders stand on the way, unless you have 70 Agility.",
+      "dragonfire": "The blue dragons on the way through Taverley Dungeon burn you for up to 50 damage."
+    },
     "requires": [
       "S9-23"
     ],
@@ -8330,7 +8341,9 @@
     "type": "quest",
     "title": "Icthlarin's Little Helper",
     "qp": 2,
-    "poison": "The swarms in the pyramid poison you and stop you on the way.",
+    "hazards": {
+      "poison": "The swarms in the pyramid poison you and stop you on the way."
+    },
     "requires": [
       "S7-12"
     ],
@@ -9975,6 +9988,9 @@
     "type": "quest",
     "title": "Enakhra's Lament",
     "qp": 2,
+    "hazards": {
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Enakhra's_Lament",
@@ -10248,6 +10264,9 @@
     "type": "quest",
     "title": "The Feud",
     "qp": 1,
+    "hazards": {
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Feud",
@@ -10490,7 +10509,9 @@
     "type": "quest",
     "title": "Shilo Village",
     "qp": 2,
-    "poison": "The tribesmen around the village poison you for 11 damage.",
+    "hazards": {
+      "poison": "The tribesmen around the village poison you for 11 damage."
+    },
     "requires": [
       "S7-14"
     ],
@@ -11029,7 +11050,9 @@
     "type": "quest",
     "title": "The Garden of Death",
     "qp": 1,
-    "poison": "Monsters on the way poison you with a ranged attack.",
+    "hazards": {
+      "poison": "Monsters on the way poison you with a ranged attack."
+    },
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/The_Garden_of_Death",
@@ -12198,7 +12221,9 @@
     "type": "quest",
     "title": "Recipe for Disaster/Freeing Skrach Uglogwee",
     "qp": 1,
-    "poison": "The OSRS Wiki recommends it for this part.",
+    "hazards": {
+      "poison": "The OSRS Wiki recommends it for this part."
+    },
     "requires": [
       "S9-12",
       "S9-05"
@@ -12403,7 +12428,9 @@
     "type": "quest",
     "title": "Tai Bwo Wannai Trio",
     "qp": 2,
-    "poison": "The tribesmen attack players of combat level 64 and below, and their poison is strong.",
+    "hazards": {
+      "poison": "The tribesmen attack players of combat level 64 and below, and their poison is strong."
+    },
     "requires": [
       "S7-14"
     ],
@@ -12572,6 +12599,9 @@
     "type": "quest",
     "title": "Shadow of the Storm",
     "qp": 1,
+    "hazards": {
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [
       "S9-16",
       "S3-03"
@@ -13279,7 +13309,9 @@
     "type": "quest",
     "title": "Regicide",
     "qp": 3,
-    "poison": "The traps of the elven forest poison you.",
+    "hazards": {
+      "poison": "The traps of the elven forest poison you."
+    },
     "requires": [
       "S9-66"
     ],
@@ -13598,7 +13630,9 @@
     "type": "quest",
     "title": "Roving Elves",
     "qp": 1,
-    "poison": "The traps of Isafdar deal up to 15 damage and can poison you.",
+    "hazards": {
+      "poison": "The traps of Isafdar deal up to 15 damage and can poison you."
+    },
     "requires": [
       "S9-68",
       "S7-01"
@@ -14131,6 +14165,9 @@
     "type": "quest",
     "title": "A Tail of Two Cats",
     "qp": 2,
+    "hazards": {
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [
       "S9-25"
     ],
@@ -14292,7 +14329,10 @@
     "type": "quest",
     "title": "Contact!",
     "qp": 1,
-    "poison": "Scarab swarms come out of the sand pit traps and poison you.",
+    "hazards": {
+      "poison": "Scarab swarms come out of the sand pit traps and poison you.",
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [
       "S2-10",
       "S9-25"
@@ -14433,6 +14473,9 @@
     "type": "quest",
     "title": "Heroes' Quest",
     "qp": 1,
+    "hazards": {
+      "dragonfire": "The blue dragons on the way through Taverley Dungeon burn you for up to 50 damage."
+    },
     "requires": [
       "S9-01",
       "S7-17",
@@ -17870,7 +17913,9 @@
     "type": "quest",
     "title": "Beneath Cursed Sands",
     "qp": 2,
-    "poison": "A scarab swarm joins the fight and poisons you.",
+    "hazards": {
+      "poison": "A scarab swarm joins the fight and poisons you."
+    },
     "requires": [
       "S9-77"
     ],
@@ -19857,6 +19902,10 @@
     "type": "quest",
     "title": "Rag and Bone Man II",
     "qp": 1,
+    "hazards": {
+      "dragonfire": "The blue dragons near the baby dragons of Taverley Dungeon burn you for up to 50 damage.",
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [
       "S9-112",
       "S9-72",
@@ -20699,7 +20748,10 @@
     "type": "quest",
     "title": "Desert Treasure I",
     "qp": 3,
-    "poison": "Strangers with poisoned dragon daggers attack you while you carry a diamond.",
+    "hazards": {
+      "poison": "Strangers with poisoned dragon daggers attack you while you carry a diamond.",
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [
       "S7-18",
       "S9-82",
@@ -21139,7 +21191,9 @@
     "type": "quest",
     "title": "The Curse of Arrav",
     "qp": 2,
-    "venom": "The fight and its pools deal venom.",
+    "hazards": {
+      "venom": "The fight and its pools deal venom."
+    },
     "requires": [
       "S9-65"
     ],
@@ -21258,7 +21312,9 @@
     "type": "quest",
     "title": "Recipe for Disaster/Freeing King Awowogei",
     "qp": 1,
-    "poison": "Poisonous spiders and traps wait on Ape Atoll.",
+    "hazards": {
+      "poison": "Poisonous spiders and traps wait on Ape Atoll."
+    },
     "requires": [
       "S9-04",
       "S9-05"
@@ -21955,7 +22011,9 @@
     "type": "quest",
     "title": "Perilous Moons",
     "qp": 2,
-    "poison": "Below combat level 100 the grimy lizards attack and poison you.",
+    "hazards": {
+      "poison": "Below combat level 100 the grimy lizards attack and poison you."
+    },
     "requires": [
       "S9-114"
     ],
@@ -22959,7 +23017,9 @@
     "type": "quest",
     "title": "A Kingdom Divided",
     "qp": 2,
-    "poison": "The OSRS Wiki recommends it for the fight with Xamphur.",
+    "hazards": {
+      "poison": "The OSRS Wiki recommends it for the fight with Xamphur."
+    },
     "requires": [
       "S9-09",
       "S9-15",
@@ -23804,7 +23864,10 @@
     "type": "quest",
     "title": "Bear Your Soul",
     "qp": 0,
-    "poison": "The OSRS Wiki recommends it for the way.",
+    "hazards": {
+      "poison": "The OSRS Wiki recommends it for the way.",
+      "dragonfire": "Below 70 Agility the way passes the blue dragons of Taverley Dungeon, which burn you for up to 50 damage."
+    },
     "requires": [],
     "membersOnly": true,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Bear_Your_Soul",
@@ -25067,7 +25130,9 @@
     "type": "quest",
     "title": "Mage Arena II",
     "qp": 0,
-    "poison": "Poison spiders stand near some of the places.",
+    "hazards": {
+      "poison": "Poison spiders stand near some of the places."
+    },
     "requires": [
       "S9-152"
     ],
@@ -25202,7 +25267,9 @@
     "type": "quest",
     "title": "Sins of the Father",
     "qp": 2,
-    "poison": "One of the fights can poison you.",
+    "hazards": {
+      "poison": "One of the fights can poison you."
+    },
     "requires": [
       "S2-08",
       "S9-131"
@@ -25382,7 +25449,9 @@
     "type": "quest",
     "title": "Secrets of the North",
     "qp": 2,
-    "poison": "The assassin throws green vials that poison you from 6 damage.",
+    "hazards": {
+      "poison": "The assassin throws green vials that poison you from 6 damage."
+    },
     "requires": [
       "S9-120",
       "S9-151",
@@ -25606,7 +25675,9 @@
     "type": "quest",
     "title": "Monkey Madness II",
     "qp": 4,
-    "poison": "Traps and darts poison you from 6 to 8 damage.",
+    "hazards": {
+      "poison": "Traps and darts poison you from 6 to 8 damage."
+    },
     "requires": [
       "S9-14",
       "S9-158",
@@ -26454,7 +26525,9 @@
     "type": "quest",
     "title": "Song of the Elves",
     "qp": 4,
-    "poison": "The traps of the elven lands can poison you.",
+    "hazards": {
+      "poison": "The traps of the elven lands can poison you."
+    },
     "requires": [
       "S9-98",
       "S9-35",
@@ -27137,7 +27210,9 @@
     "type": "quest",
     "title": "While Guthix Sleeps",
     "qp": 5,
-    "poison": "The OSRS Wiki recommends it for the 2 assassins.",
+    "hazards": {
+      "poison": "The OSRS Wiki recommends it for the 2 assassins."
+    },
     "requires": [
       "S9-132",
       "S7-02",
@@ -27665,7 +27740,10 @@
     "type": "quest",
     "title": "Desert Treasure II - The Fallen Empire",
     "qp": 5,
-    "venom": "The green potions in one of the fights deal venom.",
+    "hazards": {
+      "venom": "The green potions in one of the fights deal venom.",
+      "heat": "South of the Shantay Pass the heat deals 1 to 10 damage about every 90 seconds, and a waterskin takes it instead."
+    },
     "requires": [
       "S9-121",
       "S9-157",
