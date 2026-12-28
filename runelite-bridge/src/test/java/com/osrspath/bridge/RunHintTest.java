@@ -1,8 +1,10 @@
 package com.osrspath.bridge;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import com.google.gson.Gson;
 import com.osrspath.bridge.HudModel.Line;
@@ -40,6 +42,24 @@ public class RunHintTest
 		assertEquals("Catherby: herb run", r.next(3056, 3310).getLabel());
 		assertEquals("1 / 2", RunHint.lines(Collections.singletonList(r), 1).get(0).getRight());
 		assertEquals("every place was passed: from the nearest again", "Catherby: herb run", r.next(2813, 3463).getLabel());
+	}
+
+	@Test
+	public void theLastPlantingStartsTheTimer()
+	{
+		RunHint r = run("");
+		assertFalse("no patch here", r.plant(3200, 3200, 1));
+		assertFalse(r.plant(3057, 3310, 1));
+		assertEquals("the arrow goes on", "Catherby: herb run", r.next(3057, 3310).getLabel());
+		// Sent again by the app, the run keeps what is planted.
+		RunHint again = run("");
+		again.keep(r);
+		assertTrue(again.plant(2813, 3463, 2));
+		again.start(2);
+		assertEquals(Long.valueOf(80 * 60_000L + 2), again.getReadyAt());
+		assertFalse("the next run starts empty", again.plant(2813, 3463, 3));
+		assertFalse(again.leftOut(3));
+		assertTrue("Falador was left out", again.leftOut(11 * 60_000L));
 	}
 
 	@Test

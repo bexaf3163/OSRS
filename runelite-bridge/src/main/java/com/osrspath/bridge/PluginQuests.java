@@ -65,6 +65,37 @@ final class PluginQuests
 		}
 	}
 
+	/** The app starts the same timer; the card does not wait for its answer. */
+	private void startRun(RunHint r)
+	{
+		r.start(System.currentTimeMillis());
+		if (plugin.server != null)
+		{
+			plugin.server.runPlanted(r.getId());
+		}
+		plugin.navigation.updateHud();
+	}
+
+	/** "You plant a ranarr seed in the herb patch.": the place counts for its run, and the last one starts the timer. */
+	void planted()
+	{
+		Player me = plugin.client.getLocalPlayer();
+		for (RunHint r : me == null ? List.<RunHint>of() : plugin.snapshot.runs())
+		{
+			if (r.plant(me.getWorldLocation().getX(), me.getWorldLocation().getY(), System.currentTimeMillis()))
+			{
+				startRun(r);
+			}
+		}
+		plugin.navigation.updateHud();
+	}
+
+	/** Runs whose other places the player left out. */
+	void endRuns()
+	{
+		plugin.snapshot.runs().stream().filter(r -> r.leftOut(System.currentTimeMillis())).findFirst().ifPresent(this::startRun);
+	}
+
 	/** Whether a started quest's stage or count goes by this variable. */
 	boolean counts(int varp, int varbit)
 	{
@@ -716,11 +747,7 @@ final class PluginQuests
 				RunHint r = plugin.snapshot.run(a.getPlace());
 				if (r != null)
 				{
-					// The app starts the same timer; the card does not wait for its answer.
-					r.getPassed().clear();
-					r.setReadyAt(System.currentTimeMillis() + r.getEvery() * 60_000L);
-					plugin.server.runPlanted(r.getId());
-					plugin.navigation.updateHud();
+					startRun(r);
 				}
 				break;
 			}

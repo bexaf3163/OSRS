@@ -29,6 +29,48 @@ class RunHint
 	private List<TargetStages.Spot> places;
 	/** The places passed on this run: the arrow goes on to the others. */
 	private transient Set<String> passed = new HashSet<>();
+	/** The places the game told a planting at, and when the last one was, in ms. */
+	private transient Set<String> planted = new HashSet<>();
+	private transient long plantedAt;
+	/** A run that left places out is over this long after its last planting. */
+	private static final long LEFT_OUT_MS = 10 * 60_000L;
+
+	/** "You plant ..." at this tile: true once the whole run is planted. */
+	boolean plant(int x, int y, long now)
+	{
+		TargetStages.Spot at = places.stream().filter(p -> Math.abs(p.getX() - x) <= NEAR && Math.abs(p.getY() - y) <= NEAR)
+			.min(Comparator.comparingInt(p -> Math.max(Math.abs(p.getX() - x), Math.abs(p.getY() - y)))).orElse(null);
+		if (at == null)
+		{
+			return false;
+		}
+		passed.add(at.getLabel());
+		planted.add(at.getLabel());
+		plantedAt = now;
+		return planted.size() >= places.size();
+	}
+
+	boolean leftOut(long now)
+	{
+		return plantedAt > 0 && now - plantedAt > LEFT_OUT_MS;
+	}
+
+	/** The timer starts: the places are open again for the next run. */
+	void start(long now)
+	{
+		passed.clear();
+		planted.clear();
+		plantedAt = 0;
+		readyAt = now + every * 60_000L;
+	}
+
+	/** The app sent the run again: what is planted stays planted. */
+	void keep(RunHint old)
+	{
+		passed.addAll(old.passed);
+		planted.addAll(old.planted);
+		plantedAt = old.plantedAt;
+	}
 
 	static String problem(List<RunHint> runs)
 	{

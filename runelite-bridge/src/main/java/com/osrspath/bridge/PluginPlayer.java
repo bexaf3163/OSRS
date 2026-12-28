@@ -703,6 +703,10 @@ final class PluginPlayer
 		{
 			// The same messages by which Quest Helper understands that a step is done ("Luthas hands you 30 coins.").
 			plugin.quests.qhFacts().add(t.name(), msg);
+			if (msg.startsWith("You plant "))
+			{
+				plugin.quests.planted();
+			}
 			// A finished contract is told in the chat box.
 			if (t == ChatMessageType.DIALOG || t == ChatMessageType.GAMEMESSAGE)
 			{

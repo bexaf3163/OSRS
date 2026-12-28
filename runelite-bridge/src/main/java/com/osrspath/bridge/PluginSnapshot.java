@@ -150,7 +150,7 @@ final class PluginSnapshot
 		{
 			List<RunHint> next = ActiveTarget.nonNull(e.getRuns());
 			// A run sent again keeps the places already passed.
-			next.forEach(r -> runs.stream().filter(old -> old.getId().equals(r.getId())).forEach(old -> r.getPassed().addAll(old.getPassed())));
+			next.forEach(r -> runs.stream().filter(old -> old.getId().equals(r.getId())).forEach(r::keep));
 			runs = next;
 			runsFor = playerName();
 		}

@@ -283,6 +283,7 @@ final class PluginTick
 		if (plugin.questsSent == null || ++questTicks >= QUESTS_EVERY_TICKS)
 		{
 			questTicks = 0;
+			plugin.quests.endRuns();
 			Map<String, String> states = questStates();
 			plugin.questsSent = states.entrySet().stream().filter(e -> "COMPLETED".equals(e.getValue()))
 				.map(Map.Entry::getKey).collect(java.util.stream.Collectors.toList());
