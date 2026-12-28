@@ -7122,7 +7122,7 @@
          2336
         ],
         "item": [
-         "Cabbage (NOT from Draynor Manor)"
+         "Cabbage"
         ]
        },
        "pre": [{"item": "Cabbage", "id": 1965, "at": [3058, 3290, 0], "t": "Pick Cabbage south of Falador (do NOT pick Draynor cabbage)", "on": ["Cabbage"]}],
@@ -15419,7 +15419,7 @@
     {
      "title": "Getting started",
      "steps": [
-      "Talk to Trufitus in his house located north-east of Tai Bwo Wannai. Dialogue: \"It's a nice village, where is everyone?\", \"Me? How can I help?\", \"It sounds like just the challenge for me.\" Everytime you gather a new herb you need to go show it to Trufitus before being able to get a new kind of a herb."
+      "Talk to Trufitus in his house located north-east of Tai Bwo Wannai. Dialogue: \"It's a nice village, where is everyone?\", \"Me? How can I help?\", \"It sounds like just the challenge for me.\" Every time you gather a new herb you need to go show it to Trufitus before being able to get a new kind of a herb."
      ]
     },
     {
@@ -17248,8 +17248,8 @@
        }
       },
       {
-       "t": "Attempt to enter the jewelery store in Port Sarim.",
-       "s": "Attempt to enter the jewelery store in Port Sarim.",
+       "t": "Attempt to enter the jewellery store in Port Sarim.",
+       "s": "Attempt to enter the jewellery store in Port Sarim.",
        "k": "enterSarimShopAndTalk",
        "at": [
         3016,
@@ -17461,7 +17461,7 @@
       "Talk to all 3 students again.",
       "Return to an examiner to take the second exam. Dialogue: \"I am ready for the next exam.\", \"Samples taken in rough form; kept only in sealed containers.\", \"Finds must be carefully handled, and gloves worn.\", \"Always handle with care; strike cleanly on its cleaving point.\" – You should receive 'Level 2 Certificate'",
       "Talk to all 3 students – the female student will demand an opal (can be obtained by panning). Talk to her two times.",
-      "Return to an examiner for the final exam. Dialogue: \"I am ready for the last exam...\", \"Samples cleaned, and carried only in specimen jars.\", \"Brush carefully and slowly using short strokes.\", \"Handle bones very carefully and keep them amay from other samples.\" – You should receive 'Level 3 Certificate'"
+      "Return to an examiner for the final exam. Dialogue: \"I am ready for the last exam...\", \"Samples cleaned, and carried only in specimen jars.\", \"Brush carefully and slowly using short strokes.\", \"Handle bones very carefully and keep them away from other samples.\" – You should receive 'Level 3 Certificate'"
      ],
      "notes": {
       "4": [
@@ -24572,7 +24572,7 @@
      "title": "Investigation",
      "steps": [
       "Talk to Martin in the Draynor Market. Dialogue: “Ask about the quest” → “Anything I can help with?” → “Now that I think about it, ” → “you're right!”.",
-      "Talk to 5 farmers: Frizzy Yimshaw in Port Sarim, Elstan north-west of Draynor, Heskel in Falador Park, Treznor south of Varrock Castle and Dreven south of Varrock by the Champions' Guild. You can buy secateurs from Sarah at the farm south of Falador. Dialogue: “Are you a member of the Group of Advanced Gardeners?”.",
+      "Talk to 5 farmers: Frizzy Skernip in Port Sarim, Elstan north-west of Draynor, Heskel in Falador Park, Treznor south of Varrock Castle and Dreven south of Varrock by the Champions' Guild. You can buy secateurs from Sarah at the farm south of Falador. Dialogue: “Are you a member of the Group of Advanced Gardeners?”.",
       "Return to Martin in the Draynor Market. Dialogue: “Ask about the quest”."
      ],
      "notes": {
@@ -24679,7 +24679,7 @@
      "at": 10,
      "do": [
       {
-       "t": "Talk to 5 farmers, then return to Martin: Frizzy Yimshaw (Port Sarim), Elstan (north-west of Draynor), Heskel (Falador Park), Treznor (south of Varrock Castle), Dreven (Champions' Guild). Secateurs: Sarah, south of Falador. Dialogue: “Are you a member of the Group of Advanced Gardeners?”.",
+       "t": "Talk to 5 farmers, then return to Martin: Frizzy Skernip (Port Sarim), Elstan (north-west of Draynor), Heskel (Falador Park), Treznor (south of Varrock Castle), Dreven (Champions' Guild). Secateurs: Sarah, south of Falador. Dialogue: “Are you a member of the Group of Advanced Gardeners?”.",
        "s": "Talk to five farmers (secateurs from Sarah)",
        "hl": {
         "npc": [
@@ -26183,9 +26183,9 @@
        "s": "Greegrees for RFD: give Zooknock bones/talismans, then teleport",
        "hl": {
         "item": [
-         "Ninja monkey bones",
+         "Small ninja monkey bones", "Medium ninja monkey bones",
          "Gorilla bones",
-         "Zombie monkey bones"
+         "Small zombie monkey bones", "Large zombie monkey bones"
         ]
        },
        "k": "leaveDungeonWithGreeGree"
@@ -34034,7 +34034,7 @@
       {
        "t": "Use the phoenix quill on the papyrus.",
        "s": "Use the phoenix quill on the papyrus.",
-       "hl": {"item":["Phoenix quill","Papyrus"]},
+       "hl": {"item":["Phoenix quill pen","Papyrus"]},
        "k": "useQuillOnPapyrus"
       },
       {
@@ -41485,7 +41485,7 @@
      "title": "Making Peace",
      "steps": [
       "Talk to Hamal the Chieftain about the people of Rellekka. Dialogue: \"About the people of Rellekka...\", \"Why do you hate them so much?\"",
-      "Speak to Jokul north of the Cheiftains tent before leaving the camp to speak to Svidi.",
+      "Speak to Jokul north of the Chieftains tent before leaving the camp to speak to Svidi.",
       "Search for Svidi between Rellekka and the entrance to Keldagrim. Dialogue: \"Can't I persuade you to go in there somehow?\"",
       "Go to Rellekka and talk to Brundt the Chieftain in the longhall. Dialogue: \"Ask about the mountain camp.\", \"Did it contain vast magical powers?\" or \"Ask about the mountain camp.\", \"Did it contain vast magical powers?\" if Lunar Diplomacy started/completed.",
       "Return to the Mountain Camp, and enter the large tent south-west of Hamal the Chieftain.",
@@ -41503,7 +41503,7 @@
     {
      "title": "The White Pearl",
      "steps": [
-      "Talk to Hamal the Chieftan again, this time about food supplies. Dialogue: \"About your food supplies...\", \"Never mind.\"",
+      "Talk to Hamal the Chieftain again, this time about food supplies. Dialogue: \"About your food supplies...\", \"Never mind.\"",
       "Talk to Jokul just north of Hamal. If you spoke to him earlier you do not need to do this. He will tell you of a White Pearl plant that is very hardy.",
       "Travel to White Wolf Mountain (Gnome glider if The Grand Tree completed, or Keldagrim minecart system if The Giant Dwarf is completed.)",
       "Equip gloves and pick-from the thorny bushes by the gnome glider.",
@@ -43642,7 +43642,7 @@
      ],
      "notes": {
       "1": [
-       "If you don't have a linen, go north-east to the Spinning Wheel and talk to Raetul to buy linen for 30 coins. (Must need to ask the embalmer where to find linen befor Reatul let you buy linen)",
+       "If you don't have a linen, go north-east to the Spinning Wheel and talk to Raetul to buy linen for 30 coins. (Must need to ask the embalmer where to find linen before Raetul let you buy linen)",
        "If you need a pile of salt, it can be found by using an empty bucket on the pond north of Sophanem and then using the full bucket on the suntrap east of the Embalmer."
       ]
      }
@@ -44946,7 +44946,7 @@
        }
       },
       {
-       "t": "Use the bucket of saltwater on the suntrap in the south east of Sophenam.",
+       "t": "Use the bucket of saltwater on the suntrap in the south east of Sophanem.",
        "s": "Use the bucket of salt water on the suntrap in south-east Sophanem",
        "k": "makeSalt",
        "at": [
@@ -49071,7 +49071,7 @@
      ],
      "notes": {
       "8": [
-       "If you have not yet freed Eadgar in the troll stronghold's prison, pickpocket (30+ Thieving) or kill Berry the northern sleeping troll guard and use the cell key 2 on Eagdar's cell. Check your Troll Stronghold quest log and there will be a line that will either say \"I've rescued Godric\" or \"I've rescued Godric and Mad Eadgar\" to make sure."
+       "If you have not yet freed Eadgar in the troll stronghold's prison, pickpocket (30+ Thieving) or kill Berry the northern sleeping troll guard and use the cell key 2 on Eadgar's cell. Check your Troll Stronghold quest log and there will be a line that will either say \"I've rescued Godric\" or \"I've rescued Godric and Mad Eadgar\" to make sure."
       ]
      }
     },
@@ -76593,7 +76593,7 @@
      "at": 10,
      "do": [
       {
-       "t": "Go to the Bandits west of the Grand Exchange and kill 5 for intel. Put the intel into the folder Rat gave you.",
+       "t": "Go to the outlaws west of the Grand Exchange and kill 5 for their intel. Put the intel into the folder Rat gave you.",
        "s": "Kill 5 outlaws west of the Grand Exchange for their intel.",
        "k": "killOutlaws",
        "at": [
@@ -78735,8 +78735,8 @@
        }
       },
       {
-       "t": "Talk to Ysra in her shop west of the market.",
-       "s": "Talk to Ysra in her shop west of the market.",
+       "t": "Talk to Yrsa in her shop west of the market.",
+       "s": "Talk to Yrsa in her shop west of the market.",
        "k": "talkToYsra",
        "at": [
         2624,
@@ -79050,8 +79050,8 @@
        }
       },
       {
-       "t": "Bring the fiscal statement to Ysra in her shop west of the market.",
-       "s": "Bring the fiscal statement to Ysra in her shop west of the market.",
+       "t": "Bring the fiscal statement to Yrsa in her shop west of the market.",
+       "s": "Bring the fiscal statement to Yrsa in her shop west of the market.",
        "k": "bringFiscalStatementToYsra",
        "at": [
         2624,
@@ -81348,8 +81348,8 @@
        }
       },
       {
-       "t": "Kill the juvenates.",
-       "s": "Kill the juvenates.",
+       "t": "Kill the vampyre juvinates.",
+       "s": "Kill the vampyre juvinates.",
        "k": "killJuvinates",
        "at": [
         2859,
@@ -81363,8 +81363,8 @@
        }
       },
       {
-       "t": "Kill the juvenates.",
-       "s": "Kill the juvenates.",
+       "t": "Kill the vampyre juvinates.",
+       "s": "Kill the vampyre juvinates.",
        "k": "killJuvinates2",
        "at": [
         2839,
@@ -83833,8 +83833,8 @@
        }
       },
       {
-       "t": "Use a tinderbox on the jogre bones to set them on fire.",
-       "s": "Use a tinderbox on the jogre bones to set them on fire.",
+       "t": "Use a tinderbox on the jogre bones to set them on fire. Under 30 Firemaking, use the bones on a furnace instead.",
+       "s": "Use a tinderbox on the jogre bones, or a furnace",
        "k": "burnBones",
        "hl": {
         "item": [
@@ -90080,8 +90080,8 @@
        }
       },
       {
-       "t": "Plant the delphinum seeds.",
-       "s": "Plant the delphinum seeds.",
+       "t": "Plant the delphinium seeds.",
+       "s": "Plant the delphinium seeds.",
        "k": "plantDelphinium",
        "at": [
         3226,
@@ -90362,7 +90362,7 @@
       "Get a piece of sulphur from right next to where you got the tar.",
       "Talk to Lord Iorwerth with one empty inventory slot. Players wishing to keep their Crystal pendant should drop it each time before talking to Lord Iorwerth (or King Lathas) for the rest of the quest. Banking it will not keep it safe!",
       "Read the book and keep it in your inventory.",
-      "Talk to Lord Iorwerth about each item (sulphur, naptha, quicklime, barrel, and fuse). Dialogue: \"I need some quicklime.\", \"I need some sulphur.\", \"I need some naphtha.\", \"I need a barrel.\", \"I need a fuse.\", \"That's all thanks.\"",
+      "Talk to Lord Iorwerth about each item (sulphur, naphtha, quicklime, barrel, and fuse). Dialogue: \"I need some quicklime.\", \"I need some sulphur.\", \"I need some naphtha.\", \"I need a barrel.\", \"I need a fuse.\", \"That's all thanks.\"",
       "If you need limestone, make sure you have your pickaxe. Head east through the Dense forest, jump over the leaves, then into the mine. Beware of Level 88 dire wolves.",
       "Go back to where you got the barrels so you can use the small furnace, or teleport to a bank near a furnace (Falador, Edgeville, etc)"
      ],
@@ -105816,7 +105816,7 @@
      "notes": {
       "4": [
        "You can visit the Wilderness Lava Maze to obtain the eel, but it is advised against due to its location unless you want to also complete the hard Wilderness Diary task.",
-       "Alternatively, players with 60 Sailing (non boostable) can go to the Charred Dungeon located at the Charred Island, the route is closer and doesn't require agility nor a key like Taverley Dungeon does but players will need to pass throught a bunch of lava Strykewyrms."
+       "Alternatively, players with 60 Sailing (non boostable) can go to the Charred Dungeon located at the Charred Island, the route is closer and doesn't require agility nor a key like Taverley Dungeon does but players will need to pass through a bunch of lava Strykewyrms."
       ],
       "5": [
        "Use the map (on the Wiki) to find Velrak the explorer. He is in the southern part of the dungeon.",
@@ -117089,8 +117089,8 @@
        }
       },
       {
-       "t": "Enter the house at Mcgrubbor's wood and go down the ladder.",
-       "s": "Enter the house at Mcgrubbor's wood and go down the ladder.",
+       "t": "Enter the house at McGrubor's wood and go down the ladder.",
+       "s": "Enter the house at McGrubor's wood and go down the ladder.",
        "k": "enterFromMcgrubbors",
        "at": [
         2659,
@@ -117386,8 +117386,8 @@
        "k": "openBackpack"
       },
       {
-       "t": "Search the broken lecturn in the north west corner of the tombs.",
-       "s": "Search the broken lecturn in the north west corner of the tombs.",
+       "t": "Search the broken lectern in the north west corner of the tombs.",
+       "s": "Search the broken lectern in the north west corner of the tombs.",
        "k": "searchLectern",
        "at": [
         2443,
@@ -118471,7 +118471,7 @@
     {
      "title": "Agreeing to the favours",
      "steps": [
-      "Talk to Yanni Salika in Shilo Village (north of the bridge at the quest icon). Dialogue: \"Is there anything else interesting to do around here?\", \"Ok, see you in a tick!\", \"Il'l get going then!\"",
+      "Talk to Yanni Salika in Shilo Village (north of the bridge at the quest icon). Dialogue: \"Is there anything else interesting to do around here?\", \"Ok, see you in a tick!\", \"I'll get going then!\"",
       "If mining your own gems, do this now at the Shilo Village Mine.",
       "Talk to a Jungle forester south of Shilo at the tree line (make sure to have 1 free inventory space to receive blunt axe). Dialogue: \"I need to talk to you about red mahogany.\", \"Ok, I'll take your axe to get it sharpened.\"",
       "Travel tip: Use the minigames teleport to Pest Control, then leave by talking to the Squire to the north and you'll be at Port Sarim. Or you Can use the Rat Pits teleport to Port Sarim, if you have completed Rat Catchers.",
@@ -123610,8 +123610,8 @@
        }
       },
       {
-       "t": "Use a barrel of naptha on the apple barrel.",
-       "s": "Use a barrel of naptha on the apple barrel.",
+       "t": "Use a barrel of naphtha on the apple barrel.",
+       "s": "Use a barrel of naphtha on the apple barrel.",
        "k": "useNaphthaOnBarrel"
       },
       {
@@ -126826,8 +126826,8 @@
        "k": "dyeGoblinMailYellow"
       },
       {
-       "t": "Pickpocket the priest in the western room for the Saragorak key.",
-       "s": "Pickpocket the priest in the western room for the Saragorak key.",
+       "t": "Pickpocket the priest in the western room for the Saragorgak key.",
+       "s": "Pickpocket the priest in the western room for the Saragorgak key.",
        "k": "pickpocketWhitePriest",
        "at": [
         3727,
@@ -131926,8 +131926,8 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Herman Carnos outside the Fishing Colony.",
-       "s": "Talk to Herman Carnos outside the Fishing Colony.",
+       "t": "Talk to Herman Caranos outside the Fishing Colony.",
+       "s": "Talk to Herman Caranos outside the Fishing Colony.",
        "k": "talkToHerman",
        "at": [
         2345,
@@ -131946,8 +131946,8 @@
      "at": 5,
      "do": [
       {
-       "t": "Talk to Herman Carnos outside the Fishing Colony.",
-       "s": "Talk to Herman Carnos outside the Fishing Colony.",
+       "t": "Talk to Herman Caranos outside the Fishing Colony.",
+       "s": "Talk to Herman Caranos outside the Fishing Colony.",
        "k": "talkToHerman",
        "at": [
         2345,
@@ -140434,8 +140434,8 @@
        "k": "unreachableState"
       },
       {
-       "t": "Talk to the Shopkeep in the Auburnvale General store.",
-       "s": "Talk to the Shopkeep in the Auburnvale General store.",
+       "t": "Talk to the Shopkeeper in the Auburnvale General store.",
+       "s": "Talk to the Shopkeeper in the Auburnvale General store.",
        "k": "talkToShopkeep",
        "at": [
         1380,
@@ -142146,8 +142146,8 @@
        }
       },
       {
-       "t": "Confront Migor.",
-       "s": "Confront Migor.",
+       "t": "Confront Mi-Gor.",
+       "s": "Confront Mi-Gor.",
        "k": "confrontMigor",
        "at": [
         3815,
@@ -142265,7 +142265,7 @@
       "Use the chiselled stones on their respective Runic altar. It is recommended to bring extra rune essence in case they are destroyed.",
       "Use the handmade runes on the imposing door in the cave underneath Witchaven. Make sure to bring the Commorb with you.",
       "Kill the level 62 Slug Prince, only melee can damage it and it drains your Prayer points.",
-      "Talk to Sir Tiffy Cashien. Dialogue: \"Slug Menance.\"",
+      "Talk to Sir Tiffy Cashien. Dialogue: \"Slug Menace.\"",
       "Congratulations, quest complete!"
      ],
      "notes": {
@@ -147387,7 +147387,7 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Larrissa outside the Lighthouse north of the Barbarian Outpost. You can get here by Fairy Ring (alp), by jumping over the bassalt rocks from the Barbarian Outpost, or from the Fremennik Province.",
+       "t": "Talk to Larrissa outside the Lighthouse north of the Barbarian Outpost. You can get here by Fairy Ring (alp), by jumping over the basalt rocks from the Barbarian Outpost, or from the Fremennik Province.",
        "s": "Talk to Larrissa outside the Lighthouse north of Barbarian Outpost.",
        "k": "talkToLarrissa",
        "at": [
@@ -154725,8 +154725,8 @@
        }
       },
       {
-       "t": "Collect tax from Flossi in north east Jatizso.",
-       "s": "Collect tax from Flossi in north east Jatizso.",
+       "t": "Collect tax from Flosi in north east Jatizso.",
+       "s": "Collect tax from Flosi in north east Jatizso.",
        "k": "collectFromFlosi",
        "at": [
         2418,
@@ -162378,8 +162378,8 @@
      "at": 15,
      "do": [
       {
-       "t": "Talk to Larry in Relleka.",
-       "s": "Talk to Larry in Relleka.",
+       "t": "Talk to Larry in Rellekka.",
+       "s": "Talk to Larry in Rellekka.",
        "k": "talkToLarryInRellekka",
        "at": [
         2707,
@@ -162413,8 +162413,8 @@
      "at": 20,
      "do": [
       {
-       "t": "Talk to Larry in Relleka.",
-       "s": "Talk to Larry in Relleka.",
+       "t": "Talk to Larry in Rellekka.",
+       "s": "Talk to Larry in Rellekka.",
        "k": "talkToLarryInRellekka",
        "at": [
         2707,
@@ -162428,8 +162428,8 @@
        }
       },
       {
-       "t": "Click the boat to return to Relleka.",
-       "s": "Click the boat to return to Relleka.",
+       "t": "Click the boat to return to Rellekka.",
+       "s": "Click the boat to return to Rellekka.",
        "k": "returnToRellekka",
        "hl": {
         "obj": [
@@ -169060,8 +169060,8 @@
        }
       },
       {
-       "t": "Ask Malek in the pub in Canifis how to kill Dessous.",
-       "s": "Ask Malek in the pub in Canifis how to kill Dessous.",
+       "t": "Ask Malak in the pub in Canifis how to kill Dessous.",
+       "s": "Ask Malak in the pub in Canifis how to kill Dessous.",
        "k": "askAboutKillingDessous",
        "at": [
         3496,
@@ -187771,7 +187771,7 @@
     {
      "title": "Starting out",
      "steps": [
-      "Pick and eat a cabbage from the Hosidus cabbage patch next to the farming patch to receive a Communication cabbage."
+      "Pick and eat a cabbage from the Hosidius cabbage patch next to the farming patch to receive a Communication cabbage."
      ]
     },
     {
@@ -195845,8 +195845,8 @@
        "k": "addArdrigal"
       },
       {
-       "t": "Add snake weed to the ardigal mixture.",
-       "s": "Add snake weed to the ardigal mixture.",
+       "t": "Add snake weed to the ardrigal mixture.",
+       "s": "Add snake weed to the ardrigal mixture.",
        "k": "addSnake"
       },
       {
@@ -201783,8 +201783,8 @@
        ]
       },
       {
-       "t": "Search Dharok's Sarcophagusto enter it.",
-       "s": "Search Dharok's Sarcophagusto enter it.",
+       "t": "Search Dharok's Sarcophagus to enter it.",
+       "s": "Search Dharok's Sarcophagus to enter it.",
        "k": "enterDharokSarc",
        "at": [
         3555,
@@ -202293,8 +202293,8 @@
        ]
       },
       {
-       "t": "Search Dharok's Sarcophagusto enter it.",
-       "s": "Search Dharok's Sarcophagusto enter it.",
+       "t": "Search Dharok's Sarcophagus to enter it.",
+       "s": "Search Dharok's Sarcophagus to enter it.",
        "k": "enterDharokSarc",
        "at": [
         3555,
@@ -215785,8 +215785,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -216256,8 +216256,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -216727,8 +216727,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -217198,8 +217198,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -217669,8 +217669,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -218140,8 +218140,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -218611,8 +218611,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -219082,8 +219082,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -219553,8 +219553,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -220024,8 +220024,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -220495,8 +220495,8 @@
        }
       },
       {
-       "t": "Return to Otto and tell him about the succesful pyre-making.",
-       "s": "Return to Otto and tell him about the succesful pyre-making.",
+       "t": "Return to Otto and tell him about the successful pyre-making.",
+       "s": "Return to Otto and tell him about the successful pyre-making.",
        "k": "talkToOttoAfterPyre",
        "at": [
         2500,
@@ -222199,8 +222199,8 @@
      "at": 54,
      "do": [
       {
-       "t": "Speak to Verdita Sefalatis in the Icyene Graveyard.",
-       "s": "Speak to Verdita Sefalatis in the Icyene Graveyard.",
+       "t": "Speak to Vertida Sefalatis in the Icyene Graveyard.",
+       "s": "Speak to Vertida Sefalatis in the Icyene Graveyard.",
        "k": "convinceVertida",
        "at": [
         3694,
@@ -222824,8 +222824,8 @@
      "at": 94,
      "do": [
       {
-       "t": "Speak to Mordan Mikazsi in lower Darkmeyer.",
-       "s": "Speak to Mordan Mikazsi in lower Darkmeyer.",
+       "t": "Speak to Mordan Nikazsi in lower Darkmeyer.",
+       "s": "Speak to Mordan Nikazsi in lower Darkmeyer.",
        "k": "talkToMordan",
        "at": [
         3662,
@@ -223026,7 +223026,7 @@
       {
        "t": "Climb down the trapdoor in Old Man Ral's house in south west Meiyerditch.",
        "s": "Climb down the trapdoor in Old Man Ral's house in Meiyerditch.",
-       "k": "goDownToVerditaWithLogs",
+       "k": "goDownToVertidaWithLogs",
        "at": [
         3605,
         3215,
@@ -237069,7 +237069,7 @@
      "items": "Pickaxe, gear for killing a level 100 monster. Recommended: Amulet of glory, digsite pendant.",
      "steps": [
       "Talk to Alec Kincade outside the Myths' Guild (spirit tree to Feldip Hills) to start the quest. Dialogue: \"How can I gain access to the Guild?\", \"Yes.\"",
-      "Talk to Dallas Jones at the Karamja pub at Musa Point. The fastest way there is amulet of glory to karamja, alternativley to take the boat from Port Sarim. Dialogue: \"Yes I know it well.\"",
+      "Talk to Dallas Jones at the Karamja pub at Musa Point. The fastest way there is amulet of glory to karamja, alternatively to take the boat from Port Sarim. Dialogue: \"Yes I know it well.\"",
       "Go to Elvarg's Lair under Crandor and talk to Dallas Jones (shortcut via the volcano on Karamja).",
       "Right-click use your pickaxe on the Northern wall in the room you defeated Elvarg, then enter the tunnel. (Marked on minimap red wall line)",
       "Investigate the Ancient Mural to the north. A level 100 spawn will attack you. Kill it.",
@@ -239002,8 +239002,8 @@
        }
       },
       {
-       "t": "Go up the stairs to the Mithil Dragons.",
-       "s": "Go up the stairs to the Mithil Dragons.",
+       "t": "Go up the stairs to the Mithril Dragons.",
+       "s": "Go up the stairs to the Mithril Dragons.",
        "k": "goUpToMithrilDragons",
        "at": [
         1778,
@@ -239816,7 +239816,7 @@
     {
      "title": "Causing an insurrection",
      "steps": [
-      "Speak with Elena in the Rehnison household basement hideout to start The Battle of West Ardougne. Dialogue: \"Are you sure you're okay with this Elenva?\", \"I'm ready.\"",
+      "Speak with Elena in the Rehnison household basement hideout to start The Battle of West Ardougne. Dialogue: \"Are you sure you're okay with this Elena?\", \"I'm ready.\"",
       "Defeat the 10 Mourners at the Mourner headquarters.",
       "Go through the trapdoor in the north building.",
       "Defeat the 11 Mourners in the Mourner headquarters basement.",
@@ -241609,8 +241609,8 @@
        }
       },
       {
-       "t": "Talk to Lady Tangwen Trahararn.",
-       "s": "Talk to Lady Tangwen Trahararn.",
+       "t": "Talk to Lady Tangwen Trahaearn.",
+       "s": "Talk to Lady Tangwen Trahaearn.",
        "k": "talkToTrahaearn",
        "at": [
         2334,
@@ -246484,8 +246484,8 @@
        ]
       },
       {
-       "t": "Dig outside Prifiddinas's south gate.",
-       "s": "Dig outside Prifiddinas's south gate.",
+       "t": "Dig outside Prifddinas's south gate.",
+       "s": "Dig outside Prifddinas's south gate.",
        "k": "digOutsidePrif",
        "at": [
         2240,
@@ -247305,7 +247305,7 @@
       "Inside, search the drawers to obtain some notes on pressure, and read through it.",
       "Check the pressure gauge, which displays a number in the unit of \"tickits\"; this value represents how much you weighed upon entering the room with the wires in the beginning.",
       "Check your weight in the Equipment Stats interface, and take from the pile of weights nearby with 1kg, 2kg, and 5kg being available.",
-      "Pick out the weights as needed to match the pressure gauge's value. If you weigh more than the required tickit, place weights on the statue in the room by the desk. If you weigh less, pick up weights and keep it in the inventory.",
+      "Pick out the weights as needed to match the pressure gauge's value. If you weigh more than the required weight, place weights on the statue in the room by the desk. If you weigh less, pick up weights and keep it in the inventory.",
       "Exit via the eastern door and leave the base (you will be attacked by the Elite Khazard Guards again upon exit)."
      ],
      "notes": {
@@ -257663,7 +257663,7 @@
        ],
        "hl": {
         "npc": [
-         1
+         9532, 5049
         ]
        }
       }
@@ -257733,7 +257733,7 @@
        ],
        "hl": {
         "npc": [
-         1
+         9532, 5049
         ]
        }
       },
