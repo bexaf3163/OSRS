@@ -86,51 +86,82 @@ final class Portals
 	{
 	}
 
-	/** The hole of each 16 by 16 square of the caves, by the shortest walk inside (`waysIn` in portals.json). */
-	private static volatile Map<Integer, int[]> loadedHoles;
-
-	private static Map<Integer, int[]> holes()
+	/** The caves by 16 by 16 squares (`waysIn` and `rooms` in portals.json): the hole that leads there by the shortest walk, and the ways out of the room. */
+	private static final class Caves
 	{
-		Map<Integer, int[]> m = loadedHoles;
-		if (m == null)
-		{
-			m = parseHoles(Portals.class.getResourceAsStream("portals.json"));
-			loadedHoles = m;
-		}
-		return m;
-	}
+		private final Map<Integer, int[]> holes = new HashMap<>();
+		private final Map<Integer, List<Portal>> exits = new HashMap<>();
 
-	private static Map<Integer, int[]> parseHoles(InputStream in)
-	{
-		Map<Integer, int[]> out = new HashMap<>();
-		if (in == null)
+		private Caves(List<Portal> ways)
 		{
-			return out;
-		}
-		try (InputStreamReader r = new InputStreamReader(in, StandardCharsets.UTF_8))
-		{
-			for (Map.Entry<String, JsonElement> e : new JsonParser().parse(r).getAsJsonObject().getAsJsonObject("waysIn").entrySet())
+			InputStream in = Portals.class.getResourceAsStream("portals.json");
+			if (in == null)
 			{
-				String[] at = e.getKey().split(",");
-				JsonArray squares = e.getValue().getAsJsonArray();
-				// Square, steps, square, steps.
-				for (int i = 0; i < squares.size(); i += 2)
+				return;
+			}
+			try (InputStreamReader r = new InputStreamReader(in, StandardCharsets.UTF_8))
+			{
+				JsonObject root = new JsonParser().parse(r).getAsJsonObject();
+				for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("waysIn").entrySet())
 				{
-					out.put(squares.get(i).getAsInt(), new int[]{Integer.parseInt(at[0]), Integer.parseInt(at[1])});
+					String[] at = e.getKey().split(",");
+					JsonArray squares = e.getValue().getAsJsonArray();
+					// Square, steps, square, steps.
+					for (int i = 0; i < squares.size(); i += 2)
+					{
+						holes.put(squares.get(i).getAsInt(), new int[]{Integer.parseInt(at[0]), Integer.parseInt(at[1])});
+					}
+				}
+				for (JsonElement e : root.getAsJsonArray("rooms"))
+				{
+					List<Portal> out = new ArrayList<>();
+					e.getAsJsonArray().get(0).getAsJsonArray().forEach(row -> out.add(ways.get(row.getAsInt())));
+					e.getAsJsonArray().get(1).getAsJsonArray().forEach(square -> exits.put(square.getAsInt(), out));
 				}
 			}
+			catch (Exception ex)
+			{
+				log.warn("caves not read: {}", ex.toString());
+			}
 		}
-		catch (Exception ex)
+	}
+
+	private static volatile Caves loadedCaves;
+
+	private static Caves caves()
+	{
+		Caves c = loadedCaves;
+		if (c == null)
 		{
-			log.warn("ways in not read: {}", ex.toString());
+			c = new Caves(all());
+			loadedCaves = c;
 		}
-		return out;
+		return c;
+	}
+
+	private static int square(int x, int y)
+	{
+		return (x >> 4) * 1024 + (y >> 4);
+	}
+
+	/** The ways out of the player's cave; into the Wilderness only for a target there or without another way. */
+	private static List<Portal> exits(int px, int py, int tx, int ty)
+	{
+		List<Portal> own = caves().exits.getOrDefault(square(px, py), Collections.emptyList());
+		List<Portal> safe = new ArrayList<>(own);
+		safe.removeIf(p -> inWilderness(p.getToX(), p.getToY()));
+		return safe.isEmpty() || inWilderness(tx, ty) ? own : safe;
+	}
+
+	private static boolean inWilderness(int x, int y)
+	{
+		return x >= 2944 && x < 3392 && y >= 3520 && y < 3968;
 	}
 
 	/** The hole above ground whose cave leads to the target; null where no walk is known. */
 	private static Portal hole(List<Portal> portals, int tx, int ty)
 	{
-		int[] at = holes().get((tx >> 4) * 1024 + (ty >> 4));
+		int[] at = caves().holes.get(square(tx, ty));
 		for (Portal p : at == null ? Collections.<Portal>emptyList() : portals)
 		{
 			if (p.getX() == at[0] && p.getY() == at[1] && Navigation.layer(p.getToY()) != 0)
@@ -332,13 +363,21 @@ final class Portals
 	{
 		Portal in = hole(all(), tx, ty);
 		Portal own = hole(all(), px, py);
-		return in == null || in.equals(own) ? null : pick(all(), px, py, in.getX(), in.getY());
+		return in == null || in.equals(own) ? null : pick(px, py, in.getX(), in.getY());
 	}
 
 	static Portal pick(int px, int py, int tx, int ty)
 	{
-		Portal hole = Navigation.layer(py) == 0 && Navigation.layer(ty) != 0 ? hole(all(), tx, ty) : null;
-		return hole != null ? hole : pick(all(), px, py, tx, ty);
+		if (Navigation.layer(py) == 0)
+		{
+			Portal hole = Navigation.layer(ty) == 0 ? null : hole(all(), tx, ty);
+			return hole != null ? hole : pick(all(), px, py, tx, ty);
+		}
+		// Another cave's ladder can be nearer than the player's own: the bank basement beside the Varrock Sewers.
+		List<Portal> own = Navigation.layer(py) == Navigation.layer(ty) ? Collections.emptyList() : exits(px, py, tx, ty);
+		Portal out = pick(own.isEmpty() ? all() : own, px, py, tx, ty);
+		return out != null || own.isEmpty() ? out
+			: Collections.min(own, java.util.Comparator.comparingDouble(p -> Math.hypot(p.getX() - px, p.getY() - py)));
 	}
 
 	/**

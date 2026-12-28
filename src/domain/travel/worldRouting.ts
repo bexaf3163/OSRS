@@ -351,3 +351,23 @@ export function waysIn(surface: SurfaceTopology, caves: SurfaceTopology, gated: 
   }
   return out;
 }
+
+/** The rooms of the caves that free passages join: the rows of the portals that leave the room, and its squares. */
+export function caveRooms(caves: SurfaceTopology, portals: readonly Portal[]): [number[], number[]][] {
+  const votes = new Map<number, Map<number, number>>();
+  caves.land.forEach((land, tile) => {
+    if (!land) return;
+    const square = squareOf(caves.pointOf(tile)), lands = votes.get(square) ?? new Map<number, number>();
+    votes.set(square, lands.set(land, (lands.get(land) ?? 0) + 1));
+  });
+  const roomOf = new Map([...votes].map(([square, lands]) => [square, [...lands].sort((a, b) => b[1] - a[1])[0][0]]));
+  const rooms = new Map<number, [number[], number[]]>();
+  portals.forEach((way, row) => {
+    if (!layerOf(way.y)) return;
+    // An exit on an upper floor belongs to the room below it.
+    const ring = way.plane ? undefined : around(caves, { ...way })?.ring.map(tile => caves.land[tile]);
+    for (const land of new Set(ring ?? [roomOf.get(squareOf(way)) ?? 0])) if (land) rooms.set(land, [[...(rooms.get(land)?.[0] ?? []), row], []]);
+  });
+  for (const [square, land] of [...roomOf].sort((a, b) => a[0] - b[0])) rooms.get(land)?.[1].push(square);
+  return [...rooms.values()].filter(([, squares]) => squares.length);
+}

@@ -207,8 +207,11 @@ public class PortalsTest
 	{
 		// From the Varrock Sewers to Edgeville Dungeon: up the sewer ladder, not through the rock.
 		Portals.Portal p = Portals.wayOut(3237, 9858, 3097, 9868);
-		assertTrue(p.label(), p.label().startsWith("Way out"));
+		assertEquals("Way up: Climb-up Ladder", p.label());
 		assertTrue(p.getX() + "," + p.getY(), Math.abs(p.getX() - 3237) <= 3 && Math.abs(p.getY() - 9858) <= 3);
 		assertNull("one cave", Portals.wayOut(3237, 9858, 3240, 9866));
+		// Edgeville Dungeon has a second ladder, into the Wilderness.
+		assertEquals(3468, Portals.pick(3097, 9900, 3050, 3515).getToY());
+		assertEquals(3571, Portals.pick(3097, 9960, 3090, 3600).getToY(), 2);
 	}
 }

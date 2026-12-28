@@ -4,7 +4,7 @@ import { allSteps, majorLocationsJson, processingJson, questStagesJson, skilling
 import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
 import { TRANSPORT } from './network';
 import { worldRoutingJson } from '../../data/worldRouting';
-import { apartOnFoot, bankTable, bankWalks, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
+import { apartOnFoot, bankTable, bankWalks, caveRooms, collisionSubset, questPlaces, walkCorners, walkingMap, walkRoutes, waysIn, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 /** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
@@ -29,6 +29,12 @@ describe('walking on the map', () => {
     expect(walkRoutes(map, point(0, 2), [point(0, 0)])[0]).toMatchObject({ status: 'ESTIMATED', tiles: 7 });
     expect(walkRoutes(map, point(0, 0), [point(0, 2)])[0].status).toBe('UNKNOWN');
     expect(walkCorners(map, point(0, 2), point(0, 0))).toEqual([point(0, 2), point(3, 2), point(3, 0), point(0, 0)]);
+  });
+  it('gives each cave room its own exits', () => {
+    // The bank basement beside the Varrock Sewers has a staircase that the sewers do not reach.
+    const caves = drawn(['x'.repeat(30) + '..' + 'x'.repeat(20)], { regions: [100] }), way = { plane: 0, toX: 0, toY: 3400, toPlane: 0, id: 1, action: 'Climb-up Ladder', req: '' };
+    expect(caveRooms(caves, [{ ...way, x: 2, y: 6400 }, { ...way, x: 9, y: 3400, toY: 6400 }, { ...way, x: 40, y: 6400 }, { ...way, x: 45, y: 6400, plane: 1 }]))
+      .toEqual([[[0], [400, 1424]], [[2, 3], [2448, 3472]]]);
   });
   it('tells two caves apart, unless a locked passage joins them', () => {
     const rows = ['xxx..xxx'];
