@@ -26,6 +26,8 @@ export const gliderWindow = (station: string | undefined) => rules(click(W.glide
 export const canoeWindow = (type: string, to: string) => rules([...click(W.canoeTypes[type]), ...click(W.canoe[to])]);
 /** The row with this name in a list of places: spirit trees, ships, quetzals, the options of a ring or necklace. */
 export const listWindow = (to: string) => `text ${W.lists} ${W.names[to] ?? to}`;
+/** The answers that lead to a trip of a boat or a person, menu after menu. */
+export const talkWindow = (id: string) => (W.talk[id] ? `text 219.1 ${W.talk[id].join('|')}` : undefined);
 /** One of these products or spells in the "make" window, the anvil, gold and silver jewellery or the spellbook. */
 export const makeWindow = (names: string) => rules(click(W.tanner[names])) ?? `make 270.14,312.0,446.0,6.4,218.3 ${names}`;
 export const spellWindow = (spell: string) => `text 218.3 ${spell}`;

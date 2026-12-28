@@ -6,7 +6,7 @@
 // the game highlights: the plugin already finds NPCs and objects by name. An id is added only where it is known.
 
 import { TILES_PER_SECOND, NET, TELEPORTS, TRANSPORT, effectiveTiles, shortOnHand, stopText, type Point, type PrepStop, type TravelOption } from './travel';
-import { canoeWindow, gliderWindow, listWindow, ringWindow, spellWindow } from './windows';
+import { canoeWindow, gliderWindow, listWindow, ringWindow, spellWindow, talkWindow } from './windows';
 
 /** A way shorter than walking by at least this many tiles (about half a minute of running) earns a tip. */
 export const TIP_MIN_SAVING_TILES = 80;
@@ -242,14 +242,14 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
   if (boat) {
     const npc = npcsIn(boat.from.label)[0], kind = boat.name.startsWith('Boat') ? 'Ferry' : boat.name.split(':')[0];
     const to = placeOf(boat.to.label);
-    return finish({ type: 'ferry', destination: boat.to.label, ...(npc ? { interactionName: npc } : {}), tile: boat.from, text: `${boat.name} ${tail}`, chip: chipOf(npc ? `${kind}: talk to ${npc} → ${to}` : `${kind} → ${to}`) }, npc ? `${kind}: talk to ${npc} → ${to}` : `${kind} → ${to}`, `The ${kind.toLowerCase()} to ${to}`);
+    return finish({ type: 'ferry', destination: boat.to.label, window: talkWindow(id), ...(npc ? { interactionName: npc } : {}), tile: boat.from, text: `${boat.name} ${tail}`, chip: chipOf(npc ? `${kind}: talk to ${npc} → ${to}` : `${kind} → ${to}`) }, npc ? `${kind}: talk to ${npc} → ${to}` : `${kind} → ${to}`, `The ${kind.toLowerCase()} to ${to}`);
   }
   const once = TRANSPORT.oneTime?.find((w) => w.id === id);
   if (once) {
     const to = placeOf(once.dest.label);
     const use = `Talk to ${once.name} → ${to}`;
     return finish({
-      type: 'npc_teleport', destination: once.dest.label, interactionName: once.name, tile: once.at, text: `${once.name}: one free teleport to ${to} ${tail}`, chip: chipOf(use),
+      type: 'npc_teleport', destination: once.dest.label, interactionName: once.name, window: talkWindow(id), tile: once.at, text: `${once.name}: one free teleport to ${to} ${tail}`, chip: chipOf(use),
     }, use, once.name);
   }
   const spell = TELEPORTS.find((t) => t.id === id);

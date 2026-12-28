@@ -588,6 +588,20 @@
       "Chaos Druid Tower": "952.23",
       "Combat Training Camp": "952.28"
     },
+    "talkSource": ["https://oldschool.runescape.wiki/w/Transcript:Captain_Tobias", "https://oldschool.runescape.wiki/w/Transcript:Seaman_Lorris", "https://oldschool.runescape.wiki/w/Transcript:Pirate's_Treasure", "https://oldschool.runescape.wiki/w/Transcript:The_Corsair_Curse", "https://oldschool.runescape.wiki/w/Transcript:Cabin_Boy_Colin", "https://oldschool.runescape.wiki/w/Transcript:Veos", "https://oldschool.runescape.wiki/w/Transcript:Cabin_Boy_Herbert", "https://oldschool.runescape.wiki/w/Transcript:Captain_Magoro", "https://oldschool.runescape.wiki/w/Transcript:Regulus_Cento", "https://oldschool.runescape.wiki/w/Transcript:Count_Check"],
+    "talk": {
+      "karamja-boat": ["I'd like to go to Musa Point", "Yes please"],
+      "port-sarim-boat": ["Can I journey on this ship?", "Search away", "Ok."],
+      "corsair-boat": ["Okay, I'm ready go to Corsair Cove", "Yes please"],
+      "rimmington-boat": ["Please take me back to Rimmington"],
+      "varlamore-quetzal": ["Let's do it!", "Yes please"],
+      "varrock-quetzal": ["Yes please"],
+      "kourend-ship": ["I'd like to travel to Port Piscarilius", "Travel to Port Piscarilius", "That's great, can you take me there please?", "Can you take me somewhere?"],
+      "lands-end-ship": ["I'd like to travel to Land's End", "Travel to Land's End", "Can you take me somewhere?"],
+      "piscarilius-ship": ["Travel to Port Sarim", "Can you take me somewhere?"],
+      "lands-end-return": ["Can you take me to Port Sarim please?", "Travel to Port Sarim", "Can you take me somewhere?"],
+      "count-check": ["Where can I learn more about security?", "Yes"]
+    },
     "lists": "187.3,219.1,885.4,72.3,874.12",
     "names": {
       "Castle Wars Arena": "Castle Wars",

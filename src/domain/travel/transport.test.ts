@@ -174,6 +174,9 @@ describe('bridge serialization: the transport carries its kind, its stop, its in
     expect(env.plan?.recommendedTransport?.chip).toBe(t.chip);
     const ferry = planPayload(plan(), { transport: best({ from: at(2915, 3226), to: at(2558, 2858), carried: bag(['Coins', 0]) }) });
     expect(ferry.recommendedTransport).toMatchObject({ type: 'ferry', interactionName: 'Captain Tock', tile: { x: 2910, y: 3226, plane: 0 } });
+    expect(ferry.recommendedTransport?.window).toMatch(/^text 219\.1 Okay, I'm ready/);
+    const trips = [...TRANSPORT.boats, ...(TRANSPORT.oneTime ?? [])].map((b) => b.id);
+    expect(Object.keys(TRANSPORT.windows.talk).filter((id) => !trips.includes(id))).toEqual([]);
   });
 
   it('a transport with no chip (an older record) still serializes without one', () => {
