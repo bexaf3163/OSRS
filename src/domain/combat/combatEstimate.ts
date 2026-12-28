@@ -82,6 +82,10 @@ export interface SpotTerms {
 export interface Protection { name: string; level: number; leaves?: string; leftMax?: number; /** The share of the attacks in the style left (absent: all). */ leftShare?: number }
 
 export const COMBAT_FOES = (combatFoesJson as { foes: CombatFoe[] }).foes;
+/** Every version of a foe. A plan asks thousands of times, so the list is not walked for it. */
+const byName = new Map<string, CombatFoe[]>();
+for (const foe of COMBAT_FOES) byName.set(foe.name, [...(byName.get(foe.name) ?? []), foe]);
+export const foesNamed = (name: string): readonly CombatFoe[] => byName.get(name) ?? [];
 /** Two inventory cells kept for potions/other supplies in the default training estimate. */
 export const DEFAULT_FOOD_SLOTS = 26;
 
@@ -99,7 +103,7 @@ export const prayedFoe = (f: CombatFoe, pray: Pick<Protection, 'leaves' | 'leftM
 } : f);
 
 export function foeVariants(name: string, members = false): CombatFoe[] {
-  return COMBAT_FOES.filter((f) => f.name === name && (members || !f.members));
+  return foesNamed(name).filter((f) => members || !f.members);
 }
 
 /** Why an opponent is not safe for this much health: a hit of more than half of it, or a special attack and a hit together. Null - safe. */
@@ -114,7 +118,7 @@ export function unsafe(foe: CombatFoe, spot: { specialMaxHit?: number } | undefi
 /** "Minotaur (level 12)"; one version — the name alone. */
 export function foeLabel(f: CombatFoe): string {
   // Every version counts, members ones too: a Members foe with two levels still names its level.
-  return COMBAT_FOES.filter((x) => x.name === f.name).length > 1 ? `${f.name} (level ${f.combat})` : f.name;
+  return foesNamed(f.name).length > 1 ? `${f.name} (level ${f.combat})` : f.name;
 }
 
 const TICK = 0.6;

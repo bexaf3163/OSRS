@@ -263,20 +263,21 @@ export function unusableTools(s: Pick<PlayerState, 'owned' | 'equipment' | 'manu
 
 // Worn counts by item key, built once per worn list: the training advice asks for them ~100,000 times per update.
 const wornByKey = new WeakMap<object, Map<string, { count: number; known: boolean }>>();
-function wornCount(s: Pick<PlayerState, 'equipment' | 'equipmentItems'>, nameEn: string) {
+function wornCount(s: Pick<PlayerState, 'equipment' | 'equipmentItems'>, key: string) {
   const owner = s.equipmentItems === undefined ? s.equipment : s.equipmentItems;
-  const key = nameKey(nameEn);
   let byKey = owner ? wornByKey.get(owner) : undefined;
-  if (owner && !byKey) wornByKey.set(owner, byKey = new Map());
-  let hit = byKey?.get(key);
-  if (!hit) { hit = countWorn(wornItemsOf(s), n => nameKey(n) === key); byKey?.set(key, hit); }
-  return hit;
+  if (!byKey) {
+    const worn = wornItemsOf(s), keys = new Set(worn?.map(i => nameKey(i.name)));
+    byKey = new Map([...keys].map(k => [k, countWorn(worn, n => nameKey(n) === k)]));
+    if (owner) wornByKey.set(owner, byKey);
+  }
+  return byKey.get(key) ?? { count: 0, known: Boolean(wornItemsOf(s)) };
 }
 
 /** Physical named stock, without generic tool substitution. Allocation must not spend one Rune pickaxe through several tier names. */
 export function heldExact(s: Pick<PlayerState, 'owned' | 'equipment' | 'equipmentItems' | 'manual' | 'bankSeen'>, nameEn: string, manualKey?: string): Held {
-  const o = ownedRow(s.owned, nameKey(nameEn));
-  const equipped = wornCount(s, nameEn).count;
+  const key = nameKey(nameEn), o = ownedRow(s.owned, key);
+  const equipped = wornCount(s, key).count;
   const manual = manualKey ? s.manual[manualKey] : undefined;
   // A global bank observation does not prove every tracked row's quantity. A new/unreported row remains unknown.
   if (o && s.bankSeen && o.bank !== undefined) {

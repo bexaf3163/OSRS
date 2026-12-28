@@ -203,11 +203,17 @@ export function meleeValue(lv: Levels, weapon: GearPiece | null, neck: GearPiece
 export type IncomingStyle = 'stab' | 'slash' | 'crush' | 'magic' | 'ranged';
 export interface FoeAttack { style: IncomingStyle; level: number; bonus: number; maxHit: number }
 const ATTACKS = (combatFoesJson as { foes: { name: string; combat: number; attackStyle: string; attackLevel: number; attackBonus: number; maxHit: number }[] }).foes;
+const attacks = new Map<string, FoeAttack | null>();
 export function foeAttack(foe: Pick<Foe, 'name' | 'combat'>): FoeAttack | null {
-  const list = ATTACKS.filter((f) => f.name === foe.name);
-  const v = list.find((f) => f.combat === foe.combat) ?? list[0];
-  if (!v || !['stab', 'slash', 'crush', 'magic', 'ranged'].includes(v.attackStyle)) return null;
-  return { style: v.attackStyle as IncomingStyle, level: v.attackLevel, bonus: v.attackBonus, maxHit: v.maxHit };
+  const key = `${foe.name} ${foe.combat}`;
+  let out = attacks.get(key);
+  if (out === undefined) {
+    const list = ATTACKS.filter((f) => f.name === foe.name), v = list.find((f) => f.combat === foe.combat) ?? list[0];
+    out = v && ['stab', 'slash', 'crush', 'magic', 'ranged'].includes(v.attackStyle)
+      ? { style: v.attackStyle as IncomingStyle, level: v.attackLevel, bonus: v.attackBonus, maxHit: v.maxHit } : null;
+    attacks.set(key, out);
+  }
+  return out;
 }
 
 /**

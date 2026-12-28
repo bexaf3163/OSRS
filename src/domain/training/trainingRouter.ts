@@ -500,44 +500,44 @@ export const SWITCH_GAIN = 1.1;
  * ones last.
  */
 function compare(xpLeft?: number, level?: number, coinRate: number | null = null, goal: TrainingGoal = 'balanced') {
+  // A kit short of coins costs the hours to earn the gap at the coin rate (48k Sulphur blades against hours saved at the Naguas); a short
+  // method without a pace or a coin rate waits behind funded ones. Judged per method, not per pair, so the order stays transitive.
+  const waits = (v: MethodView) => Boolean(v.fundingShortfall) && !(coinRate && xpLeft && xpLeft > 0 && practicalRate(v.method));
+  const uncheckedEntry = (v: MethodView) => v.unchecked.some(n => n.kind === 'skill' || n.kind === 'quest');
+  // A player with no cash can finish a usable batch instead of assuming an unpriced processing recipe is funded.
+  // A funded purchase still competes by time; ordinary tool/spot investment keeps its existing setup comparison.
+  // A plan cannot use a fight without a rate: with a bow in hand Brutus came before Giant frogs, and Ranged had no plan.
+  const unrated = (v: MethodView) => Number(v.method.rateSource !== 'model' && needsRate(v.method));
+  // A method the level has outgrown (cows at Attack 45, seagulls at Ranged 60) does not beat a ready method made for this level just because the
+  // newer one's supplies are unread or it is riskier. Where speed ranks, known speeds still decide; an outgrown method with
+  // its supplies at hand still beats a new one that needs buying first.
+  const outgrown = (v: MethodView) => level !== undefined && v.method.to !== null && level >= v.method.to;
+  // Unchecked supplies must not beat a confirmed preparation step merely by being labelled READY.
+  // Keep them available and disclose their uncertainty; do not invent missing quantities.
+  // A method should not drop back to an earlier one merely because owned supplies need withdrawal (first seen with the ranged kit and its food).
+  // Missing/unread supplies still lose to a supplied safer method; this only covers confirmed bank/wear preparation.
+  // Everything missing is confirmed in the bank (a bank stop, BANK_SETUP_HOURS): ranked with the ready ones, for every method, not one kit.
+  const banked = (v: MethodView) => v.status === 'PREP' && v.missing.length > 0 && v.missing.every(n => n.state === 'BANK');
+  const rank = (v: MethodView) => (banked(v) ? 0 : STATUS_RANK[v.status]) + (v.status === 'READY' && v.unchecked.length ? 1 : 0)
+    + (v.unchecked.some(n => n.kind === 'skill' || n.kind === 'quest') ? 2 : 0);
+  // Without comparable rates, retain the authored bracket as a preference, never as an availability ban.
+  const suggested = (m: TrainingMethod) => level === undefined || ((m.suggestedFrom ?? m.from) <= level && (m.to === null || level < m.to));
+  const preferredEntry = (m: TrainingMethod) => m.suggestedFrom !== undefined && level !== undefined && m.suggestedFrom <= level ? m.suggestedFrom : m.from;
   return (a: MethodView, b: MethodView): number => {
-    // A kit short of coins costs the hours to earn the gap at the coin rate (48k Sulphur blades against hours saved at the Naguas); a short
-    // method without a pace or a coin rate waits behind funded ones. Judged per method, not per pair, so the order stays transitive.
-    const waits = (v: MethodView) => Boolean(v.fundingShortfall) && !(coinRate && xpLeft && xpLeft > 0 && practicalRate(v.method));
     if (Boolean(a.fundingShortfall) !== Boolean(b.fundingShortfall) && (waits(a) || waits(b))) return Number(Boolean(a.fundingShortfall)) - Number(Boolean(b.fundingShortfall));
     if (Boolean(a.unpriced) !== Boolean(b.unpriced)) return Number(Boolean(a.unpriced)) - Number(Boolean(b.unpriced));
     if (Boolean(a.method.manualSetup) !== Boolean(b.method.manualSetup)) return Number(Boolean(a.method.manualSetup)) - Number(Boolean(b.method.manualSetup));
-    const uncheckedEntry = (v: MethodView) => v.unchecked.some(n => n.kind === 'skill' || n.kind === 'quest');
     if (uncheckedEntry(a) !== uncheckedEntry(b)) return Number(uncheckedEntry(a)) - Number(uncheckedEntry(b));
-    // A player with no cash can finish a usable batch instead of assuming an unpriced processing recipe is funded.
-    // A funded purchase still competes by time; ordinary tool/spot investment keeps its existing setup comparison.
-    // A plan cannot use a fight without a rate: with a bow in hand Brutus came before Giant frogs, and Ranged had no plan.
-    const unrated = (v: MethodView) => Number(v.method.rateSource !== 'model' && needsRate(v.method));
     if (a.status !== 'LOCKED' && b.status !== 'LOCKED' && unrated(a) !== unrated(b)) return unrated(a) - unrated(b);
     if (a.fundingReady && b.needsFundingCheck) return -1; else if (b.fundingReady && a.needsFundingCheck) return 1;
-    // A method the level has outgrown (cows at Attack 45, seagulls at Ranged 60) does not beat a ready method made for this level just because the
-    // newer one's supplies are unread or it is riskier. Where speed ranks, known speeds still decide; an outgrown method with
-    // its supplies at hand still beats a new one that needs buying first.
-    const outgrown = (v: MethodView) => level !== undefined && v.method.to !== null && level >= v.method.to;
     const bySpeed = rateLow(a.method) !== null && rateLow(b.method) !== null;
     if (outgrown(a) !== outgrown(b) && (outgrown(a) ? b : a).status === 'READY' && !bySpeed) {
       return Number(outgrown(a)) - Number(outgrown(b));
     }
-    // Unchecked supplies must not beat a confirmed preparation step merely by being labelled READY.
-    // Keep them available and disclose their uncertainty; do not invent missing quantities.
-    // A method should not drop back to an earlier one merely because owned supplies need withdrawal (first seen with the ranged kit and its food).
-    // Missing/unread supplies still lose to a supplied safer method; this only covers confirmed bank/wear preparation.
-    // Everything missing is confirmed in the bank (a bank stop, BANK_SETUP_HOURS): ranked with the ready ones, for every method, not one kit.
-    const banked = (v: MethodView) => v.status === 'PREP' && v.missing.length > 0 && v.missing.every(n => n.state === 'BANK');
-    const rank = (v: MethodView) => (banked(v) ? 0 : STATUS_RANK[v.status]) + (v.status === 'READY' && v.unchecked.length ? 1 : 0)
-      + (v.unchecked.some(n => n.kind === 'skill' || n.kind === 'quest') ? 2 : 0);
     const s = rank(a) - rank(b);
     const ra = rateLow(a.method), rb = rateLow(b.method);
-    // Without comparable rates, retain the authored bracket as a preference, never as an availability ban.
-    const suggested = (m: TrainingMethod) => level === undefined || ((m.suggestedFrom ?? m.from) <= level && (m.to === null || level < m.to));
     const byBracket = Number(suggested(b.method)) - Number(suggested(a.method));
     const byRate = ((ra === null || rb === null) ? byBracket : 0) || (rb ?? -1) - (ra ?? -1);
-    const preferredEntry = (m: TrainingMethod) => m.suggestedFrom !== undefined && level !== undefined && m.suggestedFrom <= level ? m.suggestedFrom : m.from;
     const byEntry = preferredEntry(b.method) - preferredEntry(a.method);
     if (a.status === 'LOCKED' || b.status === 'LOCKED') { if (s) return s; }
     // No plan trains at a loss while a free or earning method is open (owner, 2026-11-23, Members too); among losing ones the balance below decides.

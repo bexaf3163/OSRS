@@ -20,5 +20,6 @@ export function missingRequirements(p: GearPiece, lv: RequirementLevels, quests:
 }
 
 export function canWear(p: GearPiece, lv: RequirementLevels, quests?: ReadonlySet<string>): boolean {
-  return missingRequirements(p, lv, quests).length === 0;
+  const r = p.req;
+  return !r || (REQ_SKILLS.every((skill) => (r[skill] ?? 1) <= (lv[skill] ?? 1)) && (r.quests ?? []).every((quest) => quests?.has(quest)));
 }

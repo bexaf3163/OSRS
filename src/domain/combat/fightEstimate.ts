@@ -8,7 +8,7 @@ import { stepFood as foodOfStep } from '../player/foodStock';
 import { ARMOUR_SLOTS, equippedBySlot, EXTRA_SLOTS, gearData, gearPieceByName, meleeAs, openPrayer, relevantDefence, shootsOnly, SLOTS, wornBonus, type TrainStyle } from './gearAdvisor';
 import type { GearState } from '../../services/runeliteBridge';
 import type { GearPiece, Step, StepItemRequirement } from '../../types';
-import { attacksToKill, boltCounts, chainDamage, COMBAT_FOES, foeLabel, hitChance, prayedFoe, spread, swingDamage, swingsOfFight, type CombatFoe, type Range, EAT_SECONDS } from './combatEstimate';
+import { attacksToKill, boltCounts, chainDamage, foeLabel, foesNamed, hitChance, prayedFoe, spread, swingDamage, swingsOfFight, type CombatFoe, type Range, EAT_SECONDS } from './combatEstimate';
 import { THREATS } from '../../data/threats';
 import { FIGHT_MECHANICS, POTIONS, PRAYED, PROTECTIONS, type FightMechanics } from '../../data/fightMechanics';
 import { nameKey } from '../items/itemKey';
@@ -426,7 +426,7 @@ export function modelsRegeneration(step: Pick<Step, 'foes' | 'threats' | 'pacing
 const foesOf = new Map<string, CombatFoe[]>();
 function namedFoes(n: string): CombatFoe[] {
   const version = FIGHT_MECHANICS[n]?.version;
-  const all = COMBAT_FOES.filter((f) => f.name === n && (!version || f.version === version));
+  const all = foesNamed(n).filter((f) => !version || f.version === version);
   const phases = FIGHT_MECHANICS[n]?.phases;
   if (phases) return Object.entries(phases).flatMap(([form, hitpoints], i, forms) => all.filter((f) => (f.version ?? '') === form)
     .map((f) => ({ ...f, hitpoints, beyond: forms.slice(i + 1).reduce((n, [, left]) => n + left, 0) })));
@@ -550,7 +550,7 @@ export function estimateStepFights(
     const key = `${state} ${idOf(foe)} ${idOf(FIGHT_MECHANICS[foe.name])} ${casts.casts}`, known = chosen.get(key);
     if (known) return known;
     const listed = FIGHT_MECHANICS[foe.name]?.company ?? [];
-    const company = listed.flatMap((c) => COMBAT_FOES.filter((x) => x.name === c.foe && (!c.version || x.version === c.version)).slice(0, 1).map((x) => prayedFoe(x, c.prayed ?? null)));
+    const company = listed.flatMap((c) => foesNamed(c.foe).filter((x) => !c.version || x.version === c.version).slice(0, 1).map((x) => prayedFoe(x, c.prayed ?? null)));
     if (company.length !== listed.length) return []; // No numbers for one that comes first: no estimate, never a smaller fight.
     // A melee weapon the step carries is swapped in when it beats this foe faster (each Moon is weak to another hit type).
     const kits: Pick<FightInput, 'weapon' | 'spare'>[] = [...[eq.weapon?.piece ?? null, ...spares].map((weapon) => ({ weapon })), ...sparesFor(foe, levels, (name) => held(carried, name))];
