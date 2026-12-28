@@ -97393,8 +97393,8 @@
        }
       },
       {
-       "t": "Answer the riddle of Ms. Hynn Terprett. Type 10 for the age of her daughter and 0 for the fingers. Dialogue: “The wolves.” → “Bucket A (32 degrees)” → “The number of false statements here is three.”.",
-       "s": "Answer the riddle: the daughter is 10, the fingers make 0",
+       "t": "Talk to Ms. Hynn Terprett and answer her riddle. Dialogue: “The wolves.” → “Bucket A (32 degrees)” → “The number of false statements here is three.” → “Zero.”.",
+       "s": "Talk to Ms. Hynn and answer her riddle",
        "k": "pwMsHynnTerprett",
        "hl": {
         "npc": [

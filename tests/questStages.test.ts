@@ -92,6 +92,13 @@ describe('quest stages (Quest Helper)', () => {
     expect(sent.stages.some((st) => st.steps.some((l) => l.has === 'Portrait'))).toBe(true);
   });
 
+  it('the words the game picks have their place in a line', () => {
+    // A rewritten riddle line of Recruitment Drive lost them.
+    const lost = withStages.flatMap((s) => (s.questStages!.told ?? []).filter((e) => ![...s.questStages!.stages.flatMap((st) => st.do.flatMap((l) => [l.t, l.s ?? ''])), ...s.questStages!.told!.flatMap((o) => o.words)]
+      .some((text) => text.includes(e.say))).map((e) => `${s.id}: ${e.say}`));
+    expect(lost).toEqual([]);
+  });
+
   it('the payload for the plugin fits the request body limit and contains the stages', () => {
     for (const s of withStages) {
       const g = stepGuide(s);
