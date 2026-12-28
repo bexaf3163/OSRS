@@ -766,7 +766,8 @@ final class PluginPlayer
 		{
 			plugin.completion.onVarbitChanged(e.getVarbitId(), e.getValue());
 		}
-		if (e.getVarpId() == VarPlayerID.SLAYER_COUNT || e.getVarpId() == VarPlayerID.SLAYER_TARGET || e.getVarpId() == VarPlayerID.SLAYER_AREA)
+		if (e.getVarpId() == VarPlayerID.SLAYER_COUNT || e.getVarpId() == VarPlayerID.SLAYER_TARGET || e.getVarpId() == VarPlayerID.SLAYER_AREA
+			|| e.getVarpId() == VarPlayerID.ACCOUNT_CREDIT)
 		{
 			containersChanged();
 		}

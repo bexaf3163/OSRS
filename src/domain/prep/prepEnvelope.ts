@@ -197,6 +197,8 @@ export interface PlanExtras {
   detour?: Detour | null;
   transport?: RecommendedTransport | null;
   readiness?: { status: NonNullable<PrepPlanPayload['readiness']>['status']; headline: string } | null;
+  /** The game tells that the membership of a Members plan has ended. */
+  membershipOver?: boolean;
 }
 
 /** What the coins you have buy of the step's purchases now, kept in the step's own proportions (13 gold bars to 13 diamonds), so nobody counts at the exchange. */
@@ -215,7 +217,7 @@ const MAX_SUMMARY = 160;
 
 /** The preparation plan in the form the plugin draws: without the excess and within its checks. */
 export function planPayload(plan: PrepPlan, extras: PlanExtras = {}): PrepPlanPayload {
-  const { detour, transport, readiness } = extras;
+  const { detour, transport, readiness, membershipOver } = extras;
   // What the plan takes out of the bank, and what the recommended way needs from it (its runes, its tablet): framed together when the bank is open.
   const withdrawals = bankWithdrawalsOf(plan);
   for (const w of transport?.prepare?.withdraw ?? []) {
@@ -242,7 +244,7 @@ export function planPayload(plan: PrepPlan, extras: PlanExtras = {}): PrepPlanPa
     }));
   const weight = weightText(plan);
   const slots = slotsText(plan);
-  const recovery = recoveryPayload(plan);
+  const recovery = membershipOver ? { title: 'Your membership is over', steps: ['The plan still leads to quests and places for members', 'Switch it to Free in the app'] } : recoveryPayload(plan);
   const s = plan.score;
   return {
     stepId: plan.stepId,

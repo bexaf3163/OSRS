@@ -130,7 +130,7 @@ function StepPlan({ step }: { step: Step }) {
   useEffect(() => () => publishTransport(null), [step.id]);
   // The verdict of this step as the app shows it: the plugin puts it on the bank card and under the Advice tab.
   const { verdict } = useReadinessVerdict(step);
-  const payload = planPayload(plan, { detour: detourInPlan(detour, plan), transport, readiness: { status: verdict.level, headline: verdict.headline } });
+  const payload = planPayload(plan, { detour: detourInPlan(detour, plan), transport, readiness: { status: verdict.level, headline: verdict.headline }, membershipOver: mode === 'members' && gear?.member === false });
   const key = JSON.stringify(payload);
   useEffect(() => {
     setPrepPart('plan', payload);

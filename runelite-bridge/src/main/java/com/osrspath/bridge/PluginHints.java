@@ -16,6 +16,7 @@ import net.runelite.api.ItemContainer;
 import net.runelite.api.NPC;
 import net.runelite.api.NPCComposition;
 import net.runelite.api.Player;
+import net.runelite.api.WorldType;
 import net.runelite.api.gameval.SoundEffectID;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.gameval.DBTableID;
@@ -267,6 +268,9 @@ final class PluginHints
 		g.put("carriedValue", plugin.carried.value(price, ItemID.COINS) + plugin.noted.value(price, ItemID.COINS));
 		g.put("grave", graveReport(plugin.player.grave));
 		g.put("slayer", slayerReport());
+		// The days of membership read 0 until the game has sent them after the login.
+		boolean member = plugin.client.getVarpValue(VarPlayerID.ACCOUNT_CREDIT) > 0 || plugin.client.getWorldType().contains(WorldType.MEMBERS);
+		g.put("member", member || plugin.debug.tickCount - plugin.quests.loginTick > MEMBERSHIP_TICKS ? member : null);
 		g.put("bankValue", plugin.bank == null ? null : ItemCounts.sum(plugin.bank, plugin.exchange).value(price, ItemID.COINS));
 		return g;
 	}
@@ -330,6 +334,8 @@ final class PluginHints
 		g.put("items", items);
 		return g;
 	}
+
+	private static final int MEMBERSHIP_TICKS = 10;
 
 	/** From the game's own [proc,helper_slayer_current_assignment]. */
 	private static final int SLAYER_BOSSES = 98;

@@ -22,6 +22,7 @@ export const STORAGE_KEYS = {
   lastGear: 'osrs-put:last-gear',
   activeStep: 'osrs-put:active-step',
   recoveryDismissed: 'osrs-put:recovery-dismissed',
+  modeKept: 'osrs-put:mode-kept',
   skillTrack: 'osrs-put:skill-track',
   planningIntent: 'osrs-put:planning-intent',
   bankSessions: 'osrs-put:bank-sessions',

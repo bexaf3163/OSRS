@@ -38,6 +38,7 @@ import { usePlayerSummary } from '../ledger/adapters';
 import { hrefTo } from '../domain/pages/pages';
 import { usePlanningIntent } from '../state/planningIntent';
 import { BankNotice } from './BankNotice';
+import { ModeNotice } from './ModeNotice';
 
 /** The section a route belongs to: the old #/quests and #/goals hashes live inside the Journal. */
 function sectionOf(page: Page): string {
@@ -129,6 +130,7 @@ export function App() {
         <main id="main" tabIndex={-1} className="la-main">
           <UpdateBanner />
           <ProfileBanner />
+          <ModeNotice />
           <BankNotice />
           {goal.warning && <div className="plaque plaque-warning" role="alert">{goal.warning}</div>}
           {persistenceWarning && <div className="plaque plaque-warning progress-storage-warning" role="alert">{persistenceWarning} <a href={hrefTo.settings()}>Settings</a></div>}

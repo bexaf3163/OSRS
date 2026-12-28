@@ -87,6 +87,7 @@ export function parseGear(raw: unknown): GearState | null {
     ...(int(o.carriedValue) !== null ? { carriedValue: int(o.carriedValue) } : {}),
     ...(int(o.bankValue) !== null ? { bankValue: int(o.bankValue) } : {}),
   };
+  if (typeof o.member === 'boolean') g.member = o.member;
   const slayer = o.slayer as { task?: unknown; left?: unknown; area?: unknown } | null | undefined, kills = int(slayer?.left, 1);
   if (typeof slayer?.task === 'string' && kills !== null) g.slayer = { task: slayer.task, left: kills, ...(typeof slayer.area === 'string' ? { area: slayer.area } : {}) };
   const grave = o.grave as { at?: unknown; since?: unknown; items?: unknown } | null | undefined, left = gearItems(grave?.items), since = int(grave?.since);
