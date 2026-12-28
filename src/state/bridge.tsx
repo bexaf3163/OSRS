@@ -6,7 +6,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { stepById } from '../data';
 import { gateAllows } from '../domain/persistence/profiles';
-import { countsLeft } from '../domain/quests/questCursor';
+import { questValues } from '../domain/quests/questCursor';
 import { withGrave } from '../domain/travel/grave';
 import { useBridgeCore } from './bridgeCore';
 import { useCharacter } from './bridgeCharacter';
@@ -37,8 +37,8 @@ export function BridgeProvider({ children }: { children: ReactNode }) {
   const { navigate, clearNav, releaseNav, userClearedAt } = nav;
   const currentCharacter = state === 'online' && inGame && gateAllows(gate);
   const counted = useMemo(() => {
-    const step = questInstruction && stepById.get(questInstruction.stepId), left = step && countsLeft(step, c.questStates?.values?.[step.id]);
-    return left ? { ...questInstruction, left } : questInstruction;
+    const step = questInstruction && stepById.get(questInstruction.stepId), live = step && questValues(step, c.questStates?.values?.[step.id]);
+    return live && Object.keys(live).length ? { ...questInstruction, ...live } : questInstruction;
   }, [questInstruction, c.questStates]);
   const { dismissedAt, dismissSetback } = useDismissal();
   // Ironman accounts have other rules for their graves.

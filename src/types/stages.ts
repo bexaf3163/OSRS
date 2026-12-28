@@ -1,5 +1,6 @@
 // Quest stages and stage requirements.
 
+import type { StepItemRequirement } from './route';
 /** An item needed in a quest stage. */
 export interface QuestStageItem {
   name: string;
@@ -106,6 +107,12 @@ export interface QuestCount { of?: number; from: number; vars: QuestVar[]; say?:
  * A quest variable in the game (a varp or varbit, numbers from Quest Helper) and stages by its values. The plugin reads the value
  * and shows only the current stage in the "What you need" list. A quest is complete by Quest.getState, not by the value.
  */
+/**
+ * Items an NPC picks at random for each player (Mortifer's 3 of 31): each variable holds the place of one in `items`, and
+ * `said` is above 0 once they are named. They belong to stage `at`, and replace the words `say` in its lines.
+ */
+export interface QuestAsked { said: QuestVar; vars: QuestVar[]; at: number; say: string; items: StepItemRequirement[] }
+
 export interface QuestStages {
   var: ['varp' | 'varbit', number];
   stages: QuestStage[];
@@ -117,6 +124,7 @@ export interface QuestStages {
   until?: Readonly<Record<string, readonly ItemUntil[]>>;
   /** By item key: what the game itself counts of the hand-ins (Quest Helper's variables). */
   counts?: Readonly<Record<string, QuestCount>>;
+  asked?: QuestAsked;
   /** Items (keys) the quest takes in portions: how many are still due is only known from `counts`. */
   portions?: readonly string[];
   /** By foe: the last line that fights it; a foe without one is never taken as beaten. */

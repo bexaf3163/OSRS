@@ -11,6 +11,7 @@ import { doseKind } from '../domain/items/doseKind';
 import { roadFrom, tripWindow } from '../domain/prep/oneTrip';
 import { usePlanWindow } from './decision';
 import { isClosed } from '../domain/quests/next-step';
+import { questValues, withAsked } from '../domain/quests/questCursor';
 import { stepResendKey } from '../domain/combat/foodPlan';
 import { withKillEstimate } from '../domain/combat/gearAdvisor';
 import { transportWatch } from '../domain/travel/travelInput';
@@ -36,7 +37,8 @@ export function useStepSending({ activeStepId, setAdvance, liveIdentity, session
     const ahead = tripWindow(roadFrom(plan.current, step), p, step).slice(1).flatMap((s) => [
       ...preflightItems(s).map((i) => i.nameEn), ...(s.itemsRecommended ?? []).filter((i) => doseKind(i.nameEn)).map((i) => i.nameEn),
     ]);
-    const target = withKillEstimate(step, { ...p.levels, ...(live ?? {}) }, g);
+    const { asked } = questValues(step, latest.current.questStates?.values?.[step.id]);
+    const target = withKillEstimate(withAsked(step, asked), { ...p.levels, ...(live ?? {}) }, g);
     if (!supportsSnapshot(pluginProtocol.current)) {
       const ok = await syncActiveStep(target, undefined, branch, ahead);
       return epoch === sessionEpoch.current && ok;
@@ -89,7 +91,7 @@ export function useStepSending({ activeStepId, setAdvance, liveIdentity, session
 }
 
 /** The next step after a mark, a step sent again when its method or plan changes, and the choices from the pages. */
-export function useStepFollow({ steps, activeStepId, setActiveStepId, setBranchChoice, sessionEpoch, stepIntent, latest, handled }: BridgeCore, { sendStep, clearStep }: ReturnType<typeof useStepSending>) {
+export function useStepFollow({ steps, questStates, activeStepId, setActiveStepId, setBranchChoice, sessionEpoch, stepIntent, latest, handled }: BridgeCore, { sendStep, clearStep }: ReturnType<typeof useStepSending>) {
   const planWindow = usePlanWindow();
   // A step that follows a training method asks for different tools, and leads to another place, when the level (or what is carried) moves the player to
   // another method: the game gets the new list and place without a press. The first sight of a step is not a change: whoever activated it sent it.
@@ -110,7 +112,9 @@ export function useStepFollow({ steps, activeStepId, setActiveStepId, setBranchC
 
   // An adopted combat plan moves the step to another opponent and place (and back): the game gets the new target and pace line without a press. The key is
   // the plan and its phase and whether the food plan has settled, not the food figures (lib/foodPlan.ts stepResendKey).
-  const planKeyNow = shown ? stepResendKey(shown) : null;
+  // So are the items an NPC picked for this player, once the game names them.
+  const asked = shown && questValues(shown, questStates?.values?.[shown.id]).asked;
+  const planKeyNow = shown ? `${stepResendKey(shown)}${asked ? JSON.stringify(asked.map((i) => i.nameEn)) : ''}` : null;
   const sentPlan = useRef<string | null>(null);
   useEffect(() => {
     if (!shown || planKeyNow === null) { sentPlan.current = null; return; }

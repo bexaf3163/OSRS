@@ -3562,6 +3562,47 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Blue_dragon_leather"
   },
   {
+    "id": 243,
+    "nameEn": "Blue dragon scale",
+    "examine": "A large shiny scale.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Blue_dragon_scale.png",
+    "value": 50,
+    "highAlch": 30,
+    "lowAlch": 20,
+    "buyLocations": [
+      {
+        "shopName": "Durrik's Goods",
+        "location": "Deepfin Mine",
+        "owner": "Durrik",
+        "price": 125,
+        "stock": 5,
+        "members": true
+      }
+    ],
+    "freeSpawns": [
+      "Taverley Dungeon (members only)",
+      "Myths' Guild basementRequires completion of Dragon Slayer II (members only)",
+      "Isle of Souls Dungeon (members only)",
+      "Ruins of Tapoyauik - east blue dragon room (members only)",
+      "Ruins of Tapoyauik - west blue dragon room (members only)",
+      "Dragon Nest (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Spiritual ranger#Zaros",
+        "combatLevel": null,
+        "rate": "7/128"
+      },
+      {
+        "monster": "Brutal blue dragon",
+        "combatLevel": 271,
+        "rate": "4/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Blue_dragon_scale"
+  },
+  {
     "id": 1767,
     "nameEn": "Blue dye",
     "examine": "A little bottle of blue dye.",
@@ -8264,6 +8305,15 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Crossbow"
   },
   {
+    "id": 1633,
+    "nameEn": "Crushed gem",
+    "examine": "This gem is crushed and broken.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Crushed_gem.png",
+    "value": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Crushed_gem"
+  },
+  {
     "id": 6693,
     "nameEn": "Crushed nest",
     "examine": "A crushed bird's nest.",
@@ -9977,6 +10027,63 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Ecto-token"
   },
   {
+    "id": 403,
+    "nameEn": "Edible seaweed",
+    "examine": "Slightly damp seaweed.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Edible_seaweed.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "freeSpawns": [
+      "Fossil Island - beach areas (members only)",
+      "Mos Le'Harmless - islands off the north-east coast (members only)"
+    ],
+    "dropSources": [
+      {
+        "monster": "Dagannoth (Waterbirth Island)#Level 88",
+        "combatLevel": null,
+        "rate": "8/128"
+      },
+      {
+        "monster": "Rock lobster",
+        "combatLevel": 127,
+        "rate": "10/128"
+      },
+      {
+        "monster": "Kraken",
+        "combatLevel": 291,
+        "rate": "3/128"
+      },
+      {
+        "monster": "Rock Crab",
+        "combatLevel": 13,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Giant lobster",
+        "combatLevel": 45,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Sea Snake Hatchling",
+        "combatLevel": 62,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Sea Snake Young",
+        "combatLevel": 90,
+        "rate": "2/128"
+      },
+      {
+        "monster": "Giant Sea Snake",
+        "combatLevel": 149,
+        "rate": "2/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Edible_seaweed"
+  },
+  {
     "id": 21140,
     "nameEn": "Efaritay's aid",
     "examine": "Aids the user against vampyres.",
@@ -11122,6 +11229,39 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Fake_beard"
+  },
+  {
+    "id": 3367,
+    "nameEn": "Fat snail",
+    "examine": "The fat, slimy corpse of a deceased giant snail.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Fat_snail.png",
+    "value": 15,
+    "highAlch": 9,
+    "lowAlch": 6,
+    "dropSources": [
+      {
+        "monster": "Bruise Blamish Snail#Round",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Bruise Blamish Snail#Pointed",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Blood Blamish Snail#Round",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Blood Blamish Snail#Pointed",
+        "combatLevel": null,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Fat_snail"
   },
   {
     "id": 314,
@@ -16736,6 +16876,22 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Khazard_helmet"
   },
   {
+    "id": 2162,
+    "nameEn": "King worm",
+    "examine": "They're a gnome delicacy apparently.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/King_worm.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "freeSpawns": [
+      "Tree Gnome Stronghold - swamp enclosure (members only)",
+      "Taverley (members only)",
+      "Kebos Lowlands - Molch Island (members only)"
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/King_worm"
+  },
+  {
     "id": 946,
     "nameEn": "Knife",
     "examine": "A dangerous looking knife.",
@@ -17520,6 +17676,51 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Lemon"
+  },
+  {
+    "id": 2120,
+    "nameEn": "Lime",
+    "examine": "A fresh lime.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Lime.png",
+    "value": 2,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "buyLocations": [
+      {
+        "shopName": "Funch's Fine Groceries",
+        "location": "Grand Tree",
+        "owner": "Heckel Funch",
+        "price": 2,
+        "stock": 20,
+        "members": true
+      },
+      {
+        "shopName": "Grand Tree Groceries",
+        "location": "Grand Tree",
+        "owner": "Hudo",
+        "price": 2,
+        "stock": 10,
+        "members": true
+      },
+      {
+        "shopName": "Pollnivneach general store.",
+        "location": "Pollnivneach",
+        "owner": "Market seller",
+        "price": 2,
+        "stock": 5,
+        "members": true
+      },
+      {
+        "shopName": "Faustus' Fruit and Veg",
+        "location": "Aldarin",
+        "owner": "Faustus",
+        "price": 2,
+        "stock": 10,
+        "members": true
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Lime"
   },
   {
     "id": 3211,
@@ -19868,6 +20069,28 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Mort_myre_fungus"
   },
   {
+    "id": 2974,
+    "nameEn": "Mort myre pear",
+    "examine": "A pear picked from a dying bush in Mort Myre.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mort_myre_pear.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mort_myre_pear"
+  },
+  {
+    "id": 2972,
+    "nameEn": "Mort myre stem",
+    "examine": "A cutting from a budding branch.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Mort_myre_stem.png",
+    "value": 1,
+    "highAlch": 1,
+    "lowAlch": 1,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Mort_myre_stem"
+  },
+  {
     "id": 6069,
     "nameEn": "Mourner boots",
     "examine": "Comfortable leather boots.",
@@ -20283,6 +20506,59 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nature_rune"
+  },
+  {
+    "id": 1462,
+    "nameEn": "Nature talisman",
+    "examine": "A mysterious power emanates from the talisman...",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Nature_talisman.png",
+    "value": 4,
+    "highAlch": 2,
+    "lowAlch": 1,
+    "dropSources": [
+      {
+        "monster": "Catablepon",
+        "combatLevel": 68,
+        "rate": "1/2,154.67"
+      },
+      {
+        "monster": "Green dragon#Regular",
+        "combatLevel": null,
+        "rate": "1/1,092.27"
+      },
+      {
+        "monster": "Moss giant#Regular",
+        "combatLevel": null,
+        "rate": "1/1,365.33"
+      },
+      {
+        "monster": "Minotaur",
+        "combatLevel": 19,
+        "rate": "1/4,309.33"
+      },
+      {
+        "monster": "Lesser demon#Regular",
+        "combatLevel": null,
+        "rate": "1/1,365.33"
+      },
+      {
+        "monster": "Cyclops#Warriors' Guild Rooftop",
+        "combatLevel": null,
+        "rate": "1/2,133.33"
+      },
+      {
+        "monster": "Ice warrior",
+        "combatLevel": 57,
+        "rate": "1/1,820.44"
+      },
+      {
+        "monster": "Abyssal demon#Standard",
+        "combatLevel": null,
+        "rate": "1/1,028.02"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Nature_talisman"
   },
   {
     "id": 1597,
@@ -21343,6 +21619,59 @@
       "Shayzien Styles (members only)"
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Orange_dye"
+  },
+  {
+    "id": 407,
+    "nameEn": "Oyster",
+    "examine": "Maybe there are pearls inside?",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Oyster.png",
+    "value": 200,
+    "highAlch": 120,
+    "lowAlch": 80,
+    "dropSources": [
+      {
+        "monster": "Crab#Level 21",
+        "combatLevel": null,
+        "rate": "1/10"
+      },
+      {
+        "monster": "Crab#Level 23",
+        "combatLevel": null,
+        "rate": "1/10"
+      },
+      {
+        "monster": "Mudskipper",
+        "combatLevel": 30,
+        "rate": "22/128"
+      },
+      {
+        "monster": "Rock Crab",
+        "combatLevel": 13,
+        "rate": "12/128"
+      },
+      {
+        "monster": "River troll",
+        "combatLevel": 79,
+        "rate": "12/128"
+      },
+      {
+        "monster": "Giant lobster",
+        "combatLevel": 45,
+        "rate": "12/128"
+      },
+      {
+        "monster": "Ammonite Crab",
+        "combatLevel": 25,
+        "rate": "12/128"
+      },
+      {
+        "monster": "Sand Crab",
+        "combatLevel": 15,
+        "rate": "9/128"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Oyster"
   },
   {
     "id": 970,
@@ -22571,6 +22900,34 @@
     "wikiUrl": "https://oldschool.runescape.wiki/w/Prayer_potion"
   },
   {
+    "id": 6319,
+    "nameEn": "Proboscis",
+    "examine": "A giant mosquito's proboscis, aerodynamic and sharp!",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Proboscis_1.png",
+    "value": 5,
+    "highAlch": 3,
+    "lowAlch": 2,
+    "dropSources": [
+      {
+        "monster": "Mosquito swarm#Level 17",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Mosquito swarm#Level 20",
+        "combatLevel": null,
+        "rate": "Always"
+      },
+      {
+        "monster": "Large mosquito",
+        "combatLevel": 13,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Proboscis"
+  },
+  {
     "id": 7936,
     "nameEn": "Pure essence",
     "examine": "An unimbued rune of extra capability.",
@@ -23257,6 +23614,24 @@
       }
     ],
     "wikiUrl": "https://oldschool.runescape.wiki/w/Raw_beef"
+  },
+  {
+    "id": 5001,
+    "nameEn": "Raw cave eel",
+    "examine": "It's incredibly slimy.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Raw_cave_eel.png",
+    "value": 15,
+    "highAlch": 9,
+    "lowAlch": 6,
+    "dropSources": [
+      {
+        "monster": "Frogeel",
+        "combatLevel": 103,
+        "rate": "Always"
+      }
+    ],
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Raw_cave_eel"
   },
   {
     "id": 2138,
@@ -34353,6 +34728,16 @@
     "value": 10,
     "highAlch": 6,
     "wikiUrl": "https://oldschool.runescape.wiki/w/Volcanic_sulphur"
+  },
+  {
+    "id": 1532,
+    "nameEn": "Volencia moss",
+    "examine": "This herb is Volencia Moss.",
+    "members": true,
+    "iconUrl": "https://oldschool.runescape.wiki/images/Volencia_moss.png",
+    "value": 5,
+    "highAlch": 3,
+    "wikiUrl": "https://oldschool.runescape.wiki/w/Volencia_moss"
   },
   {
     "id": 9636,

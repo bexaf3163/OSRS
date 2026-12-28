@@ -6,6 +6,16 @@ import { countedText, cursorFromValues, parseQuestInstruction, questManualProof,
 import { instructionSubStep } from './subStep';
 
 describe('shared validated quest cursor', () => {
+  it('names the items an NPC picked for this player', () => {
+    // Fairytale I sent the player to a list of 31 items on the Wiki; the game keeps which 3 Mortifer named.
+    const step = stepById.get('S9-02')!, at = (...values: number[]) => stepAtQuestCursor(step, cursorFromValues(step, values));
+    const names = (s: typeof step) => s.itemsRequired!.map((i) => i.nameEn);
+    expect(names(at(60, 99, 5, 6, 7)).slice(-3)).toEqual(['Avantoe', 'Irit leaf', 'Blue dragon scale']);
+    expect(instructionSubStep(step, cursorFromValues(step, [60, 99, 5, 6, 7]))!.title).toContain('Avantoe, Irit leaf and Blue dragon scale');
+    expect(at(60, 99, 5, 6, 7).questStages!.stages.find((s) => s.at === 60)!.items!.map((i) => i.name)).toContain('Irit leaf');
+    // Not named yet, an older plugin's values, and handed in.
+    for (const now of [at(60, 0, 0, 0, 0), at(60), at(70, 99, 5, 6, 7)]) expect(names(now)).not.toContain('Avantoe');
+  });
   it('rejects malformed, peeking and nonexistent authored stages or lines', () => {
     const step = stepById.get('S3-04')!, cursor = { stepId: step.id, stageAt: 40, lineIndex: 0, peeking: false };
     expect(validatedQuestCursor(step, cursor)).toEqual(cursor);

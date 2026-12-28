@@ -1,4 +1,4 @@
-import type { QuestStages, QuestVar, Step } from '../../types';
+import type { QuestStages, QuestVar, Step, StepItemRequirement } from '../../types';
 import type { GearItem } from '../../services/runeliteBridge';
 import { nameKey } from '../items/itemKey';
 import { entryFoodStep } from './loadoutPhase';
@@ -8,10 +8,40 @@ export interface QuestInstruction {
   stepId: string; stageAt: number; lineIndex: number; peeking: boolean;
   /** What the quest still takes of the items it counts itself (QuestStages.counts). */
   left?: Readonly<Record<string, number>>;
+  /** The items picked for this player (QuestStages.asked). */
+  asked?: readonly StepItemRequirement[];
 }
 
 /** What the plugin reads of a started quest: its stage, then what its counts go by. */
-export const questVars = ({ var: [kind, id], counts }: QuestStages): QuestVar[] => [{ [kind]: id }, ...Object.values(counts ?? {}).flatMap((count) => count.vars)];
+export const questVars = ({ var: [kind, id], counts, asked }: QuestStages): QuestVar[] =>
+  [{ [kind]: id }, ...Object.values(counts ?? {}).flatMap((count) => count.vars), ...(asked ? [asked.said, ...asked.vars] : [])];
+
+/** What the plugin's values of questVars tell beside the stage. */
+export const questValues = (step: Step, values: readonly number[] | undefined): Pick<QuestInstruction, 'left' | 'asked'> => {
+  const left = countsLeft(step, values), asked = itemsAsked(step, values);
+  return { ...(left ? { left } : {}), ...(asked ? { asked } : {}) };
+};
+
+function itemsAsked(step: Step, values: readonly number[] | undefined): QuestInstruction['asked'] {
+  const asked = step.questStages?.asked;
+  if (!asked || values?.length !== questVars(step.questStages!).length) return undefined;
+  const [said, ...places] = values.slice(-asked.vars.length - 1);
+  return said! > 0 ? places.flatMap((place) => asked.items[place] ?? []) : undefined;
+}
+
+/** The step with the items picked for this player, in its list, its stage and its lines. */
+export function withAsked(step: Step, items: QuestInstruction['asked']): Step {
+  const { asked, stages } = step.questStages ?? {};
+  if (!asked || !items?.length) return step;
+  const names = items.map((item) => item.nameEn), text = (t: string) => t.replace(asked.say, `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
+  return {
+    ...step, itemsRequired: [...(step.itemsRequired ?? []), ...items],
+    questStages: { ...step.questStages!, stages: stages!.map((stage) => (stage.at !== asked.at ? stage : {
+      ...stage, items: [...(stage.items ?? []), ...items.map((item) => ({ name: item.nameEn, id: item.wikiItemId, where: item.howToGet }))],
+      do: stage.do.map((line) => ({ ...line, t: text(line.t), ...(line.s ? { s: text(line.s) } : {}) })),
+    })) },
+  };
+}
 
 /** What the quest still takes of its counted items, by the plugin's values of questVars. */
 export function countsLeft(step: Step, values: readonly number[] | undefined): QuestInstruction['left'] {
@@ -51,7 +81,7 @@ export function countedText(text: string, step: Step, left: QuestInstruction['le
 /** A started quest that the game does not follow now: the first line of the stage its variable tells. */
 export function cursorFromValues(step: Step, values: readonly number[] | undefined): QuestInstruction | null {
   const stage = values?.length ? step.questStages?.stages.filter((s) => s.at <= values[0]).sort((a, b) => b.at - a.at)[0] : undefined;
-  return stage ? validatedQuestCursor(step, { stepId: step.id, stageAt: stage.at, lineIndex: 0, peeking: false, left: countsLeft(step, values) }) : null;
+  return stage ? validatedQuestCursor(step, { stepId: step.id, stageAt: stage.at, lineIndex: 0, peeking: false, ...questValues(step, values) }) : null;
 }
 
 export function parseQuestInstruction(raw: unknown): QuestInstruction | null {
@@ -66,7 +96,7 @@ export function parseQuestInstruction(raw: unknown): QuestInstruction | null {
 export function validatedQuestCursor(step: Step, raw: unknown): QuestInstruction | null {
   const cursor = parseQuestInstruction(raw);
   return cursor && !cursor.peeking && cursor.stepId === step.id
-    && step.questStages?.stages.find(stage => stage.at === cursor.stageAt)?.do[cursor.lineIndex] ? { ...cursor, left: (raw as QuestInstruction).left } : null;
+    && step.questStages?.stages.find(stage => stage.at === cursor.stageAt)?.do[cursor.lineIndex] ? { ...cursor, left: (raw as QuestInstruction).left, asked: (raw as QuestInstruction).asked } : null;
 }
 
 /** Branch-local proof only: a later numeric stage in another branch proves nothing about a partner or other manual requirement. */
@@ -81,7 +111,7 @@ export function questManualProof(step: Step, requirement: string, cursor: QuestI
 /** Inherit current-line entry guards and consumed-item scoping without modifying authored IDs or the saved walkthrough. */
 export function stepAtQuestCursor(step: Step, cursor: QuestInstruction | null): Step {
   if (!validatedQuestCursor(step, cursor)) return step;
-  const entry = entryFoodStep(step, cursor), scope = stageScope(entry, cursor);
+  const entry = entryFoodStep(withAsked(step, cursor!.asked), cursor), scope = stageScope(entry, cursor);
   const stillNeeded = (foe: string) => {
     const declarations = step.questStages!.encounters?.filter(encounter => encounter.foe === foe);
     if (!declarations?.length) {

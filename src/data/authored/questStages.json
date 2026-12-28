@@ -24199,6 +24199,39 @@
      ]
     }
    ],
+   "asked": {"said": {"varbit": 2543}, "vars": [{"varbit": 1804}, {"varbit": 1805}, {"varbit": 1806}], "at": 60, "say": "the 3 items Mortifer named", "items": [
+     {"nameEn": "White berries", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 239, "iconUrl": "https://oldschool.runescape.wiki/images/White_berries.png"},
+     {"nameEn": "Mort myre pear", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 2974, "iconUrl": "https://oldschool.runescape.wiki/images/Mort_myre_pear.png"},
+     {"nameEn": "Mort myre stem", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 2972, "iconUrl": "https://oldschool.runescape.wiki/images/Mort_myre_stem.png"},
+     {"nameEn": "Mort myre fungus", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 2970, "iconUrl": "https://oldschool.runescape.wiki/images/Mort_myre_fungus.png"},
+     {"nameEn": "Nature talisman", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 1462, "iconUrl": "https://oldschool.runescape.wiki/images/Nature_talisman.png"},
+     {"nameEn": "Avantoe", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 261, "iconUrl": "https://oldschool.runescape.wiki/images/Avantoe.png"},
+     {"nameEn": "Irit leaf", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 259, "iconUrl": "https://oldschool.runescape.wiki/images/Irit_leaf.png"},
+     {"nameEn": "Blue dragon scale", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 243, "iconUrl": "https://oldschool.runescape.wiki/images/Blue_dragon_scale.png"},
+     {"nameEn": "Proboscis", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 6319, "iconUrl": "https://oldschool.runescape.wiki/images/Proboscis.png"},
+     {"nameEn": "Jangerberries", "amount": 1, "howToGet": "Buy on the Grand Exchange. Ghasts in Mort Myre rot it: carry a filled druid pouch.", "wikiItemId": 247, "iconUrl": "https://oldschool.runescape.wiki/images/Jangerberries.png"},
+     {"nameEn": "Potato cactus", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 3138, "iconUrl": "https://oldschool.runescape.wiki/images/Potato_cactus.png"},
+     {"nameEn": "Crushed gem", "amount": 1, "howToGet": "Take a chisel and buy uncut opals on the Grand Exchange (jades or red topazes work too). Cut them until one is crushed.", "wikiItemId": 1633, "iconUrl": "https://oldschool.runescape.wiki/images/Crushed_gem.png"},
+     {"nameEn": "Snapdragon", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 3000, "iconUrl": "https://oldschool.runescape.wiki/images/Snapdragon.png"},
+     {"nameEn": "Supercompost", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 6034, "iconUrl": "https://oldschool.runescape.wiki/images/Supercompost.png"},
+     {"nameEn": "Volencia moss", "amount": 1, "howToGet": "Search the rocks at the Karamja Jungle Mine for the grimy herb and clean it (Herblore 3). Jungle Potion must have reached this herb.", "wikiItemId": 1532, "iconUrl": "https://oldschool.runescape.wiki/images/Volencia_moss.png"},
+     {"nameEn": "Babydragon bones", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 534, "iconUrl": "https://oldschool.runescape.wiki/images/Babydragon_bones.png"},
+     {"nameEn": "Uncut diamond", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 1617, "iconUrl": "https://oldschool.runescape.wiki/images/Uncut_diamond.png"},
+     {"nameEn": "Raw cave eel", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 5001, "iconUrl": "https://oldschool.runescape.wiki/images/Raw_cave_eel.png"},
+     {"nameEn": "Edible seaweed", "amount": 1, "howToGet": "Buy on the Grand Exchange. Ghasts in Mort Myre rot it: carry a filled druid pouch.", "wikiItemId": 403, "iconUrl": "https://oldschool.runescape.wiki/images/Edible_seaweed.png"},
+     {"nameEn": "Oyster", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 407, "iconUrl": "https://oldschool.runescape.wiki/images/Oyster.png"},
+     {"nameEn": "Charcoal", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 973, "iconUrl": "https://oldschool.runescape.wiki/images/Charcoal.png"},
+     {"nameEn": "Red vine worm", "amount": 1, "howToGet": "Take a spade and dig in the vines of McGrubor's Wood, west of Seers' Village. The guard dogs there attack.", "wikiItemId": 25, "iconUrl": "https://oldschool.runescape.wiki/images/Red_vine_worm.png"},
+     {"nameEn": "Fat snail", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 3367, "iconUrl": "https://oldschool.runescape.wiki/images/Fat_snail.png"},
+     {"nameEn": "Red spiders' eggs", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 223, "iconUrl": "https://oldschool.runescape.wiki/images/Red_spiders%27_eggs.png"},
+     {"nameEn": "Raw slimy eel", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 3379, "iconUrl": "https://oldschool.runescape.wiki/images/Raw_slimy_eel.png"},
+     {"nameEn": "Grapes", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 1987, "iconUrl": "https://oldschool.runescape.wiki/images/Grapes.png"},
+     {"nameEn": "Uncut ruby", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 1619, "iconUrl": "https://oldschool.runescape.wiki/images/Uncut_ruby.png"},
+     {"nameEn": "Jogre bones", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 3125, "iconUrl": "https://oldschool.runescape.wiki/images/Jogre_bones.png"},
+     {"nameEn": "King worm", "amount": 1, "howToGet": "Buy on the Grand Exchange. Ghasts in Mort Myre rot it: carry a filled druid pouch.", "wikiItemId": 2162, "iconUrl": "https://oldschool.runescape.wiki/images/King_worm.png"},
+     {"nameEn": "Snape grass", "amount": 1, "howToGet": "Buy on the Grand Exchange.", "wikiItemId": 231, "iconUrl": "https://oldschool.runescape.wiki/images/Snape_grass.png"},
+     {"nameEn": "Lime", "amount": 1, "howToGet": "Buy on the Grand Exchange. Ghasts in Mort Myre rot it: carry a filled druid pouch.", "wikiItemId": 2120, "iconUrl": "https://oldschool.runescape.wiki/images/Lime.png"}
+    ]},
    "stages": [
     {
      "at": 0,
@@ -24415,8 +24448,8 @@
      "at": 60,
      "do": [
       {
-       "t": "Get the 3 items Mortifer named, which your quest journal lists: 3 in a row from the list of 31 on the Wiki page. Crushed gem, Volencia moss and Red vine worm are not on the exchange. Then enter the Grotto in south Mort Myre.",
-       "s": "Get what Mortifer named, then enter the Grotto (south Mort Myre)",
+       "t": "Take the 3 items Mortifer named to the Grotto in south Mort Myre. Your quest journal lists them, and the exchange sells all but Crushed gem, Volencia moss and Red vine worm.",
+       "s": "Take the 3 items Mortifer named to the Grotto (south Mort Myre)",
        "at": [
         3440,
         3337,

@@ -463,10 +463,13 @@ it.runIf(fightMode).each(fightQuests.map((q) => [q.id, q] as const))('%s is plan
 const stageMode = process.env.STAGES as GameMode | undefined;
 const halfDone = questCatalogue.filter((q) => stageMode === 'members' || !q.members).flatMap((q) => q.stepIds.slice(-1).flatMap((id) => {
   const ats = stepById.get(id)!.questStages?.stages.map((stage) => stage.at).filter((at) => at > 0).sort((a, b) => a - b) ?? [];
-  return [...new Set([ats[ats.length >> 1], ats.at(-1)])].flatMap((at) => (at === undefined ? [] : [[q.id, at, id, q] as const]));
+  return [...new Set([ats[ats.length >> 1], ats.at(-1), stepById.get(id)!.questStages?.asked?.at])].flatMap((at) => (at === undefined ? [] : [[q.id, at, id, q] as const]));
 }));
 it.runIf(stageMode).each(halfDone)('%s goes on from stage %i', (id, at, stepId, quest) => {
   const level = Number(process.env.LEVEL) || 80, step = stepById.get(stepId)!, read = questVars(step.questStages!).map(({ varbit, said }, i) => (!i ? at : varbit ? 0 : said ? 9 : at));
+  // Of the items an NPC picks, those the exchange does not sell.
+  const { asked } = step.questStages!, rare = asked?.items.flatMap((it, i) => (it.howToGet.startsWith('Buy') ? [] : [i])) ?? [];
+  if (asked) read.splice(-asked.vars.length - 1, Infinity, 1, ...rare.slice(0, asked.vars.length));
   // A started quest had the combat level that starting takes.
   const own = quest.requirements.skills, fit = Math.max(level, (own.combat ?? 0) - 10);
   const levels = Object.fromEntries((stageMode === 'members' ? SKILL_NAMES : F2P_SKILLS).map((s) => [s, Math.max(fit, own[s] ?? 1)]));

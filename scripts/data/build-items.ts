@@ -100,6 +100,9 @@ for (const r of processing.recipes) for (const name of [...(r.tools ?? []), ...r
 // What a Slayer monster cannot be fought without; the other names of a row only count when the player has them.
 const slayer = JSON.parse(readFileSync(`${root}scripts/data/slayer.defs.json`, 'utf8')) as Record<'places' | 'tasks', Record<string, { items?: string[][] }>>;
 for (const v of [slayer.places, slayer.tasks].flatMap(Object.values)) for (const [name] of v.items ?? []) wanted.add(name);
+// The items an NPC picks at random (Mortifer's 3 of 31).
+const quests = Object.values((JSON.parse(readFileSync(`${root}src/data/authored/questStages.json`, 'utf8')) as { quests: Record<string, { asked?: { items: { nameEn: string }[] } }> }).quests);
+for (const q of quests) for (const it of q.asked?.items ?? []) wanted.add(it.nameEn);
 // Advised melee gear sold only in a shop (Barrows gloves): without its shop row the planner cannot price or time the purchase.
 const shopGear = (JSON.parse(readFileSync(`${root}src/data/generated/gear.json`, 'utf8')) as { items: { name: string; kind: string; tradeable: boolean; shops?: { price: number }[] }[] }).items
   .filter((g) => !g.tradeable && g.shops && !['quest', 'tool'].includes(g.kind));

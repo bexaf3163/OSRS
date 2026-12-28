@@ -130,8 +130,8 @@ export function useBridgeCore() {
 
   // The event handler outlives a render — it takes fresh data from refs.
   const qp = questPoints ?? routeQp;
-  const latest = useRef({ progress, steps, setStep, setRunReady, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone });
-  latest.current = { progress, steps, setStep, setRunReady, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone };
+  const latest = useRef({ progress, steps, setStep, setRunReady, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone, questStates });
+  latest.current = { progress, steps, setStep, setRunReady, activeStepId, branchChoice, notify, stats, gear, gate, mode, qp, questsDone, questStates };
   /** Already handled auto-marks: one event does not mark a step twice and does not move the route twice. */
   const handled = useRef(new Set<string>());
   return {
