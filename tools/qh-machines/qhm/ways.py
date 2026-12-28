@@ -20,12 +20,12 @@ LINES = {
 }
 
 
-# Items on the ground that Quest Helper names in another class or by a condition.
+# Items on the ground that Quest Helper names in another class or by a condition, 24 at most.
 LOOT = {
     ('S3-05', 'pickupTwoCrossbows'): '767',
     ('S3-05', 'pickupIntelReport'): '761',
     ('S9-112', 'pickupBone'): '7824 7821 7815 7818 7812 7908 7854 7827',
-    ('S9-117', 'pickupBone'): '7833 7890 7893 7866 7881 7863 7836 7869 7905 7914 7860 7902 7911 7887 7875 7851 7845 7839 7884 7896 7899 7857 7872 7878 7830 7842 7848',
+    ('S9-117', 'pickupBone'): '7833 7890 7893 7866 7881 7863 7836 7869 7905 7914 7860 7902 7911 7887 7875 7851 7845 7839 7884 7896 7899 7857 7872 7878',
 }
 
 USES = re.compile(r'(Use|Give|Put|Place|Pour|Wear|Equip|Read|Show|Add|Light|Drink|Eat|Hand|Dig|Bring|Return|Take) ')
