@@ -201,7 +201,7 @@ final class PluginSnapshot
 		{
 			return Collections.emptyList();
 		}
-		return h.visible(me.getName(), bagIds, System.currentTimeMillis(), appSeenAt);
+		return h.visible(OtherSave.nameOf(me), bagIds, System.currentTimeMillis(), appSeenAt);
 	}
 
 	/**
@@ -216,13 +216,13 @@ final class PluginSnapshot
 		{
 			return null;
 		}
-		return h.hudLine(me.getName(), System.currentTimeMillis(), appSeenAt);
+		return h.hudLine(OtherSave.nameOf(me), System.currentTimeMillis(), appSeenAt);
 	}
 
 	private String playerName()
 	{
 		Player me = plugin.client.getLocalPlayer();
-		return me == null ? null : me.getName();
+		return me == null ? null : OtherSave.nameOf(me);
 	}
 
 	List<RunHint> runs()

@@ -263,7 +263,7 @@ final class PluginTick
 			return;
 		}
 		boolean share = plugin.config.shareStats();
-		String name = share ? me.getName() : null;
+		String name = share ? OtherSave.nameOf(me) : null;
 		if (!Objects.equals(name, plugin.playerSent))
 		{
 			plugin.scripts.clear();

@@ -377,6 +377,7 @@ final class PluginHighlights
 		if (state == GameState.LOGGED_IN)
 		{
 			plugin.quests.loginTick = plugin.debug.tickCount;
+			OtherSave.read(plugin.client);
 			// A Dragon pickaxe or axe is a members item: on a free world it does not stand in for the tool the step names.
 			ItemCounts.setMembersWorld(plugin.client.getWorldType().contains(net.runelite.api.WorldType.MEMBERS));
 			ItemCounts.setLevels(plugin.client.getRealSkillLevel(Skill.MINING), plugin.client.getRealSkillLevel(Skill.WOODCUTTING), plugin.client.getRealSkillLevel(Skill.HITPOINTS));
