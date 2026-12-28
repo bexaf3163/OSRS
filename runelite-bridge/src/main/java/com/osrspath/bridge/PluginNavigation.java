@@ -211,6 +211,14 @@ final class PluginNavigation
 		return plugin.near && bend == null;
 	}
 
+	/** The skill for the lamp in the bag, otherwise the one the quest's last line names for its reward. */
+	private int[] rewardSkill()
+	{
+		TargetStages.StageLine l = cardLine();
+		return plugin.snapshot.cleanupLines().stream().filter(c -> "use".equals(c.getAction())).map(c -> LampWindow.button(c.getWhy())).filter(java.util.Objects::nonNull)
+			.findFirst().orElseGet(() -> l == null ? null : LampWindow.button(l.getT()));
+	}
+
 	List<int[]> getButtons()
 	{
 		if (windowMoved)
@@ -223,6 +231,11 @@ final class PluginNavigation
 			List<int[]> shown = new ArrayList<>(puzzle == null ? lineButtons : puzzle.buttons(window));
 			shown.addAll(travel == null ? java.util.Collections.emptyList() : travel.buttons(window));
 			shown.addAll(work == null ? java.util.Collections.emptyList() : work.buttons(window));
+			int[] skill = plugin.client.getWidget(InterfaceID.Xpreward.UNIVERSE) == null ? null : rewardSkill();
+			if (skill != null)
+			{
+				shown.add(skill);
+			}
 			buttons = shown;
 		}
 		return buttons;
