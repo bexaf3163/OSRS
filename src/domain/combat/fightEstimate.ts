@@ -267,7 +267,8 @@ export const fightWork = (e: FightEstimate) => (e.cannot ? Infinity : e.seconds.
 /** A spell cast in the foe's reach: in the worn armour, or without the pieces that lower the magic attack bonus. */
 function rollFight(input: FightInput): FightEstimate | null {
   const worn = rollIn(input, false), bare = FIGHT_MECHANICS[input.foe.name]?.spell || input.spare?.spell ? rollIn(input, true) : null;
-  return worn && bare && fightWork(bare) < fightWork(worn) ? bare : worn;
+  // In a full metal kit no spell lands, so only the way without it has numbers (Mage Arena II had none at all).
+  return bare && (!worn || fightWork(bare) < fightWork(worn)) ? bare : worn;
 }
 
 function rollIn(input: FightInput, strip: boolean): FightEstimate | null {

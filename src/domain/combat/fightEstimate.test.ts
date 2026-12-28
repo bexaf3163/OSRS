@@ -86,6 +86,14 @@ describe('one quest fight with your kit', () => {
     expect(fightLine(last)).toMatch(/casts of the bolt spell of her colour .* you take about \d+ damage/);
   });
 
+  it('a full metal kit that no spell gets through is taken off for the casting (Mage Arena II)', () => {
+    const kit = Object.entries({ head: 'Adamant full helm', boots: 'Rune boots', shield: 'Neitiznot shield', body: 'Rune platebody', legs: 'Rune platelegs', weapon: 'Rune mace' }).map(([slot, name]) => ({ id: gearPieceByName(name)!.id, name, slot }));
+    const fights = estimateStepFights(allSteps.find((s) => s.title === 'Mage Arena II')!, { attack: 51, strength: 61, defence: 65, ranged: 70, prayer: 50, magic: 75, hitpoints: 63 },
+      { equipment: kit, inventory: [], coins: null, bankCoins: null });
+    expect(fights).toHaveLength(3);
+    expect(fights[0].assumed).toContain('the worn pieces that lower the magic attack bonus are taken off for the casting');
+  });
+
   it('a fight from a distance is shot with the bow the Ranged level allows, whatever is worn (Monkey Madness I)', () => {
     const base = { attack: 42, strength: 31, defence: 24, hitpoints: 20, prayer: 43, magic: 40 }, gear: GearState = { equipment: [{ id: id('Mithril scimitar'), name: 'Mithril scimitar', slot: 'weapon' }], inventory: [], coins: null, bankCoins: null };
     const at = (ranged: number) => {
