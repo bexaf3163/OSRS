@@ -57,8 +57,9 @@ def others(step, hl):
 
 
 def used(step):
-    """The numbers of the items that the step uses from the bag, as Quest Helper frames them."""
-    return ' '.join(map(str, list(dict.fromkeys(i for r in getattr(step, 'items', []) if r['o'] == 'item' and r.use for i in r['ids'][:12]))[:24]))
+    """The numbers of the items that the step uses from the bag, as Quest Helper frames them; else the one it draws over the target."""
+    ids = list(dict.fromkeys(i for r in getattr(step, 'items', []) if r['o'] == 'item' and r.use for i in r['ids'][:12]))
+    return ' '.join(map(str, ids[:24] or ([step.icon] if hasattr(step, 'icon') else [])))
 
 
 def answers(step, line):

@@ -17,7 +17,7 @@ import type { RecommendedTransport } from '../travel/transport';
 import type { CleanupHintPayload } from './cleanupHint';
 import type { FundingHintPayload } from '../economy/fundingHint';
 import { makeWindow } from '../travel/windows';
-import { workClicks, type Work, type WorkClicks } from '../economy/funding/work';
+import type { Work, WorkClicks } from '../economy/funding/work';
 import { items as itemData, stepTitle } from '../../data';
 import { nameKey } from '../items/itemKey';
 import { clipText, hoursText } from '../text/format';
@@ -131,7 +131,7 @@ export function firstAction(action: CandidateAction | undefined, stepId: string 
   const made = method?.family === 'production' || method?.family === 'processing' ? (method.outputs ?? []).map((o) => o.item.name).filter((n) => n !== 'Coins') : [];
   // "Spade, Rake in your bag": what is fetched lies there on the ground, unless someone gives it.
   const fetched = action.kind === 'GATHER' ? action.completionEvidence[0]?.predicate?.match(/^(.+) in your bag$/)?.[1]?.split(', ').slice(0, 8) : undefined;
-  const clicks = fetched ? { ...method?.clicks, loot: fetched } : workClicks(method);
+  const clicks = fetched ? { ...method?.clicks, loot: fetched } : method?.clicks;
   return { stepId, ...(made.length ? { window: makeWindow(made.join('|')) } : {}), ...(clicks ? { clicks } : {}), ...(method ? { steps: method.guide.slice(0, MAX_FIRST_STEPS).map((g) => clipText(g.text)) } : {}), ...(why ? { why: clipText(why) } : {}), ...(to ? { place: { label: clipText(to.label ?? action.title.split(': ').at(-1)!), x: to.x, y: to.y, plane: to.plane ?? 0 } } : {}) };
 }
 

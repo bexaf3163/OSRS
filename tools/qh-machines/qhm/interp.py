@@ -1241,6 +1241,9 @@ class Interp:
             kind = 's' if 'Safe' in name else 'd' if 'HEADICONS_PK' in str(getattr(args[-1], 'what', '')) else 't'
             st.marks = getattr(st, 'marks', []) + [(kind, a) for a in flat(args) if isinstance(a, WP)]
             return st
+        if name == 'addIcon' and args and isinstance(args[0], int):
+            st.icon = args[0]
+            return st
         if name in ('addAlternateNpcs', 'addAlternateObjects'):
             st.alt = getattr(st, 'alt', []) + [a for a in flat(args) if isinstance(a, int)]
             return st

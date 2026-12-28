@@ -2,7 +2,7 @@ import { methodById } from './methods';
 import { GRAND_EXCHANGE } from './plan';
 import type { Flow, FundingMethod, Place } from './types';
 
-export type Work = Pick<FundingMethod, 'guide' | 'clicks'> & Partial<Pick<FundingMethod, 'family' | 'inputs' | 'outputs'>> & { spot?: Place };
+export type Work = Pick<FundingMethod, 'guide'> & { clicks?: WorkClicks } & Partial<Pick<FundingMethod, 'family' | 'inputs' | 'outputs'>> & { spot?: Place };
 /** Coins the planner finds outside the catalogue (planning/earn.ts), by their source. */
 const OTHER_WORK: Record<string, Work> = {
   grave: { guide: [
@@ -31,4 +31,7 @@ export function workClicks(work: Work | undefined): WorkClicks | undefined {
 }
 
 /** How a planned action earns its coins: a money method's source is `funding:<method>`. */
-export const methodOf = (sourceIds: readonly string[] = []): Work | undefined => OTHER_WORK[sourceIds[0]] ?? methodById(sourceIds.find((id) => id.startsWith('funding:'))?.slice(8) ?? '');
+export function methodOf(sourceIds: readonly string[] = []): Work | undefined {
+  const work: Work | undefined = OTHER_WORK[sourceIds[0]] ?? methodById(sourceIds.find((id) => id.startsWith('funding:'))?.slice(8) ?? '');
+  return work && { ...work, clicks: workClicks(work) };
+}
