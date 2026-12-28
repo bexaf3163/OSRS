@@ -10,6 +10,7 @@ import { adviseTraining, methodsFor, personalize, priceKeyOf, trainingItemScope,
 import { pickTraining } from './methodPick';
 import { atExchange } from './toolUpgrade';
 import { netCoinsPerHour, practicalRate } from './trainingGoal';
+import { withJob } from './job';
 import { withTrainingMethod } from './methodStep';
 import { slayerTitle, withSlayerTask } from './slayerTask';
 import { scopedMemo, scopedRateKeyOf, type Market } from './methodRates';
@@ -29,9 +30,10 @@ export function trackedTraining(tracked: TrackedSkill | null, observed: PlayerSt
   const key = [JSON.stringify(tracked), scopedRateKeyOf(observed, trainingItemScope(tracked.skill)), observed.connected ? 1 : 0, mode,
     priceKeyOf(market.prices), market.restriction ?? '-', xp ? JSON.stringify(xp) : '-', atExchange(observed)].join('|');
   const out = scopedMemo(tracks, key, observed, `${tracked.skill} followed`, () => trackedTrainingFresh(tracked, observed, mode, market, xp), 2_000);
-  // Outside the memo: the task changes no rate.
-  return out && observed.slayer && out.advice?.best?.method.id.startsWith('sl-')
-    ? { ...out, step: withSlayerTask(out.step, observed.slayer, observed, market), task: slayerTitle(observed.slayer) } : out;
+  // Outside the memo: what the game assigns changes no rate.
+  if (out && observed.slayer && out.advice?.best?.method.id.startsWith('sl-')) return { ...out, step: withSlayerTask(out.step, observed.slayer, observed, market), task: slayerTitle(observed.slayer) };
+  const step = out && withJob(out.step, observed.read);
+  return !out || step === out.step ? out : { ...out, step: step! };
 }
 function trackedTrainingFresh(tracked: TrackedSkill, observed: PlayerState, mode: GameMode,
   market: Market, xp?: Readonly<Record<string, number>>): TrackedTraining | null {

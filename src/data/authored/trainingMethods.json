@@ -1,5 +1,38 @@
 {
   "source": "OSRS Wiki: the pages \"Free-to-play/Pay-to-play <Skill> training\" (checked 2026-10-03) and the \"Training plan\" tables of this guide. The speed (xph) is a wiki guideline and depends on your level, inventory and axe/pickaxe; it is not part of the time calculations: time is computed only from the player's own measurements. XP per action (xpa) are exact in-game values.",
+  "jobs": {
+    "artefacts": {
+      "url": "https://oldschool.runescape.wiki/w/Stealing_artefacts",
+      "read": {"varbit": 4903},
+      "at": {
+        "1": {"label": "Northern house", "x": 1768, "y": 3751, "objects": ["Drawers"], "how": "Pick the lock of the drawers on the ground floor, then walk back to Captain Khaled: a teleport removes the artefact."},
+        "2": {"label": "South-eastern house", "x": 1774, "y": 3733, "objects": ["Drawers"], "how": "Climb the ladder and pick the lock of the drawers upstairs, then walk back to Captain Khaled: a teleport removes the artefact."},
+        "3": {"label": "Southern house", "x": 1764, "y": 3732, "objects": ["Drawers"], "how": "Climb the ladder and pick the lock of the drawers upstairs, then walk back to Captain Khaled: a teleport removes the artefact."},
+        "4": {"label": "South-western house", "x": 1749, "y": 3734, "objects": ["Drawers"], "how": "Climb the ladder and pick the lock of the drawers upstairs, then walk back to Captain Khaled: a teleport removes the artefact."},
+        "5": {"label": "Western house", "x": 1750, "y": 3750, "objects": ["Drawers"], "how": "Climb the ladder and pick the lock of the drawers upstairs, then walk back to Captain Khaled: a teleport removes the artefact."},
+        "6": {"label": "North-western house", "x": 1749, "y": 3758, "objects": ["Drawers"], "how": "Climb the ladder and pick the lock of the drawers upstairs, then walk back to Captain Khaled: a teleport removes the artefact."},
+        "8": {"label": "Captain Khaled", "x": 1845, "y": 3752, "npcs": ["Captain Khaled"], "how": "Bring him the artefact on foot."}
+      }
+    },
+    "mahogany-homes": {
+      "url": "https://oldschool.runescape.wiki/w/Mahogany_Homes",
+      "read": {"said": "Go see ", "until": "You have completed"},
+      "at": {
+        "Jess": {"label": "Jess: East Ardougne, upstairs south of the church", "x": 2622, "y": 3293, "npcs": ["Jess"], "how": "Repair and build what the house needs, then talk to Jess."},
+        "Noella": {"label": "Noella: East Ardougne, north of the market", "x": 2659, "y": 3322, "npcs": ["Noella"], "how": "Repair and build what the house needs, then talk to Noella."},
+        "Ross": {"label": "Ross: East Ardougne, north of the church", "x": 2614, "y": 3317, "npcs": ["Ross"], "how": "Repair and build what the house needs, then talk to Ross."},
+        "Larry": {"label": "Larry: Falador, north of the fountain", "x": 3038, "y": 3365, "npcs": ["Larry"], "how": "Repair and build what the house needs, then talk to Larry."},
+        "Norman": {"label": "Norman: Falador, south of the fountain", "x": 3038, "y": 3344, "npcs": ["Norman"], "how": "Repair and build what the house needs, then talk to Norman."},
+        "Tau": {"label": "Tau: Falador, south-east of the fountain", "x": 3047, "y": 3345, "npcs": ["Tau"], "how": "Repair and build what the house needs, then talk to Tau."},
+        "Barbara": {"label": "Barbara: Hosidius, south near the mill", "x": 1750, "y": 3535, "npcs": ["Barbara"], "how": "Repair and build what the house needs, then talk to Barbara."},
+        "Leela": {"label": "Leela: Hosidius, east of the market", "x": 1785, "y": 3592, "npcs": ["Leela"], "how": "Repair and build what the house needs, then talk to Leela."},
+        "Mariah": {"label": "Mariah: Hosidius, west of the estate agent", "x": 1766, "y": 3621, "npcs": ["Mariah"], "how": "Repair and build what the house needs, then talk to Mariah."},
+        "Bob": {"label": "Bob: Varrock, north-east, opposite the church", "x": 3238, "y": 3486, "npcs": ["Bob"], "how": "Repair and build what the house needs, then talk to Bob."},
+        "Jeff": {"label": "Jeff: Varrock, west of the museum", "x": 3239, "y": 3450, "npcs": ["Jeff"], "how": "Repair and build what the house needs, then talk to Jeff."},
+        "Sarah": {"label": "Sarah: Varrock, along the south wall", "x": 3236, "y": 3384, "npcs": ["Sarah"], "how": "Repair and build what the house needs, then talk to Sarah."}
+      }
+    }
+  },
   "methods": [
     {
       "id": "wc-tree",
@@ -4431,6 +4464,7 @@
     },
     {
       "id": "th-artefacts",
+      "job": "artefacts",
       "at": { "x": 1847, "y": 3755, "plane": 0, "label": "Port Piscarilius" },
       "clicks": { "npcs": ["Captain Khaled"] },
       "perHour": { "coins": 36000 },
@@ -4575,6 +4609,7 @@
     },
     {
       "id": "co-mh-beginner",
+      "job": "mahogany-homes",
       "at": { "x": 2990, "y": 3366, "plane": 0, "label": "Falador" },
       "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Plank", "qty": 375 }, { "name": "Steel bar", "qty": 18 }] },
@@ -4607,6 +4642,7 @@
     },
     {
       "id": "co-mh-novice",
+      "job": "mahogany-homes",
       "at": { "x": 2990, "y": 3366, "plane": 0, "label": "Falador" },
       "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Oak plank", "qty": 400 }, { "name": "Steel bar", "qty": 22 }] },
@@ -4639,6 +4675,7 @@
     },
     {
       "id": "co-mh-adept",
+      "job": "mahogany-homes",
       "at": { "x": 2990, "y": 3366, "plane": 0, "label": "Falador" },
       "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Teak plank", "qty": 500 }, { "name": "Steel bar", "qty": 36 }] },
@@ -4671,6 +4708,7 @@
     },
     {
       "id": "co-mh-expert",
+      "job": "mahogany-homes",
       "at": { "x": 2990, "y": 3366, "plane": 0, "label": "Falador" },
       "clicks": { "npcs": ["Amy"] },
       "perHour": { "uses": [{ "name": "Mahogany plank", "qty": 463 }, { "name": "Steel bar", "qty": 32 }] },

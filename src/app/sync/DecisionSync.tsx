@@ -14,6 +14,9 @@ import { useStore } from '../../state/store';
 import { decisionStep, followedSteps, objectiveSteps, plannerOrder, useDecision } from '../../state/decision';
 import { isClosed } from '../../domain/quests/next-step';
 import { stepResendKey } from '../../domain/combat/foodPlan';
+import { jobVars } from '../../domain/training/job';
+import { useTrackedTraining } from '../../state/readinessContext';
+import type { AssignedVar } from '../../types';
 
 export function DecisionSync() {
   const { inGame, activeStepId, pointInGame, clear, setPrepPart, questStates, questInstruction } = useBridge();
@@ -28,7 +31,9 @@ export function DecisionSync() {
   const id = decision?.activeAction.id ?? null;
   const objectiveId = decision?.objectiveId ?? null;
   const watch = useMemo(() => decisionWatch(steps, progress), [steps, progress]);
-  const quests = useMemo(() => startedQuestVars(questCatalogue, questStates ?? null, stepById), [questStates]);
+  const tracked = useTrackedTraining()?.step;
+  const work = JSON.stringify(Object.fromEntries([decided, tracked].flatMap(s => { const vars = s && jobVars(s); return vars ? [[s.id, vars]] : []; })));
+  const quests = useMemo(() => ({ ...startedQuestVars(questCatalogue, questStates ?? null, stepById), ...JSON.parse(work) as Record<string, AssignedVar[]> }), [questStates, work]);
   // The snapshot names the Decision it carries out, so the plugin can tell a superseded action from the current one.
   // The title goes too: with no route step (a quest-journal check) the HUD shows it instead of nothing.
   const title = decision?.activeAction.title.slice(0, 200);

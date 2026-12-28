@@ -94,6 +94,8 @@ export type ItemUntil = readonly [stageAt: number, line: number, count?: number]
 
 /** A value the game keeps for a quest: a variable, or the number an NPC last said after these words ("I still need 15 more."). */
 export interface QuestVar { varp?: number; varbit?: number; said?: string }
+/** Work an NPC assigns by name: the place of the name in this list, and 0 again after the words `until` (plugin 2.321.0 and later). */
+export interface AssignedVar extends QuestVar { names?: string[]; until?: string }
 /**
  * What a quest still takes of an item handed in by portions: `from` less the variables and never more than `of`, or the number said.
  * `say` is the words of the quest's lines whose number goes down with it ("50 unnoted").

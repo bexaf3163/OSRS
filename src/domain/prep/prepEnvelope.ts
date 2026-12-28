@@ -12,7 +12,7 @@ import { kgText } from '../items/weight';
 import type { PrepLine, PrepPlan, PrepPriority, PrepTiming, PrepWhere, Supply } from './prepPlan';
 import type { Detour } from '../travel/detours';
 import type { CandidateAction } from '../planning/contracts';
-import type { QuestVar } from '../../types';
+import type { AssignedVar } from '../../types';
 import type { RecommendedTransport } from '../travel/transport';
 import type { CleanupHintPayload } from './cleanupHint';
 import type { FundingHintPayload } from '../economy/fundingHint';
@@ -110,7 +110,7 @@ export interface DecisionRefPayload {
   /** The items every open step needs, counted by plugins that know the field (decisionWatch). */
   watch?: string[];
   /** What to read of each started quest, by its first step (plugin 2.318.0 and later): the planner then knows the stage of all of them. */
-  quests?: Record<string, QuestVar[]>;
+  quests?: Record<string, AssignedVar[]>;
 }
 
 /** As many as the plugin takes (PrepEnvelope.java). */

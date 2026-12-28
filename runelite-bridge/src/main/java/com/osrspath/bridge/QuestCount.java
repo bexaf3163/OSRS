@@ -1,6 +1,7 @@
 package com.osrspath.bridge;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.function.ToIntFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -19,11 +20,16 @@ class QuestCount
 		private Integer varp;
 		private Integer varbit;
 		private String said;
+		/** A name follows the words instead of a number: its place in this list, counted from 1 (since 2.321.0). */
+		private List<String> names;
+		/** After these words nothing is assigned any more: 0. */
+		private String until;
 
 		static boolean bad(List<Var> vars)
 		{
 			return vars == null || vars.isEmpty() || vars.size() > MAX || vars.stream().anyMatch(v -> v == null || (v.varp == null && v.varbit == null && v.said == null)
-				|| outside(v.varp) || outside(v.varbit) || (v.said != null && (v.said.isEmpty() || ActiveTarget.tooLong(v.said))));
+				|| outside(v.varp) || outside(v.varbit) || (v.said != null && (v.said.isEmpty() || ActiveTarget.tooLong(v.said)))
+				|| ActiveTarget.nonNull(v.names).size() > MAX || ActiveTarget.nonNull(v.names).stream().anyMatch(n -> n == null || n.isEmpty()));
 		}
 
 		private static boolean outside(Integer id)
@@ -40,6 +46,19 @@ class QuestCount
 		/** The number that follows the words in a dialogue line; null without one. A line break may take the space's place. */
 		Integer heard(String line)
 		{
+			if (names != null)
+			{
+				int at = line.toLowerCase(Locale.ROOT).indexOf(said.toLowerCase(Locale.ROOT));
+				String rest = at < 0 ? "" : line.substring(at + said.length());
+				for (int i = 0; i < names.size(); i++)
+				{
+					if (rest.startsWith(names.get(i)))
+					{
+						return i + 1;
+					}
+				}
+				return until != null && line.contains(until) ? 0 : null;
+			}
 			Matcher m = Pattern.compile(Pattern.quote(said) + "\\D{0,3}([0-9]{1,6})").matcher(line);
 			return m.find() ? Integer.valueOf(m.group(1)) : null;
 		}

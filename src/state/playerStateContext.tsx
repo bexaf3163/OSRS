@@ -57,11 +57,12 @@ function ls(): Storage | undefined {
 
 export function PlayerStateProvider({ children }: { children: ReactNode }) {
   const { progress, mode, setFoodPicks } = useStore();
-  const { stats, owned, gear, questsDone, player, state: link, xp, combatLog, inGame, gate, position } = useBridge();
+  const { stats, owned, gear, questsDone, player, state: link, xp, combatLog, inGame, gate, position, questStates } = useBridge();
+  const read = questStates?.values;
   const profiles = useProfiles();
   const next = useMemo(
-    () => buildPlayerState({ mode, stats, progress, owned, gear, questsDone, player, position, connected: link === 'online' && inGame && gateAllows(gate) }),
-    [mode, stats, progress, owned, gear, questsDone, player, link, inGame, gate, position],
+    () => buildPlayerState({ mode, stats, progress, owned, gear, read, questsDone, player, position, connected: link === 'online' && inGame && gateAllows(gate) }),
+    [mode, stats, progress, owned, gear, read, questsDone, player, link, inGame, gate, position],
   );
   // The same fingerprint — the same object: consumers do not recompute for nothing.
   const stable = useRef(next);

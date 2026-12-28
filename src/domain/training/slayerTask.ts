@@ -7,7 +7,7 @@ import { gearPieceByName } from '../items/gearRegistry';
 import { supplyPrice } from '../market/itemPrice';
 import { heldOf, levelOf, questOf, type PlayerState } from '../player/playerState';
 import type { Market } from './methodRates';
-import { requirement } from './methodStep';
+import { ledTo, requirement } from './methodStep';
 
 /** left goes up to the next ten: one kill is no news for the plan. */
 export interface SlayerTask { task: string; left: number; /** Konar's tasks count only there. */ area?: string }
@@ -36,13 +36,12 @@ export function withSlayerTask(step: Step, given: SlayerTask, player: PlayerStat
     && Object.entries(p.skills ?? {}).every(([skill, level]) => (levelOf(player, skill) ?? 0) >= level);
   // A master names an area only when it is open to the player.
   const place = task?.places.find(p => (given.area ? key(p.label) === key(given.area) : open(p)));
-  const title = slayerTitle(given), line = `Train ${step.followsMethod} to ${step.trains?.level}: ${title}. ` + (place
+  const title = slayerTitle(given), text = place
     ? `${place.label}, level ${place.level}.${place.note ? ` ${place.note}` : ''}`
-    : `${given.area ? `It counts only in ${given.area}. ` : ''}No open place for it is known: kill them where you can, or ask Turael in Burthorpe for an easier task.`);
+    : `${given.area ? `It counts only in ${given.area}. ` : ''}No open place for it is known: kill them where you can, or ask Turael in Burthorpe for an easier task.`;
   const rows = place ? [...(task!.items ?? []).map(names => ({ names, count: task!.per ? Math.ceil(given.left / task!.per) : 1, tool: false })), ...(place.items ?? []).map(names => ({ names, count: 1, tool: gearPieceByName(names[0])?.slot === 'weapon' }))] : [];
   const needs = rows.filter((row, i) => rows.findIndex(r => r.names[0] === row.names[0]) === i)
     .map(({ names: [name, ...anyOf], count, tool }) => ({ ...requirement({ type: 'item', name, anyOf, count, ...(!tool && gearPieceByName(name) ? { equip: true } : {}) }, { name: title })!, howToGet: 'Your Slayer task cannot be done without it.' }));
-  const at = place ?? TURAEL, point = { x: at.x, y: at.y, plane: at.plane, label: at.label };
   // What the task wears takes the place of the kit's own piece: a helmet and the Nose peg were put on in turns for good.
   const taken = new Set(needs.filter(n => n.equip).map(n => gearPieceByName(n.nameEn)?.slot));
   const kit = (step.itemsRequired ?? []).filter(i => !needs.some(n => n.nameEn === i.nameEn)).flatMap(i => {
@@ -51,10 +50,5 @@ export function withSlayerTask(step: Step, given: SlayerTask, player: PlayerStat
     const instead = taken.has(piece.slot) ? null : oneHanded(i.nameEn, player, market);
     return instead ? [requirement({ type: 'item', name: instead, equip: true }, { name: title })!] : [];
   });
-  const itemsRequired = [...kit, ...needs];
-  return {
-    ...step, itemsRequired, trainingPhase: JSON.stringify([...JSON.parse(step.trainingPhase ?? '[]') as unknown[], given.task, at.label]), where: at.label, how: line, quickSteps: [line], mapLocation: point, resourceSpots: [point],
-    foes: undefined,
-    ...(step.inGame ? { inGame: { ...step.inGame, goal: title, worldPoint: point, groundTiles: [point], pathWaypoints: undefined, npcNames: at.npcs, npcIds: [], objectNames: [], objectIds: [], highlightItems: itemsRequired.map(i => i.nameEn) } } : {}),
-  };
+  return ledTo(step, title, text, place ?? TURAEL, [...kit, ...needs]);
 }

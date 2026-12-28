@@ -216,3 +216,13 @@ export function withTrainingMethod(step: Step, pick: TrainingPick | undefined): 
     } } : {}),
   };
 }
+
+/** The step at the place the game itself has assigned: a Slayer task, a contract, a house to burgle. */
+export function ledTo(step: Step, title: string, text: string, at: MapLocation & { npcs?: string[]; objects?: string[] }, itemsRequired = step.itemsRequired ?? []): Step {
+  const point = { x: at.x, y: at.y, plane: at.plane, label: at.label }, line = `Train ${step.followsMethod} to ${step.trains?.level}: ${title}. ${text}`;
+  return {
+    ...step, itemsRequired, trainingPhase: JSON.stringify([...JSON.parse(step.trainingPhase ?? '[]') as unknown[], title, at.label]), where: at.label, how: line, quickSteps: [line], mapLocation: point, resourceSpots: [point],
+    foes: undefined,
+    ...(step.inGame ? { inGame: { ...step.inGame, goal: title, worldPoint: point, groundTiles: [point], pathWaypoints: undefined, npcNames: at.npcs ?? [], npcIds: [], objectNames: at.objects ?? [], objectIds: [], highlightItems: itemsRequired.map(i => i.nameEn) } } : {}),
+  };
+}

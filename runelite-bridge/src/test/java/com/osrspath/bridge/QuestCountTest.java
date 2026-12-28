@@ -98,4 +98,15 @@ public class QuestCountTest
 	{
 		return QuestCount.Var.bad(new Gson().fromJson(json, new TypeToken<List<QuestCount.Var>>() { }.getType()));
 	}
+
+	@Test
+	public void aContractNamesItsCustomer()
+	{
+		QuestCount.Var v = new com.google.gson.Gson().fromJson("{\"said\":\"Go see \",\"until\":\"You have completed\",\"names\":[\"Jess\",\"Barbara\"]}", QuestCount.Var.class);
+		assertFalse(QuestCount.Var.bad(List.of(v)));
+		assertEquals(Integer.valueOf(2), v.heard("Amy|Please could you go see Barbara, south of Hosidius? You can get another job once you have furnished her home."));
+		assertEquals(Integer.valueOf(1), v.heard("You're currently on an Adept Contract. Go see Jess, upstairs. You can get another job once you have furnished her home."));
+		assertEquals(Integer.valueOf(0), v.heard("You have completed 12 contracts with a total of 34 points."));
+		assertNull(v.heard("Barbara|Thank you so much!"));
+	}
 }
