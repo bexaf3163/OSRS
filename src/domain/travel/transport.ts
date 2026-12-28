@@ -6,6 +6,7 @@
 // the game highlights: the plugin already finds NPCs and objects by name. An id is added only where it is known.
 
 import { TILES_PER_SECOND, NET, TELEPORTS, TRANSPORT, effectiveTiles, shortOnHand, stopText, type Point, type PrepStop, type TravelOption } from './travel';
+import { canoeWindow, gliderWindow, listWindow, ringWindow, spellWindow } from './windows';
 
 /** A way shorter than walking by at least this many tiles (about half a minute of running) earns a tip. */
 export const TIP_MIN_SAVING_TILES = 80;
@@ -36,6 +37,8 @@ export interface RecommendedTransport {
   interactionName?: string;
   /** The item in the bag to use: the plugin frames it in the inventory. */
   item?: string;
+  /** What to click once its window is open (windows.ts). */
+  window?: string;
   /** Where to go first (the ring, the dock, the station, the pier, or the stop of a preparation): a click on the line points the arrow there. */
   tile?: Point;
   /** One line: "Teleport: Falador teleport tablet to Falador (saves ~330 tiles, about 1 min)". */
@@ -201,34 +204,34 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
   if (id === 'fairy') {
     const code = /→\s*([A-Z]{3})/.exec(best.title)?.[1] ?? '';
     const pair = best.title.replace(/^Fairy ring /, '').replace(/:.*$/, '');
-    return finish({ type: 'fairy_ring', destination: `Fairy ring ${code}`.trim(), interactionName: 'Fairy ring', ...(best.go ? { tile: best.go } : {}), text: `Fairy ring: ${best.title} ${tail}`, chip: chipOf(`Fairy ring: ${pair}`) }, `Fairy ring ${pair}`, `Fairy ring ${pair}`);
+    return finish({ type: 'fairy_ring', destination: `Fairy ring ${code}`.trim(), interactionName: 'Fairy ring', window: ringWindow(code), ...(best.go ? { tile: best.go } : {}), text: `Fairy ring: ${best.title} ${tail}`, chip: chipOf(`Fairy ring: ${pair}`) }, `Fairy ring ${pair}`, `Fairy ring ${pair}`);
   }
   if (id === 'charter') {
     const to = best.title.replace(/^Charter ship /, '').replace(/:.*$/, '').split('→').pop()!.trim();
-    return finish({ type: 'charter_ship', destination: to, interactionName: 'Trader Crewmember', ...(best.go ? { tile: best.go } : {}), text: `Charter: ${best.title} ${tail}`, chip: chipOf(`Charter ship → ${to}`) }, `Charter ship → ${to}`, `The charter ship to ${to}`);
+    return finish({ type: 'charter_ship', destination: to, interactionName: 'Trader Crewmember', window: listWindow(to), ...(best.go ? { tile: best.go } : {}), text: `Charter: ${best.title} ${tail}`, chip: chipOf(`Charter ship → ${to}`) }, `Charter ship → ${to}`, `The charter ship to ${to}`);
   }
   if (id === 'canoe' || id === 'canoe-now' || id === 'canoe-dougne' || id === 'canoe-dougne-now') {
     const pair = best.title.replace(/^Canoe /, '').replace(/:.*$/, '');
     const to = pair.split('→').pop()!.trim();
     const river = id.startsWith('canoe-dougne') ? TRANSPORT.dougne?.stations ?? [] : TRANSPORT.canoe.stations;
     const station = river.find((s) => s.name === pair.split('→')[0].trim());
-    return finish({ type: 'canoe', destination: to, interactionName: 'Canoe Station', ...(station ? { tile: { x: station.x, y: station.y, plane: station.plane } } : best.go ? { tile: best.go } : {}), text: `Canoe: ${best.title} ${tail}`, chip: chipOf(`Canoe: ${pair}`) }, `Canoe ${pair}`, `The canoe ${pair}`);
+    return finish({ type: 'canoe', destination: to, interactionName: 'Canoe Station', window: canoeWindow(best.legs.find((l) => l.kind === 'canoe')?.label.split(':')[0] ?? '', to), ...(station ? { tile: { x: station.x, y: station.y, plane: station.plane } } : best.go ? { tile: best.go } : {}), text: `Canoe: ${best.title} ${tail}`, chip: chipOf(`Canoe: ${pair}`) }, `Canoe ${pair}`, `The canoe ${pair}`);
   }
   if (id === 'quetzal') {
     const pair = best.title.replace(/^Quetzal /, '').replace(/:.*$/, ''), to = pair.split('→').pop()!.trim();
-    return finish({ type: 'npc_teleport', destination: to, interactionName: 'Renu', ...(best.go ? { tile: best.go } : {}), text: `Quetzal: ${pair} ${tail}`, chip: chipOf(`Quetzal: Renu → ${to}`) }, `Quetzal: Renu → ${to}`, `The quetzal to ${to}`);
+    return finish({ type: 'npc_teleport', destination: to, interactionName: 'Renu', window: listWindow(to), ...(best.go ? { tile: best.go } : {}), text: `Quetzal: ${pair} ${tail}`, chip: chipOf(`Quetzal: Renu → ${to}`) }, `Quetzal: Renu → ${to}`, `The quetzal to ${to}`);
   }
   if (id === 'spirit-tree') {
     const pair = best.title.replace(/^Spirit tree /, '').replace(/:.*$/, '');
     const to = pair.split('→').pop()!.trim();
-    return finish({ type: 'spirit_tree', destination: to, interactionName: 'Spirit tree', ...(best.go ? { tile: best.go } : {}), text: `Spirit tree: ${pair} ${tail}`, chip: chipOf(`Spirit tree → ${to}`) }, `Spirit tree → ${to}`, `The spirit tree to ${to}`);
+    return finish({ type: 'spirit_tree', destination: to, interactionName: 'Spirit tree', window: listWindow(to), ...(best.go ? { tile: best.go } : {}), text: `Spirit tree: ${pair} ${tail}`, chip: chipOf(`Spirit tree → ${to}`) }, `Spirit tree → ${to}`, `The spirit tree to ${to}`);
   }
   if (id === 'glider') {
     const pair = best.title.replace(/^Glider /, '').replace(/:.*$/, '');
     const [from, to] = pair.split('→').map((s) => s.trim());
     const captain = TRANSPORT.gliders?.stations.find((s) => s.name === from)?.npc;
     const short = placeOf(to);
-    return finish({ type: 'glider', destination: to, ...(captain ? { interactionName: captain } : {}), ...(best.go ? { tile: best.go } : {}), text: `Glider: ${pair} ${tail}`, chip: chipOf(captain ? `Glider: talk to ${captain} → ${short}` : `Glider → ${short}`) }, `Glider → ${short}`, `The glider to ${short}`);
+    return finish({ type: 'glider', destination: to, window: gliderWindow(TRANSPORT.gliders?.stations.find((s) => s.name === to)?.id), ...(captain ? { interactionName: captain } : {}), ...(best.go ? { tile: best.go } : {}), text: `Glider: ${pair} ${tail}`, chip: chipOf(captain ? `Glider: talk to ${captain} → ${short}` : `Glider → ${short}`) }, `Glider → ${short}`, `The glider to ${short}`);
   }
   if (id === 'cowbell' && TRANSPORT.cowbell) {
     const c = TRANSPORT.cowbell;
@@ -255,13 +258,13 @@ export function recommendedTransport(options: readonly TravelOption[]): Recommen
     const to = placeOf(spell.dest.label);
     const use = item ? `Use ${item} → ${to}` : `Cast ${spell.name} → ${to}`;
     return finish({
-      type: item ? 'item_teleport' : 'spell_teleport', destination: spell.dest.label, ...(item ? { item } : {}), text: `Teleport: ${spell.name} to ${to} ${tail}`,
+      type: item ? 'item_teleport' : 'spell_teleport', destination: spell.dest.label, ...(item ? { item } : { window: spellWindow(spell.name) }), text: `Teleport: ${spell.name} to ${to} ${tail}`,
       chip: chipOf(use),
     }, use, spell.name);
   }
   if (NET.items.some((t) => t.id === id)) {
     const [item, dest] = best.legs.find((l) => l.kind === 'teleport')!.label.split(' → '), use = `Use ${item} → ${placeOf(dest)}`;
-    return finish({ type: 'item_teleport', destination: dest, item, text: `Teleport: ${item} to ${placeOf(dest)} ${tail}`, chip: chipOf(use) }, use, item);
+    return finish({ type: 'item_teleport', destination: dest, item, window: listWindow(dest), text: `Teleport: ${item} to ${placeOf(dest)} ${tail}`, chip: chipOf(use) }, use, item);
   }
   const tablet = NET.tablets.find((t) => t.id === id);
   if (tablet) {

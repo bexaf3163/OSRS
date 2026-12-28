@@ -22,6 +22,23 @@ public class PuzzleTest
 		private final Map<String, Integer> values = new HashMap<>();
 		private final List<Integer> models;
 
+		private int[] list = {};
+		private List<String> rows = List.of();
+
+		Screen rows(int group, int child, String... texts)
+		{
+			list = new int[] {group, child};
+			rows = Arrays.asList(texts);
+			return this;
+		}
+
+		@Override
+		public int[] find(String words, int group, int child)
+		{
+			int at = Arrays.equals(list, new int[] {group, child}) ? (int) rows.stream().takeWhile(r -> !r.contains(words)).count() : rows.size();
+			return at < rows.size() ? new int[] {group, child, at} : null;
+		}
+
 		Screen(Integer... models)
 		{
 			this.models = Arrays.asList(models);
@@ -188,6 +205,28 @@ public class PuzzleTest
 		{
 			assertNull(g, Puzzle.parse(g));
 		}
+	}
+
+	@Test
+	public void aRowIsFoundByItsWords()
+	{
+		Screen trees = new Screen().rows(187, 3, "1: Tree Gnome Village", "2: Gnome Stronghold", "4: Grand Exchange");
+		Puzzle exchange = Puzzle.parse("text 219.1,187.3 Grand Exchange");
+		assertEquals("187.3.2", framed(exchange, trees));
+		assertEquals("another list is open", "", framed(exchange, new Screen().rows(300, 16, "Grand Exchange")));
+	}
+
+	@Test
+	public void theDialsOfAFairyRingTurnToTheCode()
+	{
+		// ringWindow("AJR") of the app, for a code the player has not been to: J is the dial's value 3, R its value 2.
+		Puzzle ajr = Puzzle.parse("rules b3997=1 v381.24=1 b3985!0 > 381.24; v398.19=1 b3985!0 > 398.19; v398.21=1 b3986!3 > 398.21; v398.23=1 b3987!2 > 398.23; v398.26=1 > 398.26");
+		Screen ring = new Screen().set("v398.19", 1).set("v398.21", 1).set("v398.23", 1).set("v398.26", 1).set("v381.24", 1).set("b3985", 1);
+		assertEquals("398.19", framed(ajr, ring));
+		assertEquals("the travel log takes one click", "381.24", framed(ajr, ring.set("b3997", 1)));
+		assertEquals("398.21", framed(ajr, ring.set("b3985", 0)));
+		assertEquals("398.23", framed(ajr, ring.set("b3986", 3)));
+		assertEquals("teleport", "398.26", framed(ajr, ring.set("b3987", 2)));
 	}
 
 	@Test

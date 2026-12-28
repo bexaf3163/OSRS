@@ -88,6 +88,8 @@ export const TRANSPORT = transportJson as unknown as {
   spiritTrees?: SpiritTreeNet;
   gliders?: GliderNet;
   cowbell?: CowbellWay;
+  /** Buttons of the travel windows (windows.ts). */
+  windows: Record<'gliders' | 'canoeTypes' | 'canoe' | 'names', Record<string, string>> & { lists: string; ringLog: Record<string, number> };
 };
 
 /** What a stop needs: a completed quest, and a first visit to its land, which any of the `proof` quests shows. Only a note: the player checks it. */

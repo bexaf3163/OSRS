@@ -65,11 +65,12 @@ final class PluginNavigation
 	/** The safespots and traps of the card's line. */
 	@Getter
 	private List<ActiveTarget.GroundTile> marks = java.util.Collections.emptyList();
-	/** The buttons of the card's line: a puzzle's next piece, a tab. */
-	private List<int[]> buttons = java.util.Collections.emptyList();
-	/** The line's puzzle; its buttons are counted again once per tick. */
+	/** The buttons of the card's line. */
+	private List<int[]> lineButtons = java.util.Collections.emptyList();
 	private Puzzle puzzle;
-	private boolean puzzleMoved;
+	/** What to click now: the line's buttons or its puzzle's next piece, and the choice in a travel window. Counted again once per tick. */
+	private List<int[]> buttons = java.util.Collections.emptyList();
+	private boolean windowMoved;
 	private long shownMinute;
 
 	void applyNav(NavTarget t)
@@ -212,17 +213,22 @@ final class PluginNavigation
 
 	List<int[]> getButtons()
 	{
-		if (puzzleMoved)
+		if (windowMoved)
 		{
-			puzzleMoved = false;
-			buttons = puzzle.buttons(new PuzzleWindow(plugin.client));
+			windowMoved = false;
+			PuzzleWindow window = new PuzzleWindow(plugin.client);
+			PrepPlan prep = plugin.snapshot.prep;
+			Puzzle travel = prep != null && prep.hasTransport() ? prep.getRecommendedTransport().puzzle() : null;
+			List<int[]> shown = new ArrayList<>(puzzle == null ? lineButtons : puzzle.buttons(window));
+			shown.addAll(travel == null ? java.util.Collections.emptyList() : travel.buttons(window));
+			buttons = shown;
 		}
 		return buttons;
 	}
 
 	void onGameTick()
 	{
-		puzzleMoved = puzzle != null;
+		windowMoved = true;
 	}
 
 	/** The way of the card's line near the player, tile by tile (null breaks it), and its next bend. Counted when the tile or the line changes. */
@@ -230,9 +236,9 @@ final class PluginNavigation
 	{
 		TargetStages.StageLine l = cardLine();
 		marks = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getMarks());
-		buttons = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getButtons());
+		lineButtons = l == null ? java.util.Collections.emptyList() : ActiveTarget.nonNull(l.getButtons());
 		puzzle = l == null ? null : l.getPuzzle();
-		puzzleMoved = puzzle != null;
+		windowMoved = true;
 		NavTarget n = plugin.navTarget;
 		Player me = plugin.client.getLocalPlayer();
 		int[][] way = l == null || n == null || me == null || !l.hasPoint() || l.getX() != n.getX() || l.getY() != n.getY() ? null : l.getWay();

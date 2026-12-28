@@ -69,4 +69,36 @@ final class PuzzleWindow implements Puzzle.Window
 		}
 		return -1;
 	}
+
+	@Override
+	public int[] find(String words, int group, int child)
+	{
+		Widget list = client.getWidget(group, child);
+		return list == null || list.isHidden() ? null : find(list, ActiveTarget.nameKey(words), 0);
+	}
+
+	private static int[] find(Widget list, String words, int depth)
+	{
+		for (Widget[] parts : new Widget[][] {list.getDynamicChildren(), list.getStaticChildren(), list.getNestedChildren()})
+		{
+			for (Widget w : parts == null ? new Widget[0] : parts)
+			{
+				if (w == null || w.isHidden())
+				{
+					continue;
+				}
+				if (ActiveTarget.nameKey(w.getText()).contains(words) || ActiveTarget.nameKey(w.getName()).contains(words))
+				{
+					int group = w.getId() >>> 16, child = w.getId() & 0xFFFF;
+					return w.getIndex() < 0 ? new int[] {group, child} : new int[] {group, child, w.getIndex()};
+				}
+				int[] in = depth < 3 ? find(w, words, depth + 1) : null;
+				if (in != null)
+				{
+					return in;
+				}
+			}
+		}
+		return null;
+	}
 }

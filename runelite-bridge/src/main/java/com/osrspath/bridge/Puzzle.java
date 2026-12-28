@@ -23,6 +23,9 @@ abstract class Puzzle
 
 		/** The place of the child with this model (m) or picture (s) in a widget's list; -1 without one. */
 		int child(char kind, int number, int... id);
+
+		/** The part of an open window whose text or name has these words, as group.child or group.child.number; null without one. */
+		int[] find(String words, int group, int child);
 	}
 
 	/** The buttons to frame: group.child, a number in its list, or a spot in a widget as x, y, width and height. */
@@ -49,6 +52,8 @@ abstract class Puzzle
 					return new Swap(rest.split(" "));
 				case "emote":
 					return new Emote(rest.split(" "));
+				case "text":
+					return new Text(rest);
 				case "drag":
 					return new Drag(rest.split(" "));
 				default:
@@ -455,6 +460,34 @@ abstract class Puzzle
 			int chosen = picture.length == 1 ? 0 : w.read('b', picture[0]);
 			int at = chosen < 0 || chosen >= picture.length || (chosen == 0 && picture.length > 1) ? -1 : w.child('s', picture[chosen], 216, 2);
 			return at < 0 ? Collections.emptyList() : Collections.singletonList(new int[] {216, 2, at});
+		}
+	}
+
+	/** "187.3,219.1 Grand Exchange": the row with these words in the first open list (since 2.324.0). */
+	private static final class Text extends Puzzle
+	{
+		private final int[][] lists;
+		private final String words;
+
+		Text(String text)
+		{
+			int space = text.indexOf(' ');
+			lists = Arrays.stream(text.substring(0, space).split(",")).map(list -> numbers(list, "\\.")).toArray(int[][]::new);
+			words = text.substring(space + 1);
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			for (int[] list : lists)
+			{
+				int[] at = w.find(words, list[0], list[1]);
+				if (at != null)
+				{
+					return Collections.singletonList(at);
+				}
+			}
+			return Collections.emptyList();
 		}
 	}
 }

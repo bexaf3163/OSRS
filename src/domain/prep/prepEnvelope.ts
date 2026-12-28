@@ -54,6 +54,8 @@ export interface PrepPlanPayload {
   /** The way that is not walking and is clearly shorter: the plugin shows one line, points at the first stop and frames the item to use. */
   recommendedTransport?: {
     type: string; destination: string; interactionId: number; interactionName?: string; item?: string; tile?: { x: number; y: number; plane: number }; text: string; chip?: string;
+    /** What to click in the open travel window, a text of the plugin's Puzzle.java (plugin 2.324.0 and later). */
+    window?: string;
     /** ready, check (what the app cannot see must be fine) or prepare (a stop first); and the line for the main card. Plugin 2.52+ draws them. */
     state?: string; summary?: string;
     /** What is short and where to get it, in words: the hint of the line. */
@@ -267,6 +269,7 @@ export function planPayload(plan: PrepPlan, extras: PlanExtras = {}): PrepPlanPa
         type: transport.type, destination: clipText(transport.destination, 60), interactionId: transport.interactionId,
         ...(transport.interactionName ? { interactionName: clipText(transport.interactionName, 60) } : {}),
         ...(transport.item ? { item: clipText(transport.item, 60) } : {}),
+        ...(transport.window ? { window: transport.window } : {}),
         ...(transport.tile ? { tile: { x: transport.tile.x, y: transport.tile.y, plane: transport.tile.plane } } : {}),
         text: clipText(transport.text),
         ...(transport.chip ? { chip: clipText(transport.chip, 60) } : {}),

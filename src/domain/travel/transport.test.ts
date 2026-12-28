@@ -103,7 +103,8 @@ import { createReadinessEngine } from '../readiness/readinessEngine';
 import { emptyProgress } from '../persistence/progress';
 import { planPayload, buildEnvelope, EMPTY_PARTS } from '../prep/prepEnvelope';
 import { recommendedTransport, type RecommendedTransport } from './transport';
-import { travelOptions, type TravelInput } from './travel';
+import { NET, TRANSPORT, travelOptions, type TravelInput } from './travel';
+import { canoeWindow, gliderWindow, listWindow, ringWindow } from './windows';
 import type { GearItem } from '../../services/runeliteBridge';
 
 describe('bridge serialization: the transport carries its kind, its stop, its interaction and a short chip', () => {
@@ -142,6 +143,25 @@ describe('bridge serialization: the transport carries its kind, its stop, its in
       expect(t.interactionName).toBeTruthy();
     }
     if (type === 'item_teleport' || type === 'tablet') expect(t.item).toBeTruthy();
+  });
+
+  it('the open window shows what to click: the spell, the canoe and then its station', () => {
+    expect(best({ levels: { magic: 25 }, carried: bag(['Law rune', 1], ['Air rune', 3], ['Fire rune', 1]) }).window).toBe('text 218.3 Varrock Teleport');
+    const canoe = best({ from: at(3241, 3237), to: at(3110, 3409), levels: { woodcutting: 27 }, carried: bag(['Bronze axe', 1]) });
+    expect(canoe.window).toBe('rules v416.18=1 > 416.18; v953.18=1 > 953.18');
+    expect(planPayload(plan(), { transport: canoe }).recommendedTransport!.window).toBe(canoe.window);
+  });
+
+  it('every fairy ring, glider, canoe station and list has its button', () => {
+    // The plugin's PuzzleTest turns the dials by this text.
+    expect(ringWindow('AJR')).toBe('rules b3997=1 v381.24=1 b3985!0 > 381.24; b3997=1 v381.24=1 b3986!3 > 381.24; b3997=1 v381.24=1 b3987!2 > 381.24; '
+      + 'v398.19=1 b3985!0 > 398.19; v398.21=1 b3986!3 > 398.21; v398.23=1 b3987!2 > 398.23; v398.26=1 > 398.26');
+    for (const ring of NET.fairyRings) expect(ringWindow(ring.code), ring.code).toMatch(/^rules /);
+    for (const s of TRANSPORT.gliders!.stations) expect(gliderWindow(s.id), s.name).toMatch(/^rules v138/);
+    for (const s of [...TRANSPORT.canoe.stations, ...TRANSPORT.dougne!.stations]) for (const t of TRANSPORT.canoe.types) expect(canoeWindow(t.name, s.name), s.name).toMatch(/^rules v416.*; v95[23]/);
+    expect(listWindow('Grand Exchange entrance')).toMatch(/^text [\d.,]+ Grand Exchange$/);
+    const named = [...NET.items.flatMap((i) => i.dests.map((d) => d.label)), ...NET.charter.ports.map((p) => p.name)];
+    expect(Object.keys(TRANSPORT.windows.names).filter((n) => !named.includes(n))).toEqual([]);
   });
 
   it('the plan payload carries all of it to the plugin, and the envelope keeps it for the step it was made for', () => {

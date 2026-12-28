@@ -212,6 +212,9 @@ public class PrepPlan
 		private String item;
 		private Tile tile;
 		private String text;
+		/** What to click in the open travel window (app 2.324.0+), see {@link Puzzle}; null for none. */
+		private String window;
+		private transient Puzzle puzzle;
 		/** The short action for the HUD ("⚡ Use Chronicle → Champions' Guild"); an older app sends none and the text is used. */
 		private String chip;
 		/** "ready", "check" (what the app cannot see must be fine: charges, a cooldown) or "prepare" (a stop first). An older app sends none. */
@@ -232,6 +235,16 @@ public class PrepPlan
 				&& text != null && !text.trim().isEmpty() && !ActiveTarget.tooLong(text) && !ActiveTarget.tooLong(chip)
 				&& !ActiveTarget.tooLong(state) && !ActiveTarget.tooLong(summary) && !ActiveTarget.tooLong(prepare)
 				&& (buy == null || buy.size() <= MAX_BUYS && buy.stream().allMatch(b -> b != null && b.valid()));
+		}
+
+		Puzzle puzzle()
+		{
+			if (puzzle == null && window != null)
+			{
+				puzzle = Puzzle.parse(window);
+				window = null;
+			}
+			return puzzle;
 		}
 
 		/** The purchases listed in this kind of window: the exchange's at the exchange, a shop's at the shop the arrow leads to. */
