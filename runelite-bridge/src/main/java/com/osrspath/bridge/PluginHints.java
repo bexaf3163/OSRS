@@ -232,6 +232,10 @@ final class PluginHints
 					slotsUsed++;
 				}
 			}
+			if (stacks.keySet().stream().anyMatch(RunePouch::is))
+			{
+				plugin.player.pouchRunes().forEach((id, n) -> stacks.merge(id, n, Integer::sum));
+			}
 			inventory = new ArrayList<>();
 			for (Map.Entry<Integer, Integer> e : stacks.entrySet())
 			{

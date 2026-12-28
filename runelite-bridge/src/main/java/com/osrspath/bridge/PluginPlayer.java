@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
+import net.runelite.api.EnumID;
 import net.runelite.api.GameState;
 import net.runelite.api.GrandExchangeOffer;
 import net.runelite.api.GrandExchangeOfferState;
@@ -159,6 +160,10 @@ final class PluginPlayer
 	{
 		Map<Integer, Integer> out = new HashMap<>(idCounts(plugin.client.getItemContainer(InventoryID.INV)));
 		idCounts(plugin.client.getItemContainer(InventoryID.WORN)).forEach((id, n) -> out.merge(id, n, ItemCounts::add));
+		if (out.keySet().stream().anyMatch(RunePouch::is))
+		{
+			pouchRunes().forEach((id, n) -> out.merge(id, n, ItemCounts::add));
+		}
 		return out;
 	}
 
@@ -355,6 +360,11 @@ final class PluginPlayer
 		return out;
 	}
 
+	Map<Integer, Integer> pouchRunes()
+	{
+		return RunePouch.contents(plugin.client::getVarbitValue, plugin.client.getEnum(EnumID.RUNEPOUCH_RUNE)::getIntValue);
+	}
+
 	/** Lays a container out by counters. Notes go into notes (as the item they stand for). */
 	private void count(ItemContainer container, ItemCounts items, ItemCounts notes)
 	{
@@ -379,6 +389,10 @@ final class PluginPlayer
 				continue;
 			}
 			items.add(it.getId(), itemName(it.getId()), it.getQuantity());
+			if (RunePouch.is(it.getId()))
+			{
+				pouchRunes().forEach((id, n) -> items.add(id, itemName(id), n));
+			}
 		}
 	}
 
@@ -742,6 +756,10 @@ final class PluginPlayer
 		if (plugin.completion != null)
 		{
 			plugin.completion.onVarbitChanged(e.getVarbitId(), e.getValue());
+		}
+		if (RunePouch.reads(e.getVarbitId()))
+		{
+			rebuildCarried();
 		}
 		if (e.getVarbitId() == VarbitID.GRAVESTONE_VISIBLE)
 		{
