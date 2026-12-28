@@ -6286,10 +6286,10 @@
     "note": "The wiki pace already counts banking."
    },
    "spot": {
-    "x": 3018,
-    "y": 3450,
+    "x": 3048,
+    "y": 9775,
     "plane": 0,
-    "label": "Dwarven Mine entrance (the coal rocks are inside)"
+    "label": "Coal rocks, Dwarven Mine"
    },
    "bank": {
     "x": 3017,
@@ -6309,10 +6309,10 @@
      "kind": "travel",
      "text": "Go to Dwarven Mine entrance (the coal rocks are inside).",
      "place": {
-      "x": 3018,
-      "y": 3450,
+      "x": 3048,
+      "y": 9775,
       "plane": 0,
-      "label": "Dwarven Mine entrance (the coal rocks are inside)"
+      "label": "Coal rocks, Dwarven Mine"
      }
     },
     {
@@ -6429,10 +6429,10 @@
     "note": "The wiki pace already counts banking."
    },
    "spot": {
-    "x": 3018,
-    "y": 3450,
+    "x": 3048,
+    "y": 9775,
     "plane": 0,
-    "label": "Dwarven Mine entrance (the coal rocks are inside)"
+    "label": "Coal rocks, Dwarven Mine"
    },
    "bank": {
     "x": 3017,
@@ -6452,10 +6452,10 @@
      "kind": "travel",
      "text": "Go to Dwarven Mine entrance (the coal rocks are inside).",
      "place": {
-      "x": 3018,
-      "y": 3450,
+      "x": 3048,
+      "y": 9775,
       "plane": 0,
-      "label": "Dwarven Mine entrance (the coal rocks are inside)"
+      "label": "Coal rocks, Dwarven Mine"
      }
     },
     {
@@ -6572,10 +6572,10 @@
     "note": "The wiki pace already counts banking."
    },
    "spot": {
-    "x": 3018,
-    "y": 3450,
+    "x": 3048,
+    "y": 9775,
     "plane": 0,
-    "label": "Dwarven Mine entrance (the coal rocks are inside)"
+    "label": "Coal rocks, Dwarven Mine"
    },
    "bank": {
     "x": 3017,
@@ -6595,10 +6595,10 @@
      "kind": "travel",
      "text": "Go to Dwarven Mine entrance (the coal rocks are inside).",
      "place": {
-      "x": 3018,
-      "y": 3450,
+      "x": 3048,
+      "y": 9775,
       "plane": 0,
-      "label": "Dwarven Mine entrance (the coal rocks are inside)"
+      "label": "Coal rocks, Dwarven Mine"
      }
     },
     {
