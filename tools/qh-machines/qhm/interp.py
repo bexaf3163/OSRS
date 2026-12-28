@@ -58,6 +58,8 @@ def load_collections():
 
 
 CONSTS = load_consts()
+with open(os.path.join(SP, 'quest-helper', 'src', 'main', 'java', 'com', 'questhelper', 'util', 'QHObjectID.java'), encoding='utf-8') as _f:
+    CONSTS['gv_QHObjectID'] = {name: CONSTS['gv_ObjectID'][obj] for name, obj in re.findall(r'int (\w+) = ObjectID\.(\w+);', _f.read())}
 
 
 def load_qh_enum(fname, cons_tables):

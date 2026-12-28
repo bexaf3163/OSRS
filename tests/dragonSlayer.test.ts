@@ -150,7 +150,7 @@ describe('the supporting F2P quests: Vampyre Slayer and Demon Slayer', () => {
     expect(held('draynor-manor-hammer')).toMatchObject({ onlySteps: ['S2-08'], unlessHeld: ['Hammer'] });
     expect(held('draynor-manor-garlic')).toMatchObject({ onlySteps: ['S2-08'], unlessHeld: ['Garlic'] });
     const lines = quests['S2-08'].stages.flatMap((s) => s.do);
-    expect(lines.find((l) => l.k === 'cGetGarlic')!.has).toBe('Garlic');
+    expect(lines.find((l) => l.k === 'getGarlic')!.has).toBe('Garlic');
     expect(lines.find((l) => l.k === 'talkToHarlowAgain')).toMatchObject({ has: 'Stake', need: 'Beer' });
     expect(lines.find((l) => l.k === 'openCoffin')!.at).toEqual([3078, 9776, 0]);
   });

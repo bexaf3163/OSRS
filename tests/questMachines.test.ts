@@ -163,8 +163,8 @@ describe('Quest Helper state machines', () => {
   });
 
   it('for a variable value the machine reaches a stage line: unreachable lines are no more than before', () => {
-    // A line that no leaf points to is not chosen by the machine — it is led by the place and the items. There are 45 of 1016 so far
-    // (transitions without conditions, "collect an item" steps without their own leaf); the number must not grow.
+    // A line that no leaf points to is not chosen by the machine — it is led by the place and the items. There are 11 so far
+    // (shopping lines and repeated talks, "collect an item" steps without their own leaf); the number must not grow.
     let total = 0;
     const unreachable: string[] = [];
     for (const [id, m] of Object.entries(machines)) {
@@ -181,10 +181,10 @@ describe('Quest Helper state machines', () => {
       }
     }
     expect(total).toBeGreaterThan(900);
-    expect(unreachable.length, unreachable.join(', ')).toBeLessThanOrEqual(45);
+    expect(unreachable.length, unreachable.join(', ')).toBeLessThanOrEqual(11);
   });
 
-  it('machine leaves without a stage line (Quest Helper steps that are not in the list): no more than before', () => {
+  it('machine leaves without a stage line (Quest Helper steps that are not in the list)', () => {
     const gaps = new Set<string>();
     for (const [id, m] of Object.entries(machines)) {
       const q = quests[id];
@@ -192,11 +192,11 @@ describe('Quest Helper state machines', () => {
         const keys = new Set((q.stages[stageFor(q, value)].do as { k?: string }[]).map((l) => l.k));
         const out: string[][] = [];
         leaves(m, m.stages[String(value)], [], out);
-        for (const p of out) if (!namesOf(m, p).some((n) => keys.has(n))) gaps.add(`${id}:${p[p.length - 1]}`);
+        for (const p of out) if (!namesOf(m, p.slice(-1)).some((n) => keys.has(n))) gaps.add(`${id}:${p[p.length - 1]}`);
       }
     }
-    // Known holes: detours by stairs and basement steps of secondary branches; new holes must not appear (22 after the 2.74.8 audit added Marim's gate; picking up the secateurs is folded into the Tanglefoot line, which waits for them in the bag).
-    expect(gaps.size, [...gaps].join(', ')).toBeLessThanOrEqual(22);
+    // Every step has its own line in its stage; the 1 hole is a cutscene of The Corsair Curse without a name.
+    expect([...gaps]).toEqual(['S4-01:?']);
   });
 
   it('the tile and highlight of a line match the Quest Helper step (from its sources)', () => {

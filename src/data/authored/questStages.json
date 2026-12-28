@@ -3273,24 +3273,8 @@
     {
      "at": 20,
      "do": [
-      {
-       "t": "Bring the letter to Romeo in Varrock Square.",
-       "s": "Bring the letter to Romeo (Varrock Square)",
-       "at": [
-        3211,
-        3422,
-        0
-       ],
-       "hl": {
-        "npc": [
-         5037
-        ],
-        "obj": [
-         11799
-        ]
-       },
-       "k": "giveLetterToRomeo"
-      }
+      {"t": "Go down the stairs of Juliet's house with the letter.", "s": "Go down the stairs of Juliet's house with the letter.", "at": [3156, 3435, 1], "hl": {"obj": [11799]}, "k": "goDownstairsToFinishQuest"},
+      {"t": "Bring the letter to Romeo in Varrock Square.", "s": "Bring the letter to Romeo (Varrock Square)", "at": [3211, 3422, 0], "hl": {"npc": [5037]}, "k": "giveLetterToRomeo"}
      ],
      "go": {
       "x": 3211,
@@ -4149,18 +4133,8 @@
     {
      "at": 1,
      "do": [
-      {
-       "t": "Take the garlic from the cupboard on the first floor of Morgan's house. Garlic is optional, but it weakens the vampyre.",
-       "s": "Take the garlic from the cupboard in Morgan's house",
-       "has": "Garlic",
-       "hl": {
-        "obj": [
-         2613,
-         15645
-        ]
-       },
-       "k": "cGetGarlic"
-      },
+      {"t": "Go up the stairs of Morgan's house in Draynor Village for garlic. It is optional, but it weakens the vampyre.", "s": "Go upstairs in Morgan's house for garlic", "has": "Garlic", "at": [3100, 3267, 0], "hl": {"obj": [15645]}, "k": "goUpstairsMorgan"},
+      {"t": "Take the garlic from the cupboard.", "s": "Take the garlic from the cupboard.", "has": "Garlic", "at": [3096, 3270, 1], "hl": {"obj": [2613]}, "k": "getGarlic"},
       {
        "t": "Talk to Dr. Harlow in the Blue Moon Inn in Varrock. Dialogue: “Morgan needs your help!”.",
        "s": "Talk to Dr. Harlow (Blue Moon Inn, Varrock)",
@@ -10945,16 +10919,11 @@
        },
        "k": "thirdTracker"
       },
-      {
-       "t": "Fire the ballista at the tower. The third tracker's hint stands for a number: hands 1, head or fingers 2, feet 3, legs 4. Dialogue: “the coordinate of the third tracker”",
-       "s": "Fire the ballista: the coordinate of the third tracker",
-       "hl": {
-        "obj": [
-         2181
-        ]
-       },
-       "k": "fireBalistaConditional"
-      }
+      {"t": "Fire the ballista at the tower. The third tracker's hint stands for a number: hands 1, head or fingers 2, feet 3, legs 4. Dialogue: “the coordinate of the third tracker”", "s": "Fire the ballista: the coordinate of the third tracker", "at": [2509, 3211, 0], "hl": {"obj": [2181]}, "k": "fireBallista"},
+      {"t": "Fire the ballista at the tower with the coordinate 0001.", "s": "Fire the ballista at the tower with the coordinate 0001.", "at": [2509, 3211, 0], "hl": {"obj": [2181]}, "k": "fireBallista1"},
+      {"t": "Fire the ballista at the tower with the coordinate 0002.", "s": "Fire the ballista at the tower with the coordinate 0002.", "at": [2509, 3211, 0], "hl": {"obj": [2181]}, "k": "fireBallista2"},
+      {"t": "Fire the ballista at the tower with the coordinate 0003.", "s": "Fire the ballista at the tower with the coordinate 0003.", "at": [2509, 3211, 0], "hl": {"obj": [2181]}, "k": "fireBallista3"},
+      {"t": "Fire the ballista at the tower with the coordinate 0004.", "s": "Fire the ballista at the tower with the coordinate 0004.", "at": [2509, 3211, 0], "hl": {"obj": [2181]}, "k": "fireBallista4"}
      ],
      "go": {
       "x": 2501,
@@ -11053,17 +11022,10 @@
     {
      "at": 8,
      "do": [
-      {
-       "t": "Return the orbs of protection to King Bolren in the centre of the maze to finish the quest.",
-       "s": "Give King Bolren the orbs of protection",
-       "hl": {
-        "npc": [
-         4963,
-         4968
-        ]
-       },
-       "k": "cReturnOrbs"
-      }
+      {"t": "Talk to Elkoy outside the maze. He takes you to its centre. Dialogue: “Yes please.”.", "s": "Talk to Elkoy to reach the centre of the maze", "at": [2505, 3191, 0], "hl": {"npc": [4968]}, "k": "elkoySkip2"},
+      {"t": "Pick up the orbs of protection from the ground.", "s": "Pick up the orbs of protection from the ground.", "k": "pickupOrb"},
+      {"t": "Give King Bolren the orbs of protection.", "s": "Give King Bolren the orbs of protection.", "at": [2541, 3170, 0], "hl": {"npc": [4963]}, "k": "returnOrbs"},
+      {"t": "Talk to King Bolren to finish the quest.", "s": "Talk to King Bolren to finish the quest.", "at": [2541, 3170, 0], "hl": {"npc": [4963]}, "k": "finishQuestDialog"}
      ],
      "items": []
     }
@@ -11296,21 +11258,10 @@
     {
      "at": 50,
      "do": [
-      {
-       "t": "Talk to Charlie on the top floor of the Grand Tree.",
-       "s": "Talk to Charlie (Grand Tree, top floor)",
-       "at": [
-        2464,
-        3495,
-        3
-       ],
-       "hl": {
-        "npc": [
-         1428
-        ]
-       },
-       "k": "goTalkToCharlie"
-      }
+      {"t": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "s": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "at": [2466, 3495, 0], "hl": {"obj": [4458]}, "k": "climbGrandTreeF0ToF1"},
+      {"t": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "s": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbGrandTreeF1ToF2"},
+      {"t": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "s": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbGrandTreeF2ToF3"},
+      {"t": "Talk to Charlie on the top floor of the Grand Tree.", "s": "Talk to Charlie (Grand Tree, top floor)", "at": [2464, 3495, 3], "hl": {"npc": [1428]}, "k": "talkToCharlie"}
      ],
      "go": {
       "x": 2464,
@@ -11324,36 +11275,24 @@
     {
      "at": 60,
      "do": [
-      {
-       "t": "Return to Glough's house and search the cupboard for Glough's journal.",
-       "s": "Glough's house: search the cupboard for the journal",
-       "hl": {
-        "obj": [
-         2434,
-         16683
-        ]
-       },
-       "k": "goFindGloughJournal"
-      }
+      {"t": "Travel to the Tree Gnome Stronghold.", "s": "Travel to the Tree Gnome Stronghold.", "at": [2466, 3495, 0], "k": "goToStronghold"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 3], "hl": {"obj": [56229]}, "k": "climbGrandTreeF3ToF2"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbGrandTreeF2ToF1"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbGrandTreeF1ToF0"},
+      {"t": "Climb the ladder to Glough's house, south-east of the Grand Tree.", "s": "Climb the ladder to Glough's house, south-east of the Grand Tree.", "at": [2476, 3463, 0], "hl": {"obj": [16683]}, "k": "returnToGlough"},
+      {"t": "Search the cupboard in Glough's house for his journal.", "s": "Search the cupboard in Glough's house for his journal.", "hl": {"obj": [2434]}, "k": "findGloughJournal"}
      ],
      "items": []
     },
     {
      "at": 70,
      "do": [
-      {
-       "t": "Talk to Glough about his journal; you get arrested.",
-       "s": "Talk to Glough about the journal (you get arrested)",
-       "hl": {
-        "npc": [
-         2061
-        ],
-        "obj": [
-         16683
-        ]
-       },
-       "k": "goConfrontGlough"
-      },
+      {"t": "Travel to the Tree Gnome Stronghold.", "s": "Travel to the Tree Gnome Stronghold.", "at": [2466, 3495, 0], "k": "goToStronghold"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 3], "hl": {"obj": [56229]}, "k": "climbGrandTreeF3ToF2"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbGrandTreeF2ToF1"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Glough.", "s": "Climb down the ladder of the Grand Tree to go to Glough.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbGrandTreeF1ToF0"},
+      {"t": "Climb the ladder to Glough's house, south-east of the Grand Tree.", "s": "Climb the ladder to Glough's house, south-east of the Grand Tree.", "at": [2476, 3463, 0], "hl": {"obj": [16683]}, "k": "returnToGlough"},
+      {"t": "Talk to Glough about his journal; you get arrested.", "s": "Talk to Glough about the journal (you get arrested)", "hl": {"npc": [2061]}, "k": "talkToGloughAgain"},
       {
        "t": "Talk to Charlie in the cell.",
        "s": "Talk to Charlie in the cell",
@@ -11454,16 +11393,10 @@
     {
      "at": 90,
      "do": [
-      {
-       "t": "Return to Charlie.",
-       "s": "Return to Charlie",
-       "at": [
-        2464,
-        3495,
-        3
-       ],
-       "k": "goTalkToCharlie3"
-      }
+      {"t": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "s": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "at": [2466, 3495, 0], "hl": {"obj": [4458]}, "k": "climbGrandTreeF0ToF1"},
+      {"t": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "s": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbGrandTreeF1ToF2"},
+      {"t": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "s": "Climb up the ladder of the Grand Tree to Charlie on the top floor.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbGrandTreeF2ToF3"},
+      {"t": "Return to Charlie.", "s": "Return to Charlie.", "at": [2464, 3495, 3], "hl": {"npc": [1428]}, "k": "talkToCharlie"}
      ],
      "go": {
       "x": 2464,
@@ -11476,24 +11409,12 @@
     {
      "at": 100,
      "do": [
-      {
-       "t": "Talk to Anita in the house west of the Grand Tree; she gives you a key.",
-       "s": "Talk to Anita (house west of the Grand Tree) for a key",
-       "at": [
-        2390,
-        3513,
-        0
-       ],
-       "hl": {
-        "npc": [
-         7156
-        ],
-        "obj": [
-         16675
-        ]
-       },
-       "k": "goGetAnitaKey"
-      },
+      {"t": "Travel to the Tree Gnome Stronghold.", "s": "Travel to the Tree Gnome Stronghold.", "at": [2466, 3495, 0], "k": "goToStronghold"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Anita.", "s": "Climb down the ladder of the Grand Tree to go to Anita.", "at": [2466, 3495, 3], "hl": {"obj": [56229]}, "k": "climbGrandTreeF3ToF2"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Anita.", "s": "Climb down the ladder of the Grand Tree to go to Anita.", "at": [2466, 3495, 2], "hl": {"obj": [56232]}, "k": "climbGrandTreeF2ToF1"},
+      {"t": "Climb down the ladder of the Grand Tree to go to Anita.", "s": "Climb down the ladder of the Grand Tree to go to Anita.", "at": [2466, 3495, 1], "hl": {"obj": [56233]}, "k": "climbGrandTreeF1ToF0"},
+      {"t": "Climb the stairs of Anita's house, west of the Grand Tree.", "s": "Climb the stairs of Anita's house, west of the Grand Tree.", "at": [2390, 3513, 0], "hl": {"obj": [16675]}, "k": "climbUpToAnita"},
+      {"t": "Talk to Anita, who gives you a key.", "s": "Talk to Anita, who gives you a key.", "hl": {"npc": [7156]}, "k": "talkToAnita"},
       {
        "t": "Open the chest in Glough's house with the key and take the invasion plans.",
        "s": "Open the chest in Glough's house for the invasion plans",
@@ -235253,7 +235174,9 @@
        }
       },
       {"t": "Cross the dungeon by holes, vines and ledges, with a lit light source. Have Protect from Melee ready for a fall.", "s": "Cross the dungeon; Protect from Melee if you fall", "k": "doAgilitySection.traverseDungeonFirstSection"},
-      {"t": "After a fall, turn on Protect from Melee at once and climb the nearest rope back up.", "s": "After a fall: Protect from Melee, then the nearest rope", "k": "doAgilitySection"},
+      {"t": "After a fall, turn on Protect from Melee and climb the rope to the west.", "s": "Protect from Melee, then climb the rope to the west", "at": [2317, 9159, 1], "hl": {"obj": [28775]}, "k": "doAgilitySection.leaveFallArea1"},
+      {"t": "After a fall, turn on Protect from Melee and climb the rope to the west.", "s": "Protect from Melee, then climb the rope to the west", "at": [2379, 9168, 1], "hl": {"obj": [28775]}, "k": "doAgilitySection.leaveFallArea2"},
+      {"t": "After a fall, turn on Protect from Melee and climb the rope to the north-west.", "s": "Protect from Melee, then climb the rope north-west", "at": [2364, 9264, 1], "hl": {"obj": [28775]}, "k": "doAgilitySection.leaveFallArea4"},
       {"t": "Right-click the chest in the cavern to the east and unlock it for a bronze key.", "s": "Unlock the chest to the east for a bronze key", "k": "doAgilitySection.getKey", "at": [2653, 9163, 1], "hl": {"obj": [28792]}},
       {"t": "Go north and through the bronze door.", "s": "Go north and through the bronze door", "k": "doAgilitySection.openBronzeDoor", "at": [2610, 9195, 1], "hl": {"obj": [28794]}},
       {"t": "Cross the next part of the dungeon to the north. Have Protect from Missiles ready for a fall.", "s": "Cross the next part; Protect from Missiles if you fall", "k": "doAgilitySection.traverseDungeonThirdSection", "at": [2595, 9266, 1], "hl": {"obj": [28764]}},
