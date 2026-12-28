@@ -15,7 +15,7 @@ DATA = os.path.join(HERE, '..', '..', '..', 'src', 'data')
 OUT = os.path.join(DATA, 'generated', 'questWays.json')
 # Steps whose words belong to other lines of our data.
 LINES = {
-    ('S7-03', 'goThroughMaze'): ('talkToBolrenAtCentreOfMaze', 'returnFirstOrb', 'elkoySkip2'),
+    ('S7-03', 'goThroughMaze'): ('talkToBolrenAtCentreOfMaze', 'returnFirstOrb', 'elkoySkip2', 'returnOrbs'),
     ('S9-18', 'followGuard'): ('followGuardPuzzleWrapper',),
 }
 
