@@ -115,6 +115,9 @@ def main():
         own = {k.removesuffix('RealStep'): w for k, w in sorted(own.items()) if not k.endswith(('FakeStep', 'HiddenStep'))}
         lines = {l.get('k') for stage in quests[sid]['stages'] for l in stage['do']}
         own = {to: w for k, w in own.items() for to in LINES.get((sid, k), (k,)) if to in lines}
+        # "Open the journal of this quest once": its row in the quest list.
+        for k in (k for k in marked if (k or '').split('.')[-1] in ('syncStep', 'resyncStep')):
+            own[k] = {**own.get(k, {}), 'g': 'text 399.7 ' + it.quest_name}
         for (quest, k), g in PUZZLES.items():
             if quest == it.quest_name:
                 own[k] = {**own.get(k, {}), 'g': g}
