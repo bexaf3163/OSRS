@@ -39,7 +39,8 @@ export function graveAction(own: CandidateAction, grave: NonNullable<GearState['
   const to = grave.at ? { ...grave.at, label: 'Your grave' } : { x: door.x, y: door.y, plane: door.plane, label: `Death's Domain, ${door.place}` };
   const source = grave.at ? 'grave' : 'office';
   return {
-    ...own, id: `${source}:GATHER`, kind: 'GATHER', title: grave.at ? 'Collect your things from your grave' : "Collect your things from Death's Office",
+    // The way back is no part of an earning trip: remembered as one, it stayed on the card after the things were back.
+    ...own, earning: undefined, id: `${source}:GATHER`, kind: 'GATHER', title: grave.at ? 'Collect your things from your grave' : "Collect your things from Death's Office",
     feasibility: 'READY', prerequisites: [], expectedEffects: [], time: walk(here, to), gpCost: null, destination: to, sourceIds: [source],
     completionEvidence: [{ source: 'Bag and worn items from the game', snapshotRevision, predicate: 'Your things are back' }],
     reasons: [grave.at
