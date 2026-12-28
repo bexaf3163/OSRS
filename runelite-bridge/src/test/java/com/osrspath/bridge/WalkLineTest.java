@@ -31,6 +31,18 @@ public class WalkLineTest
 	}
 
 	@Test
+	public void atALadderOnTheWayTheArrowStays()
+	{
+		WalkLine w = walk("3222,3218,0 3230,3230,0");
+		assertNull(w.problem());
+		assertNull("not there yet", w.end(3222, 3218));
+		assertArrayEquals(new int[] {3230, 3230, 0}, w.end(3229, 3230));
+		WalkLine home = walk("3222,3218,0 3213,3424,0");
+		assertNull(home.problem());
+		assertNull("at the place itself nothing leads on", home.end(3213, 3424));
+	}
+
+	@Test
 	public void noWalkIsAnAnswerToo()
 	{
 		WalkLine none = walk("");
@@ -45,7 +57,8 @@ public class WalkLineTest
 	{
 		assertTrue(WalkLine.fits(3222, 3218, 0, 3213, 3424, 0));
 		assertFalse("upstairs", WalkLine.fits(3222, 3218, 1, 3213, 3424, 0));
-		assertFalse("a dungeon", WalkLine.fits(3222, 3218, 0, 3104, 9571, 0));
+		assertFalse("a dungeon from outside: its entrance comes first", WalkLine.fits(3222, 3218, 0, 3104, 9571, 0));
+		assertTrue("inside a dungeon", WalkLine.fits(3104, 9571, 0, 3117, 9640, 0));
 		assertFalse("a few steps away", WalkLine.fits(3222, 3218, 0, 3226, 3220, 0));
 	}
 }

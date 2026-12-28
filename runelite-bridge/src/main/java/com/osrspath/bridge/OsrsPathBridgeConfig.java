@@ -232,7 +232,7 @@ public interface OsrsPathBridgeConfig extends Config
 	@ConfigItem(
 		keyName = "walkLine",
 		name = "Walk line",
-		description = "Outdoors the arrow leads around rivers, walls and fences to the next bend, and a line on the ground shows the walk. The app works it out from the game's map. Off, or with Shortest Path drawing its own route: the arrow points straight at the place",
+		description = "The arrow leads around rivers, walls and fences to the next bend, and a line on the ground shows the walk, also in caves. The app works it out from the game's map. Off, or with Shortest Path drawing its own route: the arrow points straight at the place",
 		section = companion,
 		position = 18
 	)

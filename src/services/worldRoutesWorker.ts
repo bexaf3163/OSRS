@@ -1,15 +1,18 @@
 import { worldRoutingJson } from '../data/worldRouting';
+import { isOverworld } from '../domain/travel/instances';
 import { walkCorners, walkingMap, walkRoutes } from '../domain/travel/worldRouting';
 import type { RouteBatch, RouteRequest } from './worldRoutes';
 
 const topology = walkingMap(worldRoutingJson);
+/** Caves and separate areas: only the arrow's walk needs them, so they are unpacked with its first question down there. */
+let below: typeof topology | undefined;
 // Bounded geometry cache has no player facts, balances or conditional transport access.
 const cache = new Map<string, RouteBatch['routes']>();
 self.addEventListener('message', async (event: MessageEvent<RouteRequest>) => {
   const { id, scope, from, targets, corners } = event.data;
   try {
     if (corners) {
-      self.postMessage({ id, result: { scope, from, targets, routes: [], corners: walkCorners(await topology, from, targets[0]) } satisfies RouteBatch });
+      self.postMessage({ id, result: { scope, from, targets, routes: [], corners: walkCorners(await (isOverworld(from) ? topology : below ??= walkingMap({ ...worldRoutingJson.below, source: worldRoutingJson.source })), from, targets[0]) } satisfies RouteBatch });
       return;
     }
     const key = JSON.stringify([from, targets]);

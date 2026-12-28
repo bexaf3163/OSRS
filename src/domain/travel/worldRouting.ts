@@ -30,33 +30,49 @@ const REACH = 10;
 export function collisionSubset(data: CollisionSubset) {
   if (data.bits.length !== data.regions.length * 1024) throw new Error('Invalid collision subset');
   if (new Set(data.regions).size !== data.regions.length) throw new Error('Duplicate collision region');
-  const xs = data.regions.map(r => r >> 8), ys = data.regions.map(r => r & 255);
-  // One tile of margin on each side, so a step never wraps to another column.
-  const x0 = Math.min(...xs) * 64 - 1, y0 = Math.min(...ys) * 64 - 1;
-  const height = (Math.max(...ys) + 1) * 64 - y0 + 1, size = ((Math.max(...xs) + 1) * 64 - x0 + 1) * height;
-  const index = (x: number, y: number) => (x - x0) * height + y - y0;
-  const regions = new Set(data.regions), edges = new Uint8Array(size);
-  data.regions.forEach((region, r) => {
-    const base = index((region >> 8) * 64, (region & 255) * 64);
-    for (let tile = 0; tile < 4096; tile++) edges[base + (tile & 63) * height + (tile >> 6)] = (data.bits[r * 1024 + (tile >> 2)] >> ((tile & 3) * 2)) & 3;
-  });
-  const north = (i: number) => (edges[i] & 1) !== 0, east = (i: number) => (edges[i] & 2) !== 0;
-  const moves = DELTAS.map(([dx, dy]) => dx * height + dy);
+  // Tiles are numbered region by region: 4,096 each, a column of 64 after the other. -1 is off the map.
+  const slots = new Int16Array(65_536).fill(-1), size = data.regions.length * 4096;
+  data.regions.forEach((region, slot) => { slots[region] = slot; });
+  const index = (x: number, y: number) => {
+    const slot = slots[(x >> 6) * 256 + (y >> 6)];
+    return slot < 0 ? -1 : slot * 4096 + (x & 63) * 64 + (y & 63);
+  };
+  const pointOf = (tile: number): WorldPoint => {
+    const region = data.regions[tile >> 12];
+    return { x: (region >> 8) * 64 + (tile >> 6 & 63), y: (region & 255) * 64 + (tile & 63), plane: 0 };
+  };
+  const moves = DELTAS.map(([dx, dy]) => dx * 64 + dy);
+  /** The tile one step away in a direction of DELTAS, also across the border of a region. */
+  const beside = (tile: number, i: number) => {
+    const x = tile >> 6 & 63, y = tile & 63;
+    if (x > 0 && x < 63 && y > 0 && y < 63) return tile + moves[i];
+    const p = pointOf(tile);
+    return index(p.x + DELTAS[i][0], p.y + DELTAS[i][1]);
+  };
+  const edges = new Uint8Array(size);
+  for (let slot = 0; slot < data.regions.length; slot++) for (let tile = 0; tile < 4096; tile++) {
+    edges[slot * 4096 + (tile & 63) * 64 + (tile >> 6)] = (data.bits[slot * 1024 + (tile >> 2)] >> ((tile & 3) * 2)) & 3;
+  }
+  const north = (i: number) => i >= 0 && (edges[i] & 1) !== 0, east = (i: number) => i >= 0 && (edges[i] & 2) !== 0;
   /** The open steps of a tile as bits in DELTAS order. All four edges around a corner must be open. */
   const steps = new Uint8Array(size);
-  for (const region of data.regions) for (let x = 0; x < 64; x++) for (let y = 0; y < 64; y++) {
-    const i = index((region >> 8) * 64 + x, (region & 255) * 64 + y);
-    const n = north(i), e = east(i), s = north(i - 1), w = east(i - height);
+  let open = 0;
+  for (let i = 0; i < size; i++) {
+    const below = beside(i, 4), left = beside(i, 6);
+    const n = north(i), e = east(i), s = north(below), w = east(left);
+    if (!n && !e && !s && !w) continue;
+    open++;
+    const above = beside(i, 0), right = beside(i, 2), corner = beside(i, 5);
     steps[i] = (n ? 1 : 0) | (e ? 4 : 0) | (s ? 16 : 0) | (w ? 64 : 0)
-      | (n && e && east(i + 1) && north(i + height) ? 2 : 0) | (s && e && east(i - 1) && north(i + height - 1) ? 8 : 0)
-      | (s && w && east(i - height - 1) && north(i - height - 1) ? 32 : 0) | (n && w && east(i - height + 1) && north(i - height) ? 128 : 0);
+      | (n && e && east(above) && north(right) ? 2 : 0) | (s && e && east(below) && north(beside(i, 3)) ? 8 : 0)
+      | (s && w && east(corner) && north(corner) ? 32 : 0) | (n && w && east(beside(i, 7)) && north(left) ? 128 : 0);
   }
   const links = new Map<number, number[]>();
   for (const [ax, ay, bx, by] of data.links ?? []) for (const [a, b] of [[index(ax, ay), index(bx, by)], [index(bx, by), index(ax, ay)]]) {
     links.set(a, [...links.get(a) ?? [], b]);
     edges[a] |= LINKED;
   }
-  const queue = new Int32Array(size), depth = new Uint16Array(size);
+  const queue = new Int32Array(open + 2 * links.size + 512), depth = new Uint16Array(size);
   let reached = 0;
   /** Walks from the open tiles in `starts` until every goal tile is `found`, or everywhere without goals. Depth is 1 at a start, 0 where nobody came. */
   function flood(starts: readonly number[], goals: Iterable<number> = [], found: (tile: number) => boolean = () => false) {
@@ -68,7 +84,7 @@ export function collisionSubset(data: CollisionSubset) {
       const tile = queue[at], open = steps[tile], d = depth[tile] + 1;
       if (edges[tile] & GOAL && found(tile)) break;
       for (let i = 0; i < 8; i++) if (open & (1 << i)) {
-        const next = tile + moves[i];
+        const next = beside(tile, i);
         if (depth[next] === 0) { depth[next] = d; queue[reached++] = next; }
       }
       if (edges[tile] & LINKED) for (const next of links.get(tile)!) if (depth[next] === 0) { depth[next] = d; queue[reached++] = next; }
@@ -77,8 +93,7 @@ export function collisionSubset(data: CollisionSubset) {
   }
   /** The land of a tile (0: blocked), so a target across water costs no search. */
   const land = new Uint16Array(size), group = [0];
-  for (const region of data.regions) for (let tile = 0; tile < 4096; tile++) {
-    const start = index((region >> 8) * 64 + (tile & 63), (region & 255) * 64 + (tile >> 6));
+  for (let start = 0; start < size; start++) {
     if (land[start] || !steps[start]) continue;
     const id = group.length;
     flood([start]);
@@ -92,20 +107,19 @@ export function collisionSubset(data: CollisionSubset) {
   }
   return {
     source: `Walking map ${data.source.revision}`,
-    covers: (p: WorldPoint) => p.plane === 0 && Number.isInteger(p.x) && Number.isInteger(p.y) && regions.has((p.x >> 6) * 256 + (p.y >> 6)),
-    index, flood, depth, land,
-    pointOf: (tile: number): WorldPoint => ({ x: x0 + Math.floor(tile / height), y: y0 + tile % height, plane: 0 }),
-    /** The tile one step nearer to the start of the last flood; the direction of the step before is kept where it can. */
-    back(tile: number, before: number): number {
+    covers: (p: WorldPoint) => p.plane === 0 && Number.isInteger(p.x) && Number.isInteger(p.y) && slots[(p.x >> 6) * 256 + (p.y >> 6)] >= 0,
+    index, pointOf, flood, depth, land,
+    /** The tile one step nearer to the start of the last flood, and its direction: the one of the step before where it can be. */
+    back(tile: number, before: number): [tile: number, direction: number] {
       const nearer = (next: number) => depth[next] === depth[tile] - 1;
-      if (moves.includes(before) && steps[tile] & (1 << moves.indexOf(before)) && nearer(tile + before)) return tile + before;
-      for (let i = 0; i < 8; i++) if (steps[tile] & (1 << i) && nearer(tile + moves[i])) return tile + moves[i];
-      return (links.get(tile) ?? []).find(nearer) ?? tile;
+      for (const i of [before, 0, 1, 2, 3, 4, 5, 6, 7]) if (i >= 0 && steps[tile] & (1 << i) && nearer(beside(tile, i))) return [beside(tile, i), i];
+      return [(links.get(tile) ?? []).find(nearer) ?? tile, -1];
     },
     groupOf: (tile: number) => group[land[tile]],
     canStep(x: number, y: number, dx: number, dy: number): boolean {
       const i = DELTAS.findIndex(([ex, ey]) => ex === dx && ey === dy);
-      return i >= 0 && (steps[index(x, y)] & (1 << i)) !== 0;
+      const tile = index(x, y);
+      return i >= 0 && tile >= 0 && (steps[tile] & (1 << i)) !== 0;
     },
   };
 }
@@ -172,8 +186,10 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
 
 /** Corners the game gets at once; near the last one it asks again. */
 const MAX_CORNERS = 120;
+/** A longer jump is a ladder or a tunnel: the arrow leads to it, and the way goes on from its other end. */
+const JUMP = 12;
 
-/** The corners of the walk between two places on the surface, for the arrow in the game; null where no walk is known. */
+/** The corners of the walk between two places of one map, for the arrow in the game; null where no walk is known. */
 export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: WorldPoint): WorldPoint[] | null {
   if (!topology.covers(from) || !topology.covers(to)) return null;
   const start = around(topology, from), goal = around(topology, to);
@@ -182,10 +198,9 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
   topology.flood(start.ring, goal.ring, tile => { end = tile; return true; });
   if (end < 0) return null;
   const tiles = [end];
-  for (let tile = end, move = 0; topology.depth[tile] > 1;) {
-    const next = topology.back(tile, move);
-    move = next - tile;
-    tiles.push(tile = next);
+  for (let tile = end, direction = -1; topology.depth[tile] > 1;) {
+    [tile, direction] = topology.back(tile, direction);
+    tiles.push(tile);
   }
   const walk = tiles.reverse().map(topology.pointOf);
   /** Whether the straight line the game draws between two tiles crosses no wall. */
@@ -199,7 +214,11 @@ export function walkCorners(topology: SurfaceTopology, from: WorldPoint, to: Wor
     return true;
   };
   const corners = [walk[0]];
-  for (let i = 1; i < walk.length && corners.length < MAX_CORNERS; i++) if (i + 1 === walk.length || !clear(corners[corners.length - 1], walk[i + 1])) corners.push(walk[i]);
+  for (let i = 1; i < walk.length && corners.length < MAX_CORNERS; i++) {
+    const jump = Math.max(Math.abs(walk[i].x - walk[i - 1].x), Math.abs(walk[i].y - walk[i - 1].y)) > JUMP;
+    if (jump) break;
+    if (i + 1 === walk.length || !clear(corners[corners.length - 1], walk[i + 1])) corners.push(walk[i]);
+  }
   return corners;
 }
 

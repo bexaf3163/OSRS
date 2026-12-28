@@ -56,6 +56,10 @@ describe('walking on the map', () => {
     expect(walkCorners(drawn(field(30, 30)), point(0, 0), point(20, 7))).toEqual([point(0, 0), point(20, 7)]);
     expect(walkCorners(drawn(['xx.xx'.padEnd(20, '.') + 'xx']), point(0, 0), point(21, 0))).toBeNull();
   });
+  it('ends at a ladder whose other end is far away: the way goes on from there', () => {
+    const rows = field(60, 3).map(row => `${row.slice(0, 20)}....................${row.slice(40)}`);
+    expect(walkCorners(drawn(rows, { links: [[10, 0, 50, 0]] }), point(0, 0), point(55, 0))).toEqual([point(0, 0), point(10, 0)]);
+  });
   it('invents nothing off the map', () => {
     const map = drawn(['xx']);
     expect(walkRoutes(map, point(0, 0), [point(70, 1)])[0]).toMatchObject({ status: 'UNKNOWN', tiles: null });
@@ -105,6 +109,14 @@ describe('the shipped map', async () => {
         }
       });
     }
+  });
+  it('knows the caves too', async () => {
+    const below = await walkingMap({ ...worldRoutingJson.below, source: worldRoutingJson.source });
+    // The Dwarven Mine: from the Falador staircase to the iron rocks, and up to the Ice Mountain ladder.
+    const bends = walkCorners(below, point(3058, 9776), point(3018, 9850))!;
+    expect(bends.length).toBeGreaterThan(3);
+    expect(bends[bends.length - 1]).toMatchObject({ plane: 0 });
+    expect(walkCorners(below, point(3222, 3218), point(3018, 9850))).toBeNull();
   });
   it('gives the training spots their real walk to the bank (npm run build-bank-walks)', () => {
     const spots = [...skillingJson.spots, ...trainersJson.trainers, ...processingJson.stations] as Parameters<typeof bankWalks>[1];

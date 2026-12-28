@@ -22,10 +22,9 @@ parser.add_argument('--cache', type=Path, default=Path.home() / '.runelite/jagex
 parser.add_argument('--transports', type=Path, required=True)
 args = parser.parse_args()
 
-# The surface: regions 16 to 61 from west to east and 32 to 65 from south to north. Dungeons lie further north.
-WEST, EAST, SOUTH, NORTH = 16, 62, 32, 66
-HEIGHT = (NORTH - SOUTH) * 64
-SIZE = (EAST - WEST) * 64 * HEIGHT
+# Regions 16 to 61 from west to east; the surface from 32 to 65 from south to north, caves and separate areas up to 199.
+WEST, EAST = 16, 62
+SURFACE, BELOW = (32, 66), (66, 200)
 # A closed room or yard is smaller, an island too: a wall is at most 2 tiles thick, water is wider.
 ROOM, WALL = 400, 2
 # A smaller patch that nothing joins has no place on it: roofs, the inside of a counter.
@@ -154,7 +153,8 @@ def definition(b):
         else: raise SystemExit(f'Unknown object field {op}: the game changed its format')
     if p != len(b) - 1:
         raise SystemExit('An object was not read to its end: the game changed its format')
-    return width, length, blocks, first == b'Open'
+    # Every blade cuts a spider web (the Varrock Sewers): it stops nobody.
+    return width, length, 0 if first == b'Slash' else blocks, first == b'Open'
 
 
 def blocked_ground(b):
@@ -201,125 +201,139 @@ def objects(b):
 config, _ = table(2)
 OBJECTS = {i: definition(b) for i, b in split(raw(2, 6), config[6]).items() if b}
 maps, revision = table(5)
-known, block, north, east = (bytearray(SIZE) for _ in range(4))
+def pack(data):
+    packed = zlib.compressobj(9, zlib.DEFLATED, -15)
+    return base64.b64encode(packed.compress(bytes(data)) + packed.flush()).decode('ascii')
 
 
-def wall(x, y, side, door):
-    """Sides: 0 west, 1 north, 2 east, 3 south. A door stays open."""
-    if side == 0: x -= 1
-    if side == 3: y -= 1
-    if not door and 0 <= x * HEIGHT + y < SIZE:
-        (north if side & 1 else east)[x * HEIGHT + y] = 1
+def build(SOUTH, NORTH, surface):
+    """The walking bits and passages of a band of regions."""
+    HEIGHT = (NORTH - SOUTH) * 64
+    SIZE = (EAST - WEST) * 64 * HEIGHT
+    known, block, north, east = (bytearray(SIZE) for _ in range(4))
 
 
-for rx in range(WEST, EAST):
-    for ry in range(SOUTH, NORTH):
-        group = rx << 8 | ry
-        if group not in maps: continue
-        files = split(raw(5, group), maps[group])
-        if not files.get(0): continue
-        ground, bx, by = blocked_ground(files[0]), (rx - WEST) * 64, (ry - SOUTH) * 64
-        for tile in range(4096):
-            at = (bx + (tile >> 6)) * HEIGHT + by + (tile & 63)
-            known[at] = 1
-            block[at] |= (ground[1] if ground[1][tile] & 2 else ground[0])[tile] & 1
-        for number, x, y, plane, shape, turn in objects(files[1]) if files.get(1) else ():
-            if plane != (1 if ground[1][x << 6 | y] & 2 else 0): continue
-            width, length, blocks, door = OBJECTS[number]
-            x, y = bx + x, by + y
-            if not blocks: continue
-            if shape == 0: wall(x, y, turn, door)
-            elif shape == 2:
-                wall(x, y, turn, door)
-                wall(x, y, turn + 1 & 3, door)
-            elif 9 <= shape <= 21 and not (shape == 9 and door):
-                if turn & 1: width, length = length, width
-                for a in range(x, min(SIZE // HEIGHT, x + width)):
-                    for c in range(y, min(HEIGHT, y + length)): block[a * HEIGHT + c] = 1
-            elif shape == 22 and blocks == 1: block[x * HEIGHT + y] = 1
-
-free = bytearray(known[i] and not block[i] for i in range(SIZE))
-edges = bytearray(SIZE)
-for i in range(SIZE):
-    if free[i]:
-        edges[i] = (1 if i % HEIGHT < HEIGHT - 1 and free[i + 1] and not north[i] else 0) | (2 if i + HEIGHT < SIZE and free[i + HEIGHT] and not east[i] else 0)
-
-# The lands: the sea (ships sail on it) and tiny patches leave the map.
-land, lands = [0] * SIZE, [[]]
-for start in range(SIZE):
-    if land[start] or not free[start]: continue
-    land[start] = len(lands)
-    tiles = [start]
-    for i in tiles:
-        for j, joined in ((i + 1, edges[i] & 1), (i + HEIGHT, edges[i] & 2), (i - 1, i and edges[i - 1] & 1), (i - HEIGHT, i >= HEIGHT and edges[i - HEIGHT] & 2)):
-            if joined and not land[j]:
-                land[j] = len(lands)
-                tiles.append(j)
-    lands.append(tiles)
-sea = max(range(1, len(lands)), key=lambda n: len(lands[n]))
+    def wall(x, y, side, door):
+        """Sides: 0 west, 1 north, 2 east, 3 south. A door stays open."""
+        if side == 0: x -= 1
+        if side == 3: y -= 1
+        if not door and 0 <= x * HEIGHT + y < SIZE:
+            (north if side & 1 else east)[x * HEIGHT + y] = 1
 
 
-def standing(x, y):
-    """The open tile of a passage's end, or the one next to it."""
-    for dx, dy in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
-        a, c = x + dx - WEST * 64, y + dy - SOUTH * 64
-        if 0 <= a * HEIGHT + c < SIZE and 0 <= c < HEIGHT and land[a * HEIGHT + c] not in (0, sea):
-            return x + dx, y + dy
-    return None
+    for rx in range(WEST, EAST):
+        for ry in range(SOUTH, NORTH):
+            group = rx << 8 | ry
+            if group not in maps: continue
+            files = split(raw(5, group), maps[group])
+            if not files.get(0): continue
+            ground, bx, by = blocked_ground(files[0]), (rx - WEST) * 64, (ry - SOUTH) * 64
+            for tile in range(4096):
+                at = (bx + (tile >> 6)) * HEIGHT + by + (tile & 63)
+                known[at] = 1
+                block[at] |= (ground[1] if ground[1][tile] & 2 else ground[0])[tile] & 1
+            for number, x, y, plane, shape, turn in objects(files[1]) if files.get(1) else ():
+                if plane != (1 if ground[1][x << 6 | y] & 2 else 0): continue
+                width, length, blocks, door = OBJECTS[number]
+                x, y = bx + x, by + y
+                if not blocks: continue
+                if shape == 0: wall(x, y, turn, door)
+                elif shape == 2:
+                    wall(x, y, turn, door)
+                    wall(x, y, turn + 1 & 3, door)
+                elif 9 <= shape <= 21 and not (shape == 9 and door):
+                    if turn & 1: width, length = length, width
+                    for a in range(x, min(SIZE // HEIGHT, x + width)):
+                        for c in range(y, min(HEIGHT, y + length)): block[a * HEIGHT + c] = 1
+                elif shape == 22 and blocks == 1: block[x * HEIGHT + y] = 1
+
+    free = bytearray(known[i] and not block[i] for i in range(SIZE))
+    edges = bytearray(SIZE)
+    for i in range(SIZE):
+        if free[i]:
+            edges[i] = (1 if i % HEIGHT < HEIGHT - 1 and free[i + 1] and not north[i] else 0) | (2 if i + HEIGHT < SIZE and free[i + HEIGHT] and not east[i] else 0)
+
+    # The lands: the sea (ships sail on it) and tiny patches leave the map.
+    land, lands = [0] * SIZE, [[]]
+    for start in range(SIZE):
+        if land[start] or not free[start]: continue
+        land[start] = len(lands)
+        tiles = [start]
+        for i in tiles:
+            for j, joined in ((i + 1, edges[i] & 1), (i + HEIGHT, edges[i] & 2), (i - 1, i and edges[i - 1] & 1), (i - HEIGHT, i >= HEIGHT and edges[i - HEIGHT] & 2)):
+                if joined and not land[j]:
+                    land[j] = len(lands)
+                    tiles.append(j)
+        lands.append(tiles)
+    sea = max(range(1, len(lands)), key=lambda n: len(lands[n])) if surface else -1
 
 
-links, gated = set(), set()
-for row in args.transports.read_text(encoding='utf-8').splitlines():
-    cells = [c.strip() for c in row.split('\t')] + [''] * 8
-    ends = [re.fullmatch(r'(\d+) (\d+) 0', c) for c in cells[:2]]
-    if row.startswith('#') or not all(ends): continue
-    (ax, ay), (bx, by) = ((int(m[1]), int(m[2])) for m in ends)
-    if max(ay, by) >= NORTH * 64 or max(abs(ax - bx), abs(ay - by)) > MAX_PASSAGE and not cells[2].startswith('Follow '): continue
-    a, b = standing(ax, ay), standing(bx, by)
-    if a and b and a != b: (gated if any(cells[3:8]) and 'Elkoy' not in cells[2] else links).add(min(a + b, b + a))
+    def standing(x, y):
+        """The open tile of a passage's end, or the one next to it."""
+        for dx, dy in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            a, c = x + dx - WEST * 64, y + dy - SOUTH * 64
+            if 0 <= a * HEIGHT + c < SIZE and 0 <= c < HEIGHT and land[a * HEIGHT + c] not in (0, sea):
+                return x + dx, y + dy
+        return None
 
 
-def number(x, y):
-    return land[(x - WEST * 64) * HEIGHT + y - SOUTH * 64]
+    links, gated = set(), set()
+    for row in args.transports.read_text(encoding='utf-8').splitlines():
+        cells = [c.strip() for c in row.split('\t')] + [''] * 8
+        ends = [re.fullmatch(r'(\d+) (\d+) 0', c) for c in cells[:2]]
+        if row.startswith('#') or not all(ends): continue
+        (ax, ay), (bx, by) = ((int(m[1]), int(m[2])) for m in ends)
+        if any(not SOUTH * 64 <= y < NORTH * 64 for y in (ay, by)): continue
+        # Ladders and tunnels between two caves lead as far as they like.
+        if surface and max(abs(ax - bx), abs(ay - by)) > MAX_PASSAGE and not cells[2].startswith('Follow '): continue
+        a, b = standing(ax, ay), standing(bx, by)
+        if a and b and a != b: (gated if any(cells[3:8]) and 'Elkoy' not in cells[2] else links).add(min(a + b, b + a))
 
 
-def unseen_door(n, tiles):
-    """Opens the thinnest wall between a closed room and the largest land around it."""
-    best = None
-    for i in tiles:
-        for step in (1, -1, HEIGHT, -HEIGHT):
-            for far in range(1, WALL + 1):
-                j = i + step * far
-                if 0 <= j < SIZE and land[j] not in (0, n, sea) and len(lands[land[j]]) > len(tiles):
-                    best = max(best or (0,), (len(lands[land[j]]), -far, i, step))
-    if not best: return False
-    _, far, i, step = best
-    for k in range(-far):
-        at = i + step * k + min(step, 0)
-        edges[at] |= 1 if abs(step) == 1 else 2
-    return True
+    def number(x, y):
+        return land[(x - WEST * 64) * HEIGHT + y - SOUTH * 64]
 
 
-joined = {n for ax, ay, bx, by in links | gated for n in (number(ax, ay), number(bx, by))}
-joined |= {n for n, tiles in enumerate(lands) if n != sea and 0 < len(tiles) < ROOM and n not in joined and unseen_door(n, tiles)}
-for n, tiles in enumerate(lands):
-    if n == sea or (len(tiles) < MIN_LAND and n not in joined):
-        for i in tiles: edges[i] = 0
+    def unseen_door(n, tiles):
+        """Opens the thinnest wall between a closed room and the largest land around it."""
+        best = None
+        for i in tiles:
+            for step in (1, -1, HEIGHT, -HEIGHT):
+                for far in range(1, WALL + 1):
+                    j = i + step * far
+                    if 0 <= j < SIZE and land[j] not in (0, n, sea) and len(lands[land[j]]) > len(tiles):
+                        best = max(best or (0,), (len(lands[land[j]]), -far, i, step))
+        if not best: return False
+        _, far, i, step = best
+        for k in range(-far):
+            at = i + step * k + min(step, 0)
+            edges[at] |= 1 if abs(step) == 1 else 2
+        return True
 
-regions, bits = [], bytearray()
-for rx in range(WEST, EAST):
-    for ry in range(SOUTH, NORTH):
-        out = bytearray(1024)
-        for tile in range(4096):
-            out[tile >> 2] |= edges[((rx - WEST) * 64 + (tile & 63)) * HEIGHT + (ry - SOUTH) * 64 + (tile >> 6)] << (tile & 3) * 2
-        if any(out):
-            regions.append(rx << 8 | ry)
-            bits += out
-packed = zlib.compressobj(9, zlib.DEFLATED, -15)
+
+    joined = {n for ax, ay, bx, by in links | gated for n in (number(ax, ay), number(bx, by))}
+    joined |= {n for n, tiles in enumerate(lands) if n != sea and 0 < len(tiles) < ROOM and n not in joined and unseen_door(n, tiles)}
+    for n, tiles in enumerate(lands):
+        if n == sea or (len(tiles) < MIN_LAND and n not in joined):
+            for i in tiles: edges[i] = 0
+
+    regions, bits = [], bytearray()
+    for rx in range(WEST, EAST):
+        for ry in range(SOUTH, NORTH):
+            out = bytearray(1024)
+            for tile in range(4096):
+                out[tile >> 2] |= edges[((rx - WEST) * 64 + (tile & 63)) * HEIGHT + (ry - SOUTH) * 64 + (tile >> 6)] << (tile & 3) * 2
+            if any(out):
+                regions.append(rx << 8 | ry)
+                bits += out
+    print(f'{len(regions)} regions, {len(links)} passages, {len(gated)} with a requirement')
+    return {'regions': regions, 'links': sorted(links), 'gated': sorted(gated), 'bits': pack(bits)}
+
+
 out = {'source': {'game': 'Map files of the installed game, two walking bits a tile', 'revision': str(revision),
                   'passages': 'Skretzo/shortest-path transports.tsv (BSD 2-Clause)'},
-       'coverage': 'Whole surface, ground floor; doors count as open; passages with a requirement are listed apart, instances and dungeons are left out',
-       'regions': regions, 'links': sorted(links), 'gated': sorted(gated), 'bits': base64.b64encode(packed.compress(bytes(bits)) + packed.flush()).decode('ascii')}
+       'coverage': 'Ground floor of the surface and, in `below`, of the caves and separate areas; doors count as open; passages with a requirement are listed apart, instances are left out',
+       **build(*SURFACE, True), 'below': build(*BELOW, False)}
 target = ROOT / 'src/data/generated/worldRouting.json'
-target.write_text(json.dumps(out, separators=(',', ':')) + '\n', encoding='utf-8')
-print(f'{len(regions)} regions, {len(links)} passages, {len(gated)} with a requirement, {target.stat().st_size // 1024} KB, map revision {revision}')
+target.write_text(json.dumps(out, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
+print(f'{target.stat().st_size // 1024} KB, map revision {revision}')
