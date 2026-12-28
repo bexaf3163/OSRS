@@ -6201,7 +6201,7 @@
       },
       {
        "t": "Go down the ladder.",
-       "s": "Go down the ladder",
+       "s": "Go down the ladder.",
        "k": "goDownLadder",
        "at": [
         2954,
@@ -6336,7 +6336,7 @@
       },
       {
        "t": "Go down the ladder.",
-       "s": "Go down the ladder",
+       "s": "Go down the ladder.",
        "k": "goDownLadder",
        "at": [
         2954,
@@ -6490,7 +6490,7 @@
       },
       {
        "t": "Go down the ladder.",
-       "s": "Go down the ladder",
+       "s": "Go down the ladder.",
        "k": "goDownLadder",
        "at": [
         2954,
@@ -6632,7 +6632,7 @@
       },
       {
        "t": "Go down the ladder.",
-       "s": "Go down the ladder",
+       "s": "Go down the ladder.",
        "k": "goDownLadder",
        "at": [
         2954,
@@ -84935,7 +84935,7 @@
        ]
       },
       {
-       "t": "Complete the circle, click the sigil to chant, and say the words backwards. Unequip Silverlight if nothing happens.",
+       "t": "Close the circle, click the sigil to chant, and say the words backwards. Unequip Silverlight if nothing happens.",
        "s": "Click the sigil and say the words backwards",
        "k": "pwIncantRitual"
       }
@@ -106248,7 +106248,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -106378,8 +106378,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -106846,7 +106846,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -106976,8 +106976,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -107444,7 +107444,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -107574,8 +107574,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -108042,7 +108042,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -108172,8 +108172,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -108640,7 +108640,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -108770,8 +108770,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -109238,7 +109238,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -109368,8 +109368,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -109836,7 +109836,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -109966,8 +109966,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -110434,7 +110434,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -110564,8 +110564,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -111032,7 +111032,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -111162,8 +111162,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -111630,7 +111630,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -111760,8 +111760,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -112228,7 +112228,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -112358,8 +112358,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -112826,7 +112826,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -112956,8 +112956,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -113424,7 +113424,7 @@
        }
       },
       {
-       "t": "Get a miscellaneous key from Grip and give it to your partner. When your partner waits in the north-east room, search the cupboard in the north room to lure Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
+       "t": "Ask Grip for a miscellaneous key and trade it to your partner. Once your partner waits in the north-east room, search the cupboard in the north room, which lures Grip there. Dialogue: “So what do my duties involve?” → “Anything I can do now?” → “He won't notice me having a quick look.”.",
        "s": "Give Grip's key to your partner, then search the cupboard",
        "k": "getKeyFromGrip",
        "at": [
@@ -113554,8 +113554,8 @@
        }
       },
       {
-       "t": "Push the wall panel by the range to enter Pete's garden.",
-       "s": "Push the wall panel by the range",
+       "t": "Push the wall by the range to enter Pete's garden.",
+       "s": "Push the wall by the range",
        "k": "pushWall",
        "at": [
         2787,
@@ -155895,7 +155895,7 @@
        ],
        "hl": {
         "npc": [
-         2827
+         2834
         ]
        }
       },
@@ -162752,7 +162752,7 @@
       },
       {
        "t": "Do the 3 emotes of the penguins in the bird hide: click the framed one each time.",
-       "s": "Do the same 3 emotes to the penguin",
+       "s": "Do the 3 emotes of the bird hide",
        "k": "emoteAtPenguinInLumbridge"
       },
       {
@@ -162817,7 +162817,7 @@
       },
       {
        "t": "Do the same 3 emotes to the penguin in the Lumbridge sheep farm: click the framed one each time.",
-       "s": "Do the same 3 emotes to the penguin",
+       "s": "Do the 3 emotes of the bird hide",
        "k": "emoteAtPenguinInLumbridge"
       }
      ]
@@ -162877,7 +162877,7 @@
       },
       {
        "t": "Do the same 3 emotes to the penguin in the Lumbridge sheep farm: click the framed one each time.",
-       "s": "Do the same 3 emotes to the penguin",
+       "s": "Do the 3 emotes of the bird hide",
        "k": "emoteAtPenguinInLumbridge"
       }
      ]

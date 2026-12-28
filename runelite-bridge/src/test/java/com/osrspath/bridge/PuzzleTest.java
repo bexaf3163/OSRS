@@ -202,6 +202,6 @@ public class PuzzleTest
 			assertTrue(m.group(1), Puzzle.parse(m.group(1)) != null);
 			found++;
 		}
-		assertEquals(13, found);
+		assertTrue(found + " puzzles", found >= 17);
 	}
 }

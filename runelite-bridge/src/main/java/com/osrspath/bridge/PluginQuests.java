@@ -206,14 +206,6 @@ final class PluginQuests
 		{
 			v = v.withNote(qhHint);
 		}
-		else
-		{
-			String say = pickHint(v);
-			if (say != null)
-			{
-				v = v.withNote(say);
-			}
-		}
 		plugin.guideView = v;
 		plugin.navigation.rebuildCard();
 		if (plugin.server != null)
@@ -234,30 +226,6 @@ final class PluginQuests
 		plugin.panelView = v;
 		StepGuide.View shown = v;
 		SwingUtilities.invokeLater(() -> p.show(shown));
-	}
-
-	/** A pick the quest keeps in varbits (Delrith's incantation, Malignius Mortifer's items), on the stage line that needs it. Keyed by the
-	 * stage line (VarbitPick.key), not by a route step code, so a renumbered or moved step keeps it. */
-	private String pickHint(StepGuide.View v)
-	{
-		StepGuide.StageView sv = v.getStage();
-		if (plugin.target == null || sv == null || sv.getSteps() == null || sv.getCursor() < 0 || sv.getCursor() >= sv.getSteps().size()
-			|| plugin.client.getGameState() != GameState.LOGGED_IN)
-		{
-			return null;
-		}
-		VarbitPick pick = VarbitPick.forKey(sv.getSteps().get(sv.getCursor()).getK());
-		if (pick == null)
-		{
-			return null;
-		}
-		int[] values = new int[pick.varbits.length];
-		for (int i = 0; i < values.length; i++)
-		{
-			values[i] = plugin.client.getVarbitValue(pick.varbits[i]);
-		}
-		String words = pick.words(values, pick.anchor == 0 ? 0 : plugin.client.getVarbitValue(pick.anchor));
-		return words == null ? null : pick.prefix + words;
 	}
 
 	/** Latches of Quest Helper conditions: they live while the player is on this quest and has not left the game. */

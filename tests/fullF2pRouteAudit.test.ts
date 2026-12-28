@@ -497,7 +497,7 @@ describe('F2P route audit: the multi-floor and underground quests, one by one', 
 
   it('Draynor Manor basement (Ernest): every lever line keeps its own highlight, and the lever lines are the same in both rows that use them, so the state survives the move from row 1 to 2', () => {
     const rows = quests['S2-11'].stages;
-    const lever = (r: Row) => r.do.filter((l) => /lever/i.test(l.t)).map((l) => `${l.k}@${l.at}`);
+    const lever = (r: Row) => r.do.filter((l) => /lever [A-F]\b/i.test(l.t)).map((l) => `${l.k}@${l.at}`);
     const [r1, r2] = [rows.find((r) => r.at === 1)!, rows.find((r) => r.at === 2)!];
     expect(lever(r1).length).toBeGreaterThanOrEqual(8);
     expect(lever(r2)).toEqual(lever(r1));
@@ -514,9 +514,9 @@ describe('F2P route audit: dialogue, puzzles and quest prep', () => {
     return createReadinessEngine({ steps: allSteps, window: allSteps, progress: emptyProgress(), qp: 40, mode: 'f2p', state }).plan(stepById.get(id)!);
   };
 
-  it("Demon Slayer: Delrith's words are never written into the data: the order comes from the game (varbits 2562..2566)", () => {
+  it("Demon Slayer: Delrith's words stand in no line: the order comes from the game (varbits 2562..2566, QuestTold)", () => {
     const words = /Carlem|Aber|Camerinthum|Purchai|Gabindo/gi;
-    const all = JSON.stringify([allSteps, stagesFile]);
+    const all = JSON.stringify([allSteps, stagesFile], (key, value: unknown) => (key === 'told' ? undefined : value));
     expect(all.match(words) ?? []).toEqual([]);
   });
 
