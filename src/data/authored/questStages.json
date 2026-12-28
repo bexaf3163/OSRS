@@ -18863,15 +18863,6 @@
        "name": "Bucket",
        "id": 1925,
        "where": "At the Varrock General Store for 2 gp."
-      },
-      {
-       "name": "Rune essence",
-       "id": 1436,
-       "count": 50,
-       "alt": [
-        "Pure essence"
-       ],
-       "where": "Buy on the Grand Exchange, or mine it with a pickaxe after Rune Mysteries. Hand it over in batches."
       }
      ]
     },
@@ -18992,15 +18983,6 @@
        "name": "Bucket",
        "id": 1925,
        "where": "At the Varrock General Store for 2 gp."
-      },
-      {
-       "name": "Rune essence",
-       "id": 1436,
-       "count": 50,
-       "alt": [
-        "Pure essence"
-       ],
-       "where": "Buy on the Grand Exchange, or mine it with a pickaxe after Rune Mysteries. Hand it over in batches."
       }
      ]
     },

@@ -66,6 +66,13 @@ class QuestCount
 		return Math.max(0, Math.min(most, left));
 	}
 
+	/** More than a bag holds is handed in over equal trips: 25 and 25 of the 50 essence for Drezel. */
+	static int trip(int due)
+	{
+		int trips = Math.max(1, (due + 26) / 27);
+		return (due + trips - 1) / trips;
+	}
+
 	/** The line with the number still due: "Bring Drezel 50 unnoted essence" reads "22 unnoted" when 22 are left. */
 	String text(String line, int left)
 	{

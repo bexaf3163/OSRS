@@ -131,14 +131,14 @@ final class TargetStages
 			return found;
 		}
 
-		/** How many of the item the quest still takes by its own count; null when it does not count it. */
+		/** How many of the item the quest still takes on this trip, by its own count; null when it does not count it. */
 		Integer due(String item)
 		{
 			for (int i = 0; left != null && i < left.length; i++)
 			{
 				if (counts.get(i).getItem().equals(nameKey(item)))
 				{
-					return left[i];
+					return QuestCount.trip(left[i]);
 				}
 			}
 			return null;

@@ -34,6 +34,9 @@ public class QuestCountTest
 		assertTrue(priest.count(v -> 38));
 		assertEquals("Bring Drezel 22 unnoted essence (rune or pure)", line(priest, 38, "bringDrezelEssence"));
 		assertFalse("the same count again changes nothing", priest.count(v -> 38));
+		assertEquals(List.of(22), essence(priest, 38));
+		priest.count(v -> 10);
+		assertEquals("half of 50: a bag does not hold them all", List.of(25), essence(priest, 10));
 		// The number comes from the app's text each time, not from the last one.
 		priest.count(v -> 50);
 		assertEquals("Bring Drezel 10 unnoted essence (rune or pure)", line(priest, 50, "bringDrezelEssence"));

@@ -21,7 +21,7 @@ describe('shared validated quest cursor', () => {
       const step = stepById.get(id)!, cursor = cursorFromValues(step, values)!;
       return stepAtQuestCursor(step, cursor).itemsRequired!.find((i) => i.nameEn === item)?.amount;
     };
-    expect([due('S8-01', [4, 4], 'Rune essence'), due('S8-01', [10, 10], 'Rune essence'), due('S8-01', [38, 38], 'Rune essence')]).toEqual([50, 50, 22]);
+    expect([due('S8-01', [4, 4], 'Rune essence'), due('S8-01', [10, 10], 'Rune essence'), due('S8-01', [38, 38], 'Rune essence')]).toEqual([50, 25, 22]); // 50 do not fit in one bag
     expect([due('S1-04', [1, 1], 'Ball of wool'), due('S1-04', [13, 13], 'Ball of wool')]).toEqual([20, 8]);
     // Traiborn's bones: nothing said yet, 15 more, and none left.
     expect([due('S3-03', [2, -1], 'Bones'), due('S3-03', [2, 15], 'Bones'), due('S3-03', [2, 0], 'Bones')]).toEqual([25, 15, undefined]);
