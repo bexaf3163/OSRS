@@ -96,6 +96,7 @@ OPS = {'GREATER': '>', 'LESS': '<', 'LESS_EQUAL': '<=', 'EQUAL': '==', 'GREATER_
 # ---------------------------------------------------------------- values
 # Puzzles whose parts each have a line of ours; any other puzzle is one line.
 OPEN_PUZZLES = {'MissCheeversStep'}
+OPEN_WRAPPERS = {'chemistryPuzzleWrapped', 'recipeStepWrapper', 'makeMatchingNerves'}
 # Steps that choose their own part in updateSteps(), where each part has a line of ours; any other such step is one line.
 # While Guthix Sleeps: number, contents varbit and tile of each statue, in the order Quest Helper walks them (HerblorePuzzle, StatueLocation).
 STATUES = [(4, 10924, 4091, 4374), (1, 10868, 4041, 4454), (7, 10927, 4153, 4450), (2, 10869, 4037, 4419),
@@ -280,6 +281,7 @@ class Interp:
         self.depth = 0
         self.variant = None  # (varbit id, value) while a varcase block runs for that value
         self.varied = []  # steps with per-value copies, split into conditional nodes after the run
+        self.wrapped = []  # puzzle wrappers
         self.imports = dict(self.main['imports'])
         self.static_imports = dict(self.main['static_imports'])
         self.quest_name = ''
@@ -316,6 +318,9 @@ class Interp:
             base = self.clone(st, st.name)
             st.kind, st.default, st.subs = 'cond', base, []
             st.entries = [(req('vb', id=vid, v=n), c) for (vid, n), c in st.variants.items()]
+        for w in self.wrapped:
+            if w.name in OPEN_WRAPPERS:
+                w.kind, w.default, w.entries, w.subs = 'cond', w.subs[0].default, w.subs[0].entries, w.subs[0].subs
         return self.stages
 
     def clone(self, st, name):
@@ -921,6 +926,7 @@ class Interp:
         if typ == 'WidgetStep':
             st.buttons = buttons(args[1:])
         if typ == 'PuzzleWrapperStep':
+            self.wrapped.append(st)
             for a in args:
                 if isinstance(a, Step):
                     st.subs.append(a)
@@ -1285,9 +1291,9 @@ class Interp:
                     setattr(c, attr, getattr(st, attr))
             return c
         if name in ('addDialogStep', 'addDialogSteps', 'addDialogStepWithExclusion', 'addDialogStepWithExclusions'):
-            # The words after the first of an exclusion are those of the menu where the answer does not count.
+            # "A^B": the answer A does not count in a menu that has B.
             words = [a for a in flat(args) if isinstance(a, str)]
-            st.say = getattr(st, 'say', []) + (words[:1] if 'Exclusion' in name else words)
+            st.say = getattr(st, 'say', []) + (['^'.join(words)] if 'Exclusion' in name else words)
             return st
         if name in ('addRequirement', 'addItemRequirements', 'setRequirements'):
             st.items = getattr(st, 'items', []) + [a for a in flat(args) if isinstance(a, Req)]

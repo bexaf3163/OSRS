@@ -239,7 +239,7 @@ final class PluginQuests
 		{
 			// The panel compares with the same line objects, so it would not see their new numbers.
 			plugin.panelView = null;
-			plugin.debug.dialogLines = null;
+			plugin.dialogMenu.lines = null;
 			plugin.player.checklistStage = null;
 		}
 		trackStageCursor(stage);

@@ -752,6 +752,10 @@ final class PluginPlayer
 		if (msg != null && !msg.startsWith("OSRS Path:") && (t == ChatMessageType.GAMEMESSAGE || t == ChatMessageType.ENGINE
 			|| t == ChatMessageType.SPAM || t == ChatMessageType.MESBOX || t == ChatMessageType.DIALOG))
 		{
+			if (t == ChatMessageType.DIALOG)
+			{
+				plugin.dialogMenu.heard(msg);
+			}
 			// The same messages by which Quest Helper understands that a step is done ("Luthas hands you 30 coins.").
 			plugin.quests.qhFacts().add(t.name(), msg);
 			if (msg.startsWith("You plant "))

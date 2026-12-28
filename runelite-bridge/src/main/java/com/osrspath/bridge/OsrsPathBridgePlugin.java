@@ -81,6 +81,7 @@ public class OsrsPathBridgePlugin extends Plugin implements BridgeServer.Listene
 	final PluginDebug debug = new PluginDebug(this);
 	final PluginSnapshot snapshot = new PluginSnapshot(this);
 	final PluginQuests quests = new PluginQuests(this);
+	final DialogMenu dialogMenu = new DialogMenu(this);
 	final PluginNavigation navigation = new PluginNavigation(this);
 	final PluginHints hints = new PluginHints(this);
 	final PluginHighlights highlights = new PluginHighlights(this);

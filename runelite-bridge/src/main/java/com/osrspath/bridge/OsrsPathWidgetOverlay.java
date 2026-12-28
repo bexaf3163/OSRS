@@ -60,21 +60,21 @@ class OsrsPathWidgetOverlay extends Overlay
 			return null;
 		}
 		String next = plugin.quests.nextWord(children);
-		java.util.Set<String> wanted = plugin.debug.dialogKeysNow();
+		java.util.Set<Integer> framed = next != null ? java.util.Set.of() : plugin.dialogMenu.framed(children);
 		boolean start = children.length > 0 && children[0] != null && asksToStart(children[0].getText(), target);
-		if (next == null && wanted.isEmpty() && !start)
+		if (next == null && framed.isEmpty() && !start)
 		{
 			return null;
 		}
 		Color color = pulse(config.highlightColor());
-		for (Widget option : children)
+		for (int i = 0; i < children.length; i++)
 		{
+			Widget option = children[i];
 			if (option == null || option.isHidden() || option.getText() == null)
 			{
 				continue;
 			}
-			String key = ActiveTarget.dialogKey(option.getText());
-			if (next == null ? !wanted.contains(key) && !(start && key.equals("yes")) : !next.equals(option.getText()))
+			if (next == null ? !framed.contains(i) && !(start && ActiveTarget.dialogKey(option.getText()).equals("yes")) : !next.equals(option.getText()))
 			{
 				continue;
 			}
@@ -102,7 +102,6 @@ class OsrsPathWidgetOverlay extends Overlay
 		return quest != null && key.startsWith("start ") && key.contains(ActiveTarget.dialogKey(quest));
 	}
 
-	/** The buttons the quest line is about, while their window is open. */
 	/** In a list with a scroll bar, a button out of view becomes a strip at the edge where it is (Flex is the 51st emote). */
 	private static Rectangle inView(Widget w, Rectangle r)
 	{
@@ -119,6 +118,7 @@ class OsrsPathWidgetOverlay extends Overlay
 		return new Rectangle(v.x, r.y < v.y ? v.y : v.y + v.height - 5, v.width, 5);
 	}
 
+	/** The buttons the quest line is about, while their window is open. */
 	private void renderButtons(Graphics2D g)
 	{
 		for (int[] b : plugin.navigation.getButtons())

@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import org.junit.Test;
 
@@ -44,6 +45,40 @@ public class DialogKeysTest
         assertTrue("another quest is the player's own choice", !OsrsPathWidgetOverlay.asksToStart("Start the Watchtower quest?", tree));
         assertTrue(!OsrsPathWidgetOverlay.asksToStart("Select an Option", tree));
     }
+
+	private static final String TITLE = "Select an Option";
+
+	private static Set<Integer> framed(Set<String> line, Set<String> step, Set<String> said, String... menu)
+	{
+		return DialogMenu.framed(List.of(menu), List.of(line, step), said);
+	}
+
+	@Test public void aWayOutWaitsUntilNothingBetterIsLeft()
+	{
+		Set<String> step = Set.of("a man came to me with the kings seal", "none of the above", "where do i get ground cod", "where do i get ground kelp", "thanks");
+		assertEquals(Set.of(2), framed(Set.of(), step, Set.of(), TITLE, "Time passes us by.", "A man came to me with the King's seal.", "None of the above."));
+		assertEquals(Set.of(2), framed(Set.of(), step, Set.of(), TITLE, "Use a bucket of milk.", "None of the above."));
+		String[] cook = {TITLE, "Where do I get Ground Cod?", "Where do I get Ground Kelp?", "Thanks!"};
+		assertEquals(Set.of(1, 2), framed(Set.of(), step, Set.of(), cook));
+		assertEquals("said already", Set.of(2), framed(Set.of(), step, Set.of("where do i get ground cod"), cook));
+		assertEquals(Set.of(3), framed(Set.of(), step, Set.of("where do i get ground cod", "where do i get ground kelp"), cook));
+	}
+
+	@Test public void theAnswersOfTheLineComeFirst_andSomeDependOnTheMenu()
+	{
+		assertEquals(Set.of(2), framed(Set.of("lunch"), Set.of("breakfast", "lunch"), Set.of(), TITLE, "Breakfast", "Lunch"));
+		ActiveTarget kebab = ActiveStepsTest.all().stream().filter(s -> "S9-115".equals(s.target.getStepId())).findFirst().get().target;
+		List<TargetStages.StageLine> lines = kebab.getGuide().getStage().getStages().stream().map(TargetStages.StageStep::getSteps)
+			.filter(all -> all.stream().anyMatch(l -> "adjustRecipe".equals(l.getK()))).findFirst().get();
+		List<Set<String>> answers = DialogMenu.answers(kebab, lines, lines.stream().filter(l -> "adjustRecipe".equals(l.getK())).findFirst().get());
+		String[] parts = {"meat", "salad", "spice", "sauce"};
+		int[] wanted = {4, 2, 1, 3};
+		for (int i = 0; i < 4; i++)
+		{
+			assertEquals(parts[i], Set.of(wanted[i]), DialogMenu.framed(
+				List.of("Adjust number of " + parts[i] + " portions to:", "One.", "Two.", "Three.", "Four.", "Cancel."), answers, Set.of()));
+		}
+	}
 
 	@Test public void everyDialogueLineOfTheRouteYieldsItsAnswers_andShieldOfArravNamesBaraeksOption()
 	{

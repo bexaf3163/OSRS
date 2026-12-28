@@ -37,8 +37,8 @@ public class QuestToldTest
 			.filter(steps -> steps.stream().anyMatch(l -> "talkAstrid1".equals(l.getK()))).findFirst().get();
 		TargetStages.StageLine astrid = lines.stream().filter(l -> "talkAstrid1".equals(l.getK())).findFirst().get();
 		TargetStages.StageLine other = lines.stream().filter(l -> l.getD() == null).findFirst().get();
-		assertTrue(PluginDebug.dialogKeys(t, lines, astrid).contains(ActiveTarget.dialogKey("Archery is a noble art!")));
-		assertTrue(!PluginDebug.dialogKeys(t, lines, other).contains(ActiveTarget.dialogKey("Archery is a noble art!")));
+		assertTrue(DialogMenu.answers(t, lines, astrid).get(1).contains(ActiveTarget.dialogKey("Archery is a noble art!")));
+		assertTrue(!DialogMenu.answers(t, lines, other).get(2).contains(ActiveTarget.dialogKey("Archery is a noble art!")));
 	}
 
 	/** What the card says once the game showed the text. */

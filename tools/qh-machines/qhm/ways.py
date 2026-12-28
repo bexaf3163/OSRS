@@ -21,7 +21,6 @@ LINES = {
 
 
 USES = re.compile(r'(Use|Give|Put|Place|Pour|Wear|Equip|Read|Show|Add|Light|Drink|Eat|Hand|Dig|Bring|Return|Take) ')
-CHOICES = {x['id']: x.get('inGame', {}).get('dialogChoices') for x in B.STEPS}
 
 
 def text(way, to):
@@ -77,7 +76,8 @@ def used(step, line):
 def answers(step, line):
     """"Yes.|I'll take it.": the dialogue answers of the step that the line itself does not name."""
     plain = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())  # noqa: E731
-    return '|'.join(a for a in dict.fromkeys(getattr(step, 'say', [])) if plain(a) and plain(a) not in plain(line))
+    named = {plain(a) for a in re.findall('[“"]([^”"]+)[”"]', line.partition('Dialogue:')[2])}
+    return '|'.join(a for a in dict.fromkeys(getattr(step, 'say', [])) if plain(a) and plain(a) not in named)
 
 
 def main():
@@ -95,15 +95,13 @@ def main():
         texts = {l.get('k'): l['t'] for stage in quests[sid]['stages'] for l in stage['do']}
         marked = {l.get('k'): l.get('hl') or {} for stage in quests[sid]['stages'] for l in stage['do']}
         alias = machines[sid].get('alias', {})
-        # The quest's own list is framed at every line.
-        listed = ' '.join(CHOICES.get(sid) or [])
         for s in (s for root in stages.values() for s in B.all_steps(root) if s.name):
             w, m = text(getattr(s, 'way', None) or [], getattr(s, 'wp', None)), marks(s)
             # "247.68 718.12.9": the buttons to click, group.child and the number in a list.
             u = ' '.join(dict.fromkeys('.'.join(map(str, b)) for b in getattr(s, 'buttons', None) or []))
             # A step without a line shows the line of the step it belongs to.
             for k in [s.name] if s.name in texts else alias.get(s.name, []):
-                a = answers(s, texts[k] + ' ' + listed) if k in texts else ''
+                a = answers(s, texts[k]) if k in texts else ''
                 if a:
                     said[k] = '|'.join(dict.fromkeys(said[k].split('|') + a.split('|'))) if k in said else a
             i = lying(s, texts.get(s.name, ''))

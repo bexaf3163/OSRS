@@ -15251,7 +15251,8 @@
         "I seek the Staff of Armadyl.",
         "Lucien will give me a grand reward for it!",
         "You're right, it's time for my yearly bath.",
-        "Ok! I'll help!"
+        "Ok! I'll help!",
+        "Yes we do!"
       ],
       "highlightItems": [
         "Yew shortbow",
@@ -16896,7 +16897,8 @@
         "Yes!",
         "Of course, I fear no demon!",
         "Nonsense! Keep the money!",
-        "Because I came to offer to help."
+        "Because I came to offer to help.",
+        "All of the above!"
       ],
       "highlightItems": [
         "Rake",
@@ -18826,7 +18828,8 @@
         "With what?",
         "But how can I help?",
         "Okay, I'll help!",
-        "I'll see what I can do"
+        "I'll see what I can do",
+        "Take all three books"
       ],
       "highlightItems": [
         "Fire rune",
@@ -19495,7 +19498,9 @@
         "They will be given some potions.",
         "I have been helping Neitiznot.",
         "Cure my yak-hide, please.",
-        "Yes please, I've forgotten how to make the armour."
+        "Yes please, I've forgotten how to make the armour.",
+        "Can you ferry me to Neitiznot?",
+        "Cure all my hides."
       ],
       "highlightItems": [
         "Raw tuna",

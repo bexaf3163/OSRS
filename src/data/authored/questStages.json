@@ -97393,8 +97393,8 @@
        }
       },
       {
-       "t": "Talk to Ms. Hynn Terprett and answer her riddle. Dialogue: “The wolves.” → “Bucket A (32 degrees)” → “The number of false statements here is three.” → “Zero.”.",
-       "s": "Talk to Ms. Hynn and answer her riddle",
+       "t": "Answer the riddle of Ms. Hynn Terprett. Type 10 for the age of her daughter and 0 for the fingers. Dialogue: “The wolves.” → “Bucket A (32 degrees)” → “The number of false statements here is three.”.",
+       "s": "Answer the riddle: the daughter is 10, the fingers make 0",
        "k": "pwMsHynnTerprett",
        "hl": {
         "npc": [
@@ -145289,11 +145289,12 @@
     {
      "at": 82,
      "do": [
-      {
-       "t": "Warm up Zahur's Chemistry Equipment.",
-       "s": "Warm up Zahur's Chemistry Equipment.",
-       "k": "chemistryPuzzleWrapped"
-      }
+      {"t": "Use Zahur's chemistry table to warm up the equipment.", "s": "Use Zahur's chemistry table to warm up the equipment.", "k": "warmUpChemistryEquipment", "at": [3424, 2905, 0], "hl": {"obj": [44594]}},
+      {"t": "Turn the first valve down.", "s": "Turn the first valve down.", "k": "chemistryValveDecreaseLeft"},
+      {"t": "Turn the second valve up.", "s": "Turn the second valve up.", "k": "chemistryValveIncreaseMiddle"},
+      {"t": "Turn the second valve down.", "s": "Turn the second valve down.", "k": "chemistryValveDecreaseMiddle"},
+      {"t": "Turn the third valve up.", "s": "Turn the third valve up.", "k": "chemistryValveIncreaseRight"},
+      {"t": "Turn the third valve down.", "s": "Turn the third valve down.", "k": "chemistryValveDecreaseRight"}
      ],
      "go": {
       "x": 3425,
@@ -158488,11 +158489,9 @@
     {
      "at": 8,
      "do": [
-      {
-       "t": "Give Emelio the recipe: 4 portions of meat, 2 of salad, 1 of spice and 3 of sauce.",
-       "s": "Give Emelio 4 meat, 2 salad, 1 spice and 3 sauce",
-       "k": "recipeStepWrapper"
-      }
+      {"t": "Tell Emelio the recipe: 4 portions of meat, 2 of salad, 1 of spice and 3 of sauce.", "s": "Set 4 meat, 2 salad, 1 spice and 3 sauce", "k": "adjustRecipe", "at": [1753, 3074, 0], "hl": {"npc": [13804]}},
+      {"t": "Tell Emelio the recipe is perfect.", "s": "Tell Emelio the recipe is perfect.", "k": "giveRecipeToEmelio", "at": [1753, 3074, 0], "hl": {"npc": [13804]}},
+      {"t": "Talk to Renata near Emelio with the test kebab.", "s": "Give Renata the test kebab", "k": "giveExperimentalKebabToRenata", "at": [1750, 3072, 0], "hl": {"npc": [13809]}}
      ]
     },
     {
@@ -203070,8 +203069,8 @@
        ]
       },
       {
-       "t": "Go down the stairs in the temple. The passphrase is 'Final' and 'Dawn'.",
-       "s": "Go down the temple stairs; the passphrase is Final, Dawn",
+       "t": "Go down the stairs in the temple and say the passphrase. Dialogue: “Final.” → “Dawn.”.",
+       "s": "Go down the stairs: say Final, then Dawn",
        "k": "goDownStairsTemple",
        "at": [
         1677,
@@ -203245,8 +203244,8 @@
        ]
       },
       {
-       "t": "Go down the stairs in the temple. The passphrase is 'Final' and 'Dawn'.",
-       "s": "Go down the temple stairs; the passphrase is Final, Dawn",
+       "t": "Go down the stairs in the temple and say the passphrase. Dialogue: “Final.” → “Dawn.”.",
+       "s": "Go down the stairs: say Final, then Dawn",
        "k": "goDownStairsTemple",
        "at": [
         1677,
@@ -203420,8 +203419,8 @@
        ]
       },
       {
-       "t": "Go down the stairs in the temple. The passphrase is 'Final' and 'Dawn'.",
-       "s": "Go down the temple stairs; the passphrase is Final, Dawn",
+       "t": "Go down the stairs in the temple and say the passphrase. Dialogue: “Final.” → “Dawn.”.",
+       "s": "Go down the stairs: say Final, then Dawn",
        "k": "goDownStairsTemple",
        "at": [
         1677,
@@ -203595,8 +203594,8 @@
        ]
       },
       {
-       "t": "Go down the stairs in the temple. The passphrase is 'Final' and 'Dawn'.",
-       "s": "Go down the temple stairs; the passphrase is Final, Dawn",
+       "t": "Go down the stairs in the temple and say the passphrase. Dialogue: “Final.” → “Dawn.”.",
+       "s": "Go down the stairs: say Final, then Dawn",
        "k": "goDownStairsTemple",
        "at": [
         1677,
@@ -203770,8 +203769,8 @@
        ]
       },
       {
-       "t": "Go down the stairs in the temple. The passphrase is 'Final' and 'Dawn'.",
-       "s": "Go down the temple stairs; the passphrase is Final, Dawn",
+       "t": "Go down the stairs in the temple and say the passphrase. Dialogue: “Final.” → “Dawn.”.",
+       "s": "Go down the stairs: say Final, then Dawn",
        "k": "goDownStairsTemple",
        "at": [
         1677,
@@ -203870,8 +203869,8 @@
        ]
       },
       {
-       "t": "Go down the stairs in the temple. The passphrase is 'Final' and 'Dawn'.",
-       "s": "Go down the temple stairs; the passphrase is Final, Dawn",
+       "t": "Go down the stairs in the temple and say the passphrase. Dialogue: “Final.” → “Dawn.”.",
+       "s": "Go down the stairs: say Final, then Dawn",
        "k": "goDownStairsTemple",
        "at": [
         1677,
@@ -254507,11 +254506,18 @@
        },
        "s": "Enter the nerve endings room."
       },
-      {
-       "t": "Repair the 4 broken nerve endings: fire and water make steam, fire and earth lava, earth and air dust, fire and air smoke. Breathe in the air bubbles.",
-       "s": "Repair the 4 broken nerve endings",
-       "k": "perseriyaSteps.makeMatchingNerves"
-      },
+      {"t": "Break off a water nerve. Breathe in the air bubbles when your air is low.", "s": "Break off a water nerve", "k": "perseriyaSteps.getWaterNerve", "at": [1775, 6426, 0], "hl": {"obj": [49184]}},
+      {"t": "Break off a fire nerve. Breathe in the air bubbles when your air is low.", "s": "Break off a fire nerve", "k": "perseriyaSteps.getFireNerve", "at": [1777, 6422, 0], "hl": {"obj": [49185]}},
+      {"t": "Break off an earth nerve. Breathe in the air bubbles when your air is low.", "s": "Break off an earth nerve", "k": "perseriyaSteps.getEarthNerve", "at": [1784, 6423, 0], "hl": {"obj": [49182]}},
+      {"t": "Break off an air nerve. Breathe in the air bubbles when your air is low.", "s": "Break off an air nerve", "k": "perseriyaSteps.getAirNerve", "at": [1789, 6429, 0], "hl": {"obj": [49183]}},
+      {"t": "Use the water nerve on the fire nerve to make a steam nerve.", "s": "Join the water and fire nerves", "k": "perseriyaSteps.makeSteamNerve"},
+      {"t": "Use the steam nerve on the broken steam nerve ending.", "s": "Repair the steam nerve ending", "k": "perseriyaSteps.repairSteamNerve", "at": [1783, 6430, 0], "hl": {"obj": [49446]}},
+      {"t": "Use the earth nerve on the fire nerve to make a lava nerve.", "s": "Join the earth and fire nerves", "k": "perseriyaSteps.makeLavaNerve"},
+      {"t": "Use the lava nerve on the broken lava nerve ending.", "s": "Repair the lava nerve ending", "k": "perseriyaSteps.repairLavaNerve", "at": [1779, 6435, 0], "hl": {"obj": [49448]}},
+      {"t": "Use the air nerve on the earth nerve to make a dust nerve.", "s": "Join the air and earth nerves", "k": "perseriyaSteps.makeDustNerve"},
+      {"t": "Use the dust nerve on the broken dust nerve ending.", "s": "Repair the dust nerve ending", "k": "perseriyaSteps.repairDustNerve", "at": [1784, 6433, 0], "hl": {"obj": [49447]}},
+      {"t": "Use the air nerve on the fire nerve to make a smoke nerve.", "s": "Join the air and fire nerves", "k": "perseriyaSteps.makeSmokeNerve"},
+      {"t": "Use the smoke nerve on the broken smoke nerve ending.", "s": "Repair the smoke nerve ending", "k": "perseriyaSteps.repairSmokeNerve", "at": [1778, 6431, 0], "hl": {"obj": [49445]}},
       {
        "t": "Enter the green teleporter in the south-west.",
        "k": "perseriyaSteps.enterGreenTeleporter2",
