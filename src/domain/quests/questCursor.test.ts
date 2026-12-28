@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { stepById } from '../../data';
-import { parseQuestInstruction, questManualProof, stepAtQuestCursor, validatedQuestCursor } from './questCursor';
+import { allSteps } from '../../data';
+import { nameKey } from '../items/itemKey';
+import { countedText, cursorFromValues, parseQuestInstruction, questManualProof, questVars, stepAtQuestCursor, validatedQuestCursor } from './questCursor';
+import { instructionSubStep } from './subStep';
 
 describe('shared validated quest cursor', () => {
   it('rejects malformed, peeking and nonexistent authored stages or lines', () => {
@@ -11,6 +14,30 @@ describe('shared validated quest cursor', () => {
       expect(stepAtQuestCursor(step, changed)).toBe(step);
     }
     expect(parseQuestInstruction({ ...cursor, lineIndex: Number.MAX_SAFE_INTEGER + 1 })).toBeNull();
+  });
+  it('asks only for what the game still counts as due', () => {
+    // Priest in Peril: after a first trip with 28 essence the plan still asked for all 50.
+    const due = (id: string, values: number[], item: string) => {
+      const step = stepById.get(id)!, cursor = cursorFromValues(step, values)!;
+      return stepAtQuestCursor(step, cursor).itemsRequired!.find((i) => i.nameEn === item)?.amount;
+    };
+    expect([due('S8-01', [4, 4], 'Rune essence'), due('S8-01', [10, 10], 'Rune essence'), due('S8-01', [38, 38], 'Rune essence')]).toEqual([50, 50, 22]);
+    expect([due('S1-04', [1, 1], 'Ball of wool'), due('S1-04', [13, 13], 'Ball of wool')]).toEqual([20, 8]);
+    // Traiborn's bones: nothing said yet, 15 more, and none left.
+    expect([due('S3-03', [2, -1], 'Bones'), due('S3-03', [2, 15], 'Bones'), due('S3-03', [2, 0], 'Bones')]).toEqual([25, 15, undefined]);
+    const priest = stepById.get('S8-01')!;
+    expect(instructionSubStep(priest, cursorFromValues(priest, [38, 38]))!.title).toContain('Bring Drezel 22 unnoted essence');
+    // Values of an older list are not taken for these counts.
+    expect(cursorFromValues(priest, [38])!.left).toBeUndefined();
+  });
+  it('counts items of the quest, in words of its lines', () => {
+    for (const step of allSteps) for (const [key, count] of Object.entries(step.questStages?.counts ?? {})) {
+      expect(step.itemsRequired!.map((i) => nameKey(i.nameEn)), step.id).toContain(key);
+      expect(questVars(step.questStages!).length).toBeGreaterThan(1);
+      const lines = step.questStages!.stages.flatMap((s) => s.do.flatMap((l) => [l.t, l.s ?? '']));
+      for (const words of count.say ?? []) expect(lines.some((l) => l.includes(words)), `${step.id} ${words}`).toBe(true);
+      expect(countedText(count.say?.[0] ?? '', step, { ...Object.fromEntries(Object.keys(step.questStages!.counts!).map((k) => [k, 0])), [key]: count.of ?? count.from })).toBe(count.say?.[0] ?? '');
+    }
   });
   it('does not repurchase consumed quest ingredients after a real stage transition', () => {
     const step = stepById.get('S3-04')!;

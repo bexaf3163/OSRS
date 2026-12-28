@@ -100,6 +100,7 @@ export function remainingHandIns(quest: QuestFact, step: Step | undefined, curso
 export function canSupplyQuestDelivery(quest: QuestFact, state: PlayerState, step?: Step, cursor: QuestInstruction | null = null): boolean {
   const doubtful = remainingHandIns(quest, step, cursor).filter(item => {
     const key = nameKey(item.name), rows = step?.questStages?.until?.[key];
+    if (cursor?.left?.[key] !== undefined) return false;
     return !cursor || !rows || (step!.questStages!.portions?.includes(key) && rows.some(([at]) => at === cursor.stageAt));
   });
   return Boolean(quest.resourceFlow && consumeMaterialStock(currentBankView(state), doubtful) !== null);
@@ -190,7 +191,8 @@ export function questExecutionSteps(steps: readonly Step[], catalogue: readonly 
 
 /** Completion, global started state and validated local cursor are separate facts. `reached`: the game's trigger closed the step. */
 export function questEvidence(catalogue: readonly QuestFact[], observation: QuestObservation | null,
-  completed: readonly string[] | null, instruction: QuestInstruction | null, reached: (stepId: string) => boolean = () => false): Record<string, QuestEvidence> {
+  completed: readonly string[] | null, instruction: QuestInstruction | null, reached: (stepId: string) => boolean = () => false,
+  cursors: Readonly<Record<string, QuestInstruction>> = {}): Record<string, QuestEvidence> {
   const done = completed ? new Set(completed.map(nameKey)) : null;
   const states = new Map(Object.entries(observation?.states ?? {}).map(([id, state]) => [nameKey(id), state]));
   return Object.fromEntries(catalogue.map(quest => {
@@ -199,7 +201,8 @@ export function questEvidence(catalogue: readonly QuestFact[], observation: Ques
     const whole = states.get(name) ?? (done?.has(name) ? 'COMPLETED' : 'UNKNOWN');
     const state = start && whole === 'IN_PROGRESS' && reached(quest.stepIds[0]) ? 'COMPLETED' : whole;
     if (start && state === 'IN_PROGRESS') return [quest.id, { state, source: 'RuneLite quest state', stepId: quest.stepIds[0] }];
-    const cursor = state === 'IN_PROGRESS' && instruction && !instruction.peeking && quest.stepIds.includes(instruction.stepId) ? instruction.stepId : undefined;
+    const cursor = state === 'IN_PROGRESS' && instruction && !instruction.peeking && quest.stepIds.includes(instruction.stepId) ? instruction.stepId
+      : state === 'IN_PROGRESS' ? quest.stepIds.find(id => cursors[id]) : undefined;
     return [quest.id, { state, source: observation ? `RuneLite quest observation ${observation.sessionId}:${observation.revision}` : 'RuneLite completed-quest list',
       ...(cursor ? { stepId: cursor } : {}) }];
   }));

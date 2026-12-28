@@ -92,6 +92,14 @@ export interface QuestStage {
 /** An item is needed up to this line of this stage; count when fewer than the listed amount are. The next row takes over after it. */
 export type ItemUntil = readonly [stageAt: number, line: number, count?: number];
 
+/** A value the game keeps for a quest: a variable, or the number an NPC last said after these words ("I still need 15 more."). */
+export interface QuestVar { varp?: number; varbit?: number; said?: string }
+/**
+ * What a quest still takes of an item handed in by portions: `from` less the variables and never more than `of`, or the number said.
+ * `say` is the words of the quest's lines whose number goes down with it ("50 unnoted").
+ */
+export interface QuestCount { of?: number; from: number; vars: QuestVar[]; say?: string[] }
+
 /**
  * A quest variable in the game (a varp or varbit, numbers from Quest Helper) and stages by its values. The plugin reads the value
  * and shows only the current stage in the "What you need" list. A quest is complete by Quest.getState, not by the value.
@@ -105,7 +113,9 @@ export interface QuestStages {
   manualProofs?: { requirement: string; carriedId: number; atLines: string[]; source: string }[];
   /** By item key: until which line the item is needed (src/data/generated/stageItems.json). */
   until?: Readonly<Record<string, readonly ItemUntil[]>>;
-  /** Items (keys) the quest takes in portions: how many are still due is not known. */
+  /** By item key: what the game itself counts of the hand-ins (Quest Helper's variables). */
+  counts?: Readonly<Record<string, QuestCount>>;
+  /** Items (keys) the quest takes in portions: how many are still due is only known from `counts`. */
   portions?: readonly string[];
   /** By foe: the last line that fights it; a foe without one is never taken as beaten. */
   foesUntil?: Readonly<Record<string, readonly [stageAt: number, line: number]>>;

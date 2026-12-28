@@ -4,7 +4,9 @@
 // the temporary target "🧭 to a place / to a shop", the stage items for the bank, the gear and the training pace from the game.
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { stepById } from '../data';
 import { gateAllows } from '../domain/persistence/profiles';
+import { countsLeft } from '../domain/quests/questCursor';
 import { useBridgeCore } from './bridgeCore';
 import { useCharacter } from './bridgeCharacter';
 import { useLaunch, useLink } from './bridgeLink';
@@ -32,13 +34,17 @@ export function BridgeProvider({ children }: { children: ReactNode }) {
   const { setPrepPart, setTrainingStep, syncPlan } = snap;
   const { navigate, clearNav, releaseNav, userClearedAt } = nav;
   const currentCharacter = state === 'online' && inGame && gateAllows(gate);
+  const counted = useMemo(() => {
+    const step = questInstruction && stepById.get(questInstruction.stepId), left = step && countsLeft(step, c.questStates?.values?.[step.id]);
+    return left ? { ...questInstruction, left } : questInstruction;
+  }, [questInstruction, c.questStates]);
   const value = useMemo<BridgeValue>(
     () => ({
       enabled, setEnabled, state, inGame, activeStepId, pointInGame, clear, advance,
       canLaunch: Boolean(runelite), launchRuneLite: () => launchRuneLite(), autoLaunch, setAutoLaunch,
       stats: currentCharacter ? stats : null, owned: currentCharacter ? owned : null,
       shortestPath, branchChoice, chooseBranch, syncPlan, gear: currentCharacter ? gear : null, lastGear, lastGears,
-      pacing: currentCharacter ? pacing : null, navTarget, questInstruction: currentCharacter ? questInstruction : null,
+      pacing: currentCharacter ? pacing : null, navTarget, questInstruction: currentCharacter ? counted : null,
       chronicleCharges: currentCharacter ? chronicleCharges : null, spellbook: currentCharacter ? spellbook : null,
       questPoints: currentCharacter ? questPoints : null, totalLevel: currentCharacter ? totalLevel : null,
       accountType: currentCharacter ? accountType : null, combatLog: currentCharacter ? combatLog : null,
@@ -47,7 +53,7 @@ export function BridgeProvider({ children }: { children: ReactNode }) {
       position: currentCharacter ? position : null, gate, xpRate, session, locate, moves, setPrepPart, setTrainingStep,
     }),
     [enabled, setEnabled, state, inGame, activeStepId, pointInGame, clear, advance, runelite, launchRuneLite, autoLaunch, setAutoLaunch,
-      stats, owned, shortestPath, branchChoice, chooseBranch, syncPlan, gear, lastGear, lastGears, pacing, navTarget, questInstruction, chronicleCharges, spellbook, questPoints, totalLevel, accountType, combatLog, navigate, clearNav, releaseNav, userClearedAt, plugin,
+      stats, owned, shortestPath, branchChoice, chooseBranch, syncPlan, gear, lastGear, lastGears, pacing, navTarget, counted, chronicleCharges, spellbook, questPoints, totalLevel, accountType, combatLog, navigate, clearNav, releaseNav, userClearedAt, plugin,
       xp, questsDone, c.questStates, player, position, gate, xpRate, session, locate, moves, setPrepPart, setTrainingStep, currentCharacter],
   );
   return <BridgeContext.Provider value={value}>{children}</BridgeContext.Provider>;

@@ -49,6 +49,8 @@ public class PrepEnvelope
 		private String objectiveId;
 		/** Items every unfinished quest needs: the plugin counts them so the planner never reads an uncounted item as none. */
 		private java.util.List<String> watch;
+		/** What to read of each started quest, by its first step (since 2.318.0): the planner then knows the stage of all of them. */
+		private java.util.Map<String, java.util.List<QuestCount.Var>> quests;
 		/** The action's title, for the HUD when it has no route step (a quest-journal check; app 2.82.7). Absent from older apps. */
 		private String title;
 		/** What comes before the step: coins to earn or an item to fetch (since 2.312.0). Absent means the step itself. */
@@ -57,6 +59,7 @@ public class PrepEnvelope
 		private String after;
 
 		static final int MAX_FIRST_STEPS = 8;
+		static final int MAX_QUESTS = 300;
 
 		@Data
 		public static class First
@@ -78,6 +81,10 @@ public class PrepEnvelope
 			if (watch != null && (watch.size() > ShoppingPlan.MAX_ITEMS || watch.stream().anyMatch(n -> n == null || n.isEmpty() || ActiveTarget.tooLong(n))))
 			{
 				return "invalid watch list";
+			}
+			if (quests != null && (quests.size() > MAX_QUESTS || quests.entrySet().stream().anyMatch(q -> ActiveTarget.tooLong(q.getKey()) || QuestCount.Var.bad(q.getValue()))))
+			{
+				return "invalid quest variables";
 			}
 			if (first != null && (title == null || first.stepId == null || ActiveTarget.tooLong(first.stepId) || ActiveTarget.tooLong(first.why)
 				|| (first.place != null && first.place.problem() != null) || (first.clicks != null && first.clicks.prepare() != null)

@@ -52,6 +52,11 @@ export function stageScope(step: Step, instruction: QuestInstruction | null): St
       if (!keep.has(k)) out.add(k);
     }
   }
+  // What the game counts itself: 28 of the 50 essence for Drezel were handed in, and the plan still asked for 50 (Priest in Peril).
+  for (const [key, n] of Object.entries(instruction.left ?? {})) {
+    if (!n) out.add(key);
+    else if (!out.has(key)) left.set(key, Math.min(left.get(key) ?? n, n));
+  }
   return out.size || left.size ? { stageAt: current.at, out, left } : null;
 }
 

@@ -1,10 +1,43 @@
-import type { Step } from '../../types';
+import type { QuestStages, QuestVar, Step } from '../../types';
 import type { GearItem } from '../../services/runeliteBridge';
 import { nameKey } from '../items/itemKey';
 import { entryFoodStep } from './loadoutPhase';
 import { isOutOfStage, stageScope } from './stageScope';
 
-export interface QuestInstruction { stepId: string; stageAt: number; lineIndex: number; peeking: boolean }
+export interface QuestInstruction {
+  stepId: string; stageAt: number; lineIndex: number; peeking: boolean;
+  /** What the quest still takes of the items it counts itself (QuestStages.counts). */
+  left?: Readonly<Record<string, number>>;
+}
+
+/** What the plugin reads of a started quest: its stage, then what its counts go by. */
+export const questVars = ({ var: [kind, id], counts }: QuestStages): QuestVar[] => [{ [kind]: id }, ...Object.values(counts ?? {}).flatMap((count) => count.vars)];
+
+/** What the quest still takes of its counted items, by the plugin's values of questVars. */
+export function countsLeft(step: Step, values: readonly number[] | undefined): QuestInstruction['left'] {
+  const counts = Object.entries(step.questStages?.counts ?? {});
+  if (!values || !counts.length || values.length !== questVars(step.questStages!).length) return undefined;
+  let at = 1;
+  return Object.fromEntries(counts.map(([key, { from, of = from, vars }]) => {
+    const read = values.slice(at, at += vars.length);
+    const left = vars[0].said ? (read[0] < 0 ? from : read[0]) : from - read.reduce((a, b) => a + b, 0);
+    return [key, Math.max(0, Math.min(of, left))];
+  }));
+}
+
+/** A line with the numbers still due, as the plugin shows it (TargetStages.count): after 28 essence Drezel is brought "22 unnoted". */
+export function countedText(text: string, step: Step, left: QuestInstruction['left']): string {
+  for (const [key, { from, of = from, say }] of Object.entries(left ? step.questStages?.counts ?? {} : {})) {
+    for (const words of say ?? []) text = text.replace(words, words.replace(/\d+/, (n) => String(Math.max(0, Number(n) - of + left![key]))));
+  }
+  return text;
+}
+
+/** A started quest that the game does not follow now: the first line of the stage its variable tells. */
+export function cursorFromValues(step: Step, values: readonly number[] | undefined): QuestInstruction | null {
+  const stage = values?.length ? step.questStages?.stages.filter((s) => s.at <= values[0]).sort((a, b) => b.at - a.at)[0] : undefined;
+  return stage ? validatedQuestCursor(step, { stepId: step.id, stageAt: stage.at, lineIndex: 0, peeking: false, left: countsLeft(step, values) }) : null;
+}
 
 export function parseQuestInstruction(raw: unknown): QuestInstruction | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -18,7 +51,7 @@ export function parseQuestInstruction(raw: unknown): QuestInstruction | null {
 export function validatedQuestCursor(step: Step, raw: unknown): QuestInstruction | null {
   const cursor = parseQuestInstruction(raw);
   return cursor && !cursor.peeking && cursor.stepId === step.id
-    && step.questStages?.stages.find(stage => stage.at === cursor.stageAt)?.do[cursor.lineIndex] ? cursor : null;
+    && step.questStages?.stages.find(stage => stage.at === cursor.stageAt)?.do[cursor.lineIndex] ? { ...cursor, left: (raw as QuestInstruction).left } : null;
 }
 
 /** Branch-local proof only: a later numeric stage in another branch proves nothing about a partner or other manual requirement. */

@@ -37,6 +37,12 @@ final class PluginTick
 
 	private int questTicks;
 
+	/** The quests are read on the next tick: a hand-in was counted, or the app asks for another quest. */
+	void questsSoon()
+	{
+		questTicks = QUESTS_EVERY_TICKS;
+	}
+
 	private static final int XP_EVERY_TICKS = 5;
 
 	private static final int QUESTS_EVERY_TICKS = 20;
@@ -274,7 +280,7 @@ final class PluginTick
 			Map<String, String> states = questStates();
 			plugin.questsSent = states.entrySet().stream().filter(e -> "COMPLETED".equals(e.getValue()))
 				.map(Map.Entry::getKey).collect(java.util.stream.Collectors.toList());
-			plugin.server.reports.setQuestStates(states);
+			plugin.server.reports.setQuestStates(states, plugin.quests.values());
 		}
 	}
 

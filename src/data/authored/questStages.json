@@ -416,6 +416,20 @@
     "varp",
     179
    ],
+   "counts": {
+    "ball of wool": {
+     "of": 20,
+     "from": 21,
+     "vars": [
+      {
+       "varp": 179
+      }
+     ],
+     "say": [
+      "20 wool"
+     ]
+    }
+   },
    "route": [
     {
      "title": "Bring Fred the wool",
@@ -6877,6 +6891,19 @@
     "varbit",
     2561
    ],
+   "counts": {
+    "bones": {
+     "from": 25,
+     "vars": [
+      {
+       "said": "I still need"
+      }
+     ],
+     "say": [
+      "25 bones"
+     ]
+    }
+   },
    "route": [
     {
      "title": "Getting started",
@@ -18599,6 +18626,20 @@
     "varp",
     302
    ],
+   "counts": {
+    "rune essence": {
+     "of": 50,
+     "from": 60,
+     "vars": [
+      {
+       "varp": 302
+      }
+     ],
+     "say": [
+      "50 unnoted"
+     ]
+    }
+   },
    "route": [
     {
      "title": "Getting started",
@@ -18822,6 +18863,15 @@
        "name": "Bucket",
        "id": 1925,
        "where": "At the Varrock General Store for 2 gp."
+      },
+      {
+       "name": "Rune essence",
+       "id": 1436,
+       "count": 50,
+       "alt": [
+        "Pure essence"
+       ],
+       "where": "Buy on the Grand Exchange, or mine it with a pickaxe after Rune Mysteries. Hand it over in batches."
       }
      ]
     },
@@ -18942,6 +18992,15 @@
        "name": "Bucket",
        "id": 1925,
        "where": "At the Varrock General Store for 2 gp."
+      },
+      {
+       "name": "Rune essence",
+       "id": 1436,
+       "count": 50,
+       "alt": [
+        "Pure essence"
+       ],
+       "where": "Buy on the Grand Exchange, or mine it with a pickaxe after Rune Mysteries. Hand it over in batches."
       }
      ]
     },
@@ -19134,7 +19193,17 @@
       "label": "Drezel — east of the underground temple",
       "npc": "Drezel"
      },
-     "items": []
+     "items": [
+      {
+       "name": "Rune essence",
+       "id": 1436,
+       "count": 50,
+       "alt": [
+        "Pure essence"
+       ],
+       "where": "Buy on the Grand Exchange, or mine it with a pickaxe after Rune Mysteries. Hand it over in batches."
+      }
+     ]
     }
    ]
   },
@@ -79904,6 +79973,41 @@
     "varbit",
     1990
    ],
+   "counts": {
+    "raw mackerel": {
+     "from": 10,
+     "vars": [
+      {
+       "varbit": 1992
+      }
+     ],
+     "say": [
+      "10 food"
+     ]
+    },
+    "bronze axe": {
+     "from": 10,
+     "vars": [
+      {
+       "varbit": 1991
+      }
+     ],
+     "say": [
+      "10 bronze axes"
+     ]
+    },
+    "tinderbox": {
+     "from": 4,
+     "vars": [
+      {
+       "varbit": 1993
+      }
+     ],
+     "say": [
+      "3 tinderboxes"
+     ]
+    }
+   },
    "route": [
     {
      "title": "Starting out",
@@ -80367,8 +80471,8 @@
      "at": 165,
      "do": [
       {
-       "t": "Fill the crate in Aurel's shop with the 10 food he asks for, 10 bronze axes and 4 tinderboxes.",
-       "s": "Fill the crate with 10 food, 10 bronze axes and 4 tinderboxes.",
+       "t": "Fill the crate in Aurel's shop with the 10 food he asks for, 10 bronze axes and 3 tinderboxes.",
+       "s": "Fill the crate with 10 food, 10 bronze axes and 3 tinderboxes.",
        "k": "fillCrate"
       },
       {
@@ -140844,6 +140948,30 @@
     "varbit",
     2790
    ],
+   "counts": {
+    "ugthanki dung": {
+     "from": 3,
+     "vars": [
+      {
+       "varbit": 2791
+      }
+     ],
+     "say": [
+      "3 ugthanki dung"
+     ]
+    },
+    "supercompost": {
+     "from": 8,
+     "vars": [
+      {
+       "varbit": 2792
+      }
+     ],
+     "say": [
+      "7 supercompost"
+     ]
+    }
+   },
    "route": [
     {
      "title": "The adventurer",
@@ -163689,6 +163817,73 @@
     "varbit",
     358
    ],
+   "counts": {
+    "magic logs": {
+     "from": 12,
+     "vars": [
+      {
+       "varbit": 365
+      }
+     ],
+     "say": [
+      "12 magic logs"
+     ]
+    },
+    "steel bar": {
+     "from": 6,
+     "vars": [
+      {
+       "varbit": 366
+      }
+     ],
+     "say": [
+      "6 steel bars"
+     ]
+    },
+    "molten glass": {
+     "from": 6,
+     "vars": [
+      {
+       "varbit": 367
+      }
+     ],
+     "say": [
+      "6 molten glass"
+     ]
+    },
+    "bones": {
+     "from": 1,
+     "vars": [
+      {
+       "varbit": 368
+      }
+     ]
+    },
+    "ashes": {
+     "from": 1,
+     "vars": [
+      {
+       "varbit": 369
+      }
+     ]
+    },
+    "charcoal": {
+     "from": 1,
+     "vars": [
+      {
+       "varbit": 370
+      }
+     ]
+    },
+    "blood rune": {
+     "from": 1,
+     "vars": [
+      {
+       "varbit": 371
+      }
+     ]
+    }
+   },
    "route": [
     {
      "title": "Starting out",
@@ -208199,6 +208394,20 @@
     "varbit",
     8403
    ],
+   "counts": {
+    "shrimps": {
+     "from": 5,
+     "vars": [
+      {
+       "varbit": 8393
+      }
+     ],
+     "say": [
+      "5 pieces of food",
+      "5 food"
+     ]
+    }
+   },
    "route": [
     {
      "title": "Walkthrough",

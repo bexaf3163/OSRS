@@ -1,0 +1,77 @@
+package com.osrspath.bridge;
+
+import java.util.List;
+import java.util.function.ToIntFunction;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import lombok.Data;
+
+/** What a quest still takes of an item handed in by portions, by the game's own count (since 2.318.0): QuestCount in the app. */
+@Data
+class QuestCount
+{
+	static final int MAX = 16;
+
+	/** A value the game keeps for a quest: a variable, or the number an NPC last said after these words ("I still need 15 more."). */
+	@Data
+	static class Var
+	{
+		private Integer varp;
+		private Integer varbit;
+		private String said;
+
+		static boolean bad(List<Var> vars)
+		{
+			return vars == null || vars.isEmpty() || vars.size() > MAX || vars.stream().anyMatch(v -> v == null || (v.varp == null && v.varbit == null && v.said == null)
+				|| outside(v.varp) || outside(v.varbit) || (v.said != null && (v.said.isEmpty() || ActiveTarget.tooLong(v.said))));
+		}
+
+		private static boolean outside(Integer id)
+		{
+			return id != null && (id < 0 || id > 100_000);
+		}
+
+		/** The config key of the last number heard after the words. */
+		String key()
+		{
+			return "said." + said.replaceAll("[^A-Za-z]+", "_");
+		}
+
+		/** The number that follows the words in a dialogue line; null without one. A line break may take the space's place. */
+		Integer heard(String line)
+		{
+			Matcher m = Pattern.compile(Pattern.quote(said) + "\\D{0,3}([0-9]{1,6})").matcher(line);
+			return m.find() ? Integer.valueOf(m.group(1)) : null;
+		}
+	}
+
+	/** The most it takes; null for the same as from. */
+	private Integer of;
+	private int from;
+	private List<Var> vars;
+	/** The words of the lines whose number goes down: "50 unnoted". */
+	private List<String> say;
+
+	boolean bad()
+	{
+		return Var.bad(vars) || say == null || say.size() > MAX || say.stream().anyMatch(w -> w == null || !w.matches("[0-9]{1,6} .{1,80}"));
+	}
+
+	int left(ToIntFunction<Var> read)
+	{
+		int most = of == null ? from : of, first = read.applyAsInt(vars.get(0));
+		int left = vars.get(0).said != null ? (first < 0 ? from : first) : from - vars.stream().mapToInt(read).sum();
+		return Math.max(0, Math.min(most, left));
+	}
+
+	/** The line with the number still due: "Bring Drezel 50 unnoted essence" reads "22 unnoted" when 22 are left. */
+	String text(String line, int left)
+	{
+		for (String words : line == null ? List.<String>of() : say)
+		{
+			int space = words.indexOf(' '), due = Integer.parseInt(words.substring(0, space)) - (of == null ? from : of) + left;
+			line = line.replace(words, Math.max(0, due) + words.substring(space));
+		}
+		return line;
+	}
+}

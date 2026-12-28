@@ -1,7 +1,9 @@
 package com.osrspath.bridge;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
@@ -27,10 +29,68 @@ final class PluginQuests
 		this.plugin = plugin;
 	}
 
+	/** What the app asked to read of the started quests (client thread). */
+	Map<String, List<Integer>> values()
+	{
+		Map<String, List<Integer>> out = new LinkedHashMap<>();
+		plugin.snapshot.questVars.forEach((step, vars) -> out.put(step, vars.stream().map(this::read).collect(java.util.stream.Collectors.toList())));
+		return out;
+	}
+
+	/** One value of a quest; -1 for a number no NPC has said yet. */
+	private int read(QuestCount.Var v)
+	{
+		if (v.getSaid() == null)
+		{
+			return v.getVarp() != null ? plugin.client.getVarpValue(v.getVarp()) : plugin.client.getVarbitValue(v.getVarbit());
+		}
+		Integer n = plugin.configManager.getRSProfileConfiguration(OsrsPathBridgeConfig.GROUP, v.key(), Integer.class);
+		return n == null ? -1 : n;
+	}
+
+	/** An NPC's line may tell how many more he needs: no variable counts Traiborn's bones (Demon Slayer). */
+	void heard(String line)
+	{
+		for (List<QuestCount.Var> vars : plugin.snapshot.questVars.values())
+		{
+			for (QuestCount.Var v : vars)
+			{
+				Integer n = v.getSaid() == null ? null : v.heard(line);
+				if (n != null)
+				{
+					plugin.configManager.setRSProfileConfiguration(OsrsPathBridgeConfig.GROUP, v.key(), n);
+					plugin.ticks.questsSoon();
+				}
+			}
+		}
+	}
+
+	/** Whether a started quest's stage or count goes by this variable. */
+	boolean counts(int varp, int varbit)
+	{
+		for (List<QuestCount.Var> vars : plugin.snapshot.questVars.values())
+		{
+			for (QuestCount.Var v : vars)
+			{
+				Integer id = varbit >= 0 ? v.getVarbit() : v.getVarp();
+				if (id != null && id == (varbit >= 0 ? varbit : varp))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	/** Recompute the view (client thread): the in-game list draws it, and it goes to the panel only if it changed. */
 	void refreshGuide()
 	{
 		TargetStages.Stage stage = stageOf(plugin.target);
+		if (stage != null && stageValue(stage) != null && stage.count(this::read))
+		{
+			// The panel compares with the same line objects, so it would not see their new numbers.
+			plugin.panelView = null;
+		}
 		trackStageCursor(stage);
 		String stageNow = stage == null ? null : stageTracker.key() + "|" + questDone(plugin.target);
 		if (!Objects.equals(stageNow, plugin.player.checklistStage))

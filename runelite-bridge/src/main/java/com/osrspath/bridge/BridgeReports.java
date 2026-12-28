@@ -131,9 +131,9 @@ final class BridgeReports
 	}
 
 	/** One poll reads each quest once, preserving UNKNOWN on unavailable client scripts. */
-	void setQuestStates(Map<String, String> states)
+	void setQuestStates(Map<String, String> states, Map<String, List<Integer>> values)
 	{
-		if (!bridge.inGame || !questStates.update(bridge.player, states, questPoints)) return;
+		if (!bridge.inGame || !questStates.update(bridge.player, states, values, questPoints)) return;
 		List<String> done = new ArrayList<>();
 		states.forEach((name, state) -> { if ("COMPLETED".equals(state)) done.add(name); });
 		bridge.questsDone = done;

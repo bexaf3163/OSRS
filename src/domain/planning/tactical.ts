@@ -1,4 +1,5 @@
 import type { Progress, Step } from '../../types';
+import { instructionOf } from './snapshot';
 import type { PriceView } from '../market/quotes';
 import type { TradeRestriction } from '../market/tradeRestriction';
 import { createReadinessEngine } from '../readiness/readinessEngine';
@@ -81,7 +82,7 @@ export function createTacticalResolver(input: TacticalInput) {
   function resolve(step: Step, goalId: string, ancestors: ReadonlySet<string> = new Set()): TacticalFrame {
     const cached = frames.get(step)?.get(goalId);
     if (cached) return cached;
-    const execution = { ...withAmmunition(stepAtQuestCursor(step, snapshot.instruction ?? null), snapshot.combat?.stats ?? null), requires: [] }; // Global DAG/stage evidence is validated first.
+    const execution = { ...withAmmunition(stepAtQuestCursor(step, instructionOf(snapshot, step.id)), snapshot.combat?.stats ?? null), requires: [] }; // Global DAG/stage evidence is validated first.
     // A virtual skill step may reuse an ID at another target. Give each candidate its own immutable engine context.
     const suppliedAt = input.window.indexOf(step);
     // questExecutionSteps clones authored quest entries. Replace that one committed phase, or inserting it twice drops
@@ -98,7 +99,7 @@ export function createTacticalResolver(input: TacticalInput) {
     const player = !kept.length || !owned ? snapshot.player : { ...snapshot.player, owned: { ...owned, items: new Map([...owned.items,
       ...kept.map(name => { const key = nameKey(name), have = owned.items.get(key); return [key, { name, noted: 0, ...have, carried: Math.max(1, have?.carried ?? 0) }] as const; })]) } };
     const engine = createReadinessEngine({ steps: window, window, progress, qp: snapshot.questPoints.known ? snapshot.questPoints.value : 0,
-      mode: snapshot.scope.mode, state: player, prices: input.prices, questInstruction: snapshot.instruction });
+      mode: snapshot.scope.mode, state: player, prices: input.prices, questInstruction: instructionOf(snapshot, step.id) });
     const plan = engine.plan(execution, { ahead: 2 }), readiness = engine.readiness(execution);
     const need = buildNeed({ step: execution, prep: plan, prices: input.prices, owned: player.owned, manual: snapshot.player.manual,
       hitpoints: levelOf(snapshot.player, 'hitpoints') });

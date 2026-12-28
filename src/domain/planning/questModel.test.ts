@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { allSteps } from '../../data';
+import { allSteps, stepById } from '../../data';
+import type { QuestObservation } from '../player/questObservation';
+import { buildPlanningSnapshot, instructionOf, startedQuestVars } from './snapshot';
 import { buildPlayerState } from '../player/playerState';
 import { questCatalogue, questEvidence, questExecutionSteps, questSkillTargets, remainingQuestSteps } from './catalogue';
 import type { QuestFact } from './catalogue';
@@ -116,6 +118,22 @@ describe('source-aware quest model', () => {
     const facts = questEvidence(questCatalogue, observation, [], { stepId: 'S3-01', stageAt: 1, lineIndex: 2, peeking: false });
     expect(facts["Doric's Quest"].stepId).toBe('S3-01');
     expect(questEvidence(questCatalogue, observation, [], { stepId: 'S3-01', stageAt: 1, lineIndex: 2, peeking: true })["Doric's Quest"].stepId).toBeUndefined();
+  });
+
+  it('knows the stage of every started quest from the values the plugin read', () => {
+    // Before, only the quest shown in the game had a stage: any other half-done quest was a check behind all ready work.
+    const observation: QuestObservation = { player: 'fixture', sessionId: 'login', revision: 1, states: { "Doric's Quest": 'IN_PROGRESS', 'Sheep Shearer': 'IN_PROGRESS', 'Dragon Slayer I': 'IN_PROGRESS', 'Rune Mysteries': 'NOT_STARTED' } };
+    expect(startedQuestVars(questCatalogue, observation, stepById)).toEqual({ 'S3-01': [{ varp: 31 }], 'S1-04': [{ varp: 179 }, { varp: 179 }], 'S5-01': [{ varp: 176 }] });
+    const at = (values: Record<string, number[]>, stepsDone: Record<string, string> = {}) => {
+      const state = snapshot();
+      return buildPlanningSnapshot({ scope: { ...state.scope, gameSessionId: 'login' }, player: { ...state.player, connected: true, player: 'fixture' }, catalogue: questCatalogue, steps: allSteps,
+        observation: { ...observation, values }, xp: null, questPoints: 0, instruction: null, stepsDone })!;
+    };
+    const known = at({ 'S3-01': [10], 'S1-04': [13, 13], 'S5-01': [2] }, { 'S5-01': 'done' });
+    expect(['Doric\'s Quest', 'Sheep Shearer', 'Dragon Slayer I'].map(id => known.quests[id].stepId)).toEqual(['S3-01', 'S1-04', 'S5-03']);
+    expect(instructionOf(known, 'S1-04')).toMatchObject({ stageAt: 0, left: { 'ball of wool': 8 } });
+    // At 7 Ned is on the ship, whatever the route marks tell.
+    expect(at({ 'S5-01': [7] }).quests['Dragon Slayer I'].stepId).toBe('S5-08');
   });
 
   it('reads a started-only goal from the state of the whole quest', () => {

@@ -513,6 +513,12 @@ final class QhMachine
 					return null;
 				}
 				int need = n.has("q") ? n.get("q").getAsInt() : 1;
+				if (n.has("l"))
+				{
+					// The quest counts what was handed in: Fred's 20 balls of wool less those he has.
+					int[] left = ints(n.getAsJsonArray("l"));
+					need = Math.max(1, Math.min(need, left[0] - f.varp(left[1])));
+				}
 				return f.items(ints(n.getAsJsonArray("ids")), n.has("eq"), n.has("bank")) >= need;
 			}
 			case "zone":

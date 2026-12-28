@@ -13,6 +13,14 @@ import quests as C  # noqa: E402
 from paths import MACHINES  # noqa: E402
 
 
+def wool_left(node):
+    """Fred's 20 balls less what he has (updateWoolNeeded): the interpreter does not follow a quantity that changes."""
+    for child in node.values() if isinstance(node, dict) else node if isinstance(node, list) else []:
+        wool_left(child)
+    if isinstance(node, dict) and node.get('o') == 'item' and node.get('q') == 20:
+        node['l'] = [21, 179]
+
+
 def render():
     machines = {}
     current = json.load(open(MACHINES, encoding='utf-8'))['quests'] if C.KEPT else {}
@@ -25,6 +33,7 @@ def render():
         machines[sid] = {'stages': dict(q['stages']), 'nodes': q['nodes'], 'reqs': q['reqs'], 'alias': q['alias']}
         unknown = sum(q['unknown'].values())
         print('%-6s %-18s stages %-3d nodes %-3d conditions %-3d "unknown" %d' % (sid, q['cls'], len(q['stages']), len(q['nodes']), len(q['reqs']), unknown))
+    wool_left(machines['S1-04'])
     return json.dumps({'v': 1, 'quests': machines}, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 

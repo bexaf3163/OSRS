@@ -95,7 +95,7 @@ class Machine:
             c = self.count_items(n, facts)
             if c is None:
                 return U
-            return c >= n.get('q', 1)
+            return c >= (max(1, min(n['q'], n['l'][0] - facts.vp.get(n['l'][1], 0))) if 'l' in n else n.get('q', 1))
         if o == 'zone':
             if facts.pos is None:
                 return F

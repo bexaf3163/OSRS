@@ -125,6 +125,8 @@ export interface PlanningSnapshot {
   /** Raw worn item IDs and real levels from the same admitted transaction; absent is unassessed, never default gear. */
   combat?: { gear: GearState | null; stats: PlayerStats | null };
   instruction?: QuestInstruction | null;
+  /** By step: the stage of the started quests the game does not follow now. */
+  cursors?: Readonly<Record<string, QuestInstruction>>;
 }
 /** Search-only state. It cannot replace observed PlayerState, bank stock, equipment or spendable GP. */
 export interface Projection {

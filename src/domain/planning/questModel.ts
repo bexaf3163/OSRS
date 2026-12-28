@@ -1,4 +1,5 @@
 import type { Step } from '../../types';
+import { instructionOf } from './snapshot';
 import type { QuestFact } from './catalogue';
 import { canSupplyQuestDelivery, projectedQuestPoints, questSkillTargets, remainingQuestSteps } from './catalogue';
 import type { ActionCost, CandidateAction, CostExpression, ExpectedEffect, Minutes, ObjectiveEvaluation, PlannerModel, PlanningSnapshot, Projection, QuestEvidence, ResourceChange } from './contracts';
@@ -108,7 +109,7 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
   /** The quest's manual requirements (Shield of Arrav's partner) neither confirmed by the player nor proven by the current stage. */
   const unconfirmed = (quest: QuestFact, evidence: QuestEvidence) => (quest.requirements.manual ?? []).filter(key => snapshot.manual[`${quest.id}:${key}`] !== true
     && !(snapshot.player.connected && evidence.state === 'IN_PROGRESS' && evidence.stepId && byStep.has(evidence.stepId)
-      && questManualProof(byStep.get(evidence.stepId)!, key, snapshot.instruction ?? null, snapshot.combat?.gear?.inventory ?? null)));
+      && questManualProof(byStep.get(evidence.stepId)!, key, instructionOf(snapshot, evidence.stepId), snapshot.combat?.gear?.inventory ?? null)));
   function evaluate(id: string, projection: Projection): ObjectiveEvaluation | null {
     if (!projection.scope || !acceptsDecision(snapshot.scope, projection.scope)) return null;
     const cached = cache.get(projection);
@@ -123,8 +124,8 @@ export function createQuestModel(snapshot: PlanningSnapshot, catalogue: readonly
       // A one-step quest's check points the game at that step: the plugin reads the stage there (questStages var) and the check resolves.
       result = check(quest, 'VERIFY', `Verify the current stage of ${quest.id}`, `Validated stage evidence for ${quest.id}`,
         quest.stepIds.length === 1 ? quest.stepIds[0] : undefined);
-    } else if (evidence.state === 'IN_PROGRESS' && quest.resourceFlow?.partialDelivery && !canSupplyQuestDelivery(quest, snapshot.player, byStep.get(evidence.stepId!), snapshot.instruction ?? null)) {
-      result = check(quest, 'VERIFY', `Verify the remaining deliveries for ${quest.id}`, 'Observed remaining hand-in quantity; never repurchase an unknown full delivery');
+    } else if (evidence.state === 'IN_PROGRESS' && quest.resourceFlow?.partialDelivery && !canSupplyQuestDelivery(quest, snapshot.player, byStep.get(evidence.stepId!), instructionOf(snapshot, evidence.stepId))) {
+      result = check(quest, 'VERIFY', `Verify the remaining deliveries for ${quest.id}`, 'Observed remaining hand-in quantity; never repurchase an unknown full delivery', evidence.stepId);
     } else if (quest.requirements.unparsed) {
       result = check(quest, 'VERIFY', `Review the source prerequisites of ${quest.id}`, 'Unmodelled source requirement verified');
     } else if (unconfirmed(quest, evidence).length) {

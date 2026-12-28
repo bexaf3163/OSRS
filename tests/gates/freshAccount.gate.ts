@@ -8,7 +8,8 @@
 // the gate fails when they rise above UNKNOWN_TIME_DEBT; lower it as it shrinks, never raise it.
 import { expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { allSteps, itemById, rangedGearJson, stepsFor } from '../../src/data';
+import { allSteps, itemById, rangedGearJson, stepById, stepsFor } from '../../src/data';
+import { cursorFromValues, questVars, type QuestInstruction } from '../../src/domain/quests/questCursor';
 import { worldRoutingJson } from '../../src/data/worldRouting';
 import { FOODS } from '../../src/data/threats';
 import { buildPlayerState, type PlayerState, type WorldPoint } from '../../src/domain/player/playerState';
@@ -108,7 +109,7 @@ const withinBudget = (mode: GameMode, ms: { p50: number; p95: number }) => {
 const CHECKPOINTS = 'tests/fixtures/membersGateCheckpoints.json';
 interface Checkpoint {
   turn: number; done: number; xp: Record<string, number>; bag: [string, number][]; bank: [string, number][]; worn: string[]; quiver?: number; coins: number;
-  position: { x: number; y: number; plane: number }; quests: Record<string, { state: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'; stepId?: string }>;
+  position: { x: number; y: number; plane: number }; quests: Record<string, { state: 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED'; stepId?: string; cursor?: QuestInstruction }>;
   /** Minutes left on each started step that waits (the farming contract's crop). */
   timers?: Record<string, number>;
   /** Minutes until the herbs of the last herb run have grown. */
@@ -199,6 +200,7 @@ function play(mode: GameMode, start?: Start) {
     const snapshot = { scope: { characterId: 'Gate', mode, gameSessionId: 'gate', snapshotRevision: turn + 1 }, player, combat: { stats, gear },
       bankRead: { kind: 'current' }, xp: Object.fromEntries(SKILLS.map(s => [s, { known: true, value: xp[s], source: 'game' }])),
       manual: { 'Shield of Arrav:partner': true, "Heroes' Quest:partner": true }, questPoints: { known: true, value: qp, source: 'game' },
+      cursors: Object.fromEntries(Object.values(quests).flatMap(({ cursor }) => (cursor ? [[cursor.stepId, cursor]] : []))),
       quests: Object.fromEntries(Object.entries(quests).map(([id, q]) => [id, { ...q, source: 'game' }])) } as unknown as PlanningSnapshot;
     // A herb run pays when its herbs have grown (the gate's clock) and the coins buy its seeds.
     const herbs = () => (mode === 'members' && routeMinutes >= herbReadyAt ? herbRun(stats.farming, new Set(done), prices) : null);
@@ -406,11 +408,16 @@ function madeUp(mode: GameMode, k: number): Start {
   const kit = [...weapons, 'Rune kiteshield', 'Bronze pickaxe', ...(members ? ['Rune arrow', 'Broad bolts', 'Shark', 'Prayer potion(4)', 'Death rune'] : ['Iron arrow', 'Swordfish', 'Trout', 'Mind rune', 'Air rune'])];
   const wearable = weapons.filter(n => { const piece = gearPieceByName(n); return !piece || canWear(piece, levels as never); });
   const items = kit.filter(() => chance() < .3).map((n): [string, number] => [n, /arrow|bolts|rune$/.test(n) ? 200 : 1]);
-  // Quests half done (but for hand-ins that only the plugin can count) and a player who stands anywhere, as in a real save. Drawn apart, so an older seed keeps its levels and kit.
+  // Quests half done, with the stage and the counts the plugin reads, and a player who stands anywhere, as in a real save. Drawn apart, so an older seed keeps its levels and kit.
   let other = 9000 + k;
   const luck = () => { other = (other * 1103515245 + 12345) % 2147483648; return other / 2147483648; };
-  for (const q of questCatalogue) if ((members || !q.members) && !quests[q.id] && !q.resourceFlow?.partialDelivery && luck() < .2 && [...questPrerequisites(q.id)].every((id) => quests[byId.get(nameKey(id))?.id ?? id]?.state === 'COMPLETED')
-    && Object.entries(q.requirements.skills).every(([skill, level]) => (levels[skill] ?? 1) >= level)) quests[q.id] = { state: 'IN_PROGRESS', stepId: q.stepIds[Math.floor(luck() * q.stepIds.length)] };
+  for (const q of questCatalogue) if ((members || !q.members) && !quests[q.id] && luck() < .2 && [...questPrerequisites(q.id)].every((id) => quests[byId.get(nameKey(id))?.id ?? id]?.state === 'COMPLETED')
+    && Object.entries(q.requirements.skills).every(([skill, level]) => (levels[skill] ?? 1) >= level)) {
+    const step = stepById.get(q.stepIds[Math.floor(luck() * q.stepIds.length)])!, ats = step.questStages?.stages.map((stage) => stage.at).sort((a, b) => a - b) ?? [];
+    const n = Math.floor(luck() * ats.length), value = ats[n] + Math.floor(luck() * ((ats[n + 1] ?? ats[n] + 20) - ats[n]));
+    const read = ats.length ? questVars(step.questStages!).map(({ varp, said }, i) => (!i || varp ? Math.max(1, value) : said ? Math.floor(luck() * 27) - 1 : Math.floor(luck() * 3))) : [];
+    quests[q.id] = { state: 'IN_PROGRESS', stepId: step.id, cursor: cursorFromValues(step, read) ?? undefined };
+  }
   const spots = [[3222, 3218], [3185, 3440], [2964, 3378], [3274, 3170], [3116, 9850], [2925, 3180], ...(members ? [[2662, 3305], [2809, 3440], [3493, 3488], [2660, 3657], [2444, 4431], [1640, 3673]] : [])];
   const [x, y] = spots[Math.floor(luck() * spots.length)];
   return { name: `${mode} ${k}`, position: { x, y, plane: 0 }, levels, quests, coins: pick(members ? [1, 3000, 80_000, 2_000_000] : [1, 300, 5000, 80_000]),

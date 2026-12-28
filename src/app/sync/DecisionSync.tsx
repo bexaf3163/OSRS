@@ -3,7 +3,10 @@
 // quest, a closed one or none is replaced by the Decision's open step, sent once.
 // Before 2.82.1 any open game step stayed, so a step left from the old route order outranked the planner.
 import { useEffect, useMemo, useRef } from 'react';
+import { questCatalogue } from '../../domain/planning/catalogue';
+import { startedQuestVars } from '../../domain/planning/snapshot';
 import { decisionWatch } from '../../domain/planning/watch';
+import { stepById } from '../../data';
 import { afterText, firstAction } from '../../domain/prep/prepEnvelope';
 import { methodOf } from '../../domain/economy/funding/work';
 import { useBridge } from '../../state/bridge';
@@ -25,6 +28,7 @@ export function DecisionSync() {
   const id = decision?.activeAction.id ?? null;
   const objectiveId = decision?.objectiveId ?? null;
   const watch = useMemo(() => decisionWatch(steps, progress), [steps, progress]);
+  const quests = useMemo(() => startedQuestVars(questCatalogue, questStates ?? null, stepById), [questStates]);
   // The snapshot names the Decision it carries out, so the plugin can tell a superseded action from the current one.
   // The title goes too: with no route step (a quest-journal check) the HUD shows it instead of nothing.
   const title = decision?.activeAction.title.slice(0, 200);
@@ -32,7 +36,7 @@ export function DecisionSync() {
   const order = useMemo(() => afterText(plannerOrder(decision, progress)), [decision, progress]);
   // A step of another quest that the player follows has another end.
   const after = activeStepId && (activeStepId === decided?.id || objectiveSteps(decision).has(activeStepId)) ? order : undefined;
-  useEffect(() => { setPrepPart('decision', id && objectiveId ? { id, objectiveId, watch, ...(title ? { title } : {}), ...(first ? { first } : {}), ...(after ? { after } : {}) } : null); }, [id, objectiveId, watch, title, first, after, setPrepPart]);
+  useEffect(() => { setPrepPart('decision', id && objectiveId ? { id, objectiveId, watch, quests, ...(title ? { title } : {}), ...(first ? { first } : {}), ...(after ? { after } : {}) } : null); }, [id, objectiveId, watch, quests, title, first, after, setPrepPart]);
   const sent = useRef<string | null>(null);
   useEffect(() => {
     if (!inGame) { sent.current = null; return; }

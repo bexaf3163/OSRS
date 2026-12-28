@@ -6,6 +6,7 @@
 import type { Step, StepNpcInfo, QuestStage, QuestStageLine } from '../../types';
 import type { NavTargetPayload, QuestInstruction } from '../../services/runeliteBridge';
 import { nameKey } from '../items/itemKey';
+import { countedText } from './questCursor';
 import { shortLine } from './shortText';
 import { npcSpot } from '../travel/stepPlaces';
 import { stageNpcCandidates } from './npcMention';
@@ -68,8 +69,8 @@ export function alternativeAt(action: string): number {
 export function instructionSubStep(step: Step, instruction: QuestInstruction | null): SubStep | null {
   if (!instruction || instruction.stepId !== step.id || !Number.isInteger(instruction.lineIndex) || instruction.lineIndex < 0) return null;
   const stage = step.questStages?.stages.find(s => s.at === instruction.stageAt);
-  const line = stage?.do[instruction.lineIndex];
-  return stage && line ? build(step, stage, line, instruction.lineIndex) : null;
+  const line = stage?.do[instruction.lineIndex], now = (text: string) => countedText(text, step, instruction.left);
+  return stage && line ? build(step, stage, { ...line, t: now(line.t), ...(line.s ? { s: now(line.s) } : {}) }, instruction.lineIndex) : null;
 }
 
 /** The sub-step the arrow is on, or null. */

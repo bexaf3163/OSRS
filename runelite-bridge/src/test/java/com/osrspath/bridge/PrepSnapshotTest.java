@@ -340,6 +340,14 @@ public class PrepSnapshotTest
 	}
 
 	@Test
+	public void theVariablesOfStartedQuestsAreChecked()
+	{
+		String head = "{\"v\":6,\"seq\":1,\"decision\":{\"id\":\"a1\",\"objectiveId\":\"q1\",\"quests\":";
+		assertNull(GSON.fromJson(head + "{\"S1-04\":[{\"varp\":179}]}}}", PrepEnvelope.class).prepare().get(PrepEnvelope.DECISION));
+		assertEquals("invalid quest variables", GSON.fromJson(head + "{\"S1-04\":[{\"varp\":-5}]}}}", PrepEnvelope.class).prepare().get(PrepEnvelope.DECISION));
+	}
+
+	@Test
 	public void decisionWatchListIsBoundedAndCounted()
 	{
 		PrepEnvelope ok = GSON.fromJson("{\"v\":6,\"seq\":1,\"decision\":{\"id\":\"a1\",\"objectiveId\":\"q1\",\"watch\":[\"Spade\"]}}", PrepEnvelope.class);

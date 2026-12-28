@@ -11,14 +11,14 @@ public class QuestObservationsTest
 	{
 		QuestObservations facts = new QuestObservations();
 		Map<String, String> states = java.util.Collections.singletonMap("Fixture quest", "COMPLETED");
-		assertTrue(facts.update("Fixture", states, 3));
+		assertTrue(facts.update("Fixture", states, Map.of(), 3));
 		Map<String, Object> first = facts.snapshot();
 		assertEquals(3, first.get("questPoints"));
-		assertTrue(facts.update("Fixture", states, 4));
+		assertTrue(facts.update("Fixture", states, Map.of(), 4));
 		assertEquals(2L, facts.snapshot().get("revision"));
 		assertEquals(4, facts.snapshot().get("questPoints"));
 		assertEquals(3, first.get("questPoints"));
-		assertTrue(facts.update("Fixture", states, null));
+		assertTrue(facts.update("Fixture", states, Map.of(), null));
 		assertNull(facts.snapshot().get("questPoints"));
 	}
 	@Test public void observationsAreImmutableVersionedAndLoginBound()
@@ -26,19 +26,19 @@ public class QuestObservationsTest
 		QuestObservations facts = new QuestObservations();
 		Map<String, String> states = new LinkedHashMap<>();
 		states.put("Fixture quest", "IN_PROGRESS");
-		assertTrue(facts.update("Fixture", states, 0));
+		assertTrue(facts.update("Fixture", states, Map.of(), 0));
 		Map<String, Object> first = facts.snapshot();
 		assertEquals(1L, first.get("revision"));
-		assertFalse(facts.update("Fixture", states, 0));
+		assertFalse(facts.update("Fixture", states, Map.of(), 0));
 		assertSame(first, facts.snapshot());
 		states.put("Fixture quest", "COMPLETED");
-		assertTrue(facts.update("Fixture", states, 0));
+		assertTrue(facts.update("Fixture", states, Map.of(), 0));
 		assertEquals(2L, facts.snapshot().get("revision"));
 		assertEquals(first.get("sessionId"), facts.snapshot().get("sessionId"));
 		assertEquals("IN_PROGRESS", ((Map<?, ?>) first.get("states")).get("Fixture quest"));
 		facts.reset();
 		assertNull(facts.snapshot());
-		assertTrue(facts.update("Fixture", states, 0));
+		assertTrue(facts.update("Fixture", states, Map.of(), 0));
 		assertNotEquals(first.get("sessionId"), facts.snapshot().get("sessionId"));
 		assertEquals(1L, facts.snapshot().get("revision"));
 	}
@@ -57,7 +57,7 @@ public class QuestObservationsTest
 		states.put("Finished", "COMPLETED");
 		states.put("Started", "IN_PROGRESS");
 		states.put("Unread", "UNKNOWN");
-		bridge.reports.setQuestStates(states);
+		bridge.reports.setQuestStates(states, Map.of());
 		assertEquals(java.util.Collections.singletonList("Finished"), bridge.questsDone);
 		assertNotNull(bridge.reports.statusReport().get("questStates"));
 		assertEquals(7, ((Map<?, ?>) bridge.reports.statusReport().get("questStates")).get("questPoints"));
@@ -68,18 +68,27 @@ public class QuestObservationsTest
 		assertEquals(session, ((Map<?, ?>) bridge.reports.statusReport().get("questStates")).get("sessionId"));
 		bridge.setPlayer(null); // Sharing temporarily off: do not invent another login for the same character.
 		bridge.setPlayer("Fixture");
-		bridge.reports.setQuestStates(states);
+		bridge.reports.setQuestStates(states, Map.of());
 		assertEquals(session, ((Map<?, ?>) bridge.reports.statusReport().get("questStates")).get("sessionId"));
 		bridge.reports.endQuestSession();
 		assertNull(bridge.questsDone);
-		bridge.reports.setQuestStates(states);
+		bridge.reports.setQuestStates(states, Map.of());
 		assertNotEquals(session, ((Map<?, ?>) bridge.reports.statusReport().get("questStates")).get("sessionId"));
 		bridge.setPlayer("Another");
 		assertNull(bridge.questsDone);
 		assertNull(bridge.reports.statusReport().get("questStates"));
 		assertFalse(bridge.reports.statusReport().containsKey("questPoints"));
 		bridge.setInGame(false);
-		bridge.reports.setQuestStates(states);
+		bridge.reports.setQuestStates(states, Map.of());
 		assertNull(bridge.reports.statusReport().get("questStates"));
+	}
+	@Test public void theValuesOfStartedQuestsAreAnObservationToo()
+	{
+		QuestObservations facts = new QuestObservations();
+		Map<String, String> states = Map.of("Sheep Shearer", "IN_PROGRESS");
+		assertTrue(facts.update("Fixture", states, Map.of("S1-04", java.util.List.of(1, 1)), 0));
+		assertFalse(facts.update("Fixture", states, Map.of("S1-04", java.util.List.of(1, 1)), 0));
+		assertTrue("wool was handed in", facts.update("Fixture", states, Map.of("S1-04", java.util.List.of(13, 13)), 0));
+		assertEquals(Map.of("S1-04", java.util.List.of(13, 13)), facts.snapshot().get("values"));
 	}
 }

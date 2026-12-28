@@ -1,4 +1,5 @@
 import type { Step } from '../../types';
+import { instructionOf } from './snapshot';
 import { nameKey } from '../items/itemKey';
 import { consumeMaterialStock } from '../player/materialStock';
 import { projectResources, projectedProcurementState } from './resources';
@@ -14,7 +15,7 @@ export function forecastQuestResources(input: Parameters<typeof forecastProcurem
   changes: readonly ResourceChange[]; procurement: ProcurementForecast;
 } | null {
   const { snapshot } = input, evidence = snapshot.quests[input.goal.id];
-  const cursor = evidence?.state === 'IN_PROGRESS' ? snapshot.instruction ?? null : null;
+  const cursor = evidence?.state === 'IN_PROGRESS' ? instructionOf(snapshot, evidence.stepId) : null;
   const flow = input.goal.resourceFlow && { ...input.goal.resourceFlow, consumes: remainingHandIns(input.goal, input.steps[0], cursor) };
   const goal = { ...input.goal, resourceFlow: flow };
   if (!flow || input.projection.completed.has(goal.id) || !['NOT_STARTED', 'IN_PROGRESS'].includes(evidence?.state) || !goal.source.url.trim()

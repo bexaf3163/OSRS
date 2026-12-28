@@ -3,10 +3,12 @@ package com.osrspath.bridge;
 import com.osrspath.bridge.TargetGuide.Guide;
 import com.osrspath.bridge.TargetGuide.GuideItem;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.ToIntFunction;
 import java.util.regex.Pattern;
 import lombok.Data;
 
@@ -41,6 +43,22 @@ final class TargetStages
 		private List<StageStep> stages;
 		/** The banks of the surface: where the arrow turns when a missing item of a step is in the bank. */
 		private List<Spot> banks;
+		/** The numbers of the lines that go down with each hand-in (since 2.318.0); null for none. */
+		private List<QuestCount> counts;
+		private transient int[] left;
+
+		/** Puts the numbers still due into the lines that name them. True when they changed. */
+		boolean count(ToIntFunction<QuestCount.Var> read)
+		{
+			int[] now = nonNull(counts).stream().mapToInt(c -> c.left(read)).toArray();
+			if (Arrays.equals(now, left) || now.length == 0)
+			{
+				return false;
+			}
+			left = now;
+			stages.forEach(s -> s.steps.forEach(line -> line.count(counts, now)));
+			return true;
+		}
 
 		boolean isVarp()
 		{
@@ -134,6 +152,10 @@ final class TargetStages
 			if (id < 0 || id > 100_000 || stages == null || stages.isEmpty() || stages.size() > MAX_STAGES)
 			{
 				return "invalid quest stages";
+			}
+			if (counts != null && (counts.size() > QuestCount.MAX || counts.stream().anyMatch(c -> c == null || c.bad())))
+			{
+				return "invalid quest counts";
 			}
 			if (banks != null && (banks.size() > MAX_BANKS || banks.stream().anyMatch(b -> b == null || b.problem() != null)))
 			{
@@ -421,6 +443,20 @@ final class TargetStages
 		private transient List<int[]> buttons;
 		/** A repeat (protocol 7): the line with this k in stage r, an earlier stage; the app sends it for long quests to fit the body limit. */
 		private Integer r;
+		/** t and s as the app sent them, before the counts. */
+		private transient String[] sent;
+
+		void count(List<QuestCount> counts, int[] left)
+		{
+			sent = sent == null ? new String[] {t, s} : sent;
+			t = sent[0];
+			s = sent[1];
+			for (int i = 0; i < left.length; i++)
+			{
+				t = counts.get(i).text(t, left[i]);
+				s = counts.get(i).text(s, left[i]);
+			}
+		}
 
 		boolean hasPoint()
 		{

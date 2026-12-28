@@ -7,6 +7,8 @@ export interface QuestObservation {
   revision: number;
   states: Readonly<Record<string, ObservedQuestState>>;
   questPoints?: number | null;
+  /** By a started quest's first step: the values of its questVars (plugin 2.318.0 and later). */
+  values?: Readonly<Record<string, readonly number[]>>;
 }
 
 /** Optional protocol-6 extension. An older or malformed payload conveys no quest-start evidence. */
@@ -21,8 +23,9 @@ export function parseQuestObservation(raw: unknown): QuestObservation | null {
   if (value.questPoints !== undefined && value.questPoints !== null && (!Number.isInteger(value.questPoints) || (value.questPoints as number) < 0 || (value.questPoints as number) > 500)) return null;
   if (rows.length > 300 || rows.some(([id, state]) => !id.trim() || id.length > 80
     || !['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED', 'UNKNOWN'].includes(state as string))) return null;
+  const read = value.values && typeof value.values === 'object' ? Object.entries(value.values).filter((row): row is [string, number[]] => Array.isArray(row[1]) && row[1].every(Number.isSafeInteger)) : [];
   return { player: value.player, sessionId: value.sessionId, revision: value.revision as number, states: Object.fromEntries(rows) as QuestObservation['states'],
-    ...(value.questPoints !== undefined ? { questPoints: value.questPoints as number | null } : {}) };
+    ...(value.questPoints !== undefined ? { questPoints: value.questPoints as number | null } : {}), ...(read.length ? { values: Object.fromEntries(read) } : {}) };
 }
 
 /** Old-session SSE/status replies cannot replace a newer full observation or cross character identity. */

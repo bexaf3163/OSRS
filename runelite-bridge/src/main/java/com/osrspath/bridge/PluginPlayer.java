@@ -627,6 +627,10 @@ final class PluginPlayer
 		{
 			// The same messages by which Quest Helper understands that a step is done ("Luthas hands you 30 coins.").
 			plugin.quests.qhFacts().add(t.name(), msg);
+			if (t == ChatMessageType.DIALOG)
+			{
+				plugin.quests.heard(Text.removeTags(msg));
+			}
 			if (plugin.config.telemetryDetail() && plugin.debug.telBudget("chat", 150))
 			{
 				plugin.debug.tel("chat", "type", t.name(), "name", e.getName(), "msg", Text.removeTags(msg));
@@ -680,7 +684,12 @@ final class PluginPlayer
 		}
 		TargetStages.Stage st = PluginQuests.stageOf(plugin.target);
 		boolean questVar = st != null && !st.isManual() && (st.isVarp() ? e.getVarpId() == st.getId() : e.getVarbitId() == st.getId());
-		if (questVar)
+		boolean counted = plugin.quests.counts(e.getVarpId(), e.getVarbitId());
+		if (counted)
+		{
+			plugin.ticks.questsSoon();
+		}
+		if (questVar || counted)
 		{
 			plugin.navigation.updateHud();
 		}

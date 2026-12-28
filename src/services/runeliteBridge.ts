@@ -4,7 +4,7 @@
 
 import type { MoveEvent } from '../domain/travel/recovery';
 import type { PrepEnvelope } from '../domain/prep/prepEnvelope';
-import type { InGameTarget, PacingSkill, StageFight, StageHighlight, StagePre, PlayerStats, Step, StepBranch, StepPacing } from '../types';
+import type { InGameTarget, PacingSkill, QuestCount, StageFight, StageHighlight, StagePre, PlayerStats, Step, StepBranch, StepPacing } from '../types';
 import { desktop } from './desktop';
 import { parseQuestObservation } from '../domain/player/questObservation';
 import type { QuestObservation } from '../domain/player/questObservation';
@@ -261,6 +261,8 @@ export interface StepGuidePayload {
 }
 
 export interface StagePayload {
+  /** The numbers of the lines that go down with each hand-in (plugin 2.318.0 and later). */
+  counts?: QuestCount[];
   /** The banks of the surface, for the plugin to turn the arrow to the nearest one when a missing item is in the bank. */
   banks?: { x: number; y: number; plane: number; label: string }[];
   kind: 'varp' | 'varbit';
