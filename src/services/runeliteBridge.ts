@@ -275,8 +275,11 @@ export interface StagePayload {
   counts?: (QuestCount & { item: string })[];
   /** Words the game picked for this player (plugin 2.322.0 and later). */
   told?: QuestTold[];
-  /** The banks of the surface, for the plugin to turn the arrow to the nearest one when a missing item is in the bank. */
-  banks?: { x: number; y: number; plane: number; label: string }[];
+  /**
+   * The banks of the surface, for the plugin to turn the arrow to the nearest one when a missing item is in the bank.
+   * near - the quest places whose real walk leads to this bank although another one is nearer in a straight line: "3109,3364 3116,3364".
+   */
+  banks?: { x: number; y: number; plane: number; label: string; near?: string }[];
   kind: 'varp' | 'varbit';
   id: number;
   stages: { at: number; steps: { /** Absent on a repeat (r). */ t?: string; s?: string; x?: number; y?: number; plane?: number; has?: string; need?: string; /** Item numbers to pick up (i) and to use from the bag (b), since plugin 2.326.0. */ i?: string; b?: string; hl?: StageHighlight; k?: string; pre?: StagePre[]; mh?: number; f?: StageFight[]; fn?: string; /** The walk to the tile where a straight arrow misleads: "x,y,plane x,y,plane | x,y,plane", "|" breaks it (plugin 2.314.0 and later). */ w?: string; /** Tiles to draw: "s2856,9730,0 d2767,2768,0", s a safespot, d a trap, t a tile to use. */ m?: string; /** Buttons to click: "247.68 718.12.9", group.child and the number in a list. */ u?: string; /** A puzzle window, for Puzzle.java (plugin 2.321.0 and later). */ g?: string; /** Dialogue answers to frame at this line, "Yes.|I'll take it." */ d?: string; /** A repeat: the line with this k in stages[r], an earlier stage (protocol 7). */ r?: number }[]; /** The index of the point in places. */ go?: number; /** The guide's item shape: the plugin reads both lists as GuideItem. */ items?: StepGuidePayload['items'] }[];

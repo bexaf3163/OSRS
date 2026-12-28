@@ -2,10 +2,10 @@
 // (combatRoute/spots.ts) and the gathering spots (skillingRates.ts), so a fix to the walk reaches both.
 
 import { majorLocationsJson as locationsJson } from '../../data';
-import { bankTiles, dist, nearestBank, TILES_PER_SECOND, type BankAccess, type Point } from './travel';
+import { STAIRS_TILES_PER_FLOOR, bankTiles, dist, nearestBank, TILES_PER_SECOND, type BankAccess, type Point } from './travel';
 
 /** A spot as the bank trip needs it: where it is, the way in (ladders into a dungeon) and the named bank of majorLocations.json. */
-export interface BankedSpot { place: Point; waypoints?: Point[]; bank?: string }
+export interface BankedSpot { place: Point; waypoints?: Point[]; bank?: string; /** The real steps from the way in to the bank (npm run build-bank-walks); absent: a straight line. */ walk?: number }
 
 const LOCATIONS = (locationsJson as unknown as { locations: Record<string, Point & { label: string; kind: string }> }).locations;
 
@@ -32,14 +32,14 @@ export function bankTrip(spot: BankedSpot, bankSeconds: readonly [number, number
   const named = spot.bank ? LOCATIONS[spot.bank] : undefined;
   const bank = named ? { x: named.x, y: named.y, plane: named.plane, label: named.label } : nearestBank(entrance, who);
   if (!bank) return null;
-  let tiles = bankTiles(entrance, bank);
+  let tiles = spot.walk === undefined ? bankTiles(entrance, bank) : spot.walk + bank.plane * STAIRS_TILES_PER_FLOOR;
   let climbs = 0;
   for (let i = 1; i < way.length; i++) {
     const leg = legTiles(way[i - 1], way[i]);
     if (leg === null || leg !== dist(way[i - 1], way[i])) climbs++;
     tiles += leg ?? 0;
   }
-  return { bank, tiles, minutes: tripMinutes(tiles, climbs, bankSeconds) };
+  return { bank, tiles, minutes: tripMinutes(tiles, climbs, bankSeconds, spot.walk === undefined ? WINDING : 1) };
 }
 
 /**
@@ -47,8 +47,8 @@ export function bankTrip(spot: BankedSpot, bankSeconds: readonly [number, number
  * at the fast end, a winding path at walking pace at the slow end. 0 tiles: banking where one stands. bank: the seconds at the bank, fast and slow
  * (a fighter's visit by default; a processing visit is a preset deposit and withdrawal, processingRates.ts).
  */
-export function tripMinutes(tiles: number, climbs = 0, bank: readonly [number, number] = BANK_SECONDS): [number, number] {
+export function tripMinutes(tiles: number, climbs = 0, bank: readonly [number, number] = BANK_SECONDS, winding = WINDING): [number, number] {
   const seconds = (pace: number, factor: number, i: 0 | 1) => (2 * tiles * factor) / pace + bank[i] + 2 * climbs * CLIMB_SECONDS[i];
-  return [seconds(TILES_PER_SECOND, 1, 0) / 60, seconds(TILES_PER_SECOND / 2, WINDING, 1) / 60];
+  return [seconds(TILES_PER_SECOND, 1, 0) / 60, seconds(TILES_PER_SECOND / 2, winding, 1) / 60];
 }
 

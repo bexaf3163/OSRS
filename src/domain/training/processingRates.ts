@@ -22,7 +22,7 @@ import type { TrainingMethod, MethodNeed } from './trainingRouter';
 import type { Point } from '../travel/travel';
 
 type Facility = 'furnace' | 'anvil' | 'fire' | 'altar';
-interface Station { objectNames?: string[]; kind: Facility; label: string; place: Point & { label: string }; bankTiles?: number; bank?: string; members: boolean; entry?: Point; portal?: Point;
+interface Station { objectNames?: string[]; kind: Facility; label: string; place: Point & { label: string }; bankTiles?: number; walk?: number; bank?: string; members: boolean; entry?: Point; portal?: Point;
   /** A fire the player lights by a bank (the Grand Exchange): one log and its lighting each trip, a tinderbox in the bag. */
   lit?: boolean }
 import { actionsForQuantity, quantityForActions, type Consumption } from '../items/consumption';
@@ -90,7 +90,7 @@ function placesFor(r: Recipe, state: PlayerState, reg: ProcessingRegistry): { sp
   return reg.stations.filter((s) => s.kind === r.facility && (!r.station || r.station === s.label) && (!r.range || !!s.objectNames?.includes('Range')) && !(s.members && state.mode !== 'members')
     // An own fire only for a player who holds a tinderbox: the plan never buys one just to skip a walk, and owned food stays first.
     && !(s.lit && !((heldOf(state, 'Tinderbox').total ?? 0) > 0))).flatMap((s) => {
-    const walk = s.bankTiles !== undefined ? { minutes: tripMinutes(s.bankTiles, 0, BANK_VISIT), bank: undefined } : s.bank ? bankTrip({ place: s.place, bank: s.bank,
+    const walk = s.bankTiles !== undefined ? { minutes: tripMinutes(s.bankTiles, 0, BANK_VISIT), bank: undefined } : s.bank ? bankTrip({ place: s.place, bank: s.bank, ...(s.walk !== undefined ? { walk: s.walk } : {}),
       ...(s.entry && s.portal ? { waypoints: [s.entry, s.portal, s.place] } : {}) }, BANK_VISIT) : null;
     if (!walk) return [];
     return [{ spot: { label: s.label, place: s.place, ...(s.objectNames?.length ? { objectNames: [...s.objectNames] } : {}), how: 'bank' as const, ...(walk.bank ? { bank: walk.bank.label } : {}),

@@ -74,7 +74,8 @@
         "label": "Barbarian Village fire"
       },
       "bank": "Edgeville Bank",
-      "members": false
+      "members": false,
+      "walk": 75
     },
     {
       "kind": "altar",
@@ -100,7 +101,8 @@
         "plane": 0
       },
       "bank": "Falador East Bank",
-      "members": false
+      "members": false,
+      "walk": 83
     },
     {
       "kind": "altar",
@@ -126,7 +128,8 @@
         "plane": 0
       },
       "bank": "Varrock East Bank",
-      "members": false
+      "members": false,
+      "walk": 75
     },
     {
       "kind": "altar",
@@ -152,7 +155,8 @@
         "plane": 0
       },
       "bank": "Al Kharid Bank",
-      "members": false
+      "members": false,
+      "walk": 91
     },
     {
       "kind": "altar",
@@ -178,7 +182,8 @@
         "plane": 0
       },
       "bank": "Edgeville Bank",
-      "members": false
+      "members": false,
+      "walk": 82
     },
     {
       "kind": "altar",
@@ -193,7 +198,8 @@
         "label": "Dark Altar"
       },
       "bank": "Arceuus Bank",
-      "members": true
+      "members": true,
+      "walk": 209
     },
     {
       "kind": "fire",

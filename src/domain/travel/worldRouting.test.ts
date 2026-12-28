@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { appendFileSync } from 'node:fs';
+import { allSteps, majorLocationsJson, processingJson, questStagesJson, skillingJson, trainersJson } from '../../data';
+import { STAIRS_TILES_PER_FLOOR, nearestBank } from './banks';
 import { worldRoutingJson } from '../../data/worldRouting';
-import { collisionSubset, walkingMap, walkRoutes, type CollisionSubset } from './worldRouting';
+import { bankTable, bankWalks, collisionSubset, questPlaces, walkingMap, walkRoutes, type CollisionSubset } from './worldRouting';
 
 const point = (x: number, y: number) => ({ x, y, plane: 0 });
 /** One region drawn from rows of text, the first row in the south. Two letters side by side are joined, a dot is blocked. */
@@ -78,6 +80,29 @@ describe('the shipped map', async () => {
     expect(tiles(point(3222, 3218), point(2540, 2850))).toBe('apart'); // Corsair Cove
     expect(tiles(point(3045, 3235), point(2925, 3150))).toBe('apart'); // Karamja: a ship goes there
     expect(tiles(point(3405, 3157), point(3361, 3147))).toBeGreaterThan(250); // down from the Eagles' Eyrie, where the necklace of passage lands: 44 tiles in a straight line
+  });
+  it('gives the training spots their real walk to the bank (npm run build-bank-walks)', () => {
+    const spots = [...skillingJson.spots, ...trainersJson.trainers, ...processingJson.stations] as Parameters<typeof bankWalks>[1];
+    expect(spots.map(spot => (spot as { walk?: number }).walk ?? null)).toEqual(bankWalks(map, spots, majorLocationsJson.locations));
+    // The willows of Port Sarim: 67 tiles in a straight line, but the walk goes around the bay.
+    expect(walkRoutes(map, point(3027, 3176), [point(3093, 3243)])[0].nearest?.tiles).toBeGreaterThan(140);
+  });
+  it('names the bank with the shortest walk where the straight line is wrong (npm run build-bank-walks)', () => {
+    const banks = Object.values(majorLocationsJson.locations as Record<string, Parameters<typeof bankTable>[2][number] & { kind: string; needs?: string }>).filter(l => l.kind === 'bank' && !l.needs);
+    const table: Record<string, string> = majorLocationsJson.bankOf, places = questPlaces(allSteps, questStagesJson.quests as never);
+    const known = new Set(places.map(p => `${p.x},${p.y}`));
+    expect(Object.keys(table).filter(key => !known.has(key))).toEqual([]);
+    for (const place of places.filter((_, i) => i % 149 === 0)) {
+      const key = `${place.x},${place.y}`;
+      expect({ key, bank: bankTable(map, [place], banks, STAIRS_TILES_PER_FLOOR)[key] }).toEqual({ key, bank: table[key] });
+    }
+    // Draynor Manor: Varrock's bank is 76 tiles away through the river, 246 on foot.
+    const manor = point(3109, 3364);
+    expect(nearestBank(manor, { members: false })?.label).toBe('Draynor Bank');
+    // From the player the live walk decides.
+    const from = point(3111, 3371);
+    expect(nearestBank(from, { members: false })?.label).toBe('Varrock West Bank');
+    expect(nearestBank(from, { members: false }, (a, b) => { const [r] = walkRoutes(map, a, [b]); return r.tiles ?? r.nearest?.tiles ?? null; })?.label).toBe('Draynor Bank');
   });
   it('answers a batch over the whole mainland in time (p50 under 0.5 s, p95 under 1 s; the guard has load margin)', () => {
     // Varrock square, Falador park, Draynor bank, Al Kharid bank, Edgeville bank, Port Sarim docks, the Gnome Stronghold.

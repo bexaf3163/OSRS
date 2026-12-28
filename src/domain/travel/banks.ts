@@ -37,7 +37,22 @@ export const bankTiles = (from: Point, bank: Point): number =>
 export function banksNear(from: Point, who: BankAccess): Bank[] {
   return banksFor(who).filter((b) => !isSeparateArea(b) || isSeparateArea(from)).map((bank) => ({ bank, tiles: bankTiles(from, bank) })).sort((a, b) => a.tiles - b.tiles).map(({ bank }) => bank);
 }
-export const nearestBank = (from: Point, who: BankAccess): Bank | null => banksNear(from, who)[0] ?? null;
+/** The nearest banks by the real walk, where the straight line is wrong (npm run build-bank-walks). */
+const BANK_OF = (locationsJson as unknown as { bankOf: Record<string, string> }).bankOf;
+/** The bank whose walk is the shortest from a place where the straight line names another one; null elsewhere. */
+export const walkedBank = (from: Point, who: BankAccess): Bank | null => {
+  const open = banksFor(who);
+  return BANK_OF[`${from.x},${from.y}`]?.split('|').map((label) => open.find((b) => b.label === label)).find((b) => b !== undefined) ?? null;
+};
+/** How many of the nearest banks get a real walk from the player. */
+const WALKED_BANKS = 8;
+/** The nearest bank: by the known walks from the player, else by the table of the quest places, else in a straight line. */
+export const nearestBank = (from: Point, who: BankAccess, walk?: (a: Point, b: Point) => number | null): Bank | null => {
+  const near = banksNear(from, who);
+  if (!walk) return walkedBank(from, who) ?? near[0] ?? null;
+  const tiles = new Map(near.slice(0, WALKED_BANKS).map((b) => [b, walk(from, b) ?? bankTiles(from, b)]));
+  return [...tiles.keys()].sort((a, b) => tiles.get(a)! - tiles.get(b)!)[0] ?? null;
+};
 
 /** The bank that costs the least extra walk on the way from one place to another (the straight line through it is the shortest). */
 export function bankOnRoute(from: Point, to: Point, who: BankAccess): Bank | null {

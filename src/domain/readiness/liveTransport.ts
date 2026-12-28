@@ -164,7 +164,7 @@ export const SUPPLY_NEAR_TILES = 40;
  *  - what is not confirmed (an unread bank, the book's charges) is said: "up to N", and what to check, including a lacking item off the trip.
  * null when nothing qualifies.
  */
-export function supplyStop(supplies: TravelSupplies, pos: Point, to: Point, who: BankAccess = {}): { rec: RecommendedTransport; detail: NonNullable<TransportDecision['supply']> } | null {
+export function supplyStop(supplies: TravelSupplies, pos: Point, to: Point, who: BankAccess = {}, walk?: TravelInput['walk']): { rec: RecommendedTransport; detail: NonNullable<TransportDecision['supply']> } | null {
   type Fetch = { item: SupplyItem; qty: number; action: 'buy' | 'withdraw'; price: number | null };
   type Group = { action: 'buy' | 'withdraw'; where: string; point: Point; fetches: Fetch[] };
   const groups: Group[] = [];
@@ -172,7 +172,7 @@ export function supplyStop(supplies: TravelSupplies, pos: Point, to: Point, who:
     const g = groups.find((x) => x.action === action && dist(x.point, point) <= 6);
     if (g) g.fetches.push(f); else groups.push({ action, where, point, fetches: [f] });
   };
-  const bank = nearestBank(pos, who);
+  const bank = nearestBank(pos, who, walk);
   /** Items that must be fetched for their ways to work: bought (short after the bank) or taken from the bank (there, not carried). */
   const lacking = new Set<SupplyItem>();
   for (const it of supplies.items) {
@@ -339,7 +339,7 @@ export function decideTransport(i: TransportInput): TransportDecision {
   const walkTiles = i.walk?.(i.pos, to) ?? dist(i.pos, to);
   // A shop that sells what the road ahead needs (cards for the book, runes for the spells): standing by it, stocking up comes first (it takes a moment
   // and the way of this leg is still there afterwards); on the way to it, only when this leg has no way of its own.
-  const stock = i.supplies ? supplyStop(i.supplies, i.pos, to, { members: i.mode === 'members', questsDone: i.questsDone }) : null;
+  const stock = i.supplies ? supplyStop(i.supplies, i.pos, to, { members: i.mode === 'members', questsDone: i.questsDone }, i.walk) : null;
   if (stock && (!here || stock.detail.tiles <= SUPPLY_NEAR_TILES)) return { ...base, walkTiles, recommended: stock.rec, verdicts, fetch, supply: stock.detail };
   if (here) return { ...base, walkTiles, recommended: here, verdicts, fetch };
   const ahead = prepareAhead(i, i.pos, to, src, (d) => fetch.push(d));

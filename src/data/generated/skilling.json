@@ -925,7 +925,8 @@
           ],
           "count": 2
         }
-      ]
+      ],
+      "walk": 22
     },
     {
       "resource": "willow",
@@ -938,7 +939,8 @@
       },
       "count": 2,
       "members": false,
-      "bank": "Edgeville Bank"
+      "bank": "Edgeville Bank",
+      "walk": 77
     },
     {
       "resource": "willow",
@@ -951,7 +953,8 @@
       },
       "count": 22,
       "members": false,
-      "bank": "Draynor Bank"
+      "bank": "Draynor Bank",
+      "walk": 161
     },
     {
       "resource": "willow",
@@ -964,7 +967,8 @@
       },
       "count": 2,
       "members": false,
-      "bank": "Lumbridge Bank"
+      "bank": "Lumbridge Bank",
+      "walk": 53
     },
     {
       "resource": "yew",
@@ -977,7 +981,8 @@
       },
       "count": 2,
       "members": false,
-      "bank": "Edgeville Bank"
+      "bank": "Edgeville Bank",
+      "walk": 33
     },
     {
       "resource": "yew",
@@ -990,7 +995,8 @@
       },
       "count": 3,
       "members": false,
-      "bank": "Grand Exchange bank"
+      "bank": "Grand Exchange bank",
+      "walk": 48
     },
     {
       "resource": "yew",
@@ -1003,7 +1009,8 @@
       },
       "count": 4,
       "members": false,
-      "bank": "Falador East Bank"
+      "bank": "Falador East Bank",
+      "walk": 60
     },
     {
       "resource": "yew",
@@ -1016,7 +1023,8 @@
       },
       "count": 3,
       "members": false,
-      "bank": "Varrock East Bank"
+      "bank": "Varrock East Bank",
+      "walk": 70
     },
     {
       "resource": "yew",
@@ -1029,7 +1037,8 @@
       },
       "count": 4,
       "members": false,
-      "bank": "Draynor Bank"
+      "bank": "Draynor Bank",
+      "walk": 67
     },
     {
       "resource": "copper",
@@ -1042,7 +1051,8 @@
       },
       "count": 9,
       "members": false,
-      "bank": "Varrock East Bank"
+      "bank": "Varrock East Bank",
+      "walk": 90
     },
     {
       "resource": "copper",
@@ -1055,7 +1065,8 @@
       },
       "count": 5,
       "members": false,
-      "bank": "Lumbridge Bank"
+      "bank": "Lumbridge Bank",
+      "walk": 105
     },
     {
       "resource": "copper",
@@ -1077,7 +1088,8 @@
           ],
           "count": 9
         }
-      ]
+      ],
+      "walk": 152
     },
     {
       "resource": "copper",
@@ -1090,7 +1102,8 @@
       },
       "count": 5,
       "members": false,
-      "bank": "Falador East Bank"
+      "bank": "Falador East Bank",
+      "walk": 123
     },
     {
       "resource": "tin",
@@ -1103,7 +1116,8 @@
       },
       "count": 6,
       "members": false,
-      "bank": "Varrock East Bank"
+      "bank": "Varrock East Bank",
+      "walk": 90
     },
     {
       "resource": "tin",
@@ -1116,7 +1130,8 @@
       },
       "count": 5,
       "members": false,
-      "bank": "Lumbridge Bank"
+      "bank": "Lumbridge Bank",
+      "walk": 106
     },
     {
       "resource": "tin",
@@ -1129,7 +1144,8 @@
       },
       "count": 8,
       "members": false,
-      "bank": "Varrock West Bank"
+      "bank": "Varrock West Bank",
+      "walk": 81
     },
     {
       "resource": "tin",
@@ -1142,7 +1158,8 @@
       },
       "count": 5,
       "members": false,
-      "bank": "Edgeville Bank"
+      "bank": "Edgeville Bank",
+      "walk": 83
     },
     {
       "resource": "iron",
@@ -1155,7 +1172,8 @@
       },
       "count": 4,
       "members": false,
-      "bank": "Varrock East Bank"
+      "bank": "Varrock East Bank",
+      "walk": 85
     },
     {
       "resource": "iron",
@@ -1178,7 +1196,8 @@
           ],
           "count": 9
         }
-      ]
+      ],
+      "walk": 139
     },
     {
       "resource": "iron",
@@ -1191,7 +1210,8 @@
       },
       "count": 3,
       "members": false,
-      "bank": "Varrock West Bank"
+      "bank": "Varrock West Bank",
+      "walk": 82
     },
     {
       "resource": "iron",
@@ -1204,7 +1224,8 @@
       },
       "count": 6,
       "members": false,
-      "bank": "Falador East Bank"
+      "bank": "Falador East Bank",
+      "walk": 133
     },
     {
       "resource": "iron",
@@ -1241,7 +1262,8 @@
           ],
           "count": 13
         }
-      ]
+      ],
+      "walk": 195
     },
     {
       "resource": "iron",
@@ -1284,7 +1306,8 @@
       },
       "count": 4,
       "members": false,
-      "bank": "Edgeville Bank"
+      "bank": "Edgeville Bank",
+      "walk": 80
     },
     {
       "resource": "coal",
@@ -1321,7 +1344,8 @@
           ],
           "count": 13
         }
-      ]
+      ],
+      "walk": 195
     },
     {
       "resource": "net",
@@ -1343,7 +1367,8 @@
           ],
           "count": 2
         }
-      ]
+      ],
+      "walk": 30
     },
     {
       "resource": "net",
@@ -1356,7 +1381,8 @@
       },
       "count": 2,
       "members": false,
-      "bank": "Al Kharid Bank"
+      "bank": "Al Kharid Bank",
+      "walk": 22
     },
     {
       "resource": "net",
@@ -1369,7 +1395,8 @@
       },
       "count": 5,
       "members": false,
-      "bank": "Lumbridge Bank"
+      "bank": "Lumbridge Bank",
+      "walk": 99
     },
     {
       "resource": "bait",
@@ -1391,7 +1418,8 @@
           ],
           "count": 2
         }
-      ]
+      ],
+      "walk": 30
     },
     {
       "resource": "bait",
@@ -1404,7 +1432,8 @@
       },
       "count": 2,
       "members": false,
-      "bank": "Al Kharid Bank"
+      "bank": "Al Kharid Bank",
+      "walk": 22
     },
     {
       "resource": "bait",
@@ -1417,7 +1446,8 @@
       },
       "count": 5,
       "members": false,
-      "bank": "Lumbridge Bank"
+      "bank": "Lumbridge Bank",
+      "walk": 99
     },
     {
       "resource": "fly",
@@ -1430,7 +1460,8 @@
       },
       "count": 2,
       "members": false,
-      "bank": "Edgeville Bank"
+      "bank": "Edgeville Bank",
+      "walk": 80
     },
     {
       "resource": "fly",
@@ -1443,7 +1474,8 @@
       },
       "count": 2,
       "members": false,
-      "bank": "Lumbridge Bank"
+      "bank": "Lumbridge Bank",
+      "walk": 89
     },
     {
       "resource": "cage",
@@ -1482,7 +1514,8 @@
       },
       "count": 9,
       "members": true,
-      "bank": "Seers' Village Bank"
+      "bank": "Seers' Village Bank",
+      "walk": 11
     },
     {
       "resource": "magic",
@@ -1495,7 +1528,8 @@
       },
       "count": 4,
       "members": true,
-      "bank": "Seers' Village Bank"
+      "bank": "Seers' Village Bank",
+      "walk": 115
     },
     {
       "resource": "redwood",
@@ -1508,7 +1542,8 @@
       },
       "count": 12,
       "members": true,
-      "bank": "Woodcutting Guild chest"
+      "bank": "Woodcutting Guild chest",
+      "walk": 28
     },
     {
       "resource": "mahogany",
@@ -1563,7 +1598,8 @@
       "quests": [
         "Dragon Slayer I",
         "The Corsair Curse"
-      ]
+      ],
+      "walk": 116
     },
     {
       "resource": "yew",
@@ -1580,7 +1616,8 @@
       "quests": [
         "Dragon Slayer I",
         "The Corsair Curse"
-      ]
+      ],
+      "walk": 112
     },
     {
       "resource": "cage",
@@ -1597,7 +1634,8 @@
       "quests": [
         "Dragon Slayer I",
         "The Corsair Curse"
-      ]
+      ],
+      "walk": 128
     },
     {
       "resource": "harpoon",
@@ -1614,7 +1652,8 @@
       "quests": [
         "Dragon Slayer I",
         "The Corsair Curse"
-      ]
+      ],
+      "walk": 128
     }
   ],
   "methods": {

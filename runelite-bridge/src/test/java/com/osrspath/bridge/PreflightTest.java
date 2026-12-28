@@ -201,6 +201,16 @@ public class PreflightTest
 	}
 
 	@Test
+	public void aQuestPlaceKnowsItsWalkToTheBank()
+	{
+		java.util.List<TargetStages.Spot> banks = java.util.Arrays.asList(new com.google.gson.Gson().fromJson(
+			"[{\"x\":3185,\"y\":3440,\"plane\":0,\"label\":\"Varrock West Bank\"},{\"x\":3093,\"y\":3243,\"plane\":0,\"label\":\"Draynor Bank\",\"near\":\"3109,3364 3116,3364\"}]", TargetStages.Spot[].class));
+		assertEquals("in Draynor Manor", "Draynor Bank", Preflight.nearest(banks, 3111, 3360, 0).getLabel());
+		assertEquals("away from it the straight line decides", "Varrock West Bank", Preflight.nearest(banks, 3150, 3400, 0).getLabel());
+		assertEquals(null, banks.get(1).problem());
+	}
+
+	@Test
 	public void theGuideCarriesTheChip_onceAndRed()
 	{
 		Hud.State s = new Hud.State("[S3-02] Black Knights' Fortress", "Go to: Cabbage", "40 tiles", false, null, false, null, false, null, false,

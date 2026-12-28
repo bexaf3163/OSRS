@@ -249,6 +249,19 @@ final class TargetStages
 		private int y;
 		private int plane;
 		private String label;
+		/** A bank (since 2.335.0): the quest places whose real walk leads here although another bank is nearer in a straight line, "3109,3364 3116,3364"; null for none. */
+		private String near;
+		private transient int[] nearTiles;
+
+		/** x and y of those places in turn, read once. */
+		int[] nearTiles()
+		{
+			if (nearTiles == null)
+			{
+				nearTiles = near == null || near.isEmpty() ? new int[0] : java.util.regex.Pattern.compile("[ ,]").splitAsStream(near).mapToInt(Integer::parseInt).toArray();
+			}
+			return nearTiles;
+		}
 
 		NavTarget navTarget(String to)
 		{
@@ -263,7 +276,7 @@ final class TargetStages
 		String problem()
 		{
 			return x <= 0 || y <= 0 || x >= NavTarget.MAX_COORD || y >= NavTarget.MAX_COORD || plane < 0 || plane > 3 || label == null || label.isEmpty() || tooLong(label)
-				? "invalid point" : null;
+				|| near != null && !near.isEmpty() && !near.matches("\\d{1,5},\\d{1,5}( \\d{1,5},\\d{1,5}){0,127}") ? "invalid point" : null;
 		}
 	}
 

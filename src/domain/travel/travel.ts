@@ -501,7 +501,7 @@ const isExchangePoint = (p: Point) => dist(p, EXCHANGE) <= 6;
  */
 function acquireFor(item: string, inp: TravelInput): Acquire | null {
   if (inp.bank?.get(nameKey(item))) {
-    const bank = nearestBank(inp.from, inp);
+    const bank = nearestBank(inp.from, inp, inp.walk);
     if (bank) {
       const r = reachTiles(inp, bank);
       return { what: item, where: bank.label, point: bank, tiles: r.tiles + bank.plane * STAIRS_TILES_PER_FLOOR, cost: 0, source: 'bank', ...(r.via ? { via: r.via } : {}) };
@@ -543,7 +543,7 @@ export function prepareFor(missing: readonly NeedItem[], inp: TravelInput): { pr
   };
   for (const m of missing) {
     const qty = m.need - (m.have ?? 0);
-    const bank = m.bank !== null && m.bank >= qty ? nearestBank(inp.from, inp) : null;
+    const bank = m.bank !== null && m.bank >= qty ? nearestBank(inp.from, inp, inp.walk) : null;
     if (bank) { add('withdraw', bank.label, bank, { name: m.name, qty, price: 0 }); continue; }
     const src = inp.sourceOf?.(m.name, qty) ?? null;
     if (!src) return { reject: 'no_source', what: m.name };

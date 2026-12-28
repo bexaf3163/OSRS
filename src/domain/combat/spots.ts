@@ -24,6 +24,8 @@ export interface Spot {
   goal: string;
   /** Stops in order, entrance first; absent when the place is a single point. */
   waypoints?: GamePoint[];
+  /** The real steps from the way in to the bank. */
+  walk?: number;
   /** How to find it on the spot. */
   where: string;
   /** The bank the player uses from the spot, a majorLocations.json bank ("Edgeville Bank"); absent - the nearest in a straight line. */
@@ -77,7 +79,7 @@ export function spotsOf(): Map<string, Spot> {
     if (!t.place || !t.npcNames || !t.goal || !t.where) continue;
     out.set(t.foe, {
       foe: t.foe, name: t.name, place: { ...t.place }, npcNames: [...t.npcNames], goal: t.goal, where: t.where,
-      ...(t.waypoints?.length ? { waypoints: t.waypoints.map((p) => ({ ...p })) } : {}),
+      ...(t.walk !== undefined ? { walk: t.walk } : {}), ...(t.waypoints?.length ? { waypoints: t.waypoints.map((p) => ({ ...p })) } : {}),
       ...(t.proper ? { proper: true } : {}), ...(t.bank ? { bank: t.bank } : {}), ...(t.requires ? { requires: { ...t.requires } } : {}),
       ...(t.betweenKills ? { betweenKills: [...t.betweenKills] as [number, number] } : {}), ...(t.freeHeal ? { freeHeal: true } : {}),
       ...(t.specialMaxHit ? { specialMaxHit: t.specialMaxHit } : {}), ...(t.groupAggro ? { groupAggro: true } : {}), ...(t.prayer ? { prayer: t.prayer } : {}), ...(t.sell ? { sell: t.sell } : {}), ...(t.guide ? { guide: t.guide } : {}),

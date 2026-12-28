@@ -160,3 +160,46 @@ export function walkRoutes(topology: SurfaceTopology, from: WorldPoint, targets:
     return { status: 'ESTIMATED', source: topology.source, tiles: walked, reason: 'Real steps on the map of the installed game; doors count as open, movement speed is not verified' };
   });
 }
+
+/** Real steps between the way in of a spot and its bank; null in a dungeon or where no walk is known. The stairs to the bank are not counted. */
+export function bankWalks(topology: SurfaceTopology, spots: readonly { place: WorldPoint; entry?: WorldPoint; waypoints?: readonly WorldPoint[]; bank?: string }[], places: Readonly<Record<string, WorldPoint>>): (number | null)[] {
+  return spots.map(spot => {
+    const way = spot.waypoints?.[0] ?? spot.entry ?? spot.place, bank = spot.bank ? places[spot.bank] : undefined;
+    if (!bank || ![way, bank].every(p => topology.covers({ ...p, plane: 0 }))) return null;
+    const [route] = walkRoutes(topology, way, [bank]);
+    return route.tiles ?? (route.nearest ? route.nearest.tiles + route.nearest.gap : null);
+  });
+}
+
+type NamedBank = WorldPoint & { label: string; members?: boolean; quest?: string };
+/** A bank this much farther than the nearest one is still a fine answer. */
+const FINE_TILES = 15;
+
+/** The places where the straight line names a clearly worse bank, with the right ones in order: "x,y" -> "Draynor Bank|Lumbridge Bank".
+ * That is each nearer bank behind a quest, the first one of a member and the first one of everybody. */
+export function bankTable(topology: SurfaceTopology, places: readonly WorldPoint[], banks: readonly NamedBank[], floorTiles: number): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const place of places) {
+    const from = { ...place, plane: 0 };
+    if (!topology.covers(from) || out[`${place.x},${place.y}`]) continue;
+    const rows = walkRoutes(topology, from, banks).map((route, i) => {
+      const bank = banks[i], stairs = bank.plane * floorTiles;
+      return { bank, line: Math.max(Math.abs(bank.x - place.x), Math.abs(bank.y - place.y)) + stairs, walk: (route.tiles ?? (route.nearest ? route.nearest.tiles + route.nearest.gap : Infinity)) + stairs };
+    }).sort((a, b) => a.walk - b.walk);
+    const open = (row: (typeof rows)[number]) => !row.bank.members && !row.bank.quest;
+    // For a free account, a member and a member with the quests done alike.
+    const wrong = [rows.filter(open), rows.filter(row => !row.bank.quest), rows].some(own => {
+      const lined = own.reduce((best, row) => (row.line < best.line ? row : best));
+      return Number.isFinite(own[0].walk) && topology.covers({ ...lined.bank, plane: 0 }) && lined.walk > own[0].walk + FINE_TILES;
+    });
+    const reached = rows.filter(row => Number.isFinite(row.walk)), member = reached.findIndex(row => !row.bank.quest), free = reached.find(open);
+    if (wrong) out[`${place.x},${place.y}`] = [...new Set([...reached.slice(0, member + 1), ...(free ? [free] : [])])].map(row => row.bank.label).join('|');
+  }
+  return out;
+}
+
+/** Where the quests lead: the start of each step and the tile of each stage line. */
+export function questPlaces(steps: readonly { mapLocation?: WorldPoint | null }[], quests: Readonly<Record<string, { stages: readonly { do: readonly { at?: readonly number[] }[] }[] }>>): WorldPoint[] {
+  const lines = Object.values(quests).flatMap(quest => quest.stages.flatMap(stage => stage.do.flatMap(line => (line.at ? [{ x: line.at[0], y: line.at[1], plane: line.at[2] }] : []))));
+  return [...steps.flatMap(step => (step.mapLocation ? [step.mapLocation] : [])), ...lines];
+}

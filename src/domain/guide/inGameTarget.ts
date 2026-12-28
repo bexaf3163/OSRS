@@ -17,7 +17,7 @@ import { foesByLine, stepNotes } from '../quests/fightNotes';
 import { npcSpot, stepPlaces } from '../travel/stepPlaces';
 import { xpForLevel } from '../player/xp';
 import { shortLine } from '../quests/shortText';
-import { bankTiles, banksFor, type BankAccess } from '../travel/banks';
+import { bankTiles, banksFor, walkedBank, type BankAccess } from '../travel/banks';
 import type { ActiveStepPayload, StepGuidePayload, StagePayload } from '../../services/runeliteBridge';
 
 /** The last quest stage that uses the item or lists it; undefined when no line is known to use it. */
@@ -74,9 +74,16 @@ function shortOf(l: { t: string; s?: string }): { s?: string } {
 }
 /** The banks nearest to the quest's own places, as many as the plugin takes (TargetStages.MAX_BANKS). */
 function banksOf(stages: StagePayload['stages'], who: BankAccess) {
-  const points = stages.flatMap((s) => s.steps.flatMap((l) => (l.x === undefined ? [] : [{ x: l.x, y: l.y!, plane: l.plane ?? 0 }])));
+  const points = [...new Map(stages.flatMap((s) => s.steps.flatMap((l) => (l.x === undefined ? [] : [{ x: l.x, y: l.y!, plane: l.plane ?? 0 }]))).map((p) => [`${p.x},${p.y},${p.plane}`, p])).values()];
+  const near = new Map<string, Set<string>>();
+  for (const p of points) {
+    const walked = walkedBank(p, who);
+    if (walked) near.set(walked.label, (near.get(walked.label) ?? new Set()).add(`${p.x},${p.y}`));
+  }
   const far = (b: { x: number; y: number; plane: number }) => Math.min(...points.map((p) => bankTiles(p, b)));
-  return banksFor(who).map((b) => ({ b, d: far(b) })).sort((a, b) => a.d - b.d).slice(0, 40).map(({ b: { x, y, plane, label } }) => ({ x, y, plane, label }));
+  return banksFor(who).map((b) => ({ b, d: near.has(b.label) ? -1 : far(b) })).sort((a, b) => a.d - b.d).slice(0, 40).map(({ b: { x, y, plane, label } }) => ({
+    x, y, plane, label, ...(near.has(label) ? { near: [...near.get(label)!].slice(0, 128).join(' ') } : {}),
+  }));
 }
 
 /** From Quest Helper's steps (qhm/ways.py). n and o are other numbers of the line's person and object: they join its highlight. */

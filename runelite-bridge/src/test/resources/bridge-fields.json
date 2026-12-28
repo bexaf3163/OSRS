@@ -115,6 +115,7 @@
  "guide.stage.banks[].y",
  "guide.stage.banks[].plane",
  "guide.stage.banks[].label",
+ "guide.stage.banks[].near",
  "guide.stage.stages",
  "guide.stage.stages[].at",
  "guide.stage.stages[].go",

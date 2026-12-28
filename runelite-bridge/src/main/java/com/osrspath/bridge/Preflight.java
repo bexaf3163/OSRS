@@ -218,11 +218,33 @@ final class Preflight
 	/** The stairs to a bank on another floor (Lumbridge Castle's top floor), as tiles of running per floor; the app's STAIRS_TILES_PER_FLOOR. */
 	static final int STAIRS_TILES_PER_FLOOR = 15;
 
+	/** This close to a quest place the player is at it. */
+	private static final int PLACE_TILES = 20;
+
 	/** The nearest bank, the stairs to one on another floor counted as the app's bankTiles does. */
 	static TargetStages.Spot nearest(List<TargetStages.Spot> banks, int px, int py, int plane)
 	{
 		TargetStages.Spot best = null;
 		double bestD = Double.MAX_VALUE;
+		// At a quest place the walk is known: Draynor Manor is nearer to Varrock's bank on the map, but its way leads to Draynor.
+		int here = PLACE_TILES + 1;
+		for (TargetStages.Spot b : banks == null ? Collections.<TargetStages.Spot>emptyList() : banks)
+		{
+			int[] near = b.nearTiles();
+			for (int i = 0; i + 1 < near.length; i += 2)
+			{
+				int d = Math.max(Math.abs(near[i] - px), Math.abs(near[i + 1] - py));
+				if (d < here)
+				{
+					here = d;
+					best = b;
+				}
+			}
+		}
+		if (best != null)
+		{
+			return best;
+		}
 		for (TargetStages.Spot b : banks == null ? Collections.<TargetStages.Spot>emptyList() : banks)
 		{
 			double d = Math.sqrt(DangerRadar.distanceSq(px, py, b.getX(), b.getY())) + Math.abs(b.getPlane() - plane) * STAIRS_TILES_PER_FLOOR;

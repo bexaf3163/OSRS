@@ -25,7 +25,8 @@
         "Cow bone"
       ],
       "members": false,
-      "source": "https://oldschool.runescape.wiki/w/Cow"
+      "source": "https://oldschool.runescape.wiki/w/Cow",
+      "walk": 100
     },
     {
       "foe": "Minotaur",
@@ -64,7 +65,8 @@
         "Minotaur bone"
       ],
       "members": false,
-      "source": "https://oldschool.runescape.wiki/w/Minotaur"
+      "source": "https://oldschool.runescape.wiki/w/Minotaur",
+      "walk": 83
     },
     {
       "foe": "Giant frog",
@@ -89,7 +91,8 @@
         "Big bones"
       ],
       "members": false,
-      "source": "https://oldschool.runescape.wiki/w/Giant_frog"
+      "source": "https://oldschool.runescape.wiki/w/Giant_frog",
+      "walk": 109
     },
     {
       "foe": "Hill Giant",
@@ -125,7 +128,8 @@
         "Big bones"
       ],
       "members": false,
-      "source": "https://oldschool.runescape.wiki/w/Hill_Giant"
+      "source": "https://oldschool.runescape.wiki/w/Hill_Giant",
+      "walk": 30
     },
     {
       "foe": "Barbarian",
@@ -151,7 +155,8 @@
       },
       "members": false,
       "spawns": 17,
-      "source": "https://oldschool.runescape.wiki/w/Barbarian"
+      "source": "https://oldschool.runescape.wiki/w/Barbarian",
+      "walk": 81
     },
     {
       "foe": "Al Kharid warrior",
@@ -175,7 +180,8 @@
       },
       "members": false,
       "spawns": 9,
-      "source": "https://oldschool.runescape.wiki/w/Al_Kharid_warrior"
+      "source": "https://oldschool.runescape.wiki/w/Al_Kharid_warrior",
+      "walk": 41
     },
     {
       "foe": "Monk",
@@ -202,7 +208,8 @@
       },
       "members": false,
       "spawns": 4,
-      "source": "https://oldschool.runescape.wiki/w/Monk"
+      "source": "https://oldschool.runescape.wiki/w/Monk",
+      "walk": 73
     },
     {
       "foe": "Brutus",
@@ -239,7 +246,8 @@
       },
       "members": false,
       "spawns": 1,
-      "source": "https://oldschool.runescape.wiki/w/Brutus"
+      "source": "https://oldschool.runescape.wiki/w/Brutus",
+      "walk": 141
     },
     {
       "foe": "Flesh Crawler",
@@ -275,7 +283,8 @@
       "where": "The Stronghold of Security, floor 2 (the Catacomb of Famine): the level 28 Flesh Crawlers. They attack first, so stand among them and they come to you. The entrance is in the Barbarian Village mine. There is no bank in the Stronghold: bank in Edgeville first.",
       "always": [],
       "members": false,
-      "source": "https://oldschool.runescape.wiki/w/Flesh_Crawler"
+      "source": "https://oldschool.runescape.wiki/w/Flesh_Crawler",
+      "walk": 83
     },
     {
       "foe": "Ogress Warrior",
@@ -318,7 +327,8 @@
         "Big bones"
       ],
       "members": false,
-      "source": "https://oldschool.runescape.wiki/w/Ogress_Warrior"
+      "source": "https://oldschool.runescape.wiki/w/Ogress_Warrior",
+      "walk": 51
     },
     {
       "foe": "Scurrius",
@@ -372,7 +382,8 @@
       },
       "members": true,
       "spawns": 1,
-      "source": "https://oldschool.runescape.wiki/w/Scurrius"
+      "source": "https://oldschool.runescape.wiki/w/Scurrius",
+      "walk": 43
     }
   ]
 }

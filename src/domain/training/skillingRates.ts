@@ -45,7 +45,7 @@ interface SkillSpot {
   /** The quests that open the place and its bank. */
   quests?: string[];
   /** A spot under the ground: its way in (a dungeon entrance of the place data), then the spot. */
-  waypoints?: (Point & { label?: string })[];
+  waypoints?: (Point & { label?: string })[]; /** The real steps from the way in to the bank. */ walk?: number;
   /** Aggressive NPCs standing at the spot (their own wiki spawn lines), with their levels. */
   hostiles?: { npc: string; levels: number[]; count: number }[];
 }
@@ -164,7 +164,7 @@ function spotRate(r: Resource, spot: SkillSpot, level: number, state: PlayerStat
   const values = r.products.map((p) => dropValue(p.name, market.prices, market.restriction) ?? 0);
   const valueEach = r.products.reduce((a, _p, i) => a + chances[i] * values[i], 0) / any;
   const slots = BAG - (tool.wielded ? 0 : 1) - (r.bait ? 1 : 0);
-  const trip = spot.bank ? bankTrip({ place: spot.place, bank: spot.bank, ...(spot.waypoints ? { waypoints: spot.waypoints } : {}) }) : null;
+  const trip = spot.bank ? bankTrip(spot) : null;
   const bankPer = (i: 0 | 1) => (trip ? (trip.minutes[i] * 60) / slots : Infinity);
   const mid = (f: (i: 0 | 1) => number) => (f(0) + f(1)) / 2;
   const dropAt = (i: 0 | 1) => (spot.triangle ? 0 : DROP[i]);
@@ -365,7 +365,7 @@ export function alongRate(m: TrainingMethod, gatherSkill: string, processSkill: 
         : dropValue(r.products[k].name, market.prices, market.restriction) ?? 0));
       const slots = BAG - (tool.wielded ? 0 : 1) - (r.bait ? 1 : 0);
       const walk = (2 * near.far) / TILES_PER_SECOND / slots;
-      const trip = spot.bank ? bankTrip({ place: spot.place, bank: spot.bank, ...(spot.waypoints ? { waypoints: spot.waypoints } : {}) }) : null;
+      const trip = spot.bank ? bankTrip(spot) : null;
       const bankPer = (i: 0 | 1) => (trip ? (trip.minutes[i] * 60) / slots : Infinity);
       const banks = trip !== null && bankingPays(valueEach, (bankPer(0) + bankPer(1)) / 2 - (DROP[0] + DROP[1]) / 2, coinRate);
       const perItem = (i: 0 | 1) => pace.atSpot(i) + work + walk + (banks ? bankPer(i) : DROP[i]);
