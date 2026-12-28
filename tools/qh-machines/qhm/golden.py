@@ -259,6 +259,8 @@ def main():
                 vectors.append({'quest': sid, 'var': int(var), 'steps': steps})
     # size: limit it
     rng.shuffle(vectors)
+    # The rare "don't know" answers all stay.
+    vectors.sort(key=lambda v: not any(s['expect']['undecided'] for s in v['steps']))
     vectors = vectors[:900]
     json.dump({'v': 1, 'vectors': vectors}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('vectors', len(vectors), 'bytes', os.path.getsize(OUT))
