@@ -482,6 +482,28 @@ public class PuzzleTest
 		assertEquals("a wrong order", "", framed(gems, s.set("b4057", 2)));
 	}
 
+	@Test
+	public void discsAddUpToTheNumbers() throws Exception
+	{
+		Puzzle machine = ofLine("S9-43", "unlockMachine"), yewnock = ofLine("S9-132", "unveilEvil.solveYewnocksMachinePuzzle");
+		// The bag: orange circle 2, green square 16, violet pentagon 35, red circle 1, blue triangle 15.
+		Screen s = new Screen().set("i185.0.0", 9601).set("i185.0.1", 9611).set("i185.0.2", 9624).set("i185.0.3", 9597).set("i185.0.4", 9614);
+		assertEquals("no window", "", framed(machine, s));
+		s.set("v145.12", 1).set("b2510", 16);
+		assertEquals("the green square", "185.0.1", framed(machine, s));
+		assertEquals("into the slot", "145.8", framed(machine, s.set("p856", 9611)));
+		assertEquals("the lock is ready", "145.12", framed(machine, s.set("p849", 9611)));
+		s.set("v145.12", 0).set("v189.39", 1).set("b2511", 35).set("b2512", 3).set("b2513", 31).set("p856", 0);
+		assertEquals("31 needs 3 discs, and 1 + 2 are taken", "", framed(machine, s));
+		s.set("i185.0.5", 9598).set("i185.0.6", 9605).set("i185.0.7", 9612).set("b2513", 26);
+		assertEquals("35 first", "185.0.2", framed(machine, s));
+		s.set("p850", 9624).set("i185.0.2", 0);
+		assertEquals("then 2 + 1", "185.0.0", framed(machine, s));
+		assertEquals("a disc that does not fit goes back", "189.38", framed(machine, s.set("p851", 9614)));
+		s.set("i852.0.0", 9601).set("i852.0.1", 9605).set("i852.0.2", 9597).set("v848.26", 1).set("p3997", 9597).set("p3998", 9601).set("p3999", 9598);
+		assertEquals("3 from one disc, 2 + 1 from two", "852.0.1", framed(yewnock, s));
+	}
+
 	/** Every puzzle the app sends is one this plugin reads. */
 	@Test
 	public void theAppsPuzzlesAreRead() throws Exception
@@ -494,7 +516,7 @@ public class PuzzleTest
 			assertTrue(m.group(1), Puzzle.parse(m.group(1)) != null);
 			found++;
 		}
-		assertTrue(found + " puzzles", found >= 60);
+		assertTrue(found + " puzzles", found >= 63);
 	}
 
 	@Test

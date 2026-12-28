@@ -17,7 +17,7 @@ import net.runelite.api.Skill;
 abstract class Puzzle
 {
 	/**
-	 * What the game shows: b a varbit, p a varp, l the level of a skill (since 2.325.0), c a value of the client (since 2.323.0); of a widget x and y its place, m its model, a its animation, r its turn, t its number, g its picture, v 1 if seen. Since 2.329.0 t is also the
+	 * What the game shows: b a varbit, p a varp, l the level of a skill (since 2.325.0), c a value of the client (since 2.323.0); of a widget x and y its place, m its model, a its animation, r its turn, t its number, g its picture, i its item, v 1 if seen. Since 2.329.0 t is also the
 	 * place of a single letter in the alphabet, and k the word the game picked: the told entry of the stage, then which of its words. */
 	interface Window
 	{
@@ -69,6 +69,8 @@ abstract class Puzzle
 					return new Gear(rest);
 				case "drag":
 					return new Drag(rest.split(" "));
+				case "discs":
+					return new Discs(rest);
 				case "code":
 					return new Code(rest.split(" "));
 				default:
@@ -525,6 +527,153 @@ abstract class Puzzle
 				}
 			}
 			return same == guess[PLACES] && both - same == guess[PLACES + 1];
+		}
+	}
+
+	/**
+	 * Coloured discs that add up to numbers (the gnome machines): "185.0 856 | 189.39 189.38 b2511:850@189.24 b2512:851@189.25,852@189.25": the discs in
+	 * the bag, the varp of the disc in the player's hand, then for each window the button that tries the sum, the one that takes all discs back (- for
+	 * none) and the sums: a varbit, or p with the varps of the discs shown, and the places with the varp of their disc and their slot.
+	 */
+	private static final class Discs extends Puzzle
+	{
+		/** The red circle; the shapes of one colour follow each other. */
+		private static final int FIRST = 9597;
+		private static final int[] SIDES = {1, 3, 4, 5};
+		private static final int BAG = 28;
+		private final int[] bag;
+		private final int hand;
+		private final List<Machine> machines = new ArrayList<>();
+
+		private static final class Machine
+		{
+			private int[] go;
+			/** Null when a new disc takes the place of the old one. */
+			private int[] back;
+			private final List<Sum> sums = new ArrayList<>();
+		}
+
+		private static final class Sum
+		{
+			private char kind;
+			private int[] goal;
+			private final List<int[]> places = new ArrayList<>();
+			private final List<int[]> slots = new ArrayList<>();
+		}
+
+		Discs(String text)
+		{
+			String[] parts = text.split(" \\| ");
+			String[] own = parts[0].split(" ");
+			bag = numbers(own[0], "\\.");
+			hand = Integer.parseInt(own[1]);
+			for (int i = 1; i < parts.length; i++)
+			{
+				String[] p = parts[i].split(" ");
+				Machine m = new Machine();
+				m.go = numbers(p[0], "\\.");
+				m.back = "-".equals(p[1]) ? null : numbers(p[1], "\\.");
+				for (int j = 2; j < p.length; j++)
+				{
+					String[] halves = p[j].split(":");
+					Sum s = new Sum();
+					s.kind = halves[0].charAt(0);
+					s.goal = numbers(halves[0].substring(1), "\\+");
+					for (String place : halves[1].split(","))
+					{
+						s.places.add(numbers(place.split("@")[0], ","));
+						s.slots.add(numbers(place.split("@")[1], "\\."));
+					}
+					m.sums.add(s);
+				}
+				machines.add(m);
+			}
+		}
+
+		static int worth(int disc)
+		{
+			int i = disc - FIRST;
+			return i < 0 || i >= BAG ? 0 : (i / SIDES.length + 1) * SIDES[i % SIDES.length];
+		}
+
+		@Override
+		List<int[]> buttons(Window w)
+		{
+			Machine m = machines.stream().filter(x -> w.read('v', x.go) == 1).findFirst().orElse(null);
+			if (m == null)
+			{
+				return Collections.emptyList();
+			}
+			int[] discs = new int[BAG];
+			for (int i = 0; i < BAG; i++)
+			{
+				discs[i] = worth(w.read('i', bag[0], bag[1], i));
+			}
+			List<int[]> open = new ArrayList<>();
+			List<int[]> needs = new ArrayList<>();
+			boolean placed = false;
+			for (Sum s : m.sums)
+			{
+				int left = s.kind == 'b' ? w.read('b', s.goal[0]) : Arrays.stream(s.goal).map(v -> worth(w.read('p', v))).sum();
+				int empty = 0;
+				for (int i = 0; i < s.places.size(); i++)
+				{
+					int in = worth(w.read('p', s.places.get(i)));
+					if (in > 0 && (m.back != null || in == left))
+					{
+						left -= in;
+						placed = true;
+						continue;
+					}
+					empty++;
+					open.add(s.slots.get(i));
+				}
+				needs.add(new int[] {left, empty});
+			}
+			int[] picks = new int[open.size()];
+			if (!fill(discs, needs, 0, picks, 0))
+			{
+				return placed && m.back != null ? Collections.singletonList(m.back) : Collections.emptyList();
+			}
+			if (picks.length == 0)
+			{
+				return Collections.singletonList(m.go);
+			}
+			int value = worth(w.read('i', bag[0], bag[1], picks[0]));
+			return Collections.singletonList(worth(w.read('p', hand)) == value ? open.get(0) : new int[] {bag[0], bag[1], picks[0]});
+		}
+
+		/** Discs of the bag for each open place, so that every sum is met; false when the bag cannot do it. */
+		private static boolean fill(int[] discs, List<int[]> needs, int sum, int[] picks, int at)
+		{
+			if (sum == needs.size())
+			{
+				return true;
+			}
+			int[] need = needs.get(sum);
+			if (need[1] == 0)
+			{
+				return need[0] == 0 && fill(discs, needs, sum + 1, picks, at);
+			}
+			for (int i = 0; i < discs.length; i++)
+			{
+				int disc = discs[i];
+				if (disc == 0 || (need[1] == 1 ? disc != need[0] : disc >= need[0]))
+				{
+					continue;
+				}
+				discs[i] = 0;
+				needs.set(sum, new int[] {need[0] - disc, need[1] - 1});
+				picks[at] = i;
+				boolean done = fill(discs, needs, sum, picks, at + 1);
+				discs[i] = disc;
+				needs.set(sum, need);
+				if (done)
+				{
+					return true;
+				}
+			}
+			return false;
 		}
 	}
 

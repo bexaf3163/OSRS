@@ -63,6 +63,8 @@ final class PuzzleWindow implements Puzzle.Window
 				return w.getRotationY();
 			case 'g':
 				return w.getSpriteId();
+			case 'i':
+				return w.getItemId();
 			default:
 				String text = w.getText();
 				return text == null ? MISSING : text.matches("\\d{1,6}") ? Integer.parseInt(text) : text.matches("[A-Z]") ? text.charAt(0) - 'A' + 1 : MISSING;
