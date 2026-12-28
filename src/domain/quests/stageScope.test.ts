@@ -121,4 +121,13 @@ describe('readiness without the items the stage no longer asks for', () => {
     const end = (id: string, foe: string) => allSteps.find((step) => step.id === id)!.questStages!.foesUntil![foe];
     expect([end('S9-163', 'The Leviathan'), end('S9-163', 'Duke Sucellus'), end('S9-160', 'Galvek')]).toEqual([[42, 110], [42, 148], [200, 1]]);
   });
+
+  it('asks for nothing but the way once the work of a quest is done', () => {
+    // The last talk of Dragon Slayer II asked for a Rune crossbow, a machete and an axe.
+    const asked = (id: string, stageAt: number) => {
+      const step = stepById.get(id)!, scope = stageScope(step, { stepId: id, stageAt, lineIndex: 0, peeking: false });
+      return step.itemsRequired!.map((item) => item.nameEn).filter((name) => !isOutOfStage(scope, name));
+    };
+    expect([asked('S9-160', 205), asked('S8-02', 105), asked('S9-143', 2)]).toEqual([['Catspeak amulet'], ['Ghostspeak amulet'], ['Spade', 'Dusty key']]);
+  });
 });

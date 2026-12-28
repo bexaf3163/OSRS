@@ -102,6 +102,15 @@ const wordsOf = (key = '') => /^(kill|defeat|fight|slay|survive|battle|beat)[A-Z
 
 /** The end of a quest once all is won: only talking and walking is left. */
 const HOMEWARD = /^(talk|speak|return|report|tell|watch|finish|claim|give|bring|read|enter|leave|exit|cross|climb|go (to|up|down|back))\b/i;
+const WORK = /\b(use|dig|search|mine|cut|chop|light|pick|open|make|mix|cook|fill|buy|collect|take|get|fish|craft|smith|plant|rake|cast|shoot|equip|put)\b/i;
+
+const linesOf = (stages: QuestStages['stages']) => stages.flatMap(stage => stage.do.map((line, i) =>
+  ({ at: [stage.at, i] as Spot, line, text: `${line.t.replace(/ Dialogue:.*/, '')} ${line.s ?? ''} ${wordsOf(line.k)}`.toLowerCase() })));
+/** The last line before only the way home is left. */
+const lastWork = (stages: QuestStages['stages']): Spot | undefined =>
+  linesOf(stages).filter(({ line, text }) => line.mh || FIGHT.test(text) || WORK.test(line.s ?? line.t) || !HOMEWARD.test(line.s ?? line.t)).at(-1)?.at;
+/** Needed on the way home too: to talk to a ghost, to pass a gate, to climb or to see. */
+const ON_THE_WAY = /speak amulet|shantay|waterskin|climbing boots|dramen|lantern|candle|torch|rope|visibility|passage|teleport|certificate|greegree|ice gloves|token|keris|kitten|coins/i;
 
 /**
  * The last line that fights each foe. A fight line that names no foe keeps the ones before it, unless a listed fight follows it.
@@ -109,10 +118,10 @@ const HOMEWARD = /^(talk|speak|return|report|tell|watch|finish|claim|give|bring|
  */
 function foesOf(step: Step, { stages, encounters }: QuestStages): Record<string, Spot> {
   const foes = [...new Set([...(step.foes ?? []), ...(step.threats ?? [])])].map(foe => ({ foe, name: foe.toLowerCase().replace(/^the |\s*\(.*\)|,.*/g, '') }));
-  const all = stages.flatMap(stage => stage.do.map((line, i) => ({ at: [stage.at, i] as Spot, line, text: `${line.t.replace(/ Dialogue:.*/, '')} ${line.s ?? ''} ${wordsOf(line.k)}`.toLowerCase() })));
+  const all = linesOf(stages);
   const lines = all.filter(line => FIGHT.test(line.text)), names = (text: string) => foes.some(({ name }) => text.includes(name));
   const end = lines.at(-1), unnamed = end && !names(end.text) ? end.at : undefined;
-  const busy = all.filter(({ line, text }) => line.mh || FIGHT.test(text) || !HOMEWARD.test(line.s ?? line.t)).at(-1)?.at;
+  const busy = lastWork(stages);
   return Object.fromEntries(foes.flatMap(({ foe, name }) => {
     const through = encounters?.find(encounter => encounter.foe === foe)?.throughLine;
     // Fight lines that follow at once without a name are still this foe's: "Hit him after each slam" (Duke Sucellus).
@@ -126,7 +135,7 @@ function foesOf(step: Step, { stages, encounters }: QuestStages): Record<string,
 /** Food is for the fights and for the lines that hurt. Null when a foe's last line is unknown. */
 function foodUntil(step: Step, { stages }: QuestStages, foes: Record<string, Spot>): Spot | undefined {
   if ([...(step.foes ?? []), ...(step.threats ?? [])].some(foe => !foes[foe])) return undefined;
-  const hurts = stages.flatMap(stage => stage.do.flatMap((line, i) => (line.mh || /\b(food|eat|hits?|damage|poison|trap|health|hitpoints)/i.test(line.t) ? [[stage.at, i] as Spot] : [])));
+  const hurts = stages.flatMap(stage => stage.do.flatMap((line, i) => (line.mh || /\b(food|eat(ing)?|hits?|damaged?|poison(ed|ous)?|traps?|health|hitpoints)\b/i.test(line.t) ? [[stage.at, i] as Spot] : [])));
   return [...Object.values(foes), ...hurts].reduce<Spot | undefined>(later, undefined);
 }
 
@@ -148,6 +157,12 @@ for (const step of steps) {
     if (uses.length) return [[key, untilOf(item, uses)]];
     return FIGHT_SUPPLY.test(item.nameEn) && Object.keys(foesUntil).length && food ? [[key, [food]]] : [];
   }));
+  // By the last word too: "essence (rune or pure)" is Rune essence.
+  // What no line uses ends with the quest's work: the last talk of Dragon Slayer II asked for a Rune crossbow and a machete.
+  const work = lastWork(stages.stages), home = work ? linesOf(stages.stages).filter(({ at }) => later(work, at) === at && at !== work) : [];
+  for (const item of work && home.length ? step.itemsRequired ?? [] : []) {
+    if (!until[nameKey(item.nameEn)] && !ON_THE_WAY.test(item.nameEn) && !home.some(({ text }) => text.includes(singular(item.nameEn).split(' ').at(-1)!))) until[nameKey(item.nameEn)] = [[...work!]];
+  }
   const parts = stages.stages.flatMap(stage => stage.do.filter(line => /bring them all at once|only have some/i.test(line.t)));
   const portions = (step.itemsRequired ?? [])
     .filter(item => consumed.get(step.id)?.has(nameKey(item.nameEn)) && parts.some(line => names(line, item))).map(item => nameKey(item.nameEn));
