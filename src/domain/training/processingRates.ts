@@ -19,7 +19,7 @@ import { canWear, gearPieceByName } from '../combat/gearAdvisor';
 import { ownMelee } from '../combat/combatRates';
 import type { Market, ModelRate, RateSpot } from './methodRates';
 import type { TrainingMethod, MethodNeed } from './trainingRouter';
-import type { Point } from '../travel/travel';
+import { dist, type Point } from '../travel/travel';
 
 type Facility = 'furnace' | 'anvil' | 'fire' | 'altar';
 interface Station { objectNames?: string[]; kind: Facility; label: string; place: Point & { label: string }; bankTiles?: number; walk?: number; bank?: string; members: boolean; entry?: Point; portal?: Point;
@@ -319,7 +319,7 @@ export function processRate(m: TrainingMethod, skill: string, state: PlayerState
         } else o.score = 1 / ((o.rate.xph[0] + o.rate.xph[1]) / 2);
       } else if (ids.length > 1 && r.output) o.rate.methodName = actionName(r);
       // A tie (within 2%) goes to the station nearer the method's own place, so the advice does not hop between equal stations.
-      const far = (x: Option) => (home && x.rate.spot ? Math.max(Math.abs(x.rate.spot.place.x - home.x), Math.abs(x.rate.spot.place.y - home.y)) : 0);
+      const far = (x: Option) => (home && x.rate.spot ? dist(x.rate.spot.place, home) : 0);
       // Kit feasibility precedes XP; an uncertain wallet is neither zero cash nor confirmed buying power.
       const funding = best ? o.fundingRank - best.fundingRank : 0;
       const byRate = best !== null && (o.score < best.score * 0.98 || (o.score <= best.score * 1.02 && far(o) < far(best)));

@@ -24,7 +24,7 @@ import { supplyPrice } from '../market/itemPrice';
 import { marketView } from '../market/quotes';
 import { PROCESSING, type ProcessingRegistry } from './processingRates';
 import { toolTierAt } from './stages';
-import { TILES_PER_SECOND, type Point } from '../travel/travel';
+import { TILES_PER_SECOND, dist, type Point } from '../travel/travel';
 
 interface Tier { item: string; level: number; wield: number; ticks?: number }
 interface Product { name: string; level: number; xp: number; low?: number; high?: number; respawn?: [number, number] }
@@ -110,7 +110,7 @@ const TIE = 0.02;
 function better(a: SpotRate, b: SpotRate, home: Point | null): boolean {
   if (Boolean(a.danger) !== Boolean(b.danger)) return !a.danger;
   if (Math.abs(a.score - b.score) > TIE * Math.min(a.score, b.score)) return a.score < b.score;
-  const far = (x: SpotRate) => (home && x.rate.spot ? Math.max(Math.abs(x.rate.spot.place.x - home.x), Math.abs(x.rate.spot.place.y - home.y)) : 0);
+  const far = (x: SpotRate) => (home && x.rate.spot ? dist(x.rate.spot.place, home) : 0);
   return far(a) < far(b);
 }
 

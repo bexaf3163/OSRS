@@ -6,6 +6,7 @@ import { nameKey } from '../items/itemKey';
 import type { OwnedState } from '../items/checklist';
 import type { CandidateAction, Minutes } from '../planning/contracts';
 import type { WorldPoint } from '../player/playerState';
+import { dist } from './banks';
 
 const COINS = 995;
 /** Coins that are worth the way. shortcut: two fixed sums, replace with the trip's time once a real case misleads. */
@@ -30,12 +31,11 @@ export function withGrave(gear: GearState | null, owned: OwnedState | null, dism
 
 export const collectsGrave = (action: CandidateAction): boolean => action.id === 'grave:GATHER' || action.id === 'office:GATHER';
 
-const far = (a: WorldPoint, b: WorldPoint) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
 /** The first action of every plan while the things are away; `own` is what the plan does after it. */
 export function graveAction(own: CandidateAction, grave: NonNullable<GearState['grave']>, here: WorldPoint, snapshotRevision: number, walk: (from: WorldPoint, to: WorldPoint) => Minutes | null): CandidateAction {
   // Death has a door near every respawn point, so the nearest one is always open to the player.
-  const door = reclaimsJson.offices.map(o => ({ ...o, plane: 0 })).sort((a, b) => far(a, here) - far(b, here))[0];
+  const door = reclaimsJson.offices.map(o => ({ ...o, plane: 0 })).sort((a, b) => dist(a, here) - dist(b, here))[0];
   const to = grave.at ? { ...grave.at, label: 'Your grave' } : { x: door.x, y: door.y, plane: door.plane, label: `Death's Domain, ${door.place}` };
   const source = grave.at ? 'grave' : 'office';
   return {
