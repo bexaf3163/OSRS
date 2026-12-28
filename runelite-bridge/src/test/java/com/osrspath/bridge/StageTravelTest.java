@@ -33,6 +33,26 @@ public class StageTravelTest
 		return t.update(id, idx, lines, x, y, 0, new ItemCounts());
 	}
 
+	/** "Talk to Glough" has no place of its own, and the place of its stage is Charlie's cell. */
+	@Test
+	public void aLineWithoutAPlaceTakesTheLastPlaceAboveIt()
+	{
+		for (int idx = 0; idx < 20; idx++)
+		{
+			List<TargetStages.StageLine> lines = stage("S7-05", idx);
+			for (int i = 0; i < lines.size(); i++)
+			{
+				if ("talkToGloughAgain".equals(lines.get(i).getK()))
+				{
+					assertFalse(lines.get(i).hasPoint());
+					assertEquals("returnToGlough", StepGuide.placed(lines, i).getK());
+					return;
+				}
+			}
+		}
+		throw new AssertionError("no line talkToGloughAgain");
+	}
+
 	@Test
 	public void s209_sailedToMusaPoint_cursorOnZembo_notBackToTheQuay()
 	{

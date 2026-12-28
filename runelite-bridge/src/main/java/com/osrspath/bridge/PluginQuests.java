@@ -700,7 +700,7 @@ final class PluginQuests
 		boolean done = questDone(t);
 		int idx = st.indexFor(value);
 		List<TargetStages.StageLine> lines = st.getStages().get(idx).getSteps();
-		// The arrow follows the current stage step if it has a tile; if not, the stage's point.
+		// The arrow follows the current stage step if it has a tile; if not, the last tile above it or the stage's point.
 		int cursor = Math.max(0, Math.min(stageTracker.cursor(), lines.size() - 1));
 		TargetStages.StageLine now = done || lines.isEmpty() ? null : lines.get(cursor);
 		boolean byStep = now != null && now.hasPoint();
@@ -714,6 +714,7 @@ final class PluginQuests
 		}
 		boolean sameStage = stageKey != null && stageKey.startsWith(stageOnly) && (stageKey.length() == stageOnly.length() || stageKey.charAt(stageOnly.length()) == '@'
 			|| stageKey.charAt(stageOnly.length()) == '!');
+		boolean plain = stageKey != null && stageKey.indexOf('!') < 0 && stageKey.indexOf('~') < 0;
 		stageKey = key;
 		if (done)
 		{
@@ -732,8 +733,13 @@ final class PluginQuests
 			// The step changed and the player set the arrow to their own place: do not touch.
 			return;
 		}
+		if (!byStep && sameStage && plain && block == null && via == null && plugin.navTarget != null)
+		{
+			// "Read the notes" has no place: the arrow of the line before stays, the stage's own place may be its start.
+			return;
+		}
 		Integer go = st.getStages().get(idx).getGo();
-		NavTarget n = byStep ? StepGuide.navToLine(t, now) : go == null ? null : StepGuide.navTo(t, go);
+		NavTarget n = StepGuide.navToLine(t, StepGuide.placed(lines, cursor));
 		if (n == null && go != null)
 		{
 			n = StepGuide.navTo(t, go);

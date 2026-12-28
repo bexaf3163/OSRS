@@ -689,6 +689,19 @@ final class StepGuide
 		return n.prepare() == null ? n : null;
 	}
 
+	/** The line itself or the last one above it with a place; null for none. */
+	static TargetStages.StageLine placed(List<TargetStages.StageLine> lines, int cursor)
+	{
+		for (int i = Math.min(cursor, lines.size() - 1); i >= 0; i--)
+		{
+			if (lines.get(i).hasPoint())
+			{
+				return lines.get(i);
+			}
+		}
+		return null;
+	}
+
 	/** A point where an item is obtained: the point's items hold its name. */
 	static int placeOf(String name, List<TargetGuide.GuidePlace> places)
 	{
