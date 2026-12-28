@@ -39,6 +39,7 @@ import { SKILL_NAMES } from '../../src/domain/training/skillTrack';
 import { scopeCheck } from '../../src/domain/training/methodRates';
 import { collisionSubset, walkRoutes } from '../../src/domain/travel/worldRouting';
 import { travelInputOf } from '../../src/domain/travel/travelInput';
+import { withGrave } from '../../src/domain/travel/grave';
 import { RING_QUESTS } from '../../src/domain/travel/openNet';
 import { withTeleports } from '../../src/domain/planning/teleportWalk';
 import { createWalkingCosts } from '../../src/domain/planning/trip';
@@ -117,7 +118,7 @@ interface Checkpoint {
 }
 
 /** An account that did not start fresh: levels (1, Hitpoints 10 where absent), coins and gear. */
-interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][]; quests?: Checkpoint['quests']; position?: Checkpoint['position'] }
+interface Start { name: string; levels: Record<string, number>; coins: number; worn: string[]; bag: [string, number][]; bank?: [string, number][]; quests?: Checkpoint['quests']; position?: Checkpoint['position']; /** Everything carried lies in a grave. */ died?: boolean }
 
 // One fresh account played through the route of a mode; it stops at the first check and returns what is left.
 function play(mode: GameMode, start?: Start) {
@@ -151,6 +152,7 @@ function play(mode: GameMode, start?: Start) {
     add(name, -count);
     worn.push(name);
   };
+  let died = !!start?.died && bag.size + worn.length > 0;
   let coins = from?.coins ?? 0, position = from?.position ?? { x: 3222, y: 3218, plane: 0 }, previous: CommittedDecision | undefined, unknownTime = 0, walked = 0, turn = from?.turn ?? 0, routeMinutes = 0;
   // Route minute at which each started waiting step is ready.
   const timers: Record<string, number> = { ...from?.timers };
@@ -192,9 +194,12 @@ function play(mode: GameMode, start?: Start) {
     if (done.length >= stopAt) break;
     if (writeParts) snaps.push({ t: Date.now(), done: done.length, cp: JSON.stringify({ turn, done: done.length, xp, bag: [...bag], bank: [...bank], worn, quiver, coins, position, quests, timers: waits(), herbIn: Math.max(0, herbReadyAt - routeMinutes) }) });
     // As the plugin reports it: worn items count as carried.
-    const owned = { bankSeen: true, complete: true as const, items: new Map([...new Set([...bag.keys(), ...bank.keys(), ...worn])].map(n => [n.toLowerCase(), { name: n, carried: (bag.get(n) ?? 0) + (worn.includes(n) ? isAmmo(n) ? quiver : 1 : 0), bank: bank.get(n) ?? 0, noted: 0 }])) };
+    const held = { bankSeen: true, complete: true as const, items: new Map([...new Set([...bag.keys(), ...bank.keys(), ...worn])].map(n => [n.toLowerCase(), { name: n, carried: died ? 0 : (bag.get(n) ?? 0) + (worn.includes(n) ? isAmmo(n) ? quiver : 1 : 0), bank: bank.get(n) ?? 0, noted: 0 }])) };
     const equipment = worn.map(n => ({ id: gearPieceByName(n)?.id ?? 1, name: n, slot: slotOf(n), count: isAmmo(n) ? quiver : 1 }));
-    const gear = { equipment, inventory: [...bag].filter(([, c]) => c > 0).map(([name, count]) => ({ id: 1, name, count })), coins, bankCoins: 0 };
+    const inventory = [...bag].filter(([, c]) => c > 0).map(([name, count]) => ({ id: 1, name, count }));
+    const { gear, owned } = died
+      ? withGrave({ equipment: [], inventory: [], coins, bankCoins: 0, grave: { at: { x: 2848, y: 9640, plane: 0 }, since: 1, items: [...equipment, ...inventory] } }, held, 0)
+      : { gear: { equipment, inventory, coins, bankCoins: 0 }, owned: held };
     const player = buildPlayerState({ mode, connected: true, player: 'Gate', stats, progress: emptyProgress(), questsDone: done, owned, gear, position });
     const qp = questCatalogue.filter(q => done.includes(q.id)).reduce((s, q) => s + (q.rewards.questPoints ?? 0), 0);
     const snapshot = { scope: { characterId: 'Gate', mode, gameSessionId: 'gate', snapshotRevision: turn + 1 }, player, combat: { stats, gear },
@@ -288,7 +293,7 @@ function play(mode: GameMode, start?: Start) {
         equip(a.title.replace(/^Equip /, '').replace(/ before the fight$/, ''));
         break;
       }
-      case 'GATHER': { for (const name of (subject ?? nameFrom(a.id.split(':').slice(2).join(':'))).split(', ')) add(name, countOf(name)); break; }
+      case 'GATHER': { if (a.id === 'grave:GATHER') { died = false; break; } for (const name of (subject ?? nameFrom(a.id.split(':').slice(2).join(':'))).split(', ')) add(name, countOf(name)); break; }
       case 'EARN': {
         const run = a.id.endsWith(':herb-run') ? herbs() : null;
         const m = /Earn ([\d,]+) gp/.exec(a.title);
@@ -424,7 +429,7 @@ function madeUp(mode: GameMode, k: number): Start {
   const spots = [[3222, 3218], [3185, 3440], [2964, 3378], [3274, 3170], [3116, 9850], [2925, 3180], ...(members ? [[2662, 3305], [2809, 3440], [3493, 3488], [2660, 3657], [2444, 4431], [1640, 3673]] : [])];
   const [x, y] = spots[Math.floor(luck() * spots.length)];
   return { name: `${mode} ${k}`, position: { x, y, plane: 0 }, levels, quests, coins: pick(members ? [1, 3000, 80_000, 2_000_000] : [1, 300, 5000, 80_000]),
-    worn: chance() < .7 && wearable.length ? [pick(wearable)] : [], bag: [...items.filter((_, i) => i % 2 === 0), ...Object.entries(quests).flatMap(([id, q]) => (q.cursor ? madeIn(id, q.cursor.stageAt) : []))], bank: items.filter((_, i) => i % 2 === 1) };
+    died: luck() < .1, worn: chance() < .7 && wearable.length ? [pick(wearable)] : [], bag: [...items.filter((_, i) => i % 2 === 0), ...Object.entries(quests).flatMap(([id, q]) => (q.cursor ? madeIn(id, q.cursor.stageAt) : []))], bank: items.filter((_, i) => i % 2 === 1) };
 }
 const MADE_UP = Array.from({ length: Number(process.env.RAND) || 0 }, (_, i) => (Number(process.env.SEED) || 1) + i);
 it.runIf(MADE_UP.length).each((['f2p', 'members'] as const).flatMap(mode => MADE_UP.map(k => [mode, k] as const)))('made-up %s account %i has a plan and a time on every turn', (mode, k) => {
