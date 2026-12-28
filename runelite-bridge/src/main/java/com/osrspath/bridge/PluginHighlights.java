@@ -106,12 +106,12 @@ final class PluginHighlights
 
 	boolean hasLineItems()
 	{
-		return !lineHl.itemNames.isEmpty();
+		return !lineHl.itemNames.isEmpty() || !lineHl.itemIds.isEmpty();
 	}
 
-	boolean isLineItem(String nameKey)
+	boolean isLineItem(int id, String nameKey)
 	{
-		return lineHl.itemNames.contains(nameKey);
+		return lineHl.itemIds.contains(id) || lineHl.itemNames.contains(nameKey);
 	}
 
 	/** The cursor moved to another step: that step's highlight; the previous one goes out. at is the line whose tile picks its object, or null. Client thread. */

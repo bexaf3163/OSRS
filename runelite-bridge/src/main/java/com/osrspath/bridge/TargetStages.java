@@ -217,7 +217,7 @@ final class TargetStages
 					{
 						return "invalid buttons";
 					}
-					if (line.i != null && !line.i.matches("\\d{1,6}( \\d{1,6}){0,15}"))
+					if (badNumbers(line.i) || badNumbers(line.b))
 					{
 						return "invalid items";
 					}
@@ -380,6 +380,11 @@ final class TargetStages
 		}
 	}
 
+	private static boolean badNumbers(String ids)
+	{
+		return ids != null && !ids.matches("\\d{1,6}( \\d{1,6}){0,23}");
+	}
+
 	/** What is highlighted on the current stage step, ready for comparison: sets of IDs and names. */
 	static final class LineHighlight
 	{
@@ -391,6 +396,8 @@ final class TargetStages
 		final Set<String> itemNames = new HashSet<>();
 		/** What the line picks up, by number and by the names of what it gets. */
 		final Set<Integer> groundIds = new HashSet<>();
+		/** What it uses from the bag, by number. */
+		final Set<Integer> itemIds = new HashSet<>();
 		final Set<String> groundNames = new HashSet<>();
 		/** The line's tile: of several objects with one of objectIds only the nearest to it is the line's (the maze's same-coloured doors). */
 		final boolean hasPoint;
@@ -409,9 +416,10 @@ final class TargetStages
 			x = hasPoint ? at.getX() : 0;
 			y = hasPoint ? at.getY() : 0;
 			plane = hasPoint ? at.getPlane() : 0;
-			if (at != null && at.i != null)
+			if (at != null)
 			{
-				Arrays.stream(at.i.split(" ")).map(Integer::valueOf).forEach(groundIds::add);
+				numbers(at.i, groundIds);
+				numbers(at.b, itemIds);
 			}
 			if (at != null && at.has != null)
 			{
@@ -430,6 +438,14 @@ final class TargetStages
 			for (String n : nonNull(h.item))
 			{
 				itemNames.add(nameKey(n));
+			}
+		}
+
+		private static void numbers(String ids, Set<Integer> out)
+		{
+			if (ids != null)
+			{
+				Arrays.stream(ids.split(" ")).map(Integer::valueOf).forEach(out::add);
 			}
 		}
 
@@ -486,6 +502,8 @@ final class TargetStages
 		private transient List<int[]> buttons;
 		/** Items to pick up from the ground (since 2.326.0): "1965 1967", item numbers; null for none. */
 		private String i;
+		/** Items to use from the bag, in the same form (since 2.326.0). */
+		private String b;
 		/** A puzzle window (since 2.321.0), see {@link Puzzle}; null for none. */
 		private String g;
 		private transient Puzzle puzzle;

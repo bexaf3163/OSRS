@@ -76,7 +76,7 @@ class OsrsPathItemOverlay extends WidgetItemOverlay
 				return c == null ? "" : ActiveTarget.nameKey(c.getName());
 			});
 			wanted = checklist && plugin.player.isWantedFromBank(name);
-			stepItem = used.contains(name) || (named && target != null && (target.getItemNameSet().contains(name) || plugin.highlights.isLineItem(name))) || (transport && plugin.player.isTransportItem(name));
+			stepItem = used.contains(name) || (named && target != null && (target.getItemNameSet().contains(name) || plugin.highlights.isLineItem(itemId, name))) || (transport && plugin.player.isTransportItem(name));
 			upgrade = upgrades && plugin.snapshot.isUpgradeItem(name);
 		}
 		if (!wanted && !stepItem && !tagged && !upgrade && clean == null)

@@ -236,6 +236,13 @@ class Step:
 class Req(dict):
     """A condition node (a JSON dictionary). The object identity matters: Conditions with a latch are one state for all the places of use."""
 
+    use = False  # an item Quest Helper frames in the bag
+
+    def copy(self):
+        c = Req(self)
+        c.use = self.use
+        return c
+
     def __hash__(self):
         return id(self)
 
@@ -1179,15 +1186,15 @@ class Interp:
         o = r.get('o')
         if o == 'item':
             if name == 'alsoCheckBank':
-                c = Req(r)
+                c = r.copy()
                 c['bank'] = 1
                 return c
             if name == 'equipped':
-                c = Req(r)
+                c = r.copy()
                 c['eq'] = 1
                 return c
             if name in ('quantity', 'withQuantity') and args and isinstance(args[0], int):
-                c = Req(r)
+                c = r.copy()
                 c['q'] = args[0]
                 return c
             if name == 'addAlternates':
@@ -1197,8 +1204,12 @@ class Interp:
                         ids += a.ids
                 r['ids'] = list(r.get('ids') or []) + ids
                 return None
-            if name in ('highlighted', 'hideConditioned', 'showConditioned', 'isNotConsumed', 'canBeObtainedDuringQuest', 'named', 'setTooltip',
-                        'copy', 'setConditionToHide', 'setDisplayMatchedItemName', 'doNotAggregate', 'setHighlightInInventory', 'alsoCheckBank2'):
+            if name == 'highlighted' or name == 'setHighlightInInventory':
+                c = r.copy() if name == 'highlighted' else r
+                c.use = name == 'highlighted' or args[:1] == [True]
+                return c
+            if name in ('hideConditioned', 'showConditioned', 'isNotConsumed', 'canBeObtainedDuringQuest', 'named', 'setTooltip',
+                        'copy', 'setConditionToHide', 'setDisplayMatchedItemName', 'doNotAggregate', 'alsoCheckBank2'):
                 return r
             return r
         if name == 'setHasPassed' or name == 'setText':

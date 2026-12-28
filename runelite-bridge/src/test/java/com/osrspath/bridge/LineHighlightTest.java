@@ -78,10 +78,11 @@ public class LineHighlightTest
 	@Test
 	public void aLinePicksUpItsItemsFromTheGround()
 	{
-		TargetStages.StageLine egg = new com.google.gson.Gson().fromJson("{\"t\":\"Grab an egg.\",\"has\":\"Egg x2\",\"i\":\"1944 1945\"}", TargetStages.StageLine.class);
+		TargetStages.StageLine egg = new com.google.gson.Gson().fromJson("{\"t\":\"Grab an egg.\",\"has\":\"Egg x2\",\"i\":\"1944 1945\",\"b\":\"590\"}", TargetStages.StageLine.class);
 		TargetStages.LineHighlight h = new TargetStages.LineHighlight(null, egg);
 		assertEquals(java.util.Set.of(1944, 1945), h.groundIds);
 		assertEquals(java.util.Set.of("egg"), h.groundNames);
+		assertEquals(java.util.Set.of(590), h.itemIds);
 		assertTrue("nothing to outline or to use", h.isEmpty());
 	}
 }
