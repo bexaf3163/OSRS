@@ -239,6 +239,9 @@ export interface Step {
   /** Optional future bank stock; excluded from readiness and completion. */
   stockItems?: StepItemRequirement[];
   itemsRecommended?: StepItemRequirement[];
+  /** What poisons (or envenoms) the player on this step: its cure joins the recommended items (data/index.ts). */
+  poison?: string;
+  venom?: string;
   /** Inventories of the quest's phases, in order; the first is the one before the step starts. */
   loadouts?: Loadout[];
   /** What this step keeps for a later one (see CarryItem). */

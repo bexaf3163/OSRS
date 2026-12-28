@@ -45,6 +45,10 @@ it('a safespot is told first to a bow, last to a sword, and a boss keeps its own
   const maze = withFightNotes(stepById.get('S5-03')!, [fight('Melzar the Mad', {}), fight('Lesser demon', { spell: 'Water Strike' })]).questStages!.stages.flatMap((s) => s.do).flatMap((l) => l.f ?? []);
   expect(maze.map(({ foe, tip: t }) => [foe, t!.slice(0, 20)])).toEqual([['Melzar the Mad', 'Level 43, hits up to'], ['Lesser demon', 'This is a magic figh']]);
   expect(stepNotes(stepById.get('S3-02')!)).toEqual([expect.stringMatching(/^Disguise: Wear the iron chainbody/)]);
+    // Jungle Potion's tribesmen poison: the cure is a note in the game and a recommended item in the app.
+    const jungle = stepById.get('S7-14')!;
+    expect(stepNotes(jungle)[0]).toMatch(/^Take an antipoison\. Jungle tribesmen/);
+    expect(jungle.itemsRecommended?.at(-1)).toMatchObject({ nameEn: 'Antipoison(4)', wikiItemId: 2446 });
 });
 
 it('the game warns to eat on the line of the boss, not through the whole quest', () => {

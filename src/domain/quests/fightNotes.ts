@@ -29,7 +29,7 @@ const LISTED: ReadonlySet<string> = new Set(['Requirement', 'Requirements', 'Rec
 /** The step's other notes for the Advice tab of the game's card: "Important: ...". */
 export function stepNotes(step: Step): string[] {
   const fields = (step.fields ?? []).filter(({ label }) => !FIGHT_LABELS.has(label) && !LISTED.has(label));
-  return [step.warning, ...fields.map(({ label, text }) => (label === 'Notes' ? text : `${label}: ${text}`)), step.proTip].flatMap((note) => (note ? [clipText(stripMd(note), 480)] : [])).slice(0, 8);
+  return [step.warning, step.poison && `Take an antipoison. ${step.poison}`, step.venom && `Take an anti-venom. ${step.venom}`, ...fields.map(({ label, text }) => (label === 'Notes' ? text : `${label}: ${text}`)), step.proTip].flatMap((note) => (note ? [clipText(stripMd(note), 480)] : [])).slice(0, 8);
 }
 
 /** What each boss does, from the Wiki; the name leads where one text covers several. A safespot is no use to a sword. */

@@ -34,7 +34,18 @@ function routeSteps(q: Step['questStages']): string[] | undefined {
   return flat.length ? flat : undefined;
 }
 
-export const allSteps: Step[] = (stepsJson as Step[]).map((s0) => {
+const CURES = {
+  poison: { nameEn: 'Antipoison(4)', wikiItemId: 2446, anyOf: ['Superantipoison(4)', 'Antidote+(4)', 'Antidote++(4)', 'Anti-venom(4)', 'Serpentine helm'] },
+  venom: { nameEn: 'Anti-venom(4)', wikiItemId: 12913, anyOf: ['Anti-venom+(4)', 'Serpentine helm'] },
+} as const;
+/** The cure of a step's poison or venom, with its reason. */
+const curesOf = (s: Step) => (['poison', 'venom'] as const).flatMap((kind) => s[kind] ? [{
+  ...CURES[kind], anyOf: [...CURES[kind].anyOf], amount: 1, howToGet: `On the Grand Exchange. ${s[kind]}`,
+  iconUrl: `https://oldschool.runescape.wiki/images/${CURES[kind].nameEn}.png`,
+}] : []);
+
+export const allSteps: Step[] = (stepsJson as Step[]).map((raw) => {
+  const cures = curesOf(raw), s0 = cures.length ? { ...raw, itemsRecommended: [...(raw.itemsRecommended ?? []), ...cures] } : raw;
   const q = stagesByStep[s0.id];
   // For a quest with a full "Walkthrough" route it is taken from there: the earlier points skipped moves (climb the stairs and so on).
   const s: Step = q ? { ...s0, questStages: { ...lastUses[s0.id], ...q }, ...(routeSteps(q) ? { quickSteps: routeSteps(q) } : {}) } : s0;
