@@ -15,6 +15,7 @@ import { checkStatus } from '../../../services/runeliteBridge';
 import { fairyRingsUnlocked, oneTimeUsedOf, travelInputOf } from '../../../domain/travel/travelInput';
 import { stepPlaces } from '../../../domain/travel/stepPlaces';
 import { dist, NO_WALK, travelOptions, TRANSPORT, walkText, type Availability, type Point, type TravelInput, type TravelOption } from '../../../domain/travel/travel';
+import { tripEnd } from '../../../domain/travel/entrances';
 import { isOverworld } from '../../../domain/travel/instances';
 import { transportSources } from '../../../domain/readiness/liveTransport';
 import { RoadSupplies } from '../../shopping/RoadSupplies';
@@ -29,7 +30,7 @@ export function TravelPlan({ step }: { step: Step }) {
   const ahead = useDecisionWindow();
   const { prices, state: player } = usePlayerState();
   const { enabled, state, inGame, stats, gear, owned, navigate, questsDone } = useBridge();
-  const places = useMemo(() => stepPlaces(step), [step]);
+  const places = useMemo(() => stepPlaces(step).map(tripEnd), [step]);
   const [pos, setPos] = useState<Point | null>(null);
   const [homeCooldown, setHomeCooldown] = useState<number | null>(null);
   const [homeKnown, setHomeKnown] = useState<boolean | null>(null);

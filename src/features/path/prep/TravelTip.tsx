@@ -12,6 +12,7 @@ import { stepPlaces } from '../../../domain/travel/stepPlaces';
 import { travelOptions, type Point } from '../../../domain/travel/travel';
 import { fairyRingsUnlocked, oneTimeUsedOf, travelInputOf } from '../../../domain/travel/travelInput';
 import { travelTip } from '../../../domain/readiness/tips';
+import { tripEnd } from '../../../domain/travel/entrances';
 import { isOverworld } from '../../../domain/travel/instances';
 import { lastTransport, subscribeTransport, transportSources } from '../../../domain/readiness/liveTransport';
 
@@ -19,7 +20,7 @@ export function TravelTip({ step }: { step: Step }) {
   const { progress, mode } = useStore();
   const { enabled, state, inGame, stats, gear, owned, activeStepId, questsDone } = useBridge();
   const { prices, state: player } = usePlayerState();
-  const places = useMemo(() => stepPlaces(step), [step]);
+  const places = useMemo(() => stepPlaces(step).map(tripEnd), [step]);
   const decision = useSyncExternalStore(subscribeTransport, lastTransport, lastTransport);
   const [seen, setSeen] = useState<{ stepId: string; pos: Point | null; homeCooldown: number | null; homeKnown: boolean | null; spellbook: number | null; charges: number | null } | null>(null);
   const live = enabled && state === 'online' && inGame;

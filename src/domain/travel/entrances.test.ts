@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { dist } from './banks';
+import { tripEnd } from './entrances';
 
 const at = (x: number, y: number, plane = 0) => ({ x, y, plane });
 const EXCHANGE = at(3165, 3487);
@@ -17,4 +18,15 @@ it('the way to a cave or a separate area goes through its entrance, not across t
   expect(dist(EXCHANGE, at(3093, 3495))).toBe(72);
   // A cave with no known way lies under the same place.
   expect(dist(at(1000, 3000), at(1000, 9400))).toBe(15);
+});
+
+it('a trip to a place below ends at its way in; an unknown way stays unknown', () => {
+  // Rune Mysteries: Sedridor in the Wizards' Tower basement had no travel advice at all.
+  const sedridor = { x: 3104, y: 9571, plane: 0, label: 'Sedridor' };
+  const end = tripEnd(sedridor);
+  expect(end).toMatchObject({ plane: 0, label: 'Sedridor' });
+  expect(Math.max(Math.abs(end.x - 3105), Math.abs(end.y - 3162))).toBeLessThanOrEqual(3);
+  const outdoors = { x: 3222, y: 3218, plane: 0 }, nowhere = { x: 2400, y: 7000, plane: 0 };
+  expect(tripEnd(outdoors)).toBe(outdoors);
+  expect(tripEnd(nowhere)).toBe(nowhere);
 });

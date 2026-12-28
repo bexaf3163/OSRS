@@ -9,6 +9,7 @@ import type { Step } from '../../types';
 import type { QuestInstruction } from '../../services/runeliteBridge';
 import { items as itemData } from '../../data';
 import { nameKey } from '../items/itemKey';
+import { tripEnd } from '../travel/entrances';
 import { isInstancedPoint, isOverworld } from '../travel/instances';
 import type { PlayerState } from '../player/playerState';
 import { planSources } from '../prep/sourceRouter';
@@ -31,9 +32,9 @@ export interface TransportTarget { point: Point & { label?: string }; source: 'i
  */
 export function transportTarget(step: Step, instruction: QuestInstruction | null): TransportTarget | null {
   const sub = instruction && !instruction.peeking ? instructionSubStep(step, instruction) : null;
-  if (sub?.target) return { point: { x: sub.target.x, y: sub.target.y, plane: sub.target.plane, label: sub.target.label }, source: 'instruction' };
+  if (sub?.target) return { point: tripEnd({ x: sub.target.x, y: sub.target.y, plane: sub.target.plane, label: sub.target.label }), source: 'instruction' };
   const place = stepPlaces(step)[0];
-  return place ? { point: { x: place.x, y: place.y, plane: place.plane, label: place.label }, source: 'step' } : null;
+  return place ? { point: tripEnd({ x: place.x, y: place.y, plane: place.plane, label: place.label }), source: 'step' } : null;
 }
 
 const detailByName = new Map(itemData.map((i) => [nameKey(i.nameEn), i]));
