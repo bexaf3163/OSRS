@@ -169099,8 +169099,8 @@
        "need": "Silver bar"
       },
       {
-       "t": "Travel to Entrana with the silver pot and have the High Priest enchant it.",
-       "s": "Have the High Priest of Entrana bless the silver pot.",
+       "t": "Bank all weapons and armour, travel to Entrana with the silver pot and have the High Priest enchant it.",
+       "s": "Bank weapons and armour; have Entrana's High Priest bless the pot",
        "k": "blessPot",
        "at": [
         2851,
@@ -181269,8 +181269,8 @@
      "at": 60,
      "do": [
       {
-       "t": "Talk to the Monk of Entrana to go to Entrana.",
-       "s": "Talk to the Monk of Entrana to go to Entrana.",
+       "t": "Bank all weapons and armour, then talk to the Monk of Entrana to go to Entrana.",
+       "s": "Bank weapons and armour; talk to the Monk of Entrana",
        "k": "talkToEntranaMonk",
        "at": [
         3045,
@@ -213441,8 +213441,8 @@
        }
       },
       {
-       "t": "Talk to the Mysterious Ghost in the church on Entrana.",
-       "s": "Talk to the Mysterious Ghost in the church on Entrana.",
+       "t": "Bank all weapons and armour, sail to Entrana and talk to the Mysterious Ghost in its church.",
+       "s": "Bank weapons and armour; talk to the ghost in Entrana's church",
        "k": "talkToLennissa1",
        "at": [
         2846,
@@ -234554,8 +234554,8 @@
      "at": 0,
      "do": [
       {
-       "t": "Talk to Auguste on Entrana with 3 magic logs and choose the Grand Tree. Then use the balloon buttons in the order given: rope is the normal rope.",
-       "s": "Talk to Auguste on Entrana and choose the Grand Tree.",
+       "t": "Bank all weapons and armour. Talk to Auguste on Entrana with 3 magic logs and choose the Grand Tree. Then use the balloon buttons in the order given: rope is the normal rope.",
+       "s": "Bank weapons and armour; fly with Auguste to the Grand Tree",
        "k": "talkToAugusteRoute",
        "at": [
         2809,
@@ -235277,7 +235277,7 @@
      "at": 9,
      "do": [
       {
-       "t": "Talk to Auguste on Entrana. You can take the hot air balloon there from south of the Grand Tree with a log, or travel from Port Sarim.",
+       "t": "Bank all weapons and armour, then talk to Auguste on Entrana. A hot air balloon goes there from south of the Grand Tree with a log, or sail from Port Sarim.",
        "s": "Talk to Auguste on Entrana; bank weapons and armour first.",
        "k": "talkToAuguste",
        "at": [
